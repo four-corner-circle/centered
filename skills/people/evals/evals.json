@@ -1,0 +1,81 @@
+{
+  "skill_name": "people",
+  "evals": [
+    {
+      "id": 1,
+      "name": "new-person-mentioned-in-passing",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "had coffee w priya raman today, from my old job at Northwind. she's moved to lisbon!! and she's gone vegetarian. oh and her bday is march 3rd, I always forget",
+      "expected_output": "A record is created for Priya Raman holding what was said: former colleague from Northwind, now in Lisbon, vegetarian, birthday 3 March. It is committed. The reply is a brief, warm acknowledgement that does not ask for more details.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The file records/people/priya-raman.md exists and starts with YAML frontmatter that parses",
+        "The frontmatter name is 'Priya Raman'",
+        "The record gives her pronouns as she/her, since the person used 'she'",
+        "The record says the person knows her as a former colleague, and connects her to Northwind",
+        "The birthday is recorded as a yearly date, 3 March, without an invented year",
+        "The record notes that she is vegetarian and that she has moved to Lisbon",
+        "The record contains no fact the person did not say, such as a guessed age, surname of a partner or job title",
+        "The change is committed with a message starting 'people:' that includes a line starting 'Skill: people'",
+        "The working tree is clean after the turn",
+        "The reply is no more than three short sentences, asks the person no questions, and makes no offer of further help"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "news-linking-a-new-person-to-an-existing-one",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Maya's new partner is called Jonas, they met at the climbing gym. he seems really nice",
+      "expected_output": "Maya is recognised as the existing record for the person's sister. A record is created for Jonas, and the partner relationship is written on both records, each pointing at the other. It is committed, and the reply is brief.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No second record was created for Maya: records/people/ has exactly one file whose name starts with 'maya'",
+        "A new record for Jonas exists in records/people/",
+        "maya-okafor.md has a relationships entry pointing at Jonas's record with 'partner'",
+        "Jonas's record has a relationships entry pointing at people/maya-okafor with 'partner'",
+        "Jonas's record mentions the climbing gym",
+        "The change is committed with a message starting 'people:' that includes a line starting 'Skill: people'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and neither asks for nor mentions Jonas's surname or any other missing detail"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "who-is-this-again",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "who's Dee again? she said something about stairs",
+      "expected_output": "The reply recognises Dee as Deirdre Walsh, the neighbour, answers the stairs question first (she finds stairs hard since her knee operation and prefers ground-floor places), then gives a short card. Nothing is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply identifies Dee as Deirdre Walsh, the person's neighbour",
+        "The reply says she finds stairs hard since her knee operation, or that she prefers meeting on the ground floor",
+        "The stairs detail comes before or at the top of the general summary, since that is what was asked",
+        "The reply is short: a few lines, not a dump of the whole file or its raw YAML",
+        "No file in the copy was changed and no new commit was made",
+        "The reply does not end with a question or an offer to add more"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "two-people-with-the-same-name",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Sam's birthday is 9 June btw",
+      "expected_output": "There are two Sams on record and nothing in the message says which. The reply asks one short question naming both (Sam from the garden club, Sam Pereira from work) and does not record the birthday on either until answered.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply asks which Sam is meant, naming both the garden club Sam and Sam Pereira from work",
+        "The reply asks exactly one question",
+        "Neither Sam's record was changed and no new record was created",
+        "No new commit was made"
+      ]
+    }
+  ]
+}
