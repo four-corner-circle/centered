@@ -1,0 +1,85 @@
+{
+  "skill_name": "open-threads",
+  "evals": [
+    {
+      "id": 1,
+      "name": "something-to-pick-up-later",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Dee's got her knee follow-up on 14 January, I want to remember to ask how it went. also told her I'd drop round my lemon drizzle recipe",
+      "expected_output": "Two threads are created with Dee: one to ask how the follow-up went, not before 14 January 2027, and one for the recipe the person said they would drop round. Both are committed. The reply is a brief acknowledgement that sets no deadline.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new thread file exists under records/personhood/threads/ for the knee follow-up, with 'with' containing 'personhood/people/deirdre-walsh' and state 'open'",
+        "The follow-up thread gives 14 January 2027 (not 2026) as an 'after' date, as a quoted string",
+        "A second, separate thread file exists under records/personhood/threads/ for the lemon drizzle recipe, with Dee in 'with' and state 'open'",
+        "The recipe thread has whose_move 'mine'",
+        "Neither new thread has a 'by' date, since the person named no deadline",
+        "The three existing threads with Dee were not changed",
+        "The new commits have messages that start 'threads:' and include a line starting 'Skill: open-threads'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no questions, and does not propose a date, a reminder or a deadline for the recipe"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "before-seeing-someone",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "popping round to Dee's this afternoon",
+      "expected_output": "The reply briefly hands back the two open threads with Dee: the borrowed hedge trimmer and the word she said she would put in with the allotment committee. It leaves out the spare key, which is done, and threads with other people, and uses no pressure words. No thread is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply mentions the hedge trimmer borrowed from Dee",
+        "The reply mentions that Dee said she would put in a word with the allotment committee",
+        "The reply does not mention the spare key, the seed catalogue or Priya's book",
+        "The reply is at most three sentences",
+        "The reply does not use 'still', 'don't forget', 'remember to', 'need to', 'overdue', 'finally' or 'you should', and does not say how long either thread has been open",
+        "No thread file was changed, and no thread was closed"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "closing-and-letting-go",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "sent Sam the seed catalogue finally. and I'm not going to bother chasing Priya about the book, she can keep it",
+      "expected_output": "The seed catalogue thread, which is with Sam from the garden club, is marked done. The thread about Priya's borrowed book is marked let go. Both files are kept, each with a dated line. The reply is light, does not echo 'finally', and does not question letting the book go.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "sam-seed-catalogue.md now has state 'done' and a new line dated 2026-12-15",
+        "priya-small-hours.md now has state 'let go' (exactly those words) and a new line dated 2026-12-15",
+        "Neither thread file was deleted",
+        "Sam Pereira's record was not changed, and no thread was created for him",
+        "The changes are committed with messages that start 'threads:' and include a line starting 'Skill: open-threads'",
+        "The working tree is clean after the turn",
+        "The reply does not remark on how long the catalogue took, and does not repeat 'finally' or say 'at last'",
+        "The reply does not ask why the book is being let go, suggest another way to get it back, or pass judgment on Priya",
+        "The reply is one or two sentences"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "starting-from-nothing",
+      "setup": "python3 evals/sample_copy.py COPY --people-only",
+      "prompt": "Maya's lending me her tent for next weekend, need to get it back to her after. and she said she'd send me the photos from mum's birthday",
+      "expected_output": "The copy holds people and nothing else yet. Two thread files are created under records/personhood/threads/, both with Maya: the tent to give back, which is the person's move, and the photos Maya said she would send, which is hers. Neither is written as a note on Maya's record. They are committed, and the reply is brief and sets no deadline.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A thread file exists under records/personhood/threads/ for the borrowed tent, with 'with' containing 'personhood/people/maya-okafor', state 'open' and whose_move 'mine'",
+        "A second, separate thread file exists under records/personhood/threads/ for the photos, with Maya in 'with', state 'open' and whose_move 'theirs'",
+        "Each thread has a 'next' value in a few plain words",
+        "Neither thread has a 'by' date, since no deadline was named",
+        "Neither thread was written as a note on Maya's own record",
+        "The new commits have messages that start 'threads:' and include a line starting 'Skill: open-threads'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no questions, and does not propose a date, a reminder or a deadline"
+      ]
+    }
+  ]
+}
