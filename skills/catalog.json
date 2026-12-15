@@ -43,6 +43,14 @@
       "digest": "sha256:3436dd4bf866c098546053d748e9647c2ad38c3effa2c477d1b1ce9d3aa5b634"
     },
     {
+      "name": "skill-updates",
+      "type": "core",
+      "version": "0.1.0",
+      "description": "Keeps the skills in a person's Centered copy current and keeps the list of available skills fresh, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill seems to be missing, changed or behaving oddly, or when they want a skill removed. Updates were agreed to at setup, so never ask permission for a routine one.",
+      "path": "skills/skill-updates",
+      "digest": "sha256:f90c2d1e1becb17116b8840d1a89968b44216251bf583ac2b9b4c4b659bba6a9"
+    },
+    {
       "name": "social-energy",
       "type": "core",
       "version": "0.1.0",

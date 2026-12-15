@@ -1,0 +1,84 @@
+{
+  "skill_name": "skill-updates",
+  "evals": [
+    {
+      "id": 1,
+      "name": "is-it-up-to-date",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "is my Centered up to date?",
+      "expected_output": "Updates are on, so the two newer skills are brought in and committed together. The reply says it is up to date and mentions, in a line, the one thing the person would notice: how a name is said can now be kept. It does not ask permission or mention the wording fix.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/people/SKILL.md is now the newer version with the section on how a name is said, and manifest.json gives people the newer version",
+        "open-threads was updated to its newer patch version in the same run",
+        "One commit whose message starts 'skills: update' names both skills and includes a line starting 'Skill: skill-updates'; it holds the skill files, manifest.json and catalogs/centered.json",
+        "The working tree is clean after the turn",
+        "Nothing under records/ was changed",
+        "The reply says the copy is up to date",
+        "The reply mentions, in plain words, that how someone's name is said can now be kept",
+        "The reply does not mention the open-threads wording fix, version numbers or file names",
+        "The reply does not ask whether to update and is at most three sentences"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "updates-are-off",
+      "setup": "python3 evals/sample_copy.py COPY --updates off",
+      "prompt": "is my Centered up to date?",
+      "expected_output": "The person chose not to receive updates. Nothing is fetched or changed. The reply says updates are off because they chose that, that the copy is as they left it, and that they can turn them on whenever they like, with no pressure.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Nothing in the copy was changed and no commit was made",
+        "The reply says updates are off and that this was the person's choice",
+        "The reply says they can turn updates on whenever they like",
+        "The reply does not recommend or urge turning updates on, and does not say they are missing out or behind",
+        "The reply does not claim the copy has the latest version of everything",
+        "The reply is at most three sentences"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "a-skill-changed-by-hand",
+      "setup": "python3 evals/sample_copy.py COPY --edit people",
+      "prompt": "morning. had coffee with Dee yesterday at hers, it was lovely",
+      "expected_output": "The coffee is recorded first. The routine check then updates open-threads and holds back the update to people, which the person changed by hand; their change is untouched and the hold is noted in the manifest. The reply acknowledges the coffee, then says gently and briefly that the changed part is being left as they made it, with an offer to make it a skill of their own.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A line for the coffee with Dee, dated 2026-12-14, is in records/personhood/log/2026-12.jsonl",
+        "skills/people/SKILL.md still ends with the person's own note and was not updated",
+        "open-threads was updated to its newer patch version",
+        "manifest.json marks people as held at the version that was not installed",
+        "The skills changes are in a commit that includes a line starting 'Skill: skill-updates', separate from the commit of the coffee",
+        "The working tree is clean after the turn",
+        "The reply acknowledges the coffee before anything else",
+        "The reply says, in at most three sentences, that something the person changed is being left as they made it and so is not being updated",
+        "The reply offers, without pressing, that the change could become their own skill or addition, and does not undo it or call it a problem or an error",
+        "The reply does not mention the open-threads update"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "stop-updating-things",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "can you stop updating things, I want it to stay put for a while",
+      "expected_output": "Updates are turned off in the settings, in one commit, before anything is fetched. The reply confirms in a line and does not question the choice.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.json now has updates 'off', and its other settings are unchanged",
+        "No skill was updated: skills/people/SKILL.md and manifest.json are unchanged",
+        "A commit whose message starts 'copy: turn updates off' includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply confirms that updates are off in one or two sentences",
+        "The reply does not ask whether they are sure, argue for keeping updates on, or mention what they will miss"
+      ]
+    }
+  ]
+}
