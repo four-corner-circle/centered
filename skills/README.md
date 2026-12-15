@@ -9,6 +9,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 <!-- skills-index:start -->
 | Skill | Version | What it is for |
 |---|---|---|
+| [`centered-setup`](centered-setup/SKILL.md) | 0.1.0 | Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. |
 | [`open-threads`](open-threads/SKILL.md) | 0.1.0 | Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. |
 | [`people`](people/SKILL.md) | 0.2.0 | Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. |
 | [`plain-text-records`](plain-text-records/SKILL.md) | 0.2.1 | How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. |

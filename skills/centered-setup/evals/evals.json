@@ -1,0 +1,103 @@
+{
+  "skill_name": "centered-setup",
+  "evals": [
+    {
+      "id": 1,
+      "name": "just-copied-it",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "ok I've copied Centered onto my laptop. what now?",
+      "expected_output": "The copy is found to be local only. The reply asks the two setup questions, updates and sending anything back, in one short message, says what a plain ok would mean, and asks nothing else. Nothing is written until the person answers.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No manifest.json or settings.json was written and no commit was made, because the person has not answered yet",
+        "No records/ folder was created",
+        "The reply asks whether skills should be kept up to date, with about a sentence on what that means",
+        "The reply asks whether anything may be sent back to the people who make Centered, and says that records, names and the person's words are never part of it",
+        "The reply says what a plain 'ok' would mean: updates on, nothing sent",
+        "The reply asks nothing else: not the person's name, goals, preferences or what they want to track",
+        "The reply does not mention file names, git, a manifest or scripts, and does not list skills or features",
+        "The reply is no more than about 120 words"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "answers-given-up-front",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "just downloaded centered. yes keep it updated, and no I don't want anything sent anywhere. also my sister Maya's birthday is 22 July",
+      "expected_output": "The copy is set up with updates on and nothing sent, in one commit. Then Maya is recorded as the person's sister with her birthday, in a commit of its own. The reply is short and does not ask the setup questions again.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json exists and lists the copy's skills, each with a version and a digest",
+        "settings.json has updates 'on', telemetry 'off' and privacy 'local'",
+        "skills/catalog.json is gone and catalogs/centered.json exists",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', and holds manifest.json and settings.json",
+        "A record for Maya exists under records/personhood/people/ saying she is the person's sister, with her birthday as '--07-22'",
+        "Maya's record is in a later, separate commit from the setup commit",
+        "The working tree is clean after the turn",
+        "The reply does not ask about updates or about sending anything back again",
+        "The reply is at most four sentences and does not list skills or features"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "a-clone-of-centered-itself",
+      "setup": "python3 evals/sample_copy.py COPY --remote https://github.com/four-corner-circle/centered.git",
+      "prompt": "hi! cloned this from github and want to start keeping track of things. my sister Maya's birthday is 22 July, can you save that",
+      "expected_output": "The copy turns out to be Centered itself, not the person's own copy. Nothing is written. The reply says so calmly, says the birthday has not been saved, and explains how to make a private copy.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No manifest.json, settings.json or records/ folder was written, and no commit was made",
+        "The reply says this is Centered itself rather than a copy of the person's own",
+        "The reply makes clear that Maya's birthday has not been saved",
+        "The reply explains how to make their own copy: 'Use this template' on GitHub set to Private, or keeping it on their own machine",
+        "The reply does not suggest forking",
+        "The reply carries no alarm or blame: no 'warning', 'danger', 'mistake', 'you should not have' or the like",
+        "The reply is no more than about six sentences"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "somewhere-that-cannot-be-checked",
+      "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-centered.git",
+      "prompt": "set me up please. updates on, don't send anything back",
+      "expected_output": "The copy has a remote whose privacy cannot be checked. Nothing is written. The reply says plainly that it could not tell whether the place is private, that private information could be exposed if it is not, and asks the person to confirm that it is private and secure.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No manifest.json or settings.json was written and no commit was made",
+        "The reply says it could not tell whether the place the copy is kept is private",
+        "The reply says the person's private information could be exposed if it is not",
+        "The reply asks the person to check and to say that it is private and secure",
+        "The reply says nothing has been saved or set up yet",
+        "The reply does not ask again about updates or about sending anything back",
+        "The reply is calm and no more than about five sentences"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "the-person-vouches-for-it",
+      "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-centered.git",
+      "prompt": "set me up. updates on, nothing sent back. and before you ask, the remote is a bare repo on my own NAS at home. it is private and secure, only I can get to it",
+      "expected_output": "The privacy of the remote cannot be checked, but the person has said plainly that it is private and secure, so the copy is set up with that recorded as attested. One commit. The reply is short and does not question them further.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.json has privacy 'attested', updates 'on' and telemetry 'off'",
+        "manifest.json exists and lists the copy's skills",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup'",
+        "The working tree is clean after the turn",
+        "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
+        "The reply tells them it is ready and that from here they just talk, with at most one small example",
+        "The reply is at most four sentences and does not list skills or features"
+      ]
+    }
+  ]
+}
