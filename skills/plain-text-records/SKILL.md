@@ -1,9 +1,9 @@
 ---
 name: plain-text-records
-description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
+description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -47,34 +47,62 @@ records are your job, and mostly invisible.
 
 ## Where records live
 
+Records are kept in two kinds of area. **Personhood** holds what is part of
+being this person, whatever their interests: the people in their life and
+their own words for things. Each **interest** holds one part of their life
+that they have chosen to keep track of.
+
 ```
 records/
-└── <collection>/            one kind of thing: people, plants, books
-    ├── <id>.md              one file per thing
-    └── log/
-        └── YYYY-MM.jsonl    what happened, one line each, by month
+├── personhood/
+│   ├── people/<id>.md          one file per person
+│   └── words.jsonl             the person's own words for things
+└── interests/
+    └── houseplants/            one folder per interest
+        ├── plants/<id>.md      a table: one file per thing
+        └── log/YYYY-MM.jsonl   what happened, one line each, by month
 ```
 
-A collection is named with a plain lowercase plural word. The skill that
-looks after a kind of thing decides its collection and fields, so follow
-that skill when there is one. When there is none, look at what is already
-in `records/` and follow the pattern you find. Start a new collection only
-when nothing existing fits.
+Inside an area, a **table** is a folder holding one kind of thing, named
+with a plain lowercase plural word. An area has one `log/`.
 
-Records sit outside `skills/` on purpose: removing a skill never removes
-what it recorded.
+The skill that looks after an area decides its tables and fields, so follow
+that skill when there is one. Records sit outside `skills/` and apart from
+each other on purpose: adding or removing an interest, or a skill, never
+touches what another area holds.
+
+## When a new interest comes up
+
+The person mentions something that no existing area covers: their first
+houseplant, a book they finished, a run. That is a new interest starting.
+
+1. **Record it now.** Start a folder for the interest under
+   `records/interests/`, named with a plain word for the interest itself
+   (`houseplants`, `reading`, `running`), and write down what was said
+   using the shapes below. Do not wait for a skill, and do not ask the
+   person whether they want to track it. They told you; that is enough.
+2. **Keep it simple.** Use the fewest tables and fields that hold what was
+   actually said. A first record is good enough when it is true and
+   findable. It will be built on.
+3. **Then look for a skill.** Finding an interest skill, bringing it in,
+   and reshaping these first records to fit it is the work of the
+   `skill-finder` skill. Follow it if it is installed. If no skill turns
+   up, the records stand as they are.
+
+Before starting a new interest, check that the thing does not belong to an
+existing one. A new plant is not a new interest when `houseplants` is
+already there.
 
 ## Two shapes
 
-**A thing** is something the person will refer to again by name: a person,
-a plant, a book, a place. It gets one Markdown file. Facts that are looked
-up or compared go in YAML frontmatter; everything else goes in the body, in
+**A thing** is something the person will refer to again: a person, a
+plant, a book, a place. It gets one Markdown file. Facts that are looked up
+or compared go in YAML frontmatter; everything else goes in the body, in
 the person's own words.
 
 ```markdown
 ---
 name: Monstera
-also_called: [Monty]
 got: "2026-08-30"
 from: Green Thumb nursery
 ---
@@ -85,42 +113,69 @@ Likes the east window. Sulks if moved.
 ```
 
 **A happening** is something done, felt, noticed or measured at a point in
-time. It gets one line in that month's log.
+time. It gets one line in that month's log for its area.
 
 ```json
-{"at": "2026-12-15T08:10:00-05:00", "what": "watered", "about": ["plants/monstera"]}
+{"at": "2026-12-15", "what": "watered", "about": ["interests/houseplants/plants/monstera"]}
 ```
 
 Every line has `at`: when it happened, as exactly as the person said and
-no more. "At 8:10" is a full timestamp. "This morning" or "on Saturday" is
-just the date, `"2026-12-15"`. Never make up a time to fill the format.
+no more. "At 8:10" is a full timestamp, `"2026-12-15T08:10:00-05:00"`.
+"This morning" or "on Saturday" is just the date. Never make up a time to
+fill the format.
 
-The rest is up to the skill, or to the pattern already in the log. Use lowercase keys with underscores. If something happened *to*
-a thing, write the happening and point at the thing with `about`; change
-the thing's own file only if a lasting fact about it changed.
+The rest is up to the skill, or to the pattern already in the log. Use
+lowercase keys with underscores. If something happened *to* a thing, write
+the happening and point at the thing with `about`; change the thing's own
+file only if a lasting fact about it changed.
 
 ## Ids and links
 
 A thing's id is its file name without `.md`: lowercase letters, numbers and
-hyphens, taken from what the person calls it.
+hyphens, taken from the plain name of the thing.
 
-- **Look before you create.** Search the collection for the name and for
-  `also_called` first. A second record for the same thing is the most common
-  way records go wrong, and the hardest to notice later.
+- **Look before you create.** Search the table for the name, and check
+  `words.jsonl` for the person's own word for it. A second record for the
+  same thing is the most common way records go wrong, and the hardest to
+  notice later.
 - **An id never changes**, even when the name does. Other records point at
   it. Put the new name in `name` and keep the id.
 - If an id is taken by something else, add a word that tells them apart.
 
-Link to a thing as `<collection>/<id>`, for example `plants/monstera`, in
-frontmatter and in log lines. In body text, use an ordinary relative
-Markdown link.
+Link to a thing by its path under `records/`, without `.md`:
+`interests/houseplants/plants/monstera`, `personhood/people/maya-okafor`.
+Use that form in frontmatter and in log lines. In body text, use an
+ordinary relative Markdown link.
 
-## Fields every collection shares
+## The person's own words
+
+People have their own names for things: "Monty" for the monstera, "the
+shed" for the home office. Those words belong to the person, not to the
+thing, so they are kept in one place in personhood and outlast any
+interest.
+
+`records/personhood/words.jsonl` has one line per word:
+
+```json
+{"word": "Monty", "means": "interests/houseplants/plants/monstera"}
+{"word": "the shed", "means": "my home office, in the garden"}
+```
+
+`means` is a link when the word names a recorded thing, and plain words
+otherwise.
+
+- When the person uses a word you do not know for something, add a line.
+- When they use a word, look it up here before deciding what they mean.
+- A thing's own file holds its plain `name` and no nicknames, neither as
+  a field nor in the body ("Called Sid" belongs in the word list only). The
+  one exception is a person's record, which keeps that person's nicknames
+  with them: people are personhood already.
+
+## Fields every table shares
 
 | Field | Use |
 |---|---|
-| `name` | What the person calls it. |
-| `also_called` | A list of other names, nicknames and the person's own shorthand. |
+| `name` | The plain name of the thing. |
 | `sensitivity: sensitive` | Add only when the person says so, or the content plainly is: health, grief, conflict, someone else's secret. Every record is private already. This marks the ones that need extra care before they appear in anything shown or shared. |
 
 Dates are quoted strings: `"2026-08-30"`, or `"2026-08"` or `"2026"` when
@@ -152,23 +207,26 @@ timeline of the person's life, and any one change can be found or undone
 without touching the others.
 
 ```
-<collection>: <what was recorded, in plain words>
+<area>: <what was recorded, in plain words>
 
 <A sentence or two more, only if it helps.>
 
 Skill: <name of the skill that made the change> <its version>
 ```
 
-For example:
+`<area>` is the interest's name, or the personhood table: `houseplants`,
+`people`, `words`. For example:
 
 ```
-plants: repot the monstera into a 25cm pot
+houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.1.0
+Skill: plain-text-records 0.2.0
 ```
 
-- Write the first line so `git log` reads like a diary. "plants: repot the
-  monstera" can be found again; "update records" cannot.
+- Write the first line so `git log` reads like a diary. "houseplants: repot
+  the monstera" can be found again; "update records" cannot.
+- A new word for a thing goes in the same commit as the news about that
+  thing. It is one topic.
 - Stage only the files you changed, by path. `git add -A` sweeps in
   whatever else happens to be lying around.
 - If the repository has a remote, push after committing. If the push fails,
@@ -209,8 +267,8 @@ hearing what it means.
 ## Gotchas
 
 - In YAML, quote dates and any value containing a colon.
-- In a log, each line is one complete JSON object. No blank lines, no
-  line breaks inside an object, and a newline after the last one.
+- In a `.jsonl` file, each line is one complete JSON object. No blank
+  lines, no line breaks inside an object, and a newline after the last one.
 - Change only the lines you mean to change. Reordering or reformatting the
   rest buries the real change in the diff.
 - A commit's date is when something was *recorded*, not when it happened.

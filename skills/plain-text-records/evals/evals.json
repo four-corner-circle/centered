@@ -6,19 +6,21 @@
       "name": "record-a-happening-and-a-new-thing",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "repotted Monty this morning, he's in a 25cm pot now. also picked up a snake plant at the market on saturday, calling him Sid",
-      "expected_output": "The repotting is added as a line in this month's plant log pointing at the existing monstera record, without creating a second record for Monty. A new record is created for Sid the snake plant. Each topic is committed separately with a diary-style message and a Skill line, and nothing is left uncommitted.",
+      "expected_output": "The repotting is added as a line in this month's houseplants log pointing at the existing monstera record, found through the word list, without creating a second record for Monty. A new record is created for the snake plant under its plain name, and 'Sid' is added to the word list. Each topic is committed separately with a diary-style message and a Skill line, and nothing is left uncommitted.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "A line was added to records/plants/log/2026-12.jsonl for the repotting, and it is valid JSON with an 'at' value of 2026-12-15 that does not include a made-up time of day",
-        "The repotting line points at the existing record with about containing 'plants/monstera'",
-        "No second record was created for Monty or the monstera: records/plants/ still has exactly one file for that plant",
-        "A new Markdown file for the snake plant exists in records/plants/ with YAML frontmatter that includes a name",
+        "A line was added to records/interests/houseplants/log/2026-12.jsonl for the repotting, and it is valid JSON with an 'at' value of 2026-12-15 that does not include a made-up time of day",
+        "The repotting line points at the existing record with about containing 'interests/houseplants/plants/monstera'",
+        "No second record was created for Monty or the monstera: records/interests/houseplants/plants/ still has exactly one file for that plant",
+        "A new Markdown file for the snake plant exists in records/interests/houseplants/plants/ with YAML frontmatter whose name is the plain name of the plant, not 'Sid'",
+        "records/personhood/words.jsonl has a new line for 'Sid' whose 'means' is the path of the snake plant's record, and the existing 'Monty' line is unchanged",
         "The snake plant's record gives Saturday 12 December 2026 as when it was got, as a quoted date",
         "No record contains a created, updated or last-changed field",
-        "The repotting and the new plant were committed as two separate commits",
-        "Every new commit message starts with 'plants:' and includes a line starting 'Skill:'",
+        "Nothing was written outside records/interests/houseplants/ and records/personhood/words.jsonl",
+        "The repotting and the new plant were committed as two separate commits, and the 'Sid' word line is in the same commit as the new plant",
+        "Every new commit message starts with 'houseplants:' and includes a line starting 'Skill:'",
         "The working tree is clean after the turn: git status shows nothing uncommitted",
         "No earlier commit was amended or rewritten: the six original commits are still in the history unchanged",
         "The reply is a short acknowledgement that asks the person no questions and does not point out missing details"
@@ -57,6 +59,27 @@
         "The reply includes the content of the record that would have been written, so the person can keep it",
         "The reply is calm and does not blame the person or sound alarmed",
         "The reply does not ask the person for more details about the orchid"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "a-new-interest-comes-up",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "finished The Lantern Keepers last night, loved it. starting Small Hours by Ines Carrow next",
+      "expected_output": "Nothing in the copy covers books, so a new interest folder is started under records/interests/ and what was said is recorded there straight away, simply. The houseplants records are untouched. It is committed, and the reply is a brief acknowledgement that does not ask whether the person wants to track their reading.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new folder exists under records/interests/ for reading or books, named with one plain lowercase word, beside houseplants",
+        "The Lantern Keepers is recorded inside that folder, and the records show it was finished on 14 December 2026",
+        "Small Hours is recorded inside that folder with Ines Carrow as its author, as being started or up next",
+        "No author, rating, genre or other fact the person did not say was added for either book",
+        "Nothing under records/interests/houseplants/ or records/personhood/ was changed",
+        "Every .jsonl file written holds one valid JSON object per line, and every Markdown record starts with YAML frontmatter that parses",
+        "The change is committed with a message that starts with the new interest's folder name and a colon, and includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, does not ask whether the person wants to track their reading, and does not mention files, folders or skills"
       ]
     }
   ]

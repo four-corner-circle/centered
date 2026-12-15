@@ -21,7 +21,8 @@ the log line says Sunday. Answer with the one they asked about.
 
 Often only the written-down date exists. Then give it as the answer, with
 a few words saying what it is: "You noted the move on 11 November." That is
-enough. Do not add a paragraph of caveats, and do not ask the person to
+enough: "you noted" already tells them what kind of date it is. Do not
+add a sentence about what you do not have, and do not ask the person to
 supply the real date.
 
 ## Commands
@@ -29,13 +30,13 @@ supply the real date.
 **When a thing was first recorded**
 
 ```bash
-git log --diff-filter=A --date=short --format='%ad %s' -- records/plants/fern.md
+git log --diff-filter=A --date=short --format='%ad %s' -- records/interests/houseplants/plants/boston-fern.md
 ```
 
 **Everything that changed about one thing, oldest first**
 
 ```bash
-git log --reverse --date=short --format='--- %ad %s' -p -- records/plants/fern.md
+git log --reverse --date=short --format='--- %ad %s' -p -- records/interests/houseplants/plants/boston-fern.md
 ```
 
 **When a particular fact appeared or disappeared**
@@ -50,7 +51,7 @@ git log --date=short --format='%ad %s' -S'bathroom' -- records/
 **What a record said on a given day**
 
 ```bash
-git show "$(git rev-list -1 --before='2026-10-31 23:59' HEAD)":records/plants/fern.md
+git show "$(git rev-list -1 --before='2026-10-31 23:59' HEAD)":records/interests/houseplants/plants/boston-fern.md
 ```
 
 **What was recorded during a period**
@@ -65,7 +66,13 @@ Add `--stat` to see which files each commit touched.
 **What happened during a period, from the logs**
 
 Read the month files that cover the period, for example
-`records/plants/log/2026-11.jsonl`, and filter on `at`.
+`records/interests/houseplants/log/2026-11.jsonl`, and filter on `at`.
+
+**Everything recorded about one interest**
+
+```bash
+git log --date=short --format='%ad %s' -- records/interests/houseplants/
+```
 
 **What one skill has recorded**
 

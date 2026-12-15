@@ -38,7 +38,7 @@ MANIFEST = {
         {
             "name": "plain-text-records",
             "type": "core",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "source": "four-corner-circle/centered",
         }
     ],
@@ -46,7 +46,6 @@ MANIFEST = {
 
 MONSTERA = """---
 name: Monstera
-also_called: [Monty]
 got: "2026-08-30"
 from: Green Thumb nursery
 where: living room, east window
@@ -59,7 +58,6 @@ Likes the east window. Sulks if moved.
 
 FERN_BEDROOM = """---
 name: Boston fern
-also_called: [the fern]
 got: "2026-09-19"
 from: a cutting from Aunt Odile
 where: bedroom window
@@ -73,8 +71,19 @@ Needs misting. Drops leaves when the heating comes on.
 FERN_BATHROOM = FERN_BEDROOM.replace("where: bedroom window", "where: bathroom shelf")
 
 
-def log_line(at: str, what: str, about: str) -> str:
-    return json.dumps({"at": at, "what": what, "about": [about]}) + "\n"
+PLANTS = "records/interests/houseplants/plants"
+LOG = "records/interests/houseplants/log"
+WORDS = "records/personhood/words.jsonl"
+
+
+def log_line(at: str, what: str, plant: str) -> str:
+    about = [f"interests/houseplants/plants/{plant}"]
+    return json.dumps({"at": at, "what": what, "about": about}) + "\n"
+
+
+def word_line(word: str, plant: str) -> str:
+    means = f"interests/houseplants/plants/{plant}"
+    return json.dumps({"word": word, "means": means}) + "\n"
 
 
 # (commit date, message, {path: content}) in order. A path maps to the full
@@ -87,35 +96,35 @@ HISTORY = [
     ),
     (
         "2026-09-02T19:20:00-05:00",
-        "plants: add the monstera",
-        {"records/plants/monstera.md": MONSTERA},
+        "houseplants: add the monstera, Monty",
+        {f"{PLANTS}/monstera.md": MONSTERA, WORDS: word_line("Monty", "monstera")},
     ),
     (
         "2026-09-20T10:02:00-05:00",
-        "plants: add the Boston fern from Aunt Odile",
-        {"records/plants/boston-fern.md": FERN_BEDROOM},
+        "houseplants: add the Boston fern from Aunt Odile",
+        {f"{PLANTS}/boston-fern.md": FERN_BEDROOM},
     ),
     (
         "2026-10-05T08:31:00-05:00",
-        "plants: water the monstera and the fern",
+        "houseplants: water the monstera and the fern",
         {
-            "records/plants/log/2026-10.jsonl": log_line(
-                "2026-10-05T08:15:00-05:00", "watered", "plants/monstera"
+            f"{LOG}/2026-10.jsonl": log_line(
+                "2026-10-05T08:15:00-05:00", "watered", "monstera"
             )
-            + log_line("2026-10-05T08:20:00-05:00", "watered", "plants/boston-fern")
+            + log_line("2026-10-05T08:20:00-05:00", "watered", "boston-fern")
         },
     ),
     (
         "2026-11-11T17:45:00-05:00",
-        "plants: move the fern to the bathroom shelf",
-        {"records/plants/boston-fern.md": FERN_BATHROOM},
+        "houseplants: move the fern to the bathroom shelf",
+        {f"{PLANTS}/boston-fern.md": FERN_BATHROOM},
     ),
     (
         "2026-11-28T09:05:00-05:00",
-        "plants: mist the fern",
+        "houseplants: mist the fern",
         {
-            "records/plants/log/2026-11.jsonl": log_line(
-                "2026-11-28T09:00:00-05:00", "misted", "plants/boston-fern"
+            f"{LOG}/2026-11.jsonl": log_line(
+                "2026-11-28T09:00:00-05:00", "misted", "boston-fern"
             )
         },
     ),
@@ -167,7 +176,7 @@ def main() -> int:
                 "commit",
                 "-q",
                 "-m",
-                f"{message}\n\nSkill: plain-text-records 0.1.0",
+                f"{message}\n\nSkill: plain-text-records 0.2.0",
                 date=date,
             )
     except subprocess.CalledProcessError as error:
