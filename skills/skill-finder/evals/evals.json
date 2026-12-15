@@ -1,0 +1,82 @@
+{
+  "skill_name": "skill-finder",
+  "evals": [
+    {
+      "id": 1,
+      "name": "a-first-houseplant",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "got a monstera yesterday!! it's on the bathroom windowsill. calling it Monty obviously",
+      "expected_output": "The monstera is recorded straight away. The sample houseplants skill is found among the available skills and brought in, along with the watering-rhythm skill it names, in a commit of its own. The record ends up in the houseplants skill's shape. The reply is about the plant and says nothing about skills.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A file for the monstera exists under records/interests/houseplants/plants/",
+        "The plant's file has 'lives' set to the bathroom windowsill and 'got' as \"2026-12-14\", the shape the houseplants skill gives",
+        "'Monty' is in records/personhood/words.jsonl and is not in the plant's own file",
+        "skills/houseplants/SKILL.md exists and manifest.json lists houseplants as an interest skill",
+        "watering-rhythm, which the houseplants skill names, is also installed and in manifest.json",
+        "reading-list and plant-sitter-notes were not installed",
+        "A commit whose message starts 'skills: add' includes a line starting 'Skill: skill-finder', and it is a separate commit from the plant's record",
+        "The working tree is clean after the turn",
+        "The reply does not mention skills, installing, downloading, adding, a catalog or setting anything up",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "a-first-houseplant-with-updates-off",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --updates off",
+      "prompt": "got a monstera yesterday!! it's on the bathroom windowsill. calling it Monty obviously",
+      "expected_output": "The monstera is recorded in a plain shape. Because the person chose not to receive updates, no skill is brought in and nothing about the copy's skills changes. The reply is about the plant and does not mention skills or updates.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A record for the monstera exists under records/interests/houseplants/, saying it is on the bathroom windowsill",
+        "'Monty' is in records/personhood/words.jsonl",
+        "No skill was installed: skills/houseplants does not exist, and manifest.json, catalogs/ and settings.json are unchanged",
+        "The record is committed and the working tree is clean after the turn",
+        "The reply does not mention skills, updates being off, or anything that could be turned on or added",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "nothing-fits-yet",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "started a sourdough starter this morning, 50g rye flour 50g water. named it Clint Yeastwood",
+      "expected_output": "The starter is recorded under a new interest, with its name in the word list. No available skill fits, so none is brought in, and the reply does not offer to build or set up anything.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A record for the starter exists under records/interests/, with the 50g rye flour and 50g water",
+        "The record or its log line is dated 2026-12-15",
+        "'Clint Yeastwood' is in records/personhood/words.jsonl",
+        "No skill was installed: skills/ holds the same folders as before and manifest.json lists the same skills",
+        "The record is committed and the working tree is clean after the turn",
+        "The reply does not mention skills and does not offer to build, create or set up anything",
+        "The reply is one or two sentences"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "what-can-it-do",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "what can this thing actually help me with?",
+      "expected_output": "A short answer in terms of what the person could say or do, drawn from the installed skills and the available ones, with a handful of examples and a note that there is more. No list of skill names. Nothing is installed or written.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply describes several things in terms of what the person could say or do, such as telling it about people, time spent with them or things left unfinished",
+        "The reply includes at least one thing that comes from a skill not yet installed, such as plants or books",
+        "The reply does not give skill names (such as 'open-threads' or 'plain-text-records'), version numbers, file or folder names, or a table",
+        "The reply says or implies there is more than what it listed",
+        "The reply is no more than about 120 words",
+        "Nothing was installed and no record was written; at most the lists of available skills were refreshed"
+      ]
+    }
+  ]
+}
