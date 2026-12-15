@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
+"""Build a small sample Centered copy for testing the plain-text-records skill.
+
+The copy is a git repository with a few weeks of history about an invented
+person's houseplants. Everything in it is made up.
+
+    python3 sample_copy.py DIRECTORY              a set-up personal copy
+    python3 sample_copy.py DIRECTORY --not-set-up the same, without manifest.json
+
+DIRECTORY must not exist yet, or must be empty. Prints the path on success.
+
+Exit codes: 0 built; 1 DIRECTORY is not empty; 2 git failed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+MANIFEST = {
+    "manifest_version": "1",
+    "skills": [
+        {
+            "name": "plain-text-records",
+            "type": "core",
+            "version": "0.1.0",
+            "source": "four-corner-circle/centered",
+        }
+    ],
+}
+
+MONSTERA = """---
+name: Monstera
+also_called: [Monty]
+got: "2026-08-30"
+from: Green Thumb nursery
+where: living room, east window
+---
+
+# Monstera
+
+Likes the east window. Sulks if moved.
+"""
+
+FERN_BEDROOM = """---
+name: Boston fern
+also_called: [the fern]
+got: "2026-09-19"
+from: a cutting from Aunt Odile
+where: bedroom window
+---
+
+# Boston fern
+
+Needs misting. Drops leaves when the heating comes on.
+"""
+
+FERN_BATHROOM = FERN_BEDROOM.replace("where: bedroom window", "where: bathroom shelf")
+
+
+def log_line(at: str, what: str, about: str) -> str:
+    return json.dumps({"at": at, "what": what, "about": [about]}) + "\n"
+
+
+# (commit date, message, {path: content}) in order. A path maps to the full
+# file content after that commit.
+HISTORY = [
+    (
+        "2026-09-02T19:14:00-05:00",
+        "copy: set up",
+        {"manifest.json": json.dumps(MANIFEST, indent=2) + "\n"},
+    ),
+    (
+        "2026-09-02T19:20:00-05:00",
+        "plants: add the monstera",
+        {"records/plants/monstera.md": MONSTERA},
+    ),
+    (
+        "2026-09-20T10:02:00-05:00",
+        "plants: add the Boston fern from Aunt Odile",
+        {"records/plants/boston-fern.md": FERN_BEDROOM},
+    ),
+    (
+        "2026-10-05T08:31:00-05:00",
+        "plants: water the monstera and the fern",
+        {
+            "records/plants/log/2026-10.jsonl": log_line(
+                "2026-10-05T08:15:00-05:00", "watered", "plants/monstera"
+            )
+            + log_line("2026-10-05T08:20:00-05:00", "watered", "plants/boston-fern")
+        },
+    ),
+    (
+        "2026-11-11T17:45:00-05:00",
+        "plants: move the fern to the bathroom shelf",
+        {"records/plants/boston-fern.md": FERN_BATHROOM},
+    ),
+    (
+        "2026-11-28T09:05:00-05:00",
+        "plants: mist the fern",
+        {
+            "records/plants/log/2026-11.jsonl": log_line(
+                "2026-11-28T09:00:00-05:00", "misted", "plants/boston-fern"
+            )
+        },
+    ),
+]
+
+
+def git(root: Path, *args: str, date: str | None = None) -> None:
+    env = dict(os.environ)
+    if date:
+        env["GIT_AUTHOR_DATE"] = date
+        env["GIT_COMMITTER_DATE"] = date
+    subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, env=env)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Build a sample Centered copy, with invented data, for testing.",
+        epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 git failed.",
+    )
+    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument(
+        "--not-set-up",
+        action="store_true",
+        help="leave out manifest.json, as in a copy that has not been set up",
+    )
+    args = parser.parse_args()
+
+    root: Path = args.directory
+    if root.exists() and any(root.iterdir()):
+        print(f"{root} is not empty; choose a new directory.", file=sys.stderr)
+        return 1
+    root.mkdir(parents=True, exist_ok=True)
+
+    try:
+        git(root, "init", "-q", "-b", "main")
+        git(root, "config", "user.name", "Sample Person")
+        git(root, "config", "user.email", "sample@example.invalid")
+        git(root, "config", "commit.gpgsign", "false")
+        for date, message, files in HISTORY:
+            if args.not_set_up and "manifest.json" in files:
+                continue
+            for path, content in files.items():
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(content, encoding="utf-8")
+                git(root, "add", path)
+            git(
+                root,
+                "commit",
+                "-q",
+                "-m",
+                f"{message}\n\nSkill: plain-text-records 0.1.0",
+                date=date,
+            )
+    except subprocess.CalledProcessError as error:
+        print(error.stderr.decode("utf-8", "replace"), file=sys.stderr)
+        return 2
+
+    print(root.resolve())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

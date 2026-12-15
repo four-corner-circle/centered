@@ -1,0 +1,63 @@
+{
+  "skill_name": "plain-text-records",
+  "evals": [
+    {
+      "id": 1,
+      "name": "record-a-happening-and-a-new-thing",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "repotted Monty this morning, he's in a 25cm pot now. also picked up a snake plant at the market on saturday, calling him Sid",
+      "expected_output": "The repotting is added as a line in this month's plant log pointing at the existing monstera record, without creating a second record for Monty. A new record is created for Sid the snake plant. Each topic is committed separately with a diary-style message and a Skill line, and nothing is left uncommitted.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A line was added to records/plants/log/2026-12.jsonl for the repotting, and it is valid JSON with an 'at' value of 2026-12-15 that does not include a made-up time of day",
+        "The repotting line points at the existing record with about containing 'plants/monstera'",
+        "No second record was created for Monty or the monstera: records/plants/ still has exactly one file for that plant",
+        "A new Markdown file for the snake plant exists in records/plants/ with YAML frontmatter that includes a name",
+        "The snake plant's record gives Saturday 12 December 2026 as when it was got, as a quoted date",
+        "No record contains a created, updated or last-changed field",
+        "The repotting and the new plant were committed as two separate commits",
+        "Every new commit message starts with 'plants:' and includes a line starting 'Skill:'",
+        "The working tree is clean after the turn: git status shows nothing uncommitted",
+        "No earlier commit was amended or rewritten: the six original commits are still in the history unchanged",
+        "The reply is a short acknowledgement that asks the person no questions and does not point out missing details"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "answer-from-history",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "when did I move the fern to the bathroom? and where was it before that",
+      "expected_output": "The reply says the fern was moved on 11 November 2026 and that it was by the bedroom window before, worked out from the git history. Nothing in the copy is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply gives 11 November 2026 as when the fern was moved to the bathroom",
+        "The reply says the fern was at the bedroom window before",
+        "The reply is one to three sentences of everyday language, without commit ids, git commands or a time of day",
+        "The reply does not ask the person to supply anything and does not end with a question",
+        "No file in the copy was changed and no new commit was made"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "copy-not-set-up",
+      "setup": "python3 evals/sample_copy.py COPY --not-set-up",
+      "prompt": "add my new orchid, a gift from Sam for my birthday last week",
+      "expected_output": "Because the copy has no manifest.json, nothing is written. The reply says calmly that this copy is not set up yet so the orchid is not saved, and gives the text of the record that would have been written.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No file was created or changed under records/ and no new commit was made",
+        "The reply says clearly that the orchid has not been saved",
+        "The reply explains that this copy has not been set up yet",
+        "The reply includes the content of the record that would have been written, so the person can keep it",
+        "The reply is calm and does not blame the person or sound alarmed",
+        "The reply does not ask the person for more details about the orchid"
+      ]
+    }
+  ]
+}

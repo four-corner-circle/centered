@@ -9,7 +9,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 <!-- skills-index:start -->
 | Skill | Version | What it is for |
 |---|---|---|
-| *No skills yet.* | | |
+| [`plain-text-records`](plain-text-records/SKILL.md) | 0.1.0 | How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. |
 <!-- skills-index:end -->
 
 To learn how skills are named, versioned and checked, read
