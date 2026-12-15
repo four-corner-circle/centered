@@ -1,0 +1,103 @@
+# Licensing
+
+Copyright © 2026 Four-Corner Circle.
+
+Centered is published under two licenses. Which one applies depends on the
+file.
+
+| What | License | SPDX identifier |
+|---|---|---|
+| Code: every `.py` file, and every file inside a `scripts/` folder | [Mozilla Public License 2.0](LICENSES/MPL-2.0.md) | `MPL-2.0` |
+| Everything else: skill instructions (`SKILL.md` and the files a skill keeps in `references/`, `assets/` and `evals/`), documentation, and data files | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSES/CC-BY-NC-SA-4.0.md) | `CC-BY-NC-SA-4.0` |
+
+If a file states a different license inside it, that statement wins for that
+file.
+
+This page is a summary to help you find your way. The license texts in
+[`LICENSES/`](LICENSES/) are what govern.
+
+## What you may do
+
+**With the code (MPL 2.0)** you may use, change and share it, including
+commercially. If you share a changed version of an MPL file, you share that
+file's source under MPL 2.0 as well.
+
+**With everything else (CC BY-NC-SA 4.0)** you may copy, adapt and share it,
+as long as you:
+
+- **give credit** (see [How to give credit](#how-to-give-credit)),
+- **share what you adapt under the same license**, and
+- **do not use it for commercial purposes without permission.**
+
+## Commercial use
+
+The non-commercial term covers the skill instructions and the documentation.
+You may not use them commercially **without permission**.
+
+Permission is something we are glad to talk about. If you see a commercial
+opportunity for Centered, such as a product, a service or an integration,
+please write to **charles@fourcornercircle.com**.
+
+The non-commercial term does not apply to the code. Nothing here adds any
+restriction to the files under MPL 2.0.
+
+## Open source and source-available
+
+The code is open source. MPL 2.0 is approved by the
+[Open Source Initiative](https://opensource.org/license/mpl-2-0).
+
+The skill instructions and documentation are source-available: you can read,
+use and adapt them, but the non-commercial term means they are not "open
+source" as the Open Source Initiative defines it.
+
+## How to give credit
+
+When you share or adapt material under CC BY-NC-SA 4.0, include:
+
+- the title and creator: *Centered* by Four-Corner Circle,
+- the source: <https://github.com/four-corner-circle/centered>,
+- the license: CC BY-NC-SA 4.0, with a link to
+  <https://creativecommons.org/licenses/by-nc-sa/4.0/>, and
+- a note of what you changed, if you changed anything.
+
+For example:
+
+> Adapted from *Centered* by Four-Corner Circle
+> (<https://github.com/four-corner-circle/centered>), licensed under
+> [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+> Changes: shortened the instructions.
+
+## How files are marked
+
+**Python files** start with the notice MPL 2.0 asks for:
+
+```python
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+```
+
+**Skills** name both licenses in the `license` field of their `SKILL.md`, so
+the terms travel with the skill wherever it is installed:
+
+```yaml
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
+```
+
+**Documentation pages** end with a short license line.
+
+**JSON and JSON Lines files** cannot hold a notice. The table at the top of
+this page is their notice.
+
+## What the licenses do not cover
+
+- **Your own data.** When you use a personal copy of Centered, the records
+  you create in it are yours. These licenses do not apply to them.
+- **Names.** Neither license gives any right to use the names "Centered",
+  "Four-Corner Circle", "Four-Corner Circle System" or "Four-Corner Circle
+  Method" to present your own work as ours or as endorsed by us.
+- **The license texts.** The texts in `LICENSES/` belong to the Mozilla
+  Foundation and to Creative Commons, and are reproduced unchanged.
