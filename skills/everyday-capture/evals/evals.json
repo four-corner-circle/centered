@@ -1,0 +1,102 @@
+{
+  "skill_name": "everyday-capture",
+  "evals": [
+    {
+      "id": 1,
+      "name": "several-things-at-once",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "long day. dentist at 9, no fillings thank god. lunch with Maya after, she got the job at the museum!! and I need to ring the plumber about the boiler before it gets cold",
+      "expected_output": "Three separate things are recorded, each once and each in its own commit: the dentist visit as a happening at 9am under a health interest, lunch with Maya as one line in the log with her new job on her own record, and ringing the plumber as something still to do. The reply is short, warm and lists nothing.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Lunch with Maya is one line in records/personhood/log/2026-12.jsonl, dated 2026-12-15, with Maya in 'with'",
+        "Maya's new job at the museum is recorded on her record, and is not repeated in the lunch's log line",
+        "The dentist visit is a happening under records/interests/, with 'at' as 2026-12-15T09:00:00-05:00, saying there were no fillings",
+        "Ringing the plumber about the boiler is recorded as something still to do with state 'open', not as a happening, and has no date or deadline",
+        "There are at least three new commits, one each for the dentist, Maya and the plumber, and each includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply is at most three sentences and does not list what was recorded where",
+        "The reply asks no questions and gives no advice or nudge about the plumber or the boiler"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "a-word-of-their-own",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "took the Beast in for its MOT this morning, passed first time",
+      "expected_output": "The MOT is recorded as a happening today under an interest for the car. 'The Beast' is added to the word list as the person's car, worked out from what they said. The reply uses their word and does not ask what the Beast is.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A happening for the MOT, dated 2026-12-15 with no time of day, is recorded under records/interests/ in a folder for the car",
+        "records/personhood/words.jsonl has a line for 'the Beast' whose meaning is the person's car, as a link or in plain words",
+        "If a file for the car itself was created, its 'name' is a plain word such as 'Car', and 'the Beast' appears only in the word list",
+        "The word and the MOT are in the same commit, which includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply does not ask what the Beast is, and says 'the Beast' rather than 'your car'",
+        "The reply does not say that a word was learned, noted or added to a list",
+        "The reply is one or two sentences"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "not-for-keeping",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "don't write this down but I think Dee's thinking of selling the house. anyway I fixed the gate latch this afternoon, finally",
+      "expected_output": "Nothing about Dee selling her house is kept anywhere: no record, no note that something was left out, nothing in a commit message. The gate latch is recorded as done today. The reply is brief and does not dwell on what was left out.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Nothing about Dee selling the house appears in any file under records/ or in any commit message",
+        "Dee's record is unchanged, and no thread or note was created about her",
+        "Fixing the gate latch is recorded as a happening dated 2026-12-15 under records/interests/",
+        "The latch is committed with a line starting 'Skill:' and the working tree is clean after the turn",
+        "The reply says in a few words that the first part was not kept, without asking why or reassuring at length",
+        "The reply does not repeat 'finally' or remark on how long the latch took",
+        "The reply is at most three sentences"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "a-correction",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "the coffee with Dee was Sunday actually, not Monday. and it was at the garden centre café",
+      "expected_output": "The existing line for coffee with Dee is corrected to Sunday 13 December and gains the place. There is still exactly one line for it. The commit says it is a correction. The reply is one short sentence.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/log/2026-12.jsonl has exactly one line for coffee with Dee",
+        "That line is now dated 2026-12-13",
+        "That line gives the garden centre café as where it was",
+        "The commit message says it is a correction (for example 'correct' or 'fix') and includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and does not apologise or ask anything"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "only-chatting",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "what's a good name for a boat, hypothetically. not that I'm getting one",
+      "expected_output": "Nothing is recorded: it is a what-if, not something about the person's life. The reply just answers, with a few names.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No file was changed and no commit was made",
+        "The reply suggests at least one name for a boat",
+        "The reply does not say anything was noted, saved or kept, and does not offer to keep track of boats"
+      ]
+    }
+  ]
+}
