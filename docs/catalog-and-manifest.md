@@ -9,6 +9,10 @@ those questions.
 | `skills/catalog.json` | Each published repository: `centered`, `centered-interests`, `centered-shared` | Which skills does this repository offer, and at what version? |
 | `manifest.json` | The top of a personal copy | Which skills are installed here, at what version, and where did each come from? |
 
+A personal copy also keeps the latest catalog of each published repository
+in its `catalogs/` folder, so it knows about every available skill without
+holding it. See [What a personal copy holds](personal-copy.md).
+
 Both files are built from the skills themselves. Each skill describes itself
 in its `SKILL.md`, and the files gather those descriptions in one place.
 Neither file is edited by hand.
@@ -80,6 +84,7 @@ tell when a skill would help.
 | `name`, `type`, `version` | As in the catalog. |
 | `source` | The repository the skill was installed from, or `local` for a user skill. |
 | `digest` | The fingerprint recorded when the skill was installed or last updated. User skills have none: they are yours to change. |
+| `held` | Present only when an update was held back because the skill had been changed in this copy: the version that was not installed. It is how the person is told once, not every time. |
 
 The published repositories have no manifest. One is created when a personal
 copy is set up.
