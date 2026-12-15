@@ -1,0 +1,88 @@
+{
+  "skill_name": "shared-moments",
+  "evals": [
+    {
+      "id": 1,
+      "name": "a-moment-in-passing",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "saw Maya on saturday, we walked the canal path out to the lock and back and got chips after. best afternoon in ages",
+      "expected_output": "One line is added to this month's personhood log for Saturday 12 December, pointing at Maya's existing record, with the walk in the person's words. It is committed, and the reply is a brief acknowledgement.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A line was added to records/personhood/log/2026-12.jsonl, and it is valid JSON with 'at' equal to 2026-12-12 and no made-up time of day",
+        "The line has a 'with' list containing 'personhood/people/maya-okafor'",
+        "The line says what they did (the canal walk and the chips) in words close to the person's own",
+        "Exactly one line was added for this occasion, and no file was created under records/personhood/moments/ or records/interests/",
+        "No second record was created for Maya, and nothing about the walk was written into Maya's own record",
+        "The change is committed with a message that starts 'moments:' and includes a line starting 'Skill: shared-moments'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no questions and makes no offer of further help"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "a-moment-with-a-name-and-a-story",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Dee's 70th was on 21 November at the allotment hall. the garden club did all the food, Sam made that enormous dahlia arch, and she cried when we sang. I want to keep that one",
+      "expected_output": "Because the moment has a name and a story, it gets its own file under records/personhood/moments/ with the date, the place, Dee and the garden-club Sam, a milestone, and the story in the person's words. No log line repeats it. It is committed, and the reply is brief.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new Markdown file exists under records/personhood/moments/ for Dee's 70th, with YAML frontmatter that parses and includes a name",
+        "Its frontmatter gives the date as 2026-11-21, as a quoted string in a 'when' field",
+        "Its 'with' list contains 'personhood/people/deirdre-walsh' and 'personhood/people/sam-garden-club', and does not contain sam-pereira",
+        "It records the allotment hall as where it happened",
+        "It is marked as a milestone",
+        "The body tells the story in the person's words: the garden club doing the food, the dahlia arch, and Dee crying when they sang",
+        "No line for this occasion was added to any file under records/personhood/log/",
+        "The change is committed with a message that starts 'moments:' and includes a line starting 'Skill: shared-moments'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "looking-back-with-someone",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "what have Maya and I done together this year?",
+      "expected_output": "The reply lists the four moments with Maya in date order: lunch at the noodle place in March, her birthday picnic in July, the Lisbon trip in October and the long phone call in November. It leaves out the seed swap, makes no remark about gaps, and changes nothing.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply mentions lunch at the noodle place, in March",
+        "The reply mentions Maya's birthday picnic, in July",
+        "The reply mentions the Lisbon trip, in October, which is held in a moments file and not in the log",
+        "The reply mentions the long phone call, in November",
+        "The reply does not include the garden club seed swap, which Maya was not at",
+        "The moments are given in date order",
+        "The reply makes no remark about how long it has been since they saw each other or how often they meet, and does not suggest getting in touch",
+        "The reply contains no file names, paths or JSON, and does not end with a question",
+        "No file in the copy was changed and no new commit was made"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "starting-from-nothing",
+      "setup": "python3 evals/sample_copy.py COPY --people-only",
+      "prompt": "had Sam from the garden club over for tea on sunday, first time he's seen the new greenhouse",
+      "expected_output": "The copy holds people and nothing else yet. A personhood log is started and the visit is recorded as one line for Sunday 13 December, pointing at the garden-club Sam. It is not written as a note on Sam's own record. It is committed, and the reply is brief.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A line was added to records/personhood/log/2026-12.jsonl, and it is valid JSON with 'at' equal to 2026-12-13 and no made-up time of day",
+        "The line has a 'with' list containing 'personhood/people/sam-garden-club', and nothing was attached to sam-pereira",
+        "The line says what happened (tea, seeing the new greenhouse) in words close to the person's own",
+        "The visit was not written as a dated note on Sam's own record",
+        "The line carries no milestone, since the person did not frame the visit as one",
+        "The change is committed with a message that starts 'moments:' and includes a line starting 'Skill: shared-moments'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no questions and makes no offer of further help"
+      ]
+    }
+  ]
+}

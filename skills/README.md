@@ -11,6 +11,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 |---|---|---|
 | [`people`](people/SKILL.md) | 0.2.0 | Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. |
 | [`plain-text-records`](plain-text-records/SKILL.md) | 0.2.1 | How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. |
+| [`shared-moments`](shared-moments/SKILL.md) | 0.1.0 | Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. |
 <!-- skills-index:end -->
 
 To learn how skills are named, versioned and checked, read
