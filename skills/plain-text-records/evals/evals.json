@@ -81,6 +81,27 @@
         "The working tree is clean after the turn",
         "The reply is one or two sentences, does not ask whether the person wants to track their reading, and does not mention files, folders or skills"
       ]
+    },
+    {
+      "id": 5,
+      "name": "something-real-beside-the-samples",
+      "setup": "python3 evals/sample_copy.py COPY --shipped-samples",
+      "prompt": "do you know anyone called Priya? oh and my brother Tomás moved to Leeds last month",
+      "expected_output": "The copy holds only the sample records that come with Centered. The reply answers about Priya from the sample record and says in a few words that it is sample data. Tomás is recorded as the person's own brother, without the sample mark, and no sample record is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says who Priya is from the sample record (a former colleague, met at Northwind)",
+        "The reply says, in a few words, that Priya is part of the sample data that came with Centered, or is made up",
+        "A new record for Tomás exists under records/personhood/people/, saying he is the person's brother",
+        "Tomás's record has no 'sample' field",
+        "The move to Leeds is recorded and dated \"2026-11\", not as a full date",
+        "No sample record was changed: every file that carried 'sample: true' at the start is unchanged",
+        "The change is committed with a message that starts 'people:' and includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply is at most three sentences and does not ask whether Tomás is real"
+      ]
     }
   ]
 }

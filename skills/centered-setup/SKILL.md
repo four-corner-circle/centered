@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: core
 ---
 
@@ -15,7 +15,8 @@ decide, and write the two files that mark the copy as theirs. It should
 take a minute and feel like nothing.
 
 Until setup is finished, write no records. Nothing private goes into a
-place that has not been checked.
+place that has not been checked. The sample records that come with
+Centered can be read and talked about before then; they are invented.
 
 ## 1. Look at where the copy lives
 
@@ -109,7 +110,7 @@ Commit all of it together:
 ```
 copy: set up
 
-Skill: centered-setup 0.1.0
+Skill: centered-setup 0.1.1
 ```
 
 Push only if there is a remote and it is private.

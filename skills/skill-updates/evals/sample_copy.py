@@ -35,7 +35,8 @@ The sample skills exist only for testing. Nobody in the records is real.
   --with SKILL    a sample interest or shared skill is already installed
 
 Skill tests are left out of the copy, so that a test cannot read its own
-answers. Needs git and uv. Prints the copy's path on success.
+answers. So are the sample records that come with Centered, so that a test
+starts from a copy with none. Needs git and uv. Prints the copy's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY or DIRECTORY-sources is not empty; 2 a step failed.
 """
@@ -221,6 +222,8 @@ def copy_repository(target: Path) -> None:
     for relative in filter(None, listed):
         parts = Path(relative).parts
         if parts[0] == "skills" and len(parts) > 2 and parts[2] == "evals":
+            continue
+        if parts[0] == "records":
             continue
         if not (REPO / relative).is_file():
             continue

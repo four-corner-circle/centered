@@ -5,10 +5,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:3b59a289e153b429fea6ac8c6d323fe67e80dcd09d733ff5b7b098c9852e900c"
+      "digest": "sha256:36f5344c99b67715187faf6efb87ae01f8ba95735372a33c09acf7a3978a74a6"
     },
     {
       "name": "open-threads",
@@ -29,10 +29,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:30d626c9b55995f598012606115b31d8b4530eef1b14298a990ccc05d3294f13"
+      "digest": "sha256:da88657b0ac443c938bd636819f27a8c7e17bcc4e6c71e109c5b8274d1aab254"
     },
     {
       "name": "shared-moments",
@@ -53,10 +53,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps the skills in a person's Centered copy current and keeps the list of available skills fresh, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill seems to be missing, changed or behaving oddly, or when they want a skill removed. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:f90c2d1e1becb17116b8840d1a89968b44216251bf583ac2b9b4c4b659bba6a9"
+      "digest": "sha256:460b563d53148c9299b0d1776df5ff0be76a8ff154fb87fccc0b34d836749428"
     },
     {
       "name": "social-energy",

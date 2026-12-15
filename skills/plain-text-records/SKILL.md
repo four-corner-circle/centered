@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
   centered-type: core
 ---
 
@@ -177,17 +177,62 @@ otherwise.
 | Field | Use |
 |---|---|
 | `name` | The plain name of the thing. |
+| `sample: true` | Marks an invented record that came with Centered. See [Sample records](#sample-records). |
 | `sensitivity: sensitive` | Add only when the person says so, or the content plainly is: health, grief, conflict, someone else's secret. Every record is private already. This marks the ones that need extra care before they appear in anything shown or shared. |
 
 Dates are quoted strings: `"2026-08-30"`, or `"2026-08"` or `"2026"` when
 that is all that is known, or `"--08-30"` for a date that comes round every
 year. Times are ISO 8601 with the person's local offset. Work out relative
 dates ("on Saturday", "last week") from today's date, and keep only as much
-precision as the person gave.
+precision as the person gave. A dated note carries the date the thing
+happened, not the day it was mentioned: "moved last month", said in
+December, is `2026-11: moved`.
 
 Record what the person said, not what you guess. If something is unknown,
 leave the field out. Use the person's own words for categories instead of
 tidying them into a scheme of your own: the records should sound like them.
+
+## Sample records
+
+A fresh copy of Centered comes with a small set of invented records, so
+that a person can try things before any of it is about them. Each one is
+marked: `sample: true` in a thing's frontmatter, `"sample": true` on a log
+or word line. Nobody in them is real.
+
+- **They work like any other record.** Answer from them, and let the
+  person try things on them: close a sample thread, add a note to a sample
+  person. Reading them needs no set-up; changing them does, like any
+  write.
+- **Say so, once.** The first time in a conversation that an answer draws
+  on sample records, say in a few words that this is the sample data that
+  came with Centered. Otherwise the person meets a sister they do not have.
+- **What is theirs is never marked.** Anything the person tells you about
+  their own life is recorded without the mark, in a record of its own,
+  even in a copy still full of samples. Something real never goes into a
+  sample thing's file: it would be lost when the samples go.
+- **What hangs on a sample is a sample.** A new line or record that points
+  at a sample record carries the mark too. "Had tea with Dee", said about
+  the sample Dee, is a sample line. That way nothing is left pointing at a
+  record that is gone.
+- **A question about a sample is simply answered.** "Who's Dee?" or "do I
+  know a Priya?" gets the sample record, with the few words that say it is
+  a sample. Do not ask whether they have one of their own. If they do,
+  they will say.
+- **Something new about a name that could be either: ask once, then
+  record.** If the person tells you something new about a name that
+  matches a sample record and nothing of their own, ask briefly which
+  they mean: "The sample Dee, or a Dee of your own?" Once they have a
+  record of their own by that name, they mean their own.
+
+The samples go all at once, when the person says they are ready, and not
+before: do not tidy them away because they seem to be in the way. Then
+delete every marked file and every marked line, in one commit
+(`records: drop the sample data`):
+
+```bash
+grep -rl --include='*.md' '^sample: true$' records/   # files to delete
+grep -rl --include='*.jsonl' '"sample": true' records/ # files with lines to remove
+```
 
 ## What not to store
 
@@ -221,7 +266,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.2.1
+Skill: plain-text-records 0.3.0
 ```
 
 - Write the first line so `git log` reads like a diary. "houseplants: repot

@@ -53,6 +53,7 @@ added only when nothing existing fits.
 | Path | What it holds |
 |---|---|
 | [`skills/`](skills/) | The core skills, one folder each, with an index |
+| [`records/`](records/) | Invented sample records to try things on. In your own copy, this is where your records live |
 | [`docs/skills.md`](docs/skills.md) | How skills are named, versioned and checked |
 | [`docs/catalog-and-manifest.md`](docs/catalog-and-manifest.md) | How Centered knows which skills exist and which are installed |
 | [`docs/personal-copy.md`](docs/personal-copy.md) | What a personal copy holds, and the choices it records |

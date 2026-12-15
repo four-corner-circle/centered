@@ -38,7 +38,7 @@ MANIFEST = {
         {
             "name": "plain-text-records",
             "type": "core",
-            "version": "0.2.1",
+            "version": "0.3.0",
             "source": "four-corner-circle/centered",
         }
     ],
@@ -150,6 +150,11 @@ def main() -> int:
         action="store_true",
         help="leave out manifest.json, as in a copy that has not been set up",
     )
+    parser.add_argument(
+        "--shipped-samples",
+        action="store_true",
+        help="hold the sample records that come with Centered, and nothing else",
+    )
     args = parser.parse_args()
 
     root: Path = args.directory
@@ -163,8 +168,19 @@ def main() -> int:
         git(root, "config", "user.name", "Sample Person")
         git(root, "config", "user.email", "sample@example.invalid")
         git(root, "config", "commit.gpgsign", "false")
+        if args.shipped_samples:
+            shipped = Path(__file__).resolve().parents[3] / "records"
+            for source in sorted(shipped.rglob("*")):
+                if source.is_file():
+                    target = root / "records" / source.relative_to(shipped)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(source.read_bytes())
+            git(root, "add", "records")
+            git(root, "commit", "-q", "-m", "Copy of Centered", date="2026-12-01T09:00:00-05:00")
         for date, message, files in HISTORY:
             if args.not_set_up and "manifest.json" in files:
+                continue
+            if args.shipped_samples and "manifest.json" not in files:
                 continue
             for path, content in files.items():
                 target = root / path
@@ -176,7 +192,7 @@ def main() -> int:
                 "commit",
                 "-q",
                 "-m",
-                f"{message}\n\nSkill: plain-text-records 0.2.1",
+                f"{message}\n\nSkill: plain-text-records 0.3.0",
                 date=date,
             )
     except subprocess.CalledProcessError as error:

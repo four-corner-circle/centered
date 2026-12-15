@@ -10,10 +10,19 @@ theirs when the `centered-setup` skill has run.
 | `settings.json` | The person's choices. | Setup, and the person, by asking. |
 | `catalogs/` | The latest list of skills each published repository offers, one file per repository. This is how a copy knows about every available skill without holding it. | The `skill-updates` skill. |
 | `skills/` | The skills themselves: core skills from the start, interest and shared skills as they are needed, and the person's own user skills. | Updates, and the person's own user skills. |
-| `records/` | Everything the person has told Centered. | The person, by talking. |
+| `records/` | Everything the person has told Centered. A fresh copy starts with sample records in it. | The person, by talking. |
 
-The published repositories have none of `manifest.json`, `settings.json`,
-`catalogs/` or `records/`.
+The published repositories have none of `manifest.json`, `settings.json`
+or `catalogs/`.
+
+## Sample records
+
+Centered comes with a small set of invented records in `records/`, so that
+a person can try it before any of it is about them. Each is marked
+`sample: true`. What the person records about their own life is never
+marked, so the samples can be removed in one go at any time, leaving
+everything of theirs in place. See
+[`records/README.md`](../records/README.md).
 
 ## Settings
 
