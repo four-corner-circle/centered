@@ -98,7 +98,7 @@ metadata:
 |---|---|
 | `name` | Required. See [Names](#names). |
 | `description` | Required. Up to 1024 characters. Says what the skill does and when to use it, in terms of what the person is trying to do. No angle brackets. |
-| `license` | Required in Centered. Use the line shown above, naming the repository the skill is published in. |
+| `license` | Required in every published skill. Use the line shown above, naming the repository the skill is published in. A user skill is the person's own and needs none. |
 | `metadata` | Required in Centered. See below. |
 | `compatibility` | Only when the skill needs something specific, such as a particular app or network access. |
 | `allowed-tools` | Avoid. It is experimental and not supported everywhere. |
