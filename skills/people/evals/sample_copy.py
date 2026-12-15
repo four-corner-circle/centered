@@ -37,13 +37,13 @@ MANIFEST = {
         {
             "name": "people",
             "type": "core",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "source": "four-corner-circle/centered",
         },
         {
             "name": "plain-text-records",
             "type": "core",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "source": "four-corner-circle/centered",
         },
     ],
@@ -126,25 +126,25 @@ HISTORY = [
         "2026-08-03T18:52:00-05:00",
         "people: add Maya, my sister",
         "people",
-        {"records/people/maya-okafor.md": MAYA},
+        {"records/personhood/people/maya-okafor.md": MAYA},
     ),
     (
         "2026-08-19T12:15:00-05:00",
         "people: add Deirdre Walsh from next door",
         "people",
-        {"records/people/deirdre-walsh.md": DEIRDRE},
+        {"records/personhood/people/deirdre-walsh.md": DEIRDRE},
     ),
     (
         "2026-09-07T20:03:00-05:00",
         "people: add Sam from the garden club",
         "people",
-        {"records/people/sam-garden-club.md": SAM_GARDEN},
+        {"records/personhood/people/sam-garden-club.md": SAM_GARDEN},
     ),
     (
         "2026-10-14T09:27:00-05:00",
         "people: add Sam Pereira from work",
         "people",
-        {"records/people/sam-pereira.md": SAM_WORK},
+        {"records/personhood/people/sam-pereira.md": SAM_WORK},
     ),
 ]
 
@@ -187,7 +187,7 @@ def main() -> int:
                 "commit",
                 "-q",
                 "-m",
-                f"{message}\n\nSkill: {skill} 0.1.0",
+                f"{message}\n\nSkill: {skill} 0.2.0",
                 date=date,
             )
     except subprocess.CalledProcessError as error:

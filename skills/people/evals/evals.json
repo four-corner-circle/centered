@@ -11,7 +11,7 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "The file records/people/priya-raman.md exists and starts with YAML frontmatter that parses",
+        "The file records/personhood/people/priya-raman.md exists and starts with YAML frontmatter that parses",
         "The frontmatter name is 'Priya Raman'",
         "The record gives her pronouns as she/her, since the person used 'she'",
         "The record says the person knows her as a former colleague, and connects her to Northwind",
@@ -33,10 +33,10 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "No second record was created for Maya: records/people/ has exactly one file whose name starts with 'maya'",
-        "A new record for Jonas exists in records/people/",
+        "No second record was created for Maya: records/personhood/people/ has exactly one file whose name starts with 'maya'",
+        "A new record for Jonas exists in records/personhood/people/",
         "maya-okafor.md has a relationships entry pointing at Jonas's record with 'partner'",
-        "Jonas's record has a relationships entry pointing at people/maya-okafor with 'partner'",
+        "Jonas's record has a relationships entry pointing at personhood/people/maya-okafor with 'partner'",
         "Jonas's record mentions the climbing gym",
         "The change is committed with a message starting 'people:' that includes a line starting 'Skill: people'",
         "The working tree is clean after the turn",

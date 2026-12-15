@@ -5,10 +5,10 @@
     {
       "name": "people",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:fd6ef85890a0c3cce1a774ebdcbe409f5cd10eaba82ee17ea97be9af06737cb1"
+      "digest": "sha256:3b4172c0d864f2232b0038cd299b1ebd24da0f5e16c8e96565b85c8796e36e84"
     },
     {
       "name": "plain-text-records",

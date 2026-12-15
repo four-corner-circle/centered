@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -18,8 +18,8 @@ There is one record per person, and every other skill points at it. Keep it
 the single place where a person's details live.
 
 Records are written and committed the way the `plain-text-records` skill
-describes. Read that skill first if it is not already loaded. People live in
-`records/people/<id>.md`.
+describes. Read that skill first if it is not already loaded. People are part of
+personhood: they live in `records/personhood/people/<id>.md`.
 
 ## Capture quietly
 
@@ -37,13 +37,13 @@ they said and carry on with the conversation.
 
 ## Find the person first
 
-Before creating a record, search `records/people/` for the name, for
-nicknames in `also_called`, and for role words in `to_me` when the person
-says "my sister" or "my boss".
+Before creating a record, search `records/personhood/people/` for the name,
+for nicknames in `also_called`, and for role words in `to_me` when the
+person says "my sister" or "my boss".
 
 ```bash
-grep -rli "priya" records/people/
-grep -rl "sister" records/people/
+grep -rli "priya" records/personhood/people/
+grep -rl "sister" records/personhood/people/
 ```
 
 - One match: update that record.
@@ -64,7 +64,7 @@ to_me: [friend, former colleague]
 met: at Northwind, 2019
 circles: [northwind, climbing]
 relationships:
-  - with: people/jonas-weber
+  - with: personhood/people/jonas-weber
     as: partner
     since: "2026"
 dates:
@@ -91,7 +91,7 @@ We catch up every few months and pick up where we left off.
 | Field | What goes in it |
 |---|---|
 | `name` | Their name as the person says it. |
-| `also_called` | Nicknames and the person's own shorthand for them. |
+| `also_called` | Nicknames and the person's own shorthand for them. A person's nicknames stay here with them, not in the shared word list. |
 | `pronouns` | Record them when the person has said them outright or simply used them ("she's moved to Lisbon" gives `she/her`). Never work them out from a name. Otherwise leave the field out and use the name or "they": a wrong guess misgenders a real person. |
 | `to_me` | How the person knows them, in the person's own words. A list, because people are often several things at once. Use only what they said: "from my old job" is a former colleague, not yet a friend. |
 | `met` | Where they came from in the person's life: a place, a time, an introduction. |
@@ -119,12 +119,12 @@ from its own side:
 ```yaml
 # in priya-raman.md
 relationships:
-  - with: people/jonas-weber
+  - with: personhood/people/jonas-weber
     as: partner
 
 # in jonas-weber.md
 relationships:
-  - with: people/priya-raman
+  - with: personhood/people/priya-raman
     as: partner
 ```
 
