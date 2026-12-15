@@ -184,7 +184,9 @@ repository or in a pull request.
   and skill-creator's `quick_validate.py`.
 - Its test prompts have been run with and without the skill, and the results
   reviewed.
-- Its version, the skills index and the catalog are up to date.
+- Its version is raised if its files changed.
+- `uv run scripts/build_catalog.py` runs clean. It checks the skill against
+  this page and rebuilds the skills index and the catalog.
 
 ---
 

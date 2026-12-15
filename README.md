@@ -55,6 +55,7 @@ added only when nothing existing fits.
 | [`skills/`](skills/) | The core skills, one folder each, with an index |
 | [`docs/skills.md`](docs/skills.md) | How skills are named, versioned and checked |
 | [`docs/catalog-and-manifest.md`](docs/catalog-and-manifest.md) | How Centered knows which skills exist and which are installed |
+| [`scripts/build_catalog.py`](scripts/build_catalog.py) | Builds the skills index and catalog, and checks each skill against the conventions |
 | [`LICENSE.md`](LICENSE.md) | Which license covers which files |
 
 ## Using Centered

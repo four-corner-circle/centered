@@ -1,0 +1,348 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["pyyaml>=6,<7"]
+# ///
+"""Build the skills catalog and index from each skill's own SKILL.md.
+
+Every skill describes itself in the frontmatter of its SKILL.md. This script
+gathers those descriptions into skills/catalog.json and into the table in
+skills/README.md, and checks each skill against the Centered conventions in
+docs/skills.md on the way.
+
+Run it from anywhere inside the repository:
+
+    uv run scripts/build_catalog.py            build both files
+    uv run scripts/build_catalog.py --check    change nothing, report only
+
+Results are printed to standard output as JSON. Problems are printed to
+standard error, one per line.
+
+Exit codes:
+    0  everything is valid and up to date (or was just written)
+    1  one or more skills break the conventions; nothing was written
+    2  --check only: the catalog or index is out of date
+    3  the repository layout could not be read
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+CATALOG_VERSION = "1"
+ALLOWED_FRONTMATTER = {
+    "name",
+    "description",
+    "license",
+    "compatibility",
+    "metadata",
+    "allowed-tools",
+}
+SKILL_TYPES = {"core", "interest", "shared", "user"}
+ALLOWED_SUFFIXES = {".md", ".json", ".jsonl", ".py"}
+NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+# Semantic Versioning 2.0.0, without build metadata.
+SEMVER_RE = re.compile(
+    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+    r"(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$"
+)
+INDEX_START = "<!-- skills-index:start -->"
+INDEX_END = "<!-- skills-index:end -->"
+MAX_SKILL_LINES = 500
+
+
+def repo_root(start: Path) -> Path:
+    """Return the top of the repository that holds this script."""
+    for folder in [start, *start.parents]:
+        if (folder / "skills").is_dir() and (folder / "docs").is_dir():
+            return folder
+    raise FileNotFoundError(
+        "Could not find the repository top: no folder above "
+        f"{start} holds both skills/ and docs/."
+    )
+
+
+def skill_files(skill_dir: Path) -> list[Path]:
+    """List a skill's files: tracked by git, or new and not ignored."""
+    try:
+        out = subprocess.run(
+            ["git", "ls-files", "-co", "--exclude-standard", "-z", "."],
+            cwd=skill_dir,
+            check=True,
+            capture_output=True,
+        ).stdout.decode("utf-8")
+        files = [skill_dir / p for p in out.split("\0") if p]
+    except (OSError, subprocess.CalledProcessError):
+        files = [p for p in skill_dir.rglob("*") if p.is_file()]
+    return sorted(p for p in files if p.is_file())
+
+
+def digest(skill_dir: Path, files: list[Path]) -> str:
+    """Fingerprint a skill's files, as defined in docs/catalog-and-manifest.md."""
+    lines = []
+    for path in sorted(files, key=lambda p: p.relative_to(skill_dir).as_posix()):
+        file_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+        lines.append(f"{file_hash}  {path.relative_to(skill_dir).as_posix()}\n")
+    return "sha256:" + hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
+
+
+def read_frontmatter(skill_md: Path) -> tuple[dict, int]:
+    """Return a SKILL.md's frontmatter and its total number of lines."""
+    text = skill_md.read_text(encoding="utf-8")
+    match = re.match(r"^---\n(.*?)\n---\n", text, re.DOTALL)
+    if not match:
+        raise ValueError("SKILL.md does not start with YAML frontmatter")
+    data = yaml.safe_load(match.group(1))
+    if not isinstance(data, dict):
+        raise ValueError("frontmatter is not a set of fields")
+    return data, len(text.splitlines())
+
+
+def names_field(metadata: dict, key: str, problems: list[str]) -> list[str]:
+    """Read a space-separated list of skill names from the metadata."""
+    value = metadata.get(key)
+    if value is None:
+        return []
+    names = str(value).split()
+    for name in names:
+        if not NAME_RE.match(name):
+            problems.append(f"metadata {key}: '{name}' is not a valid skill name")
+    return names
+
+
+def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
+    """Check one skill. Return its catalog entry and any problems found."""
+    problems: list[str] = []
+    try:
+        front, line_count = read_frontmatter(skill_dir / "SKILL.md")
+    except (OSError, ValueError, yaml.YAMLError) as error:
+        return None, [str(error)]
+
+    extra = set(front) - ALLOWED_FRONTMATTER
+    if extra:
+        problems.append(
+            "frontmatter has fields the Agent Skills specification does not "
+            f"allow: {', '.join(sorted(extra))}"
+        )
+
+    name = front.get("name")
+    if not isinstance(name, str) or not NAME_RE.match(name) or len(name) > 64:
+        problems.append(
+            "name must be 1-64 lowercase letters, numbers and single hyphens"
+        )
+    elif name != skill_dir.name:
+        problems.append(f"name '{name}' does not match folder '{skill_dir.name}'")
+
+    description = front.get("description")
+    if not isinstance(description, str) or not description.strip():
+        problems.append("description is missing")
+    else:
+        if len(description) > 1024:
+            problems.append(f"description is {len(description)} characters; the limit is 1024")
+        if "<" in description or ">" in description:
+            problems.append("description must not contain angle brackets")
+
+    if not isinstance(front.get("license"), str) or not front["license"].strip():
+        problems.append("license is missing")
+
+    metadata = front.get("metadata")
+    if not isinstance(metadata, dict):
+        problems.append("metadata is missing")
+        metadata = {}
+    for key, value in metadata.items():
+        if not isinstance(value, str):
+            problems.append(f"metadata {key}: the value must be a string (add quotes)")
+
+    version = metadata.get("version")
+    if not isinstance(version, str) or not SEMVER_RE.match(version):
+        problems.append("metadata version must be a Semantic Version such as \"0.1.0\"")
+
+    skill_type = metadata.get("centered-type")
+    if skill_type not in SKILL_TYPES:
+        problems.append(
+            f"metadata centered-type must be one of: {', '.join(sorted(SKILL_TYPES))}"
+        )
+
+    overrides = names_field(metadata, "centered-overrides", problems)
+    enhances = names_field(metadata, "centered-enhances", problems)
+
+    if line_count > MAX_SKILL_LINES:
+        problems.append(f"SKILL.md is {line_count} lines; keep it under {MAX_SKILL_LINES}")
+
+    files = skill_files(skill_dir)
+    for path in files:
+        if path.suffix not in ALLOWED_SUFFIXES:
+            problems.append(
+                f"{path.relative_to(skill_dir).as_posix()}: only "
+                f"{', '.join(sorted(ALLOWED_SUFFIXES))} files are allowed"
+            )
+
+    if problems:
+        return None, problems
+
+    entry: dict = {
+        "name": name,
+        "type": skill_type,
+        "version": version,
+        "description": " ".join(description.split()),
+    }
+    if overrides:
+        entry["overrides"] = overrides
+    if enhances:
+        entry["enhances"] = enhances
+    entry["path"] = skill_dir.relative_to(root).as_posix()
+    entry["digest"] = digest(skill_dir, files)
+    return entry, []
+
+
+def first_sentence(text: str) -> str:
+    """Return the opening sentence of a description, for the index table."""
+    match = re.match(r"(.+?[.!?])(\s|$)", text)
+    sentence = match.group(1) if match else text
+    return sentence.replace("|", "\\|")
+
+
+def index_table(entries: list[dict]) -> str:
+    """Build the Markdown table shown in skills/README.md."""
+    rows = ["| Skill | Version | What it is for |", "|---|---|---|"]
+    if not entries:
+        rows.append("| *No skills yet.* | | |")
+    for entry in entries:
+        rows.append(
+            f"| [`{entry['name']}`]({entry['name']}/SKILL.md) | {entry['version']} "
+            f"| {first_sentence(entry['description'])} |"
+        )
+    return "\n".join(rows)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Build skills/catalog.json and the index in skills/README.md "
+            "from each skill's SKILL.md, checking every skill against the "
+            "Centered conventions."
+        ),
+        epilog=(
+            "Exit codes: 0 valid and up to date; 1 a skill breaks the "
+            "conventions; 2 (--check) files are out of date; 3 the "
+            "repository layout could not be read."
+        ),
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="change nothing; report whether the files are valid and up to date",
+    )
+    parser.add_argument(
+        "--repository",
+        help=(
+            "owner/name of this repository; defaults to the value already "
+            "in skills/catalog.json"
+        ),
+    )
+    args = parser.parse_args()
+
+    try:
+        root = repo_root(Path(__file__).resolve().parent)
+    except FileNotFoundError as error:
+        print(error, file=sys.stderr)
+        return 3
+    skills_dir = root / "skills"
+    catalog_path = skills_dir / "catalog.json"
+    index_path = skills_dir / "README.md"
+
+    repository = args.repository
+    if not repository and catalog_path.exists():
+        try:
+            repository = json.loads(catalog_path.read_text(encoding="utf-8")).get("repository")
+        except json.JSONDecodeError:
+            repository = None
+    if not repository:
+        print(
+            "Could not tell which repository this is. Pass --repository owner/name.",
+            file=sys.stderr,
+        )
+        return 3
+
+    entries: list[dict] = []
+    failed = False
+    for skill_md in sorted(skills_dir.glob("*/SKILL.md")):
+        entry, problems = read_skill(skill_md.parent, root)
+        for problem in problems:
+            print(f"{skill_md.parent.name}: {problem}", file=sys.stderr)
+        if entry is None:
+            failed = True
+        else:
+            entries.append(entry)
+    if failed:
+        return 1
+
+    catalog_text = (
+        json.dumps(
+            {
+                "catalog_version": CATALOG_VERSION,
+                "repository": repository,
+                "skills": entries,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n"
+    )
+
+    index_text = index_path.read_text(encoding="utf-8")
+    pattern = re.compile(
+        re.escape(INDEX_START) + r".*?" + re.escape(INDEX_END), re.DOTALL
+    )
+    if not pattern.search(index_text):
+        print(
+            f"skills/README.md has no {INDEX_START} ... {INDEX_END} section "
+            "for the index table.",
+            file=sys.stderr,
+        )
+        return 3
+    new_index_text = pattern.sub(
+        lambda _: f"{INDEX_START}\n{index_table(entries)}\n{INDEX_END}", index_text
+    )
+
+    changed = []
+    current_catalog = catalog_path.read_text(encoding="utf-8") if catalog_path.exists() else ""
+    if catalog_text != current_catalog:
+        changed.append("skills/catalog.json")
+    if new_index_text != index_text:
+        changed.append("skills/README.md")
+
+    if not args.check:
+        if "skills/catalog.json" in changed:
+            catalog_path.write_text(catalog_text, encoding="utf-8")
+        if "skills/README.md" in changed:
+            index_path.write_text(new_index_text, encoding="utf-8")
+
+    print(
+        json.dumps(
+            {
+                "skills": [f"{e['name']} {e['version']}" for e in entries],
+                "out_of_date" if args.check else "written": changed,
+            }
+        )
+    )
+    return 2 if (args.check and changed) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
