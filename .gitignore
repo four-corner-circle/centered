@@ -1,0 +1,76 @@
+# Centered keeps everything as plain text that git can track and diff.
+# This file keeps out what is not that: machine clutter, scratch work,
+# secrets, and binary files.
+
+# --- Operating system clutter ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*~
+.directory
+
+# --- Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# --- Skill development ---
+# Test runs write their output to a "<skill-name>-workspace" folder beside
+# the skill. That output is scratch, not part of the skill.
+*-workspace/
+# Packaged skills are zip archives. A skill lives here as a plain folder;
+# a package is built only at the moment a platform asks for an upload.
+*.skill
+*.zip
+# Review pages and feedback produced while testing a skill.
+eval_review*.html
+feedback.json
+
+# --- Agent scratch space ---
+.scratch/
+scratch/
+tmp/
+*.tmp
+*.log
+.claude/settings.local.json
+.claude/worktrees/
+
+# --- Secrets ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- Binary datastores and office files ---
+# Not allowed anywhere in Centered. Listed here so one cannot be committed
+# by accident.
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+*.ldb
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.pptx
