@@ -38,7 +38,7 @@ MANIFEST = {
         {
             "name": "plain-text-records",
             "type": "core",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "source": "four-corner-circle/centered",
         }
     ],
@@ -176,7 +176,7 @@ def main() -> int:
                 "commit",
                 "-q",
                 "-m",
-                f"{message}\n\nSkill: plain-text-records 0.2.0",
+                f"{message}\n\nSkill: plain-text-records 0.2.1",
                 date=date,
             )
     except subprocess.CalledProcessError as error:

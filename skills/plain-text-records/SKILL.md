@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: core
 ---
 
@@ -56,6 +56,7 @@ that they have chosen to keep track of.
 records/
 ├── personhood/
 │   ├── people/<id>.md          one file per person
+│   ├── log/YYYY-MM.jsonl       time spent with people, one line each
 │   └── words.jsonl             the person's own words for things
 └── interests/
     └── houseplants/            one folder per interest
@@ -220,13 +221,17 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.2.0
+Skill: plain-text-records 0.2.1
 ```
 
 - Write the first line so `git log` reads like a diary. "houseplants: repot
   the monstera" can be found again; "update records" cannot.
 - A new word for a thing goes in the same commit as the news about that
   thing. It is one topic.
+- One topic can touch more than one table and more than one skill: lunch
+  with a friend may add a line to the log and a note to their record. That
+  is still one commit. Name the area the news is mostly about, and give
+  each skill that shaped the change its own `Skill:` line.
 - Stage only the files you changed, by path. `git add -A` sweeps in
   whatever else happens to be lying around.
 - If the repository has a remote, push after committing. If the push fails,
