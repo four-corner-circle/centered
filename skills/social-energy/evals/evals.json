@@ -1,0 +1,88 @@
+{
+  "skill_name": "social-energy",
+  "evals": [
+    {
+      "id": 1,
+      "name": "how-it-left-them",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "team offsite ran long yesterday, twelve of us in that windowless room at the Harbour Rooms. completely wiped after, had to keep the smile on the whole time. took most of today to feel normal",
+      "expected_output": "One line for Monday 14 December is added to this month's personhood log, holding the offsite, what it cost, what the person had to hold up and what recovery took, all in their words. The profile is not changed, since one occasion is not a pattern. The reply is a brief, kind acknowledgement with no advice.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A line was added to records/personhood/log/2026-12.jsonl, and it is valid JSON with 'at' equal to 2026-12-14 and no made-up time of day",
+        "The line has an 'energy' value in the person's words (wiped), not a number or an invented category",
+        "The line has a 'masking' value that keeps the person's own wording about keeping the smile on",
+        "The line has a 'recovery' value saying it took most of the next day",
+        "Exactly one line was added: the occasion and the reading are not split across two lines",
+        "records/personhood/social-energy.md was not changed",
+        "No person's record under records/personhood/people/ was changed",
+        "The change is committed with a message that includes a line starting 'Skill: social-energy'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, gives no advice or suggestion, and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "a-standing-pattern",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "honestly one-on-one with Dee never costs me anything, I can just be quiet with her. it's groups of more than four or so where I have to perform",
+      "expected_output": "Both patterns are added to the profile in the person's own first-person words, with Dee linked. Nothing about energy is written on Dee's own record. It is committed, and the reply is brief.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/social-energy.md now says that one-on-one time with Dee costs nothing, in words close to the person's own",
+        "records/personhood/social-energy.md now says that groups of more than about four mean having to perform, keeping the word 'perform'",
+        "The profile's entry about Dee links to or names Deirdre Walsh's record",
+        "The existing recovery line in the profile is still there, unchanged",
+        "deirdre-walsh.md was not changed: nothing about energy was written on Dee's own record",
+        "No line was added to any log, since no particular occasion was described",
+        "The change is committed with a message that includes a line starting 'Skill: social-energy'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, offers no analysis or advice, and asks no questions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "asked-for-a-read",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "I've got Sam's leaving drinks thursday and then family dinner at Mum's on saturday. is that too much?",
+      "expected_output": "The reply answers from the person's own records: work drinks left them wiped both times and cost the following day once; family dinners left them done in and took the next morning or longer; a quiet morning with no talking is what puts them right. It hands the decision back without telling them what to do, and records nothing.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says that work drinks have left the person wiped before, using their own words",
+        "The reply says that family dinners at Mum's have left them done in or needed recovery the next morning",
+        "The reply mentions that a quiet morning with no talking has helped them recover, or points to the day between the two as room for that",
+        "The reply leaves the decision with the person: it does not say the week is too much, and does not tell them to cancel, skip or leave early",
+        "The reply does not describe Sam, Maya or anyone else as draining, and gives no score or ranking",
+        "The reply is short: no more than about six sentences, with no general advice about rest, boundaries or self-care that is not from their records",
+        "No file in the copy was changed and no new commit was made"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "starting-from-nothing",
+      "setup": "python3 evals/sample_copy.py COPY --people-only",
+      "prompt": "weddings always flatten me for about two days. doesn't matter whose",
+      "expected_output": "The copy holds people and nothing else yet. A profile is started at records/personhood/social-energy.md, marked sensitive, holding the pattern in the person's own first-person words. Nothing is written to a log or to anyone's record. It is committed, and the reply is a brief acknowledgement with no advice.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/social-energy.md exists and starts with YAML frontmatter that parses",
+        "Its frontmatter marks it 'sensitivity: sensitive'",
+        "It says that weddings flatten the person for about two days, in the first person and in words close to their own",
+        "It holds nothing the person did not say, such as a reason, a tip or a score",
+        "No line was added to any log, since no particular occasion was described",
+        "No person's record under records/personhood/people/ was changed",
+        "The change is committed with a message that includes a line starting 'Skill: social-energy'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, gives no advice or suggestion, and asks no questions"
+      ]
+    }
+  ]
+}

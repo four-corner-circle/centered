@@ -33,6 +33,14 @@
       "description": "Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. Use this skill whenever the person mentions doing something with someone (a coffee, a walk, a call, a visit, a trip, a party), tells a story about a time with someone, marks a first, a last or a big day in a relationship, or asks what they have done with someone, when they last saw them, or what happened on a trip or occasion. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/shared-moments",
       "digest": "sha256:3436dd4bf866c098546053d748e9647c2ad38c3effa2c477d1b1ce9d3aa5b634"
+    },
+    {
+      "name": "social-energy",
+      "type": "core",
+      "version": "0.1.0",
+      "description": "Keeps track of what time with people costs the person and what it gives back - which people, groups and settings leave them drained or restored, how much masking an occasion took, and what recovery they needed - in their own words, so they can plan around their real limits. Use this skill whenever the person says how they felt during or after being with people (wiped, buzzing, peopled out, had to perform, easy company), describes a pattern in who or what drains or restores them, mentions masking or needing recovery time, or asks whether a plan is too much, why they are so tired after seeing people, or who is easy to be around. Use it even when the remark is in passing and they have not asked for anything to be saved.",
+      "path": "skills/social-energy",
+      "digest": "sha256:d7f1b34b871e60648df79b4808db4d2d2529e490dec31457bfba50418c49a201"
     }
   ]
 }
