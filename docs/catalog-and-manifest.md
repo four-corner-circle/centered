@@ -1,0 +1,113 @@
+# The catalog and the manifest
+
+Centered needs to know two things at all times: which skills exist, and
+which skills are installed in a particular copy. Two small JSON files answer
+those questions.
+
+| File | Where it lives | What it answers |
+|---|---|---|
+| `skills/catalog.json` | Each published repository: `centered`, `centered-interests`, `centered-shared` | Which skills does this repository offer, and at what version? |
+| `manifest.json` | The top of a personal copy | Which skills are installed here, at what version, and where did each come from? |
+
+Both files are built from the skills themselves. Each skill describes itself
+in its `SKILL.md`, and the files gather those descriptions in one place.
+Neither file is edited by hand.
+
+Neither file records dates. Git history already holds when every skill
+arrived, changed or left.
+
+## The catalog
+
+```json
+{
+  "catalog_version": "1",
+  "repository": "four-corner-circle/centered",
+  "skills": [
+    {
+      "name": "skill-name",
+      "type": "core",
+      "version": "0.1.0",
+      "description": "What the skill does and when to use it.",
+      "path": "skills/skill-name",
+      "digest": "sha256:…"
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `catalog_version` | The version of this file format. |
+| `repository` | The repository the catalog describes, as `owner/name`. |
+| `skills` | One entry per skill, sorted by name. |
+| `name`, `description` | Copied from the skill's `SKILL.md`. |
+| `type`, `version` | Copied from the skill's metadata (`centered-type`, `version`). |
+| `overrides`, `enhances` | Lists of skill names, copied from the skill's metadata. Left out when empty. |
+| `path` | The skill's folder, from the top of the repository. |
+| `digest` | A fingerprint of the skill's files. See [Digests](#digests). |
+
+The catalog is how a copy of Centered stays aware of every skill available
+to it without reading each one. The names and descriptions are enough to
+tell when a skill would help.
+
+## The manifest
+
+```json
+{
+  "manifest_version": "1",
+  "skills": [
+    {
+      "name": "skill-name",
+      "type": "core",
+      "version": "0.1.0",
+      "source": "four-corner-circle/centered",
+      "digest": "sha256:…"
+    },
+    {
+      "name": "reading-list-user",
+      "type": "user",
+      "version": "0.1.0",
+      "source": "local"
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `manifest_version` | The version of this file format. |
+| `skills` | One entry per installed skill, sorted by name. |
+| `name`, `type`, `version` | As in the catalog. |
+| `source` | The repository the skill was installed from, or `local` for a user skill. |
+| `digest` | The fingerprint recorded when the skill was installed or last updated. User skills have none: they are yours to change. |
+
+The published repositories have no manifest. One is created when a personal
+copy is set up.
+
+## What the two files make possible
+
+- **Finding a newer version.** A skill has an update when its `version` in
+  the source repository's catalog is higher than in the manifest.
+- **Noticing a changed skill.** Core, interest and shared skills are not
+  edited in a personal copy. If an installed skill's files no longer match
+  the `digest` in the manifest, it has been changed.
+- **Choosing between skills.** The `type` of each installed skill gives the
+  order in which skills are considered. See
+  [Kinds of skill and their order](skills.md#kinds-of-skill-and-their-order).
+
+## Digests
+
+A digest is `sha256:` followed by a SHA-256 hash in lowercase hexadecimal.
+It is computed over every file in the skill's folder that git tracks:
+
+1. List the files by their path inside the skill folder, using `/` between
+   folders, and sort the paths.
+2. For each file, write one line: the SHA-256 of the file's bytes in
+   lowercase hexadecimal, two spaces, the path, and a newline.
+3. The digest is the SHA-256 of those lines together, encoded as UTF-8.
+
+---
+
+© 2026 Four-Corner Circle. This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](../LICENSE.md).
