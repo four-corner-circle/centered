@@ -33,6 +33,7 @@ Nothing they recorded earlier has to be converted.
 |---|---|
 | [`skills/`](skills/) | The interest skills, one folder each, with an index |
 | [`docs/interests.md`](docs/interests.md) | What is particular to interest skills |
+| [`drafts/`](drafts/) | Skills still being worked out. Centered never brings one of these in |
 | [`scripts/build_catalog.py`](scripts/build_catalog.py) | Builds the skills index and catalog, and checks each skill against the conventions |
 | [`LICENSE.md`](LICENSE.md) | Which license covers which files |
 
