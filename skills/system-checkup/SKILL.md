@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   centered-type: core
 ---
 
@@ -41,8 +41,12 @@ python3 skills/skill-updates/scripts/skill_sync.py check
 ```
 
 If `look` says the copy is no longer private, stop here and follow
-"Looking again" in `centered-setup`. Nothing else matters as much. For
-what `check` reports, follow `skill-updates`.
+"Looking again" in `centered-setup`. Nothing else matters as much. That
+is a `kind` of `public`, `fork` or `reference`, or one that no longer
+fits the `privacy` in `settings.json`: a remote where the setting says
+`local`, or `unknown` where it does not say `attested`. A `kind` of
+`unknown` in a copy whose setting is `attested` is as the person left
+it: go on. For what `check` reports, follow `skill-updates`.
 
 ## 2. The faults a program can see
 
@@ -132,7 +136,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.3.0
+Skill: system-checkup 0.4.0
 
 <their full name>, assisted by <your name>
 ```
@@ -233,7 +237,7 @@ Leave everything else as the platform gives it. Then note it in
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.3.0
+Skill: system-checkup 0.4.0
 
 <their full name>, assisted by <your name>
 ```
@@ -253,15 +257,25 @@ checkup still happens about once a month, while they talk.
 
 Nobody is there. The run looks, mends and leaves.
 
-1. Do steps 1 and 2 above. If step 1 finds newer skills, bring them in
-   as `skill-updates` describes, and leave out what it would have said
-   to the person.
-2. If `since` is 0 and `faults` is empty, stop. Nothing has been
-   recorded since the last checkup: make no checkup commit and say
-   nothing.
-3. Otherwise go on to step 3, put things right as always, and leave the
-   mark described under Gotchas. Leave it even when something was left
-   for the next run: the mark says how far the history has been read.
+1. **Pull first.** Bring the copy up to date before looking at
+   anything, as `AGENTS.md` and `plain-text-records` say:
+   `python3 skills/plain-text-records/scripts/sync_copy.py pull`. The
+   person may have recorded things from another place since this one
+   last ran. Where "Keeping in step" would have you tell the person
+   something, keep a question instead, or say nothing.
+2. Do the checkup's own steps 1 and 2, above. If its step 1 finds newer
+   skills, bring them in as `skill-updates` describes, and leave out
+   what it would have said to the person.
+3. If `since` is 0 and `faults` is empty, nothing has been recorded
+   since the last checkup: make no checkup commit, say nothing, and go
+   straight to the last step.
+4. Otherwise go on to the checkup's step 3, put things right as
+   always, and leave the mark described under Gotchas. Leave it even
+   when something was left for the next run: the mark says how far the
+   history has been read.
+5. **Push last.** Whatever the run did, end it with the same script and
+   `push`. A fix that stays where the run happened is not in the
+   person's copy, and the next conversation would start without it.
 
 - **Leave alone what may still be being written.** An `uncommitted`
   fault whose `minutes` is under 60 is not touched: a conversation may be
@@ -269,11 +283,11 @@ Nobody is there. The run looks, mends and leaves.
 - **Ask nothing.** A question only the person can answer is kept as
   always, for when its subject comes up.
 - **Say nothing.** If the platform wants a result, it is "All in order."
-- **One thing is said.** If step 1 finds the copy is no longer private,
-  that is the run's whole result, in plain words, and nothing else is
-  done.
-- **Push as always** if there is a remote. A fix that stays where the
-  run happened is not in the person's copy.
+- **One thing is said.** If the checkup's step 1 finds the copy is no
+  longer private, that is the run's whole result, in plain words, and
+  nothing else is done or sent.
+- **If the copy cannot be reached**, do the run on what is here. What
+  it commits goes out with the next pull or push from this place.
 
 ### Changing it
 

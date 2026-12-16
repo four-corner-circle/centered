@@ -1,9 +1,9 @@
 ---
 name: plain-text-records
-description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
+description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.8.1"
+  version: "0.9.0"
   centered-type: core
 ---
 
@@ -348,7 +348,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.8.1
+Skill: plain-text-records 0.9.0
 
 Rowan E. Hale, assisted by EF
 ```
@@ -376,8 +376,8 @@ Rowan E. Hale, assisted by EF
   is simply not known.
 - Stage only the files you changed, by path. `git add -A` sweeps in
   whatever else happens to be lying around.
-- If the repository has a remote, push after committing. If the push fails,
-  say so in a few words; the commit is safe locally.
+- After committing, send it on as "Keeping in step" says below. Never
+  ask the person whether to commit or to push. Both are part of saving.
 - Never rewrite history: no amending, rebasing or force-pushing. Fix a
   mistake with a new commit. The history of corrections is part of the
   record too.
@@ -385,12 +385,47 @@ Rowan E. Hale, assisted by EF
 ### When there is no shell
 
 Some chats cannot run git. Use the platform's GitHub connection to commit
-the same files with the same message, one commit per topic.
+the same files with the same message, one commit per topic. Commits made
+that way are already where the copy is kept: there is nothing to pull or
+push.
 
 If there is neither git nor a GitHub connection, the record cannot be saved
 here. Say so plainly, and give the person the text of the record so it can
 be saved from a session that can. Never say something was saved when it was
 not.
+
+## Keeping in step
+
+A person may use their copy from more than one place: a phone, a
+computer, a task that runs by itself. Each place has the files to itself
+and they meet at the repository's remote. So that no place reads old
+records or writes over newer ones:
+
+- **Before the first read or write of a conversation**, and again when a
+  conversation is picked up after hours away:
+
+  ```bash
+  python3 skills/plain-text-records/scripts/sync_copy.py pull
+  ```
+
+- **After committing**, the same script with `push`. A turn that made
+  several commits runs it once, after the last.
+
+Both fetch what other places have saved, bring it together with what is
+here without ever rewriting history, and send what is here. Neither is
+asked about, announced or reported: "saved" already means all of it.
+Words like pull, push, merge and branch are never said to the person.
+
+The script prints one JSON object. Most runs print nothing that needs
+anything from you.
+
+| It prints | What to do |
+|---|---|
+| `"remote": false` | Nothing. The copy lives only here. |
+| only `branch`, `pulled`, `records_changed`, `merged`, `"pushed": true` | Nothing. Trust no record you read before the run: read it again when you need it. |
+| `skills_changed` or `pages_changed` | Read again any of those you had already read in this conversation, before going on. |
+| `"reached": false` | Work from what is here, and commit as always. Tell the person once in the conversation, in a few words at the end of a reply, that you could not reach where their copy is kept and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. |
+| anything else, or the script fails | Read [references/keeping-in-step.md](references/keeping-in-step.md) and do what it says for that key: `both_kept`, `joined`, `stayed_removed`, `took_remote`, `uncommitted`, `look_again`, `other_branch`, `"pushed": false`. |
 
 ## Looking back
 

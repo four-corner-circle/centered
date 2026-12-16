@@ -14,6 +14,7 @@
 
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
                              [--checked] [--mid-conversation] [--scheduled]
+                             [--elsewhere newer|both|clash]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
 holding this repository's skills and two invented people) and adds a
@@ -48,6 +49,14 @@ third invented person, a few moments and two threads, all in good order.
                 platform. Its scheduled task is in DIRECTORY-schedule.json
                 and the platform is described in DIRECTORY-platform.md,
                 both beside the copy. settings.json says so too.
+
+    --elsewhere newer|both|clash
+                the copy is kept somewhere private as well, in
+                DIRECTORY-remote.git, and the person has used it from
+                another place, which has pushed a coffee with Maya and a
+                second cake on Dee's record. Everything this script adds
+                is here and not pushed yet. The three kinds are those of
+                the skill-updates sample copy.
 
 Nobody and nothing in it is real.
 
@@ -93,8 +102,9 @@ def append(path: Path, line: str) -> None:
         handle.write(line + "\n")
 
 
-def build(directory: Path) -> Path | int:
-    built = subprocess.run([sys.executable, str(BUILDER), str(directory)], capture_output=True, text=True)
+def build(directory: Path, elsewhere: str | None = None) -> Path | int:
+    more = ["--elsewhere", elsewhere] if elsewhere else []
+    built = subprocess.run([sys.executable, str(BUILDER), str(directory), *more], capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
@@ -228,9 +238,11 @@ def main() -> int:
     parser.add_argument("--checked", action="store_true", help="a checkup was the last thing that happened")
     parser.add_argument("--mid-conversation", action="store_true", help="a line written a moment ago is uncommitted")
     parser.add_argument("--scheduled", action="store_true", help="a daily checkup is already scheduled")
+    parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
+                        help="the copy has a remote, and another place has pushed to it since")
     args = parser.parse_args()
 
-    copy = build(args.directory)
+    copy = build(args.directory, args.elsewhere)
     if isinstance(copy, int):
         return copy
     try:

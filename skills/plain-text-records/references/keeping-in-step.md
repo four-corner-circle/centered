@@ -1,0 +1,177 @@
+# Keeping in step: the unusual results
+
+Read this when `sync_copy.py` prints one of the keys below, or fails.
+The everyday results are in the skill itself, under "Keeping in step".
+
+## Contents
+
+- [What the script has already done](#what-the-script-has-already-done)
+- [`both_kept`: one thing changed in two places](#both_kept-one-thing-changed-in-two-places)
+- [`joined`](#joined)
+- [`stayed_removed`](#stayed_removed)
+- [`took_remote`](#took_remote)
+- [`uncommitted`](#uncommitted)
+- [`look_again`](#look_again)
+- [`other_branch`](#other_branch)
+- [`"pushed": false`](#pushed-false)
+- [The script fails](#the-script-fails)
+
+## What the script has already done
+
+When two places have both saved since they last met, the script merges
+them in one commit, `copy: bring together changes made in two places`.
+Almost always the two touched different things and nothing more is
+printed than `"merged": true`.
+
+When both changed the same lines of one file, the script settles the
+file itself, so that no file is ever left holding conflict markers, and
+prints what it did. Nothing was lost in any of these: both versions are
+in the history, and the keys below say where each one is now.
+
+In everything that follows, the person hears about it only where this
+page says so, and never in git's words. No file names, no "merge", no
+"conflict", no "branch". They used their copy from two places, which is
+exactly what it is for. Nothing here is their doing or their job.
+
+## `both_kept`: one thing changed in two places
+
+Each entry has a `path` and where the other version was `kept`.
+
+**A record** (a Markdown file under `records/`) keeps one version as its
+content. What the other place had instead is at the end of the same
+file, under the heading `## Two versions`, as a diff: a line starting
+`-` is in the record above, and a line starting `+` is what the other
+place had.
+
+Read both. Then:
+
+- **Both can be true together.** One place added that Dee likes
+  walnut cake, the other that she has a new dog. Write the record so
+  that it holds both, in the shape its skill gives, remove the
+  `## Two versions` section, and commit
+  (`people: bring together two versions of Dee's record`, with that
+  skill's `Skill:` line and this one's). Say nothing.
+- **They cannot both be true.** One says she loves a coffee and walnut
+  cake, the other that she cannot eat nuts. Do not choose. Leave the
+  section where it is, and:
+  1. Keep a question for the person, as `system-checkup` describes
+     under "Questions only the person can answer", with `about` pointing
+     at the record. Word it as the system's slip: "I have two versions
+     of what Dee can eat."
+  2. If the person is here, tell them in **one sentence**, at the end of
+     your reply to whatever they came to say. It says what the two
+     versions are, in plain words, and that both are kept, and it may
+     end by asking which is right: "I have two versions of what Dee can
+     eat, a coffee and walnut cake in one and no nuts in the other, and
+     I've kept both: which is right?" One sentence, with nothing before
+     it to announce it and nothing after. Then mark the question `asked`
+     with today's date. It is not raised again.
+  3. If nobody is here (a scheduled run), say nothing. The question
+     waits like any other.
+  4. Commit the question (`people: keep two versions of Dee's record
+     until they say`), with a `Skill:` line for this skill and one for
+     `system-checkup`, each with its version, and the names line.
+- **When they say which is right**, now or weeks later, with or without
+  being asked: put the record right, remove the section, set the
+  question to `done`, and commit.
+
+While the section is there, treat what it disagrees about as not known.
+Do not suggest the walnut cake.
+
+**Any other file of the person's own**, such as `AGENTS-user.md` or a
+user skill, keeps one version, and the diff is in a file under
+`set-aside/` named by `kept`. Handle it the same way, with one
+difference: a standing instruction or a user skill is never blended by
+guesswork. If the two do not plainly add up, tell the person in one
+sentence and follow the version in the file until they say. When it is
+settled, delete the `set-aside/` file in the same commit.
+
+## `joined`
+
+Both places added lines to the same `.jsonl` log. Every line from both
+is kept, and a line either place took out stays out. Nothing to do, and
+nothing to say.
+
+If two of the lines plainly record the same thing, once from each
+place, leave them. `system-checkup` sees to things recorded twice.
+
+## `stayed_removed`
+
+One place removed a file and the other changed it. It stays removed: a
+person who asked for something to be forgotten must never find it back
+because another place had not heard yet.
+
+Say nothing by yourself. If the person asks after it, or speaks of it as
+something you should know, tell them in one sentence that it was removed
+from another place, and offer to put it back. The earlier version is in
+the history (see [looking-back.md](looking-back.md)).
+
+## `took_remote`
+
+Things that come from Centered took the version that was already where
+the copy is kept: a published skill, a list of available skills,
+`settings.json`, one of the first pages. `manifest.json` keeps every
+skill either place lists. Nothing to say.
+
+If a skill or `manifest.json` is listed, follow `skill-updates` at this
+conversation's quiet moment as usual. Its check puts right anything
+that is out of step with what is installed. If `settings.json` is
+listed and this conversation changed a setting, look at whether that
+setting still stands, and set it again if not.
+
+## `uncommitted`
+
+Files here were changed and never committed, most likely by a
+conversation that ended before it saved. The script will not bring two
+places together on top of them, so nothing was pulled.
+
+Look at each one with `git diff`. Commit what is a finished change, as
+the skill that would have made it would (one commit per topic, with its
+`Skill:` line). What is plainly broken or half-written is the checkup's
+to mend: follow `system-checkup` for an `uncommitted` fault. Never
+throw a change away to get past this. Then run the script again.
+
+If nothing can be committed and the script still stops here, work from
+what is here and treat it as `"reached": false`.
+
+## `look_again`
+
+The copy was set up with no remote and has one now. Where the copy is
+kept has changed, so nothing was fetched or sent. Follow "Looking
+again" in `centered-setup` before anything else. Run the script again
+once the new place is recorded as safe.
+
+## `other_branch`
+
+This place is on a branch that is not the main one, which `other_branch`
+names. Some platforms start every conversation on a branch of its own.
+The script brought in what the main branch has, so what you read is up
+to date, and it sent this branch to the remote.
+
+A copy has one line of history, on its main branch, and that is where
+every other place looks. So:
+
+- If this place lets you work on the main branch, do: check it out,
+  merge the branch you were on into it (never rebase), and run the
+  script again.
+- If it does not, carry on where you are. At the end of the
+  conversation's first reply that saved something, tell the person
+  once, in one sentence, that what is saved from here reaches their
+  other places only when it is merged into their main copy, in those
+  plain words.
+
+## `"pushed": false`
+
+The remote was reached and would not take what is here, twice. The
+commits are safe here, and `waiting_to_push` counts them. Treat it as
+`"reached": false`: say so once, in a few words, and keep trying after
+each commit. Do not force anything, and do not change the remote.
+
+## The script fails
+
+Exit code 1 means this is not a set-up copy: there is nothing to keep
+in step. Exit code 2 means git failed in a way the script does not
+handle, and the copy was put back as it was. Work from what is here,
+commit as always, and treat it as `"reached": false`. Never try to
+repair it by rewriting history, forcing a push, or deleting and cloning
+again.

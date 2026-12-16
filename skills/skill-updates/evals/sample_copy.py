@@ -14,14 +14,16 @@
 
     python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL [--put-back]] [--with SKILL]
                            [--shipped-samples] [--newer-page] [--edit-page] [--own-page]
+                           [--remote kept|new|gone] [--elsewhere newer|both|clash]
 
-Two folders are made:
+Two folders are made, and a third with --remote:
 
   DIRECTORY           a set-up personal copy: this repository's skills, a
                       manifest, settings, and two invented people. It
                       belongs to an invented person, Rowan E. Hale, who is
                       called Rowan; the system and the agent keep their
-                      usual names. It is a git repository with no remote.
+                      usual names. It is a git repository with no remote,
+                      unless --remote is given.
   DIRECTORY-sources   three stand-ins for the published repositories, which
                       the copy's settings.json names as its sources:
                         centered            the same core skills, with "people"
@@ -30,6 +32,9 @@ Two folders are made:
                                             "open-threads" one patch on
                         centered-interests  three small sample interest skills
                         centered-shared     one small sample shared skill
+  DIRECTORY-remote.git
+                      with --remote: a bare repository standing in for the
+                      private place the copy is kept, as its "origin"
 
 The sample skills exist only for testing. Nobody in the records is real.
 
@@ -50,6 +55,29 @@ The sample skills exist only for testing. Nobody in the records is real.
                   set up: a line asking to be greeted in French
   --own-page      the person has a page of standing instructions of their
                   own, AGENTS-user.md, asking for dates said the long way
+
+  --remote kept   the copy is kept somewhere private as well: the person
+                  has said so, settings.json records it, and everything
+                  is pushed there
+  --remote new    the copy was set up with no remote and has been given one
+                  since; settings.json still says it is only on this
+                  machine, and nothing has been pushed
+  --remote gone   as "kept", but the place cannot be reached now, and one
+                  commit made here since is waiting to go: a line about
+                  Maya's running
+  --elsewhere newer|both|clash
+                  with --remote kept (which it implies): the person has
+                  also used their copy from another place, which has
+                  pushed two commits since this one last looked: a coffee
+                  with Maya in the log, and a second cake on Dee's record
+                    newer  nothing has changed here since
+                    both   one commit made here is not pushed yet: the
+                           line about Maya's running
+                    clash  one commit made here is not pushed yet, and it
+                           changed the same line of Dee's record another
+                           way (she cannot eat nuts) and added a different
+                           line to the same log (a walk with Dee)
+                  Not with --shipped-samples.
 
 Skill tests are left out of the copy, so that a test cannot read its own
 answers. So are the sample records that come with Centered, so that a test
@@ -122,6 +150,21 @@ circles: [garden-club, street]
 
 - Loves a lemon drizzle cake.
 """
+
+TEA = json.dumps(
+    {"at": "2026-12-05", "what": "tea with Dee over the fence", "with": ["personhood/people/deirdre-walsh"]}
+)
+COFFEE = json.dumps(
+    {"at": "2026-12-12", "what": "coffee with Maya", "with": ["personhood/people/maya-okafor"], "where": "the station café"},
+    ensure_ascii=False,
+)
+WALK = json.dumps(
+    {"at": "2026-12-13", "what": "a walk round the reservoir with Dee", "with": ["personhood/people/deirdre-walsh"]}
+)
+CAKE_LINE = "- Loves a lemon drizzle cake.\n"
+CAKE_ELSEWHERE = "- Loves a lemon drizzle cake, and a coffee and walnut one.\n"
+CAKE_HERE = "- Loves a lemon drizzle cake. Cannot eat nuts.\n"
+RUNNING_LINE = "- Training for a half marathon in April.\n"
 
 NAME_SECTION = """
 ## How a name is said
@@ -340,11 +383,18 @@ def main() -> int:
     parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
     parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
     parser.add_argument("--own-page", action="store_true", help="the person has an AGENTS-user.md of their own")
+    parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the copy has a remote")
+    parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
     args = parser.parse_args()
+    if args.elsewhere:
+        if args.shipped_samples or args.remote not in (None, "kept"):
+            parser.error("--elsewhere goes with --remote kept, and not with --shipped-samples")
+        args.remote = "kept"
 
     copy: Path = args.directory.resolve()
     sources = copy.with_name(copy.name + "-sources")
-    for folder in (copy, sources):
+    remote = copy.with_name(copy.name + "-remote.git")
+    for folder in (copy, sources, *([remote] if args.remote else [])):
         if folder.exists() and any(folder.iterdir()):
             print(f"{folder} is not empty; choose a new directory.", file=sys.stderr)
             return 1
@@ -446,6 +496,57 @@ def main() -> int:
             settings["updates"] = "off"
             settings_path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
             keep(copy, f"copy: turn updates off\n\nSkill: centered-setup {version}", "2026-11-26T08:30:00-05:00")
+        if args.remote:
+            run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy)
+            run(["git", "remote", "add", "origin", str(remote)], copy)
+        if args.remote in ("kept", "gone"):
+            run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "moved", "--attested"], copy)
+            keep(copy, f"copy: kept somewhere private as well\n\nSkill: centered-setup {version}", "2026-12-01T08:30:00-05:00")
+            moments = re.search(r'version: "([^"]+)"', (copy / "skills/shared-moments/SKILL.md").read_text()).group(1)
+            log = Path("records") / "personhood" / "log" / "2026-12.jsonl"
+            dee = Path("records") / "personhood" / "people" / "deirdre-walsh.md"
+            maya = Path("records") / "personhood" / "people" / "maya-okafor.md"
+
+            def add_line(root: Path, relative: Path, line: str) -> None:
+                (root / relative).parent.mkdir(parents=True, exist_ok=True)
+                with (root / relative).open("a", encoding="utf-8") as lines:
+                    lines.write(line if line.endswith("\n") else line + "\n")
+
+            def change_cake(root: Path, line: str) -> None:
+                page = root / dee
+                page.write_text(page.read_text(encoding="utf-8").replace(CAKE_LINE, line, 1), encoding="utf-8")
+
+            if not args.shipped_samples:
+                add_line(copy, log, TEA)
+                keep(copy, f"moments: tea with Dee\n\nSkill: shared-moments {moments}", "2026-12-05T16:40:00-05:00")
+            run(["git", "push", "-q", "-u", "origin", "main"], copy)
+            if args.elsewhere:
+                other = copy.with_name(copy.name + "-elsewhere")
+                run(["git", "clone", "-q", str(remote), str(other)], copy.parent)
+                for key, value in (("user.name", "Sample Person"), ("user.email", "sample@example.invalid"),
+                                   ("commit.gpgsign", "false")):
+                    run(["git", "config", key, value], other)
+                add_line(other, log, COFFEE)
+                keep(other, f"moments: coffee with Maya\n\nSkill: shared-moments {moments}", "2026-12-12T11:10:00-05:00")
+                change_cake(other, CAKE_ELSEWHERE)
+                keep(other, f"people: another cake Dee likes\n\nSkill: people {records}", "2026-12-12T11:12:00-05:00")
+                run(["git", "push", "-q", "origin", "main"], other)
+                shutil.rmtree(other)
+            if args.elsewhere == "clash":
+                change_cake(copy, CAKE_HERE)
+                add_line(copy, log, WALK)
+                keep(copy, f"people: Dee cannot eat nuts, and a walk with her\n\nSkill: people {records}\n"
+                           f"Skill: shared-moments {moments}", "2026-12-13T15:20:00-05:00")
+            elif args.elsewhere == "both" or args.remote == "gone":
+                if args.shipped_samples:
+                    add_line(copy, log, WALK)
+                    keep(copy, f"moments: a walk with Dee\n\nSkill: shared-moments {moments}", "2026-12-13T15:20:00-05:00")
+                else:
+                    add_line(copy, maya, RUNNING_LINE)
+                    keep(copy, f"people: Maya is training for a half marathon\n\nSkill: people {records}",
+                         "2026-12-13T15:20:00-05:00")
+            if args.remote == "gone":
+                shutil.rmtree(remote)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

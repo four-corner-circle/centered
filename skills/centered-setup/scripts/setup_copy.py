@@ -30,6 +30,13 @@ Run from anywhere inside the copy.
         starts with change only by update. Refuses unless "look" finds the
         place safe for private records. Makes no commit.
 
+    setup_copy.py moved [--attested]
+        For a copy that is already set up and is now kept somewhere else:
+        it has gained a remote, lost one, or been pushed somewhere new.
+        Look again, and if the place is safe for private records, write
+        what was found to "privacy" in settings.json. Refuses, and writes
+        nothing, when it is not safe. Makes no commit.
+
 "look" prints one JSON object. Its "name" is the name of the repository the
 copy is kept in, when it has a remote, and "renamed" says whether that
 differs from "centered": a person may name their copy what they want the
@@ -48,14 +55,14 @@ GitHub is asked through the gh command when it is there. When it cannot
 answer, the script tries to read the remote without signing in; a repository
 that anyone can read is public wherever it is kept.
 
-"start" goes ahead for local-only and private. For unknown it goes ahead only
-with --attested, which records that the person has said, in so many words,
+"start" and "moved" go ahead for local-only and private. For unknown they go
+ahead only with --attested, which records that the person has said, in so many words,
 that the repository is private and secure.
 
 Exit codes:
   0  done
   1  already set up (manifest.json exists); nothing was changed
-  2  bad usage
+  2  bad usage, or "moved" in a copy that is not set up
   3  skills/catalog.json was not found; this does not look like Centered
   4  this place is not safe for private records; nothing was written
 """
@@ -245,7 +252,7 @@ def main() -> int:
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["look", "start"])
+    parser.add_argument("action", choices=["look", "start", "moved"])
     parser.add_argument("--updates", choices=["on", "off"])
     parser.add_argument("--telemetry", choices=["on", "off"])
     parser.add_argument(
@@ -269,12 +276,15 @@ def main() -> int:
         print(json.dumps(found, indent=2))
         return 0
 
-    if args.updates is None or args.telemetry is None:
+    if args.action == "start" and (args.updates is None or args.telemetry is None):
         print("start needs both --updates and --telemetry.", file=sys.stderr)
         return 2
-    if found["set_up"]:
+    if args.action == "start" and found["set_up"]:
         print("manifest.json already exists. Nothing was changed.", file=sys.stderr)
         return 1
+    if args.action == "moved" and not (found["set_up"] and (root / "settings.json").is_file()):
+        print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
+        return 2
     privacy = {"local-only": "local", "private": "checked"}.get(found["kind"])
     if privacy is None and found["kind"] == "unknown" and args.attested:
         privacy = "attested"
@@ -282,6 +292,15 @@ def main() -> int:
         print(json.dumps(found, indent=2))
         print("This place is not safe for private records. Nothing was written.", file=sys.stderr)
         return 4
+    if args.action == "moved":
+        path = root / "settings.json"
+        settings = json.loads(path.read_text(encoding="utf-8"))
+        changed = settings.get("privacy") != privacy
+        if changed:
+            settings["privacy"] = privacy
+            path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.json"] if changed else []}, indent=2))
+        return 0
 
     catalog = json.loads((root / "skills" / "catalog.json").read_text(encoding="utf-8"))
     source = catalog.get("repository", f"{ORGANIZATION}/centered")

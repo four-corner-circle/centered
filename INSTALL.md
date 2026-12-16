@@ -89,6 +89,10 @@ was. Nothing clears them until you ask.
   conversation and no update touches. The pages that came with your copy
   (`AGENTS.md`, `CLAUDE.md` and this one) stay as published and are kept
   current along with the skills.
+- **Use it from more than one place.** Your phone, your computer and
+  the daily checkup can all work on the same copy. Each one picks up
+  what the others saved before it starts and sends its own on as it
+  goes. You are never asked to save, commit or push.
 - **Leave.** Your copy is one repository and nothing is installed anywhere
   else. Delete it, and it is gone. If the assistant changed a setting of
   its own for you during setup, it told you which, and you can remove it

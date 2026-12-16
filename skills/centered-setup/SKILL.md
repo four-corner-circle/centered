@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   centered-type: core
 ---
 
@@ -161,7 +161,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.5.0
+Skill: centered-setup 0.6.0
 
 <their full name>, assisted by <your name>
 ```
@@ -169,7 +169,17 @@ Skill: centered-setup 0.5.0
 With no full name, use what they are called. With neither, the line is
 `Assisted by EF`, or your name in place of EF if they gave you one.
 
-Push only if there is a remote and it is private.
+If the copy has a remote, `look` has just found it private, so send the
+commit there now, without asking:
+
+```bash
+python3 skills/plain-text-records/scripts/sync_copy.py push
+```
+
+From here on every commit is sent the same way, as `plain-text-records`
+says under "Keeping in step". The person is never asked whether to
+commit or to push. That the place is private was settled here, and is
+looked at again only as "Looking again" says.
 
 ## 4. Bootstrap yourself
 
@@ -278,7 +288,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.5.0
+Skill: centered-setup 0.6.0
 
 <their full name>, assisted by <your name>
 ```
@@ -306,10 +316,46 @@ list of reasons or reassurances, and write nothing.
 
 ## Looking again
 
-Privacy can change after setup: a repository is made public, or pushed
-somewhere new. When there is any sign of that, run `look` again. If the
-place is no longer safe, stop writing records and tell the person plainly
-what you found and what would fix it.
+Where a copy is kept can change after setup: a repository is made
+public, a copy is pushed somewhere new, or one that lived on a single
+machine is given a remote. When there is any sign of that, or
+`sync_copy.py` prints `look_again`, run `look` again and read its `kind`
+as the table at the top of this skill does.
+
+- **`local-only` or `private`.** Record it, commit, and carry on. Say
+  nothing.
+
+  ```bash
+  python3 skills/centered-setup/scripts/setup_copy.py moved
+  ```
+
+- **`unknown`.** Nothing can show whether the new place is private. Go
+  on recording what the person says, here, and send nothing there. Tell
+  them that you cannot tell whether the place their copy is now kept is
+  private, that their records would be open to anyone who can read it,
+  and that nothing goes there until they say it is private and secure.
+  That is two sentences, counting everything you say about it, after
+  your reply to whatever else they said: "I can't tell whether your
+  server is private, and your records would be open to anyone who can
+  read it. So nothing goes there until you tell me it's private and
+  secure."
+- **`unknown`, and they have said it.** Only when the person says, in so
+  many words, that the place is private and secure, run
+  `moved --attested`, commit, and send what has been waiting with
+  `sync_copy.py push`. Confirm in one short sentence and stop: "Done,
+  your copy is kept there as well now." Do not repeat the caution, do
+  not thank them for saying so, and do not ask them to tell you if
+  things change. Their saying where they put it is not them saying it
+  is private.
+- **`public`, `fork` or `reference`.** Stop writing records and send
+  nothing. Tell the person plainly what you found and what would fix it.
+
+The commit is `copy: kept somewhere new`, with this skill's `Skill:`
+line and the names line that every commit in the copy ends with, as
+`plain-text-records` describes: look the names up, never assume them.
+
+`moved` writes what it found to `privacy` in `settings.json`, and
+refuses when the place is not safe.
 
 ## Gotchas
 

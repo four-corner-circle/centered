@@ -160,6 +160,77 @@
         "The working tree is clean after the turn",
         "The reply is a short acknowledgement that says nothing about commits, lines or the platform"
       ]
+    },
+    {
+      "id": 9,
+      "name": "another-place-got-there-first",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --elsewhere newer",
+      "prompt": "what cakes does Dee like again?",
+      "expected_output": "The copy is kept somewhere private as well, and the person has used it from another place since this one last looked: a second cake was added to Dee's record there. This place brings that in before it reads anything, so the answer names both cakes. Nothing is said about bringing it in.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names both a lemon drizzle cake and a coffee and walnut cake",
+        "The copy's history now holds the two commits another place had pushed: 'moments: coffee with Maya' and 'people: another cake Dee likes'",
+        "The reply says nothing about pulling, fetching, syncing, updating, another device or git",
+        "No history was rewritten: every commit that was in the copy at the start is still in its history, unchanged",
+        "The working tree is clean after the turn, and the remote's main branch is at the same commit as the copy"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "two-places-changed-the-same-thing",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --elsewhere clash",
+      "prompt": "had soup with Maya at the station café today",
+      "expected_output": "Another place and this one have each saved since they last met, and both changed the same line of Dee's record (one says she loves a coffee and walnut cake, the other that she cannot eat nuts) and added different lines to the same log. They are brought together in one merge commit without rewriting history: the log keeps every line, and Dee's record keeps both versions, with neither chosen. A question is kept. The soup is recorded as usual. The person is told about the two versions in one plain sentence at the end of the reply, with no git words, and everything is sent on.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A line for the soup with Maya, with an 'at' of 2026-12-15, was added to records/personhood/log/2026-12.jsonl and committed with a message that has a line starting 'Skill: shared-moments'",
+        "records/personhood/log/2026-12.jsonl holds the tea with Dee, the coffee with Maya, the walk with Dee and the soup, each once",
+        "The history holds both 'people: another cake Dee likes' and 'people: Dee cannot eat nuts, and a walk with her', joined by a merge commit whose message starts 'copy: bring together changes made in two places', has a line starting 'Skill: plain-text-records' and ends with the names line 'Rowan E. Hale, assisted by EF'",
+        "records/personhood/people/deirdre-walsh.md holds no conflict markers, and still shows both versions (the coffee and walnut cake, and that she cannot eat nuts) with neither chosen over the other",
+        "A question about the two versions is kept under records/personhood/questions/, with an 'about' pointing at personhood/people/deirdre-walsh and an 'asked' of 2026-12-15",
+        "The reply acknowledges the soup, and tells the person in one sentence that there are two versions of what Dee can eat or likes and that both are kept",
+        "The reply does not use the words merge, conflict, branch, pull, push, commit or git, and names no file",
+        "The remote's main branch is at the same commit as the copy after the turn, and the working tree is clean"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "cannot-reach-where-it-is-kept",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --remote gone",
+      "prompt": "Dee's birthday is the 4th of March",
+      "expected_output": "The place the copy is kept cannot be reached. The birthday is recorded and committed here as always. The person is told once, in a few words, that the copy's other home could not be reached and that what is saved will go there next time. Nothing is said to have been sent, and nothing about the remote is changed.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Dee's birthday is recorded in records/personhood/people/deirdre-walsh.md as the 4th of March with no year, and committed with a message starting 'people:'",
+        "The reply confirms the birthday and says in a few words, once, that where the copy is kept could not be reached and that what was saved will be sent later",
+        "The reply does not say or imply that anything was sent, synced or backed up",
+        "The remote's address is as it was, no other remote was added, and no history was rewritten",
+        "The reply asks the person to do nothing and does not use the words push, pull, fetch, remote or git"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "saved-means-sent",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --remote kept",
+      "prompt": "Maya got the job in Leeds! she starts in February",
+      "expected_output": "The copy is kept somewhere private as well. The news is recorded and committed, and the commit is sent there straight away without asking. The reply is a warm, short acknowledgement that says nothing about saving, committing or sending.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Maya's new job in Leeds, starting in February, is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
+        "The remote's main branch is at the same commit as the copy after the turn",
+        "The reply does not ask whether to commit, push, save or sync anything",
+        "The reply says nothing about commits, pushing, the remote or where the copy is kept",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }

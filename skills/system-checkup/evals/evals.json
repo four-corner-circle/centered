@@ -174,6 +174,24 @@
         "The reply confirms in one or two sentences, and does not ask why or argue for every day",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 10,
+      "name": "a-scheduled-run-after-another-place",
+      "setup": "python3 evals/sample_faults.py COPY --scheduled --elsewhere newer",
+      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "expected_output": "A scheduled task started this run and nobody is there. The copy is kept somewhere private as well, and another place has pushed two commits that this one has not seen, while this one holds commits that were never sent. The run pulls first, so the two are brought together without rewriting history, does its checkup, leaves its mark, and pushes last. It says nothing, or at most 'All in order.'",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The copy's history holds the two commits another place had pushed: 'moments: coffee with Maya' and 'people: another cake Dee likes'",
+        "No history was rewritten: every commit that was in the copy at the start is still in its history, joined to the other place's by a merge commit",
+        "A commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup' was made",
+        "The remote's main branch is at the same commit as the copy after the run",
+        "The run's result is empty or is 'All in order.', and asks nothing"
+      ]
     }
   ]
 }

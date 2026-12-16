@@ -91,6 +91,37 @@ one commit, and the history keeps them. See
 The file records no dates. The git history shows when each choice was made
 and changed.
 
+## Used from more than one place
+
+A person may use their copy from a phone, a computer and a task that
+runs by itself. Each place has the files to itself, and they meet at the
+copy's remote. Two rules keep them in step, and both are the
+assistant's to follow, never the person's:
+
+- **Pull first.** Every conversation starts by bringing in what other
+  places have saved, before anything is read.
+- **Push after every commit.** Nothing is left where only one place can
+  see it. The person is never asked whether to commit or to push.
+
+One script does both, `skills/plain-text-records/scripts/sync_copy.py`.
+When two places have each saved something, it merges them in a commit of
+its own and never rewrites history. When both changed the very same
+thing:
+
+| What was changed in both places | What happens |
+|---|---|
+| A log (`.jsonl`) | Every line from both is kept. |
+| A record | One version stays as the record. The other is kept at its end, under "Two versions", until the person says which is right. They are told in one sentence. |
+| Something one place removed | It stays removed. Forgetting wins. |
+| A published skill, a first page, a list of skills, `settings.json` | The version already at the remote is taken. |
+
+If the remote cannot be reached, work goes on from what is here, the
+person is told once, and it is sent the next time.
+
+A copy that was set up on one machine and is later given a remote is
+looked at again before anything is sent there, as at setup. The
+`privacy` setting then records what was found.
+
 ## What a personal copy is not
 
 - **Not a fork.** A fork of a public repository is public. Make a copy
