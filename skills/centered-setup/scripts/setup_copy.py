@@ -298,6 +298,13 @@ def main() -> int:
             for entry in sorted(catalog.get("skills", []), key=lambda e: e["name"])
         ],
     }
+    pages = [
+        {"path": page["path"], "source": source, "digest": page["digest"]}
+        for page in catalog.get("pages", [])
+        if isinstance(page, dict) and (root / str(page.get("path"))).is_file()
+    ]
+    if pages:
+        manifest["pages"] = pages
     settings = {
         "settings_version": "1",
         "updates": args.updates,
@@ -320,6 +327,8 @@ def main() -> int:
     )
     for entry in manifest["skills"]:
         read_only(root / "skills" / entry["name"])
+    for page in pages:
+        (root / page["path"]).chmod((root / page["path"]).stat().st_mode & ~0o222)
     print(
         json.dumps(
             {
@@ -329,6 +338,7 @@ def main() -> int:
                 "removed": ["skills/catalog.json"],
                 "settings": settings,
                 "skills_read_only": len(manifest["skills"]),
+                "pages_read_only": len(pages),
             },
             indent=2,
         )

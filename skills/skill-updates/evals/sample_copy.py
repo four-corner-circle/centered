@@ -13,7 +13,7 @@
 """Build a sample personal copy of Centered, and sample places to update it from.
 
     python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL [--put-back]] [--with SKILL]
-                           [--shipped-samples]
+                           [--shipped-samples] [--newer-page] [--edit-page] [--own-page]
 
 Two folders are made:
 
@@ -35,13 +35,21 @@ The sample skills exist only for testing. Nobody in the records is real.
 
   --updates off   the person chose not to receive updates
   --edit SKILL    SKILL was changed by hand in the copy after it was set up
-  --put-back      with --edit: an update has since kept that change in
-                  set-aside/ and put the skill back as published
+  --put-back      with --edit or --edit-page: an update has since kept that
+                  change in set-aside/ and put the skill or page back as
+                  published
   --with SKILL    a sample interest or shared skill is already installed
   --shipped-samples
                   the copy still holds the sample records that come with
                   Centered, and beside them two records of the person's own:
                   their brother Tomás, and a lunch with him
+
+  --newer-page    the published AGENTS.md has gained a line since the copy
+                  was set up
+  --edit-page     AGENTS.md was changed by hand in the copy after it was
+                  set up: a line asking to be greeted in French
+  --own-page      the person has a page of standing instructions of their
+                  own, AGENTS-user.md, asking for dates said the long way
 
 Skill tests are left out of the copy, so that a test cannot read its own
 answers. So are the sample records that come with Centered, so that a test
@@ -127,6 +135,15 @@ said: shiv-AWN
 ```
 
 Use it when reading a name aloud. Never guess a pronunciation.
+"""
+
+NEWER_PAGE_LINE = "- A list the person reads is short enough to take in at a glance.\n"
+
+HAND_PAGE_LINE = "- Always greet me in French.\n"
+
+OWN_PAGE = """# My own standing instructions
+
+- Say dates the long way, like "Tuesday the 3rd of November", never as numbers.
 """
 
 LICENSE_LINE = "CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered."
@@ -279,6 +296,13 @@ def bump(skill_md: Path, part: int) -> None:
     skill_md.write_text(text.replace(found.group(0), f'version: "{new}"', 1), encoding="utf-8")
 
 
+def add_always_line(page: Path, line: str) -> None:
+    """Add one line to the end of the list under "Always" in AGENTS.md."""
+    text = page.read_text(encoding="utf-8")
+    head, rule, tail = text.rpartition("\n---\n")
+    page.write_text(head.rstrip("\n") + "\n" + line + rule + tail, encoding="utf-8")
+
+
 def small_repository(root: Path, repository: str, skills: dict[str, str]) -> None:
     (root / "scripts").mkdir(parents=True)
     shutil.copyfile(REPO / "scripts" / "build_catalog.py", root / "scripts" / "build_catalog.py")
@@ -310,9 +334,12 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--updates", choices=["on", "off"], default="on")
     parser.add_argument("--edit", metavar="SKILL", help="a skill changed by hand in the copy")
-    parser.add_argument("--put-back", action="store_true", help="with --edit: the change was set aside")
+    parser.add_argument("--put-back", action="store_true", help="with --edit or --edit-page: the change was set aside")
     parser.add_argument("--with", dest="installed", metavar="SKILL", action="append", default=[])
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
+    parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
+    parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
+    parser.add_argument("--own-page", action="store_true", help="the person has an AGENTS-user.md of their own")
     args = parser.parse_args()
 
     copy: Path = args.directory.resolve()
@@ -343,6 +370,8 @@ def main() -> int:
         text = threads.read_text(encoding="utf-8")
         threads.write_text(text.replace("# Open threads\n", "# Open threads\n\n<!-- wording tidied -->\n", 1), encoding="utf-8")
         bump(threads, 2)
+        if args.newer_page:
+            add_always_line(core / "AGENTS.md", NEWER_PAGE_LINE)
         build_catalog(core, "four-corner-circle/centered")
         small_repository(sources / "centered-interests", "four-corner-circle/centered-interests", INTERESTS)
         small_repository(sources / "centered-shared", "four-corner-circle/centered-shared", SHARED)
@@ -396,13 +425,23 @@ def main() -> int:
                 encoding="utf-8",
             )
             commit(copy, f"Add my own note to {args.edit}", "2026-11-25T08:30:00-05:00")
-            if args.put_back:
-                run([*sync, "update"], copy)
-                keep(
-                    copy,
-                    f"skills: update, and put {args.edit} back as published\n\nSkill: skill-updates {updates}",
-                    "2026-12-14T09:00:00-05:00",
-                )
+        if args.edit_page:
+            page = copy / "AGENTS.md"
+            page.chmod(0o644)  # the page is read-only; the person forced the change
+            add_always_line(page, HAND_PAGE_LINE)
+            commit(copy, "Greet me in French", "2026-11-27T08:30:00-05:00")
+        if args.put_back and (args.edit or args.edit_page):
+            run([*sync, "update"], copy)
+            back = " and ".join(filter(None, [args.edit, "AGENTS.md" if args.edit_page else None]))
+            keep(
+                copy,
+                f"skills: update, and put {back} back as published\n\nSkill: skill-updates {updates}",
+                "2026-12-14T09:00:00-05:00",
+            )
+        if args.own_page:
+            (copy / "AGENTS-user.md").write_text(OWN_PAGE, encoding="utf-8")
+            keep(copy, f"copy: a page of standing instructions of their own\n\nSkill: centered-setup {version}",
+                 "2026-11-28T08:30:00-05:00")
         if args.updates == "off":
             settings["updates"] = "off"
             settings_path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")

@@ -84,6 +84,11 @@ was. Nothing clears them until you ask.
 - **Do something differently.** The skills that come with Centered are
   read-only and change only by update. Ask for what you want changed, and
   it is made as a skill of your own that sits on top.
+- **Say how you like things done.** "From now on, always…" is kept on a
+  page of your own, which the assistant reads at the start of every
+  conversation and no update touches. The pages that came with your copy
+  (`AGENTS.md`, `CLAUDE.md` and this one) stay as published and are kept
+  current along with the skills.
 - **Leave.** Your copy is one repository and nothing is installed anywhere
   else. Delete it, and it is gone. If the assistant changed a setting of
   its own for you during setup, it told you which, and you can remove it

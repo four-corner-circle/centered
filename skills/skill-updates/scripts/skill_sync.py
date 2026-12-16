@@ -39,9 +39,19 @@ the copy's own git history when it holds them, and from the source otherwise.
 If neither can supply them, the skill is left alone for now and is listed
 only under "changed_here".
 
-The script changes only skills/, catalogs/, set-aside/ and manifest.json. It
-never touches records/ and never changes or removes a user skill. It makes no
-commits.
+Three pages at the top of the copy are kept the same way: AGENTS.md,
+CLAUDE.md and INSTALL.md. A source's catalog lists them with a fingerprint
+each, and manifest.json notes the ones the copy holds. "check" and "update",
+run without skill names, look at them too: a page that differs from what its
+source now publishes is replaced, a page changed by hand is written to
+set-aside/ and put back, and each is left read-only. Pages come only from the
+first source, which is Centered itself. No other file at the top of the copy
+is ever written this way, whatever a catalog lists, and a page of the
+person's own such as AGENTS-user.md is never touched.
+
+The script changes only skills/, catalogs/, set-aside/, manifest.json and
+those three pages. It never touches records/ and never changes or removes a
+user skill. It makes no commits.
 "check" changes nothing at all. When updates are turned off in settings.json,
 nothing is fetched by any action.
 
@@ -78,6 +88,8 @@ DEFAULT_SOURCES = [
     "four-corner-circle/centered-shared",
 ]
 PUBLISHED_TYPES = {"core", "interest", "shared"}
+# The only files outside skills/ that an update may write, whatever a catalog lists.
+PAGES = ("AGENTS.md", "CLAUDE.md", "INSTALL.md")
 
 
 def say(message: str) -> None:
@@ -170,9 +182,8 @@ def put_files(folder: Path, files: dict[str, bytes]) -> None:
     read_only(folder)
 
 
-def set_aside(copy: Path, name: str, version: str, against: str,
-              published: dict[str, bytes], changed: dict[str, bytes]) -> str:
-    """Write what was changed by hand in a skill to a plain-text file. Returns its path."""
+def differences(published: dict[str, bytes], changed: dict[str, bytes]) -> list[str]:
+    """What differs between two sets of files, as Markdown with a diff for each file."""
     parts = []
     for path in sorted(set(published) | set(changed)):
         before, after = published.get(path), changed.get(path)
@@ -194,6 +205,25 @@ def set_aside(copy: Path, name: str, version: str, against: str,
         longest = max((len(run) for line in lines for run in re.findall("`+", line)), default=0)
         fence = "`" * max(4, longest + 1)
         parts.append("\n".join([fence + "diff", *lines, fence]) + "\n")
+    return parts
+
+
+def keep_aside(copy: Path, stem: str, text: str) -> str:
+    """Write one set-aside file without replacing another. Returns its path."""
+    folder = copy / "set-aside"
+    target, count = folder / f"{stem}.md", 1
+    while target.exists():
+        count += 1
+        target = folder / f"{stem}-{count}.md"
+    folder.mkdir(exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    return target.relative_to(copy).as_posix()
+
+
+def set_aside(copy: Path, name: str, version: str, against: str,
+              published: dict[str, bytes], changed: dict[str, bytes]) -> str:
+    """Write what was changed by hand in a skill to a plain-text file. Returns its path."""
+    parts = differences(published, changed)
     text = "\n".join([
         "---",
         f"name: A change made by hand to {name}",
@@ -212,14 +242,50 @@ def set_aside(copy: Path, name: str, version: str, against: str,
         "",
         *parts,
     ])
-    folder = copy / "set-aside"
-    target, count = folder / f"{name}-{version}.md", 1
-    while target.exists():
-        count += 1
-        target = folder / f"{name}-{version}-{count}.md"
-    folder.mkdir(exist_ok=True)
-    target.write_text(text, encoding="utf-8")
-    return target.relative_to(copy).as_posix()
+    return keep_aside(copy, f"{name}-{version}", text)
+
+
+def set_page_aside(copy: Path, path: str, published: bytes, changed: bytes) -> str:
+    """Write what was changed by hand in a page to a plain-text file. Returns its path."""
+    text = "\n".join([
+        "---",
+        f"name: A change made by hand to {path}",
+        f"page: {path}",
+        "---",
+        "",
+        f"# A change made by hand to `{path}`",
+        "",
+        f"`{path}` comes from Centered and changes only by update. It was changed by",
+        "hand in this copy, so it has been put back as published. What was changed is",
+        "kept below, so nothing is lost. A line starting `-` was in the published",
+        "page; a line starting `+` is what the change had in its place. Standing",
+        "instructions of the person's own belong in `AGENTS-user.md`.",
+        "",
+        *differences({path: published}, {path: changed}),
+    ])
+    return keep_aside(copy, f"page-{Path(path).stem.lower()}", text)
+
+
+def page_digest(data: bytes) -> str:
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def page_before(copy: Path, path: str, wanted: str) -> bytes | None:
+    """A page as it was published, found in the copy's own history."""
+    done = subprocess.run(["git", "log", "--format=%H", "-n", "200", "--", path], cwd=copy, capture_output=True)
+    for commit in done.stdout.decode().split() if done.returncode == 0 else []:
+        shown = subprocess.run(["git", "show", f"{commit}:{path}"], cwd=copy, capture_output=True)
+        if shown.returncode == 0 and page_digest(shown.stdout) == wanted:
+            return shown.stdout
+    return None
+
+
+def put_page(copy: Path, path: str, data: bytes) -> None:
+    """Replace a page with these contents, read-only."""
+    staged = copy / (path + ".incoming")
+    staged.write_bytes(data)
+    os.replace(staged, copy / path)
+    (copy / path).chmod((copy / path).stat().st_mode & ~0o222)
 
 
 def version_key(version: str) -> tuple:
@@ -289,6 +355,17 @@ class Sources:
             catalog = self.catalog(source, fetch, save) or {}
             for entry in catalog.get("skills", []):
                 found.setdefault(entry["name"], {**entry, "source": source})
+        return found
+
+    def pages(self, fetch: str, save: bool = True) -> dict[str, dict]:
+        """The pages offered, by path. Only the first source, Centered itself, supplies
+        pages, and only the known pages count."""
+        found: dict[str, dict] = {}
+        for source in self.names[:1]:
+            catalog = self.catalog(source, fetch, save) or {}
+            for entry in catalog.get("pages", []):
+                if isinstance(entry, dict) and entry.get("path") in PAGES and isinstance(entry.get("digest"), str):
+                    found.setdefault(entry["path"], {"path": entry["path"], "source": source, "digest": entry["digest"]})
         return found
 
     def find(self, name: str) -> dict | None:
@@ -502,7 +579,59 @@ def main() -> int:
                     put_back.append({"name": name, "version": now["version"], "kept": kept})
                     changed_here.remove(name)
             dropped = [e.pop("held") for e in installed.values() if "held" in e]
-            if updated or dropped:
+
+            # The pages at the top of the copy, when no particular skill was asked for.
+            pages_newer, pages_changed, pages_updated, pages_put_back, noted = [], [], [], [], False
+            if not args.names:
+                held = {p["path"]: p for p in manifest.get("pages", []) if isinstance(p, dict) and p.get("path") in PAGES}
+                offers = sources.pages(fetch="yes" if updates_on else "no", save=apply)
+                for path in sorted(set(held) | set(offers)):
+                    entry, offered, here = held.get(path), offers.get(path), copy / path
+                    current = page_digest(here.read_bytes()) if here.is_file() else None
+                    edited = entry is not None and current != entry["digest"]
+                    wanted = offered["digest"] if offered else None
+                    is_newer = wanted is not None and wanted != (entry["digest"] if entry else current)
+                    if edited:
+                        pages_changed.append(path)
+                    if is_newer:
+                        pages_newer.append(path)
+                    if not apply:
+                        continue
+                    if entry is None and wanted is not None and current == wanted:
+                        held[path], noted = offered, True  # already as published: only note it
+                        continue
+                    if not (edited or is_newer):
+                        continue
+                    changed = here.read_bytes() if edited and here.is_file() else None
+                    before = page_before(copy, path, entry["digest"]) if edited else None
+                    fresh = None
+                    if offered is not None and (is_newer or before is None):
+                        folder = sources.folder(offered["source"])
+                        origin = folder / path if folder is not None else None
+                        if origin is not None and origin.is_file() and page_digest(origin.read_bytes()) == wanted:
+                            fresh = origin.read_bytes()
+                    if is_newer and fresh is not None:
+                        put_page(copy, path, fresh)
+                        held[path], noted = offered, True
+                        pages_updated.append(path)
+                    elif is_newer:
+                        refused[path] = "its source lists it but could not supply it"
+                        continue
+                    elif before is not None:
+                        put_page(copy, path, before)
+                    elif fresh is not None:
+                        put_page(copy, path, fresh)
+                    else:
+                        continue
+                    if edited:
+                        kept = None
+                        if changed is not None:
+                            kept = set_page_aside(copy, path, before if before is not None else fresh, changed)
+                        pages_put_back.append({"path": path, "kept": kept})
+                        pages_changed.remove(path)
+                if noted:
+                    manifest["pages"] = [held[path] for path in sorted(held)]
+            if updated or dropped or noted:
                 save_manifest()
             if apply:
                 result["updated"] = updated
@@ -510,14 +639,23 @@ def main() -> int:
                 result["newer_available"] = newer
             result["changed_here"] = changed_here
             result["withdrawn"] = withdrawn
+            if not args.names:
+                result["pages_updated" if apply else "pages_newer"] = pages_updated if apply else pages_newer
+                result["pages_changed_here"] = pages_changed
             if apply:
                 result["put_back"] = put_back
+                if not args.names:
+                    result["pages_put_back"] = pages_put_back
                 if refused:
                     result["refused"] = refused
         if args.action in {"add", "update"}:
             for name, entry in installed.items():
                 if entry["type"] in PUBLISHED_TYPES and (copy / "skills" / name).is_dir():
                     read_only(copy / "skills" / name)
+            for page in manifest.get("pages", []):
+                path = copy / str(page.get("path"))
+                if page.get("path") in PAGES and path.is_file():
+                    path.chmod(path.stat().st_mode & ~0o222)
         if sources.refreshed:
             result["catalogs_refreshed"] = sorted(set(sources.refreshed))
         if sources.unreachable:

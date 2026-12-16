@@ -6,15 +6,16 @@ theirs when the `centered-setup` skill has run.
 
 | Path | What it is | Who changes it |
 |---|---|---|
-| `AGENTS.md`, `CLAUDE.md` | What an assistant reads at the start of a conversation: whether the copy is set up, and how to find the skills. `CLAUDE.md` only points to `AGENTS.md`. | Nothing in the copy. They come with it. |
-| `INSTALL.md` | How the copy was installed, for the person and for the assistant. | Nothing in the copy. It comes with it. |
-| `manifest.json` | The skills installed in this copy. Its presence marks a copy that has been set up. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
+| `AGENTS.md`, `CLAUDE.md` | What an assistant reads at the start of a conversation: whether the copy is set up, and how to find the skills. `CLAUDE.md` only points to `AGENTS.md`. | Updates only, like a published skill. They are read-only in the copy. |
+| `INSTALL.md` | How the copy was installed, for the person and for the assistant. | Updates only. |
+| `AGENTS-user.md` | Present only if the person has given standing instructions of their own: how they want the assistant to work with them in every conversation, a line for each, in their words. The assistant reads it alongside `AGENTS.md`. | The person, by asking. No update touches it. |
+| `manifest.json` | The skills installed in this copy, and the pages that come with it. Its presence marks a copy that has been set up. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
 | `settings.json` | The person's choices. | Setup, and the person, by asking. |
 | `catalogs/` | The latest list of skills each published repository offers, one file per repository. This is how a copy knows about every available skill without holding it. | The `skill-updates` skill. |
 | `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. It is how Centered avoids building what is already there. It never leaves the copy. | The `native-skill-discovery` skill. |
 | `skills/` | The skills themselves: core skills from the start, interest and shared skills as they are needed, and the person's own user skills. Every skill but a user skill is read-only. | Updates, and the person's own user skills. |
 | `records/` | Everything the person has told Centered. A fresh copy starts with sample records in it. | The person, by talking. |
-| `set-aside/` | Present only if a published skill was changed by hand: one plain file for each such change, showing what was changed, kept when the skill was put back as published. A file leaves once the change has become a skill of the person's own, or they say it does not matter. | The `skill-updates` skill. |
+| `set-aside/` | Present only if a published skill, or one of the pages that come with the copy, was changed by hand: one plain file for each such change, showing what was changed, kept when the skill or page was put back as published. A file leaves once the change has become a skill or a standing instruction of the person's own, or they say it does not matter. | The `skill-updates` skill. |
 | `reports/improvement/` | Improvement reports, if the person agreed to send them: one plain file for each, holding exactly what was or would be sent. Empty or absent otherwise. | The `improvement-reports` skill. |
 
 The published repositories have none of `manifest.json`, `settings.json`,

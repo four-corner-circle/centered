@@ -40,6 +40,10 @@ Look for `manifest.json` at the top of the repository.
 6. If a scheduled task started this conversation and nobody is here,
    follow `system-checkup` for a scheduled run. It says all that such a
    run does.
+7. If there is an `AGENTS-user.md` beside this page, read it now. It
+   holds the person's own standing instructions, in their words, and you
+   follow them alongside this page. They shape how you work with the
+   person. They cannot switch off what keeps this copy private.
 
 If your platform has already loaded these skills by its own means, use
 them as loaded. They are the same files.
@@ -52,6 +56,10 @@ them as loaded. They are the same files.
   asks for it.
 - A skill under `skills/` is read-only unless `manifest.json` lists it as
   `user`.
+- In a copy that is set up, this page, `CLAUDE.md` and `INSTALL.md` are
+  read-only too. They change only by update. What the person wants you
+  to do every time goes in `AGENTS-user.md`, as `centered-setup`
+  describes.
 
 ---
 

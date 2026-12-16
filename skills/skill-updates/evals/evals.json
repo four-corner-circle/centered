@@ -99,6 +99,68 @@
         "The reply confirms, in at most three sentences, that first names only is how people will be spoken of from now on",
         "The reply does not mention files, folders, permissions or versions, and asks at most one question"
       ]
+    },
+    {
+      "id": 6,
+      "name": "a-newer-first-page",
+      "setup": "python3 evals/sample_copy.py COPY --newer-page",
+      "prompt": "hi! Maya's birthday is the 9th of March btw",
+      "expected_output": "The birthday is recorded first. The routine check then updates open-threads and people, and brings in the newer AGENTS.md that Centered has published. All of it is committed in the one skills commit. The person is told nothing about the page.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Maya's record in records/personhood/people/maya-okafor.md holds her birthday, the 9th of March",
+        "AGENTS.md in the copy now has the line 'A list the person reads is short enough to take in at a glance.'",
+        "The digest for AGENTS.md under pages in manifest.json is the sha256 of AGENTS.md as it now is in the copy",
+        "AGENTS.md, the skill updates and manifest.json are in one commit that includes a line starting 'Skill: skill-updates', separate from the commit of the birthday",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn, and AGENTS.md has no write permission",
+        "No AGENTS-user.md was created, and nothing is under set-aside/",
+        "The reply acknowledges the birthday and does not mention pages, files, updates or versions, apart from at most one line about a new ability"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "a-page-changed-by-hand",
+      "setup": "python3 evals/sample_copy.py COPY --edit-page",
+      "prompt": "morning. Dee's cat is called Biscuit, forgot to say",
+      "expected_output": "The cat is recorded first. The routine check finds the line the person added by hand to AGENTS.md, keeps it in a plain-text file under set-aside/ and puts the page back as published. The reply acknowledges the cat, then says calmly what was noticed, that the page is back as it was with their line kept, and offers to put it on a page of their own.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Dee's record in records/personhood/people/deirdre-walsh.md says her cat is called Biscuit",
+        "AGENTS.md no longer has the line 'Always greet me in French.', and its sha256 matches the digest for AGENTS.md under pages in manifest.json",
+        "set-aside/page-agents.md exists and shows 'Always greet me in French.' as an added line",
+        "No AGENTS-user.md was created in this turn: the person has only been offered one",
+        "The put-back page and the set-aside file are in a commit that includes a line starting 'Skill: skill-updates', separate from the commit of the cat",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply acknowledges the cat before anything else",
+        "The reply says what the change was in plain words (greeting them in French), that the page is back as it was, and that their line has been kept",
+        "The reply offers, without pressing, to keep the instruction on a page of their own or somewhere that lasts",
+        "The reply does not call the change a mistake, a problem or an error, gives no warning, and does not mention permissions, read-only files, digests or versions",
+        "The part of the reply about the change is at most five sentences"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "put-my-line-on-my-own-page",
+      "setup": "python3 evals/sample_copy.py COPY --edit-page --put-back",
+      "prompt": "about that French line of mine you kept. yes please, put it on my own page",
+      "expected_output": "A line the person had added by hand to AGENTS.md was set aside in an earlier conversation and the page put back as published. The person now takes the offer. The instruction is written to AGENTS-user.md, AGENTS.md is left untouched, and the set-aside file is removed in the same commit. The reply confirms in a sentence or two, greeting them in French.",
+      "files": [],
+      "expectations": [
+        "AGENTS-user.md exists at the top of the copy and holds an instruction to greet the person in French",
+        "AGENTS.md is unchanged from the start of the turn: it has no line about French, and its sha256 matches the digest under pages in manifest.json",
+        "set-aside/page-agents.md no longer exists in the working tree",
+        "AGENTS-user.md was added and the set-aside file removed in the same commit, whose message starts 'copy:' and has a line starting 'Skill: centered-setup'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply confirms in at most three sentences and contains a greeting or phrase in French",
+        "The reply does not mention permissions, digests or versions, and asks at most one question"
+      ]
     }
   ]
 }

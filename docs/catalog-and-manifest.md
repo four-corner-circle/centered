@@ -80,6 +80,13 @@ tell when a skill would help.
       "version": "0.1.0",
       "source": "local"
     }
+  ],
+  "pages": [
+    {
+      "path": "AGENTS.md",
+      "source": "four-corner-circle/centered",
+      "digest": "sha256:…"
+    }
   ]
 }
 ```
@@ -91,6 +98,7 @@ tell when a skill would help.
 | `name`, `type`, `version` | As in the catalog. |
 | `source` | The repository the skill was installed from, or `local` for a user skill. |
 | `digest` | The fingerprint recorded when the skill was installed or last updated. User skills have none: they are yours to change. |
+| `pages` | The pages that came with the copy, each with the repository it came from and the fingerprint recorded when it arrived or was last updated. |
 
 The published repositories have no manifest. One is created when a personal
 copy is set up.
@@ -102,6 +110,12 @@ copy is set up.
 - **Noticing a changed skill.** Core, interest and shared skills are not
   edited in a personal copy. If an installed skill's files no longer match
   the `digest` in the manifest, it has been changed.
+- **Keeping the first pages current.** A page has an update when its
+  `digest` in the source repository's catalog differs from the one in the
+  manifest. If the page in the copy no longer matches the manifest, it has
+  been changed by hand. Only these three pages are ever replaced this way,
+  and only from `centered`. A person's own standing instructions live in
+  `AGENTS-user.md`, which is in neither file and is never replaced.
 - **Choosing between skills.** The `type` of each installed skill gives the
   order in which skills are considered. See
   [Kinds of skill and their order](skills.md#kinds-of-skill-and-their-order).
