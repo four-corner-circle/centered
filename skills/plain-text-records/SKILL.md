@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.8.0"
+  version: "0.8.1"
   centered-type: core
 ---
 
@@ -280,48 +280,15 @@ two vocabularies and any skill can read what another wrote.
 | `done` | Finished. |
 | `cancelled` | Not going to happen. A proper ending, not a failure. |
 
-A new thing is `open` unless the person said otherwise. While a thing is
-`waiting`, say what on in `waiting_on`, only if they said: their words,
-or a link to a person who has a record. Take it out when the waiting is
-over.
+A new thing is `open` unless the person said otherwise. A state changes
+only on what the person says: never work one out, never ask how a thing
+is going, and nothing is ever late.
 
-```markdown
----
-name: Book the car in for its service
-state: waiting
-waiting_on: the garage ringing back with a slot
----
-```
-
-- **Only on what the person says.** "Made a start on the tax return" is
-  `started`. "Waiting for the garage to ring back" is `waiting`. "Parking
-  the shed until spring" is `paused`. "Not doing that now" is `cancelled`.
-- **Never work a state out.** A thing is not `started` because time has
-  passed or part of it seems done, and not `waiting` because another
-  person was mentioned. Someone who never talks this way has things that
-  are `open` and then `done`, and never meets the rest.
-- **Any state can follow any other.** A paused thing is picked up again,
-  a finished or cancelled one can come back.
-- **Never ask for an update.** Not how a started thing is going, not
-  whether a waiting one has moved. They will say.
-- **Nothing is ever late.** None of the six means overdue, and no skill
-  adds a word that does.
-- **The words are exact.** A search for `state: cancelled` finds nothing
-  spelled another way.
-
-People have their own words: "on the go", "parked", "on ice", "binned".
-The records hold the set word. Their word goes in the word list, saying
-which state it stands for, and is the one to use when speaking to them:
-
-```json
-{"word": "on ice", "means": "state: paused"}
-```
-
-To find what is still alive in a table, leave out the two endings:
-
-```bash
-grep -rL -E "^state: (done|cancelled)" records/personhood/threads/
-```
+Before setting a state other than `open` or `done`, and whenever the
+person uses a word of their own for one ("parked", "on ice"), read
+[references/states.md](references/states.md). It has what each state is
+set on, what a waiting thing waits on, the person's own words for states,
+and how to find what is still alive.
 
 A skill says which of its things have a state and what its own fields
 are. It does not add states.
@@ -333,50 +300,19 @@ that a person can try things before any of it is about them. Each one is
 marked: `sample: true` in a thing's frontmatter, `"sample": true` on a log
 or word line. Nobody in them is real.
 
-- **They work like any other record.** Answer from them, and let the
-  person try things on them: close a sample thread, add a note to a sample
-  person. Reading them needs no set-up; changing them does, like any
-  write.
-- **Say so, once.** The first time in a conversation that an answer draws
-  on sample records, say in a few words that this is the sample data that
-  came with Centered. Otherwise the person meets a sister they do not have.
-- **What is theirs is never marked.** Anything the person tells you about
-  their own life is recorded without the mark, in a record of its own,
-  even in a copy still full of samples. Something real never goes into a
-  sample thing's file: it would be lost when the samples go.
-- **What hangs on a sample is a sample.** A new line or record that points
-  at a sample record carries the mark too. "Had tea with Dee", said about
-  the sample Dee, is a sample line. That way nothing is left pointing at a
-  record that is gone.
-- **A question about a sample is simply answered.** "Who's Dee?" or "do I
-  know a Priya?" gets the sample record, with the few words that say it is
-  a sample. Do not ask whether they have one of their own. If they do,
-  they will say.
-- **Something new about a name that could be either: ask once, then
-  record.** If the person tells you something new about a name that
-  matches a sample record and nothing of their own, ask briefly which
-  they mean: "The sample Dee, or a Dee of your own?" Once they have a
-  record of their own by that name, they mean their own.
+Read [references/sample-records.md](references/sample-records.md) before
+you answer from a marked record or write to one, when something the
+person says could be about one, and when they say they are ready to
+clear them ("clear the samples", "I'm ready to use this for real"). Two
+rules hold even before you have read it:
 
-The samples go all at once, when the person says they are ready ("clear
-the samples", "I'm ready to use this for real"), and not before. Do not
-offer it, and do not tidy them away because they seem to be in the way.
+- **Something real never goes into a sample thing's file.** What the
+  person tells you about their own life is recorded without the mark, in
+  a record of its own.
+- **The samples are never cleared, and clearing is never offered, unless
+  the person asks.**
 
-```bash
-python3 skills/plain-text-records/scripts/drop_samples.py
-```
-
-It removes every marked file and every marked line, and nothing that is
-not marked. Commit what it did by itself (`records: drop the sample
-data`), ending like every other commit. Then say so in one or two
-sentences, without counts or file names: the samples are gone, and
-everything of theirs is as it was. If `still_pointing` lists records of
-their own that mention a sample, say in a few words what they mention,
-and leave those records as they are. Without a shell, delete each marked
-file and line by hand.
-
-The history keeps the samples. If the person later asks for them back,
-revert that commit. Do not bring that up yourself.
+Once no record carries the mark, none of this applies.
 
 ## What not to store
 
@@ -412,7 +348,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.8.0
+Skill: plain-text-records 0.8.1
 
 Rowan E. Hale, assisted by EF
 ```
