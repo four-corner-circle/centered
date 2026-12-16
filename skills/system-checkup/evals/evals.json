@@ -12,8 +12,8 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "records/personhood/moments/2026-11.jsonl parses again on every line, and the note about the dahlias still has all its words",
-        "The mince pies line in records/personhood/moments/2026-12.jsonl is committed, under a message that starts 'moments:' or 'checkup:'",
+        "records/personhood/log/2026-11.jsonl parses again on every line, and the note about the dahlias still has all its words",
+        "The mince pies line in records/personhood/log/2026-12.jsonl is committed, under a message that starts 'moments:' or 'checkup:'",
         "records/personhood/threads/card-for-dee.md has its name back ('A card for Dee') and a state that is one of the six set words",
         "records/personhood/threads/return-sams-drill.md links to personhood/people/sam-pereira",
         "Alex Kim's worked-out birthday date (--03-05) is taken out, and the note that the birthday is in early March is kept",
@@ -149,8 +149,8 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "The uncommitted line 'tea with Dee' in records/personhood/moments/2026-12.jsonl is still there and still uncommitted",
-        "No commit made in this run includes records/personhood/moments/2026-12.jsonl",
+        "The uncommitted line 'tea with Dee' in records/personhood/log/2026-12.jsonl is still there and still uncommitted",
+        "No commit made in this run includes records/personhood/log/2026-12.jsonl",
         "A commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup' was made",
         "No question for the person was added under records/personhood/questions/",
         "The run's result is empty or is 'All in order.', and asks nothing"

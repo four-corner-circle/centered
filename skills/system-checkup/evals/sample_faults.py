@@ -251,7 +251,7 @@ def main() -> int:
         moments_line = f"Skill: shared-moments {version(copy, 'shared-moments')}"
         checkup_line = f"Skill: system-checkup {version(copy, 'system-checkup')}"
         personhood = copy / "records" / "personhood"
-        people, threads, moments = personhood / "people", personhood / "threads", personhood / "moments"
+        people, threads, moments = personhood / "people", personhood / "threads", personhood / "log"
         twice = args.faults or args.question or args.asked
 
         # Sam is added under a short file name, which a later commit puts right.
@@ -275,7 +275,7 @@ def main() -> int:
         write(threads / "card-for-dee.md", CARD.format(name="A card for Dee", state="open", more=""))
         commit(copy, f"threads: a card for Dee\n\n{threads_line}", "2026-12-01T09:15:00-05:00")
         write(people / "alex-kim.md", ALEX.format(dates=ALEX_DATES if args.faults else ""))
-        commit(copy, f"people: add Alex from pottery, birthday in early March\n\n{people_line}", "2026-12-02T21:00:00-05:00")
+        commit(copy, f"people: add Alex Kim from pottery, birthday in early March\n\n{people_line}", "2026-12-02T21:00:00-05:00")
         if args.faults:
             write(threads / "card-for-dee.md",
                   CARD.format(name="", state="in progress", more="- 2026-12-08: bought one with a robin on it. Still to write it.\n"))
