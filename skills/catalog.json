@@ -13,10 +13,10 @@
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:60680821015526ef551b6dd8f172ce5fbc2297d0a997a432389368a59f573264"
+      "digest": "sha256:2d082580a777175165e1db22bc12b5406aa0330dedc2e353f124ae6d4bfa76b9"
     },
     {
       "name": "open-threads",

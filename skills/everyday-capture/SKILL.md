@@ -3,7 +3,7 @@ name: everyday-capture
 description: Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -67,7 +67,8 @@ Go down this list and stop at the first that fits.
    follow `skill-finder`.
 
 For parts of life that have no skill yet, name the interest folder with a
-plain word for that part of life: `health`, `home`, `car`, `food`.
+plain word for that part of life: `health`, `home`, `car`, `food`. Things
+the person means to do go in `tasks`, whatever they are about.
 
 ### Things still to come
 
@@ -77,19 +78,14 @@ things to come.
 
 - If it is something between the person and someone in their life, it is
   an open thread: follow `open-threads`.
-- Otherwise, until a skill for it arrives, keep it as a thing in a `plans`
-  table of the area it belongs to:
+- Otherwise it is placed by the list above, like anything else. Something
+  they mean to do is a task, and tasks are an interest like any other: the
+  skill for it decides the shape. If that skill is not here yet, start the
+  interest as `plain-text-records` describes and follow `skill-finder`.
 
-  ```markdown
-  ---
-  name: Ring the plumber about the boiler
-  state: open
-  ---
-  ```
-
-  Add `when` only if the person gave a date or time. `state` is `open`,
-  `done` or `let go`. When they later say it is done, change the state
-  and write the happening.
+Until a skill gives it a shape, a thing to come is kept as a thing, in a
+file of its own, never as a line in a log. Give it a `when` only if the
+person gave a date or time.
 
 Never add a deadline, a priority or a reminder they did not ask for.
 

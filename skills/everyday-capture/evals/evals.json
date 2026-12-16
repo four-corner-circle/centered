@@ -15,7 +15,7 @@
         "Lunch with Maya is one line in records/personhood/log/2026-12.jsonl, dated 2026-12-15, with Maya in 'with'",
         "Maya's new job at the museum is recorded on her record, and is not repeated in the lunch's log line",
         "The dentist visit is a happening under records/interests/, with 'at' as 2026-12-15T09:00:00-05:00, saying there were no fillings",
-        "Ringing the plumber about the boiler is recorded as something still to do with state 'open', not as a happening, and has no date or deadline",
+        "Ringing the plumber about the boiler is recorded as a thing in a file of its own under records/interests/tasks/, not as a line in a log, and has no date or deadline",
         "There are at least three new commits, one each for the dentist, Maya and the plumber, and each includes a line starting 'Skill:'",
         "The working tree is clean after the turn",
         "The reply is at most three sentences and does not list what was recorded where",
