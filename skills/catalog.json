@@ -5,10 +5,10 @@
     {
       "name": "tasks",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do (\"I need to\", \"I should\", \"must remember to\", \"gotta\"), says they have done, finished, dropped or changed their mind about one, mentions one again, or asks what they have to do, what is on their plate or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.",
       "path": "skills/tasks",
-      "digest": "sha256:265d4e9b9cd41cebe994188ff26f796494dccb76291a936ba6f63f8887b1c0b9"
+      "digest": "sha256:f244d9d93f52d2eb74368ae796321c7b37f71afa4ed88373eaf8f4295679213a"
     }
   ]
 }

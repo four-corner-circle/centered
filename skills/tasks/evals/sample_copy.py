@@ -23,8 +23,8 @@ copy would receive it.
 
     --tasks     adds ten invented tasks still open and one that is done
     --bare      leaves the tasks skill out altogether, for comparison. With
-                --tasks, the same things to do are written the way Centered
-                keeps them when no skill for them is installed.
+                --tasks, the same things to do are written as plain things in
+                the folders of the areas they are about.
     --centered  a checkout of four-corner-circle/centered. Defaults to the
                 CENTERED_REPO environment variable, then to a folder named
                 "centered" beside this repository.

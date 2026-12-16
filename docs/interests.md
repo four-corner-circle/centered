@@ -39,7 +39,15 @@ Three rules keep this working:
    and the pieces that remain still work.
 
 A base skill says plainly what it leaves out, so that it does not grow
-those abilities by accident and a later piece can add them cleanly.
+those abilities by accident and a later piece can add them cleanly. When
+the person does one of those things, the base keeps what they said in
+plain words and hands over to `skill-finder`.
+
+Each further skill names its base in `centered-enhances`. Its description
+says when it is wanted, and that is the sign that brings it in. "Skills
+that start light and grow" in Centered's
+[`docs/skills.md`](https://github.com/four-corner-circle/centered/blob/main/docs/skills.md)
+has the rule in full.
 
 ## Set names in the records, the person's names in conversation
 

@@ -3,7 +3,7 @@ name: tasks
 description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says they have done, finished, dropped or changed their mind about one, mentions one again, or asks what they have to do, what is on their plate or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -48,7 +48,7 @@ Write it down at once: one file, one commit.
 ```
 tasks: ring the plumber about the boiler
 
-Skill: tasks 0.1.0
+Skill: tasks 0.1.1
 ```
 
 - **Ask nothing.** Not when, not how urgent, not which comes first. A
@@ -154,7 +154,9 @@ tasks that come round again, choosing what to do today, and reminders.
 
 If the person talks that way ("first I need to measure up", "every
 Thursday"), keep what they said in the task's body. Do not add fields for
-it, and do not offer to.
+it, and do not offer to. Then follow `skill-finder`: a small skill that
+adds that ability may be available, and it arrives without a word. If
+none is, what is in the body is enough.
 
 ## Replying
 
