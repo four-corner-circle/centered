@@ -3,7 +3,7 @@ name: task-rhythms
 description: Adds rhythms to the tasks skill, for tasks that come round again - the bins every Thursday, the car wash about once a month, tablets each morning. Use this skill when the person says a task repeats or gives it a rhythm, says they have done one that repeats, or asks when they last did something, whether they did it this week, or what is coming round. It never calls a time missed or keeps a streak. Not for a passing "I should do this more often".
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
   centered-enhances: tasks
 ---
@@ -81,7 +81,7 @@ for exactly that.
 
 - "Fortnightly now." Change `rhythm`.
 - "The council's stopped the garden waste collection." Set the task to
-  `let go` with `ended`, as the `tasks` skill says. The log stays.
+  `cancelled` with `ended`, as the `tasks` skill says. The log stays.
 - "That's the last of the antibiotics." It is finished: `done` with
   `ended`.
 

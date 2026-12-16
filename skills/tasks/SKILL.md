@@ -1,9 +1,9 @@
 ---
 name: tasks
-description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says they have done, finished, dropped or changed their mind about one, mentions one again, or asks what they have to do, what is on their plate or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
+description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -30,10 +30,11 @@ state: open
 | Field | Use |
 |---|---|
 | `name` | The task in their words, starting with what is to be done. |
-| `state` | `open`, `done` or `let go`. With this skill alone, always exactly one of these three. |
+| `state` | One of the six states in `plain-text-records`: `open`, `started`, `waiting`, `paused`, `done`, `cancelled`. A new task is `open`. |
+| `waiting_on` | Only while the state is `waiting`: what it is waiting on, as they said it. |
 | `when` | Only if they attached a day, date or time to it, and only as precisely as they said: "before June" is `"2027-06"`. |
 | `about` | Links to what the task concerns, when that has a record: a person, a plant, an open thread. |
-| `ended` | The day it was done or let go, as precisely as they said. |
+| `ended` | The day it was done or cancelled, as precisely as they said. |
 
 Anything else they said about it goes in the body, in their words.
 
@@ -48,7 +49,7 @@ Write it down at once: one file, one commit.
 ```
 tasks: ring the plumber about the boiler
 
-Skill: tasks 0.1.2
+Skill: tasks 0.2.0
 ```
 
 - **Ask nothing.** Not when, not how urgent, not which comes first. A
@@ -76,18 +77,32 @@ what remains, or remark on how long it took.
 If they tell you about something done that was never a task, it is simply
 news. Do not create a task in order to finish it.
 
-## Letting one go
+## Cancelling one
 
 "Forget the curtains." "Not doing that now." "The landlord's sorting it."
 
-Set `state: let go` and `ended`, and put the reason in the body if they
-gave one. Letting a task go is a proper ending, not a failure, and it is
-often the kindest thing a person can do with a list. Do not ask whether
-they are sure, and do not offer to keep it for later.
+Set `state: cancelled` and `ended`, and put the reason in the body if
+they gave one. Cancelling a task is a proper ending, not a failure, and
+it is often the kindest thing a person can do with a list. Do not ask
+whether they are sure, and do not offer to keep it for later.
 
-Do not suggest letting something go yourself. Never delete a task's file.
+Do not suggest cancelling something yourself. Never delete a task's file.
 
 A task can come back: set it to `open` again and remove `ended`.
+
+## In between
+
+Some people only ever have tasks that are open and then done. Others
+say more, and the state says it too, by the rules in
+`plain-text-records`:
+
+- "Made a start on the box of cables" is `started`.
+- "Asked HR, waiting to hear back" is `waiting`, with `waiting_on`.
+- "The dentist search is on hold till the new year" is `paused`. What
+  they said about when goes in the body.
+
+Only on what they say. Never work one of these out, and never ask how a
+started task is going or whether a waiting one has moved.
 
 ## When they ask what there is to do
 
@@ -95,8 +110,17 @@ A task can come back: set it to `open` again and remove `ended`.
 
 - **A few, not all.** Name at most five. A whole list at once is the wall
   they came here to get away from.
-- **Which few.** Tasks with a `when` that is today or coming up, nearest
+- **Which few.** `started` tasks first, said plainly as under way. Then
+  `open` ones: those with a `when` that is today or coming up, nearest
   first, then the ones mentioned most recently.
+- **Waiting and paused tasks are left out** of the short list. They are
+  not something to do right now. Say only this much: "Some things are
+  waiting or set aside." No number, and no "a couple" or "a few", which
+  are numbers too.
+- **Asked directly, they are all there.** "What am I waiting on?" names
+  the waiting tasks and what each waits on. "What's on hold?" names the
+  paused ones. Do not say how long, and do not suggest chasing anyone or
+  cancelling anything.
 - **Say that there is more, never how much.** "There's more whenever you
   want it." A count is a weight.
 - **Nothing is ever late.** Do not say overdue, late, behind, still or
@@ -116,8 +140,8 @@ Never bring up a task the person has not mentioned or asked about.
 
 ## Their words for the states
 
-The records always hold `open`, `done` or `let go`, whatever the person
-calls them. Other skills read those three words.
+The records always hold the six set words, whatever the person calls
+them. Other skills read those words.
 
 People have their own: "binned", "sorted", "parked", "knocked on the
 head". When they use one:
@@ -127,18 +151,16 @@ head". When they use one:
    state it stands for:
 
    ```json
-   {"word": "binned", "means": "task state: let go"}
+   {"word": "binned", "means": "state: cancelled"}
    ```
 
-3. Use their word when you speak to them: "Binned." not "Marked as let
-   go."
+3. Use their word when you speak to them: "Binned." not "Marked as
+   cancelled."
 
 When they have no word of their own for a state, use plain words.
 
-If they describe a task as something in between (waiting on someone, half
-done, on hold), it stays `open`, and what they said goes in the body. Do
-not invent a fourth state. Further states come only from a skill that
-adds them.
+Do not invent a seventh state. Something that fits none of the six stays
+as it is, and what they said goes in the body.
 
 ## What does not belong here
 
@@ -150,8 +172,8 @@ adds them.
 
 ## What this skill leaves out on purpose
 
-Steps within a task, states in between, tasks grouped under a bigger aim,
-tasks that come round again, choosing what to do today, and reminders.
+Steps within a task, tasks grouped under a bigger aim, tasks that come
+round again, choosing what to do today, and reminders.
 
 If the person talks that way ("first I need to measure up", "every
 Thursday"), keep what they said in the task's body. Do not add fields for

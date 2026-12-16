@@ -1,9 +1,9 @@
 ---
 name: projects
-description: Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. Use this skill when the person names a project or speaks of several things to do as one piece of work ("redoing the spare room", "the job hunt", "sorting Mum's move"), says a task is part of one, says a project is finished or dropped, or asks what their projects are or how one is going. Not for a single task, however big.
+description: Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. Use this skill when the person names a project or speaks of several things to do as one piece of work ("redoing the spare room", "the job hunt", "sorting Mum's move"), says a task is part of one, says a project is finished, cancelled, waiting or on hold, or asks what their projects are or how one is going. Not for a single task, however big.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: interest
   centered-enhances: tasks
 ---
@@ -34,17 +34,18 @@ So Mum can stay over.
 | Field | Use |
 |---|---|
 | `name` | The project in their words. |
-| `state` | Whatever words a task's state takes in this copy. With the `tasks` skill alone: `open`, `done` or `let go`. |
+| `state` | One of the six states in `plain-text-records`, as for a task. A new project is `open`. |
 | `when` | Only if they gave it a day or date, and only as precisely as they said. |
 | `about` | Links to what the project concerns, when that has a record. |
-| `ended` | The day it was done or let go, as precisely as they said. |
+| `ended` | The day it was done or cancelled, as precisely as they said. |
 
 Anything else they said about it goes in the body, in their words.
 
 **Tasks and projects always match.** A project has the same fields as a
-task and its state takes the same words. If a skill adds further states
-to tasks, a project may use them too. A task standing by itself is
-already a project of one; nothing has to be converted either way.
+task and takes the same six states by the same rules: "the spare room
+is on hold till spring" is `paused`, and "waiting on the landlord's say
+so" is `waiting`, with `waiting_on`. A task standing by itself is already
+a project of one; nothing has to be converted either way.
 
 Ids, dates, links and commits follow the `plain-text-records` skill.
 Commit messages start with `projects:` and carry this skill's `Skill:`
@@ -90,28 +91,29 @@ Write it down at once: one file, one commit.
 New tasks said in the breath of a project ("for the spare room I need to
 order paint") get its `project`. Otherwise a task is loose.
 
-## Finishing one, letting one go
+## Finishing one, cancelling one
 
 "Spare room's done!" Set the project to `done` with `ended`. Tasks under
-it that are still open stay open: they may be the snagging list. Say in
-a few words that some are still there, with no count.
+it that are not finished stay as they are: they may be the snagging
+list. Say in a few words that some are still there, with no count.
 
-"Forget the allotment idea." Set the project to `let go` with `ended`,
+"Forget the allotment idea." Set the project to `cancelled` with `ended`,
 and the reason in the body if they gave one, as they said it. "My
 sister" is the person's sister: do not turn it into "her sister" or "his
-sister", in the record or in the commit. Its open tasks were only ever
-for it, so let them go too, each with `ended`, in the same commit.
+sister", in the record or in the commit. Its unfinished tasks were only
+ever for it, so cancel them too, each with `ended`, in the same commit.
 Nothing else about them changes. Finished tasks stay finished. Never
 delete anything.
 
 Do not ask whether they are sure, and never suggest that a project be
-finished or dropped.
+finished or cancelled.
 
 A project can come back: set it to `open` again and remove `ended`.
 
 ## When they ask
 
-- **"What are my projects?"** The open ones, a line each. At most five,
+- **"What are my projects?"** The ones not done or cancelled, a line
+  each, saying in a word which are waiting or on hold. At most five,
   and say there are more if there are, without a number.
 - **"How's the spare room going?"** What is still to do under it, at
   most five, and in a few words what has been done. No percentages, no
@@ -158,5 +160,5 @@ sentence. What was already finished needs no mention.
 
 > **Them:** forget the allotment idea, no time for it this year
 >
-> **You:** Fair enough. The allotment is let go, and what was under it
-> with it.
+> **You:** Fair enough. The allotment is cancelled, and what was under
+> it with it.

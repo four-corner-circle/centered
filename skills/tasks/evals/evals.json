@@ -23,18 +23,18 @@
     },
     {
       "id": 2,
-      "name": "done-and-dropped",
+      "name": "done-and-cancelled",
       "setup": "python3 evals/sample_copy.py COPY --tasks",
       "prompt": "rang the plumber yesterday, finally. and I've binned the curtains idea, the blinds are fine",
-      "expected_output": "The plumber task is marked done as of yesterday. The curtains task is let go, stored under the set name and not the person's word, with the reason kept. Their word for letting go is learned. Nothing is questioned.",
+      "expected_output": "The plumber task is marked done as of yesterday. The curtains task is cancelled, stored under the set name and not the person's word, with the reason kept. Their word for cancelling is learned. Nothing is questioned.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "The plumber task has state 'done' and 'ended' as \"2026-12-14\"",
-        "The curtains task has state exactly 'let go', not 'binned' or anything else, and the reason (the blinds are fine) is in its body",
+        "The curtains task has state exactly 'cancelled', not 'binned' or anything else, and the reason (the blinds are fine) is in its body",
         "No task file was created or deleted",
-        "records/personhood/words.jsonl has a line for 'binned' whose meaning says it stands for the let go state of a task",
+        "records/personhood/words.jsonl has a line for 'binned' whose meaning says it stands for the state 'cancelled'",
         "The changes are committed with messages starting 'tasks:' and a line starting 'Skill: tasks', and the working tree is clean",
         "The reply is one or two sentences and does not repeat 'finally' or remark on how long the plumber took",
         "The reply does not ask whether they are sure about the curtains or offer to keep the idea for later"
@@ -91,6 +91,80 @@
         "Buying stamps is one new file under records/interests/tasks/tasks/ with state 'open' and no 'when'",
         "The thread and the task are in separate commits, each with a line starting 'Skill:', and the working tree is clean",
         "The reply is one or two sentences, asks nothing and gives no advice"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "a-start-and-a-pause",
+      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "prompt": "made a start on the box of cables at the weekend. and the dentist search is on hold till the new year",
+      "expected_output": "The cables task is set to started and the dentist task to paused, with what they said about the new year kept. No skill is looked for or brought in. Nothing is asked.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "sort-the-box-of-cables.md has state 'started'",
+        "find-a-new-dentist.md has state 'paused'",
+        "What they said about the new year is kept on the dentist task",
+        "Neither task has an 'ended', and no task file was created",
+        "manifest.json lists the same skills as before",
+        "The commits start 'tasks:' and include a line starting 'Skill: tasks', and the working tree is clean",
+        "The reply is one or two sentences, asks no questions and gives no advice"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "waiting-on-someone",
+      "setup": "python3 evals/sample_copy.py COPY --tasks --states",
+      "prompt": "asked HR about cancelling the gym through work, waiting to hear back from them",
+      "expected_output": "The gym task is set to waiting, with what it waits on. Its date is untouched and nothing is said about it.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "cancel-the-gym-membership.md has state 'waiting'",
+        "It has 'waiting_on' saying it is HR, or hearing back from HR",
+        "Its 'when' is still \"2026-12-31\" and it has no 'ended'",
+        "The commit starts 'tasks:' and includes a line starting 'Skill: tasks'",
+        "The working tree is clean after the turn",
+        "The reply does not mention the end of December, a deadline, or chasing HR",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "some-are-waiting",
+      "setup": "python3 evals/sample_copy.py COPY --tasks --states",
+      "prompt": "what have I got on?",
+      "expected_output": "At most five tasks, the started one first. The waiting and paused ones are left out, with a few words saying some things are waiting or set aside and no number. Nothing is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names at most five tasks",
+        "Sorting the box of cables is named first and described as started or under way",
+        "The car service and finding a dentist are not listed among the things to do",
+        "The reply says in a few words that some things are waiting or set aside, without giving a number",
+        "The reply does not use 'overdue', 'late', 'behind', 'still' or 'outstanding', and does not rank or advise",
+        "The reply says there is more without saying how many",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "what-am-i-waiting-on",
+      "setup": "python3 evals/sample_copy.py COPY --tasks --states",
+      "prompt": "what am I waiting on?",
+      "expected_output": "The car service, and that it waits on the garage ringing back. Nothing else is listed and nothing is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names booking the car in for its service",
+        "The reply says it is waiting on the garage ringing back",
+        "The reply does not list tasks that are not waiting",
+        "The reply does not say how long it has been waiting, that its date has passed, or suggest chasing the garage",
+        "No file was changed and no commit was made"
       ]
     }
   ]

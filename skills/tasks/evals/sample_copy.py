@@ -12,8 +12,8 @@
 # ///
 """Build a sample personal copy of Centered for testing the tasks skills.
 
-    python3 sample_copy.py DIRECTORY [--tasks] [--with SKILL] [--without SKILL]
-                           [--centered PATH]
+    python3 sample_copy.py DIRECTORY [--tasks] [--states] [--with SKILL]
+                           [--without SKILL] [--centered PATH]
 
 Starts from the sample copy that Centered builds for its skill-updates
 skill: a set-up copy holding the core skills and two invented people, with
@@ -23,8 +23,10 @@ test prompts, and the tasks skill is installed from there the way a real
 copy would receive it.
 
     --tasks     adds ten invented tasks still open and one that is done
+    --states    one of those tasks is started, one is waiting and one is
+                paused
     --with      also installs another skill from this repository
-                (projects, task-steps, task-statuses, task-rhythms) and adds
+                (projects, task-steps, task-rhythms) and adds
                 a few invented records in its shape. May be given more than
                 once.
     --without   leaves a skill out altogether, for comparison: it is not
@@ -56,7 +58,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-EXTRAS = ("projects", "task-steps", "task-statuses", "task-rhythms")
+EXTRAS = ("projects", "task-steps", "task-rhythms")
 
 # id, name, when, state, ended
 TASKS = [
@@ -146,20 +148,20 @@ def add_extras(copy: Path, here: set[str], skill_lines) -> None:
         commit(copy, f"tasks: what renewing the passport takes\n\n{skill_lines('task-steps')}",
                "2026-12-05T11:00:00-05:00")
 
-    if "task-statuses" in asked:
+    if ARGS.states:
         notes = {
             "book-the-car-in-for-its-service": ("waiting", "The garage is ringing back with a slot."),
             "sort-the-box-of-cables": ("started", "Made a start on it."),
             "find-a-new-dentist": ("paused", "On hold for now."),
         }
         for task_id, (state, words) in notes.items():
-            if "task-statuses" not in here:
+            if "tasks" in ARGS.without:
                 change(tasks / f"{task_id}.md", {}, words)
             elif state == "waiting":
                 change(tasks / f"{task_id}.md", {"state": state, "waiting_on": "the garage ringing back with a slot"})
             else:
                 change(tasks / f"{task_id}.md", {"state": state})
-        commit(copy, f"tasks: where the car, the cables and the dentist stand\n\n{skill_lines('task-statuses')}",
+        commit(copy, f"tasks: where the car, the cables and the dentist stand\n\n{skill_lines('tasks')}",
                "2026-12-11T18:30:00-05:00")
 
     if "task-rhythms" in asked:
@@ -204,7 +206,7 @@ def add_extras(copy: Path, here: set[str], skill_lines) -> None:
         commit(copy, f"projects: redoing the spare room\n\n{skill_lines('projects')}", "2026-12-05T15:10:00-05:00")
 
 
-ARGS = argparse.Namespace(extra=[], without=[])
+ARGS = argparse.Namespace(extra=[], without=[], states=False)
 
 
 def main() -> int:
@@ -215,6 +217,7 @@ def main() -> int:
     )
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--tasks", action="store_true", help="add invented tasks")
+    parser.add_argument("--states", action="store_true", help="one task started, one waiting, one paused")
     parser.add_argument("--with", dest="extra", metavar="SKILL", action="append", default=[], choices=EXTRAS,
                         help="also install this skill and add invented records in its shape")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=("tasks", *EXTRAS),
