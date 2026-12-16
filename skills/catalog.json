@@ -3,6 +3,14 @@
   "repository": "four-corner-circle/centered-interests",
   "skills": [
     {
+      "name": "body-readings",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. Use this skill whenever the person gives a reading (\"hrv was 48 this morning\", \"82.4 kg today\"), shares a screenshot or photo that shows one, corrects one, or asks what a reading was or has been lately. It keeps the number as given, never judges it and gives no medical opinion. It does not work out what is usual for them; a small skill that adds that arrives when it is wanted.",
+      "path": "skills/body-readings",
+      "digest": "sha256:5a22edcd16b92d4d4e03556e8fd625b027627352ceaf10ccf1083906fa475fd9"
+    },
+    {
       "name": "food",
       "type": "interest",
       "version": "0.1.0",
