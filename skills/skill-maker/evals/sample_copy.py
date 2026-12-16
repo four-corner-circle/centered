@@ -22,7 +22,7 @@ sources that offer a few sample interest skills).
                 no skill looking after them, and the starter's name in the
                 word list
     --offered   also adds a line saying that keeping bakes a steadier way
-                was offered once before and let go
+                was offered once before and turned down
 
 Nobody and nothing in it is real.
 
@@ -53,7 +53,7 @@ BAKES = [
      '{"at": "2026-12-11", "what": "baked", "note": "seeded loaf, 75%, left the bulk overnight in the fridge"}'),
 ]
 WORD = '{"word": "Gerald", "means": "my sourdough starter"}\n'
-OFFERED = '{"at": "2026-12-05", "idea": "sourdough bakes", "state": "let go"}\n'
+OFFERED = '{"at": "2026-12-05", "idea": "sourdough bakes", "state": "cancelled"}\n'
 
 
 def commit(copy: Path, message: str, date: str) -> None:
@@ -69,7 +69,7 @@ def main() -> int:
     )
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--bakes", action="store_true", help="add four plainly recorded sourdough bakes")
-    parser.add_argument("--offered", action="store_true", help="add an earlier offer that was let go")
+    parser.add_argument("--offered", action="store_true", help="add an earlier offer that was turned down")
     args = parser.parse_args()
 
     built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)

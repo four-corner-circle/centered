@@ -170,6 +170,14 @@ a person has grows with how they use it.
 - **It can leave.** If it is removed, the records it wrote stay, and the
   skills that remain still work.
 
+## States
+
+A skill whose records can be finished gives them a `state`, and uses the
+six states defined in the `plain-text-records` skill: `open`, `started`,
+`waiting`, `paused`, `done`, `cancelled`. A skill does not add states of
+its own or rename these. What a person calls a state is kept in their
+word list, never in the records.
+
 ## Versions
 
 Each skill has its own version, following [Semantic Versioning](https://semver.org/):

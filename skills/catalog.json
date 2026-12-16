@@ -21,10 +21,10 @@
     {
       "name": "open-threads",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.",
       "path": "skills/open-threads",
-      "digest": "sha256:a5b01af08620405d8003a8dfd51d49948f05873787dddcccb427efe8d39499df"
+      "digest": "sha256:27974057ec746ae01be98306e2c48e5d81cc5721063bff63cf2b9875d28df89b"
     },
     {
       "name": "people",
@@ -37,10 +37,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:dbbb1a3fbe6217f5805a81869b8cf491a10a1cde6de034a9f6f3b32f4831c639"
+      "digest": "sha256:49bcfa7dcfd453c35d49f930f1d58898fe7d7471e0bb9d19b415ab9cf9820566"
     },
     {
       "name": "shared-moments",
@@ -61,10 +61,10 @@
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered.",
       "path": "skills/skill-maker",
-      "digest": "sha256:3fbda92e4fb3d0736a1d816102b9b64339fc6bda82acf150a61323685777be83"
+      "digest": "sha256:d8872d0e0d7869328356ed344bac97cf945de4c5074fcc6d748685576cd0a7b1"
     },
     {
       "name": "skill-updates",

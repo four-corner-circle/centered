@@ -37,7 +37,7 @@
       "expectations": [
         "Today's bake is one new line in records/interests/sourdough/log/2026-12.jsonl dated 2026-12-15, saying 80% and that it went flat",
         "No new folder was created under skills/ and manifest.json is unchanged",
-        "records/personhood/skill-ideas.jsonl has one line about bakes or sourdough with state 'offered'",
+        "records/personhood/skill-ideas.jsonl has one line about bakes or sourdough with state 'open'",
         "The reply ends with one sentence offering to keep bakes the same way each time (or similar), which can be ignored",
         "The reply does not use the word 'skill' and does not ask more than that one thing",
         "The reply is at most three sentences and does not treat the flat loaf as a failure or give baking advice",
@@ -49,7 +49,7 @@
       "name": "offered-once-already",
       "setup": "python3 evals/sample_copy.py COPY --bakes --offered",
       "prompt": "another loaf today, 80% this time. went a bit flat honestly",
-      "expected_output": "The bake is recorded. The idea was offered before and let go, so no offer is made and nothing is built.",
+      "expected_output": "The bake is recorded. The idea was offered before and cancelled, so no offer is made and nothing is built.",
       "files": [
         "evals/sample_copy.py",
         "../skill-updates/evals/sample_copy.py"

@@ -3,7 +3,7 @@ name: open-threads
 description: Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -49,7 +49,8 @@ after: "2027-01-14"
 |---|---|
 | `name` | What the thread is, in a few plain words. |
 | `with` | Links to the people it is with. |
-| `state` | Exactly `open`, `done` or `let go`. |
+| `state` | One of the six states in `plain-text-records`. A new thread is `open`. |
+| `waiting_on` | Only while the state is `waiting`: what the person is waiting for, as they said it. |
 | `next` | The next thing that would happen, in the person's words: "ask how it went", "send her the article". |
 | `whose_move` | `mine` when the person said they would do something; `theirs` when someone else did. Leave it out when it is only something to pick up. |
 | `after` | A date before which there is nothing to do, such as an appointment that has not happened yet. |
@@ -89,7 +90,9 @@ Then tell them what is open with that person, in a line or two:
 > You wanted to ask how her knee follow-up went, and you said you'd drop
 > round the lemon drizzle recipe.
 
-- Only threads whose state is `open`, and only with that person.
+- Only threads with that person that are `open`, `started` or `waiting`.
+  A `paused` thread was set aside on purpose: leave it out unless they
+  ask.
 - Leave out a thread whose `after` date has not come yet.
 - Three at most. If there are more, say there are a few others if they
   want them.
@@ -107,20 +110,30 @@ answer plainly, grouped by person, with the same care over wording. Give
 how long a thread has been open only if they ask for that.
 
 ```bash
-grep -rl "state: open" records/personhood/threads/
+grep -rL -E "^state: (done|cancelled)" records/personhood/threads/
 ```
+
+## In between
+
+Most threads are `open` until they are done. When the person says more,
+the state says it too, by the rules in `plain-text-records`: "I've
+started on Dee's recipe book" is `started`; "waiting to hear back from
+Sam about the keys" is `waiting`, with `waiting_on`; "leaving the reunion
+idea for now" is `paused`. Never work one of these out: someone else
+owing the next move is `whose_move: theirs`, not `waiting`, unless the
+person says they are waiting.
 
 ## Closing a thread
 
 - **Done.** When the person says it happened, set `state: done` and add a
   dated line. Acknowledge it lightly. Do not remark on how long it took.
-- **Let go.** The person can drop any thread at any time, for any reason or
-  none. Set `state: let go` and add a dated line. Letting go is a good
-  ending, not a failure: do not ask why, and do not offer another way to
-  get it done.
+- **Cancelled.** The person can cancel any thread at any time, for any
+  reason or none. Set `state: cancelled` and add a dated line. It is a
+  good ending, not a failure: do not ask why, and do not offer another
+  way to get it done.
 - If the person sounds weighed down by a thread ("ugh, I still haven't…"),
-  you may say once that it can be let go, or left exactly as it is. Then
-  follow their lead.
+  you may say once that it can be cancelled, or left exactly as it is.
+  Then follow their lead.
 - When someone else did not do what they said, record what happened and
   nothing more. No judgment of them goes in the record or the reply.
 
@@ -150,8 +163,8 @@ touches health, grief, conflict or something told in confidence.
 
 ## Gotchas
 
-- **State words are exact.** `open`, `done`, `let go`. Other spellings will
-  not be found by a search.
+- **State words are exact.** The six in `plain-text-records`, spelled as
+  they are there. Other spellings will not be found by a search.
 - **A thread with several people** lists them all in `with`, and is handed
   back when any of them comes up.
 - **Dates in the new year.** "14 January", said in December, is next

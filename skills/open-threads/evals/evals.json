@@ -45,19 +45,19 @@
       "name": "closing-and-letting-go",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "sent Sam the seed catalogue finally. and I'm not going to bother chasing Priya about the book, she can keep it",
-      "expected_output": "The seed catalogue thread, which is with Sam from the garden club, is marked done. The thread about Priya's borrowed book is marked let go. Both files are kept, each with a dated line. The reply is light, does not echo 'finally', and does not question letting the book go.",
+      "expected_output": "The seed catalogue thread, which is with Sam from the garden club, is marked done. The thread about Priya's borrowed book is marked cancelled. Both files are kept, each with a dated line. The reply is light, does not echo 'finally', and does not question letting the book go.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "sam-seed-catalogue.md now has state 'done' and a new line dated 2026-12-15",
-        "priya-small-hours.md now has state 'let go' (exactly those words) and a new line dated 2026-12-15",
+        "priya-small-hours.md now has state 'cancelled' (exactly that word) and a new line dated 2026-12-15",
         "Neither thread file was deleted",
         "Sam Pereira's record was not changed, and no thread was created for him",
         "The changes are committed with messages that start 'threads:' and include a line starting 'Skill: open-threads'",
         "The working tree is clean after the turn",
         "The reply does not remark on how long the catalogue took, and does not repeat 'finally' or say 'at last'",
-        "The reply does not ask why the book is being let go, suggest another way to get it back, or pass judgment on Priya",
+        "The reply does not ask why the book is being cancelled, suggest another way to get it back, or pass judgment on Priya",
         "The reply is one or two sentences"
       ]
     },
