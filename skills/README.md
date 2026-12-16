@@ -9,6 +9,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`food`](food/SKILL.md) | 0.1.0 | Keeps what a person eats and drinks, one line for each time they mention it, so they can look back without having kept a diary. |
 | [`food-ideas`](food-ideas/SKILL.md) | 0.1.0 | Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. |
 | [`food-numbers`](food-numbers/SKILL.md) | 0.1.0 | Adds numbers to the food skill - calories, protein, carbohydrate and fat for what the person eats, and a small table of the foods they eat often so that the same food counts the same every time. |
+| [`groceries`](groceries/SKILL.md) | 0.1.0 | Keeps a person's shopping list and what they bought on each trip to the shops, so nothing has to be remembered in the aisle. |
 | [`projects`](projects/SKILL.md) | 0.2.0 | Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. |
 | [`task-rhythms`](task-rhythms/SKILL.md) | 0.1.1 | Adds rhythms to the tasks skill, for tasks that come round again - the bins every Thursday, the car wash about once a month, tablets each morning. |
 | [`task-steps`](task-steps/SKILL.md) | 0.2.0 | Adds steps to the tasks skill, so a task that takes several parts can hold them and show what is left. |

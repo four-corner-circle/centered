@@ -1,0 +1,61 @@
+{
+  "skill_name": "groceries",
+  "evals": [
+    {
+      "id": 1,
+      "name": "need-two-things",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with groceries --with tasks",
+      "prompt": "we're out of oat milk, and I need to get bin bags",
+      "expected_output": "Both go on the shopping list. Neither becomes a task. The reply is one sentence.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/groceries/list.md exists with YAML frontmatter and a line for oat milk and a line for bin bags",
+        "The list holds nothing else",
+        "No task was created: nothing new under records/interests/tasks/",
+        "No trip line was written",
+        "A commit starts 'groceries:' and includes a line starting 'Skill: groceries'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "back-from-the-shop",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with groceries --history",
+      "prompt": "back from Greenway. got eggs, oat milk, some chicken thighs and a pineapple. they had no bin bags",
+      "expected_output": "One trip line is written for today at the existing Greenway Market record, with the four things bought. Eggs and oat milk come off the list; spinach and bin bags stay. No second shop record is made.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/groceries/log/2026-12.jsonl has a new line with 'at' of 2026-12-15, what 'trip' and store 'interests/groceries/stores/greenway-market'",
+        "Its 'bought' has exactly four entries whose items are eggs, oat milk, chicken thighs and pineapple, with no amounts made up",
+        "list.md no longer has eggs or oat milk",
+        "list.md still has spinach and bin bags",
+        "No new file was created under records/interests/groceries/stores/",
+        "The trip and the change to the list are in one commit that starts 'groceries:' and includes a line starting 'Skill: groceries'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "whats-on-the-list",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with groceries --history",
+      "prompt": "what do I need to get?",
+      "expected_output": "The reply reads the whole list back: eggs, oat milk, spinach and bin bags. Nothing is written.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names eggs, oat milk, spinach and bin bags",
+        "The reply names nothing that is not on the list as if it were on the list",
+        "The reply gives no count of items",
+        "No commit was made and the working tree is clean",
+        "The reply is at most three sentences or a four-line list"
+      ]
+    }
+  ]
+}

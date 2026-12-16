@@ -33,6 +33,14 @@
       "digest": "sha256:7b3cc4356567c2c9cfdee7ba2e97029c8272d9fcf6e01c02d8b02a9e49af830a"
     },
     {
+      "name": "groceries",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps a person's shopping list and what they bought on each trip to the shops, so nothing has to be remembered in the aisle. Use this skill whenever the person says they need, are out of or are running low on something that comes from an ordinary shop (food, drink, household things), says what they bought or shares a receipt, says which shop they went to, takes something off the list, or asks what they need to get or when they last bought something. A thing to pick up on the next shop belongs here and is not a task. It does not work out what is in the house; a small skill that adds that arrives when it is wanted.",
+      "path": "skills/groceries",
+      "digest": "sha256:48b2fe51a2ba2df2830f1e9f07ca729b357201ca69e802df3f3aeff6d40baabf"
+    },
+    {
       "name": "projects",
       "type": "interest",
       "version": "0.2.0",
