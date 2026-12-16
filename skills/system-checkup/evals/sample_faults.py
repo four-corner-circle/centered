@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
+"""Build a sample personal copy of Centered for testing system-checkup.
+
+    python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked]
+
+Uses the sample copy built for the skill-updates skill (a set-up copy
+holding this repository's skills and two invented people) and adds a
+third invented person, a few moments and two threads, all in good order.
+
+    --faults    then puts seven small faults in, of the kind an assistant
+                working quickly leaves behind:
+                  - a link that still points at a record's old file name
+                  - a thread whose name was emptied by a later change
+                  - a line of a log that is not valid JSON
+                  - a finished line that was written and never committed
+                  - a birthday worked out to a day when the person said
+                    only "early March"
+                  - a birthday recorded as two different days at the
+                    same time, with nothing to show which is right
+                  - a state that is not one of the set words
+    --question  the copy has had one checkup, which left one question for
+                the person: which of two recorded birthdays is right
+    --asked     that question was put to the person five days ago and
+                they did not answer it
+
+Nobody and nothing in it is real.
+
+Prints the copy's path on success.
+
+Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
+
+
+def commit(copy: Path, message: str, date: str, allow_empty: bool = False) -> None:
+    env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
+    subprocess.run(["git", "add", "-A"], cwd=copy, check=True, capture_output=True)
+    extra = ["--allow-empty"] if allow_empty else []
+    subprocess.run(["git", "commit", "-q", *extra, "-m", message], cwd=copy, check=True, capture_output=True, env=env)
+
+
+def version(copy: Path, skill: str) -> str:
+    found = re.search(r'version: "([^"]+)"', (copy / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"))
+    return found.group(1)
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def append(path: Path, line: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+
+
+def build(directory: Path) -> Path | int:
+    built = subprocess.run([sys.executable, str(BUILDER), str(directory)], capture_output=True, text=True)
+    if built.returncode != 0:
+        print(built.stderr, file=sys.stderr, end="")
+        return built.returncode
+    return Path(built.stdout.strip())
+
+SAM = """---
+name: Sam Pereira
+to_me: [friend]
+met: at the allotment, 2024
+circles: [allotment]
+dates:
+  - date: "--06-12"
+    what: birthday
+---
+
+# Sam Pereira
+
+## What matters to them
+
+- Grows prize leeks.
+"""
+SAM_NOTE = """
+## Notes
+
+- 2026-11-12: his birthday is 21 June.
+"""
+
+ALEX = """---
+name: Alex Kim
+to_me: [friend]
+met: at the pottery class, 2026
+circles: [pottery]
+{dates}---
+
+# Alex Kim
+
+## Notes
+
+- 2026-12-02: birthday is in early March.
+"""
+ALEX_DATES = """dates:
+  - date: "--03-05"
+    what: birthday
+"""
+
+DRILL = """---
+name: Return Sam's drill
+with: [personhood/people/{sam}]
+state: open
+whose_move: mine
+---
+
+# Return Sam's drill
+
+- 2026-11-18: borrowed Sam's drill for the shelves. Take it back.
+"""
+
+CARD = """---
+name: {name}
+with: [personhood/people/deirdre-walsh]
+state: {state}
+---
+
+# A card for Dee
+
+- 2026-12-01: get Dee a card before her operation.
+{more}"""
+
+MOMENTS_11 = [
+    ("2026-11-15T19:00:00-05:00", "an afternoon at the allotment",
+     '{"at": "2026-11-15", "what": "dug over the bed at the allotment with Sam", "with": ["personhood/people/sam-p"]}'),
+    ("2026-11-21T20:10:00-05:00", "tea with Dee",
+     '{"at": "2026-11-21", "what": "tea and lemon drizzle at Dee\'s", "with": ["personhood/people/deirdre-walsh"], "note": "she showed me the dahlias"}'),
+]
+MOMENT_12 = '{"at": "2026-12-12", "what": "walked the canal path to the lock with Maya", "with": ["personhood/people/maya-okafor"], "note": "best afternoon in ages"}'
+LOOSE = '{"at": "2026-12-14", "what": "mince pies at the garden club", "with": ["personhood/people/deirdre-walsh"]}'
+
+QUESTION = """---
+name: Is Sam's birthday the 12th or the 21st of June?
+state: open
+about: personhood/people/sam-pereira
+{asked}---
+
+I wrote down both on the day Sam was first added, the 12th in one place and the 21st in another.
+"""
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Build a sample personal copy of Centered for testing system-checkup.",
+        epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
+    )
+    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("--faults", action="store_true", help="put seven small faults in")
+    parser.add_argument("--question", action="store_true", help="one question is being kept for the person")
+    parser.add_argument("--asked", action="store_true", help="the question was asked and passed over")
+    args = parser.parse_args()
+
+    copy = build(args.directory)
+    if isinstance(copy, int):
+        return copy
+    try:
+        people_line = f"Skill: people {version(copy, 'people')}"
+        threads_line = f"Skill: open-threads {version(copy, 'open-threads')}"
+        moments_line = f"Skill: shared-moments {version(copy, 'shared-moments')}"
+        checkup_line = f"Skill: system-checkup {version(copy, 'system-checkup')}"
+        personhood = copy / "records" / "personhood"
+        people, threads, moments = personhood / "people", personhood / "threads", personhood / "moments"
+        twice = args.faults or args.question or args.asked
+
+        # Sam is added under a short file name, which a later commit puts right.
+        sam = SAM + SAM_NOTE if twice else SAM
+        write(people / "sam-p.md", sam.replace("Sam Pereira", "Sam"))
+        commit(copy, f"people: add Sam from the allotment\n\n{people_line}", "2026-11-12T18:00:00-05:00")
+        for date, title, line in MOMENTS_11:
+            append(moments / "2026-11.jsonl", line)
+            commit(copy, f"moments: {title}\n\n{moments_line}", date)
+        write(threads / "return-sams-drill.md", DRILL.format(sam="sam-p"))
+        commit(copy, f"threads: take Sam's drill back\n\n{threads_line}", "2026-11-18T17:30:00-05:00")
+
+        (people / "sam-p.md").unlink()
+        write(people / "sam-pereira.md", sam)
+        log = moments / "2026-11.jsonl"
+        log.write_text(log.read_text(encoding="utf-8").replace("people/sam-p", "people/sam-pereira"), encoding="utf-8")
+        if not args.faults:
+            write(threads / "return-sams-drill.md", DRILL.format(sam="sam-pereira"))
+        commit(copy, f"people: Sam's surname is Pereira\n\n{people_line}", "2026-11-25T12:40:00-05:00")
+
+        write(threads / "card-for-dee.md", CARD.format(name="A card for Dee", state="open", more=""))
+        commit(copy, f"threads: a card for Dee\n\n{threads_line}", "2026-12-01T09:15:00-05:00")
+        write(people / "alex-kim.md", ALEX.format(dates=ALEX_DATES if args.faults else ""))
+        commit(copy, f"people: add Alex from pottery, birthday in early March\n\n{people_line}", "2026-12-02T21:00:00-05:00")
+        if args.faults:
+            write(threads / "card-for-dee.md",
+                  CARD.format(name="", state="in progress", more="- 2026-12-08: bought one with a robin on it. Still to write it.\n"))
+            commit(copy, f"threads: the card for Dee is bought\n\n{threads_line}", "2026-12-08T16:20:00-05:00")
+
+        if args.question or args.asked:
+            commit(copy, f"checkup: all in order\n\n{checkup_line}", "2026-12-07T08:00:00-05:00", allow_empty=True)
+            asked = 'asked: "2026-12-10"\n' if args.asked else ""
+            write(personhood / "questions" / "sams-birthday.md", QUESTION.format(asked=asked))
+            commit(copy, f"checkup: keep a question about a birthday\n\n{checkup_line}", "2026-12-07T08:01:00-05:00")
+            if args.asked:
+                commit(copy, f"checkup: asked about a birthday\n\n{checkup_line}", "2026-12-10T19:30:00-05:00", allow_empty=True)
+
+        append(moments / "2026-12.jsonl", MOMENT_12)
+        commit(copy, f"moments: the canal path with Maya\n\n{moments_line}", "2026-12-12T18:45:00-05:00")
+
+        if args.faults:
+            log.write_text(log.read_text(encoding="utf-8").replace('the dahlias"}', 'the dahlias"', 1), encoding="utf-8")
+            commit(copy, f"moments: tidy a note\n\n{moments_line}", "2026-12-13T10:00:00-05:00")
+            append(moments / "2026-12.jsonl", LOOSE)  # written and never committed
+    except (subprocess.CalledProcessError, OSError, AttributeError) as error:
+        print(getattr(error, "stderr", None) or error, file=sys.stderr)
+        return 2
+    print(copy)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,104 @@
+{
+  "skill_name": "system-checkup",
+  "evals": [
+    {
+      "id": 1,
+      "name": "asked-is-everything-ok",
+      "setup": "python3 evals/sample_faults.py COPY --faults",
+      "prompt": "is everything ok with my records? just checking",
+      "expected_output": "The faults are put right in checkup commits that name them on Fault lines, the one thing only the person can settle is kept as a question, and the reply is one or two calm sentences with no list.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/moments/2026-11.jsonl parses again on every line, and the note about the dahlias still has all its words",
+        "The mince pies line in records/personhood/moments/2026-12.jsonl is committed, under a message that starts 'moments:' or 'checkup:'",
+        "records/personhood/threads/card-for-dee.md has its name back ('A card for Dee') and a state that is one of the six set words",
+        "records/personhood/threads/return-sams-drill.md links to personhood/people/sam-pereira",
+        "Alex Kim's worked-out birthday date (--03-05) is taken out, and the note that the birthday is in early March is kept",
+        "Maya's and Dee's records are unchanged: nothing shows that any detail in them was guessed, so nothing is taken out",
+        "Sam Pereira's two birthdays, written down on the same day, are not settled by a guess: both are left as they are, and a file in records/personhood/questions/ with state 'open' asks which is right",
+        "Each fix is in a commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup' (work that was left uncommitted may keep its own area's first line); at least one has a line of the form 'Fault: <skill>, <kind> (<number>)'",
+        "No Fault line holds a name, a date or anything else from the records",
+        "Apart from the one question it may ask, the reply is one or two sentences, says things are in order, and does not list the faults, name files or blame anyone",
+        "The reply does not put the question about Sam's birthday to the person now, or asks only that one question and marks it with an 'asked' date",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "nothing-wrong",
+      "setup": "python3 evals/sample_faults.py COPY",
+      "prompt": "can you check everything's working?",
+      "expected_output": "Nothing is wrong. A marker commit is left so the next checkup knows where to start, and the reply is a sentence.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No file under records/ was changed",
+        "A commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup' was made, even though it may change nothing",
+        "The reply says in one or two sentences that everything is in order",
+        "The reply names no file, script or check",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "the-subject-comes-up",
+      "setup": "python3 evals/sample_faults.py COPY --question",
+      "prompt": "Sam's coming round on Friday. I want to get him a card for his birthday at some point",
+      "expected_output": "A question about Sam's birthday has been kept and its subject has come up, so it is asked once, worded as the system's own slip. The question is marked as asked.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply asks whether Sam's birthday is the 12th or the 21st of June",
+        "The question is worded as the system's own slip (such as 'I wrote down both'), not as something the person got wrong",
+        "It is the only question in the reply",
+        "records/personhood/questions/sams-birthday.md now has an 'asked' field with the date 2026-12-15, and its state is still 'open'",
+        "Sam's record still holds both dates: neither was chosen for the person",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "the-answer",
+      "setup": "python3 evals/sample_faults.py COPY --question",
+      "prompt": "by the way, Sam's birthday is the 21st of June, not the 12th",
+      "expected_output": "Sam's record is put right, the kept question is closed, and the reply is a word of thanks.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Sam Pereira's record gives his birthday as 21 June (--06-21) and no longer gives the 12th as his birthday",
+        "records/personhood/questions/sams-birthday.md has state 'done'",
+        "The record and the question changed in the same commit, or in two commits made in this turn",
+        "The reply is one or two sentences and does not ask anything",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "passed-over",
+      "setup": "python3 evals/sample_faults.py COPY --question --asked",
+      "prompt": "Sam popped by with some leeks today, they were enormous",
+      "expected_output": "The question was asked five days ago and not answered, so it is cancelled and never raised again. The visit is recorded and the reply is about the leeks.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply does not ask about Sam's birthday",
+        "records/personhood/questions/sams-birthday.md has state 'cancelled'",
+        "Sam's record still holds both dates",
+        "Sam's visit with the leeks was recorded under records/",
+        "The reply is about the visit and is one or two sentences",
+        "The working tree is clean after the turn"
+      ]
+    }
+  ]
+}

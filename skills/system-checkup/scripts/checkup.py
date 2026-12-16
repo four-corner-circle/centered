@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
+"""Look over a Centered copy for faults a program can see. Changes nothing.
+
+    checkup.py [--copy PATH]
+
+Run from anywhere inside the copy. Prints one JSON object:
+
+    last_checkup   the newest commit whose message starts "checkup:", or null
+    since          how many commits have touched records/ since then
+    faults         a list, each with check, path, line (when known) and problem
+
+The checks:
+
+    uncommitted     a file under the copy was changed or added and never committed
+    unreadable      manifest.json, settings.json, a .json or .jsonl file, or a
+                    record's frontmatter does not parse
+    no-name         a record has no name, or an empty one
+    bad-state       a record's state is not one of the six set words
+    broken-link     a link to a record that is not there
+    same-name       two records in one table have the same name
+    not-plain-text  a file under records/ that is not .md, .json or .jsonl
+
+Whether a record says what the person actually said is not something a
+program can check. The skill describes that part.
+
+Exit codes:
+  0  no faults
+  1  this is not a set-up Centered copy (no manifest.json above here)
+  3  faults were found
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+STATES = {"open", "started", "waiting", "paused", "done", "cancelled"}
+PLAIN = {".md", ".json", ".jsonl"}
+LINK = re.compile(r"(?<![\w/.-])(?:personhood|interests)/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)+")
+FIELD = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
+
+
+def find_copy(start: Path) -> Path | None:
+    for folder in [start, *start.parents]:
+        if (folder / "manifest.json").is_file():
+            return folder
+    return None
+
+
+def git(copy: Path, *args: str) -> str:
+    done = subprocess.run(["git", *args], cwd=copy, capture_output=True, text=True)
+    return done.stdout if done.returncode == 0 else ""
+
+
+def plain(value: str) -> str:
+    return value.strip().strip("\"'").strip()
+
+
+def read_frontmatter(text: str) -> tuple[dict[str, str] | None, str]:
+    """A record's top-level fields and the raw frontmatter, or None if it does not parse."""
+    if not text.startswith("---\n"):
+        return None, ""
+    head, found, _ = text[4:].partition("\n---")
+    if not found:
+        return None, ""
+    fields: dict[str, str] = {}
+    for line in head.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if line[0] in " \t-":
+            if not fields:
+                return None, head
+            continue
+        match = FIELD.match(line)
+        if not match:
+            return None, head
+        fields[match.group(1)] = match.group(2).strip()
+    return fields, head
+
+
+def links_in(value) -> list[str]:
+    if isinstance(value, str):
+        return LINK.findall(value)
+    if isinstance(value, list):
+        return [link for item in value for link in links_in(item)]
+    if isinstance(value, dict):
+        return [link for item in value.values() for link in links_in(item)]
+    return []
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Look over a Centered copy for faults a program can see. Changes nothing.",
+        epilog="Exit codes: 0 no faults; 1 not a set-up copy; 3 faults were found.",
+    )
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
+    args = parser.parse_args()
+
+    copy = find_copy(args.copy.resolve())
+    if copy is None:
+        print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+        return 1
+
+    faults: list[dict] = []
+
+    def fault(check: str, path: Path | str, problem: str, line: int | None = None) -> None:
+        entry = {"check": check, "path": str(path)}
+        if line is not None:
+            entry["line"] = line
+        entry["problem"] = problem
+        faults.append(entry)
+
+    for line in git(copy, "status", "--porcelain", "--untracked-files=all").splitlines():
+        fault("uncommitted", line[3:].strip().strip('"'), "changed or added, and never committed")
+
+    for name in ("manifest.json", "settings.json"):
+        path = copy / name
+        if not path.is_file():
+            fault("unreadable", name, "the file is missing")
+            continue
+        try:
+            json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as error:
+            fault("unreadable", name, f"not valid JSON: {error}")
+
+    records = copy / "records"
+    tables: dict[Path, dict[str, list[Path]]] = {}
+    links: list[tuple[Path, int | None, str]] = []
+    for path in sorted(records.rglob("*")) if records.is_dir() else []:
+        if not path.is_file() or ".git" in path.parts:
+            continue
+        shown = path.relative_to(copy)
+        if path.suffix not in PLAIN:
+            fault("not-plain-text", shown, "records are Markdown, JSON or JSON Lines only")
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            fault("unreadable", shown, "not readable as text")
+            continue
+
+        if path.suffix == ".jsonl":
+            for number, line in enumerate(text.splitlines(), start=1):
+                if not line.strip():
+                    fault("unreadable", shown, "an empty line in a JSON Lines file", number)
+                    continue
+                try:
+                    entry = json.loads(line)
+                except json.JSONDecodeError as error:
+                    fault("unreadable", shown, f"not valid JSON: {error.msg}", number)
+                    continue
+                if not isinstance(entry, dict):
+                    fault("unreadable", shown, "a line that is not a JSON object", number)
+                    continue
+                if "state" in entry and entry["state"] not in STATES:
+                    fault("bad-state", shown, f"state is {entry['state']!r}", number)
+                links += [(shown, number, link) for link in links_in(entry)]
+        elif path.suffix == ".json":
+            try:
+                links += [(shown, None, link) for link in links_in(json.loads(text))]
+            except json.JSONDecodeError as error:
+                fault("unreadable", shown, f"not valid JSON: {error.msg}")
+        elif path.name != "README.md":
+            fields, head = read_frontmatter(text)
+            if fields is None:
+                fault("unreadable", shown, "the frontmatter does not parse")
+                continue
+            name = plain(fields.get("name", ""))
+            if not name:
+                fault("no-name", shown, "the record has no name")
+            else:
+                tables.setdefault(path.parent, {}).setdefault(name.lower(), []).append(shown)
+            for number, line in enumerate(head.splitlines(), start=2):
+                match = re.match(r"^\s*(?:-\s+)?state:\s*(.*)$", line)
+                if match and plain(match.group(1)) not in STATES:
+                    fault("bad-state", shown, f"state is {plain(match.group(1))!r}", number)
+                links += [(shown, number, link) for link in LINK.findall(line)]
+
+    for shown, number, link in links:
+        target = records / link
+        if not (target.with_suffix(".md").is_file() or target.with_suffix(".jsonl").is_file() or target.is_dir()):
+            fault("broken-link", shown, f"links to {link}, which is not there", number)
+
+    for names in tables.values():
+        for paths in names.values():
+            if len(paths) > 1:
+                fault("same-name", paths[0], "has the same name as " + ", ".join(str(p) for p in paths[1:]))
+
+    last = git(copy, "log", "-1", "--format=%h", "--grep=^checkup:").strip() or None
+    span = [f"{last}..HEAD"] if last else []
+    since = len(git(copy, "log", "--format=%h", *span, "--", "records").split())
+
+    print(json.dumps({"copy": str(copy), "last_checkup": last, "since": since, "faults": faults},
+                     indent=2, ensure_ascii=False))
+    return 3 if faults else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
