@@ -9,7 +9,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 <!-- skills-index:start -->
 | Skill | Version | What it is for |
 |---|---|---|
-| [`centered-setup`](centered-setup/SKILL.md) | 0.3.0 | Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. |
+| [`centered-setup`](centered-setup/SKILL.md) | 0.4.0 | Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. |
 | [`everyday-capture`](everyday-capture/SKILL.md) | 0.2.0 | Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. |
 | [`improvement-reports`](improvement-reports/SKILL.md) | 0.2.0 | Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. |
 | [`native-skill-discovery`](native-skill-discovery/SKILL.md) | 0.1.1 | Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and notices when that changes, so Centered uses what is already there instead of building it again. |

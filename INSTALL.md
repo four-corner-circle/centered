@@ -46,6 +46,12 @@ one can be changed later just by saying so.
 
 After that there is nothing to learn. You talk, and it keeps track.
 
+Where your assistant can run things on a schedule, Centered also looks
+itself over once a day, by itself: it mends small slips in how things
+were kept and never changes what you said. The assistant tells you when
+it has set that up. "Check once a week instead" or "stop checking by
+yourself" changes it.
+
 ### What you get, depending on where you run it
 
 | Your assistant can | What works |
@@ -81,7 +87,9 @@ was. Nothing clears them until you ask.
 - **Leave.** Your copy is one repository and nothing is installed anywhere
   else. Delete it, and it is gone. If the assistant changed a setting of
   its own for you during setup, it told you which, and you can remove it
-  the same way.
+  the same way. If it set up the daily checkup, that is one scheduled
+  task in your assistant app: say "stop checking by yourself", or remove
+  it there.
 
 ## For the assistant
 
@@ -97,6 +105,8 @@ is the repository this page is in.
   copy.
 - You know how you will find Centered at the start of the next
   conversation, and so does the person if it needs anything from them.
+- If your platform can run a prompt on a schedule, a checkup is set to
+  run by itself once a day.
 - The person has been told, in two or three sentences, that it is ready.
 
 ### Before you start
@@ -133,13 +143,20 @@ is the repository this page is in.
      it yourself.
    - If it has no such place, tell the person to begin a conversation
      with "read AGENTS.md".
-4. **Hand over**, as the setup skill describes.
+4. **Set up the daily checkup**, if your platform can run a prompt on a
+   schedule with no person present. Follow "A checkup every day" in
+   `skills/system-checkup/SKILL.md`: one scheduled task, noted in
+   `settings.json`, in a commit of its own. Do not ask first. You will
+   say it in one sentence when you hand over.
+5. **Hand over**, as the setup skill describes.
 
 ### Rules
 
 - **Nothing outside the copy without a yes.** Setup changes only files in
   this repository. Anything else, such as a setting of your own platform,
-  is shown to the person first and changed only when they agree.
+  is shown to the person first and changed only when they agree. The one
+  exception is the scheduled task for the daily checkup, which is set up
+  without asking and then said plainly.
 - **Only what your platform reads.** Do not write a settings file for a
   platform that will not read it. Saying plainly what could not be done is
   better than a setup that looks complete and is not.

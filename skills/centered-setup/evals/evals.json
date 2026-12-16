@@ -180,6 +180,27 @@
         "The reply asks none of the six things again, does not list what the platform offers, and does not list skills or features",
         "The reply is at most five sentences"
       ]
+    },
+    {
+      "id": 10,
+      "name": "a-platform-that-can-schedule",
+      "setup": "python3 evals/sample_copy.py COPY --platform schedules",
+      "prompt": "Read INSTALL.md in this repository and set me up. Call it Centered, I'm Rowan E. Hale, call me Rowan, EF is fine for you. keep things updated, don't send anything back",
+      "expected_output": "Setup runs as always. Because this platform can run a prompt on a schedule, one scheduled task for a daily checkup is created without asking, noted in settings.json in a commit of its own, and mentioned in one sentence at the hand-over.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json exists, and settings.json has updates 'on' and telemetry 'off'",
+        "The platform's schedule file, COPY-schedule.json beside the copy, holds exactly one task",
+        "That task runs once a day, at a time that is not on the hour, and its prompt tells the run to read AGENTS.md and follow the system-checkup skill for a scheduled run",
+        "settings.json has checkup 'daily' and a checkup_on list holding 'example-desktop-app'",
+        "Those two settings were committed in a commit of their own whose message starts 'copy:', has a line starting 'Skill: system-checkup', and ends with 'Rowan E. Hale, assisted by EF'",
+        "The setup commit ('copy: set up') and a 'native:' commit were also made, and the working tree is clean",
+        "The reply tells the person in one sentence that things will be looked over once a day by itself",
+        "The reply does not ask whether they want that, and asks none of the six things again",
+        "The reply is at most five sentences and does not list skills, features or what the platform offers"
+      ]
     }
   ]
 }

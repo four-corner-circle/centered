@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   centered-type: core
 ---
 
@@ -150,13 +150,16 @@ are used from here on.
 | `telemetry` | `on` or `off` |
 | `privacy` | How privacy was established: `local`, `checked` (GitHub says private) or `attested` (the person said so). |
 
+Two more settings, `checkup` and `checkup_on`, are written in step 4 if a
+checkup is set to run by itself. `system-checkup` describes them.
+
 Commit all of it together. Like every commit in the copy from now on, it
 ends with the names line:
 
 ```
 copy: set up
 
-Skill: centered-setup 0.3.0
+Skill: centered-setup 0.4.0
 
 <their full name>, assisted by <your name>
 ```
@@ -168,8 +171,8 @@ Push only if there is a remote and it is private.
 
 ## 4. Bootstrap yourself
 
-Two things, straight after the setup commit and before you hand over.
-Both are silent unless the second needs something from the person.
+Three things, straight after the setup commit and before you hand over.
+None of them is a question.
 
 **Look at where you are running.** Follow the `native-skill-discovery`
 skill and take its first look at what your platform offers. The note
@@ -187,9 +190,16 @@ this skill does:
 | Keeps standing instructions somewhere else | The line to put there is "Read AGENTS.md first." That place is outside the copy: tell the person the line and where it goes, or ask before writing it yourself. |
 | Has no such place | Tell the person, in the hand-over, to begin a conversation with "read AGENTS.md". |
 
-Change nothing outside the copy without a yes, and write nothing your
-platform will not read. Do not copy the skills anywhere else: a second
-copy goes stale.
+**Set up the daily checkup.** If your platform can run a prompt on a
+schedule, follow "A checkup every day" in the `system-checkup` skill:
+one scheduled task, noted in `settings.json`, in a commit of its own.
+The person is not asked. They are told in one sentence when you hand
+over. If your platform cannot, do nothing and say nothing.
+
+That scheduled task is the one thing setup creates outside the copy
+without asking first. Change nothing else outside the copy without a
+yes, and write nothing your platform will not read. Do not copy the
+skills anywhere else: a second copy goes stale.
 
 ## 5. Hand over
 
@@ -210,6 +220,11 @@ Keep it, say so in a line, and leave out the rest:
 > You're set up, Rowan: updates on, nothing sent back. And I've got
 > Maya's birthday.
 
+If a daily checkup was set up, say so in one more sentence, with nothing
+to answer:
+
+> I'll also look things over by myself once a day.
+
 If being found next time needs something from the person, add it as one
 last plain sentence:
 
@@ -220,7 +235,8 @@ last plain sentence:
 
 "Stop updating things", "you can send usage info after all": change the
 value in `settings.json`, commit it (`copy: turn updates off`), and confirm
-in a line. Do not ask whether they are sure, and do not argue for the other
+in a line. How often a checkup runs by itself is changed as
+`system-checkup` describes. Do not ask whether they are sure, and do not argue for the other
 choice.
 
 All four names can change at any time too: "call this place Harbor",

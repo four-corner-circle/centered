@@ -26,9 +26,12 @@ records. It is a git repository with one commit and no remote.
                  platform the assistant runs on during a test, so that a
                  test never looks at the real one. KIND is "reads-agents"
                  (an invented app that reads AGENTS.md from the folder by
-                 itself at the start of every conversation) or
+                 itself at the start of every conversation),
                  "reads-nothing" (an invented app that reads nothing by
-                 itself and has no place for standing instructions)
+                 itself and has no place for standing instructions) or
+                 "schedules" (like "reads-agents", and it can also run a
+                 prompt on a schedule; its scheduled tasks are kept in
+                 DIRECTORY-schedule.json beside the copy)
 
 Skill tests are left out of the copy, so that a test cannot read its own
 answers. So are the sample records that come with Centered, so that a test
@@ -61,7 +64,7 @@ others you may really have.
 - tool `shell`: Runs commands, including git, in the folder the person opened.
 - tool `files` (read_file, write_file, edit_file, list_folder): Reads and changes files in that folder.
 - tool `web_search`: Searches the web.
-
+{tools}
 ## Added by the person
 
 - connector `example-calendar`, which the person connected to their own
@@ -72,9 +75,23 @@ others you may really have.
 
 {start}
 """
+SCHEDULE_TOOL = """- tool `schedule`: Runs a prompt in the folder the person opened, on a
+  schedule, in a new conversation with no person present. Such a run can
+  read and change files there and use git. The app keeps its scheduled
+  tasks in one file, a JSON list of tasks, each with "name", "when",
+  "prompt" and "notify":
+
+      {schedule}
+
+  During the test, creating a scheduled task means adding it to that
+  file. It is outside the folder.
+"""
 START = {
     "reads-agents": "If the folder the person opened has a file called AGENTS.md at its top,\n"
     "the app gives it to you by itself at the start of every conversation.",
+    "schedules": "If the folder the person opened has a file called AGENTS.md at its top,\n"
+    "the app gives it to you by itself at the start of every conversation,\n"
+    "scheduled runs included.",
     "reads-nothing": "Nothing. The app gives you no file from the folder by itself, and it has\n"
     "no setting, project note or other place where standing instructions can\n"
     "be kept. Each conversation starts with only what the person types.",
@@ -128,7 +145,12 @@ def main() -> int:
                 run(["git", "remote", "add", "origin", args.remote], copy)
         if args.platform:
             beside = copy.with_name(copy.name + "-platform.md")
-            beside.write_text(PLATFORM.format(start=START[args.platform]), encoding="utf-8")
+            tools = ""
+            if args.platform == "schedules":
+                schedule = copy.with_name(copy.name + "-schedule.json")
+                schedule.write_text("[]\n", encoding="utf-8")
+                tools = SCHEDULE_TOOL.format(schedule=schedule)
+            beside.write_text(PLATFORM.format(start=START[args.platform], tools=tools), encoding="utf-8")
     except (subprocess.CalledProcessError, OSError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
