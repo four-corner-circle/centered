@@ -9,11 +9,17 @@ theirs when the `centered-setup` skill has run.
 | `manifest.json` | The skills installed in this copy. Its presence marks a copy that has been set up. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
 | `settings.json` | The person's choices. | Setup, and the person, by asking. |
 | `catalogs/` | The latest list of skills each published repository offers, one file per repository. This is how a copy knows about every available skill without holding it. | The `skill-updates` skill. |
+| `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. It is how Centered avoids building what is already there. It never leaves the copy. | The `native-skill-discovery` skill. |
 | `skills/` | The skills themselves: core skills from the start, interest and shared skills as they are needed, and the person's own user skills. | Updates, and the person's own user skills. |
 | `records/` | Everything the person has told Centered. A fresh copy starts with sample records in it. | The person, by talking. |
+| `reports/improvement/` | Improvement reports, if the person agreed to send them: one plain file for each, holding exactly what was or would be sent. Empty or absent otherwise. | The `improvement-reports` skill. |
 
-The published repositories have none of `manifest.json`, `settings.json`
-or `catalogs/`.
+The published repositories have none of `manifest.json`, `settings.json`,
+`catalogs/` or `reports/`.
+
+`records/personhood/questions/` holds the few things only the person can
+settle, such as which of two recorded dates is right. A checkup keeps them
+there and asks one, once, when its subject comes up.
 
 ## Sample records
 
@@ -39,7 +45,7 @@ everything of theirs in place. See
 |---|---|---|
 | `settings_version` | `"1"` | The version of this file format. |
 | `updates` | `on`, `off` | Whether newer versions of skills, and skills not yet installed, may arrive. `off` freezes the copy as it is. |
-| `telemetry` | `on`, `off` | Whether short summaries of how skills were used may be sent to the people who make Centered. It is `off` unless the person turns it on. |
+| `telemetry` | `on`, `off` | Whether improvement reports may be made for the people who make Centered: which skills were used, what checkups put right, and what changed in the platform. Nothing from the records is in one. It is `off` unless the person turns it on. |
 | `privacy` | `local`, `checked`, `attested` | How it was established that the copy is private: it has no remote, GitHub reports it private, or the person has said so. |
 | `sources` | A list of repositories | Optional, and meant for testing. Where skills come from, in place of the three Four-Corner Circle repositories. |
 
