@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: core
 ---
 
@@ -116,8 +116,12 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.1.0
+Skill: system-checkup 0.1.1
+
+<their full name>, assisted by <your name>
 ```
+
+The last line is the names line that `plain-text-records` describes.
 
 A `Fault:` line is `<skill>, <kind> (<how many>)`. The skill is the one
 whose rule was broken; for a user skill write `user skill`, never its
@@ -182,7 +186,8 @@ If `settings.json` has `"telemetry": "on"`, follow `improvement-reports`.
   fault in one is still a fault.
 - **A checkup that finds nothing still leaves its mark**, so the next
   one knows where to start: `git commit --allow-empty -m "checkup: all
-  in order"`, with the `Skill:` line. Without a shell, skip it.
+  in order"`, with the `Skill:` line and the names line. Without a shell,
+  skip it.
 - **Do not check a copy that is not set up.** No `manifest.json`, no
   checkup.
 - **Do not mend a published skill.** If a core, interest or shared skill

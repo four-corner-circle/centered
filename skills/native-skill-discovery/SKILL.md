@@ -3,7 +3,7 @@ name: native-skill-discovery
 description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and notices when that changes, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: core
 ---
 
@@ -96,8 +96,12 @@ Commit the note by itself:
 ```
 native: a calendar connector appeared
 
-Skill: native-skill-discovery 0.1.0
+Skill: native-skill-discovery 0.1.1
+
+<their full name>, assisted by <your name>
 ```
+
+The last line is the names line that `plain-text-records` describes.
 
 The first line says what changed in plain words: "first look on
 example-desktop-app", "the web search tool is gone".

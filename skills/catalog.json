@@ -29,10 +29,10 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and notices when that changes, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:2a147ae831da86406df60cc3705c2a1afef29852ff6788d112e53265984d93ab"
+      "digest": "sha256:7092d86a3edd0508f2c25d3e4bd20a37e76c96058684ab647a0cac1bf162b5f3"
     },
     {
       "name": "open-threads",
@@ -109,10 +109,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:99308594ceac369a1525ef313f6fc740571185f7cc1e0a0b8156efbcd3fe55ff"
+      "digest": "sha256:a945edd6b3458f7c0dadaa6a2c35d03da77fc04ab20f0f70b70fc6147fe14bd7"
     }
   ]
 }
