@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   centered-type: core
 ---
 
@@ -266,7 +266,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.3.0
+Skill: plain-text-records 0.3.1
 ```
 
 - Write the first line so `git log` reads like a diary. "houseplants: repot
@@ -321,5 +321,9 @@ hearing what it means.
   lines, no line breaks inside an object, and a newline after the last one.
 - Change only the lines you mean to change. Reordering or reformatting the
   rest buries the real change in the diff.
+- Read the diff before you commit. If it shows anything you did not mean,
+  such as a name gone empty or a field dropped, put that right first. A
+  record that loses something quietly is the worst thing that can happen
+  here.
 - A commit's date is when something was *recorded*, not when it happened.
   For when it happened, use `at` and the dates inside the records.
