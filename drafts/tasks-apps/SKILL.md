@@ -3,7 +3,7 @@ name: tasks-apps
 description: Draft, not ready for use. Keeps a person's tasks in step with an outside tasks app they already use, so the app shows what Centered holds and what they change in the app comes back. Use when the person wants their tasks to appear in a tasks app, or mentions adding, finishing or changing a task in one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-shared.
 metadata:
-  version: "0.0.1"
+  version: "0.0.2"
   centered-type: shared
   centered-enhances: tasks
 ---
@@ -48,7 +48,8 @@ the base skill" waits for the piece of the tasks interest that covers it.
 |---|---|---|
 | A task appears in the app | a task file | not settled |
 | Finishing a task | `state: done`, `ended` | not settled |
-| Letting a task go | `state: let go`, `ended` | not settled |
+| Cancelling a task | `state: cancelled`, `ended` | not settled |
+| A task that is started, waiting or paused | `state`, `waiting_on` | not settled |
 | A date | `when` | not settled |
 | Notes on a task | the task's body | not settled |
 | Tasks already in the app | brought into the records | not settled |

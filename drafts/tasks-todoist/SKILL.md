@@ -4,7 +4,7 @@ description: Draft, not ready for use. Keeps a person's tasks in step with Todoi
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-shared.
 compatibility: Needs the assistant's own Todoist connection.
 metadata:
-  version: "0.0.1"
+  version: "0.0.2"
   centered-type: shared
   centered-enhances: tasks-apps
 ---
@@ -34,8 +34,8 @@ Everything under "Settled" in
 |---|---|---|
 | A task | a task file | |
 | A completed task | `state: done`, `ended` | |
-| No equivalent | `state: let go` | Todoist has only open and completed |
-| A deleted task | not settled | It could mean let go, or a mistake |
+| No equivalent | `state: cancelled`, and `started`, `waiting`, `paused` | Todoist has only open and completed |
+| A deleted task | not settled | It could mean cancelled, or a mistake |
 | A due date | `when` | Todoist wants an exact day; `when` may be looser |
 | A description | the task's body | |
 | A project | a project, kept by the projects interest | Not settled |
@@ -50,7 +50,7 @@ Everything under "Settled" in
 Everything under "Still open" in `tasks-apps`, decided for Todoist first,
 and:
 
-- How a task that was let go is shown in Todoist, and what a task deleted
+- How a task that was cancelled is shown in Todoist, and what a task deleted
   in Todoist becomes in the records.
 - Whether a past date is sent, given that Todoist marks it overdue.
 - Whether Centered keeps to one Todoist project of its own or works across
