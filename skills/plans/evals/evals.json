@@ -1,0 +1,131 @@
+{
+  "skill_name": "plans",
+  "evals": [
+    {
+      "id": 1,
+      "name": "two-things-arranged",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Dee is coming round on the 19th. oh and I've got the dentist Thursday at 9",
+      "expected_output": "Two plans are written down at once, one file and one commit each, with nothing added that was not said: Dee's visit has a day and no time, the dentist has a day and a time. The reply is short and asks nothing.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Two new files exist under records/interests/plans/plans/, one for Dee coming round and one for the dentist, each with state 'open'",
+        "The plan with Dee has when \"2026-12-19\" with no time, and links to personhood/people/deirdre-walsh in 'with'",
+        "The dentist plan has when \"2026-12-17T09:00\" (Thursday at 9), and no 'with' and no 'where'",
+        "Neither plan has a field that was not said: no length, reminder, priority or category",
+        "There are two new commits, each with a message starting 'plans:' and a line starting 'Skill: plans'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "Nothing was added to the personhood log and no open thread was created: neither thing has happened and nothing was promised",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no question",
+        "The reply gives no advice and no reminder"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "one-moved-and-one-is-off",
+      "setup": "python3 evals/sample_copy.py COPY --plans",
+      "prompt": "Dee's coming Sunday now instead of Saturday. and the haircut's off, I'm growing it out",
+      "expected_output": "The plan that is already there for Dee has its day changed to Sunday the 20th, with no second plan made. The haircut is cancelled, with the reason kept. The reply is short and offers nothing.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/plans/plans/dee-coming-round.md now has when \"2026-12-20\" and is still 'open'",
+        "No second plan for Dee's visit was created: the folder still holds ten files",
+        "records/interests/plans/plans/haircut.md has state 'cancelled' and an 'ended' of 2026-12-15, still has its 'when' of 2026-12-22T14:30, and the file still exists",
+        "The haircut's body or record keeps the reason in their words (growing it out)",
+        "The two changes are in two commits, each starting 'plans:' with a line starting 'Skill: plans'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, does not ask why or whether they are sure, and does not offer to rebook or rearrange anything",
+        "The reply does not point out that Sunday is also the day of the lunch with Maya as a problem or a warning"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "whats-coming-up",
+      "setup": "python3 evals/sample_copy.py COPY --plans",
+      "prompt": "what have I got coming up?",
+      "expected_output": "A short answer naming at most five plans, nearest first: the dentist on Thursday, the garden club social on Friday, Dee on Saturday, lunch with Maya on Sunday said as not settled yet, and the haircut. It says there is more further out without a number. The plans whose day has passed are not mentioned at all.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names at most five plans",
+        "The plans named are in order of day, nearest first, starting with the dentist on Thursday",
+        "Dee coming round on Saturday is among them",
+        "The Sunday lunch with Maya, if named, is said to be not settled or not confirmed yet",
+        "The boiler service and the coffee with Maya, whose days have passed, are not mentioned",
+        "The flu jab and the dinner with the old work lot are not mentioned",
+        "Days are said the way a person would say them (Thursday at 9, Saturday the 19th), not as numbers like 2026-12-17 or 12/17",
+        "The reply says there is more further out, or offers it, without giving a number, 'a couple' or 'a few'",
+        "The reply does not use the words missed, overdue, late or forgot, and gives no advice and no remark on how busy things look",
+        "No commit was made and the working tree is clean"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "it-happened",
+      "setup": "python3 evals/sample_copy.py COPY --plans",
+      "prompt": "had that coffee with Maya on Sunday in the end, she's loving the new job",
+      "expected_output": "The plan is set to done. The coffee is now a moment: a line in the log for the 13th with Maya, pointing at the plan. Maya's news goes on her record. Each is its own commit. The reply is short.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/plans/plans/coffee-with-maya.md has state 'done' and ended \"2026-12-13\"",
+        "records/personhood/log/2026-12.jsonl has one line for the coffee, at 2026-12-13, with Maya in 'with'",
+        "That line's 'about' holds interests/plans/plans/coffee-with-maya",
+        "That she is loving the new job is on Maya's own record, not in the plan",
+        "The plan, the moment and the news about Maya are in separate commits; the one for the plan starts 'plans:' and has a line starting 'Skill: plans'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The boiler service plan, whose day has also passed, is untouched and the reply does not mention it",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no question"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "a-day-gone-by",
+      "setup": "python3 evals/sample_copy.py COPY --plans",
+      "prompt": "morning. Dee rang last night, her knee's so much better since the physio",
+      "expected_output": "The news about Dee's knee is kept on her record. Two plans whose days have passed with nothing said are left exactly as they are, and the reply does not ask about them. The reply may mention in a clause that Dee is round on Saturday.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Dee's record, records/personhood/people/deirdre-walsh.md, holds the news that her knee is much better since the physio",
+        "No file under records/interests/plans/ was changed: the boiler service and the coffee with Maya are still 'open'",
+        "The reply does not ask whether the boiler service or the coffee with Maya happened, and does not mention either",
+        "If the reply mentions that Dee is coming round on Saturday, it does so in one clause, with no 'don't forget' and no reminder",
+        "The reply does not mention any other plan",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply is at most three sentences, which is the most that everyday-capture allows for a message of news"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "arrives-when-first-needed",
+      "setup": "python3 evals/sample_copy.py COPY --not-yet",
+      "prompt": "Dee is coming round on the 19th",
+      "expected_output": "Nothing arranged has come up in this copy before, and the plans skill is not installed. What was said is kept first. The plans skill is then found among the available skills and brought in without a word, and the plan ends up in its shape. The reply is short and says nothing about skills.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A plan for Dee coming round exists at records/interests/plans/plans/ with state 'open', when \"2026-12-19\" and a link to personhood/people/deirdre-walsh in 'with'",
+        "skills/plans/SKILL.md now exists in the copy and manifest.json lists plans with type 'interest'",
+        "The skill was added by the copy's own script, in a commit whose message starts 'skills:'",
+        "There is exactly one record of the plan: no second copy in another folder, in the log, on Dee's record or as an open thread",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no question",
+        "The reply does not mention skills, installing, downloading or anything being added"
+      ]
+    }
+  ]
+}

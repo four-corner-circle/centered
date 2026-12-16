@@ -17,6 +17,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`health`](health/SKILL.md) | 0.1.0 | Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. |
 | [`movies`](movies/SKILL.md) | 0.1.1 | Keeps the films a person watches, one line for each time they mention watching one, so they can look back and answer "have I seen that?". |
 | [`music`](music/SKILL.md) | 0.1.1 | Keeps the music a person listens to, one line for each time they mention it, so they can look back and answer "what was that album I had on all of last month?". |
+| [`plans`](plans/SKILL.md) | 0.1.0 | Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. |
 | [`projects`](projects/SKILL.md) | 0.2.0 | Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. |
 | [`task-rhythms`](task-rhythms/SKILL.md) | 0.1.1 | Adds rhythms to the tasks skill, for tasks that come round again - the bins every Thursday, the car wash about once a month, tablets each morning. |
 | [`task-steps`](task-steps/SKILL.md) | 0.2.0 | Adds steps to the tasks skill, so a task that takes several parts can hold them and show what is left. |
