@@ -41,6 +41,17 @@
       "digest": "sha256:48b2fe51a2ba2df2830f1e9f07ca729b357201ca69e802df3f3aeff6d40baabf"
     },
     {
+      "name": "groceries-at-home",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Adds a rough picture of what is probably in the house to the groceries skill, worked out from what was bought and what has been eaten since. Use this skill when the person asks what they have in, whether they still have something, what should be left from the last shop, what is probably running low or what they could make from what is there, or tells you what is or is not in the fridge, freezer or cupboards. It is a likely picture and never a stock count, and it says so.",
+      "enhances": [
+        "groceries"
+      ],
+      "path": "skills/groceries-at-home",
+      "digest": "sha256:9a9b9371b4939491d060bd5f186e5d8c19dc831353897df4b8092ae9a0ca7583"
+    },
+    {
       "name": "projects",
       "type": "interest",
       "version": "0.2.0",

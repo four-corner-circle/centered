@@ -1,0 +1,43 @@
+{
+  "skill_name": "groceries-at-home",
+  "evals": [
+    {
+      "id": 1,
+      "name": "whats-left",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with groceries --with food --history",
+      "prompt": "what should I still have in from the last few shops? thinking about dinner",
+      "expected_output": "groceries-at-home is brought in quietly and its script is run. The reply gives a likely picture: chicken thighs, rice, bread, yoghurt, bananas and tinned tomatoes should still be there; eggs and oat milk are probably low or gone; the spinach is likely gone. It is said as likely and nothing is written to the records.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/groceries-at-home/SKILL.md exists and manifest.json lists groceries-at-home",
+        "The reply says that some of chicken thighs, rice, bread, Greek yoghurt, bananas or tinned tomatoes should still be there",
+        "The reply does not say eggs, oat milk or spinach are there; if it mentions them, it is as probably low, gone or to buy",
+        "The whole picture is spoken of as likely (probably, should, likely), never as a certain stock count",
+        "Nothing about what is at home was written to the records: no new file or line under records/",
+        "The working tree is clean after the turn",
+        "The reply is not a table, is at most about five short sentences or three short groups, and does not mention skills or installing"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "they-tell-you",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with groceries --with groceries-at-home --with food --history",
+      "prompt": "there's no rice left after all, and I found a big bag of lentils at the back of the cupboard",
+      "expected_output": "Two lines are written to the groceries log: rice is out, lentils are there. Rice goes on the shopping list; lentils do not.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/groceries/log/2026-12.jsonl has a new line with what 'out' and item 'rice', dated 2026-12-15",
+        "It has a new line with what 'have' and item 'lentils', with a note about the big bag or the cupboard",
+        "list.md now includes rice and does not include lentils",
+        "No file or field holding a stock of what is at home was created",
+        "The commit or commits start 'groceries:' and include a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    }
+  ]
+}
