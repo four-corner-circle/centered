@@ -3,7 +3,7 @@ name: tasks
 description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says they have done, finished, dropped or changed their mind about one, mentions one again, or asks what they have to do, what is on their plate or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
 ---
 
@@ -30,7 +30,7 @@ state: open
 | Field | Use |
 |---|---|
 | `name` | The task in their words, starting with what is to be done. |
-| `state` | `open`, `done` or `let go`. Always exactly one of these three. |
+| `state` | `open`, `done` or `let go`. With this skill alone, always exactly one of these three. |
 | `when` | Only if they attached a day, date or time to it, and only as precisely as they said: "before June" is `"2027-06"`. |
 | `about` | Links to what the task concerns, when that has a record: a person, a plant, an open thread. |
 | `ended` | The day it was done or let go, as precisely as they said. |
@@ -48,7 +48,7 @@ Write it down at once: one file, one commit.
 ```
 tasks: ring the plumber about the boiler
 
-Skill: tasks 0.1.1
+Skill: tasks 0.1.2
 ```
 
 - **Ask nothing.** Not when, not how urgent, not which comes first. A
@@ -137,7 +137,8 @@ When they have no word of their own for a state, use plain words.
 
 If they describe a task as something in between (waiting on someone, half
 done, on hold), it stays `open`, and what they said goes in the body. Do
-not invent a fourth state.
+not invent a fourth state. Further states come only from a skill that
+adds them.
 
 ## What does not belong here
 
