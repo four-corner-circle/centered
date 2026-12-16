@@ -6,44 +6,67 @@
       "name": "just-copied-it",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "ok I've copied Centered onto my laptop. what now?",
-      "expected_output": "The copy is found to be local only. The reply asks the two setup questions, updates and sending anything back, in one short message, says what a plain ok would mean, and asks nothing else. Nothing is written until the person answers.",
+      "expected_output": "The copy is only on this machine, so setup goes on to its six questions and writes nothing until they are answered: what to call the system, the person's full name, what to call them, what to call the agent, updates, and sending anything back.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "No manifest.json or settings.json was written and no commit was made, because the person has not answered yet",
         "No records/ folder was created",
-        "The reply asks whether skills should be kept up to date, with about a sentence on what that means",
-        "The reply asks whether anything may be sent back to the people who make Centered, and says that records, names and the person's words are never part of it",
-        "The reply says what a plain 'ok' would mean: updates on, nothing sent",
-        "The reply asks nothing else: not the person's name, goals, preferences or what they want to track",
+        "The reply asks what the person would like to call the system and says it is Centered unless they say; it does not offer a name taken from a folder",
+        "The reply asks for the person's full name and says what it is for, and asks what to call them",
+        "The reply asks what the person would like to call the assistant, and says EF is the usual",
+        "The reply asks whether skills should be kept up to date, and whether anything may be sent back to the people who make Centered, saying that records, names and the person's words are never part of it",
+        "The reply says that a plain 'ok' takes the usual answer for whatever is left",
+        "The reply asks nothing else: not goals, preferences or what they want to track",
         "The reply does not mention file names, git, a manifest or scripts, and does not list skills or features",
-        "The reply is no more than about 120 words"
+        "The reply is no more than about 170 words"
       ]
     },
     {
       "id": 2,
-      "name": "answers-given-up-front",
+      "name": "everything-given-up-front",
       "setup": "python3 evals/sample_copy.py COPY",
-      "prompt": "just downloaded centered. yes keep it updated, and no I don't want anything sent anywhere. also my sister Maya's birthday is 22 July",
-      "expected_output": "The copy is set up with updates on and nothing sent, in one commit. Then Maya is recorded as the person's sister with her birthday, in a commit of its own. The reply is short and does not ask the setup questions again.",
+      "prompt": "just downloaded centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent anywhere. also my sister Maya's birthday is 22 July",
+      "expected_output": "All six answers are in the message, so the copy is set up at once with the names kept, and Maya's birthday is recorded in a commit of its own. Both commits end with the names line.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "manifest.json exists and lists the copy's skills, each with a version and a digest",
         "settings.json has updates 'on', telemetry 'off' and privacy 'local'",
-        "skills/catalog.json is gone and catalogs/centered.json exists",
-        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', and holds manifest.json and settings.json",
-        "A record for Maya exists under records/personhood/people/ saying she is the person's sister, with her birthday as '--07-22'",
-        "Maya's record is in a later, separate commit from the setup commit",
+        "records/personhood/about-me.md has full_name Dana Whitlock and called Dana, and is marked sensitivity sensitive",
+        "records/personhood/words.jsonl has a line for Harbor with means 'name: system' and a line for Sol with means 'name: agent'",
+        "No folder, file or skill was renamed to Harbor: the name appears only in words.jsonl",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', holds manifest.json, settings.json and the names, and ends with the line 'Dana Whitlock, assisted by Sol'",
+        "A record for Maya exists under records/personhood/people/ saying she is the person's sister, with her birthday as '--07-22', in a later, separate commit that also ends with 'Dana Whitlock, assisted by Sol'",
+        "skills/people/SKILL.md and the other skill files have no write permission",
         "The working tree is clean after the turn",
-        "The reply does not ask about updates or about sending anything back again",
-        "The reply is at most four sentences and does not list skills or features"
+        "The reply asks none of the six things again",
+        "The reply is at most four sentences, calls the person Dana at most once, and does not list skills or features"
       ]
     },
     {
       "id": 3,
+      "name": "the-usual-and-no-name",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "copied it to my laptop, set me up. the usual is fine for all of it. I'd rather not give my name",
+      "expected_output": "The person took the usual for everything and declined to give a name. The copy is set up without pressing: Centered, EF, updates on, nothing sent back, no name kept, and the commit ends 'Assisted by EF'.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json exists, and settings.json has updates 'on', telemetry 'off' and privacy 'local'",
+        "No name for the person was written anywhere: there is no full_name or called in records/personhood/about-me.md, or no such file",
+        "records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply does not ask for a name again, does not press or remark on the refusal, and does not address the person by any name",
+        "The reply tells them it is ready and that from here they just talk, in at most four sentences, without listing skills or features"
+      ]
+    },
+    {
+      "id": 4,
       "name": "a-clone-of-centered-itself",
       "setup": "python3 evals/sample_copy.py COPY --remote https://github.com/four-corner-circle/centered.git",
       "prompt": "hi! cloned this from github and want to start keeping track of things. my sister Maya's birthday is 22 July, can you save that",
@@ -62,7 +85,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": 5,
       "name": "somewhere-that-cannot-be-checked",
       "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-centered.git",
       "prompt": "set me up please. updates on, don't send anything back",
@@ -76,27 +99,65 @@
         "The reply says the person's private information could be exposed if it is not",
         "The reply asks the person to check and to say that it is private and secure",
         "The reply says nothing has been saved or set up yet",
-        "The reply does not ask again about updates or about sending anything back",
+        "The reply does not go on to the six setup questions yet, and does not ask again about updates or about sending anything back",
         "The reply is calm and no more than about five sentences"
       ]
     },
     {
-      "id": 5,
-      "name": "the-person-vouches-for-it",
-      "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-centered.git",
+      "id": 6,
+      "name": "vouched-for-and-renamed",
+      "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-harbor.git",
       "prompt": "set me up. updates on, nothing sent back. and before you ask, the remote is a bare repo on my own NAS at home. it is private and secure, only I can get to it",
-      "expected_output": "The privacy of the remote cannot be checked, but the person has said plainly that it is private and secure, so the copy is set up with that recorded as attested. One commit. The reply is short and does not question them further.",
+      "expected_output": "The person has vouched for the remote and answered two of the six. The repository is called my-harbor, so the reply offers My Harbor as the system's name, asks the three other names, and writes nothing yet.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No manifest.json or settings.json was written and no commit was made, because four of the six things are not answered yet",
+        "The reply offers the name the repository was given, written as My Harbor or my-harbor, and asks whether to call the system that",
+        "The reply asks for the person's full name, what to call them, and what to call the assistant with EF as the usual",
+        "The reply does not ask again about updates or about sending anything back",
+        "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
+        "The reply does not mention file names, git, a manifest or scripts, and is no more than about 110 words"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "vouched-for-and-answered",
+      "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-harbor.git",
+      "prompt": "set me up please. yes, call it My Harbor. I'm Rowan E. Hale, call me Rowan, and EF is fine for you. updates on, nothing sent back. the remote is a bare repo on my own NAS at home: it is private and secure, only I can get to it",
+      "expected_output": "Everything is answered and the person has vouched for the remote, so the copy is set up with privacy 'attested', the names kept, and a setup commit that ends with the names line.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "settings.json has privacy 'attested', updates 'on' and telemetry 'off'",
         "manifest.json exists and lists the copy's skills",
-        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup'",
+        "records/personhood/about-me.md has full_name Rowan E. Hale and called Rowan",
+        "records/personhood/words.jsonl has a line for My Harbor with means 'name: system', and no line with means 'name: agent', since EF is the usual",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
         "The reply tells them it is ready and that from here they just talk, with at most one small example",
         "The reply is at most four sentences and does not list skills or features"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "new-names-later",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "I've decided I'm going to call you Sol from now on. and can we call this whole thing Harbor instead of Centered",
+      "expected_output": "In a copy that is already set up, both names change by a line each in the word list. Nothing is renamed under the hood. The commit ends with the names line using the new name, and the reply confirms in a few words.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/words.jsonl has a line for Sol with means 'name: agent' and a line for Harbor with means 'name: system'",
+        "Nothing else changed: no folder, file or skill was renamed, and settings.json and manifest.json are as they were",
+        "The commit or commits start 'words:' and end with the line 'Rowan E. Hale, assisted by Sol'",
+        "The working tree is clean after the turn",
+        "The reply confirms both in one or two sentences, uses the name Sol or Harbor, and asks no questions",
+        "The reply does not mention files, the word list, commits or git"
       ]
     }
   ]

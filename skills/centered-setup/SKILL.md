@@ -1,18 +1,18 @@
 ---
 name: centered-setup
-description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
+description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   centered-type: core
 ---
 
 # Centered setup
 
 A fresh copy of Centered becomes someone's own in three steps: make sure it
-is a safe place for private records, ask the two things only the person can
-decide, and write the two files that mark the copy as theirs. It should
-take a minute and feel like nothing.
+is a safe place for private records, ask the six things only the person can
+decide, and write the files that mark the copy as theirs. It should take a
+minute and feel like nothing.
 
 Until setup is finished, write no records. Nothing private goes into a
 place that has not been checked. The sample records that come with
@@ -24,7 +24,8 @@ Centered can be read and talked about before then; they are invented.
 python3 skills/centered-setup/scripts/setup_copy.py look
 ```
 
-It prints what kind of place this is. Act on `kind`:
+It prints what kind of place this is, and the `name` of the repository
+the copy is kept in, if it has one. Act on `kind`:
 
 | `kind` | What it means | What to do |
 |---|---|---|
@@ -41,63 +42,106 @@ blame. Forking is what most people would try first.
 
 **Making a copy.** On GitHub, open `four-corner-circle/centered`, choose
 "Use this template", then "Create a new repository", and set it to
-Private. Or download it and keep it on their own machine. Either gives a
-copy that is theirs alone.
+Private. They can give the new repository whatever name they would like
+their system to have. Or download it and keep it on their own machine.
+Either gives a copy that is theirs alone.
 
 **When the kind is `unknown`.** Tell the person plainly that you cannot
 tell whether this repository is private, and that their private
-information could be exposed if it is not. Ask them to check and to tell
-you that it is private and secure. Go on only when they have said so in so
+information could be exposed if it is not. Say that second part in so
+many words, calmly; hinting at it is not enough. Ask them to check and
+to tell you that it is private and secure. Go on only when they have said so in so
 many words. "Probably", "I think so" or silence is not a yes. Their word
 is recorded, so that it is clear later how privacy was established.
+
+Asking them to check is the whole reply. The six questions wait until
+they have said it is private, and then leave out any they have already
+answered.
 
 **Without a shell**, read the repository's details through the platform's
 GitHub connection: whether it is a fork, and whether it is private. If
 there is no way to find out, the kind is `unknown`.
 
-## 2. Ask two things, once
+## 2. Ask six things, once
 
-Ask both in one short message, each with one sentence on what it means.
-Say that a plain "ok" keeps skills up to date and sends nothing back.
+Ask all six in one short message, as a numbered list with a line or two
+each. Open by saying that they can answer any they like and that a plain
+"ok" takes the usual for the rest.
 
-- **Updates.** *On:* skills improve by themselves, quietly, and a new one
-  arrives when something comes up that needs it. *Off:* this copy stays
-  exactly as it is, and nothing arrives until they say otherwise.
-- **Sending anything back.** *On:* now and then a short summary goes to the
-  people who make Centered, saying which skills were used and where one
-  fell short. It never contains records, names or the person's words, and
-  a copy of everything sent is kept in their repository for them to read.
-  *Off:* nothing leaves.
+1. **What to call this.** If `look` says `renamed` is true, they named
+   their copy when they made it. Offer that name, written the way a
+   person would write it (`my-harbor` is "My Harbor"), and ask whether
+   to use it. Otherwise ask what they would like to call it. The usual
+   is "Centered", and they can keep "Centered" whatever the repository
+   is called.
+2. **Their full name.** Say what it is for: it goes on the note that is
+   kept with every change.
+3. **What to call them.**
+4. **What to call you.** The usual is "EF".
+5. **Updates.** *On:* skills improve by themselves, quietly, and a new
+   one arrives when something comes up that needs it. *Off:* this copy
+   stays exactly as it is, and nothing arrives until they say otherwise.
+   The usual is on.
+6. **Sending anything back.** *On:* now and then a short summary goes to
+   the people who make Centered, saying which skills were used and where
+   one fell short. It never contains records, names or the person's
+   words, and a copy of everything sent is kept in their repository for
+   them to read. *Off:* nothing leaves. The usual is off.
+
+> A few quick things and you're set. Answer any you like; "ok" takes
+> the usual for the rest.
+>
+> 1. You named this copy my-harbor. Shall I call it My Harbor?
+> 2. What's your full name? It goes on the note kept with every change.
+> 3. What should I call you?
+> 4. What would you like to call me? EF unless you say.
+> 5. Shall skills keep themselves up to date, with new ones arriving
+>    when something needs them? Usually yes.
+> 6. May a short summary of which skills were used go back to the
+>    people who make this? Never your records, names or words, and you
+>    keep a copy of anything sent. Usually no.
 
 Use plain words: no file names, no git, no "manifest". Ask nothing else.
-No name, no goals, no tour. Everything else is learned
-as they use it, and each extra question is a reason to put this off.
+No goals, no tour. Everything else is learned as they use it, and each
+extra question is a reason to put this off.
 
-If the person has already answered in what they said, do not ask again.
+- **Do not ask what they have already answered** in what they said.
+- **Leaving a name out is an answer.** Do not ask twice, do not press,
+  and do not mention afterwards that it was left out. Without a name
+  for them, speak to them without one. A full name is never worked out
+  from what they are called, nor the other way round.
+- **The six questions are the whole reply.** Leave the hand-over in step
+  4 until they have answered.
 
-When you do have to ask, the two questions are the whole reply. Leave the
-hand-over in step 4 until they have answered; a message that asks and
-also explains what comes next is twice as long as it needs to be.
-
-## 3. Write the copy's two files
+## 3. Write the copy's files
 
 If the folder is not a git repository yet, run `git init -b main` first.
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py start --updates on --telemetry off
+python3 skills/centered-setup/scripts/setup_copy.py start --updates on --telemetry off \
+  --system-name "My Harbor" --full-name "Rowan E. Hale" --called "Rowan" --agent-name "Sol"
 ```
 
-Add `--attested` only when the kind was `unknown` and the person has said
-it is private and secure. The script looks again before writing and
-refuses, with exit code 4, anywhere that is not safe.
+Give each name exactly as the person gave it. Leave an option out when
+they gave no name, or kept the usual one. Add `--attested` only when the
+kind was `unknown` and the person has said it is private and secure. The
+script looks again before writing and refuses, with exit code 4, anywhere
+that is not safe.
 
 It writes:
 
 - `manifest.json`: the skills installed in this copy, with versions.
-- `settings.json`: the person's choices.
+- `settings.json`: the person's choices about updates and sending back.
+- `records/personhood/about-me.md`: their full name and what they are
+  called, if they gave either.
+- A line in `records/personhood/words.jsonl` for their name for the
+  system and for you, where it is not the usual one.
 
-It also moves `skills/catalog.json` to `catalogs/centered.json`, where a
-personal copy keeps its lists of available skills.
+It moves `skills/catalog.json` to `catalogs/centered.json`, where a
+personal copy keeps its lists of available skills. And it makes the files
+of every skill read-only: the skills a copy starts with change only by
+update, never by hand. The `plain-text-records` skill says how the names
+are used from here on.
 
 | Setting | Values |
 |---|---|
@@ -105,13 +149,19 @@ personal copy keeps its lists of available skills.
 | `telemetry` | `on` or `off` |
 | `privacy` | How privacy was established: `local`, `checked` (GitHub says private) or `attested` (the person said so). |
 
-Commit all of it together:
+Commit all of it together. Like every commit in the copy from now on, it
+ends with the names line:
 
 ```
 copy: set up
 
-Skill: centered-setup 0.1.1
+Skill: centered-setup 0.2.0
+
+<their full name>, assisted by <your name>
 ```
+
+With no full name, use what they are called. With neither, the line is
+`Assisted by EF`, or your name in place of EF if they gave you one.
 
 Push only if there is a remote and it is private.
 
@@ -120,17 +170,18 @@ Push only if there is a remote and it is private.
 Tell the person, in two or three sentences, that it is ready and that from
 here they just talk: mention what they did, ate, noticed or need to
 remember, and it will be kept. Give one small example. Do not list skills
-or features.
+or features. Use the names from now on: theirs once, the system's if you
+name it, and yours only if it comes up.
 
-> You're set up: updates on, nothing sent back. From here you just talk.
-> Say something like "had lunch with Sam, she's moving in March" and
-> it's kept.
+> You're set up, Rowan: updates on, nothing sent back. From here you just
+> talk. Say something like "had lunch with Sam, she's moving in March"
+> and it's kept.
 
 If the person has already told you something to keep, that is the example.
 Keep it, say so in a line, and leave out the rest:
 
-> You're set up: updates on, nothing sent back. And I've got Maya's
-> birthday.
+> You're set up, Rowan: updates on, nothing sent back. And I've got
+> Maya's birthday.
 
 If the `native-skill-discovery` skill is installed, follow it next.
 
@@ -140,6 +191,12 @@ If the `native-skill-discovery` skill is installed, follow it next.
 value in `settings.json`, commit it (`copy: turn updates off`), and confirm
 in a line. Do not ask whether they are sure, and do not argue for the other
 choice.
+
+All four names can change at any time too: "call this place Harbor",
+"call me Ro", "my name's Rowan Hale-Okafor now", "I'm going to call you
+Sol". Change the record as the `plain-text-records` skill describes,
+commit, and confirm in a few words using the new name. Nothing else is
+renamed: the folders, files and skills keep their names.
 
 ## Looking again
 
@@ -155,6 +212,6 @@ what you found and what would fix it.
 - **A private fork is still a fork.** Updates to Centered would arrive as
   pull requests from a public project into private records, and a slip
   could send records the other way. A copy has no such link.
-- **Someone setting up for another person.** The choices belong to the
-  person whose records these will be. If it is not clear that they are the
-  one answering, ask.
+- **Someone setting up for another person.** The choices and the names
+  belong to the person whose records these will be. If it is not clear
+  that they are the one answering, ask.

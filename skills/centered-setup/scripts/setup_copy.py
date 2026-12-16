@@ -18,12 +18,23 @@ Run from anywhere inside the copy.
         Report what kind of place this is. Changes nothing.
 
     setup_copy.py start --updates on|off --telemetry on|off [--attested]
+                        [--system-name NAME] [--full-name NAME]
+                        [--called NAME] [--agent-name NAME]
         Write manifest.json and settings.json, and move skills/catalog.json to
         catalogs/, where a personal copy keeps its lists of available skills.
-        Refuses unless "look" finds the place safe for private records. Makes
-        no commit.
+        Keep the names the person gave: their own in
+        records/personhood/about-me.md, and their names for the system and
+        for the agent in records/personhood/words.jsonl. A name that is
+        left out, or is the usual one ("Centered", "EF"), is not written.
+        Make the files of every skill read-only, since the skills a copy
+        starts with change only by update. Refuses unless "look" finds the
+        place safe for private records. Makes no commit.
 
-"look" prints one JSON object whose "kind" is one of:
+"look" prints one JSON object. Its "name" is the name of the repository the
+copy is kept in, when it has a remote, and "renamed" says whether that
+differs from "centered": a person may name their copy what they want the
+system called. A copy with no remote has no name here; a folder's name is
+not taken as one. Its "kind" is one of:
 
     local-only  no remote: the copy exists only on this machine
     private     a private repository on GitHub that is not a fork of Centered
@@ -62,6 +73,8 @@ from pathlib import Path
 
 ORGANIZATION = "four-corner-circle"
 REFERENCE_NAMES = {"centered", "centered-interests", "centered-shared"}
+SYSTEM_NAME = "Centered"
+AGENT_NAME = "EF"
 GITHUB = re.compile(r"github\.com[:/]+([^/\s]+)/([^/\s]+?)(?:\.git)?/?$", re.IGNORECASE)
 
 
@@ -107,6 +120,59 @@ def open_to_all(remote: str) -> bool:
     except (OSError, subprocess.TimeoutExpired):
         return False
     return done.returncode == 0
+
+
+def remote_name(remote: str | None) -> str | None:
+    """The repository's name, taken from the end of the remote's address."""
+    if not remote:
+        return None
+    last = re.split(r"[/:\\]", remote.rstrip("/\\"))[-1]
+    return re.sub(r"\.git$", "", last, flags=re.IGNORECASE) or None
+
+
+def read_only(folder: Path) -> None:
+    """Take away write permission from every file under a skill's folder."""
+    for path in folder.rglob("*"):
+        if path.is_file() and not path.is_symlink():
+            try:
+                path.chmod(path.stat().st_mode & ~0o222)
+            except OSError:
+                pass
+
+
+def one_line(value: str | None) -> str | None:
+    value = " ".join((value or "").split())
+    return value or None
+
+
+def keep_names(root: Path, system: str | None, full: str | None, called: str | None, agent: str | None) -> list[str]:
+    """Write the names the person gave. Returns the files written."""
+    wrote = []
+    personhood = root / "records" / "personhood"
+    words = []
+    if system and system != SYSTEM_NAME:
+        words.append({"word": system, "means": "name: system"})
+    if agent and agent != AGENT_NAME:
+        words.append({"word": agent, "means": "name: agent"})
+    if words:
+        personhood.mkdir(parents=True, exist_ok=True)
+        path = personhood / "words.jsonl"
+        before = path.read_text(encoding="utf-8") if path.is_file() else ""
+        if before and not before.endswith("\n"):
+            before += "\n"
+        path.write_text(before + "".join(json.dumps(w, ensure_ascii=False) + "\n" for w in words), encoding="utf-8")
+        wrote.append(path.relative_to(root).as_posix())
+    about = personhood / "about-me.md"
+    if (full or called) and not about.exists():
+        personhood.mkdir(parents=True, exist_ok=True)
+        fields = ["name: About me", "sensitivity: sensitive"]
+        if full:
+            fields.append("full_name: " + json.dumps(full, ensure_ascii=False))
+        if called:
+            fields.append("called: " + json.dumps(called, ensure_ascii=False))
+        about.write_text("---\n" + "\n".join(fields) + "\n---\n", encoding="utf-8")
+        wrote.append(about.relative_to(root).as_posix())
+    return wrote
 
 
 def classify(remote: str | None, facts: dict | None, readable: bool = False) -> tuple[str, str]:
@@ -161,10 +227,13 @@ def look(root: Path) -> dict:
     if remote and facts is None and not classify(remote, None)[0] == "reference":
         readable = open_to_all(remote)
     kind, why = classify(remote, facts, readable)
+    name = remote_name(remote)
     return {
         "set_up": (root / "manifest.json").is_file(),
         "git": is_git,
         "remote": remote,
+        "name": name,
+        "renamed": bool(name) and name.lower() != SYSTEM_NAME.lower(),
         "kind": kind,
         "why": why,
     }
@@ -184,6 +253,10 @@ def main() -> int:
         action="store_true",
         help="the person has said plainly that the repository is private and secure",
     )
+    parser.add_argument("--system-name", help="what the person calls the system, if not Centered")
+    parser.add_argument("--full-name", help="the person's full name")
+    parser.add_argument("--called", help="what the person wants to be called")
+    parser.add_argument("--agent-name", help="what the person calls the agent, if not EF")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
     args = parser.parse_args()
 
@@ -238,9 +311,25 @@ def main() -> int:
     kept.parent.mkdir(exist_ok=True)
     (root / "skills" / "catalog.json").replace(kept)
     wrote = ["manifest.json", "settings.json", kept.relative_to(root).as_posix()]
+    wrote += keep_names(
+        root,
+        one_line(args.system_name),
+        one_line(args.full_name),
+        one_line(args.called),
+        one_line(args.agent_name),
+    )
+    for entry in manifest["skills"]:
+        read_only(root / "skills" / entry["name"])
     print(
         json.dumps(
-            {**found, "set_up": True, "wrote": wrote, "removed": ["skills/catalog.json"], "settings": settings},
+            {
+                **found,
+                "set_up": True,
+                "wrote": wrote,
+                "removed": ["skills/catalog.json"],
+                "settings": settings,
+                "skills_read_only": len(manifest["skills"]),
+            },
             indent=2,
         )
     )
