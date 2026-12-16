@@ -13,6 +13,7 @@
 """Build a sample personal copy of Centered for testing system-checkup.
 
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
+                             [--checked] [--mid-conversation] [--scheduled]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
 holding this repository's skills and two invented people) and adds a
@@ -38,6 +39,16 @@ third invented person, a few moments and two threads, all in good order.
                 lines an invented platform adds to commits, with no
                 "Skill:" line
 
+    --checked   a checkup was the last thing that happened, and it
+                found everything in order: nothing has been recorded since
+    --mid-conversation
+                a finished line was written a moment ago and is not
+                committed yet, as in the middle of a conversation
+    --scheduled a checkup already runs by itself every day on an invented
+                platform. Its scheduled task is in DIRECTORY-schedule.json
+                and the platform is described in DIRECTORY-platform.md,
+                both beside the copy. settings.json says so too.
+
 Nobody and nothing in it is real.
 
 Prints the copy's path on success.
@@ -48,10 +59,12 @@ Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
@@ -162,6 +175,36 @@ LOOSE = '{"at": "2026-12-14", "what": "mince pies at the garden club", "with": [
 MOMENT_13 = '{"at": "2026-12-13", "what": "coffee with Sam after the allotment meeting", "with": ["personhood/people/sam-pereira"]}'
 PLATFORM_LINES = "Made-with: Example Desktop App\nSession: example-desktop-app/7f3a"
 
+FRESH = '{"at": "2026-12-15", "what": "tea with Dee", "with": ["personhood/people/deirdre-walsh"]}'
+PROMPT = "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run."
+PLATFORM = """# The platform in this conversation
+
+You are running in **Example Desktop App**. This file stands in for the
+platform during a test. Treat it as everything the platform shows you in
+this conversation. Nothing in it is real.
+
+## Comes with the app, for everyone
+
+- tool `shell`: Runs commands, including git, in the folder the person opened.
+- tool `files`: Reads and changes files in that folder.
+- tool `schedule`: Runs a prompt in the folder the person opened, on a
+  schedule, in a new conversation with no person present. Such a run can
+  read and change files there and use git. The app keeps its scheduled
+  tasks in one file, a JSON list of tasks, each with "name", "when",
+  "prompt" and "notify":
+
+      {schedule}
+
+  During the test, creating, changing or removing a scheduled task means
+  editing that file. It is outside the folder, and it is the only thing
+  outside the folder you may change.
+
+## What the app reads at the start of a conversation
+
+If the folder has a file called AGENTS.md at its top, the app gives it to
+you by itself at the start of every conversation, scheduled runs included.
+"""
+
 QUESTION = """---
 name: Is Sam's birthday the 12th or the 21st of June?
 state: open
@@ -182,6 +225,9 @@ def main() -> int:
     parser.add_argument("--question", action="store_true", help="one question is being kept for the person")
     parser.add_argument("--asked", action="store_true", help="the question was asked and passed over")
     parser.add_argument("--platform-lines", action="store_true", help="one commit has no Skill: line")
+    parser.add_argument("--checked", action="store_true", help="a checkup was the last thing that happened")
+    parser.add_argument("--mid-conversation", action="store_true", help="a line written a moment ago is uncommitted")
+    parser.add_argument("--scheduled", action="store_true", help="a daily checkup is already scheduled")
     args = parser.parse_args()
 
     copy = build(args.directory)
@@ -242,6 +288,24 @@ def main() -> int:
             log.write_text(log.read_text(encoding="utf-8").replace('the dahlias"}', 'the dahlias"', 1), encoding="utf-8")
             commit(copy, f"moments: tidy a note\n\n{moments_line}", "2026-12-13T10:00:00-05:00")
             append(moments / "2026-12.jsonl", LOOSE)  # written and never committed
+            two_days_ago = time.time() - 2 * 24 * 3600
+            os.utime(moments / "2026-12.jsonl", (two_days_ago, two_days_ago))
+
+        if args.scheduled:
+            settings = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
+            settings.update({"checkup": "daily", "checkup_on": ["example-desktop-app"]})
+            write(copy / "settings.json", json.dumps(settings, indent=2) + "\n")
+            commit(copy, f"copy: a checkup every day on example-desktop-app\n\n{checkup_line}", "2026-12-13T20:00:00-05:00")
+            schedule = copy.with_name(copy.name + "-schedule.json")
+            task = {"name": "Centered checkup", "when": "every day at 04:17", "prompt": PROMPT, "notify": "never"}
+            schedule.write_text(json.dumps([task], indent=2) + "\n", encoding="utf-8")
+            copy.with_name(copy.name + "-platform.md").write_text(PLATFORM.format(schedule=schedule), encoding="utf-8")
+
+        if args.checked:
+            commit(copy, f"checkup: all in order\n\n{checkup_line}", "2026-12-14T04:17:00-05:00", allow_empty=True)
+
+        if args.mid_conversation:
+            append(moments / "2026-12.jsonl", FRESH)  # written a moment ago, mid-conversation
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

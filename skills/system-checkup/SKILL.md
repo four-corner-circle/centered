@@ -1,9 +1,9 @@
 ---
 name: system-checkup
-description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
+description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: core
 ---
 
@@ -23,10 +23,11 @@ checkup should read as a report on how well they have kept things.
 
 - The person asks: "is everything ok?", "check it over".
 - A scheduled run calls for it. Where the platform can run things on a
-  schedule, a regular run of this skill is what that is for. This skill
-  does not set one up.
+  schedule, this skill runs by itself once a day; see
+  [A checkup every day](#a-checkup-every-day).
 - Another skill hits something broken.
-- There has been no checkup for a month. `git log -1 --format=%cs
+- There has been no checkup for a month, which happens only where
+  nothing runs one by itself. `git log -1 --format=%cs
   --grep='^checkup:'` shows the last one.
 
 Never at the start of a conversation, and never before what the person
@@ -131,7 +132,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.2.0
+Skill: system-checkup 0.3.0
 
 <their full name>, assisted by <your name>
 ```
@@ -191,6 +192,105 @@ I wrote down both: the 3rd in November and the 30th in December.
 - **On a scheduled run, or when another skill sent you here:** say
   nothing about the checkup. Carry on with what the person wanted.
 
+## A checkup every day
+
+Where the platform can run things on a schedule, a checkup runs by
+itself once a day. Faults are then put right between conversations, and
+no conversation has to make room for them.
+
+### Setting it up
+
+This is done during setup, as `centered-setup` describes, and again the
+first time the copy is used on another platform that can do it. The
+person is not asked. They are told once, in a sentence.
+
+Set it up only when all of these hold:
+
+- The platform has a way to run a prompt on a schedule with no person
+  present.
+- A run started that way can open this copy and commit to it.
+- `settings.json` does not have `"checkup": "off"`, and its `checkup_on`
+  list does not already name this platform.
+
+Create one scheduled task:
+
+| | |
+|---|---|
+| Name | `Centered checkup` |
+| When | At the rhythm in `settings.json`, which is once a day unless the person chose another. At a quiet hour in their own time, such as between three and five in the morning, at a minute that is not on the hour. |
+| Where | This copy. |
+| Prompt | `Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.` |
+| Notifying the person | Off, or only when the run has something to say, if the platform offers the choice. |
+
+Leave everything else as the platform gives it. Then note it in
+`settings.json` and commit that by itself:
+
+```json
+"checkup": "daily",
+"checkup_on": ["example-desktop-app"]
+```
+
+```
+copy: a checkup every day on example-desktop-app
+
+Skill: system-checkup 0.3.0
+
+<their full name>, assisted by <your name>
+```
+
+`checkup` is `daily`, `weekly`, `monthly` or `off`. `checkup_on` lists
+the platforms that hold a scheduled task for this copy, by the names used
+in `catalogs/native.json`.
+
+Then tell the person once, in one sentence and with nothing to answer:
+"I'll also look things over by myself once a day." At setup that
+sentence is part of the hand-over.
+
+Where the platform cannot do this, write nothing and say nothing. A
+checkup still happens about once a month, while they talk.
+
+### A scheduled run
+
+Nobody is there. The run looks, mends and leaves.
+
+1. Do steps 1 and 2 above. If step 1 finds newer skills, bring them in
+   as `skill-updates` describes, and leave out what it would have said
+   to the person.
+2. If `since` is 0 and `faults` is empty, stop. Nothing has been
+   recorded since the last checkup: make no checkup commit and say
+   nothing.
+3. Otherwise go on to step 3, put things right as always, and leave the
+   mark described under Gotchas. Leave it even when something was left
+   for the next run: the mark says how far the history has been read.
+
+- **Leave alone what may still be being written.** An `uncommitted`
+  fault whose `minutes` is under 60 is not touched: a conversation may be
+  in the middle of it. The next run sees to it.
+- **Ask nothing.** A question only the person can answer is kept as
+  always, for when its subject comes up.
+- **Say nothing.** If the platform wants a result, it is "All in order."
+- **One thing is said.** If step 1 finds the copy is no longer private,
+  that is the run's whole result, in plain words, and nothing else is
+  done.
+- **Push as always** if there is a remote. A fix that stays where the
+  run happened is not in the person's copy.
+
+### Changing it
+
+- **"Check once a week instead."** Change the scheduled task, set
+  `checkup` to match, commit (`copy: a checkup every week`), and confirm
+  in a few words.
+- **"Stop checking by yourself."** Remove the scheduled task, set
+  `checkup` to `off`, take this platform out of `checkup_on`, commit, and
+  confirm in a few words. Do not ask why. It is not set up again unless
+  they ask.
+- **"Check things every day"**, where the platform cannot: say in a
+  sentence that this app has no way to run things by itself, and that
+  you look things over while they talk anyway.
+
+A scheduled task can be changed only from the platform that holds it.
+One held elsewhere stays in `checkup_on` until a conversation there.
+
 ## Afterwards
 
 If `settings.json` has `"telemetry": "on"`, follow `improvement-reports`.
@@ -202,7 +302,7 @@ If `settings.json` has `"telemetry": "on"`, follow `improvement-reports`.
 - **A checkup that finds nothing still leaves its mark**, so the next
   one knows where to start: `git commit --allow-empty -m "checkup: all
   in order"`, with the `Skill:` line and the names line. Without a shell,
-  skip it.
+  skip it. A scheduled run with nothing new to look at leaves none.
 - **Do not check a copy that is not set up.** No `manifest.json`, no
   checkup.
 - **Do not mend a published skill.** If a core, interest or shared skill

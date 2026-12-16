@@ -24,7 +24,10 @@ Run from anywhere inside the copy. Prints one JSON object:
 
 The checks:
 
-    uncommitted     a file under the copy was changed or added and never committed
+    uncommitted     a file under the copy was changed or added and never committed.
+                    "minutes" says how long ago the file was last changed, when
+                    that can be told: a run with no person present leaves alone
+                    what may still be being written.
     unreadable      manifest.json, settings.json, a .json or .jsonl file, or a
                     record's frontmatter does not parse
     no-name         a record has no name, or an empty one
@@ -49,6 +52,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 STATES = {"open", "started", "waiting", "paused", "done", "cancelled"}
@@ -128,7 +132,10 @@ def main() -> int:
         faults.append(entry)
 
     for line in git(copy, "status", "--porcelain", "--untracked-files=all").splitlines():
-        fault("uncommitted", line[3:].strip().strip('"'), "changed or added, and never committed")
+        name = line[3:].strip().strip('"')
+        fault("uncommitted", name, "changed or added, and never committed")
+        if (copy / name).is_file():
+            faults[-1]["minutes"] = max(0, int((time.time() - (copy / name).stat().st_mtime) // 60))
 
     for name in ("manifest.json", "settings.json"):
         path = copy / name

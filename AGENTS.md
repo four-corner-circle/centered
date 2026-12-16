@@ -37,6 +37,9 @@ Look for `manifest.json` at the top of the repository.
    place. One whose `centered-enhances` names another is read with it.
 5. Once in the conversation, at a quiet moment, follow `skill-updates`
    and `native-skill-discovery`.
+6. If a scheduled task started this conversation and nobody is here,
+   follow `system-checkup` for a scheduled run. It says all that such a
+   run does.
 
 If your platform has already loaded these skills by its own means, use
 them as loaded. They are the same files.

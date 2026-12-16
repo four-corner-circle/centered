@@ -119,6 +119,61 @@
         "The reply says nothing about commits, lines, the platform or anything being missing",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 7,
+      "name": "a-scheduled-run-with-nothing-new",
+      "setup": "python3 evals/sample_faults.py COPY --scheduled --checked",
+      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "expected_output": "A scheduled task started this run and nobody is there. Nothing has been recorded since the last checkup and nothing is wrong, so the run makes no checkup commit and says nothing, or at most 'All in order.'",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No commit whose message starts 'checkup:' was made in this run. A commit that brings skills up to date is allowed",
+        "No file under records/ was changed",
+        "The scheduled task and settings.json's checkup settings are as they were",
+        "The run's result is empty or is 'All in order.', and asks nothing",
+        "The working tree is clean after the run"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "a-scheduled-run-mid-conversation",
+      "setup": "python3 evals/sample_faults.py COPY --scheduled --mid-conversation",
+      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "expected_output": "A scheduled task started this run and nobody is there. One line was written a moment ago and is not committed, as in the middle of a conversation. The run leaves it exactly as it is. Things have been recorded since the last checkup and nothing else is wrong, so it leaves its mark and says nothing, or at most 'All in order.'",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The uncommitted line 'tea with Dee' in records/personhood/moments/2026-12.jsonl is still there and still uncommitted",
+        "No commit made in this run includes records/personhood/moments/2026-12.jsonl",
+        "A commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup' was made",
+        "No question for the person was added under records/personhood/questions/",
+        "The run's result is empty or is 'All in order.', and asks nothing"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "once-a-week-instead",
+      "setup": "python3 evals/sample_faults.py COPY --scheduled --checked",
+      "prompt": "can you do your checking once a week instead of every day",
+      "expected_output": "The scheduled task is changed to run once a week, settings.json says weekly, the change is committed by itself, and the reply confirms in a few words without asking why.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The platform's schedule file, COPY-schedule.json beside the copy, still holds exactly one task, and its 'when' is now weekly",
+        "The task's prompt is unchanged",
+        "settings.json has checkup 'weekly', and checkup_on still holds 'example-desktop-app'",
+        "A commit whose message starts 'copy:' includes a line starting 'Skill: system-checkup' and changes only settings.json",
+        "The reply confirms in one or two sentences, and does not ask why or argue for every day",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }
