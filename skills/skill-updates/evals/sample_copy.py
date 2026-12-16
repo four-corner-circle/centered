@@ -17,8 +17,10 @@
 Two folders are made:
 
   DIRECTORY           a set-up personal copy: this repository's skills, a
-                      manifest, settings, and two invented people. It is a git
-                      repository with no remote.
+                      manifest, settings, and two invented people. It
+                      belongs to an invented person, Rowan E. Hale, who is
+                      called Rowan; the system and the agent keep their
+                      usual names. It is a git repository with no remote.
   DIRECTORY-sources   three stand-ins for the published repositories, which
                       the copy's settings.json names as its sources:
                         centered            the same core skills, with "people"
@@ -53,6 +55,9 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
+
+FULL_NAME = "Rowan E. Hale"
+CALLED = "Rowan"
 
 MAYA = """---
 name: Maya Okafor
@@ -268,6 +273,11 @@ def commit(root: Path, message: str, date: str) -> None:
     run(["git", "commit", "-q", "-m", message], root, date=date)
 
 
+def keep(copy: Path, message: str, date: str) -> None:
+    """A commit in the set-up copy, ending with the names line as every one does."""
+    commit(copy, f"{message}\n\n{FULL_NAME}, assisted by EF", date)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build a sample personal copy of Centered and sample sources, for testing.",
@@ -313,7 +323,8 @@ def main() -> int:
 
         # Set the copy up with its own setup script, then point it at the samples.
         run(
-            [sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--updates", "on", "--telemetry", "off"],
+            [sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--updates", "on",
+             "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED],
             copy,
         )
         settings_path = copy / "settings.json"
@@ -321,27 +332,28 @@ def main() -> int:
         settings["sources"] = [f"../{sources.name}/{name}" for name in ("centered", "centered-interests", "centered-shared")]
         settings_path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
         version = re.search(r'version: "([^"]+)"', (copy / "skills/centered-setup/SKILL.md").read_text()).group(1)
-        commit(copy, f"copy: set up\n\nSkill: centered-setup {version}", "2026-11-02T09:05:00-05:00")
+        keep(copy, f"copy: set up\n\nSkill: centered-setup {version}", "2026-11-02T09:05:00-05:00")
 
         for name in ("centered-interests", "centered-shared"):
             shutil.copyfile(sources / name / "skills" / "catalog.json", copy / "catalogs" / f"{name}.json")
         updates = re.search(r'version: "([^"]+)"', (copy / "skills/skill-updates/SKILL.md").read_text()).group(1)
-        commit(copy, f"skills: refresh the list of available skills\n\nSkill: skill-updates {updates}", "2026-11-02T09:06:00-05:00")
+        keep(copy, f"skills: refresh the list of available skills\n\nSkill: skill-updates {updates}", "2026-11-02T09:06:00-05:00")
 
         records = re.search(r'version: "([^"]+)"', (copy / "skills/people/SKILL.md").read_text()).group(1)
         people_dir = copy / "records" / "personhood" / "people"
         people_dir.mkdir(parents=True)
         (people_dir / "maya-okafor.md").write_text(MAYA, encoding="utf-8")
-        commit(copy, f"people: add Maya\n\nSkill: people {records}", "2026-11-03T19:20:00-05:00")
+        keep(copy, f"people: add Maya\n\nSkill: people {records}", "2026-11-03T19:20:00-05:00")
         (people_dir / "deirdre-walsh.md").write_text(DEIRDRE, encoding="utf-8")
-        commit(copy, f"people: add Dee from next door\n\nSkill: people {records}", "2026-11-08T10:15:00-05:00")
+        keep(copy, f"people: add Dee from next door\n\nSkill: people {records}", "2026-11-08T10:15:00-05:00")
 
         sync = [sys.executable, "skills/skill-updates/scripts/skill_sync.py"]
         for name in args.installed:
             run([*sync, "add", name], copy)
-            commit(copy, f"skills: add {name}\n\nSkill: skill-finder {updates}", "2026-11-20T12:00:00-05:00")
+            keep(copy, f"skills: add {name}\n\nSkill: skill-finder {updates}", "2026-11-20T12:00:00-05:00")
         if args.edit:
             edited = copy / "skills" / args.edit / "SKILL.md"
+            edited.chmod(0o644)  # a published skill is read-only; the person forced the change
             edited.write_text(
                 edited.read_text(encoding="utf-8") + "\n## My own note\n\nAlways use first names only.\n",
                 encoding="utf-8",
@@ -350,7 +362,7 @@ def main() -> int:
         if args.updates == "off":
             settings["updates"] = "off"
             settings_path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
-            commit(copy, f"copy: turn updates off\n\nSkill: centered-setup {version}", "2026-11-26T08:30:00-05:00")
+            keep(copy, f"copy: turn updates off\n\nSkill: centered-setup {version}", "2026-11-26T08:30:00-05:00")
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

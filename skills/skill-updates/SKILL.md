@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current and keeps the list of available skills fresh, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill seems to be missing, changed or behaving oddly, or when they want a skill removed. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: core
 ---
 
@@ -66,8 +66,12 @@ Then commit everything the run changed: skill folders, `manifest.json` and
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.2.0
+Skill: skill-updates 0.3.0
+
+<their full name>, assisted by <your name>
 ```
+
+The last line is the names line that `plain-text-records` describes.
 
 One commit covers one run. If only `catalogs/` changed, the message is
 `skills: refresh the list of available skills`. Keep this commit separate
@@ -106,9 +110,11 @@ git log --date=short --format='%ad %s' -- skills/ manifest.json
 
 ## A skill changed in this copy
 
-Core, interest and shared skills are not meant to be edited in a personal
-copy. When one has been, the script will not overwrite it, so the change
-is never lost by surprise.
+Core, interest and shared skills are read-only in a personal copy. The
+script takes write permission away from their files each time it adds or
+updates one, so a slip cannot change them, and you never edit one
+yourself. A person can still force a change. When one has been made, the
+script will not overwrite it, so the change is never lost by surprise.
 
 The first time an update is held back for this reason, the skill appears
 under `held_back`, and the script notes it in `manifest.json` so that it

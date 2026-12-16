@@ -20,7 +20,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`shared-moments`](shared-moments/SKILL.md) | 0.1.0 | Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. |
 | [`skill-finder`](skill-finder/SKILL.md) | 0.2.0 | Finds the right skill for what the person is doing, and quietly brings it into their copy when it is not there yet. |
 | [`skill-maker`](skill-maker/SKILL.md) | 0.2.0 | Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. |
-| [`skill-updates`](skill-updates/SKILL.md) | 0.2.0 | Keeps the skills in a person's Centered copy current and keeps the list of available skills fresh, without asking them each time. |
+| [`skill-updates`](skill-updates/SKILL.md) | 0.3.0 | Keeps the skills in a person's Centered copy current and keeps the list of available skills fresh, without asking them each time. |
 | [`social-energy`](social-energy/SKILL.md) | 0.1.0 | Keeps track of what time with people costs the person and what it gives back - which people, groups and settings leave them drained or restored, how much masking an occasion took, and what recovery they needed - in their own words, so they can plan around their real limits. |
 | [`system-checkup`](system-checkup/SKILL.md) | 0.1.0 | Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. |
 <!-- skills-index:end -->

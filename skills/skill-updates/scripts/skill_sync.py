@@ -30,6 +30,11 @@ first time an update to it is held back, "update" lists it under "held_back"
 and notes the version in manifest.json, so the person is told once and not
 every time.
 
+Core, interest and shared skills are read-only in a personal copy: they
+change only by update. So that a slip cannot change one, "add" and "update"
+take write permission away from the files of every such skill. A user skill
+is the person's own and is left as it is.
+
 The script changes only skills/, catalogs/ and manifest.json. It never touches
 records/ and never changes or removes a user skill. It makes no commits.
 "check" changes nothing at all. When updates are turned off in settings.json,
@@ -201,6 +206,28 @@ class Sources:
         shutil.rmtree(self.temp, ignore_errors=True)
 
 
+def read_only(folder: Path) -> None:
+    """Take away write permission from every file under a skill's folder."""
+    for path in folder.rglob("*"):
+        if path.is_file() and not path.is_symlink():
+            try:
+                path.chmod(path.stat().st_mode & ~0o222)
+            except OSError:
+                pass
+
+
+def clear(folder: Path) -> None:
+    """Remove a folder, read-only files included."""
+
+    def retry(function, path, _error):
+        os.chmod(path, 0o700)
+        function(path)
+
+    if folder.exists():
+        handler = {"onexc": retry} if sys.version_info >= (3, 12) else {"onerror": retry}
+        shutil.rmtree(folder, **handler)
+
+
 def install(copy: Path, sources: Sources, entry: dict) -> str | None:
     """Copy one skill from its source into the copy. Returns a reason if refused."""
     folder = sources.folder(entry["source"])
@@ -213,13 +240,14 @@ def install(copy: Path, sources: Sources, entry: dict) -> str | None:
         return "its files do not match the fingerprint in its source's catalog"
     target = copy / "skills" / entry["name"]
     staged = target.with_name(target.name + ".incoming")
-    shutil.rmtree(staged, ignore_errors=True)
+    clear(staged)
     for path in skill_files(origin):
         destination = staged / path.relative_to(origin)
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, destination)
-    shutil.rmtree(target, ignore_errors=True)
+    clear(target)
     staged.rename(target)
+    read_only(target)
     return None
 
 
@@ -284,7 +312,7 @@ def main() -> int:
                 result["refused"] = {name: f"it is a {entry['type']} skill; only interest and shared skills are removed this way"}
                 code = 5
             else:
-                shutil.rmtree(copy / "skills" / name, ignore_errors=True)
+                clear(copy / "skills" / name)
                 del installed[name]
                 save_manifest()
                 result["removed"] = [name]
@@ -370,6 +398,10 @@ def main() -> int:
                 result["held_back"] = held_back
                 if refused:
                     result["refused"] = refused
+        if args.action in {"add", "update"}:
+            for name, entry in installed.items():
+                if entry["type"] in PUBLISHED_TYPES and (copy / "skills" / name).is_dir():
+                    read_only(copy / "skills" / name)
         if sources.refreshed:
             result["catalogs_refreshed"] = sorted(set(sources.refreshed))
         if sources.unreachable:
