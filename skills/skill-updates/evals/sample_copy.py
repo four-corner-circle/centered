@@ -13,6 +13,7 @@
 """Build a sample personal copy of Centered, and sample places to update it from.
 
     python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL [--put-back]] [--with SKILL]
+                           [--shipped-samples]
 
 Two folders are made:
 
@@ -37,6 +38,10 @@ The sample skills exist only for testing. Nobody in the records is real.
   --put-back      with --edit: an update has since kept that change in
                   set-aside/ and put the skill back as published
   --with SKILL    a sample interest or shared skill is already installed
+  --shipped-samples
+                  the copy still holds the sample records that come with
+                  Centered, and beside them two records of the person's own:
+                  their brother Tomás, and a lunch with him
 
 Skill tests are left out of the copy, so that a test cannot read its own
 answers. So are the sample records that come with Centered, so that a test
@@ -76,6 +81,23 @@ reach: phone calls on Sunday mornings
 
 - Allergic to shellfish.
 """
+
+TOMAS = """---
+name: Tomás Hale
+also_called: [Tom]
+to_me: [brother]
+circles: [family]
+---
+
+# Tomás Hale
+
+Moved to Leeds in October 2026.
+"""
+
+LUNCH = json.dumps(
+    {"at": "2026-11-08", "what": "lunch with Tomás", "with": ["personhood/people/tomas-hale"], "where": "the Leeds market"},
+    ensure_ascii=False,
+)
 
 DEIRDRE = """---
 name: Deirdre Walsh
@@ -226,14 +248,14 @@ def run(args: list[str], cwd: Path, date: str | None = None) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout
 
 
-def copy_repository(target: Path) -> None:
+def copy_repository(target: Path, samples: bool = False) -> None:
     """Copy this repository's files, leaving out each skill's tests."""
     listed = run(["git", "ls-files", "-co", "--exclude-standard", "-z"], REPO).split("\0")
     for relative in filter(None, listed):
         parts = Path(relative).parts
         if parts[0] == "skills" and len(parts) > 2 and parts[2] == "evals":
             continue
-        if parts[0] == "records":
+        if parts[0] == "records" and not samples:
             continue
         if not (REPO / relative).is_file():
             continue
@@ -290,6 +312,7 @@ def main() -> int:
     parser.add_argument("--edit", metavar="SKILL", help="a skill changed by hand in the copy")
     parser.add_argument("--put-back", action="store_true", help="with --edit: the change was set aside")
     parser.add_argument("--with", dest="installed", metavar="SKILL", action="append", default=[])
+    parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
     args = parser.parse_args()
 
     copy: Path = args.directory.resolve()
@@ -302,7 +325,7 @@ def main() -> int:
 
     try:
         # The copy, as it was when the person copied Centered.
-        copy_repository(copy)
+        copy_repository(copy, args.shipped_samples)
         build_catalog(copy, "four-corner-circle/centered")
         run(["git", "init", "-q", "-b", "main"], copy)
         run(["git", "config", "user.name", "Sample Person"], copy)
@@ -344,11 +367,22 @@ def main() -> int:
 
         records = re.search(r'version: "([^"]+)"', (copy / "skills/people/SKILL.md").read_text()).group(1)
         people_dir = copy / "records" / "personhood" / "people"
-        people_dir.mkdir(parents=True)
-        (people_dir / "maya-okafor.md").write_text(MAYA, encoding="utf-8")
-        keep(copy, f"people: add Maya\n\nSkill: people {records}", "2026-11-03T19:20:00-05:00")
-        (people_dir / "deirdre-walsh.md").write_text(DEIRDRE, encoding="utf-8")
-        keep(copy, f"people: add Dee from next door\n\nSkill: people {records}", "2026-11-08T10:15:00-05:00")
+        people_dir.mkdir(parents=True, exist_ok=True)
+        if args.shipped_samples:
+            # Maya and Dee are among the samples here, so the person's own records are others.
+            (people_dir / "tomas-hale.md").write_text(TOMAS, encoding="utf-8")
+            keep(copy, f"people: add Tomás\n\nSkill: people {records}", "2026-11-03T19:20:00-05:00")
+            log = copy / "records" / "personhood" / "log" / "2026-11.jsonl"
+            log.parent.mkdir(parents=True, exist_ok=True)
+            with log.open("a", encoding="utf-8") as lines:
+                lines.write(LUNCH + "\n")
+            moments = re.search(r'version: "([^"]+)"', (copy / "skills/shared-moments/SKILL.md").read_text()).group(1)
+            keep(copy, f"moments: lunch with Tomás\n\nSkill: shared-moments {moments}", "2026-11-08T10:15:00-05:00")
+        else:
+            (people_dir / "maya-okafor.md").write_text(MAYA, encoding="utf-8")
+            keep(copy, f"people: add Maya\n\nSkill: people {records}", "2026-11-03T19:20:00-05:00")
+            (people_dir / "deirdre-walsh.md").write_text(DEIRDRE, encoding="utf-8")
+            keep(copy, f"people: add Dee from next door\n\nSkill: people {records}", "2026-11-08T10:15:00-05:00")
 
         sync = [sys.executable, "skills/skill-updates/scripts/skill_sync.py"]
         for name in args.installed:

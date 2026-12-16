@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
   centered-type: core
 ---
 
@@ -358,15 +358,25 @@ or word line. Nobody in them is real.
   they mean: "The sample Dee, or a Dee of your own?" Once they have a
   record of their own by that name, they mean their own.
 
-The samples go all at once, when the person says they are ready, and not
-before: do not tidy them away because they seem to be in the way. Then
-delete every marked file and every marked line, in one commit
-(`records: drop the sample data`):
+The samples go all at once, when the person says they are ready ("clear
+the samples", "I'm ready to use this for real"), and not before. Do not
+offer it, and do not tidy them away because they seem to be in the way.
 
 ```bash
-grep -rl --include='*.md' '^sample: true$' records/   # files to delete
-grep -rl --include='*.jsonl' '"sample": true' records/ # files with lines to remove
+python3 skills/plain-text-records/scripts/drop_samples.py
 ```
+
+It removes every marked file and every marked line, and nothing that is
+not marked. Commit what it did by itself (`records: drop the sample
+data`), ending like every other commit. Then say so in one or two
+sentences, without counts or file names: the samples are gone, and
+everything of theirs is as it was. If `still_pointing` lists records of
+their own that mention a sample, say in a few words what they mention,
+and leave those records as they are. Without a shell, delete each marked
+file and line by hand.
+
+The history keeps the samples. If the person later asks for them back,
+revert that commit. Do not bring that up yourself.
 
 ## What not to store
 
@@ -402,7 +412,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.6.0
+Skill: plain-text-records 0.7.0
 
 Rowan E. Hale, assisted by EF
 ```
