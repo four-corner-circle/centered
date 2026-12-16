@@ -1,0 +1,109 @@
+# How shared skills work
+
+Every skill in this repository follows the conventions in Centered's
+[`docs/skills.md`](https://github.com/four-corner-circle/centered/blob/main/docs/skills.md).
+This page adds what is particular to shared skills.
+
+## What a shared skill is
+
+A shared skill connects Centered to a tool the person already uses. Its
+skills have `centered-type: shared`.
+
+Talking with Centered is always enough by itself. A tool is there for a
+person who also wants to see or change the same things somewhere else.
+
+## Where a shared skill sits
+
+Take a person's tasks and a tasks app:
+
+| Kind of skill | Its part |
+|---|---|
+| User | The person's own way of using the app with Centered, and their own skill for an app nobody has written a shared skill for |
+| Shared | How Centered's records meet an outside app |
+| Interest | What a task is, and how it is recorded |
+| Core | Recording anything at all, and finding the skills that fit |
+| Native | The assistant's own connection to the app, which does the talking |
+
+A shared skill does not talk to the tool itself. The assistant's own
+connection does that. The shared skill says what Centered's records mean
+in the tool's terms, and what to do when the two differ.
+
+## The records are the truth
+
+The person's records are the truth. The tool is a view of them that can
+also be changed: a task ticked off in the app is a task finished in the
+records.
+
+A shared skill never keeps something only in the tool. If the tool goes
+away, nothing is lost.
+
+## Connecting agrees to nothing
+
+A tool does far more than any one person uses. A person who has connected
+one has not asked for all of it.
+
+- A connection starts as the smallest useful thing.
+- Each further part is settled when the person first uses or needs it,
+  with one light question and a suggested answer.
+- Only the skills for what they actually use are brought in.
+- What leaves their copy for the tool is part of what is settled, never
+  assumed.
+
+## Inside what is agreed, exactly in step
+
+However little is agreed, the records and the tool must never disagree
+about it. A person stops trusting both the moment they differ.
+
+So a shared skill:
+
+- brings both sides level before it reads or changes anything;
+- has a rule for each direction, and for when both sides changed;
+- says so once, plainly, when it cannot reach the tool, and catches up the
+  next time it can.
+
+## General first, then the tool
+
+There are far more tools than there will ever be shared skills. So each
+kind of tool has one general skill that says how any tool of that kind is
+connected. A skill for one particular tool is a thin layer on top of it.
+
+For a tool with no skill of its own, the general skill is what the
+person's own skill is built from.
+
+## A person's own way
+
+What a person settles about a tool is kept as their own skill for it, a
+user skill that builds on the shared one. It says how they use the tool:
+which parts are kept in step, and the rule for each.
+
+It holds nothing private. The tool's own ids, the link between a record
+and its item in the tool, and the person's own words stay in their
+records.
+
+That is what lets a person offer their way of using a tool to others. A
+skill offered for this repository arrives without anything private in it,
+and a person at Four-Corner Circle decides whether it is included.
+
+## Private data
+
+Connecting a tool sends some of a person's records to someone else's
+service. A shared skill sends only what was agreed. It cautions the person
+before sending anything sensitive, and does not send data covered by
+rules such as HIPAA, FERPA or GLBA by a means that is not secure.
+
+## Never work, never shame
+
+A tool may count streaks or mark things overdue. Centered does not repeat
+that back. Whatever the tool shows, Centered's own words stay the same:
+nothing is late, nothing is behind.
+
+## Test prompts
+
+A skill's test prompts and sample files use invented people and invented
+data only.
+
+---
+
+© 2026 Four-Corner Circle. This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](../LICENSE.md).
