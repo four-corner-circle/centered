@@ -15,6 +15,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`groceries`](groceries/SKILL.md) | 0.1.0 | Keeps a person's shopping list and what they bought on each trip to the shops, so nothing has to be remembered in the aisle. |
 | [`groceries-at-home`](groceries-at-home/SKILL.md) | 0.1.0 | Adds a rough picture of what is probably in the house to the groceries skill, worked out from what was bought and what has been eaten since. |
 | [`health`](health/SKILL.md) | 0.1.0 | Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. |
+| [`movies`](movies/SKILL.md) | 0.1.0 | Keeps the films a person watches, one line for each time they mention watching one, so they can look back and answer "have I seen that?". |
 | [`projects`](projects/SKILL.md) | 0.2.0 | Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. |
 | [`task-rhythms`](task-rhythms/SKILL.md) | 0.1.1 | Adds rhythms to the tasks skill, for tasks that come round again - the bins every Thursday, the car wash about once a month, tablets each morning. |
 | [`task-steps`](task-steps/SKILL.md) | 0.2.0 | Adds steps to the tasks skill, so a task that takes several parts can hold them and show what is left. |
