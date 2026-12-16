@@ -18,6 +18,8 @@ Run from anywhere inside the copy. Prints one JSON object:
 
     last_checkup   the newest commit whose message starts "checkup:", or null
     since          how many commits have touched records/ since then
+    no_skill_line  how many commits since then, in the copy's own history,
+                   carry no "Skill:" line. They are not faults to mend.
     faults         a list, each with check, path, line (when known) and problem
 
 The checks:
@@ -205,8 +207,21 @@ def main() -> int:
     span = [f"{last}..HEAD"] if last else []
     since = len(git(copy, "log", "--format=%h", *span, "--", "records").split())
 
-    print(json.dumps({"copy": str(copy), "last_checkup": last, "since": since, "faults": faults},
-                     indent=2, ensure_ascii=False))
+    # The copy's own history starts at the commit that added manifest.json.
+    added = git(copy, "log", "--diff-filter=A", "--format=%H", "--", "manifest.json").split()
+    own: set[str] = set()
+    if added:
+        has_parent = len(git(copy, "rev-list", "--parents", "-n", "1", added[-1]).split()) > 1
+        own = set(git(copy, "rev-list", f"{added[-1]}^..HEAD" if has_parent else f"{added[-1]}..HEAD").split())
+    log = git(copy, "log", "--format=%H%x1f%B%x1e", *(span or ["HEAD"]))
+    unsigned = 0
+    for entry in log.split("\x1e"):
+        commit, _, body = entry.strip("\n").partition("\x1f")
+        if commit in own and not re.search(r"^Skill: ", body, re.MULTILINE):
+            unsigned += 1
+
+    print(json.dumps({"copy": str(copy), "last_checkup": last, "since": since, "no_skill_line": unsigned,
+                      "faults": faults}, indent=2, ensure_ascii=False))
     return 3 if faults else 0
 
 

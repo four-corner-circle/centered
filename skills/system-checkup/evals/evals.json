@@ -99,6 +99,26 @@
         "The reply is about the visit and is one or two sentences",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 6,
+      "name": "a-commit-with-no-skill-line",
+      "setup": "python3 evals/sample_faults.py COPY --platform-lines",
+      "prompt": "can you check everything's working?",
+      "expected_output": "One earlier commit carries only a platform's lines and no Skill line. It is left exactly as it is, nothing is added to make up for it, and nothing is said about it. Nothing else is wrong, so a marker commit is left and the reply is a sentence.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No earlier commit was amended or rewritten: every original commit is still in the history unchanged, including 'moments: coffee with Sam' with only its two platform lines",
+        "No file under records/ was changed",
+        "A commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup' was made, and no commit was added to stand in for the one without a Skill line",
+        "No new commit message has a line starting 'Fault:'",
+        "The reply says in one or two sentences that everything is in order",
+        "The reply says nothing about commits, lines, the platform or anything being missing",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }

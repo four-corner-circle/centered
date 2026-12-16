@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -50,7 +50,8 @@ python3 skills/system-checkup/scripts/checkup.py
 ```
 
 It changes nothing. It prints `faults`, each with a `check`, a `path` and
-a `problem`.
+a `problem`. It also prints `no_skill_line`, a count that is not a fault
+to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 
 | `check` | What it is | What to do |
 |---|---|---|
@@ -97,6 +98,20 @@ A pronoun, a date or a surname with nothing beside it to contradict it
 stays exactly as it is: you were not there, and removing what the person
 did say is worse than leaving a guess.
 
+## Commits without a `Skill:` line
+
+Now and then a commit carries only the lines a platform adds to commits,
+and the `Skill:` lines and the names line are missing. `checkup.py`
+counts these as `no_skill_line`.
+
+- **Leave them exactly as they are.** History is never rewritten, and no
+  commit is added to make up for one.
+- **Read such a commit against `plain-text-records` alone** in step 3.
+  The skill that shaped it is not known, so there is no other rule to
+  hold it to. A fault found in what it recorded is still put right.
+- **Say nothing about them**, and write no `Fault:` line for them.
+  `improvement-reports` counts them from the history by itself.
+
 ## Putting things right
 
 - One commit for each kind of fix, starting `checkup:`, in plain words.
@@ -116,7 +131,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.1.1
+Skill: system-checkup 0.2.0
 
 <their full name>, assisted by <your name>
 ```

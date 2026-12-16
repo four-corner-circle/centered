@@ -3,7 +3,7 @@ name: improvement-reports
 description: Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -33,6 +33,7 @@ A report is built by a script from a fixed list, and from nowhere else.
 | How many commits each published skill shaped | `Skill:` lines in commit messages |
 | How many skills of the person's own are installed, and how many commits they shaped | The same, as two numbers |
 | What checkups put right: the skill and the kind of fault | `Fault:` lines; see `system-checkup` |
+| How many commits carry no `Skill:` line, as a fault of kind `no skill line` whose skill is `not known` | Commit messages since the copy was set up. A count and nothing else |
 | What appeared, went or changed in the platform itself | The history of `catalogs/native.json`, entries marked `from: platform` only |
 | Which published skills the person's own skills override or add to | The metadata of their user skills |
 | The first and last month covered | Commit dates, to the month |
@@ -76,8 +77,12 @@ Then:
    ```
    reports: improvement report for December 2026
 
-   Skill: improvement-reports 0.1.0
+   Skill: improvement-reports 0.2.0
+
+   <their full name>, assisted by <your name>
    ```
+
+   The last line is the names line that `plain-text-records` describes.
 
 Say nothing to the person. This is housekeeping they agreed to once.
 

@@ -31,6 +31,8 @@ The report is built from a fixed list of things, and from nowhere else:
                 commits they shaped. Never their names.
     faults      what checkups put right, from the "Fault:" lines of commits
                 signed by system-checkup. Only the skill and the kind of fault.
+                Also, as skill "not known" and kind "no skill line", how many
+                commits since the copy was set up carry no "Skill:" line.
     native      what appeared, went or changed among the platform's own
                 skills, from the history of catalogs/native.json. Only entries
                 marked "from": "platform". Nothing the person connected.
@@ -65,6 +67,7 @@ KINDS = {"guessed detail", "recorded twice", "word in the wrong place", "stored 
          "wrong fields", "bad state", "broken link", "unreadable", "no name", "uncommitted"}
 NATIVE_KINDS = {"skill", "connector", "plugin", "tool"}
 SKILL_LINE = re.compile(r"^Skill: (\S+) (\d+\.\d+\.\d+)\s*$", re.MULTILINE)
+ANY_SKILL_LINE = re.compile(r"^Skill: ", re.MULTILINE)
 FAULT_LINE = re.compile(r"^Fault: ([a-z0-9 -]+), ([a-z ]+) \((\d+)\)\s*$", re.MULTILINE)
 SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$")
 FOLDER = "reports/improvement"
@@ -80,6 +83,16 @@ def find_copy(start: Path) -> Path | None:
 def git(copy: Path, *args: str) -> str:
     done = subprocess.run(["git", *args], cwd=copy, capture_output=True, text=True)
     return done.stdout if done.returncode == 0 else ""
+
+
+def since_setup(copy: Path) -> set[str]:
+    """Every commit from the one that set the copy up, which is the one that added manifest.json."""
+    added = git(copy, "log", "--diff-filter=A", "--format=%H", "--", "manifest.json").split()
+    if not added:
+        return set()
+    first = added[-1]
+    has_parent = len(git(copy, "rev-list", "--parents", "-n", "1", first).split()) > 1
+    return set(git(copy, "rev-list", f"{first}^..HEAD" if has_parent else f"{first}..HEAD").split())
 
 
 def read_json(text: str, default):
@@ -143,7 +156,7 @@ def main() -> int:
 
     base = git(copy, "log", "-1", "--format=%H", "--", FOLDER).strip()
     span = [f"{base}..HEAD"] if base else ["HEAD"]
-    log = git(copy, "log", "--format=%cs%x1f%s%x1f%B%x1e", *span)
+    log = git(copy, "log", "--format=%H%x1f%cs%x1f%B%x1e", *span)
     commits = [entry.strip("\n").split("\x1f", 2) for entry in log.split("\x1e") if entry.strip()]
     if not commits:
         print("Nothing has happened since the last report. Nothing was written.", file=sys.stderr)
@@ -152,7 +165,10 @@ def main() -> int:
     used: Counter = Counter()
     own_commits = 0
     faults: Counter = Counter()
-    for _, subject, body in commits:
+    copy_commits = since_setup(copy)
+    for commit, _, body in commits:
+        if commit in copy_commits and not ANY_SKILL_LINE.search(body):
+            faults[("not known", "no skill line")] += 1
         names = set(SKILL_LINE.findall(body))
         for name, version in names:
             if name in published:
@@ -178,7 +194,7 @@ def main() -> int:
         overridden |= set(metadata_names(skill_md, "centered-overrides")) & published
         enhanced |= set(metadata_names(skill_md, "centered-enhances")) & published
 
-    months = sorted(date[:7] for date, _, _ in commits)
+    months = sorted(date[:7] for _, date, _ in commits)
     report = {
         "report_version": "1",
         "state": "ready",

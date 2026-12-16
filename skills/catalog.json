@@ -21,10 +21,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:3e1468d5e196fbb1f65ee370f1b560a358e51df468b7f651fe41bf13b615baa3"
+      "digest": "sha256:0a1ee6402e2e6082d6f7a44099e4d468e2123d6dbc105239e6492fc27522a22f"
     },
     {
       "name": "native-skill-discovery",
@@ -109,10 +109,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:a945edd6b3458f7c0dadaa6a2c35d03da77fc04ab20f0f70b70fc6147fe14bd7"
+      "digest": "sha256:cf35bad001c908f2c5a0655765885d92507650a96d702bae0455ce8a07fe2d53"
     }
   ]
 }

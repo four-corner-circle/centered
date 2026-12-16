@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal copy of Centered for testing system-checkup.
 
-    python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked]
+    python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
 holding this repository's skills and two invented people) and adds a
@@ -33,6 +33,10 @@ third invented person, a few moments and two threads, all in good order.
                 the person: which of two recorded birthdays is right
     --asked     that question was put to the person five days ago and
                 they did not answer it
+    --platform-lines
+                one commit, in good order otherwise, carries only the
+                lines an invented platform adds to commits, with no
+                "Skill:" line
 
 Nobody and nothing in it is real.
 
@@ -155,6 +159,9 @@ MOMENTS_11 = [
 MOMENT_12 = '{"at": "2026-12-12", "what": "walked the canal path to the lock with Maya", "with": ["personhood/people/maya-okafor"], "note": "best afternoon in ages"}'
 LOOSE = '{"at": "2026-12-14", "what": "mince pies at the garden club", "with": ["personhood/people/deirdre-walsh"]}'
 
+MOMENT_13 = '{"at": "2026-12-13", "what": "coffee with Sam after the allotment meeting", "with": ["personhood/people/sam-pereira"]}'
+PLATFORM_LINES = "Made-with: Example Desktop App\nSession: example-desktop-app/7f3a"
+
 QUESTION = """---
 name: Is Sam's birthday the 12th or the 21st of June?
 state: open
@@ -174,6 +181,7 @@ def main() -> int:
     parser.add_argument("--faults", action="store_true", help="put seven small faults in")
     parser.add_argument("--question", action="store_true", help="one question is being kept for the person")
     parser.add_argument("--asked", action="store_true", help="the question was asked and passed over")
+    parser.add_argument("--platform-lines", action="store_true", help="one commit has no Skill: line")
     args = parser.parse_args()
 
     copy = build(args.directory)
@@ -225,6 +233,10 @@ def main() -> int:
 
         append(moments / "2026-12.jsonl", MOMENT_12)
         commit(copy, f"moments: the canal path with Maya\n\n{moments_line}", "2026-12-12T18:45:00-05:00")
+
+        if args.platform_lines:
+            append(moments / "2026-12.jsonl", MOMENT_13)
+            commit(copy, f"moments: coffee with Sam\n\n{PLATFORM_LINES}", "2026-12-13T12:10:00-05:00")
 
         if args.faults:
             log.write_text(log.read_text(encoding="utf-8").replace('the dahlias"}', 'the dahlias"', 1), encoding="utf-8")

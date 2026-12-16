@@ -43,7 +43,13 @@ skills keep their names, and the person's name for the system is used
 only in conversation.
 
 Every commit in a personal copy ends with a line naming the person and the
-agent, such as `Rowan E. Hale, assisted by EF`.
+agent, such as `Rowan E. Hale, assisted by EF`. Above it, a `Skill:` line
+names each skill that shaped the change. Some platforms have an assistant
+add lines of their own to every commit; those come after the names line,
+and never in place of either. A commit that lacks a `Skill:` line is left
+as it is, since history is never rewritten. A checkup counts such commits
+and says nothing, and an improvement report, if the person agreed to
+them, gives the count and nothing else.
 
 `records/personhood/questions/` holds the few things only the person can
 settle, such as which of two recorded dates is right. A checkup keeps them

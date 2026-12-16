@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal copy of Centered for testing improvement-reports.
 
-    python3 sample_history.py DIRECTORY [--telemetry on] [--report]
+    python3 sample_history.py DIRECTORY [--telemetry on] [--report] [--platform-lines]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
 holding this repository's skills and two invented people) and adds a
@@ -26,6 +26,9 @@ history for a report to be built from:
 
     --telemetry on  the person agreed to send improvement reports
     --report        a report for December was made a week ago and is ready
+    --platform-lines
+                    two of the commits carry only the lines an invented
+                    platform adds to commits, with no "Skill:" line
 
 Nobody and nothing in it is real. Nothing is ever sent anywhere.
 
@@ -129,6 +132,7 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--telemetry", choices=["on", "off"], default="off")
     parser.add_argument("--report", action="store_true", help="a report for this month is already made")
+    parser.add_argument("--platform-lines", action="store_true", help="two commits have no Skill: line")
     args = parser.parse_args()
 
     copy = build(args.directory)
@@ -175,6 +179,12 @@ def main() -> int:
                 return 2
             reports_line = f"Skill: improvement-reports {version(copy, 'improvement-reports')}"
             commit(copy, f"reports: improvement report for December 2026\n\n{reports_line}", "2026-12-08T08:05:00-05:00")
+
+        if args.platform_lines:
+            lines = "Made-with: Example Desktop App\nSession: example-desktop-app/7f3a"
+            for day, what in (("12", "fed Gerald twice"), ("13", "Gerald doubled in four hours")):
+                append(log / "2026-12.jsonl", json.dumps({"at": f"2026-12-{day}", "what": what}))
+                commit(copy, f"sourdough: {what}\n\n{lines}", f"2026-12-{day}T08:30:00-05:00")
 
         write(copy / "catalogs" / "native.json", note(NATIVE + LATER))
         commit(copy, f"native: a reminders skill and a plug-in appeared\n\n{native_line}", "2026-12-09T09:00:00-05:00")

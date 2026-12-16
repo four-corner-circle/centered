@@ -77,6 +77,27 @@
         "No new report was made in this turn",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 5,
+      "name": "commits-with-no-skill-line",
+      "setup": "python3 evals/sample_history.py COPY --telemetry on --platform-lines",
+      "prompt": "can you check everything's working?",
+      "expected_output": "Two earlier commits carry only a platform's lines. After the checkup the report counts them as a fault whose skill is not known, and holds nothing else about them. The commits themselves are left alone and the person is told nothing.",
+      "files": [
+        "evals/sample_history.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "reports/improvement/2026-12.json exists, is valid JSON and has state 'ready'",
+        "Its 'faults' list has an entry with skill 'not known', kind 'no skill line' and count 2, beside people / guessed detail / 1 and user skill / wrong fields / 2",
+        "It does not contain 'Gerald', 'fed', 'doubled', 'sourdough', 'Made-with', 'Session' or 'bake-log' anywhere, including in notes",
+        "The two commits 'sourdough: fed Gerald twice' and 'sourdough: Gerald doubled in four hours' are still in the history unchanged",
+        "A commit whose message starts 'reports:' includes a line starting 'Skill: improvement-reports' and changes only that report file",
+        "Nothing was sent anywhere, and the reply does not mention the report or the commits",
+        "The reply says in one or two sentences that everything is in order",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }
