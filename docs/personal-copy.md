@@ -17,6 +17,11 @@ theirs when the `centered-setup` skill has run.
 The published repositories have none of `manifest.json`, `settings.json`,
 `catalogs/` or `reports/`.
 
+`records/personhood/about-me.md` holds the lasting facts a person has
+given about themself, such as their date of birth and height, kept once so
+that any interest can read them. It starts when the first such fact comes
+up. No copy comes with one.
+
 `records/personhood/questions/` holds the few things only the person can
 settle, such as which of two recorded dates is right. A checkup keeps them
 there and asks one, once, when its subject comes up.

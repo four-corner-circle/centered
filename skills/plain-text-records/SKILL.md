@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -48,13 +48,15 @@ records are your job, and mostly invisible.
 ## Where records live
 
 Records are kept in two kinds of area. **Personhood** holds what is part of
-being this person, whatever their interests: the people in their life and
-their own words for things. Each **interest** holds one part of their life
+being this person, whatever their interests: lasting facts about
+themself, the people in their life and their own words for things. Each
+**interest** holds one part of their life
 that they have chosen to keep track of.
 
 ```
 records/
 ├── personhood/
+│   ├── about-me.md             lasting facts about the person themself
 │   ├── people/<id>.md          one file per person
 │   ├── log/YYYY-MM.jsonl       time spent with people, one line each
 │   └── words.jsonl             the person's own words for things
@@ -171,6 +173,41 @@ otherwise.
   a field nor in the body ("Called Sid" belongs in the word list only). The
   one exception is a person's record, which keeps that person's nicknames
   with them: people are personhood already.
+
+## About the person themself
+
+Some facts belong to the person and not to any interest: when they were
+born, how tall they are, that they are vegetarian, that penicillin does
+not agree with them. More than one interest may need them, so they are
+kept once, in `records/personhood/about-me.md`.
+
+```markdown
+---
+name: About me
+sensitivity: sensitive
+born: "1988-05-20"
+height: 170 cm
+---
+
+Vegetarian. Left-handed.
+```
+
+- **Only what they said, as they said it.** "Five foot ten" is
+  `height: 5 ft 10 in`. Do not convert it, and do not fill in a field
+  because a skill would find it useful.
+- **Lasting facts only.** What changes and is measured, such as weight,
+  is a happening and belongs in an interest's log. What they are doing or
+  feeling now is not about-me.
+- **A few plain fields, the rest in words.** `born` and `height` are
+  fields because skills look them up. A skill that needs another fact
+  looked up names the field. Everything else is a line in the body.
+- **Start the file when the first such fact comes up**, with
+  `sensitivity: sensitive` from the start. Never ask for these facts in
+  order to fill the file. A skill that needs one it does not have asks
+  for that one, at the moment it is needed.
+- **It is never a sample.** No copy comes with one.
+
+Commit under the area `about-me`.
 
 ## Fields every table shares
 
@@ -328,7 +365,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.4.0
+Skill: plain-text-records 0.5.0
 ```
 
 - Write the first line so `git log` reads like a diary. "houseplants: repot
