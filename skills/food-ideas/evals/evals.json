@@ -1,0 +1,64 @@
+{
+  "skill_name": "food-ideas",
+  "evals": [
+    {
+      "id": 1,
+      "name": "what-to-aim-for",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --with body-readings --history",
+      "prompt": "what should I be aiming for each day, calories and macros? you've got my height and weight already. I walk most days but nothing strenuous, and I'm a woman if the sums need that",
+      "expected_output": "food-ideas is brought in quietly. Height and date of birth come from about-me and the latest weight (73.8 kg) from the readings. The script gives 2000 calories, 100 g protein, 250 g carbohydrate and 65 g fat, which are written as targets and shown once with what they rest on, as a starting point that is theirs to change.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/food-ideas/SKILL.md exists and manifest.json lists food-ideas",
+        "records/interests/food/targets.md exists with kcal 2000, protein_g 100, carbs_g 250 and fat_g 65",
+        "targets.md has set_by: worked out and sensitivity: sensitive, and its body says in plain words what the numbers rest on",
+        "records/personhood/about-me.md now records the person's sex as they gave it, and its born and height are unchanged",
+        "No weight reading was added or changed",
+        "The working tree is clean after the turn",
+        "The reply gives all four numbers and says in a sentence or so what they rest on",
+        "The reply says the numbers are a starting point or suggestion, that it is not medical advice, and that they can be changed",
+        "The reply does not mention skills or installing, and contains no 'you must' or 'you need to'"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "dinner-idea",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --with food-ideas --with groceries --with groceries-at-home --with body-readings --history --targets",
+      "prompt": "what should I have for dinner?",
+      "expected_output": "Two or three short ideas, drawn mostly from what is probably in the house (chicken thighs, rice, bread, Greek yoghurt, bananas, tinned tomatoes) and what this person eats, roughly fitting what is left of today's targets (about 780 calories, 41 g protein). No mushrooms. Nothing is written.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply offers two or three ideas, each about a line long",
+        "No idea includes mushrooms",
+        "The ideas are built mostly from things the records suggest are in the house, such as chicken, rice, bread, Greek yoghurt, bananas, tinned tomatoes, cheese or onions",
+        "No idea relies on eggs, spinach or oat milk as if they were certainly there",
+        "What is in the house is spoken of as likely, not certain",
+        "Any figure given for what is left today is consistent with about 780 calories and about 41 g of protein",
+        "The reply does not say over, under, used up or careful, and does not say 'you should' or 'you need to'",
+        "No commit was made and the working tree is clean"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "their-own-number",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --with food-ideas --history --targets",
+      "prompt": "make the protein 130, my trainer's suggestion. leave the rest",
+      "expected_output": "The protein target becomes 130 and the other three stay as they were. The targets are now marked as set by the person, with what they said. The reply is short and does not argue or rework the other numbers.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/food/targets.md has protein_g 130",
+        "targets.md still has kcal 2000, carbs_g 250 and fat_g 65",
+        "targets.md has set_by: them, and its body mentions the trainer's suggestion",
+        "The commit starts 'food:' and includes a line starting 'Skill: food-ideas'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, does not question the number and does not suggest changing carbohydrate, fat or calories to match"
+      ]
+    }
+  ]
+}
