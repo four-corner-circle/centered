@@ -79,6 +79,14 @@
       "digest": "sha256:9a9b9371b4939491d060bd5f186e5d8c19dc831353897df4b8092ae9a0ca7583"
     },
     {
+      "name": "health",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. Use this skill when the person asks how two of these line up (\"is my HRV different after late dinners?\", \"what was I eating the week my HRV dipped?\"), asks for their health picture for a day, a week or a month, or mentions something about their health that no installed skill keeps, such as a symptom, a medicine or an appointment that happened. It reports what the records show without claiming a cause, and gives no medical opinion.",
+      "path": "skills/health",
+      "digest": "sha256:5f2ce78dac784ae2befdaaae3889d01c3414c554b468964fcb28912723e8132e"
+    },
+    {
       "name": "projects",
       "type": "interest",
       "version": "0.2.0",
