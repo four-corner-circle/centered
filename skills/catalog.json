@@ -114,5 +114,19 @@
       "path": "skills/system-checkup",
       "digest": "sha256:63fc953c3bf92cc2ed4ddb52cf91722799242048c074da7e91b2f9b2e9d84913"
     }
+  ],
+  "pages": [
+    {
+      "path": "AGENTS.md",
+      "digest": "sha256:b4eaa80782bb828d364a53f4804c11d141cc616ff544757212380b1feef7780b"
+    },
+    {
+      "path": "CLAUDE.md",
+      "digest": "sha256:b923dc14ee61ad7a6d346645067bf24f553f535e75205cc41b21f1f245d5b07f"
+    },
+    {
+      "path": "INSTALL.md",
+      "digest": "sha256:fbe4bf3238683084f5a85133869632c731d1efc5e22b53f97d62e2ce7f5198cf"
+    }
   ]
 }

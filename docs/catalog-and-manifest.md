@@ -35,6 +35,12 @@ arrived, changed or left.
       "path": "skills/skill-name",
       "digest": "sha256:…"
     }
+  ],
+  "pages": [
+    {
+      "path": "AGENTS.md",
+      "digest": "sha256:…"
+    }
   ]
 }
 ```
@@ -49,6 +55,7 @@ arrived, changed or left.
 | `overrides`, `enhances` | Lists of skill names, copied from the skill's metadata. Left out when empty. |
 | `path` | The skill's folder, from the top of the repository. |
 | `digest` | A fingerprint of the skill's files. See [Digests](#digests). |
+| `pages` | The pages at the top of the repository that a personal copy keeps up to date beside its skills: `AGENTS.md`, `CLAUDE.md` and `INSTALL.md`. Each has its `path` and a `digest` of that one file. Left out of a repository that has none of them; only `centered` does. |
 
 The catalog is how a copy of Centered stays aware of every skill available
 to it without reading each one. The names and descriptions are enough to
@@ -109,6 +116,8 @@ It is computed over every file in the skill's folder that git tracks:
 2. For each file, write one line: the SHA-256 of the file's bytes in
    lowercase hexadecimal, two spaces, the path, and a newline.
 3. The digest is the SHA-256 of those lines together, encoded as UTF-8.
+
+A page's digest is simpler: the SHA-256 of that one file's bytes.
 
 ---
 

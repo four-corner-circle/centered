@@ -17,6 +17,11 @@ gathers those descriptions into skills/catalog.json and into the table in
 skills/README.md, and checks each skill against the Centered conventions in
 docs/skills.md on the way.
 
+The catalog also lists the pages at the top of the repository that a
+personal copy keeps up to date beside its skills (AGENTS.md, CLAUDE.md and
+INSTALL.md, where a repository has them), each with a fingerprint of its
+contents. Changing one of those pages therefore changes the catalog.
+
 Run it from anywhere inside the repository:
 
     uv run scripts/build_catalog.py            build both files
@@ -61,6 +66,8 @@ SEMVER_RE = re.compile(
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
     r"(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$"
 )
+# Pages at the top of the repository that a personal copy receives by update.
+PAGES = ("AGENTS.md", "CLAUDE.md", "INSTALL.md")
 INDEX_START = "<!-- skills-index:start -->"
 INDEX_END = "<!-- skills-index:end -->"
 MAX_SKILL_LINES = 500
@@ -210,6 +217,15 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
     return entry, []
 
 
+def page_entries(root: Path) -> list[dict]:
+    """List the top-level pages a copy receives by update, with fingerprints."""
+    return [
+        {"path": name, "digest": "sha256:" + hashlib.sha256((root / name).read_bytes()).hexdigest()}
+        for name in PAGES
+        if (root / name).is_file()
+    ]
+
+
 def first_sentence(text: str) -> str:
     """Return the opening sentence of a description, for the index table."""
     match = re.match(r"(.+?[.!?])(\s|$)", text)
@@ -292,18 +308,11 @@ def main() -> int:
     if failed:
         return 1
 
-    catalog_text = (
-        json.dumps(
-            {
-                "catalog_version": CATALOG_VERSION,
-                "repository": repository,
-                "skills": entries,
-            },
-            indent=2,
-            ensure_ascii=False,
-        )
-        + "\n"
-    )
+    catalog = {"catalog_version": CATALOG_VERSION, "repository": repository, "skills": entries}
+    pages = page_entries(root)
+    if pages:
+        catalog["pages"] = pages
+    catalog_text = json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
 
     index_text = index_path.read_text(encoding="utf-8")
     pattern = re.compile(
