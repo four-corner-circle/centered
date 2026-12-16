@@ -1,0 +1,74 @@
+---
+name: tasks-apps
+description: Draft, not ready for use. Keeps a person's tasks in step with an outside tasks app they already use, so the app shows what Centered holds and what they change in the app comes back. Use when the person wants their tasks to appear in a tasks app, or mentions adding, finishing or changing a task in one.
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-shared.
+metadata:
+  version: "0.0.1"
+  centered-type: shared
+  centered-enhances: tasks
+---
+
+# Tasks in an outside app
+
+**This is a draft.** It records what is settled and what is still open. It
+is not in the catalog and is not ready to use.
+
+This skill will say how a person's tasks are kept in step with any tasks
+app. A skill for one particular app, such as `tasks-todoist`, is a thin
+layer on top of it. For an app with no skill of its own, it is what the
+person's own skill is built from.
+
+The suggestions here will be drawn from what is first worked out for one
+widely used app, then made general.
+
+## Settled
+
+These follow from [`docs/shared-skills.md`](../../docs/shared-skills.md).
+
+- The records under `records/interests/tasks/` are the truth. The app is a
+  view of them that the person can also change.
+- The assistant's own connection to the app does the talking. This skill
+  adds no other way in.
+- Connecting an app agrees to nothing. Each part below is settled
+  separately, when the person first uses or needs it, with one light
+  question and a suggested answer.
+- Inside what is agreed, the records and the app never disagree.
+- The records hold the set state names. The app is for the person's eyes,
+  so it shows their own names where the app allows it.
+- What the person settles is kept as their own skill for the app. Anything
+  private stays in their records.
+- Centered never calls a task late, whatever the app shows.
+
+## The parts of a connection
+
+Each row is a part a person may or may not want. A row marked "not in
+the base skill" waits for the piece of the tasks interest that covers it.
+
+| Part | In Centered | Suggested default |
+|---|---|---|
+| A task appears in the app | a task file | not settled |
+| Finishing a task | `state: done`, `ended` | not settled |
+| Letting a task go | `state: let go`, `ended` | not settled |
+| A date | `when` | not settled |
+| Notes on a task | the task's body | not settled |
+| Tasks already in the app | brought into the records | not settled |
+| Steps inside a task | not in the base skill | not settled |
+| Groups of tasks | not in the base skill | not settled |
+| Tasks that repeat | not in the base skill | not settled |
+| Reminders | not in the base skill | not settled |
+
+## Still open
+
+- The smallest useful connection to start from.
+- The suggested default for each part above.
+- When Centered looks at the app: only when tasks come up, or on a
+  schedule as well.
+- The rule when the same task changed on both sides.
+- Where the link between a task and its item in the app is kept. It must
+  be in the records, outside the task's own file, so this skill can leave
+  without touching the tasks.
+- What is said, and what is held back to catch up later, when the app
+  cannot be reached.
+- How a loose date such as `"2027-06"` is shown in an app that wants an
+  exact day.
+- What is sent to the app beyond a task's name.
