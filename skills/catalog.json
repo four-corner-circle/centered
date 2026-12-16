@@ -13,10 +13,10 @@
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:2d082580a777175165e1db22bc12b5406aa0330dedc2e353f124ae6d4bfa76b9"
+      "digest": "sha256:c8215766b3e0b5708aabaa3d1c72a1880dd8f3e329173663fab9aba5af5e3cc8"
     },
     {
       "name": "improvement-reports",
@@ -37,10 +37,10 @@
     {
       "name": "open-threads",
       "type": "core",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.",
       "path": "skills/open-threads",
-      "digest": "sha256:27974057ec746ae01be98306e2c48e5d81cc5721063bff63cf2b9875d28df89b"
+      "digest": "sha256:ed9c9e7942ec3e2474d294a02af410db02cc2fadd809f3b3e2342f688163aa5d"
     },
     {
       "name": "people",
@@ -69,10 +69,10 @@
     {
       "name": "shared-moments",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. Use this skill whenever the person mentions doing something with someone (a coffee, a walk, a call, a visit, a trip, a party), tells a story about a time with someone, marks a first, a last or a big day in a relationship, or asks what they have done with someone, when they last saw them, or what happened on a trip or occasion. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/shared-moments",
-      "digest": "sha256:3436dd4bf866c098546053d748e9647c2ad38c3effa2c477d1b1ce9d3aa5b634"
+      "digest": "sha256:caf74035356cfa76d36f98323549639d33ed33b2ff472b436eba966a3bfd6a67"
     },
     {
       "name": "skill-finder",

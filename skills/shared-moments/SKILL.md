@@ -3,7 +3,7 @@ name: shared-moments
 description: Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. Use this skill whenever the person mentions doing something with someone (a coffee, a walk, a call, a visit, a trip, a party), tells a story about a time with someone, marks a first, a last or a big day in a relationship, or asks what they have done with someone, when they last saw them, or what happened on a trip or occasion. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: core
 ---
 
@@ -104,7 +104,9 @@ This skill records occasions the person was part of.
 
 - **News about someone's life** that the person was not there for goes on
   that person's record.
-- **Plans** are not moments yet. Record the moment when it has happened.
+- **Plans** are not moments yet. Something arranged for a day is kept as
+  a thing still to come, the way `everyday-capture` describes. Record
+  the moment when it has happened.
 - **Something still open** afterwards, such as a promise or a question to
   ask next time, belongs to the `open-threads` skill. **What the occasion
   cost or gave in energy** belongs to the `social-energy` skill, which adds

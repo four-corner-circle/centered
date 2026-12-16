@@ -3,7 +3,7 @@ name: everyday-capture
 description: Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: core
 ---
 
@@ -68,7 +68,8 @@ Go down this list and stop at the first that fits.
 
 For parts of life that have no skill yet, name the interest folder with a
 plain word for that part of life: `health`, `home`, `car`, `food`. Things
-the person means to do go in `tasks`, whatever they are about.
+the person means to do go in `tasks`, and things arranged for a day go in
+`plans`, whatever they are about.
 
 ### Things still to come
 
@@ -76,12 +77,19 @@ Something that has not happened yet is never written as a happening. "I
 need to ring the plumber" and "the boiler service is on the 3rd" are
 things to come.
 
-- If it is something between the person and someone in their life, it is
-  an open thread: follow `open-threads`.
-- Otherwise it is placed by the list above, like anything else. Something
-  they mean to do is a task, and tasks are an interest like any other: the
-  skill for it decides the shape. If that skill is not here yet, start the
-  interest as `plain-text-records` describes and follow `skill-finder`.
+- If it is something unfinished between the person and someone in their
+  life, such as a promise, a thing to ask or something lent, it is an
+  open thread: follow `open-threads`.
+- If it is arranged for a day, it is a plan, whoever it is with: a
+  visit, an appointment, a booking, a trip. "Dee is coming round on the
+  19th" is a plan, not a thread and not a moment.
+- Otherwise it is placed by the list above, like anything else.
+  Something they mean to do is a task.
+
+Plans and tasks are interests like any other, in `plans` and `tasks`,
+and the skill for each decides the shape. If that skill is not here yet,
+start the interest as `plain-text-records` describes and follow
+`skill-finder`.
 
 Until a skill gives it a shape, a thing to come is kept as a thing, in a
 file of its own, never as a line in a log. Give it a `when` only if the

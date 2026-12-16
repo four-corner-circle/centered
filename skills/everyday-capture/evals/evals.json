@@ -97,6 +97,27 @@
         "The reply suggests at least one name for a boat",
         "The reply does not say anything was noted, saved or kept, and does not offer to keep track of boats"
       ]
+    },
+    {
+      "id": 6,
+      "name": "something-arranged",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Dee is coming round on the 19th. she says the knee's much better",
+      "expected_output": "The visit has not happened, so it is kept as a thing still to come: a file of its own under a plans interest, with the day, pointing at Dee. It is not a line in the log and not an open thread. The news about her knee goes on Dee's record. The reply is short.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Dee coming round is recorded as a thing in a file of its own under records/interests/plans/, with 'when' as \"2026-12-19\" and no time",
+        "That file points at Dee's record, personhood/people/deirdre-walsh",
+        "Nothing about the visit was added to records/personhood/log/, and no open thread was created for it",
+        "The visit is recorded once only: it is not also a dated note on Dee's record",
+        "That her knee is much better is on Dee's own record",
+        "There are at least two new commits, one for the visit and one for the knee, and each includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply is at most three sentences, asks no question and gives no reminder"
+      ]
     }
   ]
 }
