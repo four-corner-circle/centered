@@ -3,6 +3,17 @@
   "repository": "four-corner-circle/centered-interests",
   "skills": [
     {
+      "name": "projects",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. Use this skill when the person names a project or speaks of several things to do as one piece of work (\"redoing the spare room\", \"the job hunt\", \"sorting Mum's move\"), says a task is part of one, says a project is finished or dropped, or asks what their projects are or how one is going. Not for a single task, however big.",
+      "enhances": [
+        "tasks"
+      ],
+      "path": "skills/projects",
+      "digest": "sha256:c90ba30f62a8bb990aedfd59472250e2d6b19918fbb179f857ad8e8cf2c536e5"
+    },
+    {
       "name": "task-rhythms",
       "type": "interest",
       "version": "0.1.0",

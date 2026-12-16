@@ -1,0 +1,162 @@
+---
+name: projects
+description: Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. Use this skill when the person names a project or speaks of several things to do as one piece of work ("redoing the spare room", "the job hunt", "sorting Mum's move"), says a task is part of one, says a project is finished or dropped, or asks what their projects are or how one is going. Not for a single task, however big.
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
+metadata:
+  version: "0.1.0"
+  centered-type: interest
+  centered-enhances: tasks
+---
+
+# Projects
+
+A project is something the person is working on that takes more than one
+task: redoing the spare room, finding a new job, getting ready for a
+trip. This skill keeps their projects, and lets a task say which one it
+belongs to.
+
+It is light on purpose. A project has a name and a state, like a task.
+Everything in the `tasks` skill still holds; read it first.
+
+## What a project looks like
+
+One file for each project, in `records/interests/projects/projects/<id>.md`:
+
+```markdown
+---
+name: Redo the spare room
+state: open
+---
+
+So Mum can stay over.
+```
+
+| Field | Use |
+|---|---|
+| `name` | The project in their words. |
+| `state` | Whatever words a task's state takes in this copy. With the `tasks` skill alone: `open`, `done` or `let go`. |
+| `when` | Only if they gave it a day or date, and only as precisely as they said. |
+| `about` | Links to what the project concerns, when that has a record. |
+| `ended` | The day it was done or let go, as precisely as they said. |
+
+Anything else they said about it goes in the body, in their words.
+
+**Tasks and projects always match.** A project has the same fields as a
+task and its state takes the same words. If a skill adds further states
+to tasks, a project may use them too. A task standing by itself is
+already a project of one; nothing has to be converted either way.
+
+Ids, dates, links and commits follow the `plain-text-records` skill.
+Commit messages start with `projects:` and carry this skill's `Skill:`
+line.
+
+## A task that belongs to a project
+
+One field, added to the task's own file:
+
+```markdown
+---
+name: Put up curtains in the spare room
+state: open
+project: interests/projects/projects/redo-the-spare-room
+---
+```
+
+A task belongs to one project or to none. A task with no `project` is a
+complete task, and most people's tasks will stay that way.
+
+A change to a task's `project` is committed under `tasks:`, with this
+skill's `Skill:` line.
+
+## Starting a project
+
+Write it down at once: one file, one commit.
+
+- **When they name it, or treat several tasks as one piece of work.**
+  "I'm finally doing the spare room: curtains, paint, a bed." That is a
+  project and three tasks.
+- **Ask nothing.** Not when it is for, not what else is in it.
+- **Add nothing they did not say.** No tasks they did not name, no date,
+  no stages.
+- **Gather only what they point to.** If they say the curtains are part
+  of the spare room, add `project` to that task. Do not go through their
+  other tasks deciding what else looks as if it belongs.
+- **Not for one task.** "Sort out the garage" is a task however big it
+  is. If it later grows into several, start the project then, and the
+  first task joins it.
+- **Look before adding.** "The spare room thing" is the project that is
+  already there.
+
+New tasks said in the breath of a project ("for the spare room I need to
+order paint") get its `project`. Otherwise a task is loose.
+
+## Finishing one, letting one go
+
+"Spare room's done!" Set the project to `done` with `ended`. Tasks under
+it that are still open stay open: they may be the snagging list. Say in
+a few words that some are still there, with no count.
+
+"Forget the allotment idea." Set the project to `let go` with `ended`,
+and the reason in the body if they gave one, as they said it. "My
+sister" is the person's sister: do not turn it into "her sister" or "his
+sister", in the record or in the commit. Its open tasks were only ever
+for it, so let them go too, each with `ended`, in the same commit.
+Nothing else about them changes. Finished tasks stay finished. Never
+delete anything.
+
+Do not ask whether they are sure, and never suggest that a project be
+finished or dropped.
+
+A project can come back: set it to `open` again and remove `ended`.
+
+## When they ask
+
+- **"What are my projects?"** The open ones, a line each. At most five,
+  and say there are more if there are, without a number.
+- **"How's the spare room going?"** What is still to do under it, at
+  most five, and in a few words what has been done. No percentages, no
+  "nearly there", no "behind", and nothing about how long it has taken.
+- **"What's on my plate?"** The `tasks` skill answers, by its own rules.
+  A task's project may be named in a word where that helps tell tasks
+  apart. Do not regroup the answer by project unless they ask.
+
+Nothing is ever late, stalled or neglected. A project nobody has touched
+for months is named like any other.
+
+Never bring up a project the person has not mentioned or asked about.
+
+## Their words
+
+"The reno", "Operation Mum". Keep a name of their own for a project in
+`records/personhood/words.jsonl`, linked to the project, and use it when
+speaking to them.
+
+## What this skill leaves out on purpose
+
+Stages and milestones, who else is working on it, notes and files,
+money, plans with dates, and choosing which project to work on. If the
+person talks that way, keep what they said in the project's body, then
+follow `skill-finder`.
+
+This skill knows nothing about any other app. Showing projects somewhere
+else is the work of a shared skill.
+
+## Replying
+
+One or two sentences, however many records changed. Respond to them
+first; say it is kept in a few words, without going through each task.
+No advice and no encouragement to get on with it.
+
+> **Them:** right, doing the spare room at last. curtains, paint the
+> walls, and it needs a bed
+>
+> **You:** Mum will have somewhere proper to sleep. All three are down
+> under the spare room.
+
+When a project ends, what happened to its tasks fits in the same
+sentence. What was already finished needs no mention.
+
+> **Them:** forget the allotment idea, no time for it this year
+>
+> **You:** Fair enough. The allotment is let go, and what was under it
+> with it.
