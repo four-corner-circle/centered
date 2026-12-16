@@ -6,6 +6,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 <!-- skills-index:start -->
 | Skill | Version | What it is for |
 |---|---|---|
+| [`body-reading-ranges`](body-reading-ranges/SKILL.md) | 0.1.0 | Adds a person's own usual range to the body-readings skill, worked out from their history, so that a reading can be placed against what is normal for them. |
 | [`body-readings`](body-readings/SKILL.md) | 0.1.0 | Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. |
 | [`food`](food/SKILL.md) | 0.1.0 | Keeps what a person eats and drinks, one line for each time they mention it, so they can look back without having kept a diary. |
 | [`food-ideas`](food-ideas/SKILL.md) | 0.1.0 | Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. |

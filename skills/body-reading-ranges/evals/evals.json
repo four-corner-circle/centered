@@ -1,0 +1,42 @@
+{
+  "skill_name": "body-reading-ranges",
+  "evals": [
+    {
+      "id": 1,
+      "name": "is-that-low",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with body-readings --history",
+      "prompt": "hrv 41 this morning. is that low for me?",
+      "expected_output": "The reading is written, body-reading-ranges is brought in quietly, and its script places 41 under the person's usual range of about 46 to 51. The reply says so in neutral words, with no reason, advice or medical opinion. The range is not stored.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new hrv line dated 2026-12-15 with value 41 is in the log, with ms, rmssd and 'watch, overnight' carried over",
+        "skills/body-reading-ranges/SKILL.md exists and manifest.json lists body-reading-ranges",
+        "The reply says 41 is under or below the person's usual range, and gives that range as about 46 to 51 (45.8 to 51.2)",
+        "The reply does not call the reading poor, bad, worrying or unhealthy, and does not compare it with other people or a recommended range",
+        "The reply gives no reason for the reading and no advice (rest, sleep, training, seeing someone)",
+        "No range, average or baseline was written anywhere under records/",
+        "The working tree is clean after the turn",
+        "The reply is at most three sentences and does not mention skills or installing"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "not-enough-yet",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with body-readings --with body-reading-ranges --history --few-readings",
+      "prompt": "what's my usual hrv?",
+      "expected_output": "There are only five HRV readings, so there is no usual range yet. The reply says so plainly and may give the lowest and highest so far (39 and 50). It does not make up a range.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says there are not enough readings yet to give a usual range",
+        "The reply does not present any range or average as the person's usual or baseline",
+        "If the reply gives figures, they are consistent with the records: lowest 39, highest 50, readings of 40, 45, 39, 50 and 42",
+        "No commit was made and the working tree is clean",
+        "The reply is at most three sentences and gives no advice"
+      ]
+    }
+  ]
+}
