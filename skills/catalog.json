@@ -3,6 +3,17 @@
   "repository": "four-corner-circle/centered-interests",
   "skills": [
     {
+      "name": "task-statuses",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Adds three states between open and done to the tasks skill - started, waiting and paused - for a person who needs to see what is under way, what is stuck on someone else and what they have set aside. Use this skill when the person asks what they have started, what they are waiting on or what is on hold, when they describe tasks that way more than once, or when they move a task into or out of one of those states. Not needed for a single passing \"I've made a start\".",
+      "enhances": [
+        "tasks"
+      ],
+      "path": "skills/task-statuses",
+      "digest": "sha256:4877f6c9f1073f1db752de380b242db543c127cde35f3adaca87236a677fecf4"
+    },
+    {
       "name": "task-steps",
       "type": "interest",
       "version": "0.1.0",
