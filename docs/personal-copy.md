@@ -10,7 +10,7 @@ theirs when the `centered-setup` skill has run.
 | `settings.json` | The person's choices. | Setup, and the person, by asking. |
 | `catalogs/` | The latest list of skills each published repository offers, one file per repository. This is how a copy knows about every available skill without holding it. | The `skill-updates` skill. |
 | `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. It is how Centered avoids building what is already there. It never leaves the copy. | The `native-skill-discovery` skill. |
-| `skills/` | The skills themselves: core skills from the start, interest and shared skills as they are needed, and the person's own user skills. | Updates, and the person's own user skills. |
+| `skills/` | The skills themselves: core skills from the start, interest and shared skills as they are needed, and the person's own user skills. Every skill but a user skill is read-only. | Updates, and the person's own user skills. |
 | `records/` | Everything the person has told Centered. A fresh copy starts with sample records in it. | The person, by talking. |
 | `reports/improvement/` | Improvement reports, if the person agreed to send them: one plain file for each, holding exactly what was or would be sent. Empty or absent otherwise. | The `improvement-reports` skill. |
 
@@ -20,7 +20,27 @@ The published repositories have none of `manifest.json`, `settings.json`,
 `records/personhood/about-me.md` holds the lasting facts a person has
 given about themself, such as their date of birth and height, kept once so
 that any interest can read them. It starts when the first such fact comes
-up. No copy comes with one.
+up, which is usually their name at setup. No copy comes with one.
+
+## Names
+
+Setup asks for four names, and each can be changed later by saying so.
+
+| Name | Kept in | When none is given |
+|---|---|---|
+| What the person calls the system | `records/personhood/words.jsonl`, as `"means": "name: system"` | Centered |
+| The person's full name | `full_name` in `records/personhood/about-me.md` | No name is used |
+| What the person is called | `called` in `records/personhood/about-me.md` | No name is used |
+| What the person calls the agent | `records/personhood/words.jsonl`, as `"means": "name: agent"` | EF |
+
+A person may name the repository itself what they want the system called;
+setup then offers that name and does not ask from scratch. Whatever the
+system is called, nothing in the copy is renamed: the folders, files and
+skills keep their names, and the person's name for the system is used
+only in conversation.
+
+Every commit in a personal copy ends with a line naming the person and the
+agent, such as `Rowan E. Hale, assisted by EF`.
 
 `records/personhood/questions/` holds the few things only the person can
 settle, such as which of two recorded dates is right. A checkup keeps them
@@ -64,8 +84,10 @@ and changed.
 - **Not public.** Everything in `records/` is private. Setup will not write
   records anywhere it cannot establish as private.
 - **Not a place to edit published skills.** Core, interest and shared
-  skills change only by update. A personal variation is a user skill that
-  overrides or enhances the original. See
+  skills are read-only and change only by update. Setup and every update
+  take write permission away from their files, so that a slip cannot change
+  one. A personal variation is a user skill that overrides or enhances the
+  original. See
   [Kinds of skill and their order](skills.md#kinds-of-skill-and-their-order).
 
 ---

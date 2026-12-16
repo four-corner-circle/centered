@@ -145,9 +145,10 @@ When more than one skill could apply, the one higher in the order is used.
 
 It says so with `centered-overrides` or `centered-enhances`.
 
-In a personal copy, core, interest and shared skills are not edited in
-place. They change only by taking an update from the repository they were
-published in. To change how one behaves for yourself, add a user skill that
+In a personal copy, core, interest and shared skills are read-only. They
+change only by taking an update from the repository they were published
+in, and their files have write permission taken away when they are
+installed or updated. Only user skills are the person's to change. To change how one behaves for yourself, add a user skill that
 overrides or enhances it.
 
 ## Skills that start light and grow

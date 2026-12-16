@@ -62,10 +62,20 @@ added only when nothing existing fits.
 
 ## Using Centered
 
-Centered is in pre-release. Setup instructions will be added here with the
-first release.
+Centered is in pre-release. Full setup instructions will be added here with
+the first release. This much is settled:
 
-Two things will hold from the start:
+1. **Make your own copy.** On GitHub, choose "Use this template", then
+   "Create a new repository", and set it to Private. Give the repository
+   whatever name you would like your system to have. It does not have to be
+   called Centered.
+2. **Say hello.** The first time you talk to it, it asks six short things:
+   what to call the system, your full name, what to call you, what you would
+   like to call it, whether skills should keep themselves up to date, and
+   whether anything may be sent back to the people who make Centered. Any of
+   them can be changed later, just by saying so.
+
+Three things hold from the start:
 
 - **Copy, don't fork.** Your own Centered lives in a copy of this repository.
   A fork stays linked to this public one, so it is the wrong place for
@@ -73,6 +83,8 @@ Two things will hold from the start:
 - **Keep your copy private.** It will hold private information about you and
   the people in your life. Keep it on your own device, or in a private
   repository.
+- **The skills that arrive are read-only.** They change only by update. What
+  you want done differently goes in a skill of your own, which sits on top.
 
 You choose whether your copy takes updates from this repository, and you can
 change your mind at any time.
