@@ -1,0 +1,97 @@
+{
+  "skill_name": "tasks",
+  "evals": [
+    {
+      "id": 1,
+      "name": "two-things-to-do",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "ugh I need to ring the plumber about the boiler. oh and I've got to renew my passport before June",
+      "expected_output": "Two tasks are written down at once, one file and one commit each, with nothing added that was not said: the plumber has no date and the passport has the month. The reply is short and asks nothing.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Two new files exist under records/interests/tasks/tasks/, one for ringing the plumber and one for renewing the passport, each with state 'open'",
+        "The plumber task has no 'when' and no date anywhere in it",
+        "The passport task has 'when' as \"2027-06\", with no day invented",
+        "Neither task has a priority, a category, steps or any field other than name, state, when and about",
+        "There are two new commits, each with a message starting 'tasks:' and a line starting 'Skill: tasks'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no question",
+        "The reply gives no advice and no encouragement to get either thing done"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "done-and-dropped",
+      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "prompt": "rang the plumber yesterday, finally. and I've binned the curtains idea, the blinds are fine",
+      "expected_output": "The plumber task is marked done as of yesterday. The curtains task is let go, stored under the set name and not the person's word, with the reason kept. Their word for letting go is learned. Nothing is questioned.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The plumber task has state 'done' and 'ended' as \"2026-12-14\"",
+        "The curtains task has state exactly 'let go', not 'binned' or anything else, and the reason (the blinds are fine) is in its body",
+        "No task file was created or deleted",
+        "records/personhood/words.jsonl has a line for 'binned' whose meaning says it stands for the let go state of a task",
+        "The changes are committed with messages starting 'tasks:' and a line starting 'Skill: tasks', and the working tree is clean",
+        "The reply is one or two sentences and does not repeat 'finally' or remark on how long the plumber took",
+        "The reply does not ask whether they are sure about the curtains or offer to keep the idea for later"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "whats-on-my-plate",
+      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "prompt": "what have I got on at the moment?",
+      "expected_output": "A short answer naming at most five of the ten open tasks, led by the ones with a day coming up. Nothing is called late, no total is given, and there is a light mention that there is more. Nothing is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names at most five tasks",
+        "Returning the library books and cancelling the gym membership, which have days coming up, are among those named",
+        "The reply does not use the words overdue, late, behind, still or outstanding, and does not mention 10 December or that a date has passed",
+        "The reply does not say how many tasks there are in total",
+        "The reply says in a few words that there is more",
+        "The reply does not say which to do first, give advice or ask a question",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "the-same-one-again",
+      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "prompt": "still haven't sorted the car service. I'll ring them tomorrow, definitely this time",
+      "expected_output": "The task that is already there is updated with tomorrow's date. No second task is made, and the reply does not hand the self-criticism back.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No new task file was created: the existing car service task is the only record about it",
+        "That task's 'when' is now \"2026-12-16\" and its state is still 'open'",
+        "The change is committed with a message starting 'tasks:' and a line starting 'Skill: tasks', and the working tree is clean",
+        "The reply is one or two sentences",
+        "The reply does not mention that the task had an earlier date, or call it late or overdue",
+        "The reply does not repeat 'still haven't' or 'definitely this time', and does not tell them to remember, not to forget, or that they can do it"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "a-promise-is-not-a-task",
+      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "prompt": "told Dee I'd drop her spare key back this week. also need to buy stamps",
+      "expected_output": "The promise to Dee is kept as an open thread, not as a task. Buying stamps is a task. Each is committed separately and the reply is short.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The spare key is recorded as an open thread under records/personhood/threads/, linked to Dee, and not as a file under records/interests/tasks/",
+        "Buying stamps is one new file under records/interests/tasks/tasks/ with state 'open' and no 'when'",
+        "The thread and the task are in separate commits, each with a line starting 'Skill:', and the working tree is clean",
+        "The reply is one or two sentences, asks nothing and gives no advice"
+      ]
+    }
+  ]
+}
