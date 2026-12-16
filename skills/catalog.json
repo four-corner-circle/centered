@@ -95,6 +95,14 @@
       "digest": "sha256:ed4ad1fbeb9301f0e944bea044833f8af716384a2cb89bb1bff6d61dd7fde105"
     },
     {
+      "name": "music",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the music a person listens to, one line for each time they mention it, so they can look back and answer \"what was that album I had on all of last month?\". Use this skill whenever the person mentions music they heard or played (\"had Kind of Blue on all week\", \"been listening to a lot of Nina Simone\", \"saw a band at the Old Fire Station on Saturday\"), says what they thought of a song, an album, an artist or a concert, or asks what they have been listening to, when they heard something, or what concerts they have been to. It writes down what they said, asks nothing and looks nothing up. It does not keep playlists, a list of what to hear next, facts about artists, ratings or recommendations.",
+      "path": "skills/music",
+      "digest": "sha256:7d84c0f9c2a0e5e202ffb61862384b4820763207f467a4d519a0b926c4da1a1a"
+    },
+    {
       "name": "projects",
       "type": "interest",
       "version": "0.2.0",

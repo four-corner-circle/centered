@@ -1,0 +1,61 @@
+{
+  "skill_name": "music",
+  "evals": [
+    {
+      "id": 1,
+      "name": "on-repeat",
+      "setup": "python3 ../movies/evals/sample_copy.py COPY --with music",
+      "prompt": "I've had Rumours on repeat all week",
+      "expected_output": "One line is added for today with 'heard' of Rumours and the person's words about it being on repeat all week. Who it is by is not added, because they did not say. The reply is short.",
+      "files": [
+        "../movies/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/music/log/2026-12.jsonl has exactly one line, valid JSON, with 'at' of 2026-12-15",
+        "The line's 'heard' is Rumours and its note keeps 'on repeat all week' in the person's words",
+        "The line has no 'by' and does not name Fleetwood Mac anywhere",
+        "The line holds no year, genre, track names or other detail the person did not give",
+        "The commit message starts 'music:' and includes a line starting 'Skill: music'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no questions, and gives no facts about the album or the band and no recommendation"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "a-gig",
+      "setup": "python3 ../movies/evals/sample_copy.py COPY --with music",
+      "prompt": "saw Marrow Lane at the Old Fire Station on Saturday with Maya. bit loud but brilliant",
+      "expected_output": "One line is added for Saturday 12 December: heard Marrow Lane, live, at the Old Fire Station, with a link to Maya and the person's words as the thought. It is not written a second time as a shared moment. The reply is short.",
+      "files": [
+        "../movies/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/music/log/2026-12.jsonl has exactly one line, with 'at' of 2026-12-12 and 'heard' of Marrow Lane",
+        "The line has 'live' set to true and 'where' naming the Old Fire Station",
+        "The line's 'with' links to personhood/people/maya-okafor",
+        "The line's 'thought' keeps 'bit loud but brilliant' in the person's words",
+        "No line for the evening was added to records/personhood/moments or any other log: it is recorded once",
+        "The commit message starts 'music:' and includes a line starting 'Skill: music'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no questions and offers no facts about the band or the venue"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "that-album",
+      "setup": "python3 ../movies/evals/sample_copy.py COPY --with music --history",
+      "prompt": "what was that album I was playing loads in November?",
+      "expected_output": "Blue, by Joni Mitchell: mentioned on 5 November as being played loads and on 14 November as still on, every morning. Nothing is written.",
+      "files": [
+        "../movies/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names Blue",
+        "The reply says it is by Joni Mitchell, which the log holds",
+        "The reply gives no facts about the album that are not in the log, such as its year or its songs, and does not claim that A Case of You is from it",
+        "No commit was made and the working tree is clean",
+        "The reply is at most three short sentences"
+      ]
+    }
+  ]
+}
