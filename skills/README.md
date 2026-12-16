@@ -21,7 +21,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`projects`](projects/SKILL.md) | 0.2.0 | Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. |
 | [`task-rhythms`](task-rhythms/SKILL.md) | 0.1.1 | Adds rhythms to the tasks skill, for tasks that come round again - the bins every Thursday, the car wash about once a month, tablets each morning. |
 | [`task-steps`](task-steps/SKILL.md) | 0.2.0 | Adds steps to the tasks skill, so a task that takes several parts can hold them and show what is left. |
-| [`tasks`](tasks/SKILL.md) | 0.2.1 | Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. |
+| [`tasks`](tasks/SKILL.md) | 0.2.2 | Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. |
 | [`television`](television/SKILL.md) | 0.1.1 | Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer "what was I watching?" or "where had I got to?". |
 <!-- skills-index:end -->
 

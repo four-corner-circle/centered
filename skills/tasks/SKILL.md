@@ -3,7 +3,7 @@ name: tasks
 description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   centered-type: interest
 ---
 
@@ -50,7 +50,7 @@ Write it down at once: one file, one commit.
 ```
 tasks: ring the plumber about the boiler
 
-Skill: tasks 0.2.1
+Skill: tasks 0.2.2
 
 <their full name>, assisted by <your name>
 ```
@@ -171,7 +171,9 @@ as it is, and what they said goes in the body.
   drop her key back" is a promise, and `open-threads` keeps it. A task of
   their own that serves a thread can link to it in `about`.
 - **Somewhere to be.** "Dentist on Thursday at 9" is not a task. "Book the
-  dentist" is.
+  dentist" is. Something arranged for a day is a plan: the `plans` skill
+  keeps it if it is installed, and `everyday-capture` says what to do if
+  it is not.
 
 ## What this skill leaves out on purpose
 
