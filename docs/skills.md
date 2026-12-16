@@ -52,6 +52,17 @@ skills/
 All kinds of skill sit side by side in `skills/`. A skill's kind is recorded
 in its metadata, not in its path.
 
+### Drafts
+
+A skill that is still being worked out may be kept in a `drafts/` folder
+beside `skills/`, laid out the same way. A draft:
+
+- is not in the catalog, so it is never brought into a person's copy;
+- has a version below `0.1.0` and says in its first lines that it is a
+  draft;
+- says what is settled and what is still open;
+- moves into `skills/` at `0.1.0` once it is finished and tested.
+
 ## Plain text only
 
 Every file is plain text that standard tools can read and git can diff:
@@ -112,7 +123,7 @@ Every value is a string.
 | `version` | Yes | The skill's version. See [Versions](#versions). |
 | `centered-type` | Yes | `core`, `interest`, `shared` or `user`. |
 | `centered-overrides` | No | Names of skills this one is used instead of, separated by spaces. |
-| `centered-enhances` | No | Names of skills this one adds to, separated by spaces. |
+| `centered-enhances` | No | Names of skills this one adds to and cannot work without, separated by spaces. |
 
 ## Kinds of skill and their order
 
@@ -124,14 +135,40 @@ Every value is a string.
 | 4 | `core` | `four-corner-circle/centered` |
 | 5 | (native) | The platform. Not stored in Centered. |
 
-When more than one skill could apply, the one higher in the order is used. A
-skill may override or enhance only skills below its own kind, and says so with
-`centered-overrides` or `centered-enhances`.
+When more than one skill could apply, the one higher in the order is used.
+
+- A skill may **override** only skills below its own kind. It is then used
+  in their place.
+- A skill may **enhance** skills below its own kind, and published skills
+  of its own kind. It is then used together with them, and is never
+  brought in without them.
+
+It says so with `centered-overrides` or `centered-enhances`.
 
 In a personal copy, core, interest and shared skills are not edited in
 place. They change only by taking an update from the repository they were
 published in. To change how one behaves for yourself, add a user skill that
 overrides or enhances it.
+
+## Skills that start light and grow
+
+People differ in how far they go into the same thing. Centered does not
+offer a simple version and a full version. A skill starts light, and what
+a person has grows with how they use it.
+
+- **A light skill says what it leaves out**, and tells the assistant to
+  keep what was said plainly and then follow `skill-finder` when the
+  person does one of those things.
+- **Each deeper ability is a small skill of its own.** It names the light
+  skill in `centered-enhances`, and its description says when it is
+  wanted, as every description does. That description is its sign.
+- **It arrives when its sign is seen, not before.** Bringing in a skill
+  brings in the skills it enhances, and never the skills that enhance it.
+- **It only adds.** It may add fields, tables and things it can do. It
+  never changes the shape of what another skill wrote, so the simplest
+  record stays valid however far the person goes.
+- **It can leave.** If it is removed, the records it wrote stay, and the
+  skills that remain still work.
 
 ## Versions
 

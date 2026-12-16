@@ -103,10 +103,11 @@ Use it when reading a name aloud. Never guess a pronunciation.
 LICENSE_LINE = "CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered."
 
 
-def sample_skill(name: str, kind: str, description: str, body: str) -> str:
+def sample_skill(name: str, kind: str, description: str, body: str, enhances: str = "") -> str:
+    related = f"  centered-enhances: {enhances}\n" if enhances else ""
     return (
         f"---\nname: {name}\ndescription: {json.dumps(description)}\nlicense: {LICENSE_LINE}\n"
-        f'metadata:\n  version: "0.1.0"\n  centered-type: {kind}\n---\n\n{body.strip()}\n'
+        f'metadata:\n  version: "0.1.0"\n  centered-type: {kind}\n{related}---\n\n{body.strip()}\n'
     )
 
 
@@ -147,10 +148,11 @@ anything else worth keeping, in a line or two.
 {"at": "2026-12-15", "plant": "interests/houseplants/plants/monstera", "did": "repotted", "note": "into the blue pot"}
 ```
 
-## Watering
+## What this skill leaves out
 
-For how often a plant wants water, and whether one is due, follow the
-`watering-rhythm` skill.
+How often a plant wants water, and which ones are due. If the person
+talks about that, keep what they said in the plant's body, then follow
+`skill-finder`.
 
 Commit with the area `houseplants:` and a `Skill: houseplants 0.1.0` line.
 """,
@@ -164,7 +166,7 @@ Commit with the area `houseplants:` and a `Skill: houseplants 0.1.0` line.
         """
 # Watering rhythm
 
-Works with the `houseplants` skill.
+Adds to the `houseplants` skill.
 
 A watering is a line in `records/interests/houseplants/log/YYYY-MM.jsonl`
 with `"did": "watered"`. How often a plant likes water goes in its file as
@@ -175,6 +177,7 @@ longest ago and leave it to them.
 
 Commit with the area `houseplants:` and a `Skill: watering-rhythm 0.1.0` line.
 """,
+        enhances="houseplants",
     ),
     "reading-list": sample_skill(
         "reading-list",

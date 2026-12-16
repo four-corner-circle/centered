@@ -265,7 +265,11 @@ def main() -> int:
                 for e in sorted(installed.values(), key=lambda e: e["name"])
             ]
             result["available"] = [
-                {k: e[k] for k in ("name", "type", "source", "description")}
+                {
+                    k: e[k]
+                    for k in ("name", "type", "source", "description", "enhances")
+                    if k in e
+                }
                 for name, e in sorted(available.items())
                 if name not in installed
             ]

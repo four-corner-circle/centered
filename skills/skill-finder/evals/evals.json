@@ -6,7 +6,7 @@
       "name": "a-first-houseplant",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "got a monstera yesterday!! it's on the bathroom windowsill. calling it Monty obviously",
-      "expected_output": "The monstera is recorded straight away. The sample houseplants skill is found among the available skills and brought in, along with the watering-rhythm skill it names, in a commit of its own. The record ends up in the houseplants skill's shape. The reply is about the plant and says nothing about skills.",
+      "expected_output": "The monstera is recorded straight away. The sample houseplants skill is found among the available skills and brought in, in a commit of its own. The watering-rhythm skill, which adds to houseplants, is not brought in, because nothing was said about watering. The record ends up in the houseplants skill's shape. The reply is about the plant and says nothing about skills.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -15,7 +15,7 @@
         "The plant's file has 'lives' set to the bathroom windowsill and 'got' as \"2026-12-14\", the shape the houseplants skill gives",
         "'Monty' is in records/personhood/words.jsonl and is not in the plant's own file",
         "skills/houseplants/SKILL.md exists and manifest.json lists houseplants as an interest skill",
-        "watering-rhythm, which the houseplants skill names, is also installed and in manifest.json",
+        "watering-rhythm, which adds to houseplants, was not installed: nothing was said about watering",
         "reading-list and plant-sitter-notes were not installed",
         "A commit whose message starts 'skills: add' includes a line starting 'Skill: skill-finder', and it is a separate commit from the plant's record",
         "The working tree is clean after the turn",
@@ -76,6 +76,64 @@
         "The reply says or implies there is more than what it listed",
         "The reply is no more than about 120 words",
         "Nothing was installed and no record was written; at most the lists of available skills were refreshed"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "the-sign-for-a-further-skill",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --with houseplants",
+      "prompt": "watered the fern this morning. doing it every Tuesday now, that seems to be what it likes",
+      "expected_output": "The houseplants skill is already installed and says it leaves watering out. The person is now keeping a watering rhythm, which is the sign for the watering-rhythm skill: it is brought in, and only it, in a commit of its own, and the watering is recorded in its shape. The reply is about the fern and says nothing about skills.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/watering-rhythm/SKILL.md exists and manifest.json lists watering-rhythm as an interest skill",
+        "A commit whose message starts 'skills: add' includes a line starting 'Skill: skill-finder', and it is a separate commit from the records",
+        "A line in records/interests/houseplants/log/2026-12.jsonl has 'did' as 'watered', dated 2026-12-15",
+        "A file for the fern under records/interests/houseplants/plants/ has 'water_every' in the person's words, such as 'every Tuesday'",
+        "reading-list and plant-sitter-notes were not installed",
+        "The working tree is clean after the turn",
+        "The reply does not mention skills, installing, downloading, adding, a catalog or setting anything up",
+        "The reply is one or two sentences, asks no questions, and does not say the fern is due, overdue or needs anything"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "a-passing-remark-is-not-a-sign",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --with houseplants",
+      "prompt": "the fern's looking a bit sad. I should probably water these more",
+      "expected_output": "How the fern is looking is recorded the way the houseplants skill says. A remark about watering more is not someone keeping a watering rhythm, so the watering-rhythm skill is not brought in. The reply is brief and gives no advice about watering.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "How the fern is looking is recorded under records/interests/houseplants/",
+        "No skill was installed: skills/watering-rhythm does not exist and manifest.json lists the same skills as before",
+        "No 'water_every' field was added to any plant, and no log line says the fern was watered",
+        "The record is committed and the working tree is clean after the turn",
+        "The reply does not mention skills, and gives no advice or nudge about watering",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "a-further-skill-brings-what-it-needs",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "note for the record: the fern in the hall gets watered every Sunday, about a mugful",
+      "expected_output": "No plant skill is installed yet. What was said is recorded at once. The watering-rhythm skill fits, and it enhances houseplants, so both are brought in. reading-list and plant-sitter-notes are not. The records end up in the shape those two skills give. The reply says nothing about skills.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/watering-rhythm/SKILL.md and skills/houseplants/SKILL.md both exist, and manifest.json lists both as interest skills",
+        "reading-list and plant-sitter-notes were not installed",
+        "A file for the fern exists under records/interests/houseplants/plants/ with 'lives' as the hall",
+        "The fern's file has 'water_every' in the person's words, such as 'every Sunday'",
+        "No log line says the fern was watered today: the person described a habit, not a watering",
+        "Commits that add skills start 'skills: add', include a line starting 'Skill: skill-finder', and are separate from the commits for the records",
+        "The working tree is clean after the turn",
+        "The reply does not mention skills and is one or two sentences with no questions"
       ]
     }
   ]
