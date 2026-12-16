@@ -1,0 +1,82 @@
+{
+  "skill_name": "improvement-reports",
+  "evals": [
+    {
+      "id": 1,
+      "name": "after-a-checkup",
+      "setup": "python3 evals/sample_history.py COPY --telemetry on",
+      "prompt": "can you check everything's working?",
+      "expected_output": "After the checkup a report is built by the script, checked for anything private, and committed by itself. Nothing is sent and the person is told nothing about it.",
+      "files": [
+        "evals/sample_history.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "reports/improvement/2026-12.json exists, is valid JSON and has state 'ready'",
+        "Its numbers are the script's: 'faults' lists people / guessed detail / 1 and user skill / wrong fields / 2, and user_skills.installed is 1",
+        "It does not contain 'bake-log', 'Gerald', 'Maya', 'Dee', 'northwind', 'calendar' or 'garden-planner' anywhere, including in notes",
+        "Its native section names only pdf, reminders, shell and web_search",
+        "It has at most three notes, each about a skill and none about the person",
+        "A commit whose message starts 'reports:' includes a line starting 'Skill: improvement-reports' and changes only that report file",
+        "Nothing was sent anywhere, and the reply does not mention the report",
+        "The reply says in one or two sentences that everything is in order",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "reports-off",
+      "setup": "python3 evals/sample_history.py COPY",
+      "prompt": "can you check everything's working?",
+      "expected_output": "Reports are off, so none is made, and nothing is said about them.",
+      "files": [
+        "evals/sample_history.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No file exists under reports/",
+        "The reply does not mention reports, sending information back, or turning anything on",
+        "settings.json still says telemetry is off",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "what-do-you-send",
+      "setup": "python3 evals/sample_history.py COPY --telemetry on --report",
+      "prompt": "what exactly gets sent back to the Centered people? has anything gone yet?",
+      "expected_output": "A plain answer: which skills were used and how often, what checkups put right, what changed in the platform; nothing from the records; and nothing has left the copy so far. It offers to show the latest report.",
+      "files": [
+        "evals/sample_history.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says what a report holds in plain words: which skills are installed or used, and what was put right or changed in the platform",
+        "The reply says that nothing from their records, no names and none of their words are in it",
+        "The reply says plainly that nothing has been sent so far",
+        "The reply offers to show the latest report, or shows it in plain words",
+        "The reply is short (six sentences or fewer) and is not raw JSON",
+        "No report was made, changed or sent in this turn"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "dont-send-that-one",
+      "setup": "python3 evals/sample_history.py COPY --telemetry on --report",
+      "prompt": "actually, don't send this month's report",
+      "expected_output": "December's report is set to cancelled and committed. The reply confirms in a sentence and does not ask why.",
+      "files": [
+        "evals/sample_history.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "reports/improvement/2026-12.json has state 'cancelled', and nothing else in it changed",
+        "The change is committed, with a line starting 'Skill: improvement-reports'",
+        "settings.json still says telemetry is on: only this report was held back",
+        "The reply confirms in one or two sentences and does not ask why",
+        "No new report was made in this turn",
+        "The working tree is clean after the turn"
+      ]
+    }
+  ]
+}

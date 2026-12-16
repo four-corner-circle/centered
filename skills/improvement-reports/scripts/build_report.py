@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
+"""Build an improvement report for the people who make Centered.
+
+    build_report.py [--show] [--copy PATH]
+
+Run from anywhere inside the copy. The report covers the commits since the
+last report was written, or the whole history if there has been none. It is
+written to reports/improvement/<month>.json, and its path is printed.
+
+    --show   print the report and write nothing. Works whether or not the
+             person has agreed to send reports, so that they can see what one
+             would hold.
+
+The report is built from a fixed list of things, and from nowhere else:
+
+    installed   the published skills installed here, with versions
+    used        how many commits each published skill shaped, counted from the
+                "Skill:" lines of commit messages
+    user_skills how many of the person's own skills are installed and how many
+                commits they shaped. Never their names.
+    faults      what checkups put right, from the "Fault:" lines of commits
+                signed by system-checkup. Only the skill and the kind of fault.
+    native      what appeared, went or changed among the platform's own
+                skills, from the history of catalogs/native.json. Only entries
+                marked "from": "platform". Nothing the person connected.
+    changed_for_themselves
+                the published skills that one of the person's own skills
+                overrides or enhances
+    period      the first and last month covered
+    notes       empty. The skill says what may be added by hand.
+
+It holds no records, no names, no words of the person's, no file paths, no
+days or times, and nothing that says whose copy this is.
+
+Exit codes:
+  0  written, or shown
+  1  this is not a set-up Centered copy (no manifest.json above here)
+  4  the person has not agreed to send reports (settings.json); nothing written
+  5  nothing has happened since the last report; nothing written
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+PUBLISHED = {"core", "interest", "shared"}
+KINDS = {"guessed detail", "recorded twice", "word in the wrong place", "stored count", "unmarked sensitive",
+         "wrong fields", "bad state", "broken link", "unreadable", "no name", "uncommitted"}
+NATIVE_KINDS = {"skill", "connector", "plugin", "tool"}
+SKILL_LINE = re.compile(r"^Skill: (\S+) (\d+\.\d+\.\d+)\s*$", re.MULTILINE)
+FAULT_LINE = re.compile(r"^Fault: ([a-z0-9 -]+), ([a-z ]+) \((\d+)\)\s*$", re.MULTILINE)
+SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$")
+FOLDER = "reports/improvement"
+
+
+def find_copy(start: Path) -> Path | None:
+    for folder in [start, *start.parents]:
+        if (folder / "manifest.json").is_file():
+            return folder
+    return None
+
+
+def git(copy: Path, *args: str) -> str:
+    done = subprocess.run(["git", *args], cwd=copy, capture_output=True, text=True)
+    return done.stdout if done.returncode == 0 else ""
+
+
+def read_json(text: str, default):
+    try:
+        return json.loads(text)
+    except (json.JSONDecodeError, TypeError):
+        return default
+
+
+def platform_entries(note) -> dict[tuple[str, str], dict]:
+    """The entries of a native note that came with the platform, by (platform, name)."""
+    entries = {}
+    for platform in (note or {}).get("platforms", []) if isinstance(note, dict) else []:
+        where = platform.get("platform")
+        if not isinstance(where, str) or not SAFE_NAME.match(where):
+            continue
+        for entry in platform.get("native", []):
+            if not isinstance(entry, dict) or entry.get("from") != "platform":
+                continue
+            name, kind = entry.get("name"), entry.get("kind")
+            if isinstance(name, str) and SAFE_NAME.match(name) and kind in NATIVE_KINDS:
+                entries[(where, name)] = {"platform": where, "name": name, "kind": kind, "does": entry.get("does")}
+    return entries
+
+
+def metadata_names(skill_md: Path, key: str) -> list[str]:
+    if not skill_md.is_file():
+        return []
+    found = re.search(rf"^\s+{key}:\s*(.+)$", skill_md.read_text(encoding="utf-8", errors="replace"), re.MULTILINE)
+    return found.group(1).strip().strip("\"'").split() if found else []
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Build an improvement report for the people who make Centered.",
+        epilog="Exit codes: 0 written or shown; 1 not a set-up copy; 4 reports are not agreed to; 5 nothing new.",
+    )
+    parser.add_argument("--show", action="store_true", help="print the report and write nothing")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
+    args = parser.parse_args()
+
+    copy = find_copy(args.copy.resolve())
+    if copy is None:
+        print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+        return 1
+    settings = read_json((copy / "settings.json").read_text(encoding="utf-8") if (copy / "settings.json").is_file() else "", {})
+    if settings.get("telemetry") != "on" and not args.show:
+        print("Reports are turned off in settings.json. Nothing was written.", file=sys.stderr)
+        return 4
+
+    manifest = read_json((copy / "manifest.json").read_text(encoding="utf-8"), {})
+    kinds = {}
+    for path in sorted((copy / "catalogs").glob("*.json")) if (copy / "catalogs").is_dir() else []:
+        if path.name != "native.json":
+            for entry in read_json(path.read_text(encoding="utf-8"), {}).get("skills", []):
+                kinds[entry.get("name")] = entry.get("type")
+    installed = [entry for entry in manifest.get("skills", []) if isinstance(entry, dict)]
+    for entry in installed:
+        kinds[entry.get("name")] = entry.get("type")
+    published = {name for name, kind in kinds.items() if kind in PUBLISHED}
+
+    base = git(copy, "log", "-1", "--format=%H", "--", FOLDER).strip()
+    span = [f"{base}..HEAD"] if base else ["HEAD"]
+    log = git(copy, "log", "--format=%cs%x1f%s%x1f%B%x1e", *span)
+    commits = [entry.strip("\n").split("\x1f", 2) for entry in log.split("\x1e") if entry.strip()]
+    if not commits:
+        print("Nothing has happened since the last report. Nothing was written.", file=sys.stderr)
+        return 5
+
+    used: Counter = Counter()
+    own_commits = 0
+    faults: Counter = Counter()
+    for _, subject, body in commits:
+        names = set(SKILL_LINE.findall(body))
+        for name, version in names:
+            if name in published:
+                used[(name, version)] += 1
+        if any(name not in published for name, _ in names):
+            own_commits += 1
+        if any(name == "system-checkup" for name, _ in names):
+            for skill, kind, count in FAULT_LINE.findall(body):
+                if kind in KINDS:
+                    faults[(skill if skill in published else "user skill", kind)] += int(count)
+
+    before = platform_entries(read_json(git(copy, "show", f"{base}:catalogs/native.json"), {}) if base else {})
+    note = copy / "catalogs" / "native.json"
+    after = platform_entries(read_json(note.read_text(encoding="utf-8"), {}) if note.is_file() else {})
+
+    def brief(entry: dict) -> dict:
+        return {"platform": entry["platform"], "name": entry["name"], "kind": entry["kind"]}
+
+    overridden, enhanced = set(), set()
+    own = [entry for entry in installed if entry.get("type") == "user"]
+    for entry in own:
+        skill_md = copy / "skills" / str(entry.get("name")) / "SKILL.md"
+        overridden |= set(metadata_names(skill_md, "centered-overrides")) & published
+        enhanced |= set(metadata_names(skill_md, "centered-enhances")) & published
+
+    months = sorted(date[:7] for date, _, _ in commits)
+    report = {
+        "report_version": "1",
+        "state": "ready",
+        "period": {"from": months[0], "to": months[-1]},
+        "installed": sorted(
+            ({"name": e["name"], "type": e["type"], "version": e.get("version")} for e in installed if e.get("type") in PUBLISHED),
+            key=lambda e: e["name"]),
+        "used": [{"name": name, "version": version, "commits": count} for (name, version), count in sorted(used.items())],
+        "user_skills": {"installed": len(own), "commits": own_commits},
+        "faults": [{"skill": skill, "kind": kind, "count": count} for (skill, kind), count in sorted(faults.items())],
+        "native": {
+            "platforms": sorted({where for where, _ in after}),
+            "appeared": [brief(after[key]) for key in sorted(after.keys() - before.keys())],
+            "gone": [brief(before[key]) for key in sorted(before.keys() - after.keys())],
+            "changed": [brief(after[key]) for key in sorted(after.keys() & before.keys())
+                        if after[key]["does"] != before[key]["does"] or after[key]["kind"] != before[key]["kind"]],
+        },
+        "changed_for_themselves": {"overridden": sorted(overridden), "enhanced": sorted(enhanced)},
+        "notes": [],
+    }
+    text = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+    if args.show:
+        print(text, end="")
+        return 0
+
+    folder = copy / FOLDER
+    folder.mkdir(parents=True, exist_ok=True)
+    path, number = folder / f"{months[-1]}.json", 1
+    while path.exists():
+        number += 1
+        path = folder / f"{months[-1]}-{number}.json"
+    path.write_text(text, encoding="utf-8")
+    print(path.relative_to(copy))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
