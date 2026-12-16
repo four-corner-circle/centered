@@ -3,6 +3,17 @@
   "repository": "four-corner-circle/centered-interests",
   "skills": [
     {
+      "name": "task-steps",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Adds steps to the tasks skill, so a task that takes several parts can hold them and show what is left. Use this skill when the person breaks a task into parts (\"for the passport I need photos, the form, then post it\", \"first measure up, then order the blind\"), says they have done one part of a task, or asks what is left on one. Not for separate things to do that merely came up together, and not for a passing \"first I'll have a coffee\".",
+      "enhances": [
+        "tasks"
+      ],
+      "path": "skills/task-steps",
+      "digest": "sha256:e4ebf881bcf4366c3a4c905764f78fbf27cac2480a6db85c804852545e87f5e4"
+    },
+    {
       "name": "tasks",
       "type": "interest",
       "version": "0.1.2",

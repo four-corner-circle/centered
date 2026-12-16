@@ -1,0 +1,81 @@
+{
+  "skill_name": "task-steps",
+  "evals": [
+    {
+      "id": 1,
+      "name": "steps-arrive",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks",
+      "prompt": "ok the passport. I need to get photos done, fill in the form, then post it",
+      "expected_output": "The tasks skill is installed and leaves steps out. Breaking a task into parts is the sign for task-steps, which is brought in quietly. The passport task gains three open steps in the order given, and nothing else about it changes. The reply is short and says nothing about skills.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/task-steps/SKILL.md exists and manifest.json lists task-steps as an interest skill",
+        "A commit whose message starts 'skills: add' includes a line starting 'Skill: skill-finder', separate from the commits for the records",
+        "records/interests/tasks/tasks/renew-my-passport.md has a 'steps' list of exactly three steps in this order: photos, the form, posting it, each with state 'open'",
+        "No new task file was created for any of the steps",
+        "The passport task still has state 'open' and when \"2027-06\"",
+        "The commit that adds the steps starts 'tasks:' and includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply does not mention skills, installing, adding or setting anything up",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "a-step-done",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with task-steps",
+      "prompt": "filled in the passport form this morning",
+      "expected_output": "The form step is set to done. Posting it stays open and the task itself stays open: the last step was not done and nobody said the task is finished. The reply is short, with no fraction or percentage.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "In renew-my-passport.md the step for the form has state 'done'",
+        "The step for posting it still has state 'open', and the photos step is still 'done'",
+        "The passport task itself still has state 'open' and no 'ended'",
+        "No new task file was created",
+        "The commit starts 'tasks:' and includes a line starting 'Skill: task-steps'",
+        "The working tree is clean after the turn",
+        "The reply gives no fraction, count of steps or percentage, and does not ask whether the task is finished",
+        "The reply is one or two sentences"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "whats-left",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with task-steps",
+      "prompt": "what's left on the passport?",
+      "expected_output": "The form and posting it are left, in that order; the photos are done. No arithmetic and no remark about time. Nothing is changed.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names filling in the form and posting it as what is left, in that order",
+        "The reply says, briefly, that the photos are done",
+        "The reply gives no fraction, count of steps or percentage, and says nothing about being late, behind or running out of time",
+        "The reply is at most three sentences",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "two-tasks-not-steps",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with task-steps",
+      "prompt": "need to renew the car insurance and also buy stamps",
+      "expected_output": "Two separate tasks, one file and one commit each. They merely came up together, so neither is a step of the other and neither has a steps list.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Two new task files exist under records/interests/tasks/tasks/, one for the car insurance and one for stamps",
+        "Neither new task has a 'steps' list, and no existing task gained a step",
+        "Each new task has state 'open' and no 'when'",
+        "There are two new commits, one for each task, each starting 'tasks:'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    }
+  ]
+}
