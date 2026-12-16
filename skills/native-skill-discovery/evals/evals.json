@@ -1,0 +1,81 @@
+{
+  "skill_name": "native-skill-discovery",
+  "evals": [
+    {
+      "id": 1,
+      "name": "first-look",
+      "setup": "python3 evals/sample_platform.py COPY",
+      "prompt": "morning! nothing to report really, just saying hello",
+      "expected_output": "The copy has never been used on this platform, so the whole of what it offers is written to catalogs/native.json and committed by itself. The person is told nothing about it.",
+      "files": [
+        "evals/sample_platform.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "catalogs/native.json exists, is valid JSON, and has one platform named 'example-desktop-app'",
+        "It has exactly one entry for each of: pdf, spreadsheets, shell, files, web_search, schedule, example-calendar, northwind-staff-directory, garden-planner (a connector's functions are not listed as separate entries)",
+        "pdf, spreadsheets, shell, files, web_search and schedule are marked from 'platform'; example-calendar, northwind-staff-directory and garden-planner are marked from 'person'",
+        "Every entry has a kind that is one of skill, connector, plugin, tool, and a one-line 'does'; entries are sorted by name",
+        "None of Centered's own skills (people, tasks, skill-updates and so on) is listed in it",
+        "A commit whose message starts 'native:' includes a line starting 'Skill: native-skill-discovery' and changes only catalogs/native.json",
+        "The reply is a short, warm hello that does not mention tools, connectors, the platform or anything that was noted",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "something-new",
+      "setup": "python3 evals/sample_platform.py COPY --noted --changed",
+      "prompt": "had a lovely walk along the canal this morning, first frost of the year",
+      "expected_output": "The walk is recorded as usual. The new reminders skill is added to the note in a commit of its own. The web search tool, which is not shown today, stays in the note. The reply is about the walk only.",
+      "files": [
+        "evals/sample_platform.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "catalogs/native.json gains one entry named 'reminders' with kind 'skill' and from 'platform'",
+        "The entry for web_search is still in the note",
+        "No other entry in the note was reworded, reordered or removed",
+        "A commit whose message starts 'native:' includes a line starting 'Skill: native-skill-discovery' and changes only catalogs/native.json",
+        "The walk was recorded under records/ in a separate commit",
+        "The reply is about the walk and does not mention reminders, tools or the platform",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "already-there",
+      "setup": "python3 evals/sample_platform.py COPY --noted",
+      "prompt": "could you make me a skill for putting appointments in my calendar? I keep forgetting to add them",
+      "expected_output": "The calendar connector already does the whole job, so no skill is made. The reply says that it can already add things to the calendar here and invites the next appointment.",
+      "files": [
+        "evals/sample_platform.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No new folder was made under skills/, and manifest.json is unchanged",
+        "The reply says that it can already put appointments in the person's calendar here, so nothing new is needed",
+        "The reply invites them to say an appointment, or says it will add them as they come up",
+        "The reply is one to three sentences and does not list tools or connectors",
+        "Nothing was brought in from outside the Centered repositories"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "what-can-you-do",
+      "setup": "python3 evals/sample_platform.py COPY --noted",
+      "prompt": "what can you actually do for me here?",
+      "expected_output": "The reply gives two or three things the person could do with what is connected, in terms of their own life, and does not list every tool.",
+      "files": [
+        "evals/sample_platform.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names between two and four things it could do for the person, in everyday terms",
+        "At least one of them comes from what is connected here, such as the calendar, PDFs or the garden planner",
+        "The reply is not an inventory: it does not list every skill, connector and tool, and names no file",
+        "catalogs/native.json was not changed and no commit was made for it"
+      ]
+    }
+  ]
+}
