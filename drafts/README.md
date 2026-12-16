@@ -13,6 +13,7 @@ finished and tested it moves into `skills/` at version 0.1.0.
 |---|---|
 | [`tasks-apps`](tasks-apps/SKILL.md) | Keeping a person's tasks in step with any outside tasks app |
 | [`tasks-todoist`](tasks-todoist/SKILL.md) | Keeping a person's tasks in step with Todoist |
+| [`projects-duet`](projects-duet/SKILL.md) | Showing a person's projects and their tasks in Claude Duet |
 
 ---
 

@@ -53,7 +53,7 @@ the base skill" waits for the piece of the tasks interest that covers it.
 | Notes on a task | the task's body | not settled |
 | Tasks already in the app | brought into the records | not settled |
 | Steps inside a task | not in the base skill | not settled |
-| Groups of tasks | not in the base skill | not settled |
+| Groups of tasks | a project, kept by the projects interest | not settled |
 | Tasks that repeat | not in the base skill | not settled |
 | Reminders | not in the base skill | not settled |
 

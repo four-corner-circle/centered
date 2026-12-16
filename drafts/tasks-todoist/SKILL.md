@@ -38,7 +38,8 @@ Everything under "Settled" in
 | A deleted task | not settled | It could mean let go, or a mistake |
 | A due date | `when` | Todoist wants an exact day; `when` may be looser |
 | A description | the task's body | |
-| A project or section | not in the base skill | Waits for groups |
+| A project | a project, kept by the projects interest | Not settled |
+| A section | nothing yet | |
 | A sub-task | not in the base skill | Waits for steps |
 | A repeating due date | not in the base skill | Waits for repeats |
 | A reminder | not in the base skill | |
