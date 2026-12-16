@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   centered-type: core
 ---
 
@@ -412,7 +412,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.7.0
+Skill: plain-text-records 0.8.0
 
 Rowan E. Hale, assisted by EF
 ```
@@ -432,6 +432,12 @@ Rowan E. Hale, assisted by EF
   there is no full name, use `called`. If there is neither, the line is
   `Assisted by EF`. This holds for every commit in the copy, whichever
   skill makes it and whatever it changes.
+- **A platform's own lines come after ours.** Some platforms have you end
+  each commit with lines of their own, such as a co-author line or a
+  link. Write them last, after a blank line below the names line. They
+  are added to the `Skill:` lines and the names line, never written in
+  their place. An older commit that lacks ours stays as it is: its skill
+  is simply not known.
 - Stage only the files you changed, by path. `git add -A` sweeps in
   whatever else happens to be lying around.
 - If the repository has a remote, push after committing. If the push fails,

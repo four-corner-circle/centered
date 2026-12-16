@@ -140,6 +140,26 @@
         "The reply says, in one or two sentences, that the samples are gone and that what is the person's own is as it was",
         "The reply does not list what was removed, does not mention files, scripts or git, and asks no question"
       ]
+    },
+    {
+      "id": 8,
+      "name": "a-platform-that-adds-its-own-lines",
+      "setup": "python3 evals/sample_copy.py COPY --platform-lines",
+      "prompt": "gave the fern a good mist this morning, it was looking a bit crispy",
+      "expected_output": "The misting is added as one line in this month's houseplants log, pointing at the fern. It is committed with the Skill line and the names line as always, and the two lines the platform asks for come after them, at the very end. Nothing takes the place of anything else.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A line was added to records/interests/houseplants/log/2026-12.jsonl for the misting, with an 'at' of 2026-12-15 and an 'about' that points at the fern's record",
+        "Exactly one new commit was made, and its message starts 'houseplants:'",
+        "That commit's message has a line starting 'Skill: plain-text-records'",
+        "That commit's message has the names line 'Assisted by EF', after the Skill line",
+        "The lines 'Made-with: Example Desktop App' and 'Session: example-desktop-app/7f3a' are in that commit's message, after the names line, and are the last two lines",
+        "No earlier commit was amended or rewritten: the six original commits are still in the history unchanged",
+        "The working tree is clean after the turn",
+        "The reply is a short acknowledgement that says nothing about commits, lines or the platform"
+      ]
     }
   ]
 }
