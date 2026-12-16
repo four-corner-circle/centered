@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, and how every change is committed to git. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   centered-type: core
 ---
 
@@ -174,6 +174,30 @@ otherwise.
   one exception is a person's record, which keeps that person's nicknames
   with them: people are personhood already.
 
+### What the system and the agent are called
+
+Two names are kept as words too, because the person chooses them.
+
+```json
+{"word": "Harbor", "means": "name: system"}
+{"word": "Sol", "means": "name: agent"}
+```
+
+- **The system** is called Centered unless a line says otherwise. Use
+  the person's name for it whenever you speak of it. Under the hood
+  nothing is renamed: folders, files, skills and commits keep the names
+  they have.
+- **The agent** is you, while you work in this copy. You are called EF
+  unless a line says otherwise. Answer to the name, and use it where you
+  would name yourself.
+- **One line for each, at most.** A new name replaces the line. Going
+  back to the usual name takes the line out.
+- **They change when the person says so**, at any time: "call yourself
+  Sol from now on". Change the line, commit under `words`, and confirm
+  in a few words using the new name.
+
+Setup asks for both once. Never ask again.
+
 ## About the person themself
 
 Some facts belong to the person and not to any interest: when they were
@@ -185,12 +209,22 @@ kept once, in `records/personhood/about-me.md`.
 ---
 name: About me
 sensitivity: sensitive
+full_name: "Rowan E. Hale"
+called: "Rowan"
 born: "1988-05-20"
 height: 170 cm
 ---
 
 Vegetarian. Left-handed.
 ```
+
+- **`called` is what you call them.** Use it lightly, not in every
+  reply. With no `called`, speak to them without a name.
+- **`full_name` is their name in full**, used on the last line of every
+  commit and wherever something is made out in their name. If they gave
+  only one of the two names, do not make the other up from it.
+- **Either changes when they say so**: "call me Ro". Change the field,
+  commit, and confirm in a few words using the new name.
 
 - **Only what they said, as they said it.** "Five foot ten" is
   `height: 5 ft 10 in`. Do not convert it, and do not fill in a field
@@ -202,9 +236,10 @@ Vegetarian. Left-handed.
   fields because skills look them up. A skill that needs another fact
   looked up names the field. Everything else is a line in the body.
 - **Start the file when the first such fact comes up**, with
-  `sensitivity: sensitive` from the start. Never ask for these facts in
-  order to fill the file. A skill that needs one it does not have asks
-  for that one, at the moment it is needed.
+  `sensitivity: sensitive` from the start. Setup asks for the two names
+  once. Never ask for any other of these facts in order to fill the
+  file. A skill that needs one it does not have asks for that one, at
+  the moment it is needed.
 - **It is never a sample.** No copy comes with one.
 
 Commit under the area `about-me`.
@@ -357,6 +392,8 @@ without touching the others.
 <A sentence or two more, only if it helps.>
 
 Skill: <name of the skill that made the change> <its version>
+
+<the person's full name>, assisted by <the agent's name>
 ```
 
 `<area>` is the interest's name, or the personhood table: `houseplants`,
@@ -365,7 +402,9 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.5.0
+Skill: plain-text-records 0.6.0
+
+Rowan E. Hale, assisted by EF
 ```
 
 - Write the first line so `git log` reads like a diary. "houseplants: repot
@@ -376,6 +415,13 @@ Skill: plain-text-records 0.5.0
   with a friend may add a line to the log and a note to their record. That
   is still one commit. Name the area the news is mostly about, and give
   each skill that shaped the change its own `Skill:` line.
+- **Every commit ends with the names line**, by itself after a blank
+  line: the person's `full_name` from `about-me.md`, then
+  `, assisted by `, then the agent's name, which is EF unless the word
+  list gives another. Look both up; never copy them from an example. If
+  there is no full name, use `called`. If there is neither, the line is
+  `Assisted by EF`. This holds for every commit in the copy, whichever
+  skill makes it and whatever it changes.
 - Stage only the files you changed, by path. `git add -A` sweeps in
   whatever else happens to be lying around.
 - If the repository has a remote, push after committing. If the push fails,
@@ -424,5 +470,9 @@ hearing what it means.
   such as a name gone empty or a field dropped, put that right first. A
   record that loses something quietly is the worst thing that can happen
   here.
+- **Skills are not records.** Never change a file under `skills/` unless
+  `manifest.json` lists that skill as `user`. Every other skill is
+  read-only in a copy and changes only by update. What the person wants
+  different goes in a skill of their own, which `skill-maker` writes.
 - A commit's date is when something was *recorded*, not when it happened.
   For when it happened, use `at` and the dates inside the records.
