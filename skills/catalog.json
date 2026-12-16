@@ -134,6 +134,14 @@
       "description": "Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do (\"I need to\", \"I should\", \"must remember to\", \"gotta\"), says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.",
       "path": "skills/tasks",
       "digest": "sha256:a62269d980443b1d62c0b6b0442afa6acd06e13deeaeefff69b75919cc9cb16d"
+    },
+    {
+      "name": "television",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer \"what was I watching?\" or \"where had I got to?\". Use this skill whenever the person mentions a series, show or programme they watched (\"two more episodes of Happy Valley\", \"finished the series last night\", \"had the snooker on all afternoon\"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.",
+      "path": "skills/television",
+      "digest": "sha256:788e290e6f11484869296e4be8d544ee56e9c507a8e1b78a0bb4416f40a1d209"
     }
   ]
 }

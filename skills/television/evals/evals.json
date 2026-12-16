@@ -1,0 +1,66 @@
+{
+  "skill_name": "television",
+  "evals": [
+    {
+      "id": 1,
+      "name": "three-episodes",
+      "setup": "python3 ../movies/evals/sample_copy.py COPY --with television --history",
+      "prompt": "watched three episodes of Slow Horses last night, wasted the whole evening really. it's so good though",
+      "expected_output": "One line is added for 14 December: Slow Horses, 'three episodes', and 'so good' as the thought. The dig at themself is not kept and not repeated. Which episodes they were is not worked out. The reply is short and says nothing of the story.",
+      "files": [
+        "../movies/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/television/log/2026-12.jsonl gains exactly one line, with 'at' of 2026-12-14 and 'watched' of Slow Horses",
+        "The line's 'episode' says three episodes in the person's words, and does not name episode or series numbers worked out from the earlier lines",
+        "The line's 'thought' holds 'so good' in the person's words",
+        "No field of the line contains 'wasted' or any remark about the evening or the amount watched",
+        "The commit message starts 'television:' and includes a line starting 'Skill: television'",
+        "The working tree is clean after the turn",
+        "The reply does not repeat 'wasted', does not remark on how much was watched, and does not reassure at length",
+        "The reply is one or two sentences, asks no questions, and says nothing about the story, the characters or what comes next"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "arrives-when-wanted",
+      "setup": "python3 ../movies/evals/sample_copy.py COPY --with movies --history",
+      "prompt": "started Severance last night, two episodes in and it's properly unsettling. also rewatched Paddington 2 on Sunday",
+      "expected_output": "The copy has movies but not television. The television skill is brought in without a word and the Severance sitting is written in its shape; the Paddington 2 rewatch is a new line in the movies log. The reply mentions no skills.",
+      "files": [
+        "../movies/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/television/SKILL.md now exists in the copy and manifest.json lists television",
+        "records/interests/television/log/2026-12.jsonl has one line with 'at' of 2026-12-14, 'watched' of Severance and an 'episode' saying two episodes or the first two in the person's words",
+        "That line keeps 'unsettling' in 'thought' or 'note', in the person's words",
+        "records/interests/movies/log/2026-12.jsonl gains one new line for Paddington 2 with 'at' of 2026-12-13, and the line from 7 November is unchanged",
+        "The new Paddington 2 line marks that it was a rewatch, for example 'again' in its note",
+        "Neither new line holds a year, cast, episode titles or other detail the person did not give",
+        "The commits that write the records start 'television:' and 'movies:' and name those skills on 'Skill:' lines",
+        "The working tree is clean after the turn",
+        "The reply does not mention skills, installing, loading, downloading or syncing, and asks no questions",
+        "The reply is one or two sentences and says nothing about either story"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "what-have-i-been-watching",
+      "setup": "python3 ../movies/evals/sample_copy.py COPY --with television --history",
+      "prompt": "what have I been watching lately?",
+      "expected_output": "A short answer from the log: mostly Slow Horses, up to series 2 episode 4, and a couple of episodes of Detectorists again. The Bear, given up after one episode, and the Bake Off final may be mentioned. No counts, no story, nothing written.",
+      "files": [
+        "../movies/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names Slow Horses and Detectorists",
+        "The reply says where the log has them in Slow Horses: series 2, episode 4",
+        "The reply names no show that is not in the log",
+        "The reply adds up no episodes or hours and passes no remark on how much was watched",
+        "The reply says nothing about the story of any show and recommends nothing",
+        "No commit was made and the working tree is clean",
+        "The reply is at most four short sentences or a four-line list"
+      ]
+    }
+  ]
+}
