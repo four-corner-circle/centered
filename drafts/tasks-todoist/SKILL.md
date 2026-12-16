@@ -6,7 +6,7 @@ compatibility: Needs the assistant's own Todoist connection.
 metadata:
   version: "0.0.1"
   centered-type: shared
-  centered-enhances: tasks
+  centered-enhances: tasks-apps
 ---
 
 # Tasks in Todoist
