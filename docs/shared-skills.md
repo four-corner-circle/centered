@@ -61,6 +61,35 @@ So a shared skill:
 - says so once, plainly, when it cannot reach the tool, and catches up the
   next time it can.
 
+## Which side starts
+
+Keeping two places in step needs something to start it. Some tools can
+start it themselves. Others are only brought level when Centered looks. A
+shared skill says which is possible for its tool.
+
+Whichever side starts, the rule is the same. What only the tool has seen
+is brought into the records. What changed in the records is sent to the
+tool. Where both changed the same thing, the records win.
+
+## A tool that can be talked to
+
+Most tools are operated: the shared skill says exactly how the records
+map onto the tool. Some tools are assistants themselves. With one of
+those, the person's assistant and the tool can work out between them how
+to keep in step.
+
+For such a tool the shared skill is a brief, not a mapping. It states:
+
+- the outcome wanted, in Centered's terms;
+- the terms that are not open to change, which are the ones on this page.
+
+How the outcome is reached is left to the two of them. Whatever the tool
+writes for itself stays on the tool's side. Centered does not keep it or
+give it a version.
+
+Because of that, Centered notices when the tool's side changes, and the
+brief is improved from how each meeting went.
+
 ## General first, then the tool
 
 There are far more tools than there will ever be shared skills. So each
