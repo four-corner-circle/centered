@@ -16,26 +16,26 @@
     {
       "name": "body-readings",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. Use this skill whenever the person gives a reading (\"hrv was 48 this morning\", \"82.4 kg today\"), shares a screenshot or photo that shows one, corrects one, or asks what a reading was or has been lately. It keeps the number as given, never judges it and gives no medical opinion. It does not work out what is usual for them; a small skill that adds that arrives when it is wanted.",
       "path": "skills/body-readings",
-      "digest": "sha256:5a22edcd16b92d4d4e03556e8fd625b027627352ceaf10ccf1083906fa475fd9"
+      "digest": "sha256:e83caf6449fda3db126179433e467ad3467ca12ed277688e9d659267af4bc1d6"
     },
     {
       "name": "bowel-movements",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use (\"went this morning, type 4\", \"pooped\", \"BM\"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing, and gives no verdict and no medical opinion.",
       "path": "skills/bowel-movements",
-      "digest": "sha256:a5de98daaa47a3d319299a9295feefb97673fa876e0d53fe6901b5c44cc7ac96"
+      "digest": "sha256:40c85f9740cbbee8d6fa9f52bd861a628bd04df5c72b8db63575a018a29ffde9"
     },
     {
       "name": "food",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps what a person eats and drinks, one line for each time they mention it, so they can look back without having kept a diary. Use this skill whenever the person mentions something they ate or drank (\"had eggs on toast\", \"just a coffee so far\", \"skipped lunch\"), shares a photo of a meal, corrects what they said they ate, or asks what they ate today, yesterday or over a stretch of time. It writes down what they said, asks nothing, and never judges a food or a day. It does not count calories or suggest what to eat; small skills that add those arrive when they are wanted.",
       "path": "skills/food",
-      "digest": "sha256:9fa4d9fdcd118583227a52a647284cb670a5848a7f967ac9bf06f730c049818d"
+      "digest": "sha256:45726bf4fd3c1d9b0718bc4e9e91c1f737a8aa6ae0397d0791bf501219ef6807"
     },
     {
       "name": "food-ideas",
@@ -62,10 +62,10 @@
     {
       "name": "groceries",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps a person's shopping list and what they bought on each trip to the shops, so nothing has to be remembered in the aisle. Use this skill whenever the person says they need, are out of or are running low on something that comes from an ordinary shop (food, drink, household things), says what they bought or shares a receipt, says which shop they went to, takes something off the list, or asks what they need to get or when they last bought something. A thing to pick up on the next shop belongs here and is not a task. It does not work out what is in the house; a small skill that adds that arrives when it is wanted.",
       "path": "skills/groceries",
-      "digest": "sha256:48b2fe51a2ba2df2830f1e9f07ca729b357201ca69e802df3f3aeff6d40baabf"
+      "digest": "sha256:4c65bfc907abaa20d600d16fb957c5ecba42382274cda3bf0f788aa0cd014826"
     },
     {
       "name": "groceries-at-home",
@@ -89,18 +89,18 @@
     {
       "name": "movies",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps the films a person watches, one line for each time they mention watching one, so they can look back and answer \"have I seen that?\". Use this skill whenever the person mentions a film they watched (\"watched Casablanca last night\", \"we saw the new one at the cinema\", \"fell asleep halfway through\"), says what they thought of a film they saw, or asks what they have watched, when they saw something, or whether they have seen it before. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, cast or crew, ratings or recommendations.",
       "path": "skills/movies",
-      "digest": "sha256:ed4ad1fbeb9301f0e944bea044833f8af716384a2cb89bb1bff6d61dd7fde105"
+      "digest": "sha256:01237b0bb7d12ed816d8eb7578356077a952501e46ce7c2df1213e156e12740a"
     },
     {
       "name": "music",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps the music a person listens to, one line for each time they mention it, so they can look back and answer \"what was that album I had on all of last month?\". Use this skill whenever the person mentions music they heard or played (\"had Kind of Blue on all week\", \"been listening to a lot of Nina Simone\", \"saw a band at the Old Fire Station on Saturday\"), says what they thought of a song, an album, an artist or a concert, or asks what they have been listening to, when they heard something, or what concerts they have been to. It writes down what they said, asks nothing and looks nothing up. It does not keep playlists, a list of what to hear next, facts about artists, ratings or recommendations.",
       "path": "skills/music",
-      "digest": "sha256:7d84c0f9c2a0e5e202ffb61862384b4820763207f467a4d519a0b926c4da1a1a"
+      "digest": "sha256:557cf04f6f8d7805b486e5b7b0883c0763240a247cf0f5ccb4d5aacbacccd603"
     },
     {
       "name": "projects",
@@ -138,18 +138,18 @@
     {
       "name": "tasks",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do (\"I need to\", \"I should\", \"must remember to\", \"gotta\"), says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.",
       "path": "skills/tasks",
-      "digest": "sha256:a62269d980443b1d62c0b6b0442afa6acd06e13deeaeefff69b75919cc9cb16d"
+      "digest": "sha256:67425c25c83d5d44b0904332023c437f341673965b8b337998cb30bdebff9528"
     },
     {
       "name": "television",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer \"what was I watching?\" or \"where had I got to?\". Use this skill whenever the person mentions a series, show or programme they watched (\"two more episodes of Happy Valley\", \"finished the series last night\", \"had the snooker on all afternoon\"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.",
       "path": "skills/television",
-      "digest": "sha256:788e290e6f11484869296e4be8d544ee56e9c507a8e1b78a0bb4416f40a1d209"
+      "digest": "sha256:b1b6ba47f76effe3024dccc40bc4caef8226e3eeb60195ba42f113033bd12418"
     }
   ]
 }

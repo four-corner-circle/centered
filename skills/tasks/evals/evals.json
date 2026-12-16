@@ -16,6 +16,7 @@
         "The passport task has 'when' as \"2027-06\", with no day invented",
         "Neither task has a priority, a category, steps or any field other than name, state, when and about",
         "There are two new commits, each with a message starting 'tasks:' and a line starting 'Skill: tasks'",
+        "The commit message ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply is one or two sentences and asks no question",
         "The reply gives no advice and no encouragement to get either thing done"

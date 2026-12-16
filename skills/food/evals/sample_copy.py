@@ -162,8 +162,10 @@ def add_history(copy: Path, here: set[str], asked: set[str], args, skill_lines) 
     interests = records / "interests"
 
     about = records / "personhood" / "about-me.md"
-    about.write_text('---\nname: About me\nsensitivity: sensitive\nborn: "1988-05-20"\nheight: 170 cm\n---\n\n'
-                     "Doesn't eat mushrooms.\n", encoding="utf-8")
+    names = [line for line in (about.read_text(encoding="utf-8").splitlines() if about.is_file() else [])
+             if line.startswith(("full_name:", "called:"))]
+    about.write_text("\n".join(["---", "name: About me", "sensitivity: sensitive", *names, 'born: "1988-05-20"',
+                                "height: 170 cm", "---", "", "Doesn't eat mushrooms.", ""]), encoding="utf-8")
     commit(copy, f"about-me: height, date of birth and no mushrooms\n\n{skill_lines()}", f"2026-11-10T08:00:00{ZONE}")
 
     if asked & {"body-readings", "body-reading-ranges"}:

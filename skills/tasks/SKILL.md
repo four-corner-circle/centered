@@ -3,7 +3,7 @@ name: tasks
 description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: interest
 ---
 
@@ -39,8 +39,9 @@ state: open
 Anything else they said about it goes in the body, in their words.
 
 Ids, dates, links and commits follow the `plain-text-records` skill.
-Commit messages start with `tasks:` and end with this skill's `Skill:`
-line, like every commit to the records.
+Commit messages start with `tasks:`, carry this skill's `Skill:` line and
+end with the names line that `plain-text-records` describes, like every
+commit to the records.
 
 ## Catching a task
 
@@ -49,7 +50,9 @@ Write it down at once: one file, one commit.
 ```
 tasks: ring the plumber about the boiler
 
-Skill: tasks 0.2.0
+Skill: tasks 0.2.1
+
+<their full name>, assisted by <your name>
 ```
 
 - **Ask nothing.** Not when, not how urgent, not which comes first. A

@@ -3,7 +3,7 @@ name: groceries
 description: Keeps a person's shopping list and what they bought on each trip to the shops, so nothing has to be remembered in the aisle. Use this skill whenever the person says they need, are out of or are running low on something that comes from an ordinary shop (food, drink, household things), says what they bought or shares a receipt, says which shop they went to, takes something off the list, or asks what they need to get or when they last bought something. A thing to pick up on the next shop belongs here and is not a task. It does not work out what is in the house; a small skill that adds that arrives when it is wanted.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -64,13 +64,16 @@ When they tell you what they bought:
 3. Leave on the list what they did not get. "They had no bin bags" changes
    nothing.
 
-That is one commit. Commit messages start with `groceries:` and end with
-this skill's `Skill:` line, like every commit to the records:
+That is one commit. Commit messages start with `groceries:`, carry this
+skill's `Skill:` line and end with the names line that
+`plain-text-records` describes, like every commit to the records:
 
 ```
 groceries: the Saturday shop at Greenway
 
-Skill: groceries 0.1.0
+Skill: groceries 0.1.1
+
+<their full name>, assisted by <your name>
 ```
 
 ### From a receipt

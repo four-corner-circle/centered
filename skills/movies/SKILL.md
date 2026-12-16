@@ -3,7 +3,7 @@ name: movies
 description: Keeps the films a person watches, one line for each time they mention watching one, so they can look back and answer "have I seen that?". Use this skill whenever the person mentions a film they watched ("watched Casablanca last night", "we saw the new one at the cinema", "fell asleep halfway through"), says what they thought of a film they saw, or asks what they have watched, when they saw something, or whether they have seen it before. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, cast or crew, ratings or recommendations.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -32,12 +32,15 @@ One line for each time they watched a film, in
 | `note` | Anything else they said about it that is worth keeping, in their words. |
 
 Dates, links and commits follow the `plain-text-records` skill. Commit
-messages start with `movies:` and end with this skill's `Skill:` line.
+messages start with `movies:`, carry this skill's `Skill:` line and end
+with the names line that `plain-text-records` describes.
 
 ```
 movies: Casablanca at the cinema with Maya
 
-Skill: movies 0.1.0
+Skill: movies 0.1.1
+
+<their full name>, assisted by <your name>
 ```
 
 ## Catching what they watched

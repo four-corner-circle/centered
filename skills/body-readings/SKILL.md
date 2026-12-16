@@ -3,7 +3,7 @@ name: body-readings
 description: Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. Use this skill whenever the person gives a reading ("hrv was 48 this morning", "82.4 kg today"), shares a screenshot or photo that shows one, corrects one, or asks what a reading was or has been lately. It keeps the number as given, never judges it and gives no medical opinion. It does not work out what is usual for them; a small skill that adds that arrives when it is wanted.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -36,12 +36,15 @@ One line for each reading, in
 | `note` | Anything they said alongside it, in their words: "slept badly". |
 
 Dates and commits follow the `plain-text-records` skill. Commit messages
-start with `body-readings:` and end with this skill's `Skill:` line.
+start with `body-readings:`, carry this skill's `Skill:` line and end
+with the names line that `plain-text-records` describes.
 
 ```
 body-readings: hrv 48 this morning
 
-Skill: body-readings 0.1.0
+Skill: body-readings 0.1.1
+
+<their full name>, assisted by <your name>
 ```
 
 ## Catching a reading
