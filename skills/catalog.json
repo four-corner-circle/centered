@@ -3,6 +3,17 @@
   "repository": "four-corner-circle/centered-interests",
   "skills": [
     {
+      "name": "task-rhythms",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Adds rhythms to the tasks skill, for tasks that come round again - the bins every Thursday, the car wash about once a month, tablets each morning. Use this skill when the person says a task repeats or gives it a rhythm, says they have done one that repeats, or asks when they last did something, whether they did it this week, or what is coming round. It never calls a time missed or keeps a streak. Not for a passing \"I should do this more often\".",
+      "enhances": [
+        "tasks"
+      ],
+      "path": "skills/task-rhythms",
+      "digest": "sha256:e92c835ea2d14c0fef507818f6d12fea3d1c9d3702a7c0046c6d915d3c048226"
+    },
+    {
       "name": "task-statuses",
       "type": "interest",
       "version": "0.1.0",
