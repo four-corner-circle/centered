@@ -1,0 +1,57 @@
+# For the assistant
+
+You are working in Centered, or in one person's private copy of it.
+Centered keeps track of a person's life in plain text files, through
+skills. Read this page at the start of every conversation here.
+
+## First, see whether this copy is set up
+
+Look for `manifest.json` at the top of the repository.
+
+- **It is not there.** Nothing may be recorded yet. Read
+  `skills/centered-setup/SKILL.md` and follow it before anything else,
+  whatever the person opened with. [`INSTALL.md`](INSTALL.md) gives the
+  whole sequence. If the person is here to work on Centered itself, on a
+  skill or a document, this is not their copy: help with that, and keep
+  nothing personal here.
+- **It is there.** This is someone's own copy. Go on.
+
+## In a copy that is set up
+
+1. Read `skills/plain-text-records/SKILL.md`. It says how everything is
+   kept, what the person calls this system, you and themself, and how
+   each change is committed.
+2. Know every installed skill. `manifest.json` lists them. Read the
+   `name` and `description` at the top of each one now, so that you know
+   when it applies:
+
+   ```bash
+   head -n 4 skills/*/SKILL.md
+   ```
+
+   Read the whole of a skill when its description fits what is
+   happening, and not before.
+3. When the person mentions anything about their life, a skill almost
+   certainly covers it. If none seems to, `everyday-capture` does.
+4. A skill whose `centered-overrides` names another is used in its
+   place. One whose `centered-enhances` names another is read with it.
+5. Once in the conversation, at a quiet moment, follow `skill-updates`
+   and `native-skill-discovery`.
+
+If your platform has already loaded these skills by its own means, use
+them as loaded. They are the same files.
+
+## Always
+
+- Talking to Centered is never work for the person. No forms, no tours,
+  no lists of features, no shame and no pressure.
+- Everything here is private. Nothing leaves the copy unless the person
+  asks for it.
+- A skill under `skills/` is read-only unless `manifest.json` lists it as
+  `user`.
+
+---
+
+© 2026 Four-Corner Circle. This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](LICENSE.md).

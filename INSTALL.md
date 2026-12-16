@@ -1,0 +1,164 @@
+# Install Centered
+
+**The way to install Centered is to give this page to your AI assistant and
+say "set me up."**
+
+Centered is run by an assistant, so the assistant does the install too. You
+make your own private copy, open it wherever you already use an AI
+assistant, and hand it this page. The first part is for you. The second
+part is for the assistant. It is one page so that you can read exactly what
+the assistant has been told to do.
+
+Centered is in pre-release. It has not yet been tried on every assistant,
+and this page says so where that matters.
+
+## For you
+
+### What you need
+
+- An AI assistant that can **read and change files in a folder** and, best
+  of all, **run commands** there. Most coding assistants and desktop
+  assistant apps can.
+- **git** and **Python 3.9 or later** on the machine the assistant works
+  on. Most already have both.
+- A place to keep your copy that is yours alone: your own machine, or a
+  **private** repository.
+
+### Three steps
+
+1. **Make your own copy.** On GitHub, open `four-corner-circle/centered`,
+   choose "Use this template", then "Create a new repository", and set it
+   to **Private**. Give it whatever name you would like your system to
+   have. Do not fork it: a fork of a public repository is public. You can
+   also download it and keep it only on your own machine.
+2. **Open your copy with your assistant**, the same way you would open any
+   folder or repository with it.
+3. **Paste this:**
+
+   > Read INSTALL.md in this repository and set me up.
+
+The assistant checks that your copy is somewhere private, then asks six
+short things in one go: what to call the system, your full name, what to
+call you, what you would like to call it, whether skills should keep
+themselves up to date, and whether anything may be sent back to the people
+who make Centered. "ok" takes the usual answer for any of them, and every
+one can be changed later just by saying so.
+
+After that there is nothing to learn. You talk, and it keeps track.
+
+### What you get, depending on where you run it
+
+| Your assistant can | What works |
+|---|---|
+| Read and change files in your copy, and run commands | Everything. |
+| Read and change files, but not run commands | Your records are kept. The parts done by a script are done by hand or left out: the privacy check, updates, and the regular checkup. The assistant tells you which. |
+| Only chat, with no way into your copy | Nothing can be kept, so the assistant should say so and stop. |
+
+Some assistants read `AGENTS.md` or `CLAUDE.md` by themselves at the start
+of every conversation, and those find Centered without being told. If yours
+does not, the assistant will tell you the one line to begin with.
+
+### The sample records
+
+Your copy starts with a small set of invented records, so that you can try
+things before any of it is about you: ask who Dee is, or what is still open
+with her. Each is marked as a sample. What you tell it about your own life
+is never marked, so the two do not get mixed up.
+
+When you are ready to use it for real, say so:
+
+> Clear the samples. I'm ready to use this for real.
+
+Every sample goes in one step, and everything of yours stays exactly as it
+was. Nothing clears them until you ask.
+
+### Later
+
+- **Change your mind** about any of the six answers by saying so.
+- **Do something differently.** The skills that come with Centered are
+  read-only and change only by update. Ask for what you want changed, and
+  it is made as a skill of your own that sits on top.
+- **Leave.** Your copy is one repository and nothing is installed anywhere
+  else. Delete it, and it is gone. If the assistant changed a setting of
+  its own for you during setup, it told you which, and you can remove it
+  the same way.
+
+## For the assistant
+
+You are setting up Centered for the person you are talking to. Their copy
+is the repository this page is in.
+
+**Done looks like this:**
+
+- The copy has been checked as a private place, and the person has
+  answered the six questions, or taken the usual for them.
+- `manifest.json` and `settings.json` exist and are committed.
+- You have looked at what your own platform offers and noted it in the
+  copy.
+- You know how you will find Centered at the start of the next
+  conversation, and so does the person if it needs anything from them.
+- The person has been told, in two or three sentences, that it is ready.
+
+### Before you start
+
+1. **Can you work here?** You need to read and change files in this
+   repository. If you cannot, stop, change nothing, and tell the person
+   that Centered needs an assistant that can open their copy. If you can
+   change files but cannot run commands, go on: each skill says what to do
+   without a shell. Tell the person once which parts that leaves out.
+2. **Is this the person's own copy?** The setup skill checks. It stops in
+   Centered itself, in a fork, and in any public repository, and it asks
+   the person to vouch for a place it cannot check. Never work around a
+   stop: no private record is written anywhere that has not passed.
+
+### The steps
+
+1. Read `skills/centered-setup/SKILL.md` and follow it to its end. It is
+   the authority for everything on this page: the check of where the copy
+   lives, the six questions, the files to write and the first commit.
+2. **Bootstrap yourself.** When the setup commit is made, read
+   `skills/native-skill-discovery/SKILL.md` and take a first look at what
+   your platform offers: its own skills, connectors, plug-ins and tools.
+   The note goes in the copy, in a commit of its own. It is how Centered
+   uses what your platform already does well instead of building it again.
+   Say nothing to the person about what you found.
+3. **Make sure you will be found next time.** `AGENTS.md` at the top of
+   the copy tells any assistant what to do at the start of a conversation,
+   and `CLAUDE.md` points to it. You know your own platform better than
+   this page does:
+   - If it reads one of those files by itself, there is nothing to do.
+   - If it keeps standing instructions somewhere else, the line to put
+     there is "Read AGENTS.md first." That place is outside the copy, so
+     tell the person the line and where it goes, or ask before you write
+     it yourself.
+   - If it has no such place, tell the person to begin a conversation
+     with "read AGENTS.md".
+4. **Hand over**, as the setup skill describes.
+
+### Rules
+
+- **Nothing outside the copy without a yes.** Setup changes only files in
+  this repository. Anything else, such as a setting of your own platform,
+  is shown to the person first and changed only when they agree.
+- **Only what your platform reads.** Do not write a settings file for a
+  platform that will not read it. Saying plainly what could not be done is
+  better than a setup that looks complete and is not.
+- **Do not copy the skills anywhere.** They stay in `skills/`, where they
+  are kept up to date. A second copy goes stale. If your platform can be
+  pointed at that folder where it is, you may do that, inside the copy,
+  after asking.
+- **One copy, one person.** Everything in a copy describes one person.
+  Someone else gets a copy of their own.
+- **Never in Centered itself.** If this repository is
+  `four-corner-circle/centered` or a fork of it, nothing is set up and
+  nothing personal is kept. Help the person make their own copy.
+- **Ask only the six questions.** No goals, no tour, no list of features.
+  Everything else is learned as the person uses it.
+- **Never work, never shame.** If something cannot be done here, say so
+  once, plainly, and carry on with what can.
+
+---
+
+© 2026 Four-Corner Circle. This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](LICENSE.md).

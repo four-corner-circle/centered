@@ -6,6 +6,8 @@ theirs when the `centered-setup` skill has run.
 
 | Path | What it is | Who changes it |
 |---|---|---|
+| `AGENTS.md`, `CLAUDE.md` | What an assistant reads at the start of a conversation: whether the copy is set up, and how to find the skills. `CLAUDE.md` only points to `AGENTS.md`. | Nothing in the copy. They come with it. |
+| `INSTALL.md` | How the copy was installed, for the person and for the assistant. | Nothing in the copy. It comes with it. |
 | `manifest.json` | The skills installed in this copy. Its presence marks a copy that has been set up. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
 | `settings.json` | The person's choices. | Setup, and the person, by asking. |
 | `catalogs/` | The latest list of skills each published repository offers, one file per repository. This is how a copy knows about every available skill without holding it. | The `skill-updates` skill. |
@@ -53,7 +55,9 @@ Centered comes with a small set of invented records in `records/`, so that
 a person can try it before any of it is about them. Each is marked
 `sample: true`. What the person records about their own life is never
 marked, so the samples can be removed in one go at any time, leaving
-everything of theirs in place. See
+everything of theirs in place. Nothing removes them until the person says
+they are ready; then one script takes out every marked file and line, in
+one commit, and the history keeps them. See
 [`records/README.md`](../records/README.md).
 
 ## Settings

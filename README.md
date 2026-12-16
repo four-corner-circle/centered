@@ -58,22 +58,30 @@ added only when nothing existing fits.
 | [`docs/catalog-and-manifest.md`](docs/catalog-and-manifest.md) | How Centered knows which skills exist and which are installed |
 | [`docs/personal-copy.md`](docs/personal-copy.md) | What a personal copy holds, and the choices it records |
 | [`scripts/build_catalog.py`](scripts/build_catalog.py) | Builds the skills index and catalog, and checks each skill against the conventions |
+| [`INSTALL.md`](INSTALL.md) | How to install Centered: one page for you and for your AI assistant |
+| [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | What an assistant reads at the start of a conversation in this repository or a copy of it |
 | [`LICENSE.md`](LICENSE.md) | Which license covers which files |
 
 ## Using Centered
 
-Centered is in pre-release. Full setup instructions will be added here with
-the first release. This much is settled:
+Centered is in pre-release.
+
+**[`INSTALL.md`](INSTALL.md) is the way in.** It is one page for you and for
+your AI assistant: make your own private copy, open it with your assistant,
+and tell it to read that page and set you up. In short:
 
 1. **Make your own copy.** On GitHub, choose "Use this template", then
    "Create a new repository", and set it to Private. Give the repository
    whatever name you would like your system to have. It does not have to be
    called Centered.
-2. **Say hello.** The first time you talk to it, it asks six short things:
+2. **Hand it to your assistant.** Open your copy with it and say: "Read
+   INSTALL.md in this repository and set me up." It asks six short things:
    what to call the system, your full name, what to call you, what you would
    like to call it, whether skills should keep themselves up to date, and
    whether anything may be sent back to the people who make Centered. Any of
    them can be changed later, just by saying so.
+3. **Try it, then start for real.** Your copy comes with invented sample
+   records to try things on. When you are ready, say "clear the samples".
 
 Three things hold from the start:
 
