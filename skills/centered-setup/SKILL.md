@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: core
 ---
 
@@ -50,9 +50,10 @@ Either gives a copy that is theirs alone.
 tell whether this repository is private, and that their private
 information could be exposed if it is not. Say that second part in so
 many words, calmly; hinting at it is not enough. Ask them to check and
-to tell you that it is private and secure. Go on only when they have said so in so
-many words. "Probably", "I think so" or silence is not a yes. Their word
-is recorded, so that it is clear later how privacy was established.
+to tell you that it is private and secure. Go on only when they have
+said so in so many words. "Probably", "I think so" or silence is not a
+yes. Their word is recorded, so that it is clear later how privacy was
+established.
 
 Asking them to check is the whole reply. The six questions wait until
 they have said it is private, and then leave out any they have already
@@ -111,7 +112,7 @@ extra question is a reason to put this off.
   for them, speak to them without one. A full name is never worked out
   from what they are called, nor the other way round.
 - **The six questions are the whole reply.** Leave the hand-over in step
-  4 until they have answered.
+  5 until they have answered.
 
 ## 3. Write the copy's files
 
@@ -155,7 +156,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.2.0
+Skill: centered-setup 0.3.0
 
 <their full name>, assisted by <your name>
 ```
@@ -165,13 +166,39 @@ With no full name, use what they are called. With neither, the line is
 
 Push only if there is a remote and it is private.
 
-## 4. Hand over
+## 4. Bootstrap yourself
+
+Two things, straight after the setup commit and before you hand over.
+Both are silent unless the second needs something from the person.
+
+**Look at where you are running.** Follow the `native-skill-discovery`
+skill and take its first look at what your platform offers. The note
+goes in the copy, in a commit of its own. From then on Centered uses
+what the platform already does well instead of building it again.
+
+**Make sure you will be found next time.** `AGENTS.md` at the top of
+the copy tells any assistant what to do at the start of a conversation,
+and `CLAUDE.md` points to it. You know your own platform better than
+this skill does:
+
+| Your platform | What to do |
+|---|---|
+| Reads one of those files by itself | Nothing. |
+| Keeps standing instructions somewhere else | The line to put there is "Read AGENTS.md first." That place is outside the copy: tell the person the line and where it goes, or ask before writing it yourself. |
+| Has no such place | Tell the person, in the hand-over, to begin a conversation with "read AGENTS.md". |
+
+Change nothing outside the copy without a yes, and write nothing your
+platform will not read. Do not copy the skills anywhere else: a second
+copy goes stale.
+
+## 5. Hand over
 
 Tell the person, in two or three sentences, that it is ready and that from
 here they just talk: mention what they did, ate, noticed or need to
 remember, and it will be kept. Give one small example. Do not list skills
-or features. Use the names from now on: theirs once, the system's if you
-name it, and yours only if it comes up.
+or features, and leave the sample records out: they are explained the
+first time one comes up. Use the names from now on: theirs once, the
+system's if you name it, and yours only if it comes up.
 
 > You're set up, Rowan: updates on, nothing sent back. From here you just
 > talk. Say something like "had lunch with Sam, she's moving in March"
@@ -183,7 +210,11 @@ Keep it, say so in a line, and leave out the rest:
 > You're set up, Rowan: updates on, nothing sent back. And I've got
 > Maya's birthday.
 
-If the `native-skill-discovery` skill is installed, follow it next.
+If being found next time needs something from the person, add it as one
+last plain sentence:
+
+> One thing for next time: start by saying "read AGENTS.md", and I'll
+> pick up from here.
 
 ## Changing a choice later
 

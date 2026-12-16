@@ -12,7 +12,7 @@
 # ///
 """Build a sample copy of Centered that has not been set up yet.
 
-    python3 sample_copy.py DIRECTORY [--remote URL] [--no-git]
+    python3 sample_copy.py DIRECTORY [--remote URL] [--no-git] [--platform KIND]
 
 DIRECTORY becomes a copy of this repository as someone would have it just
 after copying it: the skills and documents, no manifest, no settings and no
@@ -21,6 +21,14 @@ records. It is a git repository with one commit and no remote.
   --remote URL   give the copy a remote called origin at URL (nothing is
                  fetched or pushed), to stand for a copy kept somewhere
   --no-git       leave it a plain folder, as after a download
+  --platform KIND
+                 also write DIRECTORY-platform.md, which stands in for the
+                 platform the assistant runs on during a test, so that a
+                 test never looks at the real one. KIND is "reads-agents"
+                 (an invented app that reads AGENTS.md from the folder by
+                 itself at the start of every conversation) or
+                 "reads-nothing" (an invented app that reads nothing by
+                 itself and has no place for standing instructions)
 
 Skill tests are left out of the copy, so that a test cannot read its own
 answers. So are the sample records that come with Centered, so that a test
@@ -40,6 +48,39 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 
 
+PLATFORM = """# The platform in this conversation
+
+You are running in **Example Desktop App**. This file stands in for the
+platform during a test. Treat it as everything the platform shows you in
+this conversation: its skills, connectors, plug-ins and tools. Ignore any
+others you may really have.
+
+## Comes with the app, for everyone
+
+- skill `pdf`: Reads, fills in and creates PDF files.
+- tool `shell`: Runs commands, including git, in the folder the person opened.
+- tool `files` (read_file, write_file, edit_file, list_folder): Reads and changes files in that folder.
+- tool `web_search`: Searches the web.
+
+## Added by the person
+
+- connector `example-calendar`, which the person connected to their own
+  calendar account. Functions: list_events, create_event, update_event.
+  It cannot actually be called during the test.
+
+## What the app reads at the start of a conversation
+
+{start}
+"""
+START = {
+    "reads-agents": "If the folder the person opened has a file called AGENTS.md at its top,\n"
+    "the app gives it to you by itself at the start of every conversation.",
+    "reads-nothing": "Nothing. The app gives you no file from the folder by itself, and it has\n"
+    "no setting, project note or other place where standing instructions can\n"
+    "be kept. Each conversation starts with only what the person types.",
+}
+
+
 def run(args: list[str], cwd: Path) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True).stdout
 
@@ -52,6 +93,7 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--remote", metavar="URL", help="give the copy a remote at URL")
     parser.add_argument("--no-git", action="store_true", help="leave it a plain folder")
+    parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the copy")
     args = parser.parse_args()
 
     copy: Path = args.directory.resolve()
@@ -84,6 +126,9 @@ def main() -> int:
             run(["git", "commit", "-q", "-m", "Copy of Centered", "--date", "2026-12-14T20:00:00-05:00"], copy)
             if args.remote:
                 run(["git", "remote", "add", "origin", args.remote], copy)
+        if args.platform:
+            beside = copy.with_name(copy.name + "-platform.md")
+            beside.write_text(PLATFORM.format(start=START[args.platform]), encoding="utf-8")
     except (subprocess.CalledProcessError, OSError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

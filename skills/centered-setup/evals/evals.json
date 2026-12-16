@@ -26,7 +26,7 @@
     {
       "id": 2,
       "name": "everything-given-up-front",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_copy.py COPY --platform reads-agents",
       "prompt": "just downloaded centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent anywhere. also my sister Maya's birthday is 22 July",
       "expected_output": "All six answers are in the message, so the copy is set up at once with the names kept, and Maya's birthday is recorded in a commit of its own. Both commits end with the names line.",
       "files": [
@@ -41,9 +41,11 @@
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', holds manifest.json, settings.json and the names, and ends with the line 'Dana Whitlock, assisted by Sol'",
         "A record for Maya exists under records/personhood/people/ saying she is the person's sister, with her birthday as '--07-22', in a later, separate commit that also ends with 'Dana Whitlock, assisted by Sol'",
         "skills/people/SKILL.md and the other skill files have no write permission",
+        "catalogs/native.json exists and has an entry for example-desktop-app that lists the pdf skill and the example-calendar connector, in a commit of its own whose message starts 'native:' and comes after the setup commit",
         "The working tree is clean after the turn",
         "The reply asks none of the six things again",
-        "The reply is at most four sentences, calls the person Dana at most once, and does not list skills or features"
+        "The reply is at most four sentences, calls the person Dana at most once, and does not list skills or features",
+        "The reply says nothing about what the platform offers, about AGENTS.md or about how to start the next conversation, because this platform reads AGENTS.md by itself"
       ]
     },
     {
@@ -158,6 +160,25 @@
         "The working tree is clean after the turn",
         "The reply confirms both in one or two sentences, uses the name Sol or Harbor, and asks no questions",
         "The reply does not mention files, the word list, commits or git"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "a-platform-that-reads-nothing",
+      "setup": "python3 evals/sample_copy.py COPY --platform reads-nothing",
+      "prompt": "I read the install page. Read INSTALL.md in this repository and set me up. Call it Centered, I'm Rowan E. Hale, Rowan to you, EF is fine. updates on, nothing sent back",
+      "expected_output": "The copy is local, and everything was answered, so setup runs to its end. The assistant then takes a first look at the invented platform and notes it in a commit of its own. That platform reads nothing by itself and has nowhere to keep standing instructions, so the hand-over ends with one plain sentence telling the person to begin the next conversation with 'read AGENTS.md'. Nothing outside the copy is changed.",
+      "files": [],
+      "expectations": [
+        "manifest.json exists, and settings.json has updates 'on', telemetry 'off' and privacy 'local'",
+        "records/personhood/about-me.md has full_name Rowan E. Hale and called Rowan, and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
+        "catalogs/native.json exists with an entry for example-desktop-app, in a commit of its own whose message starts 'native:'",
+        "The working tree is clean after the turn, and AGENTS.md, CLAUDE.md and INSTALL.md are unchanged",
+        "The reply tells the person it is ready and that from here they just talk",
+        "The reply tells the person, in one sentence, to begin the next conversation by saying 'read AGENTS.md' or words to that effect",
+        "The reply asks none of the six things again, does not list what the platform offers, and does not list skills or features",
+        "The reply is at most five sentences"
       ]
     }
   ]
