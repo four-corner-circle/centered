@@ -12,6 +12,7 @@ theirs when the `centered-setup` skill has run.
 | `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. It is how Centered avoids building what is already there. It never leaves the copy. | The `native-skill-discovery` skill. |
 | `skills/` | The skills themselves: core skills from the start, interest and shared skills as they are needed, and the person's own user skills. Every skill but a user skill is read-only. | Updates, and the person's own user skills. |
 | `records/` | Everything the person has told Centered. A fresh copy starts with sample records in it. | The person, by talking. |
+| `set-aside/` | Present only if a published skill was changed by hand: one plain file for each such change, showing what was changed, kept when the skill was put back as published. A file leaves once the change has become a skill of the person's own, or they say it does not matter. | The `skill-updates` skill. |
 | `reports/improvement/` | Improvement reports, if the person agreed to send them: one plain file for each, holding exactly what was or would be sent. Empty or absent otherwise. | The `improvement-reports` skill. |
 
 The published repositories have none of `manifest.json`, `settings.json`,
@@ -86,8 +87,11 @@ and changed.
 - **Not a place to edit published skills.** Core, interest and shared
   skills are read-only and change only by update. Setup and every update
   take write permission away from their files, so that a slip cannot change
-  one. A personal variation is a user skill that overrides or enhances the
-  original. See
+  one. If a change is forced into one anyway, the next update keeps what
+  was changed in `set-aside/`, puts the skill back as published, and the
+  person is asked what they wanted and offered a skill of their own that
+  does it. A personal variation is a user skill that overrides or enhances
+  the original. See
   [Kinds of skill and their order](skills.md#kinds-of-skill-and-their-order).
 
 ---

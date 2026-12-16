@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current and keeps the list of available skills fresh, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill seems to be missing, changed or behaving oddly, or when they want a skill removed. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   centered-type: core
 ---
 
@@ -19,8 +19,8 @@ All of the work is done by one script:
 python3 skills/skill-updates/scripts/skill_sync.py --help
 ```
 
-It changes only `skills/`, `catalogs/` and `manifest.json`. It never
-touches `records/`, and it never changes or removes a user skill.
+It changes only `skills/`, `catalogs/`, `set-aside/` and `manifest.json`.
+It never touches `records/`, and it never changes or removes a user skill.
 
 ## The person's choice comes first
 
@@ -48,7 +48,7 @@ Read the JSON it prints.
 | Every list is empty | Nothing. Say nothing. |
 | `updated` lists skills | Commit (below). If a skill in use this conversation was updated, read it again. |
 | An updated skill has `"major": true` | Its records are shaped differently now. Follow the new skill's own instructions for reshaping, in a separate commit. If it gives none, leave the records as they are. |
-| `held_back` lists skills | See "A skill changed in this copy". |
+| `put_back` lists skills | See "A skill changed in this copy". |
 | `catalogs_refreshed` | The list of available skills changed. Commit it with the rest. |
 | `changed_here`, `withdrawn`, `unreachable` | Nothing, and do not mention them. A withdrawn skill stays installed. |
 | `refused` | A skill failed its check and was left as it was. Nothing to do. |
@@ -60,13 +60,13 @@ is anything to tell:
 git diff -- skills/people
 ```
 
-Then commit everything the run changed: skill folders, `manifest.json` and
-`catalogs/`.
+Then commit everything the run changed: skill folders, `manifest.json`,
+`catalogs/` and anything new in `set-aside/`.
 
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.3.0
+Skill: skill-updates 0.4.0
 
 <their full name>, assisted by <your name>
 ```
@@ -113,22 +113,56 @@ git log --date=short --format='%ad %s' -- skills/ manifest.json
 Core, interest and shared skills are read-only in a personal copy. The
 script takes write permission away from their files each time it adds or
 updates one, so a slip cannot change them, and you never edit one
-yourself. A person can still force a change. When one has been made, the
-script will not overwrite it, so the change is never lost by surprise.
+yourself. A person can still force a change into one.
 
-The first time an update is held back for this reason, the skill appears
-under `held_back`, and the script notes it in `manifest.json` so that it
-is reported once. Commit that with the rest of the run.
+When the routine check finds such a change, the script does two things
+and lists the skill under `put_back`:
 
-Tell the person once, gently, in two or three sentences, after dealing
-with whatever they came to say: something they changed in how Centered
-handles (people, say) is still exactly as they made it, so that part is
-not being updated. If they would like both, their change can become a
-skill of their own that sits on top of the original. Leave it as an offer.
-Do not undo their change, and do not call it a problem: it is their copy.
+- It keeps the change. What was changed is written to the file named in
+  `kept`, such as `set-aside/people-0.2.0.md`: a plain-text note that
+  shows each changed line, so nothing is lost.
+- It puts the skill back as published, at the newer version when there
+  is one.
 
-The `skill-maker` skill does the rest if they take the offer and it is
-installed.
+Commit both with the rest of the run. If `kept` is empty, the skill's
+folder had been removed and there was no change to keep: it is back, and
+there is nothing to say.
+
+Then, after dealing with whatever the person came to say, read the file
+in `kept` and talk to them about it, once, in three or four sentences:
+
+1. Say what you noticed, in plain words: the change they made to how
+   Centered handles (people, say), and what it was.
+2. Say that the parts that come from Centered only change by update, so
+   that part is back as it was published, and that their change is kept.
+3. Ask what they wanted it to do.
+4. Offer to help do it the way that lasts: as a skill of their own that
+   sits on top of the original and is theirs to change whenever they
+   like.
+
+> One other thing. I noticed you had changed how I hand back the things
+> you are waiting on, so that nothing older than a month comes up. The
+> parts that come from Centered only change by update, so that part is
+> back as it was, and I've kept your change safe. What were you hoping
+> it would do? I can make it a small skill of your own, which stays put
+> and is yours to change.
+
+No blame and no warning: wanting to change how something works is a good
+sign, and it was their copy to try it in. Do not call it a mistake or a
+problem. Speak of what Centered does, not of files, permissions or
+versions. Leave the offer as an offer and do not raise it again.
+
+- **They take the offer:** the `skill-maker` skill makes it, starting
+  from what they say and from the kept change, and holding what they
+  asked for and no more. Once their own skill holds it, remove the file
+  from `set-aside/` in that commit. The history still has it. Confirm
+  in a sentence or two.
+- **They say it does not matter:** remove the file in a commit of its
+  own (`skills: let go of a change set aside from people`).
+- **They do not answer:** leave the file where it is.
+
+Never put a kept change back into a published skill yourself, even when
+asked. The way to have it is a skill of their own.
 
 ## Turning updates on or off
 

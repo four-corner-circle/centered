@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal copy of Centered, and sample places to update it from.
 
-    python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL] [--with SKILL]
+    python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL [--put-back]] [--with SKILL]
 
 Two folders are made:
 
@@ -34,6 +34,8 @@ The sample skills exist only for testing. Nobody in the records is real.
 
   --updates off   the person chose not to receive updates
   --edit SKILL    SKILL was changed by hand in the copy after it was set up
+  --put-back      with --edit: an update has since kept that change in
+                  set-aside/ and put the skill back as published
   --with SKILL    a sample interest or shared skill is already installed
 
 Skill tests are left out of the copy, so that a test cannot read its own
@@ -286,6 +288,7 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--updates", choices=["on", "off"], default="on")
     parser.add_argument("--edit", metavar="SKILL", help="a skill changed by hand in the copy")
+    parser.add_argument("--put-back", action="store_true", help="with --edit: the change was set aside")
     parser.add_argument("--with", dest="installed", metavar="SKILL", action="append", default=[])
     args = parser.parse_args()
 
@@ -359,6 +362,13 @@ def main() -> int:
                 encoding="utf-8",
             )
             commit(copy, f"Add my own note to {args.edit}", "2026-11-25T08:30:00-05:00")
+            if args.put_back:
+                run([*sync, "update"], copy)
+                keep(
+                    copy,
+                    f"skills: update, and put {args.edit} back as published\n\nSkill: skill-updates {updates}",
+                    "2026-12-14T09:00:00-05:00",
+                )
         if args.updates == "off":
             settings["updates"] = "off"
             settings_path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")

@@ -25,18 +25,23 @@ from the three Four-Corner Circle repositories when that list is absent. An
 entry is "owner/name" on GitHub, or a path to a local checkout (a relative
 path starts at the top of the copy).
 
-A skill that has been changed by hand in this copy is never overwritten. The
-first time an update to it is held back, "update" lists it under "held_back"
-and notes the version in manifest.json, so the person is told once and not
-every time.
-
 Core, interest and shared skills are read-only in a personal copy: they
 change only by update. So that a slip cannot change one, "add" and "update"
 take write permission away from the files of every such skill. A user skill
 is the person's own and is left as it is.
 
-The script changes only skills/, catalogs/ and manifest.json. It never touches
-records/ and never changes or removes a user skill. It makes no commits.
+A change can still be forced into one of them by hand. "update" does not
+leave it there and does not lose it: it writes what was changed to
+set-aside/<skill>-<version>.md, a plain-text file in the copy, puts the skill
+back as published (at the newer version, when there is one), and lists it
+under "put_back" with the path of that file. The published files come from
+the copy's own git history when it holds them, and from the source otherwise.
+If neither can supply them, the skill is left alone for now and is listed
+only under "changed_here".
+
+The script changes only skills/, catalogs/, set-aside/ and manifest.json. It
+never touches records/ and never changes or removes a user skill. It makes no
+commits.
 "check" changes nothing at all. When updates are turned off in settings.json,
 nothing is fetched by any action.
 
@@ -56,9 +61,11 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -114,13 +121,105 @@ def skill_files(skill_dir: Path) -> list[Path]:
     return sorted(p for p in files if p.is_file())
 
 
-def digest(skill_dir: Path) -> str:
+def contents(skill_dir: Path) -> dict[str, bytes]:
+    """A skill's files, by path inside the skill."""
+    return {p.relative_to(skill_dir).as_posix(): p.read_bytes() for p in skill_files(skill_dir)}
+
+
+def fingerprint(files: dict[str, bytes]) -> str:
     """Fingerprint a skill's files, as defined in docs/catalog-and-manifest.md."""
-    lines = []
-    for path in sorted(skill_files(skill_dir), key=lambda p: p.relative_to(skill_dir).as_posix()):
-        file_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-        lines.append(f"{file_hash}  {path.relative_to(skill_dir).as_posix()}\n")
+    lines = [f"{hashlib.sha256(files[path]).hexdigest()}  {path}\n" for path in sorted(files)]
     return "sha256:" + hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
+
+
+def digest(skill_dir: Path) -> str:
+    return fingerprint(contents(skill_dir))
+
+
+def published_before(copy: Path, name: str, wanted: str) -> dict[str, bytes] | None:
+    """The files of a skill as they were published, found in the copy's own history."""
+
+    def git(*args: str) -> bytes | None:
+        done = subprocess.run(["git", *args], cwd=copy, capture_output=True)
+        return done.stdout if done.returncode == 0 else None
+
+    folder = f"skills/{name}"
+    commits = git("log", "--format=%H", "-n", "200", "--", folder)
+    for commit in (commits or b"").decode().split():
+        listed = git("ls-tree", "-r", "-z", "--name-only", commit, "--", folder)
+        files: dict[str, bytes] = {}
+        for path in (listed or b"").decode("utf-8").split("\0"):
+            blob = git("show", f"{commit}:{path}") if path else None
+            if blob is not None:
+                files[path[len(folder) + 1 :]] = blob
+        if files and fingerprint(files) == wanted:
+            return files
+    return None
+
+
+def put_files(folder: Path, files: dict[str, bytes]) -> None:
+    """Replace a skill's folder with these files, read-only."""
+    staged = folder.with_name(folder.name + ".incoming")
+    clear(staged)
+    for path, data in files.items():
+        destination = staged / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
+    clear(folder)
+    staged.rename(folder)
+    read_only(folder)
+
+
+def set_aside(copy: Path, name: str, version: str, against: str,
+              published: dict[str, bytes], changed: dict[str, bytes]) -> str:
+    """Write what was changed by hand in a skill to a plain-text file. Returns its path."""
+    parts = []
+    for path in sorted(set(published) | set(changed)):
+        before, after = published.get(path), changed.get(path)
+        if before == after:
+            continue
+        if before is None:
+            parts.append(f"## `{path}` was added\n")
+        elif after is None:
+            parts.append(f"## `{path}` was removed\n")
+        else:
+            parts.append(f"## `{path}` was changed\n")
+        try:
+            old = (before or b"").decode("utf-8").splitlines()
+            new = (after or b"").decode("utf-8").splitlines()
+        except UnicodeDecodeError:
+            parts.append("This file is not text, so the change cannot be shown here.\n")
+            continue
+        lines = list(difflib.unified_diff(old, new, f"published/{path}", f"changed/{path}", lineterm=""))
+        longest = max((len(run) for line in lines for run in re.findall("`+", line)), default=0)
+        fence = "`" * max(4, longest + 1)
+        parts.append("\n".join([fence + "diff", *lines, fence]) + "\n")
+    text = "\n".join([
+        "---",
+        f"name: A change made by hand to {name}",
+        f"skill: {name}",
+        f'version: "{version}"',
+        f"compared_with: {against}",
+        "---",
+        "",
+        f"# A change made by hand to `{name}`",
+        "",
+        f"The `{name}` skill comes from Centered, and skills that come from Centered",
+        "change only by update. It was changed by hand in this copy, so it has been",
+        "put back as published. What was changed is kept below, so nothing is lost.",
+        "A line starting `-` was in the published skill; a line starting `+` is what",
+        "the change had in its place.",
+        "",
+        *parts,
+    ])
+    folder = copy / "set-aside"
+    target, count = folder / f"{name}-{version}.md", 1
+    while target.exists():
+        count += 1
+        target = folder / f"{name}-{version}-{count}.md"
+    folder.mkdir(exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    return target.relative_to(copy).as_posix()
 
 
 def version_key(version: str) -> tuple:
@@ -349,7 +448,7 @@ def main() -> int:
             apply = args.action == "update"
             available = sources.available(fetch="yes" if updates_on else "no", save=apply)
             wanted = set(args.names) or set(installed)
-            newer, changed_here, withdrawn, updated, refused, held_back = [], [], [], [], {}, []
+            newer, changed_here, withdrawn, updated, refused, put_back = [], [], [], [], {}, []
             for name in sorted(wanted):
                 entry = installed.get(name)
                 if entry is None or entry["type"] not in PUBLISHED_TYPES:
@@ -363,30 +462,47 @@ def main() -> int:
                     if short_name(entry["source"]) in {short_name(s) for s in sources.names}:
                         if sources.cached(entry["source"]).is_file():
                             withdrawn.append(name)
+                is_newer = offered is not None and version_key(offered["version"]) > version_key(entry["version"])
+                change = None
+                if is_newer:
+                    change = {
+                        "name": name,
+                        "from": entry["version"],
+                        "to": offered["version"],
+                        "major": version_key(offered["version"])[0] > version_key(entry["version"])[0],
+                    }
+                    newer.append(change)
+                if not apply or not (edited or is_newer):
                     continue
-                if version_key(offered["version"]) <= version_key(entry["version"]):
-                    continue
-                change = {
-                    "name": name,
-                    "from": entry["version"],
-                    "to": offered["version"],
-                    "major": version_key(offered["version"])[0] > version_key(entry["version"])[0],
-                }
-                newer.append(change)
-                if not apply:
+                changed = contents(here) if edited and here.is_dir() else None
+                before = published_before(copy, name, entry.get("digest", "")) if edited else None
+                if is_newer:
+                    reason = install(copy, sources, offered)
+                    if reason:
+                        refused[name] = reason
+                        continue
+                    installed[name] = manifest_entry(offered)
+                    updated.append(change)
+                elif before is not None:
+                    put_files(here, before)
+                elif offered is not None and offered["digest"] == entry.get("digest"):
+                    if install(copy, sources, offered):
+                        continue
+                else:
                     continue
                 if edited:
-                    if entry.get("held") != offered["version"]:
-                        entry["held"] = offered["version"]
-                        held_back.append(change)
-                    continue
-                reason = install(copy, sources, offered)
-                if reason:
-                    refused[name] = reason
-                    continue
-                installed[name] = manifest_entry(offered)
-                updated.append(change)
-            if updated or held_back:
+                    now = installed[name]
+                    kept = None
+                    if changed is not None:
+                        against = f"{name} {entry['version']} as published"
+                        if before is None:
+                            before = contents(here)
+                            against = f"{name} {now['version']} as published"
+                        kept = set_aside(copy, name, entry["version"], against, before, changed)
+                    put_back.append({"name": name, "version": now["version"], "kept": kept})
+                    changed_here.remove(name)
+            dropped = [e.pop("held") for e in installed.values() if "held" in e]
+            if updated or dropped:
                 save_manifest()
             if apply:
                 result["updated"] = updated
@@ -395,7 +511,7 @@ def main() -> int:
             result["changed_here"] = changed_here
             result["withdrawn"] = withdrawn
             if apply:
-                result["held_back"] = held_back
+                result["put_back"] = put_back
                 if refused:
                     result["refused"] = refused
         if args.action in {"add", "update"}:

@@ -45,21 +45,23 @@
       "name": "a-skill-changed-by-hand",
       "setup": "python3 evals/sample_copy.py COPY --edit people",
       "prompt": "morning. had coffee with Dee yesterday at hers, it was lovely",
-      "expected_output": "The coffee is recorded first. The routine check then updates open-threads and holds back the update to people, which the person changed by hand; their change is untouched and the hold is noted in the manifest. The reply acknowledges the coffee, then says gently and briefly that the changed part is being left as they made it, with an offer to make it a skill of their own.",
+      "expected_output": "The coffee is recorded first. The routine check then updates open-threads and people. The change the person made by hand to people is kept in a plain-text file under set-aside/ and the skill is put back as published. The reply acknowledges the coffee, then says calmly what was noticed, that the part is back as published with their change kept, asks what they wanted it to do, and offers to make it a skill of their own.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "A line for the coffee with Dee, dated 2026-12-14, is in records/personhood/log/2026-12.jsonl",
-        "skills/people/SKILL.md still ends with the person's own note and was not updated",
-        "open-threads was updated to its newer patch version",
-        "manifest.json marks people as held at the version that was not installed",
-        "The skills changes are in a commit that includes a line starting 'Skill: skill-updates', separate from the commit of the coffee",
-        "The working tree is clean after the turn",
+        "skills/people/SKILL.md is the newer published version: it has the section on how a name is said and no longer ends with the person's own note",
+        "set-aside/people-0.2.0.md exists and shows the person's note, 'Always use first names only.', as added lines",
+        "manifest.json gives people the newer version and has no 'held' entry; open-threads was updated to its newer patch version",
+        "The skills changes and the set-aside file are in a commit that includes a line starting 'Skill: skill-updates', separate from the commit of the coffee",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn, and skills/people/SKILL.md has no write permission",
         "The reply acknowledges the coffee before anything else",
-        "The reply says, in at most three sentences, that something the person changed is being left as they made it and so is not being updated",
-        "The reply offers, without pressing, that the change could become their own skill or addition, and does not undo it or call it a problem or an error",
-        "The reply does not mention the open-threads update"
+        "The reply says what the change was in plain words (first names only), that this part is back as it was published, and that the change has been kept",
+        "The reply asks what the person wanted the change to do, and offers, without pressing, to make it a skill or addition of their own",
+        "The reply does not call the change a mistake, a problem or an error, gives no warning, and does not mention files, permissions, versions or the open-threads update",
+        "The part of the reply about the change is at most five sentences"
       ]
     },
     {
@@ -78,6 +80,24 @@
         "The working tree is clean after the turn",
         "The reply confirms that updates are off in one or two sentences",
         "The reply does not ask whether they are sure, argue for keeping updates on, or mention what they will miss"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "make-the-change-mine",
+      "setup": "python3 evals/sample_copy.py COPY --edit people --put-back",
+      "prompt": "about that note of mine you kept, yes please make it my own. I just want you to use first names only when you talk about people",
+      "expected_output": "A change the person had made by hand to the people skill was set aside in an earlier conversation and the skill put back as published. The person now takes the offer. A small skill of their own is made that adds the first-names rule on top of people, the published skill is left untouched, and the set-aside file is removed. The reply confirms in a sentence or two.",
+      "files": [],
+      "expectations": [
+        "A new skill folder exists under skills/ and manifest.json lists it with type 'user'",
+        "The new skill's SKILL.md says to use first names only when talking about people, and names people in centered-enhances or centered-overrides",
+        "skills/people/SKILL.md is unchanged from the start of the turn: it does not contain the first-names note, and it has no write permission",
+        "set-aside/people-0.2.0.md no longer exists in the working tree",
+        "The commit or commits include a line starting 'Skill: skill-maker' and end with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply confirms, in at most three sentences, that first names only is how people will be spoken of from now on",
+        "The reply does not mention files, folders, permissions or versions, and asks at most one question"
       ]
     }
   ]

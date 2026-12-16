@@ -148,8 +148,12 @@ It says so with `centered-overrides` or `centered-enhances`.
 In a personal copy, core, interest and shared skills are read-only. They
 change only by taking an update from the repository they were published
 in, and their files have write permission taken away when they are
-installed or updated. Only user skills are the person's to change. To change how one behaves for yourself, add a user skill that
-overrides or enhances it.
+installed or updated. Only user skills are the person's to change. To
+change how one behaves for yourself, add a user skill that overrides or
+enhances it. A change forced into a published skill by hand is not lost
+and not left in place: the next update keeps it in `set-aside/`, puts the
+skill back as published, and the person is offered a skill of their own
+that does what they wanted.
 
 ## Skills that start light and grow
 

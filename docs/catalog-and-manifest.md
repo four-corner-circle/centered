@@ -84,7 +84,6 @@ tell when a skill would help.
 | `name`, `type`, `version` | As in the catalog. |
 | `source` | The repository the skill was installed from, or `local` for a user skill. |
 | `digest` | The fingerprint recorded when the skill was installed or last updated. User skills have none: they are yours to change. |
-| `held` | Present only when an update was held back because the skill had been changed in this copy: the version that was not installed. It is how the person is told once, not every time. |
 
 The published repositories have no manifest. One is created when a personal
 copy is set up.
