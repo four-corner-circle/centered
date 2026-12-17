@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.11.4"
+  version: "0.12.0"
   centered-type: core
 ---
 
@@ -141,8 +141,26 @@ hyphens, taken from the plain name of the thing.
   `words.jsonl` for the person's own word for it. A second record for the
   same thing is the most common way records go wrong, and the hardest to
   notice later.
-- **An id never changes**, even when the name does. Other records point at
-  it. Put the new name in `name` and keep the id.
+- **An id stays when a name really changes**: a marriage, or a new name
+  someone goes by. Put the new name in `name` and keep the id.
+- **An id is put right when it was wrong or a stand-in**: a misspelling,
+  or `sam-garden-club` once Sam's surname is known. Do it as a matter of
+  course, without asking and without making the person explain:
+
+  ```bash
+  python3 skills/plain-text-records/scripts/change_id.py rename personhood/people/sam-garden-club sam-whitfield
+  ```
+
+  It moves the file and every link to it. Never do this by hand.
+- **Two records for one thing become one.** When "Rob" and "Robert
+  Hale" turn out to be the same person, `change_id.py merge FROM INTO`
+  points every link at the one kept. Then fold what FROM's file says
+  into INTO's, put the name not kept in `also_called`, and delete FROM.
+  Ask only if it is not certain they are the same, one short question,
+  once. A wrong merge is undone by reverting its commit.
+- Either is one commit, by itself, that says what was put right
+  (`people: Sam from the garden club is Sam Whitfield`). The history
+  keeps the old id. If `left` is not empty, fix those by hand first.
 - If an id is taken by something else, add a word that tells them apart.
 
 Link to a thing by its path under `records/`, without `.md`:
@@ -347,7 +365,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.11.4
+Skill: plain-text-records 0.12.0
 
 Rowan E. Hale, assisted by EF
 ```

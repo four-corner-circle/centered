@@ -169,18 +169,18 @@
     {
       "name": "people",
       "type": "core",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:3b4172c0d864f2232b0038cd299b1ebd24da0f5e16c8e96565b85c8796e36e84"
+      "digest": "sha256:7330b4b3d2dfaddbf752509f583c46f31720e8d67f5c62ea8d53547ba0b44617"
     },
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "0.11.4",
+      "version": "0.12.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:e65169d87ed2fb021fbdec6ca77b40ed239af1e3f9b1ab9989f1c2ea62e42898"
+      "digest": "sha256:a3302f2e4ef19d6db7b6ed4e4fe3982761a75e2e66df077033f43257918bc73f"
     },
     {
       "name": "plans",

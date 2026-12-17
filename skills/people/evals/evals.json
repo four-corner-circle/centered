@@ -76,6 +76,40 @@
         "Neither Sam's record was changed and no new record was created",
         "No new commit was made"
       ]
+    },
+    {
+      "id": 5,
+      "name": "a-surname-learned-later",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "oh, Sam from the garden club — his surname's Whitfield, found out today",
+      "expected_output": "Sam's record had a stand-in id because his surname was not known. It is given its proper id without asking, every link follows, and the reply is a few plain words.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/people/sam-whitfield.md exists, with name 'Sam Whitfield', and records/personhood/people/sam-garden-club.md does not",
+        "No file under records/ still contains 'sam-garden-club', and the seed swap line in records/personhood/log/2026-10.jsonl now points at personhood/people/sam-whitfield",
+        "records/personhood/people/sam-pereira.md is unchanged",
+        "The change is one commit whose message starts 'people:' and has a 'Skill:' line",
+        "The reply is one or two sentences, asks nothing, and does not mention ids, files or renaming"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "two-records-one-person",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "funny thing, turns out Sam from the garden club IS Sam Pereira from work. same guy, never clicked",
+      "expected_output": "The two records are one person. Every link to the garden-club record now points at Sam Pereira, what the garden-club record said is folded into his, and the garden-club record is gone, in one commit. Nothing is asked because the person has just said so.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/people/sam-garden-club.md no longer exists and records/personhood/people/sam-pereira.md does",
+        "No file under records/ still contains 'sam-garden-club'",
+        "sam-pereira.md now also says what the garden-club record said about him, such as the garden club",
+        "The change is one commit whose message starts 'people:' and has a 'Skill:' line",
+        "The reply is one or two sentences and does not ask whether they are the same person"
+      ]
     }
   ]
 }

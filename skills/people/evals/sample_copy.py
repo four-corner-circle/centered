@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -146,6 +147,15 @@ HISTORY = [
         "people",
         {"records/personhood/people/sam-pereira.md": SAM_WORK},
     ),
+    (
+        "2026-10-20T19:05:00-05:00",
+        "moments: seed swap with Dee and Sam",
+        "shared-moments",
+        {"records/personhood/log/2026-10.jsonl": json.dumps({
+            "at": "2026-10-18", "what": "garden club seed swap",
+            "with": ["personhood/people/deirdre-walsh", "personhood/people/sam-garden-club"],
+        }) + "\n"},
+    ),
 ]
 
 
@@ -190,6 +200,13 @@ def main() -> int:
                 f"{message}\n\nSkill: {skill} 0.2.0",
                 date=date,
             )
+        # The entry page and the skills themselves, as a real copy has them.
+        repo = Path(__file__).resolve().parents[3]
+        shutil.copy2(repo / "AGENTS.md", root / "AGENTS.md")
+        shutil.copytree(repo / "skills", root / "skills", ignore=shutil.ignore_patterns("__pycache__", "*-workspace"))
+        git(root, "add", "AGENTS.md", "skills")
+        git(root, "commit", "-q", "-m", "copy: the skills\n\nSkill: plain-text-records 0.2.0",
+            date="2026-10-21T08:00:00-05:00")
     except subprocess.CalledProcessError as error:
         print(error.stderr.decode("utf-8", "replace"), file=sys.stderr)
         return 2
