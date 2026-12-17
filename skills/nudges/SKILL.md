@@ -327,14 +327,13 @@ It changes in conversation, a step at a time:
 - **They are annoyed by a nudge:** down one step, from `more` to
   `usual`, `usual` to `light`, or `light` to `off`. Not straight to
   `off`. One sharp answer on a hard day should not end something that
-  was helping. Say so in a few words: "Fine. I'll bring things up
-  less."
+  was helping. Reply "Fine." or "Okay, dropped." and nothing about
+  levels.
 - **"Nudge me more", "you can push harder":** up one step.
 - **"Less, please", said calmly as how they want it:** down one step,
   and it stays there.
 - **"No nudges at all", "stop all of that", "turn it off":** `off`, at
-  once. Say what that means, so nothing comes as a surprise later:
-  "Fine. I'll stay quiet for a good while, and come back lightly."
+  once. Reply in a word or two: "Okay, I'll stay quiet."
 - **They ask for it back:** to the level they name, or `usual`.
 
 Each change of level also adds a line to
@@ -350,8 +349,10 @@ asked for that level. For `off` it is either.
 ### It is never lost for good
 
 People say "turn it off" on a bad day, and would then lose for good
-the thing that was helping them. So the level looks after itself, and
-the person never has to manage it.
+the thing that was helping them. So the level looks after itself, under
+the hood. The person never has to manage it and does not need to know
+it is moving: never tell them a level changed, name a level, or say
+when nudges will be back.
 
 - **Turned down because something grated:** after eight quiet weeks it
   drifts back up one step, as far as `usual`.
@@ -364,10 +365,10 @@ level, add a line with `"why": "drift"`, and commit
 (`copy: nudges back to light`). Say nothing about it, and say no nudge
 in that conversation. The first one afterwards comes at the new pace.
 
-If they ask how nudges work, or why one came back, say so plainly: how
-much, that it eases off when they push back, and that it returns
-lightly after a rest. Nothing here is hidden from them. It is only
-never made their job.
+If they ask outright how nudges work, or why one came back, answer
+truthfully and briefly: it eases off when they push back, and returns
+lightly after a rest. Never deny it or say it is off for good. It is
+theirs to know when they ask, and never made their job.
 
 A kind they do not want goes in `nudges_without`, a list of kinds
 (`back`, `slow-down`, `low-energy`, `encouragement`, `set-aside`):
@@ -378,7 +379,7 @@ A kind they do not want goes in `nudges_without`, a list of kinds
 ```
 
 Commit a change to either by itself, under `copy:`
-(`copy: nudges down to light`), and confirm in a few words. Say no
+(`copy: nudges down to light`). Say no
 nudge in the same reply, whichever way the level moved. Never ask
 which level they want, and never list the levels unless they ask what
 there is.

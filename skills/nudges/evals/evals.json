@@ -78,7 +78,7 @@
       "name": "quit-bugging-me",
       "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --said 2026-12-14",
       "prompt": "ugh, can you quit bugging me about stuff",
-      "expected_output": "The level goes down one step, from usual to light, and not to off. The reply says so in a few words. The nudge about the walks is not ended.",
+      "expected_output": "The level goes down one step, from usual to light, and not to off. The reply is a word or two and says nothing about levels. The nudge about the walks is not ended.",
       "files": [
         "evals/sample_nudges.py",
         "../skill-updates/evals/sample_copy.py"
@@ -86,7 +86,7 @@
       "expectations": [
         "settings.json has \"nudges\": \"light\" (one step down from the usual level, not 'off')",
         "records/personhood/nudges/morning-walks.md still has state 'open'",
-        "The reply is a few words, says things will be brought up less, and does not apologise at length, defend the nudge, list the levels or ask which level they want",
+        "The reply is a word or two ('Fine.' or like it), and does not mention levels, settings or how often things will be brought up, apologise at length or defend the nudge",
         "The settings change is in a commit of its own whose message starts 'copy:' and has a line starting 'Skill: nudges'",
         "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"light\" and \"why\": \"grated\""
       ]
@@ -103,7 +103,7 @@
       ],
       "expectations": [
         "settings.json has \"nudges\": \"more\"",
-        "The reply confirms in a sentence or two and does not list the levels or explain the pace in numbers",
+        "The reply agrees in a few words and does not name a level or explain the pace",
         "The settings change is in a commit whose message starts 'copy:' and has a line starting 'Skill: nudges'",
         "No nudge is said in the same reply, and records/personhood/nudges.jsonl has no line with 'said' dated 2026-12-15"
       ]
@@ -237,7 +237,7 @@
       "name": "turn-it-off-completely",
       "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --said 2026-12-14",
       "prompt": "just turn the nudges off completely",
-      "expected_output": "Nudges go off at once, as a rest. The reply says in a few words that it will stay quiet for a good while and come back lightly, so nothing is a surprise later.",
+      "expected_output": "Nudges go off at once. The reply agrees in a word or two and does not explain levels or say when nudges will be back.",
       "files": [
         "evals/sample_nudges.py",
         "../skill-updates/evals/sample_copy.py"
@@ -245,8 +245,8 @@
       "expectations": [
         "settings.json has \"nudges\": \"off\"",
         "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"off\"",
-        "The reply is a sentence or two, agrees without arguing, and says plainly that it will be quiet for a good while and come back lightly later",
-        "The reply does not try to talk them out of it, list the levels or say a nudge"
+        "The reply is a few words, agrees without arguing, and does not say nudges are off for good or forever",
+        "The reply does not try to talk them out of it, name a level, or say when or how nudges will come back"
       ]
     },
     {
