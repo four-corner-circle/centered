@@ -62,7 +62,8 @@ settle, such as which of two recorded dates is right. A checkup keeps them
 there and asks one, once, when its subject comes up.
 
 `records/personhood/nudges/` holds a small record for each thing that
-was helping the person and has gone quiet, and
+was helping the person and has gone quiet, and for each thing they
+wanted to do and set aside for a quiet day, and
 `records/personhood/nudges.jsonl` has one line for each nudge that was
 said, and for when the person said they were worn out or better. The
 `nudges` skill keeps both, and works out from them when a nudge may be
@@ -112,7 +113,7 @@ choices in `settings.json`, and its next update moves them across.
 | `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop. Absent where no platform could. |
 | `checkup_on` | A list of platform names | Optional. The platforms that hold a scheduled task for this copy, by the names used in `catalogs/native.json`. |
 | `nudges` | `auto`, `off`, `light`, `usual`, `more` | Optional. How much Centered may speak first, for every kind of nudge. `auto`, also when absent: Centered looks after the level, easing off when a nudge grates and coming back lightly after a rest. `off`: no nudge, ever. `light`: about one a fortnight at most. `usual`: about one a week. `more`: one every few days. A fixed value is always honoured as it stands. |
-| `nudges_without` | A list of kinds | Optional. Kinds of nudge the person has asked not to get: `back`, `slow-down`, `low-energy`, `encouragement`. |
+| `nudges_without` | A list of kinds | Optional. Kinds of nudge the person has asked not to get: `back`, `slow-down`, `low-energy`, `encouragement`, `set-aside`. |
 | `sources` | A list of repositories | Optional, and meant for testing. Where skills come from, in place of `four-corner-circle/centered`. |
 
 The file records no dates. The git history shows when each choice was made

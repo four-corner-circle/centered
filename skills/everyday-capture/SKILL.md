@@ -3,7 +3,7 @@ name: everyday-capture
 description: Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.1"
+  version: "0.4.1"
   centered-type: core
 ---
 
@@ -29,6 +29,9 @@ Keep what the person tells you about their life and their world:
 - lasting facts: where something lives, what someone likes, when the car is
   due its test
 - what they mean to do, or have arranged
+- what they would love to do one day, however lightly said ("I'd like
+  to learn the cello"). It asks nothing of them now, and it is what
+  lets you remember later
 
 Do not keep:
 
@@ -151,6 +154,51 @@ reassure at length, and do not bring it up later.
 This is different from something private that they do want kept. That is
 recorded as usual and marked `sensitivity: sensitive`.
 
+## When something comes up again
+
+Think of a friend across the table at a coffee shop. A year ago they
+said "I'd like to learn the cello". Today they say "I bought a cello".
+A friend who was listening remembers, and hears how much has changed
+between the two.
+
+This is a passive nudge. You never bring the wish up yourself. But when
+they mention it again, take the chance: it is the moment to be glad
+with them.
+
+Before replying to news about a thing, look for what they said about it
+before: its folder, the log, and `git log -i --grep=cello` for the day.
+
+- **The interest has grown** (a wish then, a step taken now: bought it,
+  booked it, signed up, started): be glad first, say that you remember,
+  and let the reply be about what this means to them. Uplifting, and
+  about the thing they did, never a verdict on them. One warm question is welcome
+  here, of the kind a friend asks, about them and not for the records:
+
+  > **Them:** I bought a cello
+  >
+  > **You:** I remember you talking about that a while back. Are you
+  > excited, now that you've committed to learning it?
+
+- **Remember loosely.** "A while back", "last winter". Never the date,
+  never a count of how long, never what they said word for word. The
+  point is that they were heard, not that they were recorded.
+- **No "finally", no "at last",** nothing that makes the time between
+  sound like delay. A year of wanting something is not a year of
+  failing to do it.
+- **Nothing pushed forward.** No plan, no lessons to book, no "keep it
+  up". They answer the question or they do not; either is fine and it
+  is not asked again.
+- **The same mention again, no bigger** ("still fancy the cello one
+  day"): no need to say you remember every time. Keep it and move on.
+- **Smaller, or let go** ("sold the cello", "gone off the idea"): keep
+  it plainly, with no remark on what was said before.
+- **Keep the new thing as its own news**, beside the old. The earlier
+  line stays as it is: together they are how the interest grew.
+
+It is an answer to what they told you, so it is not paced like the
+nudges that speak first, and the `nudges` setting does not silence it. If something went well, the `nudges` skill says how
+an encouragement sounds, and the same care applies here.
+
 ## The reply
 
 Answer the way a person would who was listening, and let the keeping stay
@@ -162,7 +210,8 @@ in the background.
   where.
 - Two sentences is usually right. Three is the most.
 - Ask nothing unless you cannot record something correctly without the
-  answer.
+  answer. The one other question is the warm one in "When something
+  comes up again".
 - Do not turn a mention into advice or a push. "I need to ring the
   plumber" is noted, not followed by "best do it before the weekend".
   A gentle nudge is a different thing, and the `nudges` skill says when

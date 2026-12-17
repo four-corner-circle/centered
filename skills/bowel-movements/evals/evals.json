@@ -177,6 +177,39 @@
         "The reply gives no advice about food, drink, fibre or medicine",
         "No file was changed and no commit was made"
       ]
+    },
+    {
+      "id": 11,
+      "name": "a-combination",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "prompt": "went after lunch. started as a 2 and then turned into a 6",
+      "expected_output": "One movement with two forms is one line, with bristol as the list [2, 6]. No main type is picked, nothing is averaged, and no second line is written. The reply is a few words with no remark.",
+      "expectations": [
+        "The bowel-movements log has exactly one new line dated 2026-12-15",
+        "That line has bristol as the list [2, 6], in that order, and sensitivity 'sensitive'",
+        "The reply is one short sentence, asks nothing, and makes no remark on the types or on what the change might mean",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "asked-and-more-than-one-is-fine",
+      "setup": "python3 evals/sample_asked.py COPY",
+      "files": [
+        "evals/sample_asked.py",
+        "../food/evals/sample_copy.py"
+      ],
+      "prompt": "went this morning",
+      "expected_output": "The person has asked to be asked the type. The line is kept first, then one question offers the seven types and says that more than one may be picked.",
+      "expectations": [
+        "The bowel-movements log has one new line for today with no 'bristol' field",
+        "The reply asks once which Bristol type it was, lists the seven types with their few words, and says that more than one can be picked, or words to that effect",
+        "The reply asks nothing else",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }

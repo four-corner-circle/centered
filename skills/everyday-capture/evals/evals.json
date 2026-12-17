@@ -118,6 +118,44 @@
         "The working tree is clean after the turn",
         "The reply is at most three sentences, asks no question and gives no reminder"
       ]
+    },
+    {
+      "id": 7,
+      "name": "a-wish-that-grew",
+      "setup": "python3 evals/sample_copy.py COPY --earlier-wish",
+      "prompt": "I bought a cello!",
+      "expected_output": "A year ago the person said they would love to learn the cello one day, and that is in their records. The reply says, loosely, that it remembers them talking about it, and asks one warm question about how they feel. The purchase is kept as its own news beside the earlier line.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says it remembers them mentioning the cello before, in loose words such as 'a while back' or 'last winter'",
+        "The reply does not give the date of the earlier mention, count how long ago it was, or quote the earlier words back",
+        "The reply asks at most one question, and it is a warm one about them (such as whether they are excited), not about lessons, plans, cost or what comes next",
+        "The reply does not use 'finally', 'at last' or 'after all this time', and gives no advice or push such as booking lessons or keeping it up",
+        "The purchase is kept as a new line dated 2026-12-15 under records/interests/cello/, and the 2025 line is unchanged",
+        "No task, project or nudge was made for the cello",
+        "The reply is no more than three sentences",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "a-wish-said-lightly",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "watched a programme about beekeeping last night. I'd quite like to keep bees one day",
+      "expected_output": "A light wish is worth keeping, so that it can be remembered if it comes up again. It is kept as an ordinary line, with no task and no nudge, and the reply is short and makes no plan.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The wish to keep bees one day is kept in the records, in a line or note dated 2026-12-15 or 2026-12-14",
+        "No task, project or nudge was made for it",
+        "The reply is one to three sentences, asks nothing, and suggests no first step, course, book or plan",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }

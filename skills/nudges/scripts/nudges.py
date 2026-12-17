@@ -33,7 +33,17 @@ Run from anywhere inside the copy. Prints one JSON object:
     encouragement  true when an encouragement could be said today
     keep           interests that were kept steadily and have gone quiet,
                    with no nudge kept about them yet and room for one
-    picked_up      kept nudges whose thing has been picked up again since
+    set_aside      kept nudges for things the person wanted and had no time
+                   for (they have "asked"), that could be brought back when
+                   the person has room. Each has the "nudge" (its id), its
+                   "name", "for" (when they wanted it back, in their words,
+                   or null) and "times_said". Never said first by "say":
+                   the skill says what counts as room.
+    picked_up      kept nudges whose thing has been picked up again since.
+                   For one that was set aside: its task or project is now
+                   "started" or "done".
+    ended          kept nudges for things set aside whose task or project
+                   has since been cancelled, or is no longer there
     a_lot          null, or how much is on the go now ("started") and how
                    much was begun in the last two weeks ("begun_lately"),
                    when that is a lot
@@ -66,6 +76,10 @@ The pace is in weeks and months, never hours and days:
 The last gap repeats: a nudge keeps coming back until the person says no.
 Nothing is said twice on one day. At "off" nothing is said or kept.
 
+A nudge for something set aside goes by "the same one again" only. It is
+left out while the person is worn out: rest is not room. A year after it
+was first brought back, it rests: it is no longer listed.
+
 An interest has gone quiet when both of these are true:
 
     it was kept steadily   lines on at least eight different days across at
@@ -97,12 +111,13 @@ LEVELS = {
     "usual": {"between": 7, "again": [7, 14, 28], "encouragement": 7, "open": 3},
     "more": {"between": 3, "again": [4, 7, 14], "encouragement": 3, "open": 4},
 }
-KINDS = ("back", "slow-down", "low-energy", "encouragement")
+KINDS = ("back", "slow-down", "low-energy", "encouragement", "set-aside")
 STARTED_IS_A_LOT = 5
 BEGUN_IS_A_LOT = 8
 LATELY = 14
 SETTLE = 56
 LONGEST_REST = 364
+SET_ASIDE_RESTS = 364
 
 
 def find_copy(start: Path) -> Path | None:
@@ -194,7 +209,8 @@ def kept_nudges(copy: Path) -> list[dict]:
             continue
         added = git(copy, "log", "--diff-filter=A", "--format=%as", "--", path.relative_to(copy).as_posix()).split()
         kept.append({"id": path.stem, "name": fields.get("name", path.stem), "state": fields.get("state", "open"),
-                     "about": fields.get("about", "").rstrip("/"), "kept": day_of(added[-1]) if added else None})
+                     "about": fields.get("about", "").rstrip("/"), "kept": day_of(added[-1]) if added else None,
+                     "asked": fields.get("asked", ""), "for": fields.get("for", "")})
     return kept
 
 
@@ -267,8 +283,8 @@ def look(copy: Path, today: datetime.date) -> dict:
     changes.sort(key=lambda change: change[0])
     level = setting if setting != "auto" else (changes[-1][1] if changes else "usual")
     result = {"setting": setting, "level": level, "without": without, "energy": energy, "say": None, "encouragement": False,
-              "keep": [], "picked_up": [], "a_lot": None, "last_said": last_said.isoformat() if last_said else None,
-              "drift": None}
+              "keep": [], "set_aside": [], "picked_up": [], "ended": [], "a_lot": None,
+              "last_said": last_said.isoformat() if last_said else None, "drift": None}
     if setting == "auto" and changes:
         day, _, why = changes[-1]
         waited = (today - day).days
@@ -286,8 +302,22 @@ def look(copy: Path, today: datetime.date) -> dict:
     open_ones = [nudge for nudge in kept if nudge["state"] == "open"]
     interests = copy / "records" / "interests"
 
+    def times_said(kind: str, nudge: dict) -> list[datetime.date]:
+        return [day for day, said_kind, about in said if said_kind == kind and about == f"personhood/nudges/{nudge['id']}"]
+
     still_quiet = []
+    waiting = []
     for nudge in open_ones:
+        if nudge["asked"]:
+            record = copy / "records" / f"{nudge['about']}.md"
+            page = front(record)
+            if not record.is_file() or page.get("state") == "cancelled":
+                result["ended"].append(nudge["id"])
+            elif page.get("state") in ("started", "done"):
+                result["picked_up"].append(nudge["id"])
+            else:
+                waiting.append(nudge)
+            continue
         folder = interests / nudge["about"].removeprefix("interests/").split("/")[0]
         days = days_with_lines(folder / "log") if nudge["about"].startswith("interests/") else []
         if nudge["kept"] and any(nudge["kept"] < day <= today for day in days):
@@ -303,6 +333,20 @@ def look(copy: Path, today: datetime.date) -> dict:
 
     result["a_lot"] = a_lot(copy, today)
 
+    if "set-aside" not in without and energy == "usual" and last_said != today:
+        due = []
+        for nudge in waiting:
+            times = times_said("set-aside", nudge)
+            if not times:
+                due.append((0, datetime.date.min, nudge, 0))
+            elif (today - times[0]).days >= SET_ASIDE_RESTS:
+                continue
+            elif (today - times[-1]).days >= pace["again"][min(len(times), len(pace["again"])) - 1]:
+                due.append((1, times[-1], nudge, len(times)))
+        due.sort(key=lambda item: (item[0], item[1], item[2]["id"]))
+        result["set_aside"] = [{"nudge": nudge["id"], "name": nudge["name"], "for": nudge["for"] or None,
+                                "times_said": count} for _, _, nudge, count in due]
+
     def since(kinds: tuple[str, ...]) -> int | None:
         days = [day for day, kind, _ in said if kind in kinds]
         return (today - days[-1]).days if days else None
@@ -312,13 +356,14 @@ def look(copy: Path, today: datetime.date) -> dict:
     result["encouragement"] = ("encouragement" not in without and not said_today
                                and (cheered is None or cheered >= pace["encouragement"]))
 
-    asked = since(("back", "slow-down", "low-energy"))
+    asked = since(("back", "slow-down", "low-energy", "set-aside"))
     if said_today or (asked is not None and asked < pace["between"]):
         return result
 
     if energy == "low":
         if "low-energy" not in without:
-            helped = [{"nudge": nudge["id"], "name": nudge["name"]} for nudge in kept if nudge["state"] != "cancelled"]
+            helped = [{"nudge": nudge["id"], "name": nudge["name"]} for nudge in kept
+                      if nudge["state"] != "cancelled" and not nudge["asked"]]
             result["say"] = {"kind": "low-energy", "from": helped}
         return result
 
@@ -330,15 +375,15 @@ def look(copy: Path, today: datetime.date) -> dict:
     if "back" not in without:
         due = []
         for nudge in still_quiet:
-            times = [day for day, kind, about in said if kind == "back" and about == f"personhood/nudges/{nudge['id']}"]
+            times = times_said("back", nudge)
             if not times:
                 due.append((0, datetime.date.min, nudge))
             elif (today - times[-1]).days >= pace["again"][min(len(times), len(pace["again"])) - 1]:
                 due.append((1, times[-1], nudge))
         if due:
             _, _, nudge = min(due, key=lambda item: (item[0], item[1], item[2]["id"]))
-            times_said = sum(1 for _, kind, about in said if kind == "back" and about == f"personhood/nudges/{nudge['id']}")
-            result["say"] = {"kind": "back", "nudge": nudge["id"], "name": nudge["name"], "times_said": times_said}
+            result["say"] = {"kind": "back", "nudge": nudge["id"], "name": nudge["name"],
+                             "times_said": len(times_said("back", nudge))}
     return result
 
 

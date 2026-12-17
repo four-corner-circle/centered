@@ -35,6 +35,7 @@ from pathlib import Path
 
 BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
 COFFEE = '{"at": "2026-12-14", "what": "coffee", "with": ["personhood/people/deirdre-walsh"]}\n'
+WISH = '{"at": "2025-12-09", "what": "heard a cello on the radio; would love to learn the cello one day"}\n'
 
 
 def main() -> int:
@@ -43,6 +44,8 @@ def main() -> int:
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
     parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("--earlier-wish", action="store_true",
+                        help="a year ago the person said they would love to learn the cello one day")
     args = parser.parse_args()
 
     built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)
@@ -62,6 +65,19 @@ def main() -> int:
             ["git", "commit", "-q", "-m", f"moments: coffee with Dee\n\nSkill: shared-moments {version}"],
             cwd=copy, check=True, capture_output=True, env=env,
         )
+        if args.earlier_wish:
+            wish = copy / "records" / "interests" / "cello" / "log" / "2025-12.jsonl"
+            wish.parent.mkdir(parents=True, exist_ok=True)
+            wish.write_text(WISH, encoding="utf-8")
+            date = "2025-12-09T08:15:00-05:00"
+            env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
+            own = re.search(r'version: "([^"]+)"', (copy / "skills/everyday-capture/SKILL.md").read_text()).group(1)
+            subprocess.run(["git", "add", "records"], cwd=copy, check=True, capture_output=True)
+            subprocess.run(
+                ["git", "commit", "-q", "-m",
+                 f"cello: would love to learn it one day\n\nSkill: everyday-capture {own}\n\nRowan E. Hale, assisted by EF"],
+                cwd=copy, check=True, capture_output=True, env=env,
+            )
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

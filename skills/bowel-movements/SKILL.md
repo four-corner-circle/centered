@@ -3,7 +3,7 @@ name: bowel-movements
 description: Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use ("went this morning, type 4", "pooped", "BM"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -24,12 +24,13 @@ One line for each movement, in
 ```json
 {"at": "2026-12-15", "bristol": 4, "sensitivity": "sensitive"}
 {"at": "2026-12-15T16:20:00-05:00", "bristol": 6, "note": "urgent, after the curry", "sensitivity": "sensitive"}
+{"at": "2026-12-16", "bristol": [2, 6], "sensitivity": "sensitive"}
 ```
 
 | Field | Use |
 |---|---|
 | `at` | When, as exactly as they said and no more. "This morning" is the date. |
-| `bristol` | The type on the Bristol stool scale, a whole number from 1 to 7. Left out when they gave neither a type nor a description that fits one. |
+| `bristol` | The type on the Bristol stool scale, a whole number from 1 to 7. When one movement had more than one form, a list of the types, in the order they gave them: `[2, 6]`. Left out when they gave neither a type nor a description that fits one. |
 | `note` | Anything else they said, in their words: colour, urgency, effort, pain, how much. |
 | `went` | `false`, on a line for a day they say they did not go. Left out otherwise. |
 | `sensitivity` | Always `sensitive`. Every line here is a health record. |
@@ -41,7 +42,7 @@ with the names line that `plain-text-records` describes.
 ```
 bowel-movements: this morning, type 4
 
-Skill: bowel-movements 0.2.0
+Skill: bowel-movements 0.3.0
 
 <their full name>, assisted by <your name>
 ```
@@ -89,6 +90,18 @@ The seven types:
   in `note`. Do not pick the nearer one, and do not ask.
 - "Between a 3 and a 4" is kept as they said it, in `note`, with no
   `bristol`.
+- **One movement can be a combination.** "Started as a 2, then a 6" or
+  "a mix of 5 and 6" is one line with `"bristol": [2, 6]`: both forms
+  were there. That is different from "between", where there was one
+  form and they could not place it. Keep every type they name, in
+  their order. Never pick a main one, never average them, and never
+  split one movement into two lines.
+
+The scale itself gives one type to one stool, and the bowel diaries
+that clinics hand out have a box for one type per movement. None of
+them says what to do when one movement has more than one form. So
+this skill keeps what the person saw, all of it, and leaves any
+summing up to them or their doctor.
 
 If they ask what the types are, give the table. If they ask what the
 scale is or where it comes from, say so in two or three sentences from
@@ -148,12 +161,16 @@ this skill. From then on, when they mention one and give no type and no descript
 that plainly fits one:
 
 1. Keep the line first, without `bristol`.
-2. Then ask once: "Which Bristol type was it?" Offer the seven types
-   from the table, each with its few words, as a choice they can tap if
-   the platform has one. They should not have to remember the numbers.
+2. Then ask once: "Which Bristol type was it? More than one is fine."
+   Offer the seven types from the table, each with its few words, as
+   choices they can tap if the platform has them, and let them pick
+   several: one movement can be a combination. They should not have to
+   remember the numbers.
 
 - **They pick one:** add `bristol` to the line that is already there.
   Never a second line.
+- **They pick more than one:** add them as a list, `"bristol": [2, 6]`,
+  to that same line.
 - **They skip it, or do not know:** leave the line as it is. Do not ask
   about that one again.
 - **The answer comes later:** add it to that line then.
@@ -167,7 +184,10 @@ Never offer this. It is theirs to ask for.
 ## When they ask how it has been
 
 Give the days and the types, plainly and briefly: "Monday a 4, Tuesday a
-4, Thursday a 2, yesterday a 5." For a longer stretch, say which types
+4, Thursday a 2, yesterday a 5." A combination is read back as one
+movement: "Friday a 2 and a 6 together." When counting types over a
+longer stretch, it counts under each of its types, and say that some
+were combinations. For a longer stretch, say which types
 came up and on how many days each. A day with nothing in the log is a day
 nothing was mentioned, not a day they did not go.
 

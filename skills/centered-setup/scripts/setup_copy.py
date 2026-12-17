@@ -380,7 +380,8 @@ nudges: auto
 If there are kinds you would rather not get, name them on the next
 line with commas between them. The kinds are: back (back to something
 that was helping), slow-down, low-energy (one small thing when you are
-worn out) and encouragement. Leave it empty to get all of them.
+worn out), encouragement and set-aside (bringing back something you
+wanted and had no time for). Leave it empty to get all of them.
 
 nudges_without:
 
@@ -504,11 +505,12 @@ CHOICES = {
     "checkup": ("daily", "weekly", "monthly", "off"),
     "privacy": ("local", "checked", "attested"),
 }
-LISTS = {"nudges_without": ("back", "slow-down", "low-energy", "encouragement"), "checkup_on": None, "sources": None}
+LISTS = {"nudges_without": ("back", "slow-down", "low-energy", "encouragement", "set-aside"), "checkup_on": None, "sources": None}
 SAME_AS = {"yes": "on", "true": "on", "enabled": "on", "no": "off", "false": "off", "disabled": "off", "none": "off",
            "never": "off", "automatic": "auto", "normal": "usual", "less": "light", "lighter": "light",
            "every day": "daily", "every week": "weekly", "every month": "monthly", "slow down": "slow-down",
-           "slowdown": "slow-down", "low energy": "low-energy"}
+           "slowdown": "slow-down", "low energy": "low-energy", "set aside": "set-aside",
+           "setaside": "set-aside"}
 
 
 def settings_lines(text: str) -> dict:
