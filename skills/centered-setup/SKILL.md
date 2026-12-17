@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.8.0"
+  version: "0.10.0"
   centered-type: core
 ---
 
@@ -134,12 +134,9 @@ It writes:
 - `manifest.json`: the skills installed in this copy, with versions,
   and the three pages that come with it (`AGENTS.md`, `CLAUDE.md`,
   `INSTALL.md`).
-- `settings.md`: the person's choices, each with a few plain words
-  saying what it is, so that they can read and change it themselves.
-- `records/personhood/about-me.md`: their full name and what they are
-  called, if they gave either.
-- A line in `records/personhood/words.jsonl` for their name for the
-  system and for you, where it is not the usual one.
+- `settings.md`: the four names and the person's choices, each under
+  the question it answers, with a few plain words saying what it is, so
+  that they can read and change it themselves.
 
 It moves `skills/catalog.json` to `catalogs/centered.json`, where a
 personal copy keeps its lists of available skills. And it makes the files
@@ -162,7 +159,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.8.0
+Skill: centered-setup 0.10.0
 
 <their full name>, assisted by <your name>
 ```
@@ -263,8 +260,11 @@ python3 skills/centered-setup/scripts/setup_copy.py set updates off
 may change a line by hand, and may get a word wrong doing it. So the
 page is checked after every such change, before anything goes by it:
 whenever the pull at the start of a conversation prints
-`"settings_edited": true`, and whenever the person says they changed
-their settings.
+`"settings_edited": true`, whenever the person says they changed their
+settings, and by itself before every commit that changes the page. If a
+commit prints a line starting `Centered settings:`, it holds the same
+`mended` and `put_back` as below, and the page in that commit is
+already the checked one.
 
 ```bash
 python3 skills/centered-setup/scripts/setup_copy.py settings
@@ -287,9 +287,18 @@ choice.
 
 All four names can change at any time too: "call this place Harbor",
 "call me Ro", "my name's Rowan Hale-Okafor now", "I'm going to call you
-Sol". Change the record as the `plain-text-records` skill describes,
-commit, and confirm in a few words using the new name. Nothing else is
+Sol". They are lines on the same page: `system_name`, `full_name`,
+`called` and `assistant_name`. Set the line, commit it (`copy: call them
+Ro`), and confirm in a few words using the new name. Nothing else is
 renamed: the folders, files and skills keep their names.
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py set called Ro
+```
+
+A name written on the page by hand is taken as written. A name line
+left empty means the usual for the system and for you, and no name for
+the person.
 
 ## Standing instructions of their own
 
@@ -322,7 +331,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.8.0
+Skill: centered-setup 0.10.0
 
 <their full name>, assisted by <your name>
 ```
