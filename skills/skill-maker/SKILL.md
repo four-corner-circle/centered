@@ -3,7 +3,7 @@ name: skill-maker
 description: Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on ("always put how I met them first", "can you keep my bakes the same way each time", "make me something for tracking X"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   centered-type: core
 ---
 
@@ -27,8 +27,11 @@ and stop at the first that fits:
    anyway, do it and make nothing.
 2. **A skill already here covers it.** `manifest.json` lists them. Use it.
    If it almost fits, see [Their own way with an existing skill](#their-own-way-with-an-existing-skill).
-3. **A skill is available but not here yet.** The `skill-finder` skill
-   looks and brings it in. A published skill is tested and kept up to
+3. **A skill has been published since this copy last looked, or was
+   removed.** Do not decide that nothing covers it from the skills in
+   the copy alone. Follow `skill-finder` first: it runs the routine
+   update, which brings in anything newly published, and offers back a
+   removed skill that fits. A published skill is tested and kept up to
    date, so it is the better choice whenever it fits what they asked.
 4. **The platform already does it** (a calendar, reminders, a document
    tool). Do not rebuild it. If Centered needs to know how to work with
@@ -106,7 +109,7 @@ the layout to copy and what makes a small skill work.
    Asked for bakes to be kept the same way each time. Nothing installed
    or available covers baking.
 
-   Skill: skill-maker 0.2.1
+   Skill: skill-maker 0.2.2
    ```
 
 6. **Use it straight away** on the message that led to it. That is its

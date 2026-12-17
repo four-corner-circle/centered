@@ -45,13 +45,19 @@ Look for `manifest.json` at the top of the repository.
 4. When the person mentions anything about their life, a skill almost
    certainly covers it. If none seems to, `everyday-capture` does.
 5. A skill whose `centered-overrides` names another is used in its
-   place. One whose `centered-enhances` names another adds to it. When
-   you use a skill, follow the skills that add to it as well: one of the
-   person's own (`centered-type: user`) every time, because it is their
-   way of doing that thing, and a published one when its description
-   fits what is happening. Such a skill may have something to do before
-   you start, or after a change, once that change is committed. It never
-   holds a change up or undoes one.
+   place. One whose `centered-enhances` names another adds to it. Each
+   time you are about to use a skill, look down the list from step 3
+   for skills that add to it:
+   - One of the person's own (`centered-type: user`): read the whole of
+     it now, every time, whatever its description says. It is their way
+     of doing that thing, and what it asks for may only be in its
+     instructions.
+   - A published one: read it when its description fits what is
+     happening.
+
+   Such a skill may have something to do before you start, or after a
+   change, once that change is committed. Do it then. It never holds a
+   change up or undoes one.
 6. Once in the conversation, at a quiet moment, follow `skill-updates`
    and `native-skill-discovery`.
 7. If a scheduled task started this conversation and nobody is here,

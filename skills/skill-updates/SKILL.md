@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, or when they want a skill removed. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
   centered-type: core
 ---
 
@@ -73,7 +73,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.6.0
+Skill: skill-updates 0.6.1
 
 <their full name>, assisted by <your name>
 ```
@@ -92,9 +92,9 @@ separate from any commit of the person's records.
 **Tell the person only what they would notice**, in one line, and only if
 there is something. A new ability is worth a line: "By the way, I can keep
 how someone's name is said now." A wording fix or a patch is not worth
-anything; leave it out even when they ask what is new. A skill that
-arrived is not announced: it is there when what it is for comes up. If
-they ask what is new, it may be the one thing you mention. Speak of what
+anything; leave it out even when they ask what is new. Skills that
+arrived are not announced or listed, even when they ask whether things
+are up to date: each is there when what it is for comes up. Speak of what
 Centered can do, not of skills, versions or files. Never ask whether they
 want an update: they answered that at setup.
 

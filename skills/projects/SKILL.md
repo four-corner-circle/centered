@@ -3,7 +3,7 @@ name: projects
 description: Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. Use this skill when the person names a project or speaks of several things to do as one piece of work ("redoing the spare room", "the job hunt", "sorting Mum's move"), says a task is part of one, says a project is finished, cancelled, waiting or on hold, or asks what their projects are or how one is going. Not for a single task, however big.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
   centered-type: interest
   centered-enhances: tasks
 ---
@@ -50,6 +50,9 @@ a project of one; nothing has to be converted either way.
 Ids, dates, links and commits follow the `plain-text-records` skill.
 Commit messages start with `projects:` and carry this skill's `Skill:`
 line.
+
+After each commit here, check for a skill of the person's own that adds
+to this one, as `AGENTS.md` describes, and do what it asks.
 
 ## A task that belongs to a project
 
