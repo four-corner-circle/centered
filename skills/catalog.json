@@ -27,7 +27,7 @@
       "version": "0.4.0",
       "description": "Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use (\"went this morning, type 4\", \"pooped\", \"BM\"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.",
       "path": "skills/bowel-movements",
-      "digest": "sha256:5c2ac841071cdde324d6e8a0d3a621a76e43bf3e105c0c9ae7c71eeb51cff51f"
+      "digest": "sha256:4864985862da9002cfa57d80058c5e5e4bf1d00b7dcec8ea727403a5722bdc9f"
     },
     {
       "name": "centered-setup",
