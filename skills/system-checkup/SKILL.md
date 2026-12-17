@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -136,7 +136,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.4.1
+Skill: system-checkup 0.5.0
 
 <their full name>, assisted by <your name>
 ```
@@ -186,6 +186,22 @@ I wrote down both: the 3rd in November and the 30th in December.
 - When they answer, or say the answer without being asked, put the
   record right, set the question to `done`, and thank them in a word.
   One commit.
+
+## What has gone quiet
+
+A person can keep something every day for a month and lose it over one
+busy weekend, without ever deciding to stop. A checkup is a good moment
+to notice. After the steps above, on every checkup, follow the `nudges`
+skill ("Looking"): it keeps a nudge back to what has gone quiet, for a
+calm moment in a later conversation.
+
+What that does is committed under `nudges:`, never `checkup:`. The last
+commit that starts `checkup:` marks how far the history has been read,
+and a nudge must not move that mark.
+
+A nudge is not a question. A question about a fault in the records is
+still asked once and never again, and never in the same conversation as
+a nudge.
 
 ## Replying
 
@@ -237,7 +253,7 @@ Leave everything else as the platform gives it. Then note it in
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.4.1
+Skill: system-checkup 0.5.0
 
 <their full name>, assisted by <your name>
 ```
@@ -268,12 +284,16 @@ Nobody is there. The run looks, mends and leaves.
    what it would have said to the person.
 3. If `since` is 0 and `faults` is empty, nothing has been recorded
    since the last checkup: make no checkup commit, say nothing, and go
-   straight to the last step.
+   straight to step 5.
 4. Otherwise go on to the checkup's step 3, put things right as
    always, and leave the mark described under Gotchas. Leave it even
    when something was left for the next run: the mark says how far the
    history has been read.
-5. **Push last.** Whatever the run did, end it with the same script and
+5. **Look for what has gone quiet**, as the `nudges` skill says for a
+   scheduled run, on every run, and most of all on one with nothing
+   new: nothing new is what quiet looks like. Keep a nudge in a commit
+   of its own. Say none.
+6. **Push last.** Whatever the run did, end it with the same script and
    `push`. A fix that stays where the run happened is not in the
    person's copy, and the next conversation would start without it.
 
@@ -281,7 +301,8 @@ Nobody is there. The run looks, mends and leaves.
   fault whose `minutes` is under 60 is not touched: a conversation may be
   in the middle of it. The next run sees to it.
 - **Ask nothing.** A question only the person can answer is kept as
-  always, for when its subject comes up.
+  always, for when its subject comes up. A nudge is kept the same way,
+  for a calm moment in a conversation.
 - **Say nothing.** If the platform wants a result, it is "All in order."
 - **One thing is said.** If the checkup's step 1 finds the copy is no
   longer private, that is the run's whole result, in plain words, and
