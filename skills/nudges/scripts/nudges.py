@@ -39,6 +39,8 @@ Run from anywhere inside the copy. Prints one JSON object:
     picked_up      kept nudges whose thing has been picked up again since.
                    For one that was set aside: its task or project is now
                    "started" or "done".
+    ended          kept nudges for things set aside whose task or project
+                   has since been cancelled, or is no longer there
     a_lot          null, or how much is on the go now ("started") and how
                    much was begun in the last two weeks ("begun_lately"),
                    when that is a lot
@@ -70,7 +72,8 @@ The last gap repeats: a nudge keeps coming back until the person says no.
 Nothing is said twice on one day. At "off" nothing is said or kept.
 
 A nudge for something set aside goes by "the same one again" only. It is
-left out while the person is worn out: rest is not room.
+left out while the person is worn out: rest is not room. A year after it
+was first brought back, it rests: it is no longer listed.
 
 An interest has gone quiet when both of these are true:
 
@@ -109,6 +112,7 @@ BEGUN_IS_A_LOT = 8
 LATELY = 14
 SETTLE = 56
 LONGEST_REST = 364
+SET_ASIDE_RESTS = 364
 
 
 def find_copy(start: Path) -> Path | None:
@@ -252,7 +256,7 @@ def look(copy: Path, today: datetime.date) -> dict:
     said.sort()
     last_said = said[-1][0] if said else None
     result = {"level": level, "without": without, "energy": energy, "say": None, "encouragement": False,
-              "keep": [], "set_aside": [], "picked_up": [], "a_lot": None,
+              "keep": [], "set_aside": [], "picked_up": [], "ended": [], "a_lot": None,
               "last_said": last_said.isoformat() if last_said else None, "drift": None}
     changes.sort(key=lambda change: change[0])
     if changes and changes[-1][1] == level:
@@ -279,8 +283,11 @@ def look(copy: Path, today: datetime.date) -> dict:
     waiting = []
     for nudge in open_ones:
         if nudge["asked"]:
-            page = front(copy / "records" / f"{nudge['about']}.md")
-            if page.get("state") in ("started", "done"):
+            record = copy / "records" / f"{nudge['about']}.md"
+            page = front(record)
+            if not record.is_file() or page.get("state") == "cancelled":
+                result["ended"].append(nudge["id"])
+            elif page.get("state") in ("started", "done"):
                 result["picked_up"].append(nudge["id"])
             else:
                 waiting.append(nudge)
@@ -306,6 +313,8 @@ def look(copy: Path, today: datetime.date) -> dict:
             times = times_said("set-aside", nudge)
             if not times:
                 due.append((0, datetime.date.min, nudge, 0))
+            elif (today - times[0]).days >= SET_ASIDE_RESTS:
+                continue
             elif (today - times[-1]).days >= pace["again"][min(len(times), len(pace["again"])) - 1]:
                 due.append((1, times[-1], nudge, len(times)))
         due.sort(key=lambda item: (item[0], item[1], item[2]["id"]))

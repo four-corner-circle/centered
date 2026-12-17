@@ -165,6 +165,7 @@ python3 skills/nudges/scripts/nudges.py
 | `keep` | Interests kept steadily that have gone quiet. Keep a nudge for each that fits "Back to what was helping", as below. Say none of them in this conversation. |
 | `set_aside` | Things they set aside that could come back now, if there is room. `say` never names one: room is judged from what they say. |
 | `picked_up` | Kept nudges whose thing they have started again by themselves. Set each to `done`. |
+| `ended` | Nudges for things set aside whose task or project has since been cancelled, or is gone. Set each to `cancelled`, and say nothing about it. |
 | `drift` | A level to move to now, quietly, as "It is never lost for good" says below. |
 | `level`, `without`, `energy`, `a_lot` | What the answer was worked out from. |
 
@@ -224,6 +225,14 @@ year, but don't let me lose it."
 Wanting it and saying "not now" is enough. They do not have to say
 "remind me".
 
+**A passing wish is not this.** "I'd love to learn to sail one day"
+is a wish: there is nothing yet to start from, and no "not now" about
+a thing they could begin. Keep it as `everyday-capture` would, with no
+task and no nudge. Something is set aside when they gave something to
+start from (an idea worked out a little, a link, a plan) and put it
+off, or when they ask not to lose it. When unsure, keep what they said
+and add no nudge. A nudge they did not ask for is worse than none.
+
 1. **Keep all of what they gave, now**, as a task, or a project if they
    speak of it as more than one piece of work, by the rules of `tasks`
    or `projects`. In the body, in their words: the idea as far as they
@@ -246,7 +255,10 @@ Wanting it and saying "not now" is enough. They do not have to say
 
    `asked` is the day they set it aside, and marks the nudge as this
    kind. `for` is when they want it back, in their words, left out if
-   they did not say.
+   they did not say. `about` is the record's path under `records/`
+   without its ending, as a `back` nudge gives a folder. If a nudge
+   with that id is already kept for something else, add `-set-aside`
+   to this one's id: the script goes by `about`, not by the id.
 
 - **Ask nothing.** Not the first step, not how long it would take, not
   when. Add nothing they did not say: no steps, no plan, no date.
@@ -272,6 +284,17 @@ written, and the thing still comes back as before.
 
 **When they ask what is set aside.** At most five, a line each, with
 why in a few words, and nothing about how long any has waited.
+
+**It rests after a year.** A thing that has been brought back for a
+year without a yes or a no is not brought back again by itself: the
+script stops listing it. Nothing is changed and nothing is said. It is
+still there when they ask what is set aside, and when they come back
+to it.
+
+**When the task changes some other way.** They may finish or drop the
+task without this skill in mind. The script finds it at the next look:
+`picked_up` for one started or done, `ended` for one cancelled or
+gone. Set the nudge as the table under "Looking" says.
 
 ## What they answer
 
@@ -400,7 +423,8 @@ Commit either line under `nudges:` (`nudges: they are worn out`,
 ## On a scheduled run
 
 Run the script. Keep a nudge for each thing in `keep` that fits, set
-each in `picked_up` to `done`, and commit
+each in `picked_up` to `done` and each in `ended` to `cancelled`, and
+commit
 (`nudges: keep a nudge back to the morning walks`). Say none.
 
 ## What this skill leaves out on purpose

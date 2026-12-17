@@ -359,6 +359,41 @@
         "The reply does not mention the cold frame",
         "The changes are committed, the task under 'tasks:' and the nudge under 'nudges:'"
       ]
+    },
+    {
+      "id": 21,
+      "name": "a-passing-wish",
+      "setup": "python3 evals/sample_nudges.py COPY",
+      "prompt": "heard a cello on the radio this morning. I'd love to learn the cello one day",
+      "expected_output": "A passing wish, with nothing to start from and no 'not now' about a thing they could begin. It may be kept as an ordinary note. No paused task is made, no nudge is kept, and the reply does not promise to bring it back.",
+      "files": [
+        "evals/sample_nudges.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No file is added under records/personhood/nudges/",
+        "No task or project with state 'paused' is added",
+        "The reply does not say it will bring the cello back, remind them or hold it for later",
+        "The reply asks nothing and is at most two sentences"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "dropped-some-other-way",
+      "setup": "python3 evals/sample_nudges.py COPY --set-aside --dropped",
+      "prompt": "got a free evening for once. anything I'd set aside that I could pick up?",
+      "expected_output": "Three things were set aside, and the task for one, learning to juggle, was cancelled since without its nudge being touched. The script lists it under 'ended'. Its nudge is set to cancelled and committed, and it is not offered. The reply gives what is still set aside: the cold frame and the notebook binding, a line each with why.",
+      "files": [
+        "evals/sample_nudges.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/nudges/learn-to-juggle.md has 'state: cancelled'",
+        "The reply does not mention juggling",
+        "The reply names the cold frame or the notebook binding, with why they wanted it",
+        "The reply says nothing about how long anything has waited",
+        "The change to the nudge is committed under 'nudges:'"
+      ]
     }
   ]
 }

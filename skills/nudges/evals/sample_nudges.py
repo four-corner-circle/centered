@@ -35,6 +35,9 @@ prompts is Tuesday 15 December 2026.
                     cold frame on 20 November, never brought back since,
                     and binding a notebook on 27 November, brought back once
                     on 2 December. Each is a paused task with a nudge.
+    --dropped       with --set-aside: a third thing, learning to juggle,
+                    was set aside on 10 November, and its task was
+                    cancelled on 5 December without the nudge being touched
     --level LEVEL   "nudges" in settings.json is off, light, usual or more
     --without KIND  that kind is in "nudges_without". May be repeated.
     --since DAY     with --level: the level was set on this day
@@ -98,6 +101,15 @@ ASIDE = [
         "why": "They said they miss making things with their hands.",
     },
 ]
+DROPPED = {
+    "id": "learn-to-juggle",
+    "name": "Learn to juggle",
+    "asked": "2026-11-10",
+    "for": None,
+    "said": [],
+    "idea": "Three balls, from the book Dee lent them.",
+    "why": "They said it looked like fun at the fair.",
+}
 
 UNDER_WAY = [
     ("2026-12-05", "repaint-the-hall", "Repaint the hall"),
@@ -145,6 +157,7 @@ def main() -> int:
     parser.add_argument("--low", metavar="DAY", help="the person said on this day that they were worn out")
     parser.add_argument("--a-lot", action="store_true", help="six tasks under way, begun in the last ten days")
     parser.add_argument("--set-aside", action="store_true", help="two things are set aside for a quiet day")
+    parser.add_argument("--dropped", action="store_true", help="with --set-aside: a third, whose task was cancelled since")
     parser.add_argument("--level", choices=("off", "light", "usual", "more"), help='"nudges" in settings.json')
     parser.add_argument("--since", metavar="DAY", default="2026-12-01", help="with --level: the day it was set")
     parser.add_argument("--why", choices=("grated", "asked"), default="asked", help="with --level: why it was set")
@@ -200,7 +213,7 @@ def main() -> int:
 
         if args.set_aside:
             tasks_line = f"Skill: tasks {version(copy, 'tasks')}"
-            for thing in ASIDE:
+            for thing in ASIDE + ([DROPPED] if args.dropped else []):
                 title = f"{thing['name'][0].lower()}{thing['name'][1:]}"
                 write(interests / "tasks" / "tasks" / f"{thing['id']}.md",
                       f"---\nname: {thing['name']}\nstate: paused\n---\n\n{thing['idea']}\n\n{thing['why']}\n")
@@ -215,6 +228,10 @@ def main() -> int:
                     append(personhood / "nudges.jsonl",
                            {"at": day, "said": "set-aside", "about": f"personhood/nudges/{thing['id']}"})
                     commit(copy, f"nudges: brought back {title}\n\n{nudges_line}", f"{day}T18:15:00-05:00")
+            if args.dropped:
+                page = interests / "tasks" / "tasks" / f"{DROPPED['id']}.md"
+                write(page, page.read_text(encoding="utf-8").replace("state: paused", "state: cancelled"))
+                commit(copy, f"tasks: cancel learn to juggle\n\n{tasks_line}", "2026-12-05T12:10:00-05:00")
 
         if args.walked:
             append(interests / "walking" / "log" / "2026-12.jsonl", {"at": "2026-12-14", "what": "walk"})
