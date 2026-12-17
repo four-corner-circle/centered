@@ -86,10 +86,16 @@ Centered is in pre-release.
 your AI assistant: make your own private copy, open it with your assistant,
 and tell it to read that page and set you up. In short:
 
-1. **Make your own copy.** On GitHub, choose "Use this template", then
-   "Create a new repository", and set it to Private. Give the repository
-   whatever name you would like your system to have. It does not have to be
-   called Centered.
+1. **Make your own copy.** You need a free GitHub account, and nothing
+   else about GitHub. Signed in, on this page:
+   - press the green **Use this template** button near the top right,
+     then **Create a new repository**;
+   - give it whatever name you would like your system to have. It does
+     not have to be called Centered;
+   - choose **Private**, then press **Create repository**.
+
+   Leave the **Fork** button alone. It is for people who want to help
+   build Centered, and a fork is public.
 2. **Hand it to your assistant.** Open your copy with it and say: "Read
    INSTALL.md in this repository and set me up." It tells you once what you
    are accepting by using Centered, which
@@ -106,9 +112,10 @@ and tell it to read that page and set you up. In short:
 
 Three things hold from the start:
 
-- **Copy, don't fork.** Your own Centered lives in a copy of this repository.
-  A fork stays linked to this public one, so it is the wrong place for
-  anything personal.
+- **Use the template button, not Fork.** Your own Centered lives in a copy
+  of this repository. A fork stays linked to this public one and is public
+  itself, so it is the wrong place for anything personal. Fork only if you
+  know GitHub and are here to work on Centered.
 - **Keep your copy private.** It will hold private information about you and
   the people in your life. Keep it on your own device, or in a private
   repository.

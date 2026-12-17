@@ -27,11 +27,17 @@ be guaranteed everywhere. This page says so where that matters.
 
 ### Three steps
 
-1. **Make your own copy.** On GitHub, open `four-corner-circle/centered`,
-   choose "Use this template", then "Create a new repository", and set it
-   to **Private**. Give it whatever name you would like your system to
-   have. Do not fork it: a fork of a public repository is public. You can
-   also download it and keep it only on your own machine.
+1. **Make your own copy.** You need a free GitHub account, and nothing
+   else about GitHub. Signed in, open `four-corner-circle/centered` and:
+   - press the green **Use this template** button near the top right,
+     then **Create a new repository**;
+   - give it whatever name you would like your system to have;
+   - choose **Private**, then press **Create repository**.
+
+   Leave the **Fork** button alone unless you know GitHub and are here
+   to work on Centered itself: a fork of a public repository is public,
+   and Centered will not set up in one. You can also download Centered
+   and keep it only on your own machine.
 2. **Open your copy with your assistant**, the same way you would open any
    folder or repository with it.
 3. **Paste this:**
