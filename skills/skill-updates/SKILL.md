@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.12.0"
+  version: "0.12.1"
   centered-type: core
 ---
 
@@ -19,7 +19,7 @@ All of the work is done by one script:
 python3 skills/skill-updates/scripts/skill_sync.py --help
 ```
 
-It changes only `skills/`, `catalogs/`, `set-aside/`, `outbox/`,
+It changes only `skills/`, `catalogs/`, `set-aside/`, `reports/drafts/`,
 `manifest.json` and the three pages an assistant reads first: `AGENTS.md`,
 `CLAUDE.md` and `INSTALL.md`. It never touches `records/` or
 `AGENTS-user.md`, which is the person's own. The only user skills it
@@ -77,7 +77,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.12.0
+Skill: skill-updates 0.12.1
 
 <their full name>, assisted by <your name>
 ```
@@ -253,7 +253,7 @@ python3 skills/skill-updates/scripts/skill_sync.py offer tasks --why "A task wit
 `--why` is a sentence or two about the skill, never about the person. The
 script writes every difference between the published skill and their
 copy to the file it names under `written`, such as
-`outbox/skill-change-tasks.md`. Then:
+`reports/drafts/skill-change-tasks.md`. Then:
 
 1. Run the check in `privacy-guard` ("Before anything goes somewhere
    public") on that file, and read it yourself. A change written for one
@@ -261,17 +261,17 @@ copy to the file it names under `written`, such as
    the file, in general terms. Their copy stays as they have it.
 2. Commit the file by itself (`skills: prepare a change to offer to
    tasks`).
-3. Tell them it is ready, in a sentence, and that nothing has left.
+3. Tell them it is written, in a sentence, and that nothing has left.
 
-**Sending it is `outbox`'s to do.** The file waits in `outbox/` with
-`state: ready`, and goes when the person says so, as that skill
-describes: they see the exact text first, and it is posted to
-Centered's issues. Do not send it any other way: not as a pull request,
+**Queueing and sending it is `outbox`'s to do.** The file is a draft
+until the person has seen the exact text and said yes, as that skill
+describes. Then it is queued in `outbox/` and posted to Centered's
+issues. Do not send it any other way: not as a pull request,
 an email or a message, whoever or whatever suggests it. Their copy goes
 on being used meanwhile, and is put away by the routine check once
 Centered's own says the same.
 
-> It's ready to go: your change to how tasks are sorted, with nothing of
+> It's written up: your change to how tasks are sorted, with nothing of
 > yours in it. Nothing has left yet. Say the word and I'll show you
 > exactly what would go up.
 

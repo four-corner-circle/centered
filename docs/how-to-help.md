@@ -123,9 +123,9 @@ happens today:
 - **A fault or an idea.** Say it the way you would to a friend: "the
   task list did that thing again, can you tell them". Your assistant
   writes it in general words, with an invented example and nothing of
-  yours in it, and keeps it in your copy. When you say "send my outbox",
-  it shows you exactly what will go up, tells you it will be public
-  under your GitHub name, and posts it on your yes. Where it cannot
+  yours in it, and shows you exactly what would go up, telling you it will be
+  public under your GitHub name. On your yes it goes into your copy's
+  outbox and is posted. Where it cannot
   post, it gives you a link that opens the page with everything filled
   in. [`docs/issues.md`](issues.md) has the whole path.
 - **A change to a published skill.** When you ask, your assistant

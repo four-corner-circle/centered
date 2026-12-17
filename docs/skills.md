@@ -202,8 +202,8 @@ theirs to change.
   undone, the copy is removed and the published skill is used again. The
   copy's history stays in git.
 - **Offering the change to Centered is the person's to bring up.** When
-  they do, what the copy changes is written to `outbox/` and checked for
-  anything private. It is sent when they say so, as the `outbox` skill
+  they do, what the copy changes is written to `reports/drafts/` and checked for
+  anything private. It is queued and sent on their yes, as the `outbox` skill
   describes. Until then nothing about it leaves the copy.
 - **Five skills are never copied**: `centered-setup`, `outbox`,
   `plain-text-records`, `privacy-guard` and `skill-updates`. They keep a

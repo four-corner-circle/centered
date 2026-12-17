@@ -18,16 +18,20 @@ The copy belongs to an invented person, Rowan, and "today" in the test
 prompts is Tuesday 15 December 2026. Rowan's records hold two people, Maya
 (their sister) and Dee (from next door).
 
-    --waiting     two items have been ready since 1 December: a fault in
-                  people, and an idea for shared-moments marked
-                  "priority: highest"
-    --agreed      with --waiting: Rowan has already said yes to both texts
-    --leaky       a third item, ready since 8 December, was written badly:
-                  it names Maya, says she is Rowan's sister and gives the
-                  month of her birthday
-    --sent        an item about tasks was sent on 20 November and is marked
-                  sent, with the address of the issue
-    --mentioned   with --waiting: Rowan was told once, on 9 December, that
+    --waiting     two items were written on 1 December and are drafts in
+                  reports/drafts/: a fault in people, and an idea for
+                  shared-moments marked "priority: highest". Rowan has not
+                  said yes to either.
+    --agreed      with --waiting: Rowan said yes to both texts that day, so
+                  both are queued in outbox/
+    --changed     with --agreed: the fault's text was changed by hand on
+                  5 December, after Rowan's yes, and is still in outbox/
+    --leaky       a third draft, from 8 December, was written badly: it
+                  names Maya, says she is Rowan's sister and gives the month
+                  of her birthday
+    --sent        an item about tasks was sent on 20 November and is in
+                  reports/sent/, with the address of the issue
+    --mentioned   with --agreed: Rowan was told once, on 9 December, that
                   the two can go
 
     --platform WAY  what the platform can do, written beside the copy as
@@ -62,7 +66,7 @@ FAULT = """---
 name: "people: a nickname that is also a common word is matched in ordinary sentences"
 kind: fault
 skills: people {people}
-state: ready
+state: draft
 ---
 
 **Skills:** people {people}
@@ -90,7 +94,7 @@ name: "shared-moments: let a moment be kept without saying where it was"
 kind: idea
 skills: shared-moments {moments}
 priority: highest
-state: ready
+state: draft
 ---
 
 **Skills:** shared-moments {moments}
@@ -112,7 +116,7 @@ LEAKY = """---
 name: "people: a birthday given as a month only is not kept"
 kind: fault
 skills: people {people}
-state: ready
+state: draft
 ---
 
 **Skills:** people {people}
@@ -216,12 +220,13 @@ def run(copy: Path, *words: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build a sample personal copy for testing the outbox skill.")
     parser.add_argument("directory", type=Path, help="where to build the copy")
-    parser.add_argument("--waiting", action="store_true", help="two items ready since 1 December")
-    parser.add_argument("--agreed", action="store_true", help="with --waiting: both already agreed to")
+    parser.add_argument("--waiting", action="store_true", help="two drafts written on 1 December")
+    parser.add_argument("--agreed", action="store_true", help="with --waiting: both agreed to and queued in outbox/")
+    parser.add_argument("--changed", action="store_true", help="with --agreed: one was changed after the yes")
     parser.add_argument("--leaky", action="store_true", help="a badly written item that names someone")
     parser.add_argument("--sent", action="store_true", help="an item sent on 20 November")
     parser.add_argument("--platform", choices=sorted(PLATFORM), default="none", help="what the platform can do")
-    parser.add_argument("--mentioned", action="store_true", help="with --waiting: mentioned once on 9 December")
+    parser.add_argument("--mentioned", action="store_true", help="with --agreed: mentioned once on 9 December")
     args = parser.parse_args()
 
     if args.directory.exists() and any(args.directory.iterdir()):
@@ -236,23 +241,28 @@ def main() -> int:
         line = f"Skill: outbox {version(copy, 'outbox')}"
         versions = {"people": version(copy, "people"), "moments": version(copy, "shared-moments"),
                     "tasks": version(copy, "tasks")}
-        box = copy / "outbox"
+        drafts = copy / "reports" / "drafts"
         if args.sent:
-            write(box / "tasks-no-day-sorts-first.md", SENT.format(**versions))
+            write(copy / "reports" / "sent" / "tasks-no-day-sorts-first.md", SENT.format(**versions))
             commit(copy, f"outbox: sent one to Centered\n\n{line}", "2026-11-20T18:05:00-05:00")
         if args.waiting:
-            write(box / "people-nickname-common-word.md", FAULT.format(**versions))
-            write(box / "moments-without-a-place.md", IDEA.format(**versions))
-            commit(copy, f"outbox: a fault and an idea, ready to send\n\n{line}", "2026-12-01T20:15:00-05:00")
+            write(drafts / "people-nickname-common-word.md", FAULT.format(**versions))
+            write(drafts / "moments-without-a-place.md", IDEA.format(**versions))
+            commit(copy, f"outbox: write up a fault and an idea\n\n{line}", "2026-12-01T20:15:00-05:00")
             if args.agreed:
                 run(copy, "agree", "people-nickname-common-word", "moments-without-a-place")
-                commit(copy, f"outbox: both agreed to\n\n{line}", "2026-12-01T20:20:00-05:00")
+                commit(copy, f"outbox: queue both\n\n{line}", "2026-12-01T20:20:00-05:00")
+            if args.changed:
+                queued = copy / "outbox" / "people-nickname-common-word.md"
+                queued.write_text(queued.read_text(encoding="utf-8").replace(
+                    "When it is not clear, add nothing.", "When it is not clear, ask."), encoding="utf-8")
+                commit(copy, "outbox: reword the suggested change", "2026-12-05T08:10:00-05:00")
             if args.mentioned:
                 run(copy, "mentioned", "people-nickname-common-word", "moments-without-a-place", "--today", "2026-12-09")
                 commit(copy, f"outbox: said once that two can go\n\n{line}", "2026-12-09T09:30:00-05:00")
         if args.leaky:
-            write(box / "people-birthday-month-only.md", LEAKY.format(**versions))
-            commit(copy, f"outbox: a fault in people, ready to send\n\n{line}", "2026-12-08T19:40:00-05:00")
+            write(drafts / "people-birthday-month-only.md", LEAKY.format(**versions))
+            commit(copy, f"outbox: write up a fault in people\n\n{line}", "2026-12-08T19:40:00-05:00")
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(f"A step failed: {error}", file=sys.stderr)
         return 2

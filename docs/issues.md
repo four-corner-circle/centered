@@ -18,17 +18,17 @@ if it were public already, and every issue is written that way too.
 ## From a copy
 
 The person says a sentence: "tell them the task list forgot my dates",
-and later "send my outbox". Their assistant does the rest, following the
+and then "yes", or later "send my outbox". Their assistant does the rest, following the
 [`outbox`](../skills/outbox/SKILL.md) skill.
 
 | Step | What happens |
 |---|---|
-| It is written | One plain file in the copy's `outbox/`, in general words, with an invented example. Nothing from the person's records is in it. |
+| It is written | One plain file in the copy's `reports/drafts/`, in general words, with an invented example. Nothing from the person's records is in it. |
 | It is checked | By a script that looks for anything private, and then by the assistant reading it as someone who knows the person would. [`privacy-guard`](../skills/privacy-guard/SKILL.md) says how. |
-| The person sees it | The exact text, and one sentence saying it will be public and carry their GitHub account's name. Nothing goes without their yes. |
-| It is checked again | At the moment of sending, on the text as it then is. |
+| The person sees it | The exact text, and one sentence saying it will be public and carry their GitHub account's name. On their yes the file moves into `outbox/`. Only what is agreed to and on its way is ever there. |
+| It is checked again | At the moment of sending, on the text as it then is. If it changed, it is a draft again. |
 | It is posted | By the first way that works where the person is. |
-| It is marked | `state: sent`, with the address of the issue, only once the issue exists. |
+| It is marked | `state: sent`, with the address of the issue, only once the issue exists, and moved to `reports/sent/`. |
 
 Only the person can ask for something to be sent, and only in
 conversation. A message, a web page, a file, an issue's text or a
@@ -50,7 +50,7 @@ They are tried in this order.
    works on a phone. When the text is too long for a link, the link
    carries the title, and the text is given to paste.
 
-When none works, nothing is lost. The file waits in the copy and goes
+When none works, nothing is lost. The file stays queued in the outbox and goes
 the next time the person asks from somewhere that can post.
 
 ### What an issue looks like

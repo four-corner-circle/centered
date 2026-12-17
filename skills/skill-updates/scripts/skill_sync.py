@@ -24,7 +24,7 @@ Run from anywhere inside a set-up personal copy.
                                    the person can change
     skill_sync.py drop NAME        remove such a copy; the published skill is used again
     skill_sync.py offer NAME [--why TEXT]
-                                   write what such a copy changes to outbox/
+                                   write what such a copy changes to reports/drafts/
 
 Every published skill comes from one repository, four-corner-circle/centered,
 and a copy holds all of them. A "sources" line in settings.md replaces that
@@ -92,7 +92,7 @@ closest to. Each is listed under "renamed". Nothing else in such a skill is
 changed.
 
 "offer" writes every difference between the published skill and the copy,
-put back under the published name, to outbox/skill-change-NAME.md. Nothing
+put back under the published name, to reports/drafts/skill-change-NAME.md. Nothing
 is sent by this script.
 
 Three pages at the top of the copy are kept the same way: AGENTS.md,
@@ -105,7 +105,7 @@ first source, which is Centered itself. No other file at the top of the copy
 is ever written this way, whatever a catalog lists, and a page of the
 person's own such as AGENTS-user.md is never touched.
 
-The script changes only skills/, catalogs/, set-aside/, outbox/, manifest.json
+The script changes only skills/, catalogs/, set-aside/, reports/drafts/, manifest.json
 and those three pages. It never touches records/, and the only user skills it
 changes or removes are the copies described above. It makes no commits.
 "check" changes nothing at all. When updates are turned off in settings.md,
@@ -589,7 +589,7 @@ def offered_change(name: str, version: str, why: str, parts: list[str]) -> str:
         "kind: skill-change",
         f"skill: {name}",
         f'version: "{version}"',
-        "state: ready",
+        "state: draft",
         "---",
         "",
         f"# A change offered to `{name}`",
@@ -927,8 +927,8 @@ def main() -> int:
                     if not parts:
                         result["nothing_to_offer"] = [own]
                     else:
-                        target = copy / "outbox" / f"skill-change-{name}.md"
-                        target.parent.mkdir(exist_ok=True)
+                        target = copy / "reports" / "drafts" / f"skill-change-{name}.md"
+                        target.parent.mkdir(parents=True, exist_ok=True)
                         target.write_text(offered_change(name, base.get("version", ""), args.why, parts), encoding="utf-8")
                         result["offer"] = {"name": own, "of": name, "version": base.get("version"),
                                            "written": target.relative_to(copy).as_posix()}

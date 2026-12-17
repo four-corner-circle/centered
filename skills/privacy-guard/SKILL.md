@@ -3,7 +3,7 @@ name: privacy-guard
 description: Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the copy for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: core
 ---
 
@@ -191,7 +191,7 @@ anything changed after their yes, they see the new text first.
 **When in doubt, hold it.** Text that fails the check stays in the copy.
 It is never sent in a cut-down form the person has not seen.
 
-`outbox` describes where such text waits and how it is sent.
+`outbox` describes where such text is kept, queued and sent.
 
 A user skill is the person's own and may hold their words. A skill that
 is to be offered to others may not.

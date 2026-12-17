@@ -10,34 +10,49 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Look after the outbox of a personal Centered copy: what is waiting to go
-to the people who make Centered, and what has gone.
+"""Look after what a personal Centered copy has for the people who make
+Centered: what is written, what is queued to go, and what has gone.
 
-    outbox.py ready                 what is waiting, most pressing first, each
-                                    one checked for anything private
-    outbox.py list                  everything in the outbox, whatever its state
+Three folders, and a file is only ever in one:
+
+    reports/drafts/     written, and not yet agreed to by the person
+    outbox/             queued: the person has seen this exact text and said
+                        yes, and it goes at the first chance. Nothing else is
+                        ever in outbox/.
+    reports/sent/       posted, with the address of where it is
+    reports/not-sent/   the person decided against it
+
+    outbox.py drafts                what is written and not agreed to, each one
+                                    checked for anything private
+    outbox.py ready                 what is queued in outbox/, most pressing
+                                    first, each one checked again
+    outbox.py list                  everything, with the place it is in
     outbox.py text ID [--body]      the title and body exactly as they would be
                                     posted; --body prints the body alone
     outbox.py agree ID [ID ...]     the person has seen this exact text and said
-                                    yes to it going
+                                    yes: the draft moves into outbox/
+    outbox.py back ID               take it out of outbox/, back to the drafts,
+                                    to be changed
     outbox.py link ID               a "new issue" address with the text filled
                                     in, for the person to open and post
     outbox.py mentioned ID [ID ...] the person has been told, once, that this
-                                    is waiting and can go from here
-    outbox.py sent ID ADDRESS       it was posted; ADDRESS is where it is now
-    outbox.py cancel ID             the person does not want it sent
+                                    is queued and can go from here
+    outbox.py sent ID ADDRESS       it was posted; ADDRESS is where it is now.
+                                    It moves to reports/sent/
+    outbox.py cancel ID             the person does not want it sent. It moves
+                                    to reports/not-sent/
 
 Run from anywhere inside a set-up copy. This script posts nothing and
-reaches nothing outside the copy. It reads and marks files in outbox/.
+reaches nothing outside the copy. It reads, marks and moves these files.
 
-An item is one Markdown file, outbox/ID.md, with frontmatter:
+An item is one Markdown file, ID.md, with frontmatter:
 
     name      the title, starting with the skill it is about: "people: ..."
     kind      fault, idea, comment or skill-change
     skills    the published skills it concerns, with versions
     priority  highest, when the person says it matters most; left out otherwise
     on        for a comment: the address of the issue it is a comment on
-    state     ready, sent or cancelled
+    state     draft, ready, sent or cancelled. It always matches the folder.
     agreed    set by "agree": a fingerprint of the text the person said yes to.
               It stops counting the moment the title or body changes.
     mentioned set by "mentioned": the day the person was told it can go
@@ -46,15 +61,20 @@ An item is one Markdown file, outbox/ID.md, with frontmatter:
 
 Only the title and the body are ever posted. The frontmatter stays here.
 
-"ready" prints one JSON object:
+"agree" refuses a draft the check finds something in. It is not moved.
 
-    waiting   the items whose state is ready, "priority: highest" first, then
-              oldest first. Each has id, name, kind, priority, agreed (true
-              when the person has said yes to the text as it is now),
-              since (the day it was first kept), mentioned, and
-              check: what skills/privacy-guard/scripts/private_check.py
-              --public found in it. "found" must be empty before it can go.
-              "look" lists things for someone to read first.
+"ready" and "drafts" print one JSON object:
+
+    waiting   the items, "priority: highest" first, then oldest first. Each
+              has id, name, kind, priority, since (the day it was first
+              kept), mentioned, and check: what
+              skills/privacy-guard/scripts/private_check.py --public found in
+              it. "found" must be empty before it can go. "look" lists things
+              for someone to read first.
+    returned  "ready" only: items that were in outbox/ and whose text has
+              changed since the person said yes, or that the check now finds
+              something in. Each has been moved back to the drafts.
+    drafts    "ready" only: how many drafts there are
     to        where issues go
 
 "link" prints link and paste. When paste is true the text was too long
@@ -62,8 +82,8 @@ for an address, or the item is a comment: the link opens the right page and
 the person pastes the body, which "text ID --body" prints.
 
 "sent" refuses an address that is not an issue, pull request or comment in
-Centered's own repository, and an item that is not ready, not agreed, or
-that the check finds something in.
+Centered's own repository, and an item that is not in outbox/ with the
+person's yes to the text as it is.
 
 Exit codes:
   0  done
@@ -130,14 +150,43 @@ def fingerprint(fields: dict, body: str) -> str:
     return "sha256:" + hashlib.sha256(posted.encode("utf-8")).hexdigest()[:20]
 
 
-def describe(path: Path) -> dict:
+PLACES = {"draft": Path("reports") / "drafts", "ready": Path("outbox"),
+          "sent": Path("reports") / "sent", "cancelled": Path("reports") / "not-sent"}
+
+
+def describe(path: Path, state: str) -> dict:
     fields, body = read_item(path)
     return {"id": path.stem, "name": fields.get("name", path.stem), "kind": fields.get("kind", "fault"),
-            "priority": fields.get("priority") or None, "state": fields.get("state", "ready"),
-            "agreed": fields.get("agreed") == fingerprint(fields, body),
+            "priority": fields.get("priority") or None, "state": state,
             **({"on": fields["on"]} if fields.get("on") else {}),
             **({"mentioned": fields["mentioned"]} if fields.get("mentioned") else {}),
             **({"where": fields["where"]} if fields.get("where") else {})}
+
+
+def agreed(path: Path) -> bool:
+    fields, body = read_item(path)
+    return fields.get("agreed") == fingerprint(fields, body)
+
+
+def items(copy: Path, state: str) -> list[Path]:
+    folder = copy / PLACES[state]
+    return sorted(folder.glob("*.md")) if folder.is_dir() else []
+
+
+def find(copy: Path, name: str) -> tuple[Path, str] | None:
+    for state in PLACES:
+        path = copy / PLACES[state] / f"{name}.md"
+        if path.is_file():
+            return path, state
+    return None
+
+
+def move(copy: Path, path: Path, state: str, changes: dict[str, str | None]) -> Path:
+    set_fields(path, {"state": state, **changes})
+    target = copy / PLACES[state] / path.name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    path.rename(target)
+    return target
 
 
 def first_kept(copy: Path, path: Path) -> str:
@@ -162,12 +211,20 @@ def private_check(copy: Path, path: Path, today: str | None) -> dict:
     return {"found": slim, "look": look}
 
 
+def waiting(copy: Path, paths: list[Path], state: str, today: str | None) -> list[dict]:
+    order = sorted(paths, key=lambda path: (describe(path, state)["priority"] != "highest",
+                                            first_kept(copy, path) or "9999", path.stem))
+    return [{**describe(path, state), "since": first_kept(copy, path) or None,
+             "check": private_check(copy, path, today)} for path in order]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Look after the outbox of a personal Centered copy. Posts nothing.",
+        description="Look after what a personal Centered copy has for the people who make Centered. Posts nothing.",
         epilog="Exit codes: 0 done; 1 not a set-up copy; 2 bad usage or no such item; 3 refused.",
     )
-    parser.add_argument("action", choices=["ready", "list", "text", "agree", "link", "mentioned", "sent", "cancel"])
+    parser.add_argument("action", choices=["drafts", "ready", "list", "text", "agree", "back", "link", "mentioned",
+                                           "sent", "cancel"])
     parser.add_argument("rest", nargs="*", help="an item's id; for sent, then the address it was posted at")
     parser.add_argument("--body", action="store_true", help="with text: print the body alone")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
@@ -178,80 +235,89 @@ def main() -> int:
     if copy is None:
         print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
         return 1
-    box = copy / "outbox"
-    items = sorted(box.glob("*.md")) if box.is_dir() else []
+    day = args.today or datetime.date.today().isoformat()
 
-    if args.action == "list":
-        print(json.dumps({"items": [describe(path) for path in items], "to": TO}, indent=2, ensure_ascii=False))
-        return 0
-    if args.action == "ready":
-        waiting = [path for path in items if describe(path)["state"] == "ready"]
-        waiting.sort(key=lambda path: (describe(path)["priority"] != "highest", first_kept(copy, path) or "9999", path.stem))
-        print(json.dumps({"waiting": [{**describe(path), "since": first_kept(copy, path) or None,
-                                       "check": private_check(copy, path, args.today)}
-                                      for path in waiting], "to": TO}, indent=2, ensure_ascii=False))
-        return 0
-
-    wanted = args.rest if args.action in {"agree", "mentioned"} else args.rest[:1]
-    if not wanted or any(not (box / f"{name}.md").is_file() for name in wanted):
-        print("Name an item in outbox/, by its file name without .md. Nothing was changed.", file=sys.stderr)
-        return 2
-    path = box / f"{wanted[0]}.md"
-    fields, body = read_item(path)
-
-    if args.action == "text":
-        print(body.rstrip("\n") if args.body else json.dumps(
-            {"title": fields.get("name", path.stem), "body": body.rstrip("\n"), "on": fields.get("on") or None},
-            indent=2, ensure_ascii=False))
-        return 0
-    if args.action == "agree":
-        for name in wanted:
-            item = box / f"{name}.md"
-            set_fields(item, {"agreed": fingerprint(*read_item(item))})
-        print(json.dumps({"agreed": wanted}, indent=2))
-        return 0
-    if args.action == "mentioned":
-        day = args.today or datetime.date.today().isoformat()
-        for name in wanted:
-            set_fields(box / f"{name}.md", {"mentioned": f'"{day}"'})
-        print(json.dumps({"mentioned": wanted}, indent=2))
-        return 0
-    if args.action == "cancel":
-        set_fields(path, {"state": "cancelled", "agreed": None})
-        print(json.dumps({"cancelled": path.stem}, indent=2))
-        return 0
-    if args.action == "link":
-        title = fields.get("name", path.stem)
-        if fields.get("on"):
-            print(json.dumps({"link": fields["on"], "paste": True}, indent=2))
-            return 0
-        address = f"https://github.com/{TO}/issues/new?" + urllib.parse.urlencode({"title": title, "body": body})
-        result = {"link": address, "paste": False}
-        if len(address) > LONGEST_LINK:
-            short = "The full text is pasted below this line.\n"
-            result = {"link": f"https://github.com/{TO}/issues/new?" + urllib.parse.urlencode({"title": title, "body": short}),
-                      "paste": True}
+    def show(result: dict) -> int:
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
 
+    if args.action == "list":
+        return show({"items": [{**describe(path, state), "place": PLACES[state].as_posix()}
+                               for state in PLACES for path in items(copy, state)], "to": TO})
+    if args.action == "drafts":
+        return show({"waiting": waiting(copy, items(copy, "draft"), "draft", args.today), "to": TO})
+    if args.action == "ready":
+        returned = []
+        for path in items(copy, "ready"):
+            if not agreed(path) or private_check(copy, path, args.today)["found"]:
+                returned.append(describe(move(copy, path, "draft", {"agreed": None}), "draft"))
+        return show({"waiting": waiting(copy, items(copy, "ready"), "ready", args.today), "returned": returned,
+                     "drafts": len(items(copy, "draft")), "to": TO})
+
+    wanted = args.rest if args.action in {"agree", "mentioned"} else args.rest[:1]
+    places = [find(copy, name) for name in wanted]
+    if not wanted or any(place is None for place in places):
+        print("Name an item by its file name without .md. Nothing was changed.", file=sys.stderr)
+        return 2
+    path, state = places[0]
+    fields, body = read_item(path)
+
+    def refuse(reason: str) -> int:
+        print(f"Refused: {reason}. Nothing was changed.", file=sys.stderr)
+        return 3
+
+    if args.action == "text":
+        if args.body:
+            print(body.rstrip("\n"))
+            return 0
+        return show({"title": fields.get("name", path.stem), "body": body.rstrip("\n"), "on": fields.get("on") or None})
+    if args.action == "agree":
+        for item, place in places:
+            if place != "draft":
+                return refuse(f"{item.stem} is not a draft")
+            if private_check(copy, item, args.today)["found"]:
+                return refuse(f"the check finds something private in {item.stem}")
+        for item, _ in places:
+            move(copy, item, "ready", {"agreed": fingerprint(*read_item(item))})
+        return show({"queued": wanted})
+    if args.action == "mentioned":
+        for item, place in places:
+            if place == "ready":
+                set_fields(item, {"mentioned": f'"{day}"'})
+        return show({"mentioned": wanted})
+    if args.action == "back":
+        if state != "ready":
+            return refuse("it is not in outbox/")
+        move(copy, path, "draft", {"agreed": None})
+        return show({"draft": path.stem})
+    if args.action == "cancel":
+        if state not in {"draft", "ready"}:
+            return refuse(f"it is already {state}")
+        move(copy, path, "cancelled", {"agreed": None})
+        return show({"cancelled": path.stem})
+    if args.action == "link":
+        title = fields.get("name", path.stem)
+        if fields.get("on"):
+            return show({"link": fields["on"], "paste": True})
+        address = f"https://github.com/{TO}/issues/new?" + urllib.parse.urlencode({"title": title, "body": body})
+        if len(address) > LONGEST_LINK:
+            short = "The full text is pasted below this line.\n"
+            return show({"link": f"https://github.com/{TO}/issues/new?"
+                         + urllib.parse.urlencode({"title": title, "body": short}), "paste": True})
+        return show({"link": address, "paste": False})
+
     # sent
     address = args.rest[1] if len(args.rest) > 1 else ""
-    refusal = None
-    if fields.get("state", "ready") != "ready":
-        refusal = f"this item is {fields.get('state')}, not ready"
-    elif not POSTED.match(address):
-        refusal = f"the address must be an issue, pull request or comment in {TO}"
-    elif fields.get("agreed") != fingerprint(fields, body):
-        refusal = "the person has not said yes to this text as it is now"
-    elif private_check(copy, path, args.today)["found"]:
-        refusal = "the check finds something private in it"
-    if refusal:
-        print(f"Not marked as sent: {refusal}.", file=sys.stderr)
-        return 3
-    day = args.today or datetime.date.today().isoformat()
-    set_fields(path, {"state": "sent", "sent": f'"{day}"', "where": address})
-    print(json.dumps({"sent": path.stem, "where": address}, indent=2))
-    return 0
+    if state != "ready":
+        return refuse("it is not in outbox/, so the person has not said yes to it")
+    if not POSTED.match(address):
+        return refuse(f"the address must be an issue, pull request or comment in {TO}")
+    if not agreed(path):
+        return refuse("the person has not said yes to this text as it is now")
+    if private_check(copy, path, args.today)["found"]:
+        return refuse("the check finds something private in it")
+    move(copy, path, "sent", {"sent": f'"{day}"', "where": address})
+    return show({"sent": path.stem, "where": address})
 
 
 if __name__ == "__main__":
