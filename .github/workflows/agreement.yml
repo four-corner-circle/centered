@@ -5,13 +5,16 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-# Refuses a pull request until its author has ticked the line that says
-# they agree to the contributor agreement. See scripts/check_agreement.py
-# and docs/contributor-agreement.md.
+# A person agrees to the contributor agreement once, by ticking a line
+# on their first pull request. This refuses a pull request from someone
+# who has not, and reminds someone who has that the agreement covers
+# this one too. See scripts/check_agreement.py and
+# docs/contributor-agreement.md.
 #
 # This runs as it stands on main, and fetches main only, so a change
-# cannot switch it off and nothing from the change is ever run. The
-# description of the pull request is read as text from the event file.
+# cannot switch it off and nothing from the change is ever run.
+# Descriptions are read as text. It may write to pull requests only so
+# that it can post the reminder.
 
 name: Agreement
 
@@ -21,6 +24,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   check:
@@ -34,15 +38,18 @@ jobs:
           ref: main
           persist-credentials: false
       - name: Look for the ticked line
-        run: python3 scripts/check_agreement.py --github
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_agreement.py --github --remind
       - name: Say what to do
         if: failure()
         run: |
           cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           ### One line still to tick
 
-          Thank you for sending this. Before it can be merged, we need
-          you to say that you agree to the
+          Thank you for sending this. As it is your first pull request
+          here, before it can be merged we need you to say that you
+          agree to the
           [contributor agreement](https://github.com/four-corner-circle/centered/blob/main/docs/contributor-agreement.md).
 
           Edit the description of this pull request and tick this line,
@@ -51,7 +58,8 @@ jobs:
               - [x] I have read the contributor agreement (docs/contributor-agreement.md) and agree to it, and what I am sending is my own work or work I have the right to send.
 
           If the line is not there, paste it in. This check runs again
-          by itself when you save.
+          by itself when you save. You only do this once: it covers
+          everything you send later.
 
           You are not paid for a contribution, and the agreement lets
           Four-Corner Circle license the work commercially as well as
