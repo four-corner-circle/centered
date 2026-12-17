@@ -35,10 +35,6 @@ kinds, and the name says which:
                      it names in centered-enhances.
     anything-user    a skill for something no published skill covers.
 
-A skill listed before names were kept this way is given its new name by the
-routine update in the skill-updates skill. Until then it is checked and
-listed under the name it has.
-
 Both print one JSON object: "name", "version", "problems" (empty when all is
 well), and for "register" whether the manifest entry is "new".
 

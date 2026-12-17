@@ -228,18 +228,18 @@
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:2928658bf2c829743705fa19102a23f922656ebb9c5a19ff01bb8adfe1780727"
+      "digest": "sha256:8cb2afc30692f3aa41d611012bc64125c38764ff0654ef2612a91a83681ebc19"
     },
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:24e7a7bf373d44b15cbba451f2cc21439842622d9e8e01057a0368d193c4b8ee"
+      "digest": "sha256:7e2c11e3d0b1d8c1c9f5541a61ffa6cd43fef425c3e89dd49c8943ea1caf250e"
     },
     {
       "name": "social-energy",

@@ -106,12 +106,6 @@ also says which of three things it is:
 | `reading-list-user-pref` | Their preferences for `reading-list`: a small skill that enhances it. |
 | `sourdough-bakes-user` | A skill for something no published skill covers. |
 
-A skill of a person's own made before names were kept this way is given
-its new name by the next update, without a word: `walk-log` becomes
-`walk-log-user`, an add-on that was called `reading-list-user` becomes
-`reading-list-user-pref`, and one written by hand to be used in place of
-a published skill becomes that skill's copy.
-
 ## Frontmatter
 
 `SKILL.md` starts with YAML frontmatter. Only the six fields in the

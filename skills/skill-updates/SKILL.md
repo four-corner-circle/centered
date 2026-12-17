@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   centered-type: core
 ---
 
@@ -55,7 +55,6 @@ Read the JSON it prints.
 | An updated skill has `"major": true` | Its records are shaped differently now. Follow the new skill's own instructions for reshaping, in a separate commit. If it gives none, leave the records as they are. |
 | `put_back` lists skills | See "A skill changed in this copy". |
 | `copies_in_step`, `copies_dropped`, `copies_clashed`, `copies_left` | See "A copy of the person's own". |
-| `renamed` lists skills | See "An older skill of the person's own". |
 | `pages_updated` lists pages | Commit them with the rest. If `AGENTS.md` is among them, read it again now. Nothing to tell the person. |
 | `pages_put_back` lists pages | See "A page changed in this copy". |
 | `not_accepted` | This copy was set up before the person was asked to accept `docs/at-your-own-risk.md`. Follow "A copy set up before this was asked" in `centered-setup`, once, at a quiet moment when they are here. |
@@ -78,7 +77,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.13.0
+Skill: skill-updates 0.14.0
 
 <their full name>, assisted by <your name>
 ```
@@ -89,8 +88,7 @@ One commit covers one run. Skills that arrived are named after the
 updates (`skills: update people 0.2.0 to 0.3.0, add houseplants`), or by
 themselves when nothing was updated (`skills: add houseplants`). A copy
 of the person's own is named after those, by what happened to it (`keep
-tasks-user in step`, `put tasks-user away`), and an older skill of
-theirs by its new name (`rename walk-log to walk-log-user`). A page
+tasks-user in step`, `put tasks-user away`). A page
 that was updated is named last (`skills: update people 0.2.0 to 0.3.0,
 and AGENTS.md`), or by itself when nothing else changed (`skills: update
 AGENTS.md`). If only `catalogs/` or the housekeeping changed, the message
@@ -282,44 +280,15 @@ used as published: `centered-setup`, `outbox`, `plain-text-records`,
 change the person wants to one of those is written as an idea, the way
 `outbox` describes, and never run from their copy.
 
-## An older skill of the person's own
+## A skill of the person's own that is not a copy
 
-Every skill of a person's own has a name that ends in `-user`. One made
-before that was so is given its new name by the routine check, and
-listed under `renamed` with `from` and `to`. Nothing else in it changes,
-and it does what it did before.
-
-| It was | It becomes |
-|---|---|
-| A skill for something no published skill covers: `walk-log` | `walk-log-user` |
-| Their preferences for a published skill, under the old name for those: `people-user` | `people-user-pref` |
-| A skill written by hand to be used in place of a published one | That skill's copy, `tasks-user`, with `"copy_of": "tasks"` in the output. It is kept in step from now on, as "A copy of the person's own" describes, starting from the published version it is closest to. |
-| A skill written apart from a published one that it is used in place of, or that has the same name as one published since | Their own skill still, under the published name with `-user`, with `"apart_from"` in the output. See below. |
-
-**Written apart.** A person may have made `reading-list` themself long
-before Centered published a skill of that name, or written a stand-in
-from nothing. It shares a name or a purpose with the published skill
-and none of its words. It is not a copy, so it is never kept in step
-with the published skill and never dropped by itself. It goes on being
-used in the published skill's place, exactly as the person wrote it,
-and their records stay where they are.
-
-Hold one question for it, kept as `system-checkup` keeps a question
-it holds, to be asked once at a quiet moment and never pressed: "Centered now has
-a reading list of its own. Yours is the one in use. Keep yours, or try
-Centered's?" If they keep theirs, or never answer, nothing changes. If
-they would rather have Centered's, run `skill_sync.py drop
-reading-list`, commit, and say in one sentence that what they already
-kept is still there.
-
-Commit it with the rest of the run. If
-`records/personhood/skill-ideas.jsonl` or `AGENTS-user.md` names the
-skill by its old name, change the name there in the same commit. From now
-on the new name goes on the `Skill:` line; commits already made keep the
-old one.
-
-Beyond that one held question, say nothing to the person: what they have works as it did. If a renamed
-skill was in use this conversation, read it again under its new name.
+`manifest.json` may note `apart_from` on a skill of the person's own: it
+is used in a published skill's place, and was written apart from it. It
+is not a copy, so it is never kept in step with the published skill and
+never dropped by itself. It goes on being used exactly as the person
+wrote it. If they would rather have Centered's, run `skill_sync.py drop`
+with the published skill's name, commit, and say in one sentence that
+what they already kept is still there.
 
 ## A page changed in this copy
 
