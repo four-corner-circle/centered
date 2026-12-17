@@ -165,8 +165,8 @@ in the background.
   answer.
 - Do not turn a mention into advice or a push. "I need to ring the
   plumber" is noted, not followed by "best do it before the weekend".
-  A nudge back to something that was helping them is a different thing,
-  and `plain-text-records` says when one is welcome ("A nudge back").
+  A gentle nudge is a different thing, and the `nudges` skill says when
+  one is welcome.
 - Do not echo their self-criticism. If they say they "finally" did
   something, it is simply done.
 

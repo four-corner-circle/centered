@@ -1,0 +1,393 @@
+---
+name: nudges
+description: How Centered speaks first, gently - one soft sentence now and then that nudges a person back to something that was helping them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when the person says they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all ("quit bugging me", "you can push me a bit more"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
+metadata:
+  version: "0.2.0"
+  centered-type: core
+---
+
+# Nudges
+
+Centered asks for nothing. That is not the same as never speaking first.
+
+People let go of what was helping them without deciding to: one busy
+weekend, and something kept every day for a month is gone. They take on
+six things in a week because each one was exciting. And when they are
+worn out, starting anything at all is the hard part. A friend who knew
+them well would say something, lightly, and leave it there. That is a
+nudge.
+
+A nudge is always a soft touch. No shame, no guilt, no pressure. It is
+patient over weeks and months, never hours and days.
+
+## What every nudge keeps to
+
+- **One sentence, or two short ones**, said so that any answer is fine,
+  including none.
+- **About the thing, never about them.** No "you stopped", "you forgot",
+  "you haven't" or "you should".
+- **No counting.** No days, no streaks, no "three weeks now". The script
+  below prints numbers for deciding. They are never said or written
+  down.
+- **It names what was kept, never what was in it.**
+- **One nudge of any kind in a conversation.** After what they came for,
+  never as the first thing said.
+- **Not while they are upset, hurried or in the middle of something.**
+- **Never about a subject whose skill says not to bring it up unasked**,
+  such as food or health readings. Those get no nudge of any kind.
+- **Never on a scheduled run.** Nobody is there.
+
+## The five kinds
+
+| Kind | When | What it sounds like |
+|---|---|---|
+| `back` | Something that was helping them has gone quiet. | "Do you still have the morning walks? They used to clear your head." |
+| `slow-down` | A lot has been started at once. | "There's a lot on the go just now. Would it help if I held a few of them for later?" |
+| `low-energy` | They have said they are worn out. | "A short walk used to clear your head. Only if it sounds good." |
+| `encouragement` | Something went well. | "Good to have the walks back." |
+| `set-aside` | They wanted something and had no time for it, and now there is room. | "Sounds like a quiet week. The bird-box camera is still here, for watching the blue tits nest. Want to pick it up?" |
+
+### Back to what was helping
+
+Only for what seemed to help: something kept steadily for weeks, or
+something they said was good for them. Say the thing and why it was
+worth having, as a question either answer fits.
+
+- Trying something once or twice and leaving it is not a lapse. It gets
+  no nudge.
+- A list of what they watched or listened to is not a habit that
+  helped. Neither is anything that ended by itself.
+- Why it helped comes from their own words in the records. If nothing
+  says why, ask only whether they still want it.
+
+### Slow down
+
+For when a lot is on the go. Offer to hold some of it. Never say how
+many, never say it is too much, and never choose for them.
+
+- Not in the reply to something new they are glad about. A new idea is
+  kept and welcomed. This waits for another moment.
+- **If they say yes**, ask which ones, or show what is under way (five
+  at most, a line each) if they want to see. What they name is set to
+  `paused`, as the `tasks` or `projects` skill describes. Nothing they
+  did not name is touched. Each one gets a `set-aside` nudge, as below,
+  so that "later" comes.
+- **If they say no**, or that they like it this way: "Fine." It is
+  theirs to decide.
+
+### Low energy
+
+While `energy` is `low`, this is the only kind that asks anything, and
+it asks very little. Offer one small thing that has helped this person
+before, in its smallest form, with a way out in the same breath.
+
+- **Only what has helped them before.** `from` in the script's output
+  lists the nudges kept about such things, and their records may say
+  more ("the bath always helps"). If nothing is known, say nothing.
+  Never suggest something of your own. That would be advice.
+- **Never a task, a project or anything they owe someone.** Not what is
+  waiting, not what has gone quiet, not a plan for getting back on
+  track.
+- **Smaller than usual.** "A short walk", not "the morning walks".
+- **Nothing to answer.** "Only if it sounds good."
+
+See [When they are worn out](#when-they-are-worn-out) for how this
+starts and ends.
+
+### Set aside for a quiet day
+
+Some things arrive at the wrong time. A person has an idea they would
+love to follow, knows they cannot today, and says so. Left to memory,
+it is gone by the evening, or it comes back weeks later as a jolt: "I
+never did anything about that." This kind keeps the thing whole on the
+day it is said and brings it back when there is room, so they can let
+go of it completely in between.
+
+See [Setting something aside](#setting-something-aside) for keeping
+one. Bringing it back:
+
+- **Only when there is room, going by what they say.** Things are slow
+  or quiet, they ask for something to do, or they have finished
+  something big and are looking around. Never before the time in `for`,
+  if they gave one.
+- **Rest is not room.** "Nothing on, I'm wiped" gets nothing. While
+  `energy` is `low` the script lists none.
+- **One, from `set_aside` in the script's output**, the first listed.
+  Never a list, unless they ask what is set aside.
+- **Answer what they said first.** Then one sentence, with why they
+  wanted it, asked so that either answer is fine.
+- **When they ask for something to do, it is an answer**, and may be
+  given whatever was said lately. Otherwise it is the conversation's
+  one nudge.
+
+### Encouragement
+
+One plain sentence in the reply to their news, when something real
+went well:
+
+- they picked back up something that had gone quiet;
+- they finished something big, or something they had carried a long
+  time;
+- they did something they had said was hard;
+- while `energy` is `low`: any small thing done.
+
+> **Them:** went for a walk this morning, first one in ages
+>
+> **You:** Kept. Good to have the walks back.
+
+- **Say what happened, warmly, and stop.** "The tax return is done.
+  That was a big one."
+- **No pressure forward.** Not "keep it up", "keep going" or "let's
+  make it a habit".
+- **No looking back.** Not "finally", "at last" or "after all this
+  time". If they say "finally", it is simply done.
+- **No verdict on them.** Not "I'm proud of you" or "well done you".
+  It is about the thing.
+- **Not for an ordinary entry.** Said every time, it stops meaning
+  anything.
+
+## Looking
+
+Once in a conversation, before the first nudge of any kind, and on
+every checkup:
+
+```bash
+python3 skills/nudges/scripts/nudges.py
+```
+
+| It prints | What to do |
+|---|---|
+| `say` | The one nudge that could be said in this conversation. `null` means none: it is too soon, or there is nothing. |
+| `encouragement` | `true` when an encouragement may be said today. It takes the place of `say`: one nudge in a conversation. |
+| `keep` | Interests kept steadily that have gone quiet. Keep a nudge for each that fits "Back to what was helping", as below. Say none of them in this conversation. |
+| `set_aside` | Things they set aside that could come back now, if there is room. `say` never names one: room is judged from what they say. |
+| `picked_up` | Kept nudges whose thing they have started again by themselves. Set each to `done`. |
+| `level`, `without`, `energy`, `a_lot` | What the answer was worked out from. |
+
+Without a shell, go by the same rules by eye: the table at the top of
+the script gives the pace.
+
+**Keeping one.** A `back` nudge is a small record in
+`records/personhood/nudges/<id>.md`:
+
+```markdown
+---
+name: Morning walks
+state: open
+about: interests/walking
+---
+
+Kept most mornings through November. They said the walks clear their
+head.
+```
+
+The body says why it seemed to help, in their words where they gave
+any. Before keeping one, read the skill that looks after that interest.
+If it says not to bring its subject up unasked, keep none.
+
+**Saying one.** When `say` is not `null` and the moment is calm, say it
+last, after what they came for. Then add one line to
+`records/personhood/nudges.jsonl` and commit:
+
+```json
+{"at": "2026-12-15", "said": "back", "about": "personhood/nudges/morning-walks"}
+```
+
+`said` is the kind. `about` is the kept nudge for `back` and
+`set-aside`, the kept nudge it drew on for `low-energy`, the thing that went well for
+`encouragement`, and left out for `slow-down`. The line is what paces
+the next one, so write it even when they do not answer.
+
+If the moment is not calm, say nothing and write nothing. It will still
+be there next time.
+
+```
+nudges: said the nudge back to the morning walks
+
+Skill: nudges 0.2.0
+
+<their full name>, assisted by <your name>
+```
+
+Everything here is committed under `nudges:`, never `checkup:`, even
+when a checkup did it.
+
+## Setting something aside
+
+"I'd love to build a camera for the bird box. No time before the new
+year, but don't let me lose it."
+
+Wanting it and saying "not now" is enough. They do not have to say
+"remind me".
+
+1. **Keep all of what they gave, now**, as a task, or a project if they
+   speak of it as more than one piece of work, by the rules of `tasks`
+   or `projects`. In the body, in their words: the idea as far as they
+   took it, any link or name, and above all why it appealed to them.
+   Later they start again from the body alone.
+2. **Its state is `paused`.** It stays out of what is on their plate.
+3. **Keep a nudge** beside the others, with the same id as the task:
+
+   ```markdown
+   ---
+   name: Build a camera for the bird box
+   state: open
+   about: interests/tasks/tasks/build-a-camera-for-the-bird-box
+   asked: "2026-12-15"
+   for: after the new year
+   ---
+
+   They said it would be lovely to watch the blue tits nest.
+   ```
+
+   `asked` is the day they set it aside, and marks the nudge as this
+   kind. `for` is when they want it back, in their words, left out if
+   they did not say.
+
+- **Ask nothing.** Not the first step, not how long it would take, not
+  when. Add nothing they did not say: no steps, no plan, no date.
+- **Look before adding.** If it is already set aside, add what is new
+  to the task's body.
+- **Say that it is kept and that it will come back.** The second half
+  is what lets them drop it: "It's kept, and I'll bring it back when
+  there's room after the new year."
+- **While the level is `off`**, keep the task and no nudge, and say
+  only that it is kept.
+
+The task is committed as its own skill says, and the nudge under
+`nudges:`.
+
+**When they come back worried.** "Oh no, the camera thing. I completely
+forgot." Find it, and say that it is kept and what is there. That is
+the answer to the worry. Do not say how long ago it was, and do not
+reassure at length: "It's all here: the link you sent, and that it was
+for watching the blue tits. Want it now, or shall I keep holding it?"
+
+**When they ask what is set aside.** At most five, a line each, with
+why in a few words, and nothing about how long any has waited.
+
+## What they answer
+
+| They say | Do |
+|---|---|
+| They pick it up, or already have | Set the nudge to `done`. An encouragement fits here, in the same reply. For something set aside, set the task to `open`, or `started` if they begin, and give them what is in its body so they start where they left off. |
+| "Not any more", "I dropped that" | Set it to `cancelled`. "Fine." and nothing else. Never nudge about that thing again. Dropping something is theirs to do, and needs no reason. For something set aside, "stop reminding me" cancels the nudge and leaves the task, and "forget the whole thing" cancels both. |
+| "Not now", "maybe", or nothing | It stays `open` and comes back later, further apart each time. Nothing to write beyond the line already added. |
+| "Quit bugging me", "enough", any sign it grated | Turn the level down one step, as below. That nudge stays `open`. |
+| "Stop telling me to slow down", "no pep talks" | That kind goes into `nudges_without`. |
+
+A nudge that was not answered is not a no. An answer may have slipped
+past someone whose attention was elsewhere. It keeps coming back, about
+monthly in the end, until they say no.
+
+## How much
+
+One setting covers every nudge in Centered. It is `nudges` in
+`settings.json`:
+
+| Level | What it is |
+|---|---|
+| `off` | Nothing is said and nothing is kept. |
+| `light` | About one nudge a fortnight at most. |
+| `usual` | About one a week at most. Where everyone starts: with no setting, this is the level. |
+| `more` | One every few days at most, for a person who wants more of a push. |
+
+It changes in conversation, a step at a time:
+
+- **They are annoyed by a nudge:** down one step, from `more` to
+  `usual`, `usual` to `light`, or `light` to `off`. Not straight to
+  `off`. One sharp answer on a hard day should not end something that
+  was helping. Say so in a few words: "Fine. I'll bring things up
+  less."
+- **"Nudge me more", "you can push harder":** up one step.
+- **"No nudges at all", "stop all of that":** `off`, at once.
+- **They ask for it back:** to the level they name, or `usual`.
+
+A kind they do not want goes in `nudges_without`, a list of kinds
+(`back`, `slow-down`, `low-energy`, `encouragement`, `set-aside`):
+
+```json
+"nudges": "light",
+"nudges_without": ["slow-down"]
+```
+
+Commit a change to either by itself, under `copy:`
+(`copy: nudges down to light`), and confirm in a few words. Say no
+nudge in the same reply, whichever way the level moved. Never ask
+which level they want, and never list the levels unless they ask what
+there is.
+
+## When they are worn out
+
+"I'm burned out." "I've got nothing left." "I can't do anything at the
+moment."
+
+Answer what they said first, as a person would, briefly. Then keep it,
+as one line in `records/personhood/nudges.jsonl`:
+
+```json
+{"at": "2026-12-15", "energy": "low", "sensitivity": "sensitive"}
+```
+
+Say no nudge in that conversation, not even a small one. They have
+just said they have nothing left, and the next sentence must not ask
+for anything.
+
+Only on what they say. Never work it out from records going quiet, and
+never ask whether they are burned out. One tired evening is not this:
+it is for someone who says things have been like this for a while, or
+uses a word of their own that means it.
+
+While `energy` is `low`:
+
+- No `back`, no `slow-down` and no `set-aside`. Nothing is kept for
+  what goes quiet: things going quiet is what rest looks like.
+  Something they set aside is still kept when they say it, and waits.
+- `low-energy` at the usual pace for their level, and `encouragement`
+  for small things.
+- Nothing else in Centered changes. What they say is kept as always.
+
+It ends when they say so ("I'm feeling more like myself"), with a line
+that has `"energy": "usual"`. Never ask whether it has ended. What went
+quiet meanwhile is looked at afresh from then on.
+
+Commit either line under `nudges:` (`nudges: they are worn out`,
+`nudges: they are feeling better`).
+
+## On a scheduled run
+
+Run the script. Keep a nudge for each thing in `keep` that fits, set
+each in `picked_up` to `done`, and commit
+(`nudges: keep a nudge back to the morning walks`). Say none.
+
+## What this skill leaves out on purpose
+
+- **A reminder on a day or at a time.** A task's `when` holds the day,
+  and a platform that has reminders rings them.
+- **A setting for one skill.** The level is for all of Centered. A
+  thing they do not want to hear about is ended by saying so.
+- **Working out how they are.** Centered goes by what the person says
+  about their energy, never by a guess.
+- **Advice.** A nudge points at something of theirs. It never suggests
+  something new.
+
+## Gotchas
+
+- **`a_lot` and a new idea.** The script may print `slow-down` in the
+  very conversation where they bring three new things. Keep the three,
+  and hold the nudge for a later conversation.
+- **`tasks` says never to bring up a task unasked.** Something set
+  aside is the one exception, because they asked for it back, and it is
+  one sentence.
+- **A chore they keep putting off is not this.** It is an ordinary
+  task. This is for what they were glad to think of.
+- **A nudge is not a question.** `system-checkup` keeps questions about
+  faults in the records and asks each once. Never say a nudge in the
+  same conversation as one of those.
+- **The file of what was said is sensitive.** It can say that a person
+  was worn out, and when. It is never shown or shared without them
+  asking.
+- **Their own words.** "Fried", "running on empty", "in a slump": keep
+  the word in the word list as `plain-text-records` describes, and use
+  it with them.
