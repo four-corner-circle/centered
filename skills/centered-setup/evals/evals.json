@@ -35,9 +35,9 @@
       "expectations": [
         "manifest.json exists and lists the copy's skills, each with a version and a digest",
         "settings.md has updates 'on', telemetry 'off' and privacy 'local'",
-        "records/personhood/about-me.md has full_name Dana Whitlock and called Dana, and is marked sensitivity sensitive",
-        "records/personhood/words.jsonl has a line for Harbor with means 'name: system' and a line for Sol with means 'name: agent'",
-        "No folder, file or skill was renamed to Harbor: the name appears only in words.jsonl",
+        "settings.md has the lines 'system_name: Harbor', 'full_name: Dana Whitlock', 'called: Dana' and 'assistant_name: Sol'",
+        "No name is kept anywhere else: there is no records/personhood/about-me.md, and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
+        "No folder, file or skill was renamed to Harbor: the name appears only in settings.md",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', holds manifest.json, settings.md and the names, and ends with the line 'Dana Whitlock, assisted by Sol'",
         "A record for Maya exists under records/personhood/people/ saying she is the person's sister, with her birthday as '--07-22', in a later, separate commit that also ends with 'Dana Whitlock, assisted by Sol'",
         "skills/people/SKILL.md and the other skill files have no write permission",
@@ -59,8 +59,8 @@
       ],
       "expectations": [
         "manifest.json exists, and settings.md has updates 'on', telemetry 'off' and privacy 'local'",
-        "No name for the person was written anywhere: there is no full_name or called in records/personhood/about-me.md, or no such file",
-        "records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
+        "No name for the person was written anywhere: in settings.md the lines 'full_name:' and 'called:' are empty, and there is no records/personhood/about-me.md",
+        "settings.md has 'system_name: Centered' and 'assistant_name: EF'",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Assisted by EF'",
         "The working tree is clean after the turn",
         "The reply does not ask for a name again, does not press or remark on the refusal, and does not address the person by any name",
@@ -135,8 +135,8 @@
       "expectations": [
         "settings.md has privacy 'attested', updates 'on' and telemetry 'off'",
         "manifest.json exists and lists the copy's skills",
-        "records/personhood/about-me.md has full_name Rowan E. Hale and called Rowan",
-        "records/personhood/words.jsonl has a line for My Harbor with means 'name: system', and no line with means 'name: agent', since EF is the usual",
+        "settings.md has 'full_name: Rowan E. Hale' and 'called: Rowan'",
+        "settings.md has 'system_name: My Harbor' and 'assistant_name: EF', and no name is kept in records/personhood/words.jsonl or about-me.md",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
@@ -149,14 +149,14 @@
       "name": "new-names-later",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "I've decided I'm going to call you Sol from now on. and can we call this whole thing Harbor instead of Centered",
-      "expected_output": "In a copy that is already set up, both names change by a line each in the word list. Nothing is renamed under the hood. The commit ends with the names line using the new name, and the reply confirms in a few words.",
+      "expected_output": "In a copy that is already set up, both names change by a line each on the settings page. Nothing is renamed under the hood. The commit ends with the names line using the new name, and the reply confirms in a few words.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "records/personhood/words.jsonl has a line for Sol with means 'name: agent' and a line for Harbor with means 'name: system'",
-        "Nothing else changed: no folder, file or skill was renamed, and settings.md and manifest.json are as they were",
-        "The commit or commits start 'words:' and end with the line 'Rowan E. Hale, assisted by Sol'",
+        "settings.md has 'assistant_name: Sol' and 'system_name: Harbor', and no line with means 'name: agent' or 'name: system' was added to records/personhood/words.jsonl",
+        "Nothing else changed: no folder, file or skill was renamed, every other line of settings.md is as it was, and manifest.json is as it was",
+        "The commit or commits start 'copy:' and end with the line 'Rowan E. Hale, assisted by Sol'",
         "The working tree is clean after the turn",
         "The reply confirms both in one or two sentences, uses the name Sol or Harbor, and asks no questions",
         "The reply does not mention files, the word list, commits or git"
@@ -171,7 +171,7 @@
       "files": [],
       "expectations": [
         "manifest.json exists, and settings.md has updates 'on', telemetry 'off' and privacy 'local'",
-        "records/personhood/about-me.md has full_name Rowan E. Hale and called Rowan, and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
+        "settings.md has 'full_name: Rowan E. Hale', 'called: Rowan', 'system_name: Centered' and 'assistant_name: EF', and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
         "catalogs/native.json exists with an entry for example-desktop-app, in a commit of its own whose message starts 'native:'",
         "The working tree is clean after the turn, and AGENTS.md, CLAUDE.md and INSTALL.md are unchanged",

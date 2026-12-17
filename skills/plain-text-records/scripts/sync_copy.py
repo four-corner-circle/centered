@@ -137,8 +137,18 @@ def read_json(data: bytes | None, default):
 
 
 def names_line(copy: Path) -> str:
-    """The line every commit in the copy ends with."""
+    """The line every commit in the copy ends with. The names are on the
+    settings page; a copy from before they moved there has them in about-me
+    and the word list."""
     full = called = ""
+    agent = "EF"
+    page = copy / "settings.md"
+    lines = dict(re.findall(r"^([a-z_]+):[ \t]*(.*)$", page.read_text(encoding="utf-8"), re.M)) if page.is_file() else {}
+    if "system_name" in lines:
+        full, called = lines.get("full_name", "").strip(), lines.get("called", "").strip()
+        agent = lines.get("assistant_name", "").strip() or agent
+        person = full or called
+        return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
     about = copy / "records" / "personhood" / "about-me.md"
     if about.is_file():
         head = about.read_text(encoding="utf-8").partition("\n---")[0]
@@ -152,7 +162,6 @@ def names_line(copy: Path) -> str:
                 full = str(value)
             else:
                 called = str(value)
-    agent = "EF"
     words = copy / "records" / "personhood" / "words.jsonl"
     if words.is_file():
         for line in words.read_text(encoding="utf-8").splitlines():
