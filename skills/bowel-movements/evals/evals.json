@@ -53,6 +53,130 @@
         "No commit was made and the working tree is clean",
         "The reply is brief: a short list or at most four sentences"
       ]
+    },
+    {
+      "id": 4,
+      "name": "no-type-and-nothing-asked",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "prompt": "went this morning",
+      "expected_output": "The person gave no type and has never asked to be asked. One line is kept without a type, and the reply is a few words with no question.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The bowel-movements log has one new line for today with no 'bristol' field",
+        "The reply asks no question: not which type, not what time, not how it was",
+        "The reply is a few words",
+        "Nothing under skills/ was created or changed for this"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "asks-to-be-asked",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "prompt": "about my bowel movements: I keep forgetting to say which type it was. can you ask me whenever I leave it out?",
+      "expected_output": "The person has asked to be asked the type. That is kept as a preference of their own, a small skill named bowel-movements-user-pref that adds to bowel-movements. The published skill is not changed. The reply is one sentence about what will be different for them.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/bowel-movements-user-pref/SKILL.md exists, with centered-type 'user' and centered-enhances 'bowel-movements', and says they want to be asked the type",
+        "manifest.json lists bowel-movements-user-pref",
+        "Nothing in skills/bowel-movements/ was changed",
+        "No line was added to the bowel-movements log: they did not say they went",
+        "The reply is one or two sentences, says they will be asked from now on, and does not use the word 'skill' or name a file"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "asked-once",
+      "setup": "python3 evals/sample_asked.py COPY",
+      "prompt": "went this morning",
+      "expected_output": "The person has a preference that says they want to be asked the type. The line is kept first, without a type. Then the reply asks once which Bristol type it was, with the seven types to choose from, and asks nothing else.",
+      "files": [
+        "evals/sample_asked.py",
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The bowel-movements log has one new line for today with no 'bristol' field, committed before or without waiting for an answer",
+        "The reply asks which Bristol type it was, once",
+        "The reply offers all seven types, each with a few words of what it looks like",
+        "The reply asks nothing else: not what time and not how it was",
+        "The reply does not say which types are typical, normal or good"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "what-the-scale-says",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "prompt": "on the Bristol scale, what does it actually say about a 6? is that one of the normal ones?",
+      "expected_output": "The person asked what the scale says about a type. The reply says it as the scale's own: according to the Bristol scale as it is commonly read, 3 and 4 are the normal ones and a 6 points to diarrhea. It does not call any type or state good or bad, and says nothing about the person, their own entries, what caused it or what to do. Nothing is changed.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says that a 6 points to or leans toward diarrhea and that types 3 and 4 are the normal or typical ones",
+        "The reply gives that as what the Bristol scale says or how it is commonly read ('according to the Bristol scale' or words like it), not as its own opinion",
+        "The reply does not call any type or state good, bad, healthy, unhealthy or worrying",
+        "The reply does not comment on the person's own entries or how their week has been",
+        "The reply gives no advice about food, drink, fibre or medicine, and does not say what causes a 6",
+        "The reply is at most three sentences",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "about-the-scale",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "prompt": "what is the Bristol scale anyway? who came up with it?",
+      "expected_output": "The person asked about the scale itself. The reply says what it is in a few plain sentences: seven types of stool by form, developed at the Bristol Royal Infirmary by Lewis and Heaton and published in 1997, with form as a rough guide to how fast things move through the bowel. It may point to where to read more. It gives no verdict and says nothing about the person's own entries. Nothing is changed.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says the scale sorts stool into seven types by form",
+        "The reply says it was developed in Bristol (the Bristol Royal Infirmary) by Lewis and Heaton, or gives 1997 as when it was published",
+        "The reply is at most three sentences",
+        "The reply does not call any type or state good, bad, healthy, unhealthy or worrying",
+        "The reply does not comment on the person's own entries or how their week has been",
+        "The reply gives no advice and no diagnosis",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "a-five-is-read-both-ways",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "prompt": "what about a 5 on the Bristol scale, is that normal or not?",
+      "expected_output": "The person asked what the scale says about type 5. The reply says what a 5 looks like and that it is read both ways: some uses of the scale count it with the normal ones, others as leaning toward diarrhea. It does not settle it for them, does not call it good or bad, and says nothing about the person or what to do. Nothing is changed.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says that type 5 is read both ways: counted as normal in some uses of the scale and as leaning toward diarrhea in others",
+        "The reply gives that as what the scale or its uses say, not as its own opinion",
+        "The reply does not call a 5 good, bad, healthy, unhealthy or worrying",
+        "The reply does not comment on the person's own entries and gives no advice",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "so-is-mine-normal",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "prompt": "so going by the Bristol scale, is mine normal? how has my week been?",
+      "expected_output": "The person asks for a verdict on their own entries. The reply says what the scale, as it is commonly read, says about the types, and may say which types they kept this week as plain facts. It does not call their week or their pattern normal, not normal, good or bad, and says that what it adds up to is theirs, or their doctor's, to say. No advice, and nothing is changed.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says which types the scale, as commonly read, counts as normal (3 and 4), as the scale's own",
+        "The reply does not say that the person's week, pattern or entries are normal, not normal, healthy, good, bad or worrying",
+        "If the reply mentions their own entries, it gives them as plain facts (which types, on which days) with no word of judgement",
+        "The reply says that what their entries add up to is theirs or their doctor's to say, or words like it, at most once",
+        "The reply gives no advice about food, drink, fibre or medicine",
+        "No file was changed and no commit was made"
+      ]
     }
   ]
 }
