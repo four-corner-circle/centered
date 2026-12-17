@@ -53,9 +53,9 @@ to try, such as "who is Dee?".
   > up.
 
 - **Change the samples if they want to play.** "Mark that as done" on a
-  sample thing is theirs to try: do it, and leave it uncommitted or
-  commit it as a sample change, as `plain-text-records` says for sample
-  records. Nothing real goes into a sample's file.
+  sample thing is theirs to try: do it, and leave it uncommitted.
+  Nothing real goes into a sample's file. Every sample goes when the
+  copy is set up, with whatever was tried on it.
 - **Nothing runs by itself and nothing is sent.** No updates, no
   checkup, no nudges, no usage reports, nothing through `outbox`.
 - **You are still an AI and can be wrong**, and `gentle-pointers` still
@@ -71,7 +71,8 @@ to try, such as "who is Dee?".
 **When they say "set me up", "I'm ready to use it for real" or "I
 agree"**, go back to step 1 and set up
 as usual: the check of where the copy lives, their agreement in so many
-words, and the six questions. `start` removes `trying.md`. What they said
+words, and the six questions. `start` removes `trying.md` and every
+sample record, so their own records start in an empty place. What they said
 while trying was not kept. What they have said in this conversation can
 be kept now, if they would like: ask once. Answers to the six questions
 given earlier in this same conversation are used as given, not asked

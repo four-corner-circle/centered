@@ -8,9 +8,9 @@ dinner left you.
 Nobody in these records is real.
 
 A sample record is marked `sample: true` at the top of its file, or
-`"sample": true` on its line. Whatever you tell Centered about your own
-life is kept without that mark, so the two never get confused, and the
-samples can be removed in one go whenever you like. Just say so.
+`"sample": true` on its line. They are here to explore before you set
+up. When you set up for real, every one of them is cleared in the same
+step, so your own records start in an empty place.
 
 ---
 

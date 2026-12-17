@@ -14,7 +14,7 @@ theirs when the `centered-setup` skill has run.
 | `catalogs/` | `centered.json`, the latest list of published skills this copy has seen. It is how a copy can tell what has been published since. | The `skill-updates` skill. |
 | `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. It is how Centered avoids building what is already there. It never leaves the copy. | The `native-skill-discovery` skill. |
 | `skills/` | The skills themselves: every published skill from the start, those published since as updates bring them, and the person's own user skills. Every skill but a user skill is read-only. | Updates, and the person's own user skills. |
-| `records/` | Everything the person has told Centered. A fresh copy starts with sample records in it. | The person, by talking. |
+| `records/` | Everything the person has told Centered. Before setup it holds invented sample records; setup clears them. | The person, by talking. |
 | `set-aside/` | Present only if a published skill, or one of the pages that come with the copy, was changed by hand: one plain file for each such change, showing what was changed, kept when the skill or page was put back as published. A file leaves once the change has become a skill or a standing instruction of the person's own, or they say it does not matter. | The `skill-updates` skill. |
 | `outbox/` | Present only while something is queued for the people who make Centered: a fault in a skill, an idea, a comment, or a change the person made to a published skill. One plain file for each, holding exactly what will be posted and nothing from their records. A file is here only once the person has seen it and said yes, and leaves when it is posted. Drafts are in `reports/drafts/`, what went is in `reports/sent/` with where it is, and what they decided against is in `reports/not-sent/`. [`issues.md`](issues.md) has the whole path. | The `outbox` skill, and `skill-updates` for an offered change. |
 | `reports/improvement/` | Improvement reports, if the person agreed to send them: one plain file for each, holding exactly what was or would be sent. [`usage-report.md`](usage-report.md) shows an invented one. | The `improvement-reports` skill. |
@@ -72,12 +72,10 @@ said again.
 ## Sample records
 
 Centered comes with a small set of invented records in `records/`, so that
-a person can try it before any of it is about them. Each is marked
-`sample: true`. What the person records about their own life is never
-marked, so the samples can be removed in one go at any time, leaving
-everything of theirs in place. Nothing removes them until the person says
-they are ready; then one script takes out every marked file and line, in
-one commit, and the history keeps them. See
+a person can explore before any of it is about them. Each is marked
+`sample: true`. They are only there until the copy is set up: setup
+removes every marked file and line in the same step, and the history
+keeps them. A person's own records never sit beside invented ones. See
 [`records/README.md`](../records/README.md).
 
 ## Settings

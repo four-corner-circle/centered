@@ -62,7 +62,7 @@ added only when nothing existing fits.
 |---|---|
 | [`skills/`](skills/) | Every published skill, one folder each, with an index |
 | [`drafts/`](drafts/) | Skills still being worked out. A draft is in no list and reaches no copy |
-| [`records/`](records/) | Invented sample records to try things on. In your own copy, this is where your records live |
+| [`records/`](records/) | Invented sample records to explore before you set up. Setup clears them, and your own records then live here |
 | [`docs/how-to-help.md`](docs/how-to-help.md) | How to help without being a developer: the few words to learn, and how a skill gets made |
 | [`docs/at-your-own-risk.md`](docs/at-your-own-risk.md) | What Centered is not: a doctor, a lawyer or any other professional. What you accept before your copy is set up |
 | [`docs/contributor-agreement.md`](docs/contributor-agreement.md) | The formal agreement for anything sent to Centered, adapted from the Apache contributor agreement |
@@ -101,15 +101,16 @@ and tell it to read that page and set you up. In short:
    INSTALL.md in this repository and set me up." It tells you once what you
    are accepting by using Centered, which
    [`docs/at-your-own-risk.md`](docs/at-your-own-risk.md) sets out in full,
-   and asks six short things. If you would rather look round before
-   agreeing, say "just let me try it" and explore with the sample records.
+   and asks whether you are ready to start or would rather explore
+   with sample data first. To explore, say "just let me try it".
    The six things are:
    what to call the system, your full name, what to call you, what you would
    like to call it, whether skills should keep themselves up to date, and
    whether anything may be sent back to the people who make Centered. Any of
    them can be changed later, just by saying so.
-3. **Try it, then start for real.** Your copy comes with invented sample
-   records to try things on. When you are ready, say "clear the samples".
+3. **Start for real whenever you are ready.** If you chose to explore
+   first, say "set me up" when you have seen enough. The sample records
+   are cleared at that moment, so your own start in an empty place.
 
 Three things hold from the start:
 

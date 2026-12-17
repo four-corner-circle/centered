@@ -50,10 +50,10 @@ you, once and briefly, what you are accepting by using Centered: it is an
 AI and not a doctor, a lawyer or any other professional, it can be wrong,
 and you use Centered and keep your copy private at your own risk.
 [`docs/at-your-own-risk.md`](docs/at-your-own-risk.md) has all of it, and
-nothing is set up unless you say "I agree". If you would rather look
-round first, say "just let me try it": you can explore with the sample
-records, nothing of yours is kept, and the assistant tells you what it
-would have done. In the same message it asks six
+nothing is set up unless you say "I agree". It asks whether you are
+ready to start or would rather explore first. To explore, say "just let
+me try it": you look round with invented sample data, nothing of yours
+is kept, and the assistant tells you what it would have done. In the same message it asks six
 short things: what to call the system, your full name, what to
 call you, what you would like to call it, whether skills should keep
 themselves up to date, and whether anything may be sent back to the people
@@ -82,17 +82,14 @@ does not, the assistant will tell you the one line to begin with.
 
 ### The sample records
 
-Your copy starts with a small set of invented records, so that you can try
-things before any of it is about you: ask who Dee is, or what is still open
-with her. Each is marked as a sample. What you tell it about your own life
-is never marked, so the two do not get mixed up.
+Centered comes with a small set of invented records, so that you can
+explore before any of it is about you: ask who Dee is, or what is still
+open with her. When the assistant asks whether you are ready to start,
+say "just let me try it" to look round with them first. Nothing you say
+while exploring is kept.
 
-When you are ready to use it for real, say so:
-
-> Clear the samples. I'm ready to use this for real.
-
-Every sample goes in one step, and everything of yours stays exactly as it
-was. Nothing clears them until you ask.
+When you set up for real, the samples are cleared in the same step. Your
+own records start in an empty place and never sit beside invented ones.
 
 ### Later
 

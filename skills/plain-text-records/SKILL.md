@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
   centered-type: core
 ---
 
@@ -265,7 +265,7 @@ Commit under the area `about-me`.
 | Field | Use |
 |---|---|
 | `name` | The plain name of the thing. |
-| `sample: true` | Marks an invented record that came with Centered. See [Sample records](#sample-records). |
+| `sample: true` | Marks an invented record that came with Centered. Never written in a copy that is set up. See [Sample records](#sample-records). |
 | `sensitivity: sensitive` | Add only when the person says so, or the content plainly is: health, grief, conflict, someone else's secret. Every record is private already. This marks the ones that need extra care before they appear in anything shown or shared. |
 
 Dates are quoted strings: `"2026-08-30"`, or `"2026-08"` or `"2026"` when
@@ -311,24 +311,17 @@ are. It does not add states.
 
 ## Sample records
 
-A fresh copy of Centered comes with a small set of invented records, so
-that a person can try things before any of it is about them. Each one is
-marked: `sample: true` in a thing's frontmatter, `"sample": true` on a log
-or word line. Nobody in them is real.
+Centered comes with a small set of invented records, so that a person
+can explore before any of it is about them. Each one is marked:
+`sample: true` in a thing's frontmatter, `"sample": true` on a log or
+word line. Nobody in them is real.
 
-Read [references/sample-records.md](references/sample-records.md) before
-you answer from a marked record or write to one, when something the
-person says could be about one, and when they say they are ready to
-clear them ("clear the samples", "I'm ready to use this for real"). Two
-rules hold even before you have read it:
-
-- **Something real never goes into a sample thing's file.** What the
-  person tells you about their own life is recorded without the mark, in
-  a record of its own.
-- **The samples are never cleared, and clearing is never offered, unless
-  the person asks.**
-
-Once no record carries the mark, none of this applies.
+They are only there in a copy that is not set up yet. Setup removes
+every one, so a person's own records never sit beside them. Read
+[references/sample-records.md](references/sample-records.md) before you
+answer from a marked record. If a set-up copy still holds marked
+records, the person may ask for them to go ("clear the samples"); that
+page says how.
 
 ## What not to store
 
@@ -365,7 +358,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.12.0
+Skill: plain-text-records 0.13.0
 
 Rowan E. Hale, assisted by EF
 ```

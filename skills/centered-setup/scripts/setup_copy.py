@@ -40,6 +40,8 @@ Run from anywhere inside the copy.
         catalogs/, where a personal copy keeps its lists of available skills.
         Keep the names the person gave on settings.md. A name that is left
         out takes the usual one ("Centered", "EF").
+        Remove the invented sample records, so that a copy in use starts
+        empty; "samples_cleared" says how many went.
         Make the files of every skill read-only, since the skills a copy
         starts with change only by update. Refuses unless "look" finds the
         place safe for private records. Makes no commit.
@@ -653,6 +655,16 @@ def main() -> int:
     tried = (root / TRYING).is_file()
     if tried:
         (root / TRYING).unlink()
+    # A copy in use starts empty: the invented samples go now, in the same step.
+    cleared = {"files": 0, "lines": 0}
+    dropper = root / "skills" / "plain-text-records" / "scripts" / "drop_samples.py"
+    if dropper.is_file():
+        done = subprocess.run([sys.executable, str(dropper)], cwd=root, capture_output=True, text=True)
+        try:
+            said = json.loads(done.stdout)
+            cleared = {"files": said.get("files", 0), "lines": said.get("lines", 0)}
+        except ValueError:
+            pass
     for entry in manifest["skills"]:
         read_only(root / "skills" / entry["name"])
     for page in pages:
@@ -664,6 +676,7 @@ def main() -> int:
                 "set_up": True,
                 "wrote": wrote,
                 "removed": ["skills/catalog.json", *([TRYING] if tried else [])],
+                "samples_cleared": cleared,
                 "settings": read_settings(root),
                 "skills_read_only": len(manifest["skills"]),
                 "pages_read_only": len(pages),

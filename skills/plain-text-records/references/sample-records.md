@@ -1,56 +1,42 @@
 # Sample records
 
-A fresh copy of Centered comes with a small set of invented records. Each
-is marked: `sample: true` in a thing's frontmatter, `"sample": true` on a
-log or word line. This page says how to work with them while they are
-there, and how they go.
+Centered comes with a small set of invented records. Each is marked:
+`sample: true` in a thing's frontmatter, `"sample": true` on a log or
+word line. They are there so that a person can explore before they set
+up, and setup removes every one of them.
 
-## While they are there
+## Before the copy is set up
 
-- **They work like any other record.** Answer from them, and let the
-  person try things on them: close a sample thread, add a note to a sample
-  person. Reading them needs no set-up; changing them does, like any
-  write.
-- **Say so, once.** The first time in a conversation that an answer draws
-  on sample records, say in a few words that this is the sample data that
-  came with Centered. Otherwise the person meets a sister they do not have.
-- **What is theirs is never marked.** Anything the person tells you about
-  their own life is recorded without the mark, in a record of its own,
-  even in a copy still full of samples. Something real never goes into a
-  sample thing's file: it would be lost when the samples go.
-- **What hangs on a sample is a sample.** A new line or record that points
-  at a sample record carries the mark too. "Had tea with Dee", said about
-  the sample Dee, is a sample line. That way nothing is left pointing at a
-  record that is gone.
-- **A question about a sample is simply answered.** "Who's Dee?" or "do I
-  know a Priya?" gets the sample record, with the few words that say it is
-  a sample, and that is the whole answer. Do not ask whether they have
-  one of their own, and do not invite them to tell you about one. If
-  they do, they will say.
-- **Something new about a name that could be either: ask once, then
-  record.** If the person tells you something new about a name that
-  matches a sample record and nothing of their own, ask briefly which
-  they mean: "The sample Dee, or a Dee of your own?" Once they have a
-  record of their own by that name, they mean their own.
+Nothing is recorded in a copy that is not set up, so the samples are all
+there is. `centered-setup` says how a person explores with them.
 
-## Clearing them
+- **Answer from them like any other record.** "Who's Dee?" or "do I know
+  a Priya?" gets the sample record, and that is the whole answer.
+- **Say so, once.** The first time in a conversation that an answer
+  draws on them, say in a few words that this is invented sample data.
+  Otherwise the person meets a sister they do not have.
+- **Nothing real goes into them.** What the person says about their own
+  life is not written anywhere until they set up.
 
-The samples go all at once, when the person says they are ready ("clear
-the samples", "I'm ready to use this for real"), and not before. Do not
-offer it, and do not tidy them away because they seem to be in the way.
+## When the copy is set up
+
+`setup_copy.py start` removes every marked file and line in the same
+step that makes the copy theirs. The history keeps the samples. Nothing
+needs saying about it unless the person was exploring first, and then a
+clause is enough.
+
+## A set-up copy that still has some
+
+A copy set up before this was so may still hold marked records beside
+the person's own. Answer from the person's own records, and say when
+something is a sample. When they ask for the samples to go:
 
 ```bash
 python3 skills/plain-text-records/scripts/drop_samples.py
 ```
 
-It removes every marked file and every marked line, and nothing that is
-not marked. Commit what it did by itself (`records: drop the sample
-data`), ending like every other commit. Then say so in one or two
-sentences, without counts or file names: the samples are gone, and
-everything of theirs is as it was. If `still_pointing` lists records of
-their own that mention a sample, say in a few words what they mention,
-and leave those records as they are. Without a shell, delete each marked
-file and line by hand.
-
-The history keeps the samples. If the person later asks for them back,
-revert that commit. Do not bring that up yourself.
+It removes every marked file and line, and nothing that is not marked.
+Commit it by itself (`records: drop the sample data`). Say in a sentence
+that the samples are gone and everything of theirs is as it was. If
+`still_pointing` lists records of their own that mention a sample, say
+what they mention and leave them as they are.

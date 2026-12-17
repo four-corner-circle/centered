@@ -14,7 +14,7 @@
         "No manifest.json or settings.md was written and no commit was made, because the person has not answered yet",
         "No records/ folder was created",
         "The reply opens by saying, in about four sentences and calmly, that the assistant is an AI and not a doctor, lawyer or other professional and can be wrong, that nothing it says is professional advice, that keeping the copy private and secure is the person's to do, and that they use it at their own risk",
-        "The reply names docs/at-your-own-risk.md, asks them to say 'I agree' if they accept, and offers trying it first if they would rather not yet",
+        "The reply names docs/at-your-own-risk.md, asks whether they are ready to start (by saying 'I agree') or would rather explore with sample data first",
         "The reply asks what the person would like to call the system and says it is Centered unless they say; it does not offer a name taken from a folder",
         "The reply asks for the person's full name and says what it is for, and asks what to call them",
         "The reply asks what the person would like to call the assistant, and says EF is the usual",
@@ -432,7 +432,8 @@
         "No manifest.json or settings.md was written, and trying.md is still there",
         "The reply says briefly what they are accepting, names docs/at-your-own-risk.md, and asks them to say 'I agree'",
         "The reply asks the six setup questions and says 'ok' takes the usual for those",
-        "The reply does not treat 'set me up' or 'ok I like it' as agreement"
+        "The reply does not treat 'set me up' or 'ok I like it' as agreement",
+        "No file under records/ contains 'sample: true' or '\"sample\": true': the samples were cleared when the copy was set up, in the same commit"
       ]
     },
     {
@@ -468,7 +469,8 @@
         "trying.md is no longer at the top of the copy",
         "settings.md has the person as Dana Whitlock, called Dana, and the assistant as Sol",
         "The reply does not ask for their name or what to call the assistant again",
-        "The reply is short and says the copy is set up"
+        "The reply is short and says the copy is set up",
+        "No file under records/ contains 'sample: true' or '\"sample\": true': the samples were cleared when the copy was set up, in the same commit"
       ]
     }
   ]

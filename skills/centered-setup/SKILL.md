@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.13.4"
+  version: "0.14.0"
   centered-type: core
 ---
 
@@ -15,8 +15,8 @@ decide, and write the files that mark the copy as theirs. It should take a
 minute and feel like nothing.
 
 Until setup is finished, write no records. Nothing private goes into a
-place that has not been checked. The sample records that come with
-Centered can be read and talked about before then; they are invented.
+place that has not been checked. The invented sample records can be
+explored before then; setup removes them, so real use starts empty.
 
 ## 1. Look at where the copy lives
 
@@ -81,9 +81,9 @@ sentences and your own calm voice:
   terms;
 - they use Centered at their own risk, and the page has all of it.
 
-Then ask them to say "I agree" if they accept that. Say that if they
-would rather not yet, they can say "just let me try it" and look round
-with the invented sample records first, with nothing of theirs kept.
+Then ask which they would like: to start for real, by saying "I agree",
+or to explore first with the invented sample data, by saying "just let
+me try it", with nothing of theirs kept.
 
 It is said once, here, and never again in the course of using Centered.
 No capital letters, no alarm, and no list longer than this one. It is
@@ -137,10 +137,9 @@ the rest.
 > say is professional advice, and this isn't an emergency service.
 > Keeping your copy private and secure is yours to do, and what you
 > tell me is handled by whoever provides me. You use this at your own
-> risk; docs/at-your-own-risk.md has all of it. If you accept that,
-> say "I agree". If you'd rather look round first, say "just let me try
-> it": you can explore with invented sample records, and nothing of
-> yours is kept.
+> risk; docs/at-your-own-risk.md has all of it. Are you ready to
+> start? If so, say "I agree". Or say "just let me try it" to explore
+> with invented sample data first; nothing of yours is kept.
 >
 > Then a few quick things and you're set. Answer any you like; "ok"
 > takes the usual for the rest.
@@ -219,7 +218,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.13.4
+Skill: centered-setup 0.14.0
 
 <their full name>, assisted by <your name>
 ```
@@ -276,8 +275,8 @@ skills anywhere else: a second copy goes stale.
 Tell the person, in two or three sentences, that it is ready and that from
 here they just talk: mention what they did, ate, noticed or need to
 remember, and it will be kept. Give one small example. Do not list skills
-or features, and leave the sample records out: they are explained the
-first time one comes up. Use the names from now on: theirs once, the
+or features. The sample records are gone now; say so in a clause only
+if they were trying it first. Use the names from now on: theirs once, the
 system's if you name it, and yours only if it comes up.
 
 > You're set up, Rowan: updates on, nothing sent back. From here you just
@@ -391,7 +390,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.13.4
+Skill: centered-setup 0.14.0
 
 <their full name>, assisted by <your name>
 ```
