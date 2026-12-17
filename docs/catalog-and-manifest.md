@@ -75,10 +75,21 @@ the copy was made, and of a newer version of one it holds.
       "digest": "sha256:…"
     },
     {
-      "name": "reading-list-user",
+      "name": "sourdough-bakes-user",
       "type": "user",
       "version": "0.1.0",
       "source": "local"
+    },
+    {
+      "name": "skill-name-user",
+      "type": "user",
+      "version": "0.1.0",
+      "source": "local",
+      "copy_of": {
+        "name": "skill-name",
+        "version": "0.1.0",
+        "digest": "sha256:…"
+      }
     }
   ],
   "removed": ["skill-the-person-had-removed"],
@@ -99,6 +110,7 @@ the copy was made, and of a newer version of one it holds.
 | `name`, `type`, `version` | As in the catalog. |
 | `source` | The repository the skill was installed from, or `local` for a user skill. |
 | `digest` | The fingerprint recorded when the skill was installed or last updated. User skills have none: they are yours to change. |
+| `copy_of` | Only in a user skill that is the person's own copy of a published skill: that skill's name, and its version and fingerprint when the copy was last in step with it. The copy's own `version` is the same version. |
 | `removed` | Names of published skills the person asked to have removed. An update does not bring one back. Left out when empty. |
 | `pages` | The pages that came with the copy, each with the repository it came from and the fingerprint recorded when it arrived or was last updated. |
 
@@ -115,6 +127,12 @@ copy is set up.
 - **Noticing a changed skill.** Core, interest and shared skills are not
   edited in a personal copy. If an installed skill's files no longer match
   the `digest` in the manifest, it has been changed.
+- **Keeping a person's own copy in step.** When a published skill's
+  fingerprint differs from the one under `copy_of`, the skill has changed
+  since the copy was last in step. What changed is folded into the copy.
+  When the copy and the published skill say the same, the copy is
+  removed. See
+  [A person's own copy of a published skill](skills.md#a-persons-own-copy-of-a-published-skill).
 - **Keeping the first pages current.** A page has an update when its
   `digest` in the published catalog differs from the one in the
   manifest. If the page in the copy no longer matches the manifest, it has

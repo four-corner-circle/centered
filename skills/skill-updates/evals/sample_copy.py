@@ -13,7 +13,7 @@
 """Build a sample personal copy of Centered, and sample places to update it from.
 
     python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL [--put-back]] [--with SKILL]
-                           [--removed SKILL] [--formerly]
+                           [--removed SKILL] [--formerly] [--own-copy aside|in|clash]
                            [--shipped-samples] [--newer-page] [--edit-page] [--own-page]
                            [--remote kept|new|gone] [--elsewhere newer|both|clash]
 
@@ -54,6 +54,18 @@ The sample skills exist only for testing. Nobody in the records is real.
                   skills name centered-interests as their source, "music"
                   and "television" never arrived, and catalogs/ holds a
                   list for each of the three repositories
+  --own-copy aside|in|clash
+                  the person has people-user, a copy of the people skill
+                  that is theirs, made after the copy was set up and
+                  changed in one place:
+                    aside  a section on where someone lives, in a part of
+                           the skill that the published one has not
+                           changed since
+                    in     the same section on how a name is said that
+                           the published skill has since gained
+                    clash  a section of their own on how a name is said,
+                           in the same place as the published one and
+                           worded differently (it keeps `sounds_like`)
   --shipped-samples
                   the copy still holds the sample records that come with
                   Centered, and beside them two records of the person's own:
@@ -189,6 +201,26 @@ said: shiv-AWN
 
 Use it when reading a name aloud. Never guess a pronunciation.
 """
+
+OWN_LIVES_SECTION = """
+## Where they live
+
+When the person says where someone lives, keep the town in `lives_in`.
+Keep a street address only if they ask for it to be kept.
+"""
+
+OWN_NAME_SECTION = """
+## How a name is said
+
+When the person tells you how someone's name is said, keep it in
+`sounds_like`, spelled the way it sounds to them.
+"""
+
+OWN_COPY = {
+    "aside": "People can have the town they live in kept.",
+    "in": "How a name is said can be kept.",
+    "clash": "How a name is said can be kept, spelled the way it sounds.",
+}
 
 NEWER_PAGE_LINE = "- A list the person reads is short enough to take in at a glance.\n"
 
@@ -407,6 +439,7 @@ def main() -> int:
     parser.add_argument("--removed", metavar="SKILL", action="append", default=[],
                         help="a sample skill the person had removed")
     parser.add_argument("--formerly", action="store_true", help="set up when there were three repositories")
+    parser.add_argument("--own-copy", choices=sorted(OWN_COPY), help="the person has a changed copy of people")
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
     parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
     parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
@@ -500,6 +533,18 @@ def main() -> int:
         for name in args.removed:
             run([*sync, "remove", name], copy)
             keep(copy, f"skills: remove {name}\n\nSkill: skill-updates {updates}", "2026-11-24T18:00:00-05:00")
+        if args.own_copy:
+            run([*sync, "copy", "people"], copy)
+            own = copy / "skills" / "people-user" / "SKILL.md"
+            text = own.read_text(encoding="utf-8")
+            if args.own_copy == "aside":
+                text = text.replace("\n## Find the person first\n", OWN_LIVES_SECTION + "\n## Find the person first\n", 1)
+            else:
+                text += NAME_SECTION if args.own_copy == "in" else OWN_NAME_SECTION
+            own.write_text(text, encoding="utf-8")
+            maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
+            keep(copy, f"skills: change people-user\n\n{OWN_COPY[args.own_copy]}\n\nSkill: skill-maker {maker}",
+                 "2026-11-22T20:10:00-05:00")
         if args.edit:
             edited = copy / "skills" / args.edit / "SKILL.md"
             edited.chmod(0o644)  # a published skill is read-only; the person forced the change

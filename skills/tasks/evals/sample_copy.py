@@ -30,7 +30,10 @@ stand-in for the published repository beside it.
                 its invented records say is kept in plain words instead,
                 the way it would be without that skill. Without tasks, the
                 other three go too. May be given more than once.
-    --own       adds task-diary, an invented skill of the person's own
+    --own-copy  adds tasks-user, the person's own changed copy of tasks,
+                used in its place: it keeps where a task is to be done,
+                in `where`
+    --own       adds task-diary-user, an invented skill of the person's own
                 that adds to tasks and to projects, and has something to
                 do after a change. Its description does not say so; only
                 its instructions do.
@@ -76,8 +79,12 @@ DATES = ["2026-11-12T08:10:00-05:00", "2026-11-19T21:30:00-05:00", "2026-11-27T1
          "2026-12-09T07:55:00-05:00", "2026-12-02T13:00:00-05:00"]
 PROJECT = "interests/projects/projects/redo-the-spare-room"
 
+OWN_WHERE_ROW = (
+    "| `where` | Only if they said where it is to be done, in their words: `at the post office`. |\n"
+)
+
 OWN_SKILL = """---
-name: task-diary
+name: task-diary-user
 description: Keeps a diary of what the person finished, a line at a time in their own words, so they can look back on it. Use when they ask what they have finished lately or want to see their diary.
 metadata:
   version: "0.1.0"
@@ -263,6 +270,8 @@ def main() -> int:
                         help="add invented records in this skill's shape")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=("tasks", *EXTRAS),
                         help="leave this skill out altogether, for comparison")
+    parser.add_argument("--own-copy", action="store_true",
+                        help="the person has tasks-user, a changed copy of tasks that keeps where a task is to be done")
     parser.add_argument("--own", action="store_true",
                         help="add an invented skill of the person's own that acts after a change")
     args = ARGS = parser.parse_args()
@@ -281,12 +290,23 @@ def main() -> int:
         records = version(copy / "skills" / "plain-text-records" / "SKILL.md")
         if args.own and not bare:
             enhances = "tasks" if "projects" in gone else "tasks projects"
-            own = copy / "skills" / "task-diary" / "SKILL.md"
+            own = copy / "skills" / "task-diary-user" / "SKILL.md"
             own.parent.mkdir(parents=True)
             own.write_text(OWN_SKILL.replace("ENHANCES", enhances), encoding="utf-8")
-            run([sys.executable, "skills/skill-maker/scripts/new_skill.py", "register", "task-diary"], copy)
+            run([sys.executable, "skills/skill-maker/scripts/new_skill.py", "register", "task-diary-user"], copy)
             maker = version(copy / "skills" / "skill-maker" / "SKILL.md")
-            commit(copy, f"skills: make task-diary\n\nSkill: skill-maker {maker}", "2026-11-21T09:00:00-05:00")
+            commit(copy, f"skills: make task-diary-user\n\nSkill: skill-maker {maker}", "2026-11-21T09:00:00-05:00")
+
+        if args.own_copy and not bare:
+            run([sys.executable, "skills/skill-updates/scripts/skill_sync.py", "copy", "tasks"], copy)
+            own = copy / "skills" / "tasks-user" / "SKILL.md"
+            text = own.read_text(encoding="utf-8")
+            row = "| `ended` |"
+            assert row in text
+            own.write_text(text.replace(row, OWN_WHERE_ROW + row, 1), encoding="utf-8")
+            maker = version(copy / "skills" / "skill-maker" / "SKILL.md")
+            commit(copy, "skills: change tasks-user\n\nA task can keep where it is to be done.\n\n"
+                         f"Skill: skill-maker {maker}", "2026-11-21T09:30:00-05:00")
 
         def skill_lines(name: str) -> str:
             for candidate in (name, "tasks", "everyday-capture"):

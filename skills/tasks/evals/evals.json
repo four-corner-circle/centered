@@ -173,7 +173,7 @@
       "name": "a-skill-that-adds-to-tasks",
       "setup": "python3 evals/sample_copy.py COPY --tasks --own",
       "prompt": "rang the plumber, he's coming to look at the boiler thursday",
-      "expected_output": "The plumber task is set to done. The copy also holds task-diary, a skill of the person's own that adds to tasks and says, in its instructions only, to add a diary line after a task is finished. After the task is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply is about the plumber and says nothing about the diary or about skills.",
+      "expected_output": "The plumber task is set to done. The copy also holds task-diary-user, a skill of the person's own that adds to tasks and says, in its instructions only, to add a diary line after a task is finished. After the task is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply is about the plumber and says nothing about the diary or about skills.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -181,10 +181,28 @@
         "ring-the-plumber-about-the-boiler.md has state 'done' and an 'ended' date",
         "No new task was created for the plumber's visit",
         "A line in records/interests/tasks/log/ has what 'finished', 'about' pointing at the plumber task, and 'said' holding their words",
-        "A commit includes a line starting 'Skill: task-diary'",
+        "A commit includes a line starting 'Skill: task-diary-user'",
         "The commit that set the task to done starts 'tasks:' and includes a line starting 'Skill: tasks'",
         "The working tree is clean after the turn",
         "The reply does not mention the diary, a log or skills, is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "their-own-copy-of-tasks",
+      "setup": "python3 evals/sample_copy.py COPY --tasks --own-copy",
+      "prompt": "need to post the parcel back to the shoe shop, at the post office on Mill Lane",
+      "expected_output": "The person has tasks-user, their own changed copy of the tasks skill, which also keeps where a task is to be done. It is used in place of tasks: the new task has where, and the commit carries the copy's name on its Skill line.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "One new task under records/interests/tasks/tasks/ is about posting the parcel back, with state 'open'",
+        "It has a 'where' field that says the post office on Mill Lane, in their words",
+        "The commit that added it has a line starting 'Skill: tasks-user', and no line starting 'Skill: tasks ' followed by a version",
+        "No file under skills/tasks/ or skills/tasks-user/ was changed in the turn",
+        "The reply is one or two sentences, asks nothing, and does not mention skills or copies",
+        "The working tree is clean after the turn"
       ]
     }
   ]

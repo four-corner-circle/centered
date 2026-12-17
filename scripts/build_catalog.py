@@ -154,6 +154,8 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
         )
     elif name != skill_dir.name:
         problems.append(f"name '{name}' does not match folder '{skill_dir.name}'")
+    elif name.endswith(("-user", "-user-pref")):
+        problems.append("a name ending in -user or -user-pref is kept for a person's own skills")
 
     description = front.get("description")
     if not isinstance(description, str) or not description.strip():

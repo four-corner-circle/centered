@@ -3,7 +3,7 @@ name: skill-finder
 description: Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   centered-type: core
 ---
 
@@ -32,8 +32,9 @@ closing" said about a factory.
 
 When more than one fits, the kind decides: `user` first, then `shared`,
 `interest`, `core`, and last the platform's own built-in skills. A skill
-whose metadata says `centered-overrides` another is used in its place;
-one that says `centered-enhances` another is used together with it.
+whose metadata says `centered-overrides` another is the person's own
+copy of it and is used in its place; one that says `centered-enhances`
+another is used together with it.
 
 **2. Skills published since this copy last looked.** New skills are
 published over time, and one arrives with the routine check that the
@@ -69,7 +70,7 @@ changed:
 ```
 skills: add houseplants
 
-Skill: skill-finder 0.3.0
+Skill: skill-finder 0.3.1
 ```
 
 Then read it and follow it. If it enhances a skill that was removed too,
@@ -155,8 +156,8 @@ GitHub connection, and the skills already in the copy are used as usual.
 ## Gotchas
 
 - **Do not edit a published skill.** Core, interest and shared skills
-  change only by update. A change the person wants is made as a user skill
-  that overrides or enhances the original.
+  change only by update. A change the person wants is made as a skill of
+  their own, as `skill-maker` describes.
 - **One interest, one folder.** Check which folder under
   `records/interests/` a skill expects. If the first records went into a
   differently named folder, move them as part of reshaping.

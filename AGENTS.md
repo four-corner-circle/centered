@@ -44,10 +44,17 @@ Look for `manifest.json` at the top of the repository.
    happening, and not before.
 4. When the person mentions anything about their life, a skill almost
    certainly covers it. If none seems to, `everyday-capture` does.
-5. A skill whose `centered-overrides` names another is used in its
-   place. One whose `centered-enhances` names another adds to it. Each
-   time you are about to use a skill, look down the list from step 3
-   for skills that add to it:
+5. A skill whose `centered-overrides` names another is the person's
+   own changed copy of it, such as `tasks-user` for `tasks`. It is used
+   in the other's place wherever that one is called for, and its name
+   goes on the `Skill:` line. Four skills keep this copy private and in
+   step, and are only ever used as published, whatever another skill
+   says: `centered-setup`, `plain-text-records`, `privacy-guard` and
+   `skill-updates`.
+
+   A skill whose `centered-enhances` names another adds to it, and to a
+   copy used in its place. Each time you are about to use a skill, look
+   down the list from step 3 for skills that add to it:
    - One of the person's own (`centered-type: user`): read the whole of
      it now, every time, whatever its description says. It is their way
      of doing that thing, and what it asks for may only be in its

@@ -84,10 +84,20 @@ A skill's name:
 - says what the skill is for, in plain words, and is specific enough not to
   be mistaken for a native skill.
 
-A skill that overrides or enhances another does not have to share its name.
-Where it otherwise would, add its own kind to the end: `-user`, `-shared`
-or `-interest`. For example, a personal variation of a skill named
-`reading-list` would be `reading-list-user`.
+A published skill that overrides or enhances another does not have to
+share its name. Where it otherwise would, add its own kind to the end:
+`-shared` or `-interest`.
+
+A skill of a person's own always ends in `-user`, so that it is seen at a
+glance to be theirs and can never clash with a skill published later. No
+published skill has a name that ends in `-user` or `-user-pref`. The name
+also says which of three things it is:
+
+| Name | What it is |
+|---|---|
+| `reading-list-user` | Their changed copy of the published skill `reading-list`, used in its place. See [A person's own copy of a published skill](#a-persons-own-copy-of-a-published-skill). |
+| `reading-list-user-pref` | Their preferences for `reading-list`: a small skill that enhances it. |
+| `sourdough-bakes-user` | A skill for something no published skill covers. |
 
 ## Frontmatter
 
@@ -122,7 +132,7 @@ Every value is a string.
 |---|---|---|
 | `version` | Yes | The skill's version. See [Versions](#versions). |
 | `centered-type` | Yes | `core`, `interest`, `shared` or `user`. |
-| `centered-overrides` | No | Names of skills this one is used instead of, separated by spaces. |
+| `centered-overrides` | No | Names of skills this one is used instead of, separated by spaces. In a user skill it names one skill: the published skill it is a copy of. |
 | `centered-enhances` | No | Names of skills this one adds to and cannot work without, separated by spaces. |
 
 ## Kinds of skill and their order
@@ -147,12 +157,47 @@ It says so with `centered-overrides` or `centered-enhances`.
 
 In a personal copy, core, interest and shared skills are read-only. They
 change only by taking an update from Centered, and their files have write
-permission taken away when they are installed or updated. Only user skills are the person's to change. To
-change how one behaves for yourself, add a user skill that overrides or
-enhances it. A change forced into a published skill by hand is not lost
-and not left in place: the next update keeps it in `set-aside/`, puts the
-skill back as published, and the person is offered a skill of their own
-that does what they wanted.
+permission taken away when they are installed or updated. Only user
+skills are the person's to change. To change how a published skill
+behaves for yourself, add a user skill: a small one that enhances it for
+a preference, or a copy of the whole of it when the skill itself has to
+work differently. A change forced into a published skill by hand is not
+lost and not left in place: the next update keeps it in `set-aside/`,
+puts the skill back as published, and the person is offered a skill of
+their own that does what they wanted.
+
+## A person's own copy of a published skill
+
+Sometimes a preference beside a skill is not enough: a step in the skill
+is wrong, something is missing from the middle of it, or a script has to
+do something else. The person then gets a copy of the whole skill that is
+theirs to change.
+
+- **It is made by a script**, never by hand: `skill_sync.py copy tasks`
+  in the `skill-updates` skill writes `skills/tasks-user`. The files are
+  the same, apart from the name, `centered-type: user`,
+  `centered-overrides: tasks`, and the skill's own name where its files
+  give a path under `skills/` or a `Skill:` line.
+- **It is used in place of the original** for as long as it is there.
+- **Its version is never raised.** It is the version of the published
+  skill the copy is in step with. `manifest.json` notes that version and
+  the published skill's fingerprint under `copy_of`.
+- **It does not fall behind.** When the published skill changes, each
+  update folds those changes into the copy. Where the person and Centered
+  changed the same lines, the person's are kept and one question is held
+  for them.
+- **It goes away when it is no longer needed.** Once the copy and the
+  published skill say the same, because the change was taken up or was
+  undone, the copy is removed and the published skill is used again. The
+  copy's history stays in git.
+- **Offering the change to Centered is the person's to bring up.** When
+  they do, what the copy changes is written to `outbox/` and checked for
+  anything private. Until then nothing about it leaves the copy.
+- **Four skills are never copied**: `centered-setup`,
+  `plain-text-records`, `privacy-guard` and `skill-updates`. They keep a
+  copy private and in step, so they are only ever used as published. A
+  change to one of them can be described and offered, and a preference
+  can add to one, but no skill of a person's own is used in its place.
 
 ## Skills that start light and grow
 

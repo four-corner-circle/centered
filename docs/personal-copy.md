@@ -16,6 +16,7 @@ theirs when the `centered-setup` skill has run.
 | `skills/` | The skills themselves: every published skill from the start, those published since as updates bring them, and the person's own user skills. Every skill but a user skill is read-only. | Updates, and the person's own user skills. |
 | `records/` | Everything the person has told Centered. A fresh copy starts with sample records in it. | The person, by talking. |
 | `set-aside/` | Present only if a published skill, or one of the pages that come with the copy, was changed by hand: one plain file for each such change, showing what was changed, kept when the skill or page was put back as published. A file leaves once the change has become a skill or a standing instruction of the person's own, or they say it does not matter. | The `skill-updates` skill. |
+| `outbox/` | Present only if the person asked to offer a change they made to a published skill: one plain file for each, holding every line that differs and nothing from their records. It waits here; nothing is sent yet. | The `skill-updates` skill. |
 | `reports/improvement/` | Improvement reports, if the person agreed to send them: one plain file for each, holding exactly what was or would be sent. Empty or absent otherwise. | The `improvement-reports` skill. |
 
 The published repositories have none of `manifest.json`, `settings.json`,
@@ -134,9 +135,9 @@ looked at again before anything is sent there, as at setup. The
   one. If a change is forced into one anyway, the next update keeps what
   was changed in `set-aside/`, puts the skill back as published, and the
   person is asked what they wanted and offered a skill of their own that
-  does it. A personal variation is a user skill that overrides or enhances
-  the original. See
-  [Kinds of skill and their order](skills.md#kinds-of-skill-and-their-order).
+  does it. A personal variation is a user skill: a small one that adds
+  to the original, or the person's own copy of the whole of it. See
+  [A person's own copy of a published skill](skills.md#a-persons-own-copy-of-a-published-skill).
 
 ---
 

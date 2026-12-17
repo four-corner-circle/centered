@@ -7,7 +7,7 @@ own.
 
 ```
 skills/
-└── sourdough-bakes/
+└── sourdough-bakes-user/
     └── SKILL.md
 ```
 
@@ -19,7 +19,7 @@ all a first version needs. Every file is plain text: `.md`, `.json`,
 
 ```markdown
 ---
-name: sourdough-bakes
+name: sourdough-bakes-user
 description: Keeps each sourdough bake the same way, so bakes can be compared. Use whenever the person mentions baking a loaf, feeding or using their starter, or asks how a past bake went.
 metadata:
   version: "0.1.0"
@@ -50,13 +50,16 @@ Keep the frontmatter in exactly this simple form: one `key: value` per
 line, with `metadata` values indented beneath it. Put double quotes around
 the version, and around a description that contains a colon.
 
-To vary an existing skill, add one line under `metadata`:
+To hold the person's preferences for an existing skill, name it after that
+skill with `-user-pref` on the end, and add one line under `metadata`:
 
 ```yaml
   centered-enhances: people
 ```
 
-or `centered-overrides: people`. Several names are separated by spaces.
+Several names are separated by spaces. `centered-overrides` is never
+written by hand: it marks a copy of a whole skill, which `SKILL.md` says
+how to make.
 
 ## The description does the most work
 
@@ -89,14 +92,17 @@ The `register` step checks these. Without a shell, check them by hand.
 
 - The folder name and `name` match: lowercase letters, numbers and single
   hyphens, at most 64 characters.
-- No other skill has the name, installed or available. If it varies an
-  existing skill, it is that name with `-user` on the end.
+- The name ends in `-user`, or in `-user-pref` when it holds preferences
+  for an existing skill, which `centered-enhances` then names. No other
+  skill has the name.
 - There is a description, of at most 1024 characters, with no angle
   brackets.
 - `metadata` has `version` (three numbers, in quotes) and
   `centered-type: user`.
-- Anything named by `centered-enhances` or `centered-overrides` is a skill
-  that exists and is not another of the person's own.
+- Anything named by `centered-enhances` is a skill that exists and is not
+  another of the person's own. There is no `centered-overrides`, except in
+  a copy of a whole skill, where it and the version are left as they were
+  written.
 - `SKILL.md` is under 500 lines, and every file is plain text.
 
 ## As it grows

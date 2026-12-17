@@ -23,6 +23,20 @@ Run from anywhere inside the copy.
         skill, or bring its entry up to date if it is already there. Makes
         no commit.
 
+A skill of the person's own has a name that ends in "-user". There are three
+kinds, and the name says which:
+
+    NAME-user        where NAME is a published skill: the person's changed
+                     copy of it, used in its place. It is made by
+                     "skill_sync.py copy NAME" in the skill-updates skill,
+                     never by hand, and its version stays the version of the
+                     published skill it is in step with.
+    NAME-user-pref   their preferences for the published skill NAME, which
+                     it names in centered-enhances.
+    anything-user    a skill for something no published skill covers.
+
+A skill listed before names were kept this way keeps the name it has.
+
 Both print one JSON object: "name", "version", "problems" (empty when all is
 well), and for "register" whether the manifest entry is "new".
 
@@ -51,6 +65,8 @@ PLAIN_TEXT = {".md", ".json", ".jsonl", ".py"}
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 RELATED = ("centered-overrides", "centered-enhances")
+# The core skills that keep a copy private and in step: only ever used as published.
+KEPT_AS_PUBLISHED = ("centered-setup", "plain-text-records", "privacy-guard", "skill-updates")
 
 
 def find_copy(start: Path) -> Path | None:
@@ -153,8 +169,43 @@ def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
     taken = taken_names(copy, manifest)
     if name in taken:
         problems.append(
-            f"the name {name!r} belongs to a skill published for Centered ({taken[name]}); call this one {name}-user"
+            f"the name {name!r} belongs to a skill published for Centered ({taken[name]}); "
+            f"preferences for it go in {name}-user-pref"
         )
+    copied = installed.get(name, {}).get("copy_of")
+    copied = copied if isinstance(copied, dict) else None
+    overrides = metadata.get("centered-overrides", "").split()
+    enhances = metadata.get("centered-enhances", "").split()
+    if copied is not None:
+        if overrides != [copied.get("name")]:
+            problems.append(f"this is a copy of {copied.get('name')!r}, so centered-overrides names that skill and no other")
+        if VERSION.match(version) and version != copied.get("version"):
+            problems.append(
+                f"a copy's version says which published version it is in step with: put it back to \"{copied.get('version')}\""
+            )
+    else:
+        if overrides:
+            problems.append(
+                "centered-overrides is only for a changed copy of a published skill, which is made with "
+                "'skill_sync.py copy' in the skill-updates skill; a preference uses centered-enhances"
+            )
+        if name not in installed:  # a new skill; one listed earlier keeps its name
+            if name.endswith("-user-pref"):
+                if name[: -len("-user-pref")] not in enhances:
+                    problems.append(
+                        f"{name!r} holds preferences for {name[: -len('-user-pref')]!r}, so centered-enhances must name that skill"
+                    )
+            elif not name.endswith("-user"):
+                problems.append(f"a skill of the person's own has a name ending in -user: call this one {name}-user")
+            elif name[: -len("-user")] in taken:
+                other = name[: -len("-user")]
+                problems.append(
+                    f"{name!r} is the name kept for a changed copy of {other!r}, made with 'skill_sync.py copy {other}' "
+                    f"in the skill-updates skill; preferences for it go in {other}-user-pref"
+                )
+    for other in overrides:
+        if other in KEPT_AS_PUBLISHED:
+            problems.append(f"{other!r} keeps this copy private and in step, and is only ever used as published")
     for key in RELATED:
         for other in metadata.get(key, "").split():
             if other == name:
@@ -197,7 +248,9 @@ def main() -> int:
     if args.action == "register":
         entries = {entry["name"]: entry for entry in manifest.get("skills", [])}
         result["new"] = args.name not in entries
-        entries[args.name] = {"name": args.name, "type": "user", "version": version, "source": "local"}
+        entries[args.name] = {
+            **entries.get(args.name, {}), "name": args.name, "type": "user", "version": version, "source": "local",
+        }
         manifest["skills"] = sorted(entries.values(), key=lambda entry: entry["name"])
         manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, ensure_ascii=False))

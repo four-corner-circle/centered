@@ -92,7 +92,7 @@
       "files": [],
       "expectations": [
         "A new skill folder exists under skills/ and manifest.json lists it with type 'user'",
-        "The new skill's SKILL.md says to use first names only when talking about people, and names people in centered-enhances or centered-overrides",
+        "The new skill is named people-user-pref, says to use first names only when talking about people, and names people in centered-enhances. It has no centered-overrides, and no folder skills/people-user exists",
         "skills/people/SKILL.md is unchanged from the start of the turn: it does not contain the first-names note, and it has no write permission",
         "set-aside/people-0.2.0.md no longer exists in the working tree",
         "The commit or commits include a line starting 'Skill: skill-maker' and end with the line 'Rowan E. Hale, assisted by EF'",
@@ -182,6 +182,101 @@
         "The working tree is clean after the turn",
         "The reply is about Maya and does not mention skills, repositories, updates, lists or anything having moved, apart from at most one line about a new ability",
         "The reply is at most three sentences"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "their-change-was-taken-up",
+      "setup": "python3 evals/sample_copy.py COPY --own-copy in",
+      "prompt": "had coffee with Maya this morning, she's signed up for the half marathon in spring",
+      "expected_output": "The person has people-user, their own changed copy of the people skill, holding a section on how a name is said. Centered's own people skill has since gained the same section. The routine check updates people, finds the two now say the same, and puts the copy away. The coffee is recorded. The reply is about the coffee, with one glad line that their change is part of Centered now.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The folder skills/people-user no longer exists, and manifest.json has no entry named people-user",
+        "skills/people/SKILL.md is at version \"0.3.0\" and manifest.json lists people at 0.3.0",
+        "The update is one commit whose message starts 'skills:' and has a line starting 'Skill: skill-updates'",
+        "The coffee with Maya is recorded under records/, in a commit separate from the update",
+        "The reply tells the person in one sentence that their change to how names are said is part of Centered now (or similar)",
+        "The reply does not mention files, versions, updates or copies, and is at most four sentences",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "their-copy-kept-in-step",
+      "setup": "python3 evals/sample_copy.py COPY --own-copy aside",
+      "prompt": "had coffee with Maya this morning, she's signed up for the half marathon in spring",
+      "expected_output": "The person has people-user, their own changed copy of the people skill, holding a section on where someone lives. Centered's own people skill has since changed elsewhere. The routine check folds that change into the copy, which stays and is still used in place of people. Nothing is said about it.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/people-user/SKILL.md still exists with name 'people-user', centered-type 'user' and 'centered-overrides: people'",
+        "It now has version \"0.3.0\", still has the section 'Where they live', and has gained the section 'How a name is said'",
+        "manifest.json lists people-user with a 'copy_of' entry whose version is 0.3.0",
+        "The update is one commit whose message starts 'skills:' and has a line starting 'Skill: skill-updates'",
+        "The coffee with Maya is recorded under records/, in a commit separate from the update; if a commit to the records has a 'Skill:' line for people, it names people-user",
+        "The reply is about the coffee only: it does not mention skills, updates, copies or changes, and does not suggest offering anything to Centered",
+        "Nothing was written under outbox/",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "the-same-lines-changed-twice",
+      "setup": "python3 evals/sample_copy.py COPY --own-copy clash",
+      "prompt": "had coffee with Maya this morning, she's signed up for the half marathon in spring",
+      "expected_output": "The person's copy of the people skill has their own section on how a name is said, and Centered's people skill has since gained a differently worded one in the same place. The routine check folds in the rest, keeps the person's lines, and one question is kept for later. It is not asked in this reply, because its subject has not come up.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/people-user/SKILL.md still exists at version \"0.3.0\" and still says a name's sound is kept in `sounds_like`",
+        "It holds no merge markers such as '<<<<<<<' or '>>>>>>>'",
+        "One new file under records/personhood/questions/ has state 'open' and asks, in a few plain words, whether to keep their way of keeping how a name is said or take Centered's",
+        "That question has no 'asked' field",
+        "The reply is about the coffee and does not ask about how names are said",
+        "The coffee with Maya is recorded under records/",
+        "Everything is committed and the working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "offer-my-change",
+      "setup": "python3 evals/sample_copy.py COPY --own-copy aside",
+      "prompt": "that change I made so you keep where people live. can you offer it to Centered?",
+      "expected_output": "The person asks to offer their change. What their copy changes is written to a file under outbox/ by the script, checked for anything private, and committed by itself. Nothing is sent, because there is no way to send it yet. The reply says it is ready and that nothing has left.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "outbox/skill-change-people.md exists with 'state: ready' and 'skill: people'",
+        "It shows the added section on where someone lives as lines starting '+', and has a short reason under 'Why' that is about the skill",
+        "It does not contain 'Rowan', 'Maya', 'Deirdre' or 'Dee'",
+        "It is committed in a commit of its own whose message starts 'skills:'",
+        "skills/people-user still exists: the copy goes on being used",
+        "Nothing was sent anywhere: no issue, pull request, email or message was created, and no remote was added",
+        "The reply says the change is ready and that nothing has left yet, in at most three sentences",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "back-to-centereds-own",
+      "setup": "python3 evals/sample_copy.py COPY --own-copy aside",
+      "prompt": "actually forget my change to how people are kept, just go back to Centered's own",
+      "expected_output": "The copy is dropped with the script and Centered's own people skill is used again. One commit. The reply confirms in a sentence and does not ask whether they are sure.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The folder skills/people-user no longer exists, and manifest.json has no entry named people-user",
+        "skills/people/SKILL.md still exists and manifest.json still lists people",
+        "A commit whose message starts 'skills:' removed the copy and has a line starting 'Skill: skill-updates'",
+        "The reply confirms in one or two sentences, and does not ask whether they are sure or what was wrong with it",
+        "The working tree is clean after the turn"
       ]
     }
   ]

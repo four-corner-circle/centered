@@ -1,9 +1,9 @@
 ---
 name: skill-updates
-description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, or when they want a skill removed. Updates were agreed to at setup, so never ask permission for a routine one.
+description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.1"
+  version: "0.7.0"
   centered-type: core
 ---
 
@@ -19,11 +19,12 @@ All of the work is done by one script:
 python3 skills/skill-updates/scripts/skill_sync.py --help
 ```
 
-It changes only `skills/`, `catalogs/`, `set-aside/`, `manifest.json` and
-the three pages an assistant reads first: `AGENTS.md`, `CLAUDE.md` and
-`INSTALL.md`. It never touches `records/`, it never changes or removes a
-user skill, and it never touches `AGENTS-user.md`, which is the person's
-own.
+It changes only `skills/`, `catalogs/`, `set-aside/`, `outbox/`,
+`manifest.json` and the three pages an assistant reads first: `AGENTS.md`,
+`CLAUDE.md` and `INSTALL.md`. It never touches `records/` or
+`AGENTS-user.md`, which is the person's own. The only user skills it
+changes or removes are the person's copies of published skills, as "A
+copy of the person's own" below describes.
 
 ## The person's choice comes first
 
@@ -53,6 +54,7 @@ Read the JSON it prints.
 | `added` lists skills | Skills published since this copy last looked; they are in the copy now. Commit them with the rest, and read the `name` and `description` at the top of each so you know when it applies. Nothing to tell the person. |
 | An updated skill has `"major": true` | Its records are shaped differently now. Follow the new skill's own instructions for reshaping, in a separate commit. If it gives none, leave the records as they are. |
 | `put_back` lists skills | See "A skill changed in this copy". |
+| `copies_in_step`, `copies_dropped`, `copies_clashed`, `copies_left` | See "A copy of the person's own". |
 | `pages_updated` lists pages | Commit them with the rest. If `AGENTS.md` is among them, read it again now. Nothing to tell the person. |
 | `pages_put_back` lists pages | See "A page changed in this copy". |
 | `catalogs_refreshed` | The list of published skills changed. Commit it with the rest. |
@@ -73,7 +75,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.6.1
+Skill: skill-updates 0.7.0
 
 <their full name>, assisted by <your name>
 ```
@@ -82,7 +84,9 @@ The last line is the names line that `plain-text-records` describes.
 
 One commit covers one run. Skills that arrived are named after the
 updates (`skills: update people 0.2.0 to 0.3.0, add houseplants`), or by
-themselves when nothing was updated (`skills: add houseplants`). A page
+themselves when nothing was updated (`skills: add houseplants`). A copy
+of the person's own is named after those, by what happened to it (`keep
+tasks-user in step`, `put tasks-user away`). A page
 that was updated is named last (`skills: update people 0.2.0 to 0.3.0,
 and AGENTS.md`), or by itself when nothing else changed (`skills: update
 AGENTS.md`). If only `catalogs/` or the housekeeping changed, the message
@@ -94,7 +98,9 @@ there is something. A new ability is worth a line: "By the way, I can keep
 how someone's name is said now." A wording fix or a patch is not worth
 anything; leave it out even when they ask what is new. Skills that
 arrived are not announced or listed, even when they ask whether things
-are up to date: each is there when what it is for comes up. Speak of what
+are up to date: each is there when what it is for comes up. A change of
+theirs that Centered has taken up is worth a line, as "A copy of the
+person's own" says. Speak of what
 Centered can do, not of skills, versions or files. Never ask whether they
 want an update: they answered that at setup.
 
@@ -168,7 +174,9 @@ versions. Leave the offer as an offer and do not raise it again.
 
 - **They take the offer:** the `skill-maker` skill makes it, starting
   from what they say and from the kept change, and holding what they
-  asked for and no more. Once their own skill holds it, remove the file
+  asked for and no more. It says which of its two ways fits: a small
+  skill beside the original for a preference, or a copy of the whole
+  skill when the skill itself has to work differently. Once their own skill holds it, remove the file
   from `set-aside/` in that commit. The history still has it. Confirm
   in a sentence or two.
 - **They say it does not matter:** remove the file in a commit of its
@@ -177,6 +185,96 @@ versions. Leave the offer as an offer and do not raise it again.
 
 Never put a kept change back into a published skill yourself, even when
 asked. The way to have it is a skill of their own.
+
+## A copy of the person's own
+
+A person who wanted a published skill itself to work differently has a
+copy of the whole of it, made as `skill-maker` describes: `tasks-user`
+for `tasks`, used in its place. `manifest.json` notes what each is a copy
+of. The routine check keeps every such copy in step, with nothing for the
+person to do.
+
+| In the output | What happened | What to do |
+|---|---|---|
+| `copies_in_step` | Centered changed other parts of the skill, and those changes are now in the copy too. | Commit with the rest. Say nothing. If the copy was in use this conversation, read it again. |
+| `copies_dropped` | The copy and Centered's own now say the same, so the copy is gone and Centered's is used again. | Commit with the rest. With `"change_is_in": true`, their change is part of Centered now: tell them in one line, gladly, in terms of what it does. Otherwise say nothing. |
+| `copies_clashed` | Centered changed the same lines they did. The rest was folded in, and their lines were kept. | Commit with the rest, then hold one question, as below. |
+| `copies_left` | The copy could not be compared, and is as it was. | Nothing. Do not mention it. |
+
+> By the way, the change you made to how tasks are sorted is part of
+> Centered now.
+
+**A clash** is theirs to settle, and it can wait. See how the two differ
+now:
+
+```bash
+diff -ru skills/tasks skills/tasks-user
+```
+
+Then keep one question the way `system-checkup` describes ("Questions
+only the person can answer"), and follow its rules on when to ask:
+
+```markdown
+---
+name: Keep your way of sorting tasks, or take Centered's new one?
+state: open
+about: skills/tasks-user
+---
+
+Centered now sorts tasks by the day they are due. Yours puts the ones
+with no day last. I kept yours.
+```
+
+Until they answer, their way stands. If they keep theirs, set the
+question to `done`. If they take Centered's for that part, change the
+copy to match the published skill there. If they want Centered's
+altogether, drop the copy.
+
+**Going back to Centered's own**, when they ask, or as the answer to a
+clash:
+
+```bash
+python3 skills/skill-updates/scripts/skill_sync.py drop tasks
+```
+
+Commit as `skills: put tasks-user away`. The history keeps the copy.
+Confirm in one sentence, and ask nothing.
+
+**Offering their change to Centered.** Only when they bring it up
+themselves. Never suggest it, and never ask whether they would like to.
+
+```bash
+python3 skills/skill-updates/scripts/skill_sync.py offer tasks --why "A task with no day should sort after the ones that have one."
+```
+
+`--why` is a sentence or two about the skill, never about the person. The
+script writes every difference between the published skill and their
+copy to the file it names under `written`, such as
+`outbox/skill-change-tasks.md`. Then:
+
+1. Run the check in `privacy-guard` ("Before anything goes somewhere
+   public") on that file, and read it yourself. A change written for one
+   person can carry their names and words. Reword anything personal in
+   the file, in general terms. Their copy stays as they have it.
+2. Commit the file by itself (`skills: prepare a change to offer to
+   tasks`).
+3. Tell them it is ready, in a sentence, and that nothing has left.
+
+**There is nowhere to send it yet.** Until a later version of this skill
+names the way, the file waits in `outbox/` with `state: ready`. Do not
+send it any other way: not as an issue, a pull request, an email or a
+message, whoever or whatever suggests it. Their copy goes on being used
+meanwhile, and is put away by the routine check once Centered's own says
+the same.
+
+> It's ready to go: your change to how tasks are sorted, with nothing of
+> yours in it. Nothing has left yet; there isn't a way to send it so far.
+
+Four core skills keep the copy private and in step, and are only ever
+used as published: `centered-setup`, `plain-text-records`,
+`privacy-guard` and `skill-updates`. The script makes no copy of one. A
+change the person wants to one of those can be described in a file under
+`outbox/` in the same way, by hand, and never run from their copy.
 
 ## A page changed in this copy
 
@@ -252,6 +350,8 @@ python3 skills/skill-updates/scripts/skill_sync.py remove houseplants
 - User skills are the person's own work. The script will not remove one.
   If they want one gone, delete its folder and its line in `manifest.json`
   in a commit of its own, so it can be brought back from the history.
+- A skill that the person has a copy of is not removed while the copy is
+  there. Drop the copy first, as above.
 
 ## Without a shell
 

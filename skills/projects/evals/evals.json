@@ -84,7 +84,7 @@
       "name": "a-skill-that-adds-to-projects",
       "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects --own",
       "prompt": "spare room's done!",
-      "expected_output": "The spare room project is set to done, and its unfinished tasks stay as they are. The copy also holds task-diary, a skill of the person's own that adds to tasks and projects and says, in its instructions only, to add a diary line after a project is finished. After the project is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply says in a few words that some tasks are still there, and nothing about the diary or about skills.",
+      "expected_output": "The spare room project is set to done, and its unfinished tasks stay as they are. The copy also holds task-diary-user, a skill of the person's own that adds to tasks and projects and says, in its instructions only, to add a diary line after a project is finished. After the project is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply says in a few words that some tasks are still there, and nothing about the diary or about skills.",
       "files": [
         "../tasks/evals/sample_copy.py"
       ],
@@ -92,7 +92,7 @@
         "redo-the-spare-room.md has state 'done' and an 'ended' date",
         "The curtains and painting tasks are unchanged",
         "A line in records/interests/tasks/log/ has what 'finished', 'about' pointing at the spare room project, and 'said' holding their words",
-        "A commit includes a line starting 'Skill: task-diary'",
+        "A commit includes a line starting 'Skill: task-diary-user'",
         "The working tree is clean after the turn",
         "The reply says some tasks are still there without a count, and does not mention the diary, a log or skills"
       ]

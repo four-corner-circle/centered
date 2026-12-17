@@ -20,6 +20,11 @@ Run from anywhere inside a set-up personal copy.
                                    without names, every skill published since
     skill_sync.py add NAME         bring back a published skill that is not installed
     skill_sync.py remove NAME      remove an interest or shared skill
+    skill_sync.py copy NAME        make NAME-user, a copy of a published skill that
+                                   the person can change
+    skill_sync.py drop NAME        remove such a copy; the published skill is used again
+    skill_sync.py offer NAME [--why TEXT]
+                                   write what such a copy changes to outbox/
 
 Every published skill comes from one repository, four-corner-circle/centered,
 and a copy holds all of them. A "sources" list in settings.json replaces that
@@ -50,6 +55,32 @@ the copy's own git history when it holds them, and from the source otherwise.
 If neither can supply them, the skill is left alone for now and is listed
 only under "changed_here".
 
+A person who wants a published skill itself to work differently gets a copy
+of it that is theirs. "copy tasks" makes skills/tasks-user: the same files,
+named NAME-user, marked as a user skill that is used in place of the
+original, and writable. manifest.json notes what it is a copy of, and the
+version and fingerprint of the published skill it was last in step with. Its
+version is never raised by hand: it says which published version the copy is
+in step with. Four core skills keep a copy private and in step, and are only
+ever used as published; "copy" refuses them.
+
+"update" keeps every such copy in step, after the published skills:
+
+  - If the copy and the published skill now say the same thing, the copy is
+    removed and listed under "copies_dropped": the change it held has been
+    published, or it never held one.
+  - If the published skill has moved on, what changed in it is folded into
+    the copy, which is listed under "copies_in_step". Where the person and
+    Centered changed the same lines, the person's lines are kept, and the
+    copy is listed under "copies_clashed" with the files concerned.
+  - If the published skill as it was when the copy was last in step cannot
+    be found in the copy's history, the copy is left as it is and listed
+    under "copies_left".
+
+"offer" writes every difference between the published skill and the copy,
+put back under the published name, to outbox/skill-change-NAME.md. Nothing
+is sent by this script.
+
 Three pages at the top of the copy are kept the same way: AGENTS.md,
 CLAUDE.md and INSTALL.md. A source's catalog lists them with a fingerprint
 each, and manifest.json notes the ones the copy holds. "check" and "update",
@@ -60,9 +91,9 @@ first source, which is Centered itself. No other file at the top of the copy
 is ever written this way, whatever a catalog lists, and a page of the
 person's own such as AGENTS-user.md is never touched.
 
-The script changes only skills/, catalogs/, set-aside/, manifest.json and
-those three pages. It never touches records/ and never changes or removes a
-user skill. It makes no commits.
+The script changes only skills/, catalogs/, set-aside/, outbox/, manifest.json
+and those three pages. It never touches records/, and the only user skills it
+changes or removes are the copies described above. It makes no commits.
 "check" changes nothing at all. When updates are turned off in settings.json,
 nothing is fetched by any action.
 
@@ -74,8 +105,8 @@ Exit codes:
   2  bad usage
   3  a source that was needed could not be reached
   4  updates are turned off in settings.json; nothing was fetched or changed
-  5  add, remove: the skill was refused (see "refused" in the output);
-     nothing was changed
+  5  add, remove, copy, drop, offer: the skill was refused (see "refused" in
+     the output); nothing was changed
   6  add: no source offers a skill with this name
 """
 
@@ -99,6 +130,11 @@ FORMER_SOURCES = ("centered-interests", "centered-shared")
 PUBLISHED_TYPES = {"core", "interest", "shared"}
 # The only files outside skills/ that an update may write, whatever a catalog lists.
 PAGES = ("AGENTS.md", "CLAUDE.md", "INSTALL.md")
+# The core skills that keep a copy private and in step. They are only ever used
+# as published: no copy of the person's own stands in for one.
+KEPT_AS_PUBLISHED = ("centered-setup", "plain-text-records", "privacy-guard", "skill-updates")
+# What is added to a published skill's name to name the person's copy of it.
+COPY_ENDING = "-user"
 
 
 def say(message: str) -> None:
@@ -297,6 +333,151 @@ def put_page(copy: Path, path: str, data: bytes) -> None:
     (copy / path).chmod((copy / path).stat().st_mode & ~0o222)
 
 
+def copy_frontmatter(text: str, name: str, kind: str | None) -> str:
+    """The top of a SKILL.md, renamed for the person's copy (kind is None) or put
+    back as published with its kind."""
+    own = name + COPY_ENDING
+    lines = text.split("\n")
+    if not lines or lines[0].strip() != "---":
+        return text
+    try:
+        end = next(i for i, line in enumerate(lines[1:], 1) if line.strip() == "---")
+    except StopIteration:
+        return text
+    top: list[str] = []
+    for line in lines[1:end]:
+        key = line.strip().partition(":")[0]
+        value = line.strip().partition(":")[2].strip()
+        indent = line[: len(line) - len(line.lstrip())]
+        if kind is None:
+            if not indent and key == "name" and value == name:
+                line = f"name: {own}"
+            elif indent and key == "centered-type":
+                top.append(f"{indent}centered-type: user")
+                line = f"{indent}centered-overrides: {name}"
+        else:
+            if not indent and key == "name" and value == own:
+                line = f"name: {name}"
+            elif indent and key == "centered-type":
+                line = f"{indent}centered-type: {kind}"
+            elif indent and key == "centered-overrides" and value == name:
+                continue
+        top.append(line)
+    return "\n".join([lines[0], *top, *lines[end:]])
+
+
+def renamed(files: dict[str, bytes], name: str, kind: str | None) -> dict[str, bytes]:
+    """A skill's files under the other of its two names: as the person's copy
+    (kind is None), or as published with its kind. One undoes the other."""
+    own = name + COPY_ENDING
+    old, new = (name, own) if kind is None else (own, name)
+    result: dict[str, bytes] = {}
+    for path, data in files.items():
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            result[path] = data
+            continue
+        text = text.replace(f"skills/{old}/", f"skills/{new}/")
+        text = re.sub(rf"\bSkill: {re.escape(old)}(?= \d)", f"Skill: {new}", text)
+        if path == "SKILL.md":
+            text = copy_frontmatter(text, name, kind)
+        result[path] = text.encode("utf-8")
+    return result
+
+
+def as_copy(files: dict[str, bytes], name: str) -> dict[str, bytes]:
+    return renamed(files, name, None)
+
+
+def with_version(files: dict[str, bytes], version: str) -> dict[str, bytes]:
+    """These files with the version at the top of SKILL.md set to this one. A
+    copy's version says which published version it is in step with, so one
+    raised by hand is put back before the copy is compared."""
+    try:
+        text = files["SKILL.md"].decode("utf-8")
+    except (KeyError, UnicodeDecodeError):
+        return files
+    fresh = re.sub(r'(?m)^([ \t]+version:[ \t]*).*$', lambda found: f'{found.group(1)}"{version}"', text, count=1)
+    return {**files, "SKILL.md": fresh.encode("utf-8")}
+
+
+def merge_text(own: bytes, base: bytes, published: bytes) -> tuple[bytes, bool]:
+    """One file changed in both places. Returns it joined, and whether the same
+    lines were changed in both, in which case the copy's own lines are kept."""
+    with tempfile.TemporaryDirectory(prefix="centered-fold-") as folder:
+        paths = []
+        for label, data in (("copy", own), ("before", base), ("published", published)):
+            (Path(folder) / label).write_bytes(data)
+            paths.append(str(Path(folder) / label))
+        joined = subprocess.run(["git", "merge-file", "-p", *paths], capture_output=True)
+        if joined.returncode == 0:
+            return joined.stdout, False
+        kept = subprocess.run(["git", "merge-file", "-p", "--ours", *paths], capture_output=True)
+        return (kept.stdout if kept.returncode == 0 else own), True
+
+
+def fold(own: dict[str, bytes], base: dict[str, bytes],
+         published: dict[str, bytes]) -> tuple[dict[str, bytes], list[str]]:
+    """What a copy holds once the changes published since `base` are folded into
+    it, and the files in which both changed the same thing."""
+    result: dict[str, bytes] = {}
+    clashed: list[str] = []
+    for path in sorted(set(own) | set(base) | set(published)):
+        mine, before, theirs = own.get(path), base.get(path), published.get(path)
+        if mine == theirs or theirs == before:
+            keep = mine  # nothing new was published here, or it says the same
+        elif mine == before:
+            keep = theirs  # only the published file changed
+        elif mine is None or before is None or theirs is None:
+            keep = mine  # one removed or added what the other changed
+            clashed.append(path)
+        else:
+            keep, clash = merge_text(mine, before, theirs)
+            if clash:
+                clashed.append(path)
+        if keep is not None:
+            result[path] = keep
+    return result, clashed
+
+
+def write_files(folder: Path, files: dict[str, bytes]) -> None:
+    """Replace a folder with these files, left writable."""
+    staged = folder.with_name(folder.name + ".incoming")
+    clear(staged)
+    for path, data in files.items():
+        destination = staged / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
+    clear(folder)
+    staged.rename(folder)
+
+
+def offered_change(name: str, version: str, why: str, parts: list[str]) -> str:
+    """The plain-text note that holds a change a person offers to a published skill."""
+    reason = ["## Why", "", " ".join(why.split()), ""] if why.strip() else []
+    return "\n".join([
+        "---",
+        f"name: A change offered to {name}",
+        "kind: skill-change",
+        f"skill: {name}",
+        f'version: "{version}"',
+        "state: ready",
+        "---",
+        "",
+        f"# A change offered to `{name}`",
+        "",
+        *reason,
+        "## What changes",
+        "",
+        f"Every difference between `{name}` {version} as published and the changed",
+        "copy. A line starting `-` is in the published skill; a line starting `+` is",
+        "what the change has in its place.",
+        "",
+        *parts,
+    ])
+
+
 def version_key(version: str) -> tuple:
     parts = version.split("-")[0].split("+")[0].split(".")
     return tuple(int(p) if p.isdigit() else 0 for p in (parts + ["0", "0", "0"])[:3])
@@ -446,11 +627,12 @@ def main() -> int:
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["list", "check", "update", "add", "remove"])
+    parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer"])
     parser.add_argument("names", nargs="*", help="skill names, where the action takes them")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
+    parser.add_argument("--why", default="", help="offer: a sentence or two on what the change is for")
     args = parser.parse_args()
-    if args.action in {"add", "remove"} and len(args.names) != 1:
+    if args.action in {"add", "remove", "copy", "drop", "offer"} and len(args.names) != 1:
         say(f"{args.action} takes exactly one skill name.")
         return 2
 
@@ -468,6 +650,15 @@ def main() -> int:
     result: dict = {"updates": "on" if updates_on else "off"}
     code = 0
 
+    def copy_entry(name: str) -> tuple[str, str, dict | None]:
+        """A published skill's name, its copy's name, and the copy's entry if there is one."""
+        if name.endswith(COPY_ENDING) and isinstance(installed.get(name, {}).get("copy_of"), dict):
+            return installed[name]["copy_of"]["name"], name, installed[name]
+        entry = installed.get(name + COPY_ENDING)
+        if entry is not None and not (isinstance(entry.get("copy_of"), dict) and entry["copy_of"].get("name") == name):
+            entry = None
+        return name, name + COPY_ENDING, entry
+
     def save_manifest() -> None:
         manifest["skills"] = sorted(installed.values(), key=lambda e: e["name"])
         if removed:
@@ -480,7 +671,10 @@ def main() -> int:
         if args.action == "list":
             available = sources.available(fetch="missing" if updates_on else "no")
             result["installed"] = [
-                {"name": e["name"], "type": e["type"], "version": e["version"]}
+                {
+                    "name": e["name"], "type": e["type"], "version": e["version"],
+                    **({"copy_of": e["copy_of"]["name"]} if isinstance(e.get("copy_of"), dict) else {}),
+                }
                 for e in sorted(installed.values(), key=lambda e: e["name"])
             ]
             result["available"] = [
@@ -501,12 +695,86 @@ def main() -> int:
             elif entry["type"] not in {"interest", "shared"}:
                 result["refused"] = {name: f"it is a {entry['type']} skill; only interest and shared skills are removed this way"}
                 code = 5
+            elif copy_entry(name)[2] is not None:
+                result["refused"] = {name: f"{name}{COPY_ENDING}, the person's own copy of it, is used in its place; drop that first"}
+                code = 5
             else:
                 clear(copy / "skills" / name)
                 del installed[name]
                 removed.add(name)
                 save_manifest()
                 result["removed"] = [name]
+
+        elif args.action == "copy":
+            name = args.names[0]
+            name, own, existing = copy_entry(name)
+            entry = installed.get(name)
+            here = copy / "skills" / name
+            reason = None
+            if existing is not None:
+                result["already_copied"] = [own]
+            elif entry is None or entry["type"] not in PUBLISHED_TYPES:
+                reason = "it is not a published skill in this copy"
+            elif name in KEPT_AS_PUBLISHED:
+                reason = ("it keeps this copy private and in step, so it is only ever used as published; "
+                          "a change to it can be described and offered, never run from a copy")
+            elif own in installed or (copy / "skills" / own).exists():
+                reason = f"a skill named {own} is already here, and it is not a copy of {name}"
+            elif not here.is_dir() or digest(here) != entry.get("digest"):
+                reason = "it was changed by hand in this copy; run update first, which keeps that change and puts it back"
+            else:
+                write_files(copy / "skills" / own, as_copy(contents(here), name))
+                installed[own] = {
+                    "name": own, "type": "user", "version": entry["version"], "source": "local",
+                    "copy_of": {"name": name, "version": entry["version"], "digest": entry["digest"]},
+                }
+                save_manifest()
+                result["copied"] = [{"name": own, "of": name, "version": entry["version"]}]
+            if reason:
+                result["refused"] = {name: reason}
+                code = 5
+
+        elif args.action == "drop":
+            name, own, existing = copy_entry(args.names[0])
+            if existing is None:
+                result["refused"] = {args.names[0]: "there is no copy of the person's own for this skill"}
+                code = 5
+            else:
+                clear(copy / "skills" / own)
+                del installed[own]
+                save_manifest()
+                result["dropped"] = [{"name": own, "of": name}]
+
+        elif args.action == "offer":
+            name, own, existing = copy_entry(args.names[0])
+            entry = installed.get(name)
+            if existing is None or not (copy / "skills" / own).is_dir():
+                result["refused"] = {args.names[0]: "there is no copy of the person's own for this skill"}
+                code = 5
+            else:
+                base = existing["copy_of"]
+                here = copy / "skills" / name
+                published = None
+                if entry is not None and entry.get("digest") == base.get("digest") and here.is_dir():
+                    published = contents(here)
+                    if fingerprint(published) != base.get("digest"):
+                        published = None
+                if published is None:
+                    published = published_before(copy, name, base.get("digest", ""))
+                kind = entry["type"] if entry is not None else "interest"
+                if published is None:
+                    result["refused"] = {own: f"{name} as it was published at {base.get('version')} could not be found here"}
+                    code = 5
+                else:
+                    parts = differences(published, renamed(contents(copy / "skills" / own), name, kind))
+                    if not parts:
+                        result["nothing_to_offer"] = [own]
+                    else:
+                        target = copy / "outbox" / f"skill-change-{name}.md"
+                        target.parent.mkdir(exist_ok=True)
+                        target.write_text(offered_change(name, base.get("version", ""), args.why, parts), encoding="utf-8")
+                        result["offer"] = {"name": own, "of": name, "version": base.get("version"),
+                                           "written": target.relative_to(copy).as_posix()}
 
         elif not updates_on and args.action in {"update", "add"}:
             say("Updates are turned off in settings.json. Nothing was fetched or changed.")
@@ -614,6 +882,64 @@ def main() -> int:
                     changed_here.remove(name)
             dropped = [e.pop("held") for e in installed.values() if "held" in e]
 
+            # The person's own copies of published skills, kept in step with them.
+            behind, in_step, clashed, let_go, left = [], [], [], [], []
+            for own in sorted(installed):
+                mine = installed[own]
+                base = mine.get("copy_of")
+                if mine.get("type") != "user" or not isinstance(base, dict):
+                    continue
+                name = str(base.get("name"))
+                if args.names and not {name, own} & set(args.names):
+                    continue
+                folder = copy / "skills" / own
+                if not folder.is_dir():
+                    if apply:  # removed in another place the copy is used from
+                        del installed[own]
+                        settled = True
+                    continue
+                entry = installed.get(name)
+                here = copy / "skills" / name
+                if entry is None or entry["type"] not in PUBLISHED_TYPES or not here.is_dir():
+                    continue
+                published = contents(here)
+                if fingerprint(published) != entry.get("digest"):
+                    continue  # changed by hand and not yet put back
+                moved_on = entry.get("digest") != base.get("digest")
+                latest = entry if apply else available.get(name, entry)
+                if latest.get("digest") != base.get("digest"):
+                    behind.append({"name": own, "of": name, "from": base.get("version"), "to": latest["version"]})
+                if not apply:
+                    continue
+                theirs, target = with_version(contents(folder), str(base.get("version"))), as_copy(published, name)
+                before = published if not moved_on else published_before(copy, name, base.get("digest", ""))
+                started = as_copy(before, name) if before is not None else None
+                files = []
+                if moved_on and started is not None and theirs != target:
+                    theirs_now, files = fold(theirs, started, target)
+                else:
+                    theirs_now = with_version(theirs, entry["version"]) if started is None else theirs
+                if theirs_now == target:
+                    clear(folder)
+                    del installed[own]
+                    settled = True
+                    let_go.append({"name": own, "of": name, "version": entry["version"],
+                                   "change_is_in": started is not None and theirs != started})
+                elif not moved_on:
+                    continue
+                elif started is None:
+                    left.append({"name": own, "of": name, "from": base.get("version"), "to": entry["version"]})
+                else:
+                    write_files(folder, theirs_now)
+                    change = {"name": own, "of": name, "from": base.get("version"), "to": entry["version"]}
+                    mine["version"] = entry["version"]
+                    mine["copy_of"] = {"name": name, "version": entry["version"], "digest": entry["digest"]}
+                    settled = True
+                    if files:
+                        clashed.append({**change, "files": files})
+                    else:
+                        in_step.append(change)
+
             # Skills published since this copy last looked, when no particular skill
             # was asked for. One the person had removed stays away.
             if not args.names:
@@ -709,6 +1035,13 @@ def main() -> int:
                 result["catalogs_removed"] = stale
             result["changed_here"] = changed_here
             result["withdrawn"] = withdrawn
+            if apply:
+                for key, found in (("copies_dropped", let_go), ("copies_in_step", in_step),
+                                   ("copies_clashed", clashed), ("copies_left", left)):
+                    if found:
+                        result[key] = found
+            elif behind:
+                result["copies_behind"] = behind
             if not args.names:
                 result["pages_updated" if apply else "pages_newer"] = pages_updated if apply else pages_newer
                 result["pages_changed_here"] = pages_changed
