@@ -13,6 +13,44 @@ An interest keeps its records in a folder of its own,
 skill describes. One interest, one folder. Adding or removing an interest
 skill never adds or removes records.
 
+## An interest of your own: the same start for everyone
+
+Any interest starts the same way, with no skill written for it. One
+person collects coins and another collects stamps, and what each needs
+at first is identical: a folder for the interest, a page for each thing
+in it, and a dated log of what happened. The `plain-text-records` skill
+gives every new interest that shape the moment it is first mentioned.
+That shared start is the interest template. It is enough for most
+interests, for as long as the person has them.
+
+```
+records/interests/stamps/
+├── stamps/        one page per stamp, or album, or set
+└── log/           what happened, and when
+```
+
+Nothing has to be chosen or set up. The person says "picked up a 1935
+Silver Jubilee set today" and it is kept.
+
+**A special interest** is one a person goes deep on. It is the person's
+own phrase, and it changes nothing about how records are kept. What
+changes is that skills start to gather round it: a small skill of their
+own for how a stamp is described, another for what they are looking
+for, another for what a set is worth. Each is made only when the way
+they use the interest shows the need, as `skill-maker` describes, and
+each stays in their copy.
+
+**From one person's interest to everyone's.** When a set of skills round
+a special interest has settled, the person can offer the whole set to
+Centered, with everything personal taken out. If it is accepted, stamp
+collecting becomes a published interest that anyone can use, built by
+someone who cares about it. [How to help](how-to-help.md) says how
+things are offered.
+
+An interest of your own is not private by being your own. Its records
+are as private as every other record, which is to say entirely. An
+interest that is also sensitive is marked so, like any other record.
+
 ## Light first, deeper as needed
 
 People differ in how far they go into the same interest. One person has
