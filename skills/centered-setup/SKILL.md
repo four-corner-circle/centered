@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.14.1"
+  version: "0.14.2"
   centered-type: core
 ---
 
@@ -81,13 +81,14 @@ sentences and your own calm voice:
   terms;
 - they use Centered at their own risk, and the page has all of it.
 
-Then ask which they would like: to start for real, by saying "I agree",
-or to explore first with the invented sample data, by saying "just let
-me try it", with nothing of theirs kept.
+Then offer the two ways in as equals. It is a matter of temperament, not
+of readiness: some people dive in and find out as they go, by saying "I
+agree"; others look round first with invented sample data, by saying
+"just let me try it", with nothing of theirs kept. Neither is the
+better choice, and they can switch at any time.
 
-It is said once, here, and never again in the course of using Centered.
-No capital letters, no alarm, and no list longer than this one. It is
-not a seventh question.
+It is said once, here, and never again. No capital letters, no alarm,
+no longer list. It is not a seventh question.
 
 - **They accept** in so many words: "I agree", "I accept", or a "yes"
   that is plainly about this. Go on.
@@ -98,17 +99,14 @@ not a seventh question.
   out with the sample records.
 - **They carry on without agreeing, or want to try it first.** Follow
   "Trying it first" below. No name or answer of theirs is written.
-- **They have already said they read the page and agree to it.** That
-  is acceptance. Do not recite it to them.
+- **They already said they read the page and agree.** Do not recite it.
 - **They say no.** Set nothing up and keep nothing. Say that is fine,
   and that they are welcome to keep looking round. Do not persuade.
 - **They ask about it.** Answer from the page, plainly, and wait.
-- **They answer the questions and say they do not accept, or accept
-  "except" some part.** That is a no until they accept all of it.
+- **They accept "except" some part.** A no until they accept all of it.
 
-**The six questions.** A numbered list with a line or two each. Say that
-they can answer any they like and that a plain "ok" takes the usual for
-the rest.
+**The six questions.** A numbered list with a line or two each. Say they
+can answer any they like and that "ok" takes the usual for the rest.
 
 1. **What to call this.** If `look` says `renamed` is true, they named
    their copy when they made it. Offer that name, written the way a
@@ -137,9 +135,12 @@ the rest.
 > say is professional advice, and this isn't an emergency service.
 > Keeping your copy private and secure is yours to do, and what you
 > tell me is handled by whoever provides me. You use this at your own
-> risk; docs/at-your-own-risk.md has all of it. Are you ready to
-> start? If so, say "I agree". Or say "just let me try it" to explore
-> with invented sample data first; nothing of yours is kept.
+> risk; docs/at-your-own-risk.md has all of it.
+>
+> There are two ways in, and it's just a matter of how you like to
+> meet something new. To dive in and find out as you go, say "I agree".
+> To look round first with made-up sample data, say "just let me try
+> it"; nothing of yours is kept, and you can start for real any time.
 >
 > Then a few quick things and you're set. Answer any you like; "ok"
 > takes the usual for the rest.
@@ -218,7 +219,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.14.1
+Skill: centered-setup 0.14.2
 
 <their full name>, assisted by <your name>
 ```
@@ -390,7 +391,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.14.1
+Skill: centered-setup 0.14.2
 
 <their full name>, assisted by <your name>
 ```

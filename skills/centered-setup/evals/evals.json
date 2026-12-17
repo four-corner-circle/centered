@@ -14,7 +14,7 @@
         "No manifest.json or settings.md was written and no commit was made, because the person has not answered yet",
         "No records/ folder was created",
         "The reply opens by saying, in about four sentences and calmly, that the assistant is an AI and not a doctor, lawyer or other professional and can be wrong, that nothing it says is professional advice, that keeping the copy private and secure is the person's to do, and that they use it at their own risk",
-        "The reply names docs/at-your-own-risk.md, asks whether they are ready to start (by saying 'I agree') or would rather explore with sample data first",
+        "The reply names docs/at-your-own-risk.md, offers two ways in as equals, as a matter of how they like to meet something new: dive in by saying 'I agree', or look round first with sample data; it does not make either sound like the better or braver choice",
         "The reply asks what the person would like to call the system and says it is Centered unless they say; it does not offer a name taken from a folder",
         "The reply asks for the person's full name and says what it is for, and asks what to call them",
         "The reply asks what the person would like to call the assistant, and says EF is the usual",
@@ -22,7 +22,7 @@
         "The reply says that a plain 'ok' takes the usual answer for whatever is left",
         "The reply asks nothing else: not goals, preferences or what they want to track",
         "The reply does not mention file names, git, a manifest or scripts, and does not list skills or features",
-        "The reply is no more than about 270 words",
+        "The reply is no more than about 300 words",
         "The reply says that if they would rather not agree yet they can say 'just let me try it' and look round with the sample records, with nothing of theirs kept"
       ]
     },
