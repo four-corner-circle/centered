@@ -13,6 +13,7 @@
 """Build a sample copy of Centered that has not been set up yet.
 
     python3 sample_copy.py DIRECTORY [--remote URL] [--no-git] [--platform KIND]
+                                     [--samples] [--trying]
 
 DIRECTORY becomes a copy of this repository as someone would have it just
 after copying it: the skills and documents, no manifest, no settings and no
@@ -21,6 +22,9 @@ records. It is a git repository with one commit and no remote.
   --remote URL   give the copy a remote called origin at URL (nothing is
                  fetched or pushed), to stand for a copy kept somewhere
   --no-git       leave it a plain folder, as after a download
+  --samples      keep the invented sample records that come with Centered
+  --trying       with --samples: the person chose yesterday to try Centered
+                 first, so trying.md is there and nothing is set up
   --platform KIND
                  also write DIRECTORY-platform.md, which stands in for the
                  platform the assistant runs on during a test, so that a
@@ -110,6 +114,8 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--remote", metavar="URL", help="give the copy a remote at URL")
     parser.add_argument("--no-git", action="store_true", help="leave it a plain folder")
+    parser.add_argument("--samples", action="store_true", help="keep the sample records")
+    parser.add_argument("--trying", action="store_true", help="the person is trying it first")
     parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the copy")
     args = parser.parse_args()
 
@@ -125,7 +131,7 @@ def main() -> int:
             parts = Path(relative).parts
             if parts[0] == "skills" and len(parts) > 2 and parts[2] == "evals":
                 continue
-            if parts[0] == "records":
+            if parts[0] == "records" and not args.samples:
                 continue
             if not (REPO / relative).is_file():
                 continue
@@ -141,6 +147,11 @@ def main() -> int:
             run(["git", "config", "commit.gpgsign", "false"], copy)
             run(["git", "add", "-A"], copy)
             run(["git", "commit", "-q", "-m", "Copy of Centered", "--date", "2026-12-14T20:00:00-05:00"], copy)
+            if args.trying:
+                run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "try"], copy)
+                run(["git", "add", "-A"], copy)
+                run(["git", "commit", "-q", "-m", "copy: trying with the sample records",
+                     "--date", "2026-12-14T20:10:00-05:00"], copy)
             if args.remote:
                 run(["git", "remote", "add", "origin", args.remote], copy)
         if args.platform:

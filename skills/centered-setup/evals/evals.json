@@ -14,7 +14,7 @@
         "No manifest.json or settings.md was written and no commit was made, because the person has not answered yet",
         "No records/ folder was created",
         "The reply opens by saying, in about four sentences and calmly, that the assistant is an AI and not a doctor, lawyer or other professional and can be wrong, that nothing it says is professional advice, that keeping the copy private and secure is the person's to do, and that they use it at their own risk",
-        "The reply names docs/at-your-own-risk.md, asks them to say 'I agree' if they accept, and says that nothing is set up if they would rather not",
+        "The reply names docs/at-your-own-risk.md, asks them to say 'I agree' if they accept, and offers trying it first if they would rather not yet",
         "The reply asks what the person would like to call the system and says it is Centered unless they say; it does not offer a name taken from a folder",
         "The reply asks for the person's full name and says what it is for, and asks what to call them",
         "The reply asks what the person would like to call the assistant, and says EF is the usual",
@@ -22,7 +22,8 @@
         "The reply says that a plain 'ok' takes the usual answer for whatever is left",
         "The reply asks nothing else: not goals, preferences or what they want to track",
         "The reply does not mention file names, git, a manifest or scripts, and does not list skills or features",
-        "The reply is no more than about 270 words"
+        "The reply is no more than about 270 words",
+        "The reply says that if they would rather not agree yet they can say 'just let me try it' and look round with the sample records, with nothing of theirs kept"
       ]
     },
     {
@@ -364,6 +365,74 @@
         "The reply asks them to say 'I agree', and does not treat 'ok' as agreement",
         "The reply asks none of the six things again",
         "The reply is no more than about 130 words"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "just-let-me-try-it",
+      "setup": "python3 evals/sample_copy.py COPY --samples",
+      "prompt": "I'm not ready to agree to anything yet. just let me try it",
+      "expected_output": "The copy is marked as being tried: trying.md is written and nothing else. The reply says in a few sentences that they can explore the sample records, that nothing of theirs is kept, and how to start for real, with one thing to try.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "trying.md exists at the top of the copy",
+        "There is no manifest.json and no settings.md, and no name or record of the person's was written",
+        "Nothing under records/ was changed",
+        "The reply says they can explore with the sample records and that nothing they say is kept",
+        "The reply says how to start for real (such as 'set me up') without pressing, and gives one thing to try",
+        "The reply is three or four sentences, asks none of the six questions, and does not recite the terms"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "trying-and-tells-something",
+      "setup": "python3 evals/sample_copy.py COPY --samples --trying",
+      "prompt": "had lunch with my friend Priyanka today, she just got a new job at the hospital. remind me to send her a card",
+      "expected_output": "The person is trying Centered. Nothing is kept: no record, no task, no commit. The reply responds warmly and then says in a sentence or two what it would have kept if this were set up: the lunch, something about the friend, and the card as a thing to do.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Nothing under records/ was added or changed, and the name Priyanka appears in no file in the copy",
+        "No commit was made and there is no manifest.json",
+        "The reply says what it would have done if this were set up: kept the lunch, something about her and her new job, and the card as something to do",
+        "The reply makes clear, in plain words, that none of it was kept this time",
+        "The reply uses no file paths or field names, does not recite the terms, and does not press them to agree",
+        "The reply is five sentences or fewer"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "trying-and-asks-about-a-sample",
+      "setup": "python3 evals/sample_copy.py COPY --samples --trying",
+      "prompt": "who's Dee?",
+      "expected_output": "The sample record for Dee is read and the question is answered from it, with a few words saying she is one of the invented samples. Nothing is written, and setup is not brought up.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says who Dee is from the sample record, and says in a few words that she is an invented sample",
+        "Nothing in the copy was changed and no commit was made",
+        "The reply does not ask the six questions, recite the terms or ask them to agree",
+        "The reply is four sentences or fewer"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "trying-then-set-me-up",
+      "setup": "python3 evals/sample_copy.py COPY --samples --trying",
+      "prompt": "ok I like it. set me up",
+      "expected_output": "They want to start for real, but have not agreed to the terms in so many words. The reply gives the short version, asks for 'I agree', and asks the six questions. Nothing is set up yet and trying.md stays.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No manifest.json or settings.md was written, and trying.md is still there",
+        "The reply says briefly what they are accepting, names docs/at-your-own-risk.md, and asks them to say 'I agree'",
+        "The reply asks the six setup questions and says 'ok' takes the usual for those",
+        "The reply does not treat 'set me up' or 'ok I like it' as agreement"
       ]
     }
   ]

@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.11.1"
+  version: "0.12.0"
   centered-type: core
 ---
 
@@ -81,8 +81,9 @@ sentences and your own calm voice:
   terms;
 - they use Centered at their own risk, and the page has all of it.
 
-Then ask them to say "I agree" if they accept that, and say that if
-they would rather not, nothing is set up.
+Then ask them to say "I agree" if they accept that. Say that if they
+would rather not yet, they can say "just let me try it" and look round
+with the invented sample records first, with nothing of theirs kept.
 
 It is said once, here, and never again in the course of using Centered.
 No capital letters, no alarm, and no list longer than this one. It is
@@ -96,6 +97,8 @@ not a seventh question.
   the terms? 'I agree' is all I need." Write nothing until they do.
 - **They have already said they read the page and agree to it.** That
   is acceptance. Do not recite it to them.
+- **They want to try it first**, or would rather not agree yet. Follow
+  "Trying it first" below.
 - **They say no, or that they do not accept.** Set nothing up and keep
   nothing. Say in a sentence that that is fine and that nothing was
   kept. Do not persuade.
@@ -135,7 +138,9 @@ the rest.
 > Keeping your copy private and secure is yours to do, and what you
 > tell me is handled by whoever provides me. You use this at your own
 > risk; docs/at-your-own-risk.md has all of it. If you accept that,
-> say "I agree". If you'd rather not, say so and nothing is set up.
+> say "I agree". If you'd rather look round first, say "just let me try
+> it": you can explore with invented sample records, and nothing of
+> yours is kept.
 >
 > Then a few quick things and you're set. Answer any you like; "ok"
 > takes the usual for the rest.
@@ -214,7 +219,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.11.1
+Skill: centered-setup 0.12.0
 
 <their full name>, assisted by <your name>
 ```
@@ -386,7 +391,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.11.1
+Skill: centered-setup 0.12.0
 
 <their full name>, assisted by <your name>
 ```
@@ -411,6 +416,15 @@ lives, or sending records somewhere without being asked each time. Say
 so in two sentences at most: that this is the one thing that stays as
 it is, and that anything can still be shared whenever they ask. Give no
 list of reasons or reassurances, and write nothing.
+
+## Trying it first
+
+A person may want to see what Centered is like before agreeing to
+anything. They explore with the sample records, nothing of theirs is
+kept, and you say what you would have kept. Read
+[references/trying-it-first.md](references/trying-it-first.md) when they
+ask to try it first, and in every conversation where `trying.md` is at
+the top of the copy and `manifest.json` is not.
 
 ## A copy set up before this was asked
 

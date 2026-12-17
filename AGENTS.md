@@ -14,6 +14,10 @@ Look for `manifest.json` at the top of the repository.
   whole sequence. If the person is here to work on Centered itself, on a
   skill or a document, this is not their copy: help with that, and keep
   nothing personal here.
+- **It is not there, and `trying.md` is.** The person is looking round
+  with the sample records and has not agreed to the terms. Read "Trying
+  it first" in `skills/centered-setup/SKILL.md` and follow it. Keep
+  nothing they say.
 - **It is there.** This is someone's own copy. Go on.
 
 ## In a copy that is set up

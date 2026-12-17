@@ -32,10 +32,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.11.1",
+      "version": "0.12.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:5fae26da1eefad70641896e60f3d709f9fce48a534225f691f55c37846869602"
+      "digest": "sha256:b4891bc43bdffe2b4712428e9ddad51cdfdd443adb740ba1786ca0b1cb706e19"
     },
     {
       "name": "everyday-capture",
@@ -299,7 +299,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:fa3771e2481ab3c5859c0b0538405df18efe6c31f498d25f7cc97bb3c05786d2"
+      "digest": "sha256:2b87bae9fc6d4946f08b71155a5119eac74542ac653e90ff973f6b2bec00c80e"
     },
     {
       "path": "CLAUDE.md",
@@ -307,7 +307,7 @@
     },
     {
       "path": "INSTALL.md",
-      "digest": "sha256:8c298c5834a9dd01d4f8529a8825b2a7ad7a10acc777673f18e84f1c83736898"
+      "digest": "sha256:90bdae26f7524cb713f14142a2c32dbe012bc657957803ccbc67ae7b4830d118"
     }
   ]
 }

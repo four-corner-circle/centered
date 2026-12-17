@@ -19,6 +19,13 @@ Run from anywhere inside the copy.
         whether the person has accepted docs/at-your-own-risk.md. Changes
         nothing.
 
+    setup_copy.py try
+        The person has not agreed to the terms and wants to look round with
+        the sample records first. Write trying.md at the top of the copy, a
+        short page that says so. Nothing else is written: no manifest.json,
+        no settings, no names and no records. "look" then prints
+        "trying": true. "start" removes the page.
+
     setup_copy.py accept
         In a copy set up before acceptance was asked for: note in
         manifest.json that the person has now accepted it.
@@ -309,6 +316,7 @@ def look(root: Path) -> dict:
         except (ValueError, AttributeError):
             accepted = False
     return {
+        "trying": (root / TRYING).is_file() and not (root / "manifest.json").is_file(),
         "set_up": (root / "manifest.json").is_file(),
         **({} if accepted is None else {"accepted": accepted}),
         "git": is_git,
@@ -321,6 +329,23 @@ def look(root: Path) -> dict:
 
 
 ACCEPTED_PAGE = "docs/at-your-own-risk.md"
+TRYING = "trying.md"
+TRYING_PAGE = """# Trying Centered
+
+This copy is being tried with the sample records that come with Centered.
+Its terms, in docs/at-your-own-risk.md, have not been agreed to.
+
+While this page is here:
+
+- nothing you say is kept in this copy, and no record is added or changed;
+- the people and things in `records/` are invented samples;
+- your assistant says what it would have kept, so that you can see how
+  Centered works.
+
+To use Centered for real, say "set me up". This page then goes.
+
+Trying since {day}.
+"""
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 
 
@@ -597,7 +622,7 @@ def main() -> int:
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["look", "start", "moved", "accept", "set", "settings", "names"])
+    parser.add_argument("action", choices=["look", "start", "try", "moved", "accept", "set", "settings", "names"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"])
     parser.add_argument("--telemetry", choices=["on", "off"])
@@ -657,6 +682,17 @@ def main() -> int:
         print(json.dumps(found, indent=2))
         return 0
 
+    if args.action == "try":
+        if found["set_up"]:
+            print("This copy is already set up. Nothing was changed.", file=sys.stderr)
+            return 1
+        if found["kind"] == "reference":
+            print("This is Centered itself, not a copy. Nothing was written.", file=sys.stderr)
+            return 4
+        if not (root / TRYING).is_file():
+            (root / TRYING).write_text(TRYING_PAGE.format(day=datetime.date.today().isoformat()), encoding="utf-8")
+        print(json.dumps({**found, "trying": True, "wrote": [TRYING]}, indent=2))
+        return 0
     if args.action == "accept":
         if not found["set_up"]:
             print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
@@ -727,6 +763,9 @@ def main() -> int:
     kept.parent.mkdir(exist_ok=True)
     (root / "skills" / "catalog.json").replace(kept)
     wrote = ["manifest.json", "settings.md", kept.relative_to(root).as_posix()]
+    tried = (root / TRYING).is_file()
+    if tried:
+        (root / TRYING).unlink()
     for entry in manifest["skills"]:
         read_only(root / "skills" / entry["name"])
     for page in pages:
@@ -737,7 +776,7 @@ def main() -> int:
                 **found,
                 "set_up": True,
                 "wrote": wrote,
-                "removed": ["skills/catalog.json"],
+                "removed": ["skills/catalog.json", *([TRYING] if tried else [])],
                 "settings": read_settings(root),
                 "skills_read_only": len(manifest["skills"]),
                 "pages_read_only": len(pages),

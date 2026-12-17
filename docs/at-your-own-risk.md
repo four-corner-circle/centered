@@ -141,8 +141,9 @@ comment, a change to a skill, a new skill or a pull request:
 - **Centered may earn money so that it can last.** To keep the project
   going, Four-Corner Circle may offer Centered, whole or in part, under
   commercial terms, and that can include what contributors have sent.
-  You give us a lasting, worldwide, royalty-free permission to use,
-  change, license and sell what you send as part of Centered or
+  You give us a lasting, worldwide, non-exclusive, royalty-free
+  permission, which cannot be taken back, to use, copy, change,
+  publish, sublicense and sell what you send as part of Centered or
   anything that comes from it, under these licences or any other terms.
   Contributing does not give you a share in anything Centered earns.
 - **Only send what you are glad to give on those terms.** Anything you
@@ -206,6 +207,17 @@ and limits, and may change or stop. Those are between you and them.
 You can stop at any time by deleting your copy. Nothing of yours is held
 by us. Anything you sent to the project while using Centered stays part
 of it.
+
+## Trying it first
+
+You do not have to agree to anything to look round. Say "just let me try
+it" and your assistant will let you explore with the invented sample
+records that come with Centered. While you are trying it, nothing you
+say is kept in your copy, and your assistant tells you what it would
+have kept, so that you can see how Centered works. What you say is still
+handled by the company that provides your assistant, under its terms.
+The sections above about who is speaking, health and advice describe
+what the assistant is, whether you have agreed or not.
 
 ## Accepting this
 

@@ -1,0 +1,60 @@
+# Trying it first
+
+A person may want to see what Centered is like before agreeing to
+anything. That is welcome, and it is not second best.
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py try
+```
+
+The script writes one page, `trying.md`, and nothing else: no manifest,
+no settings, no names, no records. Commit it by itself (`copy: trying
+with the sample records`) if the folder is a git repository. It works
+wherever the copy lives, because nothing of theirs is written. Without a
+shell, write the page yourself: two or three lines that say the copy is
+being tried and the terms have not been agreed to.
+
+Then tell them, in three sentences or fewer: they can ask about the
+sample people and things, or just talk as they would; nothing they say
+is kept in the copy; and "set me up" starts it for real. Give one thing
+to try, such as "who is Dee?".
+
+**In every conversation while `trying.md` is there:**
+
+- **Keep nothing.** No record is added or changed, nothing is written
+  under `records/`, no name is kept, and no commit is made. This holds
+  even when they ask you to remember something: say in a sentence that
+  you would once it is set up.
+- **Answer from the samples** as the skills describe, with the few words
+  that say it is sample data. Read a skill when what they say calls for
+  it, exactly as in a copy that is set up.
+- **Show what would have happened.** When they tell you something a
+  skill would keep, answer as you would, and then say in one or two
+  plain sentences what you would have done: what would be kept, in what
+  kind of place, and anything that would follow from it later. No file
+  paths, no field names.
+
+  > **Them:** had coffee with my brother, he's moving to Leeds in March
+  >
+  > **You:** That's a big move for him. If this were set up, I'd have
+  > kept that as a moment with your brother, noted the move on what I
+  > know about him, and had it ready the next time March or Leeds came
+  > up.
+
+- **Change the samples if they want to play.** "Mark that as done" on a
+  sample thing is theirs to try: do it, and leave it uncommitted or
+  commit it as a sample change, as `plain-text-records` says for sample
+  records. Nothing real goes into a sample's file.
+- **Nothing runs by itself and nothing is sent.** No updates, no
+  checkup, no nudges, no usage reports, nothing through `outbox`.
+- **You are still an AI and can be wrong**, and `gentle-pointers` still
+  applies if something they say needs it.
+- **Do not press them to agree.** Saying what you would have done is
+  enough. Mention setting up only when they ask, or once when they tell
+  you something they plainly want kept.
+
+**When they say "set me up" or "I agree"**, go back to step 1 and set up
+as usual: the check of where the copy lives, their agreement in so many
+words, and the six questions. `start` removes `trying.md`. What they said
+while trying was not kept. What they have said in this conversation can
+be kept now, if they would like: ask once.

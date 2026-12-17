@@ -93,7 +93,9 @@ and tell it to read that page and set you up. In short:
    INSTALL.md in this repository and set me up." It tells you once what you
    are accepting by using Centered, which
    [`docs/at-your-own-risk.md`](docs/at-your-own-risk.md) sets out in full,
-   and asks six short things:
+   and asks six short things. If you would rather look round before
+   agreeing, say "just let me try it" and explore with the sample records.
+   The six things are:
    what to call the system, your full name, what to call you, what you would
    like to call it, whether skills should keep themselves up to date, and
    whether anything may be sent back to the people who make Centered. Any of
