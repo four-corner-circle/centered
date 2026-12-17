@@ -3,7 +3,7 @@ name: everyday-capture
 description: Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   centered-type: core
 ---
 
@@ -161,12 +161,17 @@ said "I'd like to learn the cello". Today they say "I bought a cello".
 A friend who was listening remembers, and hears how much has changed
 between the two.
 
+This is a passive nudge. You never bring the wish up yourself. But when
+they mention it again, take the chance: it is the moment to be glad
+with them.
+
 Before replying to news about a thing, look for what they said about it
 before: its folder, the log, and `git log -i --grep=cello` for the day.
 
 - **The interest has grown** (a wish then, a step taken now: bought it,
-  booked it, signed up, started): say that you remember, and let the
-  reply be about what this means to them. One warm question is welcome
+  booked it, signed up, started): be glad first, say that you remember,
+  and let the reply be about what this means to them. Uplifting, and
+  about the thing they did, never a verdict on them. One warm question is welcome
   here, of the kind a friend asks, about them and not for the records:
 
   > **Them:** I bought a cello
@@ -190,8 +195,8 @@ before: its folder, the log, and `git log -i --grep=cello` for the day.
 - **Keep the new thing as its own news**, beside the old. The earlier
   line stays as it is: together they are how the interest grew.
 
-This is an answer to what they told you, so it is not a nudge and is
-not paced like one. If something went well, the `nudges` skill says how
+It is an answer to what they told you, so it is not paced like the
+nudges that speak first, and the `nudges` setting does not silence it. If something went well, the `nudges` skill says how
 an encouragement sounds, and the same care applies here.
 
 ## The reply
