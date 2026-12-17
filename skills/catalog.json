@@ -137,10 +137,10 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to something that was helping them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, or says that something went well. Use this skill once in every conversation at a calm moment, on every checkup, when the person says they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\", \"stop telling me to slow down\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:e606397c96cb0e1a8a6edfdd1464c183eb7b5263e315b730007b7f17b4977a02"
+      "digest": "sha256:6a1233a23efe2b6e320490fc83b0cfa6a527d3cc90ab19eaa9a711d5ae722fd9"
     },
     {
       "name": "open-threads",
