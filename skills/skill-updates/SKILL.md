@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   centered-type: core
 ---
 
@@ -55,6 +55,7 @@ Read the JSON it prints.
 | An updated skill has `"major": true` | Its records are shaped differently now. Follow the new skill's own instructions for reshaping, in a separate commit. If it gives none, leave the records as they are. |
 | `put_back` lists skills | See "A skill changed in this copy". |
 | `copies_in_step`, `copies_dropped`, `copies_clashed`, `copies_left` | See "A copy of the person's own". |
+| `renamed` lists skills | See "An older skill of the person's own". |
 | `pages_updated` lists pages | Commit them with the rest. If `AGENTS.md` is among them, read it again now. Nothing to tell the person. |
 | `pages_put_back` lists pages | See "A page changed in this copy". |
 | `catalogs_refreshed` | The list of published skills changed. Commit it with the rest. |
@@ -75,7 +76,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.7.0
+Skill: skill-updates 0.8.0
 
 <their full name>, assisted by <your name>
 ```
@@ -86,7 +87,8 @@ One commit covers one run. Skills that arrived are named after the
 updates (`skills: update people 0.2.0 to 0.3.0, add houseplants`), or by
 themselves when nothing was updated (`skills: add houseplants`). A copy
 of the person's own is named after those, by what happened to it (`keep
-tasks-user in step`, `put tasks-user away`). A page
+tasks-user in step`, `put tasks-user away`), and an older skill of
+theirs by its new name (`rename walk-log to walk-log-user`). A page
 that was updated is named last (`skills: update people 0.2.0 to 0.3.0,
 and AGENTS.md`), or by itself when nothing else changed (`skills: update
 AGENTS.md`). If only `catalogs/` or the housekeeping changed, the message
@@ -275,6 +277,28 @@ used as published: `centered-setup`, `plain-text-records`,
 `privacy-guard` and `skill-updates`. The script makes no copy of one. A
 change the person wants to one of those can be described in a file under
 `outbox/` in the same way, by hand, and never run from their copy.
+
+## An older skill of the person's own
+
+Every skill of a person's own has a name that ends in `-user`. One made
+before that was so is given its new name by the routine check, and
+listed under `renamed` with `from` and `to`. Nothing else in it changes,
+and it does what it did before.
+
+| It was | It becomes |
+|---|---|
+| A skill for something no published skill covers: `walk-log` | `walk-log-user` |
+| Their preferences for a published skill, under the old name for those: `people-user` | `people-user-pref` |
+| A skill written by hand to be used in place of a published one | That skill's copy, `tasks-user`, with `"copy_of": "tasks"` in the output. It is kept in step from now on, as "A copy of the person's own" describes, starting from the published version it is closest to. |
+
+Commit it with the rest of the run. If
+`records/personhood/skill-ideas.jsonl` or `AGENTS-user.md` names the
+skill by its old name, change the name there in the same commit. From now
+on the new name goes on the `Skill:` line; commits already made keep the
+old one.
+
+Say nothing to the person: what they have works as it did. If a renamed
+skill was in use this conversation, read it again under its new name.
 
 ## A page changed in this copy
 

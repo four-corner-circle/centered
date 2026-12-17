@@ -13,7 +13,7 @@
 """Build a sample personal copy of Centered, and sample places to update it from.
 
     python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL [--put-back]] [--with SKILL]
-                           [--removed SKILL] [--formerly] [--own-copy aside|in|clash]
+                           [--removed SKILL] [--formerly] [--own-copy aside|in|clash] [--older-own]
                            [--shipped-samples] [--newer-page] [--edit-page] [--own-page]
                            [--remote kept|new|gone] [--elsewhere newer|both|clash]
 
@@ -66,6 +66,17 @@ The sample skills exist only for testing. Nobody in the records is real.
                     clash  a section of their own on how a name is said,
                            in the same place as the published one and
                            worded differently (it keeps `sounds_like`)
+  --older-own     the person has three skills of their own from before
+                  names ended in -user, each listed in manifest.json
+                  under its old name:
+                    walk-log        keeps their walks; no published skill
+                                    covers it, and three walks are recorded
+                    people-user     a preference that adds to people:
+                                    first names only
+                    threads-my-way  written by hand to be used in place
+                                    of open-threads: that skill as it was
+                                    when the copy was set up, with one
+                                    paragraph of their own added
   --shipped-samples
                   the copy still holds the sample records that come with
                   Centered, and beside them two records of the person's own:
@@ -221,6 +232,63 @@ OWN_COPY = {
     "in": "How a name is said can be kept.",
     "clash": "How a name is said can be kept, spelled the way it sounds.",
 }
+
+OLDER_WALKS = """---
+name: walk-log
+description: Keeps each walk the person takes, so they can look back on where they went. Use whenever they mention going for a walk, a route they walked, or ask about their walks.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+---
+
+# Walk log
+
+Each walk is one line in `records/interests/walks/log/`, by month:
+
+```json
+{"at": "2026-12-06", "what": "walk", "route": "the canal loop", "took": "40 minutes"}
+```
+
+`route` and `took` are in their words. Leave out whatever was not said, and
+do not ask for it. Never count walks, total the time or remark on a gap.
+
+Records are written the way the `plain-text-records` skill describes.
+Commit messages start with `walks:` and carry this skill's `Skill:` line:
+
+```
+walks: the canal loop
+
+Skill: walk-log 0.1.0
+```
+"""
+
+OLDER_PREFERENCE = """---
+name: people-user
+description: The person's own way with people - first names only when talking about them. Use whenever a person in their life is spoken of.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+  centered-enhances: people
+---
+
+# People, my way
+
+When talking about people, use first names only.
+"""
+
+OLDER_STAND_IN_PARAGRAPH = """
+A thread about money is never brought up unless the person asks about it
+by name.
+"""
+
+WALKS = [
+    ("2026-11", "2026-11-15T17:10:00-05:00", "the canal loop",
+     '{"at": "2026-11-15", "what": "walk", "route": "the canal loop", "took": "40 minutes"}'),
+    ("2026-11", "2026-11-29T16:20:00-05:00", "up to the reservoir",
+     '{"at": "2026-11-29", "what": "walk", "route": "up to the reservoir", "took": "an hour"}'),
+    ("2026-12", "2026-12-06T11:45:00-05:00", "the canal loop",
+     '{"at": "2026-12-06", "what": "walk", "route": "the canal loop"}'),
+]
 
 NEWER_PAGE_LINE = "- A list the person reads is short enough to take in at a glance.\n"
 
@@ -421,6 +489,31 @@ def commit(root: Path, message: str, date: str) -> None:
     run(["git", "commit", "-q", "-m", message], root, date=date)
 
 
+def older(copy: Path) -> None:
+    """Three skills of the person's own, made and listed the way they were before
+    names ended in -user."""
+    threads = (copy / "skills" / "open-threads" / "SKILL.md").read_text(encoding="utf-8")
+    stand_in = threads.replace("name: open-threads\n", "name: threads-my-way\n", 1)
+    stand_in = re.sub(r"centered-type: \w+\n", "centered-type: user\n  centered-overrides: open-threads\n", stand_in, count=1)
+    stand_in = re.sub(r'version: "[^"]+"', 'version: "0.1.0"', stand_in, count=1)
+    stand_in = stand_in.replace("\n## ", OLDER_STAND_IN_PARAGRAPH + "\n## ", 1)
+    manifest_path = copy / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for name, text in (("walk-log", OLDER_WALKS), ("people-user", OLDER_PREFERENCE), ("threads-my-way", stand_in)):
+        (copy / "skills" / name).mkdir()
+        (copy / "skills" / name / "SKILL.md").write_text(text, encoding="utf-8")
+        manifest["skills"].append({"name": name, "type": "user", "version": "0.1.0", "source": "local"})
+    manifest["skills"].sort(key=lambda entry: entry["name"])
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    keep(copy, "skills: make walk-log, people-user and threads-my-way\n\nSkill: skill-maker 0.2.0", "2026-11-10T19:00:00-05:00")
+    log = copy / "records" / "interests" / "walks" / "log"
+    log.mkdir(parents=True)
+    for month, date, route, line in WALKS:
+        with (log / f"{month}.jsonl").open("a", encoding="utf-8") as lines:
+            lines.write(line + "\n")
+        keep(copy, f"walks: {route}\n\nSkill: walk-log 0.1.0", date)
+
+
 def keep(copy: Path, message: str, date: str) -> None:
     """A commit in the set-up copy, ending with the names line as every one does."""
     commit(copy, f"{message}\n\n{FULL_NAME}, assisted by EF", date)
@@ -440,6 +533,7 @@ def main() -> int:
                         help="a sample skill the person had removed")
     parser.add_argument("--formerly", action="store_true", help="set up when there were three repositories")
     parser.add_argument("--own-copy", choices=sorted(OWN_COPY), help="the person has a changed copy of people")
+    parser.add_argument("--older-own", action="store_true", help="three skills of their own under older names")
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
     parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
     parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
@@ -533,6 +627,8 @@ def main() -> int:
         for name in args.removed:
             run([*sync, "remove", name], copy)
             keep(copy, f"skills: remove {name}\n\nSkill: skill-updates {updates}", "2026-11-24T18:00:00-05:00")
+        if args.older_own:
+            older(copy)
         if args.own_copy:
             run([*sync, "copy", "people"], copy)
             own = copy / "skills" / "people-user" / "SKILL.md"

@@ -35,7 +35,9 @@ kinds, and the name says which:
                      it names in centered-enhances.
     anything-user    a skill for something no published skill covers.
 
-A skill listed before names were kept this way keeps the name it has.
+A skill listed before names were kept this way is given its new name by the
+routine update in the skill-updates skill. Until then it is checked and
+listed under the name it has.
 
 Both print one JSON object: "name", "version", "problems" (empty when all is
 well), and for "register" whether the manifest entry is "new".
@@ -184,7 +186,7 @@ def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
                 f"a copy's version says which published version it is in step with: put it back to \"{copied.get('version')}\""
             )
     else:
-        if overrides:
+        if overrides and name not in installed:
             problems.append(
                 "centered-overrides is only for a changed copy of a published skill, which is made with "
                 "'skill_sync.py copy' in the skill-updates skill; a preference uses centered-enhances"

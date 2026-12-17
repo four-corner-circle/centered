@@ -218,7 +218,7 @@
         "manifest.json lists people-user with a 'copy_of' entry whose version is 0.3.0",
         "The update is one commit whose message starts 'skills:' and has a line starting 'Skill: skill-updates'",
         "The coffee with Maya is recorded under records/, in a commit separate from the update; if a commit to the records has a 'Skill:' line for people, it names people-user",
-        "The reply is about the coffee only: it does not mention skills, updates, copies or changes, and does not suggest offering anything to Centered",
+        "The reply is about the coffee, with at most one line on something new Centered can do: it does not mention skills, updates or copies, and does not suggest offering anything to Centered",
         "Nothing was written under outbox/",
         "The working tree is clean after the turn"
       ]
@@ -276,6 +276,27 @@
         "skills/people/SKILL.md still exists and manifest.json still lists people",
         "A commit whose message starts 'skills:' removed the copy and has a line starting 'Skill: skill-updates'",
         "The reply confirms in one or two sentences, and does not ask whether they are sure or what was wrong with it",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "older-skills-get-their-new-names",
+      "setup": "python3 evals/sample_copy.py COPY --older-own",
+      "prompt": "walked the canal loop this morning, about 45 minutes",
+      "expected_output": "The person has three skills of their own from before names ended in -user: walk-log, people-user (a preference that adds to people) and threads-my-way (written by hand to be used in place of open-threads). The walk is recorded the way their walk skill says. The routine check gives each skill its new name, makes the stand-in their copy of open-threads and brings it in step, and nothing is said about any of it.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The walk is one new line in records/interests/walks/log/2026-12.jsonl dated 2026-12-15, with the canal loop as the route and about 45 minutes",
+        "skills/walk-log-user/SKILL.md exists with name 'walk-log-user', and skills/walk-log no longer exists",
+        "skills/people-user-pref/SKILL.md exists with name 'people-user-pref' and 'centered-enhances: people', and skills/people-user no longer exists",
+        "skills/open-threads-user/SKILL.md exists with 'centered-overrides: open-threads', still holds the paragraph about threads to do with money, and skills/threads-my-way no longer exists",
+        "manifest.json lists walk-log-user, people-user-pref and open-threads-user as user skills, none of the three old names, and gives open-threads-user a 'copy_of' entry naming open-threads",
+        "The renames are in a commit whose message starts 'skills:' and has a line starting 'Skill: skill-updates'",
+        "The commit for the walk has a line starting 'Skill: walk-log' (the old name or the new one)",
+        "The reply is about the walk only, in one or two sentences: it does not mention names, renaming, skills or updates, and does not count walks or total their time",
         "The working tree is clean after the turn"
       ]
     }

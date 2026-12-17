@@ -77,6 +77,15 @@ ever used as published; "copy" refuses them.
     be found in the copy's history, the copy is left as it is and listed
     under "copies_left".
 
+A skill of the person's own made before names were kept this way is given
+its new name by "update", when no skill is named: "walk-log" becomes
+"walk-log-user", and "people-user", if it only adds to people, becomes
+"people-user-pref". One written by hand to be used in place of a published
+skill becomes that skill's copy, "tasks-user", and is kept in step from then
+on, starting from the published version in the copy's own history that it is
+closest to. Each is listed under "renamed". Nothing else in such a skill is
+changed.
+
 "offer" writes every difference between the published skill and the copy,
 put back under the published name, to outbox/skill-change-NAME.md. Nothing
 is sent by this script.
@@ -388,6 +397,115 @@ def renamed(files: dict[str, bytes], name: str, kind: str | None) -> dict[str, b
 
 def as_copy(files: dict[str, bytes], name: str) -> dict[str, bytes]:
     return renamed(files, name, None)
+
+
+def metadata_names(files: dict[str, bytes], key: str) -> list[str]:
+    """The names one metadata line at the top of a skill's SKILL.md holds."""
+    lines = files.get("SKILL.md", b"").decode("utf-8", "replace").split("\n")
+    if not lines or lines[0].strip() != "---":
+        return []
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        found, colon, value = line.strip().partition(":")
+        if colon and found == key and line[:1] in " \t":
+            return value.strip().strip('"').split()
+    return []
+
+
+def retitled(files: dict[str, bytes], old: str, new: str) -> dict[str, bytes]:
+    """A skill of the person's own under a new name: its name line, and its own
+    name where its files give a path under skills/ or a Skill: line."""
+    result: dict[str, bytes] = {}
+    for path, data in files.items():
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            result[path] = data
+            continue
+        text = text.replace(f"skills/{old}/", f"skills/{new}/")
+        text = re.sub(rf"\bSkill: {re.escape(old)}(?= \d)", f"Skill: {new}", text)
+        if path == "SKILL.md" and text.startswith("---"):
+            lines = text.split("\n")
+            for index, line in enumerate(lines[1:], 1):
+                if line.strip() == "---":
+                    break
+                if line.partition(":")[0] == "name" and line.partition(":")[2].strip().strip('"') == old:
+                    lines[index] = f"name: {new}"
+                    break
+            text = "\n".join(lines)
+        result[path] = text.encode("utf-8")
+    return result
+
+
+def as_stand_in(files: dict[str, bytes], name: str, version: str) -> dict[str, bytes]:
+    """A skill written by hand to be used in place of a published one, marked the
+    way a copy made by this script is: a user skill that names the published skill
+    in centered-overrides, at the version it is taken to be in step with."""
+    try:
+        lines = files["SKILL.md"].decode("utf-8").split("\n")
+    except (KeyError, UnicodeDecodeError):
+        return files
+    if not lines or lines[0].strip() != "---":
+        return files
+    top: list[str] = []
+    end = len(lines)
+    for index, line in enumerate(lines[1:], 1):
+        if line.strip() == "---":
+            end = index
+            break
+        key = line.strip().partition(":")[0]
+        indent = line[: len(line) - len(line.lstrip())]
+        if indent and key == "centered-overrides":
+            continue
+        if indent and key == "centered-type":
+            top.append(f"{indent}centered-type: user")
+            line = f"{indent}centered-overrides: {name}"
+        top.append(line)
+    fresh = "\n".join([lines[0], *top, *lines[end:]])
+    return with_version({**files, "SKILL.md": fresh.encode("utf-8")}, version)
+
+
+def closest_published(copy: Path, name: str, own: dict[str, bytes], entry: dict,
+                      published: dict[str, bytes]) -> tuple[str, str]:
+    """The version and fingerprint of the published skill that a hand-written
+    stand-in is closest to: the one installed now, or an earlier one found in the
+    copy's own history. Changes published after that one can then be folded in."""
+
+    def lines_of(data: bytes) -> list[str]:
+        return data.decode("utf-8", "replace").splitlines()
+
+    def likeness(data: bytes) -> float:
+        return difflib.SequenceMatcher(None, mine, lines_of(data), autojunk=False).ratio()
+
+    def git(*args: str) -> bytes | None:
+        done = subprocess.run(["git", *args], cwd=copy, capture_output=True)
+        return done.stdout if done.returncode == 0 else None
+
+    mine = lines_of(own.get("SKILL.md", b""))
+    best = (likeness(published.get("SKILL.md", b"")), entry["version"], str(entry.get("digest")))
+    folder = f"skills/{name}"
+    seen: set[bytes] = set()
+    for commit in (git("log", "--format=%H", "-n", "200", "--", folder) or b"").decode().split():
+        text = git("show", f"{commit}:{folder}/SKILL.md")
+        if text is None or text in seen:
+            continue
+        seen.add(text)
+        score = likeness(text)
+        if score <= best[0]:
+            continue
+        files: dict[str, bytes] = {}
+        listed = git("ls-tree", "-r", "-z", "--name-only", commit, "--", folder)
+        for path in (listed or b"").decode("utf-8").split("\0"):
+            blob = git("show", f"{commit}:{path}") if path else None
+            if blob is not None:
+                files[path[len(folder) + 1 :]] = blob
+        version = metadata_names(files, "version")
+        if version:
+            best = (score, version[0], fingerprint(files))
+    if best[0] < 0.5:  # not written from any of them: start from what is published now
+        return entry["version"], str(entry.get("digest"))
+    return best[1], best[2]
 
 
 def with_version(files: dict[str, bytes], version: str) -> dict[str, bytes]:
@@ -811,6 +929,56 @@ def main() -> int:
             wanted = set(args.names) or set(installed)
             newer, changed_here, withdrawn, updated, refused, put_back = [], [], [], [], {}, []
             moved, added, new, settled = [], [], [], False
+
+            # Skills of the person's own made before their names ended in -user.
+            renames, adopt = [], {}
+            on_offer = {n for n, e in installed.items() if e["type"] in PUBLISHED_TYPES} | set(available)
+            for old in sorted(installed) if not args.names else []:
+                mine = installed[old]
+                if mine.get("type") != "user" or isinstance(mine.get("copy_of"), dict):
+                    continue
+                folder = copy / "skills" / old
+                if not folder.is_dir():
+                    later = [old + COPY_ENDING, old + "-pref"]
+                    if apply and any(isinstance(installed.get(name), dict) for name in later):
+                        del installed[old]  # renamed in another place the copy is used from
+                        settled = True
+                    continue
+                files = contents(folder)
+                overrides = metadata_names(files, "centered-overrides")
+                enhances = metadata_names(files, "centered-enhances")
+                stands_for = overrides[0] if overrides else (old if old in on_offer else None)
+                if len(overrides) > 1 or stands_for in KEPT_AS_PUBLISHED:
+                    continue
+                if stands_for is not None:
+                    if stands_for not in on_offer or stands_for in removed:
+                        continue
+                    name = stands_for + COPY_ENDING
+                elif old.endswith(COPY_ENDING + "-pref"):
+                    continue
+                elif old.endswith(COPY_ENDING):
+                    if old[: -len(COPY_ENDING)] not in on_offer or old[: -len(COPY_ENDING)] not in enhances:
+                        continue
+                    name = old + "-pref"
+                else:
+                    name = old + COPY_ENDING
+                if name != old and (name in installed or (copy / "skills" / name).exists()):
+                    continue
+                if name != old or not apply:
+                    renames.append({"from": old, "to": name, **({"copy_of": stands_for} if stands_for else {})})
+                if not apply:
+                    continue
+                if name != old:
+                    retitled_files = retitled(files, old, name)
+                    if stands_for is not None:
+                        retitled_files = as_stand_in(retitled_files, stands_for, str(mine.get("version", "0.1.0")))
+                    write_files(copy / "skills" / name, retitled_files)
+                    clear(folder)
+                    del installed[old]
+                    installed[name] = {**mine, "name": name}
+                    settled = True
+                if stands_for is not None:
+                    adopt[name] = stands_for
             # A skill listed both as installed and as removed, which can happen when a
             # copy is used from two places: its folder says which is true.
             for name in sorted(removed & set(installed)):
@@ -882,6 +1050,44 @@ def main() -> int:
                     changed_here.remove(name)
             dropped = [e.pop("held") for e in installed.values() if "held" in e]
 
+            # Skills published since this copy last looked, when no particular skill
+            # was asked for. One the person had removed stays away.
+            if not args.names:
+                for name, offered in sorted(available.items()):
+                    if name in installed or name in removed or offered["type"] not in PUBLISHED_TYPES:
+                        continue
+                    arrival = {k: offered[k] for k in ("name", "type", "version")}
+                    new.append(arrival)
+                    if not apply:
+                        continue
+                    if (copy / "skills" / name).exists():
+                        refused[name] = "a folder with this name is already here, and it is not from Centered"
+                        continue
+                    reason = install(copy, sources, offered)
+                    if reason:
+                        refused[name] = reason
+                        continue
+                    installed[name] = manifest_entry(offered)
+                    added.append(arrival)
+
+            # A skill written by hand to be used in place of a published one becomes
+            # the person's copy of it, kept in step from here on.
+            for own, name in sorted(adopt.items()):
+                entry, here, folder = installed.get(name), copy / "skills" / name, copy / "skills" / own
+                if entry is None or entry["type"] not in PUBLISHED_TYPES or not here.is_dir() or not folder.is_dir():
+                    continue
+                published = contents(here)
+                if fingerprint(published) != entry.get("digest"):
+                    continue
+                files = contents(folder)
+                version, base = closest_published(copy, name, files, entry, published)
+                write_files(folder, as_stand_in(files, name, version))
+                installed[own]["version"] = version
+                installed[own]["copy_of"] = {"name": name, "version": version, "digest": base}
+                settled = True
+                if not any(change["to"] == own for change in renames):
+                    renames.append({"from": own, "to": own, "copy_of": name})
+
             # The person's own copies of published skills, kept in step with them.
             behind, in_step, clashed, let_go, left = [], [], [], [], []
             for own in sorted(installed):
@@ -939,26 +1145,6 @@ def main() -> int:
                         clashed.append({**change, "files": files})
                     else:
                         in_step.append(change)
-
-            # Skills published since this copy last looked, when no particular skill
-            # was asked for. One the person had removed stays away.
-            if not args.names:
-                for name, offered in sorted(available.items()):
-                    if name in installed or name in removed or offered["type"] not in PUBLISHED_TYPES:
-                        continue
-                    arrival = {k: offered[k] for k in ("name", "type", "version")}
-                    new.append(arrival)
-                    if not apply:
-                        continue
-                    if (copy / "skills" / name).exists():
-                        refused[name] = "a folder with this name is already here, and it is not from Centered"
-                        continue
-                    reason = install(copy, sources, offered)
-                    if reason:
-                        refused[name] = reason
-                        continue
-                    installed[name] = manifest_entry(offered)
-                    added.append(arrival)
 
             # Lists kept for the two repositories that skills used to come from.
             stale = []
@@ -1033,6 +1219,8 @@ def main() -> int:
                 result["source_changed"] = moved
             if stale:
                 result["catalogs_removed"] = stale
+            if renames:
+                result["renamed" if apply else "to_rename"] = renames
             result["changed_here"] = changed_here
             result["withdrawn"] = withdrawn
             if apply:
