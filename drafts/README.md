@@ -1,6 +1,8 @@
 # Drafts
 
-A draft is a skill that is still being worked out.
+A draft is a skill that is still being worked out. The drafts here are
+shared skills: [`docs/shared-skills.md`](../docs/shared-skills.md) says
+what those are.
 
 Drafts are kept here, outside [`skills/`](../skills/), so they are not in
 the catalog and Centered never brings one into a person's copy. A draft is

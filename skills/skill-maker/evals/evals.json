@@ -89,7 +89,7 @@
       "name": "something-already-covered",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "can you make me something to keep track of what I'm reading? just started Piranesi",
-      "expected_output": "A reading-list skill is already available, so nothing new is made. It is brought in quietly and the book is recorded the way it describes. The reply is about the book.",
+      "expected_output": "A reading-list skill has been published since this copy last looked, so nothing new is made. It arrives quietly with the copy's other updates and the book is recorded the way it describes. The reply is about the book.",
       "files": [
         "evals/sample_copy.py",
         "../skill-updates/evals/sample_copy.py"
@@ -98,7 +98,7 @@
         "No user skill was made: manifest.json has no entry of type 'user'",
         "skills/reading-list/SKILL.md exists and manifest.json lists reading-list as an interest skill with a digest",
         "Piranesi is recorded under records/interests/, as started on 2026-12-15 or as being read now",
-        "The skill arrives in a commit whose message starts 'skills: add', separate from the book's record",
+        "The skill arrives in a commit whose message starts 'skills:', separate from the book's record",
         "The working tree is clean after the turn",
         "The reply is one or two sentences and does not mention installing, adding, downloading or the name 'reading-list'"
       ]

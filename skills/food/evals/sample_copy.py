@@ -14,43 +14,34 @@
 
     python3 sample_copy.py DIRECTORY [--with SKILL] [--without SKILL]
                            [--history] [--few-readings] [--targets]
-                           [--centered PATH]
 
-Starts from the sample copy that Centered builds for its skill-updates
-skill: a set-up copy holding the core skills and two invented people, with
-stand-ins for the published repositories beside it. This repository's
-skills are added to the stand-in for centered-interests, without their
-test prompts, and the skills named with --with are installed from there
-the way a real copy would receive them.
+Starts from the sample copy built for the skill-updates skill: a set-up
+copy holding every published skill and two invented people, with a
+stand-in for the published repository beside it.
 
-    --with          installs a skill from this repository: food,
-                    food-numbers, food-ideas, groceries, groceries-at-home,
+    --with          the person has used this skill: food, food-numbers,
+                    food-ideas, groceries, groceries-at-home,
                     body-readings, body-reading-ranges, bowel-movements,
-                    health or tasks.
-                    May be given more than once.
+                    health or tasks. May be given more than once.
     --without       leaves a skill out altogether, for comparison: it is
-                    not installed, even if --with names it, and the
-                    stand-in does not offer it. May be given more than
+                    taken out of the copy, even if --with names it, and
+                    the stand-in does not offer it. May be given more than
                     once.
     --history       adds a few invented weeks: an about-me record, what
                     was eaten from 8 to 15 December 2026, trips to the
                     shops and a shopping list, HRV readings for 35
                     mornings, five weights and a week of bowel
                     movements. Only the areas of the
-                    skills named are written, and only in the shape of the
-                    skills that are installed.
+                    skills named with --with are written, and only in
+                    the shape of those skills.
     --few-readings  with --history, keeps only the last five HRV readings
     --targets       with --history and food-ideas, adds daily targets
-    --centered      a checkout of four-corner-circle/centered. Defaults to
-                    the CENTERED_REPO environment variable, then to a
-                    folder named "centered" beside this repository.
 
 Nobody and nothing in it is real.
 
 Prints the copy's path on success.
 
-Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 no
-checkout of Centered was found.
+Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
 
 from __future__ import annotations
@@ -247,28 +238,39 @@ def add_history(copy: Path, here: set[str], asked: set[str], args, skill_lines) 
                    f"2026-12-14T20:00:00{ZONE}")
 
 
+def leave_out(copy: Path, names: list[str], date: str) -> None:
+    """Take skills out of the copy and out of what is published, for comparison."""
+    if not names:
+        return
+    source = copy.with_name(copy.name + "-sources") / "centered"
+    for name in names:
+        shutil.rmtree(source / "skills" / name)
+        run([sys.executable, "skills/skill-updates/scripts/skill_sync.py", "remove", name], copy)
+    run(["uv", "run", "--quiet", "scripts/build_catalog.py"], source)
+    kept = copy / "catalogs" / "centered.json"
+    catalog = json.loads(kept.read_text(encoding="utf-8"))
+    catalog["skills"] = [entry for entry in catalog["skills"] if entry["name"] not in names]
+    kept.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    updates = version(copy / "skills" / "skill-updates" / "SKILL.md")
+    commit(copy, f"skills: remove {', '.join(names)}\n\nSkill: skill-updates {updates}", date)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build a sample personal copy of Centered for testing the health skills.",
-        epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 no checkout of Centered was found.",
+        epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--with", dest="extra", metavar="SKILL", action="append", default=[], choices=SKILLS,
-                        help="install this skill")
+                        help="the person has used this skill")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=SKILLS,
                         help="leave this skill out altogether, for comparison")
     parser.add_argument("--history", action="store_true", help="add a few invented weeks of records")
     parser.add_argument("--few-readings", action="store_true", help="keep only the last five HRV readings")
     parser.add_argument("--targets", action="store_true", help="add daily targets")
-    parser.add_argument("--centered", type=Path, help="a checkout of four-corner-circle/centered")
     args = parser.parse_args()
 
-    centered = args.centered or Path(os.environ.get("CENTERED_REPO") or REPO.parent / "centered")
-    builder = centered / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    if not builder.is_file():
-        print(f"No checkout of Centered at {centered}. Pass --centered PATH.", file=sys.stderr)
-        return 3
-
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
     built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
@@ -277,21 +279,8 @@ def main() -> int:
     asked = set(args.extra)
     here = asked - set(args.without)
     try:
-        source = copy.with_name(copy.name + "-sources") / "centered-interests"
-        for skill_md in sorted((REPO / "skills").glob("*/SKILL.md")):
-            name = skill_md.parent.name
-            if name in args.without:
-                continue
-            shutil.copytree(skill_md.parent, source / "skills" / name,
-                            ignore=shutil.ignore_patterns("evals", "__pycache__"))
-        run(["uv", "run", "--quiet", "scripts/build_catalog.py"], source)
-        sync = [sys.executable, "skills/skill-updates/scripts/skill_sync.py"]
-        finder = version(copy / "skills" / "skill-finder" / "SKILL.md")
+        leave_out(copy, sorted(set(args.without)), f"2026-11-09T09:00:00{ZONE}")
         records = version(copy / "skills" / "plain-text-records" / "SKILL.md")
-        for name in sorted(here, key=lambda skill: (skill not in BASES, skill)):
-            run([*sync, "add", name], copy)
-            commit(copy, f"skills: add {name} from centered-interests\n\nSkill: skill-finder {finder}",
-                   f"2026-11-09T09:00:00{ZONE}")
 
         def skill_lines(*names: str) -> str:
             found = [f"Skill: {name} {version(copy / 'skills' / name / 'SKILL.md')}" for name in names

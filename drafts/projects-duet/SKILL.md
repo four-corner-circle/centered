@@ -1,10 +1,10 @@
 ---
 name: projects-duet
 description: Draft, not ready for use. Shows a person's projects and their tasks in Claude Duet, with each project as a channel and the project's tasks as that channel's tasks, kept in step both ways. Use when the person asks for a project to appear in Duet, or when the assistant and Duet meet to bring projects and tasks level.
-license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-shared.
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 compatibility: Needs Claude Duet.
 metadata:
-  version: "0.0.1"
+  version: "0.0.2"
   centered-type: shared
   centered-enhances: projects tasks
 ---

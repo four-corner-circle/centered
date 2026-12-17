@@ -1,8 +1,7 @@
 # How shared skills work
 
-Every skill in this repository follows the conventions in Centered's
-[`docs/skills.md`](https://github.com/four-corner-circle/centered/blob/main/docs/skills.md).
-This page adds what is particular to shared skills.
+Every skill follows the conventions in [`docs/skills.md`](skills.md). This
+page adds what is particular to shared skills.
 
 ## What a shared skill is
 
@@ -45,7 +44,7 @@ one has not asked for all of it.
 - A connection starts as the smallest useful thing.
 - Each further part is settled when the person first uses or needs it,
   with one light question and a suggested answer.
-- Only the skills for what they actually use are brought in.
+- Only the skills for what they actually use are followed.
 - What leaves their copy for the tool is part of what is settled, never
   assumed.
 
@@ -110,7 +109,7 @@ and its item in the tool, and the person's own words stay in their
 records.
 
 That is what lets a person offer their way of using a tool to others. A
-skill offered for this repository arrives without anything private in it,
+skill offered to Centered arrives without anything private in it,
 and a person at Four-Corner Circle decides whether it is included.
 
 ## Private data

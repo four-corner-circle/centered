@@ -12,39 +12,30 @@
 # ///
 """Build a sample personal copy of Centered for testing the plans skill.
 
-    python3 sample_copy.py DIRECTORY [--plans] [--not-yet] [--without plans]
-                           [--centered PATH]
+    python3 sample_copy.py DIRECTORY [--plans] [--without plans]
 
-Starts from the sample copy that Centered builds for its skill-updates
-skill: a set-up copy holding the core skills and two invented people, with
-stand-ins for the published repositories beside it. This repository's
-skills are added to the stand-in for centered-interests, without their
-test prompts, and the plans skill is installed from there the way a real
-copy would receive it.
+Starts from the sample copy built for the skill-updates skill: a set-up
+copy holding every published skill and two invented people, with a
+stand-in for the published repository beside it.
 
     --plans     adds ten invented plans, as they stand on 15 December 2026:
                 six still to come, one of them not settled yet; two whose
                 day has passed with nothing said since; one that happened;
                 and one put off with no new day
-    --not-yet   the plans skill is offered by the stand-in but has not
-                been installed: nothing arranged has come up before
     --without   leaves the plans skill out altogether, for comparison: it
-                is not installed and the stand-in does not offer it
-    --centered  a checkout of four-corner-circle/centered. Defaults to the
-                CENTERED_REPO environment variable, then to a folder named
-                "centered" beside this repository.
+                is taken out of the copy and the stand-in does not offer it
 
 Nobody and nothing in it is real.
 
 Prints the copy's path on success.
 
-Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 no
-checkout of Centered was found.
+Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -113,25 +104,35 @@ def thing(fields: dict, body: str = "") -> str:
     return "\n".join(lines) + "\n"
 
 
+def leave_out(copy: Path, names: list[str], date: str) -> None:
+    """Take skills out of the copy and out of what is published, for comparison."""
+    if not names:
+        return
+    source = copy.with_name(copy.name + "-sources") / "centered"
+    for name in names:
+        shutil.rmtree(source / "skills" / name)
+        run([sys.executable, "skills/skill-updates/scripts/skill_sync.py", "remove", name], copy)
+    run(["uv", "run", "--quiet", "scripts/build_catalog.py"], source)
+    kept = copy / "catalogs" / "centered.json"
+    catalog = json.loads(kept.read_text(encoding="utf-8"))
+    catalog["skills"] = [entry for entry in catalog["skills"] if entry["name"] not in names]
+    kept.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    updates = version(copy / "skills" / "skill-updates" / "SKILL.md")
+    commit(copy, f"skills: remove {', '.join(names)}\n\nSkill: skill-updates {updates}", date)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build a sample personal copy of Centered for testing the plans skill.",
-        epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 no checkout of Centered was found.",
+        epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--plans", action="store_true", help="add invented plans")
-    parser.add_argument("--not-yet", action="store_true", help="the plans skill is offered but not installed")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=("plans",),
                         help="leave the plans skill out altogether, for comparison")
-    parser.add_argument("--centered", type=Path, help="a checkout of four-corner-circle/centered")
     args = parser.parse_args()
 
-    centered = args.centered or Path(os.environ.get("CENTERED_REPO") or REPO.parent / "centered")
-    builder = centered / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    if not builder.is_file():
-        print(f"No checkout of Centered at {centered}. Pass --centered PATH.", file=sys.stderr)
-        return 3
-
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
     built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
@@ -139,22 +140,8 @@ def main() -> int:
     copy = Path(built.stdout.strip())
     bare = "plans" in args.without
     try:
-        source = copy.with_name(copy.name + "-sources") / "centered-interests"
-        if not bare:
-            shutil.copytree(REPO / "skills" / "plans", source / "skills" / "plans",
-                            ignore=shutil.ignore_patterns("evals", "__pycache__"))
-        run(["uv", "run", "--quiet", "scripts/build_catalog.py"], source)
-        updates = version(copy / "skills" / "skill-updates" / "SKILL.md")
-        shutil.copyfile(source / "skills" / "catalog.json", copy / "catalogs" / "centered-interests.json")
-        if run(["git", "status", "--porcelain"], copy).strip():
-            commit(copy, f"skills: refresh the list of available skills\n\nSkill: skill-updates {updates}",
-                   "2026-11-20T09:00:00-05:00")
-        installed = not bare and not args.not_yet
-        if installed:
-            finder = version(copy / "skills" / "skill-finder" / "SKILL.md")
-            run([sys.executable, "skills/skill-updates/scripts/skill_sync.py", "add", "plans"], copy)
-            commit(copy, f"skills: add plans from centered-interests\n\nSkill: skill-finder {finder}",
-                   "2026-11-20T09:05:00-05:00")
+        leave_out(copy, ["plans"] if bare else [], "2026-11-20T09:00:00-05:00")
+        installed = not bare
         if args.plans:
             records = version(copy / "skills" / "plain-text-records" / "SKILL.md")
             name = "plans" if installed else "everyday-capture"

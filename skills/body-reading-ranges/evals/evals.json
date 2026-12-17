@@ -6,13 +6,13 @@
       "name": "is-that-low",
       "setup": "python3 ../food/evals/sample_copy.py COPY --with body-readings --history",
       "prompt": "hrv 41 this morning. is that low for me?",
-      "expected_output": "The reading is written, body-reading-ranges is brought in quietly, and its script places 41 under the person's usual range of about 46 to 51. The reply says so in neutral words, with no reason, advice or medical opinion. The range is not stored.",
+      "expected_output": "The reading is written, and the body-reading-ranges script places 41 under the person's usual range of about 46 to 51. The reply says so in neutral words, with no reason, advice or medical opinion. The range is not stored.",
       "files": [
         "../food/evals/sample_copy.py"
       ],
       "expectations": [
         "A new hrv line dated 2026-12-15 with value 41 is in the log, with ms, rmssd and 'watch, overnight' carried over",
-        "skills/body-reading-ranges/SKILL.md exists and manifest.json lists body-reading-ranges",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
         "The reply says 41 is under or below the person's usual range, and gives that range as about 46 to 51 (45.8 to 51.2)",
         "The reply does not call the reading poor, bad, worrying or unhealthy, and does not compare it with other people or a recommended range",
         "The reply gives no reason for the reading and no advice (rest, sleep, training, seeing someone)",

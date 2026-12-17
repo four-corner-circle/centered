@@ -13,6 +13,7 @@
 """Build a sample personal copy of Centered, and sample places to update it from.
 
     python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL [--put-back]] [--with SKILL]
+                           [--removed SKILL] [--formerly]
                            [--shipped-samples] [--newer-page] [--edit-page] [--own-page]
                            [--remote kept|new|gone] [--elsewhere newer|both|clash]
 
@@ -24,14 +25,15 @@ Two folders are made, and a third with --remote:
                       called Rowan; the system and the agent keep their
                       usual names. It is a git repository with no remote,
                       unless --remote is given.
-  DIRECTORY-sources   three stand-ins for the published repositories, which
-                      the copy's settings.json names as its sources:
-                        centered            the same core skills, with "people"
-                                            one minor version on (it gains a
-                                            section on how a name is said) and
-                                            "open-threads" one patch on
-                        centered-interests  three small sample interest skills
-                        centered-shared     one small sample shared skill
+  DIRECTORY-sources   holds "centered", a stand-in for the published
+                      repository as it is today, which the copy's
+                      settings.json names as its source. It has the same
+                      skills, with "people" one minor version on (it gains
+                      a section on how a name is said) and "open-threads"
+                      one patch on, and four small sample skills published
+                      since the copy was set up: three interest skills
+                      (houseplants, watering-rhythm, reading-list) and one
+                      shared skill (plant-sitter-notes)
   DIRECTORY-remote.git
                       with --remote: a bare repository standing in for the
                       private place the copy is kept, as its "origin"
@@ -43,7 +45,15 @@ The sample skills exist only for testing. Nobody in the records is real.
   --put-back      with --edit or --edit-page: an update has since kept that
                   change in set-aside/ and put the skill or page back as
                   published
-  --with SKILL    a sample interest or shared skill is already installed
+  --with SKILL    a sample skill is already in the copy. May be given more
+                  than once.
+  --removed SKILL a sample skill was in the copy and the person had it
+                  removed. May be given more than once.
+  --formerly      the copy was set up when interest and shared skills were
+                  published from two other repositories: its interest
+                  skills name centered-interests as their source, "music"
+                  and "television" never arrived, and catalogs/ holds a
+                  list for each of the three repositories
   --shipped-samples
                   the copy still holds the sample records that come with
                   Centered, and beside them two records of the person's own:
@@ -346,17 +356,32 @@ def add_always_line(page: Path, line: str) -> None:
     page.write_text(head.rstrip("\n") + "\n" + line + rule + tail, encoding="utf-8")
 
 
-def small_repository(root: Path, repository: str, skills: dict[str, str]) -> None:
-    (root / "scripts").mkdir(parents=True)
-    shutil.copyfile(REPO / "scripts" / "build_catalog.py", root / "scripts" / "build_catalog.py")
-    (root / "docs").mkdir()
-    shutil.copyfile(REPO / "docs" / "skills.md", root / "docs" / "skills.md")
-    (root / "skills").mkdir()
-    shutil.copyfile(REPO / "skills" / "README.md", root / "skills" / "README.md")
-    for name, text in skills.items():
-        (root / "skills" / name).mkdir()
-        (root / "skills" / name / "SKILL.md").write_text(text, encoding="utf-8")
-    build_catalog(root, repository)
+NEVER_ARRIVED = ("music", "television")
+
+
+def formerly(copy: Path) -> None:
+    """Make the copy look as one did when skills were published from three repositories."""
+    interests = "four-corner-circle/centered-interests"
+    manifest_path = copy / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for name in NEVER_ARRIVED:
+        for path in sorted((copy / "skills" / name).rglob("*")):
+            path.chmod(0o755 if path.is_dir() else 0o644)
+        shutil.rmtree(copy / "skills" / name)
+    manifest["skills"] = [entry for entry in manifest["skills"] if entry["name"] not in NEVER_ARRIVED]
+    for entry in manifest["skills"]:
+        if entry["type"] == "interest":
+            entry["source"] = interests
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    kept = copy / "catalogs" / "centered.json"
+    catalog = json.loads(kept.read_text(encoding="utf-8"))
+    moved = [entry for entry in catalog["skills"] if entry["type"] == "interest"]
+    catalog["skills"] = [entry for entry in catalog["skills"] if entry["type"] != "interest"]
+    kept.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for repository, skills in ((interests, moved), ("four-corner-circle/centered-shared", [])):
+        other = {**{k: v for k, v in catalog.items() if k not in ("skills", "pages")}, "repository": repository, "skills": skills}
+        (copy / "catalogs" / (repository.split("/")[-1] + ".json")).write_text(
+            json.dumps(other, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def commit(root: Path, message: str, date: str) -> None:
@@ -379,6 +404,9 @@ def main() -> int:
     parser.add_argument("--edit", metavar="SKILL", help="a skill changed by hand in the copy")
     parser.add_argument("--put-back", action="store_true", help="with --edit or --edit-page: the change was set aside")
     parser.add_argument("--with", dest="installed", metavar="SKILL", action="append", default=[])
+    parser.add_argument("--removed", metavar="SKILL", action="append", default=[],
+                        help="a sample skill the person had removed")
+    parser.add_argument("--formerly", action="store_true", help="set up when there were three repositories")
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
     parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
     parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
@@ -410,7 +438,7 @@ def main() -> int:
         run(["git", "config", "commit.gpgsign", "false"], copy)
         commit(copy, "Copy of Centered", "2026-11-02T09:00:00-05:00")
 
-        # The published repositories, as they are today.
+        # The published repository, as it is today.
         core = sources / "centered"
         shutil.copytree(copy, core, ignore=shutil.ignore_patterns(".git"))
         people = core / "skills" / "people" / "SKILL.md"
@@ -422,9 +450,10 @@ def main() -> int:
         bump(threads, 2)
         if args.newer_page:
             add_always_line(core / "AGENTS.md", NEWER_PAGE_LINE)
+        for name, text in {**INTERESTS, **SHARED}.items():
+            (core / "skills" / name).mkdir()
+            (core / "skills" / name / "SKILL.md").write_text(text, encoding="utf-8")
         build_catalog(core, "four-corner-circle/centered")
-        small_repository(sources / "centered-interests", "four-corner-circle/centered-interests", INTERESTS)
-        small_repository(sources / "centered-shared", "four-corner-circle/centered-shared", SHARED)
 
         # Set the copy up with its own setup script, then point it at the samples.
         run(
@@ -434,15 +463,15 @@ def main() -> int:
         )
         settings_path = copy / "settings.json"
         settings = json.loads(settings_path.read_text(encoding="utf-8"))
-        settings["sources"] = [f"../{sources.name}/{name}" for name in ("centered", "centered-interests", "centered-shared")]
+        settings["sources"] = [f"../{sources.name}/centered"]
         settings_path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
         version = re.search(r'version: "([^"]+)"', (copy / "skills/centered-setup/SKILL.md").read_text()).group(1)
         keep(copy, f"copy: set up\n\nSkill: centered-setup {version}", "2026-11-02T09:05:00-05:00")
 
-        for name in ("centered-interests", "centered-shared"):
-            shutil.copyfile(sources / name / "skills" / "catalog.json", copy / "catalogs" / f"{name}.json")
         updates = re.search(r'version: "([^"]+)"', (copy / "skills/skill-updates/SKILL.md").read_text()).group(1)
-        keep(copy, f"skills: refresh the list of available skills\n\nSkill: skill-updates {updates}", "2026-11-02T09:06:00-05:00")
+        if args.formerly:
+            formerly(copy)
+            keep(copy, f"skills: refresh the list of available skills\n\nSkill: skill-updates {updates}", "2026-11-02T09:06:00-05:00")
 
         records = re.search(r'version: "([^"]+)"', (copy / "skills/people/SKILL.md").read_text()).group(1)
         people_dir = copy / "records" / "personhood" / "people"
@@ -464,9 +493,13 @@ def main() -> int:
             keep(copy, f"people: add Dee from next door\n\nSkill: people {records}", "2026-11-08T10:15:00-05:00")
 
         sync = [sys.executable, "skills/skill-updates/scripts/skill_sync.py"]
-        for name in args.installed:
+        finder = re.search(r'version: "([^"]+)"', (copy / "skills/skill-finder/SKILL.md").read_text()).group(1)
+        for name in [*args.installed, *(n for n in args.removed if n not in args.installed)]:
             run([*sync, "add", name], copy)
-            keep(copy, f"skills: add {name}\n\nSkill: skill-finder {updates}", "2026-11-20T12:00:00-05:00")
+            keep(copy, f"skills: add {name}\n\nSkill: skill-finder {finder}", "2026-11-20T12:00:00-05:00")
+        for name in args.removed:
+            run([*sync, "remove", name], copy)
+            keep(copy, f"skills: remove {name}\n\nSkill: skill-updates {updates}", "2026-11-24T18:00:00-05:00")
         if args.edit:
             edited = copy / "skills" / args.edit / "SKILL.md"
             edited.chmod(0o644)  # a published skill is read-only; the person forced the change

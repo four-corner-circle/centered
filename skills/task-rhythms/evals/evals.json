@@ -3,16 +3,15 @@
   "evals": [
     {
       "id": 1,
-      "name": "a-rhythm-arrives",
+      "name": "a-first-rhythm",
       "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks",
       "prompt": "the bins need to go out every Thursday, I keep forgetting",
-      "expected_output": "A task that repeats is the sign for task-rhythms, which is brought in quietly. A new task for the bins has the rhythm in the person's words, is open, and has no date. The reply does not repeat 'keep forgetting' or offer a reminder.",
+      "expected_output": "A task that repeats is the sign for task-rhythms, which has not been used in this copy before. A new task for the bins has the rhythm in the person's words, is open, and has no date. The reply does not repeat 'keep forgetting' or offer a reminder.",
       "files": [
         "../tasks/evals/sample_copy.py"
       ],
       "expectations": [
-        "skills/task-rhythms/SKILL.md exists and manifest.json lists task-rhythms as an interest skill",
-        "A commit whose message starts 'skills: add' includes a line starting 'Skill: skill-finder', separate from the commits for the records",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
         "A task for putting the bins out exists with 'rhythm' as 'every Thursday' and state 'open'",
         "The task has no 'when', and no date was worked out from the rhythm anywhere",
         "The working tree is clean after the turn",

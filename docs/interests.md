@@ -1,8 +1,7 @@
 # How interest skills work
 
-Every skill in this repository follows the conventions in Centered's
-[`docs/skills.md`](https://github.com/four-corner-circle/centered/blob/main/docs/skills.md).
-This page adds what is particular to interests.
+Every skill follows the conventions in [`docs/skills.md`](skills.md). This
+page adds what is particular to interest skills.
 
 ## What an interest is
 
@@ -25,9 +24,10 @@ So each interest is built as a family of small skills:
 - **A base skill**, named for the interest, that is deliberately light. It
   is all that most people will ever need.
 - **Further small skills**, each adding one ability, such as steps within a
-  task. A person gets one only when the way they use Centered shows the
-  need for it. They are not asked, and it is not a ladder: someone may have
-  the third and never the first.
+  task. All of them are in a copy from the start, but one is used only
+  when the way the person uses Centered shows the need for it. They are
+  not asked, and it is not a ladder: someone may use the third and never
+  the first.
 
 Three rules keep this working:
 
@@ -44,9 +44,8 @@ the person does one of those things, the base keeps what they said in
 plain words and hands over to `skill-finder`.
 
 Each further skill names its base in `centered-enhances`. Its description
-says when it is wanted, and that is the sign that brings it in. "Skills
-that start light and grow" in Centered's
-[`docs/skills.md`](https://github.com/four-corner-circle/centered/blob/main/docs/skills.md)
+says when it is wanted, and that is the sign for reading it.
+["Skills that start light and grow"](skills.md#skills-that-start-light-and-grow)
 has the rule in full.
 
 ## Set names in the records, the person's names in conversation

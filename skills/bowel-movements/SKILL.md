@@ -1,9 +1,9 @@
 ---
 name: bowel-movements
 description: Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use ("went this morning, type 4", "pooped", "BM"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing, and gives no verdict and no medical opinion.
-license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
 ---
 
@@ -41,7 +41,7 @@ with the names line that `plain-text-records` describes.
 ```
 bowel-movements: this morning, type 4
 
-Skill: bowel-movements 0.1.1
+Skill: bowel-movements 0.1.2
 
 <their full name>, assisted by <your name>
 ```

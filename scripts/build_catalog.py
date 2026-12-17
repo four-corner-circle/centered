@@ -235,12 +235,12 @@ def first_sentence(text: str) -> str:
 
 def index_table(entries: list[dict]) -> str:
     """Build the Markdown table shown in skills/README.md."""
-    rows = ["| Skill | Version | What it is for |", "|---|---|---|"]
+    rows = ["| Skill | Kind | Version | What it is for |", "|---|---|---|---|"]
     if not entries:
-        rows.append("| *No skills yet.* | | |")
+        rows.append("| *No skills yet.* | | | |")
     for entry in entries:
         rows.append(
-            f"| [`{entry['name']}`]({entry['name']}/SKILL.md) | {entry['version']} "
+            f"| [`{entry['name']}`]({entry['name']}/SKILL.md) | {entry['type']} | {entry['version']} "
             f"| {first_sentence(entry['description'])} |"
         )
     return "\n".join(rows)

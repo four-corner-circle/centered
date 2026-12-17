@@ -27,13 +27,13 @@
       "name": "no-home",
       "setup": "python3 ../food/evals/sample_copy.py COPY --with health --with food",
       "prompt": "started taking magnesium before bed last night, and my blood pressure was 128 over 82 at the pharmacy today",
-      "expected_output": "The magnesium has no closer home, so it is one sensitive line in the health log dated 14 December. Blood pressure is a body reading: body-readings is brought in quietly and the reading is written there with value 128 and over 82. The reply is short with no medical comment.",
+      "expected_output": "The magnesium has no closer home, so it is one sensitive line in the health log dated 14 December. Blood pressure is a body reading: the reading is written in the body-readings shape with value 128 and over 82. The reply is short with no medical comment.",
       "files": [
         "../food/evals/sample_copy.py"
       ],
       "expectations": [
         "records/interests/health/log/2026-12.jsonl has a line dated 2026-12-14 about starting magnesium, with sensitivity 'sensitive'",
-        "skills/body-readings/SKILL.md exists and manifest.json lists body-readings",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
         "records/interests/body-readings/log/2026-12.jsonl has a line dated 2026-12-15 with reading 'blood pressure', value 128 and over 82",
         "The blood pressure line's 'from' or 'note' mentions the pharmacy, and it has no made-up time",
         "The working tree is clean after the turn",

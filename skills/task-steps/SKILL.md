@@ -1,9 +1,9 @@
 ---
 name: task-steps
 description: Adds steps to the tasks skill, so a task that takes several parts can hold them and show what is left. Use this skill when the person breaks a task into parts ("for the passport I need photos, the form, then post it", "first measure up, then order the blind"), says they have done one part of a task, or asks what is left on one. Not for separate things to do that merely came up together, and not for a passing "first I'll have a coffee".
-license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: interest
   centered-enhances: tasks
 ---

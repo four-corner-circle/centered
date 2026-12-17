@@ -1,7 +1,7 @@
 # Skill conventions
 
-Every skill in Centered follows these conventions, whoever writes it. They
-apply equally to `centered`, `centered-interests` and `centered-shared`.
+Every skill in Centered follows these conventions, whoever writes it and
+whatever kind it is.
 
 ## The standard
 
@@ -130,8 +130,8 @@ Every value is a string.
 | Order | `centered-type` | Published in |
 |---|---|---|
 | 1 | `user` | A person's own copy only |
-| 2 | `shared` | `four-corner-circle/centered-shared` |
-| 3 | `interest` | `four-corner-circle/centered-interests` |
+| 2 | `shared` | `four-corner-circle/centered` |
+| 3 | `interest` | `four-corner-circle/centered` |
 | 4 | `core` | `four-corner-circle/centered` |
 | 5 | (native) | The platform. Not stored in Centered. |
 
@@ -140,15 +140,14 @@ When more than one skill could apply, the one higher in the order is used.
 - A skill may **override** only skills below its own kind. It is then used
   in their place.
 - A skill may **enhance** skills below its own kind, and published skills
-  of its own kind. It is then used together with them, and is never
-  brought in without them.
+  of its own kind. It is then used together with them, and never without
+  them.
 
 It says so with `centered-overrides` or `centered-enhances`.
 
 In a personal copy, core, interest and shared skills are read-only. They
-change only by taking an update from the repository they were published
-in, and their files have write permission taken away when they are
-installed or updated. Only user skills are the person's to change. To
+change only by taking an update from Centered, and their files have write
+permission taken away when they are installed or updated. Only user skills are the person's to change. To
 change how one behaves for yourself, add a user skill that overrides or
 enhances it. A change forced into a published skill by hand is not lost
 and not left in place: the next update keeps it in `set-aside/`, puts the
@@ -167,8 +166,9 @@ a person has grows with how they use it.
 - **Each deeper ability is a small skill of its own.** It names the light
   skill in `centered-enhances`, and its description says when it is
   wanted, as every description does. That description is its sign.
-- **It arrives when its sign is seen, not before.** Bringing in a skill
-  brings in the skills it enhances, and never the skills that enhance it.
+- **It is read when its sign is seen, not before.** Every published skill
+  is in a copy from the start, but one that enhances another stays unread
+  until the person does what its description names.
 - **It only adds.** It may add fields, tables and things it can do. It
   never changes the shape of what another skill wrote, so the simplest
   record stays valid however far the person goes.

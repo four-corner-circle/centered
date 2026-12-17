@@ -29,8 +29,9 @@ assistant picks up when a task calls for them. Every skill follows the open
 [Agent Skills](https://agentskills.io/) format, so the same skills can work
 on many assistants.
 
-You don't browse or install skills. As you bring something new to Centered,
-the skill that fits is brought in for you.
+You don't browse or install skills. Your copy holds every published skill
+from the start, and each one stays out of the way until what you are doing
+calls for it.
 
 ### Kinds of skill
 
@@ -40,8 +41,8 @@ first. A higher skill can override or enhance a lower one.
 | Order | Kind | What it is | Where it comes from |
 |---|---|---|---|
 | 1 | User | Skills that exist only in your own copy | You |
-| 2 | Shared | Connections to the tools you already use, from apps to paper notebooks | [`centered-shared`](https://github.com/four-corner-circle/centered-shared) |
-| 3 | Interest | Areas of life that matter to some people and not others | [`centered-interests`](https://github.com/four-corner-circle/centered-interests) |
+| 2 | Shared | Connections to the tools you already use, from apps to paper notebooks | This repository |
+| 3 | Interest | Areas of life that matter to some people and not others | This repository |
 | 4 | Core | What every copy needs: keeping the system running, and the people in your life | This repository |
 | 5 | Native | What your AI assistant can already do by itself | Your assistant |
 
@@ -52,10 +53,13 @@ added only when nothing existing fits.
 
 | Path | What it holds |
 |---|---|
-| [`skills/`](skills/) | The core skills, one folder each, with an index |
+| [`skills/`](skills/) | Every published skill, one folder each, with an index |
+| [`drafts/`](drafts/) | Skills still being worked out. A draft is in no list and reaches no copy |
 | [`records/`](records/) | Invented sample records to try things on. In your own copy, this is where your records live |
 | [`docs/skills.md`](docs/skills.md) | How skills are named, versioned and checked |
-| [`docs/catalog-and-manifest.md`](docs/catalog-and-manifest.md) | How Centered knows which skills exist and which are installed |
+| [`docs/interests.md`](docs/interests.md) | What is particular to interest skills, which start light and grow |
+| [`docs/shared-skills.md`](docs/shared-skills.md) | What is particular to shared skills, which connect the tools you already use |
+| [`docs/catalog-and-manifest.md`](docs/catalog-and-manifest.md) | How Centered knows which skills are published and which a copy holds |
 | [`docs/personal-copy.md`](docs/personal-copy.md) | What a personal copy holds, and the choices it records |
 | [`scripts/build_catalog.py`](scripts/build_catalog.py) | Builds the skills index and catalog, and checks each skill against the conventions |
 | [`INSTALL.md`](INSTALL.md) | How to install Centered: one page for you and for your AI assistant |
@@ -91,8 +95,9 @@ Three things hold from the start:
 - **Keep your copy private.** It will hold private information about you and
   the people in your life. Keep it on your own device, or in a private
   repository.
-- **The skills that arrive are read-only.** They change only by update. What
-  you want done differently goes in a skill of your own, which sits on top.
+- **The skills that come with it are read-only.** They change only by
+  update. What you want done differently goes in a skill of your own, which
+  sits on top.
 
 You choose whether your copy takes updates from this repository, and you can
 change your mind at any time.

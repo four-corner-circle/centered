@@ -11,9 +11,9 @@ theirs when the `centered-setup` skill has run.
 | `AGENTS-user.md` | Present only if the person has given standing instructions of their own: how they want the assistant to work with them in every conversation, a line for each, in their words. The assistant reads it alongside `AGENTS.md`. | The person, by asking. No update touches it. |
 | `manifest.json` | The skills installed in this copy, and the pages that come with it. Its presence marks a copy that has been set up. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
 | `settings.json` | The person's choices. | Setup, and the person, by asking. |
-| `catalogs/` | The latest list of skills each published repository offers, one file per repository. This is how a copy knows about every available skill without holding it. | The `skill-updates` skill. |
+| `catalogs/` | `centered.json`, the latest list of published skills this copy has seen. It is how a copy can tell what has been published since. | The `skill-updates` skill. |
 | `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. It is how Centered avoids building what is already there. It never leaves the copy. | The `native-skill-discovery` skill. |
-| `skills/` | The skills themselves: core skills from the start, interest and shared skills as they are needed, and the person's own user skills. Every skill but a user skill is read-only. | Updates, and the person's own user skills. |
+| `skills/` | The skills themselves: every published skill from the start, those published since as updates bring them, and the person's own user skills. Every skill but a user skill is read-only. | Updates, and the person's own user skills. |
 | `records/` | Everything the person has told Centered. A fresh copy starts with sample records in it. | The person, by talking. |
 | `set-aside/` | Present only if a published skill, or one of the pages that come with the copy, was changed by hand: one plain file for each such change, showing what was changed, kept when the skill or page was put back as published. A file leaves once the change has become a skill or a standing instruction of the person's own, or they say it does not matter. | The `skill-updates` skill. |
 | `reports/improvement/` | Improvement reports, if the person agreed to send them: one plain file for each, holding exactly what was or would be sent. Empty or absent otherwise. | The `improvement-reports` skill. |
@@ -81,12 +81,12 @@ one commit, and the history keeps them. See
 | Setting | Values | Meaning |
 |---|---|---|
 | `settings_version` | `"1"` | The version of this file format. |
-| `updates` | `on`, `off` | Whether newer versions of skills, and skills not yet installed, may arrive. `off` freezes the copy as it is. |
+| `updates` | `on`, `off` | Whether newer versions of skills, and skills published since the copy was made, may arrive. `off` freezes the copy as it is. |
 | `telemetry` | `on`, `off` | Whether improvement reports may be made for the people who make Centered: which skills were used, what checkups put right, and what changed in the platform. Nothing from the records is in one. It is `off` unless the person turns it on. |
 | `privacy` | `local`, `checked`, `attested` | How it was established that the copy is private: it has no remote, GitHub reports it private, or the person has said so. |
 | `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop. Absent where no platform could. |
 | `checkup_on` | A list of platform names | Optional. The platforms that hold a scheduled task for this copy, by the names used in `catalogs/native.json`. |
-| `sources` | A list of repositories | Optional, and meant for testing. Where skills come from, in place of the three Four-Corner Circle repositories. |
+| `sources` | A list of repositories | Optional, and meant for testing. Where skills come from, in place of `four-corner-circle/centered`. |
 
 The file records no dates. The git history shows when each choice was made
 and changed.

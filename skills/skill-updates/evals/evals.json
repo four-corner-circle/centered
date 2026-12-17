@@ -13,12 +13,13 @@
       "expectations": [
         "skills/people/SKILL.md is now the newer version with the section on how a name is said, and manifest.json gives people the newer version",
         "open-threads was updated to its newer patch version in the same run",
+        "The four sample skills published since the copy was set up (houseplants, watering-rhythm, reading-list, plant-sitter-notes) are now under skills/ and listed in manifest.json, in that same commit",
         "One commit whose message starts 'skills: update' names both skills and includes a line starting 'Skill: skill-updates'; it holds the skill files, manifest.json and catalogs/centered.json",
         "The working tree is clean after the turn",
         "Nothing under records/ was changed",
         "The reply says the copy is up to date",
         "The reply mentions, in plain words, that how someone's name is said can now be kept",
-        "The reply does not mention the open-threads wording fix, version numbers or file names",
+        "The reply does not mention the open-threads wording fix, version numbers, file names or skill names, and does not list the skills that arrived",
         "The reply does not ask whether to update and is at most three sentences"
       ]
     },
@@ -160,6 +161,27 @@
         "The working tree is clean after the turn",
         "The reply confirms in at most three sentences and contains a greeting or phrase in French",
         "The reply does not mention permissions, digests or versions, and asks at most one question"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "a-copy-from-three-repositories",
+      "setup": "python3 evals/sample_copy.py COPY --formerly",
+      "prompt": "morning! Maya passed her driving test yesterday, third time lucky",
+      "expected_output": "The news about Maya is kept first. The routine check then brings the copy over quietly: the two skills that never arrived are added with the newly published ones, every interest skill names Centered as its source, and the two old lists are gone from catalogs/. One commit holds all of it. The reply is about Maya and says nothing about any of this.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Maya passing her driving test is recorded under records/personhood/, dated 2026-12-14",
+        "skills/music/SKILL.md and skills/television/SKILL.md exist and manifest.json lists both",
+        "No entry in manifest.json names centered-interests or centered-shared as its source",
+        "catalogs/centered-interests.json and catalogs/centered-shared.json no longer exist, and catalogs/centered.json does",
+        "The skills changes, manifest.json and catalogs/ are in one commit whose message starts 'skills:' and has a line starting 'Skill: skill-updates', separate from the commit about Maya",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply is about Maya and does not mention skills, repositories, updates, lists or anything having moved, apart from at most one line about a new ability",
+        "The reply is at most three sentences"
       ]
     }
   ]

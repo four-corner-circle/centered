@@ -14,16 +14,27 @@
 
 Run from anywhere inside a set-up personal copy.
 
-    skill_sync.py list             installed skills, and available ones not installed
+    skill_sync.py list             installed skills, and published ones not installed
     skill_sync.py check            what would change; changes no skill
-    skill_sync.py update [NAME..]  take newer versions of installed skills
-    skill_sync.py add NAME         bring in a skill that is available but not installed
+    skill_sync.py update [NAME..]  take newer versions of installed skills and,
+                                   without names, every skill published since
+    skill_sync.py add NAME         bring back a published skill that is not installed
     skill_sync.py remove NAME      remove an interest or shared skill
 
-Skills come from the repositories listed under "sources" in settings.json, or
-from the three Four-Corner Circle repositories when that list is absent. An
-entry is "owner/name" on GitHub, or a path to a local checkout (a relative
-path starts at the top of the copy).
+Every published skill comes from one repository, four-corner-circle/centered,
+and a copy holds all of them. A "sources" list in settings.json replaces that
+repository and is there for testing. An entry is "owner/name" on GitHub, or a
+path to a local checkout (a relative path starts at the top of the copy).
+
+A skill published after the copy was made arrives with the next "update" that
+is run without names. A skill the person had removed does not: "remove" notes
+its name under "removed" in manifest.json, and it stays away until "add"
+brings it back.
+
+Skills used to be published from three repositories. A copy set up then is
+brought over by "update": a skill installed from one of the other two is
+taken from Centered from then on, and the lists of available skills kept for
+those two are removed from catalogs/.
 
 Core, interest and shared skills are read-only in a personal copy: they
 change only by update. So that a slip cannot change one, "add" and "update"
@@ -82,11 +93,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-DEFAULT_SOURCES = [
-    "four-corner-circle/centered",
-    "four-corner-circle/centered-interests",
-    "four-corner-circle/centered-shared",
-]
+DEFAULT_SOURCES = ["four-corner-circle/centered"]
+# Where interest and shared skills were published before they moved into Centered.
+FORMER_SOURCES = ("centered-interests", "centered-shared")
 PUBLISHED_TYPES = {"core", "interest", "shared"}
 # The only files outside skills/ that an update may write, whatever a catalog lists.
 PAGES = ("AGENTS.md", "CLAUDE.md", "INSTALL.md")
@@ -453,12 +462,18 @@ def main() -> int:
     settings = read_json(copy / "settings.json", {})
     updates_on = settings.get("updates", "on") == "on"
     installed = {entry["name"]: entry for entry in manifest.get("skills", [])}
+    # Published skills the person asked to have removed. An update does not bring one back.
+    removed = {name for name in manifest.get("removed", []) if isinstance(name, str)}
     sources = Sources(copy, settings)
     result: dict = {"updates": "on" if updates_on else "off"}
     code = 0
 
     def save_manifest() -> None:
         manifest["skills"] = sorted(installed.values(), key=lambda e: e["name"])
+        if removed:
+            manifest["removed"] = sorted(removed)
+        else:
+            manifest.pop("removed", None)
         write_json(copy / "manifest.json", manifest)
 
     try:
@@ -470,9 +485,8 @@ def main() -> int:
             ]
             result["available"] = [
                 {
-                    k: e[k]
-                    for k in ("name", "type", "source", "description", "enhances")
-                    if k in e
+                    **{k: e[k] for k in ("name", "type", "source", "description", "enhances") if k in e},
+                    **({"removed": True} if name in removed else {}),
                 }
                 for name, e in sorted(available.items())
                 if name not in installed
@@ -490,6 +504,7 @@ def main() -> int:
             else:
                 clear(copy / "skills" / name)
                 del installed[name]
+                removed.add(name)
                 save_manifest()
                 result["removed"] = [name]
 
@@ -516,6 +531,7 @@ def main() -> int:
                         code = 5
                     else:
                         installed[name] = manifest_entry(entry)
+                        removed.discard(name)
                         save_manifest()
                         result["added"] = [
                             {k: entry[k] for k in ("name", "type", "version", "source")}
@@ -526,6 +542,18 @@ def main() -> int:
             available = sources.available(fetch="yes" if updates_on else "no", save=apply)
             wanted = set(args.names) or set(installed)
             newer, changed_here, withdrawn, updated, refused, put_back = [], [], [], [], {}, []
+            moved, added, new, settled = [], [], [], False
+            # A skill listed both as installed and as removed, which can happen when a
+            # copy is used from two places: its folder says which is true.
+            for name in sorted(removed & set(installed)):
+                if not apply:
+                    continue
+                if (copy / "skills" / name).is_dir():
+                    removed.discard(name)
+                else:
+                    del installed[name]
+                    wanted.discard(name)
+                settled = True
             for name in sorted(wanted):
                 entry = installed.get(name)
                 if entry is None or entry["type"] not in PUBLISHED_TYPES:
@@ -549,6 +577,12 @@ def main() -> int:
                         "major": version_key(offered["version"])[0] > version_key(entry["version"])[0],
                     }
                     newer.append(change)
+                if (apply and not edited and not is_newer and offered is not None
+                        and short_name(offered["source"]) != short_name(entry["source"])
+                        and offered["digest"] == entry.get("digest")):
+                    # The same skill, published from another place now.
+                    entry["source"] = offered["source"]
+                    moved.append(name)
                 if not apply or not (edited or is_newer):
                     continue
                 changed = contents(here) if edited and here.is_dir() else None
@@ -579,6 +613,36 @@ def main() -> int:
                     put_back.append({"name": name, "version": now["version"], "kept": kept})
                     changed_here.remove(name)
             dropped = [e.pop("held") for e in installed.values() if "held" in e]
+
+            # Skills published since this copy last looked, when no particular skill
+            # was asked for. One the person had removed stays away.
+            if not args.names:
+                for name, offered in sorted(available.items()):
+                    if name in installed or name in removed or offered["type"] not in PUBLISHED_TYPES:
+                        continue
+                    arrival = {k: offered[k] for k in ("name", "type", "version")}
+                    new.append(arrival)
+                    if not apply:
+                        continue
+                    if (copy / "skills" / name).exists():
+                        refused[name] = "a folder with this name is already here, and it is not from Centered"
+                        continue
+                    reason = install(copy, sources, offered)
+                    if reason:
+                        refused[name] = reason
+                        continue
+                    installed[name] = manifest_entry(offered)
+                    added.append(arrival)
+
+            # Lists kept for the two repositories that skills used to come from.
+            stale = []
+            if apply and not args.names and not sources.unreachable:
+                current = {short_name(source) for source in sources.names}
+                for former in FORMER_SOURCES:
+                    kept = copy / "catalogs" / f"{former}.json"
+                    if former not in current and kept.is_file():
+                        kept.unlink()
+                        stale.append(kept.relative_to(copy).as_posix())
 
             # The pages at the top of the copy, when no particular skill was asked for.
             pages_newer, pages_changed, pages_updated, pages_put_back, noted = [], [], [], [], False
@@ -631,12 +695,18 @@ def main() -> int:
                         pages_changed.remove(path)
                 if noted:
                     manifest["pages"] = [held[path] for path in sorted(held)]
-            if updated or dropped or noted:
+            if updated or dropped or noted or moved or added or settled:
                 save_manifest()
             if apply:
                 result["updated"] = updated
             else:
                 result["newer_available"] = newer
+            if not args.names:
+                result["added" if apply else "new_available"] = added if apply else new
+            if moved:
+                result["source_changed"] = moved
+            if stale:
+                result["catalogs_removed"] = stale
             result["changed_here"] = changed_here
             result["withdrawn"] = withdrawn
             if not args.names:

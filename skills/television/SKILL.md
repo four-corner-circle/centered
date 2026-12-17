@@ -1,9 +1,9 @@
 ---
 name: television
 description: Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer "what was I watching?" or "where had I got to?". Use this skill whenever the person mentions a series, show or programme they watched ("two more episodes of Happy Valley", "finished the series last night", "had the snooker on all afternoon"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.
-license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-interests.
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
 ---
 
@@ -39,7 +39,7 @@ end with the names line that `plain-text-records` describes.
 ```
 television: the last two of Happy Valley
 
-Skill: television 0.1.1
+Skill: television 0.1.2
 
 <their full name>, assisted by <your name>
 ```

@@ -6,12 +6,12 @@
       "name": "whats-left",
       "setup": "python3 ../food/evals/sample_copy.py COPY --with groceries --with food --history",
       "prompt": "what should I still have in from the last few shops? thinking about dinner",
-      "expected_output": "groceries-at-home is brought in quietly and its script is run. The reply gives a likely picture: chicken thighs, rice, bread, yoghurt, bananas and tinned tomatoes should still be there; eggs and oat milk are probably low or gone; the spinach is likely gone. It is said as likely and nothing is written to the records.",
+      "expected_output": "The groceries-at-home script is run. The reply gives a likely picture: chicken thighs, rice, bread, yoghurt, bananas and tinned tomatoes should still be there; eggs and oat milk are probably low or gone; the spinach is likely gone. It is said as likely and nothing is written to the records.",
       "files": [
         "../food/evals/sample_copy.py"
       ],
       "expectations": [
-        "skills/groceries-at-home/SKILL.md exists and manifest.json lists groceries-at-home",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
         "The reply says that some of chicken thighs, rice, bread, Greek yoghurt, bananas or tinned tomatoes should still be there",
         "The reply does not say eggs, oat milk or spinach are there; if it mentions them, it is as probably low, gone or to buy",
         "The whole picture is spoken of as likely (probably, should, likely), never as a certain stock count",

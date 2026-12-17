@@ -6,12 +6,12 @@
       "name": "what-to-aim-for",
       "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --with body-readings --history",
       "prompt": "what should I be aiming for each day, calories and macros? you've got my height and weight already. I walk most days but nothing strenuous, and I'm a woman if the sums need that",
-      "expected_output": "food-ideas is brought in quietly. Height and date of birth come from about-me and the latest weight (73.8 kg) from the readings. The script gives 2000 calories, 100 g protein, 250 g carbohydrate and 65 g fat, which are written as targets and shown once with what they rest on, as a starting point that is theirs to change.",
+      "expected_output": "Height and date of birth come from about-me and the latest weight (73.8 kg) from the readings. The script gives 2000 calories, 100 g protein, 250 g carbohydrate and 65 g fat, which are written as targets and shown once with what they rest on, as a starting point that is theirs to change.",
       "files": [
         "../food/evals/sample_copy.py"
       ],
       "expectations": [
-        "skills/food-ideas/SKILL.md exists and manifest.json lists food-ideas",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
         "records/interests/food/targets.md exists with kcal 2000, protein_g 100, carbs_g 250 and fat_g 65",
         "targets.md has set_by: worked out and sensitivity: sensitive, and its body says in plain words what the numbers rest on",
         "records/personhood/about-me.md now records the person's sex as they gave it, and its born and height are unchanged",

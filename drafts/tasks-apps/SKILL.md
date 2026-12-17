@@ -1,9 +1,9 @@
 ---
 name: tasks-apps
 description: Draft, not ready for use. Keeps a person's tasks in step with an outside tasks app they already use, so the app shows what Centered holds and what they change in the app comes back. Use when the person wants their tasks to appear in a tasks app, or mentions adding, finishing or changing a task in one.
-license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered-shared.
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.0.2"
+  version: "0.0.3"
   centered-type: shared
   centered-enhances: tasks
 ---

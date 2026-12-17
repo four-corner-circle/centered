@@ -1,17 +1,18 @@
 # The catalog and the manifest
 
-Centered needs to know two things at all times: which skills exist, and
-which skills are installed in a particular copy. Two small JSON files answer
-those questions.
+Centered needs to know two things at all times: which skills are published,
+and which skills a particular copy holds. Two small JSON files answer those
+questions.
 
 | File | Where it lives | What it answers |
 |---|---|---|
-| `skills/catalog.json` | Each published repository: `centered`, `centered-interests`, `centered-shared` | Which skills does this repository offer, and at what version? |
+| `skills/catalog.json` | The published repository, `centered` | Which skills does Centered publish, and at what version? |
 | `manifest.json` | The top of a personal copy | Which skills are installed here, at what version, and where did each come from? |
 
-A personal copy also keeps the latest catalog of each published repository
-in its `catalogs/` folder, so it knows about every available skill without
-holding it. See [What a personal copy holds](personal-copy.md).
+Every published skill, of every kind, is in the one catalog. A personal
+copy starts with all of them, and keeps the latest catalog it has seen as
+`catalogs/centered.json`, so it can tell what has been published since.
+See [What a personal copy holds](personal-copy.md).
 
 Both files are built from the skills themselves. Each skill describes itself
 in its `SKILL.md`, and the files gather those descriptions in one place.
@@ -55,11 +56,10 @@ arrived, changed or left.
 | `overrides`, `enhances` | Lists of skill names, copied from the skill's metadata. Left out when empty. |
 | `path` | The skill's folder, from the top of the repository. |
 | `digest` | A fingerprint of the skill's files. See [Digests](#digests). |
-| `pages` | The pages at the top of the repository that a personal copy keeps up to date beside its skills: `AGENTS.md`, `CLAUDE.md` and `INSTALL.md`. Each has its `path` and a `digest` of that one file. Left out of a repository that has none of them; only `centered` does. |
+| `pages` | The pages at the top of the repository that a personal copy keeps up to date beside its skills: `AGENTS.md`, `CLAUDE.md` and `INSTALL.md`. Each has its `path` and a `digest` of that one file. |
 
-The catalog is how a copy of Centered stays aware of every skill available
-to it without reading each one. The names and descriptions are enough to
-tell when a skill would help.
+The catalog is how a copy of Centered learns of a skill published after
+the copy was made, and of a newer version of one it holds.
 
 ## The manifest
 
@@ -81,6 +81,7 @@ tell when a skill would help.
       "source": "local"
     }
   ],
+  "removed": ["skill-the-person-had-removed"],
   "pages": [
     {
       "path": "AGENTS.md",
@@ -98,20 +99,24 @@ tell when a skill would help.
 | `name`, `type`, `version` | As in the catalog. |
 | `source` | The repository the skill was installed from, or `local` for a user skill. |
 | `digest` | The fingerprint recorded when the skill was installed or last updated. User skills have none: they are yours to change. |
+| `removed` | Names of published skills the person asked to have removed. An update does not bring one back. Left out when empty. |
 | `pages` | The pages that came with the copy, each with the repository it came from and the fingerprint recorded when it arrived or was last updated. |
 
-The published repositories have no manifest. One is created when a personal
+The published repository has no manifest. One is created when a personal
 copy is set up.
 
 ## What the two files make possible
 
 - **Finding a newer version.** A skill has an update when its `version` in
-  the source repository's catalog is higher than in the manifest.
+  the published catalog is higher than in the manifest.
+- **Finding a new skill.** A skill in the published catalog that the
+  manifest neither lists nor names under `removed` has been published
+  since the copy last looked, and arrives with the next update.
 - **Noticing a changed skill.** Core, interest and shared skills are not
   edited in a personal copy. If an installed skill's files no longer match
   the `digest` in the manifest, it has been changed.
 - **Keeping the first pages current.** A page has an update when its
-  `digest` in the source repository's catalog differs from the one in the
+  `digest` in the published catalog differs from the one in the
   manifest. If the page in the copy no longer matches the manifest, it has
   been changed by hand. Only these three pages are ever replaced this way,
   and only from `centered`. A person's own standing instructions live in

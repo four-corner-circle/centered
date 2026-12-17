@@ -210,6 +210,11 @@ def join_manifest(here: bytes, there: bytes) -> str | None:
     listed = {entry.get("name") for entry in theirs.get("skills", []) if isinstance(entry, dict)}
     extra = [e for e in ours.get("skills", []) if isinstance(e, dict) and e.get("name") not in listed]
     theirs["skills"] = sorted([*theirs.get("skills", []), *extra], key=lambda e: str(e.get("name")))
+    # Skills the person had removed, in either place. If one is also listed as
+    # installed now, the next update settles it by whether its folder is there.
+    removed = {n for side in (ours, theirs) for n in side.get("removed", []) if isinstance(n, str)}
+    if removed:
+        theirs["removed"] = sorted(removed)
     return json.dumps(theirs, indent=2, ensure_ascii=False) + "\n"
 
 
