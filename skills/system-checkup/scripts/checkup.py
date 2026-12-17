@@ -20,6 +20,9 @@ Run from anywhere inside the copy. Prints one JSON object:
     since          how many commits have touched records/ since then
     no_skill_line  how many commits since then, in the copy's own history,
                    carry no "Skill:" line. They are not faults to mend.
+    wrong_skill_line  commits since then whose "Skill:" line names a version
+                   the copy did not have at that commit: each with commit,
+                   skill, wrote and was. They are not faults to mend.
     faults         a list, each with check, path, line (when known) and problem
 
 The checks:
@@ -223,14 +226,35 @@ def main() -> int:
         has_parent = len(git(copy, "rev-list", "--parents", "-n", "1", added[-1]).split()) > 1
         own = set(git(copy, "rev-list", f"{added[-1]}^..HEAD" if has_parent else f"{added[-1]}..HEAD").split())
     log = git(copy, "log", "--format=%H%x1f%B%x1e", *(span or ["HEAD"]))
-    unsigned = 0
+    unsigned, wrong, seen = 0, [], {}
+
+    def versions_at(ref: str) -> dict:
+        """Each installed skill's version as manifest.json had it at a commit."""
+        blob = git(copy, "rev-parse", "--verify", "--quiet", f"{ref}:manifest.json").strip()
+        if blob not in seen:
+            try:
+                listed = json.loads(git(copy, "cat-file", "-p", blob)).get("skills", []) if blob else []
+                seen[blob] = {str(e.get("name")): str(e.get("version")) for e in listed if isinstance(e, dict)}
+            except (ValueError, AttributeError):
+                seen[blob] = {}
+        return seen[blob]
+
     for entry in log.split("\x1e"):
         commit, _, body = entry.strip("\n").partition("\x1f")
-        if commit in own and not re.search(r"^Skill: ", body, re.MULTILINE):
+        if commit not in own:
+            continue
+        named = re.findall(r"^Skill: (\S+) (\S+)[ \t]*$", body, re.MULTILINE)
+        if not re.search(r"^Skill: ", body, re.MULTILINE):
             unsigned += 1
+        for skill, wrote in named:
+            # A commit that updates a skill may name it as it was before or after.
+            had = {v.get(skill) for v in (versions_at(commit), versions_at(commit + "^")) if v.get(skill)}
+            if had and wrote not in had:
+                wrong.append({"commit": commit[:7], "skill": skill, "wrote": wrote,
+                              "was": versions_at(commit).get(skill) or sorted(had)[0]})
 
     print(json.dumps({"copy": str(copy), "last_checkup": last, "since": since, "no_skill_line": unsigned,
-                      "faults": faults}, indent=2, ensure_ascii=False))
+                      "wrong_skill_line": wrong, "faults": faults}, indent=2, ensure_ascii=False))
     return 3 if faults else 0
 
 
