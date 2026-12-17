@@ -13,7 +13,7 @@ Both have read-only access and no secrets.
 | Check | What it refuses | Where it lives |
 |---|---|---|
 | **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal copy has, and a person's own skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
-| **Skills and catalog** | A catalog that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, and Python with errors. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Skills and catalog** | A catalog that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a person called a "user", and Python with errors. | [`checks.yml`](../.github/workflows/checks.yml) |
 
 You can run the same things before you send a change:
 

@@ -81,6 +81,16 @@ Every file is plain text that standard tools can read and git can diff:
 No binary files: no databases, spreadsheets, word-processor documents,
 images or archives.
 
+## A person, never a user
+
+Centered supports a person. Every page, skill and script message says
+"the person", or speaks to them as "you". Nobody is called a "user".
+
+The one place the word belongs is the kind of skill that is a person's
+own: a user skill, `centered-type: user`, a name ending in `-user`, and
+`AGENTS-user.md`. `scripts/check_words.py` checks every change for any
+other use.
+
 ## Names
 
 A skill's name:

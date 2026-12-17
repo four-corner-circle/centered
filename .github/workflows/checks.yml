@@ -54,5 +54,7 @@ jobs:
             fi
           done
           exit "$failed"
+      - name: Nobody is called a user
+        run: python3 scripts/check_words.py --github
       - name: The Python has no errors
         run: '"$RUNNER_TEMP/tools/bin/ruff" check --select E9,F skills scripts'
