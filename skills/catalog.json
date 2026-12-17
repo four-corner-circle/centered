@@ -32,10 +32,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:795904fa56ca887565f895893bded60e07d13de0e0fb663a86d8e1fa94ba455f"
+      "digest": "sha256:2e20d162d06e1b7ff4472c1443e4bcbe50a4b0c4528f7cb8e630aa3d4cd42454"
     },
     {
       "name": "everyday-capture",
@@ -105,10 +105,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:0a1ee6402e2e6082d6f7a44099e4d468e2123d6dbc105239e6492fc27522a22f"
+      "digest": "sha256:f05b2d053db0ad7be84b7d1ab6d08957a103f071983f8bc511df103630b7a150"
     },
     {
       "name": "movies",
@@ -137,10 +137,10 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to something that was helping them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when the person says they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:b123c6e4dcdeaa5394156a943ba8fe1fc044bd34a8f63170e86a5ef0dbcecdfb"
+      "digest": "sha256:99e7541480a8a5fc535fb4b78c3b95b949ce72d69b1823956629ac6444718114"
     },
     {
       "name": "open-threads",
@@ -161,10 +161,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:8da29bc407a03ccff982694faa68356bd56a55c8b8fbfd6bb6583915d058c080"
+      "digest": "sha256:1f70ef5eedf8e848eb34160c6eb96629bb9eaa8e13750081eb94ee6165d542a9"
     },
     {
       "name": "plans",
@@ -204,10 +204,10 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:39d0b5a24accd6d54f80af2cfd385e886a92b86281a78e6ff8237544984efb7a"
+      "digest": "sha256:3e90ae654a30768d13ec4c26fac26cb16e09993631ef2f5314c27ce384df6a04"
     },
     {
       "name": "skill-maker",
@@ -220,10 +220,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:82ea5b72c08d74f4a4af248343ee22f1e86aec392665094bb9f743fc97f979c8"
+      "digest": "sha256:543aa6dce029bbad3ff039bcdd71f0be3b25843be437c1fde6e207fe83d0496b"
     },
     {
       "name": "social-energy",
@@ -236,10 +236,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:1f8ac5442f433616c021b329fec752b0101ebf87ce1bfce5cbdfcbe23b441113"
+      "digest": "sha256:be4e6b9ecb92c7400994bb4d296788996cf16cee6b5853e8f15e897a3f837017"
     },
     {
       "name": "task-rhythms",
@@ -291,7 +291,7 @@
     },
     {
       "path": "INSTALL.md",
-      "digest": "sha256:7d413d7b80daacdc4fecef03b9a4b03c3a6cba107bc13c6ec7acad6112e50992"
+      "digest": "sha256:cbbf74232fb0b24e5b7aad7c24723ce5aaabed2df490a6a89ddbc0fc2dfb8c09"
     }
   ]
 }

@@ -3,7 +3,7 @@ name: improvement-reports
 description: Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: core
 ---
 
@@ -17,7 +17,7 @@ can read.
 
 ## Only if they said yes
 
-Read `settings.json`. Unless it says `"telemetry": "on"`, do nothing: no
+Read `settings.md`. Unless it says `telemetry: on`, do nothing: no
 report, no question, no hint that it could be turned on. The choice is
 made at setup and changed through `centered-setup`, when they ask.
 
@@ -77,7 +77,7 @@ Then:
    ```
    reports: improvement report for December 2026
 
-   Skill: improvement-reports 0.2.0
+   Skill: improvement-reports 0.2.1
 
    <their full name>, assisted by <your name>
    ```

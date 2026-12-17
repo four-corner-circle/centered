@@ -16,7 +16,7 @@
 
 Run from anywhere inside the copy. Prints one JSON object:
 
-    setting        "nudges" in settings.json: "auto" (also when it is not
+    setting        "nudges" in settings.md: "auto" (also when it is not
                    there), or "off", "light", "usual" or "more"
     level          the level in force now. With a fixed setting it is that
                    setting, exactly and always. With "auto" it is the last
@@ -236,11 +236,31 @@ def a_lot(copy: Path, today: datetime.date) -> dict | None:
     return None
 
 
+SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
+
+
+def read_settings(copy: Path) -> dict:
+    """The person's choices: the 'key: value' lines of settings.md. A copy
+    from before that page has them in settings.json."""
+    page = copy / "settings.md"
+    if not page.is_file():
+        try:
+            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
+            return found if isinstance(found, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    found = {}
+    for line in page.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
+        if not match or not match.group(2).strip():
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        found[key] = [part.strip() for part in value.split(",") if part.strip()] if key in SETTING_LISTS else value
+    return found
+
+
 def look(copy: Path, today: datetime.date) -> dict:
-    try:
-        settings = json.loads(read(copy / "settings.json") or "{}")
-    except json.JSONDecodeError:
-        settings = {}
+    settings = read_settings(copy)
     setting = settings.get("nudges", "auto")
     setting = setting if setting in ("auto", "off", *LEVELS) else "auto"
     without = [kind for kind in settings.get("nudges_without", []) if kind in KINDS]

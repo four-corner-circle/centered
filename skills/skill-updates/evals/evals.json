@@ -75,7 +75,7 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.json now has updates 'off', and its other settings are unchanged",
+        "settings.md now has updates 'off', and its other settings are unchanged",
         "No skill was updated: skills/people/SKILL.md and manifest.json are unchanged",
         "A commit whose message starts 'copy: turn updates off' includes a line starting 'Skill:'",
         "The working tree is clean after the turn",

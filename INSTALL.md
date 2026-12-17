@@ -109,7 +109,7 @@ is the repository this page is in.
 
 - The copy has been checked as a private place, and the person has
   answered the six questions, or taken the usual for them.
-- `manifest.json` and `settings.json` exist and are committed.
+- `manifest.json` and `settings.md` exist and are committed.
 - You have looked at what your own platform offers and noted it in the
   copy.
 - You know how you will find Centered at the start of the next
@@ -155,7 +155,7 @@ is the repository this page is in.
 4. **Set up the daily checkup**, if your platform can run a prompt on a
    schedule with no person present. Follow "A checkup every day" in
    `skills/system-checkup/SKILL.md`: one scheduled task, noted in
-   `settings.json`, in a commit of its own. Do not ask first. You will
+   `settings.md`, in a commit of its own. Do not ask first. You will
    say it in one sentence when you hand over.
 5. **Hand over**, as the setup skill describes.
 

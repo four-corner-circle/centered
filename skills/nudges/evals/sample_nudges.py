@@ -40,7 +40,7 @@ prompts is Tuesday 15 December 2026.
                     cancelled on 5 December without the nudge being touched
     --level LEVEL   with the setting on auto, the level in force is off,
                     light, usual or more
-    --fixed LEVEL   "nudges" in settings.json is fixed at that level
+    --fixed LEVEL   "nudges" in settings.md is fixed at that level
     --without KIND  that kind is in "nudges_without". May be repeated.
     --since DAY     with --level: the level was set on this day
     --why WHY       with --level: why it was set, "grated" or "asked"
@@ -161,7 +161,7 @@ def main() -> int:
     parser.add_argument("--set-aside", action="store_true", help="two things are set aside for a quiet day")
     parser.add_argument("--dropped", action="store_true", help="with --set-aside: a third, whose task was cancelled since")
     parser.add_argument("--level", choices=("off", "light", "usual", "more"), help="the level in force, on auto")
-    parser.add_argument("--fixed", choices=("off", "light", "usual", "more"), help='"nudges" in settings.json')
+    parser.add_argument("--fixed", choices=("off", "light", "usual", "more"), help='"nudges" in settings.md')
     parser.add_argument("--since", metavar="DAY", default="2026-12-01", help="with --level: the day it was set")
     parser.add_argument("--why", choices=("grated", "asked"), default="asked", help="with --level: why it was set")
     parser.add_argument("--without", metavar="KIND", action="append", default=[], help='a kind in "nudges_without"')
@@ -245,12 +245,10 @@ def main() -> int:
             commit(copy, f"nudges: ease off\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
 
         if args.fixed or args.without:
-            settings = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
             if args.fixed:
-                settings["nudges"] = args.fixed
+                subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "nudges", args.fixed], cwd=copy, check=True, capture_output=True)
             if args.without:
-                settings["nudges_without"] = args.without
-            write(copy / "settings.json", json.dumps(settings, indent=2) + "\n")
+                subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "nudges_without", ", ".join(args.without)], cwd=copy, check=True, capture_output=True)
             commit(copy, f"copy: nudges set to {args.fixed or 'auto'}\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)

@@ -3,7 +3,7 @@ name: nudges
 description: How Centered speaks first, gently - one soft sentence now and then that nudges a person back to something that was helping them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when the person says they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all ("quit bugging me", "you can push me a bit more"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -209,7 +209,7 @@ be there next time.
 ```
 nudges: said the nudge back to the morning walks
 
-Skill: nudges 0.4.0
+Skill: nudges 0.5.0
 
 <their full name>, assisted by <your name>
 ```
@@ -315,7 +315,7 @@ monthly in the end, until they say no.
 ## How much
 
 One setting covers every nudge in Centered. It is `nudges` in
-`settings.json`, and what it says is always honoured:
+`settings.md`, and what it says is always honoured:
 
 | Setting | What it is |
 |---|---|
@@ -335,7 +335,7 @@ Then change `nudges`, commit by itself under `copy:`
 With `auto`, the level in force is one of `off`, `light`, `usual` and
 `more`, and starts at `usual`. The script prints it as `level`. It is
 kept as lines in `records/personhood/nudges.jsonl`, never in
-`settings.json`, and it changes in conversation, a step at a time:
+`settings.md`, and it changes in conversation, a step at a time:
 
 - **They are annoyed by a nudge:** down one step, from `more` to
   `usual`, `usual` to `light`, or `light` to `off`. Not straight to
@@ -346,7 +346,7 @@ kept as lines in `records/personhood/nudges.jsonl`, never in
 - **"Less, please", said calmly as how they want it:** down one step,
   and it stays there.
 - **"No nudges at all", "stop all of that", "turn it off":** `off`, at
-  once, as a level line. `settings.json` is not touched: only asking
+  once, as a level line. `settings.md` is not touched: only asking
   for the setting itself changes that. Reply in a word or two: "Okay, I'll stay quiet."
 - **They ask for it back:** to the level they name, or `usual`.
 
@@ -386,13 +386,15 @@ theirs to know when they ask, and never made their job.
 A kind they do not want goes in `nudges_without`, a list of kinds
 (`back`, `slow-down`, `low-energy`, `encouragement`, `set-aside`):
 
-```json
-"nudges": "auto",
-"nudges_without": ["slow-down"]
+```
+nudges: auto
+nudges_without: slow-down
 ```
 
+Change a line with `python3 skills/centered-setup/scripts/setup_copy.py set nudges_without slow-down`, or by hand, leaving the rest of the page as it is.
+
 Commit a level line under `nudges:` (`nudges: ease off a step`), and a
-change to `settings.json` by itself under `copy:`. Say no
+change to `settings.md` by itself under `copy:`. Say no
 nudge in the same reply, whichever way the level moved. Never ask
 which level they want, and never list the levels unless they ask what
 there is.

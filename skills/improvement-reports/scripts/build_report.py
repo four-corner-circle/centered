@@ -48,7 +48,7 @@ days or times, and nothing that says whose copy this is.
 Exit codes:
   0  written, or shown
   1  this is not a set-up Centered copy (no manifest.json above here)
-  4  the person has not agreed to send reports (settings.json); nothing written
+  4  the person has not agreed to send reports (settings.md); nothing written
   5  nothing has happened since the last report; nothing written
 """
 
@@ -125,6 +125,29 @@ def metadata_names(skill_md: Path, key: str) -> list[str]:
     return found.group(1).strip().strip("\"'").split() if found else []
 
 
+SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
+
+
+def read_settings(copy: Path) -> dict:
+    """The person's choices: the 'key: value' lines of settings.md. A copy
+    from before that page has them in settings.json."""
+    page = copy / "settings.md"
+    if not page.is_file():
+        try:
+            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
+            return found if isinstance(found, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    found = {}
+    for line in page.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
+        if not match or not match.group(2).strip():
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        found[key] = [part.strip() for part in value.split(",") if part.strip()] if key in SETTING_LISTS else value
+    return found
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build an improvement report for the people who make Centered.",
@@ -138,9 +161,9 @@ def main() -> int:
     if copy is None:
         print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
         return 1
-    settings = read_json((copy / "settings.json").read_text(encoding="utf-8") if (copy / "settings.json").is_file() else "", {})
+    settings = read_settings(copy)
     if settings.get("telemetry") != "on" and not args.show:
-        print("Reports are turned off in settings.json. Nothing was written.", file=sys.stderr)
+        print("Reports are turned off in settings.md. Nothing was written.", file=sys.stderr)
         return 4
 
     manifest = read_json((copy / "manifest.json").read_text(encoding="utf-8"), {})

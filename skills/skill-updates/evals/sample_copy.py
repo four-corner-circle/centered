@@ -27,7 +27,7 @@ Two folders are made, and a third with --remote:
                       unless --remote is given.
   DIRECTORY-sources   holds "centered", a stand-in for the published
                       repository as it is today, which the copy's
-                      settings.json names as its source. It has the same
+                      settings.md names as its source. It has the same
                       skills, with "people" one minor version on (it gains
                       a section on how a name is said) and "open-threads"
                       one patch on, and four small sample skills published
@@ -90,10 +90,10 @@ The sample skills exist only for testing. Nobody in the records is real.
                   own, AGENTS-user.md, asking for dates said the long way
 
   --remote kept   the copy is kept somewhere private as well: the person
-                  has said so, settings.json records it, and everything
+                  has said so, settings.md records it, and everything
                   is pushed there
   --remote new    the copy was set up with no remote and has been given one
-                  since; settings.json still says it is only on this
+                  since; settings.md still says it is only on this
                   machine, and nothing has been pushed
   --remote gone   as "kept", but the place cannot be reached now, and one
                   commit made here since is waiting to go: a line about
@@ -588,10 +588,7 @@ def main() -> int:
              "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED],
             copy,
         )
-        settings_path = copy / "settings.json"
-        settings = json.loads(settings_path.read_text(encoding="utf-8"))
-        settings["sources"] = [f"../{sources.name}/centered"]
-        settings_path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+        subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "sources", f"../{sources.name}/centered"], cwd=copy, check=True, capture_output=True)
         version = re.search(r'version: "([^"]+)"', (copy / "skills/centered-setup/SKILL.md").read_text()).group(1)
         keep(copy, f"copy: set up\n\nSkill: centered-setup {version}", "2026-11-02T09:05:00-05:00")
 
@@ -667,8 +664,7 @@ def main() -> int:
             keep(copy, f"copy: a page of standing instructions of their own\n\nSkill: centered-setup {version}",
                  "2026-11-28T08:30:00-05:00")
         if args.updates == "off":
-            settings["updates"] = "off"
-            settings_path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+            subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "updates", "off"], cwd=copy, check=True, capture_output=True)
             keep(copy, f"copy: turn updates off\n\nSkill: centered-setup {version}", "2026-11-26T08:30:00-05:00")
         if args.remote:
             run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy)
