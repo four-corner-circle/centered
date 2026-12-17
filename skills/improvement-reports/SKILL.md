@@ -3,7 +3,7 @@ name: improvement-reports
 description: Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   centered-type: core
 ---
 
@@ -51,7 +51,7 @@ After a checkup, if the last report is a month old or more, or there has
 never been one:
 
 ```bash
-git log -1 --format=%cs -- reports/improvement
+git log -1 --format=%cs -- reports/improvement ':(exclude)reports/improvement/sample.json'
 python3 skills/improvement-reports/scripts/build_report.py
 ```
 
@@ -78,7 +78,7 @@ Then:
    ```
    reports: improvement report for December 2026
 
-   Skill: improvement-reports 0.3.0
+   Skill: improvement-reports 0.3.1
 
    <their full name>, assisted by <your name>
    ```
@@ -86,6 +86,16 @@ Then:
    The last line is the names line that `plain-text-records` describes.
 
 Say nothing to the person. This is housekeeping they agreed to once.
+
+## The sample report
+
+A copy comes with `reports/improvement/sample.json`. It is invented, and
+marked `"sample": true` with `"state": "sample"`. It is there so that a
+person can see what a report looks like before deciding anything. It is
+never sent, never counted as a report of this copy, and never changed.
+It goes when the sample records are cleared, as `plain-text-records`
+describes. When "the latest report" is asked for, it is not the sample,
+unless there is no other, and then say that it is the invented one.
 
 ## Sending
 
