@@ -1285,6 +1285,13 @@ def main() -> int:
                                cwd=copy, capture_output=True, text=True)
         if moved.returncode == 0:
             result["settings_moved"] = True
+    page = copy / "settings.md"
+    if (args.action == "update" and updates_on and page.is_file() and "def move_names" in setter.read_text(encoding="utf-8")
+            and not re.search(r"^system_name:", page.read_text(encoding="utf-8"), re.MULTILINE)):
+        # The four names move to the settings page, their one home.
+        moved = subprocess.run([sys.executable, str(setter), "names"], cwd=copy, capture_output=True, text=True)
+        if moved.returncode == 0:
+            result["names_moved"] = True
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return code
 

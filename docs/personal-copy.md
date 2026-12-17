@@ -25,7 +25,7 @@ The published repositories have none of `manifest.json`, `settings.md`,
 `records/personhood/about-me.md` holds the lasting facts a person has
 given about themself, such as their date of birth and height, kept once so
 that any interest can read them. It starts when the first such fact comes
-up, which is usually their name at setup. No copy comes with one.
+up. No copy comes with one.
 
 ## Names
 
@@ -33,10 +33,14 @@ Setup asks for four names, and each can be changed later by saying so.
 
 | Name | Kept in | When none is given |
 |---|---|---|
-| What the person calls the system | `records/personhood/words.jsonl`, as `"means": "name: system"` | Centered |
-| The person's full name | `full_name` in `records/personhood/about-me.md` | No name is used |
-| What the person is called | `called` in `records/personhood/about-me.md` | No name is used |
-| What the person calls the agent | `records/personhood/words.jsonl`, as `"means": "name: agent"` | EF |
+| What the person calls the system | `system_name` in `settings.md` | Centered |
+| The person's full name | `full_name` in `settings.md` | No name is used |
+| What the person is called | `called` in `settings.md` | No name is used |
+| What the person calls the agent | `assistant_name` in `settings.md` | EF |
+
+The settings page is the only place these are kept. A copy set up
+before that kept them in `about-me.md` and the word list, and its next
+update moves them across.
 
 A person may name the repository itself what they want the system called;
 setup then offers that name and does not ask from scratch. Whatever the

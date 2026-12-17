@@ -32,10 +32,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:e75990906148c3542a5469280a16b117bfd423db3a048a8d9ef4e3fc90fa29c8"
+      "digest": "sha256:f64e4aba559524d912869f12c0a1963a48d3d229baa4cfc760a3664a681821b9"
     },
     {
       "name": "everyday-capture",
@@ -137,10 +137,10 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to something that was helping them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, or says that something went well. Use this skill once in every conversation at a calm moment, on every checkup, when the person says they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\", \"stop telling me to slow down\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:854a5eabf9db20f642fa8bb03d183e8f0fd8b1a993e606251aaebe15b7e83300"
+      "digest": "sha256:d434e9f03b8c57d3634de772fb23ef94a954c4d979c8a6296297fdd5f6a53a71"
     },
     {
       "name": "open-threads",
@@ -161,10 +161,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:78491aaaf4a9736896a19b3352ee12e83c0a434f330a0ee335c3e54c247d8657"
+      "digest": "sha256:3bc096a88e52ce553b8d8c16c8cca77370aa757dfdad8ef2d1e6b8097501e3fe"
     },
     {
       "name": "plans",
@@ -220,10 +220,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.9.1",
+      "version": "0.10.0",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:8e4c1abcef7187c4a91eb49245b8f8bccca3f59966768e7823fbccdfb199f58c"
+      "digest": "sha256:74202815f5c09d09fe484de2f5609c3eee9787dfa7760862a3bb915abce14684"
     },
     {
       "name": "social-energy",
