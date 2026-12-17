@@ -41,6 +41,11 @@ please write to **charles@fourcornercircle.com**.
 The non-commercial term does not apply to the code. Nothing here adds any
 restriction to the files under MPL 2.0.
 
+Four-Corner Circle reserves the right to sell or license Centered, whole or
+in part, under other terms. That includes what people contribute:
+[the terms](docs/at-your-own-risk.md#what-you-send-to-us) say what a
+contributor agrees to, including that contributions are not paid for.
+
 ## Open source and source-available
 
 The code is open source. MPL 2.0 is approved by the

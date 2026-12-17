@@ -135,10 +135,19 @@ comment, a change to a skill, a new skill or a pull request:
   licences.** Instructions, documentation and other text are licensed
   under CC BY-NC-SA 4.0, and code under MPL 2.0, as
   [`LICENSE.md`](../LICENSE.md) sets out.
-- **You also let Four-Corner Circle offer it under other terms,**
-  including commercial ones, as part of Centered. Without this we could
-  not give anyone the permission for commercial use that the licence
-  page invites people to ask for.
+- **You also let Four-Corner Circle use it commercially.** We reserve
+  the right to sell or license Centered, whole or in part, and that
+  includes what you sent. You give us a lasting, worldwide,
+  royalty-free permission to use, change, license and sell it as part
+  of Centered or anything that comes from it, under these licences or
+  any other terms.
+- **You give up any claim to money from it.** You will not be paid for
+  what you send, now or later, and you will have no share in anything
+  Centered earns, however it is used or sold. If that does not sit
+  right with you, please do not send it. It goes on working in your own
+  copy either way.
+- **You keep your own rights in what you wrote.** Sending it to us does
+  not stop you using it yourself.
 - **You are credited through the GitHub repository:** your account's
   name stays on the issue, the pull request or the commit that carries
   what you sent. That record is the attribution.
@@ -152,7 +161,7 @@ comment, a change to a skill, a new skill or a pull request:
   else is sent anonymously. A fault, an idea, a change or a skill always
   goes under your GitHub account's name.
 - **We may use it, change it, or not use it.** Sending something does
-  not mean it will become part of Centered, and nobody is paid for it.
+  not mean it will become part of Centered.
 
 ## Your copy, and what you build
 
