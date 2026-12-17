@@ -15,9 +15,9 @@ them in [`docs/skills.md`](skills.md).
 |---|---|
 | Use it, and say when something went wrong or felt like work | The most useful thing there is. A skill is improved from how it went for a real person. |
 | Ask for something to be kept or done your way | A skill of your own. Many published skills began as one. |
-| Say that a skill of yours is really helping | It may help others too. Your assistant can prepare it for sharing, with everything personal taken out. |
-| Say what a published skill gets wrong for you | Your own changed copy of it, and a change that can be offered back. |
-| Describe an app or tool you use every day | A skill that connects it, for everyone else who uses it. |
+| Say what a published skill gets wrong for you | Your own changed copy of it. When you ask, the change is prepared to offer back, and waits in your copy. |
+| Describe an app or tool you use every day | A skill of your own for it. One that connects a tool for everyone is a shared skill, and [`docs/shared-skills.md`](shared-skills.md) says how those are made. |
+| Say that a skill of yours is really helping | It is worth knowing. There is no way to offer a new skill of your own yet; see [Offering something back](#offering-something-back). |
 
 None of these needs code.
 
@@ -61,20 +61,23 @@ That is the lingo. Everything else is detail your assistant looks after.
 | Say what you want, in your own words: "keep my bakes the same way each time" | Checks whether a skill is needed at all, and whether one already exists |
 | | Writes a small first version and uses it straight away, on what you just said |
 | Carry on as usual, and say when it gets something wrong | Changes the skill. It gets better by being used. |
-| Say "this is really helping, could anyone else use it?" | Takes out everything that is yours, checks it for anything private, and writes it up |
-| Read what would be sent, and say yes or no | Sends it only if you said yes |
 
 A first version can be ten lines. It does not have to be right. It has
 to be good enough to build on.
 
 Having no time is fine too. "I want a skill for this app, but not
-today" is a complete thing to say. A draft is started, and it waits for
-you.
+today" is a complete thing to say. What you said is kept, as something
+to come back to, and nothing is lost.
 
-## What you will be asked
+Offering a skill to other people is the part that is still being built.
+[Offering something back](#offering-something-back) says where it
+stands.
 
-Your assistant should ask very little. These are the questions worth
-having an answer to, and "I don't know yet" is one of the answers:
+## Worth thinking about
+
+Your assistant should ask very little, and no skill asks these. They
+are things worth having an answer to when you want a skill of your
+own, and "I don't know yet" is one of the answers:
 
 - What do you use it for? What do you want to stop having to remember?
 - What would you say, in your own words, when you need it?
@@ -111,16 +114,25 @@ for all of them:
 
 ## Offering something back
 
-Nothing leaves your copy unless you ask. When you do, your assistant
-prepares what would be sent, takes out what is personal, and shows it
-to you first. A person at Four-Corner Circle reads every offer and
-decides whether it becomes part of Centered.
+Nothing leaves your copy unless you ask.
 
-Centered is in pre-release, and the way an offer travels is still being
-settled. Until it is, what your assistant prepares waits in your copy,
-ready to go. If you are comfortable with GitHub, a pull request on this
-repository works today, and the
-[README](../README.md#improving-centered) says how.
+Centered is in pre-release, and this part is not finished. This is what
+happens today:
+
+- **A change to a published skill.** When you ask, your assistant
+  prepares the change, with nothing of yours in it, and keeps it in
+  your copy. Nothing is sent. There is no way to send it yet.
+- **A new skill of your own.** There is no way to offer one yet. It
+  stays in your copy and keeps working for you.
+- **If you are comfortable with GitHub**, you can open a pull request
+  on this repository yourself, and the
+  [README](../README.md#improving-centered) says how. Your assistant
+  does not send anything there by itself. A fork must never hold
+  anything from your records, or a skill of your own that you have not
+  chosen to offer.
+
+When there is a way to send an offer, a person at Four-Corner Circle
+will read each one and decide whether it becomes part of Centered.
 
 ## If you are a developer
 
