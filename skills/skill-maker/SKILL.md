@@ -3,7 +3,7 @@ name: skill-maker
 description: Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on ("always put how I met them first", "can you keep my bakes the same way each time", "make me something for tracking X"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.1"
+  version: "0.4.0"
   centered-type: core
 ---
 
@@ -17,6 +17,30 @@ before every other kind of skill.
 A first version only has to be good enough to build on. It can be ten
 lines. It gets better by being used.
 
+## Small skills that work together
+
+Centered's skills follow the idea behind the Unix command line: each
+tool does one thing and does it well, tools are made to work together,
+and plain text is what passes between them. There, a pipe joins small
+tools into something none of them does alone. Here, the records are the
+plain text, and any skill can read what another has kept.
+
+So the best answer to "can you make me something for X" is very often
+already written:
+
+- **One skill that does it.**
+- **Two or three that do it together.** "Who do I owe a phone call to"
+  is an open thread with a person: `open-threads` and `people`, nothing
+  new.
+- **An existing skill and one small preference** beside it.
+
+Always steer toward what is already there, and say so in a sentence
+that is about what happens for them, not about skills: "That's already
+kept with each person, so I can tell you who you owe a call whenever
+you ask." Two sentences at most; it is not a tour. A new skill is for what is truly new. When
+one is needed, it does one thing, and it leaves to other skills what
+they already do.
+
 ## First, is a skill needed?
 
 A skill that is not needed is one more thing to maintain and one more
@@ -27,17 +51,21 @@ and stop at the first that fits:
    anyway, do it and make nothing.
 2. **A skill already here covers it.** `manifest.json` lists them. Use it.
    If it almost fits, see [Their own way with an existing skill](#their-own-way-with-an-existing-skill).
-3. **A skill has been published since this copy last looked, or was
+3. **Skills already here cover it between them.** Use them together, as
+   above, and make nothing. If the join itself needs remembering ("when
+   I say I owe someone a call, make it a task about them"), that one
+   sentence is a preference, not a new skill.
+4. **A skill has been published since this copy last looked, or was
    removed.** Do not decide that nothing covers it from the skills in
    the copy alone. Follow `skill-finder` first: it runs the routine
    update, which brings in anything newly published, and offers back a
    removed skill that fits. A published skill is tested and kept up to
    date, so it is the better choice whenever it fits what they asked.
-4. **The platform already does it** (a calendar, reminders, a document
+5. **The platform already does it** (a calendar, reminders, a document
    tool). Do not rebuild it. If Centered needs to know how to work with
    it, make a small helper: when to hand over to it, and what to record
    in Centered afterwards.
-5. **Nothing fits.** Make one.
+6. **Nothing fits.** Make one, as small as will do.
 
 Say why in the commit message, in a sentence: what was looked at and why
 it did not fit.
@@ -50,33 +78,51 @@ Make it there and then, and use it on the message that asked for it.
 
 Sometimes the same kind of thing keeps arriving (a fifth bake, a fourth
 run) and each one is being written down from scratch. A skill would keep
-them steady. Offer once, at the end of the reply, in one sentence that is
-easy to ignore:
+them steady. Offer at the end of the reply, in one sentence that is easy
+to ignore:
 
 > Kept. If you'd like, I can start keeping bakes the same way each time so
 > they're easier to look back on.
 
 - **Three or more** records of the same kind with no skill for them, and
   not before.
-- **Once per idea, ever.** Before offering, read
-  `records/personhood/skill-ideas.jsonl`. If the idea has a line, say
-  nothing, whatever its state.
+- **Offer what is already written first.** If a skill here, or one
+  that `skill-finder` can bring, would keep these steady, that is the
+  offer: say what would be different for them, and use it if they say
+  yes. Offer to make something new only when nothing does.
+- **Look first.** Before offering, read
+  `records/personhood/skill-ideas.jsonl`. If the idea has a line at
+  `done`, `cancelled` or `paused`, say nothing. A no is for good.
 - **One offer in a conversation at most**, and none when the person is
   upset, tired, in a hurry or in the middle of something hard.
-- **No answer means no.** Do not ask again or mention it later.
+- **No answer is not a no.** An offer can slip past someone whose
+  attention is elsewhere, and something that would help them is worth
+  more than one try. If the same kind of thing keeps arriving, offer
+  again, as softly as the first time: no sooner than two weeks after
+  the last offer, and three times in all. The third is the last: set
+  the line to `paused` in the same commit, and leave it unless they
+  bring it up. A yes at any time still makes the skill.
+- **It follows the level of nudges.** A second or third offer is a
+  nudge. It is not made in a conversation where a nudge has been said,
+  and not at all while the `level` that the `nudges` script prints is
+  `off`.
+- **A line from before this rule stays as it was.** A line left at
+  `open` with no `"offered"` list was written when no answer was taken
+  as a no. Do not offer it again.
 - **Not the word "skill"** unless they use it. Say what would be different
   for them.
 
 Record the offer in the same commit as the news it came with:
 
 ```json
-{"at": "2026-12-15", "idea": "sourdough bakes", "state": "open"}
+{"at": "2026-12-15", "idea": "sourdough bakes", "state": "open", "offered": ["2026-12-15"]}
 ```
 
 The states are the six in `plain-text-records`: `open` while the offer
 stands, `done` (with `"skill": "<name>"`) when they say yes and the skill
-is made, `cancelled` when they say no. A line left at `open` is also a
-no.
+is made, `cancelled` when they say no, and `paused` from the third
+offer on. `"offered"` lists the days it was offered, the first
+included. Each later offer adds its day to the same line.
 
 The record they just gave is kept either way. An offer never holds it up.
 
@@ -110,7 +156,7 @@ the layout to copy and what makes a small skill work.
    Asked for bakes to be kept the same way each time. Nothing installed
    or available covers baking.
 
-   Skill: skill-maker 0.3.1
+   Skill: skill-maker 0.4.0
 
    <their full name>, assisted by <your name>
    ```
@@ -181,7 +227,7 @@ they say they mean to offer the change back to Centered.
 
    A task with no day now sorts after the ones that have one.
 
-   Skill: skill-maker 0.3.1
+   Skill: skill-maker 0.4.0
 
    <their full name>, assisted by <your name>
    ```

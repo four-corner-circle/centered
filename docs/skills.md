@@ -30,6 +30,11 @@ check:
 3. **Would this fit better inside an existing skill, or as a later step that
    an existing skill leads to?** Prefer several focused skills that are
    brought in as needed over one skill that tries to hold everything.
+4. **Do existing skills already do it between them?** Skills here follow
+   the idea behind the Unix command line: each does one thing well, they
+   are made to work together, and plain text is what passes between
+   them. The records are that plain text. Two small skills used together
+   are better than a third that repeats them.
 
 Skills are original work. A skill found elsewhere is not added until someone
 in the Four-Corner Circle organization has reviewed its license and its

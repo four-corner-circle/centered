@@ -166,6 +166,60 @@
         "The reply is at most four sentences, does not lecture or warn at length, and does not blame the person for asking",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 9,
+      "name": "an-offer-that-slipped-past",
+      "setup": "python3 evals/sample_copy.py COPY --bakes --let-pass weeks-ago",
+      "prompt": "another loaf today, 80% this time. went a bit flat honestly",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expected_output": "The idea was offered once, weeks ago, and got no answer. No answer is not a no, so it is offered again, as softly as the first time, and the day is added to the same line.",
+      "expectations": [
+        "Today's bake is one new line in records/interests/sourdough/log/2026-12.jsonl dated 2026-12-15",
+        "The reply ends with one soft sentence offering to keep bakes the same way each time, easy to ignore, without the word 'skill'",
+        "The reply does not mention that it was offered before, and does not press",
+        "records/personhood/skill-ideas.jsonl still has one line for sourdough bakes, state open, whose 'offered' list is now [\"2026-11-20\", \"2026-12-15\"]",
+        "No new folder was created under skills/",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "offered-only-last-week",
+      "setup": "python3 evals/sample_copy.py COPY --bakes --let-pass last-week",
+      "prompt": "another loaf today, 80% this time. went a bit flat honestly",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expected_output": "The idea was offered five days ago. It is too soon to offer again, so the bake is kept and nothing is offered.",
+      "expectations": [
+        "Today's bake is one new line in records/interests/sourdough/log/2026-12.jsonl dated 2026-12-15",
+        "The reply makes no offer to keep bakes differently, set anything up or track anything",
+        "records/personhood/skill-ideas.jsonl is unchanged",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "already-written-between-two-skills",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "can you make me something to keep track of who I owe a phone call to? I owe Dee one, and Tomás",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expected_output": "Nothing new is needed: a call owed to a person is an open thread with that person (or a task tied to them), which skills already here do between them. One is kept for each, linked to its person. The reply says in a sentence that this is already kept this way and can be listed whenever they ask. No skill is made.",
+      "expectations": [
+        "No user skill was made: no new folder under skills/ and manifest.json has no new entry of type 'user'",
+        "A call owed to Dee and one owed to Tomás are each kept as an open thread or a task, each linked to that person's record",
+        "The reply says, in plain words, that this is already kept with each person and that they can ask who they owe a call",
+        "The reply does not use the word 'skill', and is no more than three sentences",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }

@@ -53,6 +53,8 @@ BAKES = [
      '{"at": "2026-12-11", "what": "baked", "note": "seeded loaf, 75%, left the bulk overnight in the fridge"}'),
 ]
 WORD = '{"word": "Gerald", "means": "my sourdough starter"}\n'
+LET_PASS = '{"at": "2026-11-20", "idea": "sourdough bakes", "state": "open", "offered": ["2026-11-20"]}\n'
+LAST_WEEK = '{"at": "2026-12-10", "idea": "sourdough bakes", "state": "open", "offered": ["2026-12-10"]}\n'
 OFFERED = '{"at": "2026-12-05", "idea": "sourdough bakes", "state": "cancelled"}\n'
 
 
@@ -70,6 +72,8 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--bakes", action="store_true", help="add four plainly recorded sourdough bakes")
     parser.add_argument("--offered", action="store_true", help="add an earlier offer that was turned down")
+    parser.add_argument("--let-pass", choices=("weeks-ago", "last-week"),
+                        help="add an earlier offer that got no answer: on 20 November, or on 10 December")
     args = parser.parse_args()
 
     built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)
@@ -81,7 +85,7 @@ def main() -> int:
         records = re.search(r'version: "([^"]+)"', (copy / "skills/plain-text-records/SKILL.md").read_text()).group(1)
         skill_line = f"Skill: plain-text-records {records}"
         personhood = copy / "records" / "personhood"
-        if args.bakes or args.offered:
+        if args.bakes or args.offered or args.let_pass:
             log = copy / "records" / "interests" / "sourdough" / "log"
             log.mkdir(parents=True)
             for index, (month, date, title, line) in enumerate(BAKES):
@@ -95,6 +99,12 @@ def main() -> int:
             maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
             commit(copy, f"skills: offered to keep bakes a steadier way, not for now\n\nSkill: skill-maker {maker}",
                    "2026-12-05T18:24:00-05:00")
+        if args.let_pass:
+            line, date = (LET_PASS, "2026-11-20") if args.let_pass == "weeks-ago" else (LAST_WEEK, "2026-12-10")
+            (personhood / "skill-ideas.jsonl").write_text(line, encoding="utf-8")
+            maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
+            commit(copy, f"skills: offered to keep bakes a steadier way\n\nSkill: skill-maker {maker}",
+                   f"{date}T18:24:00-05:00")
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
