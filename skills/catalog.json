@@ -299,7 +299,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:2b87bae9fc6d4946f08b71155a5119eac74542ac653e90ff973f6b2bec00c80e"
+      "digest": "sha256:ec89915b7e4bb17d139555dc8bbd4e7e4df5df867c8b26239c914d4e3ba83357"
     },
     {
       "path": "CLAUDE.md",
