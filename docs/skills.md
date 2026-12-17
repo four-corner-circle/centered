@@ -81,7 +81,7 @@ Every file is plain text that standard tools can read and git can diff:
 No binary files: no databases, spreadsheets, word-processor documents,
 images or archives.
 
-## A person, never a user
+## Say "the person", never "user"
 
 Centered supports a person. Every page, skill and script message says
 "the person", or speaks to them as "you". Nobody is called a "user".
