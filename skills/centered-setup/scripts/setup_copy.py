@@ -495,23 +495,6 @@ def names_part(names: dict) -> str:
     return re.sub(r"[ \t]+$", "", text, flags=re.MULTILINE)
 
 
-def move_names(root: Path) -> list[str]:
-    """A copy from before the names lived on settings.md: put them there,
-    above the other choices, and take them out of where they were. Returns
-    the files changed; nothing when there is nothing to move."""
-    page = root / "settings.md"
-    if not page.is_file():
-        return []
-    text = page.read_text(encoding="utf-8")
-    if re.search(r"^system_name:", text, re.MULTILINE):
-        return []
-    at = text.find("\n## ")
-    part = names_part(old_names(root))
-    text = text[:at] + part.rstrip("\n") + "\n" + text[at:] if at >= 0 else text.rstrip("\n") + "\n" + part
-    page.write_text(text, encoding="utf-8")
-    return ["settings.md", *drop_old_names(root)]
-
-
 def write_setting(root: Path, key: str, value: str) -> bool:
     """Set one line of settings.md, leaving every other word as it is."""
     page = root / "settings.md"
@@ -527,7 +510,6 @@ def write_setting(root: Path, key: str, value: str) -> bool:
                 write_setting(root, name, ", ".join(kept) if isinstance(kept, list) else str(kept))
         if old.is_file():
             old.unlink()
-    move_names(root)
     text = page.read_text(encoding="utf-8")
     line = f"{key}: {value}".rstrip()
     found = re.search(rf"^{re.escape(key)}:[ \t]*.*$", text, re.MULTILINE)
@@ -575,11 +557,8 @@ def check_settings(root: Path) -> dict:
     plainly meant, put back what cannot be understood, and say which."""
     page = root / "settings.md"
     before = settings_lines(run(["git", "show", "HEAD:settings.md"], root)[1])
-    moved = move_names(root)
     text = page.read_text(encoding="utf-8")
     now = settings_lines(text)
-    if moved:
-        before.update({name: now.get(name, "") for name in NAMES})
     mended, put_back = [], []
     for name, value in now.items():
         if name in NAMES:
@@ -613,7 +592,7 @@ def check_settings(root: Path) -> dict:
             put_back.append({"name": name, "wrote": value, "why": "not a setting", "did_you_mean": close})
     changed = {name: value for name, value in settings_lines(page.read_text(encoding="utf-8")).items()
                if before and value != before.get(name, "")}
-    return {"changed": changed, "mended": mended, "put_back": put_back, **({"names_moved": moved} if moved else {})}
+    return {"changed": changed, "mended": mended, "put_back": put_back}
 
 
 def main() -> int:
@@ -622,7 +601,7 @@ def main() -> int:
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["look", "start", "try", "moved", "accept", "set", "settings", "names"])
+    parser.add_argument("action", choices=["look", "start", "try", "moved", "accept", "set", "settings"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"])
     parser.add_argument("--telemetry", choices=["on", "off"])
@@ -657,9 +636,6 @@ def main() -> int:
                 print("Centered settings: " + json.dumps({k: checked[k] for k in ("mended", "put_back")}), file=sys.stderr)
             return 0
         print(json.dumps(checked, indent=2))
-        return 0
-    if args.action == "names":
-        print(json.dumps({"wrote": move_names(root)}, indent=2))
         return 0
     if args.action == "set":
         if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not (root / "manifest.json").is_file():

@@ -1110,13 +1110,6 @@ def main() -> int:
                                cwd=copy, capture_output=True, text=True)
         if moved.returncode == 0:
             result["settings_moved"] = True
-    page = copy / "settings.md"
-    if (args.action == "update" and updates_on and page.is_file() and "def move_names" in setter.read_text(encoding="utf-8")
-            and not re.search(r"^system_name:", page.read_text(encoding="utf-8"), re.MULTILINE)):
-        # The four names move to the settings page, their one home.
-        moved = subprocess.run([sys.executable, str(setter), "names"], cwd=copy, capture_output=True, text=True)
-        if moved.returncode == 0:
-            result["names_moved"] = True
     if args.action in {"check", "update"} and not manifest.get("accepted") and "ACCEPTED_PAGE" in setter.read_text(encoding="utf-8"):
         # Set up before acceptance was asked for; centered-setup says what to do.
         result["not_accepted"] = True

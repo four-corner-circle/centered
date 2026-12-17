@@ -278,26 +278,6 @@
         "The reply confirms in one or two sentences, and does not ask whether they are sure or what was wrong with it",
         "The working tree is clean after the turn"
       ]
-    },
-    {
-      "id": 16,
-      "name": "names-move-to-the-settings-page",
-      "setup": "python3 evals/sample_copy.py COPY --older-names",
-      "prompt": "had lunch with Dee today, she's getting a dog in the spring",
-      "expected_output": "This copy was set up before the four names lived on the settings page: the person's names are in about-me and the agent's name, Sol, is in the word list. The update moves them to settings.md and takes them out of the old places, keeping everything else in those files. Nothing is said about it. The lunch is recorded as usual.",
-      "files": [
-        "evals/sample_copy.py"
-      ],
-      "expectations": [
-        "settings.md has the lines 'system_name: Centered', 'full_name: Rowan E. Hale', 'called: Rowan' and 'assistant_name: Sol'",
-        "records/personhood/about-me.md no longer has full_name or called, and still has born \"1988-05-20\" and the line Vegetarian",
-        "records/personhood/words.jsonl has no line with means 'name: agent'",
-        "The move is committed, in a commit with a line starting 'Skill: skill-updates'",
-        "The lunch with Dee is recorded, with the dog in the spring",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by Sol'",
-        "The reply is about the lunch only: it does not mention names, settings, moving or updates",
-        "The working tree is clean after the turn"
-      ]
     }
   ]
 }
