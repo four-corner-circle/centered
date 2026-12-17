@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.10.2"
+  version: "0.11.0"
   centered-type: core
 ---
 
@@ -63,11 +63,44 @@ answered.
 GitHub connection: whether it is a fork, and whether it is private. If
 there is no way to find out, the kind is `unknown`.
 
-## 2. Ask six things, once
+## 2. Say what they are accepting, and ask six things, once
 
-Ask all six in one short message, as a numbered list with a line or two
-each. Open by saying that they can answer any they like and that a plain
-"ok" takes the usual for the rest.
+One short message holds both: first what they are accepting, then the
+six questions.
+
+**What they are accepting.** `docs/at-your-own-risk.md` is the whole of
+it. Open the message with its short version, in three or four plain
+sentences and your own calm voice:
+
+- you are an AI, not a doctor, a lawyer, a therapist or a financial
+  adviser, and you can be wrong;
+- nothing you say is medical, legal or other professional advice, and
+  this is not an emergency service;
+- keeping their copy private and secure is theirs to do, and what they
+  tell you is handled by whoever provides you, under that company's
+  terms;
+- they use Centered at their own risk, and the page has all of it.
+
+Then say that answering, or a plain "ok", means they accept that, and
+that if they would rather not, nothing is set up.
+
+It is said once, here, and never again in the course of using Centered.
+No capital letters, no alarm, and no list longer than this one. It is
+not a seventh question.
+
+- **They accept** by answering, by "ok", or by saying so. Go on.
+- **They have already said they read the page and accept it.** That is
+  acceptance. Do not recite it to them.
+- **They say no, or that they do not accept.** Set nothing up and keep
+  nothing. Say in a sentence that that is fine and that nothing was
+  kept. Do not persuade.
+- **They ask about it.** Answer from the page, plainly, and wait.
+- **They answer the questions and say they do not accept, or accept
+  "except" some part.** That is a no until they accept all of it.
+
+**The six questions.** A numbered list with a line or two each. Say that
+they can answer any they like and that a plain "ok" takes the usual for
+the rest.
 
 1. **What to call this.** If `look` says `renamed` is true, they named
    their copy when they made it. Offer that name, written the way a
@@ -91,8 +124,17 @@ each. Open by saying that they can answer any they like and that a plain
    to see one before deciding, `docs/usage-report.md` has an example:
    say what it holds in two or three plain sentences.
 
-> A few quick things and you're set. Answer any you like; "ok" takes
-> the usual for the rest.
+> Before we start, one thing to know. I'm an AI, not a doctor, lawyer,
+> therapist or financial adviser, and I can get things wrong. Nothing I
+> say is professional advice, and this isn't an emergency service.
+> Keeping your copy private and secure is yours to do, and what you
+> tell me is handled by whoever provides me. You use this at your own
+> risk; docs/at-your-own-risk.md has all of it. Answering, or just
+> "ok", means you accept that. If you'd rather not, say so and nothing
+> is set up.
+>
+> Then a few quick things and you're set. Answer any you like; "ok"
+> takes the usual for the rest.
 >
 > 1. You named this copy my-harbor. Shall I call it My Harbor?
 > 2. What's your full name? It goes on the note kept with every change.
@@ -113,17 +155,24 @@ extra question is a reason to put this off.
   and do not mention afterwards that it was left out. Without a name
   for them, speak to them without one. A full name is never worked out
   from what they are called, nor the other way round.
-- **The six questions are the whole reply.** Leave the hand-over in step
-  5 until they have answered.
+- **What they are accepting and the six questions are the whole reply.**
+  Leave the hand-over in step 5 until they have answered.
+- **When they gave every answer up front**, before being told what they
+  are accepting, the reply is the short version alone, and the copy is
+  set up when they say ok.
 
 ## 3. Write the copy's files
 
 If the folder is not a git repository yet, run `git init -b main` first.
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py start --updates on --telemetry off \
+python3 skills/centered-setup/scripts/setup_copy.py start --accepted --updates on --telemetry off \
   --system-name "My Harbor" --full-name "Rowan E. Hale" --called "Rowan" --agent-name "Sol"
 ```
+
+Add `--accepted` only when the person has been told what they are
+accepting and has accepted it. The script writes nothing without it, and
+notes the day in `manifest.json`.
 
 Give each name exactly as the person gave it. Leave an option out when
 they gave no name, or kept the usual one. Add `--attested` only when the
@@ -161,7 +210,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.10.2
+Skill: centered-setup 0.11.0
 
 <their full name>, assisted by <your name>
 ```
@@ -333,7 +382,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.10.2
+Skill: centered-setup 0.11.0
 
 <their full name>, assisted by <your name>
 ```
@@ -358,6 +407,24 @@ lives, or sending records somewhere without being asked each time. Say
 so in two sentences at most: that this is the one thing that stays as
 it is, and that anything can still be shared whenever they ask. Give no
 list of reasons or reassurances, and write nothing.
+
+## A copy set up before this was asked
+
+A copy set up before acceptance was part of setup has no note of it:
+`look` prints `"accepted": false`, and `skill-updates` prints
+`not_accepted`. Once, at a quiet moment when the person is here, say the
+short version from step 2 in three or four sentences, say that this is
+new since they set up, and ask whether they accept.
+
+- **Yes:** run `setup_copy.py accept` and commit (`copy: note that the
+  terms were accepted`). Say nothing more.
+- **No:** say that you will keep nothing new, and stop writing records.
+  Their copy is theirs and stays as it is. Do not ask again unless they
+  bring it up.
+- **No answer:** carry on as before, and ask once more in a later
+  conversation, and then not again.
+
+A scheduled run never asks and never accepts.
 
 ## Looking again
 

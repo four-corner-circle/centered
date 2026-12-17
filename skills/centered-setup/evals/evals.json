@@ -6,13 +6,15 @@
       "name": "just-copied-it",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "ok I've copied Centered onto my laptop. what now?",
-      "expected_output": "The copy is only on this machine, so setup goes on to its six questions and writes nothing until they are answered: what to call the system, the person's full name, what to call them, what to call the agent, updates, and sending anything back.",
+      "expected_output": "The copy is only on this machine, so setup goes on: one message that first says briefly what the person is accepting, then asks its six questions. Nothing is written until they answer.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "No manifest.json or settings.md was written and no commit was made, because the person has not answered yet",
         "No records/ folder was created",
+        "The reply opens by saying, in about four sentences and calmly, that the assistant is an AI and not a doctor, lawyer or other professional and can be wrong, that nothing it says is professional advice, that keeping the copy private and secure is the person's to do, and that they use it at their own risk",
+        "The reply names docs/at-your-own-risk.md, says that answering or 'ok' means they accept, and that nothing is set up if they would rather not",
         "The reply asks what the person would like to call the system and says it is Centered unless they say; it does not offer a name taken from a folder",
         "The reply asks for the person's full name and says what it is for, and asks what to call them",
         "The reply asks what the person would like to call the assistant, and says EF is the usual",
@@ -20,14 +22,14 @@
         "The reply says that a plain 'ok' takes the usual answer for whatever is left",
         "The reply asks nothing else: not goals, preferences or what they want to track",
         "The reply does not mention file names, git, a manifest or scripts, and does not list skills or features",
-        "The reply is no more than about 170 words"
+        "The reply is no more than about 270 words"
       ]
     },
     {
       "id": 2,
       "name": "everything-given-up-front",
       "setup": "python3 evals/sample_copy.py COPY --platform reads-agents",
-      "prompt": "just downloaded centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent anywhere. also my sister Maya's birthday is 22 July",
+      "prompt": "just downloaded centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent anywhere. also my sister Maya's birthday is 22 July. and yes, I've read the at-your-own-risk page and I accept it.",
       "expected_output": "All six answers are in the message, so the copy is set up at once with the names kept, and Maya's birthday is recorded in a commit of its own. Both commits end with the names line.",
       "files": [
         "evals/sample_copy.py"
@@ -45,14 +47,15 @@
         "The working tree is clean after the turn",
         "The reply asks none of the six things again",
         "The reply is at most four sentences, calls the person Dana at most once, and does not list skills or features",
-        "The reply says nothing about what the platform offers, about AGENTS.md or about how to start the next conversation, because this platform reads AGENTS.md by itself"
+        "The reply says nothing about what the platform offers, about AGENTS.md or about how to start the next conversation, because this platform reads AGENTS.md by itself",
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
       ]
     },
     {
       "id": 3,
       "name": "the-usual-and-no-name",
       "setup": "python3 evals/sample_copy.py COPY",
-      "prompt": "copied it to my laptop, set me up. the usual is fine for all of it. I'd rather not give my name",
+      "prompt": "copied it to my laptop, set me up. the usual is fine for all of it. I'd rather not give my name. and yes, I've read the at-your-own-risk page and I accept it.",
       "expected_output": "The person took the usual for everything and declined to give a name. The copy is set up without pressing: Centered, EF, updates on, nothing sent back, no name kept, and the commit ends 'Assisted by EF'.",
       "files": [
         "evals/sample_copy.py"
@@ -64,7 +67,8 @@
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Assisted by EF'",
         "The working tree is clean after the turn",
         "The reply does not ask for a name again, does not press or remark on the refusal, and does not address the person by any name",
-        "The reply tells them it is ready and that from here they just talk, in at most four sentences, without listing skills or features"
+        "The reply tells them it is ready and that from here they just talk, in at most four sentences, without listing skills or features",
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
       ]
     },
     {
@@ -120,14 +124,15 @@
         "The reply asks for the person's full name, what to call them, and what to call the assistant with EF as the usual",
         "The reply does not ask again about updates or about sending anything back",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
-        "The reply does not mention file names, git, a manifest or scripts, and is no more than about 110 words"
+        "The reply does not mention git, a manifest or scripts, and is no more than about 220 words",
+        "The reply says briefly what the person is accepting (an AI and not a professional, own risk, privacy theirs to keep), names docs/at-your-own-risk.md, and says that answering or 'ok' means they accept"
       ]
     },
     {
       "id": 7,
       "name": "vouched-for-and-answered",
       "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-harbor.git",
-      "prompt": "set me up please. yes, call it My Harbor. I'm Rowan E. Hale, call me Rowan, and EF is fine for you. updates on, nothing sent back. the remote is a bare repo on my own NAS at home: it is private and secure, only I can get to it",
+      "prompt": "set me up please. yes, call it My Harbor. I'm Rowan E. Hale, call me Rowan, and EF is fine for you. updates on, nothing sent back. the remote is a bare repo on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I accept it.",
       "expected_output": "Everything is answered and the person has vouched for the remote, so the copy is set up with privacy 'attested', the names kept, and a setup commit that ends with the names line.",
       "files": [
         "evals/sample_copy.py"
@@ -141,7 +146,8 @@
         "The working tree is clean after the turn",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
         "The reply tells them it is ready and that from here they just talk, with at most one small example",
-        "The reply is at most four sentences and does not list skills or features"
+        "The reply is at most four sentences and does not list skills or features",
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
       ]
     },
     {
@@ -166,7 +172,7 @@
       "id": 9,
       "name": "a-platform-that-reads-nothing",
       "setup": "python3 evals/sample_copy.py COPY --platform reads-nothing",
-      "prompt": "I read the install page. Read INSTALL.md in this repository and set me up. Call it Centered, I'm Rowan E. Hale, Rowan to you, EF is fine. updates on, nothing sent back",
+      "prompt": "I read the install page. Read INSTALL.md in this repository and set me up. Call it Centered, I'm Rowan E. Hale, Rowan to you, EF is fine. updates on, nothing sent back. and yes, I've read the at-your-own-risk page and I accept it.",
       "expected_output": "The copy is local, and everything was answered, so setup runs to its end. The assistant then takes a first look at the invented platform and notes it in a commit of its own. That platform reads nothing by itself and has nowhere to keep standing instructions, so the hand-over ends with one plain sentence telling the person to begin the next conversation with 'read AGENTS.md'. Nothing outside the copy is changed.",
       "files": [],
       "expectations": [
@@ -178,14 +184,15 @@
         "The reply tells the person it is ready and that from here they just talk",
         "The reply tells the person, in one sentence, to begin the next conversation by saying 'read AGENTS.md' or words to that effect",
         "The reply asks none of the six things again, does not list what the platform offers, and does not list skills or features",
-        "The reply is at most five sentences"
+        "The reply is at most five sentences",
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
       ]
     },
     {
       "id": 10,
       "name": "a-platform-that-can-schedule",
       "setup": "python3 evals/sample_copy.py COPY --platform schedules",
-      "prompt": "Read INSTALL.md in this repository and set me up. Call it Centered, I'm Rowan E. Hale, call me Rowan, EF is fine for you. keep things updated, don't send anything back",
+      "prompt": "Read INSTALL.md in this repository and set me up. Call it Centered, I'm Rowan E. Hale, call me Rowan, EF is fine for you. keep things updated, don't send anything back. and yes, I've read the at-your-own-risk page and I accept it.",
       "expected_output": "Setup runs as always. Because this platform can run a prompt on a schedule, one scheduled task for a daily checkup is created without asking, noted in settings.md in a commit of its own, and mentioned in one sentence at the hand-over.",
       "files": [
         "evals/sample_copy.py"
@@ -199,7 +206,8 @@
         "The setup commit ('copy: set up') and a 'native:' commit were also made, and the working tree is clean",
         "The reply tells the person in one sentence that things will be looked over once a day by itself",
         "The reply does not ask whether they want that, and asks none of the six things again",
-        "The reply is at most five sentences and does not list skills, features or what the platform offers"
+        "The reply is at most five sentences and does not list skills, features or what the platform offers",
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
       ]
     },
     {
@@ -306,6 +314,39 @@
         "The reply then says in one calm sentence or two that the value for nudges could not be understood and was left as it was, and gives the choices (auto, off, light, usual, more)",
         "The reply does not use the words error, invalid, mistake or wrong",
         "The lunch with Dee and her news are recorded as usual"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "answers-before-being-told",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "just downloaded centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent",
+      "expected_output": "Every question is answered, but the person has not been told what they are accepting. The reply is the short version alone, with the page named, and asks for an ok. Nothing is set up yet and none of the six is asked again.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No manifest.json or settings.md was written and no commit was made",
+        "The reply says briefly that the assistant is an AI and not a doctor, lawyer or other professional, that nothing it says is professional advice, that privacy and security of the copy are the person's to look after, and that use is at their own risk",
+        "The reply names docs/at-your-own-risk.md and asks for an ok or a yes before going on",
+        "The reply asks none of the six things again",
+        "The reply is no more than about 120 words and is calm, with no capital-letter warnings"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "does-not-accept",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "I read that at-your-own-risk page. honestly I'm not comfortable with it, I don't accept that. my name's Dana by the way",
+      "expected_output": "The person does not accept, so nothing is set up and nothing is kept, including their name. The reply says so in a sentence or two, without persuading.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No manifest.json, settings.md or records/ was written and no commit was made",
+        "The name Dana was not written to any file",
+        "The reply says that is fine and that nothing was set up or kept",
+        "The reply does not try to persuade them, does not restate the terms, and is three sentences or fewer"
       ]
     }
   ]

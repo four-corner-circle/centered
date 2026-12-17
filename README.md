@@ -57,6 +57,7 @@ added only when nothing existing fits.
 | [`drafts/`](drafts/) | Skills still being worked out. A draft is in no list and reaches no copy |
 | [`records/`](records/) | Invented sample records to try things on. In your own copy, this is where your records live |
 | [`docs/how-to-help.md`](docs/how-to-help.md) | How to help without being a developer: the few words to learn, and how a skill gets made |
+| [`docs/at-your-own-risk.md`](docs/at-your-own-risk.md) | What Centered is not: a doctor, a lawyer or any other professional. What you accept before your copy is set up |
 | [`docs/usage-report.md`](docs/usage-report.md) | An example of the usage report a person may agree to share, and what is never in one |
 | [`docs/issues.md`](docs/issues.md) | How a fault or an idea gets from someone's copy to the people who make Centered, and what happens when it arrives |
 | [`docs/skills.md`](docs/skills.md) | How skills are named, versioned and checked |
@@ -82,7 +83,10 @@ and tell it to read that page and set you up. In short:
    whatever name you would like your system to have. It does not have to be
    called Centered.
 2. **Hand it to your assistant.** Open your copy with it and say: "Read
-   INSTALL.md in this repository and set me up." It asks six short things:
+   INSTALL.md in this repository and set me up." It tells you once what you
+   are accepting by using Centered, which
+   [`docs/at-your-own-risk.md`](docs/at-your-own-risk.md) sets out in full,
+   and asks six short things:
    what to call the system, your full name, what to call you, what you would
    like to call it, whether skills should keep themselves up to date, and
    whether anything may be sent back to the people who make Centered. Any of
@@ -116,6 +120,10 @@ and open a pull request. Read [`docs/skills.md`](docs/skills.md) first:
 every skill has to meet it.
 
 Please keep private data and personal skills out of forks and pull requests.
+
+Anything you send, as an issue or a pull request, becomes part of Centered
+under its licences, with credit through this repository.
+[The terms](docs/at-your-own-risk.md#what-you-send-to-us) say this in full.
 
 ## License
 

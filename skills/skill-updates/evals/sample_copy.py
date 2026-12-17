@@ -640,7 +640,7 @@ def main() -> int:
 
         # Set the copy up with its own setup script, then point it at the samples.
         run(
-            [sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--updates", "on",
+            [sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted", "--updates", "on",
              "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED],
             copy,
         )

@@ -1327,6 +1327,9 @@ def main() -> int:
         moved = subprocess.run([sys.executable, str(setter), "names"], cwd=copy, capture_output=True, text=True)
         if moved.returncode == 0:
             result["names_moved"] = True
+    if args.action in {"check", "update"} and not manifest.get("accepted") and "ACCEPTED_PAGE" in setter.read_text(encoding="utf-8"):
+        # Set up before acceptance was asked for; centered-setup says what to do.
+        result["not_accepted"] = True
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return code
 

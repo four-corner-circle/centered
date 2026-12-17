@@ -32,10 +32,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.10.2",
+      "version": "0.11.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:b861ebbca20da807330349573afe404249d48605df375333eaf8ac53c0a3821d"
+      "digest": "sha256:9c00bc7c68e59af515226ddd5235c8dc132307bd30f6a8127e10c5405929f37b"
     },
     {
       "name": "everyday-capture",
@@ -161,10 +161,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Holds what a person agrees to send to the people who make Centered - a fault in a skill, an idea, a comment on something already reported, a change they made to a published skill - and sends it when they ask. Use this skill when the person says to report something, tell the makers, file a bug or an issue, send feedback or suggest a feature, when they say send my outbox or ask what is waiting to go or what was sent, when they want something held back or not sent after all, and when a published skill has a fault its makers should hear about. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:0e0d9d24b2a5b92dd0e99b0279a069c8f5e47c4e5e41cd1fe760e4e2c68a98c7"
+      "digest": "sha256:145e2bdf40566daa7a016b39f63c647669766dcbffcea2321eef94949c2d8a71"
     },
     {
       "name": "people",
@@ -236,10 +236,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.12.1",
+      "version": "0.13.0",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:6cb32e59089ab9d3c3f70837350eacbaa29db18cf260798d5bdcb54c6c98e3e2"
+      "digest": "sha256:24e7a7bf373d44b15cbba451f2cc21439842622d9e8e01057a0368d193c4b8ee"
     },
     {
       "name": "social-energy",
@@ -307,7 +307,7 @@
     },
     {
       "path": "INSTALL.md",
-      "digest": "sha256:cbbf74232fb0b24e5b7aad7c24723ce5aaabed2df490a6a89ddbc0fc2dfb8c09"
+      "digest": "sha256:816433d0607c3d2f0315619dd3c0a283fdd72c51d7be291aacd7b98cdc61bd10"
     }
   ]
 }

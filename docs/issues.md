@@ -25,7 +25,7 @@ and then "yes", or later "send my outbox". Their assistant does the rest, follow
 |---|---|
 | It is written | One plain file in the copy's `reports/drafts/`, in general words, with an invented example. Nothing from the person's records is in it. |
 | It is checked | By a script that looks for anything private, and then by the assistant reading it as someone who knows the person would. [`privacy-guard`](../skills/privacy-guard/SKILL.md) says how. |
-| The person sees it | The exact text, and one sentence saying it will be public and carry their GitHub account's name. On their yes the file moves into `outbox/`. Only what is agreed to and on its way is ever there. |
+| The person sees it | The exact text, and one sentence saying it will be public, carry their GitHub account's name and become part of Centered under its licences. On their yes the file moves into `outbox/`. Only what is agreed to and on its way is ever there. |
 | It is checked again | At the moment of sending, on the text as it then is. If it changed, it is a draft again. |
 | It is posted | By the first way that works where the person is. |
 | It is marked | `state: sent`, with the address of the issue, only once the issue exists, and moved to `reports/sent/`. |

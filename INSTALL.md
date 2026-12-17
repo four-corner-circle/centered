@@ -37,8 +37,13 @@ and this page says so where that matters.
 
    > Read INSTALL.md in this repository and set me up.
 
-The assistant checks that your copy is somewhere private, then asks six
-short things in one go: what to call the system, your full name, what to
+The assistant checks that your copy is somewhere private. It then tells
+you, once and briefly, what you are accepting by using Centered: it is an
+AI and not a doctor, a lawyer or any other professional, it can be wrong,
+and you use Centered and keep your copy private at your own risk.
+[`docs/at-your-own-risk.md`](docs/at-your-own-risk.md) has all of it, and
+nothing is set up unless you accept. In the same message it asks six
+short things: what to call the system, your full name, what to
 call you, what you would like to call it, whether skills should keep
 themselves up to date, and whether anything may be sent back to the people
 who make Centered. "ok" takes the usual answer for any of them, and every
@@ -134,7 +139,8 @@ is the repository this page is in.
 
 1. Read `skills/centered-setup/SKILL.md` and follow it to its end. It is
    the authority for everything on this page: the check of where the copy
-   lives, the six questions, the files to write and the first commit.
+   lives, what the person accepts before anything is set up, the six
+   questions, the files to write and the first commit.
 2. **Bootstrap yourself.** When the setup commit is made, read
    `skills/native-skill-discovery/SKILL.md` and take a first look at what
    your platform offers: its own skills, connectors, plug-ins and tools.

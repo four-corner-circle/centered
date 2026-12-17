@@ -15,11 +15,20 @@
 Run from anywhere inside the copy.
 
     setup_copy.py look
-        Report what kind of place this is. Changes nothing.
+        Report what kind of place this is, and, in a copy that is set up,
+        whether the person has accepted docs/at-your-own-risk.md. Changes
+        nothing.
 
-    setup_copy.py start --updates on|off --telemetry on|off [--attested]
-                        [--system-name NAME] [--full-name NAME]
+    setup_copy.py accept
+        In a copy set up before acceptance was asked for: note in
+        manifest.json that the person has now accepted it.
+
+    setup_copy.py start --accepted --updates on|off --telemetry on|off
+                        [--attested] [--system-name NAME] [--full-name NAME]
                         [--called NAME] [--agent-name NAME]
+        --accepted says that the person has been told what
+        docs/at-your-own-risk.md says and has accepted it. Without it
+        nothing is written. The day is noted in manifest.json.
         Write manifest.json and settings.md, and move skills/catalog.json to
         catalogs/, where a personal copy keeps its lists of available skills.
         Keep the names the person gave: their own in
@@ -91,6 +100,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import os
 import re
@@ -292,8 +302,15 @@ def look(root: Path) -> dict:
         readable = open_to_all(remote)
     kind, why = classify(remote, facts, readable)
     name = remote_name(remote)
+    accepted = None
+    if (root / "manifest.json").is_file():
+        try:
+            accepted = bool(json.loads((root / "manifest.json").read_text(encoding="utf-8")).get("accepted"))
+        except (ValueError, AttributeError):
+            accepted = False
     return {
         "set_up": (root / "manifest.json").is_file(),
+        **({} if accepted is None else {"accepted": accepted}),
         "git": is_git,
         "remote": remote,
         "name": name,
@@ -303,6 +320,7 @@ def look(root: Path) -> dict:
     }
 
 
+ACCEPTED_PAGE = "docs/at-your-own-risk.md"
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 
 
@@ -579,7 +597,7 @@ def main() -> int:
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["look", "start", "moved", "set", "settings", "names"])
+    parser.add_argument("action", choices=["look", "start", "moved", "accept", "set", "settings", "names"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"])
     parser.add_argument("--telemetry", choices=["on", "off"])
@@ -588,6 +606,8 @@ def main() -> int:
         action="store_true",
         help="the person has said plainly that the repository is private and secure",
     )
+    parser.add_argument("--accepted", action="store_true",
+                        help="with start: the person has accepted docs/at-your-own-risk.md")
     parser.add_argument("--system-name", help="what the person calls the system, if not Centered")
     parser.add_argument("--full-name", help="the person's full name")
     parser.add_argument("--called", help="what the person wants to be called")
@@ -637,6 +657,20 @@ def main() -> int:
         print(json.dumps(found, indent=2))
         return 0
 
+    if args.action == "accept":
+        if not found["set_up"]:
+            print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
+            return 2
+        kept = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        if not kept.get("accepted"):
+            kept["accepted"] = {"page": ACCEPTED_PAGE, "on": datetime.date.today().isoformat()}
+            (root / "manifest.json").write_text(json.dumps(kept, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({"accepted": kept["accepted"]}, indent=2))
+        return 0
+    if args.action == "start" and not args.accepted:
+        print(f"start needs --accepted: the person has not accepted {ACCEPTED_PAGE}. Nothing was written.",
+              file=sys.stderr)
+        return 2
     if args.action == "start" and (args.updates is None or args.telemetry is None):
         print("start needs both --updates and --telemetry.", file=sys.stderr)
         return 2
@@ -664,6 +698,7 @@ def main() -> int:
     source = catalog.get("repository", f"{ORGANIZATION}/centered")
     manifest = {
         "manifest_version": "1",
+        "accepted": {"page": ACCEPTED_PAGE, "on": datetime.date.today().isoformat()},
         "skills": [
             {
                 "name": entry["name"],

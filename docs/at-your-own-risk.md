@@ -1,0 +1,199 @@
+# Before you use Centered: the terms
+
+These are the terms for using Centered. Please read them once. Your
+assistant goes over the short version with you when you set up your
+copy, and setup does not go ahead until you say you accept them.
+
+Centered is in pre-release, and so are these terms. They are a first
+draft, written to say plainly what you are taking on. They have not yet
+been reviewed by a lawyer and will be before Centered is released.
+
+"We" and "us" mean Four-Corner Circle. "You" means the person using a
+copy of Centered.
+
+The short version: **Centered is a tool for keeping track of your own
+life. It is not a doctor, a lawyer, a therapist or a financial adviser,
+and neither is the assistant that runs it. You use it, and you keep your
+copy private and secure, at your own risk.**
+
+## What Centered is
+
+Centered is a set of plain-text instructions, called skills, and some
+small programs. An AI assistant that you choose follows them to keep
+records about your life in a private copy that belongs to you. It was
+built by a person, with the help of AI, to support their own executive
+function, and it is shared so that others can try it.
+
+It is in pre-release. It is offered as it is, with no promise that it is
+fit for any purpose, that it is free of faults, or that it will keep
+working.
+
+## Who is speaking
+
+- **The people who make Centered are not your doctor, lawyer, therapist,
+  accountant or adviser of any kind**, and nothing in Centered is written
+  by one acting for you.
+- **The assistant is an AI.** It is not a person and holds no licence or
+  professional qualification. It can be wrong and sound sure. It can
+  misread what you said, forget, guess, or make something up.
+- **Four-Corner Circle does not make or run the assistant.** You choose
+  it, and the company that provides it has its own terms.
+
+## Health
+
+- Nothing Centered or the assistant says is medical advice, a diagnosis
+  or a treatment.
+- Centered is not a medical device. Readings, ranges, calories, food
+  numbers and targets are estimates or general figures. They may be
+  wrong, and they are not fitted to you by anyone qualified.
+- Patterns the assistant points out in your records are observations,
+  not findings.
+- Do not start, stop or change a medicine, a diet or a treatment because
+  of something Centered said. Ask a qualified professional who knows
+  you.
+- **Centered is not an emergency service and nobody is watching your
+  records.** If you or someone else may be in danger, call your local
+  emergency number.
+- Centered may sometimes say that something is worth having looked at.
+  That is a prompt to get proper help. Its silence is never a sign that
+  all is well.
+
+## Mind and mood
+
+Centered is not therapy, counselling or crisis support, and it is not a
+substitute for any of them. Gentle nudges and encouragement are there to
+help you keep hold of your own life. They are not treatment.
+
+## Law, money and other advice
+
+Nothing Centered or the assistant says is legal, financial, tax,
+insurance, employment, educational or other professional advice. Check
+anything that matters with someone qualified before you act on it.
+
+## Privacy and security
+
+- **Your copy is yours to keep private and secure.** Centered checks
+  where your copy lives when you set it up, and tries to stop private
+  records being kept somewhere public. It cannot guarantee that. Where
+  it cannot tell, it takes your word.
+- You are responsible for the accounts, devices, passwords, backups and
+  sharing settings that hold your copy. If your copy is made public,
+  lost, stolen or shared, the people who make Centered cannot get it
+  back or undo it.
+- **What you tell the assistant is handled by the company that provides
+  it**, under its terms and privacy policy, not ours. Read them. The
+  same goes for anywhere you host your copy and anything you connect to
+  your assistant.
+- Your records may hold details about other people. Looking after those
+  is your responsibility too.
+- The people who make Centered cannot see your copy. Nothing is sent to
+  them unless you agree, and [`usage-report.md`](usage-report.md) and
+  [`issues.md`](issues.md) show exactly what could be.
+- The privacy checks in Centered find a great deal and can still miss
+  things. Anything you post in public is yours to have checked.
+- Centered is not built to meet the rules that bind organisations
+  handling health, school or financial records, such as HIPAA, FERPA or
+  GLBA. Do not use it to hold records you keep on behalf of others in a
+  professional role.
+
+## Your records
+
+Centered keeps what it understood you to say. It may record something
+wrongly or not at all. Do not rely on it as your only record of anything
+that matters, such as medicines, appointments, deadlines, money or legal
+dates.
+
+## Who it is for
+
+Centered is meant for adults deciding for themselves. If you use it for,
+or with, someone else, you are responsible for that.
+
+## No warranty, and limits on liability
+
+To the fullest extent the law allows:
+
+- Centered is provided "as is" and "as available", without warranties of
+  any kind, express or implied, including fitness for a particular
+  purpose, accuracy and non-infringement.
+- Four-Corner Circle and everyone who contributes to Centered are not
+  liable for any loss, harm or damage arising from your use of it, from
+  relying on anything it or an assistant says, or from your records being
+  lost, changed or exposed.
+- The licences in [`LICENSE.md`](../LICENSE.md) carry their own
+  disclaimers, and those apply as well.
+
+Some places do not allow some of these limits. Where that is so, they
+apply as far as the law there permits.
+
+## What you send to us
+
+Nothing is sent from your copy unless you agree to it. If you do choose
+to send something to Centered, such as a report of a fault, an idea, a
+comment, a change to a skill, a new skill or a pull request:
+
+- **It becomes part of the Centered project, under Centered's
+  licences.** Instructions, documentation and other text are licensed
+  under CC BY-NC-SA 4.0, and code under MPL 2.0, as
+  [`LICENSE.md`](../LICENSE.md) sets out.
+- **You also let Four-Corner Circle offer it under other terms,**
+  including commercial ones, as part of Centered. Without this we could
+  not give anyone the permission for commercial use that the licence
+  page invites people to ask for.
+- **You are credited through the GitHub repository:** your account's
+  name stays on the issue, the pull request or the commit that carries
+  what you sent. That record is the attribution.
+- **You confirm it is yours to give**, that it holds nothing private
+  about you or anyone else, and nothing you have no right to share.
+- **It is public.** What is posted to the repository can be read by
+  anyone and cannot be reliably taken back.
+- **Usage reports are the one exception to credit.** If you agree to
+  share how Centered is used, those reports are anonymous: they carry no
+  name or account, cannot be tied to you, and are not published. Nothing
+  else is sent anonymously. A fault, an idea, a change or a skill always
+  goes under your GitHub account's name.
+- **We may use it, change it, or not use it.** Sending something does
+  not mean it will become part of Centered, and nobody is paid for it.
+
+## Your copy, and what you build
+
+- Your copy and your records are yours. We claim nothing in them.
+- Skills you write for yourself are yours. If you share Centered's own
+  skills or documentation, or versions you adapted from them, the
+  licences apply: with credit, under the same licence, and not for
+  commercial use without permission.
+- If you see a commercial opportunity, we would like to hear from you:
+  **charles@fourcornercircle.com**.
+- "Centered", "Four-Corner Circle", "Four-Corner Circle System" and
+  "Four-Corner Circle Method" are our names. The licences do not give
+  you the right to present your own work as ours.
+
+## Other people's services
+
+Centered runs on things we do not provide: an AI assistant, somewhere to
+keep your copy, and anything you connect. Each has its own terms, prices
+and limits, and may change or stop. Those are between you and them.
+
+## If you stop
+
+You can stop at any time by deleting your copy. Nothing of yours is held
+by us. Anything you sent to the project while using Centered stays part
+of it.
+
+## Accepting this
+
+When your copy is set up, your assistant tells you the short version at
+the top of this page and points you here. Setup goes ahead only if you
+say you accept. The day you accepted is noted in your copy. If you do not
+accept, nothing is set up and nothing is kept.
+
+These terms may change as Centered does. When they change in a way that
+matters, you will be told once, and asked again. If any part of them
+cannot be enforced where you live, the rest still stands.
+
+Questions about any of this: **charles@fourcornercircle.com**.
+
+---
+
+© 2026 Four-Corner Circle. This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

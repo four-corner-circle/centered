@@ -117,6 +117,18 @@ for all of them:
 
 Nothing leaves your copy unless you ask.
 
+**What happens to what you send.** If you choose to send something, it
+becomes part of the Centered project under
+[Centered's licences](../LICENSE.md), and Four-Corner Circle may also
+offer it under other terms as part of Centered. You are credited through
+the GitHub repository, where your account's name stays on what you sent.
+It is public, and it may be used, changed or not used. Only usage
+reports, if you agree to them, are anonymous; everything else carries
+your account's name.
+[The terms](at-your-own-risk.md#what-you-send-to-us) say this in full.
+If you would rather keep something to yourself, do not send it: it goes
+on working in your own copy.
+
 Centered is in pre-release, and this part is not finished. This is what
 happens today:
 
