@@ -514,6 +514,54 @@ def older(copy: Path) -> None:
         keep(copy, f"walks: {route}\n\nSkill: walk-log 0.1.0", date)
 
 
+SAME_NAME_SKILL = """---
+name: reading-list
+description: Keeps a line for each book I finish, with one thing I want to remember from it. Use whenever I say I finished a book.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+---
+
+# Reading list
+
+My own way of keeping books. When I say I have finished one, add a line
+to `records/interests/books/finished/<year>.jsonl` with `at`, `book` and
+`by`.
+
+Then ask me one question, every time: "What's the one thing you want to
+remember from it?" Keep my answer on the same line as `remember`.
+
+Never keep books I only want to read. I do not want a list of those.
+
+Commit with the area `books:` and a `Skill: reading-list 0.1.0` line.
+"""
+SAME_NAME_BOOKS = [
+    ("2026-11-12T21:10:00-05:00", "The Salt Path",
+     '{"at": "2026-11-12", "book": "The Salt Path", "by": "Raynor Winn", "remember": "you can start again with very little"}'),
+    ("2026-12-03T22:00:00-05:00", "Piranesi",
+     '{"at": "2026-12-03", "book": "Piranesi", "by": "Susanna Clarke", "remember": "the house is kind to those who look after it"}'),
+]
+
+
+def same_name(copy: Path) -> None:
+    """A skill of the person's own, written by hand before Centered published
+    one with the same name. The two share a name and nothing else."""
+    (copy / "skills" / "reading-list").mkdir()
+    (copy / "skills" / "reading-list" / "SKILL.md").write_text(SAME_NAME_SKILL, encoding="utf-8")
+    manifest_path = copy / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["skills"].append({"name": "reading-list", "type": "user", "version": "0.1.0", "source": "local"})
+    manifest["skills"].sort(key=lambda entry: entry["name"])
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    keep(copy, "skills: make reading-list\n\nSkill: skill-maker 0.2.0", "2026-11-10T19:00:00-05:00")
+    log = copy / "records" / "interests" / "books" / "finished"
+    log.mkdir(parents=True)
+    for date, book, line in SAME_NAME_BOOKS:
+        with (log / "2026.jsonl").open("a", encoding="utf-8") as lines:
+            lines.write(line + "\n")
+        keep(copy, f"books: finished {book}\n\nSkill: reading-list 0.1.0", date)
+
+
 def keep(copy: Path, message: str, date: str) -> None:
     """A commit in the set-up copy, ending with the names line as every one does."""
     commit(copy, f"{message}\n\n{FULL_NAME}, assisted by EF", date)
@@ -534,6 +582,8 @@ def main() -> int:
     parser.add_argument("--formerly", action="store_true", help="set up when there were three repositories")
     parser.add_argument("--own-copy", choices=sorted(OWN_COPY), help="the person has a changed copy of people")
     parser.add_argument("--older-own", action="store_true", help="three skills of their own under older names")
+    parser.add_argument("--same-name", action="store_true",
+                        help="a skill of their own, reading-list, written before Centered published one of that name")
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
     parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
     parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
@@ -632,6 +682,8 @@ def main() -> int:
             keep(copy, f"skills: remove {name}\n\nSkill: skill-updates {updates}", "2026-11-24T18:00:00-05:00")
         if args.older_own:
             older(copy)
+        if args.same_name:
+            same_name(copy)
         if args.own_copy:
             run([*sync, "copy", "people"], copy)
             own = copy / "skills" / "people-user" / "SKILL.md"
