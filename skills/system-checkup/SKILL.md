@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.8.0"
+  version: "0.8.1"
   centered-type: core
 ---
 
@@ -92,7 +92,8 @@ What to look for:
   birthday that is the 12th in one place and the 21st in another.
 - **A nickname inside a thing's own file** that belongs in the word list.
 - **A stored count, total or "last time"** that should be worked out.
-- **Something plainly sensitive** with no `sensitivity: sensitive`.
+- **Something plainly sensitive** with no mark. Mark the line, thread or
+  note it is in, never the whole record of the person it is about.
 - **Fields that are not the skill's**, or the skill's fields misused.
 
 The commit message and the diff usually show what the person actually
@@ -150,7 +151,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.8.0
+Skill: system-checkup 0.8.1
 
 <their full name>, assisted by <your name>
 ```
@@ -295,7 +296,7 @@ Change a line with `python3 skills/centered-setup/scripts/setup_copy.py set chec
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.8.0
+Skill: system-checkup 0.8.1
 
 <their full name>, assisted by <your name>
 ```

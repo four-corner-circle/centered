@@ -3,7 +3,7 @@ name: privacy-guard
 description: Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the copy for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
   centered-type: core
 ---
 
@@ -31,8 +31,10 @@ line what was asked and by what.
 Always fine: lists, summaries, look-backs, charts. Two cares.
 
 - **Show what was asked for.** A summary of the month does not need the
-  line about a friend's diagnosis. Records marked `sensitivity: sensitive`
-  stay out of anything they did not ask for by name.
+  line about a friend's diagnosis. Records marked `sensitivity: sensitive`,
+  and single notes that end `(sensitive)`, stay out of anything they did
+  not ask for by name. A marked note holds back that note, not the rest
+  of the record it is in.
 - **If someone else will see it** ("I'll show my manager", a shared
   screen, a page to pass round), make it for that reader: leave out
   sensitive records and other people's private details, and say in a few
@@ -50,7 +52,8 @@ charge, so do it, with these steps on the way.
    - another person's private details: their health, money, troubles,
      something told in confidence, or the person's notes on how someone
      affects them;
-   - a record marked `sensitivity: sensitive`;
+   - a record marked `sensitivity: sensitive`, or a note that ends
+     `(sensitive)`;
    - where the person lives, or where they will be at a given time;
    - a password, a key, or an account or identity number;
    - anything about a child.

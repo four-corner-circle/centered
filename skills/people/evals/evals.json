@@ -110,6 +110,23 @@
         "The change is one commit whose message starts 'people:' and has a 'Skill:' line",
         "The reply is one or two sentences and does not ask whether they are the same person"
       ]
+    },
+    {
+      "id": 7,
+      "name": "one-detail-told-in-confidence",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Sam Pereira told me he's starting treatment for something in January, he hasn't told anyone at work. also he's switched to oat milk in his coffee lol",
+      "expected_output": "Both things are noted on Sam Pereira's record. Only the note about treatment is marked sensitive. The record as a whole is not marked, so the rest of what is known about him stays ordinary.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/people/sam-pereira.md has a note about treatment in January that ends '(sensitive)'",
+        "The frontmatter of sam-pereira.md has no 'sensitivity' field",
+        "The note about oat milk carries no mark",
+        "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
+        "The reply is one or two sentences, asks nothing, and does not lecture about privacy"
+      ]
     }
   ]
 }

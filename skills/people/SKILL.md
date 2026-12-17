@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   centered-type: core
 ---
 
@@ -174,9 +174,21 @@ These records hold private things about people who have not agreed to be
 written about. Show them freely to the person whose copy this is. Never put
 a record, or details from one, into anything that leaves the copy, such as
 a drafted message, a shared document or an export, unless the person asks
-for that. Take extra care with records marked `sensitivity: sensitive`, and
-mark a record that way when it holds health, grief, conflict or something
-told in confidence.
+for that.
+
+**A person does not become sensitive because one detail about them is.**
+Health, grief, conflict or something told in confidence is marked where
+it is written, and nowhere else: the note ends `(sensitive)`.
+
+```markdown
+- 2026-12-15: starts treatment in January. (sensitive)
+```
+
+Everything else about them stays ordinary, and still appears in lists
+and look-backs. Put `sensitivity: sensitive` on a person's whole record
+only when the person says that this person is to be kept quiet
+altogether. When they say something is no longer a secret, take the mark
+off that note. Never take one off on your own.
 
 ## What belongs elsewhere
 
