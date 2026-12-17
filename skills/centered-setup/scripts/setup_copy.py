@@ -44,6 +44,16 @@ Run from anywhere inside the copy.
         copy that still has settings.json from before gets settings.md in
         its place, with the same choices. Makes no commit.
 
+    setup_copy.py settings
+        Check settings.md after the person may have changed it by hand,
+        against the version last committed. A value that plainly means one
+        of the choices ("Yes", "OFF.", "automatic") is written the usual
+        way and listed under "mended". A value that cannot be understood
+        is put back to what it was and listed under "put_back", with the
+        choices there are. "privacy" is not a choice and is always put
+        back. "changed" lists what is now different from the committed
+        page. Makes no commit.
+
 "look" prints one JSON object. Its "name" is the name of the repository the
 copy is kept in, when it has a remote, and "renamed" says whether that
 differs from "centered": a person may name their copy what they want the
@@ -394,13 +404,79 @@ def write_setting(root: Path, key: str, value: str) -> bool:
     return changed != text
 
 
+CHOICES = {
+    "updates": ("on", "off"),
+    "telemetry": ("on", "off"),
+    "nudges": ("auto", "off", "light", "usual", "more"),
+    "checkup": ("daily", "weekly", "monthly", "off"),
+    "privacy": ("local", "checked", "attested"),
+}
+LISTS = {"nudges_without": ("back", "slow-down", "low-energy", "encouragement"), "checkup_on": None, "sources": None}
+SAME_AS = {"yes": "on", "true": "on", "enabled": "on", "no": "off", "false": "off", "disabled": "off", "none": "off",
+           "never": "off", "automatic": "auto", "normal": "usual", "less": "light", "lighter": "light",
+           "every day": "daily", "every week": "weekly", "every month": "monthly", "slow down": "slow-down",
+           "slowdown": "slow-down", "low energy": "low-energy"}
+
+
+def settings_lines(text: str) -> dict:
+    return {m.group(1): m.group(2).strip() for m in re.finditer(r"^([a-z_]+):[ \t]*(.*)$", text, re.MULTILINE)}
+
+
+def plain(word: str, allowed) -> str | None:
+    """What a hand-written value plainly means, or None when it cannot be told."""
+    word = word.strip().strip("\"'`.,;!").strip().lower()
+    word = SAME_AS.get(word, word)
+    if allowed is None or word in allowed:
+        return word
+    near = [choice for choice in allowed if choice.startswith(word) or word.startswith(choice)] if len(word) > 1 else []
+    return near[0] if len(near) == 1 else None
+
+
+def check_settings(root: Path) -> dict:
+    """Read settings.md the way a person may have left it. Mend what is
+    plainly meant, put back what cannot be understood, and say which."""
+    page = root / "settings.md"
+    text = page.read_text(encoding="utf-8")
+    before = settings_lines(run(["git", "show", "HEAD:settings.md"], root)[1])
+    now = settings_lines(text)
+    mended, put_back = [], []
+    for name, value in now.items():
+        if name in CHOICES:
+            meant = plain(value, CHOICES[name]) if value else ""
+            if name == "privacy" and value != before.get(name, value):
+                put_back.append({"name": name, "wrote": value, "why": "not a choice: run the moved action to look again"})
+                write_setting(root, name, before[name])
+            elif meant is None or (value == "" and name in ("updates", "telemetry", "nudges")):
+                kept = before.get(name) or {"updates": "on", "telemetry": "off", "nudges": "auto"}.get(name, "")
+                put_back.append({"name": name, "wrote": value, "choices": list(CHOICES[name]), "now": kept})
+                write_setting(root, name, kept)
+            elif meant != value:
+                mended.append({"name": name, "wrote": value, "now": meant})
+                write_setting(root, name, meant)
+        elif name in LISTS:
+            parts = [plain(part, LISTS[name]) if LISTS[name] else part.strip() for part in value.split(",") if part.strip()]
+            if None in parts:
+                put_back.append({"name": name, "wrote": value, "choices": list(LISTS[name]), "now": before.get(name, "")})
+                write_setting(root, name, before.get(name, ""))
+            elif ", ".join(parts) != value:
+                mended.append({"name": name, "wrote": value, "now": ", ".join(parts)})
+                write_setting(root, name, ", ".join(parts))
+        else:
+            known = [*CHOICES, *LISTS]
+            close = [key for key in known if key.startswith(name) or name.startswith(key) or key.replace("_", "") == name]
+            put_back.append({"name": name, "wrote": value, "why": "not a setting", "did_you_mean": close})
+    changed = {name: value for name, value in settings_lines(page.read_text(encoding="utf-8")).items()
+               if before and value != before.get(name, "")}
+    return {"changed": changed, "mended": mended, "put_back": put_back}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Look at where a Centered copy lives, and set it up as someone's own.",
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["look", "start", "moved", "set"])
+    parser.add_argument("action", choices=["look", "start", "moved", "set", "settings"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"])
     parser.add_argument("--telemetry", choices=["on", "off"])
@@ -420,6 +496,12 @@ def main() -> int:
     if root is None:
         print("skills/catalog.json was not found here.", file=sys.stderr)
         return 3
+    if args.action == "settings":
+        if not (root / "settings.md").is_file():
+            print("There is no settings.md here. Nothing was changed.", file=sys.stderr)
+            return 2
+        print(json.dumps(check_settings(root), indent=2))
+        return 0
     if args.action == "set":
         if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not (root / "manifest.json").is_file():
             print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
