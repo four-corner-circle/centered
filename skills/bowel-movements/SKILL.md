@@ -1,9 +1,9 @@
 ---
 name: bowel-movements
-description: Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use ("went this morning, type 4", "pooped", "BM"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing, and gives no verdict and no medical opinion.
+description: Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use ("went this morning, type 4", "pooped", "BM"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -41,7 +41,7 @@ with the names line that `plain-text-records` describes.
 ```
 bowel-movements: this morning, type 4
 
-Skill: bowel-movements 0.1.2
+Skill: bowel-movements 0.2.0
 
 <their full name>, assisted by <your name>
 ```
@@ -71,10 +71,24 @@ Seven types, by form:
 
 If they ask what the types are, give the table.
 
+If they ask what the scale says about a type, or want help picking one,
+say what the scale says, as the scale's own:
+
+> According to the Bristol scale, types 3 and 4 are the normal ones, 1
+> and 2 point to constipation, and 6 and 7 to diarrhea.
+
+These are facts that come from the scale, not judgements made by
+Centered, so they are safe to say. Always say them as the scale's:
+"according to the Bristol scale", or words like it. Never say that a
+type or one of those states is good or bad. And keep it about the type:
+not about them, their week or what they should do.
+
 ## Catching one
 
 - **One movement, one line.** Two in a day are two lines.
-- **Ask nothing.** Not which type, not what time, not how it was.
+- **Ask nothing.** Not which type, not what time, not how it was. The
+  one exception is a person who has asked to be asked the type: see
+  below.
 - **Add nothing.** No type worked out from what they ate, no time worked
   out from when they wrote.
 - **"Didn't go today"** is a line with `"went": false`, only because they
@@ -83,6 +97,36 @@ If they ask what the types are, give the table.
 
 Their own word for it goes in the word list, as `plain-text-records`
 says, and is the word to use with them.
+
+## When they want to be asked the type
+
+Asking nothing is where everyone starts. A question at that moment is
+the thing most likely to stop someone mentioning it at all.
+
+Some people want the type asked, because the type is what they are
+keeping this for and they forget to give it. When the person says so
+("ask me which type it was", "remind me to give the number"), keep that
+as a preference of theirs, as `skill-maker` describes: a small skill
+named `bowel-movements-user-pref` that says they want to be asked. From
+then on, when they mention one and give no type and no description
+that plainly fits one:
+
+1. Keep the line first, without `bristol`.
+2. Then ask once: "Which Bristol type was it?" Offer the seven types
+   from the table, each with its few words, as a choice they can tap if
+   the platform has one. They should not have to remember the numbers.
+
+- **They pick one:** add `bristol` to the line that is already there.
+  Never a second line.
+- **They skip it, or do not know:** leave the line as it is. Do not ask
+  about that one again.
+- **The answer comes later:** add it to that line then.
+- **Not when they already gave it,** and not for "didn't go today".
+- **Still nothing else is asked.** Not what time, not how it was.
+- **When they have had enough of it,** they say so, and the preference
+  goes.
+
+Never offer this. It is theirs to ask for.
 
 ## When they ask how it has been
 
@@ -96,8 +140,12 @@ up unasked.
 
 ## No verdicts, no medicine
 
-- **Never judge a type or a pattern.** Not normal, healthy, good, bad,
-  constipated or loose. The number is the description.
+- **Never judge a type or a pattern.** Not good, bad, healthy or
+  worrying, and not normal, constipated or loose as a remark of your
+  own about them. The number is the description. What the Bristol
+  scale says about a type is a fact about the scale, and is said as
+  that: "according to the Bristol scale". See "The Bristol stool
+  scale".
 - **Never say what it means** or what caused it, and never advise food,
   drink, fibre or medicine.
 - **Blood, black stools, or pain they call severe:** keep what they said,
