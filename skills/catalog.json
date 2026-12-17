@@ -40,10 +40,10 @@
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:c8215766b3e0b5708aabaa3d1c72a1880dd8f3e329173663fab9aba5af5e3cc8"
+      "digest": "sha256:e7fbcfa9ec46756faf20d9eb219f8abcf534493e3da459acbcede021dda4b610"
     },
     {
       "name": "food",
@@ -143,6 +143,14 @@
       "digest": "sha256:f63180ebed80fed2279bae137c152a8ca6eebbc2586274b2661699915d71005c"
     },
     {
+      "name": "nudges",
+      "type": "core",
+      "version": "0.2.0",
+      "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to something that was helping them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, or says that something went well. Use this skill once in every conversation at a calm moment, on every checkup, when the person says they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\", \"stop telling me to slow down\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
+      "path": "skills/nudges",
+      "digest": "sha256:e606397c96cb0e1a8a6edfdd1464c183eb7b5263e315b730007b7f17b4977a02"
+    },
+    {
       "name": "open-threads",
       "type": "core",
       "version": "0.2.1",
@@ -236,10 +244,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:32f58006ef21405b91e0cda1c5191c68400553494bdccc41ce39fc77e3a461fe"
+      "digest": "sha256:1f8ac5442f433616c021b329fec752b0101ebf87ce1bfce5cbdfcbe23b441113"
     },
     {
       "name": "task-rhythms",
@@ -283,7 +291,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:632cd080d3f93ec3a676760c23f92a0e7739bbd2a6c4838edb3cf6ea27cbf059"
+      "digest": "sha256:9f1132e616362dfb483b7014bde4e5741569879500e355f0192ace0c82717280"
     },
     {
       "path": "CLAUDE.md",

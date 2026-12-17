@@ -57,6 +57,13 @@ them, gives the count and nothing else.
 settle, such as which of two recorded dates is right. A checkup keeps them
 there and asks one, once, when its subject comes up.
 
+`records/personhood/nudges/` holds a small record for each thing that
+was helping the person and has gone quiet, and
+`records/personhood/nudges.jsonl` has one line for each nudge that was
+said, and for when the person said they were worn out or better. The
+`nudges` skill keeps both, and works out from them when a nudge may be
+said again.
+
 ## Sample records
 
 Centered comes with a small set of invented records in `records/`, so that
@@ -87,6 +94,8 @@ one commit, and the history keeps them. See
 | `privacy` | `local`, `checked`, `attested` | How it was established that the copy is private: it has no remote, GitHub reports it private, or the person has said so. |
 | `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop. Absent where no platform could. |
 | `checkup_on` | A list of platform names | Optional. The platforms that hold a scheduled task for this copy, by the names used in `catalogs/native.json`. |
+| `nudges` | `off`, `light`, `usual`, `more` | Optional. How much Centered may speak first, for every kind of nudge. `usual` when absent. It moves a step at a time when the person says they want less or more. |
+| `nudges_without` | A list of kinds | Optional. Kinds of nudge the person has asked not to get: `back`, `slow-down`, `low-energy`, `encouragement`. |
 | `sources` | A list of repositories | Optional, and meant for testing. Where skills come from, in place of `four-corner-circle/centered`. |
 
 The file records no dates. The git history shows when each choice was made
