@@ -1,0 +1,47 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# Looks at every issue, comment and pull request description as it
+# arrives. Labels a new issue, and holds back any text that looks like it
+# has a phone number, an email address or a street address in it, until a
+# person has read it. See scripts/check_issue.py and docs/issues.md.
+#
+# This runs as it stands on main and fetches main only. What arrived is
+# somebody else's writing: it is read as text from the event file, never
+# put into a command, and never run. The log says which kinds of thing
+# were found and never the text.
+
+name: Arriving
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+  pull_request_target:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  look:
+    name: Read what arrived
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the check from main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Label it, and hold back what looks private
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_issue.py --act

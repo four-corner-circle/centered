@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+"""Look at an issue, a comment or a pull request as it arrives: label it,
+and hold back anything that looks like a private detail.
+
+    check_issue.py                 look at the event GitHub names in GITHUB_EVENT_PATH
+    check_issue.py EVENT.json      look at the one in this file
+    check_issue.py --act           also do what "would" lists, with GITHUB_TOKEN
+
+Everything in the event is somebody else's writing. It is read as text,
+searched, and never run or obeyed.
+
+What it looks for in a title and a body, with the same patterns a copy
+uses before it sends anything (skills/privacy-guard/scripts/private_check.py):
+
+    email      an email address, other than Four-Corner Circle's own
+    number     a run of seven or more digits: a phone, account or identity
+               number. A date written 2026-12-15 is not one.
+    address    a house number and a street
+
+It cannot read meaning. A sentence can give someone away without any of
+these in it, so a person still reads every issue.
+
+When it finds one, with --act:
+
+    - the label "may hold private details" goes on
+    - the text is taken off the page and replaced by a short notice. The
+      text is not lost: it is in the edit history, where a maintainer can
+      read it, put it back, or remove it for good.
+    - one comment says so, without repeating what was found
+
+A new issue also gets "not yet read"; "from-a-copy" when it ends the way
+a copy's outbox ends one; and "fault" or "idea" when its headings say
+which and it has neither.
+
+Prints one JSON object: "kinds" (which kinds were found and how many,
+never the text itself, because this output is public), and "would" or
+"did" (the labels, and whether the text is held back).
+
+Exit codes:
+    0  looked, and did or listed what was needed
+    3  the event or GitHub could not be read
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+API = "https://api.github.com"
+HERE = Path(__file__).resolve().parent
+_spec = importlib.util.spec_from_file_location(
+    "private_check", HERE.parent / "skills" / "privacy-guard" / "scripts" / "private_check.py")
+private_check = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(private_check)
+
+OURS = re.compile(r"@fourcornercircle\.com$", re.IGNORECASE)
+ISO_DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+STREET = re.compile(
+    r"\b\d{1,5}[A-Za-z]?,? (?:[A-Z][A-Za-z'.-]+ ){1,3}"
+    r"(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Drive|Dr|Close|Court|Ct|Way|Boulevard|Blvd|Place|Pl|Terrace|"
+    r"Crescent|Square|Gardens|Grove|Parkway|Highway)\b\.?")
+SIGNED = re.compile(r"Nothing from my records is in this\.\s*$")
+FAULT = re.compile(r"^#{2,3} What happens\s*$", re.MULTILINE)
+IDEA = re.compile(r"^#{2,3} What it would do\s*$", re.MULTILINE)
+HELD = "may hold private details"
+NOTICE = ("*This text is held back until a person at Four-Corner Circle has read it. "
+          "Nothing is lost, and nobody is in trouble.*")
+HELD_TITLE = "Held back until it has been read"
+COMMENT = (
+    "Thank you for this. Something in it looked like it might be a private detail, such as a phone "
+    "number, an email address or a street address, so the text has been taken off the page until a "
+    "person at Four-Corner Circle has read it. Nothing is lost. If it was a mistake, they will put it "
+    "back as it was. If it was private, they will remove it for good and tell you what was taken out. "
+    "You do not need to do anything, and please do not post it again."
+)
+
+
+def kinds(text: str | None) -> dict[str, int]:
+    """Which kinds of private detail a text seems to hold, and how many of each."""
+    text = text or ""
+    found = {
+        "email": len([m for m in private_check.EMAIL.findall(text) if not OURS.search(m)]),
+        "number": len(private_check.NUMBER.findall(ISO_DATE.sub(" ", text))),
+        "address": len(STREET.findall(text)),
+    }
+    return {kind: count for kind, count in found.items() if count}
+
+
+def call(path: str, token: str, body: dict | None = None, method: str | None = None):
+    request = urllib.request.Request(
+        f"{API}{path}", method=method,
+        data=json.dumps(body).encode() if body is not None else None,
+        headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}",
+                 "X-GitHub-Api-Version": "2022-11-28"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as reply:
+        return json.load(reply)
+
+
+def plan(event: dict) -> dict:
+    """What an event calls for. Reads only; changes nothing."""
+    thing = event.get("issue") or event.get("pull_request") or {}
+    comment = event.get("comment")
+    opened = event.get("action") == "opened" and comment is None
+    labels = {label["name"] for label in thing.get("labels", [])}
+    add, found = [], {}
+    if (event.get("sender") or {}).get("type") == "Bot":
+        return {"number": thing.get("number"), "kinds": {}, "labels": [], "hold": None}
+    if comment is not None:
+        if comment.get("body") != NOTICE:
+            found = kinds(comment.get("body"))
+    else:
+        body = thing.get("body") or ""
+        if body != NOTICE:
+            in_title, in_body = kinds(thing.get("title")), kinds(body)
+            found = {kind: in_title.get(kind, 0) + in_body.get(kind, 0) for kind in {**in_title, **in_body}}
+        if opened and "issue" in event:
+            add.append("not yet read")
+            if SIGNED.search(body):
+                add.append("from-a-copy")
+            if not labels & {"fault", "idea"}:
+                add += ["fault"] if FAULT.search(body) else ["idea"] if IDEA.search(body) else []
+    hold = None
+    if found:
+        add.append(HELD)
+        hold = "comment" if comment is not None else "text"
+    return {"number": thing.get("number"), "kinds": found, "labels": [name for name in add if name not in labels],
+            "hold": hold, "said_before": HELD in labels}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Label an arriving issue and hold back what looks private.")
+    parser.add_argument("event", nargs="?", default=os.environ.get("GITHUB_EVENT_PATH"))
+    parser.add_argument("--act", action="store_true", help="do it, with GITHUB_TOKEN")
+    args = parser.parse_args()
+    try:
+        with open(args.event, encoding="utf-8") as handle:
+            event = json.load(handle)
+        todo = plan(event)
+        number = todo["number"]
+        if number is None:
+            raise ValueError("no issue or pull request in the event")
+        if args.act:
+            token = os.environ.get("GITHUB_TOKEN", "")
+            repo = event["repository"]["full_name"]
+            if todo["hold"] == "comment":
+                call(f"/repos/{repo}/issues/comments/{event['comment']['id']}", token, {"body": NOTICE}, "PATCH")
+            elif todo["hold"] == "text":
+                change = {"body": NOTICE}
+                thing = event.get("issue") or event["pull_request"]
+                if kinds(thing.get("title")):
+                    change["title"] = HELD_TITLE
+                call(f"/repos/{repo}/issues/{number}", token, change, "PATCH")
+            if todo["labels"]:
+                call(f"/repos/{repo}/issues/{number}/labels", token, {"labels": todo["labels"]}, "POST")
+            if todo["hold"] and not todo["said_before"]:
+                call(f"/repos/{repo}/issues/{number}/comments", token, {"body": COMMENT}, "POST")
+    except (OSError, TypeError, KeyError, ValueError, urllib.error.URLError) as error:
+        print(json.dumps({"error": f"could not look at what arrived: {error}"}))
+        return 3
+    print(json.dumps({"number": number, "kinds": todo["kinds"],
+                      "did" if args.act else "would": {"labels": todo["labels"], "held_back": todo["hold"]}}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

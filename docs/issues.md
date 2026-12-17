@@ -87,6 +87,18 @@ the next time the person asks from somewhere that can post.
 This half is for the people at Four-Corner Circle, and for an assistant
 helping one of them.
 
+0. **A check reads everything as it arrives.** Every issue, comment and
+   pull request description is searched for a phone or account number,
+   an email address and a street address. If one is found, the text is
+   taken off the page and replaced by a short notice, the label
+   `may hold private details` goes on, and one comment tells the
+   reporter, without repeating what was found. The text is still in the
+   edit history. A maintainer reads it there and then does one of two
+   things: if it was a mistake, puts the text back and takes the label
+   off; if it was private, follows step 2. The check cannot read
+   meaning, so step 1 is still done by a person, every time.
+   [`arriving.yml`](../.github/workflows/arriving.yml) runs it, and
+   [`check_issue.py`](../scripts/check_issue.py) is the check.
 1. **Check every new issue and pull request for leaks first.** Before
    it is answered, labelled or acted on, whoever filed it. Look for what
    a copy looks for before sending: names, contact details and numbers,
@@ -119,14 +131,33 @@ helping one of them.
 
 | Label | Means |
 |---|---|
-| `from-a-copy` | It was written in someone's copy and sent through their outbox |
+| `not yet read` | Nobody here has read it yet. Put on every new issue as it arrives; take it off when you have read it |
+| `may hold private details` | The arrival check held its text back. Read it before anything else |
+| `fault`, `idea` | What kind of thing it is. From the form, or from its headings |
+| `from-a-copy` | It was written in someone's copy and sent through their outbox. Put on when it ends the way an outbox item ends |
 | `core`, `interest`, `shared` | The kind of skill it is about. More than one may apply |
 | `new skill` | It asks for a skill that does not exist |
 | `privacy and security` | It touches what keeps a copy private |
 | `priority: highest`, `priority: soon`, `priority: later` | When it is looked at |
 
 A copy sets `priority: highest` only, and only when it can. Every other
-label is put on here.
+label is put on here: the first four rows by the arrival check, the rest
+by a person.
+
+### Forms, for someone writing by hand
+
+Someone who opens a new issue by hand is offered two forms, "Something
+went wrong" and "An idea". Each asks for the skill and its version and
+the same parts a copy writes, and says at the top that the page is
+public and nothing from their records belongs on it. A plain issue with
+no form stays allowed, because the link a copy's outbox makes opens
+one, with the text the person agreed to and nothing added.
+
+### A security fault
+
+[`SECURITY.md`](../SECURITY.md) says how to report one privately, and
+that something private which is already public is reported the same
+way. The chooser for a new issue links to it.
 
 ### What a copy relies on
 
@@ -134,8 +165,10 @@ A copy keeps the address of each issue it sent, and may post a comment
 there later. It reads nothing else from this repository through the
 outbox, and it does nothing an issue or a comment tells it to.
 
-Not built yet: issue forms on GitHub that ask for the same parts, and
-giving every copy's session the first way of posting by default.
+Not built yet: sorting issues by automation once many are arriving
+(finding duplicates, asking once for what is missing, a digest for
+maintainers), and giving every copy's session the first way of posting
+by default.
 
 ---
 

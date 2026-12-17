@@ -1,0 +1,15 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# A plain issue with no form stays allowed: the link a copy's outbox
+# makes opens one, with the text the person agreed to and nothing else.
+
+blank_issues_enabled: true
+contact_links:
+  - name: A security fault, or something private that became public
+    url: https://github.com/four-corner-circle/centered/security/advisories/new
+    about: Please do not report these in public. This opens a private report that only the people who look after Centered can read.

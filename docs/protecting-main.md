@@ -25,6 +25,17 @@ python3 scripts/check_personal_files.py
 uv run scripts/build_catalog.py --check
 ```
 
+## What runs on everything that arrives
+
+A third workflow, [`arriving.yml`](../.github/workflows/arriving.yml),
+runs on every new or edited issue, comment and pull request
+description. It labels a new issue and holds back any text that looks
+like it has a phone number, an email address or a street address in it,
+until a person has read it. [`docs/issues.md`](issues.md#arriving-here)
+says what a maintainer does next. It can write to issues and pull
+requests and to nothing else, has no secrets, runs as it stands on
+`main`, and never runs what arrived.
+
 ## The contributor agreement
 
 No check asks for it. A person agrees in their own copy: the first time

@@ -1,0 +1,44 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+
+name: An idea
+description: Something Centered or one of its skills could do.
+title: "skill-name: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for this. If you use Centered through an assistant, you can just
+        say "tell the people who make it" and it will write this for you.
+
+        **This page is public, and so is everything you write here.** Please put in
+        nothing from your records: no names, no dates, nothing about your health,
+        money or family. Use general words and a made-up example.
+
+        Start the title with the skill it is about, then a colon. Use `centered:`
+        when it is about no one skill.
+
+        Sending this says you agree to the [contributor agreement](https://github.com/four-corner-circle/centered/blob/main/docs/contributor-agreement.md).
+  - type: input
+    id: skills
+    attributes:
+      label: Skills
+      description: The published skill it is about, and its version, if there is one.
+      placeholder: tasks 0.4.0
+  - type: textarea
+    id: would
+    attributes:
+      label: What it would do
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+    validations:
+      required: true
