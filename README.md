@@ -29,6 +29,13 @@ assistant picks up when a task calls for them. Every skill follows the open
 [Agent Skills](https://agentskills.io/) format, so the same skills can work
 on many assistants.
 
+Centered is designed to be used with any AI assistant that can read and
+change files in your copy, on any device. It cannot promise that every part
+works everywhere: assistants differ in what they can do, and they change.
+[`INSTALL.md`](INSTALL.md) says what you get depending on where you run it,
+and [the terms](docs/at-your-own-risk.md#which-assistant-and-which-device)
+say what that means for you.
+
 You don't browse or install skills. Your copy holds every published skill
 from the start, and each one stays out of the way until what you are doing
 calls for it.

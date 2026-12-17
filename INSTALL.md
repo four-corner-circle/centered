@@ -9,8 +9,9 @@ assistant, and hand it this page. The first part is for you. The second
 part is for the assistant. It is one page so that you can read exactly what
 the assistant has been told to do.
 
-Centered is in pre-release. It has not yet been tried on every assistant,
-and this page says so where that matters.
+Centered is designed to be used with any AI assistant, on any device. It is
+in pre-release and has not yet been tried on every one, so full use cannot
+be guaranteed everywhere. This page says so where that matters.
 
 ## For you
 

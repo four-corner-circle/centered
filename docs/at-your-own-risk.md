@@ -167,6 +167,24 @@ comment, a change to a skill, a new skill or a pull request:
   "Four-Corner Circle Method" are our names. The licences do not give
   you the right to present your own work as ours.
 
+## Which assistant, and which device
+
+Centered is designed to work with any AI assistant that can read and
+change files in your copy, on any device. It is plain text and follows
+an open format for that reason.
+
+We cannot promise that all of it works everywhere. Assistants differ in
+what they can do, and they change. On some, parts of Centered will be
+done by hand, done less well, or left out: for example where an
+assistant cannot run a program, cannot reach your copy from a phone,
+cannot run anything on a schedule, or cannot post on your behalf.
+Centered has not been tried on every assistant or device, and what works
+today may stop working when an assistant changes.
+
+Where a part cannot be done, your assistant should say so. You should
+not assume a check, an update or a reminder happened unless it tells
+you.
+
 ## Other people's services
 
 Centered runs on things we do not provide: an AI assistant, somewhere to
