@@ -94,7 +94,8 @@ and tell it to read that page and set you up. In short:
      not have to be called Centered;
    - choose **Private**, then press **Create repository**.
 
-   Leave the **Fork** button alone. It is for people who want to help
+   **Only use "Use this template". Do not use the Fork button unless you
+   already know what a fork is.** Fork is for people who want to help
    build Centered, and a fork is public.
 2. **Hand it to your assistant.** Open your copy with it and say: "Read
    INSTALL.md in this repository and set me up." It tells you once what you

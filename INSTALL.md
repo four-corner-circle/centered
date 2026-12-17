@@ -34,9 +34,10 @@ be guaranteed everywhere. This page says so where that matters.
    - give it whatever name you would like your system to have;
    - choose **Private**, then press **Create repository**.
 
-   Leave the **Fork** button alone unless you know GitHub and are here
-   to work on Centered itself: a fork of a public repository is public,
-   and Centered will not set up in one. You can also download Centered
+   **Only use "Use this template". Do not use the Fork button unless you
+   already know what a fork is** and are here to work on Centered
+   itself: a fork of a public repository is public, and Centered will
+   not set up in one. You can also download Centered
    and keep it only on your own machine.
 2. **Open your copy with your assistant**, the same way you would open any
    folder or repository with it.
