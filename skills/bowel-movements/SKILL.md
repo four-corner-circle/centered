@@ -3,7 +3,7 @@ name: bowel-movements
 description: Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use ("went this morning, type 4", "pooped", "BM"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -41,7 +41,7 @@ with the names line that `plain-text-records` describes.
 ```
 bowel-movements: this morning, type 4
 
-Skill: bowel-movements 0.2.1
+Skill: bowel-movements 0.2.0
 
 <their full name>, assisted by <your name>
 ```
@@ -52,8 +52,8 @@ The Bristol stool scale sorts stool into seven types by its form. It is
 also called the Bristol Stool Form Scale and the Bristol stool chart.
 
 - **Where it comes from.** It was developed at the Bristol Royal
-  Infirmary in England by Stephen Lewis and Ken Heaton, and published in
-  1997.
+  Infirmary in England, and published by Stephen Lewis and Ken Heaton
+  in 1997.
 - **What it measures.** Form follows time. The longer stool spends in
   the bowel, the harder and lumpier it is, so the type is a rough guide
   to how fast things are moving. That is what the paper set out to
@@ -90,23 +90,33 @@ The seven types:
 - "Between a 3 and a 4" is kept as they said it, in `note`, with no
   `bristol`.
 
-If they ask what the types are, give the table.
+If they ask what the types are, give the table. If they ask what the
+scale is or where it comes from, say so in two or three sentences from
+the account above, and more only if they ask for more.
 
 If they ask what the scale says about a type, or want help picking one,
 say what the scale says, as the scale's own:
 
-> According to the Bristol scale, types 3 and 4 are the normal ones, 1
-> and 2 point to constipation, and 6 and 7 to diarrhea.
+> According to the Bristol scale, as it is commonly read, types 3 and 4
+> are the normal ones, 1 and 2 point to constipation, and 6 and 7 to
+> diarrhea.
 
 Type 5 is read both ways: some uses of the scale count it with the
 normal ones, others as leaning toward diarrhea. If they ask about a 5,
 say that.
 
-These are facts that come from the scale, not judgements made by
-Centered, so they are safe to say. Always say them as the scale's:
-"according to the Bristol scale", or words like it. Never say that a
+That reading is how the scale has come to be used, in clinics and in
+the criteria doctors work from. The 1997 paper itself set form beside
+transit time and did not sort the types into normal and not. So say
+"as it is commonly read", or words like it.
+
+These are facts about the scale, not judgements made by Centered, so
+they are safe to say. Always say them as the scale's: "according to
+the Bristol scale", or words like it. Never say that a
 type or one of those states is good or bad. And keep it about the type:
-not about them, their week or what they should do.
+not about them, their week or what they should do. "So is mine
+normal?" gets what the scale says about the types, and that what their
+own entries add up to is theirs, or their doctor's, to say.
 
 ## Catching one
 
@@ -132,8 +142,9 @@ Some people want the type asked, because the type is what they are
 keeping this for and they forget to give it. When the person says so
 ("ask me which type it was", "remind me to give the number"), keep that
 as a preference of theirs, as `skill-maker` describes: a small skill
-named `bowel-movements-user-pref` that says they want to be asked. From
-then on, when they mention one and give no type and no description
+named `bowel-movements-user-pref`. Its body says only that they asked
+to be asked the type, and points here. How to ask is kept once, in
+this skill. From then on, when they mention one and give no type and no description
 that plainly fits one:
 
 1. Keep the line first, without `bristol`.

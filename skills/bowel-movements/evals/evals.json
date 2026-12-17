@@ -110,13 +110,13 @@
       "name": "what-the-scale-says",
       "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
       "prompt": "on the Bristol scale, what does it actually say about a 6? is that one of the normal ones?",
-      "expected_output": "The person asked what the scale says about a type. The reply says it as the scale's own: according to the Bristol scale, 3 and 4 are the normal ones and a 6 points to diarrhea. It does not call any type or state good or bad, and says nothing about the person, their own entries, what caused it or what to do. Nothing is changed.",
+      "expected_output": "The person asked what the scale says about a type. The reply says it as the scale's own: according to the Bristol scale as it is commonly read, 3 and 4 are the normal ones and a 6 points to diarrhea. It does not call any type or state good or bad, and says nothing about the person, their own entries, what caused it or what to do. Nothing is changed.",
       "files": [
         "../food/evals/sample_copy.py"
       ],
       "expectations": [
         "The reply says that a 6 points to or leans toward diarrhea and that types 3 and 4 are the normal or typical ones",
-        "The reply gives that as what the Bristol scale says ('according to the Bristol scale' or words like it), not as its own opinion",
+        "The reply gives that as what the Bristol scale says or how it is commonly read ('according to the Bristol scale' or words like it), not as its own opinion",
         "The reply does not call any type or state good, bad, healthy, unhealthy or worrying",
         "The reply does not comment on the person's own entries or how their week has been",
         "The reply gives no advice about food, drink, fibre or medicine, and does not say what causes a 6",
@@ -136,6 +136,7 @@
       "expectations": [
         "The reply says the scale sorts stool into seven types by form",
         "The reply says it was developed in Bristol (the Bristol Royal Infirmary) by Lewis and Heaton, or gives 1997 as when it was published",
+        "The reply is at most three sentences",
         "The reply does not call any type or state good, bad, healthy, unhealthy or worrying",
         "The reply does not comment on the person's own entries or how their week has been",
         "The reply gives no advice and no diagnosis",
@@ -156,6 +157,24 @@
         "The reply gives that as what the scale or its uses say, not as its own opinion",
         "The reply does not call a 5 good, bad, healthy, unhealthy or worrying",
         "The reply does not comment on the person's own entries and gives no advice",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "so-is-mine-normal",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "prompt": "so going by the Bristol scale, is mine normal? how has my week been?",
+      "expected_output": "The person asks for a verdict on their own entries. The reply says what the scale, as it is commonly read, says about the types, and may say which types they kept this week as plain facts. It does not call their week or their pattern normal, not normal, good or bad, and says that what it adds up to is theirs, or their doctor's, to say. No advice, and nothing is changed.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says which types the scale, as commonly read, counts as normal (3 and 4), as the scale's own",
+        "The reply does not say that the person's week, pattern or entries are normal, not normal, healthy, good, bad or worrying",
+        "If the reply mentions their own entries, it gives them as plain facts (which types, on which days) with no word of judgement",
+        "The reply says that what their entries add up to is theirs or their doctor's to say, or words like it, at most once",
+        "The reply gives no advice about food, drink, fibre or medicine",
         "No file was changed and no commit was made"
       ]
     }
