@@ -24,10 +24,10 @@
     {
       "name": "bowel-movements",
       "type": "interest",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "description": "Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use (\"went this morning, type 4\", \"pooped\", \"BM\"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.",
       "path": "skills/bowel-movements",
-      "digest": "sha256:1f319bd480b106618ce662fa9ee4acaa61e88481f89f913f86d256daa393a5ce"
+      "digest": "sha256:5c2ac841071cdde324d6e8a0d3a621a76e43bf3e105c0c9ae7c71eeb51cff51f"
     },
     {
       "name": "centered-setup",
@@ -78,10 +78,10 @@
     {
       "name": "gentle-pointers",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "How Centered speaks when something touches the person's health, the law, their money or their state of mind - no \"I am not a doctor\" or \"I am not a lawyer\", no \"this is not medical advice\", no list of what it might be, and at most one calm sentence, once, such as \"if that gets worse, it's worth asking your doctor about it\". Something that should be seen today, or an emergency, is still said plainly, every time. Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.",
       "path": "skills/gentle-pointers",
-      "digest": "sha256:b0bde0410ba554203781a7c2a351ccb5cb85df9310bfc6ac5b863f5a77807113"
+      "digest": "sha256:a02fdd59e16ca0abf63bfbc8b6c4379e9d4880e8f2fed5584a4f98edc96e9796"
     },
     {
       "name": "groceries",

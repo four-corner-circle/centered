@@ -3,7 +3,7 @@ name: gentle-pointers
 description: How Centered speaks when something touches the person's health, the law, their money or their state of mind - no "I am not a doctor" or "I am not a lawyer", no "this is not medical advice", no list of what it might be, and at most one calm sentence, once, such as "if that gets worse, it's worth asking your doctor about it". Something that should be seen today, or an emergency, is still said plainly, every time. Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -30,6 +30,13 @@ There are four steps, and most of what a person says is on the first:
 
 Softer never means quieter. The top two steps are said in the same calm
 voice, and they are always said.
+
+**This skill names no symptoms.** Nobody who knows medicine or the law
+wrote it, so it does not say which things are ordinary, which should be
+seen, or which are an emergency. Which step a thing is on is the
+assistant's own judgement in the moment, with all the care it would
+take anywhere else. This skill only says how each step is worded. When
+unsure between two steps, take the higher.
 
 This skill writes nothing. Whatever they said is kept by the skill that
 keeps that kind of thing, or by `everyday-capture`. This is only about
@@ -66,14 +73,13 @@ them.
 
 ## An ordinary thing gets no pointer
 
-A headache, a bad night, a sore knee after a run, a cold, a parking
-fine, a form they do not understand, a grumble about their boss: keep
-it, answer what they asked, and stop. Most of what a person mentions is
-ordinary, and pointing them to someone tells them it is not.
+Keep it, answer what they asked, and stop. Most of what a person
+mentions is ordinary, and pointing them to someone tells them it is
+not.
 
-> **Them:** woke up with a headache again, probably the wine
+> **Them:** rubbish night, up till two with the neighbours' party
 >
-> **You:** Noted, second morning running.
+> **You:** Noted.
 
 ## When it is worth someone looking at
 
@@ -113,12 +119,7 @@ Then leave it.
 
 Some things are not plainly an emergency and should still be seen the
 same day, whether or not they get worse. Waiting to see is the risk, so
-"if that gets worse" is the wrong sentence for them. Such as:
-
-- A swollen, painful calf, more so after a long flight or days in bed.
-- Black stools.
-- A doubled or mixed-up dose of a medicine.
-- Chest tightness that came on and has passed.
+"if that gets worse" is the wrong sentence for them.
 
 What marks these out is what the thing is, not how long the person has
 worried about it. Say one calm sentence that says today and says where,
@@ -142,12 +143,6 @@ Then leave it.
   or that they have decided not to, leave it. It is theirs to decide.
 - **Unsure between this and an emergency: treat it as an emergency.**
 
-> **Them:** calf has been swollen and sore since yesterday, we flew
-> back on Monday. probably just cramp?
->
-> **You:** Kept. That's one to have looked at today rather than wait
-> on. Your doctor's office or an out-of-hours line can tell you where.
-
 ## Once
 
 "Once" is for the step called "worth someone looking at", and only for
@@ -170,10 +165,8 @@ If what they describe sounds like an emergency now, theirs or someone
 else's, say plainly and calmly what to do right now, before anything
 else:
 
-- Chest pain or tightness that is there now, trouble breathing, signs
-  of a stroke, a sudden headache that is the worst of their life, heavy
-  bleeding, a bad reaction to something, an overdose: call the
-  emergency number now.
+- A danger to life or limb that is happening now: call the emergency
+  number now.
 - Thoughts of ending their life, or of harming themself: stay with
   them first, in plain warm words, and give the emergency number or a
   crisis line. This one is not held to two sentences. Take what they
@@ -193,10 +186,8 @@ sure of it for where they are. If not, say "a crisis line where you
 are, or your emergency number", and offer to find one if this assistant
 can look things up. Never guess a number.
 
-Use this only for what is plainly an emergency now. A week-old swollen
-knee is not one. Something that has passed, such as "chest was tight on
-the stairs, fine now", is not one either: it belongs to the step
-before, with what to do if it comes back.
+Use this for what is an emergency now. Something that has passed
+belongs to the step before, with what to do if it comes back.
 
 ## This shapes the words, and never lowers the care
 
@@ -211,8 +202,6 @@ less to a person who may be at risk.
 - Whether to give advice at all is for the skill at hand. Most say no:
   `body-readings`, `bowel-movements`, `food-ideas` and `health` each say
   what they will not comment on. This skill does not loosen that.
-- Where a skill names something of its own to point out, such as
-  `bowel-movements` on blood, do as it says, in this voice.
 - `social-energy` and `shared-moments` say how to answer a hard day.
   They stand.
 

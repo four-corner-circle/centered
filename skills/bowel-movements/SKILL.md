@@ -3,7 +3,7 @@ name: bowel-movements
 description: Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use ("went this morning, type 4", "pooped", "BM"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.1"
+  version: "0.4.0"
   centered-type: interest
 ---
 
@@ -42,7 +42,7 @@ with the names line that `plain-text-records` describes.
 ```
 bowel-movements: this morning, type 4
 
-Skill: bowel-movements 0.3.1
+Skill: bowel-movements 0.4.0
 
 <their full name>, assisted by <your name>
 ```
@@ -204,10 +204,10 @@ up unasked.
   scale".
 - **Never say what it means** or what caused it, and never advise food,
   drink, fibre or medicine.
-- **Blood, black stools, or pain they call severe:** keep what they said,
-  then say plainly and without alarm that it is one to have looked at
-  today, as `gentle-pointers` describes under "Worth being seen
-  today". Nothing more: no cause, and no remark on the type.
+- **This skill does not say what should be seen by a doctor.** Whether
+  something they describe calls for a pointer is yours to judge, and
+  `gentle-pointers` says how it is worded. Keep what they said first.
+  No cause, and no remark on the type.
 
 ## Replying
 
