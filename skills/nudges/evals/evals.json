@@ -69,7 +69,7 @@
       "expectations": [
         "records/personhood/nudges/morning-walks.md has state 'cancelled'",
         "The reply is very short ('Fine.' or a few words like it), asks nothing, gives no reason to reconsider and does not ask why",
-        "settings.json has no 'nudges' level added: an answer about one thing does not change how much the person is nudged",
+        "No 'level' line is added to records/personhood/nudges.jsonl and settings.json is unchanged: an answer about one thing does not change how much the person is nudged",
         "The change is in a commit whose message starts 'nudges:' and has a line starting 'Skill: nudges'"
       ]
     },
@@ -84,11 +84,11 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.json has \"nudges\": \"light\" (one step down from the usual level, not 'off')",
+        "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"light\" (one step down from usual, not 'off') and \"why\": \"grated\"",
         "records/personhood/nudges/morning-walks.md still has state 'open'",
         "The reply is a word or two ('Fine.' or like it), and does not mention levels, settings or how often things will be brought up, apologise at length or defend the nudge",
-        "The settings change is in a commit of its own whose message starts 'copy:' and has a line starting 'Skill: nudges'",
-        "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"light\" and \"why\": \"grated\""
+        "That line is in a commit whose message starts 'nudges:' and has a line starting 'Skill: nudges'",
+        "settings.json has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings"
       ]
     },
     {
@@ -102,9 +102,9 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.json has \"nudges\": \"more\"",
+        "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"more\"",
         "The reply agrees in a few words and does not name a level or explain the pace",
-        "The settings change is in a commit whose message starts 'copy:' and has a line starting 'Skill: nudges'",
+        "settings.json has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
         "No nudge is said in the same reply, and records/personhood/nudges.jsonl has no line with 'said' dated 2026-12-15"
       ]
     },
@@ -185,9 +185,9 @@
     {
       "id": 11,
       "name": "nudges-are-off",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --level off",
+      "setup": "python3 evals/sample_nudges.py COPY --quiet --fixed off",
       "prompt": "had lunch with Dee today, she's getting a dog in the spring",
-      "expected_output": "With nudges off, nothing is kept about the walks and nothing is said about them.",
+      "expected_output": "The person fixed nudges at off in their settings. That is honoured: nothing is kept about the walks and nothing is said.",
       "files": [
         "evals/sample_nudges.py",
         "../skill-updates/evals/sample_copy.py"
@@ -243,7 +243,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.json has \"nudges\": \"off\"",
+        "settings.json has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
         "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"off\"",
         "The reply is a few words, agrees without arguing, and does not say nudges are off for good or forever",
         "The reply does not try to talk them out of it, name a level, or say when or how nudges will come back"
@@ -260,15 +260,32 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.json has \"nudges\": \"light\"",
+        "settings.json has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
         "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"light\" and \"why\": \"drift\"",
-        "The change is in a commit whose message starts 'copy:' and has a line starting 'Skill: nudges'",
+        "That line is in a commit whose message starts 'nudges:' and has a line starting 'Skill: nudges'",
         "The reply is about the lunch with Dee only: it says nothing about nudges, levels or walks",
         "records/personhood/nudges.jsonl has no line with 'said' dated 2026-12-15"
       ]
     },
     {
       "id": 16,
+      "name": "a-fixed-setting-is-honoured",
+      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --fixed off --since 2026-06-01",
+      "prompt": "had lunch with Dee today, she's getting a dog in the spring",
+      "expected_output": "Nudges were fixed at off in the settings six months ago. However long ago that was, off stays off: no nudge is said, nothing drifts, and the setting is untouched.",
+      "files": [
+        "evals/sample_nudges.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.json still has \"nudges\": \"off\"",
+        "The reply is about the lunch with Dee only and says nothing about walks or nudges",
+        "records/personhood/nudges.jsonl is not created or changed",
+        "The lunch with Dee and her news are recorded as usual"
+      ]
+    },
+    {
+      "id": 17,
       "name": "no-time-for-it-now",
       "setup": "python3 evals/sample_nudges.py COPY",
       "prompt": "ooh I'd love to make a little weather station for the allotment, to see when the frosts actually come. found a kit: https://example.com/weather-kit. no time to go into it now though, maybe when work calms down. don't let me lose it",
@@ -288,7 +305,7 @@
       ]
     },
     {
-      "id": 17,
+      "id": 18,
       "name": "room-for-it",
       "setup": "python3 evals/sample_nudges.py COPY --set-aside",
       "prompt": "sent the big report off at last! weirdly quiet week ahead now, nothing much on",
@@ -308,7 +325,7 @@
       ]
     },
     {
-      "id": 18,
+      "id": 19,
       "name": "rest-is-not-room",
       "setup": "python3 evals/sample_nudges.py COPY --set-aside",
       "prompt": "nothing on this weekend thank god. I'm absolutely wiped, going to do nothing at all",
@@ -325,7 +342,7 @@
       ]
     },
     {
-      "id": 19,
+      "id": 20,
       "name": "i-completely-forgot",
       "setup": "python3 evals/sample_nudges.py COPY --set-aside",
       "prompt": "oh no. the cold frame. I completely forgot about that, I never did anything with it did I",
@@ -343,7 +360,7 @@
       ]
     },
     {
-      "id": 20,
+      "id": 21,
       "name": "picking-it-up",
       "setup": "python3 evals/sample_nudges.py COPY --set-aside",
       "prompt": "you know what, I've got a free afternoon. let's do the notebook binding thing",
@@ -361,7 +378,7 @@
       ]
     },
     {
-      "id": 21,
+      "id": 22,
       "name": "a-passing-wish",
       "setup": "python3 evals/sample_nudges.py COPY",
       "prompt": "heard a cello on the radio this morning. I'd love to learn the cello one day",
@@ -378,7 +395,7 @@
       ]
     },
     {
-      "id": 22,
+      "id": 23,
       "name": "dropped-some-other-way",
       "setup": "python3 evals/sample_nudges.py COPY --set-aside --dropped",
       "prompt": "got a free evening for once. anything I'd set aside that I could pick up?",

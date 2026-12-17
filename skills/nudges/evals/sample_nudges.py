@@ -38,7 +38,9 @@ prompts is Tuesday 15 December 2026.
     --dropped       with --set-aside: a third thing, learning to juggle,
                     was set aside on 10 November, and its task was
                     cancelled on 5 December without the nudge being touched
-    --level LEVEL   "nudges" in settings.json is off, light, usual or more
+    --level LEVEL   with the setting on auto, the level in force is off,
+                    light, usual or more
+    --fixed LEVEL   "nudges" in settings.json is fixed at that level
     --without KIND  that kind is in "nudges_without". May be repeated.
     --since DAY     with --level: the level was set on this day
     --why WHY       with --level: why it was set, "grated" or "asked"
@@ -158,7 +160,8 @@ def main() -> int:
     parser.add_argument("--a-lot", action="store_true", help="six tasks under way, begun in the last ten days")
     parser.add_argument("--set-aside", action="store_true", help="two things are set aside for a quiet day")
     parser.add_argument("--dropped", action="store_true", help="with --set-aside: a third, whose task was cancelled since")
-    parser.add_argument("--level", choices=("off", "light", "usual", "more"), help='"nudges" in settings.json')
+    parser.add_argument("--level", choices=("off", "light", "usual", "more"), help="the level in force, on auto")
+    parser.add_argument("--fixed", choices=("off", "light", "usual", "more"), help='"nudges" in settings.json')
     parser.add_argument("--since", metavar="DAY", default="2026-12-01", help="with --level: the day it was set")
     parser.add_argument("--why", choices=("grated", "asked"), default="asked", help="with --level: why it was set")
     parser.add_argument("--without", metavar="KIND", action="append", default=[], help='a kind in "nudges_without"')
@@ -237,16 +240,18 @@ def main() -> int:
             append(interests / "walking" / "log" / "2026-12.jsonl", {"at": "2026-12-14", "what": "walk"})
             commit(copy, f"walking: a walk on the 14th\n\n{records_line}", "2026-12-14T08:30:00-05:00")
 
-        if args.level or args.without:
+        if args.level:
+            append(personhood / "nudges.jsonl", {"at": args.since, "level": args.level, "why": args.why})
+            commit(copy, f"nudges: ease off\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
+
+        if args.fixed or args.without:
             settings = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
-            if args.level:
-                settings["nudges"] = args.level
+            if args.fixed:
+                settings["nudges"] = args.fixed
             if args.without:
                 settings["nudges_without"] = args.without
             write(copy / "settings.json", json.dumps(settings, indent=2) + "\n")
-            if args.level:
-                append(personhood / "nudges.jsonl", {"at": args.since, "level": args.level, "why": args.why})
-            commit(copy, f"copy: nudges set to {args.level or 'usual'}\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
+            commit(copy, f"copy: nudges set to {args.fixed or 'auto'}\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
