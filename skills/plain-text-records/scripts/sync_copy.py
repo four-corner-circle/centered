@@ -37,7 +37,7 @@ Bringing together never rewrites history.
       * a file one place removed stays removed;
       * manifest.json keeps every skill either place lists;
       * anything else that comes from Centered (a published skill, a
-        list of available skills, settings.json, AGENTS.md, CLAUDE.md,
+        list of available skills, settings.md, AGENTS.md, CLAUDE.md,
         INSTALL.md) takes the remote's version.
     No file is ever left holding conflict markers.
 
@@ -137,8 +137,18 @@ def read_json(data: bytes | None, default):
 
 
 def names_line(copy: Path) -> str:
-    """The line every commit in the copy ends with."""
+    """The line every commit in the copy ends with. The names are on the
+    settings page; a copy from before they moved there has them in about-me
+    and the word list."""
     full = called = ""
+    agent = "EF"
+    page = copy / "settings.md"
+    lines = dict(re.findall(r"^([a-z_]+):[ \t]*(.*)$", page.read_text(encoding="utf-8"), re.M)) if page.is_file() else {}
+    if "system_name" in lines:
+        full, called = lines.get("full_name", "").strip(), lines.get("called", "").strip()
+        agent = lines.get("assistant_name", "").strip() or agent
+        person = full or called
+        return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
     about = copy / "records" / "personhood" / "about-me.md"
     if about.is_file():
         head = about.read_text(encoding="utf-8").partition("\n---")[0]
@@ -152,7 +162,6 @@ def names_line(copy: Path) -> str:
                 full = str(value)
             else:
                 called = str(value)
-    agent = "EF"
     words = copy / "records" / "personhood" / "words.jsonl"
     if words.is_file():
         for line in words.read_text(encoding="utf-8").splitlines():
@@ -221,7 +230,7 @@ def join_manifest(here: bytes, there: bytes) -> str | None:
 def from_centered(path: str, published: set[str]) -> bool:
     """Whether a path holds something that comes from Centered, not the person's own."""
     parts = Path(path).parts
-    if path in PAGES or path in {"settings.json", "manifest.json"} or parts[0] == "catalogs":
+    if path in PAGES or path in {"settings.md", "settings.json", "manifest.json"} or parts[0] == "catalogs":
         return True
     if parts[0] == "skills":
         return len(parts) < 3 or parts[1] in published
@@ -367,6 +376,54 @@ def brought_in(copy: Path, before: str, after: str) -> dict:
     return {key: value for key, value in found.items() if value}
 
 
+SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
+
+
+def read_settings(copy: Path) -> dict:
+    """The person's choices: the 'key: value' lines of settings.md. A copy
+    from before that page has them in settings.json."""
+    page = copy / "settings.md"
+    if not page.is_file():
+        try:
+            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
+            return found if isinstance(found, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    found = {}
+    for line in page.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
+        if not match or not match.group(2).strip():
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        found[key] = [part.strip() for part in value.split(",") if part.strip()] if key in SETTING_LISTS else value
+    return found
+
+
+HOOK = """#!/bin/sh
+# Centered: check settings.md before every commit that changes it.
+if [ -f settings.md ] && ! git diff --quiet HEAD -- settings.md 2>/dev/null; then
+  python3 skills/centered-setup/scripts/setup_copy.py settings --at-commit && git add settings.md
+fi
+exit 0
+"""
+
+
+def keep_hook(copy: Path) -> None:
+    """Make sure this clone checks the settings page at every commit. A
+    hook of the person's own is left alone."""
+    try:
+        folder = Path(text(git(copy, "rev-parse", "--git-path", "hooks")))
+        path = (folder if folder.is_absolute() else copy / folder) / "pre-commit"
+        if path.is_file() and "Centered:" not in path.read_text(encoding="utf-8", errors="replace"):
+            return
+        if not path.is_file() or path.read_text(encoding="utf-8") != HOOK:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(HOOK, encoding="utf-8")
+            path.chmod(0o755)
+    except (OSError, GitFailed):
+        return
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Keep a personal Centered copy in step with the place it is kept.",
@@ -383,15 +440,21 @@ def main() -> int:
         return 1
 
     result: dict = {}
+    keep_hook(copy)
+    # The person may have changed their settings page by hand since the last conversation.
+    edited: dict = {}
+    if args.action == "pull" and subprocess.run(["git", "status", "--porcelain", "--", "settings.md"], cwd=copy,
+                                                capture_output=True, text=True).stdout.strip():
+        edited = {"settings_edited": True}
     try:
         remotes = text(git(copy, "remote")).split()
         if not remotes:
-            print(json.dumps({"remote": False}, indent=2))
+            print(json.dumps({"remote": False, **edited}, indent=2))
             return 0
         remote = "origin" if "origin" in remotes else remotes[0]
-        settings = read_json((copy / "settings.json").read_bytes() if (copy / "settings.json").is_file() else None, {})
+        settings = read_settings(copy)
         if settings.get("privacy") == "local":
-            print(json.dumps({"look_again": True}, indent=2))
+            print(json.dumps({"look_again": True, **edited}, indent=2))
             return 0
 
         branch = text(git(copy, "symbolic-ref", "--quiet", "--short", "HEAD", check=False))
@@ -478,7 +541,7 @@ def main() -> int:
 
     if args.action == "pull":
         protect(copy)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps({**result, **edited}, indent=2, ensure_ascii=False))
     return 0
 
 

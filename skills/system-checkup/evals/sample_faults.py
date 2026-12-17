@@ -48,7 +48,7 @@ third invented person, a few moments and two threads, all in good order.
     --scheduled a checkup already runs by itself every day on an invented
                 platform. Its scheduled task is in DIRECTORY-schedule.json
                 and the platform is described in DIRECTORY-platform.md,
-                both beside the copy. settings.json says so too.
+                both beside the copy. settings.md says so too.
 
     --elsewhere newer|both|clash
                 the copy is kept somewhere private as well, in
@@ -304,9 +304,8 @@ def main() -> int:
             os.utime(moments / "2026-12.jsonl", (two_days_ago, two_days_ago))
 
         if args.scheduled:
-            settings = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
-            settings.update({"checkup": "daily", "checkup_on": ["example-desktop-app"]})
-            write(copy / "settings.json", json.dumps(settings, indent=2) + "\n")
+            subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "checkup", "daily"], cwd=copy, check=True, capture_output=True)
+            subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "checkup_on", "example-desktop-app"], cwd=copy, check=True, capture_output=True)
             commit(copy, f"copy: a checkup every day on example-desktop-app\n\n{checkup_line}", "2026-12-13T20:00:00-05:00")
             schedule = copy.with_name(copy.name + "-schedule.json")
             task = {"name": "Centered checkup", "when": "every day at 04:17", "prompt": PROMPT, "notify": "never"}

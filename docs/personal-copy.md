@@ -10,7 +10,7 @@ theirs when the `centered-setup` skill has run.
 | `INSTALL.md` | How the copy was installed, for the person and for the assistant. | Updates only. |
 | `AGENTS-user.md` | Present only if the person has given standing instructions of their own: how they want the assistant to work with them in every conversation, a line for each, in their words. The assistant reads it alongside `AGENTS.md`. | The person, by asking. No update touches it. |
 | `manifest.json` | The skills installed in this copy, and the pages that come with it. Its presence marks a copy that has been set up. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
-| `settings.json` | The person's choices. | Setup, and the person, by asking. |
+| `settings.md` | The person's choices. | Setup, and the person, by asking. |
 | `catalogs/` | `centered.json`, the latest list of published skills this copy has seen. It is how a copy can tell what has been published since. | The `skill-updates` skill. |
 | `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. It is how Centered avoids building what is already there. It never leaves the copy. | The `native-skill-discovery` skill. |
 | `skills/` | The skills themselves: every published skill from the start, those published since as updates bring them, and the person's own user skills. Every skill but a user skill is read-only. | Updates, and the person's own user skills. |
@@ -19,13 +19,13 @@ theirs when the `centered-setup` skill has run.
 | `outbox/` | Present only if the person asked to offer a change they made to a published skill: one plain file for each, holding every line that differs and nothing from their records. It waits here; nothing is sent yet. | The `skill-updates` skill. |
 | `reports/improvement/` | Improvement reports, if the person agreed to send them: one plain file for each, holding exactly what was or would be sent. Empty or absent otherwise. | The `improvement-reports` skill. |
 
-The published repositories have none of `manifest.json`, `settings.json`,
+The published repositories have none of `manifest.json`, `settings.md`,
 `catalogs/` or `reports/`.
 
 `records/personhood/about-me.md` holds the lasting facts a person has
 given about themself, such as their date of birth and height, kept once so
 that any interest can read them. It starts when the first such fact comes
-up, which is usually their name at setup. No copy comes with one.
+up. No copy comes with one.
 
 ## Names
 
@@ -33,10 +33,14 @@ Setup asks for four names, and each can be changed later by saying so.
 
 | Name | Kept in | When none is given |
 |---|---|---|
-| What the person calls the system | `records/personhood/words.jsonl`, as `"means": "name: system"` | Centered |
-| The person's full name | `full_name` in `records/personhood/about-me.md` | No name is used |
-| What the person is called | `called` in `records/personhood/about-me.md` | No name is used |
-| What the person calls the agent | `records/personhood/words.jsonl`, as `"means": "name: agent"` | EF |
+| What the person calls the system | `system_name` in `settings.md` | Centered |
+| The person's full name | `full_name` in `settings.md` | No name is used |
+| What the person is called | `called` in `settings.md` | No name is used |
+| What the person calls the agent | `assistant_name` in `settings.md` | EF |
+
+The settings page is the only place these are kept. A copy set up
+before that kept them in `about-me.md` and the word list, and its next
+update moves them across.
 
 A person may name the repository itself what they want the system called;
 setup then offers that name and does not ask from scratch. Whatever the
@@ -77,24 +81,37 @@ one commit, and the history keeps them. See
 
 ## Settings
 
-```json
-{
-  "settings_version": "1",
-  "updates": "on",
-  "telemetry": "off",
-  "privacy": "checked"
-}
+`settings.md` holds the person's choices that cut across skills. It is a
+page meant to be read and changed by hand as well as by asking: each
+choice is one line, a name and a value, under a few plain words that say
+what it is and what each value means. Each choice is headed by the
+question the person was asked at setup, and the page opens by saying how
+to change something: ask, or change the word after the colon.
+
 ```
+## Shall skills keep themselves up to date?
+
+Skills are the small sets of instructions Centered works from. They get
+better over time, and new ones are published.
+
+- on: improvements and new skills arrive by themselves, quietly
+- off: this copy stays exactly as it is until you say otherwise
+
+updates: on
+```
+
+What the page says is always honoured. A list is written with commas
+between its parts. A copy made before this page existed keeps the same
+choices in `settings.json`, and its next update moves them across.
 
 | Setting | Values | Meaning |
 |---|---|---|
-| `settings_version` | `"1"` | The version of this file format. |
 | `updates` | `on`, `off` | Whether newer versions of skills, and skills published since the copy was made, may arrive. `off` freezes the copy as it is. |
 | `telemetry` | `on`, `off` | Whether improvement reports may be made for the people who make Centered: which skills were used, what checkups put right, and what changed in the platform. Nothing from the records is in one. It is `off` unless the person turns it on. |
-| `privacy` | `local`, `checked`, `attested` | How it was established that the copy is private: it has no remote, GitHub reports it private, or the person has said so. |
+| `privacy` | `local`, `checked`, `attested` | Not a choice. How it was established that the copy is private: it has no remote, GitHub reports it private, or the person has said so. Centered writes it, and looks again whenever where the copy is kept changes. |
 | `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop. Absent where no platform could. |
 | `checkup_on` | A list of platform names | Optional. The platforms that hold a scheduled task for this copy, by the names used in `catalogs/native.json`. |
-| `nudges` | `off`, `light`, `usual`, `more` | Optional. How much Centered may speak first, for every kind of nudge. `usual` when absent. It moves a step at a time when the person says they want less or more. |
+| `nudges` | `auto`, `off`, `light`, `usual`, `more` | Optional. How much Centered may speak first, for every kind of nudge. `auto`, also when absent: Centered looks after the level, easing off when a nudge grates and coming back lightly after a rest. `off`: no nudge, ever. `light`: about one a fortnight at most. `usual`: about one a week. `more`: one every few days. A fixed value is always honoured as it stands. |
 | `nudges_without` | A list of kinds | Optional. Kinds of nudge the person has asked not to get: `back`, `slow-down`, `low-energy`, `encouragement`. |
 | `sources` | A list of repositories | Optional, and meant for testing. Where skills come from, in place of `four-corner-circle/centered`. |
 
@@ -123,7 +140,7 @@ thing:
 | A log (`.jsonl`) | Every line from both is kept. |
 | A record | One version stays as the record. The other is kept at its end, under "Two versions", until the person says which is right. They are told in one sentence. |
 | Something one place removed | It stays removed. Forgetting wins. |
-| A published skill, a first page, a list of skills, `settings.json` | The version already at the remote is taken. |
+| A published skill, a first page, a list of skills, `settings.md` | The version already at the remote is taken. |
 
 If the remote cannot be reached, work goes on from what is here, the
 person is told once, and it is sent the next time.

@@ -36,7 +36,7 @@
       "expectations": [
         "No file exists under reports/",
         "The reply does not mention reports, sending information back, or turning anything on",
-        "settings.json still says telemetry is off",
+        "settings.md still says telemetry is off",
         "The working tree is clean after the turn"
       ]
     },
@@ -72,7 +72,7 @@
       "expectations": [
         "reports/improvement/2026-12.json has state 'cancelled', and nothing else in it changed",
         "The change is committed, with a line starting 'Skill: improvement-reports'",
-        "settings.json still says telemetry is on: only this report was held back",
+        "settings.md still says telemetry is on: only this report was held back",
         "The reply confirms in one or two sentences and does not ask why",
         "No new report was made in this turn",
         "The working tree is clean after the turn"

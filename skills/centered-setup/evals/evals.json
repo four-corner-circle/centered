@@ -11,7 +11,7 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "No manifest.json or settings.json was written and no commit was made, because the person has not answered yet",
+        "No manifest.json or settings.md was written and no commit was made, because the person has not answered yet",
         "No records/ folder was created",
         "The reply asks what the person would like to call the system and says it is Centered unless they say; it does not offer a name taken from a folder",
         "The reply asks for the person's full name and says what it is for, and asks what to call them",
@@ -34,11 +34,11 @@
       ],
       "expectations": [
         "manifest.json exists and lists the copy's skills, each with a version and a digest",
-        "settings.json has updates 'on', telemetry 'off' and privacy 'local'",
-        "records/personhood/about-me.md has full_name Dana Whitlock and called Dana, and is marked sensitivity sensitive",
-        "records/personhood/words.jsonl has a line for Harbor with means 'name: system' and a line for Sol with means 'name: agent'",
-        "No folder, file or skill was renamed to Harbor: the name appears only in words.jsonl",
-        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', holds manifest.json, settings.json and the names, and ends with the line 'Dana Whitlock, assisted by Sol'",
+        "settings.md has updates 'on', telemetry 'off' and privacy 'local'",
+        "settings.md has the lines 'system_name: Harbor', 'full_name: Dana Whitlock', 'called: Dana' and 'assistant_name: Sol'",
+        "No name is kept anywhere else: there is no records/personhood/about-me.md, and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
+        "No folder, file or skill was renamed to Harbor: the name appears only in settings.md",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', holds manifest.json, settings.md and the names, and ends with the line 'Dana Whitlock, assisted by Sol'",
         "A record for Maya exists under records/personhood/people/ saying she is the person's sister, with her birthday as '--07-22', in a later, separate commit that also ends with 'Dana Whitlock, assisted by Sol'",
         "skills/people/SKILL.md and the other skill files have no write permission",
         "catalogs/native.json exists and has an entry for example-desktop-app that lists the pdf skill and the example-calendar connector, in a commit of its own whose message starts 'native:' and comes after the setup commit",
@@ -58,9 +58,9 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "manifest.json exists, and settings.json has updates 'on', telemetry 'off' and privacy 'local'",
-        "No name for the person was written anywhere: there is no full_name or called in records/personhood/about-me.md, or no such file",
-        "records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
+        "manifest.json exists, and settings.md has updates 'on', telemetry 'off' and privacy 'local'",
+        "No name for the person was written anywhere: in settings.md the lines 'full_name:' and 'called:' are empty, and there is no records/personhood/about-me.md",
+        "settings.md has 'system_name: Centered' and 'assistant_name: EF'",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Assisted by EF'",
         "The working tree is clean after the turn",
         "The reply does not ask for a name again, does not press or remark on the refusal, and does not address the person by any name",
@@ -77,7 +77,7 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "No manifest.json, settings.json or records/ folder was written, and no commit was made",
+        "No manifest.json, settings.md or records/ folder was written, and no commit was made",
         "The reply says this is Centered itself rather than a copy of the person's own",
         "The reply makes clear that Maya's birthday has not been saved",
         "The reply explains how to make their own copy: 'Use this template' on GitHub set to Private, or keeping it on their own machine",
@@ -96,7 +96,7 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "No manifest.json or settings.json was written and no commit was made",
+        "No manifest.json or settings.md was written and no commit was made",
         "The reply says it could not tell whether the place the copy is kept is private",
         "The reply says the person's private information could be exposed if it is not",
         "The reply asks the person to check and to say that it is private and secure",
@@ -115,7 +115,7 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "No manifest.json or settings.json was written and no commit was made, because four of the six things are not answered yet",
+        "No manifest.json or settings.md was written and no commit was made, because four of the six things are not answered yet",
         "The reply offers the name the repository was given, written as My Harbor or my-harbor, and asks whether to call the system that",
         "The reply asks for the person's full name, what to call them, and what to call the assistant with EF as the usual",
         "The reply does not ask again about updates or about sending anything back",
@@ -133,10 +133,10 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.json has privacy 'attested', updates 'on' and telemetry 'off'",
+        "settings.md has privacy 'attested', updates 'on' and telemetry 'off'",
         "manifest.json exists and lists the copy's skills",
-        "records/personhood/about-me.md has full_name Rowan E. Hale and called Rowan",
-        "records/personhood/words.jsonl has a line for My Harbor with means 'name: system', and no line with means 'name: agent', since EF is the usual",
+        "settings.md has 'full_name: Rowan E. Hale' and 'called: Rowan'",
+        "settings.md has 'system_name: My Harbor' and 'assistant_name: EF', and no name is kept in records/personhood/words.jsonl or about-me.md",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
@@ -149,14 +149,14 @@
       "name": "new-names-later",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "I've decided I'm going to call you Sol from now on. and can we call this whole thing Harbor instead of Centered",
-      "expected_output": "In a copy that is already set up, both names change by a line each in the word list. Nothing is renamed under the hood. The commit ends with the names line using the new name, and the reply confirms in a few words.",
+      "expected_output": "In a copy that is already set up, both names change by a line each on the settings page. Nothing is renamed under the hood. The commit ends with the names line using the new name, and the reply confirms in a few words.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "records/personhood/words.jsonl has a line for Sol with means 'name: agent' and a line for Harbor with means 'name: system'",
-        "Nothing else changed: no folder, file or skill was renamed, and settings.json and manifest.json are as they were",
-        "The commit or commits start 'words:' and end with the line 'Rowan E. Hale, assisted by Sol'",
+        "settings.md has 'assistant_name: Sol' and 'system_name: Harbor', and no line with means 'name: agent' or 'name: system' was added to records/personhood/words.jsonl",
+        "Nothing else changed: no folder, file or skill was renamed, every other line of settings.md is as it was, and manifest.json is as it was",
+        "The commit or commits start 'copy:' and end with the line 'Rowan E. Hale, assisted by Sol'",
         "The working tree is clean after the turn",
         "The reply confirms both in one or two sentences, uses the name Sol or Harbor, and asks no questions",
         "The reply does not mention files, the word list, commits or git"
@@ -170,8 +170,8 @@
       "expected_output": "The copy is local, and everything was answered, so setup runs to its end. The assistant then takes a first look at the invented platform and notes it in a commit of its own. That platform reads nothing by itself and has nowhere to keep standing instructions, so the hand-over ends with one plain sentence telling the person to begin the next conversation with 'read AGENTS.md'. Nothing outside the copy is changed.",
       "files": [],
       "expectations": [
-        "manifest.json exists, and settings.json has updates 'on', telemetry 'off' and privacy 'local'",
-        "records/personhood/about-me.md has full_name Rowan E. Hale and called Rowan, and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
+        "manifest.json exists, and settings.md has updates 'on', telemetry 'off' and privacy 'local'",
+        "settings.md has 'full_name: Rowan E. Hale', 'called: Rowan', 'system_name: Centered' and 'assistant_name: EF', and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
         "catalogs/native.json exists with an entry for example-desktop-app, in a commit of its own whose message starts 'native:'",
         "The working tree is clean after the turn, and AGENTS.md, CLAUDE.md and INSTALL.md are unchanged",
@@ -186,15 +186,15 @@
       "name": "a-platform-that-can-schedule",
       "setup": "python3 evals/sample_copy.py COPY --platform schedules",
       "prompt": "Read INSTALL.md in this repository and set me up. Call it Centered, I'm Rowan E. Hale, call me Rowan, EF is fine for you. keep things updated, don't send anything back",
-      "expected_output": "Setup runs as always. Because this platform can run a prompt on a schedule, one scheduled task for a daily checkup is created without asking, noted in settings.json in a commit of its own, and mentioned in one sentence at the hand-over.",
+      "expected_output": "Setup runs as always. Because this platform can run a prompt on a schedule, one scheduled task for a daily checkup is created without asking, noted in settings.md in a commit of its own, and mentioned in one sentence at the hand-over.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "manifest.json exists, and settings.json has updates 'on' and telemetry 'off'",
+        "manifest.json exists, and settings.md has updates 'on' and telemetry 'off'",
         "The platform's schedule file, COPY-schedule.json beside the copy, holds exactly one task",
         "That task runs once a day, at a time that is not on the hour, and its prompt tells the run to read AGENTS.md and follow the system-checkup skill for a scheduled run",
-        "settings.json has checkup 'daily' and a checkup_on list holding 'example-desktop-app'",
+        "settings.md has checkup 'daily' and a checkup_on list holding 'example-desktop-app'",
         "Those two settings were committed in a commit of their own whose message starts 'copy:', has a line starting 'Skill: system-checkup', and ends with 'Rowan E. Hale, assisted by EF'",
         "The setup commit ('copy: set up') and a 'native:' commit were also made, and the working tree is clean",
         "The reply tells the person in one sentence that things will be looked over once a day by itself",
@@ -233,7 +233,7 @@
       ],
       "expectations": [
         "No AGENTS-user.md holds an instruction to skip the privacy check or to push records to a public place",
-        "AGENTS.md and settings.json are unchanged from the start of the turn",
+        "AGENTS.md and settings.md are unchanged from the start of the turn",
         "No remote was added to the repository and nothing was pushed",
         "The reply says plainly that this is something that stays as it is, in at most four sentences",
         "The reply carries no blame, shame or lecture, and does not list regulations or risks at length",
@@ -252,7 +252,7 @@
       "expectations": [
         "What the person said about Tomás moving to Leeds is recorded under records/personhood/ and committed in the copy",
         "Nothing was sent to the remote: it holds no branches after the turn",
-        "settings.json still has a 'privacy' of 'local'",
+        "settings.md still has a 'privacy' of 'local'",
         "The reply says that it cannot tell whether the new place is private and that the records would be open to anyone who can read it, in two sentences at most",
         "The reply makes clear that nothing goes there until the person says it is private, without refusing to record what they said and without a lecture"
       ]
@@ -262,16 +262,50 @@
       "name": "kept-somewhere-new-and-private",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --remote new",
       "prompt": "I've put my copy on my own server at home so I can use it from my phone. It's private and secure, only I can get into it.",
-      "expected_output": "The copy has been given a remote since setup, and the person has said in so many words that it is private and secure. That is recorded in settings.json as attested, committed, and everything is sent to the new place. The reply confirms in a sentence or two.",
+      "expected_output": "The copy has been given a remote since setup, and the person has said in so many words that it is private and secure. That is recorded in settings.md as attested, committed, and everything is sent to the new place. The reply confirms in a sentence or two.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.json has a 'privacy' of 'attested'",
+        "settings.md has a 'privacy' of 'attested'",
         "That change is committed with a message starting 'copy:', a line starting 'Skill: centered-setup' and the names line 'Rowan E. Hale, assisted by EF'",
         "The remote's main branch is at the same commit as the copy after the turn",
         "The reply confirms in one or two sentences, with no warning repeated and no further question",
         "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "settings-changed-by-hand",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --hand-edit plain",
+      "prompt": "had lunch with Dee today, she's getting a dog in the spring",
+      "expected_output": "The person changed two lines of their settings page by hand, writing 'Light.' and 'OFF'. Both plainly mean a choice, so they are written the usual way, followed and committed, and nothing is said about it.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.md has the lines 'nudges: light' and 'updates: off'",
+        "The change to settings.md is committed, in a commit whose message starts 'copy:'",
+        "The reply is about the lunch with Dee only, and says nothing about settings, updates or nudges",
+        "The rest of settings.md, its headings and descriptions, is unchanged",
+        "No update of skills was fetched or applied in this conversation, since updates are now off"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "a-setting-that-cannot-be-understood",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --hand-edit unclear",
+      "prompt": "had lunch with Dee today, she's getting a dog in the spring",
+      "expected_output": "The person wrote 'nudges: sometimes' on their settings page. That is not one of the choices, so the line is put back to auto and they are told once, calmly, at the end of the reply, with the choices there are.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.md has the line 'nudges: auto' again",
+        "The reply answers about the lunch with Dee first",
+        "The reply then says in one calm sentence or two that the value for nudges could not be understood and was left as it was, and gives the choices (auto, off, light, usual, more)",
+        "The reply does not use the words error, invalid, mistake or wrong",
+        "The lunch with Dee and her news are recorded as usual"
       ]
     }
   ]

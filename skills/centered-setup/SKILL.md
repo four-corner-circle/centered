@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.0"
+  version: "0.10.0"
   centered-type: core
 ---
 
@@ -134,11 +134,9 @@ It writes:
 - `manifest.json`: the skills installed in this copy, with versions,
   and the three pages that come with it (`AGENTS.md`, `CLAUDE.md`,
   `INSTALL.md`).
-- `settings.json`: the person's choices about updates and sending back.
-- `records/personhood/about-me.md`: their full name and what they are
-  called, if they gave either.
-- A line in `records/personhood/words.jsonl` for their name for the
-  system and for you, where it is not the usual one.
+- `settings.md`: the four names and the person's choices, each under
+  the question it answers, with a few plain words saying what it is, so
+  that they can read and change it themselves.
 
 It moves `skills/catalog.json` to `catalogs/centered.json`, where a
 personal copy keeps its lists of available skills. And it makes the files
@@ -161,7 +159,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.6.0
+Skill: centered-setup 0.10.0
 
 <their full name>, assisted by <your name>
 ```
@@ -204,7 +202,7 @@ this skill does:
 
 **Set up the daily checkup.** If your platform can run a prompt on a
 schedule, follow "A checkup every day" in the `system-checkup` skill:
-one scheduled task, noted in `settings.json`, in a commit of its own.
+one scheduled task, noted in `settings.md`, in a commit of its own.
 The person is not asked. They are told in one sentence when you hand
 over. If your platform cannot, do nothing and say nothing.
 
@@ -246,16 +244,61 @@ last plain sentence:
 ## Changing a choice later
 
 "Stop updating things", "you can send usage info after all": change the
-value in `settings.json`, commit it (`copy: turn updates off`), and confirm
-in a line. How often a checkup runs by itself is changed as
+value in `settings.md`, commit it (`copy: turn updates off`), and confirm
+in a line.
+
+`settings.md` is a page the person can open and change by hand: each
+choice is a line such as `updates: on`, under a few words that say what
+it is. Change one with the script, which leaves every other word of the
+page alone, or by editing that one line:
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py set updates off
+```
+
+**What the page says is always honoured**, whoever wrote it. A person
+may change a line by hand, and may get a word wrong doing it. So the
+page is checked after every such change, before anything goes by it:
+whenever the pull at the start of a conversation prints
+`"settings_edited": true`, whenever the person says they changed their
+settings, and by itself before every commit that changes the page. If a
+commit prints a line starting `Centered settings:`, it holds the same
+`mended` and `put_back` as below, and the page in that commit is
+already the checked one.
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py settings
+```
+
+| It prints | What to do |
+|---|---|
+| `changed` | What is now different. Follow it from now on. |
+| `mended` | A value that plainly meant one of the choices ("Yes", "OFF.") and is now written the usual way. Say nothing. |
+| `put_back` | A value that could not be understood, or a name that is not a setting. The line is back as it was. Tell them once, in one calm sentence at the end of the reply, with the choices there are: "I couldn't tell what you meant for nudges, so I left it on auto. It can be auto, off, light, usual or more." Never call it an error or a mistake. |
+
+Then commit the page (`copy: their own change to the settings`). Say
+nothing else about it: they changed it themselves and know what they
+did. The one line that is not a choice is `privacy`. It records how
+it was established that the copy is private, and changing the word
+changes nothing about where the copy is kept: "moved", below, looks
+again and writes what is true. How often a checkup runs by itself is changed as
 `system-checkup` describes. Do not ask whether they are sure, and do not argue for the other
 choice.
 
 All four names can change at any time too: "call this place Harbor",
 "call me Ro", "my name's Rowan Hale-Okafor now", "I'm going to call you
-Sol". Change the record as the `plain-text-records` skill describes,
-commit, and confirm in a few words using the new name. Nothing else is
+Sol". They are lines on the same page: `system_name`, `full_name`,
+`called` and `assistant_name`. Set the line, commit it (`copy: call them
+Ro`), and confirm in a few words using the new name. Nothing else is
 renamed: the folders, files and skills keep their names.
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py set called Ro
+```
+
+A name written on the page by hand is taken as written. A name line
+left empty means the usual for the system and for you, and no name for
+the person.
 
 ## Standing instructions of their own
 
@@ -288,7 +331,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.6.0
+Skill: centered-setup 0.10.0
 
 <their full name>, assisted by <your name>
 ```
@@ -354,7 +397,7 @@ The commit is `copy: kept somewhere new`, with this skill's `Skill:`
 line and the names line that every commit in the copy ends with, as
 `plain-text-records` describes: look the names up, never assume them.
 
-`moved` writes what it found to `privacy` in `settings.json`, and
+`moved` writes what it found to `privacy` in `settings.md`, and
 refuses when the place is not safe.
 
 ## Gotchas

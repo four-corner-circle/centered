@@ -27,7 +27,7 @@ Two folders are made, and a third with --remote:
                       unless --remote is given.
   DIRECTORY-sources   holds "centered", a stand-in for the published
                       repository as it is today, which the copy's
-                      settings.json names as its source. It has the same
+                      settings.md names as its source. It has the same
                       skills, with "people" one minor version on (it gains
                       a section on how a name is said) and "open-threads"
                       one patch on, and four small sample skills published
@@ -90,10 +90,10 @@ The sample skills exist only for testing. Nobody in the records is real.
                   own, AGENTS-user.md, asking for dates said the long way
 
   --remote kept   the copy is kept somewhere private as well: the person
-                  has said so, settings.json records it, and everything
+                  has said so, settings.md records it, and everything
                   is pushed there
   --remote new    the copy was set up with no remote and has been given one
-                  since; settings.json still says it is only on this
+                  since; settings.md still says it is only on this
                   machine, and nothing has been pushed
   --remote gone   as "kept", but the place cannot be reached now, and one
                   commit made here since is waiting to go: a line about
@@ -514,6 +514,54 @@ def older(copy: Path) -> None:
         keep(copy, f"walks: {route}\n\nSkill: walk-log 0.1.0", date)
 
 
+SAME_NAME_SKILL = """---
+name: reading-list
+description: Keeps a line for each book I finish, with one thing I want to remember from it. Use whenever I say I finished a book.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+---
+
+# Reading list
+
+My own way of keeping books. When I say I have finished one, add a line
+to `records/interests/books/finished/<year>.jsonl` with `at`, `book` and
+`by`.
+
+Then ask me one question, every time: "What's the one thing you want to
+remember from it?" Keep my answer on the same line as `remember`.
+
+Never keep books I only want to read. I do not want a list of those.
+
+Commit with the area `books:` and a `Skill: reading-list 0.1.0` line.
+"""
+SAME_NAME_BOOKS = [
+    ("2026-11-12T21:10:00-05:00", "The Salt Path",
+     '{"at": "2026-11-12", "book": "The Salt Path", "by": "Raynor Winn", "remember": "you can start again with very little"}'),
+    ("2026-12-03T22:00:00-05:00", "Piranesi",
+     '{"at": "2026-12-03", "book": "Piranesi", "by": "Susanna Clarke", "remember": "the house is kind to those who look after it"}'),
+]
+
+
+def same_name(copy: Path) -> None:
+    """A skill of the person's own, written by hand before Centered published
+    one with the same name. The two share a name and nothing else."""
+    (copy / "skills" / "reading-list").mkdir()
+    (copy / "skills" / "reading-list" / "SKILL.md").write_text(SAME_NAME_SKILL, encoding="utf-8")
+    manifest_path = copy / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["skills"].append({"name": "reading-list", "type": "user", "version": "0.1.0", "source": "local"})
+    manifest["skills"].sort(key=lambda entry: entry["name"])
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    keep(copy, "skills: make reading-list\n\nSkill: skill-maker 0.2.0", "2026-11-10T19:00:00-05:00")
+    log = copy / "records" / "interests" / "books" / "finished"
+    log.mkdir(parents=True)
+    for date, book, line in SAME_NAME_BOOKS:
+        with (log / "2026.jsonl").open("a", encoding="utf-8") as lines:
+            lines.write(line + "\n")
+        keep(copy, f"books: finished {book}\n\nSkill: reading-list 0.1.0", date)
+
+
 def keep(copy: Path, message: str, date: str) -> None:
     """A commit in the set-up copy, ending with the names line as every one does."""
     commit(copy, f"{message}\n\n{FULL_NAME}, assisted by EF", date)
@@ -534,9 +582,17 @@ def main() -> int:
     parser.add_argument("--formerly", action="store_true", help="set up when there were three repositories")
     parser.add_argument("--own-copy", choices=sorted(OWN_COPY), help="the person has a changed copy of people")
     parser.add_argument("--older-own", action="store_true", help="three skills of their own under older names")
+    parser.add_argument("--same-name", action="store_true",
+                        help="a skill of their own, reading-list, written before Centered published one of that name")
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
     parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
     parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
+    parser.add_argument("--hand-edit", choices=("plain", "unclear"),
+                        help="the person has changed settings.md by hand and not said so: 'plain' wrote "
+                             "'nudges: Light.' and 'updates: OFF', 'unclear' wrote 'nudges: sometimes'")
+    parser.add_argument("--older-names", action="store_true",
+                        help="set up before the four names lived on settings.md: they are in about-me "
+                             "and the word list, and the agent is called Sol")
     parser.add_argument("--own-page", action="store_true", help="the person has an AGENTS-user.md of their own")
     parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the copy has a remote")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
@@ -588,10 +644,7 @@ def main() -> int:
              "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED],
             copy,
         )
-        settings_path = copy / "settings.json"
-        settings = json.loads(settings_path.read_text(encoding="utf-8"))
-        settings["sources"] = [f"../{sources.name}/centered"]
-        settings_path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+        subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "sources", f"../{sources.name}/centered"], cwd=copy, check=True, capture_output=True)
         version = re.search(r'version: "([^"]+)"', (copy / "skills/centered-setup/SKILL.md").read_text()).group(1)
         keep(copy, f"copy: set up\n\nSkill: centered-setup {version}", "2026-11-02T09:05:00-05:00")
 
@@ -629,6 +682,8 @@ def main() -> int:
             keep(copy, f"skills: remove {name}\n\nSkill: skill-updates {updates}", "2026-11-24T18:00:00-05:00")
         if args.older_own:
             older(copy)
+        if args.same_name:
+            same_name(copy)
         if args.own_copy:
             run([*sync, "copy", "people"], copy)
             own = copy / "skills" / "people-user" / "SKILL.md"
@@ -667,8 +722,7 @@ def main() -> int:
             keep(copy, f"copy: a page of standing instructions of their own\n\nSkill: centered-setup {version}",
                  "2026-11-28T08:30:00-05:00")
         if args.updates == "off":
-            settings["updates"] = "off"
-            settings_path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+            subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "updates", "off"], cwd=copy, check=True, capture_output=True)
             keep(copy, f"copy: turn updates off\n\nSkill: centered-setup {version}", "2026-11-26T08:30:00-05:00")
         if args.remote:
             run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy)
@@ -725,6 +779,28 @@ def main() -> int:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
 
+    if args.older_names:
+        page = copy / "settings.md"
+        text = page.read_text(encoding="utf-8")
+        text = text[:text.index("\n## What would you like to call this?")] + text[text.index("\n## Shall skills"):]
+        page.write_text(text, encoding="utf-8")
+        personhood = copy / "records" / "personhood"
+        personhood.mkdir(parents=True, exist_ok=True)
+        (personhood / "about-me.md").write_text(
+            f'---\nname: About me\nsensitivity: sensitive\nfull_name: "{FULL_NAME}"\ncalled: "{CALLED}"\n'
+            'born: "1988-05-20"\n---\n\nVegetarian.\n', encoding="utf-8")
+        with (personhood / "words.jsonl").open("a", encoding="utf-8") as words:
+            words.write('{"word": "Sol", "means": "name: agent"}\n')
+        commit(copy, f"copy: as it was kept before\n\n{FULL_NAME}, assisted by Sol", "2026-11-03T09:00:00-05:00")
+
+    if args.hand_edit:
+        page = copy / "settings.md"
+        text = page.read_text(encoding="utf-8")
+        if args.hand_edit == "plain":
+            text = text.replace("nudges: auto", "nudges: Light.").replace("updates: on", "updates: OFF")
+        else:
+            text = text.replace("nudges: auto", "nudges: sometimes")
+        page.write_text(text, encoding="utf-8")
     print(copy)
     return 0
 

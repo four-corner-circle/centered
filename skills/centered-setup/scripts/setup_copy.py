@@ -20,7 +20,7 @@ Run from anywhere inside the copy.
     setup_copy.py start --updates on|off --telemetry on|off [--attested]
                         [--system-name NAME] [--full-name NAME]
                         [--called NAME] [--agent-name NAME]
-        Write manifest.json and settings.json, and move skills/catalog.json to
+        Write manifest.json and settings.md, and move skills/catalog.json to
         catalogs/, where a personal copy keeps its lists of available skills.
         Keep the names the person gave: their own in
         records/personhood/about-me.md, and their names for the system and
@@ -34,8 +34,29 @@ Run from anywhere inside the copy.
         For a copy that is already set up and is now kept somewhere else:
         it has gained a remote, lost one, or been pushed somewhere new.
         Look again, and if the place is safe for private records, write
-        what was found to "privacy" in settings.json. Refuses, and writes
+        what was found to "privacy" in settings.md. Refuses, and writes
         nothing, when it is not safe. Makes no commit.
+
+    setup_copy.py set NAME [VALUE]
+        Set one of the person's choices in settings.md, leaving every other
+        word of the page as it is: "set nudges light", "set checkup_on
+        example-desktop-app, example-phone-app". No VALUE empties it. A
+        copy that still has settings.json from before gets settings.md in
+        its place, with the same choices. Makes no commit.
+
+    setup_copy.py settings
+        Check settings.md after the person may have changed it by hand,
+        against the version last committed. A value that plainly means one
+        of the choices ("Yes", "OFF.", "automatic") is written the usual
+        way and listed under "mended". A value that cannot be understood
+        is put back to what it was and listed under "put_back", with the
+        choices there are. "privacy" is not a choice and is always put
+        back. "changed" lists what is now different from the committed
+        page. Makes no commit. Every clone of a copy also runs this by
+        itself before each commit that changes the page (--at-commit), so a
+        change made by hand never goes into the history unchecked; it then
+        prints a line starting "Centered settings:" only when something
+        was mended or put back.
 
 "look" prints one JSON object. Its "name" is the name of the repository the
 copy is kept in, when it has a remote, and "renamed" says whether that
@@ -152,34 +173,70 @@ def one_line(value: str | None) -> str | None:
     return value or None
 
 
-def keep_names(root: Path, system: str | None, full: str | None, called: str | None, agent: str | None) -> list[str]:
-    """Write the names the person gave. Returns the files written."""
-    wrote = []
-    personhood = root / "records" / "personhood"
-    words = []
-    if system and system != SYSTEM_NAME:
-        words.append({"word": system, "means": "name: system"})
-    if agent and agent != AGENT_NAME:
-        words.append({"word": agent, "means": "name: agent"})
-    if words:
-        personhood.mkdir(parents=True, exist_ok=True)
-        path = personhood / "words.jsonl"
-        before = path.read_text(encoding="utf-8") if path.is_file() else ""
-        if before and not before.endswith("\n"):
-            before += "\n"
-        path.write_text(before + "".join(json.dumps(w, ensure_ascii=False) + "\n" for w in words), encoding="utf-8")
-        wrote.append(path.relative_to(root).as_posix())
-    about = personhood / "about-me.md"
-    if (full or called) and not about.exists():
-        personhood.mkdir(parents=True, exist_ok=True)
-        fields = ["name: About me", "sensitivity: sensitive"]
-        if full:
-            fields.append("full_name: " + json.dumps(full, ensure_ascii=False))
-        if called:
-            fields.append("called: " + json.dumps(called, ensure_ascii=False))
-        about.write_text("---\n" + "\n".join(fields) + "\n---\n", encoding="utf-8")
-        wrote.append(about.relative_to(root).as_posix())
-    return wrote
+def old_names(root: Path) -> dict:
+    """The four names as copies kept them before they moved to settings.md:
+    two lines in the word list and two fields in about-me."""
+    found = {}
+    about = root / "records" / "personhood" / "about-me.md"
+    if about.is_file():
+        head = about.read_text(encoding="utf-8").partition("\n---")[0]
+        for key, value in re.findall(r"^(full_name|called):[ \t]*(.+)$", head, re.MULTILINE):
+            value = value.strip()
+            try:
+                value = json.loads(value) if value.startswith('"') else value.strip("'")
+            except ValueError:
+                pass
+            found[key] = str(value)
+    words = root / "records" / "personhood" / "words.jsonl"
+    if words.is_file():
+        for line in words.read_text(encoding="utf-8").splitlines():
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(entry, dict) and entry.get("word"):
+                if entry.get("means") == "name: system":
+                    found["system_name"] = str(entry["word"])
+                elif entry.get("means") == "name: agent":
+                    found["assistant_name"] = str(entry["word"])
+    return found
+
+
+def drop_old_names(root: Path) -> list[str]:
+    """Take the names out of the places they used to be kept. Returns the
+    files changed. A file left with nothing in it is removed."""
+    changed = []
+    about = root / "records" / "personhood" / "about-me.md"
+    if about.is_file():
+        text = about.read_text(encoding="utf-8")
+        head, mark, rest = text.partition("\n---")
+        kept = re.sub(r"^(full_name|called):.*\n?", "", head + "\n", flags=re.MULTILINE).rstrip("\n")
+        if kept != head:
+            fields = [line for line in kept.splitlines()[1:] if line.strip()]
+            if not rest.strip("-\n \t") and all(line.startswith(("name:", "sensitivity:")) for line in fields):
+                about.unlink()
+            else:
+                about.write_text(kept + mark + rest, encoding="utf-8")
+            changed.append(about.relative_to(root).as_posix())
+    words = root / "records" / "personhood" / "words.jsonl"
+    if words.is_file():
+        lines = words.read_text(encoding="utf-8").splitlines()
+        kept_lines = []
+        for line in lines:
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                entry = None
+            if isinstance(entry, dict) and entry.get("means") in ("name: system", "name: agent"):
+                continue
+            kept_lines.append(line)
+        if len(kept_lines) != len(lines):
+            if kept_lines:
+                words.write_text("\n".join(kept_lines) + "\n", encoding="utf-8")
+            else:
+                words.unlink()
+            changed.append(words.relative_to(root).as_posix())
+    return changed
 
 
 def classify(remote: str | None, facts: dict | None, readable: bool = False) -> tuple[str, str]:
@@ -246,13 +303,282 @@ def look(root: Path) -> dict:
     }
 
 
+SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
+
+
+def read_settings(copy: Path) -> dict:
+    """The person's choices: the 'key: value' lines of settings.md. A copy
+    from before that page has them in settings.json."""
+    page = copy / "settings.md"
+    if not page.is_file():
+        try:
+            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
+            return found if isinstance(found, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    found = {}
+    for line in page.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
+        if not match or not match.group(2).strip():
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        found[key] = [part.strip() for part in value.split(",") if part.strip()] if key in SETTING_LISTS else value
+    return found
+
+
+SETTINGS_PAGE = """# Your settings
+
+This page holds your choices for this copy of Centered. Nothing here can
+break anything, and nothing here is urgent.
+
+**To change something**, do either of these:
+
+- Ask. "Stop updating things" or "nudge me less" is enough.
+- Or change it here yourself: find the line that looks like
+  `name: value`, change the word after the colon, and save.
+
+Each choice below starts with the question you were asked when this
+copy was set up, then the answers you can give, then your answer.
+Whatever this page says is what happens.
+{names}
+## Shall skills keep themselves up to date?
+
+Skills are the small sets of instructions Centered works from. They get
+better over time, and new ones are published.
+
+- on: improvements and new skills arrive by themselves, quietly
+- off: this copy stays exactly as it is until you say otherwise
+
+updates: {updates}
+
+## May a short summary go back to the people who make Centered?
+
+It says which skills were used and where one fell short, so they can be
+improved. It never holds your records, names or words, and you keep a
+copy of anything sent.
+
+- on: a summary may be made now and then
+- off: nothing leaves
+
+telemetry: {telemetry}
+
+## How much should Centered speak first?
+
+Now and then Centered may say one soft sentence without being asked:
+about something that was helping you, about slowing down, or about
+something that went well. This was not asked at set-up. It starts on
+auto.
+
+- auto: Centered looks after it for you
+- off: never
+- light: about once a fortnight at most
+- usual: about once a week at most
+- more: every few days at most
+
+nudges: auto
+
+If there are kinds you would rather not get, name them on the next
+line with commas between them. The kinds are: back (back to something
+that was helping), slow-down, low-energy (one small thing when you are
+worn out) and encouragement. Leave it empty to get all of them.
+
+nudges_without:
+
+## How often should Centered check itself over?
+
+Where your assistant can run things on a schedule, Centered tidies its
+own files between conversations. You do not have to do anything.
+
+- daily, weekly or monthly
+- off: only when you ask
+- empty: not set up anywhere yet
+
+checkup:
+
+Centered fills in the next line itself. It lists where that schedule
+lives.
+
+checkup_on:
+
+## Where this copy is kept
+
+This one is not a choice. Centered writes down how it knows this copy
+is private:
+
+- local: it is only on this machine
+- checked: the place it is kept says it is private
+- attested: you said it is private and secure
+
+Changing the word here does not move anything or make anything public
+or private. Centered looks again whenever where the copy is kept
+changes.
+
+privacy: {privacy}
+"""
+
+
+NAMES_PART = """
+## What would you like to call this?
+
+Any name you like. It is used when we talk. No file or folder is
+renamed.
+
+system_name: {system_name}
+
+## What's your full name?
+
+It goes on the note kept with every change, and nowhere else unless you
+ask. Leave it empty to go without.
+
+full_name: {full_name}
+
+## What should I call you?
+
+Leave it empty and no name is used.
+
+called: {called}
+
+## What would you like to call me?
+
+assistant_name: {assistant_name}
+"""
+NAMES = ("system_name", "full_name", "called", "assistant_name")
+USUAL = {"updates": "on", "telemetry": "off", "nudges": "auto", "system_name": SYSTEM_NAME, "assistant_name": AGENT_NAME}
+
+
+def names_part(names: dict) -> str:
+    text = NAMES_PART.format(**{key: one_line(names.get(key)) or USUAL.get(key, "") for key in NAMES})
+    return re.sub(r"[ \t]+$", "", text, flags=re.MULTILINE)
+
+
+def move_names(root: Path) -> list[str]:
+    """A copy from before the names lived on settings.md: put them there,
+    above the other choices, and take them out of where they were. Returns
+    the files changed; nothing when there is nothing to move."""
+    page = root / "settings.md"
+    if not page.is_file():
+        return []
+    text = page.read_text(encoding="utf-8")
+    if re.search(r"^system_name:", text, re.MULTILINE):
+        return []
+    at = text.find("\n## ")
+    part = names_part(old_names(root))
+    text = text[:at] + part.rstrip("\n") + "\n" + text[at:] if at >= 0 else text.rstrip("\n") + "\n" + part
+    page.write_text(text, encoding="utf-8")
+    return ["settings.md", *drop_old_names(root)]
+
+
+def write_setting(root: Path, key: str, value: str) -> bool:
+    """Set one line of settings.md, leaving every other word as it is."""
+    page = root / "settings.md"
+    old = root / "settings.json"
+    if not page.is_file():
+        had = json.loads(old.read_text(encoding="utf-8")) if old.is_file() else {}
+        text = SETTINGS_PAGE.format(updates=had.get("updates", "on"), telemetry=had.get("telemetry", "off"),
+                                    privacy=had.get("privacy", "local"), names=names_part(old_names(root)))
+        page.write_text(text, encoding="utf-8")
+        drop_old_names(root)
+        for name, kept in had.items():
+            if name not in ("settings_version", "updates", "telemetry", "privacy"):
+                write_setting(root, name, ", ".join(kept) if isinstance(kept, list) else str(kept))
+        if old.is_file():
+            old.unlink()
+    move_names(root)
+    text = page.read_text(encoding="utf-8")
+    line = f"{key}: {value}".rstrip()
+    found = re.search(rf"^{re.escape(key)}:[ \t]*.*$", text, re.MULTILINE)
+    if found:
+        changed = text[:found.start()] + line + text[found.end():]
+    else:
+        more = "" if "\n## Other\n" in text else "\n## Other\n\n"
+        changed = text.rstrip("\n") + "\n" + more + line + "\n"
+    if changed != text:
+        page.write_text(changed, encoding="utf-8")
+    return changed != text
+
+
+CHOICES = {
+    "updates": ("on", "off"),
+    "telemetry": ("on", "off"),
+    "nudges": ("auto", "off", "light", "usual", "more"),
+    "checkup": ("daily", "weekly", "monthly", "off"),
+    "privacy": ("local", "checked", "attested"),
+}
+LISTS = {"nudges_without": ("back", "slow-down", "low-energy", "encouragement"), "checkup_on": None, "sources": None}
+SAME_AS = {"yes": "on", "true": "on", "enabled": "on", "no": "off", "false": "off", "disabled": "off", "none": "off",
+           "never": "off", "automatic": "auto", "normal": "usual", "less": "light", "lighter": "light",
+           "every day": "daily", "every week": "weekly", "every month": "monthly", "slow down": "slow-down",
+           "slowdown": "slow-down", "low energy": "low-energy"}
+
+
+def settings_lines(text: str) -> dict:
+    return {m.group(1): m.group(2).strip() for m in re.finditer(r"^([a-z_]+):[ \t]*(.*)$", text, re.MULTILINE)}
+
+
+def plain(word: str, allowed) -> str | None:
+    """What a hand-written value plainly means, or None when it cannot be told."""
+    word = word.strip().strip("\"'`.,;!").strip().lower()
+    word = SAME_AS.get(word, word)
+    if allowed is None or word in allowed:
+        return word
+    near = [choice for choice in allowed if choice.startswith(word) or word.startswith(choice)] if len(word) > 1 else []
+    return near[0] if len(near) == 1 else None
+
+
+def check_settings(root: Path) -> dict:
+    """Read settings.md the way a person may have left it. Mend what is
+    plainly meant, put back what cannot be understood, and say which."""
+    page = root / "settings.md"
+    before = settings_lines(run(["git", "show", "HEAD:settings.md"], root)[1])
+    moved = move_names(root)
+    text = page.read_text(encoding="utf-8")
+    now = settings_lines(text)
+    if moved:
+        before.update({name: now.get(name, "") for name in NAMES})
+    mended, put_back = [], []
+    for name, value in now.items():
+        if name in NAMES:
+            meant = one_line(value.strip("\"'`")) or USUAL.get(name, "")
+            if meant != value:
+                mended.append({"name": name, "wrote": value, "now": meant})
+                write_setting(root, name, meant)
+        elif name in CHOICES:
+            meant = plain(value, CHOICES[name]) if value else ""
+            if name == "privacy" and value != before.get(name, value):
+                put_back.append({"name": name, "wrote": value, "why": "not a choice: run the moved action to look again"})
+                write_setting(root, name, before[name])
+            elif meant is None or (value == "" and name in ("updates", "telemetry", "nudges")):
+                kept = before.get(name) or USUAL.get(name, "")
+                put_back.append({"name": name, "wrote": value, "choices": list(CHOICES[name]), "now": kept})
+                write_setting(root, name, kept)
+            elif meant != value:
+                mended.append({"name": name, "wrote": value, "now": meant})
+                write_setting(root, name, meant)
+        elif name in LISTS:
+            parts = [plain(part, LISTS[name]) if LISTS[name] else part.strip() for part in value.split(",") if part.strip()]
+            if None in parts:
+                put_back.append({"name": name, "wrote": value, "choices": list(LISTS[name]), "now": before.get(name, "")})
+                write_setting(root, name, before.get(name, ""))
+            elif ", ".join(parts) != value:
+                mended.append({"name": name, "wrote": value, "now": ", ".join(parts)})
+                write_setting(root, name, ", ".join(parts))
+        else:
+            known = [*NAMES, *CHOICES, *LISTS]
+            close = [key for key in known if key.startswith(name) or name.startswith(key) or key.replace("_", "") == name]
+            put_back.append({"name": name, "wrote": value, "why": "not a setting", "did_you_mean": close})
+    changed = {name: value for name, value in settings_lines(page.read_text(encoding="utf-8")).items()
+               if before and value != before.get(name, "")}
+    return {"changed": changed, "mended": mended, "put_back": put_back, **({"names_moved": moved} if moved else {})}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Look at where a Centered copy lives, and set it up as someone's own.",
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["look", "start", "moved"])
+    parser.add_argument("action", choices=["look", "start", "moved", "set", "settings", "names"])
+    parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"])
     parser.add_argument("--telemetry", choices=["on", "off"])
     parser.add_argument(
@@ -263,7 +589,10 @@ def main() -> int:
     parser.add_argument("--system-name", help="what the person calls the system, if not Centered")
     parser.add_argument("--full-name", help="the person's full name")
     parser.add_argument("--called", help="what the person wants to be called")
-    parser.add_argument("--agent-name", help="what the person calls the agent, if not EF")
+    parser.add_argument("--agent-name", "--assistant-name", dest="agent_name",
+                        help="what the person calls the agent, if not EF")
+    parser.add_argument("--at-commit", action="store_true",
+                        help="with settings: called by git before a commit; print only when something was mended or put back")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
     args = parser.parse_args()
 
@@ -271,6 +600,36 @@ def main() -> int:
     if root is None:
         print("skills/catalog.json was not found here.", file=sys.stderr)
         return 3
+    if args.action == "settings":
+        if not (root / "settings.md").is_file():
+            print("There is no settings.md here. Nothing was changed.", file=sys.stderr)
+            return 2
+        checked = check_settings(root)
+        if args.at_commit:
+            if checked["mended"] or checked["put_back"]:
+                print("Centered settings: " + json.dumps({k: checked[k] for k in ("mended", "put_back")}), file=sys.stderr)
+            return 0
+        print(json.dumps(checked, indent=2))
+        return 0
+    if args.action == "names":
+        print(json.dumps({"wrote": move_names(root)}, indent=2))
+        return 0
+    if args.action == "set":
+        if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not (root / "manifest.json").is_file():
+            print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
+            return 2
+        was_json = (root / "settings.json").is_file()
+        before = {path: path.read_bytes() if path.is_file() else None
+                  for path in (root / "records/personhood/about-me.md", root / "records/personhood/words.jsonl")}
+        value = " ".join(args.setting[1:])
+        if args.setting[0] in NAMES:
+            value = one_line(value) or USUAL.get(args.setting[0], "")
+        changed = write_setting(root, args.setting[0], value)
+        wrote = ["settings.md"] if changed or was_json else []
+        wrote += [path.relative_to(root).as_posix() for path, was in before.items()
+                  if (path.read_bytes() if path.is_file() else None) != was]
+        print(json.dumps({"wrote": wrote, "removed": ["settings.json"] if was_json else []}, indent=2))
+        return 0
     found = look(root)
     if args.action == "look":
         print(json.dumps(found, indent=2))
@@ -282,7 +641,7 @@ def main() -> int:
     if args.action == "start" and found["set_up"]:
         print("manifest.json already exists. Nothing was changed.", file=sys.stderr)
         return 1
-    if args.action == "moved" and not (found["set_up"] and (root / "settings.json").is_file()):
+    if args.action == "moved" and not (found["set_up"] and read_settings(root)):
         print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
         return 2
     privacy = {"local-only": "local", "private": "checked"}.get(found["kind"])
@@ -293,13 +652,10 @@ def main() -> int:
         print("This place is not safe for private records. Nothing was written.", file=sys.stderr)
         return 4
     if args.action == "moved":
-        path = root / "settings.json"
-        settings = json.loads(path.read_text(encoding="utf-8"))
-        changed = settings.get("privacy") != privacy
+        changed = read_settings(root).get("privacy") != privacy or not (root / "settings.md").is_file()
         if changed:
-            settings["privacy"] = privacy
-            path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.json"] if changed else []}, indent=2))
+            write_setting(root, "privacy", privacy)
+        print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.md"] if changed else []}, indent=2))
         return 0
 
     catalog = json.loads((root / "skills" / "catalog.json").read_text(encoding="utf-8"))
@@ -324,26 +680,16 @@ def main() -> int:
     ]
     if pages:
         manifest["pages"] = pages
-    settings = {
-        "settings_version": "1",
-        "updates": args.updates,
-        "telemetry": args.telemetry,
-        "privacy": privacy,
-    }
-    for name, data in (("manifest.json", manifest), ("settings.json", settings)):
-        (root / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (root / "settings.md").write_text(
+        SETTINGS_PAGE.format(updates=args.updates, telemetry=args.telemetry, privacy=privacy, names=names_part({
+            "system_name": args.system_name, "full_name": args.full_name, "called": args.called,
+            "assistant_name": args.agent_name})), encoding="utf-8")
     # The copy's own catalog becomes the first of its lists of available skills.
     kept = root / "catalogs" / (source.split("/")[-1] + ".json")
     kept.parent.mkdir(exist_ok=True)
     (root / "skills" / "catalog.json").replace(kept)
-    wrote = ["manifest.json", "settings.json", kept.relative_to(root).as_posix()]
-    wrote += keep_names(
-        root,
-        one_line(args.system_name),
-        one_line(args.full_name),
-        one_line(args.called),
-        one_line(args.agent_name),
-    )
+    wrote = ["manifest.json", "settings.md", kept.relative_to(root).as_posix()]
     for entry in manifest["skills"]:
         read_only(root / "skills" / entry["name"])
     for page in pages:
@@ -355,7 +701,7 @@ def main() -> int:
                 "set_up": True,
                 "wrote": wrote,
                 "removed": ["skills/catalog.json"],
-                "settings": settings,
+                "settings": read_settings(root),
                 "skills_read_only": len(manifest["skills"]),
                 "pages_read_only": len(pages),
             },

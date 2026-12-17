@@ -16,9 +16,12 @@
 
 Run from anywhere inside the copy. Prints one JSON object:
 
-    level          "off", "light", "usual" or "more": how much the person
-                   wants to be nudged ("nudges" in settings.json, "usual"
-                   when it is not there)
+    setting        "nudges" in settings.md: "auto" (also when it is not
+                   there), or "off", "light", "usual" or "more"
+    level          the level in force now. With a fixed setting it is that
+                   setting, exactly and always. With "auto" it is the last
+                   "level" line in records/personhood/nudges.jsonl, or
+                   "usual" when there is none.
     without        the kinds they have asked not to get ("nudges_without")
     energy         "low" while the person has said they are worn out and
                    has not said they are better, otherwise "usual"
@@ -37,10 +40,12 @@ Run from anywhere inside the copy. Prints one JSON object:
     last_said      the day the last nudge of any kind was said, or null
     drift          null, or the level to move to now, quietly: the level
                    was turned down or off a good while ago and nothing has
-                   grated since
+                   grated since. Only ever with "auto".
 
-The level is never lost for good. Each change of level is a line in
-records/personhood/nudges.jsonl with "level" and "why":
+A fixed setting is honoured as it stands: "off" means no nudge, ever, and
+nothing drifts. With "auto" the level is never lost for good. Each change
+of level is a line in records/personhood/nudges.jsonl with "level" and
+"why":
 
     why "grated"   a nudge annoyed them and the level went down a step.
                    After eight quiet weeks it drifts back up one step,
@@ -215,13 +220,33 @@ def a_lot(copy: Path, today: datetime.date) -> dict | None:
     return None
 
 
+SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
+
+
+def read_settings(copy: Path) -> dict:
+    """The person's choices: the 'key: value' lines of settings.md. A copy
+    from before that page has them in settings.json."""
+    page = copy / "settings.md"
+    if not page.is_file():
+        try:
+            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
+            return found if isinstance(found, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    found = {}
+    for line in page.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
+        if not match or not match.group(2).strip():
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        found[key] = [part.strip() for part in value.split(",") if part.strip()] if key in SETTING_LISTS else value
+    return found
+
+
 def look(copy: Path, today: datetime.date) -> dict:
-    try:
-        settings = json.loads(read(copy / "settings.json") or "{}")
-    except json.JSONDecodeError:
-        settings = {}
-    level = settings.get("nudges", "usual")
-    level = level if level in ("off", *LEVELS) else "usual"
+    settings = read_settings(copy)
+    setting = settings.get("nudges", "auto")
+    setting = setting if setting in ("auto", "off", *LEVELS) else "auto"
     without = [kind for kind in settings.get("nudges_without", []) if kind in KINDS]
 
     said = []
@@ -239,11 +264,12 @@ def look(copy: Path, today: datetime.date) -> dict:
             said.append((day, row["said"], str(row.get("about", "")).rstrip("/")))
     said.sort()
     last_said = said[-1][0] if said else None
-    result = {"level": level, "without": without, "energy": energy, "say": None, "encouragement": False,
+    changes.sort(key=lambda change: change[0])
+    level = setting if setting != "auto" else (changes[-1][1] if changes else "usual")
+    result = {"setting": setting, "level": level, "without": without, "energy": energy, "say": None, "encouragement": False,
               "keep": [], "picked_up": [], "a_lot": None, "last_said": last_said.isoformat() if last_said else None,
               "drift": None}
-    changes.sort(key=lambda change: change[0])
-    if changes and changes[-1][1] == level:
+    if setting == "auto" and changes:
         day, _, why = changes[-1]
         waited = (today - day).days
         if level == "off":
