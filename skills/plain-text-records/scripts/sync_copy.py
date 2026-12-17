@@ -230,7 +230,7 @@ def join_manifest(here: bytes, there: bytes) -> str | None:
 def from_centered(path: str, published: set[str]) -> bool:
     """Whether a path holds something that comes from Centered, not the person's own."""
     parts = Path(path).parts
-    if path in PAGES or path in {"settings.md", "settings.json", "manifest.json"} or parts[0] == "catalogs":
+    if path in PAGES or path in {"settings.md", "manifest.json"} or parts[0] == "catalogs":
         return True
     if parts[0] == "skills":
         return len(parts) < 3 or parts[1] in published
@@ -380,15 +380,10 @@ SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 
 
 def read_settings(copy: Path) -> dict:
-    """The person's choices: the 'key: value' lines of settings.md. A copy
-    from before that page has them in settings.json."""
+    """The person's choices: the 'key: value' lines of settings.md."""
     page = copy / "settings.md"
     if not page.is_file():
-        try:
-            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
-            return found if isinstance(found, dict) else {}
-        except (OSError, ValueError):
-            return {}
+        return {}
     found = {}
     for line in page.read_text(encoding="utf-8").splitlines():
         match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)

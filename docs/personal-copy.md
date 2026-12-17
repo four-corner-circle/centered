@@ -102,8 +102,7 @@ updates: on
 ```
 
 What the page says is always honoured. A list is written with commas
-between its parts. A copy made before this page existed keeps the same
-choices in `settings.json`, and its next update moves them across.
+between its parts.
 
 | Setting | Values | Meaning |
 |---|---|---|

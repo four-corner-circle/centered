@@ -56,9 +56,8 @@ Run from anywhere inside the copy.
     setup_copy.py set NAME [VALUE]
         Set one of the person's choices in settings.md, leaving every other
         word of the page as it is: "set nudges light", "set checkup_on
-        example-desktop-app, example-phone-app". No VALUE empties it. A
-        copy that still has settings.json from before gets settings.md in
-        its place, with the same choices. Makes no commit.
+        example-desktop-app, example-phone-app". No VALUE empties it. Makes
+        no commit.
 
     setup_copy.py settings
         Check settings.md after the person may have changed it by hand,
@@ -190,72 +189,6 @@ def one_line(value: str | None) -> str | None:
     return value or None
 
 
-def old_names(root: Path) -> dict:
-    """The four names as copies kept them before they moved to settings.md:
-    two lines in the word list and two fields in about-me."""
-    found = {}
-    about = root / "records" / "personhood" / "about-me.md"
-    if about.is_file():
-        head = about.read_text(encoding="utf-8").partition("\n---")[0]
-        for key, value in re.findall(r"^(full_name|called):[ \t]*(.+)$", head, re.MULTILINE):
-            value = value.strip()
-            try:
-                value = json.loads(value) if value.startswith('"') else value.strip("'")
-            except ValueError:
-                pass
-            found[key] = str(value)
-    words = root / "records" / "personhood" / "words.jsonl"
-    if words.is_file():
-        for line in words.read_text(encoding="utf-8").splitlines():
-            try:
-                entry = json.loads(line)
-            except ValueError:
-                continue
-            if isinstance(entry, dict) and entry.get("word"):
-                if entry.get("means") == "name: system":
-                    found["system_name"] = str(entry["word"])
-                elif entry.get("means") == "name: agent":
-                    found["assistant_name"] = str(entry["word"])
-    return found
-
-
-def drop_old_names(root: Path) -> list[str]:
-    """Take the names out of the places they used to be kept. Returns the
-    files changed. A file left with nothing in it is removed."""
-    changed = []
-    about = root / "records" / "personhood" / "about-me.md"
-    if about.is_file():
-        text = about.read_text(encoding="utf-8")
-        head, mark, rest = text.partition("\n---")
-        kept = re.sub(r"^(full_name|called):.*\n?", "", head + "\n", flags=re.MULTILINE).rstrip("\n")
-        if kept != head:
-            fields = [line for line in kept.splitlines()[1:] if line.strip()]
-            if not rest.strip("-\n \t") and all(line.startswith(("name:", "sensitivity:")) for line in fields):
-                about.unlink()
-            else:
-                about.write_text(kept + mark + rest, encoding="utf-8")
-            changed.append(about.relative_to(root).as_posix())
-    words = root / "records" / "personhood" / "words.jsonl"
-    if words.is_file():
-        lines = words.read_text(encoding="utf-8").splitlines()
-        kept_lines = []
-        for line in lines:
-            try:
-                entry = json.loads(line)
-            except ValueError:
-                entry = None
-            if isinstance(entry, dict) and entry.get("means") in ("name: system", "name: agent"):
-                continue
-            kept_lines.append(line)
-        if len(kept_lines) != len(lines):
-            if kept_lines:
-                words.write_text("\n".join(kept_lines) + "\n", encoding="utf-8")
-            else:
-                words.unlink()
-            changed.append(words.relative_to(root).as_posix())
-    return changed
-
-
 def classify(remote: str | None, facts: dict | None, readable: bool = False) -> tuple[str, str]:
     """Decide the kind of place from the remote's address, what GitHub says,
     and whether the remote could be read without signing in."""
@@ -350,15 +283,10 @@ SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 
 
 def read_settings(copy: Path) -> dict:
-    """The person's choices: the 'key: value' lines of settings.md. A copy
-    from before that page has them in settings.json."""
+    """The person's choices: the 'key: value' lines of settings.md."""
     page = copy / "settings.md"
     if not page.is_file():
-        try:
-            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
-            return found if isinstance(found, dict) else {}
-        except (OSError, ValueError):
-            return {}
+        return {}
     found = {}
     for line in page.read_text(encoding="utf-8").splitlines():
         match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
@@ -498,18 +426,9 @@ def names_part(names: dict) -> str:
 def write_setting(root: Path, key: str, value: str) -> bool:
     """Set one line of settings.md, leaving every other word as it is."""
     page = root / "settings.md"
-    old = root / "settings.json"
     if not page.is_file():
-        had = json.loads(old.read_text(encoding="utf-8")) if old.is_file() else {}
-        text = SETTINGS_PAGE.format(updates=had.get("updates", "on"), telemetry=had.get("telemetry", "off"),
-                                    privacy=had.get("privacy", "local"), names=names_part(old_names(root)))
-        page.write_text(text, encoding="utf-8")
-        drop_old_names(root)
-        for name, kept in had.items():
-            if name not in ("settings_version", "updates", "telemetry", "privacy"):
-                write_setting(root, name, ", ".join(kept) if isinstance(kept, list) else str(kept))
-        if old.is_file():
-            old.unlink()
+        page.write_text(SETTINGS_PAGE.format(updates="on", telemetry="off", privacy="local",
+                                             names=names_part({})), encoding="utf-8")
     text = page.read_text(encoding="utf-8")
     line = f"{key}: {value}".rstrip()
     found = re.search(rf"^{re.escape(key)}:[ \t]*.*$", text, re.MULTILINE)
@@ -641,17 +560,11 @@ def main() -> int:
         if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not (root / "manifest.json").is_file():
             print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
             return 2
-        was_json = (root / "settings.json").is_file()
-        before = {path: path.read_bytes() if path.is_file() else None
-                  for path in (root / "records/personhood/about-me.md", root / "records/personhood/words.jsonl")}
         value = " ".join(args.setting[1:])
         if args.setting[0] in NAMES:
             value = one_line(value) or USUAL.get(args.setting[0], "")
         changed = write_setting(root, args.setting[0], value)
-        wrote = ["settings.md"] if changed or was_json else []
-        wrote += [path.relative_to(root).as_posix() for path, was in before.items()
-                  if (path.read_bytes() if path.is_file() else None) != was]
-        print(json.dumps({"wrote": wrote, "removed": ["settings.json"] if was_json else []}, indent=2))
+        print(json.dumps({"wrote": ["settings.md"] if changed else [], "removed": []}, indent=2))
         return 0
     found = look(root)
     if args.action == "look":

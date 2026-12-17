@@ -130,15 +130,10 @@ SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 
 
 def read_settings(copy: Path) -> dict:
-    """The person's choices: the 'key: value' lines of settings.md. A copy
-    from before that page has them in settings.json."""
+    """The person's choices: the 'key: value' lines of settings.md."""
     page = copy / "settings.md"
     if not page.is_file():
-        try:
-            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
-            return found if isinstance(found, dict) else {}
-        except (OSError, ValueError):
-            return {}
+        return {}
     found = {}
     for line in page.read_text(encoding="utf-8").splitlines():
         match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)

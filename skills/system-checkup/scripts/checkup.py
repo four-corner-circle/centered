@@ -137,12 +137,10 @@ def main() -> int:
         if (copy / name).is_file():
             faults[-1]["minutes"] = max(0, int((time.time() - (copy / name).stat().st_mtime) // 60))
 
-    if not (copy / "settings.md").is_file() and not (copy / "settings.json").is_file():
+    if not (copy / "settings.md").is_file():
         fault("unreadable", "settings.md", "the file is missing")
-    for name in ("manifest.json", "settings.json"):
+    for name in ("manifest.json",):
         path = copy / name
-        if name == "settings.json" and not path.is_file():
-            continue
         if not path.is_file():
             fault("unreadable", name, "the file is missing")
             continue

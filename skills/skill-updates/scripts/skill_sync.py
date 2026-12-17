@@ -630,15 +630,10 @@ SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 
 
 def read_settings(copy: Path) -> dict:
-    """The person's choices: the 'key: value' lines of settings.md. A copy
-    from before that page has them in settings.json."""
+    """The person's choices: the 'key: value' lines of settings.md."""
     page = copy / "settings.md"
     if not page.is_file():
-        try:
-            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
-            return found if isinstance(found, dict) else {}
-        except (OSError, ValueError):
-            return {}
+        return {}
     found = {}
     for line in page.read_text(encoding="utf-8").splitlines():
         match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
@@ -1103,13 +1098,6 @@ def main() -> int:
         sources.close()
 
     setter = copy / "skills" / "centered-setup" / "scripts" / "setup_copy.py"
-    if (args.action == "update" and updates_on and (copy / "settings.json").is_file()
-            and not (copy / "settings.md").is_file() and "write_setting" in setter.read_text(encoding="utf-8")):
-        # The person's choices move to a page they can read and change by hand.
-        moved = subprocess.run([sys.executable, str(setter), "set", "updates", settings.get("updates", "on")],
-                               cwd=copy, capture_output=True, text=True)
-        if moved.returncode == 0:
-            result["settings_moved"] = True
     if args.action in {"check", "update"} and not manifest.get("accepted") and "ACCEPTED_PAGE" in setter.read_text(encoding="utf-8"):
         # Set up before acceptance was asked for; centered-setup says what to do.
         result["not_accepted"] = True

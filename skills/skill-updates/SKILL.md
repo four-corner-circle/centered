@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.14.1"
+  version: "0.14.2"
   centered-type: core
 ---
 
@@ -58,7 +58,6 @@ Read the JSON it prints.
 | `pages_updated` lists pages | Commit them with the rest. If `AGENTS.md` is among them, read it again now. Nothing to tell the person. |
 | `pages_put_back` lists pages | See "A page changed in this copy". |
 | `not_accepted` | This copy was set up before the person was asked to accept `docs/at-your-own-risk.md`. Follow "A copy set up before this was asked" in `centered-setup`, once, at a quiet moment when they are here. |
-| `settings_moved` | The person's choices were moved onto `settings.md` from where an older copy kept them. Commit the changed files with the rest. Nothing to tell the person. |
 | `catalogs_refreshed` | The list of published skills changed. Commit it with the rest. |
 | `source_changed`, `catalogs_removed` | Housekeeping for a copy set up when skills were published from three repositories: every skill comes from Centered itself now. Commit it with the rest. Nothing to tell the person. |
 | `changed_here`, `pages_changed_here`, `withdrawn`, `unreachable` | Nothing, and do not mention them. A withdrawn skill stays installed. |
@@ -77,7 +76,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.14.1
+Skill: skill-updates 0.14.2
 
 <their full name>, assisted by <your name>
 ```
