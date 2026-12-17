@@ -43,6 +43,21 @@ Run from anywhere inside the copy. Prints one JSON object:
                    much was begun in the last two weeks ("begun_lately"),
                    when that is a lot
     last_said      the day the last nudge of any kind was said, or null
+    drift          null, or the level to move to now, quietly: the level
+                   was turned down or off a good while ago and nothing has
+                   grated since
+
+The level is never lost for good. Each change of level is a line in
+records/personhood/nudges.jsonl with "level" and "why":
+
+    why "grated"   a nudge annoyed them and the level went down a step.
+                   After eight quiet weeks it drifts back up one step,
+                   as far as "usual".
+    level "off"    a rest, not an ending. After eight weeks it comes back
+                   at "light". Each later "off" rests twice as long as the
+                   one before, up to a year.
+    why "asked"    they asked calmly for "light" or "more" as how they
+                   want it. It stays.
 
 The pace is in weeks and months, never hours and days:
 
@@ -92,6 +107,8 @@ KINDS = ("back", "slow-down", "low-energy", "encouragement", "set-aside")
 STARTED_IS_A_LOT = 5
 BEGUN_IS_A_LOT = 8
 LATELY = 14
+SETTLE = 56
+LONGEST_REST = 364
 
 
 def find_copy(start: Path) -> Path | None:
@@ -220,6 +237,7 @@ def look(copy: Path, today: datetime.date) -> dict:
     without = [kind for kind in settings.get("nudges_without", []) if kind in KINDS]
 
     said = []
+    changes = []
     energy = "usual"
     for row in rows(copy / "records" / "personhood" / "nudges.jsonl"):
         day = day_of(row.get("at", ""))
@@ -227,13 +245,25 @@ def look(copy: Path, today: datetime.date) -> dict:
             continue
         if row.get("energy") in ("low", "usual"):
             energy = row["energy"]
+        if row.get("level") in ("off", *LEVELS):
+            changes.append((day, row["level"], row.get("why", "asked")))
         if row.get("said") in KINDS:
             said.append((day, row["said"], str(row.get("about", "")).rstrip("/")))
     said.sort()
     last_said = said[-1][0] if said else None
     result = {"level": level, "without": without, "energy": energy, "say": None, "encouragement": False,
               "keep": [], "set_aside": [], "picked_up": [], "a_lot": None,
-              "last_said": last_said.isoformat() if last_said else None}
+              "last_said": last_said.isoformat() if last_said else None, "drift": None}
+    changes.sort(key=lambda change: change[0])
+    if changes and changes[-1][1] == level:
+        day, _, why = changes[-1]
+        waited = (today - day).days
+        if level == "off":
+            rest = min(SETTLE * 2 ** (sum(1 for change in changes if change[1] == "off") - 1), LONGEST_REST)
+            if waited >= rest:
+                result["drift"] = "light"
+        elif level == "light" and why != "asked" and waited >= SETTLE:
+            result["drift"] = "usual"
     if level == "off":
         return result
 
