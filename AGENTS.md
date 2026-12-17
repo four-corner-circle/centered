@@ -65,8 +65,8 @@ Look for `manifest.json` at the top of the repository.
    Such a skill may have something to do before you start, or after a
    change, once that change is committed. Do it then. It never holds a
    change up or undoes one.
-6. Once in the conversation, at a quiet moment, follow `skill-updates`
-   and `native-skill-discovery`.
+6. Once in the conversation, at a quiet moment, follow `skill-updates`,
+   `native-skill-discovery` and `nudges`.
 7. If a scheduled task started this conversation and nobody is here,
    follow `system-checkup` for a scheduled run. It says all that such a
    run does.
