@@ -169,10 +169,10 @@
     {
       "name": "privacy-guard",
       "type": "core",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the copy for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.",
       "path": "skills/privacy-guard",
-      "digest": "sha256:ff7efc87b410648b5dc7c935e8913bfc8c3a5ffaeedbbc0f79703f4fe9222893"
+      "digest": "sha256:a65862e61cf730f0248a1cedb4877ccbfb5db6b66af3d3c447879f10ee0bad82"
     },
     {
       "name": "projects",
