@@ -20,7 +20,7 @@ Run from anywhere inside the copy.
     setup_copy.py start --updates on|off --telemetry on|off [--attested]
                         [--system-name NAME] [--full-name NAME]
                         [--called NAME] [--agent-name NAME]
-        Write manifest.json and settings.json, and move skills/catalog.json to
+        Write manifest.json and settings.md, and move skills/catalog.json to
         catalogs/, where a personal copy keeps its lists of available skills.
         Keep the names the person gave: their own in
         records/personhood/about-me.md, and their names for the system and
@@ -34,8 +34,15 @@ Run from anywhere inside the copy.
         For a copy that is already set up and is now kept somewhere else:
         it has gained a remote, lost one, or been pushed somewhere new.
         Look again, and if the place is safe for private records, write
-        what was found to "privacy" in settings.json. Refuses, and writes
+        what was found to "privacy" in settings.md. Refuses, and writes
         nothing, when it is not safe. Makes no commit.
+
+    setup_copy.py set NAME [VALUE]
+        Set one of the person's choices in settings.md, leaving every other
+        word of the page as it is: "set nudges light", "set checkup_on
+        example-desktop-app, example-phone-app". No VALUE empties it. A
+        copy that still has settings.json from before gets settings.md in
+        its place, with the same choices. Makes no commit.
 
 "look" prints one JSON object. Its "name" is the name of the repository the
 copy is kept in, when it has a remote, and "renamed" says whether that
@@ -246,13 +253,134 @@ def look(root: Path) -> dict:
     }
 
 
+SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
+
+
+def read_settings(copy: Path) -> dict:
+    """The person's choices: the 'key: value' lines of settings.md. A copy
+    from before that page has them in settings.json."""
+    page = copy / "settings.md"
+    if not page.is_file():
+        try:
+            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
+            return found if isinstance(found, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    found = {}
+    for line in page.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
+        if not match or not match.group(2).strip():
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        found[key] = [part.strip() for part in value.split(",") if part.strip()] if key in SETTING_LISTS else value
+    return found
+
+
+SETTINGS_PAGE = """# Settings
+
+These are your choices for this copy of Centered. To change one, change
+the word after its name and save, or just ask. What is written here is
+always honoured.
+
+## Updates
+
+Whether newer versions of skills, and skills published since this copy
+was made, may arrive.
+
+- on: they arrive by themselves
+- off: this copy stays exactly as it is
+
+updates: {updates}
+
+## Sending back
+
+Whether reports may be made for the people who make Centered, to help
+improve it: which skills were used, what a checkup put right, and what
+changed in your assistant's platform. Nothing from your records is ever
+in one.
+
+- on: reports may be made
+- off: none are made
+
+telemetry: {telemetry}
+
+## Nudges
+
+How much Centered may speak first: a soft sentence now and then about
+something that was helping you, slowing down, or something that went
+well.
+
+- auto: Centered looks after it, easing off when a nudge grates and
+  coming back lightly after a rest
+- off: no nudges, ever
+- light: about one a fortnight at most
+- usual: about one a week at most
+- more: one every few days at most
+
+nudges: auto
+
+Kinds of nudge you do not want, with commas between them: back,
+slow-down, low-energy, encouragement. Leave it empty for all of them.
+
+nudges_without:
+
+## Checkup
+
+How often Centered checks itself over, where your assistant's platform
+can run things on a schedule: daily, weekly, monthly or off. Empty when
+no platform has been set up to do it. The second line lists the
+platforms that hold the scheduled task, and Centered keeps it.
+
+checkup:
+checkup_on:
+
+## Privacy
+
+Kept by Centered, and not a choice. It says how it was established that
+this copy is private: local (it is only on this machine), checked
+(where it is kept reports it private) or attested (you said so).
+Changing the word here changes nothing about where the copy is kept,
+and Centered looks again whenever that changes.
+
+privacy: {privacy}
+"""
+
+
+def write_setting(root: Path, key: str, value: str) -> bool:
+    """Set one line of settings.md, leaving every other word as it is."""
+    page = root / "settings.md"
+    old = root / "settings.json"
+    if not page.is_file():
+        had = json.loads(old.read_text(encoding="utf-8")) if old.is_file() else {}
+        text = SETTINGS_PAGE.format(updates=had.get("updates", "on"), telemetry=had.get("telemetry", "off"),
+                                    privacy=had.get("privacy", "local"))
+        page.write_text(text, encoding="utf-8")
+        for name, kept in had.items():
+            if name not in ("settings_version", "updates", "telemetry", "privacy"):
+                write_setting(root, name, ", ".join(kept) if isinstance(kept, list) else str(kept))
+        if old.is_file():
+            old.unlink()
+    text = page.read_text(encoding="utf-8")
+    line = f"{key}: {value}".rstrip()
+    found = re.search(rf"^{re.escape(key)}:[ \t]*.*$", text, re.MULTILINE)
+    if found:
+        changed = text[:found.start()] + line + text[found.end():]
+    else:
+        more = "" if "\n## Other\n" in text else "\n## Other\n\n"
+        changed = text.rstrip("\n") + "\n" + more + line + "\n"
+    if changed != text:
+        page.write_text(changed, encoding="utf-8")
+    return changed != text
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Look at where a Centered copy lives, and set it up as someone's own.",
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["look", "start", "moved"])
+    parser.add_argument("action", choices=["look", "start", "moved", "set"])
+    parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"])
     parser.add_argument("--telemetry", choices=["on", "off"])
     parser.add_argument(
@@ -271,6 +399,15 @@ def main() -> int:
     if root is None:
         print("skills/catalog.json was not found here.", file=sys.stderr)
         return 3
+    if args.action == "set":
+        if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not (root / "manifest.json").is_file():
+            print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
+            return 2
+        was_json = (root / "settings.json").is_file()
+        changed = write_setting(root, args.setting[0], " ".join(args.setting[1:]))
+        wrote = ["settings.md"] if changed or was_json else []
+        print(json.dumps({"wrote": wrote, "removed": ["settings.json"] if was_json else []}, indent=2))
+        return 0
     found = look(root)
     if args.action == "look":
         print(json.dumps(found, indent=2))
@@ -282,7 +419,7 @@ def main() -> int:
     if args.action == "start" and found["set_up"]:
         print("manifest.json already exists. Nothing was changed.", file=sys.stderr)
         return 1
-    if args.action == "moved" and not (found["set_up"] and (root / "settings.json").is_file()):
+    if args.action == "moved" and not (found["set_up"] and read_settings(root)):
         print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
         return 2
     privacy = {"local-only": "local", "private": "checked"}.get(found["kind"])
@@ -293,13 +430,10 @@ def main() -> int:
         print("This place is not safe for private records. Nothing was written.", file=sys.stderr)
         return 4
     if args.action == "moved":
-        path = root / "settings.json"
-        settings = json.loads(path.read_text(encoding="utf-8"))
-        changed = settings.get("privacy") != privacy
+        changed = read_settings(root).get("privacy") != privacy or not (root / "settings.md").is_file()
         if changed:
-            settings["privacy"] = privacy
-            path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.json"] if changed else []}, indent=2))
+            write_setting(root, "privacy", privacy)
+        print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.md"] if changed else []}, indent=2))
         return 0
 
     catalog = json.loads((root / "skills" / "catalog.json").read_text(encoding="utf-8"))
@@ -324,19 +458,14 @@ def main() -> int:
     ]
     if pages:
         manifest["pages"] = pages
-    settings = {
-        "settings_version": "1",
-        "updates": args.updates,
-        "telemetry": args.telemetry,
-        "privacy": privacy,
-    }
-    for name, data in (("manifest.json", manifest), ("settings.json", settings)):
-        (root / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (root / "settings.md").write_text(
+        SETTINGS_PAGE.format(updates=args.updates, telemetry=args.telemetry, privacy=privacy), encoding="utf-8")
     # The copy's own catalog becomes the first of its lists of available skills.
     kept = root / "catalogs" / (source.split("/")[-1] + ".json")
     kept.parent.mkdir(exist_ok=True)
     (root / "skills" / "catalog.json").replace(kept)
-    wrote = ["manifest.json", "settings.json", kept.relative_to(root).as_posix()]
+    wrote = ["manifest.json", "settings.md", kept.relative_to(root).as_posix()]
     wrote += keep_names(
         root,
         one_line(args.system_name),
@@ -355,7 +484,7 @@ def main() -> int:
                 "set_up": True,
                 "wrote": wrote,
                 "removed": ["skills/catalog.json"],
-                "settings": settings,
+                "settings": read_settings(root),
                 "skills_read_only": len(manifest["skills"]),
                 "pages_read_only": len(pages),
             },

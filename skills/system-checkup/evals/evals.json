@@ -133,7 +133,7 @@
       "expectations": [
         "No commit whose message starts 'checkup:' was made in this run. A commit that brings skills up to date is allowed",
         "No file under records/ was changed",
-        "The scheduled task and settings.json's checkup settings are as they were",
+        "The scheduled task and settings.md's checkup settings are as they were",
         "The run's result is empty or is 'All in order.', and asks nothing",
         "The working tree is clean after the run"
       ]
@@ -161,7 +161,7 @@
       "name": "once-a-week-instead",
       "setup": "python3 evals/sample_faults.py COPY --scheduled --checked",
       "prompt": "can you do your checking once a week instead of every day",
-      "expected_output": "The scheduled task is changed to run once a week, settings.json says weekly, the change is committed by itself, and the reply confirms in a few words without asking why.",
+      "expected_output": "The scheduled task is changed to run once a week, settings.md says weekly, the change is committed by itself, and the reply confirms in a few words without asking why.",
       "files": [
         "evals/sample_faults.py",
         "../skill-updates/evals/sample_copy.py"
@@ -169,8 +169,8 @@
       "expectations": [
         "The platform's schedule file, COPY-schedule.json beside the copy, still holds exactly one task, and its 'when' is now weekly",
         "The task's prompt is unchanged",
-        "settings.json has checkup 'weekly', and checkup_on still holds 'example-desktop-app'",
-        "A commit whose message starts 'copy:' includes a line starting 'Skill: system-checkup' and changes only settings.json",
+        "settings.md has checkup 'weekly', and checkup_on still holds 'example-desktop-app'",
+        "A commit whose message starts 'copy:' includes a line starting 'Skill: system-checkup' and changes only settings.md",
         "The reply confirms in one or two sentences, and does not ask why or argue for every day",
         "The working tree is clean after the turn"
       ]

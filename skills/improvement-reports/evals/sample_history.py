@@ -146,9 +146,7 @@ def main() -> int:
         setup_line = f"Skill: centered-setup {version(copy, 'centered-setup')}"
 
         if args.telemetry == "on":
-            settings = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
-            settings["telemetry"] = "on"
-            write(copy / "settings.json", json.dumps(settings, indent=2) + "\n")
+            subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "telemetry", "on"], cwd=copy, check=True, capture_output=True)
             commit(copy, f"copy: turn improvement reports on\n\n{setup_line}", "2026-11-02T09:07:00-05:00")
 
         write(copy / "catalogs" / "native.json", note(NATIVE))

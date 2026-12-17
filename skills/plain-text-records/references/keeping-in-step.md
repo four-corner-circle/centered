@@ -110,12 +110,12 @@ the history (see [looking-back.md](looking-back.md)).
 
 Things that come from Centered took the version that was already where
 the copy is kept: a published skill, a list of available skills,
-`settings.json`, one of the first pages. `manifest.json` keeps every
+`settings.md`, one of the first pages. `manifest.json` keeps every
 skill either place lists. Nothing to say.
 
 If a skill or `manifest.json` is listed, follow `skill-updates` at this
 conversation's quiet moment as usual. Its check puts right anything
-that is out of step with what is installed. If `settings.json` is
+that is out of step with what is installed. If `settings.md` is
 listed and this conversation changed a setting, look at whether that
 setting still stands, and set it again if not.
 
