@@ -1,0 +1,58 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# The checks every change must pass before it can become part of Centered:
+# the catalog matches the skills, every skill is a valid Agent Skill and
+# stays under 500 lines, and the Python has no errors.
+#
+# This runs the change's own files with read-only access and no secrets.
+
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    name: Skills and catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install --quiet PyYAML==6.0.5 skills-ref==0.1.1 ruff==0.17.8
+      - name: The catalog matches the skills
+        run: '"$RUNNER_TEMP/tools/bin/python" scripts/build_catalog.py --check'
+      - name: Every skill is a valid Agent Skill
+        run: |
+          failed=0
+          for skill in skills/*/; do
+            "$RUNNER_TEMP/tools/bin/agentskills" validate "$skill" || failed=1
+          done
+          exit "$failed"
+      - name: Every SKILL.md is under 500 lines
+        run: |
+          failed=0
+          for page in skills/*/SKILL.md; do
+            lines=$(wc -l < "$page")
+            if [ "$lines" -ge 500 ]; then
+              echo "::error file=$page::$lines lines. Keep SKILL.md under 500, and move detail into references/."
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: The Python has no errors
+        run: '"$RUNNER_TEMP/tools/bin/ruff" check --select E9,F skills scripts'

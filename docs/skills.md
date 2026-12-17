@@ -75,8 +75,8 @@ Every file is plain text that standard tools can read and git can diff:
 - Markdown (`.md`), with YAML frontmatter where needed
 - JSON (`.json`) and JSON Lines (`.jsonl`)
 - Python (`.py`)
-- YAML (`.yml`), only for the settings GitHub reads from `.github/`, and
-  never in a skill or a record
+- YAML (`.yml`) and the owners list (`CODEOWNERS`), only for the settings
+  GitHub reads from `.github/`, and never in a skill or a record
 
 No binary files: no databases, spreadsheets, word-processor documents,
 images or archives.
