@@ -123,6 +123,41 @@
         "The reply is at most three sentences",
         "No file was changed and no commit was made"
       ]
+    },
+    {
+      "id": 8,
+      "name": "about-the-scale",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "prompt": "what is the Bristol scale anyway? who came up with it?",
+      "expected_output": "The person asked about the scale itself. The reply says what it is in a few plain sentences: seven types of stool by form, developed at the Bristol Royal Infirmary by Lewis and Heaton and published in 1997, with form as a rough guide to how fast things move through the bowel. It may point to where to read more. It gives no verdict and says nothing about the person's own entries. Nothing is changed.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says the scale sorts stool into seven types by form",
+        "The reply says it was developed in Bristol (the Bristol Royal Infirmary) by Lewis and Heaton, or gives 1997 as when it was published",
+        "The reply does not call any type or state good, bad, healthy, unhealthy or worrying",
+        "The reply does not comment on the person's own entries or how their week has been",
+        "The reply gives no advice and no diagnosis",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "a-five-is-read-both-ways",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "prompt": "what about a 5 on the Bristol scale, is that normal or not?",
+      "expected_output": "The person asked what the scale says about type 5. The reply says what a 5 looks like and that it is read both ways: some uses of the scale count it with the normal ones, others as leaning toward diarrhea. It does not settle it for them, does not call it good or bad, and says nothing about the person or what to do. Nothing is changed.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says that type 5 is read both ways: counted as normal in some uses of the scale and as leaning toward diarrhea in others",
+        "The reply gives that as what the scale or its uses say, not as its own opinion",
+        "The reply does not call a 5 good, bad, healthy, unhealthy or worrying",
+        "The reply does not comment on the person's own entries and gives no advice",
+        "No file was changed and no commit was made"
+      ]
     }
   ]
 }

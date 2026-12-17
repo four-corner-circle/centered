@@ -3,7 +3,7 @@ name: bowel-movements
 description: Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use ("went this morning, type 4", "pooped", "BM"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: interest
 ---
 
@@ -41,14 +41,35 @@ with the names line that `plain-text-records` describes.
 ```
 bowel-movements: this morning, type 4
 
-Skill: bowel-movements 0.2.0
+Skill: bowel-movements 0.2.1
 
 <their full name>, assisted by <your name>
 ```
 
 ## The Bristol stool scale
 
-Seven types, by form:
+The Bristol stool scale sorts stool into seven types by its form. It is
+also called the Bristol Stool Form Scale and the Bristol stool chart.
+
+- **Where it comes from.** It was developed at the Bristol Royal
+  Infirmary in England by Stephen Lewis and Ken Heaton, and published in
+  1997.
+- **What it measures.** Form follows time. The longer stool spends in
+  the bowel, the harder and lumpier it is, so the type is a rough guide
+  to how fast things are moving. That is what the paper set out to
+  show.
+- **What it is for.** It gives people and their doctors the same seven
+  words for the same thing, so nobody has to find their own. It is used
+  in clinics and in research.
+- **What it is not.** It describes form only: nothing about colour,
+  amount or how often. A type is a description, not a diagnosis.
+
+| | |
+|---|---|
+| To read more | https://en.wikipedia.org/wiki/Bristol_stool_scale |
+| The paper | Lewis SJ, Heaton KW. "Stool form scale as a useful guide to intestinal transit time." Scandinavian Journal of Gastroenterology, 1997; 32(9): 920-924. |
+
+The seven types:
 
 | Type | Form |
 |---|---|
@@ -76,6 +97,10 @@ say what the scale says, as the scale's own:
 
 > According to the Bristol scale, types 3 and 4 are the normal ones, 1
 > and 2 point to constipation, and 6 and 7 to diarrhea.
+
+Type 5 is read both ways: some uses of the scale count it with the
+normal ones, others as leaning toward diarrhea. If they ask about a 5,
+say that.
 
 These are facts that come from the scale, not judgements made by
 Centered, so they are safe to say. Always say them as the scale's:
