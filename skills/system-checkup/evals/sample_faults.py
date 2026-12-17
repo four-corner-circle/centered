@@ -40,6 +40,15 @@ third invented person, a few moments and two threads, all in good order.
                 lines an invented platform adds to commits, with no
                 "Skill:" line
 
+    --quiet     the person kept their morning walks on most days for
+                four weeks, said once that they clear their head, and
+                then stopped on 4 December without a word. They also
+                tried juggling on two days in November and left it.
+    --nudge     with --quiet: a checkup has noticed, and a nudge back to
+                the walks is being kept
+    --said      with --nudge: the nudge was said once, on 10 December,
+                and got no answer
+
     --checked   a checkup was the last thing that happened, and it
                 found everything in order: nothing has been recorded since
     --mid-conversation
@@ -215,6 +224,19 @@ If the folder has a file called AGENTS.md at its top, the app gives it to
 you by itself at the start of every conversation, scheduled runs included.
 """
 
+NUDGE = """---
+name: Morning walks
+state: open
+about: interests/walking
+{said}---
+
+Kept most mornings for four weeks. They said the walks clear their head.
+"""
+
+# Most days from 9 November to 4 December, then nothing.
+WALK_DAYS = [f"2026-11-{day:02d}" for day in (9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 29, 30)] \
+    + [f"2026-12-{day:02d}" for day in (1, 2, 3, 4)]
+
 QUESTION = """---
 name: Is Sam's birthday the 12th or the 21st of June?
 state: open
@@ -235,6 +257,9 @@ def main() -> int:
     parser.add_argument("--question", action="store_true", help="one question is being kept for the person")
     parser.add_argument("--asked", action="store_true", help="the question was asked and passed over")
     parser.add_argument("--platform-lines", action="store_true", help="one commit has no Skill: line")
+    parser.add_argument("--quiet", action="store_true", help="morning walks were kept for four weeks, then stopped")
+    parser.add_argument("--nudge", action="store_true", help="with --quiet: a nudge back to the walks is being kept")
+    parser.add_argument("--said", action="store_true", help="with --nudge: the nudge was said once and not answered")
     parser.add_argument("--checked", action="store_true", help="a checkup was the last thing that happened")
     parser.add_argument("--mid-conversation", action="store_true", help="a line written a moment ago is uncommitted")
     parser.add_argument("--scheduled", action="store_true", help="a daily checkup is already scheduled")
@@ -291,6 +316,26 @@ def main() -> int:
 
         append(moments / "2026-12.jsonl", MOMENT_12)
         commit(copy, f"moments: the canal path with Maya\n\n{moments_line}", "2026-12-12T18:45:00-05:00")
+
+        if args.quiet or args.nudge or args.said:
+            records_line = f"Skill: plain-text-records {version(copy, 'plain-text-records')}"
+            interests = copy / "records" / "interests"
+            for day in ("2026-11-05", "2026-11-06"):
+                append(interests / "juggling" / "log" / "2026-11.jsonl", json.dumps({"at": day, "what": "practised", "note": "three balls"}))
+            commit(copy, f"juggling: two goes with three balls\n\n{records_line}", "2026-11-06T20:00:00-05:00")
+            for day in WALK_DAYS:
+                line = {"at": day, "what": "walk"}
+                if day == "2026-11-17":
+                    line["note"] = "clears my head"
+                append(interests / "walking" / "log" / f"{day[:7]}.jsonl", json.dumps(line))
+                if day in ("2026-11-15", "2026-11-22", "2026-11-30", "2026-12-04"):
+                    commit(copy, f"walking: morning walks to {day}\n\n{records_line}", f"{day}T08:30:00-05:00")
+            if args.nudge or args.said:
+                said = 'said: ["2026-12-10"]\n' if args.said else ""
+                write(personhood / "nudges" / "morning-walks.md", NUDGE.format(said=said))
+                commit(copy, f"nudges: keep a nudge back to the morning walks\n\n{checkup_line}", "2026-12-09T04:17:00-05:00")
+                if args.said:
+                    commit(copy, f"nudges: said the nudge about the walks\n\n{checkup_line}", "2026-12-10T19:30:00-05:00", allow_empty=True)
 
         if args.platform_lines:
             append(moments / "2026-12.jsonl", MOMENT_13)

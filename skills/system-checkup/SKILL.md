@@ -1,9 +1,9 @@
 ---
 name: system-checkup
-description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
+description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about, and when a nudge kept in records/personhood/nudges could be said.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -136,7 +136,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.4.1
+Skill: system-checkup 0.5.0
 
 <their full name>, assisted by <your name>
 ```
@@ -186,6 +186,68 @@ I wrote down both: the 3rd in November and the 30th in December.
 - When they answer, or say the answer without being asked, put the
   record right, set the question to `done`, and thank them in a word.
   One commit.
+
+## What has gone quiet
+
+A person can keep something every day for a month and lose it over one
+busy weekend, without ever deciding to stop. `plain-text-records` says
+what a nudge back is and how it is worded ("A nudge back"). This is
+where one is noticed and kept.
+
+On every checkup, asked for or scheduled, after the steps above:
+
+```bash
+python3 skills/system-checkup/scripts/gone_quiet.py
+```
+
+It lists each interest that was kept steadily and then stopped, and
+beside each the nudge already kept about it, if there is one.
+Something tried for a day or two is never listed. Without a shell, look
+for the same thing by eye: lines on most days or most weeks for three
+weeks or more, then nothing for a good while.
+
+For each one listed whose `nudge` is `null`, keep one in
+`records/personhood/nudges/<id>.md`:
+
+```markdown
+---
+name: Morning walks
+state: open
+about: interests/walking
+---
+
+Kept most days through November. They said the walks cleared their head.
+```
+
+The body says why it seemed to help, in their words where they gave
+any. The numbers the script prints are never written down or said.
+
+Whatever is done to a nudge is committed under `nudges:`, never
+`checkup:`, with this skill's `Skill:` line as always. The last commit
+that starts `checkup:` marks how far the history has been read, and a
+nudge said in the middle of an ordinary conversation must not move
+that mark.
+
+- **Saying it.** One in a conversation at most, worded as
+  `plain-text-records` describes, never in the same conversation as a
+  question from the section above, and never on a scheduled run, when
+  nobody is there. Add the day to `said`, a list of dates, and commit.
+- **They pick it back up**, or have already started again by
+  themselves: `done`.
+- **"Not any more", "I dropped that":** `cancelled`. Say "Fine." and
+  nothing else. Never nudge about that thing again, however long it was
+  kept. Dropping something is theirs to do, and needs no reason.
+- **"Not now", or no answer:** it stays `open`. Say it again no sooner
+  than a week after the first time, two weeks after the second and a
+  month after the third. After that, set it to `paused` and let it rest
+  until they bring the thing up themselves.
+- **Two open at most.** A third waits for a later checkup.
+- **If they ask for no nudges at all**, keep that as a standing
+  instruction of theirs, as `centered-setup` describes, set every nudge
+  to `cancelled` and keep no more.
+
+A nudge is not a question. A question about a fault in the records is
+still asked once and never again.
 
 ## Replying
 
@@ -237,7 +299,7 @@ Leave everything else as the platform gives it. Then note it in
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.4.1
+Skill: system-checkup 0.5.0
 
 <their full name>, assisted by <your name>
 ```
@@ -268,12 +330,16 @@ Nobody is there. The run looks, mends and leaves.
    what it would have said to the person.
 3. If `since` is 0 and `faults` is empty, nothing has been recorded
    since the last checkup: make no checkup commit, say nothing, and go
-   straight to the last step.
+   straight to step 5.
 4. Otherwise go on to the checkup's step 3, put things right as
    always, and leave the mark described under Gotchas. Leave it even
    when something was left for the next run: the mark says how far the
    history has been read.
-5. **Push last.** Whatever the run did, end it with the same script and
+5. **Look for what has gone quiet**, as "What has gone quiet" says, on
+   every run, and most of all on one with nothing new: nothing new is
+   what quiet looks like. Keep a nudge for each, in a commit of its own
+   (`nudges: keep a nudge back to the morning walks`). Say none.
+6. **Push last.** Whatever the run did, end it with the same script and
    `push`. A fix that stays where the run happened is not in the
    person's copy, and the next conversation would start without it.
 
@@ -281,7 +347,8 @@ Nobody is there. The run looks, mends and leaves.
   fault whose `minutes` is under 60 is not touched: a conversation may be
   in the middle of it. The next run sees to it.
 - **Ask nothing.** A question only the person can answer is kept as
-  always, for when its subject comes up.
+  always, for when its subject comes up. A nudge is kept the same way,
+  for a calm moment in a conversation.
 - **Say nothing.** If the platform wants a result, it is "All in order."
 - **One thing is said.** If the checkup's step 1 finds the copy is no
   longer private, that is the run's whole result, in plain words, and

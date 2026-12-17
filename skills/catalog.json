@@ -40,10 +40,10 @@
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:c8215766b3e0b5708aabaa3d1c72a1880dd8f3e329173663fab9aba5af5e3cc8"
+      "digest": "sha256:3b84fe4560f6593c343fe6edd5f526dec35e13ee6c736728f574ff53452fe60d"
     },
     {
       "name": "food",
@@ -153,10 +153,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "0.9.1",
+      "version": "0.10.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:8da29bc407a03ccff982694faa68356bd56a55c8b8fbfd6bb6583915d058c080"
+      "digest": "sha256:fe7afcf90364c0a58374adea05761260e7c2df5cf41fdc466909c2790e84e586"
     },
     {
       "name": "plans",
@@ -204,10 +204,10 @@
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:4d43762582cb55f62e1506b517cbda49f5daf0b6b57b2c7aa6d2e2592330a794"
+      "digest": "sha256:2558fbd434148925b30cb8538364ae318e22a95f9d25b01e348dd68beb987ff2"
     },
     {
       "name": "skill-updates",
@@ -228,10 +228,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.4.1",
-      "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
+      "version": "0.5.0",
+      "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about, and when a nudge kept in records/personhood/nudges could be said.",
       "path": "skills/system-checkup",
-      "digest": "sha256:32f58006ef21405b91e0cda1c5191c68400553494bdccc41ce39fc77e3a461fe"
+      "digest": "sha256:e8e82f2ea950a1f36be4a56287b3d605805af4a848134d96783fa0eb116a021e"
     },
     {
       "name": "task-rhythms",

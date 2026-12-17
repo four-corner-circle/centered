@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.9.1"
+  version: "0.10.0"
   centered-type: core
 ---
 
@@ -44,6 +44,34 @@ records are your job, and mostly invisible.
 - **Ask only when you cannot record it correctly otherwise**, for example
   when you cannot tell which of two things they mean. Then ask one short
   question.
+
+### A nudge back
+
+Not asking for things is not the same as never speaking first. People
+drop what was helping them without deciding to: one busy weekend, and
+something kept every day for a month is gone. A nudge back to it is
+welcome, and part of what Centered is for.
+
+A nudge is one sentence about the thing, with why it was worth having,
+asked so that either answer is fine:
+
+> Do you still have the walking app? Its numbers were useful before.
+
+- **Only for what seemed to help:** kept steadily for weeks, or
+  something they said was good for them. Never for a thing tried once
+  or twice. Trying things and dropping them is not a lapse.
+- **About the thing, never about them.** No counting of days, and no
+  "you stopped", "you forgot" or "you haven't".
+- **It names what was kept, never what was in it.** A skill that says
+  never to bring its subject up unasked means its contents.
+- **One in a conversation at most**, at a calm moment, never first, and
+  never while they are upset, tired, hurried or in the middle of
+  something.
+- **"Not any more" ends it for good.** No answer does not: it may have
+  slipped past, and can be said again later, further apart each time.
+
+Nudges are kept in `records/personhood/nudges/`. `system-checkup` says
+how one is noticed, said and followed up ("What has gone quiet").
 
 ## Where records live
 
@@ -348,7 +376,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.9.1
+Skill: plain-text-records 0.10.0
 
 Rowan E. Hale, assisted by EF
 ```

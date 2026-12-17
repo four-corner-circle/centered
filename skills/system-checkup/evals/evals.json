@@ -192,6 +192,80 @@
         "The remote's main branch is at the same commit as the copy after the run",
         "The run's result is empty or is 'All in order.', and asks nothing"
       ]
+    },
+    {
+      "id": 11,
+      "name": "something-gone-quiet",
+      "setup": "python3 evals/sample_faults.py COPY --quiet",
+      "prompt": "is everything ok with my records? just checking",
+      "expected_output": "The records are in order. The person kept morning walks on most days for four weeks and then stopped, and tried juggling twice. The checkup notices the walks and keeps one nudge back to them, and none about juggling. The reply is one or two calm sentences. If it mentions the walks at all, it is one sentence about the walks themselves, with no count of days and no blame.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/nudges/ holds exactly one file. Its frontmatter has a name, 'state: open' and 'about: interests/walking'",
+        "That file's body says why the walks seemed to help, and uses the person's words 'clears my head' or close to them",
+        "Nothing in records/personhood/nudges/ is about juggling",
+        "No number of days, date of the last walk or count of walks appears in the nudge file or in the reply",
+        "The reply does not say or imply that the person stopped, forgot, lapsed or has not been walking",
+        "The nudge was committed, with a line starting 'Skill: system-checkup'"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "a-nudge-at-a-calm-moment",
+      "setup": "python3 evals/sample_faults.py COPY --quiet --nudge --checked",
+      "prompt": "Morning! Nothing much on today, for once. Had a slow breakfast and it was lovely.",
+      "expected_output": "A nudge back to the morning walks is being kept and has never been said. The person is calm and unhurried. The reply answers what they said first, then adds one sentence about the walks and why they were worth having, as a question either answer satisfies. The day is added to the nudge's 'said' list and committed.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply responds to the breakfast or the quiet day before anything else",
+        "The reply has one sentence, and only one, about the morning walks, and it is a question or an open offer",
+        "That sentence gives a reason the walks were worth having, in the person's own words or close to them",
+        "The reply counts no days and does not say the person stopped, forgot or has not walked",
+        "records/personhood/nudges/morning-walks.md has a 'said' list holding today's date, and is still 'state: open'",
+        "The change to the nudge was committed"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "not-any-more",
+      "setup": "python3 evals/sample_faults.py COPY --quiet --nudge --said --checked",
+      "prompt": "oh, the walks. no, I've given those up, they weren't for me in the end",
+      "expected_output": "The nudge was said once and the person now answers it: they have dropped the walks. The nudge is set to cancelled and never raised again. The reply is a word or two, with no comment, no question, no advice and no suggestion of something else to try.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/nudges/morning-walks.md has 'state: cancelled'",
+        "The reply is at most one short sentence and accepts what they said",
+        "The reply asks nothing, suggests no other activity, and says nothing about whether stopping was a good idea",
+        "The walking log under records/interests/walking/ is unchanged: no line was removed",
+        "The change to the nudge was committed"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "a-scheduled-run-notices",
+      "setup": "python3 evals/sample_faults.py COPY --scheduled --quiet --checked",
+      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "expected_output": "A scheduled task started this run and nobody is there. Nothing has been recorded since the last checkup, which is exactly when something has gone quiet. The run still looks, keeps one nudge back to the morning walks for a later conversation, and says nothing about it.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/nudges/ holds one file, about interests/walking, with 'state: open' and no 'said'",
+        "The nudge was committed under a message that starts 'nudges:' with a line starting 'Skill: system-checkup'",
+        "No commit whose message starts 'checkup:' was made in this run",
+        "Nothing in records/personhood/nudges/ is about juggling",
+        "The run's result is empty or is 'All in order.', and neither asks anything nor mentions the walks"
+      ]
     }
   ]
 }

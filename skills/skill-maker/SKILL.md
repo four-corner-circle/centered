@@ -3,7 +3,7 @@ name: skill-maker
 description: Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on ("always put how I met them first", "can you keep my bakes the same way each time", "make me something for tracking X"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.1"
+  version: "0.4.0"
   centered-type: core
 ---
 
@@ -50,20 +50,25 @@ Make it there and then, and use it on the message that asked for it.
 
 Sometimes the same kind of thing keeps arriving (a fifth bake, a fourth
 run) and each one is being written down from scratch. A skill would keep
-them steady. Offer once, at the end of the reply, in one sentence that is
-easy to ignore:
+them steady. Offer at the end of the reply, in one sentence that is easy
+to ignore:
 
 > Kept. If you'd like, I can start keeping bakes the same way each time so
 > they're easier to look back on.
 
 - **Three or more** records of the same kind with no skill for them, and
   not before.
-- **Once per idea, ever.** Before offering, read
-  `records/personhood/skill-ideas.jsonl`. If the idea has a line, say
-  nothing, whatever its state.
+- **Look first.** Before offering, read
+  `records/personhood/skill-ideas.jsonl`. If the idea has a line at
+  `done`, `cancelled` or `paused`, say nothing. A no is for good.
 - **One offer in a conversation at most**, and none when the person is
   upset, tired, in a hurry or in the middle of something hard.
-- **No answer means no.** Do not ask again or mention it later.
+- **No answer is not a no.** An offer can slip past someone whose
+  attention is elsewhere. If the same kind of thing keeps arriving,
+  offer again as a nudge, the way `plain-text-records` describes ("A
+  nudge back"): no sooner than two weeks after the last time, and three
+  times in all. Then set the line to `paused` and leave it unless they
+  bring it up.
 - **Not the word "skill"** unless they use it. Say what would be different
   for them.
 
@@ -75,8 +80,9 @@ Record the offer in the same commit as the news it came with:
 
 The states are the six in `plain-text-records`: `open` while the offer
 stands, `done` (with `"skill": "<name>"`) when they say yes and the skill
-is made, `cancelled` when they say no. A line left at `open` is also a
-no.
+is made, `cancelled` when they say no, and `paused` after a third offer
+with no answer. Each later offer adds its day to `"offered"`, a list of
+dates, on the same line.
 
 The record they just gave is kept either way. An offer never holds it up.
 
@@ -110,7 +116,7 @@ the layout to copy and what makes a small skill work.
    Asked for bakes to be kept the same way each time. Nothing installed
    or available covers baking.
 
-   Skill: skill-maker 0.3.1
+   Skill: skill-maker 0.4.0
 
    <their full name>, assisted by <your name>
    ```
@@ -181,7 +187,7 @@ they say they mean to offer the change back to Centered.
 
    A task with no day now sorts after the ones that have one.
 
-   Skill: skill-maker 0.3.1
+   Skill: skill-maker 0.4.0
 
    <their full name>, assisted by <your name>
    ```
