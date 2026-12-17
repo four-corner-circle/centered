@@ -80,16 +80,18 @@ one commit, and the history keeps them. See
 `settings.md` holds the person's choices that cut across skills. It is a
 page meant to be read and changed by hand as well as by asking: each
 choice is one line, a name and a value, under a few plain words that say
-what it is and what each value means.
+what it is and what each value means. Each choice is headed by the
+question the person was asked at setup, and the page opens by saying how
+to change something: ask, or change the word after the colon.
 
 ```
-## Updates
+## Shall skills keep themselves up to date?
 
-Whether newer versions of skills, and skills published since this copy
-was made, may arrive.
+Skills are the small sets of instructions Centered works from. They get
+better over time, and new ones are published.
 
-- on: they arrive by themselves
-- off: this copy stays exactly as it is
+- on: improvements and new skills arrive by themselves, quietly
+- off: this copy stays exactly as it is until you say otherwise
 
 updates: on
 ```

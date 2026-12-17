@@ -276,71 +276,92 @@ def read_settings(copy: Path) -> dict:
     return found
 
 
-SETTINGS_PAGE = """# Settings
+SETTINGS_PAGE = """# Your settings
 
-These are your choices for this copy of Centered. To change one, change
-the word after its name and save, or just ask. What is written here is
-always honoured.
+This page holds your choices for this copy of Centered. Nothing here can
+break anything, and nothing here is urgent.
 
-## Updates
+**To change something**, do either of these:
 
-Whether newer versions of skills, and skills published since this copy
-was made, may arrive.
+- Ask. "Stop updating things" or "nudge me less" is enough.
+- Or change it here yourself: find the line that looks like
+  `name: value`, change the word after the colon, and save.
 
-- on: they arrive by themselves
-- off: this copy stays exactly as it is
+Each choice below starts with the question you were asked when this
+copy was set up, then the answers you can give, then your answer.
+Whatever this page says is what happens.
+
+## Shall skills keep themselves up to date?
+
+Skills are the small sets of instructions Centered works from. They get
+better over time, and new ones are published.
+
+- on: improvements and new skills arrive by themselves, quietly
+- off: this copy stays exactly as it is until you say otherwise
 
 updates: {updates}
 
-## Sending back
+## May a short summary go back to the people who make Centered?
 
-Whether reports may be made for the people who make Centered, to help
-improve it: which skills were used, what a checkup put right, and what
-changed in your assistant's platform. Nothing from your records is ever
-in one.
+It says which skills were used and where one fell short, so they can be
+improved. It never holds your records, names or words, and you keep a
+copy of anything sent.
 
-- on: reports may be made
-- off: none are made
+- on: a summary may be made now and then
+- off: nothing leaves
 
 telemetry: {telemetry}
 
-## Nudges
+## How much should Centered speak first?
 
-How much Centered may speak first: a soft sentence now and then about
-something that was helping you, slowing down, or something that went
-well.
+Now and then Centered may say one soft sentence without being asked:
+about something that was helping you, about slowing down, or about
+something that went well. This was not asked at set-up. It starts on
+auto.
 
-- auto: Centered looks after it, easing off when a nudge grates and
-  coming back lightly after a rest
-- off: no nudges, ever
-- light: about one a fortnight at most
-- usual: about one a week at most
-- more: one every few days at most
+- auto: Centered looks after it for you
+- off: never
+- light: about once a fortnight at most
+- usual: about once a week at most
+- more: every few days at most
 
 nudges: auto
 
-Kinds of nudge you do not want, with commas between them: back,
-slow-down, low-energy, encouragement. Leave it empty for all of them.
+If there are kinds you would rather not get, name them on the next
+line with commas between them. The kinds are: back (back to something
+that was helping), slow-down, low-energy (one small thing when you are
+worn out) and encouragement. Leave it empty to get all of them.
 
 nudges_without:
 
-## Checkup
+## How often should Centered check itself over?
 
-How often Centered checks itself over, where your assistant's platform
-can run things on a schedule: daily, weekly, monthly or off. Empty when
-no platform has been set up to do it. The second line lists the
-platforms that hold the scheduled task, and Centered keeps it.
+Where your assistant can run things on a schedule, Centered tidies its
+own files between conversations. You do not have to do anything.
+
+- daily, weekly or monthly
+- off: only when you ask
+- empty: not set up anywhere yet
 
 checkup:
+
+Centered fills in the next line itself. It lists where that schedule
+lives.
+
 checkup_on:
 
-## Privacy
+## Where this copy is kept
 
-Kept by Centered, and not a choice. It says how it was established that
-this copy is private: local (it is only on this machine), checked
-(where it is kept reports it private) or attested (you said so).
-Changing the word here changes nothing about where the copy is kept,
-and Centered looks again whenever that changes.
+This one is not a choice. Centered writes down how it knows this copy
+is private:
+
+- local: it is only on this machine
+- checked: the place it is kept says it is private
+- attested: you said it is private and secure
+
+Changing the word here does not move anything or make anything public
+or private. Centered looks again whenever where the copy is kept
+changes.
 
 privacy: {privacy}
 """
