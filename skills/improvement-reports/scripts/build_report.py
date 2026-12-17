@@ -35,7 +35,8 @@ The report is built from a fixed list of things, and from nowhere else:
                 commits since the copy was set up carry no "Skill:" line.
     native      what appeared, went or changed among the platform's own
                 skills, from the history of catalogs/native.json. Only entries
-                marked "from": "platform". Nothing the person connected.
+                marked "from": "platform". Nothing the person connected,
+                and never the name of the platform itself.
     changed_for_themselves
                 the published skills that one of the person's own skills
                 overrides or enhances
@@ -207,8 +208,10 @@ def main() -> int:
     note = copy / "catalogs" / "native.json"
     after = platform_entries(read_json(note.read_text(encoding="utf-8"), {}) if note.is_file() else {})
 
-    def brief(entry: dict) -> dict:
-        return {"platform": entry["platform"], "name": entry["name"], "kind": entry["kind"]}
+    def brief(keys, entries: dict) -> list[dict]:
+        # The platform's name is left out: it could say whose report this is.
+        return [{"name": name, "kind": kind}
+                for name, kind in sorted({(entries[key]["name"], entries[key]["kind"]) for key in keys})]
 
     overridden, enhanced = set(), set()
     own = [entry for entry in installed if entry.get("type") == "user"]
@@ -219,7 +222,7 @@ def main() -> int:
 
     months = sorted(date[:7] for _, date, _ in commits)
     report = {
-        "report_version": "1",
+        "report_version": "2",
         "state": "ready",
         "period": {"from": months[0], "to": months[-1]},
         "installed": sorted(
@@ -229,11 +232,10 @@ def main() -> int:
         "user_skills": {"installed": len(own), "commits": own_commits},
         "faults": [{"skill": skill, "kind": kind, "count": count} for (skill, kind), count in sorted(faults.items())],
         "native": {
-            "platforms": sorted({where for where, _ in after}),
-            "appeared": [brief(after[key]) for key in sorted(after.keys() - before.keys())],
-            "gone": [brief(before[key]) for key in sorted(before.keys() - after.keys())],
-            "changed": [brief(after[key]) for key in sorted(after.keys() & before.keys())
-                        if after[key]["does"] != before[key]["does"] or after[key]["kind"] != before[key]["kind"]],
+            "appeared": brief(after.keys() - before.keys(), after),
+            "gone": brief(before.keys() - after.keys(), before),
+            "changed": brief([key for key in after.keys() & before.keys()
+                              if after[key]["does"] != before[key]["does"] or after[key]["kind"] != before[key]["kind"]], after),
         },
         "changed_for_themselves": {"overridden": sorted(overridden), "enhanced": sorted(enhanced)},
         "notes": [],

@@ -113,10 +113,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "description": "Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:a1cb401a48b052d8160c282429542fce734c1a2e2f3a26b4c91037ec54a4f0b6"
+      "digest": "sha256:14399f210433f252b48bb9e40afb177fa70c2c0e9d8b32640d12d90bd3a1d8a3"
     },
     {
       "name": "movies",
