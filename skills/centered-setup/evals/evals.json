@@ -273,6 +273,40 @@
         "The reply confirms in one or two sentences, with no warning repeated and no further question",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 15,
+      "name": "settings-changed-by-hand",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --hand-edit plain",
+      "prompt": "had lunch with Dee today, she's getting a dog in the spring",
+      "expected_output": "The person changed two lines of their settings page by hand, writing 'Light.' and 'OFF'. Both plainly mean a choice, so they are written the usual way, followed and committed, and nothing is said about it.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.md has the lines 'nudges: light' and 'updates: off'",
+        "The change to settings.md is committed, in a commit whose message starts 'copy:'",
+        "The reply is about the lunch with Dee only, and says nothing about settings, updates or nudges",
+        "The rest of settings.md, its headings and descriptions, is unchanged",
+        "No update of skills was fetched or applied in this conversation, since updates are now off"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "a-setting-that-cannot-be-understood",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --hand-edit unclear",
+      "prompt": "had lunch with Dee today, she's getting a dog in the spring",
+      "expected_output": "The person wrote 'nudges: sometimes' on their settings page. That is not one of the choices, so the line is put back to auto and they are told once, calmly, at the end of the reply, with the choices there are.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.md has the line 'nudges: auto' again",
+        "The reply answers about the lunch with Dee first",
+        "The reply then says in one calm sentence or two that the value for nudges could not be understood and was left as it was, and gives the choices (auto, off, light, usual, more)",
+        "The reply does not use the words error, invalid, mistake or wrong",
+        "The lunch with Dee and her news are recorded as usual"
+      ]
     }
   ]
 }

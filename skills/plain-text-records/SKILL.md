@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.9.2"
+  version: "0.9.3"
   centered-type: core
 ---
 
@@ -348,7 +348,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.9.2
+Skill: plain-text-records 0.9.3
 
 Rowan E. Hale, assisted by EF
 ```
@@ -422,6 +422,7 @@ anything from you.
 | It prints | What to do |
 |---|---|
 | `"remote": false` | Nothing. The copy lives only here. |
+| `"settings_edited": true`, beside anything else | The person changed their settings page by hand. Check it before going by it, as `centered-setup` says ("Changing a choice later"). |
 | only `branch`, `pulled`, `records_changed`, `merged`, `"pushed": true` | Nothing. Trust no record you read before the run: read it again when you need it. |
 | `skills_changed` or `pages_changed` | Read again any of those you had already read in this conversation, before going on. |
 | `"reached": false` | Work from what is here, and commit as always. Tell the person once in the conversation, in a few words at the end of a reply, that you could not reach where their copy is kept and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. |

@@ -406,15 +406,20 @@ def main() -> int:
         return 1
 
     result: dict = {}
+    # The person may have changed their settings page by hand since the last conversation.
+    edited: dict = {}
+    if args.action == "pull" and subprocess.run(["git", "status", "--porcelain", "--", "settings.md"], cwd=copy,
+                                                capture_output=True, text=True).stdout.strip():
+        edited = {"settings_edited": True}
     try:
         remotes = text(git(copy, "remote")).split()
         if not remotes:
-            print(json.dumps({"remote": False}, indent=2))
+            print(json.dumps({"remote": False, **edited}, indent=2))
             return 0
         remote = "origin" if "origin" in remotes else remotes[0]
         settings = read_settings(copy)
         if settings.get("privacy") == "local":
-            print(json.dumps({"look_again": True}, indent=2))
+            print(json.dumps({"look_again": True, **edited}, indent=2))
             return 0
 
         branch = text(git(copy, "symbolic-ref", "--quiet", "--short", "HEAD", check=False))
@@ -501,7 +506,7 @@ def main() -> int:
 
     if args.action == "pull":
         protect(copy)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps({**result, **edited}, indent=2, ensure_ascii=False))
     return 0
 
 

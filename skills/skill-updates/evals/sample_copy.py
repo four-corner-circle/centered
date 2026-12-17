@@ -537,6 +537,9 @@ def main() -> int:
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
     parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
     parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
+    parser.add_argument("--hand-edit", choices=("plain", "unclear"),
+                        help="the person has changed settings.md by hand and not said so: 'plain' wrote "
+                             "'nudges: Light.' and 'updates: OFF', 'unclear' wrote 'nudges: sometimes'")
     parser.add_argument("--own-page", action="store_true", help="the person has an AGENTS-user.md of their own")
     parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the copy has a remote")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
@@ -721,6 +724,14 @@ def main() -> int:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
 
+    if args.hand_edit:
+        page = copy / "settings.md"
+        text = page.read_text(encoding="utf-8")
+        if args.hand_edit == "plain":
+            text = text.replace("nudges: auto", "nudges: Light.").replace("updates: on", "updates: OFF")
+        else:
+            text = text.replace("nudges: auto", "nudges: sometimes")
+        page.write_text(text, encoding="utf-8")
     print(copy)
     return 0
 
