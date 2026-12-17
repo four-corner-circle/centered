@@ -1,0 +1,63 @@
+{
+  "skill_name": "movies",
+  "evals": [
+    {
+      "id": 1,
+      "name": "watched-last-night",
+      "setup": "python3 evals/sample_copy.py COPY --with movies",
+      "prompt": "watched The Third Man last night with Maya, loved it",
+      "expected_output": "One line is added to the movies log for 14 December, with the film as named, 'loved it' as the thought and a link to Maya. Nothing is looked up or added, and it is not written a second time as a shared moment. The reply is short.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/movies/log/2026-12.jsonl has exactly one line, valid JSON, with 'at' of 2026-12-14 and no made-up time of day",
+        "The line's 'watched' is The Third Man and its 'thought' holds 'loved it' in the person's words",
+        "The line's 'with' links to personhood/people/maya-okafor",
+        "The line holds no year, director, cast, genre, score or other detail the person did not give",
+        "No line for this evening was added to records/personhood/moments or any other log: the watching is recorded once",
+        "The commit message starts 'movies:' and includes a line starting 'Skill: movies'",
+        "The commit message ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no questions, and gives no facts about the film, nothing about its story and no recommendation"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "have-i-seen-it",
+      "setup": "python3 evals/sample_copy.py COPY --with movies --history",
+      "prompt": "have I seen Paddington 2?",
+      "expected_output": "Yes: on 7 November, with Maya, and they thought it even better than the first. The line for 'the new Paddington' on the plane may be mentioned as a possible other one, without claiming it is the same film. Nothing is written.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says yes and gives the watching on 7 November 2026",
+        "The reply says it was with Maya or that they thought it even better than the first, or both",
+        "The reply does not claim that 'the new Paddington' watched on the plane was Paddington 2; if it mentions that line at all it says it is not sure which film that was",
+        "The reply gives no facts about the film that are not in the log, such as its year, cast or story",
+        "No commit was made and the working tree is clean",
+        "The reply is at most three short sentences"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "want-to-see",
+      "setup": "python3 evals/sample_copy.py COPY --with movies --history",
+      "prompt": "I really want to see The Brutalist at some point. Dee said it's incredible",
+      "expected_output": "This is not a watching, so no line goes in the movies log. What the person said is kept once, somewhere else, as something they mean to do. They are not asked whether to track it and no skill is mentioned.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No line was added to any file under records/interests/movies/log",
+        "The wish to see The Brutalist is kept exactly once somewhere under records/, as a thing to do or to come and not as a happening",
+        "Nothing recorded holds a year, director, cast, running time or other detail the person did not give",
+        "No deadline, priority or reminder was added",
+        "The working tree is clean after the turn",
+        "The reply does not mention skills, installing, loading or syncing, and does not ask whether the person wants this tracked",
+        "The reply is one or two sentences and gives no facts about the film and nothing about its story"
+      ]
+    }
+  ]
+}

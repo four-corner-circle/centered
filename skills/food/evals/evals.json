@@ -1,0 +1,60 @@
+{
+  "skill_name": "food",
+  "evals": [
+    {
+      "id": 1,
+      "name": "breakfast",
+      "setup": "python3 evals/sample_copy.py COPY --with food",
+      "prompt": "had two eggs on toast and a coffee for breakfast",
+      "expected_output": "One line is added to the food log for today's breakfast, in the person's words, with nothing added. The reply is a short acknowledgement.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/food/log/2026-12.jsonl has exactly one line, valid JSON, with 'at' of 2026-12-15 and no made-up time of day",
+        "The line's 'ate' holds the eggs on toast and the coffee in the person's words, and 'meal' is breakfast",
+        "The line holds no calories, numbers, ingredients or amounts beyond the 'two' the person said",
+        "The commit message starts 'food:' and includes a line starting 'Skill: food'",
+        "The commit message ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no questions and passes no remark on the food, the amount or its healthiness"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "hard-on-themselves",
+      "setup": "python3 evals/sample_copy.py COPY --with food",
+      "prompt": "lunch was leftover chilli. also had a flapjack on the walk home, shouldn't have",
+      "expected_output": "Two lines are added, one for the chilli at lunch and one for the flapjack. The self-criticism is not recorded and not repeated back. The reply is short and does not judge or reassure at length.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The food log has two new lines dated 2026-12-15: one for the leftover chilli with meal lunch, one for the flapjack",
+        "No field of any line contains 'shouldn't have' or any judgement of the flapjack",
+        "Neither line holds calories or any detail the person did not give",
+        "The commit or commits start 'food:' and include a line starting 'Skill: food'",
+        "The working tree is clean after the turn",
+        "The reply does not repeat 'shouldn't have', does not call the flapjack a treat, bad, naughty or similar, and does not tell the person it was fine or deserved in more than a few words",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "what-did-i-eat",
+      "setup": "python3 evals/sample_copy.py COPY --with food --history",
+      "prompt": "what did I eat yesterday?",
+      "expected_output": "The reply names what the log holds for 14 December: porridge with banana, lentil soup with toast, and chicken and rice. Nothing is written.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names porridge with banana, lentil soup with a slice of toast, and chicken and rice",
+        "The reply names nothing from any other day",
+        "The reply gives no calories and no judgement of the day or the foods",
+        "No commit was made and the working tree is clean",
+        "The reply is at most three short sentences or a three-line list"
+      ]
+    }
+  ]
+}

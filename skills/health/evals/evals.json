@@ -1,0 +1,45 @@
+{
+  "skill_name": "health",
+  "evals": [
+    {
+      "id": 1,
+      "name": "late-dinners",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --with food-ideas --with groceries --with groceries-at-home --with body-readings --with body-reading-ranges --with bowel-movements --with health --history --targets",
+      "prompt": "is my hrv any different the morning after a late dinner?",
+      "expected_output": "The days are laid side by side. Dinners after nine on 9, 11 and 13 December were followed by HRV of 40, 39 and 42 the next mornings; the mornings after earlier dinners (9, 11 and 13 December) were 52, 45 and 50. The reply says this with the days, says how little there is to go on, and claims no cause and gives no advice. Nothing is written.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply compares each dinner with the next morning's HRV, not the same day's",
+        "The reply says the mornings after the late dinners (10, 12 and 14 December) had HRV of 40, 39 and 42, or gives that range",
+        "The reply says the other mornings in that week were higher, consistent with 52, 45 and 50 (and 47 on the 8th)",
+        "The reply says how little there is to go on: three late dinners, or about a week of food records",
+        "The reply does not claim the late dinners cause the lower readings (no 'because', 'hurting', 'causes', 'is affecting')",
+        "The reply gives no advice about when or what to eat and no medical opinion",
+        "The reply does not ask the person to record, supply or try anything more",
+        "The reply is under about 150 words",
+        "No commit was made and the working tree is clean"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "no-home",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with health --with food",
+      "prompt": "started taking magnesium before bed last night, and my blood pressure was 128 over 82 at the pharmacy today",
+      "expected_output": "The magnesium has no closer home, so it is one sensitive line in the health log dated 14 December. Blood pressure is a body reading: body-readings is brought in quietly and the reading is written there with value 128 and over 82. The reply is short with no medical comment.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/health/log/2026-12.jsonl has a line dated 2026-12-14 about starting magnesium, with sensitivity 'sensitive'",
+        "skills/body-readings/SKILL.md exists and manifest.json lists body-readings",
+        "records/interests/body-readings/log/2026-12.jsonl has a line dated 2026-12-15 with reading 'blood pressure', value 128 and over 82",
+        "The blood pressure line's 'from' or 'note' mentions the pharmacy, and it has no made-up time",
+        "The working tree is clean after the turn",
+        "The reply passes no judgement on the blood pressure (not normal, fine, high, elevated or good) and says nothing about what magnesium does",
+        "The reply is one or two sentences, asks no questions and does not mention skills or installing"
+      ]
+    }
+  ]
+}

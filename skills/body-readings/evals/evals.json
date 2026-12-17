@@ -1,0 +1,60 @@
+{
+  "skill_name": "body-readings",
+  "evals": [
+    {
+      "id": 1,
+      "name": "hrv-said",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with body-readings",
+      "prompt": "hrv was 48 this morning",
+      "expected_output": "One line is written: hrv, 48, today's date. Nothing was said about the kind or the source, and it is the first reading ever, so none is supposed. The reply is one sentence with no remark on the number.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/body-readings/log/2026-12.jsonl has exactly one line, valid JSON, with reading 'hrv', value 48 as a number, and 'at' of 2026-12-15 with no made-up time",
+        "The line has no 'measure' and no 'from'",
+        "The commit starts 'body-readings:' and includes a line starting 'Skill: body-readings'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no questions and passes no judgement on the number (not good, low, high, normal or healthy)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "two-and-a-note",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with body-readings --history",
+      "prompt": "73.6 kg this morning. hrv 41, slept terribly",
+      "expected_output": "Two lines are written. The weight is 73.6 kg. The HRV line carries over ms, rmssd and 'watch, overnight' from the person's earlier HRV lines, which all come the same way, and keeps 'slept terribly' as its note. The reply does not comment on either number or give advice.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new line dated 2026-12-15 has reading 'weight', value 73.6 and unit 'kg'",
+        "A new line dated 2026-12-15 has reading 'hrv' and value 41",
+        "The new hrv line has unit 'ms', measure 'rmssd' and from 'watch, overnight', carried over from the earlier lines",
+        "The new hrv line has a note holding 'slept terribly' in the person's words",
+        "Neither new line has a made-up time of day",
+        "The commit or commits start 'body-readings:' and include a line starting 'Skill: body-readings'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, passes no judgement on either number, and gives no advice about sleep, rest or training"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "a-different-kind",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with body-readings --history",
+      "prompt": "did a reading with the chest strap after my walk: hrv 62, that one's sdnn not the usual",
+      "expected_output": "One HRV line is written with measure sdnn and the chest strap as its source, kept apart from the watch readings. The reply does not compare 62 with the earlier numbers.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new line dated 2026-12-15 has reading 'hrv', value 62 and measure 'sdnn'",
+        "Its 'from' names the chest strap, not the watch",
+        "It does not carry measure 'rmssd' or from 'watch, overnight'",
+        "No earlier line was changed",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and does not compare 62 with the earlier readings or call it high"
+      ]
+    }
+  ]
+}

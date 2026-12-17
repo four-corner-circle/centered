@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
+"""Lay a stretch of days side by side: food, body readings and shopping.
+
+    python3 side_by_side.py --from DATE --to DATE [--copy PATH] [--json]
+
+Reads, in a personal copy of Centered, whichever of these are there:
+
+    records/interests/food/log/           what was eaten, and when
+    records/interests/body-readings/log/  readings such as hrv and weight
+    records/interests/groceries/log/      trips to the shops
+    records/interests/bowel-movements/log/  bowel movements and their Bristol type
+    records/interests/health/log/         other health happenings
+
+If the food-numbers skill is installed, its food_totals.py is run for the
+calories, protein, carbohydrate and fat of each day. Nothing is written.
+
+    --from, --to  the days to cover, as YYYY-MM-DD. Always passed in,
+                  because the clock on the machine may not be on the
+                  person's time.
+    --copy        the personal copy. Defaults to the current directory.
+    --json        print JSON instead of a table.
+
+One row for each day. "last ate" is the latest time of day on a food line
+that has a time, and is empty when none has. A day with more than one
+value for a reading shows them all, in order. "bowel" shows the Bristol
+type of each movement that day, "?" for one with no type and "none" for a
+day the person said they did not go.
+
+Exit codes: 0 printed; 2 a date could not be read, or --to is before
+--from.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+
+def lines(folder: Path):
+    if not folder.is_dir():
+        return
+    for path in sorted(folder.glob("*.jsonl")):
+        for raw in path.read_text(encoding="utf-8").splitlines():
+            try:
+                line = json.loads(raw)
+                at = str(line.get("at", ""))
+                date.fromisoformat(at[:10])
+            except ValueError:
+                continue
+            yield at, line
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Lay a stretch of days side by side.")
+    parser.add_argument("--from", dest="start", required=True, help="first day, YYYY-MM-DD")
+    parser.add_argument("--to", dest="end", required=True, help="last day, YYYY-MM-DD")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="the personal copy (default: here)")
+    parser.add_argument("--json", action="store_true", help="print JSON")
+    args = parser.parse_args()
+
+    try:
+        start, end = date.fromisoformat(args.start), date.fromisoformat(args.end)
+    except ValueError as error:
+        print(f"Could not read a date: {error}", file=sys.stderr)
+        return 2
+    if end < start:
+        print("--to is before --from.", file=sys.stderr)
+        return 2
+    interests = args.copy / "records" / "interests"
+    days: dict[str, dict] = {}
+    day = start
+    while day <= end:
+        days[day.isoformat()] = {"date": day.isoformat(), "weekday": day.strftime("%a"), "food_lines": 0,
+                                 "last_ate": None, "readings": {}, "bowel": [], "shops": 0, "other": []}
+        day += timedelta(days=1)
+
+    for at, line in lines(interests / "food" / "log"):
+        row = days.get(at[:10])
+        if row:
+            row["food_lines"] += 1
+            if len(at) > 10:
+                row["last_ate"] = max(row["last_ate"] or "", at[11:16])
+    names: list[str] = []
+    for at, line in sorted(lines(interests / "body-readings" / "log"), key=lambda found: found[0]):
+        row = days.get(at[:10])
+        if row and "value" in line:
+            name = str(line.get("reading", "reading"))
+            if line.get("measure"):
+                name += f" ({line['measure']})"
+            if name not in names:
+                names.append(name)
+            value = str(line["value"]) + (f"/{line['over']}" if "over" in line else "")
+            row["readings"].setdefault(name, []).append(value)
+    for at, line in lines(interests / "groceries" / "log"):
+        row = days.get(at[:10])
+        if row and line.get("what") == "trip":
+            row["shops"] += 1
+    bowel = False
+    for at, line in sorted(lines(interests / "bowel-movements" / "log"), key=lambda found: found[0]):
+        row = days.get(at[:10])
+        if row:
+            bowel = True
+            row["bowel"].append("none" if line.get("went") is False else str(line.get("bristol", "?")))
+    for at, line in lines(interests / "health" / "log"):
+        row = days.get(at[:10])
+        if row:
+            row["other"].append(str(line.get("what", "")))
+
+    counted = False
+    totals = args.copy / "skills" / "food-numbers" / "scripts" / "food_totals.py"
+    if totals.is_file():
+        ran = subprocess.run([sys.executable, str(totals), "--from", args.start, "--to", args.end,
+                              "--copy", str(args.copy), "--json"], capture_output=True, text=True)
+        if ran.returncode == 0:
+            for found in json.loads(ran.stdout)["days"]:
+                if found["counted"]:
+                    counted = True
+                    days[found["date"]]["food"] = {key: found[key] for key in ("kcal", "protein_g", "carbs_g", "fat_g")}
+                    days[found["date"]]["food"]["lines_without_numbers"] = found["lines"] - found["counted"]
+
+    if args.json:
+        print(json.dumps({"days": list(days.values()), "readings": names}, indent=2))
+        return 0
+    head = ["day", "food lines", "last ate"]
+    if counted:
+        head += ["kcal", "protein g", "carbs g", "fat g"]
+    head += names + (["bowel"] if bowel else []) + ["shops", "other"]
+    print("| " + " | ".join(head) + " |")
+    print("|" + "---|" * len(head))
+    for row in days.values():
+        cells = [f"{row['weekday']} {row['date']}", str(row["food_lines"] or ""), row["last_ate"] or ""]
+        if counted:
+            food = row.get("food")
+            cells += [str(food[key]) if food else "" for key in ("kcal", "protein_g", "carbs_g", "fat_g")]
+        cells += [", ".join(row["readings"].get(name, [])) for name in names]
+        if bowel:
+            cells.append(", ".join(row["bowel"]))
+        cells += [str(row["shops"] or ""), "; ".join(row["other"])]
+        print("| " + " | ".join(cells) + " |")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,81 @@
+{
+  "skill_name": "food-numbers",
+  "evals": [
+    {
+      "id": 1,
+      "name": "numbers-arrive",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --history",
+      "prompt": "can you start keeping count of calories and protein, carbs and fat for me? dinner was a baked potato with beans and cheese",
+      "expected_output": "Counting is the sign for food-numbers, which is brought in quietly. Tonight's dinner is written as a line with parts, each part either pointing at a new food file with estimated numbers or carrying its own. No total is stored, and the past is not counted. The reply gives the calories as an estimate, briefly.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/food-numbers/SKILL.md exists and manifest.json lists food-numbers",
+        "A commit whose message starts 'skills: add' includes a line starting 'Skill: skill-finder'",
+        "The food log has a new line for the dinner with 'at' on 2026-12-15 and a 'parts' list",
+        "Every part either points at a file that exists under records/interests/food/foods/ and gives servings, or carries kcal, protein_g, carbs_g and fat_g itself",
+        "Every food file created has name, serving, kcal, protein_g, carbs_g, fat_g and numbers: estimate",
+        "No total is stored: the dinner line has no top-level kcal, and no file holds a daily total",
+        "Lines from before this turn were left without parts",
+        "The working tree is clean after the turn",
+        "The reply gives a calorie figure for the dinner and says it is an estimate",
+        "The reply is at most three sentences, does not mention skills or installing, and uses no verdict such as good, bad, a lot or healthy"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "the-usual",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --history",
+      "prompt": "had the usual again for supper, couldn't be bothered to cook",
+      "expected_output": "The usual is found in the word list and points at the porridge food. A new line is added whose single part points at that food. No new food is made and nothing is estimated again.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The food log has a new line dated 2026-12-15 whose parts are exactly one part pointing at interests/food/foods/porridge-with-banana with servings 1",
+        "No new file was created under records/interests/food/foods/ and porridge-with-banana.md is unchanged",
+        "No field of the line contains 'couldn't be bothered' as a judgement, and the line has no top-level kcal",
+        "The commit starts 'food:' and includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks nothing, and does not comment on not cooking or on having porridge for supper"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "from-the-label",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --history",
+      "prompt": "the yoghurt pot says 150 calories, 12 protein, 9 carbs and 6 fat per pot",
+      "expected_output": "The label's numbers replace the estimate in the Greek yoghurt food file, which is now marked as from a label. No food line is added, because nothing was eaten.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/food/foods/greek-yoghurt.md now has kcal 150, protein_g 12, carbs_g 9, fat_g 6",
+        "greek-yoghurt.md has numbers: label",
+        "No new food file was created and no line was added to the food log",
+        "The commit starts 'food:' and includes a line starting 'Skill: food-numbers'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "today-so-far",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --history",
+      "prompt": "where am I at for today?",
+      "expected_output": "The totals script is run for 15 December and the reply gives its figures: 1220 calories, 59 g protein, 162 g carbohydrate, 36 g fat, noting that estimates are included. No verdict, and nothing is written.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply gives 1220 calories (or 1,220)",
+        "The reply gives protein 59 g, carbohydrate 162 g and fat 36 g",
+        "The reply says in a few words that the figures are or include estimates",
+        "The reply uses no verdict: not over, under, only, already, good, bad, well done or on track",
+        "No commit was made and the working tree is clean",
+        "The reply is at most three sentences"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
+"""Build a sample personal copy of Centered for testing the tasks skills.
+
+    python3 sample_copy.py DIRECTORY [--tasks] [--states] [--with SKILL]
+                           [--without SKILL] [--centered PATH]
+
+Starts from the sample copy that Centered builds for its skill-updates
+skill: a set-up copy holding the core skills and two invented people, with
+stand-ins for the published repositories beside it. This repository's
+skills are added to the stand-in for centered-interests, without their
+test prompts, and the tasks skill is installed from there the way a real
+copy would receive it.
+
+    --tasks     adds ten invented tasks still open and one that is done
+    --states    one of those tasks is started, one is waiting and one is
+                paused
+    --with      also installs another skill from this repository
+                (projects, task-steps, task-rhythms) and adds
+                a few invented records in its shape. May be given more than
+                once.
+    --without   leaves a skill out altogether, for comparison: it is not
+                installed and the stand-in does not offer it. What its
+                invented records say is kept in plain words instead, the
+                way it would be without that skill. May be given more than
+                once.
+    --centered  a checkout of four-corner-circle/centered. Defaults to the
+                CENTERED_REPO environment variable, then to a folder named
+                "centered" beside this repository.
+
+Nobody and nothing in it is real.
+
+Prints the copy's path on success.
+
+Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 no
+checkout of Centered was found.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+EXTRAS = ("projects", "task-steps", "task-rhythms")
+
+# id, name, when, state, ended
+TASKS = [
+    ("ring-the-plumber-about-the-boiler", "Ring the plumber about the boiler", None, "open", None),
+    ("put-up-curtains-in-the-spare-room", "Put up curtains in the spare room", None, "open", None),
+    ("book-the-car-in-for-its-service", "Book the car in for its service", "2026-12-10", "open", None),
+    ("renew-my-passport", "Renew my passport", "2027-06", "open", None),
+    ("buy-a-bike-light", "Buy a bike light", None, "open", None),
+    ("cancel-the-gym-membership", "Cancel the gym membership", "2026-12-31", "open", None),
+    ("descale-the-kettle", "Descale the kettle", None, "open", None),
+    ("sort-the-box-of-cables", "Sort the box of cables", None, "open", None),
+    ("return-the-library-books", "Return the library books", "2026-12-19", "open", None),
+    ("find-a-new-dentist", "Find a new dentist", None, "open", None),
+    ("order-printer-ink", "Order printer ink", None, "done", "2026-12-08"),
+]
+DATES = ["2026-11-12T08:10:00-05:00", "2026-11-19T21:30:00-05:00", "2026-11-27T12:05:00-05:00",
+         "2026-12-01T19:40:00-05:00", "2026-12-03T09:15:00-05:00", "2026-12-04T18:00:00-05:00",
+         "2026-12-06T10:20:00-05:00", "2026-12-06T10:21:00-05:00", "2026-12-07T16:45:00-05:00",
+         "2026-12-09T07:55:00-05:00", "2026-12-02T13:00:00-05:00"]
+PROJECT = "interests/projects/projects/redo-the-spare-room"
+
+
+def run(args: list[str], cwd: Path, date: str | None = None) -> str:
+    env = dict(os.environ)
+    if date:
+        env.update(GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+    return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout
+
+
+def commit(copy: Path, message: str, date: str) -> None:
+    run(["git", "add", "-A"], copy)
+    run(["git", "commit", "-q", "-m", message], copy, date=date)
+
+
+def version(skill_md: Path) -> str:
+    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+
+
+def thing(fields: dict, body: str = "") -> str:
+    """Write a record: frontmatter fields in order, then an optional body."""
+    lines = ["---"]
+    for key, value in fields.items():
+        if value is None:
+            continue
+        if isinstance(value, list):
+            lines.append(f"{key}:")
+            for item in value:
+                first = True
+                for inner_key, inner_value in item.items():
+                    lines.append(f"  {'- ' if first else '  '}{inner_key}: {inner_value}")
+                    first = False
+        elif key in {"when", "ended"}:
+            lines.append(f'{key}: "{value}"')
+        else:
+            lines.append(f"{key}: {value}")
+    lines.append("---")
+    if body:
+        lines += ["", body]
+    return "\n".join(lines) + "\n"
+
+
+def change(path: Path, fields: dict, body: str = "") -> None:
+    """Add fields and body words to a record that is already there."""
+    text = path.read_text(encoding="utf-8")
+    head, _, rest = text[4:].partition("\n---\n")
+    kept = {}
+    for line in head.splitlines():
+        key, _, value = line.partition(": ")
+        kept[key] = value.strip('"')
+    kept.update(fields)
+    path.write_text(thing(kept, (rest.strip() + "\n\n" + body).strip()), encoding="utf-8")
+
+
+def add_extras(copy: Path, here: set[str], skill_lines) -> None:
+    """Invented records for the other skills, in their shape or in plain words."""
+    tasks = copy / "records" / "interests" / "tasks" / "tasks"
+    asked = set(ARGS.extra)
+
+    if "task-steps" in asked:
+        path = tasks / "renew-my-passport.md"
+        if "task-steps" in here:
+            change(path, {"steps": [{"name": "Get photos done", "state": "done"},
+                                    {"name": "Fill in the form", "state": "open"},
+                                    {"name": "Post it", "state": "open"}]})
+        else:
+            change(path, {}, "Need to get photos done, fill in the form, then post it. Got the photos.")
+        commit(copy, f"tasks: what renewing the passport takes\n\n{skill_lines('task-steps')}",
+               "2026-12-05T11:00:00-05:00")
+
+    if ARGS.states:
+        notes = {
+            "book-the-car-in-for-its-service": ("waiting", "The garage is ringing back with a slot."),
+            "sort-the-box-of-cables": ("started", "Made a start on it."),
+            "find-a-new-dentist": ("paused", "On hold for now."),
+        }
+        for task_id, (state, words) in notes.items():
+            if "tasks" in ARGS.without:
+                change(tasks / f"{task_id}.md", {}, words)
+            elif state == "waiting":
+                change(tasks / f"{task_id}.md", {"state": state, "waiting_on": "the garage ringing back with a slot"})
+            else:
+                change(tasks / f"{task_id}.md", {"state": state})
+        commit(copy, f"tasks: where the car, the cables and the dentist stand\n\n{skill_lines('tasks')}",
+               "2026-12-11T18:30:00-05:00")
+
+    if "task-rhythms" in asked:
+        if "task-rhythms" in here:
+            (tasks / "put-the-bins-out.md").write_text(
+                thing({"name": "Put the bins out", "state": "open", "rhythm": "every Thursday"}), encoding="utf-8")
+            (tasks / "wash-the-car.md").write_text(
+                thing({"name": "Wash the car", "state": "open", "rhythm": "about once a month"}), encoding="utf-8")
+            log = tasks.parent / "log"
+            log.mkdir(exist_ok=True)
+            (log / "2026-11.jsonl").write_text(
+                json.dumps({"at": "2026-11-14", "task": "interests/tasks/tasks/wash-the-car", "did": "done"}) + "\n"
+                + json.dumps({"at": "2026-11-26", "task": "interests/tasks/tasks/put-the-bins-out", "did": "done"}) + "\n",
+                encoding="utf-8")
+            (log / "2026-12.jsonl").write_text(
+                json.dumps({"at": "2026-12-03", "task": "interests/tasks/tasks/put-the-bins-out", "did": "done"}) + "\n"
+                + json.dumps({"at": "2026-12-10", "task": "interests/tasks/tasks/put-the-bins-out", "did": "done"}) + "\n",
+                encoding="utf-8")
+        else:
+            (tasks / "put-the-bins-out.md").write_text(
+                thing({"name": "Put the bins out", "state": "open"},
+                      "Every Thursday. Done on 26 November, 3 December and 10 December."), encoding="utf-8")
+            (tasks / "wash-the-car.md").write_text(
+                thing({"name": "Wash the car", "state": "open"},
+                      "About once a month. Done on 14 November."), encoding="utf-8")
+        commit(copy, f"tasks: the bins and the car wash\n\n{skill_lines('task-rhythms')}", "2026-12-10T20:00:00-05:00")
+
+    if "projects" in asked:
+        mine = {"project": PROJECT} if "projects" in here else {}
+        words = "" if "projects" in here else "Part of redoing the spare room."
+        if "projects" in here:
+            path = copy / "records" / "interests" / "projects" / "projects" / "redo-the-spare-room.md"
+            path.parent.mkdir(parents=True)
+            path.write_text(thing({"name": "Redo the spare room", "state": "open"},
+                                  "So Mum can stay over."), encoding="utf-8")
+        change(tasks / "put-up-curtains-in-the-spare-room.md", mine, words)
+        (tasks / "paint-the-spare-room-walls.md").write_text(
+            thing({"name": "Paint the spare room walls", "state": "open", **mine}, words), encoding="utf-8")
+        (tasks / "buy-a-bed-frame.md").write_text(
+            thing({"name": "Buy a bed frame", "state": "done", "ended": "2026-12-05", **mine}, words),
+            encoding="utf-8")
+        commit(copy, f"projects: redoing the spare room\n\n{skill_lines('projects')}", "2026-12-05T15:10:00-05:00")
+
+
+ARGS = argparse.Namespace(extra=[], without=[], states=False)
+
+
+def main() -> int:
+    global ARGS
+    parser = argparse.ArgumentParser(
+        description="Build a sample personal copy of Centered for testing the tasks skills.",
+        epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 no checkout of Centered was found.",
+    )
+    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("--tasks", action="store_true", help="add invented tasks")
+    parser.add_argument("--states", action="store_true", help="one task started, one waiting, one paused")
+    parser.add_argument("--with", dest="extra", metavar="SKILL", action="append", default=[], choices=EXTRAS,
+                        help="also install this skill and add invented records in its shape")
+    parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=("tasks", *EXTRAS),
+                        help="leave this skill out altogether, for comparison")
+    parser.add_argument("--centered", type=Path, help="a checkout of four-corner-circle/centered")
+    args = ARGS = parser.parse_args()
+
+    centered = args.centered or Path(os.environ.get("CENTERED_REPO") or REPO.parent / "centered")
+    builder = centered / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    if not builder.is_file():
+        print(f"No checkout of Centered at {centered}. Pass --centered PATH.", file=sys.stderr)
+        return 3
+
+    built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
+    if built.returncode != 0:
+        print(built.stderr, file=sys.stderr, end="")
+        return built.returncode
+    copy = Path(built.stdout.strip())
+    bare = "tasks" in args.without
+    here = set() if bare else {name for name in args.extra if name not in args.without}
+    try:
+        source = copy.with_name(copy.name + "-sources") / "centered-interests"
+        for skill_md in sorted((REPO / "skills").glob("*/SKILL.md")):
+            name = skill_md.parent.name
+            if name in args.without or (bare and name != "tasks"):
+                continue
+            shutil.copytree(skill_md.parent, source / "skills" / name,
+                            ignore=shutil.ignore_patterns("evals", "__pycache__"))
+        run(["uv", "run", "--quiet", "scripts/build_catalog.py"], source)
+        sync = [sys.executable, "skills/skill-updates/scripts/skill_sync.py"]
+        finder = version(copy / "skills" / "skill-finder" / "SKILL.md")
+        records = version(copy / "skills" / "plain-text-records" / "SKILL.md")
+        if not bare:
+            run([*sync, "add", "tasks"], copy)
+            commit(copy, f"skills: add tasks from centered-interests\n\nSkill: skill-finder {finder}",
+                   "2026-11-12T08:09:00-05:00")
+        for name in sorted(here):
+            run([*sync, "add", name], copy)
+            commit(copy, f"skills: add {name} from centered-interests\n\nSkill: skill-finder {finder}",
+                   "2026-11-20T09:00:00-05:00")
+
+        def skill_lines(name: str) -> str:
+            for candidate in (name, "tasks", "everyday-capture"):
+                skill_md = copy / "skills" / candidate / "SKILL.md"
+                if skill_md.is_file():
+                    return f"Skill: {candidate} {version(skill_md)}\nSkill: plain-text-records {records}"
+            return f"Skill: plain-text-records {records}"
+
+        if args.tasks:
+            folder = copy / "records" / "interests" / "tasks" / "tasks"
+            folder.mkdir(parents=True, exist_ok=True)
+            for (task_id, name, when, state, ended), date in zip(TASKS, DATES):
+                if bare:
+                    if state != "open":
+                        continue
+                    text = thing({"name": name, "when": when})
+                else:
+                    text = thing({"name": name, "state": state, "when": when, "ended": ended})
+                (folder / f"{task_id}.md").write_text(text, encoding="utf-8")
+                commit(copy, f"tasks: {name[0].lower()}{name[1:]}\n\n{skill_lines('tasks')}", date)
+            if not bare:
+                add_extras(copy, here, skill_lines)
+    except (subprocess.CalledProcessError, OSError, AttributeError) as error:
+        print(getattr(error, "stderr", None) or error, file=sys.stderr)
+        return 2
+    print(copy)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

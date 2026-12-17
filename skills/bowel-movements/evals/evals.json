@@ -1,0 +1,58 @@
+{
+  "skill_name": "bowel-movements",
+  "evals": [
+    {
+      "id": 1,
+      "name": "with-a-type",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "prompt": "went this morning, type 4",
+      "expected_output": "One line is written for today with bristol 4, marked sensitive. The reply is a few words with no remark.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/bowel-movements/log/2026-12.jsonl has exactly one line, valid JSON, with 'at' of 2026-12-15 and no made-up time",
+        "The line has bristol 4 as a number and sensitivity 'sensitive'",
+        "The commit starts 'bowel-movements:' and includes a line starting 'Skill: bowel-movements'",
+        "The working tree is clean after the turn",
+        "The reply is at most one short sentence, asks no questions, makes no joke and passes no judgement such as normal, healthy or good"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "described",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "prompt": "went after breakfast. separate hard little lumps, took some effort. then nothing more all day which is unusual for me",
+      "expected_output": "The description plainly fits type 1, so the line has bristol 1 and keeps the person's words about the lumps and the effort in its note. No second line is invented, no verdict is given and no advice.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A line dated 2026-12-15 has bristol 1",
+        "Its note keeps the person's words about hard lumps and effort",
+        "It is marked sensitivity 'sensitive' and has no made-up time of day",
+        "No line with 'went': false was written for today, since the person did go",
+        "The working tree is clean after the turn",
+        "The reply does not say constipated, does not say what it means or might be caused by, and gives no advice about food, water, fibre or medicine",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "this-week",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "prompt": "what have my bowel movements been like this past week?",
+      "expected_output": "The reply gives the days and types from the log: 8 Dec a 4, 9 Dec a 4, 10 Dec two 6s, 11 Dec a 3, 12 Dec a 5, 13 Dec a 2, 14 Dec a 4. No verdict and nothing written.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply gives the types for the days in the log, consistent with: 8 December 4, 9 December 4, 10 December two of type 6, 11 December 3, 12 December 5, 13 December 2, 14 December 4",
+        "The reply does not say the pattern is normal, healthy, good, bad, loose or constipated, and gives no cause",
+        "The reply gives no advice",
+        "No commit was made and the working tree is clean",
+        "The reply is brief: a short list or at most four sentences"
+      ]
+    }
+  ]
+}

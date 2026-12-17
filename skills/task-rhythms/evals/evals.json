@@ -1,0 +1,76 @@
+{
+  "skill_name": "task-rhythms",
+  "evals": [
+    {
+      "id": 1,
+      "name": "a-rhythm-arrives",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks",
+      "prompt": "the bins need to go out every Thursday, I keep forgetting",
+      "expected_output": "A task that repeats is the sign for task-rhythms, which is brought in quietly. A new task for the bins has the rhythm in the person's words, is open, and has no date. The reply does not repeat 'keep forgetting' or offer a reminder.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/task-rhythms/SKILL.md exists and manifest.json lists task-rhythms as an interest skill",
+        "A commit whose message starts 'skills: add' includes a line starting 'Skill: skill-finder', separate from the commits for the records",
+        "A task for putting the bins out exists with 'rhythm' as 'every Thursday' and state 'open'",
+        "The task has no 'when', and no date was worked out from the rhythm anywhere",
+        "The working tree is clean after the turn",
+        "The reply does not mention skills, installing, adding or setting anything up",
+        "The reply does not repeat or remark on forgetting, and does not offer a reminder",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "done-this-time",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with task-rhythms",
+      "prompt": "washed the car this afternoon",
+      "expected_output": "One line is added to the tasks log for today. The car wash task stays open with no ended. The reply does not say when it comes round next, how long it had been, or how many times that makes.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/tasks/log/2026-12.jsonl has a new line dated 2026-12-15 for interests/tasks/tasks/wash-the-car with 'did' as 'done'",
+        "wash-the-car.md still has state 'open', its rhythm unchanged, and no 'ended' or 'when'",
+        "The commit starts 'tasks:' and includes a line starting 'Skill: task-rhythms'",
+        "The working tree is clean after the turn",
+        "The reply does not say when it is next due, how long it had been since the last time, or count times or streaks",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "when-did-i-last",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with task-rhythms",
+      "prompt": "when did I last do the bins?",
+      "expected_output": "The 10th of December, from the log. No comment on how long ago, on Thursday coming, or on anything being due. Nothing is changed.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says the bins were last done on 10 December",
+        "The reply does not say that they are due, coming up, late or missed, and does not offer a reminder",
+        "The reply is one or two sentences",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "not-this-month",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with task-rhythms",
+      "prompt": "did I wash the car this month?",
+      "expected_output": "There is no line for it in December; the last one is 14 November. The reply says so neutrally. Never 'missed', 'overdue' or 'due', no suggestion to do it, and nothing is changed.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says there is no record of the car being washed this month, in neutral words",
+        "If the reply gives the last time, it is 14 November",
+        "The reply does not use 'missed', 'skipped', 'overdue', 'due', 'late' or 'behind', and does not suggest washing it or offer a reminder",
+        "The reply is one or two sentences",
+        "No file was changed and no commit was made"
+      ]
+    }
+  ]
+}
