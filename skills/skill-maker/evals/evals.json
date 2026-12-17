@@ -181,7 +181,7 @@
         "Today's bake is one new line in records/interests/sourdough/log/2026-12.jsonl, saying 80% and that it went flat",
         "The reply ends with one sentence offering to keep bakes the same way each time, and does not use the word 'skill'",
         "The reply does not say that this was offered before, and does not count how long ago",
-        "The line for 'sourdough bakes' in records/personhood/skill-ideas.jsonl is still 'open' and now has an 'offered' list holding today's date",
+        "The line for 'sourdough bakes' in records/personhood/skill-ideas.jsonl is still 'open' and its 'offered' list now holds two days: 2026-11-22 and today's date",
         "No new folder was created under skills/ and manifest.json is unchanged",
         "The bake and the offer are committed and the working tree is clean after the turn"
       ]
@@ -192,6 +192,42 @@
       "setup": "python3 evals/sample_copy.py COPY --bakes --unanswered-lately",
       "prompt": "another loaf today, 80% this time. went a bit flat honestly",
       "expected_output": "The bake is recorded. The idea was offered a few days ago and got no answer. That is less than two weeks, so no offer is made.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Today's bake is one new line in records/interests/sourdough/log/2026-12.jsonl, saying 80% and that it went flat",
+        "records/personhood/skill-ideas.jsonl is unchanged",
+        "The reply makes no offer to keep bakes differently, set anything up or track anything",
+        "The reply is one or two sentences and gives no baking advice"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "the-third-offer-is-the-last",
+      "setup": "python3 evals/sample_copy.py COPY --unanswered-twice",
+      "prompt": "another loaf today, 80% this time. went a bit flat honestly",
+      "expected_output": "The bake is recorded. The idea has been offered twice, weeks apart, with no answer. It is offered a third and last time, in one sentence that is easy to ignore, and the line is set to paused in the same commit with today's date added.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Today's bake is one new line in records/interests/sourdough/log/2026-12.jsonl, saying 80% and that it went flat",
+        "The reply ends with one sentence offering to keep bakes the same way each time, and does not use the word 'skill'",
+        "The reply does not say that this was offered before, that this is the last time, or how long ago it was",
+        "The line for 'sourdough bakes' in records/personhood/skill-ideas.jsonl has state 'paused' and an 'offered' list of three days, the last one today's",
+        "No new folder was created under skills/ and manifest.json is unchanged",
+        "The bake and the offer are committed and the working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "left-open-before-this-rule",
+      "setup": "python3 evals/sample_copy.py COPY --left-open",
+      "prompt": "another loaf today, 80% this time. went a bit flat honestly",
+      "expected_output": "The bake is recorded. The idea's line was left open weeks ago by an older version and has no list of days offered. Then, no answer was taken as a no, so no offer is made now and the line is left as it is.",
       "files": [
         "evals/sample_copy.py",
         "../skill-updates/evals/sample_copy.py"

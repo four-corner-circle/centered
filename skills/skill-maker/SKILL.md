@@ -66,8 +66,13 @@ to ignore:
 - **No answer is not a no.** An offer can slip past someone whose
   attention is elsewhere. If the same kind of thing keeps arriving,
   offer again, in the voice the `nudges` skill describes: no sooner
-  than two weeks after the last time, and three times in all. Then set
-  the line to `paused` and leave it unless they bring it up.
+  than two weeks after the last time, and three times in all. The
+  third is the last: set the line to `paused` in the same commit, and
+  leave it unless they bring it up. A yes after that still makes the
+  skill.
+- **A line from before this rule stays a no.** A line left at `open`
+  with no `"offered"` list was written when no answer was taken as a
+  no, and the person has already let it pass. Do not offer it again.
 - **It counts as the conversation's one nudge.** Not in a conversation
   where a nudge has been said, and not again at all while `nudges` in
   `settings.json` is `off`.
@@ -77,14 +82,14 @@ to ignore:
 Record the offer in the same commit as the news it came with:
 
 ```json
-{"at": "2026-12-15", "idea": "sourdough bakes", "state": "open"}
+{"at": "2026-12-15", "idea": "sourdough bakes", "state": "open", "offered": ["2026-12-15"]}
 ```
 
 The states are the six in `plain-text-records`: `open` while the offer
 stands, `done` (with `"skill": "<name>"`) when they say yes and the skill
-is made, `cancelled` when they say no, and `paused` after a third offer
-with no answer. Each later offer adds its day to `"offered"`, a list of
-dates, on the same line.
+is made, `cancelled` when they say no, and `paused` from the third
+offer on. `"offered"` is a list of the days it was offered, the first
+included. Each later offer adds its day, on the same line.
 
 The record they just gave is kept either way. An offer never holds it up.
 
