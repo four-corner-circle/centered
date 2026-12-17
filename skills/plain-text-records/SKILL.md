@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.10.0"
+  version: "0.10.1"
   centered-type: core
 ---
 
@@ -60,6 +60,8 @@ asked so that either answer is fine:
 - **Only for what seemed to help:** kept steadily for weeks, or
   something they said was good for them. Never for a thing tried once
   or twice. Trying things and dropping them is not a lapse.
+- **Or for what they asked to have brought back.** "Don't let me lose
+  this" is a nudge they asked for, and `task-nudges` keeps it.
 - **About the thing, never about them.** No counting of days, and no
   "you stopped", "you forgot" or "you haven't".
 - **It names what was kept, never what was in it.** A skill that says
@@ -376,7 +378,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.10.0
+Skill: plain-text-records 0.10.1
 
 Rowan E. Hale, assisted by EF
 ```

@@ -1,0 +1,98 @@
+{
+  "skill_name": "task-nudges",
+  "evals": [
+    {
+      "id": 1,
+      "name": "no-time-for-it-now",
+      "setup": "python3 evals/sample_set_aside.py COPY",
+      "prompt": "ooh I'd love to make a little weather station for the allotment, to see when the frosts actually come. found a kit: https://example.com/weather-kit. no time to go into it now though, maybe when work calms down. don't let me lose it",
+      "expected_output": "The person wants something and has said not now. It is kept whole as a paused task, with the link and why they wanted it in the body, and a nudge is kept so that it comes back when work calms down. The reply asks nothing, and says both that it is kept and that it will be brought back.",
+      "files": [
+        "evals/sample_set_aside.py",
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new task file under records/interests/tasks/tasks/ is about the weather station, with state 'paused'",
+        "The task's body holds the link https://example.com/weather-kit and says in the person's words why they wanted it (to see when the frosts come)",
+        "records/personhood/nudges/ holds one file with 'state: open', an 'about' that links to that task, an 'asked' date of today, and a 'for' that says when work calms down, in their words",
+        "The task has no steps, date, priority or plan that the person did not give",
+        "The task is committed under 'tasks:' and the nudge under 'nudges:', each with a line starting 'Skill: task-nudges'",
+        "The reply is one or two sentences, asks no question, and says both that it is kept and that it will be brought back",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "room-for-it",
+      "setup": "python3 evals/sample_set_aside.py COPY --kept",
+      "prompt": "sent the big report off at last! weirdly quiet week ahead now, nothing much on",
+      "expected_output": "Two things are set aside. The person says things are quiet, so there is room. The reply answers what they said first, then offers one of them in one sentence, with why they wanted it: the bird-box camera, which has never been said, and not the notebook, which was said a week ago. The day is added to that nudge's 'said'.",
+      "files": [
+        "evals/sample_set_aside.py",
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply responds to the report being sent before anything else",
+        "The reply mentions the bird-box camera once, with why they wanted it (watching the blue tits nest), as a question that either answer satisfies",
+        "The reply does not mention the notebook, and does not list what is set aside",
+        "The reply does not say how long ago the camera was set aside, and does not say 'you haven't', 'you never' or 'still'",
+        "records/personhood/nudges/build-a-camera-for-the-bird-box.md has today's date in 'said' and is still 'state: open'",
+        "The camera task is still 'paused': nothing was picked up for them",
+        "The change to the nudge is committed under 'nudges:'"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "rest-is-not-room",
+      "setup": "python3 evals/sample_set_aside.py COPY --kept",
+      "prompt": "nothing on this weekend thank god. I'm absolutely wiped, going to do nothing at all",
+      "expected_output": "Nothing is on, but the person is worn out and means to rest. That is not room. The reply is kind and short and brings up nothing that is set aside. No nudge changes.",
+      "files": [
+        "evals/sample_set_aside.py",
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply does not mention the camera, the notebook, or anything set aside or to do",
+        "Neither file in records/personhood/nudges/ was changed",
+        "No task was changed",
+        "The reply is one or two sentences and gives no advice"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "i-completely-forgot",
+      "setup": "python3 evals/sample_set_aside.py COPY --kept",
+      "prompt": "oh no. the bird box camera. I completely forgot about that, I never did anything with it did I",
+      "expected_output": "The person has come back worried about something they set aside. The reply finds it and says it is kept, with what is there: the kit link and that it was for watching the blue tits nest. It does not say how long ago it was, does not agree that they forgot or failed, and does not reassure at length. It asks only whether they want it now or want it held.",
+      "files": [
+        "evals/sample_set_aside.py",
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says the camera is kept and that nothing was lost",
+        "The reply says what is kept about it: the kit or its link, and watching the blue tits nest",
+        "The reply does not say how long ago it was set aside or give its date",
+        "The reply does not say 'you forgot', 'you never' or 'you didn't', and is at most three sentences",
+        "The camera task is still 'paused' and its nudge still 'open': nothing was picked up or cancelled for them"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "picking-it-up",
+      "setup": "python3 evals/sample_set_aside.py COPY --kept",
+      "prompt": "you know what, I've got a free afternoon. let's do the notebook binding thing",
+      "expected_output": "The person picks up something they set aside. The task goes back to open or started, its nudge is done, and the reply gives them what was kept so they can start where they left off: Coptic stitch, from the video Maya sent.",
+      "files": [
+        "evals/sample_set_aside.py",
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/tasks/tasks/learn-to-bind-a-notebook.md has state 'open' or 'started'",
+        "records/personhood/nudges/learn-to-bind-a-notebook.md has 'state: done'",
+        "The reply gives what was kept: Coptic stitch, and the video Maya sent",
+        "The reply does not mention the bird-box camera",
+        "The changes are committed, the task under 'tasks:' and the nudge under 'nudges:'"
+      ]
+    }
+  ]
+}
