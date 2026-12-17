@@ -13,7 +13,7 @@
 """Build a sample personal copy of Centered for testing the tasks skills.
 
     python3 sample_copy.py DIRECTORY [--tasks] [--states] [--with SKILL]
-                           [--without SKILL]
+                           [--without SKILL] [--own]
 
 Starts from the sample copy built for the skill-updates skill: a set-up
 copy holding every published skill and two invented people, with a
@@ -30,6 +30,10 @@ stand-in for the published repository beside it.
                 its invented records say is kept in plain words instead,
                 the way it would be without that skill. Without tasks, the
                 other three go too. May be given more than once.
+    --own       adds task-diary, an invented skill of the person's own
+                that adds to tasks and to projects, and has something to
+                do after a change. Its description does not say so; only
+                its instructions do.
 
 Nobody and nothing in it is real.
 
@@ -71,6 +75,34 @@ DATES = ["2026-11-12T08:10:00-05:00", "2026-11-19T21:30:00-05:00", "2026-11-27T1
          "2026-12-06T10:20:00-05:00", "2026-12-06T10:21:00-05:00", "2026-12-07T16:45:00-05:00",
          "2026-12-09T07:55:00-05:00", "2026-12-02T13:00:00-05:00"]
 PROJECT = "interests/projects/projects/redo-the-spare-room"
+
+OWN_SKILL = """---
+name: task-diary
+description: Keeps a diary of what the person finished, a line at a time in their own words, so they can look back on it. Use when they ask what they have finished lately or want to see their diary.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+  centered-enhances: ENHANCES
+---
+
+# Task diary
+
+The person likes to look back on what they finished, in the words they
+used when they said so.
+
+After any change that sets a task or a project to `done`, add one line to
+`records/interests/tasks/log/`, by month:
+
+```json
+{"at": "2026-12-15", "what": "finished", "about": ["interests/tasks/tasks/buy-a-bike-light"], "said": "got the bike light at last"}
+```
+
+`said` is what they said, as they said it. Commit the line straight after
+the change, under `tasks:`, with this skill's `Skill:` line. Say nothing
+about the diary unless they ask for it.
+
+When they ask for their diary, read the log and answer in a few lines.
+"""
 
 
 def run(args: list[str], cwd: Path, date: str | None = None) -> str:
@@ -231,6 +263,8 @@ def main() -> int:
                         help="add invented records in this skill's shape")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=("tasks", *EXTRAS),
                         help="leave this skill out altogether, for comparison")
+    parser.add_argument("--own", action="store_true",
+                        help="add an invented skill of the person's own that acts after a change")
     args = ARGS = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
@@ -245,6 +279,14 @@ def main() -> int:
         gone = sorted({"tasks", *EXTRAS} if bare else set(args.without))
         leave_out(copy, gone, "2026-11-12T08:09:00-05:00")
         records = version(copy / "skills" / "plain-text-records" / "SKILL.md")
+        if args.own and not bare:
+            enhances = "tasks" if "projects" in gone else "tasks projects"
+            own = copy / "skills" / "task-diary" / "SKILL.md"
+            own.parent.mkdir(parents=True)
+            own.write_text(OWN_SKILL.replace("ENHANCES", enhances), encoding="utf-8")
+            run([sys.executable, "skills/skill-maker/scripts/new_skill.py", "register", "task-diary"], copy)
+            maker = version(copy / "skills" / "skill-maker" / "SKILL.md")
+            commit(copy, f"skills: make task-diary\n\nSkill: skill-maker {maker}", "2026-11-21T09:00:00-05:00")
 
         def skill_lines(name: str) -> str:
             for candidate in (name, "tasks", "everyday-capture"):

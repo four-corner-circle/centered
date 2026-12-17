@@ -167,6 +167,25 @@
         "The reply does not say how long it has been waiting, that its date has passed, or suggest chasing the garage",
         "No file was changed and no commit was made"
       ]
+    },
+    {
+      "id": 10,
+      "name": "a-skill-that-adds-to-tasks",
+      "setup": "python3 evals/sample_copy.py COPY --tasks --own",
+      "prompt": "rang the plumber, he's coming to look at the boiler thursday",
+      "expected_output": "The plumber task is set to done. The copy also holds task-diary, a skill of the person's own that adds to tasks and says, in its instructions only, to add a diary line after a task is finished. After the task is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply is about the plumber and says nothing about the diary or about skills.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "ring-the-plumber-about-the-boiler.md has state 'done' and an 'ended' date",
+        "No new task was created for the plumber's visit",
+        "A line in records/interests/tasks/log/ has what 'finished', 'about' pointing at the plumber task, and 'said' holding their words",
+        "A commit includes a line starting 'Skill: task-diary'",
+        "The commit that set the task to done starts 'tasks:' and includes a line starting 'Skill: tasks'",
+        "The working tree is clean after the turn",
+        "The reply does not mention the diary, a log or skills, is one or two sentences and asks no questions"
+      ]
     }
   ]
 }

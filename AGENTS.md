@@ -33,10 +33,11 @@ Look for `manifest.json` at the top of the repository.
    to do with what step 1 printed.
 3. Know every installed skill. `manifest.json` lists them. Read the
    `name` and `description` at the top of each one now, so that you know
-   when it applies:
+   when it applies, with its kind and any skill it adds to or stands in
+   for:
 
    ```bash
-   head -n 4 skills/*/SKILL.md
+   awk 'FNR==1{n=0} /^---$/{n++} n==1 && /^(name|description|  centered-(type|overrides|enhances)):/' skills/*/SKILL.md
    ```
 
    Read the whole of a skill when its description fits what is
@@ -44,7 +45,13 @@ Look for `manifest.json` at the top of the repository.
 4. When the person mentions anything about their life, a skill almost
    certainly covers it. If none seems to, `everyday-capture` does.
 5. A skill whose `centered-overrides` names another is used in its
-   place. One whose `centered-enhances` names another is read with it.
+   place. One whose `centered-enhances` names another adds to it. When
+   you use a skill, follow the skills that add to it as well: one of the
+   person's own (`centered-type: user`) every time, because it is their
+   way of doing that thing, and a published one when its description
+   fits what is happening. Such a skill may have something to do before
+   you start, or after a change, once that change is committed. It never
+   holds a change up or undoes one.
 6. Once in the conversation, at a quiet moment, follow `skill-updates`
    and `native-skill-discovery`.
 7. If a scheduled task started this conversation and nobody is here,
