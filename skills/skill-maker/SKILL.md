@@ -74,8 +74,8 @@ to ignore:
   with no `"offered"` list was written when no answer was taken as a
   no, and the person has already let it pass. Do not offer it again.
 - **It counts as the conversation's one nudge.** Not in a conversation
-  where a nudge has been said, and not again at all while `nudges` in
-  `settings.json` is `off`.
+  where a nudge has been said, and not again at all while the level of
+  nudges is `off`: the `level` that the `nudges` script prints.
 - **Not the word "skill"** unless they use it. Say what would be different
   for them.
 
