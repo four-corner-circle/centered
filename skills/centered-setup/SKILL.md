@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.12.1"
+  version: "0.13.0"
   centered-type: core
 ---
 
@@ -89,19 +89,19 @@ It is said once, here, and never again in the course of using Centered.
 No capital letters, no alarm, and no list longer than this one. It is
 not a seventh question.
 
-- **They accept** by saying so in so many words: "I agree", "yes, I
-  agree", "I accept", or a "yes" that is plainly about this. Go on.
-- **"Ok", "sure", "the usual is fine", or only answers to the six
-  questions** is not acceptance. It may be about the questions. Keep
-  their answers, and ask once more in one line: "And do you agree to
-  the terms? 'I agree' is all I need." Write nothing until they do.
+- **They accept** in so many words: "I agree", "I accept", or a "yes"
+  that is plainly about this. Go on.
+- **"Ok", "sure", only answers to the six questions, or anything else
+  that is not acceptance.** Write nothing. Say once, in one line, that
+  they have started setting up but have not agreed to the terms, and
+  ask which they would like: "I agree", or to just keep checking it
+  out with the sample records.
+- **They carry on without agreeing, or want to try it first.** Follow
+  "Trying it first" below. No name or answer of theirs is kept.
 - **They have already said they read the page and agree to it.** That
   is acceptance. Do not recite it to them.
-- **They want to try it first**, or would rather not agree yet. Follow
-  "Trying it first" below.
-- **They say no, or that they do not accept.** Set nothing up and keep
-  nothing. Say in a sentence that that is fine and that nothing was
-  kept. Do not persuade.
+- **They say no.** Set nothing up and keep nothing. Say that is fine,
+  and that they are welcome to keep looking round. Do not persuade.
 - **They ask about it.** Answer from the page, plainly, and wait.
 - **They answer the questions and say they do not accept, or accept
   "except" some part.** That is a no until they accept all of it.
@@ -219,7 +219,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.12.1
+Skill: centered-setup 0.13.0
 
 <their full name>, assisted by <your name>
 ```
@@ -391,7 +391,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.12.1
+Skill: centered-setup 0.13.0
 
 <their full name>, assisted by <your name>
 ```

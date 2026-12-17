@@ -215,9 +215,11 @@ of it.
 
 ## Trying it first
 
-You do not have to agree to anything to look round. Say "just let me try
-it" and your assistant will let you explore with the invented sample
-records that come with Centered. While you are trying it, nothing you
+You do not have to agree to anything to look round. When your assistant
+asks whether you agree, say "just let me try it", or simply carry on
+without agreeing, and it will let you explore with the invented sample
+records that come with Centered. You do not have to give your name.
+When you are ready to use it for real, say so, and setup starts then. While you are trying it, nothing you
 say is kept in your copy, and your assistant tells you what it would
 have kept, so that you can see how Centered works. What you say is still
 handled by the company that provides your assistant, under its terms.

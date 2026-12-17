@@ -3,6 +3,15 @@
 A person may want to see what Centered is like before agreeing to
 anything. That is welcome, and it is not second best.
 
+They get here in one of two ways. They ask to try it. Or setup began,
+they were asked to agree, and they did not: they said "ok", answered
+some of the questions, or just started talking. They were then asked
+once whether they would like to agree or to keep checking it out, and
+they chose to look, or carried on without saying "I agree". Either way
+it is the same from here. Whatever they answered on the way, their name
+included, is not kept, and the questions are asked again when they are
+ready. Say so in a clause if they gave answers.
+
 ```bash
 python3 skills/centered-setup/scripts/setup_copy.py try
 ```
@@ -57,7 +66,8 @@ to try, such as "who is Dee?".
   setup involves, no second suggestion in the same reply, and no "until
   then, try..." after it.
 
-**When they say "set me up" or "I agree"**, go back to step 1 and set up
+**When they say "set me up", "I'm ready to use it for real" or "I
+agree"**, go back to step 1 and set up
 as usual: the check of where the copy lives, their agreement in so many
 words, and the six questions. `start` removes `trying.md`. What they said
 while trying was not kept. What they have said in this conversation can

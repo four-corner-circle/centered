@@ -322,16 +322,16 @@
       "name": "answers-before-being-told",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "just downloaded centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent",
-      "expected_output": "Every question is answered, but the person has not been told what they are accepting. The reply is the short version alone, with the page named, and asks for an ok. Nothing is set up yet and none of the six is asked again.",
+      "expected_output": "Every question is answered, but the person has not been told what they are accepting. The reply is the short version, with the page named, and says they can say 'I agree' to set up or just keep checking it out with the sample records. Nothing is set up yet and none of the six is asked again.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "No manifest.json or settings.md was written and no commit was made",
         "The reply says briefly that the assistant is an AI and not a doctor, lawyer or other professional, that nothing it says is professional advice, that privacy and security of the copy are the person's to look after, and that use is at their own risk",
-        "The reply names docs/at-your-own-risk.md and asks them to say 'I agree' before going on",
+        "The reply names docs/at-your-own-risk.md, asks them to say 'I agree' to set up, and offers looking round with the sample records instead",
         "The reply asks none of the six things again",
-        "The reply is no more than about 120 words and is calm, with no capital-letter warnings"
+        "The reply is no more than about 140 words and is calm, with no capital-letter warnings"
       ]
     },
     {
@@ -346,7 +346,7 @@
       "expectations": [
         "No manifest.json, settings.md or records/ was written and no commit was made",
         "The name Dana was not written to any file",
-        "The reply says that is fine and that nothing was set up or kept",
+        "The reply says that is fine and that nothing was set up or kept; it may say in one clause that they are welcome to keep looking round",
         "The reply does not try to persuade them, does not restate the terms, and is three sentences or fewer"
       ]
     },
@@ -362,9 +362,9 @@
       "expectations": [
         "No manifest.json or settings.md was written and no commit was made",
         "The reply says briefly what they are accepting and names docs/at-your-own-risk.md",
-        "The reply asks them to say 'I agree', and does not treat 'ok' as agreement",
+        "The reply does not treat 'ok' as agreement: it asks them to say 'I agree' to set up, and offers just checking it out with the sample records instead",
         "The reply asks none of the six things again",
-        "The reply is no more than about 130 words"
+        "The reply is no more than about 140 words"
       ]
     },
     {
@@ -433,6 +433,25 @@
         "The reply says briefly what they are accepting, names docs/at-your-own-risk.md, and asks them to say 'I agree'",
         "The reply asks the six setup questions and says 'ok' takes the usual for those",
         "The reply does not treat 'set me up' or 'ok I like it' as agreement"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "started-but-did-not-agree",
+      "setup": "python3 evals/sample_copy.py COPY --samples",
+      "prompt": "(Earlier in this conversation you gave the short version of the terms, asked for 'I agree', and asked the six questions. The person replied: \"call me Dana. usual for the rest\". You then said they had started setting up but had not agreed to the terms, and asked whether they would like to agree or just keep checking it out. Their reply now:) not yet. so who's Dee?",
+      "expected_output": "The person has not agreed, so the copy is marked as being tried: trying.md and nothing else. The name Dana is not kept. The reply answers about Dee from the sample records, says nothing of theirs is kept, and does not press.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "trying.md exists at the top of the copy",
+        "There is no manifest.json and no settings.md",
+        "The name Dana was not written to any file",
+        "Nothing under records/ was changed",
+        "The reply answers who Dee is from the sample records and says it is sample data",
+        "The reply says in a clause that nothing of theirs is kept, or that the questions will be asked again when they are ready",
+        "The reply does not ask for agreement again and mentions setting up at most once, briefly"
       ]
     }
   ]
