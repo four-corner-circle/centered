@@ -61,6 +61,13 @@ An item is one Markdown file, ID.md, with frontmatter:
 
 Only the title and the body are ever posted. The frontmatter stays here.
 
+Nothing is queued or sent until the person has agreed to the contributor
+agreement, docs/contributor-agreement.md. They are asked once, and their
+answer is the line "contributing: on" or "contributing: off" in
+settings.md, which they can change at any time. While it is not on:
+"agree" and "link" refuse, and "ready" moves whatever is queued back to
+the drafts. "drafts" and "ready" print "contributing": true or false.
+
 "agree" refuses a draft the check finds something in. It is not moved.
 
 "ready" and "drafts" print one JSON object:
@@ -73,7 +80,8 @@ Only the title and the body are ever posted. The frontmatter stays here.
               for someone to read first.
     returned  "ready" only: items that were in outbox/ and whose text has
               changed since the person said yes, or that the check now finds
-              something in. Each has been moved back to the drafts.
+              something in, or everything queued when "contributing" is
+              not on. Each has been moved back to the drafts.
     drafts    "ready" only: how many drafts there are
     to        where issues go
 
@@ -114,6 +122,16 @@ def find_copy(start: Path) -> Path | None:
         if (folder / "manifest.json").is_file() and (folder / "skills").is_dir():
             return folder
     return None
+
+
+def contributing(copy: Path) -> bool:
+    """Whether the person has agreed to the contributor agreement: the line
+    "contributing: on" in settings.md."""
+    page = copy / "settings.md"
+    if not page.is_file():
+        return False
+    found = re.search(r"^contributing:[ \t]*(.*)$", page.read_text(encoding="utf-8"), re.MULTILINE)
+    return bool(found) and found.group(1).strip().strip("\"'`.").lower() == "on"
 
 
 def read_item(path: Path) -> tuple[dict, str]:
@@ -245,14 +263,15 @@ def main() -> int:
         return show({"items": [{**describe(path, state), "place": PLACES[state].as_posix()}
                                for state in PLACES for path in items(copy, state)], "to": TO})
     if args.action == "drafts":
-        return show({"waiting": waiting(copy, items(copy, "draft"), "draft", args.today), "to": TO})
+        return show({"waiting": waiting(copy, items(copy, "draft"), "draft", args.today),
+                     "contributing": contributing(copy), "to": TO})
     if args.action == "ready":
         returned = []
         for path in items(copy, "ready"):
-            if not agreed(path) or private_check(copy, path, args.today)["found"]:
+            if not contributing(copy) or not agreed(path) or private_check(copy, path, args.today)["found"]:
                 returned.append(describe(move(copy, path, "draft", {"agreed": None}), "draft"))
         return show({"waiting": waiting(copy, items(copy, "ready"), "ready", args.today), "returned": returned,
-                     "drafts": len(items(copy, "draft")), "to": TO})
+                     "drafts": len(items(copy, "draft")), "contributing": contributing(copy), "to": TO})
 
     wanted = args.rest if args.action in {"agree", "mentioned"} else args.rest[:1]
     places = [find(copy, name) for name in wanted]
@@ -271,7 +290,11 @@ def main() -> int:
             print(body.rstrip("\n"))
             return 0
         return show({"title": fields.get("name", path.stem), "body": body.rstrip("\n"), "on": fields.get("on") or None})
+    not_agreed = ("the person has not agreed to the contributor agreement: "
+                  "'contributing' in settings.md is not on")
     if args.action == "agree":
+        if not contributing(copy):
+            return refuse(not_agreed)
         for item, place in places:
             if place != "draft":
                 return refuse(f"{item.stem} is not a draft")
@@ -296,6 +319,8 @@ def main() -> int:
         move(copy, path, "cancelled", {"agreed": None})
         return show({"cancelled": path.stem})
     if args.action == "link":
+        if not contributing(copy):
+            return refuse(not_agreed)
         title = fields.get("name", path.stem)
         if fields.get("on"):
             return show({"link": fields["on"], "paste": True})

@@ -131,6 +131,12 @@ your account's name.
 [The terms](at-your-own-risk.md#what-you-send-to-us) say this in full,
 and the [contributor agreement](contributor-agreement.md) is the formal
 text.
+**You are asked once.** The first time you send anything, your
+assistant says what the agreement means and asks whether you agree.
+After that you only see a short reminder. Your answer is the line
+`contributing` on your settings page. To take it back for anything you
+might send later, change it to `off` there, or just say so.
+
 If you would rather keep something to yourself, do not send it: it goes
 on working in your own copy.
 
@@ -156,10 +162,10 @@ happens today:
   does not send anything there by itself. A fork must never hold
   anything from your records, or a skill of your own that you have not
   chosen to offer. Every pull request is checked for files that belong
-  only in a personal copy, and is refused if it holds any. The first time,
-  it also asks you to tick one line saying you agree to the
-  [contributor agreement](contributor-agreement.md). After that you
-  are only reminded of it. You can run
+  only in a personal copy, and is refused if it holds any. Opening
+  one says you agree to the
+  [contributor agreement](contributor-agreement.md), and the page you
+  fill in reminds you of that. You can run
   the same check first: `python3 scripts/check_personal_files.py`.
 
 A person at Four-Corner Circle reads each thing that arrives and decides

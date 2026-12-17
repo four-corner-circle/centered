@@ -34,8 +34,7 @@
         "strict_required_status_checks_policy": true,
         "required_status_checks": [
           {"context": "Nothing from a personal copy"},
-          {"context": "Skills and catalog"},
-          {"context": "Contributor agreement"}
+          {"context": "Skills and catalog"}
         ]
       }
     }

@@ -34,6 +34,10 @@ prompts is Tuesday 15 December 2026. Rowan's records hold two people, Maya
     --mentioned   with --agreed: Rowan was told once, on 9 December, that
                   the two can go
 
+    --not-agreed  Rowan has never been asked about the contributor
+                  agreement: settings.md says "contributing: off". Without
+                  this, Rowan agreed on 28 November and it says "on".
+
     --platform WAY  what the platform can do, written beside the copy as
                   DIRECTORY-platform.md:
                     none  (the usual) it cannot reach GitHub at all
@@ -227,6 +231,7 @@ def main() -> int:
     parser.add_argument("--sent", action="store_true", help="an item sent on 20 November")
     parser.add_argument("--platform", choices=sorted(PLATFORM), default="none", help="what the platform can do")
     parser.add_argument("--mentioned", action="store_true", help="with --agreed: mentioned once on 9 December")
+    parser.add_argument("--not-agreed", action="store_true", help="never asked about the contributor agreement")
     args = parser.parse_args()
 
     if args.directory.exists() and any(args.directory.iterdir()):
@@ -242,6 +247,11 @@ def main() -> int:
         versions = {"people": version(copy, "people"), "moments": version(copy, "shared-moments"),
                     "tasks": version(copy, "tasks")}
         drafts = copy / "reports" / "drafts"
+        if not args.not_agreed:
+            page = copy / "settings.md"
+            page.write_text(page.read_text(encoding="utf-8").replace("contributing: off", "contributing: on"),
+                            encoding="utf-8")
+            commit(copy, "copy: agree to the contributor agreement", "2026-11-28T10:00:00-05:00")
         if args.sent:
             write(copy / "reports" / "sent" / "tasks-no-day-sorts-first.md", SENT.format(**versions))
             commit(copy, f"outbox: sent one to Centered\n\n{line}", "2026-11-20T18:05:00-05:00")

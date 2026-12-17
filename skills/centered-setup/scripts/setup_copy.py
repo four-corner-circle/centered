@@ -334,7 +334,7 @@ copy of anything sent. docs/usage-report.md shows an example.
 - off: nothing leaves
 
 telemetry: {telemetry}
-
+<<contributing>>
 ## How much should Centered speak first?
 
 Now and then Centered may say one soft sentence without being asked:
@@ -391,6 +391,27 @@ privacy: {privacy}
 """
 
 
+CONTRIBUTING_PART = """
+## May what you send become part of Centered?
+
+Now and then you may send the people who make Centered a fault you
+found, an idea, or a change to a skill. For it to be used, you agree to
+the contributor agreement, docs/contributor-agreement.md: it is your
+own work, you give it freely, and Four-Corner Circle may license it
+commercially as well as openly. This was not asked at set-up. You are
+asked the first time you send something, and only reminded after that.
+
+- on: you have agreed, and what you choose to send may be used
+- off: you have not agreed, or have taken it back. Nothing more is
+  sent. What was sent while it was on stays as it was given.
+
+contributing: off
+"""
+SETTINGS_PAGE = SETTINGS_PAGE.replace("<<contributing>>\n", CONTRIBUTING_PART + "\n")
+# A choice added after a copy was set up arrives with its whole explanation.
+LATER_PARTS = {"contributing": CONTRIBUTING_PART}
+
+
 NAMES_PART = """
 ## What would you like to call this?
 
@@ -417,7 +438,7 @@ called: {called}
 assistant_name: {assistant_name}
 """
 NAMES = ("system_name", "full_name", "called", "assistant_name")
-USUAL = {"updates": "on", "telemetry": "off", "nudges": "auto", "system_name": SYSTEM_NAME, "assistant_name": AGENT_NAME}
+USUAL = {"updates": "on", "telemetry": "off", "contributing": "off", "nudges": "auto", "system_name": SYSTEM_NAME, "assistant_name": AGENT_NAME}
 
 
 def names_part(names: dict) -> str:
@@ -436,6 +457,8 @@ def write_setting(root: Path, key: str, value: str) -> bool:
     found = re.search(rf"^{re.escape(key)}:[ \t]*.*$", text, re.MULTILINE)
     if found:
         changed = text[:found.start()] + line + text[found.end():]
+    elif key in LATER_PARTS:
+        changed = text.rstrip("\n") + "\n" + re.sub(rf"^{key}:.*$", line, LATER_PARTS[key], flags=re.MULTILINE)
     else:
         more = "" if "\n## Other\n" in text else "\n## Other\n\n"
         changed = text.rstrip("\n") + "\n" + more + line + "\n"
@@ -447,6 +470,7 @@ def write_setting(root: Path, key: str, value: str) -> bool:
 CHOICES = {
     "updates": ("on", "off"),
     "telemetry": ("on", "off"),
+    "contributing": ("on", "off"),
     "nudges": ("auto", "off", "light", "usual", "more"),
     "checkup": ("daily", "weekly", "monthly", "off"),
     "privacy": ("local", "checked", "attested"),

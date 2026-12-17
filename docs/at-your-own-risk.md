@@ -165,6 +165,12 @@ comment, a change to a skill, a new skill or a pull request:
 - **We may use it, change it, or not use it.** Sending something does
   not mean it will become part of Centered.
 
+You are asked whether you agree to this once, the first time you send
+anything, and only reminded after that. Your answer is the line
+`contributing` on your settings page, and you can change it there, or
+by asking, for anything you might send later. What you sent while it
+was on stays as it was given.
+
 The formal text of this is the
 [contributor agreement](contributor-agreement.md), which is adapted from
 the Apache Software Foundation's contributor agreement, the one most

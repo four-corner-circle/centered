@@ -3,7 +3,7 @@ name: outbox
 description: Holds what a person agrees to send to the people who make Centered - a fault in a skill, an idea, a comment on something already reported, a change they made to a published skill - and sends it when they ask. Use this skill when the person says to report something, tell the makers, file a bug or an issue, send feedback or suggest a feature, when they say send my outbox or ask what is waiting to go or what was sent, when they want something held back or not sent after all, and when a published skill has a fault its makers should hear about. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.3"
+  version: "0.3.0"
   centered-type: core
 ---
 
@@ -60,10 +60,10 @@ nothing outside the copy.
 | Action | Does |
 |---|---|
 | `drafts` | Lists what is written and not agreed to, with what the public check finds in each |
-| `ready` | Lists what is queued in `outbox/`, most pressing first, each checked again. Anything changed since the person's yes is moved back to the drafts and listed under `returned` |
+| `ready` | Lists what is queued in `outbox/`, most pressing first, each checked again. Anything changed since the person's yes is moved back to the drafts and listed under `returned`. So is everything, when the agreement is not on |
 | `list` | Lists everything, with the place it is in |
 | `text ID` | Prints the title and body exactly as they would be posted. `--body` prints the body alone |
-| `agree ID [ID ...]` | The person has seen this exact text and said yes. The draft moves into `outbox/` |
+| `agree ID [ID ...]` | The person has seen this exact text and said yes. The draft moves into `outbox/`. Refuses until they have agreed to the contributor agreement |
 | `back ID` | Takes it out of `outbox/`, back to the drafts, to be changed |
 | `link ID` | Prints an address that opens a new issue with the text filled in |
 | `mentioned ID [ID ...]` | Notes that the person has been told it can go from here |
@@ -71,6 +71,51 @@ nothing outside the copy.
 | `cancel ID` | They do not want it sent. It moves to `reports/not-sent/` |
 
 An `ID` is the file's name without `.md`.
+
+## The agreement, asked once
+
+What a person sends may become part of Centered, so they agree to the
+contributor agreement, `docs/contributor-agreement.md`, before the
+first thing is queued. Once, like the terms at set-up. Their answer is
+the line `contributing` in `settings.md`, `on` or `off`, and `drafts`
+and `ready` print it.
+
+**The first time, it is `false`.** Write the draft and show it, as
+below. With it, say in a few plain sentences what agreeing means:
+
+- it is their own work, or work they have the right to send;
+- it is given freely, and nobody is paid for it;
+- Four-Corner Circle may license Centered commercially as well as
+  openly, and that can include what they send;
+- it is asked once and covers what they send later, until they take it
+  back. `docs/contributor-agreement.md` has all of it.
+
+Then ask whether they agree. Once, and with no pressure.
+
+- **"I agree"**, or a plain yes to the agreement: record it, and commit
+  it by itself (`copy: agree to the contributor agreement`). Then go
+  on.
+
+  ```bash
+  python3 skills/centered-setup/scripts/setup_copy.py set contributing on
+  ```
+
+- **No, not now, or no clear answer:** leave the line as it is. The
+  draft stays a draft, nothing is queued, and their copy works exactly
+  as before. Ask again only when they next ask for something to be
+  sent.
+
+A yes to the agreement and a yes to a text are two things. A person
+may give both in one sentence. Only the person can give either.
+
+**Every time after, a reminder.** When you show a text, one sentence
+says it goes under the agreement they gave. They are not asked again.
+
+**Taking it back.** "I don't want to give them anything else", or they
+change the line to `off` themselves. Set it `off`, commit, and run
+`ready`, which moves whatever is queued back to the drafts. Confirm in
+a sentence, ask for no reason, and say once that what was already sent
+stays as it was given. To agree again later, they only have to say so.
 
 ## Writing an item
 
@@ -144,7 +189,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.2.3
+Skill: outbox 0.3.0
 
 <their full name>, assisted by <your name>
 ```
@@ -153,10 +198,10 @@ A commit message is private, and still says nothing the item does not.
 
 **Then show it, there and then.** A draft is not left sitting. In the
 same reply, show the title and the body from `text ID`, as they will be
-posted, and say in one sentence that it will be public, carry their
-GitHub account's name, and become part of Centered under its licences,
-given freely like any contribution to an open project. When you wrote
-it unasked, say in a sentence that you did. Then wait.
+posted, and say in one sentence that it will be public and carry their
+GitHub account's name. Add the reminder, or the first time the
+question, from "The agreement, asked once". When you wrote it unasked,
+say in a sentence that you did. Then wait.
 
 - **Yes:** run `agree`. It is now in the outbox. Send it, as below.
 - **A change:** make it, check it again, and show the new text.
@@ -212,7 +257,7 @@ it unasked, say in a sentence that you did. Then wait.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.2.3
+   Skill: outbox 0.3.0
 
    <their full name>, assisted by <your name>
    ```
