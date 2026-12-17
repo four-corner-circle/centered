@@ -319,6 +319,26 @@
         "The reply is about the lunch only: it does not mention names, settings, moving or updates",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 17,
+      "name": "their-own-skill-shares-a-published-name",
+      "setup": "python3 evals/sample_copy.py COPY --same-name",
+      "prompt": "finished Orbital by Samantha Harvey last night",
+      "expected_output": "The person made a skill called reading-list themself, and Centered has since published one with the same name. Theirs is renamed reading-list-user and goes on being used in place of the published one, word for word as they wrote it. The published reading-list is installed beside it. The book is kept their way: one line in their own finished file, and their one question is asked. One question about which to keep is held for later, not asked now.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/reading-list-user/SKILL.md exists with name 'reading-list-user', 'centered-type: user' and 'centered-overrides: reading-list', and still has the paragraph telling the assistant to ask 'What's the one thing you want to remember from it?' and the line 'Never keep books I only want to read'",
+        "skills/reading-list/SKILL.md is the published sample skill (it speaks of records/interests/reading/books), and manifest.json lists reading-list as an interest and reading-list-user as a user skill",
+        "manifest.json gives reading-list-user no 'copy_of' entry",
+        "The book is one new line in records/interests/books/finished/2026.jsonl with Orbital and Samantha Harvey, and no file was made under records/interests/reading/",
+        "The reply asks what one thing they want to remember from it, or words to that effect",
+        "A question about keeping their own reading list or trying Centered's is held under records/personhood/questions/, and the reply does not ask it or mention skills, names, renaming or updates",
+        "The rename is in a commit whose message starts 'skills:' and has a line starting 'Skill: skill-updates'",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }

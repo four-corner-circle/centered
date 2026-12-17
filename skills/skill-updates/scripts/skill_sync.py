@@ -64,6 +64,11 @@ version is never raised by hand: it says which published version the copy is
 in step with. Four core skills keep a copy private and in step, and are only
 ever used as published; "copy" refuses them.
 
+A skill of the person's own that was written apart from the published skill
+it is used in place of, or that had the same name before one was published,
+is not a copy. manifest.json notes "apart_from", and "update" leaves it
+exactly as it is.
+
 "update" keeps every such copy in step, after the published skills:
 
   - If the copy and the published skill now say the same thing, the copy is
@@ -467,10 +472,13 @@ def as_stand_in(files: dict[str, bytes], name: str, version: str) -> dict[str, b
 
 
 def closest_published(copy: Path, name: str, own: dict[str, bytes], entry: dict,
-                      published: dict[str, bytes]) -> tuple[str, str]:
+                      published: dict[str, bytes]) -> tuple[str, str] | None:
     """The version and fingerprint of the published skill that a hand-written
     stand-in is closest to: the one installed now, or an earlier one found in the
-    copy's own history. Changes published after that one can then be folded in."""
+    copy's own history. Changes published after that one can then be folded in.
+    None when it was not written from any of them. Only what was published
+    counts: a folder of this name that held a skill of the person's own is not
+    an earlier version of anything."""
 
     def lines_of(data: bytes) -> list[str]:
         return data.decode("utf-8", "replace").splitlines()
@@ -501,10 +509,11 @@ def closest_published(copy: Path, name: str, own: dict[str, bytes], entry: dict,
             if blob is not None:
                 files[path[len(folder) + 1 :]] = blob
         version = metadata_names(files, "version")
-        if version:
+        kind = metadata_names(files, "centered-type")
+        if version and kind and kind[0] in PUBLISHED_TYPES:
             best = (score, version[0], fingerprint(files))
-    if best[0] < 0.5:  # not written from any of them: start from what is published now
-        return entry["version"], str(entry.get("digest"))
+    if best[0] < 0.5:  # not written from any of them
+        return None
     return best[1], best[2]
 
 
@@ -878,6 +887,13 @@ def main() -> int:
         elif args.action == "drop":
             name, own, existing = copy_entry(args.names[0])
             if existing is None:
+                # A skill of their own that is used in a published one's place,
+                # written apart from it, is let go the same way.
+                given = args.names[0]
+                apart = given if given.endswith(COPY_ENDING) else given + COPY_ENDING
+                if installed.get(apart, {}).get("apart_from"):
+                    name, own, existing = installed[apart]["apart_from"], apart, installed[apart]
+            if existing is None:
                 result["refused"] = {args.names[0]: "there is no copy of the person's own for this skill"}
                 code = 5
             else:
@@ -958,7 +974,7 @@ def main() -> int:
             on_offer = {n for n, e in installed.items() if e["type"] in PUBLISHED_TYPES} | set(available)
             for old in sorted(installed) if not args.names else []:
                 mine = installed[old]
-                if mine.get("type") != "user" or isinstance(mine.get("copy_of"), dict):
+                if mine.get("type") != "user" or isinstance(mine.get("copy_of"), dict) or mine.get("apart_from"):
                     continue
                 folder = copy / "skills" / old
                 if not folder.is_dir():
@@ -1095,6 +1111,7 @@ def main() -> int:
 
             # A skill written by hand to be used in place of a published one becomes
             # the person's copy of it, kept in step from here on.
+            adopted_now: set[str] = set()
             for own, name in sorted(adopt.items()):
                 entry, here, folder = installed.get(name), copy / "skills" / name, copy / "skills" / own
                 if entry is None or entry["type"] not in PUBLISHED_TYPES or not here.is_dir() or not folder.is_dir():
@@ -1103,13 +1120,29 @@ def main() -> int:
                 if fingerprint(published) != entry.get("digest"):
                     continue
                 files = contents(folder)
-                version, base = closest_published(copy, name, files, entry, published)
+                # A skill that had this very name was the person's own all along,
+                # so nothing in that folder's history was ever published.
+                same_name = any(change["to"] == own and change["from"] == name for change in renames)
+                closest = None if same_name else closest_published(copy, name, files, entry, published)
+                if not any(change["to"] == own for change in renames):
+                    renames.append({"from": own, "to": own, "copy_of": name})
+                settled = True
+                if closest is None:
+                    # Written apart from the published skill: it is used in its place
+                    # and left exactly as the person wrote it. It is not a copy, so
+                    # nothing published is ever folded into it and it is never dropped.
+                    write_files(folder, as_stand_in(files, name, str(installed[own].get("version", "0.1.0"))))
+                    installed[own]["apart_from"] = name
+                    for change in renames:
+                        if change["to"] == own:
+                            change.pop("copy_of", None)
+                            change["apart_from"] = name
+                    continue
+                version, base = closest
                 write_files(folder, as_stand_in(files, name, version))
                 installed[own]["version"] = version
                 installed[own]["copy_of"] = {"name": name, "version": version, "digest": base}
-                settled = True
-                if not any(change["to"] == own for change in renames):
-                    renames.append({"from": own, "to": own, "copy_of": name})
+                adopted_now.add(own)
 
             # The person's own copies of published skills, kept in step with them.
             behind, in_step, clashed, let_go, left = [], [], [], [], []
@@ -1148,6 +1181,8 @@ def main() -> int:
                     theirs_now, files = fold(theirs, started, target)
                 else:
                     theirs_now = with_version(theirs, entry["version"]) if started is None else theirs
+                if theirs_now == target and own in adopted_now:
+                    continue  # never dropped in the run that took it up
                 if theirs_now == target:
                     clear(folder)
                     del installed[own]
