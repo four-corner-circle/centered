@@ -40,8 +40,9 @@ Run from anywhere inside the copy.
         catalogs/, where a personal copy keeps its lists of available skills.
         Keep the names the person gave on settings.md. A name that is left
         out takes the usual one ("Centered", "EF").
-        Remove the invented sample records, so that a copy in use starts
-        empty; "samples_cleared" says how many went.
+        Remove everything under records/, which before setup is only the
+        invented samples, so that a copy in use starts empty;
+        "samples_cleared" says how many files went.
         Make the files of every skill read-only, since the skills a copy
         starts with change only by update. Refuses unless "look" finds the
         place safe for private records. Makes no commit.
@@ -110,6 +111,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -655,16 +657,13 @@ def main() -> int:
     tried = (root / TRYING).is_file()
     if tried:
         (root / TRYING).unlink()
-    # A copy in use starts empty: the invented samples go now, in the same step.
-    cleared = {"files": 0, "lines": 0}
-    dropper = root / "skills" / "plain-text-records" / "scripts" / "drop_samples.py"
-    if dropper.is_file():
-        done = subprocess.run([sys.executable, str(dropper)], cwd=root, capture_output=True, text=True)
-        try:
-            said = json.loads(done.stdout)
-            cleared = {"files": said.get("files", 0), "lines": said.get("lines", 0)}
-        except ValueError:
-            pass
+    # A copy in use starts empty. Nothing is recorded before setup, so all
+    # that records/ holds is the invented samples: they go now.
+    cleared = 0
+    records = root / "records"
+    if records.is_dir():
+        cleared = sum(1 for path in records.rglob("*") if path.is_file())
+        shutil.rmtree(records)
     for entry in manifest["skills"]:
         read_only(root / "skills" / entry["name"])
     for page in pages:

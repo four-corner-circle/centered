@@ -74,8 +74,7 @@ said again.
 Centered comes with a small set of invented records in `records/`, so that
 a person can explore before any of it is about them. Each is marked
 `sample: true`. They are only there until the copy is set up: setup
-removes every marked file and line in the same step, and the history
-keeps them. A person's own records never sit beside invented ones. See
+empties `records/` in the same step, and the history keeps them. A person's own records never sit beside invented ones. See
 [`records/README.md`](../records/README.md).
 
 ## Settings

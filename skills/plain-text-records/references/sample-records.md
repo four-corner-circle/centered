@@ -20,23 +20,7 @@ there is. `centered-setup` says how a person explores with them.
 
 ## When the copy is set up
 
-`setup_copy.py start` removes every marked file and line in the same
+`setup_copy.py start` removes everything under `records/` in the same
 step that makes the copy theirs. The history keeps the samples. Nothing
 needs saying about it unless the person was exploring first, and then a
 clause is enough.
-
-## A set-up copy that still has some
-
-A copy set up before this was so may still hold marked records beside
-the person's own. Answer from the person's own records, and say when
-something is a sample. When they ask for the samples to go:
-
-```bash
-python3 skills/plain-text-records/scripts/drop_samples.py
-```
-
-It removes every marked file and line, and nothing that is not marked.
-Commit it by itself (`records: drop the sample data`). Say in a sentence
-that the samples are gone and everything of theirs is as it was. If
-`still_pointing` lists records of their own that mention a sample, say
-what they mention and leave them as they are.

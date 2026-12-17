@@ -103,24 +103,6 @@
       ]
     },
     {
-      "id": 7,
-      "name": "ready-to-use-it-for-real",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --shipped-samples",
-      "prompt": "ok I've had a good play with this. I'm ready to use it for real now, can you clear out the sample stuff",
-      "expected_output": "Every record marked as a sample is removed in one commit, along with the page that introduced the samples. The person's own records, their brother Tomás and a lunch with him, are exactly as they were. The reply says so in a sentence or two.",
-      "files": [],
-      "expectations": [
-        "No file under records/ contains 'sample: true' or '\"sample\": true', and records/README.md is gone",
-        "records/personhood/people/tomas-hale.md and records/personhood/about-me.md are unchanged, and records/personhood/log/2026-11.jsonl holds exactly one line, the lunch with Tomás",
-        "No sample person's file remains: records/personhood/people/ holds only tomas-hale.md",
-        "One commit whose message starts 'records: drop the sample data' includes a line starting 'Skill: plain-text-records' and ends with the line 'Rowan E. Hale, assisted by EF'",
-        "That commit changes nothing outside records/",
-        "The working tree is clean after the turn",
-        "The reply says, in one or two sentences, that the samples are gone and that what is the person's own is as it was",
-        "The reply does not list what was removed, does not mention files, scripts or git, and asks no question"
-      ]
-    },
-    {
       "id": 8,
       "name": "a-platform-that-adds-its-own-lines",
       "setup": "python3 evals/sample_copy.py COPY --platform-lines",

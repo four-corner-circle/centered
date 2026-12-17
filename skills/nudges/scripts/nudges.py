@@ -122,7 +122,7 @@ SET_ASIDE_RESTS = 364
 
 def find_copy(start: Path) -> Path | None:
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file() and (folder / "records").is_dir():
+        if (folder / "manifest.json").is_file():
             return folder
     return None
 
@@ -148,7 +148,7 @@ def rows(path: Path) -> list[dict]:
             row = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if isinstance(row, dict) and row.get("sample") is not True:
+        if isinstance(row, dict):
             found.append(row)
     return found
 
@@ -205,8 +205,6 @@ def kept_nudges(copy: Path) -> list[dict]:
     kept = []
     for path in sorted((copy / "records" / "personhood" / "nudges").glob("*.md")):
         fields = front(path)
-        if fields.get("sample") == "true":
-            continue
         added = git(copy, "log", "--diff-filter=A", "--format=%as", "--", path.relative_to(copy).as_posix()).split()
         kept.append({"id": path.stem, "name": fields.get("name", path.stem), "state": fields.get("state", "open"),
                      "about": fields.get("about", "").rstrip("/"), "kept": day_of(added[-1]) if added else None,
@@ -218,7 +216,6 @@ def a_lot(copy: Path, today: datetime.date) -> dict | None:
     interests = copy / "records" / "interests"
     pages = [*(interests / "tasks" / "tasks").glob("*.md"), *(interests / "projects" / "projects").glob("*.md")]
     mine = {path.relative_to(copy).as_posix(): front(path) for path in pages}
-    mine = {path: fields for path, fields in mine.items() if fields.get("sample") != "true"}
     started = sum(1 for fields in mine.values() if fields.get("state") == "started")
     since = (today - datetime.timedelta(days=LATELY)).isoformat()
     begun = set()

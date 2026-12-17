@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   centered-type: core
 ---
 
@@ -265,7 +265,7 @@ Commit under the area `about-me`.
 | Field | Use |
 |---|---|
 | `name` | The plain name of the thing. |
-| `sample: true` | Marks an invented record that came with Centered. Never written in a copy that is set up. See [Sample records](#sample-records). |
+| `sample: true` | Marks an invented record in Centered itself. Never written in a person's copy. |
 | `sensitivity: sensitive` | Add only when the person says so, or the content plainly is: health, grief, conflict, someone else's secret. Every record is private already. This marks the ones that need extra care before they appear in anything shown or shared. |
 
 Dates are quoted strings: `"2026-08-30"`, or `"2026-08"` or `"2026"` when
@@ -312,16 +312,11 @@ are. It does not add states.
 ## Sample records
 
 Centered comes with a small set of invented records, so that a person
-can explore before any of it is about them. Each one is marked:
-`sample: true` in a thing's frontmatter, `"sample": true` on a log or
-word line. Nobody in them is real.
-
-They are only there in a copy that is not set up yet. Setup removes
-every one, so a person's own records never sit beside them. Read
+can explore before any of it is about them. Nobody in them is real. They
+are only there in a copy that is not set up yet: setup removes all of
+them, so a person's own records never sit beside them. Read
 [references/sample-records.md](references/sample-records.md) before you
-answer from a marked record. If a set-up copy still holds marked
-records, the person may ask for them to go ("clear the samples"); that
-page says how.
+answer from one.
 
 ## What not to store
 
@@ -358,7 +353,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.13.0
+Skill: plain-text-records 0.14.0
 
 Rowan E. Hale, assisted by EF
 ```
