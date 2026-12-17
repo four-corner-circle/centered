@@ -135,7 +135,8 @@ text.
 assistant says what the agreement means and asks whether you agree.
 After that you only see a short reminder. Your answer is the line
 `contributing` on your settings page. To take it back for anything you
-might send later, change it to `off` there, or just say so.
+might send later, change it to `off` there, or just say so. What you
+sent while it was on stays as it was given.
 
 If you would rather keep something to yourself, do not send it: it goes
 on working in your own copy.
