@@ -537,6 +537,12 @@ def main() -> int:
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
     parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
     parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
+    parser.add_argument("--hand-edit", choices=("plain", "unclear"),
+                        help="the person has changed settings.md by hand and not said so: 'plain' wrote "
+                             "'nudges: Light.' and 'updates: OFF', 'unclear' wrote 'nudges: sometimes'")
+    parser.add_argument("--older-names", action="store_true",
+                        help="set up before the four names lived on settings.md: they are in about-me "
+                             "and the word list, and the agent is called Sol")
     parser.add_argument("--own-page", action="store_true", help="the person has an AGENTS-user.md of their own")
     parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the copy has a remote")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
@@ -721,6 +727,28 @@ def main() -> int:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
 
+    if args.older_names:
+        page = copy / "settings.md"
+        text = page.read_text(encoding="utf-8")
+        text = text[:text.index("\n## What would you like to call this?")] + text[text.index("\n## Shall skills"):]
+        page.write_text(text, encoding="utf-8")
+        personhood = copy / "records" / "personhood"
+        personhood.mkdir(parents=True, exist_ok=True)
+        (personhood / "about-me.md").write_text(
+            f'---\nname: About me\nsensitivity: sensitive\nfull_name: "{FULL_NAME}"\ncalled: "{CALLED}"\n'
+            'born: "1988-05-20"\n---\n\nVegetarian.\n', encoding="utf-8")
+        with (personhood / "words.jsonl").open("a", encoding="utf-8") as words:
+            words.write('{"word": "Sol", "means": "name: agent"}\n')
+        commit(copy, f"copy: as it was kept before\n\n{FULL_NAME}, assisted by Sol", "2026-11-03T09:00:00-05:00")
+
+    if args.hand_edit:
+        page = copy / "settings.md"
+        text = page.read_text(encoding="utf-8")
+        if args.hand_edit == "plain":
+            text = text.replace("nudges: auto", "nudges: Light.").replace("updates: on", "updates: OFF")
+        else:
+            text = text.replace("nudges: auto", "nudges: sometimes")
+        page.write_text(text, encoding="utf-8")
     print(copy)
     return 0
 

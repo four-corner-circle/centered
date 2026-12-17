@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.9.2"
+  version: "0.11.0"
   centered-type: core
 ---
 
@@ -174,29 +174,38 @@ otherwise.
   one exception is a person's record, which keeps that person's nicknames
   with them: people are personhood already.
 
-### What the system and the agent are called
+## The four names
 
-Two names are kept as words too, because the person chooses them.
+What the person calls this system, what they call you, their full name
+and what they are called are on the settings page, `settings.md` at the
+top of the copy, and nowhere else. Read them there at the start of every
+conversation.
 
-```json
-{"word": "Harbor", "means": "name: system"}
-{"word": "Sol", "means": "name: agent"}
+```
+system_name: Harbor
+full_name: Rowan E. Hale
+called: Rowan
+assistant_name: Sol
 ```
 
-- **The system** is called Centered unless a line says otherwise. Use
-  the person's name for it whenever you speak of it. Under the hood
-  nothing is renamed: folders, files, skills and commits keep the names
-  they have.
-- **The agent** is you, while you work in this copy. You are called EF
-  unless a line says otherwise. Answer to the name, and use it where you
-  would name yourself.
-- **One line for each, at most.** A new name replaces the line. Going
-  back to the usual name takes the line out.
-- **They change when the person says so**, at any time: "call yourself
-  Sol from now on". Change the line, commit under `words`, and confirm
-  in a few words using the new name.
+- **`system_name` is what the system is called.** Use it whenever you
+  speak of it. Under the hood nothing is renamed: folders, files, skills
+  and commits keep the names they have. The usual is Centered.
+- **`assistant_name` is you**, while you work in this copy. Answer to
+  the name, and use it where you would name yourself. The usual is EF.
+- **`called` is what you call the person.** Use it lightly, not in every
+  reply. With none, speak to them without a name.
+- **`full_name` is their name in full**, used on the last line of every
+  commit and wherever something is made out in their name. If they gave
+  only one of the two names, do not make the other up from it.
+- **They change when the person says so**, at any time: "call me Ro",
+  "call yourself Sol from now on". Set the line as `centered-setup`
+  describes, commit under `copy`, and confirm in a few words using the
+  new name. The person may also change the line themself.
+- **They are not kept anywhere else.** Not in the word list, not in
+  about-me, not in a record of their own.
 
-Setup asks for both once. Never ask again.
+Setup asks for all four once. Never ask again.
 
 ## About the person themself
 
@@ -209,22 +218,12 @@ kept once, in `records/personhood/about-me.md`.
 ---
 name: About me
 sensitivity: sensitive
-full_name: "Rowan E. Hale"
-called: "Rowan"
 born: "1988-05-20"
 height: 170 cm
 ---
 
 Vegetarian. Left-handed.
 ```
-
-- **`called` is what you call them.** Use it lightly, not in every
-  reply. With no `called`, speak to them without a name.
-- **`full_name` is their name in full**, used on the last line of every
-  commit and wherever something is made out in their name. If they gave
-  only one of the two names, do not make the other up from it.
-- **Either changes when they say so**: "call me Ro". Change the field,
-  commit, and confirm in a few words using the new name.
 
 - **Only what they said, as they said it.** "Five foot ten" is
   `height: 5 ft 10 in`. Do not convert it, and do not fill in a field
@@ -236,9 +235,8 @@ Vegetarian. Left-handed.
   fields because skills look them up. A skill that needs another fact
   looked up names the field. Everything else is a line in the body.
 - **Start the file when the first such fact comes up**, with
-  `sensitivity: sensitive` from the start. Setup asks for the two names
-  once. Never ask for any other of these facts in order to fill the
-  file. A skill that needs one it does not have asks for that one, at
+  `sensitivity: sensitive` from the start. Never ask for any of these
+  facts in order to fill the file. A skill that needs one it does not have asks for that one, at
   the moment it is needed.
 - **It is never a sample.** No copy comes with one.
 
@@ -348,7 +346,7 @@ Skill: <name of the skill that made the change> <its version>
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 0.9.2
+Skill: plain-text-records 0.11.0
 
 Rowan E. Hale, assisted by EF
 ```
@@ -362,10 +360,10 @@ Rowan E. Hale, assisted by EF
   is still one commit. Name the area the news is mostly about, and give
   each skill that shaped the change its own `Skill:` line.
 - **Every commit ends with the names line**, by itself after a blank
-  line: the person's `full_name` from `about-me.md`, then
-  `, assisted by `, then the agent's name, which is EF unless the word
-  list gives another. Look both up; never copy them from an example. If
-  there is no full name, use `called`. If there is neither, the line is
+  line: the person's `full_name` from `settings.md`, then
+  `, assisted by `, then `assistant_name` from the same page. Look both
+  up; never copy them from an example. If there is no full name, use
+  `called`. If there is neither, the line is
   `Assisted by EF`. This holds for every commit in the copy, whichever
   skill makes it and whatever it changes.
 - **A platform's own lines come after ours.** Some platforms have you end
@@ -422,6 +420,7 @@ anything from you.
 | It prints | What to do |
 |---|---|
 | `"remote": false` | Nothing. The copy lives only here. |
+| `"settings_edited": true`, beside anything else | The person changed their settings page by hand. Check it before going by it, as `centered-setup` says ("Changing a choice later"). The same check runs by itself before every commit that changes the page: if a commit prints a line starting `Centered settings:`, do what `centered-setup` says for it. |
 | only `branch`, `pulled`, `records_changed`, `merged`, `"pushed": true` | Nothing. Trust no record you read before the run: read it again when you need it. |
 | `skills_changed` or `pages_changed` | Read again any of those you had already read in this conversation, before going on. |
 | `"reached": false` | Work from what is here, and commit as always. Tell the person once in the conversation, in a few words at the end of a reply, that you could not reach where their copy is kept and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. |

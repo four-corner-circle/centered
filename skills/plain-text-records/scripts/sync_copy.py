@@ -137,8 +137,18 @@ def read_json(data: bytes | None, default):
 
 
 def names_line(copy: Path) -> str:
-    """The line every commit in the copy ends with."""
+    """The line every commit in the copy ends with. The names are on the
+    settings page; a copy from before they moved there has them in about-me
+    and the word list."""
     full = called = ""
+    agent = "EF"
+    page = copy / "settings.md"
+    lines = dict(re.findall(r"^([a-z_]+):[ \t]*(.*)$", page.read_text(encoding="utf-8"), re.M)) if page.is_file() else {}
+    if "system_name" in lines:
+        full, called = lines.get("full_name", "").strip(), lines.get("called", "").strip()
+        agent = lines.get("assistant_name", "").strip() or agent
+        person = full or called
+        return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
     about = copy / "records" / "personhood" / "about-me.md"
     if about.is_file():
         head = about.read_text(encoding="utf-8").partition("\n---")[0]
@@ -152,7 +162,6 @@ def names_line(copy: Path) -> str:
                 full = str(value)
             else:
                 called = str(value)
-    agent = "EF"
     words = copy / "records" / "personhood" / "words.jsonl"
     if words.is_file():
         for line in words.read_text(encoding="utf-8").splitlines():
@@ -390,6 +399,31 @@ def read_settings(copy: Path) -> dict:
     return found
 
 
+HOOK = """#!/bin/sh
+# Centered: check settings.md before every commit that changes it.
+if [ -f settings.md ] && ! git diff --quiet HEAD -- settings.md 2>/dev/null; then
+  python3 skills/centered-setup/scripts/setup_copy.py settings --at-commit && git add settings.md
+fi
+exit 0
+"""
+
+
+def keep_hook(copy: Path) -> None:
+    """Make sure this clone checks the settings page at every commit. A
+    hook of the person's own is left alone."""
+    try:
+        folder = Path(text(git(copy, "rev-parse", "--git-path", "hooks")))
+        path = (folder if folder.is_absolute() else copy / folder) / "pre-commit"
+        if path.is_file() and "Centered:" not in path.read_text(encoding="utf-8", errors="replace"):
+            return
+        if not path.is_file() or path.read_text(encoding="utf-8") != HOOK:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(HOOK, encoding="utf-8")
+            path.chmod(0o755)
+    except (OSError, GitFailed):
+        return
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Keep a personal Centered copy in step with the place it is kept.",
@@ -406,15 +440,21 @@ def main() -> int:
         return 1
 
     result: dict = {}
+    keep_hook(copy)
+    # The person may have changed their settings page by hand since the last conversation.
+    edited: dict = {}
+    if args.action == "pull" and subprocess.run(["git", "status", "--porcelain", "--", "settings.md"], cwd=copy,
+                                                capture_output=True, text=True).stdout.strip():
+        edited = {"settings_edited": True}
     try:
         remotes = text(git(copy, "remote")).split()
         if not remotes:
-            print(json.dumps({"remote": False}, indent=2))
+            print(json.dumps({"remote": False, **edited}, indent=2))
             return 0
         remote = "origin" if "origin" in remotes else remotes[0]
         settings = read_settings(copy)
         if settings.get("privacy") == "local":
-            print(json.dumps({"look_again": True}, indent=2))
+            print(json.dumps({"look_again": True, **edited}, indent=2))
             return 0
 
         branch = text(git(copy, "symbolic-ref", "--quiet", "--short", "HEAD", check=False))
@@ -501,7 +541,7 @@ def main() -> int:
 
     if args.action == "pull":
         protect(copy)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps({**result, **edited}, indent=2, ensure_ascii=False))
     return 0
 
 

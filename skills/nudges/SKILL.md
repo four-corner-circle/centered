@@ -380,8 +380,10 @@ in that conversation. The first one afterwards comes at the new pace.
 
 If they ask outright how nudges work, or why one came back, answer
 truthfully and briefly: it eases off when they push back, and returns
-lightly after a rest. Never deny it or say it is off for good. It is
-theirs to know when they ask, and never made their job.
+lightly after a rest, and if they want none at all, ever, the settings
+page can fix it at off (`nudges: off`), which is always honoured. Never
+deny how it works or say it is off for good when it is only resting. It
+is theirs to know when they ask, and never made their job.
 
 A kind they do not want goes in `nudges_without`, a list of kinds
 (`back`, `slow-down`, `low-energy`, `encouragement`, `set-aside`):
