@@ -27,7 +27,7 @@ Run from anywhere inside a set-up personal copy.
                                    write what such a copy changes to outbox/
 
 Every published skill comes from one repository, four-corner-circle/centered,
-and a copy holds all of them. A "sources" list in settings.json replaces that
+and a copy holds all of them. A "sources" line in settings.md replaces that
 repository and is there for testing. An entry is "owner/name" on GitHub, or a
 path to a local checkout (a relative path starts at the top of the copy).
 
@@ -103,7 +103,7 @@ person's own such as AGENTS-user.md is never touched.
 The script changes only skills/, catalogs/, set-aside/, outbox/, manifest.json
 and those three pages. It never touches records/, and the only user skills it
 changes or removes are the copies described above. It makes no commits.
-"check" changes nothing at all. When updates are turned off in settings.json,
+"check" changes nothing at all. When updates are turned off in settings.md,
 nothing is fetched by any action.
 
 One JSON object is printed to standard output. Messages go to standard error.
@@ -113,7 +113,7 @@ Exit codes:
   1  this is not a set-up personal copy (no manifest.json)
   2  bad usage
   3  a source that was needed could not be reached
-  4  updates are turned off in settings.json; nothing was fetched or changed
+  4  updates are turned off in settings.md; nothing was fetched or changed
   5  add, remove, copy, drop, offer: the skill was refused (see "refused" in
      the output); nothing was changed
   6  add: no source offers a skill with this name
@@ -739,6 +739,29 @@ def manifest_entry(entry: dict) -> dict:
     return {key: entry[key] for key in ("name", "type", "version", "source", "digest")}
 
 
+SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
+
+
+def read_settings(copy: Path) -> dict:
+    """The person's choices: the 'key: value' lines of settings.md. A copy
+    from before that page has them in settings.json."""
+    page = copy / "settings.md"
+    if not page.is_file():
+        try:
+            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
+            return found if isinstance(found, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    found = {}
+    for line in page.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
+        if not match or not match.group(2).strip():
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        found[key] = [part.strip() for part in value.split(",") if part.strip()] if key in SETTING_LISTS else value
+    return found
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Keep the skills in a personal Centered copy in step with their sources.",
@@ -759,7 +782,7 @@ def main() -> int:
         say("No manifest.json found: this is not a set-up personal copy.")
         return 1
     manifest = read_json(copy / "manifest.json", {})
-    settings = read_json(copy / "settings.json", {})
+    settings = read_settings(copy)
     updates_on = settings.get("updates", "on") == "on"
     installed = {entry["name"]: entry for entry in manifest.get("skills", [])}
     # Published skills the person asked to have removed. An update does not bring one back.
@@ -895,7 +918,7 @@ def main() -> int:
                                            "written": target.relative_to(copy).as_posix()}
 
         elif not updates_on and args.action in {"update", "add"}:
-            say("Updates are turned off in settings.json. Nothing was fetched or changed.")
+            say("Updates are turned off in settings.md. Nothing was fetched or changed.")
             code = 4
 
         elif args.action == "add":
@@ -1254,6 +1277,14 @@ def main() -> int:
     finally:
         sources.close()
 
+    setter = copy / "skills" / "centered-setup" / "scripts" / "setup_copy.py"
+    if (args.action == "update" and updates_on and (copy / "settings.json").is_file()
+            and not (copy / "settings.md").is_file() and "write_setting" in setter.read_text(encoding="utf-8")):
+        # The person's choices move to a page they can read and change by hand.
+        moved = subprocess.run([sys.executable, str(setter), "set", "updates", settings.get("updates", "on")],
+                               cwd=copy, capture_output=True, text=True)
+        if moved.returncode == 0:
+            result["settings_moved"] = True
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return code
 

@@ -28,7 +28,7 @@ The checks:
                     "minutes" says how long ago the file was last changed, when
                     that can be told: a run with no person present leaves alone
                     what may still be being written.
-    unreadable      manifest.json, settings.json, a .json or .jsonl file, or a
+    unreadable      manifest.json, settings.md, a .json or .jsonl file, or a
                     record's frontmatter does not parse
     no-name         a record has no name, or an empty one
     bad-state       a record's state is not one of the six set words
@@ -137,8 +137,12 @@ def main() -> int:
         if (copy / name).is_file():
             faults[-1]["minutes"] = max(0, int((time.time() - (copy / name).stat().st_mtime) // 60))
 
+    if not (copy / "settings.md").is_file() and not (copy / "settings.json").is_file():
+        fault("unreadable", "settings.md", "the file is missing")
     for name in ("manifest.json", "settings.json"):
         path = copy / name
+        if name == "settings.json" and not path.is_file():
+            continue
         if not path.is_file():
             fault("unreadable", name, "the file is missing")
             continue

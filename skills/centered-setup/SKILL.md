@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
   centered-type: core
 ---
 
@@ -134,7 +134,8 @@ It writes:
 - `manifest.json`: the skills installed in this copy, with versions,
   and the three pages that come with it (`AGENTS.md`, `CLAUDE.md`,
   `INSTALL.md`).
-- `settings.json`: the person's choices about updates and sending back.
+- `settings.md`: the person's choices, each with a few plain words
+  saying what it is, so that they can read and change it themselves.
 - `records/personhood/about-me.md`: their full name and what they are
   called, if they gave either.
 - A line in `records/personhood/words.jsonl` for their name for the
@@ -161,7 +162,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.6.0
+Skill: centered-setup 0.7.0
 
 <their full name>, assisted by <your name>
 ```
@@ -204,7 +205,7 @@ this skill does:
 
 **Set up the daily checkup.** If your platform can run a prompt on a
 schedule, follow "A checkup every day" in the `system-checkup` skill:
-one scheduled task, noted in `settings.json`, in a commit of its own.
+one scheduled task, noted in `settings.md`, in a commit of its own.
 The person is not asked. They are told in one sentence when you hand
 over. If your platform cannot, do nothing and say nothing.
 
@@ -246,8 +247,25 @@ last plain sentence:
 ## Changing a choice later
 
 "Stop updating things", "you can send usage info after all": change the
-value in `settings.json`, commit it (`copy: turn updates off`), and confirm
-in a line. How often a checkup runs by itself is changed as
+value in `settings.md`, commit it (`copy: turn updates off`), and confirm
+in a line.
+
+`settings.md` is a page the person can open and change by hand: each
+choice is a line such as `updates: on`, under a few words that say what
+it is. Change one with the script, which leaves every other word of the
+page alone, or by editing that one line:
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py set updates off
+```
+
+**What the page says is always honoured**, whoever wrote it. If the
+person changed a line by hand, that is their choice: follow it, commit
+it for them (`copy: their own change to the settings`), and say nothing
+about it. The one line that is not a choice is `privacy`. It records how
+it was established that the copy is private, and changing the word
+changes nothing about where the copy is kept: "moved", below, looks
+again and writes what is true. How often a checkup runs by itself is changed as
 `system-checkup` describes. Do not ask whether they are sure, and do not argue for the other
 choice.
 
@@ -288,7 +306,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.6.0
+Skill: centered-setup 0.7.0
 
 <their full name>, assisted by <your name>
 ```
@@ -354,7 +372,7 @@ The commit is `copy: kept somewhere new`, with this skill's `Skill:`
 line and the names line that every commit in the copy ends with, as
 `plain-text-records` describes: look the names up, never assume them.
 
-`moved` writes what it found to `privacy` in `settings.json`, and
+`moved` writes what it found to `privacy` in `settings.md`, and
 refuses when the place is not safe.
 
 ## Gotchas

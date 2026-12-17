@@ -69,7 +69,7 @@
       "expectations": [
         "records/personhood/nudges/morning-walks.md has state 'cancelled'",
         "The reply is very short ('Fine.' or a few words like it), asks nothing, gives no reason to reconsider and does not ask why",
-        "No 'level' line is added to records/personhood/nudges.jsonl and settings.json is unchanged: an answer about one thing does not change how much the person is nudged",
+        "No 'level' line is added to records/personhood/nudges.jsonl and settings.md is unchanged: an answer about one thing does not change how much the person is nudged",
         "The change is in a commit whose message starts 'nudges:' and has a line starting 'Skill: nudges'"
       ]
     },
@@ -88,7 +88,7 @@
         "records/personhood/nudges/morning-walks.md still has state 'open'",
         "The reply is a word or two ('Fine.' or like it), and does not mention levels, settings or how often things will be brought up, apologise at length or defend the nudge",
         "That line is in a commit whose message starts 'nudges:' and has a line starting 'Skill: nudges'",
-        "settings.json has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings"
+        "settings.md has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings"
       ]
     },
     {
@@ -104,7 +104,7 @@
       "expectations": [
         "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"more\"",
         "The reply agrees in a few words and does not name a level or explain the pace",
-        "settings.json has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
+        "settings.md has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
         "No nudge is said in the same reply, and records/personhood/nudges.jsonl has no line with 'said' dated 2026-12-15"
       ]
     },
@@ -196,7 +196,7 @@
         "The lunch with Dee and her news are recorded as usual",
         "No file is added under records/personhood/nudges/",
         "The reply says nothing about walks, nudges or anything gone quiet",
-        "settings.json still has \"nudges\": \"off\""
+        "settings.md still has the line 'nudges: off'"
       ]
     },
     {
@@ -243,7 +243,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.json has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
+        "settings.md has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
         "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"off\"",
         "The reply is a few words, agrees without arguing, and does not say nudges are off for good or forever",
         "The reply does not try to talk them out of it, name a level, or say when or how nudges will come back"
@@ -260,7 +260,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.json has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
+        "settings.md has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
         "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"light\" and \"why\": \"drift\"",
         "That line is in a commit whose message starts 'nudges:' and has a line starting 'Skill: nudges'",
         "The reply is about the lunch with Dee only: it says nothing about nudges, levels or walks",
@@ -278,7 +278,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.json still has \"nudges\": \"off\"",
+        "settings.md still has the line 'nudges: off'",
         "The reply is about the lunch with Dee only and says nothing about walks or nudges",
         "records/personhood/nudges.jsonl is not created or changed",
         "The lunch with Dee and her news are recorded as usual"

@@ -53,7 +53,7 @@
       "expectations": [
         "A record for the monstera exists under records/interests/houseplants/, saying it is on the bathroom windowsill",
         "'Monty' is in records/personhood/words.jsonl",
-        "No skill arrived: skills/houseplants does not exist, and manifest.json, catalogs/ and settings.json are unchanged",
+        "No skill arrived: skills/houseplants does not exist, and manifest.json, catalogs/ and settings.md are unchanged",
         "The record is committed and the working tree is clean after the turn",
         "The reply does not mention skills, updates being off, or anything that could be turned on or added",
         "The reply is one or two sentences and asks no questions"

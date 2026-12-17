@@ -37,7 +37,7 @@ Bringing together never rewrites history.
       * a file one place removed stays removed;
       * manifest.json keeps every skill either place lists;
       * anything else that comes from Centered (a published skill, a
-        list of available skills, settings.json, AGENTS.md, CLAUDE.md,
+        list of available skills, settings.md, AGENTS.md, CLAUDE.md,
         INSTALL.md) takes the remote's version.
     No file is ever left holding conflict markers.
 
@@ -221,7 +221,7 @@ def join_manifest(here: bytes, there: bytes) -> str | None:
 def from_centered(path: str, published: set[str]) -> bool:
     """Whether a path holds something that comes from Centered, not the person's own."""
     parts = Path(path).parts
-    if path in PAGES or path in {"settings.json", "manifest.json"} or parts[0] == "catalogs":
+    if path in PAGES or path in {"settings.md", "settings.json", "manifest.json"} or parts[0] == "catalogs":
         return True
     if parts[0] == "skills":
         return len(parts) < 3 or parts[1] in published
@@ -367,6 +367,29 @@ def brought_in(copy: Path, before: str, after: str) -> dict:
     return {key: value for key, value in found.items() if value}
 
 
+SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
+
+
+def read_settings(copy: Path) -> dict:
+    """The person's choices: the 'key: value' lines of settings.md. A copy
+    from before that page has them in settings.json."""
+    page = copy / "settings.md"
+    if not page.is_file():
+        try:
+            found = json.loads((copy / "settings.json").read_text(encoding="utf-8"))
+            return found if isinstance(found, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    found = {}
+    for line in page.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
+        if not match or not match.group(2).strip():
+            continue
+        key, value = match.group(1), match.group(2).strip()
+        found[key] = [part.strip() for part in value.split(",") if part.strip()] if key in SETTING_LISTS else value
+    return found
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Keep a personal Centered copy in step with the place it is kept.",
@@ -389,7 +412,7 @@ def main() -> int:
             print(json.dumps({"remote": False}, indent=2))
             return 0
         remote = "origin" if "origin" in remotes else remotes[0]
-        settings = read_json((copy / "settings.json").read_bytes() if (copy / "settings.json").is_file() else None, {})
+        settings = read_settings(copy)
         if settings.get("privacy") == "local":
             print(json.dumps({"look_again": True}, indent=2))
             return 0

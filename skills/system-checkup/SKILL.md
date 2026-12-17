@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   centered-type: core
 ---
 
@@ -43,7 +43,7 @@ python3 skills/skill-updates/scripts/skill_sync.py check
 If `look` says the copy is no longer private, stop here and follow
 "Looking again" in `centered-setup`. Nothing else matters as much. That
 is a `kind` of `public`, `fork` or `reference`, or one that no longer
-fits the `privacy` in `settings.json`: a remote where the setting says
+fits the `privacy` in `settings.md`: a remote where the setting says
 `local`, or `unknown` where it does not say `attested`. A `kind` of
 `unknown` in a copy whose setting is `attested` is as the person left
 it: go on. For what `check` reports, follow `skill-updates`.
@@ -136,7 +136,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.5.0
+Skill: system-checkup 0.6.0
 
 <their full name>, assisted by <your name>
 ```
@@ -229,7 +229,7 @@ Set it up only when all of these hold:
 - The platform has a way to run a prompt on a schedule with no person
   present.
 - A run started that way can open this copy and commit to it.
-- `settings.json` does not have `"checkup": "off"`, and its `checkup_on`
+- `settings.md` does not have `checkup: off`, and its `checkup_on`
   list does not already name this platform.
 
 Create one scheduled task:
@@ -237,23 +237,25 @@ Create one scheduled task:
 | | |
 |---|---|
 | Name | `Centered checkup` |
-| When | At the rhythm in `settings.json`, which is once a day unless the person chose another. At a quiet hour in their own time, such as between three and five in the morning, at a minute that is not on the hour. |
+| When | At the rhythm in `settings.md`, which is once a day unless the person chose another. At a quiet hour in their own time, such as between three and five in the morning, at a minute that is not on the hour. |
 | Where | This copy. |
 | Prompt | `Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.` |
 | Notifying the person | Off, or only when the run has something to say, if the platform offers the choice. |
 
 Leave everything else as the platform gives it. Then note it in
-`settings.json` and commit that by itself:
+`settings.md` and commit that by itself:
 
-```json
-"checkup": "daily",
-"checkup_on": ["example-desktop-app"]
 ```
+checkup: daily
+checkup_on: example-desktop-app
+```
+
+Change a line with `python3 skills/centered-setup/scripts/setup_copy.py set checkup daily`, or by hand, leaving the rest of the page as it is.
 
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.5.0
+Skill: system-checkup 0.6.0
 
 <their full name>, assisted by <your name>
 ```
@@ -328,7 +330,7 @@ One held elsewhere stays in `checkup_on` until a conversation there.
 
 ## Afterwards
 
-If `settings.json` has `"telemetry": "on"`, follow `improvement-reports`.
+If `settings.md` has `telemetry: on`, follow `improvement-reports`.
 
 ## Gotchas
 
