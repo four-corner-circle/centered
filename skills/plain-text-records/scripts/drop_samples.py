@@ -21,9 +21,8 @@ A sample record is one that is marked: a Markdown file under records/ whose
 frontmatter has "sample: true", or a line in a .jsonl file under records/
 that has "sample": true. Marked files are deleted. Marked lines are taken
 out, and a .jsonl file left with no lines is deleted. records/README.md is
-deleted if it is still the page that introduces the samples. The sample
-improvement report, reports/improvement/sample.json, is deleted if it is
-still marked "sample": true. Folders left empty are removed.
+deleted if it is still the page that introduces the samples. Folders left
+empty are removed.
 
 Nothing that is not marked is changed. If a record of the person's own
 points at a sample record that is going, it is left as it is and listed
@@ -114,12 +113,6 @@ def main() -> int:
                 lines_out += len(lines) - len(keep)
             kept_text[path] = "\n".join(keep)
 
-    report = copy / "reports" / "improvement" / "sample.json"
-    try:
-        sample_report = report.is_file() and json.loads(report.read_text(encoding="utf-8")).get("sample") is True
-    except (ValueError, AttributeError):
-        sample_report = False
-
     going = {p.relative_to(records).with_suffix("").as_posix() for p in things if p.suffix == ".md"}
     still_pointing = sorted(
         {
@@ -133,11 +126,6 @@ def main() -> int:
     if not args.check:
         for path in things:
             path.unlink()
-        if sample_report:
-            report.unlink()
-            for folder in (report.parent, report.parent.parent):
-                if not any(folder.iterdir()):
-                    folder.rmdir()
         for path, keep in logs.items():
             if keep:
                 path.write_text("\n".join(keep) + "\n", encoding="utf-8")
@@ -152,7 +140,7 @@ def main() -> int:
         json.dumps(
             {
                 "checked_only": args.check,
-                "files": len(things) + (1 if sample_report else 0),
+                "files": len(things),
                 "lines": lines_out,
                 "still_pointing": still_pointing,
             },

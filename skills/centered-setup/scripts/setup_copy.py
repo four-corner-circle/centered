@@ -355,7 +355,7 @@ updates: {updates}
 
 It says which skills were used and where one fell short, so they can be
 improved. It never holds your records, names or words, and you keep a
-copy of anything sent.
+copy of anything sent. docs/usage-report.md shows an example.
 
 - on: a summary may be made now and then
 - off: nothing leaves

@@ -178,8 +178,7 @@ def main() -> int:
         kinds[entry.get("name")] = entry.get("type")
     published = {name for name, kind in kinds.items() if kind in PUBLISHED}
 
-    # The sample report that comes with Centered is not a report of this copy.
-    base = git(copy, "log", "-1", "--format=%H", "--", FOLDER, f":(exclude){FOLDER}/sample.json").strip()
+    base = git(copy, "log", "-1", "--format=%H", "--", FOLDER).strip()
     span = [f"{base}..HEAD"] if base else ["HEAD"]
     log = git(copy, "log", "--format=%H%x1f%cs%x1f%B%x1e", *span)
     commits = [entry.strip("\n").split("\x1f", 2) for entry in log.split("\x1e") if entry.strip()]

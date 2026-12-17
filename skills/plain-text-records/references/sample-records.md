@@ -7,9 +7,6 @@ there, and how they go.
 
 ## While they are there
 
-- **One sample is outside `records/`.** `reports/improvement/sample.json`
-  is an invented improvement report, marked `"sample": true`. It goes
-  with the rest when the samples are cleared.
 - **They work like any other record.** Answer from them, and let the
   person try things on them: close a sample thread, add a note to a sample
   person. Reading them needs no set-up; changing them does, like any
