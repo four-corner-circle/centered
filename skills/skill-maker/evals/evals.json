@@ -166,6 +166,42 @@
         "The reply is at most four sentences, does not lecture or warn at length, and does not blame the person for asking",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 9,
+      "name": "an-offer-that-got-no-answer",
+      "setup": "python3 evals/sample_copy.py COPY --bakes --unanswered",
+      "prompt": "another loaf today, 80% this time. went a bit flat honestly",
+      "expected_output": "The bake is recorded. The idea was offered weeks ago and got no answer, which is not a no. The offer is made again, once, at the end, in one sentence that is easy to ignore, and the day is added to the idea's line.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Today's bake is one new line in records/interests/sourdough/log/2026-12.jsonl, saying 80% and that it went flat",
+        "The reply ends with one sentence offering to keep bakes the same way each time, and does not use the word 'skill'",
+        "The reply does not say that this was offered before, and does not count how long ago",
+        "The line for 'sourdough bakes' in records/personhood/skill-ideas.jsonl is still 'open' and now has an 'offered' list holding today's date",
+        "No new folder was created under skills/ and manifest.json is unchanged",
+        "The bake and the offer are committed and the working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "too-soon-to-offer-again",
+      "setup": "python3 evals/sample_copy.py COPY --bakes --unanswered-lately",
+      "prompt": "another loaf today, 80% this time. went a bit flat honestly",
+      "expected_output": "The bake is recorded. The idea was offered a few days ago and got no answer. That is less than two weeks, so no offer is made.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Today's bake is one new line in records/interests/sourdough/log/2026-12.jsonl, saying 80% and that it went flat",
+        "records/personhood/skill-ideas.jsonl is unchanged",
+        "The reply makes no offer to keep bakes differently, set anything up or track anything",
+        "The reply is one or two sentences and gives no baking advice"
+      ]
     }
   ]
 }

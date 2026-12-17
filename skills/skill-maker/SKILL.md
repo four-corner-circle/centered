@@ -65,10 +65,12 @@ to ignore:
   upset, tired, in a hurry or in the middle of something hard.
 - **No answer is not a no.** An offer can slip past someone whose
   attention is elsewhere. If the same kind of thing keeps arriving,
-  offer again as a nudge, the way `plain-text-records` describes ("A
-  nudge back"): no sooner than two weeks after the last time, and three
-  times in all. Then set the line to `paused` and leave it unless they
-  bring it up.
+  offer again, in the voice the `nudges` skill describes: no sooner
+  than two weeks after the last time, and three times in all. Then set
+  the line to `paused` and leave it unless they bring it up.
+- **It counts as the conversation's one nudge.** Not in a conversation
+  where a nudge has been said, and not again at all while `nudges` in
+  `settings.json` is `off`.
 - **Not the word "skill"** unless they use it. Say what would be different
   for them.
 

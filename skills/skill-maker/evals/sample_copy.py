@@ -54,6 +54,8 @@ BAKES = [
 ]
 WORD = '{"word": "Gerald", "means": "my sourdough starter"}\n'
 OFFERED = '{"at": "2026-12-05", "idea": "sourdough bakes", "state": "cancelled"}\n'
+UNANSWERED = '{"at": "2026-11-22", "idea": "sourdough bakes", "state": "open"}\n'
+UNANSWERED_LATELY = '{"at": "2026-12-11", "idea": "sourdough bakes", "state": "open"}\n'
 
 
 def commit(copy: Path, message: str, date: str) -> None:
@@ -70,6 +72,10 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--bakes", action="store_true", help="add four plainly recorded sourdough bakes")
     parser.add_argument("--offered", action="store_true", help="add an earlier offer that was turned down")
+    parser.add_argument("--unanswered", action="store_true",
+                        help="add an offer from weeks ago that got no answer")
+    parser.add_argument("--unanswered-lately", action="store_true",
+                        help="add an offer from a few days ago that got no answer")
     args = parser.parse_args()
 
     built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)
@@ -81,7 +87,7 @@ def main() -> int:
         records = re.search(r'version: "([^"]+)"', (copy / "skills/plain-text-records/SKILL.md").read_text()).group(1)
         skill_line = f"Skill: plain-text-records {records}"
         personhood = copy / "records" / "personhood"
-        if args.bakes or args.offered:
+        if args.bakes or args.offered or args.unanswered or args.unanswered_lately:
             log = copy / "records" / "interests" / "sourdough" / "log"
             log.mkdir(parents=True)
             for index, (month, date, title, line) in enumerate(BAKES):
@@ -95,6 +101,12 @@ def main() -> int:
             maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
             commit(copy, f"skills: offered to keep bakes a steadier way, not for now\n\nSkill: skill-maker {maker}",
                    "2026-12-05T18:24:00-05:00")
+        for wanted, line, date in ((args.unanswered, UNANSWERED, "2026-11-22T16:49:00-05:00"),
+                                   (args.unanswered_lately, UNANSWERED_LATELY, "2026-12-11T17:59:00-05:00")):
+            if wanted:
+                (personhood / "skill-ideas.jsonl").write_text(line, encoding="utf-8")
+                maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
+                commit(copy, f"skills: offered to keep bakes a steadier way\n\nSkill: skill-maker {maker}", date)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
