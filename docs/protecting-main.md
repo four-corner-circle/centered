@@ -7,13 +7,15 @@ how a maintainer switches each part on.
 
 ## What runs on every change
 
-Two workflows run on every pull request and on every push to `main`.
-Both have read-only access and no secrets.
+Two workflows run on every pull request and on every push to `main`,
+and a third on every pull request. All have read-only access and no
+secrets.
 
 | Check | What it refuses | Where it lives |
 |---|---|---|
 | **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal copy has, and a person's own skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
 | **Skills and catalog** | A catalog that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a person called a "user", and Python with errors. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Contributor agreement** | A pull request whose author has not ticked the line that says they agree to the [contributor agreement](contributor-agreement.md). It runs again when the description is edited, always as it stands on `main`, and runs nothing from the change. The pull request, with its ticked line and GitHub's own record of who ticked it and when, is the record of agreement. | [`agreement.yml`](../.github/workflows/agreement.yml), [`check_agreement.py`](../scripts/check_agreement.py), [the template](../.github/pull_request_template.md) |
 
 You can run the same things before you send a change:
 

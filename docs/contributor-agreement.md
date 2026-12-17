@@ -148,6 +148,8 @@ payment or to a share of any revenue from the Work.
   mostly instructions and documentation.
 - The form for a name, address and signature was removed. Agreement is
   by sending a Contribution, as set out above.
+  On a pull request, the author also ticks a line saying so, and the
+  pull request is the record.
 - The Foundation's promise about its nonprofit status was replaced by
   the paragraph saying that Contributions are given freely and that
   Four-Corner Circle may license the Work commercially.

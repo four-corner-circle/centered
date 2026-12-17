@@ -156,7 +156,9 @@ happens today:
   does not send anything there by itself. A fork must never hold
   anything from your records, or a skill of your own that you have not
   chosen to offer. Every pull request is checked for files that belong
-  only in a personal copy, and is refused if it holds any. You can run
+  only in a personal copy, and is refused if it holds any. It also asks
+  you to tick one line saying you agree to the
+  [contributor agreement](contributor-agreement.md). You can run
   the same check first: `python3 scripts/check_personal_files.py`.
 
 A person at Four-Corner Circle reads each thing that arrives and decides
