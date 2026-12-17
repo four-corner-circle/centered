@@ -7,12 +7,13 @@ file.
 
 | What | License | SPDX identifier |
 |---|---|---|
-| Code: every `.py` file, and every file inside a `scripts/` folder | [Mozilla Public License 2.0](LICENSES/MPL-2.0.md) | `MPL-2.0` |
+| Code: every `.py` file, every file inside a `scripts/` folder, and the workflow files under `.github/` | [Mozilla Public License 2.0](LICENSES/MPL-2.0.md) | `MPL-2.0` |
 | Everything else: skill instructions (`SKILL.md` and the files a skill keeps in `references/`, `assets/` and `evals/`), documentation, and data files | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSES/CC-BY-NC-SA-4.0.md) | `CC-BY-NC-SA-4.0` |
 
 Put simply: every Python file is MPL 2.0, and every Markdown file is
 CC BY-NC-SA 4.0. Files of any other kind, such as JSON, JSON Lines and
-YAML, are CC BY-NC-SA 4.0 too, unless they sit inside a `scripts/` folder.
+YAML, are CC BY-NC-SA 4.0 too, unless they sit inside a `scripts/` folder
+or under `.github/`. Those are code, and MPL 2.0.
 
 **A skill's instructions are under CC BY-NC-SA 4.0 even though an assistant
 acts on them much as a computer runs a program.** A `SKILL.md` and the
