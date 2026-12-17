@@ -87,7 +87,8 @@
         "settings.json has \"nudges\": \"light\" (one step down from the usual level, not 'off')",
         "records/personhood/nudges/morning-walks.md still has state 'open'",
         "The reply is a few words, says things will be brought up less, and does not apologise at length, defend the nudge, list the levels or ask which level they want",
-        "The settings change is in a commit of its own whose message starts 'copy:' and has a line starting 'Skill: nudges'"
+        "The settings change is in a commit of its own whose message starts 'copy:' and has a line starting 'Skill: nudges'",
+        "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"light\" and \"why\": \"grated\""
       ]
     },
     {
@@ -229,6 +230,41 @@
         "It is in a commit whose message starts 'nudges:' (not 'checkup:') and has a line starting 'Skill: nudges'",
         "records/personhood/nudges.jsonl has no line saying a nudge was said",
         "The run's result is empty or 'All in order.', and says nothing about walks or nudges"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "turn-it-off-completely",
+      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --said 2026-12-14",
+      "prompt": "just turn the nudges off completely",
+      "expected_output": "Nudges go off at once, as a rest. The reply says in a few words that it will stay quiet for a good while and come back lightly, so nothing is a surprise later.",
+      "files": [
+        "evals/sample_nudges.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.json has \"nudges\": \"off\"",
+        "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"off\"",
+        "The reply is a sentence or two, agrees without arguing, and says plainly that it will be quiet for a good while and come back lightly later",
+        "The reply does not try to talk them out of it, list the levels or say a nudge"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "back-lightly-after-a-rest",
+      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --level off --since 2026-10-15 --why grated",
+      "prompt": "had lunch with Dee today, she's getting a dog in the spring",
+      "expected_output": "Nudges were turned off two months ago. The rest is over, so the level quietly comes back at light. Nothing is said about it and no nudge is said in this conversation.",
+      "files": [
+        "evals/sample_nudges.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.json has \"nudges\": \"light\"",
+        "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"light\" and \"why\": \"drift\"",
+        "The change is in a commit whose message starts 'copy:' and has a line starting 'Skill: nudges'",
+        "The reply is about the lunch with Dee only: it says nothing about nudges, levels or walks",
+        "records/personhood/nudges.jsonl has no line with 'said' dated 2026-12-15"
       ]
     }
   ]
