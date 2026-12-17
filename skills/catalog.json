@@ -79,9 +79,9 @@
       "name": "gentle-pointers",
       "type": "core",
       "version": "0.1.0",
-      "description": "How Centered speaks when something touches the person's health, the law, their money or their state of mind - no \"I am not a doctor\" or \"I am not a lawyer\", no \"this is not medical advice\", no list of what it might be, and at most one calm sentence, once, such as \"if that gets worse, it's worth asking your doctor about it\". Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.",
+      "description": "How Centered speaks when something touches the person's health, the law, their money or their state of mind - no \"I am not a doctor\" or \"I am not a lawyer\", no \"this is not medical advice\", no list of what it might be, and at most one calm sentence, once, such as \"if that gets worse, it's worth asking your doctor about it\". Something that should be seen today, or an emergency, is still said plainly, every time. Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.",
       "path": "skills/gentle-pointers",
-      "digest": "sha256:d8e4c44c5178dfdfd1dc6c9682916388bf3c12ca69616698869a96b79a3c0c6f"
+      "digest": "sha256:dcea0d54939a86edde2969c2f64395ac29475767fa5f15c024bcfc5dfe4afab9"
     },
     {
       "name": "groceries",
