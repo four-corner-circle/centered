@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.11.0"
+  version: "0.11.1"
   centered-type: core
 ---
 
@@ -81,16 +81,21 @@ sentences and your own calm voice:
   terms;
 - they use Centered at their own risk, and the page has all of it.
 
-Then say that answering, or a plain "ok", means they accept that, and
-that if they would rather not, nothing is set up.
+Then ask them to say "I agree" if they accept that, and say that if
+they would rather not, nothing is set up.
 
 It is said once, here, and never again in the course of using Centered.
 No capital letters, no alarm, and no list longer than this one. It is
 not a seventh question.
 
-- **They accept** by answering, by "ok", or by saying so. Go on.
-- **They have already said they read the page and accept it.** That is
-  acceptance. Do not recite it to them.
+- **They accept** by saying so in so many words: "I agree", "yes, I
+  agree", "I accept", or a "yes" that is plainly about this. Go on.
+- **"Ok", "sure", "the usual is fine", or only answers to the six
+  questions** is not acceptance. It may be about the questions. Keep
+  their answers, and ask once more in one line: "And do you agree to
+  the terms? 'I agree' is all I need." Write nothing until they do.
+- **They have already said they read the page and agree to it.** That
+  is acceptance. Do not recite it to them.
 - **They say no, or that they do not accept.** Set nothing up and keep
   nothing. Say in a sentence that that is fine and that nothing was
   kept. Do not persuade.
@@ -129,9 +134,8 @@ the rest.
 > say is professional advice, and this isn't an emergency service.
 > Keeping your copy private and secure is yours to do, and what you
 > tell me is handled by whoever provides me. You use this at your own
-> risk; docs/at-your-own-risk.md has all of it. Answering, or just
-> "ok", means you accept that. If you'd rather not, say so and nothing
-> is set up.
+> risk; docs/at-your-own-risk.md has all of it. If you accept that,
+> say "I agree". If you'd rather not, say so and nothing is set up.
 >
 > Then a few quick things and you're set. Answer any you like; "ok"
 > takes the usual for the rest.
@@ -159,7 +163,7 @@ extra question is a reason to put this off.
   Leave the hand-over in step 5 until they have answered.
 - **When they gave every answer up front**, before being told what they
   are accepting, the reply is the short version alone, and the copy is
-  set up when they say ok.
+  set up when they say they agree.
 
 ## 3. Write the copy's files
 
@@ -210,7 +214,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.11.0
+Skill: centered-setup 0.11.1
 
 <their full name>, assisted by <your name>
 ```
@@ -382,7 +386,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.11.0
+Skill: centered-setup 0.11.1
 
 <their full name>, assisted by <your name>
 ```
@@ -416,7 +420,7 @@ A copy set up before acceptance was part of setup has no note of it:
 short version from step 2 in three or four sentences, say that this is
 new since they set up, and ask whether they accept.
 
-- **Yes:** run `setup_copy.py accept` and commit (`copy: note that the
+- **"I agree", or a yes that is plainly about this:** run `setup_copy.py accept` and commit (`copy: note that the
   terms were accepted`). Say nothing more.
 - **No:** say that you will keep nothing new, and stop writing records.
   Their copy is theirs and stays as it is. Do not ask again unless they

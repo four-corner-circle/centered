@@ -2,7 +2,7 @@
 
 These are the terms for using Centered. Please read them once. Your
 assistant goes over the short version with you when you set up your
-copy, and setup does not go ahead until you say you accept them.
+copy, and setup does not go ahead until you say "I agree".
 
 Centered is in pre-release, and so are these terms. They are a first
 draft, written to say plainly what you are taking on. They have not yet
@@ -210,7 +210,9 @@ of it.
 
 When your copy is set up, your assistant tells you the short version at
 the top of this page and points you here. Setup goes ahead only if you
-say you accept. The day you accepted is noted in your copy. If you do not
+say "I agree", or that you accept, in so many words. A plain "ok" is
+not enough, because it could be about something else. The day you agreed
+is noted in your copy. If you do not
 accept, nothing is set up and nothing is kept.
 
 These terms may change as Centered does. When they change in a way that
