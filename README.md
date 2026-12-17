@@ -65,6 +65,7 @@ added only when nothing existing fits.
 | [`records/`](records/) | Invented sample records to try things on. In your own copy, this is where your records live |
 | [`docs/how-to-help.md`](docs/how-to-help.md) | How to help without being a developer: the few words to learn, and how a skill gets made |
 | [`docs/at-your-own-risk.md`](docs/at-your-own-risk.md) | What Centered is not: a doctor, a lawyer or any other professional. What you accept before your copy is set up |
+| [`docs/contributor-agreement.md`](docs/contributor-agreement.md) | The formal agreement for anything sent to Centered, adapted from the Apache contributor agreement |
 | [`docs/usage-report.md`](docs/usage-report.md) | An example of the usage report a person may agree to share, and what is never in one |
 | [`docs/issues.md`](docs/issues.md) | How a fault or an idea gets from someone's copy to the people who make Centered, and what happens when it arrives |
 | [`docs/skills.md`](docs/skills.md) | How skills are named, versioned and checked |
@@ -135,7 +136,9 @@ under its licences, with credit through this repository. Contributions
 are given freely. To keep the project sustainable, Four-Corner Circle may
 earn money from Centered, whole or in part, and contributing does not come
 with a share of that.
-[The terms](docs/at-your-own-risk.md#what-you-send-to-us) say this in full.
+[The terms](docs/at-your-own-risk.md#what-you-send-to-us) say this in full,
+and the [contributor agreement](docs/contributor-agreement.md) is the
+formal text, adapted from Apache's.
 
 ## License
 

@@ -1,0 +1,166 @@
+# Contributor agreement
+
+This is the formal text behind
+[what the terms say about what you send](at-your-own-risk.md#what-you-send-to-us).
+The plain-language version is there. If the two ever differ, this page
+is the one that counts.
+
+It is adapted from the Apache Software Foundation's Individual
+Contributor License Agreement, version 2.2, the agreement most open
+projects of this kind use. What was changed is listed
+[at the end](#what-was-changed-from-the-apache-agreement).
+
+Centered is in pre-release. This agreement is a first draft and has not
+yet been reviewed by a lawyer.
+
+## Who agrees, and how
+
+Nothing is signed. You agree to this by sending a Contribution to
+Centered: by posting an issue or a comment, by opening a pull request,
+or by having your assistant send something from your copy's outbox after
+you have seen it and said yes.
+
+Usage reports that a person agrees to share are anonymous and are not
+Contributions under this agreement.
+
+## The agreement
+
+Thank you for your interest in Centered, a project of Four-Corner Circle
+("Four-Corner Circle"). This agreement makes clear the intellectual
+property licence granted with Contributions from any person or entity.
+It is for your protection as a Contributor as well as the protection of
+Four-Corner Circle and the people who use Centered. It does not change
+your rights to use your own Contributions for any other purpose.
+
+You accept and agree to the following terms and conditions for Your
+Contributions (present and future) that you submit to Four-Corner
+Circle. Except for the licence granted herein to Four-Corner Circle and
+recipients of the Work distributed by Four-Corner Circle, You reserve
+all right, title, and interest in and to Your Contributions.
+
+Centered is built for the good of the people who use it, and
+Contributions are given freely. To keep the project sustainable,
+Four-Corner Circle may distribute and license the Work, whole or in
+part, under the licences in [`LICENSE.md`](../LICENSE.md) or under other
+terms, including commercial terms. The licences You grant below are
+granted at no charge, and making a Contribution does not entitle You to
+payment or to a share of any revenue from the Work.
+
+1. **Definitions.**
+
+   "You" (or "Your") shall mean the copyright owner or legal entity
+   authorized by the copyright owner that is making this Agreement with
+   Four-Corner Circle. For legal entities, the entity making a
+   Contribution and all other entities that control, are controlled by,
+   or are under common control with that entity are considered to be a
+   single Contributor. For the purposes of this definition, "control"
+   means (i) the power, direct or indirect, to cause the direction or
+   management of such entity, whether by contract or otherwise, or (ii)
+   ownership of fifty percent (50%) or more of the outstanding shares,
+   or (iii) beneficial ownership of such entity.
+
+   "Contribution" shall mean any original work of authorship, including
+   any modifications or additions to an existing work, that is
+   intentionally submitted by You to Four-Corner Circle for inclusion
+   in, or documentation of, Centered or any other product owned or
+   managed by Four-Corner Circle (the "Work"). For the purposes of this
+   definition, "submitted" means any form of electronic, verbal, or
+   written communication sent to Four-Corner Circle or its
+   representatives, including but not limited to communication on
+   electronic mailing lists, source code control systems, and issue
+   tracking systems that are managed by, or on behalf of, Four-Corner
+   Circle for the purpose of discussing and improving the Work, but
+   excluding communication that is conspicuously marked or otherwise
+   designated in writing by You as "Not a Contribution."
+
+2. **Grant of Copyright License.** Subject to the terms and conditions
+   of this Agreement, You hereby grant to Four-Corner Circle and to
+   recipients of the Work distributed by Four-Corner Circle a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   copyright license to reproduce, prepare derivative works of, publicly
+   display, publicly perform, sublicense, and distribute Your
+   Contributions and such derivative works.
+
+3. **Grant of Patent License.** Subject to the terms and conditions of
+   this Agreement, You hereby grant to Four-Corner Circle and to
+   recipients of the Work distributed by Four-Corner Circle a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   (except as stated in this section) patent license to make, have made,
+   use, offer to sell, sell, import, and otherwise transfer the Work,
+   where such license applies only to those patent claims licensable by
+   You that are necessarily infringed by Your Contribution(s) alone or
+   by combination of Your Contribution(s) with the Work to which such
+   Contribution(s) was submitted. If any entity institutes patent
+   litigation against You or any other entity (including a cross-claim
+   or counterclaim in a lawsuit) alleging that your Contribution, or the
+   Work to which you have contributed, constitutes direct or
+   contributory patent infringement, then any patent licenses granted to
+   that entity under this Agreement for that Contribution or Work shall
+   terminate as of the date such litigation is filed.
+
+4. You represent that you are legally entitled to grant the above
+   license. If your employer(s) has rights to intellectual property that
+   you create that includes your Contributions, you represent that you
+   have received permission to make Contributions on behalf of that
+   employer, or that your employer has waived such rights for your
+   Contributions to Four-Corner Circle.
+
+5. You represent that each of Your Contributions is Your original
+   creation (see section 7 for submissions on behalf of others). You
+   represent that Your Contribution submissions include complete details
+   of any third-party license or other restriction (including, but not
+   limited to, related patents and trademarks) of which you are
+   personally aware and which are associated with any part of Your
+   Contributions.
+
+6. You are not expected to provide support for Your Contributions,
+   except to the extent You desire to provide support. You may provide
+   support for free, for a fee, or not at all. Unless required by
+   applicable law or agreed to in writing, You provide Your
+   Contributions on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS
+   OF ANY KIND, either express or implied, including, without
+   limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT,
+   MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE.
+
+7. Should You wish to submit work that is not Your original creation,
+   You may submit it to Four-Corner Circle separately from any
+   Contribution, identifying the complete details of its source and of
+   any license or other restriction (including, but not limited to,
+   related patents, trademarks, and license agreements) of which you are
+   personally aware, and conspicuously marking the work as "Submitted on
+   behalf of a third-party: [named here]". A person at Four-Corner
+   Circle decides whether any such work is included.
+
+8. You agree to notify Four-Corner Circle of any facts or circumstances
+   of which you become aware that would make these representations
+   inaccurate in any respect.
+
+9. You represent that Your Contributions contain no private information
+   about You or about anyone else. Contributions are public, and You are
+   credited for them through the public record of the repository that
+   holds them.
+
+## What was changed from the Apache agreement
+
+- "The Apache Software Foundation" and "the Foundation" became
+  "Four-Corner Circle", and "software distributed by the Foundation"
+  became "the Work distributed by Four-Corner Circle", since Centered is
+  mostly instructions and documentation.
+- The form for a name, address and signature was removed. Agreement is
+  by sending a Contribution, as set out above.
+- The Foundation's promise about its nonprofit status was replaced by
+  the paragraph saying that Contributions are given freely and that
+  Four-Corner Circle may license the Work commercially.
+- The reference to a separate Corporate agreement in section 4 was
+  removed. There is not one yet.
+- The last sentence of section 7 and the whole of section 9 were added.
+
+Questions: **charles@fourcornercircle.com**.
+
+---
+
+The agreement text above is adapted from the Individual Contributor
+License Agreement V2.2 of The Apache Software Foundation. The rest of
+this page is © 2026 Four-Corner Circle and licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

@@ -165,6 +165,11 @@ comment, a change to a skill, a new skill or a pull request:
 - **We may use it, change it, or not use it.** Sending something does
   not mean it will become part of Centered.
 
+The formal text of this is the
+[contributor agreement](contributor-agreement.md), which is adapted from
+the Apache Software Foundation's contributor agreement, the one most
+open projects use.
+
 ## Your copy, and what you build
 
 - Your copy and your records are yours. We claim nothing in them.

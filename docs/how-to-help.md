@@ -128,7 +128,9 @@ the GitHub repository, where your account's name stays on what you sent.
 It is public, and it may be used, changed or not used. Only usage
 reports, if you agree to them, are anonymous; everything else carries
 your account's name.
-[The terms](at-your-own-risk.md#what-you-send-to-us) say this in full.
+[The terms](at-your-own-risk.md#what-you-send-to-us) say this in full,
+and the [contributor agreement](contributor-agreement.md) is the formal
+text.
 If you would rather keep something to yourself, do not send it: it goes
 on working in your own copy.
 
