@@ -115,7 +115,9 @@ def main() -> int:
         row = days.get(at[:10])
         if row:
             bowel = True
-            row["bowel"].append("none" if line.get("went") is False else str(line.get("bristol", "?")))
+            kind = line.get("bristol", "?")  # a list when one movement had more than one form
+            kind = "+".join(str(part) for part in kind) if isinstance(kind, list) else str(kind)
+            row["bowel"].append("none" if line.get("went") is False else kind)
     for at, line in lines(interests / "health" / "log"):
         row = days.get(at[:10])
         if row:

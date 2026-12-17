@@ -24,10 +24,10 @@
     {
       "name": "bowel-movements",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use (\"went this morning, type 4\", \"pooped\", \"BM\"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.",
       "path": "skills/bowel-movements",
-      "digest": "sha256:ca024cb2cd63d42176fc5c5e62c76f14e2fd89d37ba6b98b615a71ef29507400"
+      "digest": "sha256:983685a68e5ab631f1ed5e1627d9276ca6a4c0d75f43acc9935c5c5fe2e5d504"
     },
     {
       "name": "centered-setup",
@@ -97,10 +97,10 @@
     {
       "name": "health",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. Use this skill when the person asks how two of these line up (\"is my HRV different after late dinners?\", \"what was I eating the week my HRV dipped?\"), asks for their health picture for a day, a week or a month, or mentions something about their health that no installed skill keeps, such as a symptom, a medicine or an appointment that happened. It reports what the records show without claiming a cause, and gives no medical opinion.",
       "path": "skills/health",
-      "digest": "sha256:570709f34b4db48d4fff43a91f9b9d41dd04cc15ff8ecd71b5190819c350fc06"
+      "digest": "sha256:acbf52e6b72cd168f29b70a64b1284915c7aca02b31e9db95455488116d158ae"
     },
     {
       "name": "improvement-reports",
