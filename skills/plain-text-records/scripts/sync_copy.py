@@ -390,6 +390,31 @@ def read_settings(copy: Path) -> dict:
     return found
 
 
+HOOK = """#!/bin/sh
+# Centered: check settings.md before every commit that changes it.
+if [ -f settings.md ] && ! git diff --quiet HEAD -- settings.md 2>/dev/null; then
+  python3 skills/centered-setup/scripts/setup_copy.py settings --at-commit && git add settings.md
+fi
+exit 0
+"""
+
+
+def keep_hook(copy: Path) -> None:
+    """Make sure this clone checks the settings page at every commit. A
+    hook of the person's own is left alone."""
+    try:
+        folder = Path(text(git(copy, "rev-parse", "--git-path", "hooks")))
+        path = (folder if folder.is_absolute() else copy / folder) / "pre-commit"
+        if path.is_file() and "Centered:" not in path.read_text(encoding="utf-8", errors="replace"):
+            return
+        if not path.is_file() or path.read_text(encoding="utf-8") != HOOK:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(HOOK, encoding="utf-8")
+            path.chmod(0o755)
+    except (OSError, GitFailed):
+        return
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Keep a personal Centered copy in step with the place it is kept.",
@@ -406,6 +431,7 @@ def main() -> int:
         return 1
 
     result: dict = {}
+    keep_hook(copy)
     # The person may have changed their settings page by hand since the last conversation.
     edited: dict = {}
     if args.action == "pull" and subprocess.run(["git", "status", "--porcelain", "--", "settings.md"], cwd=copy,

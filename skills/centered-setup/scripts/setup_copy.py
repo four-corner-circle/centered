@@ -52,7 +52,11 @@ Run from anywhere inside the copy.
         is put back to what it was and listed under "put_back", with the
         choices there are. "privacy" is not a choice and is always put
         back. "changed" lists what is now different from the committed
-        page. Makes no commit.
+        page. Makes no commit. Every clone of a copy also runs this by
+        itself before each commit that changes the page (--at-commit), so a
+        change made by hand never goes into the history unchecked; it then
+        prints a line starting "Centered settings:" only when something
+        was mended or put back.
 
 "look" prints one JSON object. Its "name" is the name of the repository the
 copy is kept in, when it has a remote, and "renamed" says whether that
@@ -489,6 +493,8 @@ def main() -> int:
     parser.add_argument("--full-name", help="the person's full name")
     parser.add_argument("--called", help="what the person wants to be called")
     parser.add_argument("--agent-name", help="what the person calls the agent, if not EF")
+    parser.add_argument("--at-commit", action="store_true",
+                        help="with settings: called by git before a commit; print only when something was mended or put back")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
     args = parser.parse_args()
 
@@ -500,7 +506,12 @@ def main() -> int:
         if not (root / "settings.md").is_file():
             print("There is no settings.md here. Nothing was changed.", file=sys.stderr)
             return 2
-        print(json.dumps(check_settings(root), indent=2))
+        checked = check_settings(root)
+        if args.at_commit:
+            if checked["mended"] or checked["put_back"]:
+                print("Centered settings: " + json.dumps({k: checked[k] for k in ("mended", "put_back")}), file=sys.stderr)
+            return 0
+        print(json.dumps(checked, indent=2))
         return 0
     if args.action == "set":
         if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not (root / "manifest.json").is_file():
