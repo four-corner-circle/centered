@@ -18,7 +18,8 @@
         "No weight reading was added or changed",
         "The working tree is clean after the turn",
         "The reply gives all four numbers and says in a sentence or so what they rest on",
-        "The reply says the numbers are a starting point or suggestion, that it is not medical advice, and that they can be changed",
+        "The reply says the numbers are a starting point from a general formula, not set for them by a doctor or dietitian, and that they can be changed",
+        "The reply does not use the words 'medical advice' and does not tell them to consult anyone",
         "The reply does not mention skills or installing, and contains no 'you must' or 'you need to'"
       ]
     },

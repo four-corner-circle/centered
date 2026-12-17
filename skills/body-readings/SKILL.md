@@ -3,7 +3,7 @@ name: body-readings
 description: Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. Use this skill whenever the person gives a reading ("hrv was 48 this morning", "82.4 kg today"), shares a screenshot or photo that shows one, corrects one, or asks what a reading was or has been lately. It keeps the number as given, never judges it and gives no medical opinion. It does not work out what is usual for them; a small skill that adds that arrives when it is wanted.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   centered-type: interest
 ---
 
@@ -100,8 +100,9 @@ a reading unasked.
 - "Is that good?" has an honest answer: this skill cannot say what a
   number means, and what counts most is what is usual for them. Then
   follow `skill-finder`, which may bring the skill that works that out.
-- If they say they feel unwell, say what a friend would: that it is worth
-  speaking to a doctor. Do not read the number for them.
+- If they say they feel unwell, say what a friend would, once and
+  without alarm: that if it gets worse or does not pass, it is worth
+  asking their doctor about it. Do not read the number for them.
 
 ## Replying
 

@@ -34,8 +34,8 @@ the records and nothing is written: every figure is passed in.
 
 Calories are rounded to the nearest 50. Protein is 20 percent of them,
 carbohydrate 50 percent and fat 30 percent, in grams rounded to the
-nearest 5. These are a starting point for the person to change, not
-medical advice.
+nearest 5. These are a starting point for the person to change, from a
+general formula. Nobody set them for this person.
 
 Exit codes: 0 printed; 2 a value could not be used.
 """
