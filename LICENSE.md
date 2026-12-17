@@ -10,6 +10,17 @@ file.
 | Code: every `.py` file, and every file inside a `scripts/` folder | [Mozilla Public License 2.0](LICENSES/MPL-2.0.md) | `MPL-2.0` |
 | Everything else: skill instructions (`SKILL.md` and the files a skill keeps in `references/`, `assets/` and `evals/`), documentation, and data files | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSES/CC-BY-NC-SA-4.0.md) | `CC-BY-NC-SA-4.0` |
 
+Put simply: every Python file is MPL 2.0, and every Markdown file is
+CC BY-NC-SA 4.0. Files of any other kind, such as JSON, JSON Lines and
+YAML, are CC BY-NC-SA 4.0 too, unless they sit inside a `scripts/` folder.
+
+**A skill's instructions are under CC BY-NC-SA 4.0 even though an assistant
+acts on them much as a computer runs a program.** A `SKILL.md` and the
+files it points to are written work, and the non-commercial term applies
+to them however they are used: read by a person, loaded by an assistant,
+or built into another product. Only the scripts a skill carries are under
+MPL 2.0.
+
 If a file states a different license inside it, that statement wins for that
 file.
 
@@ -32,7 +43,9 @@ as long as you:
 ## Commercial use
 
 The non-commercial term covers the skill instructions and the documentation.
-You may not use them commercially **without permission**.
+You may not use them commercially **without permission**. Selling them,
+selling a renamed or reworded copy of them, or shipping them inside a paid
+product or service are all commercial use.
 
 Permission is something we are glad to talk about. If you see a commercial
 opportunity for Centered, such as a product, a service or an integration,
