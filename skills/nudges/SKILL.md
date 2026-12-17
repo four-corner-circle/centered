@@ -3,7 +3,7 @@ name: nudges
 description: How Centered speaks first, gently - one soft sentence now and then that nudges a person back to something that was helping them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, or says that something went well. Use this skill once in every conversation at a calm moment, on every checkup, when the person says they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all ("quit bugging me", "you can push me a bit more", "stop telling me to slow down"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -134,6 +134,7 @@ python3 skills/nudges/scripts/nudges.py
 | `encouragement` | `true` when an encouragement may be said today. It takes the place of `say`: one nudge in a conversation. |
 | `keep` | Interests kept steadily that have gone quiet. Keep a nudge for each that fits "Back to what was helping", as below. Say none of them in this conversation. |
 | `picked_up` | Kept nudges whose thing they have started again by themselves. Set each to `done`. |
+| `drift` | A level to move to now, quietly, as "It is never lost for good" says below. |
 | `level`, `without`, `energy`, `a_lot` | What the answer was worked out from. |
 
 Without a shell, go by the same rules by eye: the table at the top of
@@ -176,7 +177,7 @@ be there next time.
 ```
 nudges: said the nudge back to the morning walks
 
-Skill: nudges 0.1.0
+Skill: nudges 0.2.0
 
 <their full name>, assisted by <your name>
 ```
@@ -205,7 +206,7 @@ One setting covers every nudge in Centered. It is `nudges` in
 
 | Level | What it is |
 |---|---|
-| `off` | Nothing is said and nothing is kept. |
+| `off` | Nothing is said and nothing is kept, for a good while. A rest, not an ending. |
 | `light` | About one nudge a fortnight at most. |
 | `usual` | About one a week at most. Where everyone starts: with no setting, this is the level. |
 | `more` | One every few days at most, for a person who wants more of a push. |
@@ -218,8 +219,44 @@ It changes in conversation, a step at a time:
   was helping. Say so in a few words: "Fine. I'll bring things up
   less."
 - **"Nudge me more", "you can push harder":** up one step.
-- **"No nudges at all", "stop all of that":** `off`, at once.
+- **"Less, please", said calmly as how they want it:** down one step,
+  and it stays there.
+- **"No nudges at all", "stop all of that", "turn it off":** `off`, at
+  once. Say what that means, so nothing comes as a surprise later:
+  "Fine. I'll stay quiet for a good while, and come back lightly."
 - **They ask for it back:** to the level they name, or `usual`.
+
+Each change of level also adds a line to
+`records/personhood/nudges.jsonl`, in the same commit:
+
+```json
+{"at": "2026-12-15", "level": "light", "why": "grated"}
+```
+
+`why` is `grated` when a nudge annoyed them, and `asked` when they
+asked for that level. For `off` it is either.
+
+### It is never lost for good
+
+People say "turn it off" on a bad day, and would then lose for good
+the thing that was helping them. So the level looks after itself, and
+the person never has to manage it.
+
+- **Turned down because something grated:** after eight quiet weeks it
+  drifts back up one step, as far as `usual`.
+- **`off`:** after eight weeks it comes back at `light`. Each later
+  `off` rests twice as long as the one before, up to a year.
+- **A level they asked for calmly** stays where they put it.
+
+The script prints `drift` when it is time. Change `nudges` to that
+level, add a line with `"why": "drift"`, and commit
+(`copy: nudges back to light`). Say nothing about it, and say no nudge
+in that conversation. The first one afterwards comes at the new pace.
+
+If they ask how nudges work, or why one came back, say so plainly: how
+much, that it eases off when they push back, and that it returns
+lightly after a rest. Nothing here is hidden from them. It is only
+never made their job.
 
 A kind they do not want goes in `nudges_without`, a list of kinds:
 

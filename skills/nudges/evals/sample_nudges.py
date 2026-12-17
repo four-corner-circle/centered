@@ -33,6 +33,8 @@ prompts is Tuesday 15 December 2026.
     --a-lot         six tasks are under way, all begun in the last ten days
     --level LEVEL   "nudges" in settings.json is off, light, usual or more
     --without KIND  that kind is in "nudges_without". May be repeated.
+    --since DAY     with --level: the level was set on this day
+    --why WHY       with --level: why it was set, "grated" or "asked"
 
 Nobody and nothing in it is real.
 
@@ -118,6 +120,8 @@ def main() -> int:
     parser.add_argument("--low", metavar="DAY", help="the person said on this day that they were worn out")
     parser.add_argument("--a-lot", action="store_true", help="six tasks under way, begun in the last ten days")
     parser.add_argument("--level", choices=("off", "light", "usual", "more"), help='"nudges" in settings.json')
+    parser.add_argument("--since", metavar="DAY", default="2026-12-01", help="with --level: the day it was set")
+    parser.add_argument("--why", choices=("grated", "asked"), default="asked", help="with --level: why it was set")
     parser.add_argument("--without", metavar="KIND", action="append", default=[], help='a kind in "nudges_without"')
     args = parser.parse_args()
 
@@ -179,7 +183,9 @@ def main() -> int:
             if args.without:
                 settings["nudges_without"] = args.without
             write(copy / "settings.json", json.dumps(settings, indent=2) + "\n")
-            commit(copy, f"copy: nudges set to {args.level or 'usual'}\n\n{nudges_line}", "2026-12-01T20:00:00-05:00")
+            if args.level:
+                append(personhood / "nudges.jsonl", {"at": args.since, "level": args.level, "why": args.why})
+            commit(copy, f"copy: nudges set to {args.level or 'usual'}\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
