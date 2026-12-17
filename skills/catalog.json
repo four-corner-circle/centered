@@ -228,10 +228,10 @@
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:8cb2afc30692f3aa41d611012bc64125c38764ff0654ef2612a91a83681ebc19"
+      "digest": "sha256:cf0de0c8e50c21ad6b37387813e09c89f06556ebdfbb74460d59a6a79b9d7b6c"
     },
     {
       "name": "skill-updates",

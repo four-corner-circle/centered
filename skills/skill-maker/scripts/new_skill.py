@@ -31,8 +31,9 @@ kinds, and the name says which:
                      "skill_sync.py copy NAME" in the skill-updates skill,
                      never by hand, and its version stays the version of the
                      published skill it is in step with.
-    NAME-user-pref   their preferences for the published skill NAME, which
-                     it names in centered-enhances.
+    NAME-user-pref   their preferences for the skill NAME, which it names
+                     in centered-enhances: NAME when it is published,
+                     NAME-user when it is the person's own.
     anything-user    a skill for something no published skill covers.
 
 Both print one JSON object: "name", "version", "problems" (empty when all is
@@ -189,9 +190,11 @@ def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
             )
         if name not in installed:  # a new skill; one listed earlier keeps its name
             if name.endswith("-user-pref"):
-                if name[: -len("-user-pref")] not in enhances:
+                base = name[: -len("-user-pref")]
+                if base not in enhances and f"{base}-user" not in enhances:
                     problems.append(
-                        f"{name!r} holds preferences for {name[: -len('-user-pref')]!r}, so centered-enhances must name that skill"
+                        f"{name!r} holds preferences for {base!r}, so centered-enhances must name that skill, "
+                        f"or {base}-user when the skill is the person's own"
                     )
             elif not name.endswith("-user"):
                 problems.append(f"a skill of the person's own has a name ending in -user: call this one {name}-user")
@@ -210,7 +213,9 @@ def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
                 problems.append(f"{key} names the skill itself")
             elif other not in installed and other not in taken:
                 problems.append(f"{key} names {other!r}, which is not a skill here or one that is available")
-            elif installed.get(other, {}).get("type") == "user":
+            elif installed.get(other, {}).get("type") == "user" and not (
+                key == "centered-enhances" and name == f"{other}-pref"
+            ):
                 problems.append(f"{key} names {other!r}, which is also the person's own; change that skill instead")
 
     if len(text.splitlines()) > 500:

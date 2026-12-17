@@ -114,6 +114,7 @@ also says which of three things it is:
 |---|---|
 | `reading-list-user` | Their changed copy of the published skill `reading-list`, used in its place. See [A person's own copy of a published skill](#a-persons-own-copy-of-a-published-skill). |
 | `reading-list-user-pref` | Their preferences for `reading-list`: a small skill that enhances it. |
+| `sourdough-bakes-user-pref` | Their preferences for a skill of their own, `sourdough-bakes-user`: which of its options they use. The skill itself stays the same for everyone. |
 | `sourdough-bakes-user` | A skill for something no published skill covers. |
 
 ## Frontmatter
