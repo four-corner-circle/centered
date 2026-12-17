@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.2"
+  version: "0.8.0"
   centered-type: core
 ---
 
@@ -150,7 +150,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.7.2
+Skill: system-checkup 0.8.0
 
 <their full name>, assisted by <your name>
 ```
@@ -166,6 +166,32 @@ Nothing else goes on these lines, and nothing from the records ever
 does. `improvement-reports` reads them from any commit that also has the
 `Skill: system-checkup` line, so work that was left uncommitted keeps
 its own area's first line and gains both.
+
+## A kind of mistake the person points out
+
+A person may find a kind of mistake no check looks for: the same fact
+written in three records, a field spelled two ways. Putting it right
+is always two things, done together:
+
+1. **Fix what is there, once, now.** In the conversation where they
+   asked, with the care a single job allows: what to look for, what to
+   leave alone, one commit that says what was done. If it is too much
+   for the moment, do it at the next checkup, not in a task of its own.
+2. **Add the rule to the checkup, so it does not come back.** Write one
+   line in `AGENTS-user.md`, under a heading `## At every checkup`, in
+   plain words: "Where the same fact is in more than one record, keep
+   it in one and point the others at it." Every checkup reads that
+   page and follows those lines after its own steps.
+
+A one-time fix without its rule leaves the mistake free to return. A
+rule without the fix leaves the first mess for a nightly run that is
+meant to stay small.
+
+**Never make another recurring task for it.** A copy has one scheduled
+task, the checkup, and everything that should happen regularly is a
+line it reads. If the person changes the rule later, change that line.
+Tell them once, in a sentence: it is put right, and the checkup will
+keep it so.
 
 ## Questions only the person can answer
 
@@ -269,7 +295,7 @@ Change a line with `python3 skills/centered-setup/scripts/setup_copy.py set chec
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.7.2
+Skill: system-checkup 0.8.0
 
 <their full name>, assisted by <your name>
 ```

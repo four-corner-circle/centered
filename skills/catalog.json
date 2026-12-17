@@ -252,10 +252,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.7.2",
+      "version": "0.8.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:c432ce520e4787927d9c9c8ec3b3306d662f967d9b34671bae6eb60ac4c5875f"
+      "digest": "sha256:b83cfaae8213966613343b49728f0d5823141af339fad6dbf2f2ced02e75092d"
     },
     {
       "name": "task-rhythms",
@@ -299,7 +299,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:ec89915b7e4bb17d139555dc8bbd4e7e4df5df867c8b26239c914d4e3ba83357"
+      "digest": "sha256:8bff07ce0423fac53064489828ebcc9534e1618c1f552fc1ec38337a54cae21d"
     },
     {
       "path": "CLAUDE.md",

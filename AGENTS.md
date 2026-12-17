@@ -94,6 +94,9 @@ them as loaded. They are the same files.
 - Saving is yours to do, never theirs to think about. Every change is
   committed and, when the copy is kept somewhere private as well, sent
   there straight away. The person is not asked about either.
+- A copy has one scheduled task, the checkup. Anything that should
+  happen regularly becomes something the checkup does, as
+  `system-checkup` describes, never a recurring task of its own.
 - A skill under `skills/` is read-only unless `manifest.json` lists it as
   `user`.
 - In a copy that is set up, this page, `CLAUDE.md` and `INSTALL.md` are
