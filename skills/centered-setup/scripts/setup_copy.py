@@ -38,10 +38,8 @@ Run from anywhere inside the copy.
         nothing is written. The day is noted in manifest.json.
         Write manifest.json and settings.md, and move skills/catalog.json to
         catalogs/, where a personal copy keeps its lists of available skills.
-        Keep the names the person gave: their own in
-        records/personhood/about-me.md, and their names for the system and
-        for the agent in records/personhood/words.jsonl. A name that is
-        left out, or is the usual one ("Centered", "EF"), is not written.
+        Keep the names the person gave on settings.md. A name that is left
+        out takes the usual one ("Centered", "EF").
         Make the files of every skill read-only, since the skills a copy
         starts with change only by update. Refuses unless "look" finds the
         place safe for private records. Makes no commit.
