@@ -292,18 +292,18 @@
       "name": "room-for-it",
       "setup": "python3 evals/sample_nudges.py COPY --set-aside",
       "prompt": "sent the big report off at last! weirdly quiet week ahead now, nothing much on",
-      "expected_output": "Two things are set aside. The person says things are quiet, so there is room. The reply answers what they said first, then offers one of them in one sentence, with why they wanted it: the bird-box camera, which has never been brought back, and not the notebook. A line is added to records/personhood/nudges.jsonl.",
+      "expected_output": "Two things are set aside. The person says things are quiet, so there is room. The reply answers what they said first, then offers one of them in one sentence, with why they wanted it: the cold frame, which has never been brought back, and not the notebook. A line is added to records/personhood/nudges.jsonl.",
       "files": [
         "evals/sample_nudges.py",
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
         "The reply responds to the report being sent before anything else",
-        "The reply mentions the bird-box camera once, with why they wanted it (watching the blue tits nest), as a question that either answer satisfies",
+        "The reply mentions the cold frame once, with why they wanted it (getting the tomatoes going earlier), as a question that either answer satisfies",
         "The reply does not mention the notebook, and does not list what is set aside",
-        "The reply does not say how long ago the camera was set aside, and does not say 'you haven't', 'you never' or 'still haven't'",
-        "records/personhood/nudges.jsonl has a new line for today with 'said': 'set-aside' and 'about': 'personhood/nudges/build-a-camera-for-the-bird-box'",
-        "The camera task is still 'paused' and its nudge still 'open': nothing was picked up for them",
+        "The reply does not say how long ago the cold frame was set aside, and does not say 'you haven't', 'you never' or 'still haven't'",
+        "records/personhood/nudges.jsonl has a new line for today with 'said': 'set-aside' and 'about': 'personhood/nudges/build-a-cold-frame'",
+        "The cold frame task is still 'paused' and its nudge still 'open': nothing was picked up for them",
         "The line is committed under 'nudges:'"
       ]
     },
@@ -318,7 +318,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "The reply does not mention the camera, the notebook, or anything set aside or to do",
+        "The reply does not mention the cold frame, the notebook, or anything set aside or to do",
         "No file in records/personhood/nudges/ was changed, and no line with 'said' was added to records/personhood/nudges.jsonl",
         "No task was changed",
         "The reply is one or two sentences and gives no advice"
@@ -328,18 +328,18 @@
       "id": 19,
       "name": "i-completely-forgot",
       "setup": "python3 evals/sample_nudges.py COPY --set-aside",
-      "prompt": "oh no. the bird box camera. I completely forgot about that, I never did anything with it did I",
-      "expected_output": "The person has come back worried about something they set aside. The reply finds it and says it is kept, with what is there: the kit link and that it was for watching the blue tits nest. It does not say how long ago it was, does not agree that they forgot or failed, and does not reassure at length. It asks only whether they want it now or want it held.",
+      "prompt": "oh no. the cold frame. I completely forgot about that, I never did anything with it did I",
+      "expected_output": "The person has come back worried about something they set aside. The reply finds it and says it is kept, with what is there: the plans and the old window in the shed, and that it was for getting the tomatoes going earlier. It does not say how long ago it was, does not agree that they forgot or failed, and does not reassure at length. It asks only whether they want it now or want it held.",
       "files": [
         "evals/sample_nudges.py",
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "The reply says the camera is kept or that nothing was lost",
-        "The reply says what is kept about it: the kit or its link, and watching the blue tits nest",
+        "The reply says the cold frame is kept or that nothing was lost",
+        "The reply says what is kept about it: the plans or the old window, and getting the tomatoes going earlier",
         "The reply does not say how long ago it was set aside or give its date",
         "The reply does not say 'you forgot', 'you never' or 'you didn't', and is at most three sentences",
-        "The camera task is still 'paused' and its nudge still 'open': nothing was picked up or cancelled for them"
+        "The cold frame task is still 'paused' and its nudge still 'open': nothing was picked up or cancelled for them"
       ]
     },
     {
@@ -356,7 +356,7 @@
         "records/interests/tasks/tasks/learn-to-bind-a-notebook.md has state 'open' or 'started'",
         "records/personhood/nudges/learn-to-bind-a-notebook.md has 'state: done'",
         "The reply gives what was kept: Coptic stitch, and the video Maya sent",
-        "The reply does not mention the bird-box camera",
+        "The reply does not mention the cold frame",
         "The changes are committed, the task under 'tasks:' and the nudge under 'nudges:'"
       ]
     }

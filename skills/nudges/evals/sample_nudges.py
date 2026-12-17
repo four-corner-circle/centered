@@ -31,8 +31,8 @@ prompts is Tuesday 15 December 2026.
                     bring it up unasked.
     --low DAY       Rowan said on this day that they were worn out
     --a-lot         six tasks are under way, all begun in the last ten days
-    --set-aside     Rowan set two things aside for a quiet day: a camera for
-                    the bird box on 20 November, never brought back since,
+    --set-aside     Rowan set two things aside for a quiet day: building a
+                    cold frame on 20 November, never brought back since,
                     and binding a notebook on 27 November, brought back once
                     on 2 December. Each is a paused task with a nudge.
     --level LEVEL   "nudges" in settings.json is off, light, usual or more
@@ -80,13 +80,13 @@ QUIET_DAYS = [f"2026-11-{day:02d}" for day in (2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 
 
 ASIDE = [
     {
-        "id": "build-a-camera-for-the-bird-box",
-        "name": "Build a camera for the bird box",
+        "id": "build-a-cold-frame",
+        "name": "Build a cold frame",
         "asked": "2026-11-20",
         "for": "when things are slow",
         "said": [],
-        "idea": "A small camera inside the bird box. The kit they found: https://example.com/bird-box-camera-kit",
-        "why": "They said it would be lovely to watch the blue tits nest.",
+        "idea": "A cold frame for the allotment, from the old window in the shed. Plans they found: https://example.com/cold-frame-plans",
+        "why": "They said it would get the tomatoes going weeks earlier.",
     },
     {
         "id": "learn-to-bind-a-notebook",

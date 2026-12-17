@@ -116,7 +116,9 @@ one. Bringing it back:
 - **One, from `set_aside` in the script's output**, the first listed.
   Never a list, unless they ask what is set aside.
 - **Answer what they said first.** Then one sentence, with why they
-  wanted it, asked so that either answer is fine.
+  wanted it, asked so that either answer is fine. If their news is
+  also something that went well, say so plainly in the answer. The
+  line written is the `set-aside` one.
 - **When they ask for something to do, it is an answer**, and may be
   given whatever was said lately. Otherwise it is the conversation's
   one nudge.
@@ -265,6 +267,8 @@ forgot." Find it, and say that it is kept and what is there. That is
 the answer to the worry. Do not say how long ago it was, and do not
 reassure at length: "It's all here: the link you sent, and that it was
 for watching the blue tits. Want it now, or shall I keep holding it?"
+They raised it, so this is an answer and not a nudge: nothing is
+written, and the thing still comes back as before.
 
 **When they ask what is set aside.** At most five, a line each, with
 why in a few words, and nothing about how long any has waited.
