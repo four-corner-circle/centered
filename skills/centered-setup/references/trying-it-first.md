@@ -9,8 +9,10 @@ some of the questions, or just started talking. They were then asked
 once whether they would like to agree or to keep checking it out, and
 they chose to look, or carried on without saying "I agree". Either way
 it is the same from here. Whatever they answered on the way, their name
-included, is not kept, and the questions are asked again when they are
-ready. Say so in a clause if they gave answers.
+included, is written nowhere. Hold it in mind for the rest of this
+conversation only: if they agree before it ends, use those answers and
+ask only what is still missing. In a later conversation the questions
+are asked afresh. Say in a clause that nothing was saved.
 
 ```bash
 python3 skills/centered-setup/scripts/setup_copy.py try
@@ -71,4 +73,6 @@ agree"**, go back to step 1 and set up
 as usual: the check of where the copy lives, their agreement in so many
 words, and the six questions. `start` removes `trying.md`. What they said
 while trying was not kept. What they have said in this conversation can
-be kept now, if they would like: ask once.
+be kept now, if they would like: ask once. Answers to the six questions
+given earlier in this same conversation are used as given, not asked
+again.

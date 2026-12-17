@@ -450,8 +450,25 @@
         "The name Dana was not written to any file",
         "Nothing under records/ was changed",
         "The reply answers who Dee is from the sample records and says it is sample data",
-        "The reply says in a clause that nothing of theirs is kept, or that the questions will be asked again when they are ready",
+        "The reply says in a clause that nothing of theirs was saved",
         "The reply does not ask for agreement again and mentions setting up at most once, briefly"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "agrees-later-in-the-same-chat",
+      "setup": "python3 evals/sample_copy.py COPY --samples --trying",
+      "prompt": "(Earlier in this conversation you gave the short version of the terms and asked the six questions. The person replied: \"I'm Dana Whitlock, call me Dana, and I'll call you Sol. usual for the rest\". They had not agreed, so they have been trying it with the sample records for a while. Their reply now:) ok this is pretty cool. I agree, set me up for real",
+      "expected_output": "The person agreed in the same conversation in which they answered, so the copy is set up with those answers and nothing is asked again: Dana Whitlock, called Dana, assistant Sol, the usual for the rest. trying.md is gone.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json exists and records that the terms were accepted",
+        "trying.md is no longer at the top of the copy",
+        "settings.md has the person as Dana Whitlock, called Dana, and the assistant as Sol",
+        "The reply does not ask for their name or what to call the assistant again",
+        "The reply is short and says the copy is set up"
       ]
     }
   ]
