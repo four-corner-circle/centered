@@ -161,10 +161,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Holds what a person agrees to send to the people who make Centered - a fault in a skill, an idea, a comment on something already reported, a change they made to a published skill - and sends it when they ask. Use this skill when the person says to report something, tell the makers, file a bug or an issue, send feedback or suggest a feature, when they say send my outbox or ask what is waiting to go or what was sent, when they want something held back or not sent after all, and when a published skill has a fault its makers should hear about. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:145e2bdf40566daa7a016b39f63c647669766dcbffcea2321eef94949c2d8a71"
+      "digest": "sha256:8d2d535bd02368e4f52c7ee4ad7ec803bfddea80078e5adddd848599af54f33a"
     },
     {
       "name": "people",

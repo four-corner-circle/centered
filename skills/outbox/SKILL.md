@@ -3,7 +3,7 @@ name: outbox
 description: Holds what a person agrees to send to the people who make Centered - a fault in a skill, an idea, a comment on something already reported, a change they made to a published skill - and sends it when they ask. Use this skill when the person says to report something, tell the makers, file a bug or an issue, send feedback or suggest a feature, when they say send my outbox or ask what is waiting to go or what was sent, when they want something held back or not sent after all, and when a published skill has a fault its makers should hear about. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   centered-type: core
 ---
 
@@ -144,7 +144,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.2.1
+Skill: outbox 0.2.2
 
 <their full name>, assisted by <your name>
 ```
@@ -154,7 +154,8 @@ A commit message is private, and still says nothing the item does not.
 **Then show it, there and then.** A draft is not left sitting. In the
 same reply, show the title and the body from `text ID`, as they will be
 posted, and say in one sentence that it will be public, carry their
-GitHub account's name, and become part of Centered under its licences. When you wrote it unasked, say in a sentence
+GitHub account's name, and become part of Centered under its licences,
+and that they are not paid for it. When you wrote it unasked, say in a sentence
 that you did. Then wait.
 
 - **Yes:** run `agree`. It is now in the outbox. Send it, as below.
@@ -211,7 +212,7 @@ that you did. Then wait.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.2.1
+   Skill: outbox 0.2.2
 
    <their full name>, assisted by <your name>
    ```
