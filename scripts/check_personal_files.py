@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+"""Check that nothing from a person's own copy is in this repository.
+
+A personal copy of Centered holds private records. This repository is
+public and must never receive them. This script looks through every file
+git tracks and reports anything that belongs only in a personal copy:
+
+  - a record under records/ that is not one of the invented samples
+    (a sample is marked: "sample: true" in a Markdown file's frontmatter,
+    or "sample": true on every line of a .jsonl file);
+  - the pages a set-up or tried copy has at its top: manifest.json,
+    settings.md, AGENTS-user.md, trying.md;
+  - anything under reports/, outbox/ or set-aside/;
+  - a person's own skill: one marked "centered-type: user", or in a folder
+    whose name ends in -user or -user-pref.
+
+    check_personal_files.py              check the repository this file is in
+    check_personal_files.py --root DIR   check the repository at DIR
+    check_personal_files.py --github     also print GitHub's error lines
+
+It prints one JSON object. It names each file and why it was found, and
+never prints what a file contains.
+
+Exit codes:
+    0  nothing personal was found
+    1  something was found; "found" lists it
+    3  the repository could not be read
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+TOP_PAGES = {"manifest.json", "settings.md", "AGENTS-user.md", "trying.md"}
+TOP_FOLDERS = {"reports", "outbox", "set-aside"}
+RECORDS_PAGES = {"records/README.md"}
+FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILINE)
+MARKED = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
+USER_TYPE = re.compile(r"^\s+centered-type:\s*[\"']?user[\"']?\s*$", re.MULTILINE)
+
+WHY = {
+    "record": "a record that is not one of the invented samples",
+    "record-kind": "a file under records/ that is not Markdown or JSON Lines",
+    "top-page": "a page that only a personal copy has",
+    "top-folder": "a file in a folder that only a personal copy has",
+    "own-skill": "a person's own skill",
+}
+
+
+def tracked(root: Path) -> list[str]:
+    out = subprocess.run(
+        ["git", "-C", str(root), "ls-files", "-z"],
+        capture_output=True, check=True,
+    ).stdout.decode("utf-8", "surrogateescape")
+    return [p for p in out.split("\0") if p]
+
+
+def read(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
+def is_sample_page(text: str) -> bool:
+    front = FRONTMATTER.search(text)
+    return bool(front and MARKED.search(front.group(1)))
+
+
+def is_sample_lines(text: str) -> bool:
+    lines = [line for line in text.splitlines() if line.strip()]
+    if not lines:
+        return False
+    for line in lines:
+        try:
+            if json.loads(line).get("sample") is not True:
+                return False
+        except (ValueError, AttributeError):
+            return False
+    return True
+
+
+def check(root: Path) -> list[dict]:
+    found = []
+
+    def add(path: str, why: str) -> None:
+        found.append({"path": path, "why": WHY[why]})
+
+    for path in tracked(root):
+        parts = path.split("/")
+        if len(parts) == 1 and path in TOP_PAGES:
+            add(path, "top-page")
+        elif parts[0] in TOP_FOLDERS:
+            add(path, "top-folder")
+        elif parts[0] == "records" and path not in RECORDS_PAGES:
+            if path.endswith(".md"):
+                if not is_sample_page(read(root / path)):
+                    add(path, "record")
+            elif path.endswith(".jsonl"):
+                if not is_sample_lines(read(root / path)):
+                    add(path, "record")
+            else:
+                add(path, "record-kind")
+        elif any(p.endswith(("-user", "-user-pref")) for p in parts[:-1]):
+            add(path, "own-skill")
+        elif parts[-1] == "SKILL.md":
+            front = FRONTMATTER.search(read(root / path))
+            if front and USER_TYPE.search(front.group(1)):
+                add(path, "own-skill")
+    return found
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Check that nothing from a person's own copy is in this repository.",
+    )
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument("--github", action="store_true")
+    args = parser.parse_args()
+
+    try:
+        found = check(args.root)
+    except (OSError, subprocess.CalledProcessError) as err:
+        print(json.dumps({"error": str(err)}))
+        return 3
+
+    print(json.dumps({"found": found}, indent=2))
+    if args.github:
+        for item in found:
+            print(f"::error file={item['path']}::This looks like {item['why']}. "
+                  "It belongs only in a private copy and cannot be accepted here.")
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
