@@ -3,7 +3,7 @@ name: food-ideas
 description: Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. Use this skill when the person asks what they should eat or what to have for a meal, asks what they should be aiming for each day or how much they have left today, or sets or changes a target themselves. Targets start as a suggestion worked out from their height, weight, age and how active they say they are, and are theirs to change. It never calls a day over or under and never brings up food unasked.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
   centered-enhances: food
 ---
@@ -82,8 +82,9 @@ Write the file with the script's numbers, and tell them:
 
 - the four numbers;
 - in one sentence, what they rest on;
-- that it is a starting point and not medical advice, and that any of
-  them can be changed by saying so.
+- that it is a starting point, worked out from a general formula and
+  not set for them by a doctor or dietitian, and that any of them can
+  be changed by saying so.
 
 That last part is said this once. It is not repeated with every idea.
 
