@@ -34,8 +34,8 @@ When it finds one, with --act:
       read it, put it back, or remove it for good.
     - one comment says so, without repeating what was found
 
-A new issue also gets "not yet read"; "from-a-copy" when it ends the way
-a copy's outbox ends one; and "fault" or "idea" when its headings say
+A new issue also gets "not yet read"; "from-a-copy" when it has the line
+a copy's outbox ends one with; and "fault" or "idea" when its headings say
 which and it has neither.
 
 Prints one JSON object: "kinds" (which kinds were found and how many,
@@ -72,7 +72,8 @@ STREET = re.compile(
     r"\b\d{1,5}[A-Za-z]?,? (?:[A-Z][A-Za-z'.-]+ ){1,3}"
     r"(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Drive|Dr|Close|Court|Ct|Way|Boulevard|Blvd|Place|Pl|Terrace|"
     r"Crescent|Square|Gardens|Grove|Parkway|Highway)\b\.?")
-SIGNED = re.compile(r"Nothing from my records is in this\.\s*$")
+# The line a copy's outbox ends an item with. Whatever posts it may add a line after.
+SIGNED = re.compile(r"^Nothing from my records is in this\.[ \t]*$", re.MULTILINE)
 FAULT = re.compile(r"^#{2,3} What happens\s*$", re.MULTILINE)
 IDEA = re.compile(r"^#{2,3} What it would do\s*$", re.MULTILINE)
 HELD = "may hold private details"
