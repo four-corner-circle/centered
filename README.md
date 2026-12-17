@@ -56,6 +56,7 @@ added only when nothing existing fits.
 | [`skills/`](skills/) | Every published skill, one folder each, with an index |
 | [`drafts/`](drafts/) | Skills still being worked out. A draft is in no list and reaches no copy |
 | [`records/`](records/) | Invented sample records to try things on. In your own copy, this is where your records live |
+| [`docs/how-to-help.md`](docs/how-to-help.md) | How to help without being a developer: the few words to learn, and how a skill gets made |
 | [`docs/skills.md`](docs/skills.md) | How skills are named, versioned and checked |
 | [`docs/interests.md`](docs/interests.md) | What is particular to interest skills, which start light and grow |
 | [`docs/shared-skills.md`](docs/shared-skills.md) | What is particular to shared skills, which connect the tools you already use |
@@ -104,9 +105,13 @@ change your mind at any time.
 
 ## Improving Centered
 
-Improvements are welcome. Fork this repository, make your change, and open a
-pull request. Read [`docs/skills.md`](docs/skills.md) first: every skill has
-to meet it.
+Improvements are welcome, and you do not have to be a developer to make
+one. [`docs/how-to-help.md`](docs/how-to-help.md) says how: you learn a few
+words, and your assistant does most of the work.
+
+If you are comfortable with GitHub, fork this repository, make your change,
+and open a pull request. Read [`docs/skills.md`](docs/skills.md) first:
+every skill has to meet it.
 
 Please keep private data and personal skills out of forks and pull requests.
 
