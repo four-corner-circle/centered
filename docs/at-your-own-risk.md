@@ -135,17 +135,18 @@ comment, a change to a skill, a new skill or a pull request:
   licences.** Instructions, documentation and other text are licensed
   under CC BY-NC-SA 4.0, and code under MPL 2.0, as
   [`LICENSE.md`](../LICENSE.md) sets out.
-- **You also let Four-Corner Circle use it commercially.** We reserve
-  the right to sell or license Centered, whole or in part, and that
-  includes what you sent. You give us a lasting, worldwide,
-  royalty-free permission to use, change, license and sell it as part
-  of Centered or anything that comes from it, under these licences or
-  any other terms.
-- **You give up any claim to money from it.** You will not be paid for
-  what you send, now or later, and you will have no share in anything
-  Centered earns, however it is used or sold. If that does not sit
-  right with you, please do not send it. It goes on working in your own
-  copy either way.
+- **Contributions are given freely.** Centered is built for the good of
+  the people who use it, and what you send is a gift to that. As with
+  most open projects, contributing is voluntary and unpaid.
+- **Centered may earn money so that it can last.** To keep the project
+  going, Four-Corner Circle may offer Centered, whole or in part, under
+  commercial terms, and that can include what contributors have sent.
+  You give us a lasting, worldwide, royalty-free permission to use,
+  change, license and sell what you send as part of Centered or
+  anything that comes from it, under these licences or any other terms.
+  Contributing does not give you a share in anything Centered earns.
+- **Only send what you are glad to give on those terms.** Anything you
+  keep to yourself goes on working in your own copy.
 - **You keep your own rights in what you wrote.** Sending it to us does
   not stop you using it yourself.
 - **You are credited through the GitHub repository:** your account's

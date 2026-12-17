@@ -119,10 +119,11 @@ Nothing leaves your copy unless you ask.
 
 **What happens to what you send.** If you choose to send something, it
 becomes part of the Centered project under
-[Centered's licences](../LICENSE.md). Four-Corner Circle may also sell
-or license Centered, whole or in part, including what you sent. You are
-not paid for it, now or later, and have no share in anything Centered
-earns. You are credited through
+[Centered's licences](../LICENSE.md). Contributions are given freely,
+as in most open projects: Centered is built for the good of the people
+who use it. To keep it going, Four-Corner Circle may earn money from
+Centered, including from what contributors have sent, and contributing
+does not come with a share of that. You are credited through
 the GitHub repository, where your account's name stays on what you sent.
 It is public, and it may be used, changed or not used. Only usage
 reports, if you agree to them, are anonymous; everything else carries

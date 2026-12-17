@@ -44,7 +44,8 @@ restriction to the files under MPL 2.0.
 Four-Corner Circle reserves the right to sell or license Centered, whole or
 in part, under other terms. That includes what people contribute:
 [the terms](docs/at-your-own-risk.md#what-you-send-to-us) say what a
-contributor agrees to, including that contributions are not paid for.
+contributor agrees to. Contributions are given freely, and contributing
+does not come with a share of anything Centered earns.
 
 ## Open source and source-available
 

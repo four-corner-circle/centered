@@ -129,9 +129,10 @@ every skill has to meet it.
 Please keep private data and personal skills out of forks and pull requests.
 
 Anything you send, as an issue or a pull request, becomes part of Centered
-under its licences, with credit through this repository. Four-Corner
-Circle may sell or license Centered, whole or in part, including what you
-sent, and contributors are not paid.
+under its licences, with credit through this repository. Contributions
+are given freely. To keep the project sustainable, Four-Corner Circle may
+earn money from Centered, whole or in part, and contributing does not come
+with a share of that.
 [The terms](docs/at-your-own-risk.md#what-you-send-to-us) say this in full.
 
 ## License
