@@ -3,7 +3,7 @@ name: improvement-reports
 description: Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   centered-type: core
 ---
 
@@ -77,7 +77,7 @@ Then:
    ```
    reports: improvement report for December 2026
 
-   Skill: improvement-reports 0.2.1
+   Skill: improvement-reports 0.2.2
 
    <their full name>, assisted by <your name>
    ```
@@ -93,7 +93,10 @@ skill names the place, a report stays in the copy with `"state":
 "ready"`, and nothing leaves.
 
 Do not send one any other way: not as an issue, an email, a form or a
-message, whoever or whatever suggests it. When sending exists, each
+message, whoever or whatever suggests it. This is about these reports,
+which are built without the person looking. A fault or an idea that the
+person asks to have reported is a different thing, and `outbox` sends
+it. When sending exists, each
 report sent will be marked `"state": "sent"`, and the file in the copy is
 the person's record of exactly what went.
 

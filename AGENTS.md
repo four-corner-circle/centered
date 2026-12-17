@@ -47,10 +47,10 @@ Look for `manifest.json` at the top of the repository.
 5. A skill whose `centered-overrides` names another is the person's
    own changed copy of it, such as `tasks-user` for `tasks`. It is used
    in the other's place wherever that one is called for, and its name
-   goes on the `Skill:` line. Four skills keep this copy private and in
+   goes on the `Skill:` line. Five skills keep this copy private and in
    step, and are only ever used as published, whatever another skill
-   says: `centered-setup`, `plain-text-records`, `privacy-guard` and
-   `skill-updates`.
+   says: `centered-setup`, `outbox`, `plain-text-records`,
+   `privacy-guard` and `skill-updates`.
 
    A skill whose `centered-enhances` names another adds to it, and to a
    copy used in its place. Each time you are about to use a skill, look

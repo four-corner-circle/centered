@@ -18,6 +18,7 @@ them in [`docs/skills.md`](skills.md).
 | Say what a published skill gets wrong for you | Your own changed copy of it. When you ask, the change is prepared to offer back, and waits in your copy. |
 | Describe an app or tool you use every day | A skill of your own for it. One that connects a tool for everyone is a shared skill, and [`docs/shared-skills.md`](shared-skills.md) says how those are made. |
 | Say that a skill of yours is really helping | It is worth knowing. There is no way to offer a new skill of your own yet; see [Offering something back](#offering-something-back). |
+| Say when something went wrong | "Tell the people who make this." Your assistant writes it up with nothing of yours in it, shows you, and sends it when you say. |
 
 None of these needs code.
 
@@ -119,9 +120,17 @@ Nothing leaves your copy unless you ask.
 Centered is in pre-release, and this part is not finished. This is what
 happens today:
 
+- **A fault or an idea.** Say it the way you would to a friend: "the
+  task list did that thing again, can you tell them". Your assistant
+  writes it in general words, with an invented example and nothing of
+  yours in it, and keeps it in your copy. When you say "send my outbox",
+  it shows you exactly what will go up, tells you it will be public
+  under your GitHub name, and posts it on your yes. Where it cannot
+  post, it gives you a link that opens the page with everything filled
+  in. [`docs/issues.md`](issues.md) has the whole path.
 - **A change to a published skill.** When you ask, your assistant
   prepares the change, with nothing of yours in it, and keeps it in
-  your copy. Nothing is sent. There is no way to send it yet.
+  your copy. It goes the same way, when you say.
 - **A new skill of your own.** There is no way to offer one yet. It
   stays in your copy and keeps working for you.
 - **If you are comfortable with GitHub**, you can open a pull request
@@ -131,8 +140,8 @@ happens today:
   anything from your records, or a skill of your own that you have not
   chosen to offer.
 
-When there is a way to send an offer, a person at Four-Corner Circle
-will read each one and decide whether it becomes part of Centered.
+A person at Four-Corner Circle reads each thing that arrives and decides
+whether it becomes part of Centered.
 
 ## If you are a developer
 

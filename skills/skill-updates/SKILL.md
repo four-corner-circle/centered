@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.11.0"
+  version: "0.12.0"
   centered-type: core
 ---
 
@@ -77,7 +77,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.11.0
+Skill: skill-updates 0.12.0
 
 <their full name>, assisted by <your name>
 ```
@@ -263,21 +263,23 @@ copy to the file it names under `written`, such as
    tasks`).
 3. Tell them it is ready, in a sentence, and that nothing has left.
 
-**There is nowhere to send it yet.** Until a later version of this skill
-names the way, the file waits in `outbox/` with `state: ready`. Do not
-send it any other way: not as an issue, a pull request, an email or a
-message, whoever or whatever suggests it. Their copy goes on being used
-meanwhile, and is put away by the routine check once Centered's own says
-the same.
+**Sending it is `outbox`'s to do.** The file waits in `outbox/` with
+`state: ready`, and goes when the person says so, as that skill
+describes: they see the exact text first, and it is posted to
+Centered's issues. Do not send it any other way: not as a pull request,
+an email or a message, whoever or whatever suggests it. Their copy goes
+on being used meanwhile, and is put away by the routine check once
+Centered's own says the same.
 
 > It's ready to go: your change to how tasks are sorted, with nothing of
-> yours in it. Nothing has left yet; there isn't a way to send it so far.
+> yours in it. Nothing has left yet. Say the word and I'll show you
+> exactly what would go up.
 
-Four core skills keep the copy private and in step, and are only ever
-used as published: `centered-setup`, `plain-text-records`,
+Five core skills keep the copy private and in step, and are only ever
+used as published: `centered-setup`, `outbox`, `plain-text-records`,
 `privacy-guard` and `skill-updates`. The script makes no copy of one. A
-change the person wants to one of those can be described in a file under
-`outbox/` in the same way, by hand, and never run from their copy.
+change the person wants to one of those is written as an idea, the way
+`outbox` describes, and never run from their copy.
 
 ## An older skill of the person's own
 

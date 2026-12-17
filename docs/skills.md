@@ -203,8 +203,9 @@ theirs to change.
   copy's history stays in git.
 - **Offering the change to Centered is the person's to bring up.** When
   they do, what the copy changes is written to `outbox/` and checked for
-  anything private. Until then nothing about it leaves the copy.
-- **Four skills are never copied**: `centered-setup`,
+  anything private. It is sent when they say so, as the `outbox` skill
+  describes. Until then nothing about it leaves the copy.
+- **Five skills are never copied**: `centered-setup`, `outbox`,
   `plain-text-records`, `privacy-guard` and `skill-updates`. They keep a
   copy private and in step, so they are only ever used as published. A
   change to one of them can be described and offered, and a preference

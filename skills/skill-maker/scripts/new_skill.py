@@ -68,7 +68,7 @@ NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 RELATED = ("centered-overrides", "centered-enhances")
 # The core skills that keep a copy private and in step: only ever used as published.
-KEPT_AS_PUBLISHED = ("centered-setup", "plain-text-records", "privacy-guard", "skill-updates")
+KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
 
 
 def find_copy(start: Path) -> Path | None:

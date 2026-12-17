@@ -61,7 +61,7 @@ named NAME-user, marked as a user skill that is used in place of the
 original, and writable. manifest.json notes what it is a copy of, and the
 version and fingerprint of the published skill it was last in step with. Its
 version is never raised by hand: it says which published version the copy is
-in step with. Four core skills keep a copy private and in step, and are only
+in step with. Five core skills keep a copy private and in step, and are only
 ever used as published; "copy" refuses them.
 
 A skill of the person's own that was written apart from the published skill
@@ -146,7 +146,7 @@ PUBLISHED_TYPES = {"core", "interest", "shared"}
 PAGES = ("AGENTS.md", "CLAUDE.md", "INSTALL.md")
 # The core skills that keep a copy private and in step. They are only ever used
 # as published: no copy of the person's own stands in for one.
-KEPT_AS_PUBLISHED = ("centered-setup", "plain-text-records", "privacy-guard", "skill-updates")
+KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
 # What is added to a published skill's name to name the person's copy of it.
 COPY_ENDING = "-user"
 
@@ -585,7 +585,7 @@ def offered_change(name: str, version: str, why: str, parts: list[str]) -> str:
     reason = ["## Why", "", " ".join(why.split()), ""] if why.strip() else []
     return "\n".join([
         "---",
-        f"name: A change offered to {name}",
+        f'name: "{name}: a change to offer"',
         "kind: skill-change",
         f"skill: {name}",
         f'version: "{version}"',
