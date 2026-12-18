@@ -1,0 +1,59 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# Labels a pull request "holds personal files" when it carries anything
+# from a person's own copy of Centered, and takes the label off once it
+# no longer does. The check itself, and what it refuses, is in
+# personal-files.yml; this only makes it visible in the list of pull
+# requests, including those from a fork, which cannot label themselves.
+#
+# This runs as it stands on main. The change is fetched as files to read,
+# never run: the check from main reads which files it holds and prints
+# only their names. No credential is kept in either checkout.
+
+name: Personal files label
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  label:
+    name: Label a change that holds personal files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the change, as files to read
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          path: change
+          persist-credentials: false
+      - name: Fetch the check from main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      - name: Label it, or take the label off
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          label="holds personal files"
+          if python3 main/scripts/check_personal_files.py --root change > /dev/null; then
+            gh api -X DELETE "repos/$REPO/issues/$NUMBER/labels/holds%20personal%20files" > /dev/null 2>&1 || true
+          else
+            gh api -X POST "repos/$REPO/issues/$NUMBER/labels" -f "labels[]=$label" > /dev/null
+          fi

@@ -44,12 +44,20 @@ requests and to nothing else, has no secrets, runs as it stands on
 A fourth, [`submitted.yml`](../.github/workflows/submitted.yml), runs
 on every new issue. When the issue is a skill someone offered from
 their copy, it puts the files on a branch `submitted/issue-N` and opens
-a draft pull request. It is the only workflow that can write to the
-repository, and it writes only that branch, only under `skills/NAME/`,
+a draft pull request. It is the only workflow that writes to the
+repository's files, and it writes only that branch, only under `skills/NAME/`,
 and only plain-text files. It runs as it stands on `main`, has no
 secrets, and never runs what arrived. It needs "Allow GitHub Actions to
 create and approve pull requests" switched on in the repository's
 Actions settings.
+
+Two more tidy up after them. [`personal-files-label.yml`](../.github/workflows/personal-files-label.yml)
+labels a pull request `holds personal files` while it carries anything
+from a personal copy, including one from a fork, which cannot label
+itself: it reads the change's files with the check from `main` and runs
+none of them. [`submitted-closed.yml`](../.github/workflows/submitted-closed.yml)
+deletes a `submitted/issue-N` branch when its pull request is closed,
+merged or not, and touches no other branch.
 
 ## The contributor agreement
 
