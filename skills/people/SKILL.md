@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.4.1"
+  version: "1.5.0"
   centered-type: core
 ---
 
@@ -98,6 +98,7 @@ We catch up every few months and pick up where we left off.
 | `pronouns` | Record them when the person has said them outright or simply used them ("she's moved to Lisbon" gives `she/her`). Never work them out from a name. Otherwise leave the field out and use the name or "they": a wrong guess misgenders a real person. |
 | `to_me` | What they are to the person, in the person's own words. A list, because people are often several things at once. Use only what they said: "from my old job" is a former colleague, not yet a friend. See "What they are to the person" below. |
 | `met` | Where they came from in the person's life: a place, a time, an introduction. |
+| `met_through` | In place of `met`, when they met through an organization that has a page (`organizations`): the link to it. |
 | `circles` | The groups and settings they belong to in the person's life. Check which circle words are already in use before adding a new one, so the same group keeps the same word. |
 | `born` | When they were born, as precisely as known: `"1988-03-03"`, `"1988-03"` or `"1988"`. An age is worked out from it and never stored. |
 | `died` | When they died, written the same way. Record it gently. |
@@ -125,8 +126,12 @@ sister, friend, former colleague, "hired me at Northwind".
   it runs through: "my partner's dad" is `to_me: [partner's dad]` on
   that record, as well as the line that ties them to the partner. Keep
   the person's words; do not turn them into one they did not use, such
-  as "father-in-law". A tie that does not reach the person, such as
-  "Dee's son", is only a line in the ties table: `to_me` stays out.
+  as "father-in-law". When only "a relative of my partner" is known, it
+  is `partner's relative`, made sharper when they say more. A tie that
+  does not reach the person, such as "Dee's son", is only a line in the
+  ties table: `to_me` stays out.
+- **A favorite is a tie.** When the person calls someone a favorite,
+  `to_me` gets "a favorite". There is no separate field for it.
 
 ### Words for people
 
@@ -146,7 +151,21 @@ parent, child, sibling, relative.
   place or a way of speaking says nothing about anyone's gender, and
   nothing about their race or ethnicity, religion, sexuality, age,
   money, health or abilities either. Each is kept only when the person
-  says it, in their words, and only if it matters to them.
+  says it, in their words, or as a public fact (below), and only if it
+  matters to them.
+- **A public fact is not a guess.** What someone states publicly about
+  themself (pronouns on their own profile, where they are from, a
+  diagnosis they write about), or what is published about a public
+  figure, may be looked up and kept, when it matters to what the person
+  is doing. Only what is stated in words: never from a name, a photo, a
+  place or how a profile looks, so a profile that states no pronouns
+  gives none. Look it up where it is stated, such as an encyclopedia
+  entry or their own profile or site, sending nothing from the records
+  but the name. Keep where it came from beside it, as a line under
+  **Notes**: `- 2026-12-18: pronouns she/her, as stated on their own
+  profile, https://example.org/ines`. The person's own word wins: when
+  they say otherwise, theirs is kept and the looked-up fact goes. Never
+  look up an address, a phone number or an email this way.
 - **No default life.** Not everyone has a partner, children, parents
   in touch, a job, a car or a doctor. Do not ask or write as if they do.
 
@@ -216,6 +235,7 @@ and nothing on either person's record.
 | `is` | What `person` is to `of`. The line reads "Ines is parent of Tomas". |
 | `who_is` | What `of` is to `person`, so the line reads the other way too: "Tomas is child of Ines". |
 | `since`, `until` | When it began and ended, as precisely as known. |
+| `through` | Only if they said: the organization where the two met or worked together, by link (`organizations`). |
 | `note` | Anything else worth a few words, such as how sure the person is. |
 
 - **One line for each tie.** Before adding, search the file for both
@@ -301,6 +321,22 @@ only when the person says that this person is to be kept quiet
 altogether. When they say something is no longer a secret, take the mark
 off that note. Never take one off on your own.
 
+## One home for each fact
+
+People are kept the way a careful database is: each fact is written
+once, on the thing it is a fact about, and everything else links to it
+or works it out.
+
+- A line or record about someone names them by their link, and never
+  repeats their name or anything else from their record.
+- What can be worked out is not stored: an age from `born`, a tie in
+  reverse from the line that already says it.
+- Two things are kept in a second place, each for a reason: a nickname
+  is in `also_called` on the record, where the privacy check reads it;
+  and a `to_me` such as "partner's cousin" could be worked out from the
+  ties table but is kept, because `to_me` is what every other skill
+  reads.
+
 ## What belongs elsewhere
 
 This skill records what is true about a *person*. If another installed
@@ -310,9 +346,9 @@ being lost.
 
 **How to reach someone and where to find them is not who they are.** An
 email address, a phone number, a profile link or a workplace is kept
-apart from the person's record, so that people stays about people. If an
-installed skill looks after those, let it have them. If none does, they
-go in an interest called `people-details`, started the way
+apart from the person's record, so that people stays about people. The
+`people-details` skill looks after them, and other names on paper too.
+If it is not installed, they go in an interest of that name, started the way
 `plain-text-records` describes: a file for each kind of detail, with one
 line for each fact.
 
@@ -349,7 +385,7 @@ touch, not the address to use.
 - **Two people, one first name.** Do not merge them. Check the setting.
 - **A name someone has left behind**, for instance after a transition, is
   not an `also_called`. Leave it out unless the person asks to keep it for
-  finding old mentions.
+  finding old mentions; then it is an other name in `people-details`.
 - **Someone who has died** keeps their record. Add `died` with the date if
   the person gives it, and record it gently. Their ties stay as they are.
 - **Role words shift.** "My boss" last year may be a different person this

@@ -180,10 +180,27 @@
     {
       "name": "people",
       "type": "core",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:46c2e82c5c70de33148d7be308e70759589362b0e43c504bea90650beee9d1fa"
+      "digest": "sha256:f1fd59e008423eca67df88c5029e70613980062895ac0b2304476a3ee422a912",
+      "taken_in": [
+        "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
+      ]
+    },
+    {
+      "name": "people-details",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps what the person knows about people beyond who they are to them - how to reach them (email addresses, phone numbers, postal addresses), their profiles and pages online, and the other names they have gone by - in an interest of its own, one line for each fact, apart from the people records. Use with the people skill whenever any of these comes up, when the person asks how to reach someone or whether someone is on a site, and when contacts are brought in from somewhere else.",
+      "enhances": [
+        "people"
+      ],
+      "path": "skills/people-details",
+      "digest": "sha256:a0b8f29b1602ad4d9c72db334f69380d1211d3c6bbcc9ee55f1c873c57007565",
+      "taken_in": [
+        "sha256:c1b1877c5e1b081dcd2e3e4f864768130ba2cd1fbb55a6ecceb1ada141c9fe8f"
+      ]
     },
     {
       "name": "plain-text-records",
@@ -349,7 +366,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:709fbccbae4a66c42315f8e02506c05fafbcb4505fbe472b1d816400fe5acb6e"
+      "digest": "sha256:30972c9b9ef19c0748c0b4fbf460d38292e3679fc9a080db3049f61b28c47d55"
     },
     {
       "path": "CLAUDE.md",

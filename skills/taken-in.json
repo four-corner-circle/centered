@@ -1,4 +1,10 @@
 {
+  "people": [
+    "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
+  ],
+  "people-details": [
+    "sha256:c1b1877c5e1b081dcd2e3e4f864768130ba2cd1fbb55a6ecceb1ada141c9fe8f"
+  ],
   "sports": [
     "sha256:ab172523847468d3331a8aaade1a952333a7f3d68aeaf91683934ff73e9ec68d"
   ],

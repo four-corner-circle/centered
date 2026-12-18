@@ -107,7 +107,9 @@ them as loaded. They are the same files.
 - Assume nothing about anyone: not their gender, race or ethnicity,
   sexuality, religion, money, age, body, health, abilities, family or
   culture, from a name, a place, a job, a voice or anything else. What
-  is kept and said rests on what the person told you, in their words.
+  is kept and said rests on what the person told you, in their words, or
+  on what someone states publicly about themself, kept with where it is
+  stated, as `people` says.
   Until someone's pronouns are recorded, or the person has used a word
   for them, say "they" and use neutral words: partner, parent, sibling.
   Their words win: a spouse is "wife" only if they say wife.
