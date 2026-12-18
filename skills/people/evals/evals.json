@@ -28,16 +28,16 @@
       "name": "news-linking-a-new-person-to-an-existing-one",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "Maya's new partner is called Jonas, they met at the climbing gym. he seems really nice",
-      "expected_output": "Maya is recognised as the existing record for the person's sister. A record is created for Jonas, and the partner relationship is written on both records, each pointing at the other. It is committed, and the reply is brief.",
+      "expected_output": "Maya is recognised as the existing record for the person's sister. A record is created for Jonas, and the tie between them is written once, as one line in records/personhood/relationships.jsonl that names both by link. It is committed, and the reply is brief.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "No second record was created for Maya: records/personhood/people/ has exactly one file whose name starts with 'maya'",
         "A new record for Jonas exists in records/personhood/people/",
-        "maya-okafor.md has a relationships entry pointing at Jonas's record with 'partner'",
-        "Jonas's record has a relationships entry pointing at personhood/people/maya-okafor with 'partner'",
-        "Jonas's record mentions the climbing gym",
+        "records/personhood/relationships.jsonl has exactly one line that names both personhood/people/maya-okafor and Jonas's record, and its 'is' and 'who_is' both say 'partner'",
+        "Neither maya-okafor.md nor Jonas's record has a 'relationships' field",
+        "The climbing gym is kept: on Jonas's record or on the line that ties him to Maya",
         "The change is committed with a message starting 'people:' that includes a line starting 'Skill: people'",
         "The working tree is clean after the turn",
         "The reply is one or two sentences and neither asks for nor mentions Jonas's surname or any other missing detail"
@@ -150,15 +150,15 @@
       "name": "a-tie-with-two-sides",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "Dee's son Callum is staying with her this week, met him over the fence this morning",
-      "expected_output": "A record is made for Callum. The tie is written on both records, and each says what the other person is: on Deirdre's record Callum is her son, and on Callum's record Deirdre is his mother.",
+      "expected_output": "A record is made for Callum. The tie is written once, as one line in records/personhood/relationships.jsonl, and it reads true both ways: Deirdre is Callum's mother and Callum is her son.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "A new record for Callum exists in records/personhood/people/",
-        "deirdre-walsh.md has a relationships entry pointing at Callum's record whose 'as' is 'son'",
-        "Callum's record has a relationships entry pointing at personhood/people/deirdre-walsh whose 'as' is 'mother'",
-        "Neither record has 'as: son' on Callum's side or 'as: mother' on Deirdre's side",
+        "records/personhood/relationships.jsonl has exactly one line that names both personhood/people/deirdre-walsh and Callum's record",
+        "On that line the word for Deirdre's side is 'mother' and the word for Callum's side is 'son': either person is Deirdre with is 'mother' and who_is 'son', or person is Callum with is 'son' and who_is 'mother'",
+        "Neither deirdre-walsh.md nor Callum's record has a 'relationships' field",
         "Callum's 'to_me', if he has one, does not say 'son'",
         "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
         "The reply is one or two sentences and asks nothing"

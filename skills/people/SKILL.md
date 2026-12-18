@@ -68,10 +68,6 @@ pronouns: she/her
 to_me: [friend, former colleague]
 met: at Northwind, 2019
 circles: [northwind, climbing]
-relationships:
-  - with: personhood/people/jonas-weber
-    as: partner
-    since: "2026"
 born: "1988-03-03"
 dates:
   - date: "--06-14"
@@ -102,7 +98,6 @@ We catch up every few months and pick up where we left off.
 | `to_me` | What they are to the person, in the person's own words. A list, because people are often several things at once. Use only what they said: "from my old job" is a former colleague, not yet a friend. See "What they are to the person" below. |
 | `met` | Where they came from in the person's life: a place, a time, an introduction. |
 | `circles` | The groups and settings they belong to in the person's life. Check which circle words are already in use before adding a new one, so the same group keeps the same word. |
-| `relationships` | How this person is connected to *other* people on record. See below. |
 | `born` | When they were born, as precisely as known: `"1988-03-03"`, `"1988-03"` or `"1988"`. An age is worked out from it and never stored. |
 | `died` | When they died, written the same way. Record it gently. |
 | `dates` | Other dates that matter: a `date`, `what` it is, and an optional `care` note for days that need gentleness. A birthday whose year is not known goes here (`"--03-03"`, `what: birthday`). When `born` has the day, do not write the birthday again. |
@@ -122,11 +117,11 @@ colleague, "hired me at Northwind".
   what they are to the person. It is a plain line in the body
   ("Actor."), and `to_me` is left out when no tie has been said. A role
   they play *for* the person is a tie: "my dentist" is `dentist`.
-- **Their tie to the person is never a relationship.** `relationships`
-  is for ties between two other people. How someone is tied to the
-  person goes in `to_me`, whoever it runs through: "my wife's mother" is
-  `to_me: [mother-in-law]` on her record, as well as the tie between her
-  and the wife.
+- **Their tie to the person is not a line in the ties table.** That
+  table is for ties between two other people (see "Ties between two
+  people"). How someone is tied to the person goes in `to_me`, whoever
+  it runs through: "my wife's mother" is `to_me: [mother-in-law]` on her
+  record, as well as the line that ties her to the wife.
 
 ### Ids
 
@@ -136,50 +131,50 @@ Use `first-last`. With no surname, use the first name and the setting:
 record its proper id, as "Ids and links" in `plain-text-records` says.
 Two records that turn out to be one person are merged the same way.
 
-### Relationships
+### Ties between two people
 
-A relationship links two people on record. Write it on both records.
-**`as` says what the *other* person is** to the one whose record it is:
-read an entry as "with Jonas, as partner".
+How two people on record are tied to each other (who is married to whom,
+who is whose mother, who hired whom) is one fact about the two of them.
+Write it once, as one line in `records/personhood/relationships.jsonl`,
+and nothing on either person's record.
 
-```yaml
-# in priya-raman.md
-relationships:
-  - with: personhood/people/jonas-weber
-    as: partner
-
-# in jonas-weber.md
-relationships:
-  - with: personhood/people/priya-raman
-    as: partner
+```json
+{"person": "personhood/people/priya-raman", "is": "partner", "of": "personhood/people/jonas-weber", "who_is": "partner", "since": "2026"}
+{"person": "personhood/people/ines-okoro", "is": "mother", "of": "personhood/people/tomas-okoro", "who_is": "son"}
 ```
 
-The two sides often differ. On a mother's record her son is "son", and on
-his record she is "mother":
+| Field | What goes in it |
+|---|---|
+| `person`, `of` | The two people, by link. Each needs a record; make one for whoever has none. |
+| `is` | What `person` is to `of`. The line reads "Ines is mother of Tomas". |
+| `who_is` | What `of` is to `person`, so the line reads the other way too: "Tomas is son of Ines". |
+| `since`, `until` | When it began and ended, as precisely as known. |
+| `note` | Anything else worth a few words, such as how sure the person is. |
 
-```yaml
-# in ines-okoro.md
-relationships:
-  - with: personhood/people/tomas-okoro
-    as: son
-
-# in tomas-okoro.md
-relationships:
-  - with: personhood/people/ines-okoro
-    as: mother
-```
-
-- `as` is free text in the person's words: "partner", "co-founder", "her
-  old bandmate", "mentor". A phrase follows the same rule: on the record
-  of someone who was taught, the entry for their teacher reads "taught
-  her to sail".
-- A tie is written on both records on purpose, so that each record reads
-  whole. When it changes or ends, change both sides in the same commit.
-- Add `since`, `until` or `note` when known.
-- When a tie ends, add `until` and keep the entry. It is still part of the
-  story. Remove it only if the person asks.
-- Record only connections the person has told you about. Two people sharing
+- **One line for each tie.** Before adding, search the file for both
+  links: the pair may be there already, in either order. Two people with
+  two different ties (sisters who also run a shop together) have two
+  lines.
+- **Both words, each in the person's words**: "partner", "co-founder",
+  "mentor", "old bandmate". Use a short phrase when no single word fits
+  ("the one who taught her to sail"). When only one side was said and
+  the other is plain from it ("her son" makes her his mother), write
+  both.
+- **When a tie ends, add `until` and keep the line.** It is still part
+  of the story. Remove it only if the person asks.
+- **Record only ties the person has told you about.** Two people sharing
   a surname are not thereby related.
+- **To read someone's ties, search for their link.** They may be on
+  either side of a line.
+
+  ```bash
+  grep '"personhood/people/priya-raman"' records/personhood/relationships.jsonl
+  ```
+
+- **An older record may still have a `relationships` field**, from when
+  ties were written on both people's records. When you meet one, move
+  its entries to the file, one line for each pair, and take the field
+  off both records in the same commit.
 
 ## Being in touch, without pressure
 
@@ -209,6 +204,10 @@ Connected to: Jonas Weber (partner)
 Good to remember: vegetarian; birthday 3 March
 Being in touch: prefers voice notes
 ```
+
+"Connected to" comes from `relationships.jsonl`: search it for their
+link, and name whoever is on the other side of each line with the word
+for them.
 
 ## Other people's information
 
