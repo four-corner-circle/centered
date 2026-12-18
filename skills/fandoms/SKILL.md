@@ -3,7 +3,7 @@ name: fandoms
 description: "An interest template that keeps each of the person's fandoms as an interest of its own: the stories, worlds and series they love, the characters and lore they care about, fan works they read or make, and what happens, a convention, a theory, a new chapter of their own. Use whenever they mention a fandom, a world or series they are into, a favourite character, fan fiction or fan art, cosplay, or a convention, or ask what they were working on or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -128,7 +128,9 @@ from all of its folders.
 - "Who's my favourite in it?": `favourites` on its `about.md`, only as they said.
 - "What's coming up?": the plans about it.
 
-When nothing is kept yet, say so in a sentence, and invent nothing.
+When nothing is kept yet, say so in one sentence and stop there: no
+offer to start keeping it, nothing about what else is kept, and
+nothing invented.
 Answer in a sentence or a short list, in their words.
 
 Commit under the folder's name, such as `lantern-saga:`, with this
