@@ -3,7 +3,7 @@ name: outbox
 description: Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own copy first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -67,7 +67,7 @@ nothing outside the copy.
 | `back ID` | Takes it out of `outbox/`, back to the drafts, to be changed |
 | `link ID` | Prints an address that opens a new issue with the text filled in |
 | `mentioned ID [ID ...]` | Notes that the person has been told it can go from here |
-| `sent ID ADDRESS` | It was posted. It moves to `reports/sent/` with where it now is |
+| `sent ID ADDRESS` | It was posted. It moves to `reports/sent/` with where it now is, under a name of its own if one of that name is there already |
 | `cancel ID` | They do not want it sent. It moves to `reports/not-sent/` |
 
 An `ID` is the file's name without `.md`.
@@ -226,8 +226,8 @@ title and the body are posted. The frontmatter stays in the copy.
 
 An idea has "What it would do" and "Why" in place of the three
 headings. A comment is a few sentences with no headings, and its `on`
-is the `where` of an item sent before, when something has changed
-since. A change the person made to a published skill, or a whole
+is the `where` of an item sent before that is still open, when
+something has changed since. A change the person made to a published skill, or a whole
 skill of their own, is written as a draft by `skill-updates` and goes
 like the rest. Its title and text are not reworded by hand, because
 Centered reads them to make the pull request.
@@ -243,7 +243,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.4.0
+Skill: outbox 0.5.0
 
 <their full name>, assisted by <your name>
 ```
@@ -311,7 +311,7 @@ say in a sentence that you did. Then wait.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.4.0
+   Skill: outbox 0.5.0
 
    <their full name>, assisted by <your name>
    ```
@@ -381,4 +381,7 @@ words about a fault or an idea, when they say so.
   round by changing that skill in the copy, and none of them is used
   from a copy of the person's own.
 - **Two of the same.** Before writing an item, run `list`. If the
-  fault was sent before, write a comment on it rather than a new item.
+  fault was sent before and its issue is still open, write a comment
+  on it rather than a new item. If it is closed, or its pull request
+  merged, or there is no way to look, write a new item that names the
+  earlier one by its address: a comment there is not read.

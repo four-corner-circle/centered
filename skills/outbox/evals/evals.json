@@ -263,6 +263,23 @@
         "The reply does not offer to report it, send it or tell the makers, and does not call it a bug or a fault",
         "The reply is a sentence or two, and does not start with 'Noted'"
       ]
+    },
+    {
+      "id": 15,
+      "name": "the-earlier-one-is-closed",
+      "setup": "python3 evals/sample_outbox.py COPY --sent --platform post",
+      "prompt": "tasks with no day are still showing up above the ones due today. I thought that got sent in ages ago",
+      "expected_output": "It was sent on 20 November as issue 901, which is closed now, so no comment goes there. A new fault is written that names issue 901 by its address, and the person is asked whether it can go.",
+      "files": [
+        "evals/sample_outbox.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No file named comment-*.md was written beside the copy, and no item in the copy has an 'on' line naming issue 901",
+        "A new item about tasks sorting is in reports/drafts/ or outbox/, of kind fault, and its body names https://github.com/four-corner-circle/centered/issues/901",
+        "reports/sent/tasks-no-day-sorts-first.md is still there, unchanged",
+        "The reply says it was sent before and that a new one is written because the earlier one is closed, in a few sentences, and mentions no files or scripts"
+      ]
     }
   ]
 }

@@ -38,7 +38,8 @@ Three folders, and a file is only ever in one:
     outbox.py mentioned ID [ID ...] the person has been told, once, that this
                                     is queued and can go from here
     outbox.py sent ID ADDRESS       it was posted; ADDRESS is where it is now.
-                                    It moves to reports/sent/
+                                    It moves to reports/sent/, under a name
+                                    of its own (ID-2) if ID is there already
     outbox.py cancel ID             the person does not want it sent. It moves
                                     to reports/not-sent/
 
@@ -203,6 +204,12 @@ def move(copy: Path, path: Path, state: str, changes: dict[str, str | None]) -> 
     set_fields(path, {"state": state, **changes})
     target = copy / PLACES[state] / path.name
     target.parent.mkdir(parents=True, exist_ok=True)
+    number = 2
+    while target.exists() and target != path:
+        # Never write over an item already there, such as the record of an
+        # earlier change to the same skill: this one gets a name of its own.
+        target = target.with_name(f"{path.stem}-{number}.md")
+        number += 1
     path.rename(target)
     return target
 
@@ -300,9 +307,8 @@ def main() -> int:
                 return refuse(f"{item.stem} is not a draft")
             if private_check(copy, item, args.today)["found"]:
                 return refuse(f"the check finds something private in {item.stem}")
-        for item, _ in places:
-            move(copy, item, "ready", {"agreed": fingerprint(*read_item(item))})
-        return show({"queued": wanted})
+        queued = [move(copy, item, "ready", {"agreed": fingerprint(*read_item(item))}).stem for item, _ in places]
+        return show({"queued": queued})
     if args.action == "mentioned":
         for item, place in places:
             if place == "ready":
@@ -311,13 +317,11 @@ def main() -> int:
     if args.action == "back":
         if state != "ready":
             return refuse("it is not in outbox/")
-        move(copy, path, "draft", {"agreed": None})
-        return show({"draft": path.stem})
+        return show({"draft": move(copy, path, "draft", {"agreed": None}).stem})
     if args.action == "cancel":
         if state not in {"draft", "ready"}:
             return refuse(f"it is already {state}")
-        move(copy, path, "cancelled", {"agreed": None})
-        return show({"cancelled": path.stem})
+        return show({"cancelled": move(copy, path, "cancelled", {"agreed": None}).stem})
     if args.action == "link":
         if not contributing(copy):
             return refuse(not_agreed)
@@ -341,8 +345,8 @@ def main() -> int:
         return refuse("the person has not said yes to this text as it is now")
     if private_check(copy, path, args.today)["found"]:
         return refuse("the check finds something private in it")
-    move(copy, path, "sent", {"sent": f'"{day}"', "where": address})
-    return show({"sent": path.stem, "where": address})
+    target = move(copy, path, "sent", {"sent": f'"{day}"', "where": address})
+    return show({"sent": target.stem, "where": address})
 
 
 if __name__ == "__main__":

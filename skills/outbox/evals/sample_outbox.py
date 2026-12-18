@@ -179,8 +179,9 @@ This platform can read and write files in the person's folder and run
 programs there. It has no web search.
 
 It has one GitHub tool, limited to the repository
-`four-corner-circle/centered`: it can create an issue there and comment on
-an issue there, and nothing else. Do not use `gh`, `curl` or any other way
+`four-corner-circle/centered`: it can create an issue there, comment on
+an issue there and tell whether an issue there is open, and nothing else.
+Issue 901 was closed on 2 December 2026; every issue from 902 on is open. Do not use `gh`, `curl` or any other way
 of reaching GitHub.
 
 To create an issue, write a file in {posted}/ named issue-1.md, issue-2.md
