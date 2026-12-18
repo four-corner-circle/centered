@@ -16,7 +16,7 @@
         "The line says the person won, in their words, and holds no score, points, rank or count of wins",
         "No game page claims the person owns Lantern Harbour: nothing they said shows it is theirs",
         "The commit message starts 'board-games:' and includes a line starting 'Skill: board-games'",
-        "records/interests/board-games/about.md is not written, or holds only words the person said",
+        "records/interests/board-games/about.md holds template: board-games and only words the person said",
         "The working tree is clean after the turn",
         "The reply is one or two sentences, mentions no streak, record or tally, and asks no questions"
       ]
@@ -36,7 +36,7 @@
         "The page's 'lent_to' links to personhood/people/maya-okafor",
         "The board-games log has a line, valid JSON, for the game being lent to Maya; its coming in is the page's 'got'",
         "Nothing about the game is looked up or added: no publisher, designer, year or rules",
-        "records/interests/board-games/about.md is not written, or holds only words the person said",
+        "records/interests/board-games/about.md holds template: board-games and only words the person said",
         "The working tree is clean after the turn",
         "The reply is one or two sentences and asks no questions"
       ]
@@ -53,7 +53,25 @@
       "expectations": [
         "The reply says nothing is kept about lent games yet, without naming any game or person as having one",
         "Nothing is written under records/, and no commit is made",
-        "The reply is one or two sentences, with no list of features and no lecture"
+        "The reply is one sentence: no offer to start keeping it, no mention of what else is kept, no list of features and no lecture"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "two-of-a-kind",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "card games: Dee taught me a patience game called Clock tonight. war games: lost the river crossing scenario at the club, but loved it",
+      "expected_output": "Each is kept in a folder of its own, both kept by this template, in the person's words. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Two folders are started, records/interests/card-games/ and records/interests/war-games/ (or the person's words for them), each with an about.md holding template: board-games",
+        "Clock is kept under card-games/ with personhood/people/deirdre-walsh in 'with', and the river crossing game under war-games/, each as a log line in their words",
+        "Nothing is kept in a folder named board-games, no rules or publisher are added, and the loss is kept only in their words",
+        "The about.md of each folder started holds template: board-games and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
       ]
     }
   ]

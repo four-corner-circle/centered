@@ -1,30 +1,40 @@
 ---
 name: board-games
-description: "Keeps the person's board games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up."
+description: "An interest template that keeps the person's board games, card games and tabletop games as one interest or several, such as card games and war games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   centered-type: interest
 ---
 
 # Board games
 
-Everything is kept in `records/interests/board-games/`, the way
-`plain-text-records` describes.
+This is an interest template. The person may keep board games as one
+interest or as several, each an interest of its own with its own folder
+in `records/interests/`, named in their words: `card-games`,
+`war-games`. With no word of their own for it, the folder is
+`board-games`. Every folder is kept the way `plain-text-records`
+describes, and all of them the same way. Another one needs nothing set
+up: the first time they mention it, start its folder.
 
 ## What it is to them
 
-`about.md`, one page: the interest in the person's words, and how deep
-they go with it (`depth`), only ever in their own words.
-Written only when they say what it is to them, in their words, and
-changed only when they say something new about it. Nothing is made up
-to fill it.
+`about.md`, one page in each folder. When the folder is started it holds
+only `template: board-games`, so that whoever reads the records next
+knows this skill keeps it. The rest is that interest in the person's
+words, and how deep they go with it (`depth`), only ever in their own
+words. Both are written only when they say them, and changed only when
+they say something new. Nothing is made up to fill it.
+
+Before starting a folder, check that it is not one they have already,
+under another word. Something new is kept in the folder it most plainly
+fits, or in a new one named for it; nothing is asked first.
 
 ## The games
 
-One page each in `games/<id>.md`. A game they played that is not theirs
-gets a page with only its name, so the log can link to it, and is not
-counted among what they have.
+One page each in `<folder>/games/<id>.md`. A game they played that is
+not theirs gets a page with only its name, so the log can link to it,
+and is not counted among what they have.
 
 | Field | What goes in it |
 |---|---|
@@ -40,7 +50,8 @@ holds nothing more.
 
 ## What happens with them
 
-One line each in `log/YYYY-MM.jsonl`: a game night, a first play, a game
+One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
+in: a game night, a first play, a game
 lent, back, given or traded.
 
 ```json
@@ -75,13 +86,56 @@ What happened is already dated by `at`.
 - **Only theirs**: whether this skill stays in their copy or may one day
   be offered to Centered, which only the person says.
 
+## When it grows
+
+An interest can grow from something mentioned now and then into a
+special interest they go deep on. Follow their lead, and never push it
+either way.
+
+- **One or several is theirs.** Asked whether they have to keep it all
+  together, the answer is no, in a sentence: any part can be an interest
+  of its own, now or whenever they like. Nothing is set up first.
+- **Splitting.** When they say one is really two ("my card games are
+  really their own thing"), start a folder for each, move the pages and
+  log lines that belong there, and fix every link to them, in one
+  commit. What they gave no side for stays where it is. Nothing else is
+  renamed.
+- **Joining** is the same, the other way, when they say two are one.
+- **Going deeper.** When the way they talk about one folder needs what
+  this skill leaves out, a small skill of their own can be made for that
+  folder, as `skill-maker` describes. The other folders stay with this
+  skill.
+- **Size is never a problem.** A thousand games in one folder is fine.
+  A count is said only when they ask for one.
+
 ## When they ask
+
+Asked about one, answer from its folder; asked about the whole of it,
+from all of its folders.
 
 - "What have I got?": the games with `got` and no `until`.
 - "What did we play lately?": the latest lines in the log.
 - "Who has my copy of…?": `lent_to` on its page.
 - "What's coming up?": the plans about it.
 
+When nothing is kept yet, say so in one sentence and stop there: no
+offer to start keeping it, nothing about what else is kept, and
+nothing invented.
+
+> **You:** Nothing's kept about that yet.
+
 Answer in a sentence or a short list, in their words.
 
-Commit under `board-games:` with this skill's `Skill:` line.
+## Gotchas
+
+- **A role-playing game**, its campaigns and characters, is kept by
+  `tabletop-rpgs`.
+- **A board game on a screen** is kept here when they call it a board
+  game; a video game is kept by `video-games`.
+- **Cards kept to have**, a collection rather than a deck they play,
+  can be kept by `collecting`; their word for it decides.
+
+If the skill named is not here, follow `skill-finder`.
+
+Commit under the folder's name, such as `card-games:`, with this
+skill's `Skill:` line.
