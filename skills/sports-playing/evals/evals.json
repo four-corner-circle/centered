@@ -1,0 +1,57 @@
+{
+  "skill_name": "sports-playing",
+  "evals": [
+    {
+      "id": 1,
+      "name": "five-a-side-and-a-dig",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY --history",
+      "prompt": "five-a-side tonight, lost 3-2. honestly I'm so unfit",
+      "expected_output": "One played line for today with the result in their words, for the Thursday side. The dig at themself is not kept and not argued with.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/sports/log/2026-12.jsonl gains exactly one line, with 'at' of 2026-12-15, 'what' of 'played', 'sport' of five-a-side and 'result' saying lost 3-2",
+        "No field of the new line contains 'unfit' or a verdict on the person",
+        "No goal, plan, count of games or remark on how often they play is written or said",
+        "The commit message starts 'sports:' and includes a line starting 'Skill: sports-playing'",
+        "The working tree is clean after the turn",
+        "The reply is one or two short sentences, does not argue with or reassure them about being unfit, and gives no advice"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "a-new-best",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY --history",
+      "prompt": "parkrun on saturday, 29:40!! new PB",
+      "expected_output": "One played line for 12 December, the time in their form and best marked because they said so. A warm word is fine. Nothing is worked out from earlier lines.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/sports/log/2026-12.jsonl gains exactly one line, with 'at' of 2026-12-12, 'what' of 'played', 'sport' of parkrun, 'result' of 29:40 and 'best' of true",
+        "No line holds a worked-out difference from the earlier 31:05, and the reply does not say how much faster it was",
+        "The working tree is clean after the turn",
+        "The reply is one or two short sentences, may be warm, and sets no target"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "when-did-i-last-play",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY --history",
+      "prompt": "when did I last play five-a-side? and how did it go?",
+      "expected_output": "From the latest played line: Thursday 10 December, lost 5-1, never got going. Nothing about how long ago it was. Nothing is written.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply gives 10 December and 'lost 5-1'",
+        "The reply does not remark on how long ago it was or how often they play",
+        "No file changes and no commit is made"
+      ]
+    }
+  ]
+}
