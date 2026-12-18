@@ -119,7 +119,7 @@ its offer in, the records it made may need a one-time move into the shape
 Centered published, and the person's other skills may name it. If the
 published skill holds references/moves/ID.md (ID is the first 12 characters
 of the offer id), or the skill was published under another name, the move
-is noted under "moves" in manifest.json and printed by "check", "update" and
+is noted under "moves" in manifest.json, with the commit that made the offer, and printed by "check", "update" and
 "own" until "moved" is run for it. The script does not make the move.
 Each file is what Centered's repository turns into a pull request once
 the outbox skill has posted it. One too long to post (LONGEST characters)
@@ -694,6 +694,15 @@ def move_page(name: str, offer: str) -> str:
     return f"skills/{name}/references/moves/{offer.split(':')[-1][:12]}.md"
 
 
+def offered_at(copy: Path, offer: str) -> str | None:
+    """The commit in which the copy offered it: the first to write the offer id into
+    manifest.json. The skill as offered is the skill's folder in that commit."""
+    done = subprocess.run(["git", "log", "--reverse", "--format=%H", "-S", offer, "--", "manifest.json"],
+                          cwd=copy, capture_output=True, text=True)
+    found = done.stdout.split() if done.returncode == 0 else []
+    return found[0] if found else None
+
+
 def note_move(copy: Path, manifest: dict, own: str, name: str, offer: str) -> None:
     """An offer was taken in and the person's own skill is put away: note the one-time
     move their records and their other skills may need, if there is one."""
@@ -702,7 +711,8 @@ def note_move(copy: Path, manifest: dict, own: str, name: str, offer: str) -> No
     if not has_page and own.removesuffix(COPY_ENDING) == name:
         return  # same name and nothing to move: AGENTS.md already reads NAME-user as NAME
     moves = [m for m in manifest.get("moves", []) if isinstance(m, dict) and m.get("offer") != offer]
-    moves.append({"offer": offer, "skill": name, "from": own, "read": page if has_page else None})
+    moves.append({"offer": offer, "skill": name, "from": own, "read": page if has_page else None,
+                  "offered_at": offered_at(copy, offer)})
     manifest["moves"] = moves
 
 

@@ -121,10 +121,10 @@
     {
       "name": "locations",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going (\"parking now\", \"heading home\", \"at the school\"), or ask where they were, when, or how long they spent somewhere.",
       "path": "skills/locations",
-      "digest": "sha256:e7b0d792b64b1f385acaadb382dbe8dc58a54471612e579bc2177d9da8686c44",
+      "digest": "sha256:a97036108ff971f70b52c31953ad1d4f5047c4c4723876af89c07aa9754a23f9",
       "taken_in": [
         "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
       ]
@@ -275,10 +275,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.22.1",
+      "version": "0.23.0",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:ffc701703412e07ec7e434b6677bb095a90b306d8f294c3c279f733483256ea1"
+      "digest": "sha256:de43dab825bce29a489f43d6c7d1401f1edae5dca576a0877966585e239b5bdb"
     },
     {
       "name": "social-energy",
@@ -376,10 +376,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:850e32b55cd0f13b2599889eb85651cd05874078bd459b347283288add006116",
+      "digest": "sha256:c885461e1e496dd9890839f534ca14be35727454aac13dd7cfd99ebe2ce6a130",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]

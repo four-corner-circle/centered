@@ -113,7 +113,7 @@ the copy was made, and of a newer version of one it holds.
 | `digest` | The fingerprint recorded when the skill was installed or last updated. User skills have none: they are yours to change. |
 | `copy_of` | Only in a user skill that is the person's own copy of a published skill: that skill's name, and its version and fingerprint when the copy was last in step with it. The copy's own `version` is the same version. |
 | `offered` | Only in a user skill that was offered to Centered: the id of the offer, the fingerprint of the skill as it was then, and for a whole skill the name it was offered under. Dropped when the person changes the skill afterwards. |
-| `moves` | One-time moves still to make, each for an offer Centered took in whose skill of the person's own was put away: the offer id, the published skill, the person's skill it came from, and `read`, the page in the published skill that says how (`references/moves/ID.md`), when it has one. Taken off by `skill_sync.py moved` once the move is made. |
+| `moves` | One-time moves still to make, each for an offer Centered took in whose skill of the person's own was put away: the offer id, the published skill, the person's skill it came from, and `read`, the page in the published skill that says how (`references/moves/ID.md`), when it has one, and `offered_at`, the commit in which the copy made the offer: its skill as offered is its folder there. Taken off by `skill_sync.py moved` once the move is made. |
 | `removed` | Names of published skills the person asked to have removed. An update does not bring one back. Left out when empty. |
 | `pages` | The pages that came with the copy, each with the repository it came from and the fingerprint recorded when it arrived or was last updated. |
 

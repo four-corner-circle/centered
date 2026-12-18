@@ -637,10 +637,12 @@ def main() -> int:
             moves = core / "skills" / "people" / "references" / "moves"
             moves.mkdir(parents=True, exist_ok=True)
             (moves / (offer.split(":")[-1][:12] + ".md")).write_text(
-                "# The move from an offered copy of people\n\nThe copy kept how a name is said in `said`. "
-                "Centered keeps it in `sounds_like`.\n\nIn every record in `records/personhood/people/`, rename "
-                "the field `said` to `sounds_like`, keeping its value. A record that already has `sounds_like` "
-                "is left as it is.\n", encoding="utf-8")
+                f"# For the copy that offered {offer}\n\nYou offered `people` as it was in the commit where you "
+                "made this offer. Centered published it as the version beside this page. This is how your copy "
+                "goes from the one to the other.\n\n## What is different\n\n- How a name is said: as offered, "
+                "it was kept in `said`. Published, it is kept in `sounds_like`.\n\n## The move\n\n1. In every "
+                "record in `records/personhood/people/`, rename the field `said` to `sounds_like`, keeping its "
+                "value. A record that already has `sounds_like` is left as it is.\n", encoding="utf-8")
             build_catalog(core, "four-corner-circle/centered")
         if args.pref:
             (copy / "skills" / "people-user-pref").mkdir(parents=True, exist_ok=True)

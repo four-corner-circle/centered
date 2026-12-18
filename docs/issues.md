@@ -191,7 +191,25 @@ answer.
      and what to do with anything the published skill leaves out. Write
      it so that following it twice does no harm. A script beside it in
      `scripts/` is surer for many records; the page says to run it. With
-     no difference in shape, write nothing;
+     no difference in shape, write nothing. It is written to that one
+     copy, which finds its skill as offered by the same fingerprint:
+
+     ```markdown
+     # For the copy that offered sha256:<the whole offer id>
+
+     You offered `NAME` as it was in the commit where you made this
+     offer. Centered published it as `NAME` VERSION. This is how your
+     copy goes from the one to the other.
+
+     ## What is different
+
+     - What was kept in one place or shape, and where it is kept now.
+
+     ## The move
+
+     1. Each step, on the records kept by the skill as offered.
+     ```
+
    - rebuild the catalog;
    - mark it ready for review, which makes the check ask that the
      catalog matches.
