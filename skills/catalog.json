@@ -57,12 +57,28 @@
       "digest": "sha256:4b18f5a366685884f0329cbfaa6681ebaa759ce78908e0befce720fb4bebad79"
     },
     {
+      "name": "crafts",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "An interest template that keeps each of the person's crafts as an interest of its own, knitting, crochet, sewing, woodworking, pottery, painting or whatever they make: the projects, the materials and tools they have, and what happens, a start, a finished piece, a gift given. Use whenever they mention making something by hand, a project, a pattern or plan, materials or tools for a craft, or ask what they are making, what they have to make it with, or who a piece is for.",
+      "path": "skills/crafts",
+      "digest": "sha256:7757683f1e5ab7b15ff73caf555c9ee6ac1c13cdc17d36d418e3b3415f93fdbc"
+    },
+    {
       "name": "everyday-capture",
       "type": "core",
       "version": "0.4.2",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
       "digest": "sha256:230277f853e32d5bb7c91b0ab7a3b3a45d8e580eeea44b08d1b9a4121dbbc686"
+    },
+    {
+      "name": "fandoms",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "An interest template that keeps each of the person's fandoms as an interest of its own: the stories, worlds and series they love, the characters and lore they care about, fan works they read or make, and what happens, a convention, a theory, a new chapter of their own. Use whenever they mention a fandom, a world or series they are into, a favourite character, fan fiction or fan art, cosplay, or a convention, or ask what they were working on or what is coming up.",
+      "path": "skills/fandoms",
+      "digest": "sha256:cc864458bd7262fae9ec8fe7f06e9ea756277fd1ae1fcf62892b21876cadb15a"
     },
     {
       "name": "food",
@@ -138,6 +154,14 @@
       "digest": "sha256:5e5bd8d7498a05631894616e24ddb119f27be5e308eb2c9f0c051b4244dca557"
     },
     {
+      "name": "languages",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's languages: the ones they are learning, speak or are inventing, and what happens with them, a practice, a word they love, a conversation, a rule of a language of their own. Use whenever they mention learning or practising a language, a word or phrase they picked up, a conversation in another language, or a constructed language they are making, or ask what they have learned or how a language of theirs works.",
+      "path": "skills/languages",
+      "digest": "sha256:3ec03cc5f525cb63deef475740ee001b80b0c059179eb0a1b7552afcc4b45035"
+    },
+    {
       "name": "locations",
       "type": "interest",
       "version": "0.1.2",
@@ -147,6 +171,14 @@
       "taken_in": [
         "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
       ]
+    },
+    {
+      "name": "maps",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's interest in maps and geography: the maps, atlases and flags they have or love, maps they draw, places they want to know about, and what happens, a new map, a route traced, a country learned. Use whenever they mention a map, an atlas, a globe, flags, drawing a map or learning about a place, or ask what maps they have or which places they wanted to read about.",
+      "path": "skills/maps",
+      "digest": "sha256:22d48adda57275ee6f7b6da019e6a7baaa0c83b6d6b64fc1f091e74e132c457f"
     },
     {
       "name": "movies",
@@ -268,6 +300,22 @@
       "digest": "sha256:86e7c58a5c87383edfb31d454e971e96ffcddac6b891e009182e0c666693e1e0"
     },
     {
+      "name": "puzzles",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's puzzles: crosswords, jigsaws, twisty cubes, ciphers and logic puzzles, the ones they have or are working on, and what happens, a solve, a time when they want one kept, a jigsaw finished. Use whenever they mention a puzzle they did or are doing, a crossword, a jigsaw, a cube, a cipher or a puzzle book, or ask what they are working on or a time they kept.",
+      "path": "skills/puzzles",
+      "digest": "sha256:8643de9d8d3e766d64ec5d1e03dc0a3dee7dec4346c2980938dbc795f256010b"
+    },
+    {
+      "name": "retro-computing",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's retro computing: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing.",
+      "path": "skills/retro-computing",
+      "digest": "sha256:668697d6d740bdb523ba74184275aabcc58eadcd8505d091e2cd1dcf585d6266"
+    },
+    {
       "name": "shared-moments",
       "type": "core",
       "version": "0.1.1",
@@ -290,6 +338,14 @@
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
       "digest": "sha256:13f995f74b2cb25363af0704279244086b8430881c195e7f06fbfaaff8fcdad9"
+    },
+    {
+      "name": "skill-toys",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "An interest template that keeps each of the person's skill toys as an interest of its own, yo-yo, kendama, juggling, poi, diabolo, spinning tops or whatever they practise with: the toys they have or want, the tricks they are learning or have landed, and what happens, a practice, a first landing, a meetup. Use whenever they mention a skill toy, a trick they are working on or landed, practising, or a meetup or contest, or ask what they are learning, what they have landed, or what toys they have.",
+      "path": "skills/skill-toys",
+      "digest": "sha256:dddf378f3aa51197d6a47ca55b8de158bf2bb5c96606bc4fd966cbe4cf6e7437"
     },
     {
       "name": "skill-updates",
@@ -402,6 +458,14 @@
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]
+    },
+    {
+      "name": "weather",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's weather watching: what they observe, the gauges and instruments they keep, and what happens, a frost, a storm, a reading from the rain gauge. Use whenever they mention weather they watched or measured, a rain gauge, a thermometer, a weather station, clouds or a storm they want kept, or ask what the weather was on a day, or how much rain fell.",
+      "path": "skills/weather",
+      "digest": "sha256:49342c2bfca406a02a97c1a6ffd92a5406284e6ea2c218935845ab5c5f798b09"
     }
   ],
   "pages": [
