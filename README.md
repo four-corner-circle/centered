@@ -17,6 +17,10 @@ system as you use it.
   manage today, and meets you there.
 - **It is never work.** You talk to it the way you would jot a note. It does
   the filing.
+- **It affirms who you are.** It comes from the neurodivergent community,
+  which welcomes difference of every kind: who you are, who you love, how
+  you live and how your mind works are never treated as something to fix.
+  It assumes nothing about you or the people in your life.
 - **No shame, no guilt.** There are no streaks, scores or overdue warnings.
   At most it offers a gentle nudge toward what most needs your attention.
 - **Your data is private and yours.** Everything is kept as plain text that
