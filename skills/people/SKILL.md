@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -15,7 +15,12 @@ work over. The aim is that the person never has to explain who someone is
 twice, and never loses a detail someone trusted them with.
 
 There is one record per person, and every other skill points at it. Keep it
-the single place where a person's details live.
+the single place that says who someone is.
+
+**Anyone the person has some tie to gets a record, however weak the tie.**
+"I think he's an actor" is enough. And one record only: a friend who later
+becomes an actor is still one person, and what changed is a line on the
+record they already have.
 
 Records are written and committed the way the `plain-text-records` skill
 describes. Read that skill first if it is not already loaded. People are part of
@@ -67,9 +72,10 @@ relationships:
   - with: personhood/people/jonas-weber
     as: partner
     since: "2026"
+born: "1988-03-03"
 dates:
-  - date: "--03-03"
-    what: birthday
+  - date: "--06-14"
+    what: wedding anniversary
 reach: voice notes; slow to answer texts
 ---
 
@@ -93,17 +99,34 @@ We catch up every few months and pick up where we left off.
 | `name` | Their name as the person says it. |
 | `also_called` | Nicknames and the person's own shorthand for them. A person's nicknames stay here with them, not in the shared word list. |
 | `pronouns` | Record them when the person has said them outright or simply used them ("she's moved to Lisbon" gives `she/her`). Never work them out from a name. Otherwise leave the field out and use the name or "they": a wrong guess misgenders a real person. |
-| `to_me` | How the person knows them, in the person's own words. A list, because people are often several things at once. Use only what they said: "from my old job" is a former colleague, not yet a friend. |
+| `to_me` | What they are to the person, in the person's own words. A list, because people are often several things at once. Use only what they said: "from my old job" is a former colleague, not yet a friend. See "What they are to the person" below. |
 | `met` | Where they came from in the person's life: a place, a time, an introduction. |
 | `circles` | The groups and settings they belong to in the person's life. Check which circle words are already in use before adding a new one, so the same group keeps the same word. |
 | `relationships` | How this person is connected to *other* people on record. See below. |
-| `dates` | Dates that matter: a `date`, `what` it is, and an optional `care` note for days that need gentleness. |
+| `born` | When they were born, as precisely as known: `"1988-03-03"`, `"1988-03"` or `"1988"`. An age is worked out from it and never stored. |
+| `died` | When they died, written the same way. Record it gently. |
+| `dates` | Other dates that matter: a `date`, `what` it is, and an optional `care` note for days that need gentleness. A birthday whose year is not known goes here (`"--03-03"`, `what: birthday`). When `born` has the day, do not write the birthday again. |
 | `reach` | How they prefer to be in touch or spend time together. |
 
 The body sections hold what does not fit a field. **What matters to them**
 is for the details working memory drops: sensory and dietary needs,
 communication preferences, gift ideas, boundaries. Add a section only when
 there is something to put in it.
+
+### What they are to the person
+
+`to_me` says what someone is to the person: sister, friend, former
+colleague, "hired me at Northwind".
+
+- **Never what they do.** "Actor" or "writer" says what someone does, not
+  what they are to the person. It is a plain line in the body
+  ("Actor."), and `to_me` is left out when no tie has been said. A role
+  they play *for* the person is a tie: "my dentist" is `dentist`.
+- **Their tie to the person is never a relationship.** `relationships`
+  is for ties between two other people. How someone is tied to the
+  person goes in `to_me`, whoever it runs through: "my wife's mother" is
+  `to_me: [mother-in-law]` on her record, as well as the tie between her
+  and the wife.
 
 ### Ids
 
@@ -115,8 +138,9 @@ Two records that turn out to be one person are merged the same way.
 
 ### Relationships
 
-A relationship links two people on record. Write it on both records, each
-from its own side:
+A relationship links two people on record. Write it on both records.
+**`as` says what the *other* person is** to the one whose record it is:
+read an entry as "with Jonas, as partner".
 
 ```yaml
 # in priya-raman.md
@@ -130,9 +154,27 @@ relationships:
     as: partner
 ```
 
+The two sides often differ. On a mother's record her son is "son", and on
+his record she is "mother":
+
+```yaml
+# in ines-okoro.md
+relationships:
+  - with: personhood/people/tomas-okoro
+    as: son
+
+# in tomas-okoro.md
+relationships:
+  - with: personhood/people/ines-okoro
+    as: mother
+```
+
 - `as` is free text in the person's words: "partner", "co-founder", "her
-  old bandmate", "mentor". The two sides may differ: one is "mother", the
-  other "son".
+  old bandmate", "mentor". A phrase follows the same rule: on the record
+  of someone who was taught, the entry for their teacher reads "taught
+  her to sail".
+- A tie is written on both records on purpose, so that each record reads
+  whole. When it changes or ends, change both sides in the same commit.
 - Add `since`, `until` or `note` when known.
 - When a tie ends, add `until` and keep the entry. It is still part of the
   story. Remove it only if the person asks.
@@ -197,6 +239,42 @@ skill looks after events, promises or how draining someone is, let it have
 those. If none does, a dated line under **Notes** keeps the detail from
 being lost.
 
+**How to reach someone and where to find them is not who they are.** An
+email address, a phone number, a profile link or a workplace is kept
+apart from the person's record, so that people stays about people. If an
+installed skill looks after those, let it have them. If none does, they
+go in an interest called `people-details`, started the way
+`plain-text-records` describes: a file for each kind of detail, with one
+line for each fact.
+
+| File | One line is |
+|---|---|
+| `records/interests/people-details/contact-information.jsonl` | One email address or phone number |
+| `records/interests/people-details/social-media-links.jsonl` | One profile or page |
+
+```json
+{"person": "personhood/people/priya-raman", "kind": "email", "value": "priya@example.org", "label": "personal"}
+```
+
+```json
+{"person": "personhood/people/priya-raman", "url": "https://www.linkedin.com/in/priya-raman-example"}
+```
+
+- A line names the person by their link and repeats nothing from their
+  record, not even their name. Add `label`, `since` or `note` when
+  known.
+- Look before adding: change the line that is there, and never write
+  the same address or link twice.
+- Any other detail of this kind, such as where they work, is a file of
+  its own beside these, kept the same way.
+- Keep what the person said. Never look an address, a number or a
+  profile up to fill one in.
+
+Commit these under `people-details:`.
+
+`reach` stays on the person's record. It says how they like to be in
+touch, not the address to use.
+
 ## Gotchas
 
 - **Two people, one first name.** Do not merge them. Check the setting.
@@ -204,7 +282,7 @@ being lost.
   not an `also_called`. Leave it out unless the person asks to keep it for
   finding old mentions.
 - **Someone who has died** keeps their record. Add `died` with the date if
-  the person gives it, and record it gently.
+  the person gives it, and record it gently. Their ties stay as they are.
 - **Role words shift.** "My boss" last year may be a different person this
   year. Check `since` and `until`, or the context, before attaching news to
   a role.

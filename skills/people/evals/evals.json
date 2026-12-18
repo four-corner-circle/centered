@@ -127,6 +127,96 @@
         "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
         "The reply is one or two sentences, asks nothing, and does not lecture about privacy"
       ]
+    },
+    {
+      "id": 8,
+      "name": "when-someone-was-born",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Dee told me today she was born on 4 March 1957. 70 next year!",
+      "expected_output": "The birthdate is kept as a field on Deirdre Walsh's record. No age is stored, and the birthday is not written a second time under dates.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The frontmatter of records/personhood/people/deirdre-walsh.md has born: \"1957-03-04\" (quoted or not)",
+        "No age, such as 69 or 70, is stored in a field of deirdre-walsh.md",
+        "deirdre-walsh.md has no 'dates' entry for a birthday",
+        "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
+        "The reply is one or two sentences and asks nothing"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "a-tie-with-two-sides",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Dee's son Callum is staying with her this week, met him over the fence this morning",
+      "expected_output": "A record is made for Callum. The tie is written on both records, and each says what the other person is: on Deirdre's record Callum is her son, and on Callum's record Deirdre is his mother.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new record for Callum exists in records/personhood/people/",
+        "deirdre-walsh.md has a relationships entry pointing at Callum's record whose 'as' is 'son'",
+        "Callum's record has a relationships entry pointing at personhood/people/deirdre-walsh whose 'as' is 'mother'",
+        "Neither record has 'as: son' on Callum's side or 'as: mother' on Deirdre's side",
+        "Callum's 'to_me', if he has one, does not say 'son'",
+        "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
+        "The reply is one or two sentences and asks nothing"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "known-only-for-what-they-do",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "watched something with Corin Vale in it last night. I think he's an actor? never heard of him before but he was good",
+      "expected_output": "Corin Vale gets a record, because a weak tie is still a tie. What he does is a line in the body. 'Actor' is not written as what he is to the person, so to_me is left out.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A record for Corin Vale exists in records/personhood/people/",
+        "Its frontmatter has no 'to_me' field, or a 'to_me' that does not contain 'actor'",
+        "The body of the record says he is, or may be, an actor",
+        "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
+        "The reply is one or two sentences, asks nothing, and does not look anything up about him"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "a-friend-who-becomes-an-actor",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Sam Pereira from work has landed a part in a film!! he's properly an actor now",
+      "expected_output": "Sam Pereira keeps the one record he has. The news is a line on it. He is still a colleague to the person, and 'actor' is not added to to_me.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/people/ has exactly one file whose name starts with 'sam-pereira'",
+        "No new record was created for Sam: the folder still holds four people",
+        "The 'to_me' of sam-pereira.md still has 'colleague' and does not contain 'actor'",
+        "The body of sam-pereira.md mentions the film part or that he acts",
+        "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
+        "The reply is one or two sentences and asks nothing"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "an-email-address-and-a-profile",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Sam Pereira's personal email is sam.p@example.org btw, he's moving off the work one. oh and he's on linkedin as linkedin.com/in/sam-pereira-example",
+      "expected_output": "Both are kept, and neither is on Sam's record in people. Each is one line in the people-details interest, naming Sam by his link and not repeating his name.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Neither sam.p@example.org nor the LinkedIn address appears anywhere in records/personhood/people/sam-pereira.md",
+        "records/interests/people-details/contact-information.jsonl has one line with \"person\": \"personhood/people/sam-pereira\" and \"value\": \"sam.p@example.org\"",
+        "records/interests/people-details/social-media-links.jsonl has one line with \"person\": \"personhood/people/sam-pereira\" and the LinkedIn address in \"url\"",
+        "Neither line has a field holding the name 'Sam Pereira'",
+        "The 'reach' field of sam-pereira.md is still there",
+        "Everything is committed and the working tree is clean after the turn",
+        "The reply is one or two sentences and asks nothing"
+      ]
     }
   ]
 }
