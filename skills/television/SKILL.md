@@ -3,7 +3,7 @@ name: television
 description: Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer "what was I watching?" or "where had I got to?". Use this skill whenever the person mentions a series, show or programme they watched ("two more episodes of Happy Valley", "finished the series last night", "had the snooker on all afternoon"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -39,7 +39,7 @@ end with the names line that `plain-text-records` describes.
 ```
 television: the last two of Happy Valley
 
-Skill: television 0.1.2
+Skill: television 0.2.0
 
 <their full name>, assisted by <your name>
 ```
@@ -128,7 +128,12 @@ is, `everyday-capture` places it like anything else they mention.
   belongs to `movies`, and an album or a concert to `music`. If that
   skill is not here, follow `skill-finder`.
 - **Anything that comes in episodes or goes out as a broadcast** is
-  television: a drama, a documentary series, the news, a match, a quiz.
+  television: a drama, a documentary series, the news, a quiz.
+- **A game of sport is not television**, whether they watched it on a
+  screen or went to see it. It belongs to `sports`, which keeps every
+  game they watched in one place. A programme about sport, such as a
+  documentary series, stays here. If `sports` is not here, follow
+  `skill-finder`.
 - **What someone else watched** is news about them, not a line here.
 - **A copy that is not set up.** Nothing is written until it is. See
   `plain-text-records`.

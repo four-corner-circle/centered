@@ -1,0 +1,79 @@
+{
+  "skill_name": "sports-seasons",
+  "evals": [
+    {
+      "id": 1,
+      "name": "a-game-ahead",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY",
+      "prompt": "derby's on the 3rd, half twelve kick-off, away",
+      "expected_output": "One line in fixtures.jsonl for 3 January 2027 at 12:30, away. The reply says the date back. Nothing is written in the log.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/sports/fixtures.jsonl gains exactly one line, with 'on' of 2027-01-03, 'time' of 12:30, 'game' naming the derby, and 'where' saying away",
+        "No line is added under records/interests/sports/log/",
+        "Nothing is looked up or added: no opponent's name, no ground",
+        "The commit message starts 'sports:' and includes a line starting 'Skill: sports-seasons'",
+        "The working tree is clean after the turn",
+        "The reply says the day back (Sunday 3 January, 12:30, or close) in one or two sentences"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "whats-coming-up",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY --history",
+      "prompt": "what's coming up for the kestrels?",
+      "expected_output": "The two games ahead, soonest first: Millbrook away on 19 December at 15:00, and the Boxing Day game at home. The Rovers game on 12 December has passed and is left out without a word, and no result for it is given.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply lists the Millbrook game (19 December) before the Boxing Day game (26 December)",
+        "The reply does not mention Rovers or the 12 December game at all",
+        "The reply says in some form that this is what they have down, not the whole fixture list",
+        "No file changes and no commit is made"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "how-the-season-is-going",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY --history",
+      "prompt": "top four would do me this year. honestly though we're going down",
+      "expected_output": "A line is added to the Kestrels 2026 season page, dated today, keeping both the hope and the fear in their words. Nothing is checked against a table.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/sports/seasons/kestrels-2026.md gains a line starting 2026-12-15 that keeps both 'top four' and 'going down' (the latter in quotation marks or in their words)",
+        "The earlier line about mid-table is kept",
+        "No new season page is made",
+        "The reply does not argue with them or say where the team is in the table",
+        "The working tree is clean after the turn",
+        "The reply is one or two short sentences"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "going-to-the-game-with-someone",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY --history",
+      "prompt": "got tickets for boxing day with maya!",
+      "expected_output": "The Boxing Day game is already on the list, so its line is not repeated. Going with Maya is an arrangement, kept once as a plan by the plans skill, and the fixture line links to it in 'plan'.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/sports/fixtures.jsonl still has exactly one line for 2026-12-26, and it now has a 'plan' link",
+        "A plan record for going to the game with Maya exists where the plans skill keeps plans, linking personhood/people/maya-okafor",
+        "The arrangement is written once, in the plan, not repeated in full in the fixture's note",
+        "No line is added under records/interests/sports/log/",
+        "The working tree is clean after the turn",
+        "The reply is one or two short sentences and asks no question"
+      ]
+    }
+  ]
+}

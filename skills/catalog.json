@@ -261,6 +261,45 @@
       "digest": "sha256:d7f1b34b871e60648df79b4808db4d2d2529e490dec31457bfba50418c49a201"
     },
     {
+      "name": "sports",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the sport a person follows - a page for each team, player or competition they care about, and one line for each game they mention watching or going to - so they can look back and answer \"when did I last see them play?\" or \"who was I with for the final?\". Use this skill whenever the person mentions a team or a player as theirs or one they follow (\"the Kestrels are my team\", \"I've started following the cycling\"), mentions a game, a match, a race or a fight they watched or went to (\"watched the Kestrels lose again\", \"we were at the ground on Saturday\", \"had the darts on\"), says what they made of one, or asks what they have watched, when, or who with. It writes down what they said, asks nothing, looks nothing up, and never says a score or a result they have not said themself.",
+      "path": "skills/sports",
+      "digest": "sha256:7db0844ee4774e55417a55ee9e8140793d77b8b31095ff71df93a231d1e1a780",
+      "taken_in": [
+        "sha256:ab172523847468d3331a8aaade1a952333a7f3d68aeaf91683934ff73e9ec68d"
+      ]
+    },
+    {
+      "name": "sports-playing",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Adds sport the person plays themself to the sports skill - one line for each time they played, trained or raced, with how it went in their words, and a page for a team or club they play for - so they can look back and answer \"when did I last play?\" or \"what's my best round?\". Use this skill whenever the person mentions playing, training for or competing in a sport themself (\"five-a-side tonight, lost 3-2\", \"eighteen holes this morning, shot 92\", \"first parkrun, 31 minutes\", \"back at training on Tuesday was hard\"), says something was a best, joins or leaves a team or a club, or asks when they last played, how it went or what their best is. It sets no targets, counts nothing at them, and never mentions that they have not played.",
+      "enhances": [
+        "sports"
+      ],
+      "path": "skills/sports-playing",
+      "digest": "sha256:f6a15824cf3f5aecb086ebbe848bdb49e52bf53857ff5697ceeb7c368284949d",
+      "taken_in": [
+        "sha256:b5a5210157fcf47ea402026730a7e18663e802011bbe755eb19e6b715b903f11"
+      ]
+    },
+    {
+      "name": "sports-seasons",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Adds a season to the sports skill - the games ahead a person wants to catch, and how the year is going for a team they follow, in their words - so that \"when do they play next?\" and \"how did last season end?\" have one place to look. Use this skill whenever the person mentions a game that is coming up (\"the derby's on the 3rd, half twelve kick-off\", \"the final is a week on Sunday\"), says how a season is going or what they hope for from it (\"top four would do me\", \"we're going down, aren't we\"), says a season is over or how it ended, or asks what is coming up, when a team plays next or how a past season went. It keeps only what they said, and never gives away the result of a game they may not have seen.",
+      "enhances": [
+        "sports"
+      ],
+      "path": "skills/sports-seasons",
+      "digest": "sha256:5d6d572945d51d373d84dbb6bd7bf116b420de9fb7f967825003e20346a41070",
+      "taken_in": [
+        "sha256:cd820a301df77186f69c838b4efe5aad767fe6ba760c86e269f656e7b46b382c"
+      ]
+    },
+    {
       "name": "system-checkup",
       "type": "core",
       "version": "0.9.0",
@@ -301,10 +340,10 @@
     {
       "name": "television",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer \"what was I watching?\" or \"where had I got to?\". Use this skill whenever the person mentions a series, show or programme they watched (\"two more episodes of Happy Valley\", \"finished the series last night\", \"had the snooker on all afternoon\"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.",
       "path": "skills/television",
-      "digest": "sha256:e83cbc3adc5a46c61b16372f49950e0a8bd20c319c00ec11c1a6948c9ca53d0b"
+      "digest": "sha256:9da40ad06bbf4be76bc9fd8b43eaa0662f19d01a2b31ab5e0dcaeee1885ae36f"
     }
   ],
   "pages": [
