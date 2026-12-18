@@ -18,8 +18,8 @@ skills/README.md, and checks each skill against the Centered conventions in
 docs/skills.md on the way.
 
 The catalog also lists the pages at the top of the repository that a
-personal copy keeps up to date beside its skills (AGENTS.md, CLAUDE.md and
-INSTALL.md, where a repository has them), each with a fingerprint of its
+personal copy keeps up to date beside its skills (AGENTS.md and
+CLAUDE.md, where a repository has them), each with a fingerprint of its
 contents. Changing one of those pages therefore changes the catalog.
 
 Run it from anywhere inside the repository:
@@ -67,7 +67,7 @@ SEMVER_RE = re.compile(
     r"(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$"
 )
 # Pages at the top of the repository that a personal copy receives by update.
-PAGES = ("AGENTS.md", "CLAUDE.md", "INSTALL.md")
+PAGES = ("AGENTS.md", "CLAUDE.md")
 INDEX_START = "<!-- skills-index:start -->"
 INDEX_END = "<!-- skills-index:end -->"
 MAX_SKILL_LINES = 500

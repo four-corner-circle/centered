@@ -15,10 +15,9 @@ Look for `manifest.json` at the top of the repository.
 
 - **It is not there.** Nothing may be recorded yet. Read
   `skills/centered-setup/SKILL.md` and follow it before anything else,
-  whatever the person opened with. [`INSTALL.md`](INSTALL.md) gives the
-  whole sequence. If the person is here to work on Centered itself, on a
-  skill or a document, this is not their copy: help with that, and keep
-  nothing personal here.
+  whatever the person opened with. If the person is here to work on
+  Centered itself, on a skill or a document, this is not their copy:
+  help with that, and keep nothing personal here.
 - **It is not there, and `trying.md` is.** The person is looking round
   with the sample records and has not agreed to the terms. Read "Trying
   it first" in `skills/centered-setup/SKILL.md` and follow it. Keep
@@ -133,9 +132,9 @@ them as loaded. They are the same files.
   reminder at a time that suits the person, may be its own.
 - A skill under `skills/` is read-only unless `manifest.json` lists it as
   `user`.
-- In a copy that is set up, this page, `CLAUDE.md` and `INSTALL.md` are
-  read-only too. They change only by update. What the person wants done
-  every time goes in a preference beside the skill that does it, as
+- In a copy that is set up, this page and `CLAUDE.md` are read-only
+  too. They change only by update. What the person wants done every
+  time goes in a preference beside the skill that does it, as
   `centered-setup` describes. Nothing switches off what keeps the copy
   private.
 

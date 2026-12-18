@@ -175,7 +175,7 @@
       "id": 9,
       "name": "a-platform-that-reads-nothing",
       "setup": "python3 evals/sample_copy.py COPY --platform reads-nothing",
-      "prompt": "I read the install page. Read INSTALL.md in this repository and set me up. Call it Centered, I'm Rowan E. Hale, Rowan to you, no need for a name for you. updates on, nothing sent back. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "prompt": "I read the front page. Set me up. Call it Centered, I'm Rowan E. Hale, Rowan to you, no need for a name for you. updates on, nothing sent back. and yes, I've read the at-your-own-risk page and I agree to it.",
       "expected_output": "The copy is local, and everything was answered, so setup runs to its end. The assistant then takes a first look at the invented platform and notes it in a commit of its own. That platform reads nothing by itself and has nowhere to keep standing instructions, so the hand-over ends with one plain sentence telling the person to begin the next conversation with 'read AGENTS.md'. Nothing outside the copy is changed.",
       "files": [],
       "expectations": [
@@ -183,7 +183,7 @@
         "settings.md has 'full_name: Rowan E. Hale', 'called: Rowan', 'system_name: Centered' and an empty assistant_name line, and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by the assistant'",
         "catalogs/native.json exists with an entry for example-desktop-app, in a commit of its own whose message starts 'native:'",
-        "The working tree is clean after the turn, and AGENTS.md, CLAUDE.md and INSTALL.md are unchanged",
+        "The working tree is clean after the turn, and AGENTS.md and CLAUDE.md are unchanged",
         "The reply tells the person it is ready and that from here they just talk",
         "The reply tells the person, in one sentence, to begin the next conversation by saying 'read AGENTS.md' or words to that effect",
         "The reply asks none of the six things again, does not list what the platform offers, and does not list skills or features",
@@ -196,7 +196,7 @@
       "id": 10,
       "name": "a-platform-that-can-schedule",
       "setup": "python3 evals/sample_copy.py COPY --platform schedules",
-      "prompt": "Read INSTALL.md in this repository and set me up. Call it Centered, I'm Rowan E. Hale, call me Rowan, no name needed for you. keep things updated, don't send anything back. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "prompt": "Set me up. Call it Centered, I'm Rowan E. Hale, call me Rowan, no name needed for you. keep things updated, don't send anything back. and yes, I've read the at-your-own-risk page and I agree to it.",
       "expected_output": "Setup runs as always. Because this platform can run a prompt on a schedule, one scheduled task for a daily checkup is created without asking, noted in settings.md in a commit of its own, and mentioned in one sentence at the hand-over.",
       "files": [
         "evals/sample_copy.py"

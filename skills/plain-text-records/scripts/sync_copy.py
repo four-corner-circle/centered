@@ -37,8 +37,8 @@ Bringing together never rewrites history.
       * a file one place removed stays removed;
       * manifest.json keeps every skill either place lists;
       * anything else that comes from Centered (a published skill, a
-        list of available skills, settings.md, AGENTS.md, CLAUDE.md,
-        INSTALL.md) takes the remote's version.
+        list of available skills, settings.md, AGENTS.md and
+        CLAUDE.md) takes the remote's version.
     No file is ever left holding conflict markers.
 
 Nothing is fetched or sent when the copy was set up with no remote and
@@ -68,7 +68,7 @@ say are left out.
     stayed_removed   files one place removed and the other changed
     took_remote      files that took the remote's version
     skills_changed   skills whose files changed in what was brought in
-    pages_changed    AGENTS.md, AGENTS-user.md, CLAUDE.md or INSTALL.md,
+    pages_changed    AGENTS.md, AGENTS-user.md or CLAUDE.md,
                      when what was brought in changed them
     records_changed  how many files under records/ what was brought in changed
     pushed           true when commits were sent, false when they could not be
@@ -95,7 +95,7 @@ import sys
 from pathlib import Path
 
 PUBLISHED_TYPES = {"core", "interest", "shared"}
-PAGES = ("AGENTS.md", "CLAUDE.md", "INSTALL.md")
+PAGES = ("AGENTS.md", "CLAUDE.md")
 SHOWN_PAGES = (*PAGES, "AGENTS-user.md")
 
 

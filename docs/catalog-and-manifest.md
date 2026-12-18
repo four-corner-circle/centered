@@ -57,7 +57,7 @@ arrived, changed or left.
 | `taken_in` | The ids of offers from people's copies that have become part of this skill, copied from [`skills/taken-in.json`](../skills/taken-in.json), the one list a reviewer adds to by hand. A copy that finds the id of its own offer here puts its own version of the skill away. Left out when empty. |
 | `path` | The skill's folder, from the top of the repository. |
 | `digest` | A fingerprint of the skill's files. See [Digests](#digests). |
-| `pages` | The pages at the top of the repository that a personal copy keeps up to date beside its skills: `AGENTS.md`, `CLAUDE.md` and `INSTALL.md`. Each has its `path` and a `digest` of that one file. |
+| `pages` | The pages at the top of the repository that a personal copy keeps up to date beside its skills: `AGENTS.md` and `CLAUDE.md`. Each has its `path` and a `digest` of that one file. |
 
 The catalog is how a copy of Centered learns of a skill published after
 the copy was made, and of a newer version of one it holds.

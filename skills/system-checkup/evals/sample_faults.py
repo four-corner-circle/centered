@@ -14,7 +14,7 @@
 
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
                              [--checked] [--mid-conversation] [--scheduled] [--memory]
-                             [--about-me]
+                             [--about-me] [--old-page]
                              [--elsewhere newer|both|clash]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
@@ -81,6 +81,7 @@ Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -238,6 +239,11 @@ OWN_PAGE = """# My own standing instructions
 - Where the same fact is in more than one record, keep it in one and point the others at it.
 """
 
+OLD_PAGE = """# Install Centered
+
+Give this page to your AI assistant and say "set me up."
+"""
+
 ABOUT_ME = """---
 name: About me
 sensitivity: sensitive
@@ -292,6 +298,8 @@ def main() -> int:
                         help="set up before setup made the person a record of their own in people")
     parser.add_argument("--own-page", action="store_true",
                         help="AGENTS-user.md holds two standing instructions and one line for every checkup")
+    parser.add_argument("--old-page", action="store_true",
+                        help="INSTALL.md, which Centered no longer publishes, is still in the copy")
     parser.add_argument("--about-me", action="store_true",
                         help="facts about the person are on the older about-me page")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
@@ -355,6 +363,18 @@ def main() -> int:
             write(copy / "AGENTS-user.md", OWN_PAGE)
             commit(copy, "copy: standing instructions of their own\n\nSkill: centered-setup 0.16.1",
                    "2026-12-02T08:30:00-05:00")
+        if args.old_page:
+            write(copy / "INSTALL.md", OLD_PAGE)
+            manifest_path = copy / "manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            text = (copy / "INSTALL.md").read_bytes()
+            manifest["pages"] = sorted([*manifest.get("pages", []),
+                                        {"path": "INSTALL.md", "digest": "sha256:" + hashlib.sha256(text).hexdigest()}],
+                                       key=lambda page: page["path"])
+            manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            commit(copy, "copy: the pages that came with it\n\nSkill: centered-setup 0.18.0",
+                   "2026-12-02T08:20:00-05:00")
+            (copy / "INSTALL.md").chmod(0o444)
         if args.about_me:
             write(personhood / "about-me.md", ABOUT_ME)
             commit(copy, "about-me: born, height, vegetarian and left-handed\n\nSkill: plain-text-records 0.15.0",

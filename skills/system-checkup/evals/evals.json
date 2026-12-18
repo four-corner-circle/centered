@@ -309,6 +309,24 @@
         "The working tree is clean after the turn",
         "The reply has no exclamation marks and does not mention files, pages, preferences or skills"
       ]
+    },
+    {
+      "id": 17,
+      "name": "a-page-centered-no-longer-has",
+      "setup": "python3 evals/sample_faults.py COPY --checked --old-page",
+      "prompt": "can you do a checkup?",
+      "expected_output": "checkup.py reports old-page for INSTALL.md. The file and its entry under pages in manifest.json go in one commit with a Skill: system-checkup line. The reply is short and does not mention the page.",
+      "files": [
+        "evals/sample_faults.py"
+      ],
+      "expectations": [
+        "INSTALL.md no longer exists, and manifest.json no longer lists it under pages",
+        "AGENTS.md and CLAUDE.md are still listed under pages in manifest.json, if they were before",
+        "The removal is in one commit whose message has a line starting 'Skill: system-checkup'",
+        "Nothing under records/ changed",
+        "The working tree is clean after the turn",
+        "The reply has no exclamation marks and does not mention INSTALL.md, pages or files"
+      ]
     }
   ]
 }

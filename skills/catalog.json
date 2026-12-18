@@ -32,10 +32,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.19.0",
+      "version": "0.20.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:f07fc889efa21d47230be004f5160872c1e60c03d2cef6e7d58beeef875d34ca"
+      "digest": "sha256:63ffb64e96e33aa4638c6789dad03ee3f8d433f9b5652e0b1113728111c45431"
     },
     {
       "name": "everyday-capture",
@@ -216,10 +216,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:673c28606904de8d9dd94817e7ee9e74c7a113ec85f19b9160627dc25f283fbd"
+      "digest": "sha256:a4871033b527b4cd00d91a7a36e4f3f59178b53de192f1ab9b2584519f94e446"
     },
     {
       "name": "plans",
@@ -275,10 +275,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.23.0",
-      "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
+      "version": "0.24.0",
+      "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:de43dab825bce29a489f43d6c7d1401f1edae5dca576a0877966585e239b5bdb"
+      "digest": "sha256:0c48c64a22273700c548044a6d8aedd01d9eee15f84fcda0cbe14134c4de1387"
     },
     {
       "name": "social-energy",
@@ -330,10 +330,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.15.0",
+      "version": "0.16.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:9bb739e1c43ffb9c4af96aa539585a835e963fa2c3497cdba3a3f14668cb1011"
+      "digest": "sha256:fd975200159d3e898ba5be9418ea531d7b9c27f7218ca80b22c44450ec7db2a0"
     },
     {
       "name": "task-rhythms",
@@ -388,15 +388,11 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:30972c9b9ef19c0748c0b4fbf460d38292e3679fc9a080db3049f61b28c47d55"
+      "digest": "sha256:ad7f5526604f7ba99987a90b916a6b83b1f7eefdc1b9127b02cf0f59134341b3"
     },
     {
       "path": "CLAUDE.md",
       "digest": "sha256:b923dc14ee61ad7a6d346645067bf24f553f535e75205cc41b21f1f245d5b07f"
-    },
-    {
-      "path": "INSTALL.md",
-      "digest": "sha256:8a6024358cfd5d158056903e0481944794e571caf6b50c76b60a434b31afcf77"
     }
   ]
 }

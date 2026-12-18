@@ -1,9 +1,9 @@
 ---
 name: skill-updates
-description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
+description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.23.0"
+  version: "0.24.0"
   centered-type: core
 ---
 
@@ -20,8 +20,8 @@ python3 skills/skill-updates/scripts/skill_sync.py --help
 ```
 
 It changes only `skills/`, `catalogs/`, `set-aside/`, `reports/drafts/`,
-`manifest.json` and the three pages an assistant reads first: `AGENTS.md`,
-`CLAUDE.md` and `INSTALL.md`. It never touches `records/` or any other
+`manifest.json` and the two pages an assistant reads first, `AGENTS.md`
+and `CLAUDE.md`. It never touches `records/` or any other
 page of the person's own. The only user skills it
 changes or removes are the person's copies of published skills, as "A
 copy of the person's own" below describes.
@@ -77,7 +77,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.23.0
+Skill: skill-updates 0.24.0
 
 <their full name>, assisted by <your name>
 ```
@@ -313,7 +313,7 @@ what they already kept is still there.
 
 ## A page changed in this copy
 
-`AGENTS.md`, `CLAUDE.md` and `INSTALL.md` come from Centered, like the
+`AGENTS.md` and `CLAUDE.md` come from Centered, like the
 published skills, and are kept the same way. `manifest.json` lists them
 under `pages`. The script leaves them read-only, and you never edit one
 yourself. A person can still force a change into one, most often a line

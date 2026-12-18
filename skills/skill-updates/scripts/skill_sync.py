@@ -125,18 +125,17 @@ Each file is what Centered's repository turns into a pull request once
 the outbox skill has posted it. One too long to post (LONGEST characters)
 is refused. Nothing is sent by this script.
 
-Three pages at the top of the copy are kept the same way: AGENTS.md,
-CLAUDE.md and INSTALL.md. A source's catalog lists them with a fingerprint
-each, and manifest.json notes the ones the copy holds. "check" and "update",
-run without skill names, look at them too: a page that differs from what its
-source now publishes is replaced, a page changed by hand is written to
-set-aside/ and put back, and each is left read-only. Pages come only from the
-first source, which is Centered itself. No other file at the top of the copy
-is ever written this way, whatever a catalog lists, and a page of the
-person's own is never touched.
+Two pages at the top of the copy are kept the same way: AGENTS.md and
+CLAUDE.md. A source's catalog lists them with a fingerprint each, and
+manifest.json notes the ones the copy holds. "check" and "update", run without
+skill names, look at them too: a page that differs from what its source now
+publishes is replaced, a page changed by hand is written to set-aside/ and put
+back, and each is left read-only. Pages come only from the first source, which
+is Centered itself. No other file at the top of the copy is ever written this
+way, whatever a catalog lists, and a page of the person's own is never touched.
 
 The script changes only skills/, catalogs/, set-aside/, reports/drafts/, manifest.json
-and those three pages. It never touches records/, and the only user skills it
+and those two pages. It never touches records/, and the only user skills it
 changes or removes are the copies described above. It makes no commits.
 "check" changes nothing at all. When updates are turned off in settings.md,
 nothing is fetched by any action.
@@ -173,7 +172,7 @@ DEFAULT_SOURCES = ["four-corner-circle/centered"]
 FORMER_SOURCES = ("centered-interests", "centered-shared")
 PUBLISHED_TYPES = {"core", "interest", "shared"}
 # The only files outside skills/ that an update may write, whatever a catalog lists.
-PAGES = ("AGENTS.md", "CLAUDE.md", "INSTALL.md")
+PAGES = ("AGENTS.md", "CLAUDE.md")
 # The core skills that keep a copy private and in step. They are only ever used
 # as published: no copy of the person's own stands in for one.
 KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
