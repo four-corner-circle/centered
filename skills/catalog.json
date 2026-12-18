@@ -460,6 +460,14 @@
       ]
     },
     {
+      "name": "video-games",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's video games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next.",
+      "path": "skills/video-games",
+      "digest": "sha256:9e8b85d961c8aca28ca2826b6161b9605dcbb4607834f1915da667091dad57ea"
+    },
+    {
       "name": "weather",
       "type": "interest",
       "version": "0.1.0",
