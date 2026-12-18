@@ -419,6 +419,14 @@
       "digest": "sha256:6c5e318319f1be81aa31559cc2a803a9ced082b4ef55095c2919526aec26d78c"
     },
     {
+      "name": "tabletop-rpgs",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's tabletop role-playing games: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up.",
+      "path": "skills/tabletop-rpgs",
+      "digest": "sha256:757036269887ae51e336afdd042badf5c61502e1e809856cef382383a23262e7"
+    },
+    {
       "name": "task-rhythms",
       "type": "interest",
       "version": "0.1.2",
