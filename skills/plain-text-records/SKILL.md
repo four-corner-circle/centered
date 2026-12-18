@@ -166,10 +166,10 @@ top of the copy, and nowhere else. Read them there at the start of every
 conversation.
 
 ```
-system_name: Harbor
-full_name: Rowan E. Hale
-called: Rowan
-assistant_name: Sol
+system_name: <what they call the system; usually Centered>
+full_name: <their name in full>
+called: <what you call them>
+assistant_name: <their name for you, if they gave one>
 ```
 
 - **`system_name` is what the system is called.** Use it whenever you
