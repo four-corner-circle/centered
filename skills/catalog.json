@@ -205,10 +205,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:6e9d0b0a8877e7d31bff8eeb0898d709119dce82618fc97ab8c913e8028fc961"
+      "digest": "sha256:e77e802bc9d56dfc55631301b2f72aae16332fdd6284a22d5ce9975508fec3d2"
     },
     {
       "name": "plans",
@@ -256,10 +256,10 @@
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.6.1",
+      "version": "0.7.0",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:6840fd2dae7ffa7f533b97816b55181956567af650345348ce354d92e61f9ab4"
+      "digest": "sha256:bb661dbdd4e69afe9141d7099b586d1215858e16d346986dc4fd8ed6439dc585"
     },
     {
       "name": "skill-updates",

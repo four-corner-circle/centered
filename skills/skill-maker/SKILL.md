@@ -3,7 +3,7 @@ name: skill-maker
 description: Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on ("always put how I met them first", "can you keep my bakes the same way each time", "make me something for tracking X"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.1"
+  version: "0.7.0"
   centered-type: core
 ---
 
@@ -129,7 +129,11 @@ The record they just gave is kept either way. An offer never holds it up.
 ## Making it
 
 Read [references/a-small-skill.md](references/a-small-skill.md) now. It has
-the layout to copy and what makes a small skill work.
+the layout to copy and what makes a small skill work. For an interest (a
+part of their life with things in it and things that happen in it), start
+from [references/an-interest-skill.md](references/an-interest-skill.md):
+the parts every interest has, to which only what is particular to this
+one is added.
 
 1. **Start from what is there.** Read the records it will look after and
    describe the shape they already have, in the person's own words for
@@ -156,7 +160,7 @@ the layout to copy and what makes a small skill work.
    Asked for bakes to be kept the same way each time. Nothing installed
    or available covers baking.
 
-   Skill: skill-maker 0.6.1
+   Skill: skill-maker 0.7.0
 
    <their full name>, assisted by <your name>
    ```
@@ -250,7 +254,7 @@ they say they mean to offer the change back to Centered.
 
    A task with no day now sorts after the ones that have one.
 
-   Skill: skill-maker 0.6.1
+   Skill: skill-maker 0.7.0
 
    <their full name>, assisted by <your name>
    ```

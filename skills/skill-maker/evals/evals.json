@@ -220,6 +220,25 @@
         "The reply does not use the word 'skill', and is no more than three sentences",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 12,
+      "name": "an-interest-of-their-own",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "can you make me something for keeping my stamp collection the same way every time? for a start, I've got a Penny Red, and today I picked up the 1935 Silver Jubilee set at the fair in town from a dealer called Harlow's",
+      "expected_output": "A skill of their own for stamps is made from the interest template: what it is to them, the things in it (one page each), what happens in it (log lines), people and places by link, its dates, and private or only theirs. The Penny Red and the Silver Jubilee set each get a page; the purchase today is a log line linking the set, with the dealer kept by link rather than copied. Skill and records are separate commits.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A skill folder under skills/ ending '-user' about stamps exists, with 'centered-type: user', and manifest.json lists it",
+        "Its SKILL.md keeps things as one page each under records/interests/<a plain word>/ and what happens as lines in a log/YYYY-MM.jsonl there",
+        "Its SKILL.md says people and places are linked, not copied, and says how what is coming up is kept",
+        "records/interests/ holds a page for the Penny Red and a page for the 1935 Silver Jubilee set",
+        "A log line dated 2026-12-15 records getting the Silver Jubilee set and links to its page with 'about'",
+        "The skill and the records are in separate commits",
+        "The reply is short and does not list the parts of the skill"
+      ]
     }
   ]
 }

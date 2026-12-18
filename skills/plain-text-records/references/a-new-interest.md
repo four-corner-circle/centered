@@ -8,6 +8,11 @@ houseplant, a book they finished, a run. That is a new interest starting.
    (`houseplants`, `reading`, `running`), and write down what was said
    using the shapes in "Two shapes" of the plain-text-records skill. Do not wait for a skill, and do not ask the
    person whether they want to track it. They told you; that is enough.
+   Use the parts every interest has, where what was said fits them: a
+   thing as a page, a happening as a log line, people and places by
+   link. They are set out in `skill-maker`'s interest template
+   (`references/an-interest-skill.md`), which any skill made for the
+   interest later starts from.
 2. **Keep it simple.** Use the fewest tables and fields that hold what was
    actually said. A first record is good enough when it is true and
    findable. It will be built on.

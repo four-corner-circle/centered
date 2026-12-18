@@ -21,7 +21,13 @@ at first is identical: a folder for the interest, a page for each thing
 in it, and a dated log of what happened. The `plain-text-records` skill
 gives every new interest that shape the moment it is first mentioned.
 That shared start is the interest template. It is enough for most
-interests, for as long as the person has them.
+interests, for as long as the person has them. When a skill is made for
+one, it starts from the same template, written out in
+[`skills/skill-maker/references/an-interest-skill.md`](../skills/skill-maker/references/an-interest-skill.md):
+what the interest is to them, the things in it, what happens in it, the
+people and places linked to it, its dates, and whether it is private or
+only theirs. A published interest has the same parts, so the same
+questions get the same answers in every interest.
 
 ```
 records/interests/stamps/
