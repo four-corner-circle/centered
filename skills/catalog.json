@@ -340,10 +340,10 @@
     {
       "name": "television",
       "type": "interest",
-      "version": "0.2.0",
-      "description": "Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer \"what was I watching?\" or \"where had I got to?\". Use this skill whenever the person mentions a series, show or programme they watched (\"two more episodes of Happy Valley\", \"finished the series last night\", \"had the snooker on all afternoon\"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.",
+      "version": "0.2.1",
+      "description": "Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer \"what was I watching?\" or \"where had I got to?\". Use this skill whenever the person mentions a series, show or programme they watched (\"two more episodes of Happy Valley\", \"finished the series last night\", \"had the cooking show on all afternoon\"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.",
       "path": "skills/television",
-      "digest": "sha256:9da40ad06bbf4be76bc9fd8b43eaa0662f19d01a2b31ab5e0dcaeee1885ae36f"
+      "digest": "sha256:99aa41b3fa4b2c1bb94daa8ba514bbd201871f3cfc84756a9e5e5aa74237efc8"
     }
   ],
   "pages": [
