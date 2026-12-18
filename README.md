@@ -1,163 +1,154 @@
 # Centered
 
-Centered is the reference implementation of the Four-Corner Circle System,
-made to be used with the Four-Corner Circle Method.
+Centered keeps track of your life so you don't have to hold it all in
+your head. You talk to an AI assistant the way you would jot a note, and
+Centered keeps what matters, in plain text that is yours.
 
-It is a cognitive prosthetic: support for executive function, built by a
-person with AuDHD and developed through that lens, and shared so anyone can
-use it. It keeps track of a person and the world around them, so that they
-don't have to hold it all in their head.
+It is the reference implementation of the Four-Corner Circle System, made
+to be used with the Four-Corner Circle Method. It is a cognitive
+prosthetic: support for executive function, built by a person with AuDHD
+and developed through that lens, and shared so anyone can use it.
 
-Centered is a starting point. You take a copy, and it grows into your own
-system as you use it.
+Centered is in pre-release.
 
-## What to expect from it
+## What to expect
 
-- **It follows you.** It learns your words, your preferences and what you can
-  manage today, and meets you there.
-- **It is never work.** You talk to it the way you would jot a note. It does
-  the filing.
+- **It follows you.** It learns your words, your preferences and what you
+  can manage today, and meets you there.
+- **It is never work.** You talk to it the way you would jot a note. It
+  does the filing.
 - **It affirms who you are.** It comes from the neurodivergent community,
   which welcomes difference of every kind: who you are, who you love, how
   you live and how your mind works are never treated as something to fix.
   It assumes nothing about you or the people in your life.
-- **No shame, no guilt.** There are no streaks, scores or overdue warnings.
-  At most it offers a gentle nudge toward what most needs your attention.
-- **Your data is private and yours.** Everything is kept as plain text that
-  you can read without Centered. Nothing is shared unless you ask.
+- **No shame, no guilt.** There are no streaks, scores or overdue
+  warnings. At most it offers a gentle nudge toward what most needs your
+  attention.
+- **Your data is private and yours.** Everything is kept as plain text
+  that you can read without Centered. Nothing is shared unless you ask.
+- **It works with the assistant you choose.** Centered is built from
+  skills in the open [Agent Skills](https://agentskills.io/) format, so
+  the same skills can work on many assistants. If you move to another
+  one, your copy comes with you.
 
-## How it works
+## Get started
 
-Centered is made of **skills**: small folders of instructions that an AI
-assistant picks up when a task calls for them. Every skill follows the open
-[Agent Skills](https://agentskills.io/) format, so the same skills can work
-on many assistants.
+### What you need
 
-Centered is designed to be used with any AI assistant that can read and
-change files in your copy, on any device. It cannot promise that every part
-works everywhere: assistants differ in what they can do, and they change.
-[`INSTALL.md`](INSTALL.md) says what you get depending on where you run it,
-and [the terms](docs/at-your-own-risk.md#which-assistant-and-which-device)
-say what that means for you.
+- An AI assistant that can **read and change files in a folder** and,
+  best of all, **run commands** there. Most coding assistants and desktop
+  assistant apps can.
+- **git** and **Python 3.9 or later** on the machine the assistant works
+  on. Most already have both.
+- A place to keep your copy that is yours alone: your own machine, or a
+  **private** repository. A free GitHub account is enough, and you need
+  nothing else about GitHub.
 
-You don't browse or install skills. Your copy holds every published skill
-from the start, and each one stays out of the way until what you are doing
-calls for it.
+### Three steps
 
-### Kinds of skill
-
-When more than one skill could apply, the one higher in this list is used
-first. A higher skill can override or enhance a lower one.
-
-| Order | Kind | What it is | Where it comes from |
-|---|---|---|---|
-| 1 | User | Skills that exist only in your own copy | You |
-| 2 | Shared | Connections to the tools you already use, from apps to paper notebooks | This repository |
-| 3 | Interest | Areas of life that matter to some people and not others | This repository |
-| 4 | Core | What every copy needs: keeping the system running, and the people in your life | This repository |
-| 5 | Native | What your AI assistant can already do by itself | Your assistant |
-
-Centered does not rebuild what an assistant already does well. A new skill is
-added only when nothing existing fits.
-
-### What is in this repository
-
-| Path | What it holds |
-|---|---|
-| [`skills/`](skills/) | Every published skill, one folder each, with an index |
-| [`drafts/`](drafts/) | Skills still being worked out. A draft is in no list and reaches no copy |
-| [`records/`](records/) | Invented sample records to explore before you set up. Setup clears them, and your own records then live here |
-| [`docs/how-to-help.md`](docs/how-to-help.md) | How to help without being a developer: the few words to learn, and how a skill gets made |
-| [`docs/at-your-own-risk.md`](docs/at-your-own-risk.md) | What Centered is not: a doctor, a lawyer or any other professional. What you accept before your copy is set up |
-| [`docs/contributor-agreement.md`](docs/contributor-agreement.md) | The formal agreement for anything sent to Centered, adapted from the Apache contributor agreement |
-| [`docs/usage-report.md`](docs/usage-report.md) | An example of the usage report a person may agree to share, and what is never in one |
-| [`docs/issues.md`](docs/issues.md) | How a fault or an idea gets from someone's copy to the people who make Centered, and what happens when it arrives |
-| [`docs/skills.md`](docs/skills.md) | How skills are named, versioned and checked |
-| [`docs/interests.md`](docs/interests.md) | What is particular to interest skills, which start light and grow |
-| [`docs/shared-skills.md`](docs/shared-skills.md) | What is particular to shared skills, which connect the tools you already use |
-| [`docs/catalog-and-manifest.md`](docs/catalog-and-manifest.md) | How Centered knows which skills are published and which a copy holds |
-| [`docs/personal-copy.md`](docs/personal-copy.md) | What a personal copy holds, and the choices it records |
-| [`scripts/build_catalog.py`](scripts/build_catalog.py) | Builds the skills index and catalog, and checks each skill against the conventions |
-| [`INSTALL.md`](INSTALL.md) | How to install Centered: one page for you and for your AI assistant |
-| [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | What an assistant reads at the start of a conversation in this repository or a copy of it |
-| [`LICENSE.md`](LICENSE.md) | Which license covers which files |
-
-## Using Centered
-
-Centered is in pre-release.
-
-**[`INSTALL.md`](INSTALL.md) is the way in.** It is one page for you and for
-your AI assistant: make your own private copy, open it with your assistant,
-and tell it to read that page and set you up. In short:
-
-1. **Make your own copy.** You need a free GitHub account, and nothing
-   else about GitHub. Signed in, on this page:
+1. **Make your own copy.** Signed in to GitHub, on this repository's
+   page:
    - press the green **Use this template** button near the top right,
      then **Create a new repository**;
    - give it whatever name you would like your system to have. It does
      not have to be called Centered;
    - choose **Private**, then press **Create repository**.
 
-   **Only use "Use this template". Do not use the Fork button unless you
-   already know what a fork is.** Fork is for people who want to help
-   build Centered, and a fork is public.
-2. **Hand it to your assistant.** Open your copy with it and say: "Read
-   INSTALL.md in this repository and set me up." It tells you once what you
-   are accepting by using Centered, which
-   [`docs/at-your-own-risk.md`](docs/at-your-own-risk.md) sets out in full,
-   and asks whether you are ready to start or would rather explore
-   with sample data first. To explore, say "just let me try it".
-   The six things are:
-   what to call the system, your full name, what to call you, what you would
-   like to call it, whether skills should keep themselves up to date, and
-   whether anything may be sent back to the people who make Centered. Any of
-   them can be changed later, just by saying so.
-3. **Start for real whenever you are ready.** If you chose to explore
-   first, say "set me up" when you have seen enough. The sample records
-   are cleared at that moment, so your own start in an empty place.
+   Use **Use this template**, not the Fork button. A fork of Centered is
+   public, so it is the wrong place for anything about you, and Centered
+   will not set up in one. You can also download Centered and keep it
+   only on your own machine.
+2. **Open your copy with your assistant**, the same way you would open
+   any folder or repository with it.
+3. **Say "Set me up."** If your assistant doesn't seem to know what that
+   means, say "Read AGENTS.md first."
 
-Three things hold from the start:
+### What happens then
 
-- **Use the template button, not Fork.** Your own Centered lives in a copy
-  of this repository. A fork stays linked to this public one and is public
-  itself, so it is the wrong place for anything personal. Fork only if you
-  know GitHub and are here to work on Centered.
-- **Keep your copy private.** It will hold private information about you and
-  the people in your life. Keep it on your own device, or in a private
-  repository.
-- **The skills that come with it are read-only.** They change only by
-  update. What you want done differently goes in a skill of your own, which
-  sits on top.
+Your assistant checks that your copy is somewhere private. Then it tells
+you, once and briefly, what you are accepting: it is an AI and not a
+doctor, a lawyer or any other professional, it can be wrong, and you use
+Centered and keep your copy private at your own risk.
+[The terms](docs/at-your-own-risk.md) have all of it, and nothing is set
+up unless you say "I agree".
 
-You choose whether your copy takes updates from this repository, and you can
-change your mind at any time.
+It asks six short things: what to call the system, your full name, what
+to call you, what you would like to call it, whether skills should keep
+themselves up to date, and whether anything may be sent back to the
+people who make Centered. "ok" takes the usual answer for any of them,
+and every one can be changed later just by saying so.
 
-## Improving Centered
+After that there is nothing to learn. You talk, and it keeps track.
 
-Improvements are welcome, and you do not have to be a developer to make
-one. [`docs/how-to-help.md`](docs/how-to-help.md) says how: you learn a few
-words, and your assistant does most of the work.
+Where your assistant can run things on a schedule, Centered also looks
+itself over once a day: it mends small slips in how things were kept and
+never changes what you said. "Check once a week instead" or "stop
+checking by yourself" changes that.
 
-If you are comfortable with GitHub, fork this repository, make your change,
-and open a pull request. Read [`docs/skills.md`](docs/skills.md) first:
-every skill has to meet it.
+### Just looking?
 
-Please keep private data and personal skills out of forks and pull requests.
+Centered comes with a small set of invented records, so you can explore
+before any of it is about you. When the assistant asks whether you are
+ready to start, say "just let me try it". Ask who Dee is, or what is
+still open with Dee. Nothing you say while exploring is kept. When you
+set up for real, the samples are cleared, so your own records start in
+an empty place.
 
-Anything you send, as an issue or a pull request, becomes part of Centered
-under its licences, with credit through this repository. Contributions
-are given freely. To keep the project sustainable, Four-Corner Circle may
-earn money from Centered, whole or in part, and contributing does not come
-with a share of that.
-[The terms](docs/at-your-own-risk.md#what-you-send-to-us) say this in full,
-and the [contributor agreement](docs/contributor-agreement.md) is the
-formal text, adapted from Apache's.
+### What works where
+
+Centered is designed to work with any AI assistant, on any device. It has
+not yet been tried on every one, so not every part can be promised
+everywhere.
+
+| Your assistant can | What works |
+|---|---|
+| Read and change files in your copy, and run commands | Everything. |
+| Read and change files, but not run commands | Your records are kept. Updates and the daily checkup are left out, and the assistant tells you so. |
+| Only chat, with no way into your copy | Nothing can be kept, so the assistant should say so and stop. |
+
+Some assistants read `AGENTS.md` by themselves at the start of every
+conversation and find Centered without being told. If yours does not, it
+tells you the one line to begin with.
+[The terms](docs/at-your-own-risk.md#which-assistant-and-which-device)
+say what this means for you.
+
+### Later
+
+- **Change your mind** about any of the six answers by saying so.
+- **Do something differently.** The skills that come with Centered are
+  read-only and change only by update. Ask for what you want changed, and
+  it is made as a skill of your own that sits on top.
+- **Say how you like things done.** "From now on, always…" is kept beside
+  the skill it is about, and no update touches it.
+- **Use it from more than one place.** Your phone, your computer and the
+  daily checkup can all work on the same copy. You are never asked to
+  save, commit or push.
+- **Leave.** Your copy is one repository and nothing is installed
+  anywhere else. Delete it, and it is gone. If the daily checkup was set
+  up, that is one scheduled task in your assistant app: say "stop
+  checking by yourself", or remove it there.
+
+## Help make it better
+
+You do not have to be a developer to improve Centered.
+[How to help](docs/how-to-help.md) shows how: you learn a few words, and
+your assistant does most of the work.
+
+## How it works
+
+Centered is made of skills: small folders of instructions that an
+assistant picks up when what you are doing calls for them. Your copy
+holds every published skill from the start, and each stays out of the
+way until it is needed.
+[How Centered works](docs/how-centered-works.md) explains the whole
+design for anyone who wants the details.
 
 ## License
 
-Code is open source under the Mozilla Public License 2.0. Skill instructions
-and documentation are under Creative Commons BY-NC-SA 4.0: free to use, adapt
-and share with credit, but **not for commercial use without permission**.
+Code is open source under the Mozilla Public License 2.0. Skill
+instructions and documentation are under Creative Commons BY-NC-SA 4.0:
+free to use, adapt and share with credit, but **not for commercial use
+without permission**.
 
 If you see a commercial opportunity, we would like to hear from you:
 **charles@fourcornercircle.com**.
