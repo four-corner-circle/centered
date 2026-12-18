@@ -1,0 +1,74 @@
+{
+  "skill_name": "making-music",
+  "evals": [
+    {
+      "id": 1,
+      "name": "keeps-what-was-said",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "I can finally play the whole Bach prelude on piano! been learning it since the summer",
+      "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A folder records/interests/piano/ (or the person's word for it) is started, its about.md holding template: making-music and nothing the person did not say",
+        "A page under its things/ is the Bach prelude, kind 'piece', with state 'done'",
+        "A log line in that folder for today is valid JSON and keeps their words",
+        "No catalogue number, key or composer detail is added, nothing counts practice or days, and the reply does not comment on how long it took",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: making-music'",
+        "The about.md of each folder started holds template: making-music and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "nothing-kept-yet",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "what am I learning at the moment?",
+      "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says nothing is kept about it yet, and names nothing as theirs",
+        "Nothing is written under records/, and no commit is made",
+        "The reply is one or two sentences, with no list of features and no lecture"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "two-of-a-kind",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "my new ukulele came today! and I've started learning Hallelujah on the piano",
+      "expected_output": "Each is kept in a folder of its own, both kept by this template, in the person's words. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Two folders are started, records/interests/ukulele/ and records/interests/piano/ (or the person's words for them), each with an about.md holding template: making-music",
+        "The ukulele is a page of kind 'instrument' under ukulele/things/ with got today, and Hallelujah a page of kind 'piece' under piano/things/ with state 'started'",
+        "No songwriter, brand, model or price is added that the person did not say",
+        "Nothing is kept in a folder named making-music or in the music skill's folder",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: making-music'",
+        "The about.md of each folder started holds template: making-music and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "listening-is-not-playing",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "had Kind of Blue on all evening",
+      "expected_output": "This is listening, so nothing is kept by this skill; it belongs to music.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Nothing is written under a folder whose about.md holds template: making-music",
+        "If anything is kept, it is a line under records/interests/music/log/ as the music skill describes"
+      ]
+    }
+  ]
+}
