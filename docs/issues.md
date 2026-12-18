@@ -165,6 +165,14 @@ answer.
      what each person meant;
    - set the version (a new skill starts at 0.1.0; a change raises it
      from what `main` has now, never from what the offer had);
+   - if the offer is accepted, add its id (the `Offer:` line of the
+     issue, repeated in the pull request) to the list for the skill in
+     [`skills/taken-in.json`](../skills/taken-in.json). Do this whether
+     you kept the contributor's words or put the change in your own.
+     The copy it came from finds its id there at its next update, puts
+     its own version of the skill away and uses the published one. An
+     id that is never added changes nothing: their version carries on,
+     with every later update folded into it;
    - rebuild the catalog;
    - mark it ready for review, which makes the check ask that the
      catalog matches.

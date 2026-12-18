@@ -54,6 +54,7 @@ arrived, changed or left.
 | `name`, `description` | Copied from the skill's `SKILL.md`. |
 | `type`, `version` | Copied from the skill's metadata (`centered-type`, `version`). |
 | `overrides`, `enhances` | Lists of skill names, copied from the skill's metadata. Left out when empty. |
+| `taken_in` | The ids of offers from people's copies that have become part of this skill, copied from [`skills/taken-in.json`](../skills/taken-in.json), the one list a reviewer adds to by hand. A copy that finds the id of its own offer here puts its own version of the skill away. Left out when empty. |
 | `path` | The skill's folder, from the top of the repository. |
 | `digest` | A fingerprint of the skill's files. See [Digests](#digests). |
 | `pages` | The pages at the top of the repository that a personal copy keeps up to date beside its skills: `AGENTS.md`, `CLAUDE.md` and `INSTALL.md`. Each has its `path` and a `digest` of that one file. |
@@ -111,6 +112,7 @@ the copy was made, and of a newer version of one it holds.
 | `source` | The repository the skill was installed from, or `local` for a user skill. |
 | `digest` | The fingerprint recorded when the skill was installed or last updated. User skills have none: they are yours to change. |
 | `copy_of` | Only in a user skill that is the person's own copy of a published skill: that skill's name, and its version and fingerprint when the copy was last in step with it. The copy's own `version` is the same version. |
+| `offered` | Only in a user skill that was offered to Centered: the id of the offer, the fingerprint of the skill as it was then, and for a whole skill the name it was offered under. Dropped when the person changes the skill afterwards. |
 | `removed` | Names of published skills the person asked to have removed. An update does not bring one back. Left out when empty. |
 | `pages` | The pages that came with the copy, each with the repository it came from and the fingerprint recorded when it arrived or was last updated. |
 

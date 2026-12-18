@@ -51,7 +51,9 @@ build said goes in the pull request when it fails, under "notes". The
 built files are never put on the branch, and the version is left as it
 arrived: two offers would otherwise collide on both. The reviewer raises
 the version and rebuilds the catalog as the last step before merging, one
-pull request at a time. It also notes a new skill with no tests, and
+pull request at a time. An offer carries an id ("Offer: `sha256:...`");
+the reviewer adds it to skills/taken-in.json when the offer is accepted,
+which is how the copy it came from knows. It also notes a new skill with no tests, and
 labels what arrived: "new skill", its kind, and "privacy and security"
 when it touches one of those skills. The checks do not run by themselves
 on a pull request made this way; the pull request says how to start them.
@@ -93,6 +95,7 @@ PLAIN_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 ENDINGS = (".md", ".json", ".jsonl", ".py")
 KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
 MOST_FILES = 60
+OFFER = re.compile(r"^Offer: `(sha256:[0-9a-f]{64})`$", re.MULTILINE)
 MADE_AGAINST = re.compile(r"^Every difference between `[a-z0-9-]+` (\d+\.\d+\.\d+) as published", re.MULTILINE)
 
 
@@ -261,6 +264,11 @@ def main() -> int:
                 git(root, "push", "-q", "origin", branch)
                 if labels:
                     say(f"/repos/{repo}/issues/{number}/labels", token, {"labels": labels})
+                offer = OFFER.search((issue.get("body") or "").replace("\r\n", "\n"))
+                if offer:
+                    notes.append(f"If it is accepted, in its own words or in yours, add `{offer.group(1)}` to the "
+                                 f"list for `{name}` in `skills/taken-in.json` at the last step. That is how the "
+                                 "copy it came from knows, and puts its own version away.")
                 noted = "".join(f"- {note}\n" for note in notes)
                 request = {
                     "title": what, "head": branch, "base": "main", "draft": True,
