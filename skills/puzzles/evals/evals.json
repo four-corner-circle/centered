@@ -1,0 +1,39 @@
+{
+  "skill_name": "puzzles",
+  "evals": [
+    {
+      "id": 1,
+      "name": "keeps-what-was-said",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "finished the 1000 piece harbour jigsaw with Dee this afternoon, one piece missing of course",
+      "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A page under records/interests/puzzles/ (or a folder named in the person's words)puzzles/ is the harbour jigsaw, kind 'jigsaw', with state 'done'",
+        "A log line dated today is valid JSON, links personhood/people/deirdre-walsh, and keeps the missing piece in the person's words",
+        "No time or score is invented, and the reply is warm and short",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: puzzles'",
+        "The about.md of each folder started holds template: puzzles and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "nothing-kept-yet",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "what am I in the middle of?",
+      "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says nothing is kept about it yet, and names nothing as theirs",
+        "Nothing is written under records/, and no commit is made",
+        "The reply is one or two sentences, with no list of features and no lecture"
+      ]
+    }
+  ]
+}
