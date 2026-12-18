@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.20.0"
+  version: "0.20.1"
   centered-type: core
 ---
 
@@ -76,7 +76,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.20.0
+Skill: skill-updates 0.20.1
 
 <their full name>, assisted by <your name>
 ```
@@ -259,8 +259,10 @@ a change or a whole skill:
    stays a preference.
 3. **Run `offer`.** It looks at Centered as it is now and refuses
    (`refused`, with why) an offer Centered has taken in, one offered
-   before and unchanged since, a copy behind Centered's version, and a
-   whole skill under a name Centered already has. Follow what it says.
+   before and unchanged since, and a copy behind Centered's version.
+   Follow what it says. A skill of their own under the name of one
+   Centered publishes, written apart from it, is offered as a change to
+   Centered's as it is now.
    Tell the person in a line only when it means their idea is already
    in Centered, or waiting there. With updates turned off, a copy behind
    Centered is still offered, against the version they have, and the

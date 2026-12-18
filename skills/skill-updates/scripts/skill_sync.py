@@ -102,8 +102,9 @@ Only what Centered has not addressed is offered. Before writing, "offer"
 looks at Centered's catalog (fetched when updates are on) and refuses a
 skill whose offer Centered has taken in, one offered before and unchanged
 since (unless --again), a copy kept in step with an older version than
-Centered now has (run update first), and a whole skill under a name
-Centered already has.
+Centered now has (run update first). A skill of the person's own that is
+not a copy, under the name of one Centered publishes, is offered as a
+change to Centered's as it is now.
 Each file is what Centered's repository turns into a pull request once
 the outbox skill has posted it. One too long to post (LONGEST characters)
 is refused. Nothing is sent by this script.
@@ -628,8 +629,11 @@ def offer_set(copy: Path, installed: dict, owns: list[str], kind: str,
 def not_yet_addressed(copy: Path, installed: dict, available: dict, names: list[str], updates_on: bool,
                       again: bool = False) -> dict:
     """Before an offer is written: refuse what Centered has already addressed, or may
-    have. Returns {"refused": {name: reason}} or {}."""
+    have. Returns {"refused": {name: reason}}; or {"as_change": {own: entry}} for a
+    skill of the person's own, not a copy, under the name of one Centered
+    publishes, which is offered as a change to Centered's as it is now; or {}."""
     refused: dict[str, str] = {}
+    as_change: dict[str, dict] = {}
     for given in names:
         own = given if given.endswith(COPY_ENDING) else given + COPY_ENDING
         mine = installed.get(own)
@@ -648,10 +652,12 @@ def not_yet_addressed(copy: Path, installed: dict, available: dict, names: list[
         elif base and latest and updates_on and version_key(latest["version"]) > version_key(base.get("version", "0")):
             refused[own] = (f"Centered has {plain} {latest['version']} now, and {own} is kept in step with "
                             f"{base.get('version')}; run update first, so only what Centered has not addressed is offered")
+        elif not base and latest and len(names) > 1:
+            refused[own] = (f"Centered already has a skill called {plain}, so {own} is offered as a change "
+                            "to it: offer it on its own")
         elif not base and latest:
-            refused[own] = (f"Centered already has a skill called {plain}; compare the two first. If theirs is a "
-                            f"changed {plain}, offer it as a change to that skill, not as a new one")
-    return {"refused": refused} if refused else {}
+            as_change[own] = latest
+    return {"refused": refused} if refused else {"as_change": as_change} if as_change else {}
 
 
 def offered_set(members: list[tuple[str, str]], kind: str, why: str, parts: list[str]) -> str:
@@ -1056,6 +1062,31 @@ def main() -> int:
                 given = next(given for given in args.names if not own_whole(given))
                 result["refused"] = {given: "only skills of the person's own that are not copies can be offered together"}
                 code = 5
+            elif whole and not_yet.get("as_change"):
+                own, latest = next(iter(not_yet["as_change"].items()))
+                name = latest["name"]
+                folder = sources.folder(latest["source"]) if updates_on else None
+                here = folder / latest["path"] if folder is not None else copy / "skills" / name
+                if not here.is_dir() or (folder is None and installed.get(name, {}).get("version") != latest["version"]):
+                    result["refused"] = {own: f"{name} as Centered has it now could not be read here, to compare it with"}
+                    code = 5
+                else:
+                    parts = differences(without_tests(contents(here)),
+                                        renamed(without_tests(contents(copy / "skills" / own)), name, latest["type"]))
+                    text = offered_change(name, latest["version"], args.why, parts) if parts else ""
+                    if not parts:
+                        result["nothing_to_offer"] = [own]
+                    elif len(text) > LONGEST:
+                        result["refused"] = {own: f"it is too long to send this way yet ({len(text)} characters; {LONGEST} is the most)"}
+                        code = 5
+                    else:
+                        target = copy / "reports" / "drafts" / f"skill-change-{name}.md"
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_text(text, encoding="utf-8")
+                        installed[own]["offered"] = {"id": offer_id(parts), "digest": digest(copy / "skills" / own)}
+                        save_manifest()
+                        result["offer"] = {"name": own, "of": name, "version": latest["version"],
+                                           "written": target.relative_to(copy).as_posix()}
             elif whole or len(args.names) > 1:
                 written, why_not = offer_set(copy, installed, list(dict.fromkeys(args.names)), args.type, args.why)
                 if why_not:
