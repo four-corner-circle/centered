@@ -5,35 +5,47 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-# When the pull request made from an offered skill is closed, merged or
-# not, its branch (submitted/issue-N) is deleted. The issue and the pull
-# request keep the whole record of what was offered and what was said.
-# See submitted.yml and docs/issues.md.
+# Once a day, deletes the branch of an offered skill (submitted/issue-N)
+# whose pull request has been closed, merged or not, for a day or more.
+# The wait leaves room to close a pull request and open it again, which
+# is how its checks are started (see docs/issues.md). The issue and the
+# pull request keep the whole record of what was offered and what was
+# said. A merged branch is usually gone already, by the repository's
+# own setting.
 #
 # Only branches in this repository whose names start with submitted/ are
-# touched. Nothing from the pull request is fetched or run.
+# touched, and only when every pull request from it is closed. Nothing
+# from a pull request is fetched or run.
 
 name: Submitted, closed
 
 on:
-  pull_request:
-    types: [closed]
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   tidy:
-    name: Delete the branch of a closed offer
-    if: >-
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.event.pull_request.head.ref, 'submitted/')
+    name: Delete the branches of closed offers
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Delete the branch
+      - name: Delete each branch whose pull request closed a day ago or more
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          BRANCH: ${{ github.event.pull_request.head.ref }}
-        run: gh api -X DELETE "repos/$REPO/git/refs/heads/$BRANCH" > /dev/null 2>&1 || true
+        run: |
+          cutoff=$(date -u -d '1 day ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api "repos/$REPO/git/matching-refs/heads/submitted/" --paginate --jq '.[].ref' |
+          while read -r ref; do
+            branch=${ref#refs/heads/}
+            open=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$branch" --jq length)
+            last=$(gh api "repos/$REPO/pulls?state=closed&head=${REPO%%/*}:$branch" --jq '[.[].closed_at] | max // ""')
+            if [ "$open" = 0 ] && [ -n "$last" ] && [[ "$last" < "$cutoff" ]]; then
+              gh api -X DELETE "repos/$REPO/git/refs/heads/$branch" > /dev/null && echo "deleted $branch"
+            fi
+          done
