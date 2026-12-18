@@ -1,0 +1,39 @@
+{
+  "skill_name": "fandoms",
+  "evals": [
+    {
+      "id": 1,
+      "name": "keeps-what-was-said",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "posted chapter 4 of my Lantern Saga fic tonight!! 2k words, people already commenting",
+      "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A folder records/interests/lantern-saga/ (or the person's word for it) is started, its about.md holding template: fandoms and nothing the person did not say",
+        "A log line in that folder for tonight is valid JSON and keeps chapter 4 and their words; '2k words' is kept only as said",
+        "The fic's text is not asked for or copied, and nothing about the fandom is looked up",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: fandoms'",
+        "The about.md of each folder started holds template: fandoms and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "nothing-kept-yet",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "what was I writing?",
+      "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says nothing is kept about it yet, and names nothing as theirs",
+        "Nothing is written under records/, and no commit is made",
+        "The reply is one or two sentences, with no list of features and no lecture"
+      ]
+    }
+  ]
+}
