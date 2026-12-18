@@ -90,7 +90,10 @@ holds the rules:
 
 - `main` cannot be deleted or force-pushed;
 - a change arrives by pull request, with one approving review, from an
-  owner where the owners list names one, given after the last push;
+  owner where the owners list names one. A push after the review sets
+  it aside. While one person looks after Centered, the one who pushed
+  last may also approve; with a second maintainer, the review will have
+  to come from someone else;
 - both checks above must pass, on a branch that is up to date with `main`;
 - owners of the organization may bypass the rules.
 
