@@ -1,0 +1,131 @@
+---
+name: birdwatching
+description: "Keeps the person's birdwatching: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it."
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
+metadata:
+  version: "0.1.0"
+  centered-type: interest
+---
+
+# Birdwatching
+
+This is an interest template. The person may keep birdwatching as one
+interest or as several, each an interest of its own with its own folder
+in `records/interests/`, named in their words: `garden-birds`,
+`seabirds`. With no word of their own for it, the folder is
+`birdwatching`. Every folder is kept the way `plain-text-records`
+describes, and all of them the same way. Another one needs nothing set
+up: the first time they mention it, start its folder.
+
+## What it is to them
+
+`about.md`, one page in each folder. When the folder is started it holds
+only `template: birdwatching`, so that whoever reads the records next
+knows this skill keeps it. The rest is that interest in the person's
+words, and how deep they go with it (`depth`), only ever in their own
+words. Both are written only when they say them, and changed only when
+they say something new. Nothing is made up to fill it.
+
+Before starting a folder, check that it is not one they have already,
+under another word. Something new is kept in the folder it most plainly
+fits, or in a new one named for it; nothing is asked first.
+
+## What it keeps
+
+One page each in `<folder>/birds/<id>.md`: a kind of bird. Something the
+log needs to link to that is not theirs gets a page with only its name,
+and is not counted among what they have.
+
+| Field | What goes in it |
+|---|---|
+| `name` | The bird as the person names it: robin, "the little brown one with the stripe". |
+| `first_seen` | When they first saw or heard it, if they say. This is what makes a life list, when they want one. |
+
+Leave out any field they gave nothing for. The body holds the rest, only
+as they said it. With nothing more said, it holds nothing more. Nothing
+is looked up and added: no facts, numbers, prices or history the person
+did not give.
+
+## What happens
+
+One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
+in.
+
+```json
+{"at": "2026-12-15", "what": "heron at the reservoir, stood still for ages", "about": ["interests/birdwatching/birds/grey-heron"], "where": "the reservoir"}
+{"at": "2026-12-16", "what": "two goldfinches at the feeder", "about": ["interests/birdwatching/birds/goldfinch"], "count": "two"}
+```
+
+`at` is when it happened, as exactly as they said and no more. `what` is
+in their words. A field that is not in the table above is kept on a line
+only when they said it.
+
+A bird is kept as they name it. If they are not sure what it was, it is
+kept that way ("maybe a wren"), never settled for them. A number seen is
+kept only when they give one (`count`, in their words). A life list is
+the pages with `first_seen`; its length is said only when they ask how
+many.
+
+## What it leaves out
+
+This skill starts small on purpose. It leaves out identifying a bird
+from a photo or a call (the assistant's own tools do that when asked),
+and sending records to a survey. A further small skill can add counts
+for a garden or a regular walk. No streaks, scores, targets, totals or
+comparisons are kept or offered unless the person asks for one.
+
+## The people and places in it
+
+The people in it by `people` (`with`), a club, shop or museum by
+`organizations`, a place by `locations` when it is installed. Nothing
+about them is copied into this interest. Who and where are read from
+those links.
+
+## Its dates
+
+Something coming up is a plan, kept by `plans` with `about` linking to
+the interest, so it shows with everything else on their day. What
+happened is already dated by `at`.
+
+## Private, and only theirs
+
+- **Private**: what they want kept quiet is marked as `plain-text-records`
+  says for any sensitive record, on the page or the line it is about.
+- **Only theirs**: whether this skill stays in their copy or may one day
+  be offered to Centered, which only the person says.
+
+## When it grows
+
+An interest can grow from something mentioned now and then into a
+special interest they go deep on. Follow their lead, and never push it
+either way.
+
+- **One or several is theirs.** Asked whether they have to keep it all
+  together, the answer is no, in a sentence: any part can be an interest
+  of its own, now or whenever they like. Nothing is set up first.
+- **Splitting.** When they say one is really two ("my coins are British
+  and world"), start a folder for each, move the pages and log lines
+  that belong there, and fix every link to them, in one commit. What
+  they gave no side for stays where it is. Nothing else is renamed.
+- **Joining** is the same, the other way, when they say two are one.
+- **Going deeper.** When the way they talk about one folder needs what
+  this skill leaves out, a small skill of their own can be made for that
+  folder, as `skill-maker` describes. The other folders stay with this
+  skill.
+- **Size is never a problem.** A thousand pages in one folder is fine.
+  A count is said only when they ask for one.
+
+## When they ask
+
+Asked about one, answer from its folder; asked about the whole of it,
+from all of its folders.
+
+- "When did I first see a heron?": `first_seen` on its page.
+- "What did I see at the reservoir?": the lines whose `where` is the reservoir.
+- "What's coming up?": the plans about it.
+
+When nothing is kept yet, say so in a sentence, and invent nothing.
+Answer in a sentence or a short list, in their words.
+
+Commit under the folder's name, such as `garden-birds:`, with this
+skill's `Skill:` line.
