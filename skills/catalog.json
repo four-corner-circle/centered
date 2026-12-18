@@ -13,10 +13,10 @@
     {
       "name": "board-games",
       "type": "interest",
-      "version": "0.1.1",
-      "description": "Keeps the person's board games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up.",
+      "version": "0.2.0",
+      "description": "An interest template that keeps the person's board games, card games and tabletop games as one interest or several, such as card games and war games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up.",
       "path": "skills/board-games",
-      "digest": "sha256:2a4913375a31a4f1c90a1b24352060b68ad18b3f9293b016137e52c8c32c80c3",
+      "digest": "sha256:062949157960330c411083a2befd8614d128933a7f5dced00b1e28013f7d5245",
       "taken_in": [
         "sha256:b35db9e07add181f6f7f0dfee942e0a1270502fb66f8e86c9f9883027c1ac6a8"
       ]

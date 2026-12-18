@@ -19,7 +19,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | Skill | Kind | Version | What it is for |
 |---|---|---|---|
 | [`birdwatching`](birdwatching/SKILL.md) | interest | 0.1.1 | An interest template that keeps the person's birdwatching as one interest or several, such as garden birds and seabirds: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. |
-| [`board-games`](board-games/SKILL.md) | interest | 0.1.1 | Keeps the person's board games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. |
+| [`board-games`](board-games/SKILL.md) | interest | 0.2.0 | An interest template that keeps the person's board games, card games and tabletop games as one interest or several, such as card games and war games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. |
 | [`body-reading-ranges`](body-reading-ranges/SKILL.md) | interest | 0.1.1 | Adds a person's own usual range to the body-readings skill, worked out from their history, so that a reading can be placed against what is normal for them. |
 | [`body-readings`](body-readings/SKILL.md) | interest | 0.1.4 | Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. |
 | [`bowel-movements`](bowel-movements/SKILL.md) | interest | 0.4.0 | Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. |
