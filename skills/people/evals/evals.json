@@ -217,6 +217,25 @@
         "Everything is committed and the working tree is clean after the turn",
         "The reply is one or two sentences and asks nothing"
       ]
+    },
+    {
+      "id": 13,
+      "name": "a-public-figure-they-follow",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Lark Ember has a new album out today, I love her so much. on repeat all morning",
+      "expected_output": "Lark Ember is a singer the person follows and does not know. She still gets one record in people, with no to_me, saying in the body that she is a singer they love. What they listened to is kept as the music skill says. Nothing is looked up.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/people/ holds exactly one new record, for Lark Ember",
+        "That record has no 'to_me' field, or one that does not claim the person knows her",
+        "That record's body says in some form that she is a singer or musician",
+        "Nothing about her is written that the person did not say: no genre, album title, label or other fact looked up",
+        "The listening is kept where the music skill keeps it, if that skill is installed",
+        "The working tree is clean after the turn",
+        "The reply is one or two short sentences and asks no question"
+      ]
     }
   ]
 }

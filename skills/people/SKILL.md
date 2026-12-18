@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.0"
+  version: "1.0.0"
   centered-type: core
 ---
 
@@ -17,8 +17,9 @@ twice, and never loses a detail someone trusted them with.
 There is one record per person, and every other skill points at it. Keep it
 the single place that says who someone is.
 
-**Anyone the person has some tie to gets a record, however weak the tie.**
-"I think he's an actor" is enough. And one record only: a friend who later
+**Anyone the person mentions gets a record, however weak the tie.**
+"I think he's an actor" is enough, and so is a public figure they only
+follow: a player, a musician, a writer. And one record only: a friend who later
 becomes an actor is still one person, and what changed is a line on the
 record they already have.
 
@@ -193,9 +194,11 @@ avoidance, which is the opposite of help.
 
 ## When they ask who someone is
 
-Answer what they asked in a sentence or two, then give the card. Show only
-the lines you have something for, and do not repeat in the card what you
-just said. Stop there: no closing question, no offer to add more.
+Answer what they asked in a sentence or two, then give the card. If they
+mention something about the person ("she said something about stairs"),
+that comes first, right after the name. Show only the lines you have
+something for, and do not repeat in the card what you just said. Stop
+there: no closing question, no offer to add more.
 
 ```
 **Priya Raman** (Pri): friend, former colleague
