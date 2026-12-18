@@ -40,7 +40,8 @@ copy to the file it names under `written`, such as
    public") on that file, and read it yourself. A change written for one
    person can carry their names and words. Reword anything personal in
    the file, in general terms. Their copy stays as they have it.
-2. Commit the file by itself (`skills: prepare a change to offer to
+2. Commit the file, with `manifest.json`, which notes the offer, in a
+   commit of their own (`skills: prepare a change to offer to
    tasks`).
 3. Tell them it is written, in a sentence, and that nothing has left.
 
