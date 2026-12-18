@@ -97,6 +97,8 @@ holds the rules:
   When a second maintainer joins, set the required approvals back to
   one and require review from the owners list, so that every change is
   read by someone other than its author;
+- a pull request is merged with a merge commit, never squashed or
+  rebased, so every commit keeps its own message and names line;
 - both checks above must pass, on a branch that is up to date with `main`;
 - owners of the organization may bypass the rules.
 
