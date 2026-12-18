@@ -126,7 +126,9 @@ from all of its folders.
 - "How much rain this month?": the readings for the month, added up only when they ask.
 - "What's coming up?": the plans about it.
 
-When nothing is kept yet, say so in a sentence, and invent nothing.
+When nothing is kept yet, say so in one sentence and stop there: no
+offer to start keeping it, nothing about what else is kept, and
+nothing invented.
 Answer in a sentence or a short list, in their words.
 
 Commit under the folder's name, such as `weather-station:`, with this

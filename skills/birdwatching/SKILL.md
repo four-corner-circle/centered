@@ -124,7 +124,9 @@ from all of its folders.
 - "What did I see at the reservoir?": the lines whose `where` is the reservoir.
 - "What's coming up?": the plans about it.
 
-When nothing is kept yet, say so in a sentence, and invent nothing.
+When nothing is kept yet, say so in one sentence and stop there: no
+offer to start keeping it, nothing about what else is kept, and
+nothing invented.
 Answer in a sentence or a short list, in their words.
 
 Commit under the folder's name, such as `garden-birds:`, with this
