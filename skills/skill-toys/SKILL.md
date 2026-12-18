@@ -3,7 +3,7 @@ name: skill-toys
 description: "An interest template that keeps each of the person's skill toys as an interest of its own, yo-yo, kendama, juggling, poi, diabolo, spinning tops or whatever they practise with: the toys they have or want, the tricks they are learning or have landed, and what happens, a practice, a first landing, a meetup. Use whenever they mention a skill toy, a trick they are working on or landed, practising, or a meetup or contest, or ask what they are learning, what they have landed, or what toys they have."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -129,7 +129,12 @@ from all of its folders.
 - "What have I landed?": the tricks that are `done`, with `landed` where they gave it.
 - "What's coming up?": the plans about it.
 
-When nothing is kept yet, say so in a sentence, and invent nothing.
+When nothing is kept yet, say so in one sentence and stop there: no
+offer to start keeping it, nothing about what else is kept, and
+nothing invented.
+
+> **You:** Nothing's kept about that yet.
+
 Answer in a sentence or a short list, in their words.
 
 Commit under the folder's name, such as `yo-yo:`, with this skill's
