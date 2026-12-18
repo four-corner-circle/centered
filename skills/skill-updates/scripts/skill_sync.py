@@ -769,6 +769,9 @@ def own_skills(copy: Path, installed: dict, available: dict) -> list[dict]:
     return found
 
 
+SIGNED = "Nothing from my records is in this."  # the line Centered labels an arrival from a copy by
+
+
 def offered_set(members: list[tuple[str, str]], kind: str, why: str, parts: list[str],
                 against: dict[str, str] | None = None) -> str:
     """The plain-text note that holds several skills a person offers together:
@@ -804,6 +807,8 @@ def offered_set(members: list[tuple[str, str]], kind: str, why: str, parts: list
         *about,
         "",
         *parts,
+        "",
+        SIGNED,
     ])
 
 
@@ -829,6 +834,8 @@ def offered_skill(name: str, kind: str, why: str, parts: list[str]) -> str:
         "starting `+` is a line of the file named above it.",
         "",
         *parts,
+        "",
+        SIGNED,
     ])
 
 
@@ -856,6 +863,8 @@ def offered_change(name: str, version: str, why: str, parts: list[str]) -> str:
         "what the change has in its place.",
         "",
         *parts,
+        "",
+        SIGNED,
     ])
 
 
