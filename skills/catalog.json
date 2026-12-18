@@ -35,10 +35,10 @@
     {
       "name": "body-readings",
       "type": "interest",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. Use this skill whenever the person gives a reading (\"hrv was 48 this morning\", \"82.4 kg today\"), shares a screenshot or photo that shows one, corrects one, or asks what a reading was or has been lately. It keeps the number as given, never judges it and gives no medical opinion. It does not work out what is usual for them; a small skill that adds that arrives when it is wanted.",
       "path": "skills/body-readings",
-      "digest": "sha256:6c8c56453f252d8c7cbd5a0c919d2c92f3859a62d3ed54893d1ef2a5010fb147"
+      "digest": "sha256:446e7ee25688838c1e83d943a9e914a80ba778efae11971b681e79ed922ee9f3"
     },
     {
       "name": "bowel-movements",
@@ -223,10 +223,10 @@
     {
       "name": "music",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "An interest template that keeps the music a person listens to, as one interest or several such as jazz or film scores, one line for each time they mention it, so they can look back and answer \"what was that album I had on all of last month?\". Use this skill whenever the person mentions music they heard or put on (\"had Kind of Blue on all week\", \"been listening to a lot of Nina Simone\", \"saw a band at the Old Fire Station on Saturday\"), says what they thought of a song, an album, an artist or a concert, or asks what they have been listening to, when they heard something, or what concerts they have been to. It writes down what they said, asks nothing and looks nothing up. It does not keep playlists, a list of what to hear next, facts about artists, ratings or recommendations.",
       "path": "skills/music",
-      "digest": "sha256:3b8c6d3def65817c6ceece3e34e0b9f5b9916cfa401c3cead9648b40bb4eafa8"
+      "digest": "sha256:989cd3726a8fb5bd0ce6ac97ec9c88b5c5eb92d94247a8a305dfcccd3559618f"
     },
     {
       "name": "native-skill-discovery",
@@ -299,10 +299,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:7acbe535b90dd04e830c07a85e5ea665ecaad905a3b1b7f2faa279645bef4c8c"
+      "digest": "sha256:d9d265621fa51668b8b446d451ac849b6ba0229d8327333d2c34068031ba6808"
     },
     {
       "name": "plans",
