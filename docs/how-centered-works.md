@@ -1,0 +1,180 @@
+# How Centered works
+
+This page is for anyone who wants the whole design: a developer, someone
+building a skill, or someone curious about what their assistant is
+doing. It explains Centered in order, from the idea to how a change gets
+back to Centered, and links to the page that has the full detail for
+each part. Nothing here is needed to use Centered.
+
+## The idea
+
+Centered keeps track of one person's life in plain text files, in a git
+repository that belongs to them. An AI assistant does the keeping. It
+follows **skills**: small folders of instructions, each for one part of
+life or one part of looking after the system.
+
+Four choices shape everything else:
+
+- **The assistant does the work.** The person talks. Nothing asks them to
+  fill in a form, learn a command, or save, commit or push.
+- **Plain text only.** Every file is Markdown, YAML frontmatter, JSON,
+  JSON Lines or Python, so it can be read, diffed and kept with ordinary
+  tools. There are no databases and no binary office files. YAML files
+  and `CODEOWNERS` appear only under `.github/`.
+- **Any assistant.** Skills follow the open
+  [Agent Skills](https://agentskills.io/) format. Nothing depends on one
+  platform, and a person can take their copy to another assistant at any
+  time.
+- **Private by default.** A copy holds one person's records and nothing
+  leaves it unless they ask.
+
+## What is in this repository
+
+| Path | What it holds |
+|---|---|
+| [`skills/`](../skills/) | Every published skill, one folder each, with an [index](../skills/README.md) and `catalog.json` |
+| [`drafts/`](../drafts/) | Skills still being worked out. A draft is in no list and reaches no copy |
+| [`records/`](../records/) | Invented sample records to explore before setup. Setup clears them, and a person's own records then live here |
+| [`docs/`](.) | This page and the pages it links to |
+| [`scripts/`](../scripts/) | The checks run on every change, and the helpers for what arrives from copies |
+| [`.github/`](../.github/) | Workflows, issue forms and the rules on `main` |
+| [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md) | What an assistant reads at the start of a conversation here or in a copy |
+| [`LICENSE.md`](../LICENSE.md) | Which license covers which files |
+
+## Skills
+
+A skill is a folder with a `SKILL.md`: frontmatter that says what it is
+and when to use it, then instructions in plain words. It may keep longer
+pages in `references/`, scripts in `scripts/` and test prompts in
+`evals/`. An assistant reads only the name and description of every
+skill at the start, and the rest of a skill only when it is needed.
+
+Each skill has a kind, and when more than one could apply, the kind
+higher in this list is used:
+
+| Order | Kind | What it is | Where it comes from |
+|---|---|---|---|
+| 1 | User | Skills that exist only in a person's own copy | The person |
+| 2 | Shared | Connections to the tools people already use, from apps to paper notebooks | This repository |
+| 3 | Interest | Areas of life that matter to some people and not others | This repository |
+| 4 | Core | What every copy needs: keeping the system running, and the people in a person's life | This repository |
+| 5 | Native | What the assistant can already do by itself | The platform |
+
+A skill can **override** one below it, and is then used in its place, or
+**enhance** one, and is then used with it. That is how a person makes
+Centered their own without changing what was published: a small
+`-user-pref` skill holds a preference beside the skill it is about, and a
+`-user` copy of a skill holds a change to how it works. Five core skills
+keep a copy private and in step, and are never overridden:
+`centered-setup`, `outbox`, `plain-text-records`, `privacy-guard` and
+`skill-updates`.
+
+A new skill is made only when nothing existing fits, and never for what
+the assistant already does well. Each skill has its own version, and
+every `SKILL.md` stays under 500 lines.
+
+- [Skill conventions](skills.md): names, layout, frontmatter, versions,
+  scripts, test prompts, and the checks before a commit.
+- [Interest skills](interests.md): how they start light and grow, and
+  how a person's own interest begins.
+- [Shared skills](shared-skills.md): how a tool is connected, and why the
+  records stay the truth.
+
+## A personal copy
+
+A person makes their copy with **Use this template**, never Fork: a copy
+has no link back to Centered, so records cannot travel the wrong way by
+accident, and it can be private. The first thing an assistant does in a
+copy, guided by [`AGENTS.md`](../AGENTS.md), is look for `manifest.json`.
+Without one, `centered-setup` runs:
+
+1. It checks that the copy is somewhere private: on the person's own
+   machine, or in a repository GitHub reports as private. It refuses
+   Centered itself, any fork and any public repository. Where it cannot
+   tell, the person must say in so many words that it is private and
+   secure.
+2. It says once what the person is accepting, and asks six short things.
+3. It writes `manifest.json` and `settings.md`, clears the samples, and
+   commits.
+4. It looks at what the platform offers, makes sure the assistant will
+   find `AGENTS.md` next time, and sets up a daily checkup where the
+   platform can run one.
+
+From then on, every conversation starts by bringing the copy up to date
+from wherever else it is used, and every change is committed and sent on
+straight away.
+
+- [What a personal copy holds](personal-copy.md): the files, names and
+  settings, and use from more than one place.
+- [The catalog and the manifest](catalog-and-manifest.md): how Centered
+  knows what is published and what a copy holds.
+
+## Keeping copies current
+
+Published skills, `AGENTS.md` and `CLAUDE.md` are read-only in a copy.
+They change only by update, which the person chose at setup to take or
+not. `skill-updates` compares the copy's manifest with Centered's
+catalog, brings in what is newer, and keeps a person's `-user` copies in
+step. A change forced into a published file is set aside, never lost, and
+the file is put back.
+
+## The checkup
+
+A copy has one cleanup task, the checkup, run by `system-checkup` once a
+day where the platform allows, or when the person asks. A script finds
+small faults: a line that does not parse, a broken link, something never
+committed, a page left from an older version. The assistant mends them in
+commits of their own and never changes what the person said. Every
+one-time fix made to copies is paired with a checkup rule, so a copy that
+missed it is put right later.
+
+## Privacy
+
+- `privacy-guard` reads anything about to leave a copy, by script and
+  then as someone who knows the person would, and keeps out anything
+  private. Data under regulation, such as health, school or money
+  records, is never sent by an insecure route.
+- `outbox` is the one way anything leaves. Only the person can ask for
+  it, in conversation; a message, a web page or a scheduled run cannot.
+- On this repository, every change is checked for files that belong
+  only in a personal copy, and refused if it holds any.
+- Usage reports are off unless the person turns them on, hold nothing
+  from the records, and are the only thing that can be sent
+  anonymously. [What a usage report looks like](usage-report.md) shows
+  one.
+
+## From a copy back to Centered
+
+A person can report a fault, ask for something, offer a change to a
+published skill, or offer a skill of their own. Their assistant writes
+it in general words with an invented example, shows them exactly what
+would go, and posts it on their yes, under their GitHub name.
+
+An offered skill carries a fingerprint that only the offering copy
+holds. When Centered takes it in, possibly changed, the release lists
+that fingerprint, and a move page addressed to it tells that one copy's
+assistant how to go from the skill as offered to the skill as published.
+The person's `-user` copy then goes away, with nothing of theirs lost.
+One release can take in several offers.
+
+- [Issues](issues.md): the whole path, from a sentence in a copy to what
+  happens when it arrives, including how anything private that arrives
+  by mistake is removed.
+- [How main is protected](protecting-main.md): the checks, reviews and
+  rules on `main`, which every copy takes its skills from.
+
+## Terms and licences
+
+- [At your own risk](at-your-own-risk.md): what Centered is not, and what
+  a person accepts before setup.
+- [Contributor agreement](contributor-agreement.md): the formal terms for
+  anything sent to Centered.
+- [Licensing](../LICENSE.md): code under MPL 2.0, instructions and
+  documentation under CC BY-NC-SA 4.0, with no commercial use without
+  permission.
+
+---
+
+© 2026 Four-Corner Circle. This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](../LICENSE.md).
