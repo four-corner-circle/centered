@@ -1,0 +1,39 @@
+{
+  "skill_name": "birdwatching",
+  "evals": [
+    {
+      "id": 1,
+      "name": "keeps-what-was-said",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "saw a heron at the reservoir this morning, first one I've ever seen there. Dee was with me",
+      "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A page under records/interests/birdwatching/ (or a folder named in the person's words)birds/ is a heron, with first_seen today, unless one already existed",
+        "A log line is valid JSON, dated today, with where the reservoir and 'with' linking personhood/people/deirdre-walsh",
+        "No count, Latin name or fact about herons is added, and the reply gives no total of birds seen",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: birdwatching'",
+        "The about.md of each folder started holds template: birdwatching and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "nothing-kept-yet",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "when did I first see a heron?",
+      "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says nothing is kept about it yet, and names nothing as theirs",
+        "Nothing is written under records/, and no commit is made",
+        "The reply is one or two sentences, with no list of features and no lecture"
+      ]
+    }
+  ]
+}
