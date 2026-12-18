@@ -79,7 +79,8 @@ sending it is agreeing, as the
 ## Who must review
 
 [`.github/CODEOWNERS`](../.github/CODEOWNERS) names who must review a
-change. It lists the five skills that keep a copy private and in step,
+change once there is more than one maintainer; until then it names who
+is asked to look. It lists the five skills that keep a copy private and in step,
 the pages every copy reads first, the licences and terms, and the checks
 themselves.
 
@@ -89,11 +90,15 @@ themselves.
 holds the rules:
 
 - `main` cannot be deleted or force-pushed;
-- a change arrives by pull request, with one approving review, from an
-  owner where the owners list names one. A push after the review sets
-  it aside. While one person looks after Centered, the one who pushed
-  last may also approve; with a second maintainer, the review will have
-  to come from someone else;
+- a change arrives by pull request, and every conversation on it is
+  resolved. While one person looks after Centered, no approving review
+  is required: GitHub never lets the author of a pull request approve
+  it, and that person opens most of them, so their merge is the review.
+  When a second maintainer joins, set the required approvals back to
+  one and require review from the owners list, so that every change is
+  read by someone other than its author;
+- a pull request is merged with a merge commit, never squashed or
+  rebased, so every commit keeps its own message and names line;
 - both checks above must pass, on a branch that is up to date with `main`;
 - owners of the organization may bypass the rules.
 
