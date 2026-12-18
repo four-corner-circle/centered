@@ -1,9 +1,9 @@
 ---
 name: video-games
-description: "Keeps the person's video games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next."
+description: "An interest template that keeps the person's video games as one interest or several, such as speedrunning and farming games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.2"
   centered-type: interest
 ---
 
@@ -126,8 +126,24 @@ from all of its folders.
 - "What did I want next?": the games that are `wanted` or `open`.
 - "What's coming up?": the plans about it.
 
-When nothing is kept yet, say so in a sentence, and invent nothing.
+When nothing is kept yet, say so in one sentence and stop there: no
+offer to start keeping it, nothing about what else is kept, and
+nothing invented.
+
+> **You:** Nothing's kept about that yet.
+
 Answer in a sentence or a short list, in their words.
+
+## Gotchas
+
+- **A board game or card game on a screen** is kept by `board-games`
+  when they call it a board game; their word for it decides.
+- **The old machine itself**, its repair or its restoration, is kept by
+  `retro-computing`; the game stays here.
+- **A world they love** beyond the games, its stories, its characters,
+  its fan works, is kept by `fandoms`.
+
+If the skill named is not here, follow `skill-finder`.
 
 Commit under the folder's name, such as `speedrunning:`, with this
 skill's `Skill:` line.

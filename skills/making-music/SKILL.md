@@ -3,7 +3,7 @@ name: making-music
 description: "An interest template that keeps each kind of music the person makes as an interest of its own, an instrument, singing, a band or choir they are in, writing songs, producing tracks or whatever they play: the instruments they have or want, the pieces and songs they are learning or writing, and what happens, a practice, a lesson, a rehearsal, a gig, a song finished. Use whenever they mention playing, singing, practising, a lesson, a rehearsal, a gig or performance, an instrument they got or want, or a piece or song they are learning or writing, or ask what they are learning, what they can play, or what is coming up. Music they listen to is kept by `music`."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -134,7 +134,12 @@ from all of its folders.
 - "What can I play?": the pieces that are `done`, in their words.
 - "What's coming up?": the plans about it.
 
-When nothing is kept yet, say so in a sentence, and invent nothing.
+When nothing is kept yet, say so in one sentence and stop there: no
+offer to start keeping it, nothing about what else is kept, and
+nothing invented.
+
+> **You:** Nothing's kept about that yet.
+
 Answer in a sentence or a short list, in their words.
 
 ## Gotchas
@@ -143,6 +148,9 @@ Answer in a sentence or a short list, in their words.
   and did not play in, or an album they had on is kept by `music`. If
   that skill is not here, follow `skill-finder`.
 - **A gig they play is theirs here**; a gig they only went to is `music`.
+- **A sport played to music**, a marching band that competes or a dance
+  team, is kept here for the music and by `sports-playing` for the
+  sport, as they talk about it.
 
 Commit under the folder's name, such as `guitar:`, with this skill's
 `Skill:` line.

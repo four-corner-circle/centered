@@ -1,9 +1,9 @@
 ---
 name: birdwatching
-description: "Keeps the person's birdwatching: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it."
+description: "An interest template that keeps the person's birdwatching as one interest or several, such as garden birds and seabirds: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -124,7 +124,12 @@ from all of its folders.
 - "What did I see at the reservoir?": the lines whose `where` is the reservoir.
 - "What's coming up?": the plans about it.
 
-When nothing is kept yet, say so in a sentence, and invent nothing.
+When nothing is kept yet, say so in one sentence and stop there: no
+offer to start keeping it, nothing about what else is kept, and
+nothing invented.
+
+> **You:** Nothing's kept about that yet.
+
 Answer in a sentence or a short list, in their words.
 
 Commit under the folder's name, such as `garden-birds:`, with this

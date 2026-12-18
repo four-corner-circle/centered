@@ -1,9 +1,9 @@
 ---
 name: trains
-description: "Keeps the person's interest in trains and railways: the lines, trains and models they care about, and what happens with them, a ride, a sighting, a model built or run. Use whenever they mention a train, a railway line, a station, trainspotting or a model railway, or ask what they have ridden, seen or built lately, or what is coming up."
+description: "An interest template that keeps the person's trains and railways as one interest or several, such as model railway and trainspotting: the lines, trains and models they care about, and what happens with them, a ride, a sighting, a model built or run. Use whenever they mention a train, a railway line, a station, trainspotting or a model railway, or ask what they have ridden, seen or built lately, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -126,7 +126,12 @@ from all of its folders.
 - "What's on the layout?": the models with `got` and no `until`.
 - "What's coming up?": the plans about it.
 
-When nothing is kept yet, say so in a sentence, and invent nothing.
+When nothing is kept yet, say so in one sentence and stop there: no
+offer to start keeping it, nothing about what else is kept, and
+nothing invented.
+
+> **You:** Nothing's kept about that yet.
+
 Answer in a sentence or a short list, in their words.
 
 Commit under the folder's name, such as `model-railway:`, with this

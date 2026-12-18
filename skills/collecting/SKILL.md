@@ -3,7 +3,7 @@ name: collecting
 description: "An interest template that keeps each of the person's collections as an interest of its own: stamps, coins, cards, minerals, vintage tech or whatever they collect, each thing in it, what they are still after, and what happens, a find, a swap, a sale. Use whenever they mention collecting, adding to or trading from a collection, a find at a market or fair, or ask what they have, where something came from, or what they are still after."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -127,8 +127,23 @@ from all of its folders.
 - "What am I still after?": the items that are `wanted`, in every collection or the one they name.
 - "What's coming up?": the plans about it.
 
-When nothing is kept yet, say so in a sentence, and invent nothing.
+When nothing is kept yet, say so in one sentence and stop there: no
+offer to start keeping it, nothing about what else is kept, and
+nothing invented.
+
+> **You:** Nothing's kept about that yet.
+
 Answer in a sentence or a short list, in their words.
+
+## Gotchas
+
+- **Sets they build** are kept by `building-sets`, and **machines they
+  repair or run** by `retro-computing`. A collection of either, kept to
+  have, stays here; their word for it decides.
+- **Things from a world they love**, kept for that love, can be kept by
+  `fandoms` when they talk about the world more than the things.
+
+If the skill named is not here, follow `skill-finder`.
 
 Commit under the folder's name, such as `stamps:`, with this skill's
 `Skill:` line.
