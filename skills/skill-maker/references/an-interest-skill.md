@@ -98,3 +98,11 @@ Commit under `<interest>:` with this skill's `Skill:` line.
 A published interest has the same parts, with its plain name (no
 `-user`), `centered-type: interest`, and the license line every
 published skill carries.
+
+A published interest can also be an **interest template**: one skill
+for any number of the person's interests of one kind, each in a folder
+of its own named in their words, each folder's `about.md` holding
+`template: <the skill>`. `collecting` is the example: stamps and coins
+are two interests to the person, kept the same way. A small skill of
+the person's own for one of them (`stamps-user`) is named for that
+folder and comes first there; the other folders stay with the template.

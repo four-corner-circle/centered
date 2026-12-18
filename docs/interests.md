@@ -38,6 +38,37 @@ records/interests/stamps/
 Nothing has to be chosen or set up. The person says "picked up a 1935
 Silver Jubilee set today" and it is kept.
 
+## Interest templates: one skill, many interests
+
+Some interests come in kinds. One person collects stamps and coins, and
+to them those are two interests, each with its own name, its own
+`about.md`, its own things and its own log. An **interest template** is
+a published interest skill written for that: it keeps any number of
+the person's interests of one kind, each in a folder of its own named
+in their words.
+
+```
+records/interests/
+├── stamps/
+│   ├── about.md     template: collecting
+│   ├── items/
+│   └── log/
+└── coins/
+    ├── about.md     template: collecting
+    ├── items/
+    └── log/
+```
+
+Using it a second time needs nothing set up. The first time a coin comes
+up, `coins/` is started, with `template: collecting` on its `about.md`,
+and kept the same way as `stamps/`. So any assistant reading the copy
+knows which skill keeps which folder: the skill named for the folder,
+if there is one, and otherwise the template its `about.md` names.
+
+`collecting` is the first interest template. When one of the interests grows needs of its own, a small skill of the
+person's own is made for that one folder (`stamps-user`), and the other
+folders stay with the template.
+
 **A special interest** is one a person goes deep on. It is the person's
 own phrase, and it changes nothing about how records are kept. What
 changes is that skills start to gather round it: a small skill of their
