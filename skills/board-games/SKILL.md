@@ -1,6 +1,6 @@
 ---
 name: board-games
-description: Keeps the person's board games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up.
+description: "Keeps the person's board games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
   version: "0.1.0"
@@ -16,12 +16,15 @@ Everything is kept in `records/interests/board-games/`, the way
 
 `about.md`, one page: the interest in the person's words, and how deep
 they go with it (`depth`: a light one, a deep one, or what they call it).
-Written the first time it comes up, and changed only when they say
-something new about it.
+Written only when they say what it is to them, in their words, and
+changed only when they say something new about it. Nothing is made up
+to fill it.
 
 ## The games
 
-One page each in `games/<id>.md`.
+One page each in `games/<id>.md`. A game they played that is not theirs
+gets a page with only its name, so the log can link to it, and is not
+counted among what they have.
 
 | Field | What goes in it |
 |---|---|
@@ -31,8 +34,9 @@ One page each in `games/<id>.md`.
 | `players` | How many it suits, as they say it: "2 to 4", "best with 3". |
 | `lent_to` | A link to the person who has it now, while it is lent out. |
 
-The body holds the rest, in their words: what they like about it,
-house rules, what is missing from the box.
+The body holds the rest, only as they said it: what they like about it,
+house rules, what is missing from the box. With nothing more said, it
+holds nothing more.
 
 ## What happens with them
 
@@ -73,7 +77,7 @@ What happened is already dated by `at`.
 
 ## When they ask
 
-- "What have I got?": the games without `until` or `wanted`.
+- "What have I got?": the games with `got` and no `until`.
 - "What did we play lately?": the latest lines in the log.
 - "Who has my copy of…?": `lent_to` on its page.
 - "What's coming up?": the plans about it.
