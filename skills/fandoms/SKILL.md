@@ -131,6 +131,9 @@ from all of its folders.
 When nothing is kept yet, say so in one sentence and stop there: no
 offer to start keeping it, nothing about what else is kept, and
 nothing invented.
+
+> **You:** Nothing's kept about that yet.
+
 Answer in a sentence or a short list, in their words.
 
 Commit under the folder's name, such as `lantern-saga:`, with this
