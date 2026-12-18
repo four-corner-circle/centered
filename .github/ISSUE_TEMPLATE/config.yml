@@ -5,8 +5,9 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-# A plain issue with no form stays allowed: the link a copy's outbox
-# makes opens one, with the text the person agreed to and nothing else.
+# There are no forms. An issue is written in a person's copy, by the
+# outbox skill, and arrives as plain text. This only adds a link for
+# reporting a security fault privately.
 
 blank_issues_enabled: true
 contact_links:

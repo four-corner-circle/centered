@@ -133,7 +133,7 @@ helping one of them.
 |---|---|
 | `not yet read` | Nobody here has read it yet. Put on every new issue as it arrives; take it off when you have read it |
 | `may hold private details` | The arrival check held its text back. Read it before anything else |
-| `fault`, `idea` | What kind of thing it is. From the form, or from its headings |
+| `fault`, `idea` | What kind of thing it is, from its headings |
 | `from-a-copy` | It was written in someone's copy and sent through their outbox. Put on when it ends the way an outbox item ends |
 | `core`, `interest`, `shared` | The kind of skill it is about. More than one may apply |
 | `new skill` | It asks for a skill that does not exist |
@@ -143,15 +143,6 @@ helping one of them.
 A copy sets `priority: highest` only, and only when it can. Every other
 label is put on here: the first four rows by the arrival check, the rest
 by a person.
-
-### Forms, for someone writing by hand
-
-Someone who opens a new issue by hand is offered two forms, "Something
-went wrong" and "An idea". Each asks for the skill and its version and
-the same parts a copy writes, and says at the top that the page is
-public and nothing from their records belongs on it. A plain issue with
-no form stays allowed, because the link a copy's outbox makes opens
-one, with the text the person agreed to and nothing added.
 
 ### A security fault
 
