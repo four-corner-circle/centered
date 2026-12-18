@@ -167,8 +167,8 @@ comment, a change to a skill, a new skill or a pull request:
 
 The formal text of this is the
 [contributor agreement](contributor-agreement.md), which is adapted from
-the Apache Software Foundation's contributor agreement, the one most
-open projects use.
+the Apache Software Foundation's contributor agreement, a widely used
+one.
 
 ## Your copy, and what you build
 

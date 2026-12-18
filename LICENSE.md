@@ -22,6 +22,11 @@ to them however they are used: read by a person, loaded by an assistant,
 or built into another product. Only the scripts a skill carries are under
 MPL 2.0.
 
+**Using your own copy is not commercial use.** Keeping your own life in
+your own copy, including your own work, is what Centered is for.
+Selling Centered or its skills, offering them as a service to others, or
+building them into a product is commercial use, and needs permission.
+
 If a file states a different license inside it, that statement wins for that
 file.
 

@@ -7,10 +7,14 @@
 #
 # There are no forms. An issue is written in a person's copy, by the
 # outbox skill, and arrives as plain text. This only adds a link for
-# reporting a security fault privately.
+# reporting a security fault privately, and one to the contributor
+# agreement, which posting here agrees to.
 
 blank_issues_enabled: true
 contact_links:
+  - name: Before you post, the contributor agreement
+    url: https://github.com/four-corner-circle/centered/blob/main/docs/contributor-agreement.md
+    about: Posting an issue or a comment here means you agree to it. Its first lines link to the plain-language version.
   - name: A security fault, or something private that became public
     url: https://github.com/four-corner-circle/centered/security/advisories/new
     about: Please do not report these in public. This opens a private report that only the people who look after Centered can read.

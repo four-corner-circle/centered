@@ -9,7 +9,8 @@ to be used with the Four-Corner Circle Method. It is a cognitive
 prosthetic: support for executive function, built by a person with AuDHD
 and developed through that lens, and shared so anyone can use it.
 
-Centered is in pre-release.
+Centered is in pre-release: things may change, [the terms](docs/at-your-own-risk.md)
+are a first draft, and it is meant for adults deciding for themselves.
 
 ## What to expect
 
@@ -26,6 +27,8 @@ Centered is in pre-release.
   attention.
 - **Your data is private and yours.** Everything is kept as plain text
   that you can read without Centered. Nothing is shared unless you ask.
+  What you say to your assistant is still handled by the company that
+  provides it, under its own terms.
 - **It works with the assistant you choose.** Centered is built from
   skills in the open [Agent Skills](https://agentskills.io/) format, so
   the same skills can work on many assistants. If you move to another
@@ -37,7 +40,7 @@ Centered is in pre-release.
 
 - An AI assistant that can **read and change files in a folder** and,
   best of all, **run commands** there. Most coding assistants and desktop
-  assistant apps can.
+  assistant apps can. One that can may need a paid plan.
 - **git** and **Python 3.9 or later** on the computer the assistant
   works on. Many already have both, and your assistant can check for
   you.

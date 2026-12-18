@@ -6,8 +6,8 @@ The plain-language version is there. If the two ever differ, this page
 is the one that counts.
 
 It is adapted from the Apache Software Foundation's Individual
-Contributor License Agreement, version 2.2, the agreement most open
-projects of this kind use. What was changed is listed
+Contributor License Agreement, version 2.2, a widely used contributor
+agreement. What was changed is listed
 [at the end](#what-was-changed-from-the-apache-agreement).
 
 Centered is in pre-release. This agreement is a first draft and has not
@@ -62,14 +62,10 @@ payment or to a share of any revenue from the Work.
    "Contribution" shall mean any original work of authorship, including
    any modifications or additions to an existing work, that is
    intentionally submitted by You to Four-Corner Circle for inclusion
-   in, or documentation of, Centered or any other product owned or
-   managed by Four-Corner Circle (the "Work"). For the purposes of this
-   definition, "submitted" means any form of electronic, verbal, or
-   written communication sent to Four-Corner Circle or its
-   representatives, including but not limited to communication on
-   electronic mailing lists, source code control systems, and issue
-   tracking systems that are managed by, or on behalf of, Four-Corner
-   Circle for the purpose of discussing and improving the Work, but
+   in, or documentation of, Centered (the "Work"). For the purposes of
+   this definition, "submitted" means posted as an issue, a comment or
+   a pull request on the four-corner-circle/centered repository,
+   including by an assistant from a copy of Centered on Your yes, but
    excluding communication that is conspicuously marked or otherwise
    designated in writing by You as "Not a Contribution."
 
@@ -146,6 +142,9 @@ payment or to a share of any revenue from the Work.
   "Four-Corner Circle", and "software distributed by the Foundation"
   became "the Work distributed by Four-Corner Circle", since Centered is
   mostly instructions and documentation.
+- "Contribution" covers only what is posted to the Centered repository,
+  as an issue, a comment or a pull request, and only for Centered. The
+  Apache text also covers other products and any other communication.
 - The form for a name, address and signature was removed. Agreement is
   by sending a Contribution, as set out above.
   From a copy of Centered, a person is asked once, the first time
