@@ -10,11 +10,14 @@
 # branch and opens a draft pull request for a person here to review. See
 # scripts/submission.py and docs/issues.md.
 #
-# This runs as it stands on main and fetches main only. The issue is
+# This runs as it stands on main and fetches main and its history only. The issue is
 # somebody else's writing: it is read as text from the event file and
 # written to files under skills/NAME/ and nowhere else. Nothing in it is
 # put into a command, and nothing in it is run. The catalog is built with
-# the offered skill in it, which reads its files and runs none of them.
+# the offered skill in it, which reads its files and runs none of them;
+# the built files are not kept. A change that no longer applies to main
+# is put on a branch that starts where the skill was at the version the
+# change was made against, which is why the history is fetched.
 # It may write to the repository only so that it can push that branch.
 
 name: Submitted
@@ -41,6 +44,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          fetch-depth: 0
       - name: Install what builds the catalog
         run: |
           python3 -m venv "$RUNNER_TEMP/tools"

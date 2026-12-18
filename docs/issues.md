@@ -126,13 +126,14 @@ answer.
 1. **What has been done by the time you look.** The issue was searched
    for private details. Every file is inside `skills/NAME/` and is
    plain text. The catalog was built with the skill in it, which checks
-   it has a version, the license line and a known kind, and the built
-   files are on the branch. The issue carries `new skill` when it is
+   it has a version, the license line and a known kind. The built
+   files are not on the branch, and the version is as it arrived. The issue carries `new skill` when it is
    one, its kind, and `privacy and security` when it touches a skill
    that keeps a copy private. Anything the build or the look-over
    found is listed in the pull request, or in the comment that gives
    the link to open one.
-2. **If there is no pull request yet**, open one from that link. The
+2. **If there is no pull request yet**, open one from that link, as a
+   draft. The
    checks start by themselves on one a person opened. On one the
    workflow opened they do not: close it and open it again.
 3. **Read every line as someone else's writing**, the scripts and tests
@@ -152,10 +153,22 @@ answer.
    out `evals/`, since sample data made in a copy is where a real
    detail slips in most easily. Write its tests on the branch, with
    invented data, run them in a sample copy and read what comes out.
-6. **Settle the details on the branch**: the name, the kind, the
-   version (a new skill starts at 0.1.0; a change raises it), and the
-   catalog rebuilt if anything changed.
-7. **Give a clear answer, with a kind word either way.**
+6. **Settle the name and the kind on the branch.** Leave the version
+   and the catalog alone for now. While the pull request is a draft,
+   the check only asks that the catalog can be built.
+7. **Finish one pull request at a time.** Several people may offer
+   changes to one skill, each made against the version they had. A
+   change that no longer applies to `main` arrives on a branch that
+   starts from the version it was made against. For the one you are
+   finishing, and only when no other is at this step:
+   - bring `main` into the branch and settle what conflicts, keeping
+     what each person meant;
+   - set the version (a new skill starts at 0.1.0; a change raises it
+     from what `main` has now, never from what the offer had);
+   - rebuild the catalog;
+   - mark it ready for review, which makes the check ask that the
+     catalog matches.
+8. **Give a clear answer, with a kind word either way.**
    - **Accepted**, as an interest, a shared or a core skill: merge,
      keeping the contributor as the author of their commit. The issue
      closes with the pull request. Say thank you, and what it was
@@ -163,7 +176,7 @@ answer.
    - **Not this time:** say why in a sentence or two, and that the
      skill goes on working in their own copy exactly as before. Close
      the pull request and the issue.
-8. **Credit.** The commit that carries the skill is in the
+9. **Credit.** The commit that carries the skill is in the
    contributor's GitHub name, and stays so when merged. Their name is
    on the issue and the pull request. Nothing else is promised.
 
