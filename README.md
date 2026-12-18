@@ -1,8 +1,9 @@
 # Centered
 
-Centered keeps track of your life so you don't have to hold it all in
-your head. You talk to an AI assistant the way you would jot a note, and
-Centered keeps what matters, in plain text that is yours.
+Executive-function support for neurodivergent people. You talk to an AI
+assistant the way you would jot a note, and it remembers the tasks,
+people, plans and interests, privately, in files that stay yours. You
+don't have to hold it all in your head.
 
 It is the reference implementation of the Four-Corner Circle System, made
 to be used with the Four-Corner Circle Method. It is a cognitive

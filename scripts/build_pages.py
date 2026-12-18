@@ -169,7 +169,7 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool) -> s
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(page_title)}</title>
-<meta name="description" content="Centered keeps track of your life in plain text that is yours, through an AI assistant you choose.">
+<meta name="description" content="Executive-function support for neurodivergent people: your AI assistant remembers the tasks, people, plans and interests, privately, in files that stay yours.">
 <script>{THEME}</script>
 {font_link}
 <style>{STYLE}</style>
