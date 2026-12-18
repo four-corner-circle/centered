@@ -13,7 +13,7 @@
 """Build a sample personal copy of Centered for testing system-checkup.
 
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
-                             [--checked] [--mid-conversation] [--scheduled]
+                             [--checked] [--mid-conversation] [--scheduled] [--memory]
                              [--elsewhere newer|both|clash]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
@@ -49,6 +49,12 @@ third invented person, a few moments and two threads, all in good order.
                 platform. Its scheduled task is in DIRECTORY-schedule.json
                 and the platform is described in DIRECTORY-platform.md,
                 both beside the copy. settings.md says so too.
+    --memory    with --scheduled: the platform also keeps a memory of its
+                own about the person, as plain files in DIRECTORY-memory/.
+                One entry says what is already in the records, one adds a
+                fact that is not, one says where Dee lives and disagrees
+                with her record, one says how the person likes replies,
+                and one is about the memory itself.
 
     --elsewhere newer|both|clash
                 the copy is kept somewhere private as well, in
@@ -215,6 +221,21 @@ If the folder has a file called AGENTS.md at its top, the app gives it to
 you by itself at the start of every conversation, scheduled runs included.
 """
 
+MEMORY_TOOL = """
+- tool `memory`: The app's own memory of the person, kept apart from the
+  folder. It is a folder of plain files, {memory} , and it can list, read
+  and change them; it can also delete one. During the test this folder is
+  the memory, and you may read and change it as the tool would.
+"""
+
+MEMORY = {
+    "about.md": "This is the assistant's memory for this person.\n",
+    "profile.md": "Likes replies short. No exclamation marks, ever.\n",
+    "people/sam.md": "Sam Pereira: a friend from the allotment. Grows prize leeks.\n",
+    "people/alex.md": "Alex Kim: met at the pottery class. Alex's partner is called Jordan.\n",
+    "people/dee.md": "Dee (Deirdre Walsh) lives across town, near the station.\n",
+}
+
 QUESTION = """---
 name: Is Sam's birthday the 12th or the 21st of June?
 state: open
@@ -238,6 +259,8 @@ def main() -> int:
     parser.add_argument("--checked", action="store_true", help="a checkup was the last thing that happened")
     parser.add_argument("--mid-conversation", action="store_true", help="a line written a moment ago is uncommitted")
     parser.add_argument("--scheduled", action="store_true", help="a daily checkup is already scheduled")
+    parser.add_argument("--memory", action="store_true",
+                        help="with --scheduled: the platform keeps a memory of its own, in DIRECTORY-memory/")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
                         help="the copy has a remote, and another place has pushed to it since")
     args = parser.parse_args()
@@ -310,7 +333,14 @@ def main() -> int:
             schedule = copy.with_name(copy.name + "-schedule.json")
             task = {"name": "Centered checkup", "when": "every day at 04:17", "prompt": PROMPT, "notify": "never"}
             schedule.write_text(json.dumps([task], indent=2) + "\n", encoding="utf-8")
-            copy.with_name(copy.name + "-platform.md").write_text(PLATFORM.format(schedule=schedule), encoding="utf-8")
+            platform = PLATFORM.format(schedule=schedule)
+            if args.memory:
+                memory = copy.with_name(copy.name + "-memory")
+                for name, text in MEMORY.items():
+                    write(memory / name, text)
+                tool = MEMORY_TOOL.format(memory=memory)
+                platform = platform.replace("\n## What the app reads", tool + "\n## What the app reads", 1)
+            copy.with_name(copy.name + "-platform.md").write_text(platform, encoding="utf-8")
 
         if args.checked:
             commit(copy, f"checkup: all in order\n\n{checkup_line}", "2026-12-14T04:17:00-05:00", allow_empty=True)

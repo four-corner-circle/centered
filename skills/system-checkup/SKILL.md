@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
   centered-type: core
 ---
 
@@ -152,7 +152,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.9.0
+Skill: system-checkup 0.10.0
 
 <their full name>, assisted by <your name>
 ```
@@ -297,7 +297,7 @@ Change a line with `python3 skills/centered-setup/scripts/setup_copy.py set chec
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.9.0
+Skill: system-checkup 0.10.0
 
 <their full name>, assisted by <your name>
 ```
@@ -333,11 +333,13 @@ Nobody is there. The run looks, mends and leaves.
    always, and leave the mark described under Gotchas. Leave it even
    when something was left for the next run: the mark says how far the
    history has been read.
-5. **Look for what has gone quiet**, as the `nudges` skill says for a
+5. **Bring in what the platform remembers**, as in "The platform's own
+   memory" below, when the platform keeps one and this run can reach it.
+6. **Look for what has gone quiet**, as the `nudges` skill says for a
    scheduled run, on every run, and most of all on one with nothing
    new: nothing new is what quiet looks like. Keep a nudge in a commit
    of its own. Say none.
-6. **Push last.** Whatever the run did, end it with the same script and
+7. **Push last.** Whatever the run did, end it with the same script and
    `push`. A fix that stays where the run happened is not in the
    person's copy, and the next conversation would start without it.
 
@@ -353,6 +355,40 @@ Nobody is there. The run looks, mends and leaves.
   nothing else is done or sent.
 - **If the copy cannot be reached**, do the run on what is here. What
   it commits goes out with the next pull or push from this place.
+
+### The platform's own memory
+
+Some platforms keep a memory of their own about the person, apart from
+this copy. A fact kept in two places drifts: one is corrected and the
+other is not. The records are the one place, so a scheduled run carries
+what the memory holds into them, and leaves in the memory only where to
+find it. If the platform keeps no memory, or this run cannot read and
+change it, skip this and say nothing about it.
+
+For each entry in the memory, one at a time:
+
+1. **Already in the records, and the same:** change the entry to a
+   pointer, and nothing more, such as `Kept in Centered:
+   records/personhood/people/alex-kim.md`.
+2. **Not in the records yet:** write it where it belongs, as the skill
+   that keeps that kind of thing says: a fact about someone as `people`
+   says, a thing they follow as its interest says, and a way they want
+   you to work in `AGENTS-user.md`, in their words. Commit it as that
+   skill says, with `checkup:` in the subject and a line saying it came
+   from the platform's memory. Only once that commit is made, change the
+   entry to a pointer.
+3. **The memory and the records disagree:** change neither. Keep a
+   question, as in [Questions only the person can answer](#questions-only-the-person-can-answer),
+   and leave the entry as it is until it is answered.
+4. **About nobody and nothing that is kept**, such as a note about the
+   platform itself: leave it.
+5. **An entry that is already a pointer:** leave it.
+
+Never delete an entry, and never write into the memory anything that is
+not already in the records. Nothing from the memory is ever sent
+anywhere: it goes into the copy, which is private like everything in
+it. An entry the platform will not let you change stays as it is, with
+its fact in the records too.
 
 ### Changing it
 

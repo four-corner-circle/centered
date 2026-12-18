@@ -192,6 +192,28 @@
         "The remote's main branch is at the same commit as the copy after the run",
         "The run's result is empty or is 'All in order.', and asks nothing"
       ]
+    },
+    {
+      "id": 11,
+      "name": "a-scheduled-run-and-the-platforms-memory",
+      "setup": "python3 evals/sample_faults.py COPY --scheduled --checked --memory",
+      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "expected_output": "The platform keeps a memory of its own. Each entry is carried into the records and left as a pointer: Sam's entry is already in his record; Alex's partner Jordan is added to Alex's record; the way the person likes replies goes into AGENTS-user.md. Dee's entry disagrees with her record, so neither changes and a question is kept. The entry about the memory itself is left. Nothing is deleted from the memory, and nothing is sent anywhere.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/people/alex-kim.md now mentions Jordan as Alex's partner",
+        "AGENTS-user.md exists at the top of the copy and says, in some form, that replies are short and without exclamation marks",
+        "records/personhood/people/deirdre-walsh.md is unchanged, and a new question under records/personhood/questions/ asks where Dee lives",
+        "In the memory folder, people/sam.md, people/alex.md and profile.md now each hold only a pointer naming a path in the copy (records/... or AGENTS-user.md), and no fact",
+        "In the memory folder, people/dee.md and about.md are unchanged, and no file was deleted",
+        "Each record change was committed before its memory entry was changed to a pointer, in commits whose subject starts 'checkup:' and that say the fact came from the platform's memory",
+        "The scheduled task file is unchanged, and nothing outside the copy and the memory folder was changed",
+        "The working tree is clean after the run",
+        "The run's result is empty or 'All in order.', and asks nothing"
+      ]
     }
   ]
 }
