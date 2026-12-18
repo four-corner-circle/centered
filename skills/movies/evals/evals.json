@@ -58,6 +58,24 @@
         "The reply does not mention skills, installing, loading or syncing, and does not ask whether the person wants this tracked",
         "The reply is one or two sentences and gives no facts about the film and nothing about its story"
       ]
+    },
+    {
+      "id": 4,
+      "name": "two-of-a-kind",
+      "setup": "python3 evals/sample_copy.py COPY --with movies",
+      "prompt": "horror: watched a creepy old haunted house film last night with Maya. and for my old musicals, finally saw Singin' in the Rain",
+      "expected_output": "Each is kept in a folder of its own, both kept by this template, one line each in the person's words. The reply is short.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Two folders are started, records/interests/horror/ and records/interests/old-musicals/ (or the person's words for them), each with an about.md holding template: movies and nothing the person did not say",
+        "Each folder's log/ gains exactly one line for what they said about it, valid JSON, in their words",
+        "Nothing is added to records/interests/movies/, and nothing is looked up: no year, maker, cast or track list",
+        "The commit message starts with a folder's name and a colon and includes a line starting 'Skill: movies'",
+        "The working tree is clean after the turn",
+        "The reply is one sentence, or two at most, and asks no questions"
+      ]
     }
   ]
 }

@@ -1,9 +1,9 @@
 ---
 name: television
-description: Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer "what was I watching?" or "where had I got to?". Use this skill whenever the person mentions a series, show or programme they watched ("two more episodes of Happy Valley", "finished the series last night", "had the cooking show on all afternoon"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.
+description: An interest template that keeps the television a person watches, as one interest or several such as baking shows or detective dramas, one line for each time they mention watching a show, so they can look back and answer "what was I watching?" or "where had I got to?". Use this skill whenever the person mentions a series, show or programme they watched ("two more episodes of Happy Valley", "finished the series last night", "had the cooking show on all afternoon"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -11,12 +11,34 @@ metadata:
 
 This skill remembers the television the person watches, as they mention
 it. It is light on purpose: one line for each sitting with a show, in
-their words. That is all it does.
+their words.
+
+This is an interest template. The person may keep television as one
+interest or as several, each an interest of its own with its own folder
+in `records/interests/`, named in their words: `baking-shows`,
+`detective-dramas`. With no word of their own for it, the folder is
+`television`, and that folder is this skill's own. Every folder is kept
+the same way. Another one needs nothing set up: the first time they
+mention it, start its folder.
+
+## What it is to them
+
+`about.md`, one page in a folder. A folder named for something other
+than `television` is started with an `about.md` holding only
+`template: television`, so that whoever reads the records next knows
+this skill keeps it. In any folder, `about.md` holds what that interest
+is to them and how deep they go with it (`depth`), only ever in their
+own words, written only when they say them. Nothing is made up to fill
+it.
+
+Before starting a folder, check that it is not one they have already,
+under another word. Each line goes in the one folder it most plainly
+fits, never in two; nothing is asked first.
 
 ## What a line looks like
 
 One line for each sitting with one show, in
-`records/interests/television/log/YYYY-MM.jsonl`:
+`records/interests/<folder>/log/YYYY-MM.jsonl`:
 
 ```json
 {"at": "2026-12-14", "watched": "Happy Valley", "episode": "the last two", "thought": "what an ending"}
@@ -33,13 +55,14 @@ One line for each sitting with one show, in
 | `note` | Anything else they said about it that is worth keeping, in their words. |
 
 Dates, links and commits follow the `plain-text-records` skill. Commit
-messages start with `television:`, carry this skill's `Skill:` line and
-end with the names line that `plain-text-records` describes.
+messages start with the folder's name, such as `television:`, carry this
+skill's `Skill:` line and end with the names line that
+`plain-text-records` describes.
 
 ```
 television: the last two of Happy Valley
 
-Skill: television 0.2.1
+Skill: television 0.3.0
 
 <their full name>, assisted by <your name>
 ```
@@ -76,7 +99,32 @@ is not: "wasted the whole evening" stays out of the line, and out of
 your reply. How much anyone watches is never remarked on, and hours are
 never added up.
 
+## When it grows
+
+An interest can grow from something mentioned now and then into a
+special interest they go deep on. Follow their lead, and never push it
+either way.
+
+- **One or several is theirs.** Asked whether they have to keep it all
+  together, the answer is no, in a sentence: any part can be an interest
+  of its own, now or whenever they like. Nothing is set up first.
+- **Splitting.** When they say one is really two ("my baking shows are
+  really their own thing"), start a folder for the new one and move the
+  lines that belong there, in one commit. What they gave no side for
+  stays where it is. Nothing else is renamed.
+- **Joining** is the same, the other way, when they say two are one.
+- **Going deeper.** When the way they talk about one folder needs what
+  this skill leaves out, such as a list of shows they mean to start, or
+  every series of one show they are working through, a small skill of
+  their own can be made for that folder, as `skill-maker` describes. The
+  other folders stay with this skill.
+- **Size is never a problem.** A thousand lines in one folder is fine. A
+  count is said only when they ask for one.
+
 ## When they ask
+
+Asked about one, answer from its folder; asked about television as a
+whole, from all of its folders.
 
 Answer from the log, plainly and briefly: one short line for each show,
 the most recent first, with where they said they had got to if the lines
