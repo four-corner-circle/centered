@@ -90,8 +90,15 @@ given by --type (interest unless said), to reports/drafts/new-skill-NAME.md.
 It is written in the shape a newly published skill has: at version 0.1.0,
 with the license line every published skill carries and the license notice
 at the top of each script, added where they are missing.
+Several skills of the person's own are offered together by naming them all:
+one draft, reports/drafts/new-skills-FIRST.md, holds every file of each,
+the one the others add to first. In what is written, each name in the set
+loses its "-user", in every file and in centered-enhances, and a copy of a
+published skill is named as the published skill. A skill that names another
+of the person's own not offered with it is refused. Each skill has its own
+offer id, so Centered can take in one and not another.
 A preference (NAME-user-pref) is the person's own way and is never offered.
-Either file is what Centered's repository turns into a pull request once
+Each file is what Centered's repository turns into a pull request once
 the outbox skill has posted it. One too long to post (LONGEST characters)
 is refused. Nothing is sent by this script.
 
@@ -524,6 +531,121 @@ def offer_id(parts: list[str]) -> str:
     return "sha256:" + hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
 
 
+def enhances_in(files: dict[str, bytes]) -> list[str]:
+    """The skills a skill's SKILL.md says it adds to."""
+    head = files.get("SKILL.md", b"").decode("utf-8", "replace").partition("\n---\n")[0]
+    return " ".join(re.findall(r"(?m)^[ \t]+centered-enhances:[ \t]*(.*)$", head)).replace('"', "").split()
+
+
+def offer_set(copy: Path, installed: dict, owns: list[str], kind: str,
+              why: str) -> tuple[tuple[Path, list[tuple[str, str, str]]] | None, dict | None]:
+    """Write one or more skills of the person's own as they would first be
+    published, to one draft. Each takes the name without -user, and so does
+    every mention of it in the others. A copy of a published skill that is
+    mentioned is named as the published skill. Returns the draft and, for each
+    skill, its own name, the name it is offered under and the id of its offer;
+    or why it cannot be written."""
+    plain = {own: own[: -len(COPY_ENDING)] for own in owns}
+    for own, name in plain.items():
+        if name in installed:
+            return None, {own: f"there is already a published skill called {name}"}
+    swap = dict(plain)
+    for other, entry in installed.items():
+        if isinstance(entry.get("copy_of"), dict) and other not in swap:
+            swap[other] = str(entry["copy_of"].get("name"))
+    others = [n for n, e in installed.items() if e.get("type") == "user" and n not in swap]
+
+    def whole_word(word: str) -> re.Pattern:
+        return re.compile(r"(?<![\w-])" + re.escape(word) + r"(?![\w-])")
+
+    files: dict[str, dict[str, bytes]] = {}
+    for own, name in plain.items():
+        mine = renamed(without_tests(contents(copy / "skills" / own)), name, kind)
+        for path, data in list(mine.items()):
+            try:
+                text = data.decode("utf-8")
+            except UnicodeDecodeError:
+                continue
+            for other in others:
+                if whole_word(other).search(text):
+                    return None, {own: f"it names {other}, a skill of the person's own that is not offered with it: "
+                                       "offer them together, or take the name out"}
+            for old in sorted(swap, key=len, reverse=True):
+                text = whole_word(old).sub(swap[old], text)
+            mine[path] = text.encode("utf-8")
+        files[own] = as_first_published(mine, name)
+
+    # The one that others add to comes before them.
+    order: list[str] = []
+    visiting: set[str] = set()
+
+    def place(own: str) -> bool:
+        if own in order:
+            return True
+        if own in visiting:
+            return False
+        visiting.add(own)
+        for name in enhances_in(files[own]):
+            first = next((o for o, n in plain.items() if n == name), None)
+            if first and not place(first):
+                return False
+        visiting.discard(own)
+        order.append(own)
+        return True
+
+    for own in owns:
+        if not place(own):
+            return None, {own: "the skills add to each other in a loop, so none would come first"}
+
+    members, parts = [], []
+    for own in order:
+        if len(order) == 1:
+            mine = differences({}, files[own])
+        else:
+            mine = differences({}, {f"{plain[own]}/{path}": data for path, data in files[own].items()})
+        members.append((own, plain[own], offer_id(mine)))
+        parts += mine
+    first = plain[order[0]]
+    if len(order) == 1:
+        text = offered_skill(first, kind, why, parts)
+        target = copy / "reports" / "drafts" / f"new-skill-{first}.md"
+    else:
+        text = offered_set([(n, offer) for _, n, offer in members], kind, why, parts)
+        target = copy / "reports" / "drafts" / f"new-skills-{first}.md"
+    if len(text) > LONGEST:
+        return None, {order[0]: f"it is too long to send this way yet ({len(text)} characters; {LONGEST} is the most)"}
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    return (target, members), None
+
+
+def offered_set(members: list[tuple[str, str]], kind: str, why: str, parts: list[str]) -> str:
+    """The plain-text note that holds several skills a person offers together."""
+    reason = ["## Why", "", " ".join(why.split()), ""] if why.strip() else []
+    names = ", ".join(f"`{name}`" for name, _ in members)
+    return "\n".join([
+        "---",
+        f'name: "{members[0][0]}: a set of skills to offer"',
+        "kind: new-skill",
+        f"skills: [{', '.join(name for name, _ in members)}]",
+        "state: draft",
+        "---",
+        "",
+        f"# A set of skills offered: {names}",
+        "",
+        *[f"Offer for `{name}`: `{offer}`" for name, offer in members],
+        "",
+        *reason,
+        "## The skills",
+        "",
+        f"Every file of each skill, offered as skills of the kind `{kind}`. The",
+        "first comes first, and each of the others adds to one before it. Each",
+        "line starting `+` is a line of the file named above it.",
+        "",
+        *parts,
+    ])
+
+
 def offered_skill(name: str, kind: str, why: str, parts: list[str]) -> str:
     """The plain-text note that holds a whole skill a person offers to Centered."""
     reason = ["## Why", "", " ".join(why.split()), ""] if why.strip() else []
@@ -750,8 +872,11 @@ def main() -> int:
     parser.add_argument("--type", default="interest", choices=["core", "interest", "shared"],
                         help="offer, for a skill of the person's own: the kind it is offered as")
     args = parser.parse_args()
-    if args.action in {"add", "remove", "copy", "drop", "offer"} and len(args.names) != 1:
+    if args.action in {"add", "remove", "copy", "drop"} and len(args.names) != 1:
         say(f"{args.action} takes exactly one skill name.")
+        return 2
+    if args.action == "offer" and not args.names:
+        say("offer takes a skill name, or several skills of the person's own to offer together.")
         return 2
 
     copy = find_copy(args.copy.resolve())
@@ -873,31 +998,37 @@ def main() -> int:
         elif args.action == "offer":
             name, own, existing = copy_entry(args.names[0])
             entry = installed.get(name)
-            asked = installed.get(args.names[0], {})
-            whole = (existing is None and asked.get("type") == "user" and args.names[0].endswith(COPY_ENDING)
-                     and not isinstance(asked.get("copy_of"), dict) and (copy / "skills" / args.names[0]).is_dir())
-            if args.names[0].endswith(COPY_ENDING + "-pref"):
-                result["refused"] = {args.names[0]: "a preference is the person's own way and is never offered"}
+
+            def own_whole(given: str) -> bool:
+                mine = installed.get(given, {})
+                return (mine.get("type") == "user" and given.endswith(COPY_ENDING)
+                        and not isinstance(mine.get("copy_of"), dict) and (copy / "skills" / given).is_dir())
+
+            whole = existing is None and own_whole(args.names[0])
+            pref = next((given for given in args.names if given.endswith(COPY_ENDING + "-pref")), None)
+            if pref:
+                result["refused"] = {pref: "a preference is the person's own way and is never offered"}
                 code = 5
-            elif whole:
-                own, name = args.names[0], args.names[0][: -len(COPY_ENDING)]
-                if name in installed:
-                    result["refused"] = {own: f"there is already a published skill called {name}"}
+            elif len(args.names) > 1 and not all(own_whole(given) for given in args.names):
+                given = next(given for given in args.names if not own_whole(given))
+                result["refused"] = {given: "only skills of the person's own that are not copies can be offered together"}
+                code = 5
+            elif whole or len(args.names) > 1:
+                written, why_not = offer_set(copy, installed, list(dict.fromkeys(args.names)), args.type, args.why)
+                if why_not:
+                    result["refused"] = why_not
                     code = 5
                 else:
-                    parts = differences({}, as_first_published(renamed(without_tests(contents(copy / "skills" / own)), name, args.type), name))
-                    text = offered_skill(name, args.type, args.why, parts)
-                    if len(text) > LONGEST:
-                        result["refused"] = {own: f"it is too long to send this way yet ({len(text)} characters; {LONGEST} is the most)"}
-                        code = 5
-                    else:
-                        target = copy / "reports" / "drafts" / f"new-skill-{name}.md"
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        target.write_text(text, encoding="utf-8")
-                        asked["offered"] = {"id": offer_id(parts), "as": name, "digest": digest(copy / "skills" / own)}
-                        save_manifest()
-                        result["offer"] = {"name": own, "as": name, "kind": args.type,
+                    target, members = written
+                    for own, plain, offer in members:
+                        installed[own]["offered"] = {"id": offer, "as": plain, "digest": digest(copy / "skills" / own)}
+                    save_manifest()
+                    if len(members) == 1:
+                        result["offer"] = {"name": members[0][0], "as": members[0][1], "kind": args.type,
                                            "written": target.relative_to(copy).as_posix()}
+                    else:
+                        result["offer"] = {"names": [m[0] for m in members], "as": [m[1] for m in members],
+                                           "kind": args.type, "written": target.relative_to(copy).as_posix()}
             elif existing is None or not (copy / "skills" / own).is_dir():
                 result["refused"] = {args.names[0]: "there is no copy of the person's own for this skill"}
                 code = 5

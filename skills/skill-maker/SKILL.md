@@ -3,7 +3,7 @@ name: skill-maker
 description: Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on ("always put how I met them first", "can you keep my bakes the same way each time", "make me something for tracking X"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.1"
+  version: "0.6.0"
   centered-type: core
 ---
 
@@ -156,7 +156,7 @@ the layout to copy and what makes a small skill work.
    Asked for bakes to be kept the same way each time. Nothing installed
    or available covers baking.
 
-   Skill: skill-maker 0.5.1
+   Skill: skill-maker 0.6.0
 
    <their full name>, assisted by <your name>
    ```
@@ -166,6 +166,17 @@ the layout to copy and what makes a small skill work.
 
 6. **Use it straight away** on the message that led to it. That is its
    first test. Records go in a commit of their own, as always.
+
+**A small set.** Something new may want one skill for the plain case
+and one or two that each add a deeper thing to it, the way published
+skills are built. Make the plain one first. Each one that adds to it
+says so with `centered-enhances: <the plain one>` under `metadata`, and
+is then read every time the plain one is used. Before adding to a skill
+of their own, ask whether the thing belongs in that skill instead: one
+more sentence there is often all it needs. A set is for parts that can
+stand apart. One that adds to a published skill names the published
+skill, never their copy of it, and nothing adds to something that adds
+back to it.
 
 Earlier records stay as they are unless the new shape truly needs them
 changed. If it does, reshape them in a separate commit, keep every id, and
@@ -236,7 +247,7 @@ they say they mean to offer the change back to Centered.
 
    A task with no day now sorts after the ones that have one.
 
-   Skill: skill-maker 0.5.1
+   Skill: skill-maker 0.6.0
 
    <their full name>, assisted by <your name>
    ```

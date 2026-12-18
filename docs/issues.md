@@ -88,10 +88,12 @@ that it is fixed for everyone.
 ### A changed skill or a new one becomes a pull request
 
 A person's copy is private and is not a fork, so it never opens a pull
-request. When a person offers a change to a published skill, or a whole
-skill of their own, their copy posts it as an issue like anything else:
-titled `NAME: a change to offer` or `NAME: a new skill to offer`, with
-each file's differences set out in the text.
+request. When a person offers a change to a published skill, a whole
+skill of their own, or a set of their own (one skill and others that add
+to it), their copy posts it as an issue like anything else: titled
+`NAME: a change to offer`, `NAME: a new skill to offer` or `NAME: a set
+of skills to offer`, with each file's differences set out in the text.
+A set becomes one pull request with a folder for each skill.
 
 Here, [`submitted.yml`](../.github/workflows/submitted.yml) reads that
 issue with [`submission.py`](../scripts/submission.py), puts the files
@@ -153,8 +155,11 @@ answer.
    out `evals/`, since sample data made in a copy is where a real
    detail slips in most easily. Write its tests on the branch, with
    invented data, run them in a sample copy and read what comes out.
-6. **Settle the name and the kind on the branch.** Leave the version
-   and the catalog alone for now. While the pull request is a draft,
+6. **Settle the name and the kind on the branch.** In a set, each skill
+   is decided on its own: one that adds to another can only be taken in
+   with it, or after it. Drop from the branch what is not taken in, and
+   say why in the answer. Leave the version and the catalog alone for
+   now. While the pull request is a draft,
    the check only asks that the catalog can be built.
 7. **Finish one pull request at a time.** Several people may offer
    changes to one skill, each made against the version they had. A
@@ -166,7 +171,7 @@ answer.
    - set the version (a new skill starts at 0.1.0; a change raises it
      from what `main` has now, never from what the offer had);
    - if the offer is accepted, add its id (the `Offer:` line of the
-     issue, repeated in the pull request) to the list for the skill in
+     issue, one for each skill in a set, repeated in the pull request) to the list for the skill in
      [`skills/taken-in.json`](../skills/taken-in.json). Do this whether
      you kept the contributor's words or put the change in your own.
      The copy it came from finds its id there at its next update, puts

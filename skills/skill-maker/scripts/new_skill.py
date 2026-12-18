@@ -35,6 +35,10 @@ kinds, and the name says which:
                      in centered-enhances: NAME when it is published,
                      NAME-user when it is the person's own.
     anything-user    a skill for something no published skill covers.
+                     It may add to another of the person's own in
+                     centered-enhances, as published skills add to each
+                     other, but not to a copy (name the published skill,
+                     which takes in its copy) and not round in a loop.
 
 Both print one JSON object: "name", "version", "problems" (empty when all is
 well), and for "register" whether the manifest entry is "new".
@@ -136,6 +140,28 @@ def taken_names(copy: Path, manifest: dict) -> dict[str, str]:
     return taken
 
 
+def enhances_of(copy: Path, name: str) -> list[str]:
+    """The skills that one skill says it adds to."""
+    try:
+        text = (copy / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+    except OSError:
+        return []
+    return frontmatter(text)[1].get("centered-enhances", "").split()
+
+
+def adds_to(copy: Path, start: str, target: str) -> bool:
+    """Whether a skill adds to another, directly or through skills it adds to."""
+    seen, waiting = set(), [start]
+    while waiting:
+        name = waiting.pop()
+        if name == target:
+            return True
+        if name not in seen:
+            seen.add(name)
+            waiting += enhances_of(copy, name)
+    return False
+
+
 def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
     folder = copy / "skills" / name
     skill_md = folder / "SKILL.md"
@@ -211,14 +237,21 @@ def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
         for other in metadata.get(key, "").split():
             if other == name:
                 problems.append(f"{key} names the skill itself")
-            elif other.endswith("-user") and (other[:-5] in installed or other[:-5] in taken):
+            elif other not in installed and other.endswith("-user") and (other[:-5] in installed or other[:-5] in taken):
                 continue  # their own copy has gone; the name means the published skill now
             elif other not in installed and other not in taken:
                 problems.append(f"{key} names {other!r}, which is not a skill here or one that is available")
             elif installed.get(other, {}).get("type") == "user" and not (
                 key == "centered-enhances" and name == f"{other}-pref"
             ):
-                problems.append(f"{key} names {other!r}, which is also the person's own; change that skill instead")
+                mine = installed[other]
+                if key == "centered-overrides":
+                    problems.append(f"{key} names {other!r}, which is also the person's own; change that skill instead")
+                elif isinstance(mine.get("copy_of"), dict):
+                    published = mine["copy_of"].get("name")
+                    problems.append(f"{other!r} is a copy of {published!r}: name {published!r}, which takes in its copy")
+                elif adds_to(copy, other, name):
+                    problems.append(f"{other!r} already adds to {name!r}, so neither would come first")
 
     if len(text.splitlines()) > 500:
         problems.append("SKILL.md is over 500 lines; move detail into a file under references/")
