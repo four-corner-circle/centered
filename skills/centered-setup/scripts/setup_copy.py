@@ -467,6 +467,39 @@ def write_setting(root: Path, key: str, value: str) -> bool:
     return changed != text
 
 
+def own_record(root: Path) -> str | None:
+    """The person's own record in people, kept in step with the names in
+    settings.md, which win: made once they have given a name, and its name
+    changed when theirs is. Returns the path written, if any."""
+    settings = read_settings(root)
+    name = str(settings.get("full_name") or settings.get("called") or "").strip()
+    folder = root / "records" / "personhood" / "people"
+    for path in sorted(folder.glob("*.md")) if folder.is_dir() else []:
+        text = path.read_text(encoding="utf-8")
+        head = text.partition("\n---\n")[0] if text.startswith("---\n") else ""
+        if re.search(r"(?m)^to_me:.*\bmyself\b", head):
+            if not name or re.search(rf"(?m)^name:[ \t]*{re.escape(name)}[ \t]*$", head):
+                return None
+            if re.search(r"(?m)^name:", head):
+                head = re.sub(r"(?m)^name:.*$", lambda _: f"name: {name}", head, count=1)
+            else:
+                head = head.replace("---\n", f"---\nname: {name}\n", 1)
+            path.write_text(head + text[len(text.partition("\n---\n")[0]):], encoding="utf-8")
+            return path.relative_to(root).as_posix()
+    if not name:
+        return None
+    words = [re.sub(r"[^a-z0-9]+", "", w) for w in name.lower().split()]
+    words = [w for w in words if w]
+    stem = "-".join(words[:1] + words[1:][-1:]) or "me"
+    path = folder / f"{stem}.md"
+    if path.exists():
+        path = folder / f"{stem}-me.md"
+    folder.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"---\nname: {name}\nto_me: [myself]\nsensitivity: sensitive\n---\n\n# {name}\n",
+                    encoding="utf-8")
+    return path.relative_to(root).as_posix()
+
+
 CHOICES = {
     "updates": ("on", "off"),
     "telemetry": ("on", "off"),
@@ -590,7 +623,9 @@ def main() -> int:
         if args.setting[0] in NAMES:
             value = one_line(value) or USUAL.get(args.setting[0], "")
         changed = write_setting(root, args.setting[0], value)
-        print(json.dumps({"wrote": ["settings.md"] if changed else [], "removed": []}, indent=2))
+        record = own_record(root) if args.setting[0] in ("full_name", "called") else None
+        print(json.dumps({"wrote": (["settings.md"] if changed else []) + ([record] if record else []),
+                          "removed": []}, indent=2))
         return 0
     found = look(root)
     if args.action == "look":
@@ -688,6 +723,9 @@ def main() -> int:
     if records.is_dir():
         cleared = sum(1 for path in records.rglob("*") if path.is_file())
         shutil.rmtree(records)
+    record = own_record(root)
+    if record:
+        wrote.append(record)
     for entry in manifest["skills"]:
         read_only(root / "skills" / entry["name"])
     for page in pages:

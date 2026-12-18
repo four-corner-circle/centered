@@ -161,6 +161,13 @@ def main() -> int:
     if (copy / "records" / "personhood" / "about-me.md").is_file():
         fault("about-me", "records/personhood/about-me.md", "facts about the person belong on their own record in people")
 
+    names = dict(re.findall(r"(?m)^(full_name|called):[ \t]*(\S.*)$",
+                            (copy / "settings.md").read_text(encoding="utf-8"))) if (copy / "settings.md").is_file() else {}
+    people_folder = copy / "records" / "personhood" / "people"
+    if names and not any(re.search(r"(?m)^to_me:.*\bmyself\b", p.read_text(encoding="utf-8").partition("\n---\n")[0])
+                         for p in (people_folder.glob("*.md") if people_folder.is_dir() else [])):
+        fault("no-own-record", "records/personhood/people/", "the person gave a name and has no record of their own")
+
     records = copy / "records"
     tables: dict[Path, dict[str, list[Path]]] = {}
     links: list[tuple[Path, int | None, str]] = []

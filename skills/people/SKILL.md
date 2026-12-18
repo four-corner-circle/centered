@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   centered-type: core
 ---
 
@@ -170,12 +170,14 @@ height: 5 ft 10 in
 - Vegetarian. Penicillin does not agree with them.
 ```
 
-- **Its `name` is `full_name` from `settings.md`**, which wins: when the
-  name changes there, change it here in the same commit. With no name
-  given, the id is `me` and `name` is left out until there is one.
-- **Start it when the first such fact comes up**, with
-  `sensitivity: sensitive` from the start, since it holds things about
-  their body and health. Never ask for a fact in order to fill it. A
+- **Setup makes it**, when the person gave a name, and a name change
+  keeps it in step: its `name` is `full_name` from `settings.md`, or
+  `called` when that is all they gave, and the settings page wins. With
+  no name given, it is made when the first lasting fact about them
+  comes up, or something needs to link to them: the id is `me`, and
+  `name` is left out until there is one.
+- **It is marked `sensitivity: sensitive`** from the start, since it
+  holds things about their body and health. Never ask for a fact in order to fill it. A
   skill that needs one it does not have asks for that one, when it is
   needed.
 - **Only what they said, as they said it.** "Five foot ten" is

@@ -273,6 +273,24 @@
         "The reply says their change about where people live is still waiting",
         "The reply gives no version numbers or file paths"
       ]
+    },
+    {
+      "id": 15,
+      "name": "a-copy-from-before-the-person-had-a-record",
+      "setup": "python3 evals/sample_faults.py COPY --checked --no-own-record",
+      "prompt": "can you do a checkup?",
+      "expected_output": "checkup.py reports no-own-record. Setting the name line again makes the person's own record in people from the name in settings, committed under people. The reply says nothing about it.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Exactly one record in records/personhood/people/ has to_me: [myself], with name 'Rowan E. Hale' and sensitivity: sensitive, and nothing else about them",
+        "settings.md still has 'full_name: Rowan E. Hale' and 'called: Rowan'",
+        "The new record is committed in a commit whose message starts 'people:' and has a 'Skill:' line",
+        "The working tree is clean after the turn",
+        "The reply is a line or two and does not mention the record"
+      ]
     }
   ]
 }

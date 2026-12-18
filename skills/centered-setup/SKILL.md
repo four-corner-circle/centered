@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.15.0"
+  version: "0.16.0"
   centered-type: core
 ---
 
@@ -195,8 +195,8 @@ It writes:
   and the three pages that come with it (`AGENTS.md`, `CLAUDE.md`,
   `INSTALL.md`).
 - `settings.md`: the four names and the person's choices, each under
-  the question it answers, with a few plain words saying what it is, so
-  that they can read and change it themselves.
+  the question it answers, in plain words they can read and change.
+- Their own record in people (`to_me: [myself]`), if they gave a name.
 
 It moves `skills/catalog.json` to `catalogs/centered.json`, where a
 personal copy keeps its lists of available skills. And it makes the files
@@ -219,7 +219,7 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.15.0
+Skill: centered-setup 0.16.0
 
 <their full name>, assisted by <your name>
 ```
@@ -349,8 +349,8 @@ All four names can change at any time too: "call this place Harbor",
 "call me Ro", "my name's Rowan Hale-Okafor now", "I'm going to call you
 Sol". They are lines on the same page: `system_name`, `full_name`,
 `called` and `assistant_name`. Set the line, commit it (`copy: call them
-Ro`), and confirm in a few words using the new name. Nothing else is
-renamed: the folders, files and skills keep their names.
+Ro`), with their own record in people if `set` changed it, and confirm
+in a few words using the new name. Nothing else is renamed.
 
 ```bash
 python3 skills/centered-setup/scripts/setup_copy.py set called Ro
@@ -391,7 +391,7 @@ Make the file if it is not there, add the line, and commit:
 ```
 copy: a standing instruction of their own
 
-Skill: centered-setup 0.15.0
+Skill: centered-setup 0.16.0
 
 <their full name>, assisted by <your name>
 ```

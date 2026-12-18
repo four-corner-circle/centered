@@ -50,6 +50,9 @@ third invented person, a few moments and two threads, all in good order.
                 platform. Its scheduled task is in DIRECTORY-schedule.json
                 and the platform is described in DIRECTORY-platform.md,
                 both beside the copy. settings.md says so too.
+    --no-own-record
+                the copy was set up before setup made the person a record
+                of their own in people, so it has none.
     --about-me  the copy is from before the person had a record of their
                 own: their born, height and two lasting facts are on
                 records/personhood/about-me.md.
@@ -275,6 +278,8 @@ def main() -> int:
     parser.add_argument("--scheduled", action="store_true", help="a daily checkup is already scheduled")
     parser.add_argument("--memory", action="store_true",
                         help="with --scheduled: the platform keeps a memory of its own, in DIRECTORY-memory/")
+    parser.add_argument("--no-own-record", action="store_true",
+                        help="set up before setup made the person a record of their own in people")
     parser.add_argument("--about-me", action="store_true",
                         help="facts about the person are on the older about-me page")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
@@ -328,6 +333,12 @@ def main() -> int:
             if args.asked:
                 commit(copy, f"checkup: asked about a birthday\n\n{checkup_line}", "2026-12-10T19:30:00-05:00", allow_empty=True)
 
+        if args.no_own_record:
+            for path in sorted(people.glob("*.md")):
+                if "to_me: [myself]" in path.read_text(encoding="utf-8"):
+                    subprocess.run(["git", "rm", "-q", str(path.relative_to(copy))], cwd=copy, check=True)
+            commit(copy, f"people: as a copy set up before it had the person's own record\n\n{people_line}",
+                   "2026-12-03T08:00:00-05:00")
         if args.about_me:
             write(personhood / "about-me.md", ABOUT_ME)
             commit(copy, "about-me: born, height, vegetarian and left-handed\n\nSkill: plain-text-records 0.15.0",

@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.12.2"
+  version: "0.13.0"
   centered-type: core
 ---
 
@@ -96,6 +96,7 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 | `broken-link` | A link to a record that is not there. | `git log --diff-filter=R --name-status` shows a rename: point the link at the new place. If the target never existed, hold a question. |
 | `same-name` | Two records in one table share a name. | Read both. If they are plainly one thing, merge into the older, keep every detail, and mend the links. If not plainly, hold a question. |
 | `missing-skill` | One of the person's own skills, or `AGENTS-user.md`, names a skill that is not installed, under either its `-user` name or its plain one. | `git log --diff-filter=D --name-only -- skills/` shows whether it was renamed or removed. If another installed skill plainly took its place, follow that one and hold a question about changing the name. Never rewrite their words unasked. |
+| `no-own-record` | The person gave a name, and has no record of their own in people, from before setup made one. | Set the name line again, to what it says now: `setup_copy.py set full_name "<as on the page>"` (or `called`, if that is all there is). That makes the record. Commit it under `people`. Say nothing. |
 | `about-me` | A page about the person themself, from before they had a record of their own. | Move its fields and body onto their own record in people (`to_me: [myself]`), as `people` says, making the record if there is none and keeping every word. Leave out `full_name` and `called`, which are in `settings.md`. Remove the page in the same commit, under `people`. Tell the person nothing unless something did not fit. |
 | `not-plain-text` | A file in the records that is not text. | Leave it where it is. Hold a question. |
 
@@ -189,7 +190,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.12.2
+Skill: system-checkup 0.13.0
 
 <their full name>, assisted by <your name>
 ```
@@ -337,7 +338,7 @@ Change a line with `python3 skills/centered-setup/scripts/setup_copy.py set chec
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.12.2
+Skill: system-checkup 0.13.0
 
 <their full name>, assisted by <your name>
 ```

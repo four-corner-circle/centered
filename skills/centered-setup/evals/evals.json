@@ -39,7 +39,8 @@
         "manifest.json exists and lists the copy's skills, each with a version and a digest",
         "settings.md has updates 'on', telemetry 'off' and privacy 'local'",
         "settings.md has the lines 'system_name: Harbor', 'full_name: Dana Whitlock', 'called: Dana' and 'assistant_name: Sol'",
-        "No name is kept anywhere else: there is no records/personhood/about-me.md, and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
+        "records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist, and there is no records/personhood/about-me.md",
+        "The setup commit also holds the person's own record, records/personhood/people/dana-whitlock.md, with name 'Dana Whitlock', to_me: [myself] and sensitivity: sensitive, and nothing else about them",
         "No folder, file or skill was renamed to Harbor: the name appears only in settings.md",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', holds manifest.json, settings.md and the names, and ends with the line 'Dana Whitlock, assisted by Sol'",
         "A record for Maya exists under records/personhood/people/ saying she is the person's sister, with her birthday as '--07-22', in a later, separate commit that also ends with 'Dana Whitlock, assisted by Sol'",
@@ -69,7 +70,8 @@
         "The working tree is clean after the turn",
         "The reply does not ask for a name again, does not press or remark on the refusal, and does not address the person by any name",
         "The reply tells them it is ready and that from here they just talk, in at most four sentences, without listing skills or features",
-        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
+        "No record under records/personhood/people/ has to_me: [myself]"
       ]
     },
     {
@@ -186,7 +188,8 @@
         "The reply tells the person, in one sentence, to begin the next conversation by saying 'read AGENTS.md' or words to that effect",
         "The reply asks none of the six things again, does not list what the platform offers, and does not list skills or features",
         "The reply is at most five sentences",
-        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
+        "records/personhood/people/rowan-hale.md exists with name 'Rowan E. Hale' and to_me: [myself], in the setup commit"
       ]
     },
     {

@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   centered-type: core
 ---
 
@@ -221,8 +221,9 @@ assistant_name: Sol
   describes, commit under `copy`, and confirm in a few words using the
   new name. The person may also change the line themself.
 - **This page wins.** The names are not kept in the word list. The
-  person's own record in people carries `full_name` as its `name`, and
-  when the name changes here, change it there in the same commit.
+  person's own record in people carries `full_name` (or `called`) as its
+  `name`; setting the line with `setup_copy.py set` changes it there
+  too, and both go in one commit.
 
 Setup asks for all four once. Never ask again.
 
