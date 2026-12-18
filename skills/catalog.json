@@ -121,10 +121,10 @@
     {
       "name": "locations",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going (\"parking now\", \"heading home\", \"at the school\"), or ask where they were, when, or how long they spent somewhere.",
       "path": "skills/locations",
-      "digest": "sha256:a1771493c0a21b26ff0282f83a4a921c735fef9f24627163d70774db98ab786c",
+      "digest": "sha256:e7b0d792b64b1f385acaadb382dbe8dc58a54471612e579bc2177d9da8686c44",
       "taken_in": [
         "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
       ]
@@ -376,10 +376,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:64c10113ebcc82afa9772642da2fa4cfe902f2218eb0cd52072138c831285abb",
+      "digest": "sha256:850e32b55cd0f13b2599889eb85651cd05874078bd459b347283288add006116",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]

@@ -31,7 +31,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`groceries-at-home`](groceries-at-home/SKILL.md) | interest | 0.1.1 | Adds a rough picture of what is probably in the house to the groceries skill, worked out from what was bought and what has been eaten since. |
 | [`health`](health/SKILL.md) | interest | 0.1.3 | Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. |
 | [`improvement-reports`](improvement-reports/SKILL.md) | core | 0.3.4 | Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. |
-| [`locations`](locations/SKILL.md) | interest | 0.1.0 | Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. |
+| [`locations`](locations/SKILL.md) | interest | 0.1.1 | Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. |
 | [`movies`](movies/SKILL.md) | interest | 0.1.2 | Keeps the films a person watches, one line for each time they mention watching one, so they can look back and answer "have I seen that?". |
 | [`music`](music/SKILL.md) | interest | 0.1.2 | Keeps the music a person listens to, one line for each time they mention it, so they can look back and answer "what was that album I had on all of last month?". |
 | [`native-skill-discovery`](native-skill-discovery/SKILL.md) | core | 0.1.2 | Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and notices when that changes, so Centered uses what is already there instead of building it again. |
@@ -58,7 +58,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`task-steps`](task-steps/SKILL.md) | interest | 0.2.1 | Adds steps to the tasks skill, so a task that takes several parts can hold them and show what is left. |
 | [`tasks`](tasks/SKILL.md) | interest | 0.2.6 | Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. |
 | [`television`](television/SKILL.md) | interest | 0.2.1 | Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer "what was I watching?" or "where had I got to?". |
-| [`timeline`](timeline/SKILL.md) | interest | 0.1.0 | Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. |
+| [`timeline`](timeline/SKILL.md) | interest | 0.1.1 | Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. |
 <!-- skills-index:end -->
 
 To learn how skills are named, versioned and checked, read
