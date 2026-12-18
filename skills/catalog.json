@@ -442,6 +442,14 @@
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]
+    },
+    {
+      "name": "weather",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's weather watching: what they observe, the gauges and instruments they keep, and what happens, a frost, a storm, a reading from the rain gauge. Use whenever they mention weather they watched or measured, a rain gauge, a thermometer, a weather station, clouds or a storm they want kept, or ask what the weather was on a day, or how much rain fell.",
+      "path": "skills/weather",
+      "digest": "sha256:49342c2bfca406a02a97c1a6ffd92a5406284e6ea2c218935845ab5c5f798b09"
     }
   ],
   "pages": [
