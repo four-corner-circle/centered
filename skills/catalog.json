@@ -284,6 +284,14 @@
       "digest": "sha256:86e7c58a5c87383edfb31d454e971e96ffcddac6b891e009182e0c666693e1e0"
     },
     {
+      "name": "retro-computing",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's retro computing: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing.",
+      "path": "skills/retro-computing",
+      "digest": "sha256:668697d6d740bdb523ba74184275aabcc58eadcd8505d091e2cd1dcf585d6266"
+    },
+    {
       "name": "shared-moments",
       "type": "core",
       "version": "0.1.1",

@@ -49,6 +49,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`plans`](plans/SKILL.md) | interest | 0.2.0 | Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. |
 | [`privacy-guard`](privacy-guard/SKILL.md) | core | 0.4.0 | Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. |
 | [`projects`](projects/SKILL.md) | interest | 0.3.0 | Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. |
+| [`retro-computing`](retro-computing/SKILL.md) | interest | 0.1.0 | Keeps the person's retro computing: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. |
 | [`shared-moments`](shared-moments/SKILL.md) | core | 0.1.1 | Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. |
 | [`skill-finder`](skill-finder/SKILL.md) | core | 0.5.0 | Finds the right skill for what the person is doing, so that they never need to know skills exist. |
 | [`skill-maker`](skill-maker/SKILL.md) | core | 0.7.3 | Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. |
