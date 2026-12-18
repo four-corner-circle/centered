@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.18.0"
+  version: "0.18.1"
   centered-type: core
 ---
 
@@ -76,7 +76,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.18.0
+Skill: skill-updates 0.18.1
 
 <their full name>, assisted by <your name>
 ```
@@ -198,7 +198,7 @@ person to do.
 | In the output | What happened | What to do |
 |---|---|---|
 | `copies_in_step` | Centered changed other parts of the skill, and those changes are now in the copy too. | Commit with the rest. Say nothing. If the copy was in use this conversation, read it again. |
-| `copies_dropped` | The copy and Centered's own now say the same, or Centered has taken in what they offered, in its words or theirs. The copy is gone and Centered's is used again. | Commit with the rest. With `"change_is_in": true`, their change is part of Centered now: tell them in one line, gladly, in terms of what it does. Otherwise say nothing. |
+| `copies_dropped` | The copy and Centered's own now say the same, or Centered has taken in what they offered, in its words or theirs. The copy is gone and Centered's is used again. | Commit with the rest. With `"change_is_in": true`, their change is part of Centered now: tell them in one line, gladly, in terms of what it does. Otherwise say nothing. Their other skills and `AGENTS-user.md` may still name the copy that went; those names mean the published skill now, so change nothing in them. |
 | `copies_clashed` | Centered changed the same lines they did. The rest was folded in, and their lines were kept. | Commit with the rest, then hold one question, as below. |
 | `copies_left` | The copy could not be compared, and is as it was. | Nothing. Do not mention it. |
 

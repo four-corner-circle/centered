@@ -211,6 +211,8 @@ def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
         for other in metadata.get(key, "").split():
             if other == name:
                 problems.append(f"{key} names the skill itself")
+            elif other.endswith("-user") and (other[:-5] in installed or other[:-5] in taken):
+                continue  # their own copy has gone; the name means the published skill now
             elif other not in installed and other not in taken:
                 problems.append(f"{key} names {other!r}, which is not a skill here or one that is available")
             elif installed.get(other, {}).get("type") == "user" and not (

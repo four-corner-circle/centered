@@ -185,8 +185,11 @@ answer.
      skill goes on working in their own copy exactly as before. Close
      the pull request and the issue.
 9. **Credit.** The commit that carries the skill is in the
-   contributor's GitHub name, and stays so when merged. Their name is
-   on the issue and the pull request. Nothing else is promised.
+   contributor's GitHub name. A squash merge makes one commit in the
+   name of whoever merges, so keep the `Co-authored-by:` line GitHub
+   puts in the message for the contributor, and end the message as
+   every commit here ends. Their name is on the issue and the pull
+   request. Nothing else is promised.
 
 There is no promised time. Centered is looked after by a very small
 group.

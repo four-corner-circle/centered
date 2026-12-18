@@ -3,7 +3,7 @@ name: skill-finder
 description: Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.2"
+  version: "0.4.0"
   centered-type: core
 ---
 
@@ -35,6 +35,14 @@ When more than one fits, the kind decides: `user` first, then `shared`,
 whose metadata says `centered-overrides` another is the person's own
 copy of it and is used in its place; one that says `centered-enhances`
 another is used together with it.
+
+A name ending `-user` that is not installed means the skill named
+without it, when that one is installed: `sourdough-bakes-user`, once
+put away, means `sourdough-bakes`. This holds wherever the name is met:
+in another skill's instructions, in its `centered-enhances` or
+`centered-overrides`, or in `AGENTS-user.md`. Follow the one that is
+there and leave what the person wrote as it is. If they make their own
+version again, the name points at it once more.
 
 **2. Skills published since this copy last looked.** New skills are
 published over time, and one arrives with the routine check that the
@@ -70,7 +78,7 @@ changed:
 ```
 skills: add houseplants
 
-Skill: skill-finder 0.3.2
+Skill: skill-finder 0.4.0
 ```
 
 Then read it and follow it. If it enhances a skill that was removed too,

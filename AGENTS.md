@@ -59,6 +59,12 @@ Look for `manifest.json` at the top of the repository.
    says: `centered-setup`, `outbox`, `plain-text-records`,
    `privacy-guard` and `skill-updates`.
 
+   A person's own copy can go: `skill-updates` puts it away once the
+   published skill says the same. When anything names a skill ending
+   `-user` and no skill of that name is installed, follow the skill
+   named without `-user` if that one is installed, and change nothing
+   the person wrote. So `tasks-user`, once gone, means `tasks`.
+
    A skill whose `centered-enhances` names another adds to it, and to a
    copy used in its place. Each time you are about to use a skill, look
    down the list from step 3 for skills that add to it:
