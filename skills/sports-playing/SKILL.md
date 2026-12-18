@@ -3,7 +3,7 @@ name: sports-playing
 description: Adds sport the person plays themself to the sports skill - one line for each time they played, trained or raced, with how it went in their words, and a page for a team or club they play for - so they can look back and answer "when did I last play?" or "what's my best round?". Use this skill whenever the person mentions playing, training for or competing in a sport themself ("five-a-side tonight, lost 3-2", "eighteen holes this morning, shot 92", "first parkrun, 31 minutes", "back at training on Tuesday was hard"), says something was a best, joins or leaves a team or a club, or asks when they last played, how it went or what their best is. It sets no targets, counts nothing at them, and never mentions that they have not played.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
   centered-enhances: sports
 ---
@@ -138,3 +138,5 @@ it is not a nudge, and nothing is written for it.
 - **A walk, a swim for the pleasure of it, the gym.** These are only
   sport here if the person speaks of them as their sport. Otherwise
   `everyday-capture` and `health` have them.
+- **Music they make**, even in a marching band or a team that competes,
+  is kept by `making-music`.

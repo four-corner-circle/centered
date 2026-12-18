@@ -3,7 +3,7 @@ name: retro-computing
 description: "An interest template that keeps the person's retro computing as one interest or several, such as home computers and old consoles: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
 ---
 
@@ -133,6 +133,17 @@ nothing invented.
 > **You:** Nothing's kept about that yet.
 
 Answer in a sentence or a short list, in their words.
+
+## Gotchas
+
+- **A collection of machines.** When they call their machines a
+  collection and keep them to have rather than to run or restore, that
+  folder can be kept by `collecting` instead; their word for it decides.
+  A machine they repair, run or write for stays here.
+- **Playing a game** on an old machine is kept by `video-games` when the
+  game is what they talk about; the machine it runs on stays here.
+
+If the skill named is not here, follow `skill-finder`.
 
 Commit under the folder's name, such as `home-computers:`, with this
 skill's `Skill:` line.
