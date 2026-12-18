@@ -292,6 +292,14 @@
       "digest": "sha256:13f995f74b2cb25363af0704279244086b8430881c195e7f06fbfaaff8fcdad9"
     },
     {
+      "name": "skill-toys",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "An interest template that keeps each of the person's skill toys as an interest of its own, yo-yo, kendama, juggling, poi, diabolo, spinning tops or whatever they practise with: the toys they have or want, the tricks they are learning or have landed, and what happens, a practice, a first landing, a meetup. Use whenever they mention a skill toy, a trick they are working on or landed, practising, or a meetup or contest, or ask what they are learning, what they have landed, or what toys they have.",
+      "path": "skills/skill-toys",
+      "digest": "sha256:dddf378f3aa51197d6a47ca55b8de158bf2bb5c96606bc4fd966cbe4cf6e7437"
+    },
+    {
       "name": "skill-updates",
       "type": "core",
       "version": "0.24.2",
