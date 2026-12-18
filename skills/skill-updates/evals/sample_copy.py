@@ -215,6 +215,22 @@ When the person says where someone lives, keep the town in `lives_in`.
 Keep a street address only if they ask for it to be kept.
 """
 
+NEARBY = """---
+name: nearby-user
+description: Answers who lives in or near a town, from the town people-user keeps on each person's record. Use when the person asks who lives near somewhere, or who they could see on a trip.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+  centered-enhances: people-user
+---
+
+# Nearby
+
+When the person asks who lives in or near a town, read `lives_in` on each
+record in `records/personhood/people/` and answer with the names, in a
+line. Never guess a town that is not kept.
+"""
+
 OWN_NAME_SECTION = """
 ## How a name is said
 
@@ -472,6 +488,11 @@ def main() -> int:
     parser.add_argument("--own-copy", choices=sorted(OWN_COPY), help="the person has a changed copy of people")
     parser.add_argument("--pref", action="store_true",
                         help="a preference of the person's own, people-user-pref, with two lines")
+    parser.add_argument("--nearby", action="store_true",
+                        help="with --own-copy aside: a skill of the person's own, nearby-user, adds to people-user")
+    parser.add_argument("--taken-in", action="store_true",
+                        help="with --own-copy in --offered: Maya's record has a 'said' line, and Centered has "
+                             "taken the offer in, keeping it as 'sounds_like', with a one-time move for it")
     parser.add_argument("--offered", action="store_true",
                         help="with --own-copy: the person has offered the change in people-user to Centered")
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
@@ -588,6 +609,39 @@ def main() -> int:
             page.write_text(kept, encoding="utf-8")
             keep(copy, f"skills: prepare a change to offer to people\n\nSkill: skill-updates {updates}",
                  "2026-11-23T09:00:00-05:00")
+        if args.nearby and args.own_copy == "aside":
+            (copy / "skills" / "nearby-user").mkdir(parents=True, exist_ok=True)
+            (copy / "skills" / "nearby-user" / "SKILL.md").write_text(NEARBY, encoding="utf-8")
+            listed = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
+            listed["skills"] = sorted([*listed["skills"], {"name": "nearby-user", "type": "user", "version": "0.1.0",
+                                       "source": "local"}], key=lambda e: e["name"])
+            (copy / "manifest.json").write_text(json.dumps(listed, indent=2) + "\n", encoding="utf-8")
+            maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
+            keep(copy, f"skills: add nearby-user\n\nWho lives near a town.\n\nSkill: skill-maker {maker}",
+                 "2026-11-23T21:00:00-05:00")
+        if args.taken_in and args.own_copy == "in" and args.offered:
+            maya = copy / "records" / "personhood" / "people" / "maya-okafor.md"
+            maya.write_text(maya.read_text(encoding="utf-8").replace("\n---\n", "\nsaid: MY-uh oh-KAH-for\n---\n", 1),
+                            encoding="utf-8")
+            keep(copy, "people: how Maya's name is said\n\nSkill: people-user 1.4.1", "2026-11-24T19:00:00-05:00")
+            offer = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
+            offer = next(e["offered"]["id"] for e in offer["skills"] if e["name"] == "people-user")
+            published = core / "skills" / "people" / "SKILL.md"
+            published.write_text(published.read_text(encoding="utf-8").replace("keep it in `said`", "keep it in `sounds_like`")
+                                 .replace("said: shiv-AWN", "sounds_like: shiv-AWN"), encoding="utf-8")
+            bump(published, 1)
+            taken = core / "skills" / "taken-in.json"
+            lists = json.loads(taken.read_text(encoding="utf-8"))
+            lists.setdefault("people", []).append(offer)
+            taken.write_text(json.dumps(lists, indent=2) + "\n", encoding="utf-8")
+            moves = core / "skills" / "people" / "references" / "moves"
+            moves.mkdir(parents=True, exist_ok=True)
+            (moves / (offer.split(":")[-1][:12] + ".md")).write_text(
+                "# The move from an offered copy of people\n\nThe copy kept how a name is said in `said`. "
+                "Centered keeps it in `sounds_like`.\n\nIn every record in `records/personhood/people/`, rename "
+                "the field `said` to `sounds_like`, keeping its value. A record that already has `sounds_like` "
+                "is left as it is.\n", encoding="utf-8")
+            build_catalog(core, "four-corner-circle/centered")
         if args.pref:
             (copy / "skills" / "people-user-pref").mkdir(parents=True, exist_ok=True)
             (copy / "skills" / "people-user-pref" / "SKILL.md").write_text(PREF, encoding="utf-8")

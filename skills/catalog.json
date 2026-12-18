@@ -247,10 +247,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.21.2",
+      "version": "0.22.0",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:8d2cadff437776c03d9a56b7a4ee3f056f6f6272e4abbd24b370a6c9e28a01d5"
+      "digest": "sha256:16baeae39f18a3decb17af45e679f7e74e2858dfb511429c8b8f39ec2ed85b10"
     },
     {
       "name": "social-energy",
@@ -302,10 +302,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.13.1",
+      "version": "0.14.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:ba8c4f75210f87d1b001269ced7b1677939a8d6b26c108451edc97bbdcada61e"
+      "digest": "sha256:b908d053e8ae5eafdab527b56ee88975a47e485da7ec154742221653384d9ffc"
     },
     {
       "name": "task-rhythms",

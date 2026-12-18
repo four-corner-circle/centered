@@ -28,6 +28,8 @@ Run from anywhere inside a set-up personal copy.
     skill_sync.py own              list the person's own skills against Centered, for
                                    the checkup: what each is to which published skill,
                                    its offer and whether Centered has moved on since
+    skill_sync.py moved OFFER|NAME the one-time move for a taken-in offer is made
+                                   and committed: it is no longer waiting
     skill_sync.py offer NAME [--why TEXT]
                                    write what such a copy changes to reports/drafts/
 
@@ -99,7 +101,9 @@ Several skills of the person's own are offered together by naming them all:
 one draft, reports/drafts/new-skills-FIRST.md, holds every file of each,
 the one the others add to first. In what is written, each name in the set
 loses its "-user", in every file and in centered-enhances, and a copy of a
-published skill is named as the published skill. A skill that names another
+published skill is named as the published skill. A copy of a published
+skill may be in the set too, beside at least one new skill: it is written as
+what it changes, against the version it was made from. A skill that names another
 of the person's own not offered with it is refused. Each skill has its own
 offer id, so Centered can take in one and not another.
 A preference (NAME-user-pref) is the person's own way and is never offered.
@@ -110,6 +114,13 @@ since (unless --again), a copy kept in step with an older version than
 Centered now has (run update first). A skill of the person's own that is
 not a copy, under the name of one Centered publishes, is offered as a
 change to Centered's as it is now.
+When "update" puts away a skill of the person's own because Centered took
+its offer in, the records it made may need a one-time move into the shape
+Centered published, and the person's other skills may name it. If the
+published skill holds references/moves/ID.md (ID is the first 12 characters
+of the offer id), or the skill was published under another name, the move
+is noted under "moves" in manifest.json and printed by "check", "update" and
+"own" until "moved" is run for it. The script does not make the move.
 Each file is what Centered's repository turns into a pull request once
 the outbox skill has posted it. One too long to post (LONGEST characters)
 is refused. Nothing is sent by this script.
@@ -549,17 +560,23 @@ def enhances_in(files: dict[str, bytes]) -> list[str]:
     return " ".join(re.findall(r"(?m)^[ \t]+centered-enhances:[ \t]*(.*)$", head)).replace('"', "").split()
 
 
-def offer_set(copy: Path, installed: dict, owns: list[str], kind: str,
-              why: str) -> tuple[tuple[Path, list[tuple[str, str, str]]] | None, dict | None]:
+def offer_set(copy: Path, installed: dict, owns: list[str], kind: str, why: str,
+              changes: dict[str, tuple[str, str, dict[str, bytes]]] | None = None,
+              ) -> tuple[tuple[Path, list[tuple[str, str, str]]] | None, dict | None]:
     """Write one or more skills of the person's own as they would first be
     published, to one draft. Each takes the name without -user, and so does
     every mention of it in the others. A copy of a published skill that is
     mentioned is named as the published skill. Returns the draft and, for each
     skill, its own name, the name it is offered under and the id of its offer;
-    or why it cannot be written."""
-    plain = {own: own[: -len(COPY_ENDING)] for own in owns}
+    or why it cannot be written.
+
+    changes holds the person's copies of published skills offered in the same
+    package: for each, the published skill's name, the version it was made
+    against and its files then. A copy is written as what it changes."""
+    changes = changes or {}
+    plain = {own: (changes[own][0] if own in changes else own[: -len(COPY_ENDING)]) for own in owns}
     for own, name in plain.items():
-        if name in installed:
+        if name in installed and own not in changes:
             return None, {own: f"there is already a published skill called {name}"}
     swap = dict(plain)
     for other, entry in installed.items():
@@ -572,7 +589,8 @@ def offer_set(copy: Path, installed: dict, owns: list[str], kind: str,
 
     files: dict[str, dict[str, bytes]] = {}
     for own, name in plain.items():
-        mine = renamed(without_tests(contents(copy / "skills" / own)), name, kind)
+        mine = renamed(without_tests(contents(copy / "skills" / own)), name,
+                       installed.get(name, {}).get("type", kind) if own in changes else kind)
         for path, data in list(mine.items()):
             try:
                 text = data.decode("utf-8")
@@ -585,7 +603,7 @@ def offer_set(copy: Path, installed: dict, owns: list[str], kind: str,
             for old in sorted(swap, key=len, reverse=True):
                 text = whole_word(old).sub(swap[old], text)
             mine[path] = text.encode("utf-8")
-        files[own] = as_first_published(mine, name)
+        files[own] = mine if own in changes else as_first_published(mine, name)
 
     # The one that others add to comes before them.
     order: list[str] = []
@@ -611,10 +629,14 @@ def offer_set(copy: Path, installed: dict, owns: list[str], kind: str,
 
     members, parts = [], []
     for own in order:
+        before = without_tests(changes[own][2]) if own in changes else {}
         if len(order) == 1:
-            mine = differences({}, files[own])
+            mine = differences(before, files[own])
         else:
-            mine = differences({}, {f"{plain[own]}/{path}": data for path, data in files[own].items()})
+            mine = differences({f"{plain[own]}/{path}": data for path, data in before.items()},
+                               {f"{plain[own]}/{path}": data for path, data in files[own].items()})
+        if not mine:
+            return None, {own: "it holds no change to offer"}
         members.append((own, plain[own], offer_id(mine)))
         parts += mine
     first = plain[order[0]]
@@ -622,7 +644,8 @@ def offer_set(copy: Path, installed: dict, owns: list[str], kind: str,
         text = offered_skill(first, kind, why, parts)
         target = copy / "reports" / "drafts" / f"new-skill-{first}.md"
     else:
-        text = offered_set([(n, offer) for _, n, offer in members], kind, why, parts)
+        against = {plain[own]: changes[own][1] for own in order if own in changes}
+        text = offered_set([(n, offer) for _, n, offer in members], kind, why, parts, against)
         target = copy / "reports" / "drafts" / f"new-skills-{first}.md"
     if len(text) > LONGEST:
         return None, {order[0]: f"it is too long to send this way yet ({len(text)} characters; {LONGEST} is the most)"}
@@ -663,6 +686,23 @@ def not_yet_addressed(copy: Path, installed: dict, available: dict, names: list[
         elif not base and latest:
             as_change[own] = latest
     return {"refused": refused} if refused else {"as_change": as_change} if as_change else {}
+
+
+def move_page(name: str, offer: str) -> str:
+    """Where a published skill keeps the one-time move for an offer it took in."""
+    return f"skills/{name}/references/moves/{offer.split(':')[-1][:12]}.md"
+
+
+def note_move(copy: Path, manifest: dict, own: str, name: str, offer: str) -> None:
+    """An offer was taken in and the person's own skill is put away: note the one-time
+    move their records and their other skills may need, if there is one."""
+    page = move_page(name, offer)
+    has_page = (copy / page).is_file()
+    if not has_page and own.removesuffix(COPY_ENDING) == name:
+        return  # same name and nothing to move: AGENTS.md already reads NAME-user as NAME
+    moves = [m for m in manifest.get("moves", []) if isinstance(m, dict) and m.get("offer") != offer]
+    moves.append({"offer": offer, "skill": name, "from": own, "read": page if has_page else None})
+    manifest["moves"] = moves
 
 
 def changed_after(copy: Path, folder: str, other: str) -> bool:
@@ -719,14 +759,26 @@ def own_skills(copy: Path, installed: dict, available: dict) -> list[dict]:
     return found
 
 
-def offered_set(members: list[tuple[str, str]], kind: str, why: str, parts: list[str]) -> str:
-    """The plain-text note that holds several skills a person offers together."""
+def offered_set(members: list[tuple[str, str]], kind: str, why: str, parts: list[str],
+                against: dict[str, str] | None = None) -> str:
+    """The plain-text note that holds several skills a person offers together:
+    new skills, and changes to published ones (against names each of those
+    with the version the change was made against)."""
+    against = against or {}
     reason = ["## Why", "", " ".join(why.split()), ""] if why.strip() else []
     names = ", ".join(f"`{name}`" for name, _ in members)
+    changed = [f"Changes `{name}` as published at {version}." for name, version in against.items()]
+    about = ([f"Every difference in each skill already published, and every file of each new skill, offered as "
+              f"skills of the kind `{kind}`. The first comes first, and each of the others adds to one before "
+              "it. A line starting `-` is in the published skill; a line starting `+` is what the offer has in "
+              "its place, or a line of a new file."] if against else
+             [f"Every file of each skill, offered as skills of the kind `{kind}`. The",
+              "first comes first, and each of the others adds to one before it. Each",
+              "line starting `+` is a line of the file named above it."])
     return "\n".join([
         "---",
         f'name: "{members[0][0]}: a set of skills to offer"',
-        "kind: new-skill",
+        f"kind: {'new-skill' if len(against) < len(members) else 'skill-change'}",
         f"skills: [{', '.join(name for name, _ in members)}]",
         "state: draft",
         "---",
@@ -735,12 +787,11 @@ def offered_set(members: list[tuple[str, str]], kind: str, why: str, parts: list
         "",
         *[f"Offer for `{name}`: `{offer}`" for name, offer in members],
         "",
+        *([*changed, ""] if changed else []),
         *reason,
         "## The skills",
         "",
-        f"Every file of each skill, offered as skills of the kind `{kind}`. The",
-        "first comes first, and each of the others adds to one before it. Each",
-        "line starting `+` is a line of the file named above it.",
+        *about,
         "",
         *parts,
     ])
@@ -965,7 +1016,7 @@ def main() -> int:
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer", "own"])
+    parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer", "own", "moved"])
     parser.add_argument("names", nargs="*", help="skill names, where the action takes them")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
     parser.add_argument("--again", action="store_true",
@@ -979,6 +1030,9 @@ def main() -> int:
         return 2
     if args.action == "offer" and not args.names:
         say("offer takes a skill name, or several skills of the person's own to offer together.")
+        return 2
+    if args.action == "moved" and not args.names:
+        say("moved takes the offer id, or the skill, whose one-time move was made.")
         return 2
 
     copy = find_copy(args.copy.resolve())
@@ -1108,6 +1162,23 @@ def main() -> int:
             name, own, existing = copy_entry(args.names[0])
             entry = installed.get(name)
 
+            def own_copy(given: str) -> bool:
+                mine = installed.get(given, {})
+                return (mine.get("type") == "user" and isinstance(mine.get("copy_of"), dict)
+                        and (copy / "skills" / given).is_dir())
+
+            def base_of(given: str) -> tuple[str, str, dict[str, bytes]] | None:
+                """The published skill a copy was made from, as it was then."""
+                made = installed[given]["copy_of"]
+                plain, now = str(made.get("name")), installed.get(str(made.get("name")))
+                here = copy / "skills" / plain
+                if now is not None and now.get("digest") == made.get("digest") and here.is_dir():
+                    files = contents(here)
+                    if fingerprint(files) == made.get("digest"):
+                        return plain, str(made.get("version", "")), files
+                files = published_before(copy, plain, made.get("digest", ""))
+                return (plain, str(made.get("version", "")), files) if files is not None else None
+
             def own_whole(given: str) -> bool:
                 mine = installed.get(given, {})
                 return (mine.get("type") == "user" and given.endswith(COPY_ENDING)
@@ -1124,9 +1195,14 @@ def main() -> int:
             elif not_yet.get("refused"):
                 result["refused"] = not_yet["refused"]
                 code = 5
-            elif len(args.names) > 1 and not all(own_whole(given) for given in args.names):
-                given = next(given for given in args.names if not own_whole(given))
-                result["refused"] = {given: "only skills of the person's own that are not copies can be offered together"}
+            elif len(args.names) > 1 and not all(own_whole(given) or own_copy(given) for given in args.names):
+                given = next(given for given in args.names if not (own_whole(given) or own_copy(given)))
+                result["refused"] = {given: "only skills of the person's own, and their copies of published skills, "
+                                            "can be offered together"}
+                code = 5
+            elif len(args.names) > 1 and all(own_copy(given) for given in args.names):
+                result["refused"] = {args.names[0]: "changes to published skills are offered one at a time; a "
+                                                    "package holds at least one new skill"}
                 code = 5
             elif whole and not_yet.get("as_change"):
                 own, latest = next(iter(not_yet["as_change"].items()))
@@ -1154,14 +1230,19 @@ def main() -> int:
                         result["offer"] = {"name": own, "of": name, "version": latest["version"],
                                            "written": target.relative_to(copy).as_posix()}
             elif whole or len(args.names) > 1:
-                written, why_not = offer_set(copy, installed, list(dict.fromkeys(args.names)), args.type, args.why)
+                changes = {given: base_of(given) for given in args.names if own_copy(given)}
+                missing = next((given for given, base in changes.items() if base is None), None)
+                written, why_not = (None, {missing: "the published skill it was copied from could not be found here"}
+                                    ) if missing else offer_set(copy, installed, list(dict.fromkeys(args.names)),
+                                                                args.type, args.why, changes)
                 if why_not:
                     result["refused"] = why_not
                     code = 5
                 else:
                     target, members = written
                     for own, plain, offer in members:
-                        installed[own]["offered"] = {"id": offer, "as": plain, "digest": digest(copy / "skills" / own)}
+                        mark = {"id": offer, "digest": digest(copy / "skills" / own)}
+                        installed[own]["offered"] = mark if own in changes else {**mark, "as": plain}
                     save_manifest()
                     if len(members) == 1:
                         result["offer"] = {"name": members[0][0], "as": members[0][1], "kind": args.type,
@@ -1206,6 +1287,20 @@ def main() -> int:
 
         elif args.action == "own":
             result["own"] = own_skills(copy, installed, sources.available(fetch="missing"))
+
+        elif args.action == "moved":
+            moves = [m for m in manifest.get("moves", []) if isinstance(m, dict)]
+            left_over = [m for m in moves if not {m.get("offer"), m.get("skill"), m.get("from")} & set(args.names)]
+            if len(left_over) == len(moves):
+                result["refused"] = {args.names[0]: "no one-time move is waiting for it"}
+                code = 5
+            else:
+                result["moved"] = [m for m in moves if m not in left_over]
+                if left_over:
+                    manifest["moves"] = left_over
+                else:
+                    manifest.pop("moves", None)
+                save_manifest()
 
         elif not updates_on and args.action in {"update", "add"}:
             say("Updates are turned off in settings.md. Nothing was fetched or changed.")
@@ -1349,6 +1444,7 @@ def main() -> int:
                         if (mark.get("id") in available.get(name, {}).get("taken_in", [])
                                 and entry.get("digest") == available[name].get("digest")
                                 and digest(folder) == mark.get("digest")):
+                            note_move(copy, manifest, own, name, str(mark["id"]))
                             clear(folder)
                             del installed[own]
                             let_go.append({"name": own, "of": name, "version": entry["version"], "change_is_in": True})
@@ -1384,6 +1480,7 @@ def main() -> int:
                 if (apply and as_offered and mark.get("id") in available.get(name, {}).get("taken_in", [])
                         and entry.get("digest") == available[name].get("digest")):
                     # Centered took their offer in, in its own words or theirs.
+                    note_move(copy, manifest, own, name, str(mark["id"]))
                     clear(folder)
                     del installed[own]
                     settled = True
@@ -1536,6 +1633,8 @@ def main() -> int:
         # Set up before acceptance was asked for; centered-setup says what to do.
         result["not_accepted"] = True
     if args.action in {"check", "update", "own"}:
+        if manifest.get("moves"):
+            result["moves"] = manifest["moves"]  # one-time moves still to make; skill-updates says how
         result["news"] = news(copy, settings)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return code

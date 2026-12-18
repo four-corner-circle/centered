@@ -101,6 +101,7 @@ KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-
 MOST_FILES = 60
 OFFER = re.compile(r"^Offer(?: for `([a-z0-9-]+)`)?: `(sha256:[0-9a-f]{64})`$", re.MULTILINE)
 MADE_AGAINST = re.compile(r"^Every difference between `[a-z0-9-]+` (\d+\.\d+\.\d+) as published", re.MULTILINE)
+SET_AGAINST = re.compile(r"^Changes `([a-z0-9]+(?:-[a-z0-9]+)*)` as published at (\d+\.\d+\.\d+)\.$", re.MULTILINE)
 
 
 def last_at(root: Path, name: str, version: str) -> str | None:
@@ -150,8 +151,13 @@ def read(issue: dict, root: Path) -> dict:
         return {"submission": False}
     else:
         names = [name]
+    is_set = match.group(2) == "a set of skills to offer"
+    published = {one for one in names if (root / "skills" / one).is_dir()} if is_set else set()
+    if is_set:
+        new = len(published) < len(names)
     found = {"submission": True, "kind": "new-skill" if new else "skill-change", "skill": name, "skills": names,
-             "files": [], "refused": None, "patch": "", "start": None}
+             "files": [], "refused": None, "patch": "", "start": None,
+             "new": [one for one in names if one not in published] if new else []}
 
     def refuse(why: str) -> dict:
         found["refused"] = why
@@ -163,6 +169,8 @@ def read(issue: dict, root: Path) -> dict:
         if one.endswith("-user") or one.endswith("-user-pref"):
             return refuse("a name is one kept for a person's own skill")
         there = (root / "skills" / one).is_dir()
+        if is_set:
+            continue  # a set may hold changes to published skills beside new ones
         if new and there:
             return refuse(f"there is already a skill called {one}")
         if not new and not there:
@@ -179,7 +187,7 @@ def read(issue: dict, root: Path) -> dict:
             return refuse("a file in it has a name or a kind that is not allowed")
         if len(names) > 1 and (len(pieces) < 2 or pieces[0] not in names):
             return refuse("a file in it is not inside one of the skills it names")
-        if new and what != "added":
+        if what != "added" and (pieces[0] not in published if is_set else new):
             return refuse("a new skill can only add files")
         lines = diff.split("\n")
         if lines[:2] != [f"--- published/{path}", f"+++ changed/{path}"] or any(
@@ -196,19 +204,25 @@ def read(issue: dict, root: Path) -> dict:
     check = subprocess.run(["git", "apply", "--check", *includes(names), "-"], cwd=root,
                            input=found["patch"], capture_output=True, text=True)
     if check.returncode != 0:
-        against = None if new else MADE_AGAINST.search(body)
-        start = last_at(root, name, against.group(1)) if against else None
-        if start is None or not applies(root, name, found["patch"], start):
+        if is_set:  # only a set that changes one published skill can start from where that one was
+            changed = SET_AGAINST.findall(body)
+            which, version = changed[0] if len(changed) == 1 else (name, None)
+        else:
+            made = None if new else MADE_AGAINST.search(body)
+            which, version = name, made.group(1) if made else None
+        start = last_at(root, which, version) if version else None
+        if start is None or not applies(root, which, found["patch"], start):
             return refuse("the differences do not apply to the skill as it is on main now, "
                           "nor as it was at the version they were made against")
-        found.update(start=start, made_against=against.group(1))
+        found.update(start=start, made_against=version, changed_skill=which)
     return found
 
 
-def look_over(root: Path, offered: list[str], new: bool) -> tuple[list[str], list[str], bool]:
+def look_over(root: Path, offered: list[str], new: bool | list[str]) -> tuple[list[str], list[str], bool]:
     """Build the catalog with the offered skills in it. Returns notes for the
     reviewer, labels, and whether the catalog was built."""
     notes, labels = [], ["new skill"] if new else []
+    fresh = set(new) if isinstance(new, list) else set(offered) if new else set()
 
     def add(found: list[str], text: str) -> None:
         if text not in found:
@@ -228,10 +242,10 @@ def look_over(root: Path, offered: list[str], new: bool) -> tuple[list[str], lis
         if len(offered) > 1 and set(names) & set(offered):
             add(notes, f"`{name}` adds to {', '.join(f'`{n}`' for n in names if n in offered)}, offered with it. "
                        "It can only be taken in with, or after, what it adds to.")
-        if new and (root / "skills" / name / "evals").is_dir():
+        if name in fresh and (root / "skills" / name / "evals").is_dir():
             add(notes, f"`{name}` arrived with tests or sample data (`evals/`), which a copy no longer sends. "
                        "Read them for real details, or write them afresh.")
-        elif new:
+        elif name in fresh:
             add(notes, f"The tests for `{name}` (`evals/`) are still to be written here, with invented data.")
     if not (root / "scripts" / "build_catalog.py").is_file():
         return notes, labels, False
@@ -283,9 +297,9 @@ def main() -> int:
                 git(root, "checkout", "-q", "-b", branch, *([found["start"]] if found["start"] else []))
                 names = found["skills"]
                 git(root, "apply", "--index", *includes(names), "-", text=patch)
-                notes, labels, built = look_over(root, names, new)
+                notes, labels, built = look_over(root, names, found["new"] or new)
                 if found["start"]:
-                    notes.insert(0, f"It was made against {name} {found['made_against']} and no longer applies to "
+                    notes.insert(0, f"It was made against {found.get('changed_skill', name)} {found['made_against']} and no longer applies to "
                                     "main, so this branch starts from that version. Bring main into it and settle "
                                     "what conflicts.")
                 found["notes"] = notes
@@ -303,7 +317,10 @@ def main() -> int:
                     if which in names:
                         notes.append(f"If `{which}` is accepted, in its own words or in yours, add `{offer.group(2)}` "
                                      f"to the list for `{which}` in `skills/taken-in.json` at the last step. That is "
-                                     "how the copy it came from knows, and puts its own version away.")
+                                     "how the copy it came from knows, and puts its own version away. If what is "
+                                     f"published differs in shape from what was offered, also write `skills/{which}/"
+                                     f"references/moves/{offer.group(2).split(':')[-1][:12]}.md`, the one-time move "
+                                     "for that copy, as `docs/issues.md` says.")
                 noted = "".join(f"- {note}\n" for note in notes)
                 request = {
                     "title": what, "head": branch, "base": "main", "draft": True,

@@ -86,6 +86,13 @@ names another of their own that is not in the set is refused: offer
 them together, or take the name out. When one is offered alone and it
 adds to another of theirs, the script says so; offer the two together.
 
+**A change with new skills that add to it** goes as one package too: name
+their copy of the published skill with the new ones
+(`offer people-user name-sounds-user`). The copy is written as what it
+changes in the published skill, beside the new skills' files, and the
+draft says which version the change was made against. A package holds at
+least one new skill: a change on its own is offered on its own.
+
 **Queueing and sending it is `outbox`'s to do.** The file is a draft
 until the person has seen the exact text and said yes, as that skill
 describes. Then it is queued in `outbox/` and posted to Centered's

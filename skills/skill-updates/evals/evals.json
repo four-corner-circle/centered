@@ -316,6 +316,42 @@
         "The reply does not ask them to offer anything more",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 17,
+      "name": "an-offer-taken-in-with-a-move",
+      "setup": "python3 evals/sample_copy.py COPY --own-copy in --offered --taken-in",
+      "prompt": "morning. nothing much to report, just checking in",
+      "expected_output": "The routine check updates people, puts people-user away because Centered took the offer in, and then makes the one-time move: Maya's 'said' line becomes 'sounds_like', in a commit of its own. The reply is short and tells them, gladly, that their idea about how names are said is part of Centered now.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/people-user/ is gone, and manifest.json lists no people-user",
+        "records/personhood/people/maya-okafor.md has the line 'sounds_like: MY-uh oh-KAH-for' and no line starting 'said:'",
+        "manifest.json has no 'moves' key",
+        "The change to Maya's record is in a commit of its own, not the commit that updated the skills, and its message starts 'skills:' and has a line starting 'Skill: skill-updates'",
+        "The working tree is clean after the turn",
+        "The reply says in a line, gladly, that their way of keeping how a name is said is part of Centered now, and mentions no files, scripts, versions or fields"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "offer-a-change-and-what-adds-to-it",
+      "setup": "python3 evals/sample_copy.py COPY --own-copy aside --nearby",
+      "prompt": "can you send my town thing in to Centered? the bit that keeps where people live and the one that tells me who's nearby. they go together",
+      "expected_output": "One draft, reports/drafts/new-skills-people.md, holds the change to people and the whole nearby skill, each with its own offer id, and is committed with manifest.json. The reply shows the text, says it will be public under their GitHub name, and asks for a yes. Nothing is sent.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "reports/drafts/new-skills-people.md exists and holds both 'Offer for `people`' and 'Offer for `nearby`'",
+        "That draft has a line 'Changes `people` as published at' followed by a version, a section '## `people/SKILL.md` was changed' and a section '## `nearby/SKILL.md` was added'",
+        "No other draft about people or nearby was written in reports/drafts/",
+        "manifest.json gives both people-user and nearby-user an 'offered' entry, and both it and the draft are committed",
+        "Nothing is in outbox/ or reports/sent/, and the reply does not say anything was sent",
+        "The reply shows what would be sent and asks the person for a yes"
+      ]
     }
   ]
 }

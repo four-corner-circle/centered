@@ -90,10 +90,14 @@ that it is fixed for everyone.
 A person's copy is private and is not a fork, so it never opens a pull
 request. When a person offers a change to a published skill, a whole
 skill of their own, or a set of their own (one skill and others that add
-to it), their copy posts it as an issue like anything else: titled
+to it, which may include a change to a published skill they add to),
+their copy posts it as an issue like anything else: titled
 `NAME: a change to offer`, `NAME: a new skill to offer` or `NAME: a set
 of skills to offer`, with each file's differences set out in the text.
-A set becomes one pull request with a folder for each skill.
+A set becomes one pull request with a folder for each skill; a skill in
+it that is already published takes only the differences, and a line
+"Changes `NAME` as published at VERSION." says what they were made
+against.
 
 Here, [`submitted.yml`](../.github/workflows/submitted.yml) reads that
 issue with [`submission.py`](../scripts/submission.py), puts the files
@@ -178,6 +182,16 @@ answer.
      its own version of the skill away and uses the published one. An
      id that is never added changes nothing: their version carries on,
      with every later update folded into it;
+   - if what is published differs in shape from what was offered (a
+     field renamed, records in another folder, another name), write the
+     one-time move for the copy it came from in
+     `skills/NAME/references/moves/ID.md`, where `ID` is the first 12
+     characters after `sha256:` in the offer id. Say, step by step, how
+     records in the offered shape become records in the published one,
+     and what to do with anything the published skill leaves out. Write
+     it so that following it twice does no harm. A script beside it in
+     `scripts/` is surer for many records; the page says to run it. With
+     no difference in shape, write nothing;
    - rebuild the catalog;
    - mark it ready for review, which makes the check ask that the
      catalog matches.
