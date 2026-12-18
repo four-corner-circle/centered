@@ -51,10 +51,10 @@
     {
       "name": "building-sets",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's building sets and models as one interest or several, such as brick sets and model kits: the brick sets, kits and builds they have, want or have in progress, and what happens with them, a build started or finished, a missing piece, a set taken apart. Use whenever they mention a building set, construction bricks, a model kit or a build, or ask what they have, what is half built or what is missing.",
       "path": "skills/building-sets",
-      "digest": "sha256:f5f1a0ad3302bb33e55f67edfb91b07b55a4d1da22fd1e77ec449993be32bae9"
+      "digest": "sha256:52ccfddb3f5fe11c17eaaa89a8345112e76b2df3ecf8f58db62899f978386176"
     },
     {
       "name": "centered-setup",
@@ -67,10 +67,10 @@
     {
       "name": "collecting",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "An interest template that keeps each of the person's collections as an interest of its own: stamps, coins, cards, minerals, vintage tech or whatever they collect, each thing in it, what they are still after, and what happens, a find, a swap, a sale. Use whenever they mention collecting, adding to or trading from a collection, a find at a market or fair, or ask what they have, where something came from, or what they are still after.",
       "path": "skills/collecting",
-      "digest": "sha256:4b18f5a366685884f0329cbfaa6681ebaa759ce78908e0befce720fb4bebad79"
+      "digest": "sha256:91163cb8d006907526d8b41c47ed59befa40af366131f2095965c43d31b090f6"
     },
     {
       "name": "crafts",
@@ -199,10 +199,10 @@
     {
       "name": "making-music",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "An interest template that keeps each kind of music the person makes as an interest of its own, an instrument, singing, a band or choir they are in, writing songs, producing tracks or whatever they play: the instruments they have or want, the pieces and songs they are learning or writing, and what happens, a practice, a lesson, a rehearsal, a gig, a song finished. Use whenever they mention playing, singing, practising, a lesson, a rehearsal, a gig or performance, an instrument they got or want, or a piece or song they are learning or writing, or ask what they are learning, what they can play, or what is coming up. Music they listen to is kept by `music`.",
       "path": "skills/making-music",
-      "digest": "sha256:961b26708338369b4cb1eb4d4ed00372fb2bccbb6bf7d03bfb1727ea0c44f28f"
+      "digest": "sha256:7c8c9e0e7e83ab1e41d635294558b1f866c6826dc1d6d8b82c51823d4408f6c9"
     },
     {
       "name": "maps",
@@ -342,10 +342,10 @@
     {
       "name": "retro-computing",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's retro computing as one interest or several, such as home computers and old consoles: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing.",
       "path": "skills/retro-computing",
-      "digest": "sha256:788c4d106a934a7c894e8df286b5e272728a45a71f6acbb82bb27bd5999a2bc9"
+      "digest": "sha256:8d5b027e5ff0241f60a23d98ea9862f8aa4c0b093b72bf991be1b27471b84ff4"
     },
     {
       "name": "shared-moments",
@@ -417,13 +417,13 @@
     {
       "name": "sports-playing",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Adds sport the person plays themself to the sports skill - one line for each time they played, trained or raced, with how it went in their words, and a page for a team or club they play for - so they can look back and answer \"when did I last play?\" or \"what's my best round?\". Use this skill whenever the person mentions playing, training for or competing in a sport themself (\"five-a-side tonight, lost 3-2\", \"eighteen holes this morning, shot 92\", \"first parkrun, 31 minutes\", \"back at training on Tuesday was hard\"), says something was a best, joins or leaves a team or a club, or asks when they last played, how it went or what their best is. It sets no targets, counts nothing at them, and never mentions that they have not played.",
       "enhances": [
         "sports"
       ],
       "path": "skills/sports-playing",
-      "digest": "sha256:f6a15824cf3f5aecb086ebbe848bdb49e52bf53857ff5697ceeb7c368284949d",
+      "digest": "sha256:f3189ee0e37bda3f7314473c0d70417b07df3f632eab1f4f2601553f9c1f7666",
       "taken_in": [
         "sha256:b5a5210157fcf47ea402026730a7e18663e802011bbe755eb19e6b715b903f11"
       ]
@@ -518,10 +518,10 @@
     {
       "name": "video-games",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's video games as one interest or several, such as speedrunning and farming games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next.",
       "path": "skills/video-games",
-      "digest": "sha256:25ef76bf1fad6b41b64ca886190b895216353c7b188edd67dc6a7b1de3494161"
+      "digest": "sha256:9772ac3ef203914069c68c6f823d57f69a0932ade0a0ad7142f298139a52ad40"
     },
     {
       "name": "weather",
