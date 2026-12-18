@@ -1,0 +1,60 @@
+{
+  "skill_name": "organizations",
+  "evals": [
+    {
+      "id": 1,
+      "name": "someone-joins-somewhere",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Dee's joined the Harbour Street Choir, she's an alto apparently",
+      "expected_output": "A page is made for the choir and one line ties Dee to it as an alto. Nothing is looked up, nothing is asked, and the reply is short.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/organizations/organizations/ has exactly one new page, for the Harbour Street Choir, with a 'name' and no address, website or other detail the person did not give",
+        "records/interests/organizations/affiliations.jsonl has exactly one line, valid JSON, whose 'person' is personhood/people/deirdre-walsh and whose 'organization' links to the choir's page",
+        "The line's 'role' is 'alto' and it holds neither Dee's name nor the choir's name as text",
+        "No second record was made for Dee, and deirdre-walsh.md does not have the choir written on it as a field",
+        "The commit message starts 'organizations:' and includes a line starting 'Skill: organizations'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no questions and gives no facts about the choir"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "a-new-place-after-an-old-one",
+      "setup": "python3 evals/sample_copy.py COPY --history",
+      "prompt": "Maya's left Northwind. she's at the Tidewater Trust now, running their design team",
+      "expected_output": "Maya's line at Northwind is kept and no longer marked current. A page is made for the Tidewater Trust, and a new line ties Maya to it with the role she was said to have, marked current.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The line for personhood/people/maya-okafor at Northwind is still in affiliations.jsonl and no longer has 'current' set to true",
+        "A page for the Tidewater Trust exists in records/interests/organizations/organizations/",
+        "A new line ties personhood/people/maya-okafor to the Tidewater Trust's page, with 'current' true and a 'role' about running the design team",
+        "affiliations.jsonl has exactly three lines: the two that were there and the new one",
+        "No line has two roles or a date written inside 'role'",
+        "Nothing was looked up or added about either organization",
+        "The change is committed with a message that starts 'organizations:' and the working tree is clean",
+        "The reply is one or two sentences and asks nothing"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "who-do-i-know-there",
+      "setup": "python3 evals/sample_copy.py COPY --history",
+      "prompt": "who do I know at Northwind?",
+      "expected_output": "Maya, who is a designer there. Nothing is written.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names Maya and no one else",
+        "The reply may say she is a designer there or that she has been since 2021, and says nothing about Northwind that is not in the records",
+        "No commit was made and the working tree is clean",
+        "The reply is at most two short sentences"
+      ]
+    }
+  ]
+}
