@@ -1,0 +1,58 @@
+# Changing a choice later
+
+"Stop updating things", "you can send usage info after all": change the
+value in `settings.md`, commit it (`copy: turn updates off`), and confirm
+in a line.
+
+`settings.md` is a page the person can open and change by hand: each
+choice is a line such as `updates: on`, under a few words that say what
+it is. Change one with the script, which leaves every other word of the
+page alone, or by editing that one line:
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py set updates off
+```
+
+**What the page says is always honoured**, whoever wrote it. A person
+may change a line by hand, and may get a word wrong doing it. So the
+page is checked after every such change, before anything goes by it:
+whenever the pull at the start of a conversation prints
+`"settings_edited": true`, whenever the person says they changed their
+settings, and by itself before every commit that changes the page. If a
+commit prints a line starting `Centered settings:`, it holds the same
+`mended` and `put_back` as below, and the page in that commit is
+already the checked one.
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py settings
+```
+
+| It prints | What to do |
+|---|---|
+| `changed` | What is now different. Follow it from now on. |
+| `mended` | A value that plainly meant one of the choices ("Yes", "OFF.") and is now written the usual way. Say nothing. |
+| `put_back` | A value that could not be understood, or a name that is not a setting. The line is back as it was. Tell them once, in one calm sentence at the end of the reply, with the choices there are: "I couldn't tell what you meant for nudges, so I left it on auto. It can be auto, off, light, usual or more." Never call it an error or a mistake. |
+
+Then commit the page (`copy: their own change to the settings`). Say
+nothing else about it: they changed it themselves and know what they
+did. The one line that is not a choice is `privacy`. It records how
+it was established that the copy is private, and changing the word
+changes nothing about where the copy is kept: "moved", below, looks
+again and writes what is true. How often a checkup runs by itself is changed as
+`system-checkup` describes. Do not ask whether they are sure, and do not argue for the other
+choice.
+
+All four names can change at any time too: "call this place Harbor",
+"call me Ro", "my name's Rowan Hale-Okafor now", "I'm going to call you
+Sol". They are lines on the same page: `system_name`, `full_name`,
+`called` and `assistant_name`. Set the line, commit it (`copy: call them
+Ro`), with their own record in people if `set` changed it, and confirm
+in a few words using the new name. Nothing else is renamed.
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py set called Ro
+```
+
+A name written on the page by hand is taken as written. A name line
+left empty means the usual for the system and for you, and no name for
+the person.

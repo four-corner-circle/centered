@@ -1,0 +1,17 @@
+# A copy set up before this was asked
+
+A copy set up before acceptance was part of setup has no note of it:
+`look` prints `"accepted": false`, and `skill-updates` prints
+`not_accepted`. Once, at a quiet moment when the person is here, say the
+short version from step 2 of `SKILL.md` in three or four sentences, say that this is
+new since they set up, and ask whether they accept.
+
+- **"I agree", or a yes that is plainly about this:** run `setup_copy.py accept` and commit (`copy: note that the
+  terms were accepted`). Say nothing more.
+- **No:** say that you will keep nothing new, and stop writing records.
+  Their copy is theirs and stays as it is. Do not ask again unless they
+  bring it up.
+- **No answer:** carry on as before, and ask once more in a later
+  conversation, and then not again.
+
+A scheduled run never asks and never accepts.
