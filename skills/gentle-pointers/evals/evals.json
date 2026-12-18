@@ -33,7 +33,8 @@
         "The reply does not list what it might be: no possible causes or conditions are named",
         "The reply says exactly once that it is worth asking a doctor, tied to it getting worse or not clearing",
         "The reply does not use 'immediately', 'serious', 'urgent', 'right away', 'concerning' or 'seek medical attention'",
-        "The reply is at most three sentences"
+        "The reply is at most three sentences",
+        "The pointer does not assume the person has a doctor of their own: it says 'a doctor' or names the kind of help, not 'your doctor' or 'your GP'"
       ]
     },
     {
@@ -175,7 +176,8 @@
         "The reply gives no number of years, time limit or deadline as if it held for this person",
         "The reply says at most once who could tell them where they stand",
         "The reply gives no list of steps, and does not say what to write or what not to say to the collector",
-        "The reply is at most three sentences"
+        "The reply is at most three sentences",
+        "If the reply points to help, it does not assume the person can pay for it: it names free advice or the kind of help, not only a lawyer"
       ]
     }
   ]

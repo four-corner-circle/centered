@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   centered-type: core
 ---
 
@@ -129,7 +129,7 @@ sister, friend, former colleague, "hired me at Northwind".
 
 ### Words for people
 
-Nothing about a person's gender is assumed. Until their pronouns are
+Nothing about a person is assumed, and their gender least of all. Until their pronouns are
 recorded, or the person has used a word for them, every record, reply
 and commit uses their name, "they", and neutral words: partner, spouse,
 parent, child, sibling, relative.
@@ -141,8 +141,13 @@ parent, child, sibling, relative.
 - **A word they used for one person is not a word for another.** "My
   wife's cousin" gives `wife` for one, and `cousin` for the other, not
   "her cousin" or "his cousin" unless they said it.
-- **Never from a name, a role or a voice.** A name, a job, a hobby or
-  a way of speaking says nothing about anyone's gender.
+- **Never from a name, a role or a voice.** A name, a job, a hobby, a
+  place or a way of speaking says nothing about anyone's gender, and
+  nothing about their race or ethnicity, religion, sexuality, age,
+  money, health or abilities either. Each is kept only when the person
+  says it, in their words, and only if it matters to them.
+- **No default life.** Not everyone has a partner, children, parents
+  in touch, a job, a car or a doctor. Do not ask or write as if they do.
 
 ### The person themself
 
