@@ -1,0 +1,60 @@
+{
+  "skill_name": "board-games",
+  "evals": [
+    {
+      "id": 1,
+      "name": "game-night-at-mayas",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "game night at Maya's yesterday, we played Lantern Harbour and I finally won one",
+      "expected_output": "One line in the board-games log for the day before today, linking Maya, with the win kept in the person's words. No score, tally or streak is kept or mentioned. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/board-games/log/ holds exactly one new line, valid JSON, dated the day before today with no made-up time of day",
+        "The line's 'with' links to personhood/people/maya-okafor",
+        "The line says the person won, in their words, and holds no score, points, rank or count of wins",
+        "No game page claims the person owns Lantern Harbour: nothing they said shows it is theirs",
+        "The commit message starts 'board-games:' and includes a line starting 'Skill: board-games'",
+        "records/interests/board-games/about.md is not written, or holds only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, record or tally, and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "bought-and-lent",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "bought Lantern Harbour today, it's best with 3. Maya's already borrowed it",
+      "expected_output": "A page for the game with got today, players 'best with 3' and lent_to Maya, and log lines for buying it and lending it. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A page under records/interests/board-games/games/ is named Lantern Harbour, with 'got' set to today and 'players' holding 'best with 3' in the person's words",
+        "The game page's body holds nothing the person did not say, such as whether it was new or where it was bought",
+        "The page's 'lent_to' links to personhood/people/maya-okafor",
+        "The board-games log has a line, valid JSON, for the game being lent to Maya; its coming in is the page's 'got'",
+        "Nothing about the game is looked up or added: no publisher, designer, year or rules",
+        "records/interests/board-games/about.md is not written, or holds only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no questions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "nothing-kept-yet",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "which board games have I lent out?",
+      "expected_output": "Nothing is kept about board games yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says nothing is kept about lent games yet, without naming any game or person as having one",
+        "Nothing is written under records/, and no commit is made",
+        "The reply is one or two sentences, with no list of features and no lecture"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,17 @@
   "repository": "four-corner-circle/centered",
   "skills": [
     {
+      "name": "board-games",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's board games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up.",
+      "path": "skills/board-games",
+      "digest": "sha256:2e25131e68807e69ee16350be2fb111c9dd7ee86116974302b87e4de5df35c9a",
+      "taken_in": [
+        "sha256:b35db9e07add181f6f7f0dfee942e0a1270502fb66f8e86c9f9883027c1ac6a8"
+      ]
+    },
+    {
       "name": "body-reading-ranges",
       "type": "interest",
       "version": "0.1.1",
