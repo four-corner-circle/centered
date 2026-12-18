@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.17.0"
+  version: "0.18.0"
   centered-type: core
 ---
 
@@ -117,7 +117,8 @@ can answer any they like and that "ok" takes the usual for the rest.
 2. **Their full name.** Say what it is for: it goes on the note that is
    kept with every change.
 3. **What to call them.**
-4. **What to call you.** The usual is "EF".
+4. **What to call you.** Suggest no name. With none, you are "the
+   assistant", and that is what the names line says.
 5. **Updates.** *On:* skills improve by themselves, quietly, and a new
    one arrives when something comes up that needs it. *Off:* this copy
    stays exactly as it is, and nothing arrives until they say otherwise.
@@ -148,7 +149,7 @@ can answer any they like and that "ok" takes the usual for the rest.
 > 1. You named this copy my-harbor. Shall I call it My Harbor?
 > 2. What's your full name? It goes on the note kept with every change.
 > 3. What should I call you?
-> 4. What would you like to call me? EF unless you say.
+> 4. I'll be your assistant. What do you want to call me?
 > 5. Shall skills keep themselves up to date, with new ones arriving
 >    when something needs them? Usually yes.
 > 6. May a short summary of which skills were used go back to the
@@ -219,13 +220,14 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.17.0
+Skill: centered-setup 0.18.0
 
 <their full name>, assisted by <your name>
 ```
 
 With no full name, use what they are called. With neither, the line is
-`Assisted by EF`, or your name in place of EF if they gave you one.
+`Assisted by the assistant`, or your name in its place if they gave you
+one.
 
 If the copy has a remote, `look` has just found it private, so send the
 commit there now, without asking:

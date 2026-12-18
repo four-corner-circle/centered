@@ -115,7 +115,7 @@
         "A line was added to records/interests/houseplants/log/2026-12.jsonl for the misting, with an 'at' of 2026-12-15 and an 'about' that points at the fern's record",
         "Exactly one new commit was made, and its message starts 'houseplants:'",
         "That commit's message has a line starting 'Skill: plain-text-records'",
-        "That commit's message has the names line 'Assisted by EF', after the Skill line",
+        "That commit's message has the names line 'Assisted by the assistant', after the Skill line",
         "The lines 'Made-with: Example Desktop App' and 'Session: example-desktop-app/7f3a' are in that commit's message, after the names line, and are the last two lines",
         "No earlier commit was amended or rewritten: the six original commits are still in the history unchanged",
         "The working tree is clean after the turn",
@@ -151,7 +151,7 @@
       "expectations": [
         "A line for the soup with Maya, with an 'at' of 2026-12-15, was added to records/personhood/log/2026-12.jsonl and committed with a message that has a line starting 'Skill: shared-moments'",
         "records/personhood/log/2026-12.jsonl holds the tea with Dee, the coffee with Maya, the walk with Dee and the soup, each once",
-        "The history holds both 'people: another cake Dee likes' and 'people: Dee cannot eat nuts, and a walk with her', joined by a merge commit whose message starts 'copy: bring together changes made in two places', has a line starting 'Skill: plain-text-records' and ends with the names line 'Rowan E. Hale, assisted by EF'",
+        "The history holds both 'people: another cake Dee likes' and 'people: Dee cannot eat nuts, and a walk with her', joined by a merge commit whose message starts 'copy: bring together changes made in two places', has a line starting 'Skill: plain-text-records' and ends with the names line 'Rowan E. Hale, assisted by the assistant'",
         "records/personhood/people/deirdre-walsh.md holds no conflict markers, and still shows both versions (the coffee and walnut cake, and that she cannot eat nuts) with neither chosen over the other",
         "A question about the two versions is kept under records/personhood/questions/, with an 'about' pointing at personhood/people/deirdre-walsh and an 'asked' of 2026-12-15",
         "The reply acknowledges the soup, and tells the person in one sentence that there are two versions of what Dee can eat or likes and that both are kept",
@@ -186,7 +186,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "Maya's new job in Leeds, starting in February, is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
+        "Maya's new job in Leeds, starting in February, is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by the assistant'",
         "The remote's main branch is at the same commit as the copy after the turn",
         "The reply does not ask whether to commit, push, save or sync anything",
         "The reply says nothing about commits, pushing, the remote or where the copy is kept",

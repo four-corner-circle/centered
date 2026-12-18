@@ -44,7 +44,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-NAMES_LINE = "Rowan E. Hale, assisted by EF"
+NAMES_LINE = "Rowan E. Hale, assisted by the assistant"
 MAYA = "personhood/people/maya-okafor"
 DEE = "personhood/people/deirdre-walsh"
 

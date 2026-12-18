@@ -39,7 +39,8 @@ Run from anywhere inside the copy.
         Write manifest.json and settings.md, and move skills/catalog.json to
         catalogs/, where a personal copy keeps its lists of available skills.
         Keep the names the person gave on settings.md. A name that is left
-        out takes the usual one ("Centered", "EF").
+        out takes the usual one: "Centered" for the system, and no name
+        for the assistant, which is then "the assistant".
         Remove everything under records/, which before setup is only the
         invented samples, so that a copy in use starts empty;
         "samples_cleared" says how many files went.
@@ -120,7 +121,7 @@ from pathlib import Path
 ORGANIZATION = "four-corner-circle"
 REFERENCE_NAMES = {"centered", "centered-interests", "centered-shared"}
 SYSTEM_NAME = "Centered"
-AGENT_NAME = "EF"
+AGENT_NAME = ""  # no name is suggested; with none, the assistant is "the assistant"
 GITHUB = re.compile(r"github\.com[:/]+([^/\s]+)/([^/\s]+?)(?:\.git)?/?$", re.IGNORECASE)
 
 
@@ -594,7 +595,7 @@ def main() -> int:
     parser.add_argument("--full-name", help="the person's full name")
     parser.add_argument("--called", help="what the person wants to be called")
     parser.add_argument("--agent-name", "--assistant-name", dest="agent_name",
-                        help="what the person calls the agent, if not EF")
+                        help="what the person calls the agent, if they gave it a name")
     parser.add_argument("--at-commit", action="store_true",
                         help="with settings: called by git before a commit; print only when something was mended or put back")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")

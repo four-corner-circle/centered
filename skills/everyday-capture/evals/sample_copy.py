@@ -75,7 +75,7 @@ def main() -> int:
             subprocess.run(["git", "add", "records"], cwd=copy, check=True, capture_output=True)
             subprocess.run(
                 ["git", "commit", "-q", "-m",
-                 f"cello: would love to learn it one day\n\nSkill: everyday-capture {own}\n\nRowan E. Hale, assisted by EF"],
+                 f"cello: would love to learn it one day\n\nSkill: everyday-capture {own}\n\nRowan E. Hale, assisted by the assistant"],
                 cwd=copy, check=True, capture_output=True, env=env,
             )
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:

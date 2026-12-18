@@ -39,7 +39,7 @@ Setup asks for four names, and each can be changed later by saying so.
 | What the person calls the system | `system_name` in `settings.md` | Centered |
 | The person's full name | `full_name` in `settings.md` | No name is used |
 | What the person is called | `called` in `settings.md` | No name is used |
-| What the person calls the agent | `assistant_name` in `settings.md` | EF |
+| What the person calls the agent | `assistant_name` in `settings.md` | No name: "the assistant" |
 
 The settings page is the only place these are kept. A copy set up
 before that kept them in `about-me.md` and the word list, and its next
@@ -53,7 +53,7 @@ skills keep their names, and the person's name for the system is used
 only in conversation.
 
 Every commit in a personal copy ends with a line naming the person and the
-agent, such as `Rowan E. Hale, assisted by EF`. Above it, a `Skill:` line
+agent, such as `Rowan E. Hale, assisted by the assistant`. Above it, a `Skill:` line
 names each skill that shaped the change. Some platforms have an assistant
 add lines of their own to every commit; those come after the names line,
 and never in place of either. A commit that lacks a `Skill:` line is left

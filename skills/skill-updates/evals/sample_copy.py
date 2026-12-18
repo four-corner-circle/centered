@@ -469,7 +469,7 @@ def commit(root: Path, message: str, date: str) -> None:
 
 def keep(copy: Path, message: str, date: str) -> None:
     """A commit in the set-up copy, ending with the names line as every one does."""
-    commit(copy, f"{message}\n\n{FULL_NAME}, assisted by EF", date)
+    commit(copy, f"{message}\n\n{FULL_NAME}, assisted by the assistant", date)
 
 
 def main() -> int:

@@ -141,7 +141,7 @@ def names_line(copy: Path) -> str:
     settings page; a copy from before they moved there has them in about-me
     and the word list."""
     full = called = ""
-    agent = "EF"
+    agent = "the assistant"  # what the assistant is when the person gave it no name
     page = copy / "settings.md"
     lines = dict(re.findall(r"^([a-z_]+):[ \t]*(.*)$", page.read_text(encoding="utf-8"), re.M)) if page.is_file() else {}
     if "system_name" in lines:
