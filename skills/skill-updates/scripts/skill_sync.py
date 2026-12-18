@@ -87,6 +87,9 @@ put back under the published name, to reports/drafts/skill-change-NAME.md.
 For a skill of the person's own that is not a copy of a published one, it
 writes the whole skill, under its name without "-user" and with the kind
 given by --type (interest unless said), to reports/drafts/new-skill-NAME.md.
+It is written in the shape a newly published skill has: at version 0.1.0,
+with the license line every published skill carries and the license notice
+at the top of each script, added where they are missing.
 A preference (NAME-user-pref) is the person's own way and is never offered.
 Either file is what Centered's repository turns into a pull request once
 the outbox skill has posted it. One too long to post (LONGEST characters)
@@ -411,6 +414,47 @@ def with_version(files: dict[str, bytes], version: str) -> dict[str, bytes]:
         return files
     fresh = re.sub(r'(?m)^([ \t]+version:[ \t]*).*$', lambda found: f'{found.group(1)}"{version}"', text, count=1)
     return {**files, "SKILL.md": fresh.encode("utf-8")}
+
+
+LICENSE_LINE = ("license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. "
+                "See LICENSE.md in four-corner-circle/centered.")
+SCRIPT_NOTICE = """# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+"""
+FIRST_VERSION = "0.1.0"
+
+
+def as_first_published(files: dict[str, bytes], name: str) -> dict[str, bytes]:
+    """A person's own skill in the shape a newly published one has: the first
+    version, the license line every published skill carries, and the license
+    notice at the top of each script. Offering a skill is agreeing to those
+    licenses, so the lines say nothing new."""
+    result: dict[str, bytes] = {}
+    for path, data in files.items():
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            result[path] = data
+            continue
+        if path.endswith(".md"):
+            text = re.sub(rf"\bSkill: {re.escape(name)} \d+\.\d+\.\d+", f"Skill: {name} {FIRST_VERSION}", text)
+        if path == "SKILL.md":
+            head, mark, rest = text.partition("\n---\n")
+            if text.startswith("---\n") and mark:
+                head = re.sub(r'(?m)^([ \t]+version:[ \t]*).*$', rf'\g<1>"{FIRST_VERSION}"', head, count=1)
+                if not re.search(r"(?m)^license:", head):
+                    head = re.sub(r"(?m)^(description:.*)$", lambda found: found.group(1) + "\n" + LICENSE_LINE,
+                                  head, count=1)
+                text = head + mark + rest
+        elif path.endswith(".py") and "Mozilla Public" not in text and "SPDX-License-Identifier" not in text:
+            first, _, rest = text.partition("\n")
+            text = first + "\n" + SCRIPT_NOTICE + rest if first.startswith("#!") else SCRIPT_NOTICE + text
+        result[path] = text.encode("utf-8")
+    return result
 
 
 def merge_text(own: bytes, base: bytes, published: bytes) -> tuple[bytes, bool]:
@@ -824,7 +868,7 @@ def main() -> int:
                     result["refused"] = {own: f"there is already a published skill called {name}"}
                     code = 5
                 else:
-                    parts = differences({}, renamed(contents(copy / "skills" / own), name, args.type))
+                    parts = differences({}, as_first_published(renamed(contents(copy / "skills" / own), name, args.type), name))
                     text = offered_skill(name, args.type, args.why, parts)
                     if len(text) > LONGEST:
                         result["refused"] = {own: f"it is too long to send this way yet ({len(text)} characters; {LONGEST} is the most)"}

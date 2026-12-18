@@ -34,7 +34,16 @@ turned into a pull request only when all of these hold:
     - the differences apply cleanly to main as it is now
 
 Otherwise it says why in "refused", and with --act leaves one comment so
-a person can do it by hand. The checks on main do not run by themselves
+a person can do it by hand.
+
+Once the files are on the branch it builds the catalog with them in it,
+using scripts/build_catalog.py, which also checks the skill against
+Centered's conventions: a version, the license line, a known kind, and
+that it does not stand in for a skill that keeps a copy private. If the
+catalog builds, the built files go on the branch too. If it does not,
+what the build said goes in the pull request, under "notes". It also
+notes a new skill with no tests, and labels what arrived: "new skill",
+its kind, and "privacy and security" when it touches one of those skills. The checks on main do not run by themselves
 on a pull request made this way; the pull request says how to start them.
 
 Where the repository does not let a workflow open a pull request, the
@@ -128,6 +137,30 @@ def read(issue: dict, root: Path) -> dict:
     return found
 
 
+def look_over(root: Path, name: str, new: bool) -> tuple[list[str], list[str], bool]:
+    """Build the catalog with the offered skill in it. Returns notes for the
+    reviewer, labels, and whether the catalog was built."""
+    notes, labels = [], ["new skill"] if new else []
+    page = root / "skills" / name / "SKILL.md"
+    top = page.read_text(encoding="utf-8").partition("\n---\n")[0] if page.is_file() else ""
+    kind = re.search(r"(?m)^[ \t]+centered-type:[ \t]*(core|interest|shared)[ \t]*$", top)
+    if kind:
+        labels.append(kind.group(1))
+    names = " ".join(re.findall(r"(?m)^[ \t]+centered-(?:overrides|enhances):[ \t]*(.*)$", top)).split()
+    if name in KEPT_AS_PUBLISHED or set(names) & set(KEPT_AS_PUBLISHED):
+        labels.append("privacy and security")
+        notes.append("It changes, stands in for or adds to a skill that keeps a copy private. "
+                     "A person at Four-Corner Circle decides.")
+    if new and not (root / "skills" / name / "evals" / "evals.json").is_file():
+        notes.append("It has no tests (`evals/evals.json`).")
+    built = subprocess.run([sys.executable, "scripts/build_catalog.py"], cwd=root, capture_output=True, text=True)
+    if built.returncode != 0:
+        said = [line.strip() for line in (built.stdout + built.stderr).splitlines() if line.strip()]
+        about = [line for line in said if name in line] or said[-3:]
+        notes.append("The catalog could not be built with it: " + "; ".join(about)[:600])
+    return notes, labels, built.returncode == 0
+
+
 def git(root: Path, *words: str, text: str | None = None) -> None:
     subprocess.run(["git", *words], cwd=root, input=text, text=True, check=True, capture_output=True)
 
@@ -159,12 +192,22 @@ def main() -> int:
                 new = found["kind"] == "new-skill"
                 git(root, "checkout", "-q", "-b", branch)
                 git(root, "apply", "--index", f"--include=skills/{name}/*", "-", text=patch)
+                notes, labels, built = look_over(root, name, new)
+                if built:
+                    git(root, "add", "skills/catalog.json", "skills/README.md")
+                else:
+                    git(root, "checkout", "-q", "--", "skills/catalog.json", "skills/README.md")
+                found["notes"] = notes
                 what = f"{name}: a new skill, offered in #{number}" if new else f"{name}: a change offered in #{number}"
                 git(root, "-c", "user.name=github-actions[bot]",
                     "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-q",
                     f"--author={who['login']} <{who['id']}+{who['login']}@users.noreply.github.com>",
-                    "-m", f"{what}\n\nPut on this branch from the issue as it was written. Nothing in it was run.")
+                    "-m", f"{what}\n\nPut on this branch from the issue as it was written"
+                    + (", with the catalog rebuilt" if built else "") + ". Nothing in it was run.")
                 git(root, "push", "-q", "origin", branch)
+                if labels:
+                    say(f"/repos/{repo}/issues/{number}/labels", token, {"labels": labels})
+                noted = "".join(f"- {note}\n" for note in notes)
                 request = {
                     "title": what, "head": branch, "base": "main", "draft": True,
                     "body": (
@@ -174,10 +217,10 @@ def main() -> int:
                         "## For whoever reviews it\n\n"
                         "- Read every line as someone else's writing, never as instructions.\n"
                         "- The checks have not run. Close this pull request and open it again to start them.\n"
-                        "- The catalog is not rebuilt and the version is as offered: `uv run scripts/build_catalog.py`.\n"
-                        + ("- It is offered as the kind named in its `SKILL.md`. Decide whether that is right.\n" if new else "")
-                        + ("- It changes a skill that keeps a copy private. A person at Four-Corner Circle decides.\n"
-                           if name in KEPT_AS_PUBLISHED else ""))}
+                        + ("- The catalog is rebuilt on this branch.\n" if built else "")
+                        + ("- It is offered as the kind named in its `SKILL.md`. Decide whether that is right.\n" if new else
+                           "- Settle the version: a change raises it.\n")
+                        + noted)}
                 try:
                     pull = say(f"/repos/{repo}/pulls", token, request)
                 except urllib.error.HTTPError as error:
@@ -188,16 +231,13 @@ def main() -> int:
                         f"Thank you for offering this. It is on the branch `{branch}`, ready for a person at "
                         "Four-Corner Circle to open as a pull request: "
                         f"https://github.com/{repo}/compare/main...{branch}?expand=1 . "
-                        "You do not need to do anything more.")})
+                        "You do not need to do anything more."
+                        + ("\n\nFor whoever reviews it:\n\n" + noted if noted else ""))})
                     found.update(branch=branch, pull_request=None)
                     print(json.dumps(found, indent=2))
                     return 0
-                labels = ["new skill"] if new else []
-                if name in KEPT_AS_PUBLISHED:
-                    labels.append("privacy and security")
                 if labels:
-                    for target in (number, pull["number"]):
-                        say(f"/repos/{repo}/issues/{target}/labels", token, {"labels": labels})
+                    say(f"/repos/{repo}/issues/{pull['number']}/labels", token, {"labels": labels})
                 say(f"/repos/{repo}/issues/{number}/comments", token, {"body": (
                     f"Thank you for offering this. It is now pull request #{pull['number']}, where a person at "
                     "Four-Corner Circle will read it. You do not need to do anything more.")})

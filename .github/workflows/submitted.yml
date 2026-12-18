@@ -13,8 +13,9 @@
 # This runs as it stands on main and fetches main only. The issue is
 # somebody else's writing: it is read as text from the event file and
 # written to files under skills/NAME/ and nowhere else. Nothing in it is
-# put into a command, and nothing in it is run. It may write to the
-# repository only so that it can push that branch.
+# put into a command, and nothing in it is run. The catalog is built with
+# the offered skill in it, which reads its files and runs none of them.
+# It may write to the repository only so that it can push that branch.
 
 name: Submitted
 
@@ -40,7 +41,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+      - name: Install what builds the catalog
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install --quiet PyYAML==6.0.5
       - name: Put what was offered on a branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/submission.py --act
+        run: '"$RUNNER_TEMP/tools/bin/python" scripts/submission.py --act'
