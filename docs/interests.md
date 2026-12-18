@@ -65,9 +65,29 @@ and kept the same way as `stamps/`. So any assistant reading the copy
 knows which skill keeps which folder: the skill named for the folder,
 if there is one, and otherwise the template its `about.md` names.
 
-`collecting` is the first interest template. When one of the interests grows needs of its own, a small skill of the
-person's own is made for that one folder (`stamps-user`), and the other
-folders stay with the template.
+Every published interest is written as a template, so the person never
+has to fit their interest to the skill. One person keeps a single
+`trains/`; another keeps `model-railway/` and `trainspotting/`; someone
+with a thousand coins may keep `british-coins/` and `world-coins/`.
+One folder or many is theirs, and it can change at any time.
+
+### From an interest to a special interest
+
+The skill follows the person's lead as an interest grows, and never
+pushes it either way:
+
+1. It starts with one thing mentioned, kept at once, with nothing set
+   up and nothing asked.
+2. Asked "do I have to keep them all in one?", the answer is no: any
+   part can be an interest of its own, now or later.
+3. When they say one is really two, it is split: a folder for each, the
+   pages and log lines moved, every link fixed, in one commit. Two are
+   joined the same way.
+4. When one folder needs what the template leaves out, a small skill of
+   the person's own is made for that folder (`stamps-user`), and the
+   others stay with the template.
+5. When that set of skills has settled, it can be offered to Centered,
+   as below.
 
 **A special interest** is one a person goes deep on. It is the person's
 own phrase, and it changes nothing about how records are kept. What

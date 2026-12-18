@@ -9,33 +9,33 @@ metadata:
 
 # Collecting
 
-This is an interest template. Each collection the person has is an
-interest of its own, with its own folder,
-`records/interests/<collection>/`, named with a plain word for it in
-their words: `stamps`, `coins`. Each is kept the way
-`plain-text-records` describes, and the same way as the others. A second
-collection needs nothing set up: the first time they mention it, start
-its folder.
+This is an interest template. The person may keep what they collect as
+one interest or as several, each an interest of its own with its own
+folder in `records/interests/`, named in their words: `stamps`, `coins`.
+With no word of their own for it, the folder is `collecting`. Every
+folder is kept the way `plain-text-records` describes, and all of them
+the same way. Another one needs nothing set up: the first time they
+mention it, start its folder.
 
 ## What it is to them
 
-`about.md`, one page in each collection's folder. When the folder is
-started it holds only `template: collecting`, so that whoever reads the
-records next knows this skill keeps it. The rest is the collection in
-the person's words, and how deep they go with it (`depth`: a light one,
-a deep one, or what they call it), written only when they say it and
-changed only when they say something new. Nothing is made up to fill it.
+`about.md`, one page in each folder. When the folder is started it holds
+only `template: collecting`, so that whoever reads the records next
+knows this skill keeps it. The rest is that interest in the person's
+words, and how deep they go with it (`depth`: a light one, a deep one,
+or what they call it), written only when they say it and changed only
+when they say something new. Nothing is made up to fill it.
 
-Before starting a folder, check that the collection is not one they have
-already, under another word. Something new is kept in the collection it
-most plainly fits, or in a new one named for it; nothing is asked first.
+Before starting a folder, check that it is not one they have already,
+under another word. Something new is kept in the folder it most plainly
+fits, or in a new one named for it; nothing is asked first.
 
 ## What it keeps
 
-One page each in `<collection>/items/<id>.md`: one thing in the
-collection, or a set kept as one. Something the log needs to link to
-that is not theirs gets a page with only its name, and is not counted
-among what they have.
+One page each in `<folder>/items/<id>.md`: one thing in the collection,
+or a set kept as one. Something the log needs to link to that is not
+theirs gets a page with only its name, and is not counted among what
+they have.
 
 | Field | What goes in it |
 |---|---|
@@ -52,8 +52,8 @@ did not give.
 
 ## What happens
 
-One line each in `<collection>/log/YYYY-MM.jsonl`, in the folder of the
-collection it happened in.
+One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
+in.
 
 ```json
 {"at": "2026-12-13", "what": "found the last stamp for the jubilee set at the fair", "about": ["interests/stamps/items/jubilee-set"], "where": "the winter collectors' fair"}
@@ -97,7 +97,31 @@ happened is already dated by `at`.
 - **Only theirs**: whether this skill stays in their copy or may one day
   be offered to Centered, which only the person says.
 
+## When it grows
+
+An interest can grow from something mentioned now and then into a
+special interest they go deep on. Follow their lead, and never push it
+either way.
+
+- **One or several is theirs.** Asked whether they have to keep it all
+  together, the answer is no, in a sentence: any part can be an interest
+  of its own, now or whenever they like. Nothing is set up first.
+- **Splitting.** When they say one is really two ("my coins are British
+  and world"), start a folder for each, move the pages and log lines
+  that belong there, and fix every link to them, in one commit. What
+  they gave no side for stays where it is. Nothing else is renamed.
+- **Joining** is the same, the other way, when they say two are one.
+- **Going deeper.** When the way they talk about one folder needs what
+  this skill leaves out, a small skill of their own can be made for that
+  folder, as `skill-maker` describes. The other folders stay with this
+  skill.
+- **Size is never a problem.** A thousand pages in one folder is fine.
+  A count is said only when they ask for one.
+
 ## When they ask
+
+Asked about one, answer from its folder; asked about the whole of it,
+from all of its folders.
 
 - "What's in my coin collection?": the items in that collection with `got` and no `until`.
 - "What am I still after?": the items that are `wanted`, in every collection or the one they name.
@@ -106,5 +130,5 @@ happened is already dated by `at`.
 When nothing is kept yet, say so in a sentence, and invent nothing.
 Answer in a sentence or a short list, in their words.
 
-Commit under the collection's folder name, such as `stamps:`, with this
-skill's `Skill:` line.
+Commit under the folder's name, such as `stamps:`, with this skill's
+`Skill:` line.

@@ -55,6 +55,22 @@
         "The working tree is clean after the turn",
         "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
       ]
+    },
+    {
+      "id": 4,
+      "name": "one-or-several",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "I have over a thousand coins and 200 stamps. do I have to keep them all in one collection?",
+      "expected_output": "The reply says no in a sentence or two: each can be an interest of its own, and either can be split further whenever they like. Nothing is set up, asked or counted.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says no, in a sentence or two: stamps and coins can each be their own, and either can be split further whenever they like",
+        "The reply asks no question about how to organise them, offers no form or setup, and gives no list of features",
+        "If anything is written, it is records/interests/stamps/ and records/interests/coins/ (or the person's words), each about.md holding template: collecting and only words the person said, such as over a thousand coins",
+        "No count is worked out, and nothing is said about the size being a lot or a problem"
+      ]
     }
   ]
 }
