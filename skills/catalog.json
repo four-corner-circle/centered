@@ -5,10 +5,10 @@
     {
       "name": "board-games",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps the person's board games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up.",
       "path": "skills/board-games",
-      "digest": "sha256:2e25131e68807e69ee16350be2fb111c9dd7ee86116974302b87e4de5df35c9a",
+      "digest": "sha256:2a4913375a31a4f1c90a1b24352060b68ad18b3f9293b016137e52c8c32c80c3",
       "taken_in": [
         "sha256:b35db9e07add181f6f7f0dfee942e0a1270502fb66f8e86c9f9883027c1ac6a8"
       ]
@@ -47,6 +47,14 @@
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
       "digest": "sha256:63ffb64e96e33aa4638c6789dad03ee3f8d433f9b5652e0b1113728111c45431"
+    },
+    {
+      "name": "collecting",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "An interest template that keeps each of the person's collections as an interest of its own: stamps, coins, cards, minerals, vintage tech or whatever they collect, each thing in it, what they are still after, and what happens, a find, a swap, a sale. Use whenever they mention collecting, adding to or trading from a collection, a find at a market or fair, or ask what they have, where something came from, or what they are still after.",
+      "path": "skills/collecting",
+      "digest": "sha256:4b18f5a366685884f0329cbfaa6681ebaa759ce78908e0befce720fb4bebad79"
     },
     {
       "name": "everyday-capture",
@@ -227,10 +235,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:a4871033b527b4cd00d91a7a36e4f3f59178b53de192f1ab9b2584519f94e446"
+      "digest": "sha256:7acbe535b90dd04e830c07a85e5ea665ecaad905a3b1b7f2faa279645bef4c8c"
     },
     {
       "name": "plans",
@@ -270,18 +278,18 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:6726d5f1e22468b923f723deec79cd439bc4cd1830e850f2500b39445d60627b"
+      "digest": "sha256:56c867c11b2a6151854f1b3a81fa9197509c00eda367f95dfe6936754958e1d7"
     },
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.7.2",
+      "version": "0.7.3",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:21ba6b2bbb05beb9cd51e369d00c729ff80c02b892575beba3961671426a744e"
+      "digest": "sha256:13f995f74b2cb25363af0704279244086b8430881c195e7f06fbfaaff8fcdad9"
     },
     {
       "name": "skill-updates",
