@@ -37,6 +37,10 @@ Otherwise it says why in "refused", and with --act leaves one comment so
 a person can do it by hand. The checks on main do not run by themselves
 on a pull request made this way; the pull request says how to start them.
 
+Where the repository does not let a workflow open a pull request, the
+branch is still made, and the comment gives a person the link that opens
+one from it.
+
 Prints one JSON object: "submission" (false when the issue is not one),
 "kind", "skill", "files", "refused", and with --act "branch" and
 "pull_request".
@@ -161,7 +165,7 @@ def main() -> int:
                     f"--author={who['login']} <{who['id']}+{who['login']}@users.noreply.github.com>",
                     "-m", f"{what}\n\nPut on this branch from the issue as it was written. Nothing in it was run.")
                 git(root, "push", "-q", "origin", branch)
-                pull = say(f"/repos/{repo}/pulls", token, {
+                request = {
                     "title": what, "head": branch, "base": "main", "draft": True,
                     "body": (
                         f"Closes #{number}.\n\n@{who['login']} offered this from their own copy of Centered, under the "
@@ -173,7 +177,21 @@ def main() -> int:
                         "- The catalog is not rebuilt and the version is as offered: `uv run scripts/build_catalog.py`.\n"
                         + ("- It is offered as the kind named in its `SKILL.md`. Decide whether that is right.\n" if new else "")
                         + ("- It changes a skill that keeps a copy private. A person at Four-Corner Circle decides.\n"
-                           if name in KEPT_AS_PUBLISHED else ""))})
+                           if name in KEPT_AS_PUBLISHED else ""))}
+                try:
+                    pull = say(f"/repos/{repo}/pulls", token, request)
+                except urllib.error.HTTPError as error:
+                    if error.code != 403:
+                        raise
+                    # This repository does not let a workflow open a pull request. The branch is there.
+                    say(f"/repos/{repo}/issues/{number}/comments", token, {"body": (
+                        f"Thank you for offering this. It is on the branch `{branch}`, ready for a person at "
+                        "Four-Corner Circle to open as a pull request: "
+                        f"https://github.com/{repo}/compare/main...{branch}?expand=1 . "
+                        "You do not need to do anything more.")})
+                    found.update(branch=branch, pull_request=None)
+                    print(json.dumps(found, indent=2))
+                    return 0
                 labels = ["new skill"] if new else []
                 if name in KEPT_AS_PUBLISHED:
                     labels.append("privacy and security")

@@ -44,6 +44,7 @@ KIND = re.compile(
     | \|\s*user\s*\|             # a table cell naming the kind
     | user\.(name|email)         # git's own settings
     | git\s+user                 # the git user name
+    | users\.noreply\.github    # the address GitHub gives an account
     """
 )
 SKIP = ("LICENSES/", "scripts/check_words.py")
