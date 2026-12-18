@@ -181,7 +181,11 @@ answer.
      The copy it came from finds its id there at its next update, puts
      its own version of the skill away and uses the published one. An
      id that is never added changes nothing: their version carries on,
-     with every later update folded into it;
+     with every later update folded into it. An id matches one offer
+     from one copy, and every other copy passes it by. One release can
+     take in several offers for the same skill, from several copies,
+     as long as their changes merge cleanly: each id goes in the list,
+     with a move page of its own;
    - if what is published differs in shape from what was offered (a
      field renamed, records in another folder, another name), write the
      one-time move for the copy it came from in
