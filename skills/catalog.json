@@ -81,6 +81,14 @@
       "digest": "sha256:7757683f1e5ab7b15ff73caf555c9ee6ac1c13cdc17d36d418e3b3415f93fdbc"
     },
     {
+      "name": "dinosaurs",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's interest in dinosaurs and fossils: the creatures they love, the fossils, models and books they have, and what happens with them, a museum visit, a find on the beach, a new favourite. Use whenever they mention a dinosaur, a fossil, a prehistoric creature, fossil hunting or a natural history museum, or ask what they have found, seen or have.",
+      "path": "skills/dinosaurs",
+      "digest": "sha256:7d5e8ccbd1620a20ba9ee157c7ce4f58672008b23040acce4831deb30fbead83"
+    },
+    {
       "name": "everyday-capture",
       "type": "core",
       "version": "0.4.2",
