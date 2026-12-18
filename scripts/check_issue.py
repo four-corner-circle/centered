@@ -31,7 +31,9 @@ When it finds one, with --act:
     - the label "may hold private details" goes on
     - the text is taken off the page and replaced by a short notice. The
       text is not lost: it is in the edit history, where a maintainer can
-      read it, put it back, or remove it for good.
+      read it and put it back. It is the version first posted, which no
+      one can remove from the history: to remove it for good, the issue
+      or comment is deleted.
     - one comment says so, without repeating what was found
 
 A new issue also gets "not yet read"; "from-a-copy" when it has the line
