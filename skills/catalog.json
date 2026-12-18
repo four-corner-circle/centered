@@ -165,6 +165,14 @@
       ]
     },
     {
+      "name": "maps",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's interest in maps and geography: the maps, atlases and flags they have or love, maps they draw, places they want to know about, and what happens, a new map, a route traced, a country learned. Use whenever they mention a map, an atlas, a globe, flags, drawing a map or learning about a place, or ask what maps they have or which places they wanted to read about.",
+      "path": "skills/maps",
+      "digest": "sha256:22d48adda57275ee6f7b6da019e6a7baaa0c83b6d6b64fc1f091e74e132c457f"
+    },
+    {
       "name": "movies",
       "type": "interest",
       "version": "0.1.2",
