@@ -98,6 +98,12 @@ published skill is named as the published skill. A skill that names another
 of the person's own not offered with it is refused. Each skill has its own
 offer id, so Centered can take in one and not another.
 A preference (NAME-user-pref) is the person's own way and is never offered.
+Only what Centered has not addressed is offered. Before writing, "offer"
+looks at Centered's catalog (fetched when updates are on) and refuses a
+skill whose offer Centered has taken in, one offered before and unchanged
+since (unless --again), a copy kept in step with an older version than
+Centered now has (run update first), and a whole skill under a name
+Centered already has.
 Each file is what Centered's repository turns into a pull request once
 the outbox skill has posted it. One too long to post (LONGEST characters)
 is refused. Nothing is sent by this script.
@@ -619,6 +625,35 @@ def offer_set(copy: Path, installed: dict, owns: list[str], kind: str,
     return (target, members), None
 
 
+def not_yet_addressed(copy: Path, installed: dict, available: dict, names: list[str], updates_on: bool,
+                      again: bool = False) -> dict:
+    """Before an offer is written: refuse what Centered has already addressed, or may
+    have. Returns {"refused": {name: reason}} or {}."""
+    refused: dict[str, str] = {}
+    for given in names:
+        own = given if given.endswith(COPY_ENDING) else given + COPY_ENDING
+        mine = installed.get(own)
+        if mine is None:
+            continue
+        base = mine.get("copy_of") if isinstance(mine.get("copy_of"), dict) else None
+        plain = base["name"] if base else own[: -len(COPY_ENDING)]
+        latest = available.get(plain)
+        mark = mine.get("offered") if isinstance(mine.get("offered"), dict) else None
+        if mark and latest and mark.get("id") in latest.get("taken_in", []):
+            refused[own] = (f"Centered has taken in what was offered from {own}; "
+                            "run update, which puts it away if nothing has changed since")
+        elif mark and not again and mark.get("digest") == digest(copy / "skills" / own):
+            refused[own] = ("it was offered as it is now, and Centered has not taken it in; the draft under "
+                            "reports/drafts/ or what outbox sent still stands. To write it again, add --again")
+        elif base and latest and updates_on and version_key(latest["version"]) > version_key(base.get("version", "0")):
+            refused[own] = (f"Centered has {plain} {latest['version']} now, and {own} is kept in step with "
+                            f"{base.get('version')}; run update first, so only what Centered has not addressed is offered")
+        elif not base and latest:
+            refused[own] = (f"Centered already has a skill called {plain}; compare the two first. If theirs is a "
+                            f"changed {plain}, offer it as a change to that skill, not as a new one")
+    return {"refused": refused} if refused else {}
+
+
 def offered_set(members: list[tuple[str, str]], kind: str, why: str, parts: list[str]) -> str:
     """The plain-text note that holds several skills a person offers together."""
     reason = ["## Why", "", " ".join(why.split()), ""] if why.strip() else []
@@ -868,6 +903,8 @@ def main() -> int:
     parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer"])
     parser.add_argument("names", nargs="*", help="skill names, where the action takes them")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
+    parser.add_argument("--again", action="store_true",
+                        help="offer: write it again, though it was offered as it is now")
     parser.add_argument("--why", default="", help="offer: a sentence or two on what the change is for")
     parser.add_argument("--type", default="interest", choices=["core", "interest", "shared"],
                         help="offer, for a skill of the person's own: the kind it is offered as")
@@ -1006,8 +1043,14 @@ def main() -> int:
 
             whole = existing is None and own_whole(args.names[0])
             pref = next((given for given in args.names if given.endswith(COPY_ENDING + "-pref")), None)
+            # Only what Centered has not yet addressed is offered: look at Centered as it is now.
+            available = {} if pref else sources.available(fetch="yes" if updates_on else "missing")
+            not_yet = {} if pref else not_yet_addressed(copy, installed, available, args.names, updates_on, args.again)
             if pref:
                 result["refused"] = {pref: "a preference is the person's own way and is never offered"}
+                code = 5
+            elif not_yet.get("refused"):
+                result["refused"] = not_yet["refused"]
                 code = 5
             elif len(args.names) > 1 and not all(own_whole(given) for given in args.names):
                 given = next(given for given in args.names if not own_whole(given))

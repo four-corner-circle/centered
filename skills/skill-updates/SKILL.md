@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.19.0"
+  version: "0.20.0"
   centered-type: core
 ---
 
@@ -76,7 +76,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.19.0
+Skill: skill-updates 0.20.0
 
 <their full name>, assisted by <your name>
 ```
@@ -244,6 +244,27 @@ Confirm in one sentence, and ask nothing.
 **Offering their change to Centered.** When they ask, or when they say
 yes to the one offer `outbox` makes right after a fix that worked
 ("Noticing a fault or a wish"). Otherwise never suggest it.
+
+Only what Centered has not yet addressed is offered. Before every offer,
+a change or a whole skill:
+
+1. **Bring the copy up to date.** Run the routine check's update and
+   commit what it did, as "The routine check" says. If it put their copy
+   away (`copies_dropped`), Centered says the same now: tell them their
+   change is in already, gladly, in a line, and offer nothing. If it
+   clashed, settle the question first.
+2. **Look over their own skills that add to it.** A preference
+   (`-user-pref`) is theirs and is never part of an offer. If what they
+   want to offer only sets a preference, there is nothing to offer: it
+   stays a preference.
+3. **Run `offer`.** It looks at Centered as it is now and refuses
+   (`refused`, with why) an offer Centered has taken in, one offered
+   before and unchanged since, a copy behind Centered's version, and a
+   whole skill under a name Centered already has. Follow what it says.
+   Tell the person in a line only when it means their idea is already
+   in Centered, or waiting there. With updates turned off, a copy behind
+   Centered is still offered, against the version they have, and the
+   offer says which.
 
 ```bash
 python3 skills/skill-updates/scripts/skill_sync.py offer tasks --why "A task with no day should sort after the ones that have one."
