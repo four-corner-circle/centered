@@ -57,12 +57,28 @@
       "digest": "sha256:4b18f5a366685884f0329cbfaa6681ebaa759ce78908e0befce720fb4bebad79"
     },
     {
+      "name": "crafts",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "An interest template that keeps each of the person's crafts as an interest of its own, knitting, crochet, sewing, woodworking, pottery, painting or whatever they make: the projects, the materials and tools they have, and what happens, a start, a finished piece, a gift given. Use whenever they mention making something by hand, a project, a pattern or plan, materials or tools for a craft, or ask what they are making, what they have to make it with, or who a piece is for.",
+      "path": "skills/crafts",
+      "digest": "sha256:7757683f1e5ab7b15ff73caf555c9ee6ac1c13cdc17d36d418e3b3415f93fdbc"
+    },
+    {
       "name": "everyday-capture",
       "type": "core",
       "version": "0.4.2",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
       "digest": "sha256:230277f853e32d5bb7c91b0ab7a3b3a45d8e580eeea44b08d1b9a4121dbbc686"
+    },
+    {
+      "name": "fandoms",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "An interest template that keeps each of the person's fandoms as an interest of its own: the stories, worlds and series they love, the characters and lore they care about, fan works they read or make, and what happens, a convention, a theory, a new chapter of their own. Use whenever they mention a fandom, a world or series they are into, a favourite character, fan fiction or fan art, cosplay, or a convention, or ask what they were working on or what is coming up.",
+      "path": "skills/fandoms",
+      "digest": "sha256:cc864458bd7262fae9ec8fe7f06e9ea756277fd1ae1fcf62892b21876cadb15a"
     },
     {
       "name": "food",
@@ -266,6 +282,22 @@
       ],
       "path": "skills/projects",
       "digest": "sha256:86e7c58a5c87383edfb31d454e971e96ffcddac6b891e009182e0c666693e1e0"
+    },
+    {
+      "name": "puzzles",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's puzzles: crosswords, jigsaws, twisty cubes, ciphers and logic puzzles, the ones they have or are working on, and what happens, a solve, a time when they want one kept, a jigsaw finished. Use whenever they mention a puzzle they did or are doing, a crossword, a jigsaw, a cube, a cipher or a puzzle book, or ask what they are working on or a time they kept.",
+      "path": "skills/puzzles",
+      "digest": "sha256:8643de9d8d3e766d64ec5d1e03dc0a3dee7dec4346c2980938dbc795f256010b"
+    },
+    {
+      "name": "retro-computing",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's retro computing: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing.",
+      "path": "skills/retro-computing",
+      "digest": "sha256:668697d6d740bdb523ba74184275aabcc58eadcd8505d091e2cd1dcf585d6266"
     },
     {
       "name": "shared-moments",
