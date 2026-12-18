@@ -412,6 +412,8 @@ def copy_frontmatter(text: str, name: str, kind: str | None) -> str:
                 line = f"{indent}centered-type: {kind}"
             elif indent and key == "centered-overrides" and value == name:
                 continue
+        if not indent and value and value[0] not in "\"'" and (": " in value or " #" in value):
+            line = f"{key}: {json.dumps(value, ensure_ascii=False)}"  # plain YAML cannot hold these
         top.append(line)
     return "\n".join([lines[0], *top, *lines[end:]])
 

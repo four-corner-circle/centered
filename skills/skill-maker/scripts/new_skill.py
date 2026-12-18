@@ -121,7 +121,11 @@ def frontmatter(text: str) -> tuple[dict, dict, list[str]]:
             metadata[key] = text_value
         else:
             inside = key if not value.strip() else None
-            fields[key] = unquote(value)[0]
+            text_value, quoted = unquote(value)
+            if not quoted and (": " in text_value or " #" in text_value):
+                problems.append(f"the {key} holds ': ' or ' #', which YAML cannot read unquoted: "
+                                "put the whole of it in double quotes, or reword it")
+            fields[key] = text_value
     return fields, metadata, problems
 
 

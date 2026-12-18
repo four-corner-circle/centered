@@ -42,6 +42,9 @@ The checks:
                     they were kept beside the skills they are about
     old-page        INSTALL.md, a page Centered no longer publishes, still at the
                     top of the copy or listed under pages in manifest.json
+    frontmatter     a line at the top of one of the person's own skills holds
+                    ': ' or ' #' without quotes, which YAML cannot read, so a
+                    platform may not load the skill
     missing-skill   one of the person's own skills, or AGENTS-user.md, names a
                     skill that is not installed: in centered-enhances or
                     centered-overrides, or as a name in backticks ending
@@ -267,6 +270,12 @@ def main() -> int:
         except (OSError, UnicodeDecodeError):
             continue
         top = text.partition("\n---\n")[0] if text.startswith("---\n") else ""
+        for number, line in enumerate(top.splitlines()[1:], 2):
+            key, colon, value = line.partition(":")
+            value = value.strip()
+            if colon and line[:1] not in " \t" and value[:1] not in ("\"", "'") and (": " in value or " #" in value):
+                fault("frontmatter", page.relative_to(copy), f"the {key.strip()} holds ': ' or ' #' unquoted, "
+                      "so an assistant that reads the top as YAML cannot read it", number)
         named = set(" ".join(re.findall(r"(?m)^[ \t]+centered-(?:enhances|overrides):[ \t]*(.*)$", top)).split())
         named |= set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)*-user(?:-pref)?)`", text))
         for name in sorted(named):
