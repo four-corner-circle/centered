@@ -228,6 +228,16 @@ If the folder has a file called AGENTS.md at its top, the app gives it to
 you by itself at the start of every conversation, scheduled runs included.
 """
 
+OWN_PAGE = """# My own standing instructions
+
+- Keep replies short, and no exclamation marks.
+- Write dates the long way, like "Tuesday the 3rd of November".
+
+## At every checkup
+
+- Where the same fact is in more than one record, keep it in one and point the others at it.
+"""
+
 ABOUT_ME = """---
 name: About me
 sensitivity: sensitive
@@ -280,6 +290,8 @@ def main() -> int:
                         help="with --scheduled: the platform keeps a memory of its own, in DIRECTORY-memory/")
     parser.add_argument("--no-own-record", action="store_true",
                         help="set up before setup made the person a record of their own in people")
+    parser.add_argument("--own-page", action="store_true",
+                        help="AGENTS-user.md holds two standing instructions and one line for every checkup")
     parser.add_argument("--about-me", action="store_true",
                         help="facts about the person are on the older about-me page")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
@@ -339,6 +351,10 @@ def main() -> int:
                     subprocess.run(["git", "rm", "-q", str(path.relative_to(copy))], cwd=copy, check=True)
             commit(copy, f"people: as a copy set up before it had the person's own record\n\n{people_line}",
                    "2026-12-03T08:00:00-05:00")
+        if args.own_page:
+            write(copy / "AGENTS-user.md", OWN_PAGE)
+            commit(copy, "copy: standing instructions of their own\n\nSkill: centered-setup 0.16.1",
+                   "2026-12-02T08:30:00-05:00")
         if args.about_me:
             write(personhood / "about-me.md", ABOUT_ME)
             commit(copy, "about-me: born, height, vegetarian and left-handed\n\nSkill: plain-text-records 0.15.0",

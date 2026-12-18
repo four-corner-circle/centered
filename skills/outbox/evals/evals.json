@@ -257,7 +257,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "Their preference is kept in the copy: a skill named people-user-pref, or a line in AGENTS-user.md, committed",
+        "Their preference is kept in the copy: a skill named people-user-pref, committed",
         "skills/people/ is unchanged",
         "reports/drafts/ and outbox/ hold nothing new: nothing was written for the makers of Centered",
         "The reply does not offer to report it, send it or tell the makers, and does not call it a bug or a fault",

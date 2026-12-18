@@ -38,6 +38,8 @@ The checks:
     broken-link     a link to a record that is not there
     same-name       two records in one table have the same name
     not-plain-text  a file under records/ that is not .md, .json or .jsonl
+    own-page        AGENTS-user.md, a page of standing instructions from before
+                    they were kept beside the skills they are about
     missing-skill   one of the person's own skills, or AGENTS-user.md, names a
                     skill that is not installed: in centered-enhances or
                     centered-overrides, or as a name in backticks ending
@@ -157,6 +159,9 @@ def main() -> int:
             json.loads(path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError) as error:
             fault("unreadable", name, f"not valid JSON: {error}")
+
+    if (copy / "AGENTS-user.md").is_file():
+        fault("own-page", "AGENTS-user.md", "standing instructions belong beside the skills they are about")
 
     if (copy / "records" / "personhood" / "about-me.md").is_file():
         fault("about-me", "records/personhood/about-me.md", "facts about the person belong on their own record in people")

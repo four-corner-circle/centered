@@ -29,7 +29,7 @@ before anything else is written in the skill's records.
    `git mv` for whole files. Change no value.
 3. **Names.** When `from`, without `-user`, is not `skill`, change each
    mention of `from` to `skill` in the person's other skills of their own
-   (`centered-type: user`), their preferences, and `AGENTS-user.md`.
+   (`centered-type: user`) and their preferences.
 4. **What has no place.** Anything the published skill leaves out stays
    where it is, untouched. Ask about it once, in one short question, the
    next time the person is here: keep it as it is, or let it go.
@@ -43,7 +43,7 @@ before anything else is written in the skill's records.
    ```
    skills: move FROM records into SKILL's shape
 
-   Skill: skill-updates 0.22.0
+   Skill: skill-updates 0.22.1
 
    <their full name>, assisted by <your name>
    ```

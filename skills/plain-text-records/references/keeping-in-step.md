@@ -78,8 +78,8 @@ Read both. Then:
 While the section is there, treat what it disagrees about as not known.
 Do not suggest the walnut cake.
 
-**Any other file of the person's own**, such as `AGENTS-user.md` or a
-user skill, keeps one version, and the diff is in a file under
+**Any other file of the person's own**, such as a user skill or a
+preference, keeps one version, and the diff is in a file under
 `set-aside/` named by `kept`. Handle it the same way, with one
 difference: a standing instruction or a user skill is never blended by
 guesswork. If the two do not plainly add up, tell the person in one

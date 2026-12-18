@@ -32,10 +32,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.16.1",
+      "version": "0.17.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:3614d41449c8ccbd4deb0d6029cc35d78cac86dd05cb0760a92ee274d9f28699"
+      "digest": "sha256:d4a02300ba9bac5e968d5b0bf6be8c41e451d3610d618f437fa3901af27d7b14"
     },
     {
       "name": "everyday-capture",
@@ -175,7 +175,7 @@
       "version": "0.5.0",
       "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own copy first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:32c75eb486d9198d1ef25ae4d0c024d0c2d6d24d6bfee440c2c065fda2159f26"
+      "digest": "sha256:76f4ba8b3bd8594646630583a916ee7c5b634c4b5e3cf4b03e844ab207c60302"
     },
     {
       "name": "people",
@@ -188,10 +188,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:55b447c654af4fe51944da1c4064d4a6cf4ea361f6fb1d0f0c240ad760232ed2"
+      "digest": "sha256:44658acc18029188a045938b7b4f9569148f40c425a40505df9b323e52e8fc49"
     },
     {
       "name": "plans",
@@ -231,26 +231,26 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:9b916baeecaabb73deb4c8af99b4c59e9c6f41cb5092d875c9e7c6cd1bdc42eb"
+      "digest": "sha256:6726d5f1e22468b923f723deec79cd439bc4cd1830e850f2500b39445d60627b"
     },
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:d44649f357cba80a9a09c3852880af98e2ce43e70e01d6b029706e2582a79aea"
+      "digest": "sha256:6840fd2dae7ffa7f533b97816b55181956567af650345348ce354d92e61f9ab4"
     },
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.22.0",
+      "version": "0.22.1",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:16baeae39f18a3decb17af45e679f7e74e2858dfb511429c8b8f39ec2ed85b10"
+      "digest": "sha256:c47852663a4f418cfa8dfcd5d447fd4176fdf0b6b92c0145373bba522c08d5f0"
     },
     {
       "name": "social-energy",
@@ -302,10 +302,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:b908d053e8ae5eafdab527b56ee88975a47e485da7ec154742221653384d9ffc"
+      "digest": "sha256:9bb739e1c43ffb9c4af96aa539585a835e963fa2c3497cdba3a3f14668cb1011"
     },
     {
       "name": "task-rhythms",
@@ -349,7 +349,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:36afc60d9a4866818d6f3191f62cb1ccbd34a0efa46fd8416fe4d970b8ecdfc3"
+      "digest": "sha256:709fbccbae4a66c42315f8e02506c05fafbcb4505fbe472b1d816400fe5acb6e"
     },
     {
       "path": "CLAUDE.md",

@@ -133,7 +133,7 @@ source now publishes is replaced, a page changed by hand is written to
 set-aside/ and put back, and each is left read-only. Pages come only from the
 first source, which is Centered itself. No other file at the top of the copy
 is ever written this way, whatever a catalog lists, and a page of the
-person's own such as AGENTS-user.md is never touched.
+person's own is never touched.
 
 The script changes only skills/, catalogs/, set-aside/, reports/drafts/, manifest.json
 and those three pages. It never touches records/, and the only user skills it
@@ -354,7 +354,8 @@ def set_page_aside(copy: Path, path: str, published: bytes, changed: bytes) -> s
         "hand in this copy, so it has been put back as published. What was changed is",
         "kept below, so nothing is lost. A line starting `-` was in the published",
         "page; a line starting `+` is what the change had in its place. Standing",
-        "instructions of the person's own belong in `AGENTS-user.md`.",
+        "instructions of the person's own belong in a preference beside the skill they",
+        "are about, as centered-setup says.",
         "",
         *differences({path: published}, {path: changed}),
     ])

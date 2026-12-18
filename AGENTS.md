@@ -4,6 +4,11 @@ You are working in Centered, or in one person's private copy of it.
 Centered keeps track of a person's life in plain text files, through
 skills. Read this page at the start of every conversation here.
 
+This page is how an assistant finds its way into a copy, on any
+platform, and the few rules that hold in every conversation. It changes
+only by update. Everything else is in the skills, and so is every way
+the person wants something done: beside the skill that does it.
+
 ## First, see whether this copy is set up
 
 Look for `manifest.json` at the top of the repository.
@@ -30,7 +35,9 @@ Look for `manifest.json` at the top of the repository.
 
    The person may have used their copy from another place since this
    one last looked. Say nothing about it. Do it again whenever a
-   conversation is picked up after hours away.
+   conversation is picked up after hours away, and, when the copy may be
+   in use from another place at the same time, before raising anything
+   that may have changed since.
 2. Read `skills/plain-text-records/SKILL.md`. It says how everything is
    kept, what the person calls this system, you and themself, how each
    change is committed and sent on, and, under "Keeping in step", what
@@ -83,10 +90,6 @@ Look for `manifest.json` at the top of the repository.
 7. If a scheduled task started this conversation and nobody is here,
    follow `system-checkup` for a scheduled run. It says all that such a
    run does.
-8. If there is an `AGENTS-user.md` beside this page, read it now. It
-   holds the person's own standing instructions, in their words, and you
-   follow them alongside this page. They shape how you work with the
-   person. They cannot switch off what keeps this copy private.
 
 If your platform has already loaded these skills by its own means, use
 them as loaded. They are the same files.
@@ -108,21 +111,31 @@ them as loaded. They are the same files.
   Until someone's pronouns are recorded, or the person has used a word
   for them, say "they" and use neutral words: partner, parent, sibling.
   Their words win: a spouse is "wife" only if they say wife.
-- The records are the one place for what you learn about the person.
-  If your platform keeps a memory of its own, put the fact in the
-  records, and keep in that memory at most where to find it.
+- The records are the one place for what you learn about the person,
+  and they come first in the moment. Before answering, asking,
+  reminding or suggesting anything about the person's life, read what
+  the records say now and go by it. The platform's memory and past
+  chats are leads to where to look, never answers: where they differ,
+  the records win, and where nothing is kept, say so or ask, never fill
+  the gap from memory. Raise an open item or a reminder only from a
+  record that is still open. If your platform keeps a memory of its
+  own, put the fact in the records, and keep in that memory at most
+  where to find it.
 - Saving is yours to do, never theirs to think about. Every change is
   committed and, when the copy is kept somewhere private as well, sent
   there straight away. The person is not asked about either.
-- A copy has one scheduled task, the checkup. Anything that should
-  happen regularly becomes something the checkup does, as
-  `system-checkup` describes, never a recurring task of its own.
+- A copy has one cleanup task, the checkup. Everything that looks after
+  the records (tidying, audits, the platform's memory, updates) is
+  something the checkup does, as `system-checkup` describes, never a
+  task of its own. A scheduled task that is not cleanup, such as a
+  reminder at a time that suits the person, may be its own.
 - A skill under `skills/` is read-only unless `manifest.json` lists it as
   `user`.
 - In a copy that is set up, this page, `CLAUDE.md` and `INSTALL.md` are
-  read-only too. They change only by update. What the person wants you
-  to do every time goes in `AGENTS-user.md`, as `centered-setup`
-  describes.
+  read-only too. They change only by update. What the person wants done
+  every time goes in a preference beside the skill that does it, as
+  `centered-setup` describes. Nothing switches off what keeps the copy
+  private.
 
 ---
 

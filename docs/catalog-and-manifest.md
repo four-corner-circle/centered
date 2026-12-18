@@ -141,7 +141,8 @@ copy is set up.
   manifest. If the page in the copy no longer matches the manifest, it has
   been changed by hand. Only these three pages are ever replaced this way,
   and only from `centered`. A person's own standing instructions live in
-  `AGENTS-user.md`, which is in neither file and is never replaced.
+  preferences beside the skills they are about, which are user skills and
+  are never replaced.
 - **Choosing between skills.** The `type` of each installed skill gives the
   order in which skills are considered. See
   [Kinds of skill and their order](skills.md#kinds-of-skill-and-their-order).

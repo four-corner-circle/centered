@@ -1,35 +1,46 @@
 # Standing instructions of their own
 
 "From now on, always…", "never…", "every time we talk…": the person is
-telling you how to work with them in every conversation. Where it is
-kept depends on what it is about.
+telling you how to work with them in every conversation. Each goes
+beside the skill that does that thing, where the next assistant finds it
+at the moment it applies.
 
 | What they asked for | Where it goes |
 |---|---|
 | A different word for something | Their word list, as `plain-text-records` describes. |
-| A different way of handling one kind of thing, such as how people or tasks are kept | A skill of their own, through `skill-maker`. |
-| How you work with them in general: tone, language, how you greet them, how you write dates, what to leave out | `AGENTS-user.md`, at the top of the copy. |
+| A way of handling one kind of thing, such as how people or tasks are kept, or what the checkup does | A preference beside that skill (`people-user-pref`, `system-checkup-user-pref`), through `skill-maker`. A change to how the skill itself works is a copy of it, as `skill-maker` says. |
+| How you work with them in general: tone, language, how you greet them, how you write dates, what to leave out | A preference beside `plain-text-records`: `plain-text-records-user-pref`. That skill is read at the start of every conversation, so its preference is too. |
 
-`AGENTS-user.md` is theirs. `AGENTS.md` tells every assistant to read it
-at the start of a conversation, and no update ever touches it. Never
-write the instruction into `AGENTS.md` itself: that page comes from
-Centered and is put back as published.
+Never write an instruction into `AGENTS.md`, `CLAUDE.md` or a published
+skill: they come from Centered and are put back as published.
 
-Keep it short and in their words, one line for each instruction:
+A preference is made as `skill-maker` describes under "A preference: a
+small skill that adds to it", one line for each instruction, in their
+words:
 
 ```markdown
-# My own standing instructions
+---
+name: plain-text-records-user-pref
+description: How this person wants the assistant to work with them in every conversation. Read with plain-text-records, always.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+  centered-enhances: plain-text-records
+---
+
+# How they want to be worked with
 
 - Greet me in French.
 - Write dates the long way, like "Tuesday the 3rd of November".
 ```
 
-Make the file if it is not there, add the line, and commit:
+If the preference is there already, add the line and raise its version.
+Commit under the skill it sits beside:
 
 ```
-copy: a standing instruction of their own
+skills: a standing instruction of their own
 
-Skill: centered-setup 0.16.0
+Skill: skill-maker <its version>
 
 <their full name>, assisted by <your name>
 ```
@@ -54,3 +65,23 @@ lives, or sending records somewhere without being asked each time. Say
 so in two sentences at most: that this is the one thing that stays as
 it is, and that anything can still be shared whenever they ask. Give no
 list of reasons or reassurances, and write nothing.
+
+## A page of standing instructions from before
+
+Copies used to keep these in `AGENTS-user.md`, at the top of the copy.
+That page is retired. When the checkup finds one (`own-page`), move each
+line, in the person's words, to the preference beside the skill it is
+about, as the table above says, and remove the page in the same commit:
+
+```
+skills: move standing instructions beside their skills
+
+Skill: centered-setup <its version>
+
+<their full name>, assisted by <your name>
+```
+
+A line under `## At every checkup` goes to `system-checkup-user-pref`.
+Change no word of what they wrote. A line that would switch off what
+keeps the copy private is not moved; leave it out, and tell them once,
+as above.

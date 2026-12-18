@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.22.0"
+  version: "0.22.1"
   centered-type: core
 ---
 
@@ -21,8 +21,8 @@ python3 skills/skill-updates/scripts/skill_sync.py --help
 
 It changes only `skills/`, `catalogs/`, `set-aside/`, `reports/drafts/`,
 `manifest.json` and the three pages an assistant reads first: `AGENTS.md`,
-`CLAUDE.md` and `INSTALL.md`. It never touches `records/` or
-`AGENTS-user.md`, which is the person's own. The only user skills it
+`CLAUDE.md` and `INSTALL.md`. It never touches `records/` or any other
+page of the person's own. The only user skills it
 changes or removes are the person's copies of published skills, as "A
 copy of the person's own" below describes.
 
@@ -77,7 +77,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.22.0
+Skill: skill-updates 0.22.1
 
 <their full name>, assisted by <your name>
 ```
@@ -331,13 +331,13 @@ in `kept` and talk to them about it, once, in three or four sentences,
 in the same spirit as for a skill: what you noticed, that the page only
 changes by update so it is back as it was, that their change is kept,
 and an offer to keep it where it will last. For an instruction, that
-place is their own page, `AGENTS-user.md`, which you read every time and
-which no update touches.
+place is a preference of their own beside the skill it is about, which
+is read every time that skill is and which no update touches.
 
 > One other thing. I saw you had added a line to the page I read first,
 > asking me to greet you in French. That page only changes by update, so
-> it is back as it was, and your line is kept safe. Shall I put it on a
-> page of your own instead? I read that one every time too, and it stays
+> it is back as it was, and your line is kept safe. Shall I keep it as
+> one of your own ways instead? I'd follow it every time, and it stays
 > exactly as you leave it.
 
 No blame, and nothing about files being read-only.

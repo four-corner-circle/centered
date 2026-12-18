@@ -88,7 +88,7 @@ Centered supports a person. Every page, skill and script message says
 
 The one place the word belongs is the kind of skill that is a person's
 own: a user skill, `centered-type: user`, a name ending in `-user`, and
-`AGENTS-user.md`. `scripts/check_words.py` checks every change for any
+`AGENTS-user.md`, the retired page of standing instructions. `scripts/check_words.py` checks every change for any
 other use.
 
 ## Names

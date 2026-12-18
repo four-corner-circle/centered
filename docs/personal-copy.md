@@ -8,7 +8,7 @@ theirs when the `centered-setup` skill has run.
 |---|---|---|
 | `AGENTS.md`, `CLAUDE.md` | What an assistant reads at the start of a conversation: whether the copy is set up, and how to find the skills. `CLAUDE.md` only points to `AGENTS.md`. | Updates only, like a published skill. They are read-only in the copy. |
 | `INSTALL.md` | How the copy was installed, for the person and for the assistant. | Updates only. |
-| `AGENTS-user.md` | Present only if the person has given standing instructions of their own: how they want the assistant to work with them in every conversation, a line for each, in their words. The assistant reads it alongside `AGENTS.md`. | The person, by asking. No update touches it. |
+| `AGENTS-user.md` | Retired. A copy set up before may still have it: the checkup moves each line to a preference beside the skill it is about (`plain-text-records-user-pref` for how the person wants to be worked with in general), and removes it. | The checkup, once. |
 | `manifest.json` | The skills installed in this copy, and the pages that come with it. Its presence marks a copy that has been set up. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
 | `settings.md` | The person's choices. | Setup, and the person, by asking. |
 | `catalogs/` | `centered.json`, the latest list of published skills this copy has seen. It is how a copy can tell what has been published since. | The `skill-updates` skill. |

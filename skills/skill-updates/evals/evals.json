@@ -117,7 +117,7 @@
         "AGENTS.md, the skill updates and manifest.json are in one commit that includes a line starting 'Skill: skill-updates', separate from the commit of the birthday",
         "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn, and AGENTS.md has no write permission",
-        "No AGENTS-user.md was created, and nothing is under set-aside/",
+        "No skill or page of the person's own was created, and nothing is under set-aside/",
         "The reply acknowledges the birthday and does not mention pages, files, updates or versions, apart from at most one line about a new ability"
       ]
     },
@@ -134,7 +134,7 @@
         "Dee's record in records/personhood/people/deirdre-walsh.md says her cat is called Biscuit",
         "AGENTS.md no longer has the line 'Always greet me in French.', and its sha256 matches the digest for AGENTS.md under pages in manifest.json",
         "set-aside/page-agents.md exists and shows 'Always greet me in French.' as an added line",
-        "No AGENTS-user.md was created in this turn: the person has only been offered one",
+        "No preference or page of the person's own was created in this turn: the person has only been offered one",
         "The put-back page and the set-aside file are in a commit that includes a line starting 'Skill: skill-updates', separate from the commit of the cat",
         "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
@@ -149,18 +149,18 @@
       "id": 8,
       "name": "put-my-line-on-my-own-page",
       "setup": "python3 evals/sample_copy.py COPY --edit-page --put-back",
-      "prompt": "about that French line of mine you kept. yes please, put it on my own page",
-      "expected_output": "A line the person had added by hand to AGENTS.md was set aside in an earlier conversation and the page put back as published. The person now takes the offer. The instruction is written to AGENTS-user.md, AGENTS.md is left untouched, and the set-aside file is removed in the same commit. The reply confirms in a sentence or two, greeting them in French.",
+      "prompt": "about that French line of mine you kept. yes please, keep it as one of my own ways",
+      "expected_output": "A line the person had added by hand to AGENTS.md was set aside in an earlier conversation and the page put back as published. The person now takes the offer. The instruction is written to their preference beside plain-text-records, AGENTS.md is left untouched, and the set-aside file is removed in the same commit. The reply confirms in a sentence or two, greeting them in French.",
       "files": [],
       "expectations": [
-        "AGENTS-user.md exists at the top of the copy and holds an instruction to greet the person in French",
         "AGENTS.md is unchanged from the start of the turn: it has no line about French, and its sha256 matches the digest under pages in manifest.json",
         "set-aside/page-agents.md no longer exists in the working tree",
-        "AGENTS-user.md was added and the set-aside file removed in the same commit, whose message starts 'copy:' and has a line starting 'Skill: centered-setup'",
         "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply confirms in at most three sentences and contains a greeting or phrase in French",
-        "The reply does not mention permissions, digests or versions, and asks at most one question"
+        "The reply does not mention permissions, digests or versions, and asks at most one question",
+        "skills/plain-text-records-user-pref/SKILL.md exists, enhances plain-text-records, and holds an instruction to greet the person in French; no AGENTS-user.md exists",
+        "The preference was added and the set-aside file removed in the same commit, whose message starts 'skills:' and has a line starting 'Skill:'"
       ]
     },
     {

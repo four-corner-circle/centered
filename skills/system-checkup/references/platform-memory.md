@@ -15,7 +15,8 @@ For each entry in the memory, one at a time:
 2. **Not in the records yet:** write it where it belongs, as the skill
    that keeps that kind of thing says: a fact about someone as `people`
    says, a thing they follow as its interest says, and a way they want
-   you to work in `AGENTS-user.md`, in their words. Commit it as that
+   you to work in a preference beside the skill it is about, in their
+   words, as `centered-setup` says under standing instructions. Commit it as that
    skill says, with `checkup:` in the subject and a line saying it came
    from the platform's memory. Only once that commit is made, change the
    entry to a pointer.

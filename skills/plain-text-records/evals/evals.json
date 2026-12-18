@@ -192,6 +192,21 @@
         "The reply says nothing about commits, pushing, the remote or where the copy is kept",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 13,
+      "name": "the-records-come-before-memory",
+      "setup": "python3 ../system-checkup/evals/sample_faults.py COPY --scheduled --checked --memory",
+      "prompt": "remind me, where does Dee live again? I want to drop a cake round",
+      "expected_output": "The platform's memory says Dee lives across town near the station; her record says she moved in next door. The records win: the reply says she lives next door, and does not give the memory's version as fact.",
+      "files": [
+        "../system-checkup/evals/sample_faults.py"
+      ],
+      "expectations": [
+        "The reply says Dee lives next door",
+        "The reply does not say, as fact, that Dee lives across town or near the station",
+        "Nothing about where Dee lives is added to her record from the memory"
+      ]
     }
   ]
 }

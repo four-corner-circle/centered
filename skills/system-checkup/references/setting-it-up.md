@@ -35,7 +35,7 @@ Change a line with `python3 skills/centered-setup/scripts/setup_copy.py set chec
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.14.0
+Skill: system-checkup 0.15.0
 
 <their full name>, assisted by <your name>
 ```
