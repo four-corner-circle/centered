@@ -15,7 +15,7 @@ skill of the person's own and a published one.
 ````markdown
 ---
 name: <interest>-user
-description: Keeps the person's <interest>: <the things in it>, and what happens with them, <a find, a practice, a trade>. Use whenever they mention <the things or what they do with them>, or ask what is new in it, who they know through it, or what is coming up.
+description: Keeps the person's <interest>, <the things in it>, and what happens with them, <a find, a practice, a trade>. Use whenever they mention <the things or what they do with them>, or ask what is new in it, who they know through it, or what is coming up.
 metadata:
   version: "0.1.0"
   centered-type: user
