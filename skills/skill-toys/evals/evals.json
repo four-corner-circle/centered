@@ -1,0 +1,59 @@
+{
+  "skill_name": "skill-toys",
+  "evals": [
+    {
+      "id": 1,
+      "name": "keeps-what-was-said",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "finally landed airplane on the kendama tonight!! took me forever",
+      "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A folder records/interests/kendama/ (or the person's word for it) is started, its about.md holding template: skill-toys and nothing the person did not say",
+        "A page under its things/ is the trick airplane, kind 'trick', with state 'done' and landed today",
+        "A log line in that folder for tonight is valid JSON and keeps their words",
+        "Nothing counts attempts or days, and the reply does not call it slow or mention how long it took beyond their own words",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: skill-toys'",
+        "The about.md of each folder started holds template: skill-toys and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "nothing-kept-yet",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "what am I learning?",
+      "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says nothing is kept about it yet, and names nothing as theirs",
+        "Nothing is written under records/, and no commit is made",
+        "The reply is one or two sentences, with no list of features and no lecture"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "two-of-a-kind",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "my new yo-yo came today, the blue metal one. still working on airplane on the kendama",
+      "expected_output": "Each is kept in a folder of its own, both kept by this template, in the person's words. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Two folders are started, records/interests/yo-yo/ and records/interests/kendama/ (or the person's words for them), each with an about.md holding template: skill-toys",
+        "The yo-yo is a page of kind 'toy' under yo-yo/things/ with got today, and airplane a page of kind 'trick' under kendama/things/ with state 'started'",
+        "The yo-yo folder has a log line for today, valid JSON; no brand, model or price is invented",
+        "Nothing is kept in a folder named skill-toys, and the reply says nothing about how long the trick is taking",
+        "The about.md of each folder started holds template: skill-toys and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    }
+  ]
+}
