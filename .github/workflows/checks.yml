@@ -9,12 +9,17 @@
 # the catalog matches the skills, every skill is a valid Agent Skill and
 # stays under 500 lines, and the Python has no errors.
 #
+# While a pull request is a draft, the catalog only has to build: the
+# version and the catalog are settled last, so that two pull requests do
+# not collide on them. Once it is marked ready, the catalog must match.
+#
 # This runs the change's own files with read-only access and no secrets.
 
 name: Checks
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
@@ -34,7 +39,11 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/tools"
           "$RUNNER_TEMP/tools/bin/pip" install --quiet PyYAML==6.0.5 skills-ref==0.1.1 ruff==0.17.8
+      - name: The catalog can be built (a draft)
+        if: github.event_name == 'pull_request' && github.event.pull_request.draft
+        run: '"$RUNNER_TEMP/tools/bin/python" scripts/build_catalog.py'
       - name: The catalog matches the skills
+        if: github.event_name != 'pull_request' || !github.event.pull_request.draft
         run: '"$RUNNER_TEMP/tools/bin/python" scripts/build_catalog.py --check'
       - name: Every skill is a valid Agent Skill
         run: |

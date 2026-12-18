@@ -89,9 +89,12 @@ COMMENT = (
 )
 
 
+OFFER_ID = re.compile(r"sha256:[0-9a-f]{64}")  # the id of an offered skill, written by a copy
+
+
 def kinds(text: str | None) -> dict[str, int]:
     """Which kinds of private detail a text seems to hold, and how many of each."""
-    text = text or ""
+    text = OFFER_ID.sub(" ", text or "")
     found = {
         "email": len([m for m in private_check.EMAIL.findall(text) if not OURS.search(m)]),
         "number": len(private_check.NUMBER.findall(ISO_DATE.sub(" ", text))),

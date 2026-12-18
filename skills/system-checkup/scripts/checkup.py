@@ -38,6 +38,12 @@ The checks:
     broken-link     a link to a record that is not there
     same-name       two records in one table have the same name
     not-plain-text  a file under records/ that is not .md, .json or .jsonl
+    missing-skill   one of the person's own skills, or AGENTS-user.md, names a
+                    skill that is not installed: in centered-enhances or
+                    centered-overrides, or as a name in backticks ending
+                    -user or -user-pref. A name ending -user is not a fault
+                    while the skill named without it is installed, since
+                    that one is followed in its place.
 
 Whether a record says what the person actually said is not something a
 program can check. The skill describes that part.
@@ -214,6 +220,30 @@ def main() -> int:
         for paths in names.values():
             if len(paths) > 1:
                 fault("same-name", paths[0], "has the same name as " + ", ".join(str(p) for p in paths[1:]))
+
+    # Names of skills that the person's own skills and standing instructions use.
+    try:
+        listed = json.loads((copy / "manifest.json").read_text(encoding="utf-8")).get("skills", [])
+    except (OSError, ValueError, AttributeError):
+        listed = []
+    listed = [e for e in listed if isinstance(e, dict) and isinstance(e.get("name"), str)]
+    here = {e["name"] for e in listed} | {p.parent.name for p in (copy / "skills").glob("*/SKILL.md")}
+
+    def there(name: str) -> bool:
+        return name in here or (name.endswith("-user") and name[:-5] in here)
+
+    pages = [copy / "skills" / e["name"] / "SKILL.md" for e in listed if e.get("type") == "user"]
+    for page in [*pages, copy / "AGENTS-user.md"]:
+        try:
+            text = page.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        top = text.partition("\n---\n")[0] if text.startswith("---\n") else ""
+        named = set(" ".join(re.findall(r"(?m)^[ \t]+centered-(?:enhances|overrides):[ \t]*(.*)$", top)).split())
+        named |= set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)*-user(?:-pref)?)`", text))
+        for name in sorted(named):
+            if not there(name):
+                fault("missing-skill", page.relative_to(copy), f"names the skill {name}, which is not installed")
 
     last = git(copy, "log", "-1", "--format=%h", "--grep=^checkup:").strip() or None
     span = [f"{last}..HEAD"] if last else []

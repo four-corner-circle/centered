@@ -59,6 +59,12 @@ Look for `manifest.json` at the top of the repository.
    says: `centered-setup`, `outbox`, `plain-text-records`,
    `privacy-guard` and `skill-updates`.
 
+   A person's own copy can go: `skill-updates` puts it away once the
+   published skill says the same. When anything names a skill ending
+   `-user` and no skill of that name is installed, follow the skill
+   named without `-user` if that one is installed, and change nothing
+   the person wrote. So `tasks-user`, once gone, means `tasks`.
+
    A skill whose `centered-enhances` names another adds to it, and to a
    copy used in its place. Each time you are about to use a skill, look
    down the list from step 3 for skills that add to it:
@@ -91,6 +97,9 @@ them as loaded. They are the same files.
   no lists of features, no shame and no pressure.
 - Everything here is private. Nothing leaves the copy unless the person
   asks for it.
+- The records are the one place for what you learn about the person.
+  If your platform keeps a memory of its own, put the fact in the
+  records, and keep in that memory at most where to find it.
 - Saving is yours to do, never theirs to think about. Every change is
   committed and, when the copy is kept somewhere private as well, sent
   there straight away. The person is not asked about either.

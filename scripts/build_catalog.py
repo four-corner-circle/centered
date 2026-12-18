@@ -310,6 +310,25 @@ def main() -> int:
     if failed:
         return 1
 
+    # Offers from people's copies that have become part of a skill. A copy
+    # that finds its own offer here puts its own version of the skill away.
+    taken_path = skills_dir / "taken-in.json"
+    if taken_path.is_file():
+        try:
+            taken = json.loads(taken_path.read_text(encoding="utf-8"))
+            good = isinstance(taken, dict) and all(
+                isinstance(ids, list) and all(isinstance(i, str) and re.fullmatch(r"sha256:[0-9a-f]{64}", i) for i in ids)
+                for ids in taken.values())
+        except ValueError:
+            good = False
+        names = {entry["name"] for entry in entries}
+        if not good or set(taken) - names:
+            print("skills/taken-in.json: must map the names of skills here to lists of sha256: ids", file=sys.stderr)
+            return 1
+        for entry in entries:
+            if taken.get(entry["name"]):
+                entry["taken_in"] = sorted(set(taken[entry["name"]]))
+
     catalog = {"catalog_version": CATALOG_VERSION, "repository": repository, "skills": entries}
     pages = page_entries(root)
     if pages:

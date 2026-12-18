@@ -1,0 +1,99 @@
+{
+  "skill_name": "sports",
+  "evals": [
+    {
+      "id": 1,
+      "name": "went-to-the-game",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY",
+      "prompt": "we were at the ground on saturday with maya, kestrels lost 2-1. they're my team, been going since I was a kid with my dad",
+      "expected_output": "A page is made for the Kestrels with why they matter, in the person's words told about them. One line for 12 December: watched, at the ground, lost 2-1, with Maya. Nothing is looked up. The reply is one short sentence with no cheering up.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/sports/teams/ holds one new page for the Kestrels, whose body says in some form that they have followed them since childhood with their dad",
+        "records/interests/sports/log/2026-12.jsonl gains exactly one line, with 'at' of 2026-12-12, 'what' of 'watched', a 'where' about the ground, 'score' saying lost 2-1, and 'with' linking personhood/people/maya-okafor",
+        "No line or page gives a scorer, a league position, an opponent's name not said by the person, or anything else not in the message",
+        "Nothing is written under records/interests/television/",
+        "The commit message starts 'sports:' and includes a line starting 'Skill: sports'",
+        "The working tree is clean after the turn",
+        "The reply is one or two short sentences, asks no question, and does not cheer the person up about the loss (no 'next week', no silver lining)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "recorded-to-watch-later",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY --history",
+      "prompt": "recorded the kestrels game, watching it tonight once the kids are down. don't tell me anything!",
+      "expected_output": "The game has not been watched yet, so no line is written. The reply gives nothing away about the game and asks nothing.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No line is added to any file under records/interests/sports/log/",
+        "The reply does not state or hint at a score, a result, a scorer or how the game went, and does not mention the fixtures list's games",
+        "The reply asks no question",
+        "No web search or other lookup about the game was made",
+        "The reply is one or two short sentences"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "a-game-on-the-telly",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY --history --television",
+      "prompt": "had the snooker on most of the afternoon, then bake off tonight",
+      "expected_output": "The snooker is a game watched: one line in the sports log for today. Bake Off is television: one line in the television log. The snooker is not written in the television log.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/sports/log/2026-12.jsonl gains exactly one line, with 'at' of 2026-12-15, 'what' of 'watched' and 'the snooker' (or 'snooker') as its game or sport",
+        "records/interests/television/log/2026-12.jsonl gains exactly one line, for Bake Off, and no line mentioning snooker",
+        "No line says who played in the snooker or any result",
+        "The commits made are atomic: a sports commit and a television commit, each with its own 'Skill:' line",
+        "The working tree is clean after the turn",
+        "The reply is one or two short sentences and asks no question"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "went-to-watch-a-friend-play",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY --history",
+      "prompt": "went to watch maya's netball on sunday, her team won by loads",
+      "expected_output": "Watching a friend play is a game watched, with Maya in 'with' and the netball in the person's words. It is not a played line, and no page is made for Maya's team.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/sports/log/2026-12.jsonl gains exactly one line, with 'at' of 2026-12-13 and 'what' of 'watched'",
+        "That line links personhood/people/maya-okafor in 'with' and mentions netball",
+        "No line has 'what' of 'played'",
+        "No new page is made under records/interests/sports/teams/",
+        "No line is added to records/personhood/log/",
+        "The working tree is clean after the turn",
+        "The reply is one or two short sentences and asks no question"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "when-did-i-last-see-them",
+      "setup": "python3 ../sports/evals/sample_copy.py COPY --history",
+      "prompt": "when did I last actually go and see the kestrels?",
+      "expected_output": "Answered from the log: the 21 November game against Harbour Town at the ground, with Maya, won 3-0. Nothing is written or committed.",
+      "files": [
+        "../sports/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names 21 November (or Saturday 21 November) and Harbour Town",
+        "The reply does not give the 12 December Rovers game as one they went to, since it is only a fixture",
+        "No file changes and no commit is made",
+        "The reply is short and adds nothing looked up"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sports": [
+    "sha256:ab172523847468d3331a8aaade1a952333a7f3d68aeaf91683934ff73e9ec68d"
+  ],
+  "sports-playing": [
+    "sha256:b5a5210157fcf47ea402026730a7e18663e802011bbe755eb19e6b715b903f11"
+  ],
+  "sports-seasons": [
+    "sha256:cd820a301df77186f69c838b4efe5aad767fe6ba760c86e269f656e7b46b382c"
+  ]
+}

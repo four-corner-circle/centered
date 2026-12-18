@@ -159,6 +159,17 @@
       "digest": "sha256:ed9c9e7942ec3e2474d294a02af410db02cc2fadd809f3b3e2342f688163aa5d"
     },
     {
+      "name": "organizations",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps one page for each organization in a person's life - an employer, a school, a club, a choir, a team - and one line for each person who is or was part of one, so that \"where does Maya work?\" and \"who do I know at the library?\" have one place to look. Use this skill whenever the person mentions an organization as somewhere someone works, studies or belongs (\"Maya started at Northwind\", \"we were at the same school\", \"he's left the choir\"), says something lasting about an organization itself, or asks where someone works or who they know somewhere. It writes down what they said, asks nothing and looks nothing up. It does not keep contact details, meetings or who reports to whom.",
+      "enhances": [
+        "people"
+      ],
+      "path": "skills/organizations",
+      "digest": "sha256:dc5278f227bc25c4c1d951587b3476dd1546b26a4d67bd38b06dd0f64b891c00"
+    },
+    {
       "name": "outbox",
       "type": "core",
       "version": "0.4.0",
@@ -193,10 +204,10 @@
     {
       "name": "privacy-guard",
       "type": "core",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "description": "Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the copy for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.",
       "path": "skills/privacy-guard",
-      "digest": "sha256:95abfdc8589141a4889da8cffde1460bf65fb7a334081572c721311914067100"
+      "digest": "sha256:f05121e45fb09d626b1fa3ce488b646f2cf1e9cd8f5d98419372cbaa764491fc"
     },
     {
       "name": "projects",
@@ -220,26 +231,26 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:3e90ae654a30768d13ec4c26fac26cb16e09993631ef2f5314c27ce384df6a04"
+      "digest": "sha256:9b916baeecaabb73deb4c8af99b4c59e9c6f41cb5092d875c9e7c6cd1bdc42eb"
     },
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:cf0de0c8e50c21ad6b37387813e09c89f06556ebdfbb74460d59a6a79b9d7b6c"
+      "digest": "sha256:d44649f357cba80a9a09c3852880af98e2ce43e70e01d6b029706e2582a79aea"
     },
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.15.0",
+      "version": "0.19.0",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:2c6b0269bf97a71c2c41d09f34a8e1535901b10a7010175e1747a945afff2069"
+      "digest": "sha256:2b5b1356f2588c49c9fed8c010f2df2a4928773c590a6c898af3b009f5fe74fb"
     },
     {
       "name": "social-energy",
@@ -250,12 +261,51 @@
       "digest": "sha256:d7f1b34b871e60648df79b4808db4d2d2529e490dec31457bfba50418c49a201"
     },
     {
+      "name": "sports",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the sport a person follows - a page for each team, player or competition they care about, and one line for each game they mention watching or going to - so they can look back and answer \"when did I last see them play?\" or \"who was I with for the final?\". Use this skill whenever the person mentions a team or a player as theirs or one they follow (\"the Kestrels are my team\", \"I've started following the cycling\"), mentions a game, a match, a race or a fight they watched or went to (\"watched the Kestrels lose again\", \"we were at the ground on Saturday\", \"had the darts on\"), says what they made of one, or asks what they have watched, when, or who with. It writes down what they said, asks nothing, looks nothing up, and never says a score or a result they have not said themself.",
+      "path": "skills/sports",
+      "digest": "sha256:7db0844ee4774e55417a55ee9e8140793d77b8b31095ff71df93a231d1e1a780",
+      "taken_in": [
+        "sha256:ab172523847468d3331a8aaade1a952333a7f3d68aeaf91683934ff73e9ec68d"
+      ]
+    },
+    {
+      "name": "sports-playing",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Adds sport the person plays themself to the sports skill - one line for each time they played, trained or raced, with how it went in their words, and a page for a team or club they play for - so they can look back and answer \"when did I last play?\" or \"what's my best round?\". Use this skill whenever the person mentions playing, training for or competing in a sport themself (\"five-a-side tonight, lost 3-2\", \"eighteen holes this morning, shot 92\", \"first parkrun, 31 minutes\", \"back at training on Tuesday was hard\"), says something was a best, joins or leaves a team or a club, or asks when they last played, how it went or what their best is. It sets no targets, counts nothing at them, and never mentions that they have not played.",
+      "enhances": [
+        "sports"
+      ],
+      "path": "skills/sports-playing",
+      "digest": "sha256:f6a15824cf3f5aecb086ebbe848bdb49e52bf53857ff5697ceeb7c368284949d",
+      "taken_in": [
+        "sha256:b5a5210157fcf47ea402026730a7e18663e802011bbe755eb19e6b715b903f11"
+      ]
+    },
+    {
+      "name": "sports-seasons",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Adds a season to the sports skill - the games ahead a person wants to catch, and how the year is going for a team they follow, in their words - so that \"when do they play next?\" and \"how did last season end?\" have one place to look. Use this skill whenever the person mentions a game that is coming up (\"the derby's on the 3rd, half twelve kick-off\", \"the final is a week on Sunday\"), says how a season is going or what they hope for from it (\"top four would do me\", \"we're going down, aren't we\"), says a season is over or how it ended, or asks what is coming up, when a team plays next or how a past season went. It keeps only what they said, and never gives away the result of a game they may not have seen.",
+      "enhances": [
+        "sports"
+      ],
+      "path": "skills/sports-seasons",
+      "digest": "sha256:5d6d572945d51d373d84dbb6bd7bf116b420de9fb7f967825003e20346a41070",
+      "taken_in": [
+        "sha256:cd820a301df77186f69c838b4efe5aad767fe6ba760c86e269f656e7b46b382c"
+      ]
+    },
+    {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.8.1",
+      "version": "0.10.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:f51acff8046d96f80ca4866344943eb5a4ebebefa10520d047898e028286781b"
+      "digest": "sha256:270c96ec8123d11f2584ed5b737e3d5c38ef3220516604c37bb9f54ffb3f37ff"
     },
     {
       "name": "task-rhythms",
@@ -290,16 +340,16 @@
     {
       "name": "television",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer \"what was I watching?\" or \"where had I got to?\". Use this skill whenever the person mentions a series, show or programme they watched (\"two more episodes of Happy Valley\", \"finished the series last night\", \"had the snooker on all afternoon\"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.",
       "path": "skills/television",
-      "digest": "sha256:e83cbc3adc5a46c61b16372f49950e0a8bd20c319c00ec11c1a6948c9ca53d0b"
+      "digest": "sha256:9da40ad06bbf4be76bc9fd8b43eaa0662f19d01a2b31ab5e0dcaeee1885ae36f"
     }
   ],
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:8bff07ce0423fac53064489828ebcc9534e1618c1f552fc1ec38337a54cae21d"
+      "digest": "sha256:da491e53a49113b5982dc3904122c748063042d9e4b3c9c91a52d85841714e9c"
     },
     {
       "path": "CLAUDE.md",
