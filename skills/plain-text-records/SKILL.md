@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   centered-type: core
 ---
 
@@ -76,25 +76,7 @@ touches what another area holds.
 
 ## When a new interest comes up
 
-The person mentions something that no existing area covers: their first
-houseplant, a book they finished, a run. That is a new interest starting.
-
-1. **Record it now.** Start a folder for the interest under
-   `records/interests/`, named with a plain word for the interest itself
-   (`houseplants`, `reading`, `running`), and write down what was said
-   using the shapes below. Do not wait for a skill, and do not ask the
-   person whether they want to track it. They told you; that is enough.
-2. **Keep it simple.** Use the fewest tables and fields that hold what was
-   actually said. A first record is good enough when it is true and
-   findable. It will be built on.
-3. **Then look for a skill.** Finding an interest skill, bringing it in,
-   and reshaping these first records to fit it is the work of the
-   `skill-finder` skill. Follow it if it is installed. If no skill turns
-   up, the records stand as they are.
-
-Before starting a new interest, check that the thing does not belong to an
-existing one. A new plant is not a new interest when `houseplants` is
-already there.
+Read [references/a-new-interest.md](references/a-new-interest.md) when something the person says belongs to no interest the copy has yet.
 
 ## Two shapes
 
@@ -134,39 +116,7 @@ file only if a lasting fact about it changed.
 
 ## Ids and links
 
-A thing's id is its file name without `.md`: lowercase letters, numbers and
-hyphens, taken from the plain name of the thing.
-
-- **Look before you create.** Search the table for the name, and check
-  `words.jsonl` for the person's own word for it. A second record for the
-  same thing is the most common way records go wrong, and the hardest to
-  notice later.
-- **An id stays when a name really changes**: a marriage, or a new name
-  someone goes by. Put the new name in `name` and keep the id.
-- **An id is put right when it was wrong or a stand-in**: a misspelling,
-  or `sam-garden-club` once Sam's surname is known. Do it as a matter of
-  course, without asking and without making the person explain:
-
-  ```bash
-  python3 skills/plain-text-records/scripts/change_id.py rename personhood/people/sam-garden-club sam-whitfield
-  ```
-
-  It moves the file and every link to it. Never do this by hand.
-- **Two records for one thing become one.** When "Rob" and "Robert
-  Hale" turn out to be the same person, `change_id.py merge FROM INTO`
-  points every link at the one kept. Then fold what FROM's file says
-  into INTO's, put the name not kept in `also_called`, and delete FROM.
-  Ask only if it is not certain they are the same, one short question,
-  once. A wrong merge is undone by reverting its commit.
-- Either is one commit, by itself, that says what was put right
-  (`people: Sam from the garden club is Sam Whitfield`). The history
-  keeps the old id. If `left` is not empty, fix those by hand first.
-- If an id is taken by something else, add a word that tells them apart.
-
-Link to a thing by its path under `records/`, without `.md`:
-`interests/houseplants/plants/monstera`, `personhood/people/maya-okafor`.
-Use that form in frontmatter and in log lines. In body text, use an
-ordinary relative Markdown link.
+Read [references/ids-and-links.md](references/ids-and-links.md) before giving a record an id, renaming or merging records, or writing a link to another record.
 
 ## The person's own words
 

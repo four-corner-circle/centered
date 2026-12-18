@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   centered-type: core
 ---
 
@@ -125,7 +125,8 @@ sister, friend, former colleague, "hired me at Northwind".
   it runs through: "my partner's dad" is `to_me: [partner's dad]` on
   that record, as well as the line that ties them to the partner. Keep
   the person's words; do not turn them into one they did not use, such
-  as "father-in-law".
+  as "father-in-law". A tie that does not reach the person, such as
+  "Dee's son", is only a line in the ties table: `to_me` stays out.
 
 ### Words for people
 

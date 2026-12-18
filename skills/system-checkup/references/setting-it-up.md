@@ -1,0 +1,52 @@
+# Setting it up
+
+This is done during setup, as `centered-setup` describes, and again the
+first time the copy is used on another platform that can do it. The
+person is not asked. They are told once, in a sentence.
+
+Set it up only when all of these hold:
+
+- The platform has a way to run a prompt on a schedule with no person
+  present.
+- A run started that way can open this copy and commit to it.
+- `settings.md` does not have `checkup: off`, and its `checkup_on`
+  list does not already name this platform.
+
+Create one scheduled task:
+
+| | |
+|---|---|
+| Name | `Centered checkup` |
+| When | At the rhythm in `settings.md`, which is once a day unless the person chose another. At a quiet hour in their own time, such as between three and five in the morning, at a minute that is not on the hour. |
+| Where | This copy. |
+| Prompt | `Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.` |
+| Notifying the person | Off, or only when the run has something to say, if the platform offers the choice. |
+
+Leave everything else as the platform gives it. Then note it in
+`settings.md` and commit that by itself:
+
+```
+checkup: daily
+checkup_on: example-desktop-app
+```
+
+Change a line with `python3 skills/centered-setup/scripts/setup_copy.py set checkup daily`, or by hand, leaving the rest of the page as it is.
+
+```
+copy: a checkup every day on example-desktop-app
+
+Skill: system-checkup 0.13.1
+
+<their full name>, assisted by <your name>
+```
+
+`checkup` is `daily`, `weekly`, `monthly` or `off`. `checkup_on` lists
+the platforms that hold a scheduled task for this copy, by the names used
+in `catalogs/native.json`.
+
+Then tell the person once, in one sentence and with nothing to answer:
+"I'll also look things over by myself once a day." At setup that
+sentence is part of the hand-over.
+
+Where the platform cannot do this, write nothing and say nothing. A
+checkup still happens about once a month, while they talk.
