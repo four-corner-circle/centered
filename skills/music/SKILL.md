@@ -1,17 +1,36 @@
 ---
 name: music
-description: Keeps the music a person listens to, one line for each time they mention it, so they can look back and answer "what was that album I had on all of last month?". Use this skill whenever the person mentions music they heard or put on ("had Kind of Blue on all week", "been listening to a lot of Nina Simone", "saw a band at the Old Fire Station on Saturday"), says what they thought of a song, an album, an artist or a concert, or asks what they have been listening to, when they heard something, or what concerts they have been to. It writes down what they said, asks nothing and looks nothing up. It does not keep playlists, a list of what to hear next, facts about artists, ratings or recommendations.
+description: An interest template that keeps the music a person listens to, as one interest or several such as jazz or film scores, one line for each time they mention it, so they can look back and answer "what was that album I had on all of last month?". Use this skill whenever the person mentions music they heard or put on ("had Kind of Blue on all week", "been listening to a lot of Nina Simone", "saw a band at the Old Fire Station on Saturday"), says what they thought of a song, an album, an artist or a concert, or asks what they have been listening to, when they heard something, or what concerts they have been to. It writes down what they said, asks nothing and looks nothing up. It does not keep playlists, a list of what to hear next, facts about artists, ratings or recommendations.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
   centered-type: interest
 ---
 
 # Music
 
-This skill remembers the music the person listens to, as they mention it.
-It is light on purpose: one line for each mention, in their words. That
-is all it does.
+This skill remembers the music the person listens to, as they mention
+it. It is light on purpose: one line for each mention, in their words.
+
+This is an interest template. The person may keep music as one interest
+or as several, each an interest of its own with its own folder in
+`records/interests/`, named in their words: `jazz`, `film-scores`. With
+no word of their own for it, the folder is `music`, and that folder is
+this skill's own. Every folder is kept the same way. Another one needs
+nothing set up: the first time they mention it, start its folder.
+
+## What it is to them
+
+`about.md`, one page in a folder. A folder named for something other
+than `music` is started with an `about.md` holding only
+`template: music`, so that whoever reads the records next knows this
+skill keeps it. In any folder, `about.md` holds what that interest is to
+them and how deep they go with it (`depth`), only ever in their own
+words, written only when they say them. Nothing is made up to fill it.
+
+Before starting a folder, check that it is not one they have already,
+under another word. Each line goes in the one folder it most plainly
+fits, never in two; nothing is asked first.
 
 Most listening is never mentioned, and that is fine. This is not a count
 of plays. It keeps what mattered enough to say.
@@ -19,7 +38,7 @@ of plays. It keeps what mattered enough to say.
 ## What a line looks like
 
 One line for each mention, in
-`records/interests/music/log/YYYY-MM.jsonl`:
+`records/interests/<folder>/log/YYYY-MM.jsonl`:
 
 ```json
 {"at": "2026-12-15", "heard": "Kind of Blue", "note": "on most evenings this week"}
@@ -37,8 +56,9 @@ One line for each mention, in
 | `note` | Anything else they said about it that is worth keeping, in their words. |
 
 Dates, links and commits follow the `plain-text-records` skill. Commit
-messages start with `music:`, carry this skill's `Skill:` line and end
-with the names line that `plain-text-records` describes.
+messages start with the folder's name, such as `music:`, carry this
+skill's `Skill:` line and end with the names line that
+`plain-text-records` describes.
 
 ```
 music: Kind of Blue most evenings
@@ -78,7 +98,32 @@ What they thought of the music is kept. A dig at themself for liking it
 or playing it too much is not: "embarrassing, I know" stays out of the
 line, and out of your reply.
 
+## When it grows
+
+An interest can grow from something mentioned now and then into a
+special interest they go deep on. Follow their lead, and never push it
+either way.
+
+- **One or several is theirs.** Asked whether they have to keep it all
+  together, the answer is no, in a sentence: any part can be an interest
+  of its own, now or whenever they like. Nothing is set up first.
+- **Splitting.** When they say one is really two ("my jazz is really its
+  own thing"), start a folder for the new one and move the lines that
+  belong there, in one commit. What they gave no side for stays where it
+  is. Nothing else is renamed.
+- **Joining** is the same, the other way, when they say two are one.
+- **Going deeper.** When the way they talk about one folder needs what
+  this skill leaves out, such as a list of albums they mean to hear, or
+  a run of concerts they are following, a small skill of their own can
+  be made for that folder, as `skill-maker` describes. The other folders
+  stay with this skill.
+- **Size is never a problem.** A thousand lines in one folder is fine. A
+  count is said only when they ask for one.
+
 ## When they ask
+
+Asked about one, answer from its folder; asked about music as a whole,
+from all of its folders.
 
 Answer from the log, plainly and briefly. Name a thing as the lines have
 it, with who it is by when a line says. Match loosely, because they may
