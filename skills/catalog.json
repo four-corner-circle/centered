@@ -57,6 +57,14 @@
       "digest": "sha256:4b18f5a366685884f0329cbfaa6681ebaa759ce78908e0befce720fb4bebad79"
     },
     {
+      "name": "crafts",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "An interest template that keeps each of the person's crafts as an interest of its own, knitting, crochet, sewing, woodworking, pottery, painting or whatever they make: the projects, the materials and tools they have, and what happens, a start, a finished piece, a gift given. Use whenever they mention making something by hand, a project, a pattern or plan, materials or tools for a craft, or ask what they are making, what they have to make it with, or who a piece is for.",
+      "path": "skills/crafts",
+      "digest": "sha256:7757683f1e5ab7b15ff73caf555c9ee6ac1c13cdc17d36d418e3b3415f93fdbc"
+    },
+    {
       "name": "everyday-capture",
       "type": "core",
       "version": "0.4.2",
