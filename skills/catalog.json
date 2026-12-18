@@ -5,10 +5,10 @@
     {
       "name": "birdwatching",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's birdwatching: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's birdwatching as one interest or several, such as garden birds and seabirds: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it.",
       "path": "skills/birdwatching",
-      "digest": "sha256:b30c00b1ad4ea51e1e6f83526659ba0cd93302450489048b8e8b12a050451b31"
+      "digest": "sha256:0ae6ab3d1f3d632c1ef4dee17eec756a4415943ada855f2e390fbc67fa03671b"
     },
     {
       "name": "board-games",
@@ -51,10 +51,10 @@
     {
       "name": "building-sets",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's building sets and models: the brick sets, kits and builds they have, want or have in progress, and what happens with them, a build started or finished, a missing piece, a set taken apart. Use whenever they mention a building set, construction bricks, a model kit or a build, or ask what they have, what is half built or what is missing.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's building sets and models as one interest or several, such as brick sets and model kits: the brick sets, kits and builds they have, want or have in progress, and what happens with them, a build started or finished, a missing piece, a set taken apart. Use whenever they mention a building set, construction bricks, a model kit or a build, or ask what they have, what is half built or what is missing.",
       "path": "skills/building-sets",
-      "digest": "sha256:c0ccdb32e35b5eebccb9e50e5686de22a98fa5439cc34aa8a032e6efc75908b8"
+      "digest": "sha256:f5f1a0ad3302bb33e55f67edfb91b07b55a4d1da22fd1e77ec449993be32bae9"
     },
     {
       "name": "centered-setup",
@@ -83,10 +83,10 @@
     {
       "name": "dinosaurs",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's interest in dinosaurs and fossils: the creatures they love, the fossils, models and books they have, and what happens with them, a museum visit, a find on the beach, a new favourite. Use whenever they mention a dinosaur, a fossil, a prehistoric creature, fossil hunting or a natural history museum, or ask what they have found, seen or have.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's dinosaurs and fossils as one interest or several, such as dinosaur models and fossil hunting: the creatures they love, the fossils, models and books they have, and what happens with them, a museum visit, a find on the beach, a new favourite. Use whenever they mention a dinosaur, a fossil, a prehistoric creature, fossil hunting or a natural history museum, or ask what they have found, seen or have.",
       "path": "skills/dinosaurs",
-      "digest": "sha256:7d5e8ccbd1620a20ba9ee157c7ce4f58672008b23040acce4831deb30fbead83"
+      "digest": "sha256:b350326c0a15e77b2bc29082692d254007a9eccaabd18096257ab9d7b25a5907"
     },
     {
       "name": "everyday-capture",
@@ -180,10 +180,10 @@
     {
       "name": "languages",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's languages: the ones they are learning, speak or are inventing, and what happens with them, a practice, a word they love, a conversation, a rule of a language of their own. Use whenever they mention learning or practising a language, a word or phrase they picked up, a conversation in another language, or a constructed language they are making, or ask what they have learned or how a language of theirs works.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's languages as one interest or several, such as portuguese and my conlang: the ones they are learning, speak or are inventing, and what happens with them, a practice, a word they love, a conversation, a rule of a language of their own. Use whenever they mention learning or practising a language, a word or phrase they picked up, a conversation in another language, or a constructed language they are making, or ask what they have learned or how a language of theirs works.",
       "path": "skills/languages",
-      "digest": "sha256:3ec03cc5f525cb63deef475740ee001b80b0c059179eb0a1b7552afcc4b45035"
+      "digest": "sha256:07449fb1f6081d90f304b7815010fc50eea74bbb59ad4bd355e64ccab34bb5ea"
     },
     {
       "name": "locations",
@@ -207,10 +207,10 @@
     {
       "name": "maps",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's interest in maps and geography: the maps, atlases and flags they have or love, maps they draw, places they want to know about, and what happens, a new map, a route traced, a country learned. Use whenever they mention a map, an atlas, a globe, flags, drawing a map or learning about a place, or ask what maps they have or which places they wanted to read about.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's maps and geography as one interest or several, such as old maps and flags: the maps, atlases and flags they have or love, maps they draw, places they want to know about, and what happens, a new map, a route traced, a country learned. Use whenever they mention a map, an atlas, a globe, flags, drawing a map or learning about a place, or ask what maps they have or which places they wanted to read about.",
       "path": "skills/maps",
-      "digest": "sha256:22d48adda57275ee6f7b6da019e6a7baaa0c83b6d6b64fc1f091e74e132c457f"
+      "digest": "sha256:583a725cf4e8f9f43a136fcbf8815a91100749e9db925daa7b00e5e66efc3fed"
     },
     {
       "name": "movies",
@@ -334,18 +334,18 @@
     {
       "name": "puzzles",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's puzzles: crosswords, jigsaws, twisty cubes, ciphers and logic puzzles, the ones they have or are working on, and what happens, a solve, a time when they want one kept, a jigsaw finished. Use whenever they mention a puzzle they did or are doing, a crossword, a jigsaw, a cube, a cipher or a puzzle book, or ask what they are working on or a time they kept.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's puzzles as one interest or several, such as crosswords and cubing: crosswords, jigsaws, twisty cubes, ciphers and logic puzzles, the ones they have or are working on, and what happens, a solve, a time when they want one kept, a jigsaw finished. Use whenever they mention a puzzle they did or are doing, a crossword, a jigsaw, a cube, a cipher or a puzzle book, or ask what they are working on or a time they kept.",
       "path": "skills/puzzles",
-      "digest": "sha256:8643de9d8d3e766d64ec5d1e03dc0a3dee7dec4346c2980938dbc795f256010b"
+      "digest": "sha256:1d279e955340a2f408c8f9c397ce83d08979b43c0c7b4b2df6347a6e32796660"
     },
     {
       "name": "retro-computing",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's retro computing: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's retro computing as one interest or several, such as home computers and old consoles: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing.",
       "path": "skills/retro-computing",
-      "digest": "sha256:668697d6d740bdb523ba74184275aabcc58eadcd8505d091e2cd1dcf585d6266"
+      "digest": "sha256:788c4d106a934a7c894e8df286b5e272728a45a71f6acbb82bb27bd5999a2bc9"
     },
     {
       "name": "shared-moments",
@@ -398,10 +398,10 @@
     {
       "name": "space",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's interest in space and the night sky: what they have seen, the kit they use, and what happens, a night out with a telescope, a launch watched, a meteor shower. Use whenever they mention stargazing, a planet, the moon, a comet, a meteor, a telescope, a rocket launch or space news they care about, or ask what they have seen or what is coming up.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's stargazing and space watching as one interest or several, such as stargazing and rocket launches: what they have seen, the kit they use, and what happens, a night out with a telescope, a launch watched, a meteor shower. Use whenever they mention stargazing, a planet, the moon, a comet, a meteor, a telescope, a rocket launch or space news they care about, or ask what they have seen or what is coming up.",
       "path": "skills/space",
-      "digest": "sha256:1181c69b898271e706f56a1b86bef83e09d091f56771f66577ef707c91743d60"
+      "digest": "sha256:2d1511969145dbe1a383ba472943869fc88796f8c253416400a7ef5ec6e3e53b"
     },
     {
       "name": "sports",
@@ -453,10 +453,10 @@
     {
       "name": "tabletop-rpgs",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's tabletop role-playing games: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's tabletop role-playing games as one interest or several, such as thursday game and solo game: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up.",
       "path": "skills/tabletop-rpgs",
-      "digest": "sha256:757036269887ae51e336afdd042badf5c61502e1e809856cef382383a23262e7"
+      "digest": "sha256:3fc99a9fd859003346de8a1828ee8f3dddea65535a46c3bc8beb7146bed70f20"
     },
     {
       "name": "task-rhythms",
@@ -510,26 +510,26 @@
     {
       "name": "trains",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's interest in trains and railways: the lines, trains and models they care about, and what happens with them, a ride, a sighting, a model built or run. Use whenever they mention a train, a railway line, a station, trainspotting or a model railway, or ask what they have ridden, seen or built lately, or what is coming up.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's trains and railways as one interest or several, such as model railway and trainspotting: the lines, trains and models they care about, and what happens with them, a ride, a sighting, a model built or run. Use whenever they mention a train, a railway line, a station, trainspotting or a model railway, or ask what they have ridden, seen or built lately, or what is coming up.",
       "path": "skills/trains",
-      "digest": "sha256:ca3ab4b1c5d2542ce0bf327af7cc8168c5bbcc2e3f60978d3e4c804658555d35"
+      "digest": "sha256:1c570301b8d04667f54090acd610725059e8bc689d2d691242631e640b85e9a5"
     },
     {
       "name": "video-games",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's video games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's video games as one interest or several, such as speedrunning and farming games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next.",
       "path": "skills/video-games",
-      "digest": "sha256:9e8b85d961c8aca28ca2826b6161b9605dcbb4607834f1915da667091dad57ea"
+      "digest": "sha256:25ef76bf1fad6b41b64ca886190b895216353c7b188edd67dc6a7b1de3494161"
     },
     {
       "name": "weather",
       "type": "interest",
-      "version": "0.1.0",
-      "description": "Keeps the person's weather watching: what they observe, the gauges and instruments they keep, and what happens, a frost, a storm, a reading from the rain gauge. Use whenever they mention weather they watched or measured, a rain gauge, a thermometer, a weather station, clouds or a storm they want kept, or ask what the weather was on a day, or how much rain fell.",
+      "version": "0.1.1",
+      "description": "An interest template that keeps the person's weather watching as one interest or several, such as weather station and cloud spotting: what they observe, the gauges and instruments they keep, and what happens, a frost, a storm, a reading from the rain gauge. Use whenever they mention weather they watched or measured, a rain gauge, a thermometer, a weather station, clouds or a storm they want kept, or ask what the weather was on a day, or how much rain fell.",
       "path": "skills/weather",
-      "digest": "sha256:49342c2bfca406a02a97c1a6ffd92a5406284e6ea2c218935845ab5c5f798b09"
+      "digest": "sha256:9c01e2f0ce99701dc0934c44fb6c5eb2c29948e4bed38f0ae8627068ea90313c"
     }
   ],
   "pages": [
