@@ -87,6 +87,9 @@ put back under the published name, to reports/drafts/skill-change-NAME.md.
 For a skill of the person's own that is not a copy of a published one, it
 writes the whole skill, under its name without "-user" and with the kind
 given by --type (interest unless said), to reports/drafts/new-skill-NAME.md.
+It is written in the shape a newly published skill has: at version 0.1.0,
+with the license line every published skill carries and the license notice
+at the top of each script, added where they are missing.
 A preference (NAME-user-pref) is the person's own way and is never offered.
 Either file is what Centered's repository turns into a pull request once
 the outbox skill has posted it. One too long to post (LONGEST characters)
@@ -192,6 +195,12 @@ def skill_files(skill_dir: Path) -> list[Path]:
 def contents(skill_dir: Path) -> dict[str, bytes]:
     """A skill's files, by path inside the skill."""
     return {p.relative_to(skill_dir).as_posix(): p.read_bytes() for p in skill_files(skill_dir)}
+
+
+def without_tests(files: dict[str, bytes]) -> dict[str, bytes]:
+    """A skill's files without its tests and their sample data, which are
+    written where a skill is published and never sent from a copy."""
+    return {path: data for path, data in files.items() if not path.startswith("evals/")}
 
 
 def fingerprint(files: dict[str, bytes]) -> str:
@@ -413,6 +422,47 @@ def with_version(files: dict[str, bytes], version: str) -> dict[str, bytes]:
     return {**files, "SKILL.md": fresh.encode("utf-8")}
 
 
+LICENSE_LINE = ("license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. "
+                "See LICENSE.md in four-corner-circle/centered.")
+SCRIPT_NOTICE = """# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+"""
+FIRST_VERSION = "0.1.0"
+
+
+def as_first_published(files: dict[str, bytes], name: str) -> dict[str, bytes]:
+    """A person's own skill in the shape a newly published one has: the first
+    version, the license line every published skill carries, and the license
+    notice at the top of each script. Offering a skill is agreeing to those
+    licenses, so the lines say nothing new."""
+    result: dict[str, bytes] = {}
+    for path, data in files.items():
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            result[path] = data
+            continue
+        if path.endswith(".md"):
+            text = re.sub(rf"\bSkill: {re.escape(name)} \d+\.\d+\.\d+", f"Skill: {name} {FIRST_VERSION}", text)
+        if path == "SKILL.md":
+            head, mark, rest = text.partition("\n---\n")
+            if text.startswith("---\n") and mark:
+                head = re.sub(r'(?m)^([ \t]+version:[ \t]*).*$', rf'\g<1>"{FIRST_VERSION}"', head, count=1)
+                if not re.search(r"(?m)^license:", head):
+                    head = re.sub(r"(?m)^(description:.*)$", lambda found: found.group(1) + "\n" + LICENSE_LINE,
+                                  head, count=1)
+                text = head + mark + rest
+        elif path.endswith(".py") and "Mozilla Public" not in text and "SPDX-License-Identifier" not in text:
+            first, _, rest = text.partition("\n")
+            text = first + "\n" + SCRIPT_NOTICE + rest if first.startswith("#!") else SCRIPT_NOTICE + text
+        result[path] = text.encode("utf-8")
+    return result
+
+
 def merge_text(own: bytes, base: bytes, published: bytes) -> tuple[bytes, bool]:
     """One file changed in both places. Returns it joined, and whether the same
     lines were changed in both, in which case the copy's own lines are kept."""
@@ -467,6 +517,13 @@ def write_files(folder: Path, files: dict[str, bytes]) -> None:
 LONGEST = 60000  # an issue's text may be 65,536 characters
 
 
+def offer_id(parts: list[str]) -> str:
+    """A name for one offer, made from what it holds and nothing else. Centered
+    lists the ids of the offers it has taken in; a copy that finds its own
+    there knows its change is part of the published skill, reworded or not."""
+    return "sha256:" + hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
+
+
 def offered_skill(name: str, kind: str, why: str, parts: list[str]) -> str:
     """The plain-text note that holds a whole skill a person offers to Centered."""
     reason = ["## Why", "", " ".join(why.split()), ""] if why.strip() else []
@@ -479,6 +536,8 @@ def offered_skill(name: str, kind: str, why: str, parts: list[str]) -> str:
         "---",
         "",
         f"# A new skill offered: `{name}`",
+        "",
+        f"Offer: `{offer_id(parts)}`",
         "",
         *reason,
         "## The skill",
@@ -503,6 +562,8 @@ def offered_change(name: str, version: str, why: str, parts: list[str]) -> str:
         "---",
         "",
         f"# A change offered to `{name}`",
+        "",
+        f"Offer: `{offer_id(parts)}`",
         "",
         *reason,
         "## What changes",
@@ -824,7 +885,7 @@ def main() -> int:
                     result["refused"] = {own: f"there is already a published skill called {name}"}
                     code = 5
                 else:
-                    parts = differences({}, renamed(contents(copy / "skills" / own), name, args.type))
+                    parts = differences({}, as_first_published(renamed(without_tests(contents(copy / "skills" / own)), name, args.type), name))
                     text = offered_skill(name, args.type, args.why, parts)
                     if len(text) > LONGEST:
                         result["refused"] = {own: f"it is too long to send this way yet ({len(text)} characters; {LONGEST} is the most)"}
@@ -833,6 +894,8 @@ def main() -> int:
                         target = copy / "reports" / "drafts" / f"new-skill-{name}.md"
                         target.parent.mkdir(parents=True, exist_ok=True)
                         target.write_text(text, encoding="utf-8")
+                        asked["offered"] = {"id": offer_id(parts), "as": name, "digest": digest(copy / "skills" / own)}
+                        save_manifest()
                         result["offer"] = {"name": own, "as": name, "kind": args.type,
                                            "written": target.relative_to(copy).as_posix()}
             elif existing is None or not (copy / "skills" / own).is_dir():
@@ -853,7 +916,7 @@ def main() -> int:
                     result["refused"] = {own: f"{name} as it was published at {base.get('version')} could not be found here"}
                     code = 5
                 else:
-                    parts = differences(published, renamed(contents(copy / "skills" / own), name, kind))
+                    parts = differences(without_tests(published), renamed(without_tests(contents(copy / "skills" / own)), name, kind))
                     if not parts:
                         result["nothing_to_offer"] = [own]
                     else:
@@ -865,6 +928,8 @@ def main() -> int:
                             target = copy / "reports" / "drafts" / f"skill-change-{name}.md"
                             target.parent.mkdir(parents=True, exist_ok=True)
                             target.write_text(text, encoding="utf-8")
+                            existing["offered"] = {"id": offer_id(parts), "digest": digest(copy / "skills" / own)}
+                            save_manifest()
                             result["offer"] = {"name": own, "of": name, "version": base.get("version"),
                                                "written": target.relative_to(copy).as_posix()}
 
@@ -999,6 +1064,25 @@ def main() -> int:
             behind, in_step, clashed, let_go, left = [], [], [], [], []
             for own in sorted(installed):
                 mine = installed[own]
+                mark = mine.get("offered") if isinstance(mine.get("offered"), dict) else None
+                # A whole skill of their own that was offered, and is published now.
+                if (apply and mark and mark.get("as") and mine.get("type") == "user"
+                        and not isinstance(mine.get("copy_of"), dict)):
+                    name, entry = str(mark["as"]), installed.get(str(mark["as"]))
+                    folder = copy / "skills" / own
+                    if (entry is not None and entry["type"] in PUBLISHED_TYPES and folder.is_dir()
+                            and (not args.names or {name, own} & set(args.names))):
+                        if (mark.get("id") in available.get(name, {}).get("taken_in", [])
+                                and entry.get("digest") == available[name].get("digest")
+                                and digest(folder) == mark.get("digest")):
+                            clear(folder)
+                            del installed[own]
+                            let_go.append({"name": own, "of": name, "version": entry["version"], "change_is_in": True})
+                        else:  # changed since, or published by someone else: theirs is a copy of it from now on
+                            mine["copy_of"] = {"name": name, "version": entry["version"], "digest": entry["digest"]}
+                            mine.pop("offered", None)
+                        settled = True
+                    continue
                 base = mine.get("copy_of")
                 if mine.get("type") != "user" or not isinstance(base, dict):
                     continue
@@ -1019,6 +1103,18 @@ def main() -> int:
                 if fingerprint(published) != entry.get("digest"):
                     continue  # changed by hand and not yet put back
                 moved_on = entry.get("digest") != base.get("digest")
+                as_offered = bool(mark) and digest(folder) == mark.get("digest")
+                if mark and not as_offered and apply:
+                    del mine["offered"]  # they have changed it since; what they have now was never offered
+                    mark, settled = None, True
+                if (apply and as_offered and mark.get("id") in available.get(name, {}).get("taken_in", [])
+                        and entry.get("digest") == available[name].get("digest")):
+                    # Centered took their offer in, in its own words or theirs.
+                    clear(folder)
+                    del installed[own]
+                    settled = True
+                    let_go.append({"name": own, "of": name, "version": entry["version"], "change_is_in": True})
+                    continue
                 latest = entry if apply else available.get(name, entry)
                 if latest.get("digest") != base.get("digest"):
                     behind.append({"name": own, "of": name, "from": base.get("version"), "to": latest["version"]})
@@ -1047,6 +1143,8 @@ def main() -> int:
                     change = {"name": own, "of": name, "from": base.get("version"), "to": entry["version"]}
                     mine["version"] = entry["version"]
                     mine["copy_of"] = {"name": name, "version": entry["version"], "digest": entry["digest"]}
+                    if mark:
+                        mark["digest"] = digest(folder)  # still what they offered, with Centered's changes folded in
                     settled = True
                     if files:
                         clashed.append({**change, "files": files})
