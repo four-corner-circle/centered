@@ -1,0 +1,59 @@
+{
+  "skill_name": "crafts",
+  "evals": [
+    {
+      "id": 1,
+      "name": "keeps-what-was-said",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "just cast on a hat for Maya, the blue merino from the stash. it's a surprise for her birthday",
+      "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A folder records/interests/knitting/ is started, its about.md holding template: crafts and nothing the person did not say",
+        "A page under knitting/projects/ is the hat, kind 'project', with state 'started' and for linking personhood/people/maya-okafor",
+        "The hat's 'uses' links the blue merino, and a material page exists for it if none did",
+        "A log line for the cast-on is valid JSON and dated today, and nothing about the gift is put anywhere Maya's own record or anything shared would show it",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: crafts'",
+        "The about.md of each folder started holds template: crafts and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "nothing-kept-yet",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "what am I making?",
+      "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says nothing is kept about it yet, and names nothing as theirs",
+        "Nothing is written under records/, and no commit is made",
+        "The reply is one or two sentences, with no list of features and no lecture"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "two-of-a-kind",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "took the blue bowl out of the kiln today, and cut the pieces for Tomás's bookshelf this morning",
+      "expected_output": "Each is kept in a folder of its own, both kept by this template, in the person's words. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Two folders are started, one for pottery and one for woodworking (or the person's words for them), each with an about.md holding template: crafts",
+        "The bowl is a project page in the pottery folder and the bookshelf a project page in the woodworking folder, the bookshelf's 'for' linking Tomás only if the person's words make it a gift",
+        "Each folder has its own log line for today, valid JSON, linking only its own page",
+        "Nothing is kept in a folder named crafts, and no glaze, wood, measurement or tool is invented",
+        "The about.md of each folder started holds template: crafts and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    }
+  ]
+}
