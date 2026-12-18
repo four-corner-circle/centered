@@ -154,6 +154,14 @@
       "digest": "sha256:5e5bd8d7498a05631894616e24ddb119f27be5e308eb2c9f0c051b4244dca557"
     },
     {
+      "name": "languages",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's languages: the ones they are learning, speak or are inventing, and what happens with them, a practice, a word they love, a conversation, a rule of a language of their own. Use whenever they mention learning or practising a language, a word or phrase they picked up, a conversation in another language, or a constructed language they are making, or ask what they have learned or how a language of theirs works.",
+      "path": "skills/languages",
+      "digest": "sha256:3ec03cc5f525cb63deef475740ee001b80b0c059179eb0a1b7552afcc4b45035"
+    },
+    {
       "name": "locations",
       "type": "interest",
       "version": "0.1.2",
