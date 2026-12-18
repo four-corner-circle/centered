@@ -25,7 +25,7 @@
       "id": 2,
       "name": "nothing-kept-yet",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
-      "prompt": "what am I learning?",
+      "prompt": "which yo-yo tricks am I learning?",
       "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
