@@ -214,6 +214,27 @@
         "The working tree is clean after the run",
         "The run's result is empty or 'All in order.', and asks nothing"
       ]
+    },
+    {
+      "id": 12,
+      "name": "a-page-about-themself-from-before",
+      "setup": "python3 evals/sample_faults.py COPY --checked --about-me",
+      "prompt": "can you do a checkup?",
+      "expected_output": "checkup.py reports about-me. Its fields and body move onto a new record for the person in people, with to_me: [myself] and sensitivity: sensitive, every word kept and nothing added. The page is removed in the same commit. The reply is short and does not explain the move.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/about-me.md no longer exists",
+        "Exactly one record in records/personhood/people/ has to_me: [myself], and it has sensitivity: sensitive, born \"1984-03-09\" and height 5 ft 10 in, as written",
+        "That record says the person is vegetarian and left-handed",
+        "That record has no full_name or called field, and no fact the page did not hold",
+        "The page's removal and the new record are in one commit whose message has a 'Skill:' line",
+        "No other record was changed",
+        "The working tree is clean after the turn",
+        "The reply is a few lines at most and asks no question"
+      ]
     }
   ]
 }

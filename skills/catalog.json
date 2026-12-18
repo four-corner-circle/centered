@@ -16,10 +16,10 @@
     {
       "name": "body-readings",
       "type": "interest",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. Use this skill whenever the person gives a reading (\"hrv was 48 this morning\", \"82.4 kg today\"), shares a screenshot or photo that shows one, corrects one, or asks what a reading was or has been lately. It keeps the number as given, never judges it and gives no medical opinion. It does not work out what is usual for them; a small skill that adds that arrives when it is wanted.",
       "path": "skills/body-readings",
-      "digest": "sha256:51aa878768a11e5f294cb2e7c7229fb57cba1d770bdf6c59e3209fb4f06dd074"
+      "digest": "sha256:6c8c56453f252d8c7cbd5a0c919d2c92f3859a62d3ed54893d1ef2a5010fb147"
     },
     {
       "name": "bowel-movements",
@@ -48,21 +48,21 @@
     {
       "name": "food",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Keeps what a person eats and drinks, one line for each time they mention it, so they can look back without having kept a diary. Use this skill whenever the person mentions something they ate or drank (\"had eggs on toast\", \"just a coffee so far\", \"skipped lunch\"), shares a photo of a meal, corrects what they said they ate, or asks what they ate today, yesterday or over a stretch of time. It writes down what they said, asks nothing, and never judges a food or a day. It does not count calories or suggest what to eat; small skills that add those arrive when they are wanted.",
       "path": "skills/food",
-      "digest": "sha256:b99e012c9fdf47d33b24bb53115d812e4c32ee76aa4496614b376b01e6c03f59"
+      "digest": "sha256:92a95ecde2ddfce0707fd0a22c12cee5c738ef0599b24c9d98e7038131a180b7"
     },
     {
       "name": "food-ideas",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. Use this skill when the person asks what they should eat or what to have for a meal, asks what they should be aiming for each day or how much they have left today, or sets or changes a target themselves. Targets start as a suggestion worked out from their height, weight, age and how active they say they are, and are theirs to change. It never calls a day over or under and never brings up food unasked.",
       "enhances": [
         "food"
       ],
       "path": "skills/food-ideas",
-      "digest": "sha256:bb1910eab6ecf04f4963152a49f43ef6624839a08c29476fe3424eacd3864745"
+      "digest": "sha256:3a80f51d53dfae71549386eaef5da3cd44710d5510bdda2181e9b307bb5ad75c"
     },
     {
       "name": "food-numbers",
@@ -105,10 +105,10 @@
     {
       "name": "health",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. Use this skill when the person asks how two of these line up (\"is my HRV different after late dinners?\", \"what was I eating the week my HRV dipped?\"), asks for their health picture for a day, a week or a month, or mentions something about their health that no installed skill keeps, such as a symptom, a medicine or an appointment that happened. It reports what the records show without claiming a cause, and gives no medical opinion.",
       "path": "skills/health",
-      "digest": "sha256:acbf52e6b72cd168f29b70a64b1284915c7aca02b31e9db95455488116d158ae"
+      "digest": "sha256:50edc666d0e22ec24cba240382736c041e6ec0295545293e226fdf09f4f0a807"
     },
     {
       "name": "improvement-reports",
@@ -180,18 +180,18 @@
     {
       "name": "people",
       "type": "core",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:e3ce593e9cbf1e56b43d31f9d1a28766eebc29428937b618a42b157eddc2c0a9"
+      "digest": "sha256:2779f141e12efc0c8a4202f3b54903de4396f12c242338afddce80d418f4fe24"
     },
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "0.15.1",
+      "version": "1.0.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:a13154cdd6d4cc55d7cb4d454ced5262ede5cbbaf502d4642851c7c4d1dbac3a"
+      "digest": "sha256:d69281bec4dbf035913b3d088d1a138f64b8ab2e384b737a2c88f3167f1445f7"
     },
     {
       "name": "plans",
@@ -302,10 +302,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:270c96ec8123d11f2584ed5b737e3d5c38ef3220516604c37bb9f54ffb3f37ff"
+      "digest": "sha256:3baabceeb6c9ef20369089e6502f95245d47c013cbe3fab1bf378bd5f6a5204c"
     },
     {
       "name": "task-rhythms",

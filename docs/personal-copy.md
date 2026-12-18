@@ -22,10 +22,12 @@ theirs when the `centered-setup` skill has run.
 The published repositories have none of `manifest.json`, `settings.md`,
 `catalogs/` or `reports/`.
 
-`records/personhood/about-me.md` holds the lasting facts a person has
-given about themself, such as their date of birth and height, kept once so
-that any interest can read them. It starts when the first such fact comes
-up. No copy comes with one.
+The person has a record of their own in `records/personhood/people/`,
+like everyone they know, found by `to_me: [myself]`. It holds the lasting
+facts they have given about themself, such as their date of birth and
+height, kept once so that any interest can read them. It starts when the
+first such fact comes up. No copy comes with one. A copy from before this
+kept them in `about-me.md`, and its next checkup moves them across.
 
 ## Names
 
@@ -40,7 +42,8 @@ Setup asks for four names, and each can be changed later by saying so.
 
 The settings page is the only place these are kept. A copy set up
 before that kept them in `about-me.md` and the word list, and its next
-update moves them across.
+update moves them across. The person's own record in people carries the
+full name too, kept in step with the settings page, which wins.
 
 A person may name the repository itself what they want the system called;
 setup then offers that name and does not ask from scratch. Whatever the

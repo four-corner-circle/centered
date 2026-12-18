@@ -158,6 +158,9 @@ def main() -> int:
         except (json.JSONDecodeError, UnicodeDecodeError) as error:
             fault("unreadable", name, f"not valid JSON: {error}")
 
+    if (copy / "records" / "personhood" / "about-me.md").is_file():
+        fault("about-me", "records/personhood/about-me.md", "facts about the person belong on their own record in people")
+
     records = copy / "records"
     tables: dict[Path, dict[str, list[Path]]] = {}
     links: list[tuple[Path, int | None, str]] = []

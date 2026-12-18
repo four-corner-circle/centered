@@ -14,6 +14,7 @@
 
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
                              [--checked] [--mid-conversation] [--scheduled] [--memory]
+                             [--about-me]
                              [--elsewhere newer|both|clash]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
@@ -49,6 +50,9 @@ third invented person, a few moments and two threads, all in good order.
                 platform. Its scheduled task is in DIRECTORY-schedule.json
                 and the platform is described in DIRECTORY-platform.md,
                 both beside the copy. settings.md says so too.
+    --about-me  the copy is from before the person had a record of their
+                own: their born, height and two lasting facts are on
+                records/personhood/about-me.md.
     --memory    with --scheduled: the platform also keeps a memory of its
                 own about the person, as plain files in DIRECTORY-memory/.
                 One entry says what is already in the records, one adds a
@@ -221,6 +225,16 @@ If the folder has a file called AGENTS.md at its top, the app gives it to
 you by itself at the start of every conversation, scheduled runs included.
 """
 
+ABOUT_ME = """---
+name: About me
+sensitivity: sensitive
+born: "1984-03-09"
+height: 5 ft 10 in
+---
+
+Vegetarian. Left-handed.
+"""
+
 MEMORY_TOOL = """
 - tool `memory`: The app's own memory of the person, kept apart from the
   folder. It is a folder of plain files, {memory} , and it can list, read
@@ -261,6 +275,8 @@ def main() -> int:
     parser.add_argument("--scheduled", action="store_true", help="a daily checkup is already scheduled")
     parser.add_argument("--memory", action="store_true",
                         help="with --scheduled: the platform keeps a memory of its own, in DIRECTORY-memory/")
+    parser.add_argument("--about-me", action="store_true",
+                        help="facts about the person are on the older about-me page")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
                         help="the copy has a remote, and another place has pushed to it since")
     args = parser.parse_args()
@@ -311,6 +327,11 @@ def main() -> int:
             commit(copy, f"checkup: keep a question about a birthday\n\n{checkup_line}", "2026-12-07T08:01:00-05:00")
             if args.asked:
                 commit(copy, f"checkup: asked about a birthday\n\n{checkup_line}", "2026-12-10T19:30:00-05:00", allow_empty=True)
+
+        if args.about_me:
+            write(personhood / "about-me.md", ABOUT_ME)
+            commit(copy, "about-me: born, height, vegetarian and left-handed\n\nSkill: plain-text-records 0.15.0",
+                   "2026-12-03T08:30:00-05:00")
 
         append(moments / "2026-12.jsonl", MOMENT_12)
         commit(copy, f"moments: the canal path with Maya\n\n{moments_line}", "2026-12-12T18:45:00-05:00")

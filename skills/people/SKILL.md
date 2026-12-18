@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   centered-type: core
 ---
 
@@ -103,6 +103,7 @@ We catch up every few months and pick up where we left off.
 | `died` | When they died, written the same way. Record it gently. |
 | `dates` | Other dates that matter: a `date`, `what` it is, and an optional `care` note for days that need gentleness. A birthday whose year is not known goes here (`"--03-03"`, `what: birthday`). When `born` has the day, do not write the birthday again. |
 | `reach` | How they prefer to be in touch or spend time together. |
+| `height`, `sex` | On the person's own record only. See "The person themself". |
 
 The body sections hold what does not fit a field. **What matters to them**
 is for the details working memory drops: sensory and dietary needs,
@@ -123,6 +124,44 @@ colleague, "hired me at Northwind".
   people"). How someone is tied to the person goes in `to_me`, whoever
   it runs through: "my wife's mother" is `to_me: [mother-in-law]` on her
   record, as well as the line that ties her to the wife.
+
+### The person themself
+
+The person has a record here too, found by `to_me: [myself]`. It holds
+the lasting facts about them that more than one interest needs:
+
+```markdown
+---
+name: Rowan E. Hale
+to_me: [myself]
+sensitivity: sensitive
+born: "1984-03-09"
+height: 5 ft 10 in
+---
+
+# Rowan E. Hale
+
+## What matters to them
+
+- Vegetarian. Penicillin does not agree with them.
+```
+
+- **Its `name` is `full_name` from `settings.md`**, which wins: when the
+  name changes there, change it here in the same commit. With no name
+  given, the id is `me` and `name` is left out until there is one.
+- **Start it when the first such fact comes up**, with
+  `sensitivity: sensitive` from the start, since it holds things about
+  their body and health. Never ask for a fact in order to fill it. A
+  skill that needs one it does not have asks for that one, when it is
+  needed.
+- **Only what they said, as they said it.** "Five foot ten" is
+  `height: 5 ft 10 in`; do not convert it. `sex` is in their word, and
+  only if they have said.
+- **Lasting facts only.** A weight is a reading, and how they feel today
+  is not a fact about them.
+- **Anyone else's tie to them is in that other person's `to_me`**, as
+  above, not on this record.
+- **It is never a sample.** No copy comes with one.
 
 ### Ids
 

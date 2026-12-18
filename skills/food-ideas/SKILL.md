@@ -3,7 +3,7 @@ name: food-ideas
 description: Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. Use this skill when the person asks what they should eat or what to have for a meal, asks what they should be aiming for each day or how much they have left today, or sets or changes a target themselves. Targets start as a suggestion worked out from their height, weight, age and how active they say they are, and are theirs to change. It never calls a day over or under and never brings up food unasked.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
   centered-enhances: food
 ---
@@ -50,8 +50,8 @@ one:
 
 | Needed | Where it is |
 |---|---|
-| Height, date of birth | `records/personhood/about-me.md` |
-| Sex, for the equation, which has two forms | `sex` in about-me, if they have said |
+| Height, date of birth | `height` and `born` on their own record in people (`to_me: [myself]`) |
+| Sex, for the equation, which has two forms | `sex` on that record, if they have said |
 | Weight | Their latest `weight` line in `records/interests/body-readings/log/`, or what they just told you |
 | How active they are | Their own words |
 
@@ -60,8 +60,8 @@ that "I'd rather not say" is a fine answer for sex: the script then uses
 the middle of the two forms.
 
 What they tell you is kept where it belongs, in commits of its own:
-height, date of birth and sex in about-me (the field is `sex`, in their
-word), as `plain-text-records` says; a weight as a reading, by the
+height, date of birth and sex on their own record (the field is `sex`, in
+their word), as `people` says; a weight as a reading, by the
 `body-readings` skill if it is here.
 
 Then run the script, with their height in centimetres and weight in
@@ -110,7 +110,7 @@ Gather what there is. None of it is required:
 - **What is probably in the house.** If `groceries-at-home` is installed,
   run its `at_home.py`. Otherwise read the last trip or two in the
   groceries log, if there is one.
-- **What they must not or will not eat.** Read about-me. Never suggest
+- **What they must not or will not eat.** Read their own record in people. Never suggest
   against it.
 - **What they actually eat.** Their foods table and the last week or two
   of the log. Ideas should sound like their kitchen.

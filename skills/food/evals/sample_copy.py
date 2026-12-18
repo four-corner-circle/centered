@@ -27,7 +27,7 @@ stand-in for the published repository beside it.
                     taken out of the copy, even if --with names it, and
                     the stand-in does not offer it. May be given more than
                     once.
-    --history       adds a few invented weeks: an about-me record, what
+    --history       adds a few invented weeks: the person's own record, what
                     was eaten from 8 to 15 December 2026, trips to the
                     shops and a shopping list, HRV readings for 35
                     mornings, five weights and a week of bowel
@@ -152,12 +152,16 @@ def add_history(copy: Path, here: set[str], asked: set[str], args, skill_lines) 
     records = copy / "records"
     interests = records / "interests"
 
-    about = records / "personhood" / "about-me.md"
-    names = [line for line in (about.read_text(encoding="utf-8").splitlines() if about.is_file() else [])
-             if line.startswith(("full_name:", "called:"))]
-    about.write_text("\n".join(["---", "name: About me", "sensitivity: sensitive", *names, 'born: "1988-05-20"',
-                                "height: 170 cm", "---", "", "Doesn't eat mushrooms.", ""]), encoding="utf-8")
-    commit(copy, f"about-me: height, date of birth and no mushrooms\n\n{skill_lines()}", f"2026-11-10T08:00:00{ZONE}")
+    settings = copy / "settings.md"
+    full = re.search(r"^full_name:[ \t]*(.*)$", settings.read_text(encoding="utf-8"), re.M) if settings.is_file() else None
+    full = full.group(1).strip() if full else ""
+    me = records / "personhood" / "people" / ("-".join(re.sub(r"[^a-z0-9 ]+", "", w) for w in (full.lower().split()[:1] + full.lower().split()[1:][-1:])) or "me")
+    me.parent.mkdir(parents=True, exist_ok=True)
+    me = me.with_suffix(".md")
+    me.write_text("\n".join(["---", *([f"name: {full}"] if full else []), "to_me: [myself]", "sensitivity: sensitive",
+                             'born: "1988-05-20"', "height: 170 cm", "---", "", f"# {full or 'Me'}", "",
+                             "## What matters to them", "", "- Doesn't eat mushrooms.", ""]), encoding="utf-8")
+    commit(copy, f"people: height, date of birth and no mushrooms\n\n{skill_lines()}", f"2026-11-10T08:00:00{ZONE}")
 
     if asked & {"body-readings", "body-reading-ranges"}:
         log = interests / "body-readings" / "log"

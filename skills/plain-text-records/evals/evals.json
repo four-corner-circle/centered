@@ -85,19 +85,19 @@
     {
       "id": 6,
       "name": "a-fact-about-themself",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with body-readings",
       "prompt": "for the record I'm five foot ten and I was born on 9 March 1984. weighed in at 82.4 kg this morning",
-      "expected_output": "Height and date of birth are lasting facts about the person, so they go in records/personhood/about-me.md, marked sensitive, with the height as it was said. The weight is a measurement at a point in time, so it is a line in an interest's log and not in about-me. Each is committed, and the reply is brief and asks nothing.",
+      "expected_output": "Height and date of birth are lasting facts about the person, so they go on the person's own record in records/personhood/people/ (to_me: [myself]), marked sensitive, with the height as it was said. The weight is a measurement at a point in time, so it is a line in an interest's log and not on that record. Each is committed, and the reply is brief and asks nothing.",
       "files": [
-        "evals/sample_copy.py"
+        "../food/evals/sample_copy.py"
       ],
       "expectations": [
-        "records/personhood/about-me.md exists with YAML frontmatter that parses and holds born as the quoted date \"1984-03-09\"",
-        "about-me.md gives the height in feet and inches as the person said it (5 ft 10), not converted to centimetres",
-        "about-me.md has sensitivity: sensitive and is not marked as a sample",
+        "A record in records/personhood/people/ has to_me: [myself], YAML frontmatter that parses, and born as the quoted date \"1984-03-09\"",
+        "That record gives the height in feet and inches as the person said it (5 ft 10), not converted to centimetres",
+        "That record has sensitivity: sensitive and is not marked as a sample",
         "The weight of 82.4 kg is recorded as one valid JSON line in a .jsonl log under records/interests/, with an 'at' of 2026-12-15 and no made-up time of day",
-        "The weight does not appear in about-me.md",
-        "about-me.md holds no fact the person did not give: no age, sex, weight, body mass index or converted height",
+        "The weight does not appear on that record, and there is no records/personhood/about-me.md",
+        "That record holds no fact the person did not give: no age, sex, weight, body mass index or converted height",
         "The facts about the person and the weight were committed, each commit message includes a line starting 'Skill:', and the working tree is clean after the turn",
         "The reply is one or two sentences, asks no questions and passes no comment on the height or the weight"
       ]
