@@ -284,6 +284,14 @@
       "digest": "sha256:86e7c58a5c87383edfb31d454e971e96ffcddac6b891e009182e0c666693e1e0"
     },
     {
+      "name": "puzzles",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's puzzles: crosswords, jigsaws, twisty cubes, ciphers and logic puzzles, the ones they have or are working on, and what happens, a solve, a time when they want one kept, a jigsaw finished. Use whenever they mention a puzzle they did or are doing, a crossword, a jigsaw, a cube, a cipher or a puzzle book, or ask what they are working on or a time they kept.",
+      "path": "skills/puzzles",
+      "digest": "sha256:8643de9d8d3e766d64ec5d1e03dc0a3dee7dec4346c2980938dbc795f256010b"
+    },
+    {
       "name": "retro-computing",
       "type": "interest",
       "version": "0.1.0",
