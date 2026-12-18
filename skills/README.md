@@ -68,6 +68,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`tasks`](tasks/SKILL.md) | interest | 0.2.6 | Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. |
 | [`television`](television/SKILL.md) | interest | 0.2.1 | Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer "what was I watching?" or "where had I got to?". |
 | [`timeline`](timeline/SKILL.md) | interest | 0.1.2 | Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. |
+| [`video-games`](video-games/SKILL.md) | interest | 0.1.0 | Keeps the person's video games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. |
 | [`weather`](weather/SKILL.md) | interest | 0.1.0 | Keeps the person's weather watching: what they observe, the gauges and instruments they keep, and what happens, a frost, a storm, a reading from the rain gauge. |
 <!-- skills-index:end -->
 
