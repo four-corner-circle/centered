@@ -388,6 +388,14 @@
       "digest": "sha256:d7f1b34b871e60648df79b4808db4d2d2529e490dec31457bfba50418c49a201"
     },
     {
+      "name": "space",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's interest in space and the night sky: what they have seen, the kit they use, and what happens, a night out with a telescope, a launch watched, a meteor shower. Use whenever they mention stargazing, a planet, the moon, a comet, a meteor, a telescope, a rocket launch or space news they care about, or ask what they have seen or what is coming up.",
+      "path": "skills/space",
+      "digest": "sha256:1181c69b898271e706f56a1b86bef83e09d091f56771f66577ef707c91743d60"
+    },
+    {
       "name": "sports",
       "type": "interest",
       "version": "0.1.0",
