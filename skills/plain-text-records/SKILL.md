@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   centered-type: core
 ---
 
@@ -108,6 +108,17 @@ Every line has `at`: when it happened, as exactly as the person said and
 no more. "At 8:10" is a full timestamp, `"2026-12-15T08:10:00-05:00"`.
 "This morning" or "on Saturday" is just the date. Never make up a time to
 fill the format.
+
+Three more keys mean the same everywhere:
+
+- `until`: when it ended, for something that lasted, such as a visit or
+  an hour on a project, written like `at`.
+- `day`: the day a line is about, only when that is not the day of its
+  `at`. A look back at the 11th, said on the 18th, has `at` on the 18th
+  and `"day": "2026-12-11"`.
+- `hours`: how long, when the person gave only an amount ("an hour and
+  a half" is `1.5`), with `at` as the day. Never worked out from
+  anything else.
 
 The rest is up to the skill, or to the pattern already in the log. Use
 lowercase keys with underscores. If something happened *to* a thing, write

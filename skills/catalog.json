@@ -32,10 +32,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.18.0",
+      "version": "0.19.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:63adb61b6b35532181134e99e2fbef4ce4088a54891d6a534ddcab7a6d2bbd41"
+      "digest": "sha256:f07fc889efa21d47230be004f5160872c1e60c03d2cef6e7d58beeef875d34ca"
     },
     {
       "name": "everyday-capture",
@@ -117,6 +117,17 @@
       "description": "Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
       "digest": "sha256:5e5bd8d7498a05631894616e24ddb119f27be5e308eb2c9f0c051b4244dca557"
+    },
+    {
+      "name": "locations",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going (\"parking now\", \"heading home\", \"at the school\"), or ask where they were, when, or how long they spent somewhere.",
+      "path": "skills/locations",
+      "digest": "sha256:a1771493c0a21b26ff0282f83a4a921c735fef9f24627163d70774db98ab786c",
+      "taken_in": [
+        "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
+      ]
     },
     {
       "name": "movies",
@@ -205,18 +216,18 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:e77e802bc9d56dfc55631301b2f72aae16332fdd6284a22d5ce9975508fec3d2"
+      "digest": "sha256:673c28606904de8d9dd94817e7ee9e74c7a113ec85f19b9160627dc25f283fbd"
     },
     {
       "name": "plans",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "description": "Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time (\"Dee is coming round on the 19th\", \"dentist Thursday at 9\", \"we're away the first week of March\"), says one has moved, is off, is on hold or is not settled yet, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.",
       "path": "skills/plans",
-      "digest": "sha256:7fe0a2e59c568df3585826037c04659f8436b260ed8469c8d292b71278673dfb"
+      "digest": "sha256:0ae3e8b6f8d938511abf41f7b2c03f633ba49a55a42b61b1ee1c27a429fd69b5"
     },
     {
       "name": "privacy-guard",
@@ -229,13 +240,13 @@
     {
       "name": "projects",
       "type": "interest",
-      "version": "0.2.4",
+      "version": "0.3.0",
       "description": "Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. Use this skill when the person names a project or speaks of several things to do as one piece of work (\"redoing the spare room\", \"the job hunt\", \"sorting Mum's move\"), says a task is part of one, says a project is finished, cancelled, waiting or on hold, or asks what their projects are or how one is going. Not for a single task, however big.",
       "enhances": [
         "tasks"
       ],
       "path": "skills/projects",
-      "digest": "sha256:17abe2eb32f6b01fe13acf12d858730ea0db3c8e172216ae8a40775d66e5babf"
+      "digest": "sha256:86e7c58a5c87383edfb31d454e971e96ffcddac6b891e009182e0c666693e1e0"
     },
     {
       "name": "shared-moments",
@@ -361,6 +372,17 @@
       "description": "Keeps the television a person watches, one line for each time they mention watching a show, so they can look back and answer \"what was I watching?\" or \"where had I got to?\". Use this skill whenever the person mentions a series, show or programme they watched (\"two more episodes of Happy Valley\", \"finished the series last night\", \"had the cooking show on all afternoon\"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.",
       "path": "skills/television",
       "digest": "sha256:99aa41b3fa4b2c1bb94daa8ba514bbd201871f3cfc84756a9e5e5aa74237efc8"
+    },
+    {
+      "name": "timeline",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
+      "path": "skills/timeline",
+      "digest": "sha256:64c10113ebcc82afa9772642da2fa4cfe902f2218eb0cd52072138c831285abb",
+      "taken_in": [
+        "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
+      ]
     }
   ],
   "pages": [

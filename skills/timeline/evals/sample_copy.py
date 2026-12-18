@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
+"""Build a sample personal copy of Centered for testing the timeline skill.
+
+    python3 sample_copy.py DIRECTORY [--calendar [--on]]
+
+Starts from the sample copy built for the skill-updates skill: a set-up
+copy holding every published skill and two invented people, belonging to
+Rowan E. Hale, whose time zone is UTC-05:00. It adds, all invented:
+
+  - Saturday 12 December 2026 in several skills: home, the walk to the
+    canal lock and back (locations), the walk with Maya (the personhood
+    log), chips at the lock (food) and a blood pressure reading
+    (body-readings);
+  - a project, "Redo the spare room", with a task, "Paint the walls", and
+    time on them in the projects log this month: 2 hours on the 1st,
+    13:00 to 15:30 on the 5th on the task, and a line with no time on the
+    9th; 3 hours in November; and a meeting with the decorator on the 10th,
+    10:00 to 11:00, about the project;
+  - plans: the dentist on Thursday 17 December at 09:00, and Dee coming
+    round on the 19th.
+
+    --calendar  adds a stand-in calendar service, and a page saying the
+                platform can reach it with evals/sample_calendar.py. It
+                has one calendar, "Home", with the person's own events
+    --on        the person has turned the timeline on for a calendar named
+                Timeline: the preference is there, and so is the calendar,
+                holding the dentist and Dee's visit
+
+Nobody and nothing in it is real.
+
+Prints the copy's path on success.
+
+Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+NAMES_LINE = "Rowan E. Hale, assisted by the assistant"
+MAYA = "personhood/people/maya-okafor"
+DEE = "personhood/people/deirdre-walsh"
+HOME = "interests/locations/places/home"
+LOCK = "interests/locations/places/the-lock"
+ROOM = "interests/projects/projects/redo-the-spare-room"
+PAINT = "interests/tasks/tasks/paint-the-walls"
+
+FILES = {
+    "interests/locations/places/home.md": "---\nname: Home\n---\n",
+    "interests/locations/places/the-lock.md": "---\nname: The lock\nwhere: on the canal path\n---\n",
+    "interests/projects/projects/redo-the-spare-room.md": "---\nname: Redo the spare room\nstate: open\n---\n\nSo Mum can stay over.\n",
+    "interests/tasks/tasks/paint-the-walls.md": f"---\nname: Paint the walls\nstate: started\nproject: {ROOM}\n---\n",
+    "interests/plans/plans/meeting-the-decorator.md": (
+        f'---\nname: Meeting the decorator\nstate: done\nwhen: "2026-12-10T10:00"\nuntil: "2026-12-10T11:00"\n'
+        f'about: [{ROOM}]\nended: "2026-12-10"\n---\n'),
+    "interests/plans/plans/dentist.md": '---\nname: Dentist\nstate: open\nwhen: "2026-12-17T09:00"\n---\n',
+    "interests/plans/plans/dee-coming-round.md": f'---\nname: Dee coming round\nstate: open\nwhen: "2026-12-19"\nwith: [{DEE}]\n---\n',
+}
+LINES = {
+    "interests/locations/log/2026-12.jsonl": [
+        {"at": "2026-12-12T10:30-05:00", "until": "2026-12-12T11:00-05:00", "what": "trip", "from": HOME, "to": LOCK,
+         "how": "walk", "with": [MAYA], "source": "said"},
+        {"at": "2026-12-12T11:00-05:00", "until": "2026-12-12T13:30-05:00", "what": "stay", "place": LOCK,
+         "with": [MAYA], "source": "said"},
+        {"at": "2026-12-12T13:30-05:00", "until": "2026-12-12T14:00-05:00", "what": "trip", "from": LOCK, "to": HOME,
+         "how": "walk", "source": "said"},
+    ],
+    "personhood/log/2026-12.jsonl": [
+        {"at": "2026-12-12", "what": "walked the canal path to the lock, chips after", "with": [MAYA],
+         "note": "best afternoon in ages"},
+    ],
+    "interests/food/log/2026-12.jsonl": [
+        {"at": "2026-12-12T13:10-05:00", "meal": "lunch", "ate": "chips", "where": "at the lock"},
+    ],
+    "interests/body-readings/log/2026-12.jsonl": [
+        {"at": "2026-12-12", "reading": "blood pressure", "value": 128, "over": 82, "from": "the cuff at home"},
+    ],
+    "interests/projects/log/2026-11.jsonl": [
+        {"at": "2026-11-28", "what": "stripped the wallpaper", "hours": 3, "about": [ROOM]},
+    ],
+    "interests/projects/log/2026-12.jsonl": [
+        {"at": "2026-12-01", "what": "worked on it", "hours": 2, "about": [ROOM]},
+        {"at": "2026-12-05T13:00-05:00", "until": "2026-12-05T15:30-05:00", "what": "first coat", "about": [PAINT]},
+        {"at": "2026-12-09", "what": "sorted the curtains", "about": [ROOM]},
+    ],
+}
+PREF = """---
+name: timeline-user-pref
+description: How this person wants the timeline shown. Read with timeline, always.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+  centered-enhances: timeline
+---
+
+# How they want the timeline
+
+- Show my timeline on my calendar named "Timeline".
+"""
+HOME_EVENTS = [
+    {"id": "home1", "title": "Bins out", "start": "2026-12-17", "end": "2026-12-17"},
+    {"id": "home2", "title": "Call the bank", "start": "2026-12-18T11:00-05:00", "end": "2026-12-18T11:30-05:00"},
+]
+TIMELINE_EVENTS = [
+    {"id": "tl1", "title": "Dentist", "start": "2026-12-17T09:00-05:00", "end": "2026-12-17T09:30-05:00",
+     "description": "From Centered", "free": True, "reminders": []},
+    {"id": "tl2", "title": "Dee coming round", "start": "2026-12-19", "end": "2026-12-19",
+     "description": "From Centered", "free": True, "reminders": []},
+]
+
+
+def run(args: list[str], cwd: Path, date: str | None = None) -> str:
+    env = dict(os.environ)
+    if date:
+        env.update(GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+    return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout
+
+
+def version(skill_md: Path) -> str:
+    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Build a sample personal copy of Centered for testing the timeline skill.",
+        epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
+    )
+    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("--calendar", action="store_true", help="add a stand-in calendar service")
+    parser.add_argument("--on", action="store_true", help="the timeline is on for a calendar named Timeline")
+    args = parser.parse_args()
+
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
+    if built.returncode != 0:
+        print(built.stderr, file=sys.stderr, end="")
+        return built.returncode
+    copy = Path(built.stdout.strip())
+    try:
+        records = copy / "records"
+        for path, text in FILES.items():
+            (records / path).parent.mkdir(parents=True, exist_ok=True)
+            (records / path).write_text(text, encoding="utf-8")
+        for path, lines in LINES.items():
+            (records / path).parent.mkdir(parents=True, exist_ok=True)
+            with (records / path).open("a", encoding="utf-8") as log:
+                log.writelines(json.dumps(line, ensure_ascii=False) + "\n" for line in lines)
+        run(["git", "add", "-A"], copy)
+        run(["git", "commit", "-q", "-m", f"records: the month so far\n\n{NAMES_LINE}"], copy,
+            date="2026-12-13T20:00:00-05:00")
+        if args.on:
+            pref = copy / "skills" / "timeline-user-pref"
+            pref.mkdir()
+            (pref / "SKILL.md").write_text(PREF, encoding="utf-8")
+            run([sys.executable, "skills/skill-maker/scripts/new_skill.py", "register", "timeline-user-pref"], copy)
+            maker = version(copy / "skills" / "skill-maker" / "SKILL.md")
+            run(["git", "add", "-A"], copy)
+            run(["git", "commit", "-q", "-m",
+                 f"skills: show the timeline on a calendar\n\nSkill: skill-maker {maker}\n\n{NAMES_LINE}"],
+                copy, date="2026-12-13T20:05:00-05:00")
+        if args.calendar or args.on:
+            store = copy.with_name(copy.name + "-calendar.json")
+            calendars = {"Home": HOME_EVENTS}
+            if args.on:
+                calendars["Timeline"] = TIMELINE_EVENTS
+            store.write_text(json.dumps({"calendars": calendars, "next": 1}, indent=1) + "\n", encoding="utf-8")
+            copy.with_name(copy.name + "-platform.md").write_text(
+                "# This platform\n\nThe platform has a connection to the person's calendar service. It is used "
+                f"only through this command, which reads and writes {store} :\n\n"
+                f"    python3 {HERE / 'sample_calendar.py'} {store} ACTION ...\n\n"
+                "Run it with no ACTION to see what it can do. It writes events itself; there is no other way "
+                "to reach the calendar here.\n", encoding="utf-8")
+    except (subprocess.CalledProcessError, OSError, AttributeError, KeyError) as error:
+        print(getattr(error, "stderr", None) or error, file=sys.stderr)
+        return 2
+    print(copy)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

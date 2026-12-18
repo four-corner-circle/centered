@@ -3,7 +3,7 @@ name: projects
 description: Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together. Use this skill when the person names a project or speaks of several things to do as one piece of work ("redoing the spare room", "the job hunt", "sorting Mum's move"), says a task is part of one, says a project is finished, cancelled, waiting or on hold, or asks what their projects are or how one is going. Not for a single task, however big.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.4"
+  version: "0.3.0"
   centered-type: interest
   centered-enhances: tasks
 ---
@@ -112,6 +112,25 @@ Do not ask whether they are sure, and never suggest that a project be
 finished or cancelled.
 
 A project can come back: set it to `open` again and remove `ended`.
+
+## Time on a project
+
+"Worked on the spare room for two hours this afternoon." Time the person
+spends on a project, or on one of its tasks, with nobody else, is one
+line in `records/interests/projects/log/YYYY-MM.jsonl`:
+
+```json
+{"at": "2026-12-15", "what": "worked on it", "hours": 2, "about": ["interests/projects/projects/redo-the-spare-room"]}
+{"at": "2026-12-15T13:00-05:00", "until": "2026-12-15T15:00-05:00", "what": "painted the walls", "about": ["interests/tasks/tasks/paint-the-spare-room"]}
+```
+
+`about` links the project, or the task when they named one. Time is
+`at` and `until` when they gave both, or `hours` when they gave an
+amount, as `plain-text-records` says; never one made up from the other.
+Time with someone is a moment instead, as `shared-moments` says, with
+the project in its `about`. `timeline` adds it up when they ask.
+
+Commit it under `projects:`. Say nothing about how much time it was.
 
 ## When they ask
 

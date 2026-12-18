@@ -66,6 +66,11 @@ so in two sentences at most: that this is the one thing that stays as
 it is, and that anything can still be shared whenever they ask. Give no
 list of reasons or reassurances, and write nothing.
 
+The one exception is a skill that itself says how a standing way of
+sending is turned on, with its caution and what never goes, such as the
+timeline shown on a calendar of the person's (`timeline`). Follow that
+skill.
+
 ## A page of standing instructions from before
 
 Copies used to keep these in `AGENTS-user.md`, at the top of the copy.

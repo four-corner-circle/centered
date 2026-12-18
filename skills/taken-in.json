@@ -1,4 +1,7 @@
 {
+  "locations": [
+    "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
+  ],
   "people": [
     "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
   ],
@@ -13,5 +16,8 @@
   ],
   "sports-seasons": [
     "sha256:cd820a301df77186f69c838b4efe5aad767fe6ba760c86e269f656e7b46b382c"
+  ],
+  "timeline": [
+    "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
   ]
 }

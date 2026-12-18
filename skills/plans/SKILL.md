@@ -3,7 +3,7 @@ name: plans
 description: Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time ("Dee is coming round on the 19th", "dentist Thursday at 9", "we're away the first week of March"), says one has moved, is off, is on hold or is not settled yet, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -34,11 +34,12 @@ with: [personhood/people/deirdre-walsh]
 | `name` | The plan in their words, short: "Dee coming round", "Dentist", "Leeds for the weekend". |
 | `state` | One of the six states in `plain-text-records`. See "The states of a plan". A new plan is `open`. |
 | `when` | The day, and the time if they gave one, only as precisely as they said: `"2026-12-19"`, `"2026-12-17T09:00"`, `"2027-03"`. Left out if they gave no day at all. |
-| `until` | Only for a plan that runs over more than one day: its last day. |
+| `until` | Only for a plan that runs over more than one day: its last day. Or, for a plan they gave an end time, that time: `"2026-12-17T10:00"`. |
 | `with` | Links to the people it is with. Find each person first, as the `people` skill describes. Someone new gets a record from that skill. |
 | `where` | The place, if they said. |
 | `waiting_on` | Only while the state is `waiting`: what it is waiting on, as they said it. |
 | `ended` | The day it happened or was called off, as precisely as they said. |
+| `about` | Links to what the plan is for, when that has a record: a project, a task. "A meeting about the spare room" links the project, so the time counts toward it. |
 
 Anything else they said about it goes in the body, in their words.
 
@@ -72,7 +73,7 @@ Write it down at once: one file, one commit.
 ```
 plans: Dee coming round on the 19th
 
-Skill: plans 0.1.1
+Skill: plans 0.2.0
 
 <their full name>, assisted by <your name>
 ```
@@ -205,8 +206,9 @@ may be available.
 - **Reminders and alerts.**
 - **A calendar app.** If the person's assistant has a calendar of its
   own, this skill neither reads it nor writes to it. The records here
-  are what Centered knows. Showing them in a calendar, or bringing a
-  calendar's entries in, is the work of a shared skill.
+  are what Centered knows. Showing plans with everything else dated,
+  and on a calendar of the person's, is the work of `timeline`;
+  bringing a calendar's entries in is the work of a shared skill.
 
 If the person talks that way, keep what they said and follow
 `skill-finder`. A small skill that adds that ability may be available,
