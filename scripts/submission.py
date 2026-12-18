@@ -151,8 +151,11 @@ def look_over(root: Path, name: str, new: bool) -> tuple[list[str], list[str], b
         labels.append("privacy and security")
         notes.append("It changes, stands in for or adds to a skill that keeps a copy private. "
                      "A person at Four-Corner Circle decides.")
-    if new and not (root / "skills" / name / "evals" / "evals.json").is_file():
-        notes.append("It has no tests (`evals/evals.json`).")
+    if new and (root / "skills" / name / "evals").is_dir():
+        notes.append("It arrived with tests or sample data (`evals/`), which a copy no longer sends. "
+                     "Read them for real details, or write them afresh.")
+    elif new:
+        notes.append("Its tests (`evals/`) are still to be written here, with invented data.")
     built = subprocess.run([sys.executable, "scripts/build_catalog.py"], cwd=root, capture_output=True, text=True)
     if built.returncode != 0:
         said = [line.strip() for line in (built.stdout + built.stderr).splitlines() if line.strip()]

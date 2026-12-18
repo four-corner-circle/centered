@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.16.0"
+  version: "0.17.0"
   centered-type: core
 ---
 
@@ -76,7 +76,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.16.0
+Skill: skill-updates 0.17.0
 
 <their full name>, assisted by <your name>
 ```
@@ -273,7 +273,11 @@ It writes every file of the skill to `reports/drafts/new-skill-sourdough-bakes.m
 under its name without `-user`, as an interest skill unless `--type`
 says `shared` or `core`. It is written as a newly published skill is:
 at version 0.1.0, with the license line and the notice on each script
-added where they are missing. Check and commit it as above. Their own
+added where they are missing. Check and commit it as above.
+Tests and their sample data (`evals/`) are left out of anything
+offered, a change or a whole skill: they are written where a skill is
+published, and sample data made in a copy is where a real detail slips
+in most easily. Their own
 skill stays as it is and goes on being used. A preference
 (`-user-pref`) is their own way and is refused. So is a skill too long
 to send this way yet: say so plainly, and that it is kept.

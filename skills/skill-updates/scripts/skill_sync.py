@@ -197,6 +197,12 @@ def contents(skill_dir: Path) -> dict[str, bytes]:
     return {p.relative_to(skill_dir).as_posix(): p.read_bytes() for p in skill_files(skill_dir)}
 
 
+def without_tests(files: dict[str, bytes]) -> dict[str, bytes]:
+    """A skill's files without its tests and their sample data, which are
+    written where a skill is published and never sent from a copy."""
+    return {path: data for path, data in files.items() if not path.startswith("evals/")}
+
+
 def fingerprint(files: dict[str, bytes]) -> str:
     """Fingerprint a skill's files, as defined in docs/catalog-and-manifest.md."""
     lines = [f"{hashlib.sha256(files[path]).hexdigest()}  {path}\n" for path in sorted(files)]
@@ -868,7 +874,7 @@ def main() -> int:
                     result["refused"] = {own: f"there is already a published skill called {name}"}
                     code = 5
                 else:
-                    parts = differences({}, as_first_published(renamed(contents(copy / "skills" / own), name, args.type), name))
+                    parts = differences({}, as_first_published(renamed(without_tests(contents(copy / "skills" / own)), name, args.type), name))
                     text = offered_skill(name, args.type, args.why, parts)
                     if len(text) > LONGEST:
                         result["refused"] = {own: f"it is too long to send this way yet ({len(text)} characters; {LONGEST} is the most)"}
@@ -897,7 +903,7 @@ def main() -> int:
                     result["refused"] = {own: f"{name} as it was published at {base.get('version')} could not be found here"}
                     code = 5
                 else:
-                    parts = differences(published, renamed(contents(copy / "skills" / own), name, kind))
+                    parts = differences(without_tests(published), renamed(without_tests(contents(copy / "skills" / own)), name, kind))
                     if not parts:
                         result["nothing_to_offer"] = [own]
                     else:

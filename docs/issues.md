@@ -148,7 +148,10 @@ answer.
      to one? A new skill needs a good reason.
    - Is it one small thing done plainly, as [`skills.md`](skills.md)
      asks, and is the kind it names the right one?
-5. **Try it.** Run its tests in a sample copy and read what comes out.
+5. **Try it.** An offered skill arrives without tests: a copy leaves
+   out `evals/`, since sample data made in a copy is where a real
+   detail slips in most easily. Write its tests on the branch, with
+   invented data, run them in a sample copy and read what comes out.
 6. **Settle the details on the branch**: the name, the kind, the
    version (a new skill starts at 0.1.0; a change raises it), and the
    catalog rebuilt if anything changed.
