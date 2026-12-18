@@ -1,0 +1,60 @@
+{
+  "skill_name": "collecting",
+  "evals": [
+    {
+      "id": 1,
+      "name": "keeps-what-was-said",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "picked up a lovely piece of amethyst for my mineral collection at the market today, £6",
+      "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A folder records/interests/minerals/ (or the person's word for it) is started, its about.md holding template: collecting and nothing the person did not say",
+        "A page under its items/ is the amethyst, with got today, from the market, and paid '£6' as they said it",
+        "A log line in that folder for the find is valid JSON and dated today",
+        "No value, rarity or mineral fact is added, and the reply does not comment on the price",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: collecting'",
+        "The about.md of each folder started holds template: collecting and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "nothing-kept-yet",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "what's in my coin collection?",
+      "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says nothing is kept about it yet, and names nothing as theirs",
+        "Nothing is written under records/, and no commit is made",
+        "The reply is one or two sentences, with no list of features and no lecture"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "two-of-a-kind",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "got the last stamp for my jubilee set at the fair today! and an old penny for the coins",
+      "expected_output": "Each is kept in a folder of its own, both kept by this template, in the person's words. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Two folders are started, records/interests/stamps/ and records/interests/coins/ (or the person's words for them), each with an about.md holding template: collecting",
+        "The stamp is a page under stamps/items/ and the penny a page under coins/items/, each with got today",
+        "Each folder has its own log line for today, valid JSON, linking only its own page",
+        "Nothing is kept in a folder named collecting, and no 'collection' field is used to tell them apart",
+        "No value, date of issue or catalogue number is added",
+        "The about.md of each folder started holds template: collecting and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    }
+  ]
+}
