@@ -159,6 +159,17 @@
       "digest": "sha256:ed9c9e7942ec3e2474d294a02af410db02cc2fadd809f3b3e2342f688163aa5d"
     },
     {
+      "name": "organizations",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps one page for each organization in a person's life - an employer, a school, a club, a choir, a team - and one line for each person who is or was part of one, so that \"where does Maya work?\" and \"who do I know at the library?\" have one place to look. Use this skill whenever the person mentions an organization as somewhere someone works, studies or belongs (\"Maya started at Northwind\", \"we were at the same school\", \"he's left the choir\"), says something lasting about an organization itself, or asks where someone works or who they know somewhere. It writes down what they said, asks nothing and looks nothing up. It does not keep contact details, meetings or who reports to whom.",
+      "enhances": [
+        "people"
+      ],
+      "path": "skills/organizations",
+      "digest": "sha256:dc5278f227bc25c4c1d951587b3476dd1546b26a4d67bd38b06dd0f64b891c00"
+    },
+    {
       "name": "outbox",
       "type": "core",
       "version": "0.4.0",
