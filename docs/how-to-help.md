@@ -1,13 +1,16 @@
 # How to help
 
-You do not have to be a developer to help with Centered, or to write a
-skill for it. A skill is a page of plain instructions, written the way
-you would explain something to a careful friend. Your assistant does
-most of the work. Your part is knowing what you want, noticing what
-helped, and learning a few words.
+Thank you for wanting to. You do not have to be a developer to help
+with Centered, or to write a skill for it. A skill is a page of plain
+instructions, written the way you would explain something to a careful
+friend. Your assistant does most of the work. Your part is knowing what
+you want, noticing what helped, and learning a few words.
 
-This page is for people. Developers who want the exact rules will find
-them in [`docs/skills.md`](skills.md).
+The easiest help of all is to use Centered and say when something went
+wrong or felt like work. Everything else on this page is optional.
+
+If you would like the full design, [How Centered works](how-centered-works.md)
+explains it, and [`docs/skills.md`](skills.md) has the exact rules.
 
 ## Ways to help
 
@@ -17,7 +20,7 @@ them in [`docs/skills.md`](skills.md).
 | Ask for something to be kept or done your way | A skill of your own. Many published skills began as one. |
 | Say what a published skill gets wrong for you | Your own changed copy of it. When you ask, the change is prepared to offer back, and waits in your copy. |
 | Describe an app or tool you use every day | A skill of your own for it. One that connects a tool for everyone is a shared skill, and [`docs/shared-skills.md`](shared-skills.md) says how those are made. |
-| Say that a skill of yours is really helping | It is worth knowing. There is no way to offer a new skill of your own yet; see [Offering something back](#offering-something-back). |
+| Say that a skill of yours is really helping | Maybe a skill for everyone. When you say so, it can be offered back; see [Offering something back](#offering-something-back). |
 | Say when something went wrong | "Tell the people who make this." Your assistant writes it up with nothing of yours in it, shows you, and sends it when you say. |
 
 None of these needs code.
@@ -70,9 +73,8 @@ Having no time is fine too. "I want a skill for this app, but not
 today" is a complete thing to say. What you said is kept, and it is
 brought back, once and gently, when you say you have room for it.
 
-Offering a skill to other people is the part that is still being built.
-[Offering something back](#offering-something-back) says where it
-stands.
+If it would help other people too, it can be offered back.
+[Offering something back](#offering-something-back) says how.
 
 ## Worth thinking about
 
@@ -131,6 +133,7 @@ your account's name.
 [The terms](at-your-own-risk.md#what-you-send-to-us) say this in full,
 and the [contributor agreement](contributor-agreement.md) is the formal
 text.
+
 **You are asked once.** The first time you send anything, your
 assistant says what the agreement means and asks whether you agree.
 After that you only see a short reminder. Your answer is the line
@@ -141,8 +144,7 @@ sent while it was on stays as it was given.
 If you would rather keep something to yourself, do not send it: it goes
 on working in your own copy.
 
-Centered is in pre-release, and this part is not finished. This is what
-happens today:
+Centered is in pre-release, so how this works may still change. Today:
 
 - **A fault or an idea.** Say it the way you would to a friend: "the
   task list did that thing again, can you tell them". Your assistant
@@ -158,10 +160,13 @@ happens today:
 - **A new skill of your own.** Say you would like to offer it. Your
   assistant writes it up, shows you exactly what would go, and sends
   it when you say yes. It stays in your copy and keeps working for
-  you either way.
-- **If you are comfortable with GitHub**, you can open a pull request
-  on this repository yourself, and the
-  [README](../README.md#improving-centered) says how. Your assistant
+  you either way. If Centered takes it in, possibly changed, your
+  assistant moves you onto Centered's version by itself, and your own
+  copy goes away with nothing of yours lost.
+- **If you are comfortable with GitHub**, you can fork this
+  repository, make your change and open a pull request yourself. Read
+  [`docs/skills.md`](skills.md) first: every skill has to meet it.
+  Your assistant
   does not send anything there by itself. A fork must never hold
   anything from your records, or a skill of your own that you have not
   chosen to offer. Every pull request is checked for files that belong
