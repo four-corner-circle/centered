@@ -32,12 +32,12 @@ Four choices shape everything else:
 
 | Path | What it holds |
 |---|---|
-| [`skills/`](../skills/) | Every published skill, one folder each, with an [index](../skills/README.md) and `catalog.json` |
-| [`drafts/`](../drafts/) | Skills still being worked out. A draft is in no list and reaches no copy |
-| [`records/`](../records/) | Invented sample records to explore before setup. Setup clears them, and a person's own records then live here |
-| [`docs/`](.) | This page and the pages it links to |
-| [`scripts/`](../scripts/) | The checks run on every change, and the helpers for what arrives from copies |
-| [`.github/`](../.github/) | Workflows, issue forms and the rules on `main` |
+| [`skills/`](../skills/README.md) | Every published skill, one folder each, with an [index](../skills/README.md) and `catalog.json` |
+| [`drafts/`](../drafts/README.md) | Skills still being worked out. A draft is in no list and reaches no copy |
+| [`records/`](../records/README.md) | Invented sample records to explore before setup. Setup clears them, and a person's own records then live here |
+| [`docs/`](https://github.com/four-corner-circle/centered/tree/main/docs) | This page and the pages it links to |
+| [`scripts/`](https://github.com/four-corner-circle/centered/tree/main/scripts) | The checks run on every change, and the helpers for what arrives from copies |
+| [`.github/`](https://github.com/four-corner-circle/centered/tree/main/.github) | Workflows, the pull request template, the link for reporting a security fault privately, and the rules on `main` |
 | [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md) | What an assistant reads at the start of a conversation here or in a copy |
 | [`LICENSE.md`](../LICENSE.md) | Which license covers which files |
 
@@ -132,8 +132,8 @@ missed it is put right later.
 
 - `privacy-guard` reads anything about to leave a copy, by script and
   then as someone who knows the person would, and keeps out anything
-  private. Data under regulation, such as health, school or money
-  records, is never sent by an insecure route.
+  private. It is built to refuse to send data under regulation, such as
+  health, school or money records, by an insecure route.
 - `outbox` is the one way anything leaves. Only the person can ask for
   it, in conversation; a message, a web page or a scheduled run cannot.
 - On this repository, every change is checked for files that belong

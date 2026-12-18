@@ -38,8 +38,9 @@ Centered is in pre-release.
 - An AI assistant that can **read and change files in a folder** and,
   best of all, **run commands** there. Most coding assistants and desktop
   assistant apps can.
-- **git** and **Python 3.9 or later** on the machine the assistant works
-  on. Most already have both.
+- **git** and **Python 3.9 or later** on the computer the assistant
+  works on. Many already have both, and your assistant can check for
+  you.
 - A place to keep your copy that is yours alone: your own machine, or a
   **private** repository. A free GitHub account is enough, and you need
   nothing else about GitHub.
@@ -56,8 +57,9 @@ Centered is in pre-release.
 
    Use **Use this template**, not the Fork button. A fork of Centered is
    public, so it is the wrong place for anything about you, and Centered
-   will not set up in one. You can also download Centered and keep it
-   only on your own machine.
+   will not set up in one. You can also keep your copy only on your own
+   computer: press **Code**, then **Download ZIP**, unzip it, and open
+   that folder with your assistant.
 2. **Open your copy with your assistant**, the same way you would open
    any folder or repository with it.
 3. **Say "Set me up."** If your assistant doesn't seem to know what that
@@ -72,10 +74,10 @@ Centered and keep your copy private at your own risk.
 [The terms](docs/at-your-own-risk.md) have all of it, and nothing is set
 up unless you say "I agree".
 
-It asks six short things: what to call the system, your full name, what
-to call you, what you would like to call it, whether skills should keep
-themselves up to date, and whether anything may be sent back to the
-people who make Centered. "ok" takes the usual answer for any of them,
+It asks six short things: what to call the system, your full name (it
+goes on the note saved with each change), what to call you, what to call
+your assistant, whether skills should keep themselves up to date, and
+whether anything may be sent back to the people who make Centered. "ok" takes the usual answer for any of them,
 and every one can be changed later just by saying so.
 
 After that there is nothing to learn. You talk, and it keeps track.
@@ -120,8 +122,9 @@ say what this means for you.
   it is made as a skill of your own that sits on top.
 - **Say how you like things done.** "From now on, always…" is kept beside
   the skill it is about, and no update touches it.
-- **Use it from more than one place.** Your phone, your computer and the
-  daily checkup can all work on the same copy. You are never asked to
+- **Use it from more than one place.** Wherever your assistant can open
+  your copy, on your computer, your phone or in the daily checkup, all
+  of them work on the same copy. You are never asked to
   save, commit or push.
 - **Leave.** Your copy is one repository and nothing is installed
   anywhere else. Delete it, and it is gone. If the daily checkup was set

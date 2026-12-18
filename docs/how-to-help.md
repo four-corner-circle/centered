@@ -16,12 +16,11 @@ explains it, and [`docs/skills.md`](skills.md) has the exact rules.
 
 | What you do | What it gives Centered |
 |---|---|
-| Use it, and say when something went wrong or felt like work | The most useful thing there is. A skill is improved from how it went for a real person. |
+| Use it, and say when something went wrong or felt like work | The most useful thing there is. A skill is improved from how it went for a real person. Say "tell the people who make this", and your assistant writes it up with nothing of yours in it, shows you, and sends it when you say. |
 | Ask for something to be kept or done your way | A skill of your own. Many published skills began as one. |
 | Say what a published skill gets wrong for you | Your own changed copy of it. When you ask, the change is prepared to offer back, and waits in your copy. |
 | Describe an app or tool you use every day | A skill of your own for it. One that connects a tool for everyone is a shared skill, and [`docs/shared-skills.md`](shared-skills.md) says how those are made. |
 | Say that a skill of yours is really helping | Maybe a skill for everyone. When you say so, it can be offered back; see [Offering something back](#offering-something-back). |
-| Say when something went wrong | "Tell the people who make this." Your assistant writes it up with nothing of yours in it, shows you, and sends it when you say. |
 
 None of these needs code.
 
@@ -111,7 +110,8 @@ for all of them:
 ## What you never have to do
 
 - Write code, or read any.
-- Learn git, or anything about files and folders.
+- Learn git, or anything about files and folders, beyond making your
+  copy once.
 - Get it right the first time.
 - Share anything. A skill of your own can stay yours for good.
 
