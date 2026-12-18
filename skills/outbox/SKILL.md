@@ -1,9 +1,9 @@
 ---
 name: outbox
-description: Holds what a person agrees to send to the people who make Centered - a fault in a skill, an idea, a comment on something already reported, a change they made to a published skill - and sends it when they ask. Use this skill when the person says to report something, tell the makers, file a bug or an issue, send feedback or suggest a feature, when they say send my outbox or ask what is waiting to go or what was sent, when they want something held back or not sent after all, and when a published skill has a fault its makers should hear about. Nothing is ever sent unless the person has seen the exact text and said yes.
+description: Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own copy first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   centered-type: core
 ---
 
@@ -117,20 +117,72 @@ change the line to `off` themselves. Set it `off`, commit, and run
 a sentence, ask for no reason, and say once that what was already sent
 stays as it was given. To agree again later, they only have to say so.
 
+## Noticing a fault or a wish
+
+A person rarely says "file a bug". They say "it did that again",
+"that's not what I told you", "why is that one at the top", "I wish it
+would", "can it not". Hear those as being about Centered. Read the
+skill concerned, then work out which of three things it is:
+
+| It is | When | What happens |
+|---|---|---|
+| A preference | The skill did what it says. They want it another way | Their way is kept in their copy, as `skill-maker` describes. Never reported |
+| A fault | The skill did not do what its own instructions say, or its script failed | Put right here, then offered |
+| An idea | No installed skill says it does this | Made here if it can be, as `skill-finder` and `skill-maker` describe, then offered |
+
+**Which skill.** Do not guess from the subject. Git knows:
+
+```bash
+git log -1 --format=%B -- records/interests/tasks/log/2026-12.jsonl
+```
+
+The `Skill:` line on the commit that wrote the thing they are unhappy
+with names the skill and the version. If nothing was written, it is
+the skill you read to answer. If neither points anywhere, it is
+`centered:`. A skill of the person's own is theirs to change and is
+never named in an item.
+
+**Put it right first**, by the first of these that does it:
+
+1. **The record.** Correct what was written wrong.
+2. **Their way.** A preference beside the skill.
+3. **The skill.** Their own copy of it, changed, as `skill-updates`
+   describes under "A change to the skill itself". The five skills
+   that keep a copy private are never changed this way: for those,
+   write the fault up and leave the skill alone.
+
+Then try it on the very thing that went wrong, and say in a sentence
+that it is right now. If you could not put it right, say so plainly.
+
+**Then offer, once.** In the turn where the fix worked, one sentence:
+
+> That's fixed here now. Shall I send the fix to the people who make
+> Centered, so it is fixed for everyone?
+
+- **Yes:** a changed skill or a new one is written up by
+  `skill_sync.py offer`, as `skill-updates` describes. A fault you
+  could not fix, or an idea you could not make, is an item as below.
+  Either way it is a draft, shown and agreed to like any other.
+- **No, or no answer:** the fix stays in their copy and goes on
+  working. Do not offer it again, in this conversation or a later one,
+  unless they bring it up.
+
+A preference is never offered. Nor is anything while they are upset or
+in the middle of something else: leave it.
+
+**It becomes a pull request by itself.** A changed or new skill that is
+sent arrives at Centered as an issue and is turned into a pull request
+there, for a person to review. The copy never opens one.
+
 ## Writing an item
 
 Write one when the person asks: "tell them the tasks list forgot my
-dates", "can you report that", "they should add a way to...". When
-`settings.md` has `telemetry: on` you may also write one yourself, on
-finding a fault in a published skill that its makers would want to
-know about. Writing is not queueing and not sending. Either way it is
-a draft until they say yes.
+dates", "can you report that", "they should add a way to...", or says
+yes to the offer above. Writing is not queueing and not sending. It is
+a draft until they say yes to its text.
 
-**Put it right for them first, if you can.** If the fault can be worked
-round in their own copy, for example with a skill of their own as
-`skill-updates` describes, do that, and then say in the item what
-happened, what was done about it, and that it wants fixing in the
-published skill.
+Say in the item what happened, what was done about it in their copy,
+and that it wants fixing in the published skill.
 
 One item for one fault or idea, in `reports/drafts/<a-few-plain-words>.md`:
 
@@ -163,7 +215,7 @@ Nothing from my records is in this.
 | Field | Holds |
 |---|---|
 | `name` | The title, in quotation marks, starting with the skill it is about and a colon. `centered:` when it is about no one skill |
-| `kind` | `fault`, `idea`, `comment` or `skill-change` |
+| `kind` | `fault`, `idea`, `comment`, `skill-change` or `new-skill` |
 | `skills` | The published skills it concerns, with versions. A skill of the person's own is never named |
 | `priority` | `highest`, only when the person says this one matters most. Left out otherwise |
 | `on` | For a comment: the address of the issue it is a comment on |
@@ -175,8 +227,10 @@ title and the body are posted. The frontmatter stays in the copy.
 An idea has "What it would do" and "Why" in place of the three
 headings. A comment is a few sentences with no headings, and its `on`
 is the `where` of an item sent before, when something has changed
-since. A change the person made to a published skill is written as a
-draft by `skill-updates` and goes like the rest.
+since. A change the person made to a published skill, or a whole
+skill of their own, is written as a draft by `skill-updates` and goes
+like the rest. Its title and text are not reworded by hand, because
+Centered reads them to make the pull request.
 
 Keep the body short, general and invented, as `privacy-guard` says. No
 "what my copy showed", no name of an assistant or platform, no
@@ -189,7 +243,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.3.0
+Skill: outbox 0.4.0
 
 <their full name>, assisted by <your name>
 ```
@@ -257,7 +311,7 @@ say in a sentence that you did. Then wait.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.3.0
+   Skill: outbox 0.4.0
 
    <their full name>, assisted by <your name>
    ```

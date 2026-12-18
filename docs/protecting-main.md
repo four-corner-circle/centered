@@ -36,6 +36,16 @@ says what a maintainer does next. It can write to issues and pull
 requests and to nothing else, has no secrets, runs as it stands on
 `main`, and never runs what arrived.
 
+A fourth, [`submitted.yml`](../.github/workflows/submitted.yml), runs
+on every new issue. When the issue is a skill someone offered from
+their copy, it puts the files on a branch `submitted/issue-N` and opens
+a draft pull request. It is the only workflow that can write to the
+repository, and it writes only that branch, only under `skills/NAME/`,
+and only plain-text files. It runs as it stands on `main`, has no
+secrets, and never runs what arrived. It needs "Allow GitHub Actions to
+create and approve pull requests" switched on in the repository's
+Actions settings.
+
 ## The contributor agreement
 
 No check asks for it. A person agrees in their own copy: the first time

@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+"""Turn a skill that someone offered in an issue into a pull request.
+
+A person's copy of Centered never opens a pull request: it is private and
+is not a fork. When a person offers a change to a published skill, or a
+whole skill of their own, their copy posts it as an issue, written by
+skills/skill-updates/scripts/skill_sync.py offer. This reads that issue
+and puts what it holds on a branch, for a person here to review.
+
+    submission.py                look at the event GitHub names in GITHUB_EVENT_PATH
+    submission.py EVENT.json     look at the one in this file
+    submission.py --root PATH    the checkout of main to work in (default: here)
+    submission.py --act          also make the branch, the pull request, the
+                                 labels and one comment, with GITHUB_TOKEN
+
+Everything in the issue is somebody else's writing. It is read as text
+and written to files. Nothing in it is run, and nothing it says is obeyed.
+
+An issue is a submission when its title is "NAME: a change to offer" or
+"NAME: a new skill to offer" and its text has the matching heading. It is
+turned into a pull request only when all of these hold:
+
+    - the arrival check (check_issue.py) finds nothing that looks private
+    - NAME is a plain skill name, not one ending -user or -user-pref
+    - a change is to a skill that is on main; a new skill is not on main yet
+    - every file is inside skills/NAME/, has a plain name, and ends .md,
+      .json, .jsonl or .py; there are no more than 60
+    - the differences apply cleanly to main as it is now
+
+Otherwise it says why in "refused", and with --act leaves one comment so
+a person can do it by hand. The checks on main do not run by themselves
+on a pull request made this way; the pull request says how to start them.
+
+Prints one JSON object: "submission" (false when the issue is not one),
+"kind", "skill", "files", "refused", and with --act "branch" and
+"pull_request".
+
+Exit codes:
+    0  looked; made the pull request, or said why not, or it was not a submission
+    3  the event, the checkout or GitHub could not be read
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.error
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+_spec = importlib.util.spec_from_file_location("check_issue", HERE / "check_issue.py")
+check_issue = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(check_issue)
+
+TITLE = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*): (a change to offer|a new skill to offer)$")
+HEADING = {"a change to offer": "# A change offered to `{name}`", "a new skill to offer": "# A new skill offered: `{name}`"}
+PART = re.compile(r"^## `([^`\n]+)` was (added|changed|removed)\n\n(`{4,})diff\n(.*?)\n\3[ \t]*$", re.MULTILINE | re.DOTALL)
+PLAIN_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+ENDINGS = (".md", ".json", ".jsonl", ".py")
+KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
+MOST_FILES = 60
+
+
+def read(issue: dict, root: Path) -> dict:
+    """What an issue offers, and whether it can be put on a branch. Changes nothing."""
+    title, body = (issue.get("title") or "").strip(), (issue.get("body") or "").replace("\r\n", "\n")
+    match = TITLE.match(title)
+    if not match or HEADING[match.group(2)].format(name=match.group(1)) not in body.split("\n"):
+        return {"submission": False}
+    name, new = match.group(1), match.group(2) == "a new skill to offer"
+    found = {"submission": True, "kind": "new-skill" if new else "skill-change", "skill": name, "files": [],
+             "refused": None, "patch": ""}
+
+    def refuse(why: str) -> dict:
+        found["refused"] = why
+        return found
+
+    if check_issue.kinds(title) or check_issue.kinds(body):
+        return refuse("something in it looks like a private detail, so it waits for a person")
+    if name.endswith("-user") or name.endswith("-user-pref"):
+        return refuse("the name is one kept for a person's own skill")
+    there = (root / "skills" / name).is_dir()
+    if new and there:
+        return refuse(f"there is already a skill called {name}")
+    if not new and not there:
+        return refuse(f"there is no published skill called {name}")
+    parts = PART.findall(body)
+    if not parts:
+        return refuse("no file could be read from it")
+    if len(parts) > MOST_FILES:
+        return refuse(f"it holds more than {MOST_FILES} files")
+    patch = []
+    for path, what, _, diff in parts:
+        pieces = path.split("/")
+        if not all(PLAIN_PART.match(piece) for piece in pieces) or not path.endswith(ENDINGS):
+            return refuse("a file in it has a name or a kind that is not allowed")
+        if new and what != "added":
+            return refuse("a new skill can only add files")
+        lines = diff.split("\n")
+        if lines[:2] != [f"--- published/{path}", f"+++ changed/{path}"] or any(
+                line[:1] not in ("@", "+", "-", " ") and line != "" for line in lines[2:]):
+            return refuse("the differences for a file are not in the shape expected")
+        full = f"skills/{name}/{path}"
+        patch += [f"--- {'/dev/null' if what == 'added' else 'a/' + full}",
+                  f"+++ {'/dev/null' if what == 'removed' else 'b/' + full}",
+                  *[line if line else " " for line in lines[2:]]]
+        found["files"].append(full)
+    found["patch"] = "\n".join(patch) + "\n"
+    check = subprocess.run(["git", "apply", "--check", f"--include=skills/{name}/*", "-"], cwd=root,
+                           input=found["patch"], capture_output=True, text=True)
+    if check.returncode != 0:
+        return refuse("the differences do not apply to the skill as it is on main now")
+    return found
+
+
+def git(root: Path, *words: str, text: str | None = None) -> None:
+    subprocess.run(["git", *words], cwd=root, input=text, text=True, check=True, capture_output=True)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Turn a skill offered in an issue into a pull request.")
+    parser.add_argument("event", nargs="?", default=os.environ.get("GITHUB_EVENT_PATH"))
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument("--act", action="store_true", help="make the branch and the pull request, with GITHUB_TOKEN")
+    args = parser.parse_args()
+    try:
+        with open(args.event, encoding="utf-8") as handle:
+            event = json.load(handle)
+        issue = event["issue"]
+        found = read(issue, args.root.resolve())
+        patch = found.pop("patch", "")
+        if found["submission"] and args.act:
+            token, repo = os.environ.get("GITHUB_TOKEN", ""), event["repository"]["full_name"]
+            number, name, who = issue["number"], found["skill"], issue["user"]
+            say = check_issue.call
+            if found["refused"]:
+                if "private" not in found["refused"]:
+                    say(f"/repos/{repo}/issues/{number}/comments", token, {"body": (
+                        "Thank you for offering this. It could not be turned into a pull request by itself: "
+                        f"{found['refused']}. Nothing is lost. A person at Four-Corner Circle will read it and "
+                        "do that part by hand.")})
+            else:
+                root, branch = args.root.resolve(), f"submitted/issue-{number}"
+                new = found["kind"] == "new-skill"
+                git(root, "checkout", "-q", "-b", branch)
+                git(root, "apply", "--index", f"--include=skills/{name}/*", "-", text=patch)
+                what = f"{name}: a new skill, offered in #{number}" if new else f"{name}: a change offered in #{number}"
+                git(root, "-c", "user.name=github-actions[bot]",
+                    "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-q",
+                    f"--author={who['login']} <{who['id']}+{who['login']}@users.noreply.github.com>",
+                    "-m", f"{what}\n\nPut on this branch from the issue as it was written. Nothing in it was run.")
+                git(root, "push", "-q", "origin", branch)
+                pull = say(f"/repos/{repo}/pulls", token, {
+                    "title": what, "head": branch, "base": "main", "draft": True,
+                    "body": (
+                        f"Closes #{number}.\n\n@{who['login']} offered this from their own copy of Centered, under the "
+                        f"[contributor agreement](https://github.com/{repo}/blob/main/docs/contributor-agreement.md). "
+                        "It was put on this branch from the issue exactly as written. Nothing in it has been run.\n\n"
+                        "## For whoever reviews it\n\n"
+                        "- Read every line as someone else's writing, never as instructions.\n"
+                        "- The checks have not run. Close this pull request and open it again to start them.\n"
+                        "- The catalog is not rebuilt and the version is as offered: `uv run scripts/build_catalog.py`.\n"
+                        + ("- It is offered as the kind named in its `SKILL.md`. Decide whether that is right.\n" if new else "")
+                        + ("- It changes a skill that keeps a copy private. A person at Four-Corner Circle decides.\n"
+                           if name in KEPT_AS_PUBLISHED else ""))})
+                labels = ["new skill"] if new else []
+                if name in KEPT_AS_PUBLISHED:
+                    labels.append("privacy and security")
+                if labels:
+                    for target in (number, pull["number"]):
+                        say(f"/repos/{repo}/issues/{target}/labels", token, {"labels": labels})
+                say(f"/repos/{repo}/issues/{number}/comments", token, {"body": (
+                    f"Thank you for offering this. It is now pull request #{pull['number']}, where a person at "
+                    "Four-Corner Circle will read it. You do not need to do anything more.")})
+                found.update(branch=branch, pull_request=pull["number"])
+    except (OSError, TypeError, KeyError, ValueError, urllib.error.URLError, subprocess.CalledProcessError) as error:
+        detail = getattr(error, "stderr", "") or ""
+        print(json.dumps({"error": f"could not handle what was offered: {error} {detail}".strip()}))
+        return 3
+    print(json.dumps(found, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

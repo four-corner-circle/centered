@@ -48,7 +48,7 @@ reaches nothing outside the copy. It reads, marks and moves these files.
 An item is one Markdown file, ID.md, with frontmatter:
 
     name      the title, starting with the skill it is about: "people: ..."
-    kind      fault, idea, comment or skill-change
+    kind      fault, idea, comment, skill-change or new-skill
     skills    the published skills it concerns, with versions
     priority  highest, when the person says it matters most; left out otherwise
     on        for a comment: the address of the issue it is a comment on

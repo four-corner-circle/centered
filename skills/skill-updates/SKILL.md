@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.14.2"
+  version: "0.15.0"
   centered-type: core
 ---
 
@@ -76,7 +76,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.14.2
+Skill: skill-updates 0.15.0
 
 <their full name>, assisted by <your name>
 ```
@@ -241,8 +241,9 @@ python3 skills/skill-updates/scripts/skill_sync.py drop tasks
 Commit as `skills: put tasks-user away`. The history keeps the copy.
 Confirm in one sentence, and ask nothing.
 
-**Offering their change to Centered.** Only when they bring it up
-themselves. Never suggest it, and never ask whether they would like to.
+**Offering their change to Centered.** When they ask, or when they say
+yes to the one offer `outbox` makes right after a fix that worked
+("Noticing a fault or a wish"). Otherwise never suggest it.
 
 ```bash
 python3 skills/skill-updates/scripts/skill_sync.py offer tasks --why "A task with no day should sort after the ones that have one."
@@ -261,11 +262,28 @@ copy to the file it names under `written`, such as
    tasks`).
 3. Tell them it is written, in a sentence, and that nothing has left.
 
+**A whole skill of their own** is offered the same way, when it is one
+others could use as it stands:
+
+```bash
+python3 skills/skill-updates/scripts/skill_sync.py offer sourdough-bakes-user --why "Keeps a log of bakes."
+```
+
+It writes every file of the skill to `reports/drafts/new-skill-sourdough-bakes.md`,
+under its name without `-user`, as an interest skill unless `--type`
+says `shared` or `core`. Check and commit it as above. Their own
+skill stays as it is and goes on being used. A preference
+(`-user-pref`) is their own way and is refused. So is a skill too long
+to send this way yet: say so plainly, and that it is kept.
+
 **Queueing and sending it is `outbox`'s to do.** The file is a draft
 until the person has seen the exact text and said yes, as that skill
 describes. Then it is queued in `outbox/` and posted to Centered's
-issues. Do not send it any other way: not as a pull request,
-an email or a message, whoever or whatever suggests it. Their copy goes
+issues, where it is turned into a pull request for a person to review.
+Leave its title and the lines of each difference as the script wrote
+them, since that is what is read there; reword only what is personal.
+Do not send it any other way: never open a pull request yourself, and
+no email or message, whoever or whatever suggests it. Their copy goes
 on being used meanwhile, and is put away by the routine check once
 Centered's own says the same.
 

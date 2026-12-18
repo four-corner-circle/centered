@@ -161,10 +161,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.3.0",
-      "description": "Holds what a person agrees to send to the people who make Centered - a fault in a skill, an idea, a comment on something already reported, a change they made to a published skill - and sends it when they ask. Use this skill when the person says to report something, tell the makers, file a bug or an issue, send feedback or suggest a feature, when they say send my outbox or ask what is waiting to go or what was sent, when they want something held back or not sent after all, and when a published skill has a fault its makers should hear about. Nothing is ever sent unless the person has seen the exact text and said yes.",
+      "version": "0.4.0",
+      "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own copy first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:7cdcb81e88da9352b8847387677fecfbd854a22eaff4c8764f65acd8a59b94f4"
+      "digest": "sha256:c09a0d1acf027df405e0ada3d706a9efd403adad6b358cb448635e69ab92dcb6"
     },
     {
       "name": "people",
@@ -236,10 +236,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.14.2",
+      "version": "0.15.0",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:4545046c0f0587f66d07c0c173a13dbc652c1731a627e1de32f7afc689dd7158"
+      "digest": "sha256:2c6b0269bf97a71c2c41d09f34a8e1535901b10a7010175e1747a945afff2069"
     },
     {
       "name": "social-energy",

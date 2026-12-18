@@ -155,8 +155,10 @@ happens today:
 - **A change to a published skill.** When you ask, your assistant
   prepares the change, with nothing of yours in it, and keeps it in
   your copy. It goes the same way, when you say.
-- **A new skill of your own.** There is no way to offer one yet. It
-  stays in your copy and keeps working for you.
+- **A new skill of your own.** Say you would like to offer it. Your
+  assistant writes it up, shows you exactly what would go, and sends
+  it when you say yes. It stays in your copy and keeps working for
+  you either way.
 - **If you are comfortable with GitHub**, you can open a pull request
   on this repository yourself, and the
   [README](../README.md#improving-centered) says how. Your assistant

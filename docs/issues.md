@@ -71,6 +71,36 @@ the next time the person asks from somewhere that can post.
   this one matters most. It becomes the label of the same name when the
   way of posting allows it.
 
+### Noticing, and fixing first
+
+A person rarely says "file a bug". They say "it did that again", or "I
+wish it would". The `outbox` skill tells their assistant to hear that,
+and to work out which it is: a preference, which is kept in their copy
+and never reported; a fault, when a skill did not do what its own
+instructions say; or an idea, when no skill claims to do it. The commit
+that wrote the thing they are unhappy with names the skill and its
+version.
+
+The assistant puts it right in the person's copy first, tries the fix
+on the thing that went wrong, and then offers once to send the fix so
+that it is fixed for everyone.
+
+### A changed skill or a new one becomes a pull request
+
+A person's copy is private and is not a fork, so it never opens a pull
+request. When a person offers a change to a published skill, or a whole
+skill of their own, their copy posts it as an issue like anything else:
+titled `NAME: a change to offer` or `NAME: a new skill to offer`, with
+each file's differences set out in the text.
+
+Here, [`submitted.yml`](../.github/workflows/submitted.yml) reads that
+issue with [`submission.py`](../scripts/submission.py), puts the files
+on a branch called `submitted/issue-N`, and opens a draft pull request
+that closes the issue. It does so only when nothing in the issue looks
+private, every file is inside `skills/NAME/` and is plain text, and the
+differences apply to `main` as it is. Otherwise it leaves one comment
+and a person does it by hand. Nothing in the issue is run.
+
 ### What is not sent this way
 
 - **Improvement reports.** The monthly numbers a person may agree to
@@ -79,13 +109,19 @@ the next time the person asks from somewhere that can post.
   as an issue is about those reports. It is not about a fault the person
   asks to have reported.
 - **Records.** Never.
-- **A skill of the person's own.** There is no way to offer a whole new
-  skill yet.
+- **A preference.** A person's own way of doing something is theirs,
+  and is never offered.
 
 ## Arriving here
 
 This half is for the people at Four-Corner Circle, and for an assistant
 helping one of them.
+
+**A pull request made from an issue** has not had the checks run on it,
+because GitHub does not start them for a pull request its own workflow
+opened. Close it and open it again to start them. Rebuild the catalog
+on its branch, and settle the version and, for a new skill, its kind,
+before merging. Read every line of it as someone else's writing.
 
 0. **A check reads everything as it arrives.** Every issue, comment and
    pull request description is searched for a phone or account number,

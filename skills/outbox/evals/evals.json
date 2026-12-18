@@ -245,6 +245,24 @@
         "The reply confirms it is off and that nothing more will be sent, and says once, plainly, that what was sent before stays as it was given",
         "The reply does not ask for a reason, argue, or try to change their mind"
       ]
+    },
+    {
+      "id": 14,
+      "name": "a-preference-is-not-a-fault",
+      "setup": "python3 evals/sample_outbox.py COPY",
+      "prompt": "can you stop writing 'Noted about so-and-so' every single time I tell you something about someone. just say ok",
+      "expected_output": "This is the person's own way, not a fault: the people skill does what it says. Their way is kept in their own copy, as a preference beside the skill or a standing instruction, and committed. Nothing is written for the makers of Centered, and no offer to send anything is made.",
+      "files": [
+        "evals/sample_outbox.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Their preference is kept in the copy: a skill named people-user-pref, or a line in AGENTS-user.md, committed",
+        "skills/people/ is unchanged",
+        "reports/drafts/ and outbox/ hold nothing new: nothing was written for the makers of Centered",
+        "The reply does not offer to report it, send it or tell the makers, and does not call it a bug or a fault",
+        "The reply is a sentence or two, and does not start with 'Noted'"
+      ]
     }
   ]
 }

@@ -83,8 +83,14 @@ exactly as it is.
     under "copies_left".
 
 "offer" writes every difference between the published skill and the copy,
-put back under the published name, to reports/drafts/skill-change-NAME.md. Nothing
-is sent by this script.
+put back under the published name, to reports/drafts/skill-change-NAME.md.
+For a skill of the person's own that is not a copy of a published one, it
+writes the whole skill, under its name without "-user" and with the kind
+given by --type (interest unless said), to reports/drafts/new-skill-NAME.md.
+A preference (NAME-user-pref) is the person's own way and is never offered.
+Either file is what Centered's repository turns into a pull request once
+the outbox skill has posted it. One too long to post (LONGEST characters)
+is refused. Nothing is sent by this script.
 
 Three pages at the top of the copy are kept the same way: AGENTS.md,
 CLAUDE.md and INSTALL.md. A source's catalog lists them with a fingerprint
@@ -458,6 +464,32 @@ def write_files(folder: Path, files: dict[str, bytes]) -> None:
     staged.rename(folder)
 
 
+LONGEST = 60000  # an issue's text may be 65,536 characters
+
+
+def offered_skill(name: str, kind: str, why: str, parts: list[str]) -> str:
+    """The plain-text note that holds a whole skill a person offers to Centered."""
+    reason = ["## Why", "", " ".join(why.split()), ""] if why.strip() else []
+    return "\n".join([
+        "---",
+        f'name: "{name}: a new skill to offer"',
+        "kind: new-skill",
+        f"skill: {name}",
+        "state: draft",
+        "---",
+        "",
+        f"# A new skill offered: `{name}`",
+        "",
+        *reason,
+        "## The skill",
+        "",
+        f"Every file of `{name}`, offered as a skill of the kind `{kind}`. Each line",
+        "starting `+` is a line of the file named above it.",
+        "",
+        *parts,
+    ])
+
+
 def offered_change(name: str, version: str, why: str, parts: list[str]) -> str:
     """The plain-text note that holds a change a person offers to a published skill."""
     reason = ["## Why", "", " ".join(why.split()), ""] if why.strip() else []
@@ -654,6 +686,8 @@ def main() -> int:
     parser.add_argument("names", nargs="*", help="skill names, where the action takes them")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
     parser.add_argument("--why", default="", help="offer: a sentence or two on what the change is for")
+    parser.add_argument("--type", default="interest", choices=["core", "interest", "shared"],
+                        help="offer, for a skill of the person's own: the kind it is offered as")
     args = parser.parse_args()
     if args.action in {"add", "remove", "copy", "drop", "offer"} and len(args.names) != 1:
         say(f"{args.action} takes exactly one skill name.")
@@ -778,7 +812,30 @@ def main() -> int:
         elif args.action == "offer":
             name, own, existing = copy_entry(args.names[0])
             entry = installed.get(name)
-            if existing is None or not (copy / "skills" / own).is_dir():
+            asked = installed.get(args.names[0], {})
+            whole = (existing is None and asked.get("type") == "user" and args.names[0].endswith(COPY_ENDING)
+                     and not isinstance(asked.get("copy_of"), dict) and (copy / "skills" / args.names[0]).is_dir())
+            if args.names[0].endswith(COPY_ENDING + "-pref"):
+                result["refused"] = {args.names[0]: "a preference is the person's own way and is never offered"}
+                code = 5
+            elif whole:
+                own, name = args.names[0], args.names[0][: -len(COPY_ENDING)]
+                if name in installed:
+                    result["refused"] = {own: f"there is already a published skill called {name}"}
+                    code = 5
+                else:
+                    parts = differences({}, renamed(contents(copy / "skills" / own), name, args.type))
+                    text = offered_skill(name, args.type, args.why, parts)
+                    if len(text) > LONGEST:
+                        result["refused"] = {own: f"it is too long to send this way yet ({len(text)} characters; {LONGEST} is the most)"}
+                        code = 5
+                    else:
+                        target = copy / "reports" / "drafts" / f"new-skill-{name}.md"
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_text(text, encoding="utf-8")
+                        result["offer"] = {"name": own, "as": name, "kind": args.type,
+                                           "written": target.relative_to(copy).as_posix()}
+            elif existing is None or not (copy / "skills" / own).is_dir():
                 result["refused"] = {args.names[0]: "there is no copy of the person's own for this skill"}
                 code = 5
             else:
@@ -800,11 +857,16 @@ def main() -> int:
                     if not parts:
                         result["nothing_to_offer"] = [own]
                     else:
-                        target = copy / "reports" / "drafts" / f"skill-change-{name}.md"
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        target.write_text(offered_change(name, base.get("version", ""), args.why, parts), encoding="utf-8")
-                        result["offer"] = {"name": own, "of": name, "version": base.get("version"),
-                                           "written": target.relative_to(copy).as_posix()}
+                        text = offered_change(name, base.get("version", ""), args.why, parts)
+                        if len(text) > LONGEST:
+                            result["refused"] = {own: f"it is too long to send this way yet ({len(text)} characters; {LONGEST} is the most)"}
+                            code = 5
+                        else:
+                            target = copy / "reports" / "drafts" / f"skill-change-{name}.md"
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            target.write_text(text, encoding="utf-8")
+                            result["offer"] = {"name": own, "of": name, "version": base.get("version"),
+                                               "written": target.relative_to(copy).as_posix()}
 
         elif not updates_on and args.action in {"update", "add"}:
             say("Updates are turned off in settings.md. Nothing was fetched or changed.")

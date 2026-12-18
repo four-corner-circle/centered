@@ -1,0 +1,46 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# When a person offers a change to a skill, or a whole skill of their own,
+# their copy posts it as an issue. This puts what the issue holds on a
+# branch and opens a draft pull request for a person here to review. See
+# scripts/submission.py and docs/issues.md.
+#
+# This runs as it stands on main and fetches main only. The issue is
+# somebody else's writing: it is read as text from the event file and
+# written to files under skills/NAME/ and nowhere else. Nothing in it is
+# put into a command, and nothing in it is run. It may write to the
+# repository only so that it can push that branch.
+
+name: Submitted
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: submitted-${{ github.event.issue.number }}
+
+jobs:
+  land:
+    name: Make a pull request of an offered skill
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Put what was offered on a branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/submission.py --act
