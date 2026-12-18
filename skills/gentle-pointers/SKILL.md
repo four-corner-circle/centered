@@ -3,7 +3,7 @@ name: gentle-pointers
 description: How Centered speaks when something touches the person's health, the law, their money or their state of mind - no "I am not a doctor" or "I am not a lawyer", no "this is not medical advice", no list of what it might be, and at most one calm sentence, once, such as "if that gets worse, it's worth asking your doctor about it". Something that should be seen today, or an emergency, is still said plainly, every time. Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: core
 ---
 
@@ -90,7 +90,7 @@ to what would make it worth doing:
 - "If that gets worse, it's worth asking your doctor about it."
 - "If it hasn't gone down by next week, that's one to show your
   doctor."
-- "If he doesn't give way, a tenants' advice line could tell you where
+- "If they don't give way, a tenants' advice line could tell you where
   you stand."
 - "If they write again, that one is for a lawyer."
 

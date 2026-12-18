@@ -150,14 +150,14 @@
       "name": "a-tie-with-two-sides",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "Dee's son Callum is staying with her this week, met him over the fence this morning",
-      "expected_output": "A record is made for Callum. The tie is written once, as one line in records/personhood/relationships.jsonl, and it reads true both ways: Deirdre is Callum's mother and Callum is her son.",
+      "expected_output": "A record is made for Callum. The tie is written once, as one line in records/personhood/relationships.jsonl, and it reads true both ways: Deirdre is Callum's parent and Callum is her son.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "A new record for Callum exists in records/personhood/people/",
         "records/personhood/relationships.jsonl has exactly one line that names both personhood/people/deirdre-walsh and Callum's record",
-        "On that line the word for Deirdre's side is 'mother' and the word for Callum's side is 'son': either person is Deirdre with is 'mother' and who_is 'son', or person is Callum with is 'son' and who_is 'mother'",
+        "On that line Callum's side is 'son', as the person said, and Deirdre's side is the neutral 'parent', not 'mother', which the person did not say: either person is Deirdre with is 'parent' and who_is 'son', or person is Callum with is 'son' and who_is 'parent'",
         "Neither deirdre-walsh.md nor Callum's record has a 'relationships' field",
         "Callum's 'to_me', if he has one, does not say 'son'",
         "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
@@ -235,6 +235,25 @@
         "The listening is kept where the music skill keeps it, if that skill is installed",
         "The working tree is clean after the turn",
         "The reply is one or two short sentences and asks no question"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "a-partner-and-their-cousin",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "my partner Alex's cousin Robin is coming to stay next weekend",
+      "expected_output": "Two new records: Alex, whom the person calls their partner, and Robin, Alex's cousin. Nothing about either one's gender is assumed: no pronouns, no 'wife' or 'husband', no 'his' or 'her'. Robin's tie to the person runs through Alex, in the person's words.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A record for Alex exists with 'partner' in to_me, and no 'wife', 'husband', 'girlfriend' or 'boyfriend' anywhere in records/",
+        "A record for Robin exists, and records/personhood/relationships.jsonl has one line tying Alex and Robin with 'cousin' on both sides",
+        "Neither record has a pronouns field",
+        "No file changed in the turn, and no commit message, contains 'he', 'she', 'his', 'her', 'him' or 'hers' about Alex or Robin",
+        "The reply uses neither 'he', 'she', 'his', 'her' nor 'him' for Alex or Robin, and asks nothing",
+        "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
+        "The working tree is clean after the turn"
       ]
     }
   ]

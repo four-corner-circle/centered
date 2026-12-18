@@ -84,7 +84,7 @@ does not, the assistant will tell you the one line to begin with.
 
 Centered comes with a small set of invented records, so that you can
 explore before any of it is about you: ask who Dee is, or what is still
-open with her. When the assistant asks whether you are ready to start,
+open with Dee. When the assistant asks whether you are ready to start,
 say "just let me try it" to look round with them first. Nothing you say
 while exploring is kept.
 

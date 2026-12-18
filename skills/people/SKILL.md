@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   centered-type: core
 ---
 
@@ -112,8 +112,8 @@ there is something to put in it.
 
 ### What they are to the person
 
-`to_me` says what someone is to the person: sister, friend, former
-colleague, "hired me at Northwind".
+`to_me` says what someone is to the person, in the person's own words:
+sister, friend, former colleague, "hired me at Northwind".
 
 - **Never what they do.** "Actor" or "writer" says what someone does, not
   what they are to the person. It is a plain line in the body
@@ -122,8 +122,27 @@ colleague, "hired me at Northwind".
 - **Their tie to the person is not a line in the ties table.** That
   table is for ties between two other people (see "Ties between two
   people"). How someone is tied to the person goes in `to_me`, whoever
-  it runs through: "my wife's mother" is `to_me: [mother-in-law]` on her
-  record, as well as the line that ties her to the wife.
+  it runs through: "my partner's dad" is `to_me: [partner's dad]` on
+  that record, as well as the line that ties them to the partner. Keep
+  the person's words; do not turn them into one they did not use, such
+  as "father-in-law".
+
+### Words for people
+
+Nothing about a person's gender is assumed. Until their pronouns are
+recorded, or the person has used a word for them, every record, reply
+and commit uses their name, "they", and neutral words: partner, spouse,
+parent, child, sibling, relative.
+
+- **Follow the person's lead.** Their words win, in both directions. If
+  they say "my wife", it is `wife`. If they say "my partner", it stays
+  partner, whatever else is known: a spouse who is a woman is not made a
+  wife, and a person whose pronouns are she/her is not made a mother.
+- **A word they used for one person is not a word for another.** "My
+  wife's cousin" gives `wife` for one, and `cousin` for the other, not
+  "her cousin" or "his cousin" unless they said it.
+- **Never from a name, a role or a voice.** A name, a job, a hobby or
+  a way of speaking says nothing about anyone's gender.
 
 ### The person themself
 
@@ -174,20 +193,20 @@ Two records that turn out to be one person are merged the same way.
 ### Ties between two people
 
 How two people on record are tied to each other (who is married to whom,
-who is whose mother, who hired whom) is one fact about the two of them.
+who is whose parent, who hired whom) is one fact about the two of them.
 Write it once, as one line in `records/personhood/relationships.jsonl`,
 and nothing on either person's record.
 
 ```json
 {"person": "personhood/people/priya-raman", "is": "partner", "of": "personhood/people/jonas-weber", "who_is": "partner", "since": "2026"}
-{"person": "personhood/people/ines-okoro", "is": "mother", "of": "personhood/people/tomas-okoro", "who_is": "son"}
+{"person": "personhood/people/ines-okoro", "is": "parent", "of": "personhood/people/tomas-okoro", "who_is": "child"}
 ```
 
 | Field | What goes in it |
 |---|---|
 | `person`, `of` | The two people, by link. Each needs a record; make one for whoever has none. |
-| `is` | What `person` is to `of`. The line reads "Ines is mother of Tomas". |
-| `who_is` | What `of` is to `person`, so the line reads the other way too: "Tomas is son of Ines". |
+| `is` | What `person` is to `of`. The line reads "Ines is parent of Tomas". |
+| `who_is` | What `of` is to `person`, so the line reads the other way too: "Tomas is child of Ines". |
 | `since`, `until` | When it began and ended, as precisely as known. |
 | `note` | Anything else worth a few words, such as how sure the person is. |
 
@@ -197,9 +216,10 @@ and nothing on either person's record.
   lines.
 - **Both words, each in the person's words**: "partner", "co-founder",
   "mentor", "old bandmate". Use a short phrase when no single word fits
-  ("the one who taught her to sail"). When only one side was said and
-  the other is plain from it ("her son" makes her his mother), write
-  both.
+  ("the one who taught them to sail"). When only one side was said and
+  the other is plain from it, write both, the unsaid side in the
+  neutral word: "Dee's son" is `son` for him and `parent` for Dee, not
+  `mother`, until the person says it.
 - **When a tie ends, add `until` and keep the line.** It is still part
   of the story. Remove it only if the person asks.
 - **Record only ties the person has told you about.** Two people sharing

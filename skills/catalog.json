@@ -78,10 +78,10 @@
     {
       "name": "gentle-pointers",
       "type": "core",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "How Centered speaks when something touches the person's health, the law, their money or their state of mind - no \"I am not a doctor\" or \"I am not a lawyer\", no \"this is not medical advice\", no list of what it might be, and at most one calm sentence, once, such as \"if that gets worse, it's worth asking your doctor about it\". Something that should be seen today, or an emergency, is still said plainly, every time. Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.",
       "path": "skills/gentle-pointers",
-      "digest": "sha256:a02fdd59e16ca0abf63bfbc8b6c4379e9d4880e8f2fed5584a4f98edc96e9796"
+      "digest": "sha256:f04e25ca820f1b9c3f884ba36d540d811fef515f6c0c89162c334d00cfb6cb05"
     },
     {
       "name": "groceries",
@@ -113,10 +113,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "description": "Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:7e145bae414418012de0c3591799dcecf0e4b090f8e660993ae1f2d19696c921"
+      "digest": "sha256:5e5bd8d7498a05631894616e24ddb119f27be5e308eb2c9f0c051b4244dca557"
     },
     {
       "name": "movies",
@@ -161,13 +161,13 @@
     {
       "name": "organizations",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps one page for each organization in a person's life - an employer, a school, a club, a choir, a team - and one line for each person who is or was part of one, so that \"where does Maya work?\" and \"who do I know at the library?\" have one place to look. Use this skill whenever the person mentions an organization as somewhere someone works, studies or belongs (\"Maya started at Northwind\", \"we were at the same school\", \"he's left the choir\"), says something lasting about an organization itself, or asks where someone works or who they know somewhere. It writes down what they said, asks nothing and looks nothing up. It does not keep contact details, meetings or who reports to whom.",
       "enhances": [
         "people"
       ],
       "path": "skills/organizations",
-      "digest": "sha256:dc5278f227bc25c4c1d951587b3476dd1546b26a4d67bd38b06dd0f64b891c00"
+      "digest": "sha256:0deedd02d7eb3c1f494b70e4a0115a29ff65dac2ce0c50fca0e5584259e18536"
     },
     {
       "name": "outbox",
@@ -180,10 +180,10 @@
     {
       "name": "people",
       "type": "core",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:2779f141e12efc0c8a4202f3b54903de4396f12c242338afddce80d418f4fe24"
+      "digest": "sha256:22bfda8b22fd078a3278cd89f54a299a096327a4f14b96595a6c19785b74b0c1"
     },
     {
       "name": "plain-text-records",
@@ -349,7 +349,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:da491e53a49113b5982dc3904122c748063042d9e4b3c9c91a52d85841714e9c"
+      "digest": "sha256:38ab4909e1d309b779410fa56fe5d05f77ce33466288437a1e9c927b372b224d"
     },
     {
       "path": "CLAUDE.md",
@@ -357,7 +357,7 @@
     },
     {
       "path": "INSTALL.md",
-      "digest": "sha256:3038239674452f708f81f7dc3d911522b1b558d08d29cd3932b04cd99743f7c3"
+      "digest": "sha256:8a6024358cfd5d158056903e0481944794e571caf6b50c76b60a434b31afcf77"
     }
   ]
 }

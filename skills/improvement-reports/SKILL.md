@@ -3,7 +3,7 @@ name: improvement-reports
 description: Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.3"
+  version: "0.3.4"
   centered-type: core
 ---
 
@@ -69,7 +69,7 @@ Then:
 1. **Add notes, only if there is something the numbers do not say.** At
    most three, one sentence each, in the `notes` list. A note is about a
    skill, never about the person: "tasks: nowhere to put a task that
-   repeats" is a note. "Could not record her physio sessions" is not.
+   repeats" is a note. "Could not record their physio sessions" is not.
 2. **Check it.** Run the check in `privacy-guard` on the file, then read
    it yourself. If anything in it could have come from the records, take
    it out.
@@ -78,7 +78,7 @@ Then:
    ```
    reports: improvement report for December 2026
 
-   Skill: improvement-reports 0.3.3
+   Skill: improvement-reports 0.3.4
 
    <their full name>, assisted by <your name>
    ```

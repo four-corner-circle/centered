@@ -3,7 +3,7 @@ name: organizations
 description: Keeps one page for each organization in a person's life - an employer, a school, a club, a choir, a team - and one line for each person who is or was part of one, so that "where does Maya work?" and "who do I know at the library?" have one place to look. Use this skill whenever the person mentions an organization as somewhere someone works, studies or belongs ("Maya started at Northwind", "we were at the same school", "he's left the choir"), says something lasting about an organization itself, or asks where someone works or who they know somewhere. It writes down what they said, asks nothing and looks nothing up. It does not keep contact details, meetings or who reports to whom.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
   centered-enhances: people
 ---
@@ -84,7 +84,7 @@ One line in `affiliations.jsonl` for each role someone has or had:
 | `from`, `to` | Only if they said: when the role began and ended, as exactly as known and no more (`"2021"`, `"2021-03"`). |
 | `as_of` | The day it was known to be so, when the start is not known. |
 | `current` | `true` for a role they hold now. Left out otherwise. |
-| `source` | Only if they said where they learned it: "her profile", "his email signature". |
+| `source` | Only if they said where they learned it: "their profile", "an email signature". |
 | `note` | Anything else they said about it that is worth keeping. |
 
 - **A line names the person and the organization by link and repeats
