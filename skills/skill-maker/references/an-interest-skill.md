@@ -30,8 +30,9 @@ Everything is kept in `records/interests/<interest>/`, the way
 
 `about.md`, one page: the interest in the person's words, and how deep
 they go with it (`depth`: a light one, a deep one, or what they call it).
-Written the first time it comes up, and changed only when they say
-something new about it.
+Written only when they say what it is to them, in their words, and
+changed only when they say something new about it. Nothing is made up
+to fill it.
 
 ## The things in it
 
@@ -43,7 +44,8 @@ One page each in `<things>/<id>.md`: a stamp, an album, a robot, a build.
 | `got`, `until` | When it came into the interest, and when it left, if it did. |
 | <a field of its own> | <Only what this interest needs, as the person says it.> |
 
-The body holds the rest, in their words.
+The body holds the rest, only as they said it. With nothing more said,
+it holds nothing more.
 
 ## What happens in it
 
