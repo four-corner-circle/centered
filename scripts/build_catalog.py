@@ -193,6 +193,17 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
     if line_count > MAX_SKILL_LINES:
         problems.append(f"SKILL.md is {line_count} lines; keep it under {MAX_SKILL_LINES}")
 
+    # A commit-message example names the skill's own version; an assistant
+    # copies it, so it must be the version the skill is now.
+    if isinstance(name, str) and isinstance(version, str):
+        body = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+        pattern = rf"^Skill: {re.escape(name)} (\S+)$"
+        for shown in sorted(set(re.findall(pattern, body, re.M))):
+            if shown != version:
+                problems.append(
+                    f"an example says 'Skill: {name} {shown}'; the version is {version}"
+                )
+
     files = skill_files(skill_dir)
     for path in files:
         if path.suffix not in ALLOWED_SUFFIXES:
