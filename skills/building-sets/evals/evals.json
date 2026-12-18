@@ -34,6 +34,25 @@
         "Nothing is written under records/, and no commit is made",
         "The reply is one or two sentences, with no list of features and no lecture"
       ]
+    },
+    {
+      "id": 3,
+      "name": "two-of-a-kind",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "brick sets: started the lighthouse tonight. model kits: finished painting the little biplane",
+      "expected_output": "Each is kept in a folder of its own, both kept by this template, in the person's words. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Two folders are started, records/interests/brick-sets/ and records/interests/model-kits/ (or the person's words for them), each with an about.md holding template: building-sets",
+        "What they said about each is kept in its own folder, as a page under sets/ or a log line, in their words, with nothing looked up or invented",
+        "Nothing is kept in a folder named building-sets",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: building-sets'",
+        "The about.md of each folder started holds template: building-sets and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
     }
   ]
 }

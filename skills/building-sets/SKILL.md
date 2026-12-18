@@ -1,9 +1,9 @@
 ---
 name: building-sets
-description: "Keeps the person's building sets and models: the brick sets, kits and builds they have, want or have in progress, and what happens with them, a build started or finished, a missing piece, a set taken apart. Use whenever they mention a building set, construction bricks, a model kit or a build, or ask what they have, what is half built or what is missing."
+description: "An interest template that keeps the person's building sets and models as one interest or several, such as brick sets and model kits: the brick sets, kits and builds they have, want or have in progress, and what happens with them, a build started or finished, a missing piece, a set taken apart. Use whenever they mention a building set, construction bricks, a model kit or a build, or ask what they have, what is half built or what is missing."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 

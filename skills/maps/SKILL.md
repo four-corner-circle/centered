@@ -1,9 +1,9 @@
 ---
 name: maps
-description: "Keeps the person's interest in maps and geography: the maps, atlases and flags they have or love, maps they draw, places they want to know about, and what happens, a new map, a route traced, a country learned. Use whenever they mention a map, an atlas, a globe, flags, drawing a map or learning about a place, or ask what maps they have or which places they wanted to read about."
+description: "An interest template that keeps the person's maps and geography as one interest or several, such as old maps and flags: the maps, atlases and flags they have or love, maps they draw, places they want to know about, and what happens, a new map, a route traced, a country learned. Use whenever they mention a map, an atlas, a globe, flags, drawing a map or learning about a place, or ask what maps they have or which places they wanted to read about."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 

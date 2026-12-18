@@ -1,9 +1,9 @@
 ---
 name: birdwatching
-description: "Keeps the person's birdwatching: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it."
+description: "An interest template that keeps the person's birdwatching as one interest or several, such as garden birds and seabirds: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 

@@ -1,9 +1,9 @@
 ---
 name: dinosaurs
-description: "Keeps the person's interest in dinosaurs and fossils: the creatures they love, the fossils, models and books they have, and what happens with them, a museum visit, a find on the beach, a new favourite. Use whenever they mention a dinosaur, a fossil, a prehistoric creature, fossil hunting or a natural history museum, or ask what they have found, seen or have."
+description: "An interest template that keeps the person's dinosaurs and fossils as one interest or several, such as dinosaur models and fossil hunting: the creatures they love, the fossils, models and books they have, and what happens with them, a museum visit, a find on the beach, a new favourite. Use whenever they mention a dinosaur, a fossil, a prehistoric creature, fossil hunting or a natural history museum, or ask what they have found, seen or have."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 

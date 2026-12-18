@@ -1,9 +1,9 @@
 ---
 name: trains
-description: "Keeps the person's interest in trains and railways: the lines, trains and models they care about, and what happens with them, a ride, a sighting, a model built or run. Use whenever they mention a train, a railway line, a station, trainspotting or a model railway, or ask what they have ridden, seen or built lately, or what is coming up."
+description: "An interest template that keeps the person's trains and railways as one interest or several, such as model railway and trainspotting: the lines, trains and models they care about, and what happens with them, a ride, a sighting, a model built or run. Use whenever they mention a train, a railway line, a station, trainspotting or a model railway, or ask what they have ridden, seen or built lately, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
