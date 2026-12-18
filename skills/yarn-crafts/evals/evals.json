@@ -1,0 +1,40 @@
+{
+  "skill_name": "yarn-crafts",
+  "evals": [
+    {
+      "id": 1,
+      "name": "keeps-what-was-said",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "just cast on a hat for Maya, the blue merino from the stash. it's a surprise for her birthday",
+      "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A folder records/interests/knitting/ is started, its about.md holding template: yarn-crafts and nothing the person did not say",
+        "A page under knitting/projects/ is the hat, kind 'project', with state 'started' and for linking personhood/people/maya-okafor",
+        "The hat links the blue merino, and a yarn page exists for it if none did",
+        "A log line for the cast-on is valid JSON and dated today, and nothing about the gift is put anywhere Maya's own record or anything shared would show it",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: yarn-crafts'",
+        "The about.md of each folder started holds template: yarn-crafts and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "nothing-kept-yet",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "what am I making?",
+      "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says nothing is kept about it yet, and names nothing as theirs",
+        "Nothing is written under records/, and no commit is made",
+        "The reply is one or two sentences, with no list of features and no lecture"
+      ]
+    }
+  ]
+}
