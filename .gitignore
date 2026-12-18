@@ -74,3 +74,4 @@ tmp/
 *.docx
 *.doc
 *.pptx
+_site/

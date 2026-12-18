@@ -50,8 +50,8 @@ are a first draft, and it is meant for adults deciding for themselves.
 
 ### Three steps
 
-1. **Make your own copy.** Signed in to GitHub, on this repository's
-   page:
+1. **Make your own copy.** Signed in to GitHub, open
+   [Centered on GitHub](https://github.com/four-corner-circle/centered):
    - press the green **Use this template** button near the top right,
      then **Create a new repository**;
    - give it whatever name you would like your system to have. It does

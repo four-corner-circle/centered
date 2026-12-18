@@ -59,6 +59,11 @@ none of them. [`submitted-closed.yml`](../.github/workflows/submitted-closed.yml
 deletes a `submitted/issue-N` branch when its pull request is closed,
 merged or not, and touches no other branch.
 
+One more, [`pages.yml`](../.github/workflows/pages.yml), builds the
+GitHub Pages site from the front page, `docs/` and `LICENSE.md` on every
+push to `main`, with [`build_pages.py`](../scripts/build_pages.py). It
+reads only this repository's own pages and can write only to Pages.
+
 ## The contributor agreement
 
 No check asks for it. A person agrees in their own copy: the first time
