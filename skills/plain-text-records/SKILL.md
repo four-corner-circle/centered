@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   centered-type: core
 ---
 
@@ -70,7 +70,12 @@ Inside an area, a **table** is a folder holding one kind of thing, named
 with a plain lowercase plural word. An area has one `log/`.
 
 The skill that looks after an area decides its tables and fields, so follow
-that skill when there is one. Records sit outside `skills/` and apart from
+that skill when there is one. An interest is looked after by the skill
+named for its folder, such as `houseplants` (or the person's own
+`houseplants-user`); or, when its `about.md`
+names one with `template:`, by that interest template, which can keep
+several of the person's interests of one kind, such as `stamps` and
+`coins` by `collecting`. A skill named for the folder comes first. Records sit outside `skills/` and apart from
 each other on purpose: adding or removing an interest, or a skill, never
 touches what another area holds.
 
@@ -161,10 +166,10 @@ top of the copy, and nowhere else. Read them there at the start of every
 conversation.
 
 ```
-system_name: Harbor
-full_name: Rowan E. Hale
-called: Rowan
-assistant_name: Sol
+system_name: <what they call the system; usually Centered>
+full_name: <their name in full>
+called: <what you call them>
+assistant_name: <their name for you, if they gave one>
 ```
 
 - **`system_name` is what the system is called.** Use it whenever you

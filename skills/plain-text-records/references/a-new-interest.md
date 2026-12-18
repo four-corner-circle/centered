@@ -12,7 +12,10 @@ houseplant, a book they finished, a run. That is a new interest starting.
    thing as a page, a happening as a log line, people and places by
    link. They are set out in `skill-maker`'s interest template
    (`references/an-interest-skill.md`), which any skill made for the
-   interest later starts from.
+   interest later starts from. If an installed interest template fits
+   it (a first coin, with `collecting` installed), name the folder in
+   the person's words all the same (`coins`), write `template:
+   collecting` on its `about.md`, and keep it the way that skill says.
 2. **Keep it simple.** Use the fewest tables and fields that hold what was
    actually said. A first record is good enough when it is true and
    findable. It will be built on.

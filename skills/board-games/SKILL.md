@@ -3,7 +3,7 @@ name: board-games
 description: "Keeps the person's board games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -15,7 +15,7 @@ Everything is kept in `records/interests/board-games/`, the way
 ## What it is to them
 
 `about.md`, one page: the interest in the person's words, and how deep
-they go with it (`depth`: a light one, a deep one, or what they call it).
+they go with it (`depth`), only ever in their own words.
 Written only when they say what it is to them, in their words, and
 changed only when they say something new about it. Nothing is made up
 to fill it.

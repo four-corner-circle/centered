@@ -3,7 +3,7 @@ name: skill-finder
 description: Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -78,7 +78,7 @@ changed:
 ```
 skills: add houseplants
 
-Skill: skill-finder 0.4.1
+Skill: skill-finder 0.5.0
 ```
 
 Then read it and follow it. If it enhances a skill that was removed too,
@@ -168,6 +168,9 @@ GitHub connection, and the skills already in the copy are used as usual.
   their own, as `skill-maker` describes.
 - **One interest, one folder.** Check which folder under
   `records/interests/` a skill expects. If the first records went into a
-  differently named folder, move them as part of reshaping.
+  differently named folder, move them as part of reshaping. An interest
+  template keeps each interest in a folder named in the person's words:
+  leave the folder where it is, and write `template: <the skill>` on its
+  `about.md`.
 - **Removing a skill never removes records.** See the `skill-updates`
   skill.
