@@ -3,6 +3,14 @@
   "repository": "four-corner-circle/centered",
   "skills": [
     {
+      "name": "birdwatching",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Keeps the person's birdwatching: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it.",
+      "path": "skills/birdwatching",
+      "digest": "sha256:b30c00b1ad4ea51e1e6f83526659ba0cd93302450489048b8e8b12a050451b31"
+    },
+    {
       "name": "board-games",
       "type": "interest",
       "version": "0.1.1",
