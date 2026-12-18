@@ -22,9 +22,9 @@ mention it, start its folder.
 `about.md`, one page in each folder. When the folder is started it holds
 only `template: collecting`, so that whoever reads the records next
 knows this skill keeps it. The rest is that interest in the person's
-words, and how deep they go with it (`depth`: a light one, a deep one,
-or what they call it), written only when they say it and changed only
-when they say something new. Nothing is made up to fill it.
+words, and how deep they go with it (`depth`), only ever in their own
+words. Both are written only when they say them, and changed only when
+they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly

@@ -29,7 +29,7 @@ Everything is kept in `records/interests/<interest>/`, the way
 ## What it is to them
 
 `about.md`, one page: the interest in the person's words, and how deep
-they go with it (`depth`: a light one, a deep one, or what they call it).
+they go with it (`depth`), only ever in their own words.
 Written only when they say what it is to them, in their words, and
 changed only when they say something new about it. Nothing is made up
 to fill it.
