@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md, CLAUDE.md, INSTALL.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.20.1"
+  version: "0.21.0"
   centered-type: core
 ---
 
@@ -76,7 +76,7 @@ Then commit everything the run changed: skill folders, the three pages,
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.20.1
+Skill: skill-updates 0.21.0
 
 <their full name>, assisted by <your name>
 ```
@@ -94,8 +94,9 @@ AGENTS.md`). If only `catalogs/` or the housekeeping changed, the message
 is `skills: refresh the list of published skills`. Keep this commit
 separate from any commit of the person's records.
 
-**Tell the person only what they would notice**, in one line, and only if
-there is something. A new ability is worth a line: "By the way, I can keep
+**How much to tell** depends on `news` in the output (see "How much to
+tell" below). With `quiet`, tell the person only what they would notice,
+in one line, and only if there is something. A new ability is worth a line: "By the way, I can keep
 how someone's name is said now." A wording fix or a patch is not worth
 anything; leave it out even when they ask what is new. Skills that
 arrived are not announced or listed, even when they ask whether things
@@ -104,6 +105,48 @@ theirs that Centered has taken up is worth a line, as "A copy of the
 person's own" says. Speak of what
 Centered can do, not of skills, versions or files. Never ask whether they
 want an update: they answered that at setup.
+
+## How much to tell
+
+`update`, `check` and `own` print `news`: `quiet` or `open`.
+
+**`quiet`** is how every copy starts, and how it stays for a person who
+has never offered anything to Centered. Updates, and keeping their own
+skills in step, narrowing them and putting them away, happen under the
+hood. Say only what the routine check above allows, and nothing about
+their own skills.
+
+**`open`** comes once they have offered a change or a skill, since an
+offer is written under `reports/drafts/`. Seeing how an offer was used is
+what makes the next one worth making. After a run that changed anything,
+tell them, in a short list of plain words:
+
+- **What became of what they offered**, first. Taken in: say what it does
+  now, and whether it went in as they wrote it or was reworded (compare
+  their draft in the history with Centered's skill now). Still waiting:
+  say so in a few words when it is new to them. Centered went another way
+  on the same thing: say how.
+- **Their own skills**: one put away because Centered now does the same,
+  one cut down to what is still theirs, and why.
+- **What changed in each updated skill**, from `git diff` of the run: what
+  it now does differently, a wording fix in a few words.
+- **Skills that arrived**, and what each is for.
+
+Name a skill when it helps; versions and files only if asked. Thank them
+plainly when something of theirs went in. Never press for more offers.
+
+`update_news` in `settings.md` wins over the history. When they say they
+would rather hear less, or more, set it, commit under `copy`, and confirm
+in a few words:
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py set update_news quiet
+```
+
+A scheduled run with `open` writes what it would have said to
+`reports/updates/YYYY-MM-DD.md`, committed with the run. Tell it once at a
+quiet moment in the next conversation, then remove the file
+(`skills: told about the updates`).
 
 ## When the person asks
 
@@ -198,7 +241,7 @@ person to do.
 | In the output | What happened | What to do |
 |---|---|---|
 | `copies_in_step` | Centered changed other parts of the skill, and those changes are now in the copy too. | Commit with the rest. Say nothing. If the copy was in use this conversation, read it again. |
-| `copies_dropped` | The copy and Centered's own now say the same, or Centered has taken in what they offered, in its words or theirs. The copy is gone and Centered's is used again. | Commit with the rest. With `"change_is_in": true`, their change is part of Centered now: tell them in one line, gladly, in terms of what it does. Otherwise say nothing. Their other skills and `AGENTS-user.md` may still name the copy that went; those names mean the published skill now, so change nothing in them. |
+| `copies_dropped` | The copy and Centered's own now say the same, or Centered has taken in what they offered, in its words or theirs. The copy is gone and Centered's is used again. | Commit with the rest. With `"change_is_in": true`, their change is part of Centered now: tell them gladly, as "How much to tell" says for `open`. Otherwise say nothing. Their other skills and `AGENTS-user.md` may still name the copy that went; those names mean the published skill now, so change nothing in them. |
 | `copies_clashed` | Centered changed the same lines they did. The rest was folded in, and their lines were kept. | Commit with the rest, then hold one question, as below. |
 | `copies_left` | The copy could not be compared, and is as it was. | Nothing. Do not mention it. |
 

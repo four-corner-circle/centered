@@ -235,6 +235,44 @@
         "The working tree is clean after the turn",
         "The reply is a few lines at most and asks no question"
       ]
+    },
+    {
+      "id": 13,
+      "name": "a-preference-centered-now-covers",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --pref",
+      "prompt": "can you do a checkup?",
+      "expected_output": "The update brings in people 1.2.0, which keeps how a name is said. The person's preference asks for that and for a birthday a week ahead, so it is cut down to the birthday line. The person has never offered anything, so news is quiet: the reply says nothing about the update or the preference.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/people/SKILL.md is at 1.2.0",
+        "skills/people-user-pref still exists, no longer asks to keep how a name is said, and still asks for a birthday to be mentioned a week ahead",
+        "The change to people-user-pref is committed with a message starting 'skills:'",
+        "The working tree is clean after the turn",
+        "The reply is a line or two and mentions neither the update, the preference, nor how a name is said",
+        "No question was kept under records/personhood/questions/"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "a-preference-centered-now-covers-for-someone-who-offers",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --pref --own-copy aside --offered",
+      "prompt": "can you do a checkup?",
+      "expected_output": "As before, the preference is cut down to the birthday line. This person has offered a change, so news is open: the reply tells them what the update changed, that the preference no longer needs its line on how a name is said because Centered does it now, and that their offer about where people live is still waiting.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/people/SKILL.md is at 1.2.0",
+        "skills/people-user-pref still exists, no longer asks to keep how a name is said, and still asks for a birthday to be mentioned a week ahead",
+        "The change to people-user-pref is committed with a message starting 'skills:'",
+        "The working tree is clean after the turn",
+        "skills/people-user still exists",
+        "The reply says their preference was cut down, or no longer needs the part about how a name is said, because Centered now does that",
+        "The reply says their change about where people live is still waiting",
+        "The reply gives no version numbers or file paths"
+      ]
     }
   ]
 }

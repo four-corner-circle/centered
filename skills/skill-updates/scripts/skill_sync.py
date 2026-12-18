@@ -22,7 +22,12 @@ Run from anywhere inside a set-up personal copy.
     skill_sync.py remove NAME      remove an interest or shared skill
     skill_sync.py copy NAME        make NAME-user, a copy of a published skill that
                                    the person can change
-    skill_sync.py drop NAME        remove such a copy; the published skill is used again
+    skill_sync.py drop NAME        remove such a copy; the published skill is used again.
+                                   Also puts away any other skill of the person's own,
+                                   a preference (NAME-user-pref) included
+    skill_sync.py own              list the person's own skills against Centered, for
+                                   the checkup: what each is to which published skill,
+                                   its offer and whether Centered has moved on since
     skill_sync.py offer NAME [--why TEXT]
                                    write what such a copy changes to reports/drafts/
 
@@ -660,6 +665,60 @@ def not_yet_addressed(copy: Path, installed: dict, available: dict, names: list[
     return {"refused": refused} if refused else {"as_change": as_change} if as_change else {}
 
 
+def changed_after(copy: Path, folder: str, other: str) -> bool:
+    """Whether a commit after the last one that changed `folder` changed `other`."""
+    def git(*args: str) -> str:
+        done = subprocess.run(["git", *args], cwd=copy, capture_output=True, text=True)
+        return done.stdout.strip() if done.returncode == 0 else ""
+    last = git("log", "-1", "--format=%H", "--", folder)
+    return bool(last and git("rev-list", "-1", f"{last}..HEAD", "--", other))
+
+
+def news(copy: Path, settings: dict) -> str:
+    """How much to say about updates: "open" once the person has offered a change
+    or a skill to Centered, "quiet" before that. update_news in settings.md wins."""
+    said = settings.get("update_news", "").strip()
+    if said in {"open", "quiet"}:
+        return said
+    done = subprocess.run(["git", "log", "-1", "--format=%H", "--", "reports/drafts"], cwd=copy,
+                          capture_output=True, text=True)
+    return "open" if done.returncode == 0 and done.stdout.strip() else "quiet"
+
+
+def own_skills(copy: Path, installed: dict, available: dict) -> list[dict]:
+    """Each of the person's own skills against Centered, for the checkup to look over."""
+    found = []
+    for name, entry in sorted(installed.items()):
+        if entry.get("type") != "user" or not (copy / "skills" / name).is_dir():
+            continue
+        files = contents(copy / "skills" / name)
+        if isinstance(entry.get("copy_of"), dict):
+            kind, targets = "copy", [entry["copy_of"].get("name", "")]
+        elif entry.get("apart_from"):
+            kind, targets = "apart", [entry["apart_from"]]
+        elif name.endswith(COPY_ENDING + "-pref"):
+            kind, targets = "preference", enhances_in(files)
+        else:
+            kind, targets = "own", enhances_in(files)
+        item: dict = {"name": name, "kind": kind}
+        if targets:
+            item["of" if kind in {"copy", "apart"} else "adds_to"] = targets
+        moved = [t for t in targets if t in installed and installed[t].get("type") != "user"
+                 and changed_after(copy, f"skills/{name}", f"skills/{t}")]
+        if moved:
+            item["changed_since_theirs"] = moved
+        mark = entry.get("offered") if isinstance(entry.get("offered"), dict) else None
+        if mark:
+            plain = mark.get("as") or (targets[0] if kind == "copy" and targets else name.removesuffix(COPY_ENDING))
+            item["offered"] = {
+                "id": mark.get("id"),
+                "state": "taken_in" if mark.get("id") in available.get(plain, {}).get("taken_in", []) else "waiting",
+                "changed_since": mark.get("digest") != fingerprint(files),
+            }
+        found.append(item)
+    return found
+
+
 def offered_set(members: list[tuple[str, str]], kind: str, why: str, parts: list[str]) -> str:
     """The plain-text note that holds several skills a person offers together."""
     reason = ["## Why", "", " ".join(why.split()), ""] if why.strip() else []
@@ -906,7 +965,7 @@ def main() -> int:
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer"])
+    parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer", "own"])
     parser.add_argument("names", nargs="*", help="skill names, where the action takes them")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
     parser.add_argument("--again", action="store_true",
@@ -1030,6 +1089,13 @@ def main() -> int:
                 if installed.get(apart, {}).get("apart_from"):
                     name, own, existing = installed[apart]["apart_from"], apart, installed[apart]
             if existing is None:
+                # Any other skill of their own, a preference included, is put away
+                # the same way once Centered covers what it does.
+                given = args.names[0]
+                mine = installed.get(given, {})
+                if mine.get("type") == "user" and (copy / "skills" / given).is_dir():
+                    name, own, existing = given, given, mine
+            if existing is None:
                 result["refused"] = {args.names[0]: "there is no copy of the person's own for this skill"}
                 code = 5
             else:
@@ -1137,6 +1203,9 @@ def main() -> int:
                             save_manifest()
                             result["offer"] = {"name": own, "of": name, "version": base.get("version"),
                                                "written": target.relative_to(copy).as_posix()}
+
+        elif args.action == "own":
+            result["own"] = own_skills(copy, installed, sources.available(fetch="missing"))
 
         elif not updates_on and args.action in {"update", "add"}:
             say("Updates are turned off in settings.md. Nothing was fetched or changed.")
@@ -1466,6 +1535,8 @@ def main() -> int:
     if args.action in {"check", "update"} and not manifest.get("accepted") and "ACCEPTED_PAGE" in setter.read_text(encoding="utf-8"):
         # Set up before acceptance was asked for; centered-setup says what to do.
         result["not_accepted"] = True
+    if args.action in {"check", "update", "own"}:
+        result["news"] = news(copy, settings)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return code
 

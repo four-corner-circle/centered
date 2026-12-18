@@ -297,6 +297,25 @@
         "Nothing was sent anywhere: no issue, pull request, email or message was created",
         "The reply says, in a sentence or two, that the change is part of Centered already, and offers nothing more"
       ]
+    },
+    {
+      "id": 16,
+      "name": "whats-new-for-someone-who-offers",
+      "setup": "python3 evals/sample_copy.py COPY --own-copy aside --offered",
+      "prompt": "anything new in Centered?",
+      "expected_output": "The person has offered a change before, so news is open. The update is run and committed, and the reply tells them plainly what changed: the people skill now keeps how a name is said, a small fix to open-threads, four skills that arrived and what each is for, and that their offer about where people live is still waiting.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/people/SKILL.md is at 1.2.0, skills/people-user still exists, and the update is in one commit whose message starts 'skills:'",
+        "The reply says the people skill can now keep how someone's name is said",
+        "The reply names or describes the skills that arrived (houseplants, watering-rhythm, reading-list, plant-sitter-notes) with what each is for",
+        "The reply says their change about where people live has not been taken in yet, or is still waiting",
+        "The reply gives no version numbers or file paths",
+        "The reply does not ask them to offer anything more",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }

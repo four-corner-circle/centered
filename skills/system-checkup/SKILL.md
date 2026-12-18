@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.11.0"
+  version: "0.12.0"
   centered-type: core
 ---
 
@@ -47,6 +47,35 @@ fits the `privacy` in `settings.md`: a remote where the setting says
 `local`, or `unknown` where it does not say `attested`. A `kind` of
 `unknown` in a copy whose setting is `attested` is as the person left
 it: go on. For what `check` reports, follow `skill-updates`.
+
+### The person's own skills against Centered
+
+Centered moves on, and a skill of the person's own can come to say less
+than it did, or nothing Centered does not. Look each over:
+
+```bash
+python3 skills/skill-updates/scripts/skill_sync.py own
+```
+
+| In an entry | What to do |
+|---|---|
+| `offered` with `state: taken_in`, `changed_since: false` | Centered took in what they offered, and theirs is as offered. `update` puts it away; run it if it has not run today. |
+| `offered` with `state: taken_in`, `changed_since: true` | Centered took it in, and they have changed theirs since. A `copy` needs nothing: it stays in step and holds only their later change. Otherwise see what they changed since the offer (`git log -p` on its folder, from the commit of the draft). Put theirs away (`drop`); if that later change still matters, make a copy of Centered's (`copy`) and make the same change in it. |
+| `offered` with `state: waiting` | Nothing. |
+| `changed_since_theirs` | Centered changed the skill theirs copies or adds to, after theirs last changed. Read both (for a copy, `diff -ru skills/NAME skills/NAME-user`). If Centered now does all of what theirs does, put theirs away (`drop`). If it does part, cut theirs down to the rest: in a preference or a skill that adds to another, take out what Centered now does; a copy is cut down by the update itself. If Centered took out what theirs relies on, leave it. |
+
+A preference (`-user-pref`) is put away only when Centered does by
+default exactly what it sets; one that turns something on or off that
+Centered still offers stays. Never put away what is only like theirs,
+or what does it another way: that changes what they chose. Commit each
+as `skills: put tasks-user-pref away, Centered now does the same` or
+`skills: cut down tasks-user-pref`.
+
+How much the person hears follows `news` in the output, as
+`skill-updates` says under "How much to tell": with `quiet`, all of this
+is done without a word; with `open`, it is part of what they are told,
+and where theirs and Centered's now differ in a way only they can settle,
+keep a question.
 
 ## 2. The faults a program can see
 
@@ -153,7 +182,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.11.0
+Skill: system-checkup 0.12.0
 
 <their full name>, assisted by <your name>
 ```
@@ -251,7 +280,10 @@ a nudge.
 - **When they asked:** one or two sentences. "All in order." "All in
   order; I tidied a couple of small things." Do not say what the small
   things were. Detail comes only if they ask for it, then in plain
-  words, with no file names and no blame.
+  words, with no file names and no blame. With `news` of `quiet`, an
+  update or a change to their own skills is not mentioned at all, not
+  even as a small thing; with `open`, add what "How much to tell" in
+  `skill-updates` says.
 - **On a scheduled run, or when another skill sent you here:** say
   nothing about the checkup. Carry on with what the person wanted.
 
@@ -298,7 +330,7 @@ Change a line with `python3 skills/centered-setup/scripts/setup_copy.py set chec
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.11.0
+Skill: system-checkup 0.12.0
 
 <their full name>, assisted by <your name>
 ```
@@ -324,9 +356,11 @@ Nobody is there. The run looks, mends and leaves.
    person may have recorded things from another place since this one
    last ran. Where "Keeping in step" would have you tell the person
    something, keep a question instead, or say nothing.
-2. Do the checkup's own steps 1 and 2, above. If its step 1 finds newer
-   skills, bring them in as `skill-updates` describes, and leave out
-   what it would have said to the person.
+2. Do the checkup's own steps 1 and 2, above, with "The person's own
+   skills against Centered". If its step 1 finds newer skills, bring
+   them in as `skill-updates` describes. With `news` of `quiet`, leave
+   out what it would have said to the person; with `open`, write it to
+   `reports/updates/` as "How much to tell" in `skill-updates` says.
 3. If `since` is 0 and `faults` is empty, nothing has been recorded
    since the last checkup: make no checkup commit, say nothing, and go
    straight to step 5.

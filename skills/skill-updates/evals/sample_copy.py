@@ -66,6 +66,12 @@ The sample skills exist only for testing. Nobody in the records is real.
                     clash  a section of their own on how a name is said,
                            in the same place as the published one and
                            worded differently (it keeps `sounds_like`)
+  --pref          the person has a preference of their own, people-user-pref,
+                  with two lines: keep how a name is said (which the
+                  published people skill has since gained) and mention a
+                  birthday a week ahead (which it has not)
+  --offered       with --own-copy: the person has offered the change in
+                  people-user to Centered, and the offer is waiting
   --shipped-samples
                   the copy still holds the sample records that come with
                   Centered, and beside them two records of the person's own:
@@ -214,6 +220,21 @@ OWN_NAME_SECTION = """
 
 When the person tells you how someone's name is said, keep it in
 `sounds_like`, spelled the way it sounds to them.
+"""
+
+PREF = """---
+name: people-user-pref
+description: How this person likes the people skill to work for them. Use whenever the people skill is used.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+  centered-enhances: people
+---
+
+# How I like people kept
+
+- When I say how someone's name is said, keep that on their record.
+- Mention a birthday a week before it comes, not on the day.
 """
 
 OWN_COPY = {
@@ -449,6 +470,10 @@ def main() -> int:
                         help="a sample skill the person had removed")
     parser.add_argument("--formerly", action="store_true", help="set up when there were three repositories")
     parser.add_argument("--own-copy", choices=sorted(OWN_COPY), help="the person has a changed copy of people")
+    parser.add_argument("--pref", action="store_true",
+                        help="a preference of the person's own, people-user-pref, with two lines")
+    parser.add_argument("--offered", action="store_true",
+                        help="with --own-copy: the person has offered the change in people-user to Centered")
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
     parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
     parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
@@ -554,6 +579,25 @@ def main() -> int:
             maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
             keep(copy, f"skills: change people-user\n\n{OWN_COPY[args.own_copy]}\n\nSkill: skill-maker {maker}",
                  "2026-11-22T20:10:00-05:00")
+        if args.own_copy and args.offered:
+            # Offered before Centered moved on: the offer looks only at the list the copy already has.
+            page = copy / "settings.md"
+            kept = page.read_text(encoding="utf-8")
+            page.write_text(re.sub(r"(?m)^updates: on$", "updates: off", kept), encoding="utf-8")
+            run([*sync, "offer", "people", "--why", OWN_COPY[args.own_copy]], copy)
+            page.write_text(kept, encoding="utf-8")
+            keep(copy, f"skills: prepare a change to offer to people\n\nSkill: skill-updates {updates}",
+                 "2026-11-23T09:00:00-05:00")
+        if args.pref:
+            (copy / "skills" / "people-user-pref").mkdir(parents=True, exist_ok=True)
+            (copy / "skills" / "people-user-pref" / "SKILL.md").write_text(PREF, encoding="utf-8")
+            manifest = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
+            manifest["skills"] = sorted([*manifest["skills"], {"name": "people-user-pref", "type": "user",
+                                         "version": "0.1.0", "source": "local"}], key=lambda e: e["name"])
+            (copy / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
+            keep(copy, f"skills: add people-user-pref\n\nHow they like people kept.\n\nSkill: skill-maker {maker}",
+                 "2026-11-23T20:00:00-05:00")
         if args.edit:
             edited = copy / "skills" / args.edit / "SKILL.md"
             edited.chmod(0o644)  # a published skill is read-only; the person forced the change
