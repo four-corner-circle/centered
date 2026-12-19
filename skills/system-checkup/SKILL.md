@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.17.0"
+  version: "0.18.0"
   centered-type: core
 ---
 
@@ -122,7 +122,9 @@ What to look for:
 
 - **A detail nobody gave**, where the record or its commit shows it: a
   note says "early March" and the date field says the 5th; a commit
-  says "add Sam" and the record has a surname.
+  says "add Sam" and the record has a surname; a commit says "this
+  morning" and the line has a time of day. A marked best guess is the
+  one exception, below.
 - **One thing recorded twice**, in two tables or two files.
 - **Two answers to one question**, in one record or across two: a
   birthday that is the 12th in one place and the 21st in another.
@@ -141,6 +143,13 @@ What to look for:
 
 The commit message and the diff usually show what the person actually
 said. A guessed detail is taken out, not replaced with a better guess.
+
+**A marked best guess stays.** A line or record with `best_guess: true`
+was drafted, shown to the person and left to stand, as
+`plain-text-records` says: leave it exactly as it is. Without the mark, a
+guess is still a fault. The mark never covers what is never guessed: on
+pronouns, who someone is, a health reading, money or a printed number,
+take the guess out, mark and all.
 
 **Take out only what you can show was guessed.** Most details were said.
 A pronoun, a date or a surname with nothing beside it to contradict it
@@ -194,7 +203,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.17.0
+Skill: system-checkup 0.18.0
 
 <their full name>, assisted by <your name>
 ```

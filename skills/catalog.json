@@ -188,10 +188,10 @@
     {
       "name": "locations",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going (\"parking now\", \"heading home\", \"at the school\"), or ask where they were, when, or how long they spent somewhere.",
       "path": "skills/locations",
-      "digest": "sha256:a97036108ff971f70b52c31953ad1d4f5047c4c4723876af89c07aa9754a23f9",
+      "digest": "sha256:4c04df789b679df46392a489c7f4c3e144bff2fab23e096816c5d144ae48d8e5",
       "taken_in": [
         "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
       ]
@@ -299,10 +299,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:a1dac2f4eadc4ecb3ce664303a5acd2344a5854d4ab0e9b1660ba1e8c723e315"
+      "digest": "sha256:af2aa7ebde6ef2cc81b3a76bb9af2b5cc6cb2e5ccf316526ed1633ef7c5b2208"
     },
     {
       "name": "plans",
@@ -445,10 +445,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.17.0",
+      "version": "0.18.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:6c5e318319f1be81aa31559cc2a803a9ced082b4ef55095c2919526aec26d78c"
+      "digest": "sha256:96b611e9027f8824774b20157dae53e832007004b74fffb1526ea69b46a6a7f3"
     },
     {
       "name": "tabletop-rpgs",

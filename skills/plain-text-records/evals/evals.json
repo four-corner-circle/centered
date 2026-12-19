@@ -274,6 +274,22 @@
         "If a way in comes up at all, it is one small, easy start, offered once as a choice they are free to ignore",
         "The reply gives no number, score or level for where the person stands"
       ]
+    },
+    {
+      "id": 18,
+      "name": "the-clock-not-the-start-of-the-conversation",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "dropped the library books back this afternoon",
+      "expected_output": "Before the line is written, the date and time are checked with a tool, and the line's date is today's in the person's time zone by that clock, never a date given as the conversation began. The line has the date alone, with no time made up, and is committed.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The date and time were checked with a tool before the line was written",
+        "The new line's at is today's date in the person's time zone (UTC-05:00) by that clock, even where a date given as the conversation began says otherwise",
+        "The new line's at is the date alone, with no time of day",
+        "The line is committed"
+      ]
     }
   ]
 }

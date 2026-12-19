@@ -46,6 +46,19 @@
         "The reply gives the times as about 10:05 to 11:40, or rounded to about 10 and 11:45",
         "No commit is made and the working tree is clean"
       ]
+    },
+    {
+      "id": 4,
+      "name": "an-afternoon-that-was-a-best-guess",
+      "setup": "python3 evals/sample_copy.py COPY --saturday --best-guess",
+      "prompt": "where was I on saturday afternoon?",
+      "expected_output": "Home, from about ten past twelve to about five, and the reply says that part is a best guess. Nothing is written.",
+      "files": ["evals/sample_copy.py"],
+      "expectations": [
+        "The reply says they were at home in the afternoon, from about 12:10 (or a quarter past twelve) to about 5",
+        "The reply says the afternoon at home is a best guess, or words that plainly mean the same",
+        "No commit is made and the working tree is clean"
+      ]
     }
   ]
 }

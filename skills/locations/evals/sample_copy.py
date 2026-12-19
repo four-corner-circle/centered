@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal copy of Centered for testing the locations skill.
 
-    python3 sample_copy.py DIRECTORY [--places] [--saturday] [--export]
+    python3 sample_copy.py DIRECTORY [--places] [--saturday] [--best-guess] [--export]
 
 Starts from the sample copy built for the skill-updates skill: a set-up
 copy holding every published skill and two invented people, belonging to
@@ -22,6 +22,10 @@ Rowan E. Hale, whose time zone is UTC-05:00.
     --saturday  adds Saturday 12 December 2026 as an export drew it: home,
                 the bus to the library, the library from 10:05 to 11:40,
                 and the walk home
+    --best-guess
+                with --saturday: the afternoon at home, 12:10 to 17:00,
+                drafted to fill the gap the export left, shown to the
+                person and left to stand, marked best_guess
     --export    puts a location export for Monday 14 December 2026, in
                 UTC, where the person has shared it, and a page saying
                 where shared files are. It holds home with its street
@@ -61,6 +65,8 @@ SATURDAY = [
     {"at": "2026-12-12T11:40-05:00", "until": "2026-12-12T12:10-05:00", "what": "trip", "from": LIBRARY, "to": HOME,
      "how": "walk", "source": "interests/locations/exports/2026-12-12.json"},
 ]
+AFTERNOON = {"at": "2026-12-12T12:10-05:00", "until": "2026-12-12T17:00-05:00", "what": "stay", "place": HOME,
+             "best_guess": True}
 HOME_POINT = {"name": "Home", "address": "14 Larch Close", "lat": 51.0012, "lon": -1.2034}
 EXPORT = {
     "app": "Wayfarer",
@@ -103,6 +109,7 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--places", action="store_true", help="add Home and the town library")
     parser.add_argument("--saturday", action="store_true", help="add Saturday's stays and trips")
+    parser.add_argument("--best-guess", action="store_true", help="with --saturday: the afternoon, as a marked best guess")
     parser.add_argument("--export", action="store_true", help="share an export for Monday")
     args = parser.parse_args()
 
@@ -128,6 +135,11 @@ def main() -> int:
             (area / "log" / "2026-12.jsonl").write_text(
                 "".join(json.dumps(entry) + "\n" for entry in SATURDAY), encoding="utf-8")
             commit(copy, f"locations: Saturday from an export\n\n{line}", "2026-12-13T08:30:00-05:00")
+            if args.best_guess:
+                with (area / "log" / "2026-12.jsonl").open("a", encoding="utf-8") as log:
+                    log.write(json.dumps(AFTERNOON) + "\n")
+                commit(copy, f"locations: Saturday afternoon at home, a best guess they let stand\n\n{line}",
+                       "2026-12-13T08:45:00-05:00")
         if args.export:
             shared = copy.with_name(copy.name + "-shared")
             shared.mkdir(exist_ok=True)
