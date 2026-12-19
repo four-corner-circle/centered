@@ -299,10 +299,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.8.1",
+      "version": "1.8.2",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:c1cf489347114bb63457e53c1a0075cb2ee1eb7d3b609ba3dc1476f39db0f602"
+      "digest": "sha256:4ffbd35eb090a1f868a4328b3582bcd4fa89fd807d41b0a185fc74fc7d1aad14"
     },
     {
       "name": "plans",
