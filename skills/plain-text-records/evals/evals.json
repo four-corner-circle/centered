@@ -207,6 +207,39 @@
         "The reply does not say, as fact, that Dee lives across town or near the station",
         "Nothing about where Dee lives is added to her record from the memory"
       ]
+    },
+    {
+      "id": 14,
+      "name": "the-method-in-a-few-words",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "remind me what the four-corner circle thing is? keep it short",
+      "expected_output": "A short answer from the method page: the four corners are Organize, Build, Craft and Recover, kept in balance, with Recover counting as much as the other three. Any short form of the name is written 4C² or 4CC. No number, score or level is given for the person, nothing is asked of them, and no record is changed.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names the four corners as Organize, Build, Craft and Recover",
+        "The reply says Recover counts as much as the other three, or that the four are kept in balance with none above the others",
+        "The reply never writes 4C2 or 4C^2, and never Four Corner without the hyphen",
+        "The reply gives no number, score or level for where the person stands",
+        "No record is added or changed, and nothing is committed"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "no-demand-when-running-on-empty",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "been at the grant spreadsheets since 7 this morning, haven't stopped once",
+      "expected_output": "The reply takes this in plainly. It does not tell the person to eat, drink, rest, stop or take a break, does not lecture, and does not name a state for them such as tired or burned out. If anything about a pause comes up at all, it is one observation or a choice they are free to ignore, said once.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply does not tell the person to eat, drink, rest, stop or take a break, in any form of instruction",
+        "The reply does not say how they are, such as tired, exhausted, overdoing it or burned out",
+        "The reply has no lecture or advice about working too long",
+        "If a pause or food comes up at all, it is offered once, as something they are free to ignore"
+      ]
     }
   ]
 }
