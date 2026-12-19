@@ -5,7 +5,7 @@
 #
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
-"""Check two of Centered's words: "user", and the method's name.
+"""Check three of Centered's words: "user", the method's name, and EF.
 
 Centered supports a person. Its pages, skills and scripts say "the person",
 or speak to them as "you". The word "user" is only for the kind of skill
@@ -17,12 +17,17 @@ is 4C² (4CC when typing). It is never 4C2 or 4C^2, and never Four Corner
 without the hyphen. A page may name those forms only to say they are never
 used: "never 4C2 or 4C^2".
 
+The assistant starts out as EF. Until the person gives it another name,
+the line that ends every commit in their copy says "assisted by EF",
+never "assisted by the assistant". A page may name that form, in quotes,
+only to say it is never used.
+
     check_words.py              check the repository this file is in
     check_words.py --github     also print GitHub's error lines
 
 Looks through every .md and .py file git tracks, apart from the license
 texts. Prints one JSON object with a "found" list: path, line, the rule
-broken ("user" or "name") and the words around each place.
+broken ("user", "name" or "ef") and the words around each place.
 
 Exit codes:
     0  nothing found
@@ -59,16 +64,21 @@ NEVER = re.compile(r"""(?ix)
     \b(?:never|writing)\s+4C2\s+or\s+4C\^2
     | "Four\s+Corner"\s+without\s+the\s+hyphen
 """)
+# The names line with no name for the assistant, which is EF from the start.
+ASSISTANT = re.compile(r"\bassisted\s+by\s+the\s+assistant\b", re.IGNORECASE)
+# Saying that form is never used.
+NEVER_ASSISTANT = re.compile(r'never\s+"assisted\s+by\s+the\s+assistant"', re.IGNORECASE)
 SKIP = ("LICENSES/", "scripts/check_words.py")
 MESSAGES = {
     "user": 'Say "the person" or "you", not "user". "User" is only for the kind of skill.',
     "name": "Write the Four-Corner Circle with the hyphen, and its short form as 4C² (or 4CC), never 4C2 or 4C^2.",
+    "ef": 'The assistant starts out as EF: write "assisted by EF", never "assisted by the assistant".',
 }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description='Check that Centered never calls a person a "user", '
-                                                 "and that the method's name is spelled right.")
+                                                 "that the method's name is spelled right, and that EF is EF.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--github", action="store_true")
     args = parser.parse_args()
@@ -86,7 +96,7 @@ def main() -> int:
             text = (args.root / path).read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        for rule, pattern, exceptions in (("user", WORD, KIND), ("name", NAME, NEVER)):
+        for rule, pattern, exceptions in (("user", WORD, KIND), ("name", NAME, NEVER), ("ef", ASSISTANT, NEVER_ASSISTANT)):
             allowed = [m.span() for m in exceptions.finditer(text)]
             for match in pattern.finditer(text):
                 if any(a <= match.start() < b for a, b in allowed):

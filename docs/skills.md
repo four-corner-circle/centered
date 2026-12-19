@@ -91,6 +91,14 @@ own: a user skill, `centered-type: user`, a name ending in `-user`, and
 `AGENTS-user.md`, the retired page of standing instructions. `scripts/check_words.py` checks every change for any
 other use.
 
+## The assistant is EF
+
+The assistant starts out as EF, there to support the person's executive
+function, and keeps that name until the person gives it another. So a
+commit in a personal copy ends `<their full name>, assisted by EF` until
+then, never "assisted by the assistant", and every example and eval says
+the same. `scripts/check_words.py` checks every change for it.
+
 ## Names
 
 A skill's name:

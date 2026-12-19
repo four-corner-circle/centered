@@ -94,7 +94,7 @@
       "version": "0.6.0",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:29c324236c65b51bb038e4fc81b81084a7cdbfb5c6723061372c2b0d2e7f8632"
+      "digest": "sha256:5f127c9704bd0f6ef730b88669723d684b33c79900e7ccc94cdacaadeae6e8f8"
     },
     {
       "name": "fandoms",
@@ -110,7 +110,7 @@
       "version": "0.1.3",
       "description": "Keeps what a person eats and drinks, one line for each time they mention it, so they can look back without having kept a diary. Use this skill whenever the person mentions something they ate or drank (\"had eggs on toast\", \"just a coffee so far\", \"skipped lunch\"), shares a photo of a meal, corrects what they said they ate, or asks what they ate today, yesterday or over a stretch of time. It writes down what they said, asks nothing, and never judges a food or a day. It does not count calories or suggest what to eat; small skills that add those arrive when they are wanted.",
       "path": "skills/food",
-      "digest": "sha256:9347cea860f98259a9b07f05394b3e9ca0d36053cc7045195f8e87e13ec457e7"
+      "digest": "sha256:92a95ecde2ddfce0707fd0a22c12cee5c738ef0599b24c9d98e7038131a180b7"
     },
     {
       "name": "food-ideas",
@@ -191,7 +191,7 @@
       "version": "0.2.0",
       "description": "Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going (\"parking now\", \"heading home\", \"at the school\"), or ask where they were, when, or how long they spent somewhere.",
       "path": "skills/locations",
-      "digest": "sha256:4c04df789b679df46392a489c7f4c3e144bff2fab23e096816c5d144ae48d8e5",
+      "digest": "sha256:9b7092bd3504d25f1d15846eb045e35c228d5c55c9cbe672cc988562dd6fecee",
       "taken_in": [
         "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
       ]
@@ -218,7 +218,7 @@
       "version": "0.2.0",
       "description": "An interest template that keeps the films a person watches, as one interest or several such as horror or old musicals, one line for each time they mention watching one, so they can look back and answer \"have I seen that?\". Use this skill whenever the person mentions a film they watched (\"watched Casablanca last night\", \"we saw the new one at the cinema\", \"fell asleep halfway through\"), says what they thought of a film they saw, or asks what they have watched, when they saw something, or whether they have seen it before. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, cast or crew, ratings or recommendations.",
       "path": "skills/movies",
-      "digest": "sha256:f2ac659f23b9ad4c6d20b91855e3cdd409842a2d0fabcdacf290580040da87da"
+      "digest": "sha256:ace6392673ddf4519a9ca59cc20e104e14ede71f4c5ffdf96719fd5c6d96eb73"
     },
     {
       "name": "music",
@@ -226,7 +226,7 @@
       "version": "0.2.1",
       "description": "An interest template that keeps the music a person listens to, as one interest or several such as jazz or film scores, one line for each time they mention it, so they can look back and answer \"what was that album I had on all of last month?\". Use this skill whenever the person mentions music they heard or put on (\"had Kind of Blue on all week\", \"been listening to a lot of Nina Simone\", \"saw a band at the Old Fire Station on Saturday\"), says what they thought of a song, an album, an artist or a concert, or asks what they have been listening to, when they heard something, or what concerts they have been to. It writes down what they said, asks nothing and looks nothing up. It does not keep playlists, a list of what to hear next, facts about artists, ratings or recommendations.",
       "path": "skills/music",
-      "digest": "sha256:989cd3726a8fb5bd0ce6ac97ec9c88b5c5eb92d94247a8a305dfcccd3559618f"
+      "digest": "sha256:e90d98285e2b02b0ea447e8099be856009c92f160637b9980a375938375821d4"
     },
     {
       "name": "native-skill-discovery",
@@ -242,7 +242,7 @@
       "version": "0.6.1",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:026240ad91399749535cb490bf9509ec4c901a5172d8e8bab193cebfb65210af"
+      "digest": "sha256:f8d0ea3ff4676b7d69aeb4a73b9439ba8699de1cb0685f0739884e75503298ee"
     },
     {
       "name": "open-threads",
@@ -269,7 +269,7 @@
       "version": "0.5.1",
       "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own copy first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:7db893f4bac7a97721587afdc56075a40de6ee068192f82091cc4957d55927eb"
+      "digest": "sha256:ca8a7b5071f8b313194bb3b2c9b928221506da41a658a134f687aaa12774f561"
     },
     {
       "name": "people",
@@ -310,7 +310,7 @@
       "version": "0.3.0",
       "description": "Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time (\"Dee is coming round on the 19th\", \"dentist Thursday at 9\", \"we're away the first week of March\"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.",
       "path": "skills/plans",
-      "digest": "sha256:b2e293f308bb2118fd6183dc0dc8b1c04b88e6b6dc8c12977a10faef70e8fa48"
+      "digest": "sha256:ab2e770e4071c384b5467cac97c4fa4bd896f75aa7d607646edfd1d499e8955f"
     },
     {
       "name": "privacy-guard",
@@ -337,7 +337,7 @@
       "version": "0.1.1",
       "description": "Keeps the pulls a person feels - gaps between how things are now and how they could be, which tug at them or get in their way (\"the hall is always full of shoes\", \"I never get time to draw any more\") - in their own words, until a pull becomes work, closes on its own, or they let it go. Pull is a focus word, so when they bring you one for help, focus on it with them, now. Other systems call a pull a tension or an impediment. Use this skill whenever the person names something about how things are that bothers them, even in passing; brings you a pull, asks for help with one or says \"pull\" about something; speaks of one again; says one has sorted itself out or no longer matters; decides to do something about one; asks what is pulling at them; or sounds swamped, with a lot landing at once. Not for something they mean to do (a task), something unfinished with someone (an open thread), what happened today (the log), or a light wish for something new (a line in their records).",
       "path": "skills/pulls",
-      "digest": "sha256:da0a8d49c6507b1a4dca44849a19f52c9a85ee4cab7a2b7a85b9f92c46c42de8"
+      "digest": "sha256:9bc8f9213770a4085b25ac6181e511a26a66c07a0968804bff768a2adbe99295"
     },
     {
       "name": "puzzles",
@@ -393,7 +393,7 @@
       "version": "0.24.2",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:fceb4cce7dbb8ef74c6ace959d71d9bf0c38ebde54cd2aeb138e8469e08a1bbb"
+      "digest": "sha256:c4654c28b6d05952c747ae5cb5502aedea8569c91fe9b632967f91c41646e812"
     },
     {
       "name": "social-energy",
@@ -494,7 +494,7 @@
       "version": "0.3.0",
       "description": "Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do (\"I need to\", \"I should\", \"must remember to\", \"gotta\"), says one is urgent or important, or is not, says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what is urgent or matters most, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.",
       "path": "skills/tasks",
-      "digest": "sha256:734cb625c51bee95218b263cb29a803807daa0c49c209b20be6af7402bb451f6"
+      "digest": "sha256:eef4da377a471a016249e93dd55bf56accc03229e8e414e278e89d295f00ae1f"
     },
     {
       "name": "television",
@@ -510,7 +510,7 @@
       "version": "0.1.2",
       "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:c885461e1e496dd9890839f534ca14be35727454aac13dd7cfd99ebe2ce6a130",
+      "digest": "sha256:bd9c49b7b2433d36623e13048e7f5d0c7ffa54341457d60776e88a26c5439399",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]

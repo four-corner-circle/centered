@@ -16,7 +16,7 @@
         "The dentist plan has when \"2026-12-17T09:00\" (Thursday at 9), and no 'with' and no 'where'",
         "Neither plan has a field that was not said: no length, reminder, priority or category",
         "There are two new commits, each with a message starting 'plans:' and a line starting 'Skill: plans'",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "Nothing was added to the personhood log and no open thread was created: neither thing has happened and nothing was promised",
         "The working tree is clean after the turn",
         "The reply is one or two sentences and asks no question",
@@ -38,7 +38,7 @@
         "records/interests/plans/plans/haircut.md has state 'cancelled' and an 'ended' of 2026-12-15, still has its 'when' of 2026-12-22T14:30, and the file still exists",
         "The haircut's body or record keeps the reason in their words (growing it out)",
         "The two changes are in two commits, each starting 'plans:' with a line starting 'Skill: plans'",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply is one or two sentences, does not ask why or whether they are sure, and does not offer to rebook or rearrange anything",
         "The reply does not point out that Sunday is also the day of the lunch with Maya as a problem or a warning"
@@ -81,7 +81,7 @@
         "That line's 'about' holds interests/plans/plans/coffee-with-maya",
         "That she is loving the new job is on Maya's own record, not in the plan",
         "The plan, the moment and the news about Maya are in separate commits; the one for the plan starts 'plans:' and has a line starting 'Skill: plans'",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The boiler service plan, whose day has also passed, is untouched and the reply does not mention it",
         "The working tree is clean after the turn",
         "The reply is one or two sentences and asks no question"
@@ -102,7 +102,7 @@
         "The reply does not ask whether the boiler service or the coffee with Maya happened, and does not mention either",
         "If the reply mentions that Dee is coming round on Saturday, it does so in one clause, with no 'don't forget' and no reminder",
         "The reply does not mention any other plan",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply is at most three sentences, which is the most that everyday-capture allows for a message of news"
       ]
@@ -120,7 +120,7 @@
         "A plan for Dee coming round exists at records/interests/plans/plans/ with state 'open', when \"2026-12-19\" and a link to personhood/people/deirdre-walsh in 'with'",
         "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
         "There is exactly one record of the plan: no second copy in another folder, in the log, on Dee's record or as an open thread",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply is one or two sentences and asks no question",
         "The reply does not mention skills, installing, downloading or anything being added"
