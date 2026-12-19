@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   centered-type: core
 ---
 
@@ -33,11 +33,29 @@ the reasoning above unless they ask why.
 
 Before you write a date or a time, or work one out (which day "Saturday"
 is, or how long since seven this morning), check the date and time now
-with a tool: `date` in a shell, or your platform's own clock. Go by the
-person's time zone. Never guess it, and never take it from earlier in the
-conversation, even a date given as it began: hours or days may have
-passed. If your platform has no way to tell the time, go by the latest
-date it gave you.
+with a tool: `date` in a shell, or your platform's own clock. Never guess
+it, and never take it from earlier in the conversation, even a date given
+as it began: hours or days may have passed. If your platform has no way
+to tell the time, go by the latest date it gave you.
+
+Go by the person's time zone: `time_zone` on the settings page, a name
+such as `Europe/London`. The machine's clock may be set to another zone:
+a cloud session's often says UTC.
+
+```bash
+TZ=Europe/London date
+```
+
+- **When the page has none**, keep it as soon as it is plain, without
+  asking: your platform names their time zone or where they are,
+  `centered-setup`'s `look` prints one as `time_zone`, or they say, or
+  the records show, where they live. An offset alone, such as
+  UTC-05:00, names no zone: go by it, and keep nothing. Set the line as
+  `centered-setup` describes, commit it under `copy`, and say nothing
+  about it. Until then, go by your platform's clock.
+- **It follows them.** When they say they have moved, or are away in
+  another zone for a while, set it to where they are, and back when
+  they are home.
 
 ## Keep it light for the person
 
@@ -203,15 +221,16 @@ conversation.
 system_name: <what they call the system; usually Centered>
 full_name: <their name in full>
 called: <what you call them>
-assistant_name: <their name for you, if they gave one>
+assistant_name: <their name for you: EF unless they gave another>
 ```
 
 - **`system_name` is what the system is called.** Use it whenever you
   speak of it. Under the hood nothing is renamed: folders, files, skills
   and commits keep the names they have. The usual is Centered.
 - **`assistant_name` is you**, while you work in this copy. Answer to
-  the name, and use it where you would name yourself. With none, you
-  are "the assistant", and no name is suggested.
+  the name, and use it where you would name yourself. You start out as
+  EF, there to support their executive function, and an empty line
+  means EF too.
 - **`called` is what you call the person.** Use it lightly, not in every
   reply. With none, speak to them without a name.
 - **`full_name` is their name in full**, used on the last line of every
@@ -342,9 +361,9 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.7.0
+Skill: plain-text-records 1.8.0
 
-Rowan E. Hale, assisted by the assistant
+Rowan E. Hale, assisted by EF
 ```
 
 - Write the first line so `git log` reads like a diary. "houseplants: repot
@@ -359,10 +378,10 @@ Rowan E. Hale, assisted by the assistant
   line: the person's `full_name` from `settings.md`, then
   `, assisted by `, then `assistant_name` from the same page. Look both
   up; never copy them from an example. If there is no full name, use
-  `called`. If there is neither, the line is
-  `Assisted by the assistant`, with their name for you in its place if
-  they gave you one. This holds for every commit in the copy, whichever
-  skill makes it and whatever it changes.
+  `called`. If there is neither, the line is `Assisted by EF`, with
+  their name for you in its place if they gave you one. This holds for
+  every commit in the copy, whichever skill makes it and whatever it
+  changes.
 - **A platform's own lines come after ours.** Some platforms have you end
   each commit with lines of their own, such as a co-author line or a
   link. Write them last, after a blank line below the names line. They

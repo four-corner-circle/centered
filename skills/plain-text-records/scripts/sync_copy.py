@@ -92,6 +92,7 @@ import os
 import re
 import subprocess
 import sys
+import zoneinfo
 from pathlib import Path
 
 PUBLISHED_TYPES = {"core", "interest", "shared"}
@@ -141,7 +142,7 @@ def names_line(copy: Path) -> str:
     settings page; a copy from before they moved there has them in about-me
     and the word list."""
     full = called = ""
-    agent = "the assistant"  # what the assistant is when the person gave it no name
+    agent = "EF"  # the assistant starts out as EF, until the person gives it another name
     page = copy / "settings.md"
     lines = dict(re.findall(r"^([a-z_]+):[ \t]*(.*)$", page.read_text(encoding="utf-8"), re.M)) if page.is_file() else {}
     if "system_name" in lines:
@@ -173,6 +174,20 @@ def names_line(copy: Path) -> str:
                 agent = str(entry["word"])
     person = full or called
     return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
+
+
+def their_today(copy: Path) -> datetime.date:
+    """Today where the person is: in the time zone on their settings page,
+    or by the machine's own clock when none is kept."""
+    page = copy / "settings.md"
+    text = page.read_text(encoding="utf-8") if page.is_file() else ""
+    found = re.search(r"^time_zone:[ \t]*(\S+)[ \t]*$", text, re.MULTILINE)
+    if found:
+        try:
+            return datetime.datetime.now(zoneinfo.ZoneInfo(found.group(1))).date()
+        except (zoneinfo.ZoneInfoNotFoundError, ValueError):
+            pass
+    return datetime.date.today()  # no time zone kept
 
 
 def skill_version(copy: Path) -> str:
@@ -457,7 +472,7 @@ def main() -> int:
             raise GitFailed("the copy is not on a branch")
         result["branch"] = branch
         upstream = f"refs/remotes/{remote}/{branch}"
-        today = datetime.date.today().isoformat()
+        today = their_today(copy).isoformat()
 
         def has(ref: str) -> bool:
             return git(copy, "rev-parse", "--verify", "--quiet", ref, check=False).returncode == 0

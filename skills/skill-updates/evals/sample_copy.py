@@ -16,6 +16,7 @@
                            [--removed SKILL] [--formerly] [--own-copy aside|in|clash]
                            [--shipped-samples] [--newer-page] [--edit-page] [--own-page]
                            [--remote kept|new|gone] [--elsewhere newer|both|clash]
+                           [--time-zone NAME]
 
 Two folders are made, and a third with --remote:
 
@@ -469,7 +470,7 @@ def commit(root: Path, message: str, date: str) -> None:
 
 def keep(copy: Path, message: str, date: str) -> None:
     """A commit in the set-up copy, ending with the names line as every one does."""
-    commit(copy, f"{message}\n\n{FULL_NAME}, assisted by the assistant", date)
+    commit(copy, f"{message}\n\n{FULL_NAME}, assisted by EF", date)
 
 
 def main() -> int:
@@ -504,6 +505,7 @@ def main() -> int:
     parser.add_argument("--own-page", action="store_true", help="the person has an AGENTS-user.md of their own")
     parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the copy has a remote")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
+    parser.add_argument("--time-zone", help="the person's time zone, kept on the settings page at setup")
     args = parser.parse_args()
     if args.elsewhere:
         if args.shipped_samples or args.remote not in (None, "kept"):
@@ -549,7 +551,8 @@ def main() -> int:
         # Set the copy up with its own setup script, then point it at the samples.
         run(
             [sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted", "--updates", "on",
-             "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED],
+             "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
+             *(["--time-zone", args.time_zone] if args.time_zone else [])],
             copy,
         )
         subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "sources", f"../{sources.name}/centered"], cwd=copy, check=True, capture_output=True)
