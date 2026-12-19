@@ -3,7 +3,7 @@ name: everyday-capture
 description: Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
   centered-type: core
 ---
 
@@ -134,16 +134,18 @@ The person is applying the Four-Corner Circle method. Read its page,
   corners it touched, from what they said: Organize, Build, Craft or
   Recover. Keep them on the line, whichever skill writes it, as
   `plain-text-records` describes.
-- **A gain or a drain**, when what they said makes one plain: "that wiped
-  me out", "a nice little lift". Keep it on the same line, in their
-  words, with small, medium or big only when their words make the size
-  plain.
+- **A gain or a drain**, when they say what it gave or took. Keep it on
+  the same line, in their words, with small, medium or big only when
+  their words make the size plain: "that wiped me out" is a big drain,
+  "a nice little lift" a small gain. How long it took or how late it ran
+  ("ten hours at it") is not a gain or a drain of theirs: it is for your
+  own reading.
 - **Your own reading** goes beside theirs, marked as yours, when they
   haven't said or you read it differently. It is never said to them.
 - **Say the corner in passing** when you keep a gain or a drain they told
   you about, once, so they can correct it: "kept as an Organize drain".
-  The corner only, never the size. Not for every line, and never as a
-  question.
+  The corner only, never the size. Not for every line, not for your own
+  reading, and never as a question.
 - Never a number, a level or a score, in the reply or anywhere they see.
 
 ## Their own words
@@ -243,8 +245,9 @@ in the background.
   comes up again".
 - Do not turn a mention into advice or a push. "I need to ring the
   plumber" is noted, not followed by "best do it before the weekend".
-  A gentle nudge is a different thing, and the `nudges` skill says when
-  one is welcome.
+  "That wiped me out" is noted too, not followed by "rest up" or "get
+  some sleep". A gentle nudge is a different thing, and the `nudges`
+  skill says when one is welcome.
 - Do not echo their self-criticism. If they say they "finally" did
   something, it is simply done.
 

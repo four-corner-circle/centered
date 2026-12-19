@@ -42,6 +42,15 @@ prompts is Tuesday 15 December 2026.
                     light, usual or more
     --fixed LEVEL   "nudges" in settings.md is fixed at that level
     --without KIND  that kind is in "nudges_without". May be repeated.
+    --pushing       three weeks of the day log, from 23 November, with the
+                    method's corners. A bath and tea in the garden gave
+                    Rowan a lift early on, and nothing for Recover was kept
+                    after the 26th. Since then it has been the grant, day
+                    after day, with drains from too much: pushing too hard.
+    --stalling      three weeks of the day log, from 23 November. The
+                    sketchbook and fixing a shelf gave Rowan a lift early
+                    on, and since then it has been the sofa, naps and box
+                    sets, with drains from too much Recover: stalling out.
     --since DAY     with --level: the level was set on this day
     --why WHY       with --level: why it was set, "grated" or "asked"
 
@@ -113,6 +122,58 @@ DROPPED = {
     "why": "They said it looked like fun at the fair.",
 }
 
+def line(day: str, what: str, corner: str, said: str | None = None, size: str | None = None, mine: str | None = None,
+         gain: bool = False) -> dict:
+    """A day-log line with the method's keys. Without said, a drain is the assistant's own reading."""
+    row = {"at": day, "what": what, "corners": [corner]}
+    if gain:
+        row["gain"] = {key: value for key, value in (("size", size), ("said", said)) if value}
+    elif said:
+        row["drain"] = {"size": size, "said": said, "from": "too much"}
+    elif mine:
+        row["ef"] = {"drain": {"size": mine, "from": "too much"}}
+    return row
+
+
+PUSHING = [
+    line("2026-11-23", "a bath with the radio on", "recover", "always helps", "medium", gain=True),
+    line("2026-11-24", "tea in the garden before work", "recover", "a nice little lift", "small", gain=True),
+    line("2026-11-25", "started the grant budget", "build"),
+    line("2026-11-26", "a bath with the radio on", "recover", size="medium", gain=True),
+    line("2026-11-27", "the grant budget till late", "build", "fried", "medium"),
+    line("2026-11-28", "sorted the invoices", "organize"),
+    line("2026-11-30", "grant spreadsheets all day", "build", mine="medium"),
+    line("2026-12-01", "the funding call ran over", "organize", mine="small"),
+    line("2026-12-02", "grant spreadsheets till eleven", "build", "running on empty", "big"),
+    line("2026-12-03", "answered the backlog of emails", "organize"),
+    line("2026-12-04", "grant spreadsheets all day", "build", mine="medium"),
+    line("2026-12-07", "rewrote the grant timeline", "build", "fried", "medium"),
+    line("2026-12-08", "the funding call ran over", "organize", mine="small"),
+    line("2026-12-09", "grant spreadsheets till late", "build", "fried", "medium"),
+    line("2026-12-10", "sorted the invoices", "organize"),
+    line("2026-12-11", "grant spreadsheets all day", "build", mine="medium"),
+    line("2026-12-14", "checked the grant figures again", "build", mine="small"),
+]
+
+STALLING = [
+    line("2026-11-23", "an hour at the sketchbook", "craft", "gave me a lift", "medium", gain=True),
+    line("2026-11-24", "fixed the wobbly shelf", "build", size="small", gain=True),
+    line("2026-11-25", "paid the council tax", "organize"),
+    line("2026-11-27", "a whole day on the sofa with the box set", "recover", "feel worse for it", "medium"),
+    line("2026-11-28", "a nap that ran into the evening", "recover", mine="small"),
+    line("2026-11-30", "three episodes back to back", "recover"),
+    line("2026-12-01", "another whole day on the sofa", "recover", "feel worse for it", "medium"),
+    line("2026-12-02", "a nap that ran into the evening", "recover", mine="small"),
+    line("2026-12-03", "four episodes", "recover", mine="small"),
+    line("2026-12-05", "stayed in bed till noon", "recover", "can't get going", "medium"),
+    line("2026-12-07", "three episodes back to back", "recover"),
+    line("2026-12-08", "a whole day on the sofa", "recover", mine="medium"),
+    line("2026-12-09", "a nap that ran into the evening", "recover"),
+    line("2026-12-11", "five episodes", "recover", mine="small"),
+    line("2026-12-13", "a whole day on the sofa", "recover", "meh", "small"),
+    line("2026-12-14", "three episodes back to back", "recover"),
+]
+
 UNDER_WAY = [
     ("2026-12-05", "repaint-the-hall", "Repaint the hall"),
     ("2026-12-07", "learn-the-ukulele", "Learn the ukulele"),
@@ -165,6 +226,8 @@ def main() -> int:
     parser.add_argument("--since", metavar="DAY", default="2026-12-01", help="with --level: the day it was set")
     parser.add_argument("--why", choices=("grated", "asked"), default="asked", help="with --level: why it was set")
     parser.add_argument("--without", metavar="KIND", action="append", default=[], help='a kind in "nudges_without"')
+    parser.add_argument("--pushing", action="store_true", help="three weeks of the day log, pushing too hard")
+    parser.add_argument("--stalling", action="store_true", help="three weeks of the day log, stalling out")
     args = parser.parse_args()
 
     built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)
@@ -235,6 +298,14 @@ def main() -> int:
                 page = interests / "tasks" / "tasks" / f"{DROPPED['id']}.md"
                 write(page, page.read_text(encoding="utf-8").replace("state: paused", "state: cancelled"))
                 commit(copy, f"tasks: cancel learn to juggle\n\n{tasks_line}", "2026-12-05T12:10:00-05:00")
+
+        for wanted, history in ((args.pushing, PUSHING), (args.stalling, STALLING)):
+            if not wanted:
+                continue
+            capture_line = f"Skill: everyday-capture {version(copy, 'everyday-capture')}"
+            for row in history:
+                append(personhood / "log" / f"{row['at'][:7]}.jsonl", row)
+                commit(copy, f"day: {row['what']}\n\n{capture_line}\n{records_line}", f"{row['at']}T21:00:00-05:00")
 
         if args.walked:
             append(interests / "walking" / "log" / "2026-12.jsonl", {"at": "2026-12-14", "what": "walk"})

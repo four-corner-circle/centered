@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.20.0",
+      "version": "0.21.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:63ffb64e96e33aa4638c6789dad03ee3f8d433f9b5652e0b1113728111c45431"
+      "digest": "sha256:d25f7d19409bdb1211893b5e1dce27c6685c13f8048f2db37af1d67f5c39c404"
     },
     {
       "name": "collecting",
@@ -91,10 +91,10 @@
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:6454e42205b8cbd57b2958e3877232090e8714d1cfc2ac1b1472b01922ebac09"
+      "digest": "sha256:0223e4352eb9250ddbd9ce54d7307300da61f2c668310f53147ee635fe5fd2aa"
     },
     {
       "name": "fandoms",
@@ -239,10 +239,10 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.5.5",
-      "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to something that was helping them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when the person says they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
+      "version": "0.6.0",
+      "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:04725f6aa0d007763ff762be71d7053a58b706af7891385688127565020c091f"
+      "digest": "sha256:4e9347663c04b33e1342f12257a9a08c0ce172a26efde36191648728db20f1ef"
     },
     {
       "name": "open-threads",
