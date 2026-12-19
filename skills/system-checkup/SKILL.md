@@ -122,7 +122,9 @@ What to look for:
 
 - **A detail nobody gave**, where the record or its commit shows it: a
   note says "early March" and the date field says the 5th; a commit
-  says "add Sam" and the record has a surname.
+  says "add Sam" and the record has a surname; a commit says "this
+  morning" and the line has a time of day. A marked best guess is the
+  one exception, below.
 - **One thing recorded twice**, in two tables or two files.
 - **Two answers to one question**, in one record or across two: a
   birthday that is the 12th in one place and the 21st in another.
