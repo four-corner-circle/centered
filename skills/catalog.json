@@ -523,10 +523,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:d10251a69a1113a2dc27399747a1ac9733841d08c8cb59bc453c45f582e3cd3d",
+      "digest": "sha256:bfca80a86ef2aaa04d11759f505f71c343108922559ab480aa431e326153bbc3",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]
