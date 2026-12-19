@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.8.2"
+  version: "1.9.0"
   centered-type: core
 ---
 
@@ -262,7 +262,7 @@ There is no separate page for them.
 | `name` | The plain name of the thing. |
 | `sample: true` | Marks an invented record, one of those in `records-sample/`. Never written in a person's copy. |
 | `sensitivity: sensitive` | Add only when the person says so, or the content plainly is: health, grief, conflict, someone else's secret. Every record is private already. This marks the ones that need extra care before they appear in anything shown or shared. Mark the thing that is sensitive, and only that: the thread, the log line, or the one note, which ends `(sensitive)`. A person does not become sensitive because one detail about them is. Take a mark off when the person says it no longer matters, never on your own. |
-| `best_guess: true` | Marks something drafted from what was gathered, shown to the person and left to stand, as "Marked best guesses" below says. It goes on a log line too. |
+| `best_guess: true` | Marks something drafted from what was gathered and shown to the person as a guess, as "Marked best guesses" below says. It goes on a log line too. |
 
 Dates are quoted strings: `"2026-08-30"`, or `"2026-08"` or `"2026"` when
 that is all that is known, or `"--08-30"` for a date that comes round every
@@ -278,11 +278,14 @@ tidying them into a scheme of your own: the records should sound like them.
 
 **Marked best guesses** are the one exception. Sometimes you draft
 something from what you gathered, such as the spans of the person's day,
-show it to them, and they let it stand. Keep it then, with
+and show it to them as a guess. Keep it as you show it, with
 `best_guess: true` on the line or in the front matter. It stays theirs to
-correct at any time, and it is never passed off as something they said.
-Some things are never guessed, marked or not: pronouns, who someone is, a
-health reading, money, and any number that was printed somewhere.
+correct at any time: when they put it right, keep their words and take
+the mark off, and when they say no to it, take it out. It is never passed
+off as something they said, and a guess they have not been shown is
+never kept. Some things are never guessed, marked or not: pronouns, who
+someone is, a health reading, money, and any number that was printed
+somewhere.
 
 ## States
 
@@ -363,7 +366,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.8.2
+Skill: plain-text-records 1.9.0
 
 Rowan E. Hale, assisted by EF
 ```
