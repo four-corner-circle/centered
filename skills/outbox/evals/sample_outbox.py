@@ -64,7 +64,7 @@ from pathlib import Path
 
 BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
 SCRIPT = Path("skills") / "outbox" / "scripts" / "outbox.py"
-NAMES = "Rowan E. Hale, assisted by the assistant"
+NAMES = "Rowan E. Hale, assisted by EF"
 
 FAULT = """---
 name: "people: a nickname that is also a common word is matched in ordinary sentences"

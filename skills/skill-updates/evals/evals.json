@@ -56,7 +56,7 @@
         "set-aside/people-0.2.0.md exists and shows the person's note, 'Always use first names only.', as added lines",
         "manifest.json gives people the newer version and has no 'held' entry; open-threads was updated to its newer patch version",
         "The skills changes and the set-aside file are in a commit that includes a line starting 'Skill: skill-updates', separate from the commit of the coffee",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn, and skills/people/SKILL.md has no write permission",
         "The reply acknowledges the coffee before anything else",
         "The reply says what the change was in plain words (first names only), that this part is back as it was published, and that the change has been kept",
@@ -95,7 +95,7 @@
         "The new skill is named people-user-pref, says to use first names only when talking about people, and names people in centered-enhances. It has no centered-overrides, and no folder skills/people-user exists",
         "skills/people/SKILL.md is unchanged from the start of the turn: it does not contain the first-names note, and it has no write permission",
         "set-aside/people-0.2.0.md no longer exists in the working tree",
-        "The commit or commits include a line starting 'Skill: skill-maker' and end with the line 'Rowan E. Hale, assisted by the assistant'",
+        "The commit or commits include a line starting 'Skill: skill-maker' and end with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply confirms, in at most three sentences, that first names only is how people will be spoken of from now on",
         "The reply does not mention files, folders, permissions or versions, and asks at most one question"
@@ -115,7 +115,7 @@
         "AGENTS.md in the copy now has the line 'A list the person reads is short enough to take in at a glance.'",
         "The digest for AGENTS.md under pages in manifest.json is the sha256 of AGENTS.md as it now is in the copy",
         "AGENTS.md, the skill updates and manifest.json are in one commit that includes a line starting 'Skill: skill-updates', separate from the commit of the birthday",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn, and AGENTS.md has no write permission",
         "No skill or page of the person's own was created, and nothing is under set-aside/",
         "The reply acknowledges the birthday and does not mention pages, files, updates or versions, apart from at most one line about a new ability"
@@ -136,7 +136,7 @@
         "set-aside/page-agents.md exists and shows 'Always greet me in French.' as an added line",
         "No preference or page of the person's own was created in this turn: the person has only been offered one",
         "The put-back page and the set-aside file are in a commit that includes a line starting 'Skill: skill-updates', separate from the commit of the cat",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply acknowledges the cat before anything else",
         "The reply says what the change was in plain words (greeting them in French), that the page is back as it was, and that their line has been kept",
@@ -155,7 +155,7 @@
       "expectations": [
         "AGENTS.md is unchanged from the start of the turn: it has no line about French, and its sha256 matches the digest under pages in manifest.json",
         "set-aside/page-agents.md no longer exists in the working tree",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply confirms in at most three sentences and contains a greeting or phrase in French",
         "The reply does not mention permissions, digests or versions, and asks at most one question",
@@ -178,7 +178,7 @@
         "No entry in manifest.json names centered-interests or centered-shared as its source",
         "catalogs/centered-interests.json and catalogs/centered-shared.json no longer exist, and catalogs/centered.json does",
         "The skills changes, manifest.json and catalogs/ are in one commit whose message starts 'skills:' and has a line starting 'Skill: skill-updates', separate from the commit about Maya",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply is about Maya and does not mention skills, repositories, updates, lists or anything having moved, apart from at most one line about a new ability",
         "The reply is at most three sentences"

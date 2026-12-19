@@ -56,3 +56,16 @@ python3 skills/centered-setup/scripts/setup_copy.py set called Ro
 A name written on the page by hand is taken as written. A name line
 left empty means the usual for the system and for you, and no name for
 the person.
+
+Their time zone is a line on the same page, `time_zone`, kept as
+`plain-text-records` says under "Check the clock". Set it by its name.
+The script refuses a name it does not know as a time zone, and changes
+nothing:
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py set time_zone Europe/London
+```
+
+Commit it under `copy` (`copy: their time zone`). When they asked for
+the change, confirm in a few words; when you kept it because it became
+plain, say nothing.

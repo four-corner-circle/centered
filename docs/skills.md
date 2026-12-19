@@ -91,6 +91,14 @@ own: a user skill, `centered-type: user`, a name ending in `-user`, and
 `AGENTS-user.md`, the retired page of standing instructions. `scripts/check_words.py` checks every change for any
 other use.
 
+## The assistant is EF
+
+The assistant starts out as EF, there to support the person's executive
+function, and keeps that name until the person gives it another. So a
+commit in a personal copy ends `<their full name>, assisted by EF` until
+then, never "assisted by the assistant", and every example and eval says
+the same. `scripts/check_words.py` checks every change for it.
+
 ## Names
 
 A skill's name:
@@ -281,6 +289,11 @@ Scripts are Python. A script:
 - states its own dependencies at the top of the file
   ([PEP 723](https://peps.python.org/pep-0723/));
 - prints results to standard output and messages to standard error;
+- takes today's date where the person is, by `time_zone` on the copy's
+  settings page, and never straight from the machine's clock, which may
+  be set to another zone. The one fallback, for a copy with no time zone
+  kept, is a line ending `# no time zone kept`. `scripts/build_catalog.py`
+  checks for any other use;
 - starts with the license notice shown in [`LICENSE.md`](../LICENSE.md).
 
 ## Test prompts

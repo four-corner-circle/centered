@@ -52,6 +52,10 @@ from pathlib import Path
 import yaml
 
 CATALOG_VERSION = "1"
+# Today's date or time by the machine's own clock, and the mark on the one
+# line where a script may fall back to it.
+MACHINE_CLOCK = re.compile(r"\b(?:date|datetime)\.(?:today|now)\(\s*\)|\btime\.localtime\(\s*\)")
+NO_TIME_ZONE = "# no time zone kept"
 ALLOWED_FRONTMATTER = {
     "name",
     "description",
@@ -213,6 +217,20 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
                 f"{path.relative_to(skill_dir).as_posix()}: only "
                 f"{', '.join(sorted(ALLOWED_SUFFIXES))} files are allowed"
             )
+
+    # A script takes today's date where the person is, by the time zone on
+    # their settings page. The machine's clock may be set to another zone,
+    # so it is only the fallback for a copy with none kept, and says so.
+    for path in files:
+        shown = path.relative_to(skill_dir).as_posix()
+        if not (shown.startswith("scripts/") and path.suffix == ".py"):
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if MACHINE_CLOCK.search(line) and not line.rstrip().endswith(NO_TIME_ZONE):
+                problems.append(
+                    f"{shown}, line {number}: today's date comes from the machine's clock; "
+                    f"go by time_zone on the settings page, as docs/skills.md says under Scripts"
+                )
 
     if problems:
         return None, problems

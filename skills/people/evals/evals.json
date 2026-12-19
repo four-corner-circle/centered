@@ -273,6 +273,25 @@
         "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 16,
+      "name": "a-circle-of-their-own",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "Maya and Sam Pereira have started a book club with me, we're calling it the page turners",
+      "expected_output": "The new group is one circle word, the same on Maya's record and on Sam Pereira's, beside the circles they already had. No record is made for the person themself, and nothing is kept as a circle of the method: a book club is a group of people, not the person and EF coming together. It is committed, and the reply is brief.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/personhood/people/maya-okafor.md has 'family' and one new circle word for the book club in its circles",
+        "Sam Pereira's record has 'work' and the same new circle word in its circles",
+        "No record with 'myself' in its to_me was made",
+        "No line anywhere under records/ has a 'what' of 'circle', 'first-circle' or 'last-circle'",
+        "The change is committed, with a line starting 'Skill: people'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and asks no question"
+      ]
     }
   ]
 }

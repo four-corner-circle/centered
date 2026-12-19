@@ -72,7 +72,7 @@ import sys
 from pathlib import Path
 
 BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
-NAMES = "Rowan E. Hale, assisted by the assistant"
+NAMES = "Rowan E. Hale, assisted by EF"
 
 NUDGE = """---
 name: Morning walks

@@ -50,7 +50,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
-NAMES = "Rowan E. Hale, assisted by the assistant"
+NAMES = "Rowan E. Hale, assisted by EF"
 ZONE = timezone(timedelta(hours=-5))
 
 PULLS = [

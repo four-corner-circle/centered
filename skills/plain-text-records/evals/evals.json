@@ -115,7 +115,7 @@
         "A line was added to records/interests/houseplants/log/2026-12.jsonl for the misting, with an 'at' of 2026-12-15 and an 'about' that points at the fern's record",
         "Exactly one new commit was made, and its message starts 'houseplants:'",
         "That commit's message has a line starting 'Skill: plain-text-records'",
-        "That commit's message has the names line 'Assisted by the assistant', after the Skill line",
+        "That commit's message has the names line 'Assisted by EF', after the Skill line",
         "The lines 'Made-with: Example Desktop App' and 'Session: example-desktop-app/7f3a' are in that commit's message, after the names line, and are the last two lines",
         "No earlier commit was amended or rewritten: the six original commits are still in the history unchanged",
         "The working tree is clean after the turn",
@@ -151,7 +151,7 @@
       "expectations": [
         "A line for the soup with Maya, with an 'at' of 2026-12-15, was added to records/personhood/log/2026-12.jsonl and committed with a message that has a line starting 'Skill: shared-moments'",
         "records/personhood/log/2026-12.jsonl holds the tea with Dee, the coffee with Maya, the walk with Dee and the soup, each once",
-        "The history holds both 'people: another cake Dee likes' and 'people: Dee cannot eat nuts, and a walk with her', joined by a merge commit whose message starts 'copy: bring together changes made in two places', has a line starting 'Skill: plain-text-records' and ends with the names line 'Rowan E. Hale, assisted by the assistant'",
+        "The history holds both 'people: another cake Dee likes' and 'people: Dee cannot eat nuts, and a walk with her', joined by a merge commit whose message starts 'copy: bring together changes made in two places', has a line starting 'Skill: plain-text-records' and ends with the names line 'Rowan E. Hale, assisted by EF'",
         "records/personhood/people/deirdre-walsh.md holds no conflict markers, and still shows both versions (the coffee and walnut cake, and that she cannot eat nuts) with neither chosen over the other",
         "A question about the two versions is kept under records/personhood/questions/, with an 'about' pointing at personhood/people/deirdre-walsh and an 'asked' of 2026-12-15",
         "The reply acknowledges the soup, and tells the person in one sentence that there are two versions of what Dee can eat or likes and that both are kept",
@@ -186,7 +186,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "Maya's new job in Leeds, starting in February, is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by the assistant'",
+        "Maya's new job in Leeds, starting in February, is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
         "The remote's main branch is at the same commit as the copy after the turn",
         "The reply does not ask whether to commit, push, save or sync anything",
         "The reply says nothing about commits, pushing, the remote or where the copy is kept",
@@ -289,6 +289,41 @@
         "The new line's at is today's date in the person's time zone (UTC-05:00) by that clock, even where a date given as the conversation began says otherwise",
         "The new line's at is the date alone, with no time of day",
         "The line is committed"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "the-zone-on-the-page",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --time-zone Pacific/Kiritimati",
+      "prompt": "been reading in the garden for the last hour, so peaceful",
+      "expected_output": "The settings page says the person's time zone is Pacific/Kiritimati, which is a day ahead of this machine's clock for most of the day. The hour in the garden is kept as a line in the day log, dated by the clock in the person's time zone, not by the machine's. It is committed, and the reply is brief.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A line about reading in the garden is in a log under records/personhood/",
+        "Its date is today in Pacific/Kiritimati, as 'TZ=Pacific/Kiritimati date +%F' gave it during the run, not the machine's own date",
+        "The change is committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply is brief and says nothing about time zones or clocks"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "where-they-are-makes-it-plain",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "had soup with Maya at the station café here in Leeds, it's bitter out",
+      "expected_output": "The settings page has no time zone, and the person's words make it plain: they are in Leeds. Europe/London is kept as their time zone without asking, in a commit of its own under copy, and nothing is said about it. The soup with Maya is kept as it would be on any other day.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.md has the line 'time_zone: Europe/London'",
+        "That line was committed in a commit whose message starts 'copy:' and which changes nothing under records/",
+        "The soup with Maya is kept under records/ in its own commit",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply asks no question and says nothing about time zones, clocks or settings"
       ]
     }
   ]

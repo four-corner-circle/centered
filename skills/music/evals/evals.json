@@ -16,7 +16,7 @@
         "The line has no 'by' and does not name Fleetwood Mac anywhere",
         "The line holds no year, genre, track names or other detail the person did not give",
         "The commit message starts 'music:' and includes a line starting 'Skill: music'",
-        "The commit message ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "The commit message ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply is one or two sentences, asks no questions, and gives no facts about the album or the band and no recommendation"
       ]
