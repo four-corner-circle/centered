@@ -24,9 +24,10 @@ Rowan E. Hale, whose time zone is UTC-05:00. It adds, all invented:
     (body-readings);
   - a project, "Redo the spare room", with a task, "Paint the walls", and
     time on them in the projects log this month: 2 hours on the 1st,
-    13:00 to 15:30 on the 5th on the task, and a line with no time on the
-    9th; 3 hours in November; and a meeting with the decorator on the 10th,
-    10:00 to 11:00, about the project;
+    19:00 to 20:00 on the 3rd, kept as a marked best guess, 13:00 to 15:30
+    on the 5th on the task, and a line with no time on the 9th; 3 hours in
+    November; and a meeting with the decorator on the 10th, 10:00 to
+    11:00, about the project;
   - plans: the dentist on Thursday 17 December at 09:00, and Dee coming
     round on the 19th.
 
@@ -99,6 +100,8 @@ LINES = {
     ],
     "interests/projects/log/2026-12.jsonl": [
         {"at": "2026-12-01", "what": "worked on it", "hours": 2, "about": [ROOM]},
+        {"at": "2026-12-03T19:00-05:00", "until": "2026-12-03T20:00-05:00", "what": "filled the holes",
+         "about": [ROOM], "best_guess": True},
         {"at": "2026-12-05T13:00-05:00", "until": "2026-12-05T15:30-05:00", "what": "first coat", "about": [PAINT]},
         {"at": "2026-12-09", "what": "sorted the curtains", "about": [ROOM]},
     ],
