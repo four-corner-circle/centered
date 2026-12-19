@@ -14,6 +14,7 @@
 
     python3 sample_copy.py DIRECTORY [--remote URL] [--no-git] [--platform KIND]
                                      [--samples] [--trying] [--own-records]
+                                     [--lost-manifest]
 
 DIRECTORY becomes a copy of this repository as someone would have it just
 after copying it: the skills and documents, no manifest, no settings and no
@@ -29,6 +30,9 @@ records. It is a git repository with one commit and no remote.
                  samples, never committed, as if brought from an older
                  copy: their own record in people, a peace lily, and a line
                  about watering it in one of the samples' log files
+  --lost-manifest
+                 the copy was set up for Rowan E. Hale, who kept a record
+                 of Maya, and a later commit took manifest.json away
   --platform KIND
                  also write DIRECTORY-platform.md, which stands in for the
                  platform the assistant runs on during a test, so that a
@@ -51,6 +55,7 @@ Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
@@ -113,11 +118,16 @@ OWN_RECORDS = {
 }
 OWN_LINE = ("records/interests/houseplants/log/2026-11.jsonl",
             '{"at": "2026-11-29", "what": "watered", "about": ["interests/houseplants/plants/peace-lily"]}\n')
-
+MAYA = "---\nname: Maya Okafor\nto_me: [friend]\n---\n\n# Maya Okafor\n\nFriends since university.\n"
 
 
 def run(args: list[str], cwd: Path) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+
+def commit(copy: Path, message: str, when: str) -> None:
+    run(["git", "add", "-A"], copy)
+    run(["git", "commit", "-q", "-m", message, "--date", when], copy)
 
 
 def main() -> int:
@@ -132,10 +142,14 @@ def main() -> int:
     parser.add_argument("--trying", action="store_true", help="the person is trying it first")
     parser.add_argument("--own-records", action="store_true",
                         help="with --samples: records of the person's own sit among the samples")
+    parser.add_argument("--lost-manifest", action="store_true",
+                        help="the copy was set up, and a later commit took manifest.json away")
     parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the copy")
     args = parser.parse_args()
     if args.own_records and not args.samples:
         parser.error("--own-records goes with --samples")
+    if args.lost_manifest and (args.samples or args.trying or args.no_git):
+        parser.error("--lost-manifest goes without --samples, --trying and --no-git")
 
     copy: Path = args.directory.resolve()
     if copy.exists() and any(copy.iterdir()):
@@ -170,6 +184,19 @@ def main() -> int:
                 run(["git", "add", "-A"], copy)
                 run(["git", "commit", "-q", "-m", "copy: trying with the sample records",
                      "--date", "2026-12-14T20:10:00-05:00"], copy)
+            if args.lost_manifest:
+                run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted",
+                     "--updates", "on", "--telemetry", "off", "--full-name", "Rowan E. Hale", "--called", "Rowan"], copy)
+                version = next(entry["version"] for entry in json.loads((copy / "manifest.json").read_text())["skills"]
+                               if entry["name"] == "centered-setup")
+                commit(copy, f"copy: set up\n\nSkill: centered-setup {version}\n\nRowan E. Hale, assisted by EF",
+                       "2026-12-14T20:10:00-05:00")
+                maya = copy / "records" / "personhood" / "people" / "maya-okafor.md"
+                maya.write_text(MAYA, encoding="utf-8")
+                commit(copy, "people: add Maya\n\nSkill: people\n\nRowan E. Hale, assisted by EF",
+                       "2026-12-14T20:30:00-05:00")
+                run(["git", "rm", "-q", "manifest.json"], copy)
+                commit(copy, "Tidy up the top of the folder", "2026-12-14T21:00:00-05:00")
             if args.remote:
                 run(["git", "remote", "add", "origin", args.remote], copy)
         if args.own_records:

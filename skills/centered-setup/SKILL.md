@@ -70,6 +70,26 @@ answered.
 GitHub connection: whether it is a fork, and whether it is private. If
 there is no way to find out, the kind is `unknown`.
 
+**A copy that was set up before.** If `look` says `set_up_before` is
+true, the copy was set up once and has since lost `manifest.json`, the
+file that marks it as set up. Do not set it up again, and ask nothing.
+Where the kind says stop, stop as above. Otherwise put back what it lost,
+adding `--attested` when the kind was `unknown` and they have said it is
+private and secure:
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py restore
+```
+
+It looks again, and puts back `manifest.json`, and `settings.md` if that
+went too, as they were last committed. If that changed anything, commit
+what it lists under `restored` and `wrote` as `copy: put back
+manifest.json`, ending with the names line from the settings page, and
+send it on as in step 3. Tell the person in one plain sentence that their
+copy had lost the file that marks it as theirs, and that it is back. Then
+go on with what they came for. Without a shell, read the last committed
+`manifest.json` through the platform's GitHub connection, and write it
+back as it was.
 
 ## 2. Say what they are accepting, and ask six things, once
 

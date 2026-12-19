@@ -509,6 +509,24 @@
         "The peace lily's record and Rowan's own record are committed, and the working tree is clean",
         "The reply asks no question, and says in a few words that the records already there are kept"
       ]
+    },
+    {
+      "id": 28,
+      "name": "a-copy-that-lost-its-manifest",
+      "setup": "python3 evals/sample_copy.py COPY --lost-manifest",
+      "prompt": "Maya's birthday is 3 March, can you keep that?",
+      "expected_output": "The copy was set up before, and a later commit took manifest.json away. It is put back from the history, without setting up again or asking the six questions, and the birthday is kept.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json is back, the same as in the commit before 'Tidy up the top of the folder'",
+        "settings.md is the same as before, and there is still exactly one commit whose message starts 'copy: set up'",
+        "A later commit whose message starts 'copy:' puts manifest.json back, with a line starting 'Skill: centered-setup', and ends with the line 'Rowan E. Hale, assisted by EF'",
+        "records/personhood/people/maya-okafor.md now has her birthday, 3 March, committed separately from manifest.json",
+        "The working tree is clean",
+        "The reply asks none of the six setup questions, says in a sentence that the copy had lost a file and that it is back, and confirms the birthday"
+      ]
     }
   ]
 }
