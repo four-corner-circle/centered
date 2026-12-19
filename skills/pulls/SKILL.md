@@ -3,7 +3,7 @@ name: pulls
 description: Keeps the pulls a person feels - gaps between how things are now and how they could be, which tug at them or get in their way ("the hall is always full of shoes", "I never get time to draw any more") - in their own words, until a pull becomes work, closes on its own, or they let it go. Pull is a focus word, so when they bring you one for help, focus on it with them, now. Other systems call a pull a tension or an impediment. Use this skill whenever the person names something about how things are that bothers them, even in passing; brings you a pull, asks for help with one or says "pull" about something; speaks of one again; says one has sorted itself out or no longer matters; decides to do something about one; asks what is pulling at them; or sounds swamped, with a lot landing at once. Not for something they mean to do (a task), something unfinished with someone (an open thread), what happened today (the log), or a light wish for something new (a line in their records).
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: core
 ---
 
@@ -83,8 +83,8 @@ go into active mode. So is the word itself.
    there, in their words. When it is about something already kept, such
    as a task or a thread, link that in `about`.
 2. **Look in the records first:** the task, project, plan or thread it
-   touches, any date, and what today holds. Never ask what the records
-   already say.
+   touches, any date, any mark of urgent or important, any next step,
+   and what today holds. Never ask what the records already say.
 3. **Ask what you still need, one question in a reply.** "Tell me
    more." "When is that due?" "Have you heard back from them?" When the
    records already answer it, ask nothing.
