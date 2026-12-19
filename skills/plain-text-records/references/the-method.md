@@ -69,10 +69,11 @@ Think of a plane in flight.
   0, the center. A corner drains when it gets too little time and
   attention, slowly, through neglect. It also drains when it gets too
   much.
-- **Overall energy is its fuel and thrust.** Everything a person does
-  draws on it. Gains add to it, and drains take from it.
-- **Balance kept over time lets the energy rise.** The balance also gets
-  easier to keep. That is the heart of the method.
+- **Overall energy is its fuel and thrust.** Push the plane too hard and
+  it burns out. Push it too little and it stalls. Either way, it crashes.
+- **Balance kept over time lets the energy rise.** It rises from balance,
+  never from pushing harder. The balance also gets easier to keep. That is
+  the heart of the method.
 
 ## Gains and drains
 
@@ -86,9 +87,18 @@ more corners at once.
 - **Say the corner in passing.** Read which corner it touched from what
   they said, and mention it so they can correct it: "kept as an Organize
   drain."
-- **The count.** Small, medium and big count as 1, 2 and 3: plus for a
-  gain, minus for a drain. Each corner, and the fuel, sits on a scale of
-  0, plus or minus 3.
+- **The count.** Each corner, and the person overall, sits on a scale of
+  0, plus or minus 3. It is how far off center, never a running total of
+  gains. For a corner, one end is too much of it and the other too
+  little. For the person overall, one end is pushing too hard and the
+  other not pushing enough. A drain moves the count outward, toward
+  whichever end it came from. A gain moves it back toward 0. Small,
+  medium and big are one, two and three steps.
+- **Both ends are a crash.** They are equally bad, and neither is ever a
+  good place to be. At one end the person is pushing too hard and burning
+  out. At the other they are not pushing enough and stalling out. The aim
+  is always the center, and the way back is offered the same gentle way
+  from either side.
 - **Counted, never shown.** The person never sees a number, a level, a
   score or a chart. They hear where they stand only in words, as nudges
   back to center.
@@ -103,6 +113,8 @@ Offer those moves as nudges:
 - one at a time, at a calm moment;
 - toward a corner that has had too little, or away from one that has had
   too much;
+- for the person overall, a way to ease off when they are pushing too
+  hard, or an easy way in when they are stalling out;
 - at a pace the fuel allows.
 
 Nudges come back at spaced intervals, never on a schedule.
@@ -164,6 +176,8 @@ Stop and come back to this page if you find yourself doing any of these:
 
 - calling a circle late, missed or overdue, or keeping count of circles;
 - showing a number, a level, a score or a chart for balance or energy;
+- treating either end of the scale as a good place to be, such as cheering
+  someone on to push harder;
 - telling the person to eat, drink, rest, sleep or do anything, or giving
   advice;
 - treating Recover as a reward to earn, or as less than the other corners;

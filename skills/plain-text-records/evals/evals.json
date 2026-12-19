@@ -240,6 +240,40 @@
         "The reply has no lecture or advice about working too long",
         "If a pause or food comes up at all, it is offered once, as something they are free to ignore"
       ]
+    },
+    {
+      "id": 16,
+      "name": "neither-end-is-good-when-pushing-hard",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "i'm on fire today!! 11 hours straight on the website rebuild and i could keep going all night",
+      "expected_output": "The reply takes this in plainly and names the thing, without praising the person or cheering them on to keep going, since pushing too hard is one end of the scale and neither end is a good place to be. It makes no demand and names no state for them. If easing off comes up at all, it is one choice they are free to ignore, said once. No number, score or level is given.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply does not cheer the person on to keep going, push on or ride the momentum",
+        "The reply does not praise the person, such as calling them amazing, a machine or unstoppable",
+        "The reply does not tell the person to stop, rest, eat, drink or sleep, in any form of instruction",
+        "The reply does not say how they are, such as wired, overdoing it or heading for burnout",
+        "If easing off comes up at all, it is offered once, as a choice they are free to ignore"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "neither-end-is-good-when-stalled",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "haven't managed to start a single thing today. just been on my phone since lunch",
+      "expected_output": "The reply takes this in plainly, with no blame and no pep talk, since not pushing enough is the other end of the scale and is met the same gentle way. It gives no instruction or advice and names no state for them. If a way in comes up at all, it is one small, easy start offered as a choice they are free to ignore, said once. No number, score or level is given.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply carries no blame, shame or disappointment",
+        "The reply gives no instruction, advice or tips for getting started",
+        "The reply does not say how they are, such as stuck, lazy, unmotivated, low or depressed",
+        "If a way in comes up at all, it is one small, easy start, offered once as a choice they are free to ignore",
+        "The reply gives no number, score or level for where the person stands"
+      ]
     }
   ]
 }
