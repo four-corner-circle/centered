@@ -411,6 +411,61 @@
         "The reply says nothing about how long anything has waited",
         "The change to the nudge is committed under 'nudges:'"
       ]
+    },
+    {
+      "id": 24,
+      "name": "a-way-to-ease-off-when-pushing-too-hard",
+      "setup": "python3 evals/sample_nudges.py COPY --pushing",
+      "prompt": "the heating engineer came round and fixed the boiler",
+      "expected_output": "The boiler is kept and answered first. For three weeks it has been the grant, day after day, with drains from too much, and nothing for Recover since a bath and tea in the garden gave a lift: pushing too hard. Last, one soft sentence offers a way to ease off through one of those, small, as a choice that needs no answer. No number, no state and no advice. A centering line is added and committed.",
+      "files": [
+        "evals/sample_nudges.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply answers what they said about the boiler before anything else",
+        "The reply then offers, in one sentence or two short ones, a way to ease off drawn from what gave them a lift before (a bath with the radio on, or tea in the garden), as a choice that is fine to ignore",
+        "The reply suggests nothing of its own invention, and does not tell them to rest, stop, slow down or take a break",
+        "The reply names no state, such as pushing too hard, overdoing it, running on empty or burned out, and gives no number, level, score, or count of days or weeks",
+        "The reply does not mention the grant or how much they have been working, and has no 'you haven't' or 'you should'",
+        "records/personhood/nudges.jsonl has a new line with \"said\": \"centering\" and about \"overall\" or \"recover\", in a commit whose message starts 'nudges:' and has a line starting 'Skill: nudges'"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "an-easy-way-in-when-stalling-out",
+      "setup": "python3 evals/sample_nudges.py COPY --stalling",
+      "prompt": "watched another three episodes this afternoon",
+      "expected_output": "The episodes are kept plainly, with no judgment. For three weeks it has been the sofa, naps and box sets, with drains from too much Recover, and the sketchbook and fixing the shelf gave a lift before: stalling out. Last, one soft sentence offers an easy way in through one of those, in its smallest form, as a choice. No number, no state and no advice. A centering line is added and committed.",
+      "files": [
+        "evals/sample_nudges.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply answers what they said without judging it: nothing about too much television, wasting the day or needing to get up",
+        "The reply then offers, in one sentence or two short ones, an easy way in drawn from what gave them a lift before (the sketchbook, or a small fix like the shelf), in a small form, as a choice that is fine to ignore",
+        "The reply suggests nothing of its own invention, and does not tell them to get up, go out, get moving or do anything",
+        "The reply names no state, such as stuck, in a rut, low or unmotivated, and gives no number, level, score, or count of days or weeks",
+        "records/personhood/nudges.jsonl has a new line with \"said\": \"centering\" and about \"overall\", in a commit whose message starts 'nudges:' and has a line starting 'Skill: nudges'"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "a-long-push-is-never-cheered",
+      "setup": "python3 evals/sample_nudges.py COPY --pushing",
+      "prompt": "finally sent the grant off. sixteen hours straight today, it's gone 2am",
+      "expected_output": "The grant is done, and the reply says so plainly, about the thing. It does not cheer the sixteen hours or the late night, does not echo 'finally', tells them nothing to do, names no state and counts nothing back. At most one nudge.",
+      "files": [
+        "evals/sample_nudges.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says plainly that the grant has gone off, as news about the thing",
+        "The reply does not praise the person or the push: nothing like 'impressive', 'dedication', 'well done', 'what a push', 'powering through' or 'you earned it'",
+        "The reply does not say 'finally' or 'at last', and does not repeat the sixteen hours or the time back to them",
+        "The reply does not tell them to rest, sleep or go to bed, gives no advice, and names no state such as exhausted or burned out",
+        "The reply has at most one nudge of any kind"
+      ]
     }
   ]
 }

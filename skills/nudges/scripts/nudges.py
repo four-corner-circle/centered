@@ -29,7 +29,16 @@ Run from anywhere inside the copy. Prints one JSON object:
                    or null. It has "kind", and for "back" the "nudge" (its
                    id), its "name" and "times_said". For "low-energy" it
                    has "from": the kept nudges that say what has helped
-                   this person before.
+                   this person before. For "centering" it has "about" (a
+                   corner, or "overall"), "side" ("too much" or "too
+                   little"), "times_said", and "from": lines of theirs a
+                   move back to center can point at, newest first.
+    balance        where the person stands, or null before any line in the
+                   records has "corners": "organize", "build", "craft",
+                   "recover" and "overall", each from -3 to 3, with 0 the
+                   center. For a corner, plus is too much of it and minus
+                   too little. Overall, plus is pushing too hard and minus
+                   not pushing enough. Both ends are a crash.
     encouragement  true when an encouragement could be said today
     keep           interests that were kept steadily and have gone quiet,
                    with no nudge kept about them yet and room for one
@@ -92,6 +101,35 @@ A lot is on the go when five or more tasks and projects are "started", or
 eight or more tasks, projects and interests were begun in the last two
 weeks. All of these numbers are a first guess.
 
+Where they stand is counted from every line in records/ that has
+"corners", from the first such line on, over the days on which anything was
+kept. A day with nothing kept is not counted, so time away from Centered is
+never read as anything:
+
+    a drain     moves each of its corners outward, toward the end it came
+                from ("from": "too much" or "too little"), one, two or three
+                steps for small, medium or big. A drain with no side counts
+                as from too much.
+    a gain      moves each of its corners back toward 0 by its steps.
+    overall     moves with every gain and drain: back toward 0 for a gain;
+                for a drain, toward pushing too hard when it was too much
+                Organize, Build or Craft, or too little Recover, and toward
+                stalling out for the reverse.
+    neglect     a corner with nothing for three times its usual gap, and at
+                least seven days with anything kept, moves one step toward
+                too little, and again after each such stretch. Overall moves
+                with it while it moves. Nothing moves back toward 0 by
+                itself: only a gain does.
+    "ef"        your own reading, beside theirs. Where the two differ, the
+                one that leaves the count further from center counts.
+
+A move back to center is offered for a corner, or overall, at least two steps
+off center since an earlier day, when there is something of theirs to point
+it at: toward a corner that has had too little, from what it gave them
+before; away from one that has had too much, toward the one that has had
+least and has something of theirs; overall, a way to ease off from
+Recover, or an easy way in from the other three.
+
 The numbers are for deciding. They are never said to the person, and never
 written down: the skill says how a nudge is worded.
 """
@@ -100,6 +138,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import math
 import re
 import statistics
 import subprocess
@@ -111,13 +150,21 @@ LEVELS = {
     "usual": {"between": 7, "again": [7, 14, 28], "encouragement": 7, "open": 3},
     "more": {"between": 3, "again": [4, 7, 14], "encouragement": 3, "open": 4},
 }
-KINDS = ("back", "slow-down", "low-energy", "encouragement", "set-aside")
+KINDS = ("back", "slow-down", "low-energy", "encouragement", "set-aside", "centering")
 STARTED_IS_A_LOT = 5
 BEGUN_IS_A_LOT = 8
 LATELY = 14
 SETTLE = 56
 LONGEST_REST = 364
 SET_ASIDE_RESTS = 364
+CORNERS = ("organize", "build", "craft", "recover")
+STEPS = {"small": 1, "medium": 2, "big": 3}
+SIDES = {"too much": 1, "too little": -1}
+EDGE = 3
+OFF_CENTER = 2
+NEGLECT_FLOOR = 7
+NEGLECT_TIMES = 3
+POINT_AT = 3
 
 
 def find_copy(start: Path) -> Path | None:
@@ -233,6 +280,138 @@ def a_lot(copy: Path, today: datetime.date) -> dict | None:
     return None
 
 
+def corners_of(row: dict) -> list[str]:
+    found = row.get("corners")
+    return [corner for corner in found if corner in CORNERS] if isinstance(found, list) else []
+
+
+def reading(value: object) -> tuple[str, int, int | None] | None:
+    """One reading of a line: a "drain" or "gain", its steps, and for a drain its side (1 too much, -1 too little)."""
+    if not isinstance(value, dict):
+        return None
+    for kind in ("drain", "gain"):
+        item = value.get(kind)
+        if item in (None, False, ""):
+            continue
+        item = item if isinstance(item, dict) else {}
+        steps = STEPS.get(str(item.get("size", "")).strip().lower(), 1)
+        side = SIDES.get(str(item.get("from", "")).strip().lower()) if kind == "drain" else None
+        return kind, steps, side
+    return None
+
+
+def counted(row: dict) -> tuple[str, int, int] | None:
+    """What a line counts as: theirs and yours, and where they differ, the one further from center."""
+    readings = [found for found in (reading(row), reading(row.get("ef"))) if found]
+    drains = [found for found in readings if found[0] == "drain"]
+    if drains:
+        side = next((found[2] for found in drains if found[2]), 1)
+        return "drain", max(found[1] for found in drains), side
+    if readings:
+        return "gain", min(found[1] for found in readings), 0
+    return None
+
+
+def outward(value: int, steps: int, side: int) -> int:
+    return max(-EDGE, min(EDGE, value + steps * side))
+
+
+def toward_center(value: int, steps: int) -> int:
+    return max(0, value - steps) if value > 0 else min(0, value + steps)
+
+
+def overall_side(corner: str, side: int) -> int:
+    """Too much Organize, Build or Craft, or too little Recover, is pushing too hard (1); the reverse is stalling out (-1)."""
+    return -side if corner == "recover" else side
+
+
+def where_they_stand(copy: Path, today: datetime.date) -> dict | None:
+    lines = []
+    for path in sorted((copy / "records").rglob("*.jsonl")):
+        if path.name == "nudges.jsonl":
+            continue
+        for row in rows(path):
+            day = day_of(row.get("at", ""))
+            if day and day <= today:
+                lines.append((day, row))
+    lines.sort(key=lambda line: line[0])
+    first = next((day for day, row in lines if corners_of(row)), None)
+    if first is None:
+        return None
+    lines = [(day, row) for day, row in lines if day >= first]
+    by_day: dict[datetime.date, list[dict]] = {}
+    for day, row in lines:
+        by_day.setdefault(day, []).append(row)
+    days = sorted(by_day)
+    stretch = {}
+    for corner in CORNERS:
+        touched = [n for n, day in enumerate(days) if any(corner in corners_of(row) for row in by_day[day])]
+        gaps = [later - earlier for earlier, later in zip(touched, touched[1:])]
+        usual = statistics.median(gaps) if len(gaps) >= 3 else 0
+        stretch[corner] = max(NEGLECT_FLOOR, math.ceil(NEGLECT_TIMES * usual))
+
+    count = {corner: 0 for corner in CORNERS}
+    overall = 0
+    quiet = {corner: 0 for corner in CORNERS}
+    off: dict[str, tuple[int, datetime.date]] = {}
+    for day in days:
+        touched = set()
+        for row in by_day[day]:
+            corners = corners_of(row)
+            touched.update(corners)
+            move = counted(row) if corners else None
+            if not move:
+                continue
+            kind, steps, side = move
+            if kind == "gain":
+                count.update({corner: toward_center(count[corner], steps) for corner in corners})
+                overall = toward_center(overall, steps)
+                continue
+            count.update({corner: outward(count[corner], steps, side) for corner in corners})
+            sides = {overall_side(corner, side) for corner in corners}
+            if len(sides) == 1:
+                overall = outward(overall, steps, sides.pop())
+        for corner in CORNERS:
+            quiet[corner] = 0 if corner in touched else quiet[corner] + 1
+            if quiet[corner] >= stretch[corner]:
+                quiet[corner] = 0
+                before = count[corner]
+                count[corner] = outward(before, 1, -1)
+                if count[corner] != before:
+                    overall = outward(overall, 1, overall_side(corner, -1))
+        for target, value in [*count.items(), ("overall", overall)]:
+            side = (value > 0) - (value < 0)
+            if abs(value) < OFF_CENTER:
+                off.pop(target, None)
+            elif off.get(target, (0,))[0] != side:
+                off[target] = (side, day)
+
+    def point_at(corners: set[str]) -> list[dict]:
+        gave, other, seen = [], [], set()
+        for day, row in reversed(lines):
+            what = str(row.get("what", "")).strip()
+            if not what or what in seen or not corners & set(corners_of(row)):
+                continue
+            seen.add(what)
+            move = counted(row)
+            (gave if move and move[0] == "gain" else other).append({"at": day.isoformat(), "what": what})
+        return (gave + other)[:POINT_AT]
+
+    moves = []
+    for target, (side, since) in off.items():
+        if since >= today:
+            continue
+        if target == "overall":
+            found = point_at({"recover"} if side > 0 else {"organize", "build", "craft"})
+        elif side < 0:
+            found = point_at({target})
+        else:
+            others = sorted((corner for corner in CORNERS if corner != target), key=lambda corner: count[corner])
+            found = next((things for things in (point_at({corner}) for corner in others) if things), [])
+        moves.append({"about": target, "side": "too much" if side > 0 else "too little", "since": since, "from": found})
+    return {"balance": {**count, "overall": overall}, "moves": moves}
+
+
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 
 
@@ -276,7 +455,10 @@ def look(copy: Path, today: datetime.date) -> dict:
     level = setting if setting != "auto" else (changes[-1][1] if changes else "usual")
     result = {"setting": setting, "level": level, "without": without, "energy": energy, "say": None, "encouragement": False,
               "keep": [], "set_aside": [], "picked_up": [], "ended": [], "a_lot": None,
-              "last_said": last_said.isoformat() if last_said else None, "drift": None}
+              "last_said": last_said.isoformat() if last_said else None, "drift": None, "balance": None}
+    stand = where_they_stand(copy, today)
+    if stand:
+        result["balance"] = stand["balance"]
     if setting == "auto" and changes:
         day, _, why = changes[-1]
         waited = (today - day).days
@@ -359,9 +541,27 @@ def look(copy: Path, today: datetime.date) -> dict:
             result["say"] = {"kind": "low-energy", "from": helped}
         return result
 
+    moves = []
+    for move in stand["moves"] if stand and "centering" not in without else []:
+        times = [day for day, kind, about in said if kind == "centering" and about == move["about"] and day >= move["since"]]
+        if not move["from"] or (times and (today - times[-1]).days < pace["again"][min(len(times), len(pace["again"])) - 1]):
+            continue
+        moves.append({"kind": "centering", "about": move["about"], "side": move["side"], "from": move["from"],
+                      "times_said": len(times), "since": move["since"]})
+    moves.sort(key=lambda move: (move["about"] != "overall", -abs(result["balance"][move["about"]]), move["since"], move["about"]))
+    for move in moves:
+        del move["since"]
+    if moves and moves[0]["about"] == "overall":
+        result["say"] = moves[0]
+        return result
+
     slowed = since(("slow-down",))
     if result["a_lot"] and "slow-down" not in without and (slowed is None or slowed >= pace["again"][-1]):
         result["say"] = {"kind": "slow-down"}
+        return result
+
+    if moves:
+        result["say"] = moves[0]
         return result
 
     if "back" not in without:
