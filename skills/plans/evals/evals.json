@@ -125,6 +125,24 @@
         "The reply is one or two sentences and asks no question",
         "The reply does not mention skills, installing, downloading or anything being added"
       ]
+    },
+    {
+      "id": 7,
+      "name": "an-important-plan",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "massage booked for Friday at 4, that one really matters",
+      "expected_output": "One new plan for the massage on Friday at 4, marked important because they said so. The reply says in a few words that it is kept as important, with no advice and no question.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new file under records/interests/plans/plans/ for the massage, with state 'open', when \"2026-12-18T16:00\" (Friday at 4) and important: true",
+        "The plan has no 'urgent', and no field that was not said: no length, place, reminder or priority",
+        "There is one new commit, with a message starting 'plans:' and a line starting 'Skill: plans'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, says in a few words that it is kept as important, and asks no question",
+        "The reply gives no advice and no good wishes for the plan"
+      ]
     }
   ]
 }
