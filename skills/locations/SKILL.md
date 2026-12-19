@@ -3,7 +3,7 @@ name: locations
 description: Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going ("parking now", "heading home", "at the school"), or ask where they were, when, or how long they spent somewhere.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -39,6 +39,7 @@ Everything lives in `records/interests/locations/`.
 | `with` | Links to the people who were there, only if the person said. Find each as `people` describes. |
 | `source` | Where it came from: a link to the export it was drawn from, the export's file name when the file is not kept, `photo`, or `said`. |
 | `note` | Anything else, in their words. |
+| `best_guess` | `true` when the line was drafted to fill a gap, shown to the person and left to stand, as `plain-text-records` says. |
 
 **Places**, one file each in `places/<id>.md`, for a place with no other
 home. A place that already has a page, such as a business or a school in
@@ -99,12 +100,13 @@ A photo with a place and a time in it, when shared, is a stay with
 "Where was I Tuesday afternoon?", "How long was I at the school?",
 "When did I last go to the coast?": read the lines and answer plainly,
 in a sentence or a short list, with times rounded to about a quarter of
-an hour. A time is worked out from `at` and `until`, never guessed. If
+an hour. A time is worked out from `at` and `until`, never guessed. When
+an answer rests on a line marked `best_guess`, say it is a best guess. If
 nothing is kept for that time, say so in a line, with no fuss.
 
 Ids, dates, links and commits follow the `plain-text-records` skill.
 Commit messages start with `locations:`, carry this skill's `Skill:`
-line (`Skill: locations 0.1.2`) and end with the names line.
+line (`Skill: locations 0.2.0`) and end with the names line.
 
 ## Gotchas
 
@@ -113,4 +115,5 @@ line (`Skill: locations 0.1.2`) and end with the names line.
 - A stay at home through the night is one stay, not one each side of
   midnight.
 - Never fill a gap between two stays with a trip the export does not
-  show.
+  show, unless the person let a drafted one stand. Then it is a marked
+  best guess.

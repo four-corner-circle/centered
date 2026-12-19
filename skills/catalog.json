@@ -188,10 +188,10 @@
     {
       "name": "locations",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going (\"parking now\", \"heading home\", \"at the school\"), or ask where they were, when, or how long they spent somewhere.",
       "path": "skills/locations",
-      "digest": "sha256:a97036108ff971f70b52c31953ad1d4f5047c4c4723876af89c07aa9754a23f9",
+      "digest": "sha256:4c04df789b679df46392a489c7f4c3e144bff2fab23e096816c5d144ae48d8e5",
       "taken_in": [
         "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
       ]
