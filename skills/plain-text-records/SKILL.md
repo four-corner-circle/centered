@@ -142,11 +142,13 @@ Three more keys mean the same everywhere:
   a half" is `1.5`), with `at` as the day. Never worked out from
   anything else.
 
-Any line can also carry the method's keys, whichever skill writes it, as
-`everyday-capture` says:
+A line about something the person did, whichever skill writes it, also
+carries `corners`, read from what they said, with the corners as
+`references/the-method.md` describes them. It can carry the method's
+other keys too, as `everyday-capture` says:
 
-- `corners`: the corners the moment touched, as a list of `organize`,
-  `build`, `craft` and `recover`.
+- `corners`: the corners it touched, as a list of `organize`, `build`,
+  `craft` and `recover`.
 - `gain` or `drain`: what it gave or took, as
   `{"size": "big", "said": "that wiped me out", "from": "too much"}`.
   `size` is small, medium or big, only when their words make it plain.
