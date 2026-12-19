@@ -39,7 +39,7 @@ Setup asks for four names, and each can be changed later by saying so.
 | What the person calls the system | `system_name` in `settings.md` | Centered |
 | The person's full name | `full_name` in `settings.md` | No name is used |
 | What the person is called | `called` in `settings.md` | No name is used |
-| What the person calls the agent | `assistant_name` in `settings.md` | No name: "the assistant" |
+| What the person calls the agent | `assistant_name` in `settings.md` | EF |
 
 The settings page is the only place these are kept. A copy set up
 before that kept them in `about-me.md` and the word list, and its next
@@ -53,7 +53,7 @@ skills keep their names, and the person's name for the system is used
 only in conversation.
 
 Every commit in a personal copy ends with a line naming the person and the
-agent, such as `Rowan E. Hale, assisted by the assistant`. Above it, a `Skill:` line
+agent, such as `Rowan E. Hale, assisted by EF`. Above it, a `Skill:` line
 names each skill that shaped the change. Some platforms have an assistant
 add lines of their own to every commit; those come after the names line,
 and never in place of either. A commit that lacks a `Skill:` line is left
@@ -109,6 +109,7 @@ between its parts.
 |---|---|---|
 | `updates` | `on`, `off` | Whether newer versions of skills, and skills published since the copy was made, may arrive. `off` freezes the copy as it is. |
 | `telemetry` | `on`, `off` | Whether improvement reports may be made for the people who make Centered: which skills were used, what checkups put right, and what changed in the platform. Nothing from the records is in one. It is `off` unless the person turns it on. |
+| `time_zone` | A time zone's name, such as `Europe/London` | Optional. Where the person's days are, so dates and times come out right on a machine whose clock is set to another zone, such as a cloud session. Centered keeps it without asking once it is plain, and it follows them when they move or travel. Empty: the machine's own clock. |
 | `privacy` | `local`, `checked`, `attested` | Not a choice. How it was established that the copy is private: it has no remote, GitHub reports it private, or the person has said so. Centered writes it, and looks again whenever where the copy is kept changes. |
 | `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop. Absent where no platform could. |
 | `checkup_on` | A list of platform names | Optional. The platforms that hold a scheduled task for this copy, by the names used in `catalogs/native.json`. |

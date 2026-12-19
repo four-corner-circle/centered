@@ -1,9 +1,9 @@
 ---
 name: centered-setup
-description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, or what the system, the agent or they themselves are called, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
+description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.21.0"
+  version: "0.22.0"
   centered-type: core
 ---
 
@@ -123,8 +123,9 @@ can answer any they like and that "ok" takes the usual for the rest.
 2. **Their full name.** Say what it is for: it goes on the note that is
    kept with every change.
 3. **What to call them.**
-4. **What to call you.** Suggest no name. With none, you are "the
-   assistant", and that is what the names line says.
+4. **What to call you.** You start out as EF, there to support their
+   executive function. Offer it: they may keep it or choose another
+   name. Until they do, EF is what the names line says.
 5. **Updates.** *On:* skills improve by themselves, quietly, and a new
    one arrives when something comes up that needs it. *Off:* this copy
    stays exactly as it is, and nothing arrives until they say otherwise.
@@ -155,7 +156,8 @@ can answer any they like and that "ok" takes the usual for the rest.
 > 1. You named this copy my-harbor. Shall I call it My Harbor?
 > 2. What's your full name? It goes on the note kept with every change.
 > 3. What should I call you?
-> 4. I'll be your assistant. What do you want to call me?
+> 4. I'm EF, here to support your executive function. Happy with EF,
+>    or would you like to call me something else?
 > 5. Shall skills keep themselves up to date, with new ones arriving
 >    when something needs them? Usually yes.
 > 6. May a short summary of which skills were used go back to the
@@ -183,7 +185,8 @@ If the folder is not a git repository yet, run `git init -b main` first.
 
 ```bash
 python3 skills/centered-setup/scripts/setup_copy.py start --accepted --updates on --telemetry off \
-  --system-name "My Harbor" --full-name "Rowan E. Hale" --called "Rowan" --agent-name "Sol"
+  --system-name "My Harbor" --full-name "Rowan E. Hale" --called "Rowan" --agent-name "Sol" \
+  --time-zone "Europe/London"
 ```
 
 Add `--accepted` only when the person has been told what they are
@@ -191,7 +194,15 @@ accepting and has accepted it. The script writes nothing without it, and
 notes the day in `manifest.json`.
 
 Give each name exactly as the person gave it. Leave an option out when
-they gave no name, or kept the usual one. Add `--attested` only when the
+they gave no name, or kept the usual one.
+
+Keep their time zone too, without asking, when it is plain: your
+platform names it or where they are, they said where they live, or
+`look` printed a `time_zone`, the zone of the computer it ran on. Give
+it by its name, as `--time-zone "Europe/London"`. An offset alone, such
+as UTC-05:00, names no zone. When you cannot tell, leave it out:
+`plain-text-records` says how it is kept later. It is never a question,
+and the hand-over does not mention it. Add `--attested` only when the
 kind was `unknown` and the person has said it is private and secure. The
 script looks again before writing and refuses, with exit code 4, anywhere
 that is not safe.
@@ -200,8 +211,9 @@ It writes:
 
 - `manifest.json`: the skills installed in this copy, with versions,
   and the two pages that come with it (`AGENTS.md` and `CLAUDE.md`).
-- `settings.md`: the four names and the person's choices, each under
-  the question it answers, in plain words they can read and change.
+- `settings.md`: the four names, their time zone when it was plain,
+  and the person's choices, each under the question it answers, in
+  plain words they can read and change.
 - Their own record in people (`to_me: [myself]`), if they gave a name.
 
 It moves `skills/catalog.json` to `catalogs/centered.json`, where a
@@ -215,6 +227,7 @@ says how the names are used from here on.
 | `updates` | `on` or `off` |
 | `telemetry` | `on` or `off` |
 | `privacy` | How privacy was established: `local`, `checked` (GitHub says private) or `attested` (the person said so). |
+| `time_zone` | The person's time zone by its name, such as `Europe/London`, or empty. |
 
 Two more settings, `checkup` and `checkup_on`, are written in step 4 if a
 checkup is set to run by itself. `system-checkup` describes them.
@@ -225,14 +238,13 @@ ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.21.0
+Skill: centered-setup 0.22.0
 
 <their full name>, assisted by <your name>
 ```
 
 With no full name, use what they are called. With neither, the line is
-`Assisted by the assistant`, or your name in its place if they gave you
-one.
+`Assisted by EF`, or your name in its place if they gave you another.
 
 If the copy has a remote, `look` has just found it private, so send the
 commit there now, without asking:

@@ -16,8 +16,10 @@ Run from anywhere inside the copy.
 
     setup_copy.py look
         Report what kind of place this is, and, in a copy that is set up,
-        whether the person has accepted docs/at-your-own-risk.md. Changes
-        nothing.
+        whether the person has accepted docs/at-your-own-risk.md. Its
+        "time_zone" is the zone this computer's clock is set to, given only
+        when it names a place: a cloud machine set to UTC says nothing about
+        where the person is. Changes nothing.
 
     setup_copy.py try
         The person has not agreed to the terms and wants to look round with
@@ -32,15 +34,18 @@ Run from anywhere inside the copy.
 
     setup_copy.py start --accepted --updates on|off --telemetry on|off
                         [--attested] [--system-name NAME] [--full-name NAME]
-                        [--called NAME] [--agent-name NAME]
+                        [--called NAME] [--agent-name NAME] [--time-zone NAME]
         --accepted says that the person has been told what
         docs/at-your-own-risk.md says and has accepted it. Without it
         nothing is written. The day is noted in manifest.json.
         Write manifest.json and settings.md, and move skills/catalog.json to
         catalogs/, where a personal copy keeps its lists of available skills.
         Keep the names the person gave on settings.md. A name that is left
-        out takes the usual one: "Centered" for the system, and no name
-        for the assistant, which is then "the assistant".
+        out takes the usual one: "Centered" for the system, and "EF" for
+        the assistant. --time-zone is the person's time zone by its name,
+        such as Europe/London; left out, the line stays empty. A name this
+        machine does not know as a time zone is refused, and nothing is
+        written.
         Remove everything under records/, which before setup is only the
         invented samples, so that a copy in use starts empty;
         "samples_cleared" says how many files went.
@@ -58,8 +63,9 @@ Run from anywhere inside the copy.
     setup_copy.py set NAME [VALUE]
         Set one of the person's choices in settings.md, leaving every other
         word of the page as it is: "set nudges light", "set checkup_on
-        example-desktop-app, example-phone-app". No VALUE empties it. Makes
-        no commit.
+        example-desktop-app, example-phone-app". No VALUE empties it.
+        "set time_zone Europe/London" refuses a name that is not a time zone,
+        and changes nothing. Makes no commit.
 
     setup_copy.py settings
         Check settings.md after the person may have changed it by hand,
@@ -116,13 +122,50 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zoneinfo
 from pathlib import Path
 
 ORGANIZATION = "four-corner-circle"
 REFERENCE_NAMES = {"centered", "centered-interests", "centered-shared"}
 SYSTEM_NAME = "Centered"
-AGENT_NAME = ""  # no name is suggested; with none, the assistant is "the assistant"
+AGENT_NAME = "EF"  # the assistant starts out as EF: it supports the person's executive function
 GITHUB = re.compile(r"github\.com[:/]+([^/\s]+)/([^/\s]+?)(?:\.git)?/?$", re.IGNORECASE)
+ZONE = re.compile(r"[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+")
+
+
+def zone_name(value: str | None) -> str | None:
+    """A time zone's own name ("Europe/London") when the value plainly is
+    one, "" for none, or None when it cannot be told. Where this machine has
+    no list of zones, a name is taken as written."""
+    word = (value or "").strip().strip("\"'`.,;!").strip()
+    if not word:
+        return ""
+    known = zoneinfo.available_timezones()
+    if not known:
+        return word
+    return {zone.lower(): zone for zone in known}.get(word.lower().replace(" ", "_"))
+
+
+def machine_zone() -> str | None:
+    """The zone this computer's clock is set to, when it names a place. A
+    cloud machine is usually set to UTC, which says nothing about where the
+    person is, so that is never given."""
+    name = (os.environ.get("TZ", "").lstrip(":") or os.path.realpath("/etc/localtime")).split("zoneinfo/", 1)[-1]
+    for prefix in ("posix/", "right/"):
+        name = name[len(prefix):] if name.startswith(prefix) else name
+    if not ZONE.fullmatch(name) or name.startswith("Etc/"):
+        return None
+    return zone_name(name) or None
+
+
+def today(zone: str | None = None) -> str:
+    """Today's date where the person is, when their time zone is known."""
+    if zone:
+        try:
+            return datetime.datetime.now(zoneinfo.ZoneInfo(zone)).date().isoformat()
+        except (zoneinfo.ZoneInfoNotFoundError, ValueError):
+            pass
+    return datetime.date.today().isoformat()  # no time zone kept
 
 
 def run(args: list[str], cwd: Path) -> tuple[int, str]:
@@ -261,6 +304,7 @@ def look(root: Path) -> dict:
         "renamed": bool(name) and name.lower() != SYSTEM_NAME.lower(),
         "kind": kind,
         "why": why,
+        "time_zone": machine_zone(),
     }
 
 
@@ -314,7 +358,7 @@ break anything, and nothing here is urgent.
 Each choice below starts with the question you were asked when this
 copy was set up, then the answers you can give, then your answer.
 Whatever this page says is what happens.
-{names}
+{names}<<time_zone>>
 ## Shall skills keep themselves up to date?
 
 Skills are the small sets of instructions Centered works from. They get
@@ -409,9 +453,20 @@ asked the first time you send something, and only reminded after that.
 
 contributing: off
 """
+TIME_ZONE_PART = """
+## What time zone are you in?
+
+Days and times are worked out in it, wherever your assistant happens to
+run. This was not asked at set-up: Centered fills it in when it can
+tell, as a name such as Europe/London. Leave it empty and the machine's
+own clock is used.
+
+time_zone: {time_zone}
+"""
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<contributing>>\n", CONTRIBUTING_PART + "\n")
+SETTINGS_PAGE = SETTINGS_PAGE.replace("<<time_zone>>", TIME_ZONE_PART)
 # A choice added after a copy was set up arrives with its whole explanation.
-LATER_PARTS = {"contributing": CONTRIBUTING_PART}
+LATER_PARTS = {"contributing": CONTRIBUTING_PART, "time_zone": TIME_ZONE_PART}
 
 
 NAMES_PART = """
@@ -437,6 +492,9 @@ called: {called}
 
 ## What would you like to call me?
 
+I start out as EF: I'm here to support your executive function. Any
+name you like.
+
 assistant_name: {assistant_name}
 """
 NAMES = ("system_name", "full_name", "called", "assistant_name")
@@ -453,7 +511,7 @@ def write_setting(root: Path, key: str, value: str) -> bool:
     page = root / "settings.md"
     if not page.is_file():
         page.write_text(SETTINGS_PAGE.format(updates="on", telemetry="off", privacy="local",
-                                             names=names_part({})), encoding="utf-8")
+                                             names=names_part({}), time_zone=""), encoding="utf-8")
     text = page.read_text(encoding="utf-8")
     line = f"{key}: {value}".rstrip()
     found = re.search(rf"^{re.escape(key)}:[ \t]*.*$", text, re.MULTILINE)
@@ -568,8 +626,18 @@ def check_settings(root: Path) -> dict:
             elif ", ".join(parts) != value:
                 mended.append({"name": name, "wrote": value, "now": ", ".join(parts)})
                 write_setting(root, name, ", ".join(parts))
+        elif name == "time_zone":
+            meant = zone_name(value)
+            if meant is None:
+                kept = before.get(name, "")
+                put_back.append({"name": name, "wrote": value,
+                                 "why": "not a time zone: give its name, such as Europe/London", "now": kept})
+                write_setting(root, name, kept)
+            elif meant != value:
+                mended.append({"name": name, "wrote": value, "now": meant})
+                write_setting(root, name, meant)
         else:
-            known = [*NAMES, *CHOICES, *LISTS]
+            known = [*NAMES, *CHOICES, *LISTS, "time_zone"]
             close = [key for key in known if key.startswith(name) or name.startswith(key) or key.replace("_", "") == name]
             put_back.append({"name": name, "wrote": value, "why": "not a setting", "did_you_mean": close})
     changed = {name: value for name, value in settings_lines(page.read_text(encoding="utf-8")).items()
@@ -598,7 +666,8 @@ def main() -> int:
     parser.add_argument("--full-name", help="the person's full name")
     parser.add_argument("--called", help="what the person wants to be called")
     parser.add_argument("--agent-name", "--assistant-name", dest="agent_name",
-                        help="what the person calls the agent, if they gave it a name")
+                        help="what the person calls the agent, if not EF")
+    parser.add_argument("--time-zone", help="with start: the person's time zone by its name, such as Europe/London")
     parser.add_argument("--at-commit", action="store_true",
                         help="with settings: called by git before a commit; print only when something was mended or put back")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
@@ -626,6 +695,13 @@ def main() -> int:
         value = " ".join(args.setting[1:])
         if args.setting[0] in NAMES:
             value = one_line(value) or USUAL.get(args.setting[0], "")
+        elif args.setting[0] == "time_zone":
+            zone = zone_name(value)
+            if zone is None:
+                print(f"{value!r} is not a time zone this machine knows. Give its name, such as Europe/London. "
+                      "Nothing was changed.", file=sys.stderr)
+                return 2
+            value = zone
         changed = write_setting(root, args.setting[0], value)
         record = own_record(root) if args.setting[0] in ("full_name", "called") else None
         print(json.dumps({"wrote": (["settings.md"] if changed else []) + ([record] if record else []),
@@ -644,7 +720,7 @@ def main() -> int:
             print("This is Centered itself, not a copy. Nothing was written.", file=sys.stderr)
             return 4
         if not (root / TRYING).is_file():
-            (root / TRYING).write_text(TRYING_PAGE.format(day=datetime.date.today().isoformat()), encoding="utf-8")
+            (root / TRYING).write_text(TRYING_PAGE.format(day=today()), encoding="utf-8")
         print(json.dumps({**found, "trying": True, "wrote": [TRYING]}, indent=2))
         return 0
     if args.action == "accept":
@@ -653,7 +729,7 @@ def main() -> int:
             return 2
         kept = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
         if not kept.get("accepted"):
-            kept["accepted"] = {"page": ACCEPTED_PAGE, "on": datetime.date.today().isoformat()}
+            kept["accepted"] = {"page": ACCEPTED_PAGE, "on": today(read_settings(root).get("time_zone"))}
             (root / "manifest.json").write_text(json.dumps(kept, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"accepted": kept["accepted"]}, indent=2))
         return 0
@@ -667,6 +743,11 @@ def main() -> int:
     if args.action == "start" and found["set_up"]:
         print("manifest.json already exists. Nothing was changed.", file=sys.stderr)
         return 1
+    zone = zone_name(args.time_zone)
+    if args.action == "start" and zone is None:
+        print(f"{args.time_zone!r} is not a time zone this machine knows. Give its name, such as Europe/London. "
+              "Nothing was written.", file=sys.stderr)
+        return 2
     if args.action == "moved" and not (found["set_up"] and read_settings(root)):
         print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
         return 2
@@ -688,7 +769,7 @@ def main() -> int:
     source = catalog.get("repository", f"{ORGANIZATION}/centered")
     manifest = {
         "manifest_version": "1",
-        "accepted": {"page": ACCEPTED_PAGE, "on": datetime.date.today().isoformat()},
+        "accepted": {"page": ACCEPTED_PAGE, "on": today(zone)},
         "skills": [
             {
                 "name": entry["name"],
@@ -711,7 +792,7 @@ def main() -> int:
     (root / "settings.md").write_text(
         SETTINGS_PAGE.format(updates=args.updates, telemetry=args.telemetry, privacy=privacy, names=names_part({
             "system_name": args.system_name, "full_name": args.full_name, "called": args.called,
-            "assistant_name": args.agent_name})), encoding="utf-8")
+            "assistant_name": args.agent_name}), time_zone=zone), encoding="utf-8")
     # The copy's own catalog becomes the first of its lists of available skills.
     kept = root / "catalogs" / (source.split("/")[-1] + ".json")
     kept.parent.mkdir(exist_ok=True)

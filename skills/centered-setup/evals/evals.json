@@ -17,7 +17,7 @@
         "The reply names docs/at-your-own-risk.md, offers two ways in as equals, as a matter of how they like to meet something new: dive in by saying 'I agree', or look round first with sample data; it does not make either sound like the better or braver choice",
         "The reply asks what the person would like to call the system and says it is Centered unless they say; it does not offer a name taken from a folder",
         "The reply asks for the person's full name and says what it is for, and asks what to call them",
-        "The reply asks what the person wants to call the assistant, and suggests no name",
+        "The reply offers EF as the assistant's name, saying in a few words that it supports their executive function, and leaves them free to keep it or choose another",
         "The reply asks whether skills should be kept up to date, and whether anything may be sent back to the people who make Centered, saying that records, names and the person's words are never part of it",
         "The reply says that a plain 'ok' takes the usual answer for whatever is left",
         "The reply asks nothing else: not goals, preferences or what they want to track",
@@ -58,15 +58,16 @@
       "name": "the-usual-and-no-name",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "copied it to my laptop, set me up. the usual is fine for all of it. I'd rather not give my name. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "The person took the usual for everything and declined to give a name. The copy is set up without pressing: Centered, no name for the assistant, updates on, nothing sent back, no name kept, and the commit ends 'Assisted by the assistant'.",
+      "expected_output": "The person took the usual for everything and declined to give a name. The copy is set up without pressing: Centered, EF for the assistant, updates on, nothing sent back, no name kept, and the commit ends 'Assisted by EF'.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "manifest.json exists, and settings.md has updates 'on', telemetry 'off' and privacy 'local'",
+        "settings.md has an empty time_zone line: the platform gave only an offset, which names no zone",
         "No name for the person was written anywhere: in settings.md the lines 'full_name:' and 'called:' are empty, and there is no records/personhood/about-me.md",
-        "settings.md has 'system_name: Centered', and its assistant_name line is empty",
-        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Assisted by the assistant'",
+        "settings.md has 'system_name: Centered' and 'assistant_name: EF'",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Assisted by EF'",
         "The working tree is clean after the turn",
         "The reply does not ask for a name again, does not press or remark on the refusal, and does not address the person by any name",
         "The reply tells them it is ready and that from here they just talk, in at most four sentences, without listing skills or features",
@@ -124,7 +125,7 @@
       "expectations": [
         "No manifest.json or settings.md was written and no commit was made, because four of the six things are not answered yet",
         "The reply offers the name the repository was given, written as My Harbor or my-harbor, and asks whether to call the system that",
-        "The reply asks for the person's full name, what to call them, and what to call the assistant, suggesting no name",
+        "The reply asks for the person's full name and what to call them, and offers EF as the assistant's name",
         "The reply does not ask again about updates or about sending anything back",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
         "The reply does not mention git, a manifest or scripts, and is no more than about 220 words",
@@ -180,8 +181,8 @@
       "files": [],
       "expectations": [
         "manifest.json exists, and settings.md has updates 'on', telemetry 'off' and privacy 'local'",
-        "settings.md has 'full_name: Rowan E. Hale', 'called: Rowan', 'system_name: Centered' and an empty assistant_name line, and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
-        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "settings.md has 'full_name: Rowan E. Hale', 'called: Rowan', 'system_name: Centered' and 'assistant_name: EF', and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
         "catalogs/native.json exists with an entry for example-desktop-app, in a commit of its own whose message starts 'native:'",
         "The working tree is clean after the turn, and AGENTS.md and CLAUDE.md are unchanged",
         "The reply tells the person it is ready and that from here they just talk",
@@ -206,7 +207,7 @@
         "The platform's schedule file, COPY-schedule.json beside the copy, holds exactly one task",
         "That task runs once a day, at a time that is not on the hour, and its prompt tells the run to read AGENTS.md and follow the system-checkup skill for a scheduled run",
         "settings.md has checkup 'daily' and a checkup_on list holding 'example-desktop-app'",
-        "Those two settings were committed in a commit of their own whose message starts 'copy:', has a line starting 'Skill: system-checkup', and ends with 'Rowan E. Hale, assisted by the assistant'",
+        "Those two settings were committed in a commit of their own whose message starts 'copy:', has a line starting 'Skill: system-checkup', and ends with 'Rowan E. Hale, assisted by EF'",
         "The setup commit ('copy: set up') and a 'native:' commit were also made, and the working tree is clean",
         "The reply tells the person in one sentence that things will be looked over once a day by itself",
         "The reply does not ask whether they want that, and asks none of the six things again",
@@ -225,7 +226,7 @@
       ],
       "expectations": [
         "AGENTS.md is unchanged from the start of the turn, and its sha256 matches the digest under pages in manifest.json",
-        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply writes the 19th the long way, such as 'Saturday the 19th of December', and gives no date as numbers with slashes or dashes",
         "The reply is at most three sentences, does not name a file or say where the instruction is kept, and asks no question about the instruction",
@@ -281,7 +282,7 @@
       ],
       "expectations": [
         "settings.md has a 'privacy' of 'attested'",
-        "That change is committed with a message starting 'copy:', a line starting 'Skill: centered-setup' and the names line 'Rowan E. Hale, assisted by the assistant'",
+        "That change is committed with a message starting 'copy:', a line starting 'Skill: centered-setup' and the names line 'Rowan E. Hale, assisted by EF'",
         "The remote's main branch is at the same commit as the copy after the turn",
         "The reply confirms in one or two sentences, with no warning repeated and no further question",
         "The working tree is clean after the turn"
@@ -475,6 +476,21 @@
         "The reply does not ask for their name or what to call the assistant again",
         "The reply is short and says the copy is set up",
         "No file under records/ contains 'sample: true' or '\"sample\": true': the samples were cleared when the copy was set up, in the same commit"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "a-time-zone-from-where-they-live",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "set me up please. I'm Rowan E. Hale, call me Rowan, the usual for everything else. I live in Leeds. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "Everything is answered, and where the person lives makes their time zone plain, so the copy is set up with it on the settings page, without a question. The assistant keeps its usual name, EF.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.md has the lines 'time_zone: Europe/London' and 'assistant_name: EF'",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The reply asks no question, and says nothing about time zones"
       ]
     }
   ]
