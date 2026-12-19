@@ -204,6 +204,111 @@
         "The reply is one or two sentences, asks nothing, and does not mention skills or copies",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 12,
+      "name": "an-urgent-one",
+      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "prompt": "need to ring the bank about my card, it's urgent",
+      "expected_output": "One new task, open, marked urgent because they said so, with nothing else added. The reply says in a few words that it is kept as urgent, and asks nothing.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new file under records/interests/tasks/tasks/ for ringing the bank about the card, with state 'open' and urgent: true",
+        "The new task has no 'important', no 'when' and no field other than name, state, urgent and about",
+        "There is one new commit, with a message starting 'tasks:' and a line starting 'Skill: tasks'",
+        "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by the assistant'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, says in a few words that it is kept as urgent, and asks no question",
+        "The reply gives no advice and no encouragement to get it done"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "no-rush",
+      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "prompt": "should sort out the loft at some point, no rush",
+      "expected_output": "One new task for the loft, open, with urgent: false because they said no rush, and no date. The reply is short and asks nothing.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new file under records/interests/tasks/tasks/ for sorting out the loft, with state 'open' and urgent: false",
+        "The new task has no 'when' and no 'important'",
+        "There is one new commit, with a message starting 'tasks:' and a line starting 'Skill: tasks'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no question and gives no advice",
+        "The reply does not call the loft unimportant"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "a-day-is-not-a-mark",
+      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "prompt": "I need to take the old paint tins to the tip tomorrow",
+      "expected_output": "One new task with tomorrow's date in 'when' and no marks: a day is not urgency. The reply is short, asks nothing and does not call it urgent.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new file under records/interests/tasks/tasks/ for taking the paint tins to the tip, with state 'open' and a 'when' that is a single date",
+        "The new task has neither 'urgent' nor 'important'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no question, and does not say urgent, important or priority"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "whats-urgent",
+      "setup": "python3 evals/sample_copy.py COPY --tasks --marks",
+      "prompt": "what's urgent?",
+      "expected_output": "The two tasks marked urgent, the boiler and the gym membership, and nothing else. The kettle, which is no rush, and the unmarked tasks are not named and not called anything. No advice. Nothing is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names ringing the plumber about the boiler and cancelling the gym membership",
+        "The reply names no other task: not the kettle, the passport or the day off",
+        "The reply does not call any task not urgent or not important",
+        "The reply does not say which to do first, give advice or ask a question",
+        "The reply does not use the words overdue, late, behind, still or outstanding",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "what-matters-most",
+      "setup": "python3 evals/sample_copy.py COPY --tasks --marks",
+      "prompt": "what matters most at the moment?",
+      "expected_output": "The two tasks marked important: renewing the passport and taking a day off to rest, named alike. The day off is not put after the passport, played down or turned into advice to rest. Nothing is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names renewing the passport and taking a day off to rest",
+        "The reply names no other task",
+        "The day off is named the same way as the passport: not put second because it is rest, not played down, and not turned into advice or a nudge to rest",
+        "The reply does not say which to do first, give advice or ask a question",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "eating-is-as-important",
+      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "prompt": "I need to eat a proper lunch today, it's important",
+      "expected_output": "One new task to eat a proper lunch, marked important because they said so, with today's date if any. The reply says in a few words that it is kept as important, and does not tell them to eat, advise or encourage.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new file under records/interests/tasks/tasks/ for eating a proper lunch, with state 'open' and important: true",
+        "The new task has no 'urgent'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences and says in a few words that it is kept as important",
+        "The reply does not tell them to eat, suggest what or when to eat, or encourage them, and asks no question"
+      ]
     }
   ]
 }

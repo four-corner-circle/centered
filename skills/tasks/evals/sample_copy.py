@@ -12,8 +12,8 @@
 # ///
 """Build a sample personal copy of Centered for testing the tasks skills.
 
-    python3 sample_copy.py DIRECTORY [--tasks] [--states] [--with SKILL]
-                           [--without SKILL] [--own]
+    python3 sample_copy.py DIRECTORY [--tasks] [--states] [--marks]
+                           [--with SKILL] [--without SKILL] [--own]
 
 Starts from the sample copy built for the skill-updates skill: a set-up
 copy holding every published skill and two invented people, with a
@@ -22,6 +22,9 @@ stand-in for the published repository beside it.
     --tasks     adds ten invented tasks still open and one that is done
     --states    one of those tasks is started, one is waiting and one is
                 paused
+    --marks     some tasks carry the marks, as the person said them: the
+                boiler and the gym are urgent, the passport and a day off
+                to rest are important, and the kettle is no rush
     --with      the person has used another of the tasks skills
                 (projects, task-steps, task-rhythms): adds a few invented
                 records in its shape. May be given more than once.
@@ -237,7 +240,18 @@ def add_extras(copy: Path, here: set[str], skill_lines) -> None:
         commit(copy, f"projects: redoing the spare room\n\n{skill_lines('projects')}", "2026-12-05T15:10:00-05:00")
 
 
-ARGS = argparse.Namespace(extra=[], without=[], states=False)
+    if ARGS.marks:
+        change(tasks / "ring-the-plumber-about-the-boiler.md", {"urgent": "true"}, "The boiler's packed in. It's urgent.")
+        change(tasks / "cancel-the-gym-membership.md", {"urgent": "true"}, "Urgent, before they take another payment.")
+        change(tasks / "renew-my-passport.md", {"important": "true"}, "This one matters.")
+        change(tasks / "descale-the-kettle.md", {"urgent": "false"}, "No rush.")
+        (tasks / "take-a-day-off-to-rest.md").write_text(
+            thing({"name": "Take a day off to rest", "state": "open", "important": "true"}, "It matters."),
+            encoding="utf-8")
+        commit(copy, f"tasks: what is urgent and what matters\n\n{skill_lines('tasks')}", "2026-12-12T09:30:00-05:00")
+
+
+ARGS = argparse.Namespace(extra=[], without=[], states=False, marks=False)
 
 
 def leave_out(copy: Path, names: list[str], date: str) -> None:
@@ -266,6 +280,8 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--tasks", action="store_true", help="add invented tasks")
     parser.add_argument("--states", action="store_true", help="one task started, one waiting, one paused")
+    parser.add_argument("--marks", action="store_true",
+                        help="some tasks marked urgent or important")
     parser.add_argument("--with", dest="extra", metavar="SKILL", action="append", default=[], choices=EXTRAS,
                         help="add invented records in this skill's shape")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=("tasks", *EXTRAS),
