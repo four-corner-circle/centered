@@ -91,10 +91,10 @@
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:0223e4352eb9250ddbd9ce54d7307300da61f2c668310f53147ee635fe5fd2aa"
+      "digest": "sha256:29c324236c65b51bb038e4fc81b81084a7cdbfb5c6723061372c2b0d2e7f8632"
     },
     {
       "name": "fandoms",
@@ -299,10 +299,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:b52c725393f75ca0ca03802bda32138a194c092e744e0b2e7a5befbb16d09a05"
+      "digest": "sha256:f2dce5dd5eb9378bef1b3f39e26a59c182d3b5850ace453cc0cd7519bc57bf5b"
     },
     {
       "name": "plans",
@@ -330,6 +330,14 @@
       ],
       "path": "skills/projects",
       "digest": "sha256:86e7c58a5c87383edfb31d454e971e96ffcddac6b891e009182e0c666693e1e0"
+    },
+    {
+      "name": "pulls",
+      "type": "core",
+      "version": "0.1.0",
+      "description": "Keeps the pulls a person feels - gaps between how things are now and how they could be, which tug at them or get in their way (\"the hall is always full of shoes\", \"I never get time to draw any more\") - in their own words, until a pull becomes work, closes on its own, or they let it go. Pull is a focus word, so when they bring you one for help, focus on it with them, now. Other systems call a pull a tension or an impediment. Use this skill whenever the person names something about how things are that bothers them, even in passing; brings you a pull, asks for help with one or says \"pull\" about something; speaks of one again; says one has sorted itself out or no longer matters; decides to do something about one; asks what is pulling at them; or sounds swamped, with a lot landing at once. Not for something they mean to do (a task), something unfinished with someone (an open thread), what happened today (the log), or a light wish for something new (a line in their records).",
+      "path": "skills/pulls",
+      "digest": "sha256:5ec43813f577b5d487dfc6cad12b63691d8510514634c37054224a8a0ef7934f"
     },
     {
       "name": "puzzles",
@@ -535,7 +543,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:c48dcc0346bd35f89cc324819d5527e96fe061411fcf4b76c607eeac3586b8a9"
+      "digest": "sha256:827e3779d68b0ad48693541feaf89f2dbf619c79eeaf6ca8263ce02e97742c4f"
     },
     {
       "path": "CLAUDE.md",

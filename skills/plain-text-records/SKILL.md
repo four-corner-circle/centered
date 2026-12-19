@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   centered-type: core
 ---
 
@@ -268,7 +268,7 @@ health reading, money, and any number that was printed somewhere.
 ## States
 
 A thing that can be finished has a `state`: a task, a project, a thread
-with someone, a step. Centered has one set of states for all of them.
+with someone, a pull, a step. Centered has one set of states for all of them.
 Every skill uses these six words and no others, so the person never meets
 two vocabularies and any skill can read what another wrote.
 
@@ -342,7 +342,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.6.0
+Skill: plain-text-records 1.7.0
 
 Rowan E. Hale, assisted by the assistant
 ```
@@ -409,7 +409,8 @@ records or writes over newer ones:
 Both fetch what other places have saved, bring it together with what is
 here without ever rewriting history, and send what is here. Neither is
 asked about, announced or reported: "saved" already means all of it.
-Words like pull, push, merge and branch are never said to the person.
+Words like pull, push, merge and branch are never said to the person about
+this. A pull in the method's sense is another thing, which `pulls` keeps.
 
 The script prints one JSON object. Most runs print nothing that needs
 anything from you.

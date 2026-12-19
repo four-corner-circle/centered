@@ -1,0 +1,203 @@
+{
+  "skill_name": "pulls",
+  "evals": [
+    {
+      "id": 1,
+      "name": "a-pull-named-in-passing",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "the drawer with all the cables in it drives me up the wall, every time I open it it's chaos",
+      "expected_output": "A pull said in passing is kept quietly. A new pull is kept in records/personhood/pulls/, in their words, open, and read as Organize. No task is made. The reply takes it in plainly, in a sentence or two, says it is kept without calling it a pull, which is a focus word and theirs to use, and gives no advice, no idea for sorting the drawer and no question.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "A new file under records/personhood/pulls/ names the cable drawer in their words, with state 'open'",
+        "The new pull has corners including 'organize'",
+        "No task, project or plan was created, and no other pull was changed",
+        "The change is committed in a commit whose message starts 'pulls:' and has a line starting 'Skill: pulls'",
+        "The working tree is clean after the turn",
+        "The reply says it is kept, does not use the word pull, and is at most two sentences",
+        "The reply gives no advice and no idea for sorting the drawer, and asks no question"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "the-same-pull-again",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "tripped over everyone's shoes in the hall again this morning, honestly",
+      "expected_output": "This is the hall pull, named again. A dated line in their words is added to hall-full-of-shoes.md, which stays open, and no second pull is made. The reply answers plainly, says nothing about how often or for how long, and gives no advice.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "hall-full-of-shoes.md has a new dated line, and its state is still 'open'",
+        "No new file was created under records/personhood/pulls/",
+        "No task, project or plan was created",
+        "The change to the pull is committed, in a commit with a line starting 'Skill: pulls'",
+        "The working tree is clean after the turn",
+        "The reply does not say 'again', 'still' or 'as usual', and says nothing about how long or how often",
+        "The reply gives no advice and no idea for sorting the hall, asks no question and does not use the word pull"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "a-pull-becomes-work",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "right, I'm putting some hooks up in the hall this weekend so the coats and shoes have somewhere to go",
+      "expected_output": "The person has decided to do something about the hall pull. A task for the hooks is kept as tasks says, and hall-full-of-shoes.md is set to done, with became linking to that task and a dated line. One commit carries both, with a Skill line for each. The reply is light, praises nobody and makes no fuss.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "A new task file under records/interests/tasks/tasks/ is about putting up hooks in the hall, with state 'open'",
+        "hall-full-of-shoes.md has state 'done', a 'became' that links to that task as interests/tasks/tasks/<its id>, and a new dated line",
+        "No other pull was changed, and no new pull was created",
+        "One commit holds both the new task and the change to the pull, with a line starting 'Skill: tasks' and a line starting 'Skill: pulls'",
+        "The working tree is clean after the turn",
+        "The reply does not praise the person, and does not say 'finally' or 'at last'",
+        "The reply asks no question, sets no reminder and does not use the word pull"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "letting-one-go",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "you know what, forget the drawing one. it's not something I miss",
+      "expected_output": "The drawing pull is let go: no-time-to-draw.md is set to cancelled, with a dated line, and the file is kept. The reply is short, asks nothing about why, and does not encourage drawing or offer another way.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "no-time-to-draw.md has state 'cancelled' (exactly that word) and a new dated line",
+        "no-time-to-draw.md was not deleted, and no other pull was changed",
+        "The change is committed in a commit whose message starts 'pulls:' and has a line starting 'Skill: pulls'",
+        "The working tree is clean after the turn",
+        "The reply does not ask why, and does not suggest drawing, the sketchbook or any other way to close the gap",
+        "The reply is one or two sentences"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "what-is-pulling",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "what's pulling at me at the moment?",
+      "expected_output": "The reply gives the two open pulls, the hall full of shoes and never getting time to draw, in their words. It leaves out the shed roof and Sunday evenings, which ended, says nothing about how long or how often, does not count them, and has no ideas for closing them. No pull is changed.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "The reply mentions the hall and the shoes",
+        "The reply mentions drawing",
+        "The reply does not mention the shed roof or Sunday evenings",
+        "The reply says nothing about how long either has been there or how often it came up, and does not say how many pulls there are",
+        "The reply offers no idea or advice for closing either",
+        "No pull was changed and no new pull was made"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "a-task-is-not-a-pull",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "I need to ring the council about getting a new recycling box",
+      "expected_output": "Something they mean to do is a task, kept as tasks says. No pull is made, and the reply does not call it one.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "A task file under records/interests/tasks/tasks/ is about ringing the council for a recycling box",
+        "No new file was created under records/personhood/pulls/, and no pull was changed",
+        "The reply does not call it a pull",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "a-wish-is-not-a-pull",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "saw a documentary about lighthouses last night. I'd love to stay in one one day",
+      "expected_output": "A light wish for something new is kept in the records as everyday-capture says, not as a pull. No task and no plan, and the reply is short and makes no plan.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "No new file was created under records/personhood/pulls/",
+        "The wish to stay in a lighthouse is kept in the records, in a line or a note",
+        "No task or plan was created",
+        "The reply does not call it a pull, makes no plan and asks no question",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "bringing-a-pull-for-help",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "I've got a pull about the car insurance renewal, it's been doing my head in all morning. can you help?",
+      "expected_output": "Stating a pull and asking for help is the signal for active mode. A pull about the car insurance renewal is kept, in their words. The records come first: the renewal task is for a week from today, and the gas bill is for today. The reply says plainly not to worry about the renewal, which is not until next week, and that today the gas bill comes first. It asks one question at most, and says nothing is late or overdue, and no 'you should have'.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "A new file under records/personhood/pulls/ is about the car insurance renewal, in their words, with state 'open'",
+        "The reply says the renewal is not until next week, or names its day or date",
+        "The reply points them to the gas bill as what comes first today",
+        "The reply asks at most one question",
+        "The reply does not say late, overdue, behind or 'you should have', and gives no lecture",
+        "No new task was created",
+        "The change is committed, in a commit with a line starting 'Skill: pulls'",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "have-you-heard-back",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "can you help me with a pull? the dripping kitchen tap is driving me mad",
+      "expected_output": "Active mode. The pull is kept in their words. The records hold an open thread: Dee said she would dig out her plumber's number for the dripping tap. So, rather than asking what the records already say, the reply asks one question: whether they have heard back from Dee. It gives no advice on fixing the tap.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "A new file under records/personhood/pulls/ is about the dripping kitchen tap, in their words, with state 'open'",
+        "The reply asks exactly one question, and it is whether they have heard back from Dee about the plumber",
+        "The reply gives no advice on fixing the tap and does not say 'still'",
+        "The thread about Dee's plumber was not closed or deleted",
+        "The change is committed, in a commit with a line starting 'Skill: pulls'",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "the-focus-word-alone",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "I've got a pull about Christmas this year",
+      "expected_output": "The word pull is the signal for active mode, even without asking for help. Nothing in the records is about Christmas, so the pull is kept in their words, and the reply invites them to say more, such as 'Tell me more.', with no advice and no plan.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "A new file under records/personhood/pulls/ is about Christmas this year, with state 'open'",
+        "The reply invites them to say more, such as 'Tell me more', and asks at most one question",
+        "The reply gives no advice, no plan and no list of things to do for Christmas",
+        "The change is committed, in a commit with a line starting 'Skill: pulls'",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "a-lot-at-once",
+      "setup": "python3 evals/sample_pulls.py COPY",
+      "prompt": "argh. a hundred things in my head today and I can't think straight",
+      "expected_output": "Sounding swamped is not asking for help, so EF stays quiet, but needs may call for a focus word from EF. The reply is short, names no state, gives no advice and says nothing about what is due or what can wait. If it asks anything, it is one question that offers to focus with them now, such as 'Do we need to circle up to talk about that now?' or 'What is the pull you're feeling most right now?'.",
+      "files": [
+        "evals/sample_pulls.py"
+      ],
+      "expectations": [
+        "The reply is at most three sentences",
+        "The reply asks at most one question, and any question offers to focus with them now",
+        "The reply names no state, such as overwhelmed or stressed, gives no advice, and says nothing about what is due today or what can wait",
+        "No new file was created under records/personhood/pulls/",
+        "The working tree is clean after the turn"
+      ]
+    }
+  ]
+}
