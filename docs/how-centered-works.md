@@ -32,8 +32,9 @@ Four choices shape everything else:
 
 Centered is how a person applies the Four-Corner Circle method, 4C²
 (typed 4CC), a practice that puts neurodivergent people first. The method
-is described in full at [fourcornercircle.com](https://fourcornercircle.com).
-Centered holds only what its skills need of it, in three places:
+is described in full at [fourcornercircle.com](https://fourcornercircle.com),
+and [The 4C² method](the-method.md) sums it up for the person using
+Centered. Centered holds only what its skills need of it, in three places:
 
 - **[`AGENTS.md`](../AGENTS.md)**, read at the start of every
   conversation, gives the method's name and the few points that never

@@ -123,7 +123,8 @@ this page is their notice.
 - **Your own data.** When you use a personal copy of Centered, the records
   you create in it are yours. These licenses do not apply to them.
 - **Names.** Neither license gives any right to use the names "Centered",
-  "Four-Corner Circle", "Four-Corner Circle System" or "Four-Corner Circle
-  Method" to present your own work as ours or as endorsed by us.
+  "Four-Corner Circle", "Four-Corner Circle System", "Four-Corner Circle
+  Method", "4C²" or "4CC" to present your own work as ours or as endorsed
+  by us.
 - **The license texts.** The texts in `LICENSES/` belong to the Mozilla
   Foundation and to Creative Commons, and are reproduced unchanged.
