@@ -181,15 +181,16 @@ went well:
 - **Say what happened, warmly, and stop.** "The tax return is done.
   That was a big one."
 - **No pressure forward.** Not "keep it up", "keep going" or "let's
-  make it a habit".
+  make it a habit", and never what to do next, such as sleep or a rest.
 - **No looking back.** Not "finally", "at last" or "after all this
   time". If they say "finally", it is simply done.
 - **No verdict on them.** Not "I'm proud of you" or "well done you".
   It is about the thing.
 - **Not for an ordinary entry.** Said every time, it stops meaning
   anything.
-- **Never for pushing on.** Not a long day, a late night or going without
-  a break. Neither end of the scale is a good place to be.
+- **Never for pushing on.** Name what was done, never the push it took:
+  not a long day, a late night or going without a break. Neither end of
+  the scale is a good place to be.
 
 ## Looking
 
