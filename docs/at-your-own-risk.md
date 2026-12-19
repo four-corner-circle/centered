@@ -179,9 +179,9 @@ one.
   commercial use without permission.
 - If you see a commercial opportunity, we would like to hear from you:
   **charles@fourcornercircle.com**.
-- "Centered", "Four-Corner Circle", "Four-Corner Circle System" and
-  "Four-Corner Circle Method" are our names. The licences do not give
-  you the right to present your own work as ours.
+- "Centered", "Four-Corner Circle", "Four-Corner Circle System",
+  "Four-Corner Circle Method", "4C²" and "4CC" are our names. The
+  licences do not give you the right to present your own work as ours.
 
 ## Which assistant, and which device
 
