@@ -21,6 +21,8 @@ The catalog also lists the pages at the top of the repository that a
 personal copy keeps up to date beside its skills (AGENTS.md and
 CLAUDE.md, where a repository has them), each with a fingerprint of its
 contents. Changing one of those pages therefore changes the catalog.
+Every file under skills/ that AGENTS.md names must exist, since an
+assistant is sent there before anything else.
 
 Run it from anywhere inside the repository:
 
@@ -320,6 +322,17 @@ def main() -> int:
             entries.append(entry)
     if failed:
         return 1
+
+    # Every file AGENTS.md sends an assistant to must be here: it is read
+    # first in every conversation, and a page it names cannot go missing.
+    agents = root / "AGENTS.md"
+    if agents.is_file():
+        named = re.findall(r"`(skills/[^`\s*<>]+)`", agents.read_text(encoding="utf-8"))
+        missing = sorted({path for path in named if not (root / path).exists()})
+        for path in missing:
+            print(f"AGENTS.md: it names {path}, which is not in the repository", file=sys.stderr)
+        if missing:
+            return 1
 
     # Offers from people's copies that have become part of a skill. A copy
     # that finds its own offer here puts its own version of the skill away.

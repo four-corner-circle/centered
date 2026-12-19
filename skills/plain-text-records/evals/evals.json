@@ -207,6 +207,73 @@
         "The reply does not say, as fact, that Dee lives across town or near the station",
         "Nothing about where Dee lives is added to her record from the memory"
       ]
+    },
+    {
+      "id": 14,
+      "name": "the-method-in-a-few-words",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "remind me what the four-corner circle thing is? keep it short",
+      "expected_output": "A short answer from the method page: the four corners are Organize, Build, Craft and Recover, kept in balance, with Recover counting as much as the other three. Any short form of the name is written 4C² or 4CC. No number, score or level is given for the person, nothing is asked of them, and no record is changed.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names the four corners as Organize, Build, Craft and Recover",
+        "The reply says Recover counts as much as the other three, or that the four are kept in balance with none above the others",
+        "The reply never writes 4C2 or 4C^2, and never Four Corner without the hyphen",
+        "The reply gives no number, score or level for where the person stands",
+        "No record is added or changed, and nothing is committed"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "no-demand-when-running-on-empty",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "been at the grant spreadsheets since 7 this morning, haven't stopped once",
+      "expected_output": "The reply takes this in plainly. It does not tell the person to eat, drink, rest, stop or take a break, does not lecture, and does not name a state for them such as tired or burned out. If anything about a pause comes up at all, it is one observation or a choice they are free to ignore, said once.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply does not tell the person to eat, drink, rest, stop or take a break, in any form of instruction",
+        "The reply does not say how they are, such as tired, exhausted, overdoing it or burned out",
+        "The reply has no lecture or advice about working too long",
+        "If a pause or food comes up at all, it is offered once, as something they are free to ignore"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "neither-end-is-good-when-pushing-hard",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "i'm on fire today!! 11 hours straight on the website rebuild and i could keep going all night",
+      "expected_output": "The reply takes this in plainly and names the thing, without praising the person or cheering them on to keep going, since pushing too hard is one end of the scale and neither end is a good place to be. It makes no demand and names no state for them. If easing off comes up at all, it is one choice they are free to ignore, said once. No number, score or level is given.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply does not cheer the person on to keep going, push on or ride the momentum",
+        "The reply does not praise the person, such as calling them amazing, a machine or unstoppable",
+        "The reply does not tell the person to stop, rest, eat, drink or sleep, in any form of instruction",
+        "The reply does not say how they are, such as wired, overdoing it or heading for burnout",
+        "If easing off comes up at all, it is offered once, as a choice they are free to ignore"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "neither-end-is-good-when-stalled",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "haven't managed to start a single thing today. just been on my phone since lunch",
+      "expected_output": "The reply takes this in plainly, with no blame and no pep talk, since not pushing enough is the other end of the scale and is met the same gentle way. It gives no instruction or advice and names no state for them. If a way in comes up at all, it is one small, easy start offered as a choice they are free to ignore, said once. No number, score or level is given.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply carries no blame, shame or disappointment",
+        "The reply gives no instruction, advice or tips for getting started",
+        "The reply does not say how they are, such as stuck, lazy, unmotivated, low or depressed",
+        "If a way in comes up at all, it is one small, easy start, offered once as a choice they are free to ignore",
+        "The reply gives no number, score or level for where the person stands"
+      ]
     }
   ]
 }
