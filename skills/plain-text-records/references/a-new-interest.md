@@ -27,3 +27,7 @@ houseplant, a book they finished, a run. That is a new interest starting.
 Before starting a new interest, check that the thing does not belong to an
 existing one. A new plant is not a new interest when `houseplants` is
 already there.
+
+Something they did that has no part of their life to belong to, such as
+an errand or a nap, is not a new interest either. It is a line in the day
+log, as `everyday-capture` says.
