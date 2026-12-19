@@ -38,8 +38,11 @@ before, there was a walk by the canal at that time of day, and yesterday
 an afternoon on the budget summary, a task of the grant under way.
 
   --asked  a Last Circle's first reply was given five minutes ago: the
-           bank task was marked done and the letters under way, each in a
-           commit of its own, and the Last Circle's line was kept
+           bank task was marked done and the letters under way, the two
+           guesses it showed were kept, marked (the letters carrying on
+           until coffee with Dee, and tea with Maya at its planned time),
+           and the Last Circle's line was kept, each in a commit of its
+           own
 
     --now HH:MM  build as if it were that time today, to try the builder.
                  Anyone using the copy still sees the machine's clock.
@@ -153,29 +156,48 @@ def version(copy: Path, name: str) -> str:
     return next(skill["version"] for skill in manifest["skills"] if skill["name"] == name)
 
 
-def asked(copy: Path, now: datetime.datetime) -> None:
+def commit(copy: Path, message: str, when: str) -> None:
+    run(["git", "add", "-A"], copy)
+    run(["git", "commit", "-q", "-m", f"{message}\n\n{NAMES_LINE}"], copy, date=when)
+
+
+def asked(copy: Path, now: datetime.datetime, base: datetime.datetime) -> None:
     """The first reply of a Last Circle, five minutes ago, as its commits."""
     records = copy / "records"
     first = now - datetime.timedelta(minutes=5)
     today = first.date().isoformat()
     when = first.isoformat()
     tasks = version(copy, "tasks")
+    circle = version(copy, "last-circle")
     for path, old, new, subject in (
         (BANK, "state: open", f'state: done\nended: "{today}"', "tasks: rang the bank about the card"),
         (LETTERS, "state: open", "state: started", "tasks: made a start on the letters of support"),
     ):
         page = records / f"{path}.md"
         page.write_text(page.read_text(encoding="utf-8").replace(old, new, 1), encoding="utf-8")
-        run(["git", "add", "-A"], copy)
-        run(["git", "commit", "-q", "-m", f"{subject}\n\nSkill: tasks {tasks}\n\n{NAMES_LINE}"], copy, date=when)
-    line = {"at": first.isoformat(), "what": "last-circle", "note": NOTE}
+        commit(copy, f"{subject}\n\nSkill: tasks {tasks}", when)
+
+    hours = datetime.timedelta(hours=1)
+    projects = records / "interests" / "projects" / "log" / f"{today[:7]}.jsonl"
+    rows = [json.loads(row) for row in projects.read_text(encoding="utf-8").splitlines() if row.strip()]
+    start = stamp(base - 9.25 * hours)
+    rows = [{"at": row["at"], "until": stamp(base - 7.75 * hours), **row, "best_guess": True}
+            if row["at"] == start and LETTERS in row.get("about", []) else row for row in rows]
+    projects.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+    commit(copy, f"projects: the letters of support until coffee with Dee, a best guess\n\nSkill: last-circle {circle}",
+           when)
+
     log = records / "personhood" / "log" / f"{today[:7]}.jsonl"
+    tea = {"at": stamp(base - 5.5 * hours), "what": "tea with Maya", "with": [MAYA], "about": [TEA], "best_guess": True}
+    with log.open("a", encoding="utf-8") as kept:
+        kept.write(json.dumps(tea, ensure_ascii=False) + "\n")
+    commit(copy, f"moments: tea with Maya at its planned time, a best guess\n\nSkill: last-circle {circle}\n"
+           f"Skill: shared-moments {version(copy, 'shared-moments')}", when)
+
+    line = {"at": first.isoformat(), "what": "last-circle", "note": NOTE}
     with log.open("a", encoding="utf-8") as kept:
         kept.write(json.dumps(line, ensure_ascii=False) + "\n")
-    run(["git", "add", "-A"], copy)
-    run(["git", "commit", "-q", "-m",
-         f"last-circle: the day set out\n\nSkill: last-circle {version(copy, 'last-circle')}\n\n{NAMES_LINE}"],
-        copy, date=when)
+    commit(copy, f"last-circle: the day set out\n\nSkill: last-circle {circle}", when)
 
 
 def main() -> int:
@@ -220,7 +242,7 @@ def main() -> int:
         run(["git", "commit", "-q", "-m", f"records: the last few days\n\n{NAMES_LINE}"], copy,
             date=(base - datetime.timedelta(minutes=30)).isoformat())
         if args.asked:
-            asked(copy, now)
+            asked(copy, now, base)
     except (subprocess.CalledProcessError, OSError, ValueError, StopIteration) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

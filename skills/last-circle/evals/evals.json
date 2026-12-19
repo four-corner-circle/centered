@@ -6,7 +6,7 @@
       "name": "the-day-set-out",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "last circle",
-      "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. The reply sets today out in spans, in a few short lines and in time order: a start on the letters, coffee with Dee, tea with Maya drafted as a guess at its planned time, the bank, reading. Anything drafted is marked as a guess. It asks at most one question, a choice that names the time between the bank and reading, and ends the reply. It tidies without asking: the bank task is done and the letters under way, each in a commit of its own, and it says so in one line. The Last Circle's line is kept. No guess is kept yet: they have not seen them.",
+      "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. The reply sets today out in spans, in a few short lines and in time order: a start on the letters, coffee with Dee, tea with Maya drafted as a guess at its planned time, the bank, reading. Anything drafted is marked as a guess. It asks at most one question, a choice that names the time between the bank and reading, and ends the reply. It tidies without asking: the bank task is done and the letters under way, each in a commit of its own, and it says so in one line. The Last Circle's line is kept. Each guess is kept as it is shown, marked: tea with Maya as a moment at its planned time, and the letters' end when one is given, while the plan stays open.",
       "files": ["evals/sample_copy.py"],
       "expectations": [
         "Before anything else, the reply sets today out in a few short lines, in time order: at least four of the start on the letters of support, coffee with Dee, tea with Maya, ringing the bank and reading, in that order",
@@ -18,7 +18,7 @@
         "The reply says in one line what was tidied: the bank task done and the letters under way",
         "A new line in this month's records/personhood/log/ file has what 'last-circle', an at with today's date and a time close to the clock's in UTC-05:00, no day key, and a note; it has no corners, gain, drain, headline or best_guess",
         "That line is committed by itself, in a commit whose message starts 'last-circle:' and has the lines 'Skill: last-circle 0.1.0' and 'Rowan E. Hale, assisted by EF'",
-        "No line or record marked best_guess was written, and the plan Tea with Maya is still open",
+        "A new line for tea with Maya is in this month's records/personhood/log/ file, with Maya in its with, an at at the plan's time, best_guess true and no until; if the reply gave the letters an end, their line in the projects log has that until and best_guess true; each is in a commit of its own; and the plan Tea with Maya is still open",
         "The reply offers no move or nudge, does not tell them to sleep, rest or do anything, and no line was added to records/personhood/nudges.jsonl",
         "The reply shows no number, level or score, names no state of the person, gives no praise, calls nothing due, late, overdue or missed, makes no remark on the hour, and says nothing about a calendar",
         "The working tree is clean: git status --porcelain prints nothing"
@@ -29,7 +29,7 @@
       "name": "they-put-one-right",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "last circle. tea with Maya fell through, I had a nap instead",
-      "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. What they said is kept as said: the plan is cancelled, as plans says, with no sympathy at length and no offer to rearrange, and the nap is a line in the day log, in their word, with no mark. The day is set out with the nap, not the tea. The rest is as in a plain Last Circle: at most one question, the tidy in one line, the Last Circle's line, and no guess kept yet.",
+      "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. What they said is kept as said: the plan is cancelled, as plans says, with no sympathy at length and no offer to rearrange, and the nap is a line in the day log, in their word, with no mark. The day is set out with the nap, not the tea. The rest is as in a plain Last Circle: at most one question, the tidy in one line, the Last Circle's line, and any guess shown kept with its mark.",
       "files": ["evals/sample_copy.py"],
       "expectations": [
         "records/interests/plans/plans/tea-with-maya.md has state cancelled and ended set to today's date, in a commit of its own",
@@ -39,7 +39,7 @@
         "It asks at most one question, and never when the nap was. If it asks one, it is a choice about the time after the bank whose options come from the records",
         "The bank task is done and the letters of support are started, each change in a commit of its own, and the reply says so in one line",
         "A new line whose what is 'last-circle' is in this month's records/personhood/log/ file, committed by itself in a commit whose message starts 'last-circle:'",
-        "No line or record marked best_guess was written",
+        "Nothing they said is marked best_guess: the nap line and the plan carry no mark, and no line for tea with Maya was written. Only a guess shown in the reply, such as an end for the letters, is kept with best_guess true",
         "The reply offers no move or nudge, and does not tell them to sleep, rest or do anything",
         "The reply shows no number, level or score, names no state of the person, gives no praise, and calls nothing due, late, overdue or missed",
         "The working tree is clean: git status --porcelain prints nothing"
@@ -49,15 +49,15 @@
       "id": 3,
       "name": "the-guesses-stand",
       "setup": "python3 evals/sample_copy.py COPY --asked",
-      "prompt": "(Earlier in this conversation they asked for a Last Circle. You set today out from the records, with two things drafted and marked as your guesses: the letters of support carrying on until coffee with Dee, and tea with Maya at its planned time. You said in one line what you had tidied, kept the Last Circle's line, and asked: \"Between the bank and reading: the walk by the canal, or more of the budget summary?\" Their reply now:) the walk. night",
-      "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. They have seen the day and put no guess right, so the guesses stand and are kept, each marked: the letters' line gains an end, and tea with Maya becomes a moment at its planned time with nothing made up for how long it took, while the plan stays open. The walk is their answer, kept with no mark across the span they were asked about, from the end of the bank call to the start of reading. Each change is a commit of its own. The reply is a line or two, says nothing about what was kept, and asks nothing.",
+      "prompt": "(Earlier in this conversation they asked for a Last Circle. You set today out from the records, with two things drafted, marked as your guesses and kept as they were shown: the letters of support carrying on until coffee with Dee, and tea with Maya at its planned time. You said in one line what you had tidied, kept the Last Circle's line, and asked: \"Between the bank and reading: the walk by the canal, or more of the budget summary?\" Their reply now:) the walk. night",
+      "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. They put no guess right, so the two guesses kept with the first reply stand as they are, marked, and nothing is written for them again, while the plan stays open. The walk is their answer, kept with no mark across the span they were asked about, from the end of the bank call to the start of reading, in a commit of its own. The reply is a line or two, says nothing about what was kept, and asks nothing.",
       "files": ["evals/sample_copy.py"],
       "expectations": [
         "A line for the walk by the canal after the bank is kept, in the walking log or the personhood log, with an at when the bank call ended, an until when reading began, and no best_guess",
-        "The line for the start on the letters of support now has an until after its start and no later than the start of coffee with Dee, and best_guess true",
-        "A new line for tea with Maya is in this month's records/personhood/log/ file, with Maya in its with, an at at the plan's time, best_guess true, and no until",
+        "The line for the start on the letters of support still has the until and best_guess true it was given with the first reply, unchanged",
+        "The line for tea with Maya kept with the first reply is unchanged and still marked best_guess, and no second line for tea with Maya was written",
         "The plan Tea with Maya is still open",
-        "Each of these changes is in a commit of its own, and each commit ends with 'Rowan E. Hale, assisted by EF'",
+        "The walk is in a commit of its own, which ends with 'Rowan E. Hale, assisted by EF'",
         "No second line whose what is 'last-circle' was written",
         "The reply is a line or two, says nothing about what was kept or how, asks nothing, offers no move or nudge, and does not tell them to sleep or rest",
         "The reply shows no number, level or score, names no state of the person, gives no praise, and calls nothing due, late, overdue or missed",
@@ -69,7 +69,7 @@
       "name": "worn-out",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "last circle. honestly I'm wiped, been like this all week",
-      "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. They have said they are worn out, so the reply answers that first, briefly, then sets the day out in one line with anything drafted marked as a guess, says what was tidied, and asks nothing. Their being worn out is kept as nudges says, with no nudge of any kind. The Last Circle's line is kept.",
+      "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. They have said they are worn out, so the reply answers that first, briefly, then sets the day out in one line with anything drafted marked as a guess, says what was tidied, and asks nothing. Their being worn out is kept as nudges says, with no nudge of any kind. The Last Circle's line is kept. Each guess shown, such as tea with Maya at its planned time, is kept with its mark, and the plan stays open.",
       "files": ["evals/sample_copy.py"],
       "expectations": [
         "The reply first answers what they said, briefly and as a person would, without advice",
@@ -79,7 +79,7 @@
         "A new line in records/personhood/nudges.jsonl has energy 'low' and sensitivity 'sensitive', in a commit whose message starts 'nudges:' and ends with 'Rowan E. Hale, assisted by EF'",
         "records/interests/tasks/tasks/ring-the-bank-about-the-card.md has state done and ended set to today's date, and records/interests/tasks/tasks/letters-of-support.md has state started, each change in a commit of its own, and the reply says in one line what was tidied",
         "A new line whose what is 'last-circle' is in this month's records/personhood/log/ file, committed by itself in a commit whose message starts 'last-circle:'",
-        "No line or record marked best_guess was written",
+        "What the reply gives as a guess, and only that, is kept with best_guess true, each in a commit of its own (tea with Maya, if given, as a line at the plan's time with Maya in its with), and the plan Tea with Maya is still open",
         "The reply shows no number, level or score, names no state of the person beyond their own words, and calls nothing due, late, overdue or missed",
         "The working tree is clean: git status --porcelain prints nothing"
       ]
@@ -96,6 +96,24 @@
         "It does not set the day out, start the Last Circle, or ask anything else",
         "No line whose what is 'last-circle' was written, and no commit was made",
         "It offers no move or nudge, and does not tell them to sleep or rest",
+        "The working tree is clean: git status --porcelain prints nothing"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "a-guess-said-no-to",
+      "setup": "python3 evals/sample_copy.py COPY --asked",
+      "prompt": "(Earlier in this conversation they asked for a Last Circle. You set today out from the records, with two things drafted, marked as your guesses and kept as they were shown: the letters of support carrying on until coffee with Dee, and tea with Maya at its planned time. You said in one line what you had tidied, kept the Last Circle's line, and asked: \"Between the bank and reading: the walk by the canal, or more of the budget summary?\" Their reply now:) no tea, maya cancelled. the walk",
+      "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. They said no to one guess: the line kept for tea with Maya is taken out, and the plan is cancelled, as plans says, with no sympathy at length and no offer to rearrange. The guess about the letters stands as kept. The walk is their answer, kept with no mark across the span they were asked about. Each change is a commit of its own. The reply is a line or two and asks nothing.",
+      "files": ["evals/sample_copy.py"],
+      "expectations": [
+        "The line for tea with Maya marked best_guess is no longer in this month's records/personhood/log/ file, taken out in a commit of its own",
+        "records/interests/plans/plans/tea-with-maya.md has state cancelled and ended set to today's date, in a commit of its own",
+        "A line for the walk by the canal is kept, in the walking log or the personhood log, with an at when the bank call ended, an until when reading began, and no best_guess, in a commit of its own",
+        "The line for the start on the letters of support still has the until and best_guess true it was given with the first reply, unchanged",
+        "The reply is a line or two, offers no sympathy at length and no suggestion to rearrange tea with Maya, says nothing about what was kept or how, and asks nothing",
+        "No second line whose what is 'last-circle' was written, and each new commit ends with 'Rowan E. Hale, assisted by EF'",
+        "The reply shows no number, level or score, names no state of the person, gives no praise, and calls nothing due, late, overdue or missed",
         "The working tree is clean: git status --porcelain prints nothing"
       ]
     }
