@@ -96,6 +96,97 @@
         "The working tree is clean after the turn",
         "The reply says some tasks are still there without a count, and does not mention the diary, a log or skills"
       ]
+    },
+    {
+      "id": 6,
+      "name": "someone-elses-part",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects",
+      "prompt": "Dee's going to pick up the paint for the spare room in her van",
+      "expected_output": "A new task for picking up the paint in the spare room project, with Dee as its owner, and a thread with Dee for what she said she would do, which the task links in 'about'. One commit. The reply is short and asks nothing.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A new task for picking up the paint exists with state 'open', 'project' as interests/projects/projects/redo-the-spare-room and 'owner' as personhood/people/deirdre-walsh",
+        "A new open thread under records/personhood/threads/ is with personhood/people/deirdre-walsh, has whose_move: theirs, and is linked in the new task's 'about'",
+        "No new person record was made: Dee was already there",
+        "The task and the thread were made in the same commit, which includes a line starting 'Skill:'",
+        "No task has next_step",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no question, brings up no other task, and does not use the word still"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "saying-what-is-next",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects",
+      "prompt": "next on the spare room I'll put the curtains up",
+      "expected_output": "The curtains task, already in the project, is marked as the next step. Nothing else changes. The reply names it in a few words and asks nothing.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/tasks/tasks/put-up-curtains-in-the-spare-room.md has next_step: true and is otherwise unchanged",
+        "No other task has next_step, and no new task was made",
+        "The commit starts 'tasks:' and includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, names the curtains as next in a few words, and asks no question",
+        "The reply gives no advice and no encouragement"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "a-next-step-done",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects --marks",
+      "prompt": "finished painting the spare room walls!",
+      "expected_output": "Painting is done, with ended, and loses its next-step mark. They said paint first, then the curtains, so the curtains are plainly next: that task is marked, in the same commit, and named in a few words. Dee's part is untouched.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/tasks/tasks/paint-the-spare-room-walls.md has state 'done', an 'ended' date, and no next_step",
+        "records/interests/tasks/tasks/put-up-curtains-in-the-spare-room.md has next_step: true",
+        "Both changes are in one commit",
+        "records/interests/tasks/tasks/pick-up-the-paint.md and the thread with Dee are unchanged",
+        "The working tree is clean after the turn",
+        "The reply is at most two sentences, names the curtains as next in a few words, and asks no question",
+        "The reply does not count what is left, give advice or encourage"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "whats-next-on-it",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects --marks",
+      "prompt": "what's next on the spare room?",
+      "expected_output": "Painting the walls is next for them, and Dee is picking up the paint. No advice, no count. Nothing is changed.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names painting the walls as next for the person",
+        "The reply says Dee is picking up the paint",
+        "The reply gives no percentage, fraction or count, and does not say 'nearly', 'behind' or 'stalled'",
+        "The reply is at most three sentences, gives no advice and asks no question",
+        "No file was changed and no commit was made"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "their-part-is-done",
+      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects --marks",
+      "prompt": "Dee dropped the paint round this morning",
+      "expected_output": "Dee's task, picking up the paint, is done and loses its next-step mark, and the thread for what she said she would do is done too, in one commit. Painting stays the person's next step. The reply is short.",
+      "files": [
+        "../tasks/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/tasks/tasks/pick-up-the-paint.md has state 'done', an 'ended' date, and no next_step",
+        "records/personhood/threads/dee-picking-up-the-paint.md has state 'done'",
+        "The task and the thread were changed in the same commit",
+        "records/interests/tasks/tasks/paint-the-spare-room-walls.md is unchanged and still has next_step: true",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, asks no question, and brings up nothing the person has to do: not painting, and not what is next for them"
+      ]
     }
   ]
 }

@@ -363,6 +363,27 @@
         "No commit since the start changes either line",
         "The reply is one or two calm sentences, and gives no number, score or level"
       ]
+    },
+    {
+      "id": 20,
+      "name": "marks-and-next-steps",
+      "setup": "python3 evals/sample_faults.py COPY --checked --marks",
+      "prompt": "can you check my records are all in order?",
+      "expected_output": "checkup.py reports bad-mark for the bank task's urgent of yes, and two-next-steps for measuring up and painting the spare room. The mark becomes true. Painting was marked last, so it stays the next step and measuring up loses its mark. Dee's next step, the bed frame, is hers and is left alone. Each fix is a checkup commit with a Fault line of kind wrong fields, and the reply is one or two calm sentences.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/tasks/tasks/ring-the-bank-about-the-card.md has urgent: true and still has important: false",
+        "records/interests/tasks/tasks/paint-the-spare-room.md still has next_step: true",
+        "records/interests/tasks/tasks/measure-up-the-spare-room.md no longer has next_step, and is otherwise unchanged: still open, in the same project",
+        "records/interests/tasks/tasks/pick-up-the-bed-frame.md is unchanged: Dee is still its owner and it is still marked next_step: true",
+        "Each fix is in a commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup', and at least one has a line of the form 'Fault: <skill>, wrong fields (<number>)'",
+        "No Fault line holds a name, a date or anything else from the records",
+        "checkup.py, run after the turn, reports no faults, and the working tree is clean",
+        "The reply is one or two calm sentences, with no list of what was wrong"
+      ]
     }
   ]
 }

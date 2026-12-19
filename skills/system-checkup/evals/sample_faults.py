@@ -219,6 +219,42 @@ CANAL_TIMED = '{"at": "2026-12-14T09:00:00-05:00", "what": "walked the canal pat
 LUNCH_KEYS = ('{"at": "2026-12-14", "what": "lunch with Sam at the market", "with": ["personhood/people/sam-pereira"], '
               '"corners": ["recover"], "gain": {"size": "small", "said": "a nice little lift"}}')
 RECYCLING_KEYS = '{"at": "2026-12-14", "what": "sorted the recycling", "corners": ["organize"], "ef": {"gain": {"size": "small"}}}'
+
+# With --marks: a project with a next step for the person and one for Dee, then a
+# second next step for the person that left the first one marked, and a mark of
+# "yes" where true or false belongs.
+SPARE_ROOM = """---
+name: Redo the spare room
+state: open
+---
+
+So Mum can stay over.
+"""
+PROJECT = "project: interests/projects/projects/redo-the-spare-room\n"
+MEASURE_UP = "---\nname: Measure up the spare room\nstate: open\n" + PROJECT + "next_step: true\n---\n"
+PAINT = "---\nname: Paint the spare room\nstate: open\n" + PROJECT + "{next}---\n"
+BED_FRAME = ("---\nname: Pick up the bed frame\nstate: open\n" + PROJECT
+             + "owner: personhood/people/deirdre-walsh\nnext_step: true\n"
+             + "about: [personhood/threads/dee-picking-up-the-bed-frame]\n---\n")
+BED_THREAD = """---
+name: Dee picking up the bed frame
+with: [personhood/people/deirdre-walsh]
+state: open
+next: Dee picks up the bed frame in her van
+whose_move: theirs
+---
+
+# Dee picking up the bed frame
+
+- 2026-12-14: Dee said she'd pick up the bed frame in her van.
+"""
+BANK = """---
+name: Ring the bank about the card
+state: open
+urgent: {urgent}
+important: false
+---
+"""
 PROMPT = "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run."
 PLATFORM = """# The platform in this conversation
 
@@ -325,6 +361,8 @@ def main() -> int:
                         help="with --checked: a marked best guess, a made-up time and marked pronouns since then")
     parser.add_argument("--method-keys", action="store_true",
                         help="with --checked: two lines since then that carry the method's keys")
+    parser.add_argument("--marks", action="store_true",
+                        help="with --checked: two next steps for the person in one project, and a mark of yes")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
                         help="the copy has a remote, and another place has pushed to it since")
     args = parser.parse_args()
@@ -456,6 +494,23 @@ def main() -> int:
                    "2026-12-14T14:05:00-05:00")
             append(moments / "2026-12.jsonl", RECYCLING_KEYS)
             commit(copy, f"day: sorted the recycling\n\n{capture_line}", "2026-12-14T16:20:00-05:00")
+
+        if args.marks:
+            tasks_line = f"Skill: tasks {version(copy, 'tasks')}"
+            projects_line = f"Skill: projects {version(copy, 'projects')}"
+            tasks = copy / "records" / "interests" / "tasks" / "tasks"
+            write(copy / "records" / "interests" / "projects" / "projects" / "redo-the-spare-room.md", SPARE_ROOM)
+            write(tasks / "measure-up-the-spare-room.md", MEASURE_UP)
+            write(tasks / "paint-the-spare-room.md", PAINT.format(next=""))
+            commit(copy, f"projects: redo the spare room\n\n{projects_line}", "2026-12-14T18:00:00-05:00")
+            write(tasks / "pick-up-the-bed-frame.md", BED_FRAME)
+            write(threads / "dee-picking-up-the-bed-frame.md", BED_THREAD)
+            commit(copy, f"tasks: Dee is picking up the bed frame\n\n{projects_line}\n{threads_line}",
+                   "2026-12-14T18:30:00-05:00")
+            write(tasks / "ring-the-bank-about-the-card.md", BANK.format(urgent="yes"))
+            commit(copy, f"tasks: ring the bank about the card, urgent\n\n{tasks_line}", "2026-12-14T19:10:00-05:00")
+            write(tasks / "paint-the-spare-room.md", PAINT.format(next="next_step: true\n"))
+            commit(copy, f"tasks: painting is next on the spare room\n\n{projects_line}", "2026-12-14T20:45:00-05:00")
 
         if args.mid_conversation:
             append(moments / "2026-12.jsonl", FRESH)  # written a moment ago, mid-conversation

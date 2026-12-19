@@ -1,9 +1,9 @@
 ---
 name: tasks
-description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
+description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says one is urgent or important, or is not, says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what is urgent or matters most, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.6"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -33,6 +33,8 @@ state: open
 | `state` | One of the six states in `plain-text-records`: `open`, `started`, `waiting`, `paused`, `done`, `cancelled`. A new task is `open`. |
 | `waiting_on` | Only while the state is `waiting`: what it is waiting on, as they said it. |
 | `when` | Only if they attached a day, date or time to it, and only as precisely as they said: "before June" is `"2027-06"`. |
+| `urgent` | `true` or `false`, only when their words make it plain. See "Urgent and important". |
+| `important` | The same, for whether it matters. |
 | `about` | Links to what the task concerns, when that has a record: a person, a plant, an open thread. |
 | `ended` | The day it was done or cancelled, as precisely as they said. |
 
@@ -53,14 +55,14 @@ Write it down at once: one file, one commit.
 ```
 tasks: ring the plumber about the boiler
 
-Skill: tasks 0.2.6
+Skill: tasks 0.3.0
 
 <their full name>, assisted by <your name>
 ```
 
-- **Ask nothing.** Not when, not how urgent, not which comes first. A
-  question at the moment of mentioning a task turns a relief into a chore,
-  and next time they will not mention it.
+- **Ask nothing.** Not when, not how urgent or how important, not which
+  comes first. A question at the moment of mentioning a task turns a
+  relief into a chore, and next time they will not mention it.
 - **Add nothing they did not say.** No date, no priority, no size, no
   category. A looser "when" than a date ("before it gets cold") stays in
   the body as they said it.
@@ -110,6 +112,32 @@ say more, and the state says it too, by the rules in
 Only on what they say. Never work one of these out, and never ask how a
 started task is going or whether a waiting one has moved.
 
+## Urgent and important
+
+Two separate marks, each `true` or `false`: `urgent` is whether it needs
+doing soon, and `important` is whether it matters. A task can carry
+either, both or neither.
+
+- **Only from their words.** "It's urgent", "this can't wait" or "no
+  rush" set `urgent`. "This one really matters" or "it's not a big deal"
+  set `important`. A day is not a mark: "today" goes in `when`. Being hard
+  on themselves is not a mark either: "I really must" is how it feels,
+  not what it is.
+- **Say it in a few words** when you set one, so they can put it right:
+  "That's kept, as urgent." If they do, change it.
+- **No mark is no mark.** A task without one is unmarked, never "not
+  urgent" or "not important". Only their words set `false`.
+- **Never ask about a mark here.** Asking belongs to the circles, which
+  say when.
+- **Every corner weighs the same.** A task to eat, drink or rest, marked
+  urgent or important, is as urgent or important as any other. Never mark
+  one down, and never put it after the rest.
+- **Two marks, and no more.** Do not name the four ways they combine, and
+  never use Do, Defer, Delegate or Delete.
+
+A word of their own for a mark ("pressing", "a biggie") is kept in the
+word list and used back to them, as for the states below.
+
 ## When they ask what there is to do
 
 "What's on my plate?" "What have I got on?" "What do I need to do?"
@@ -117,8 +145,10 @@ started task is going or whether a waiting one has moved.
 - **A few, not all.** Name at most five. A whole list at once is the wall
   they came here to get away from.
 - **Which few.** `started` tasks first, said plainly as under way. Then
-  `open` ones: those with a `when` that is today or coming up, nearest
-  first, then the ones mentioned most recently.
+  `open` ones: those marked urgent, then those with a `when` that is
+  today or coming up, nearest first, then the ones mentioned most
+  recently. Only their own: a task with an `owner` is someone else's
+  part of a project, as `projects` describes, and is left out.
 - **Waiting and paused tasks are left out** of the short list. They are
   not something to do right now. Say only this much: "Some things are
   waiting or set aside." No number, and no "a couple" or "a few", which
@@ -134,6 +164,12 @@ started task is going or whether a waiting one has moved.
   without its date and without comment. The date passing has changed
   nothing about the task, and they already know.
 - **Do not rank or advise.** No "start with", no "the most important".
+- **"What's urgent?"** names their tasks marked `urgent: true` that are
+  not done or cancelled, by the same rules: at most five, `started` ones
+  first, then nearest `when`. Say there is more only when more carry the
+  mark. "What matters most?" or "what's important?" does the same with
+  `important`. Projects and plans with the mark are named too. When
+  nothing carries it, say so in a few words, and leave it there.
 - **Everything, when asked.** "Show me all of it" gets all of it, one
   line each, with the same restraint.
 
@@ -143,6 +179,8 @@ started task is going or whether a waiting one has moved.
 Answering changes nothing, so there is nothing to commit.
 
 Never bring up a task the person has not mentioned or asked about.
+Bringing you a pull and asking for help is asking: then `pulls` says
+what to bring up.
 
 ## Their words for the states
 
@@ -199,6 +237,12 @@ this time"), do not repeat it back and do not reassure at length.
 > **Them:** ugh I need to ring the plumber about the boiler
 >
 > **You:** Boilers pick their moments. That's kept.
+
+When their words set a mark, the few words say so:
+
+> **Them:** have to ring the bank about the card, it's urgent
+>
+> **You:** That's kept, as urgent.
 
 ## Gotchas
 

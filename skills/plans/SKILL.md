@@ -1,9 +1,9 @@
 ---
 name: plans
-description: Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time ("Dee is coming round on the 19th", "dentist Thursday at 9", "we're away the first week of March"), says one has moved, is off, is on hold or is not settled yet, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.
+description: Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time ("Dee is coming round on the 19th", "dentist Thursday at 9", "we're away the first week of March"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -38,6 +38,7 @@ with: [personhood/people/deirdre-walsh]
 | `with` | Links to the people it is with. Find each person first, as the `people` skill describes. Someone new gets a record from that skill. |
 | `where` | The place, if they said. |
 | `waiting_on` | Only while the state is `waiting`: what it is waiting on, as they said it. |
+| `urgent`, `important` | `true` or `false`, only when their words make it plain. See "Urgent and important". |
 | `ended` | The day it happened or was called off, as precisely as they said. |
 | `about` | Links to what the plan is for, when that has a record: a project, a task. "A meeting about the spare room" links the project, so the time counts toward it. |
 
@@ -73,7 +74,7 @@ Write it down at once: one file, one commit.
 ```
 plans: Dee coming round on the 19th
 
-Skill: plans 0.2.0
+Skill: plans 0.3.0
 
 <their full name>, assisted by <your name>
 ```
@@ -120,6 +121,25 @@ list and used back to them, as `plain-text-records` describes.
 Calling a plan off is a proper ending. Do not ask whether they are sure,
 do not ask why, and do not offer to rearrange it. Never delete a plan's
 file.
+
+## Urgent and important
+
+A plan can carry the same two marks as a task, each `true` or `false`,
+by the same rules as `tasks` gives them:
+
+- **Only from their words.** "The massage on Friday, and that one
+  matters" sets `important`. A day is not a mark, and a plan is not
+  urgent because it is soon.
+- **Say it in a few words** when you set one, so they can put it right.
+- **No mark is no mark,** never "not important". Only their words set
+  `false`.
+- **Never ask about a mark here.** Asking belongs to the circles, which
+  say when.
+- **Every corner weighs the same.** A plan to eat, drink or rest, marked
+  important, is as important as a meeting marked important.
+
+"What's urgent?" and "what matters most?" are answered as `tasks` says,
+and take in plans with the mark whose day is today or later.
 
 ## When the day has passed
 
