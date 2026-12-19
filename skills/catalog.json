@@ -202,12 +202,20 @@
       "digest": "sha256:07449fb1f6081d90f304b7815010fc50eea74bbb59ad4bd355e64ccab34bb5ea"
     },
     {
+      "name": "last-circle",
+      "type": "method",
+      "version": "0.1.0",
+      "description": "The Last Circle in the Four-Corner Circle method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words (\"last circle\", \"let's wrap up today\", \"end of day\") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain \"circle\" is a circle, which has a skill of its own.",
+      "path": "skills/last-circle",
+      "digest": "sha256:00aa749c710b4c8405a2209f12b77f1eb73a059797a218347e5742305e73da8f"
+    },
+    {
       "name": "locations",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going (\"parking now\", \"heading home\", \"at the school\"), or ask where they were, when, or how long they spent somewhere.",
       "path": "skills/locations",
-      "digest": "sha256:9b7092bd3504d25f1d15846eb045e35c228d5c55c9cbe672cc988562dd6fecee",
+      "digest": "sha256:b567b852427222e55bbfa5c89613fed21a6660717dcd060cec849f8976f49fbf",
       "taken_in": [
         "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
       ]
@@ -315,10 +323,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.8.2",
+      "version": "1.9.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:4ffbd35eb090a1f868a4328b3582bcd4fa89fd807d41b0a185fc74fc7d1aad14"
+      "digest": "sha256:f03c47a8c9e5ccb4afef5418f3aaec05ae9a6da69ee892d15e44d9efcc4d7662"
     },
     {
       "name": "plans",
@@ -469,10 +477,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:ed8773462001ba3351fceef40afe3e37e4f2f84ec9be8d0442c41a6521ad2cfa"
+      "digest": "sha256:883707f108e39af78a9d7476681a1fed55da6a9a8b7ad3b162efed67f13f5e5f"
     },
     {
       "name": "tabletop-rpgs",
@@ -523,10 +531,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:d10251a69a1113a2dc27399747a1ac9733841d08c8cb59bc453c45f582e3cd3d",
+      "digest": "sha256:901690e79bfce843c14fa505218f375517977c89df015b9b1aea5cff9fef27d5",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]

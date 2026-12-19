@@ -3,7 +3,7 @@ name: timeline
 description: Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day ("what did I say about the 11th?"), how much time went on something ("how many hours did I put into the spare room last month?"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -63,6 +63,8 @@ Lay it out in time order, in the person's time format, short:
   reading.
 - **The day's dated things**: plans, tasks whose day it is, birthdays,
   follow-ups, games.
+- **A guess**, a line marked `best_guess`, is said as one: "tea with
+  Maya at half four, a guess".
 
 Days ahead have no spans, only what is planned or due. A loose date
 ("sometime in March") is mentioned once, not on every day.
@@ -127,11 +129,14 @@ python3 skills/timeline/scripts/timeline.py spent interests/projects/projects/re
 
 Answer in a sentence, close enough ("about 14 hours over 6 days"), and
 say briefly what it rests on when that helps ("from 5 sessions and a
-meeting"). Show the lines only if asked.
+meeting"). When some of it rests on lines marked `best_guess`, say so:
+"about six and a half hours, an hour of it a best guess". Show the lines
+only if asked.
 
-What wasn't recorded simply isn't counted. Never say it fell short,
-never ask why something wasn't kept, and never turn the total into a
-judgment.
+What wasn't recorded simply isn't counted, and isn't pointed out: a line
+with no time is left out of the total without a word. Never say it fell
+short, never ask for it or why it wasn't kept, and never turn the total
+into a judgment.
 
 ## Gaps
 

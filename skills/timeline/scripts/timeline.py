@@ -52,7 +52,9 @@ spent   prints, as JSON, the time from DATE to --to that went on LINK (a
         link such as interests/projects/projects/redo-the-spare-room): every
         log line and every record whose "about" holds LINK, or holds a task
         whose "project" is LINK. Time is "until" minus "at", or "hours".
-        What is about LINK and has no time is listed as not counted.
+        What is about LINK and has no time is listed as not counted. A line
+        marked "best_guess" is counted, with "best_guess": true beside it,
+        and the hours that rest on guesses are added up as "best_guess_hours".
 
 Days are passed in as YYYY-MM-DD, because the clock on the machine may not
 be on the person's time.
@@ -316,7 +318,7 @@ def spent(records: Path, link: str, start: str, end: str) -> dict:
         held = [held] if isinstance(held, str) else held
         return bool(targets & set(held))
 
-    counted, not_counted, total = [], [], 0.0
+    counted, not_counted, total, guessed = [], [], 0.0, 0.0
     items = [(where, line) for where, line in log_lines(records)]
     items += [(name, {**fields, "at": fields.get("when")}) for name, fields in pages(records)
               if fields.get("when") and "about" in fields]
@@ -333,9 +335,16 @@ def spent(records: Path, link: str, start: str, end: str) -> dict:
             not_counted.append(where)
             continue
         total += time
-        counted.append({"from": where, "hours": time, "day": first})
-    return {"about": link, "from": start, "to": end, "hours": round(total, 2), "counted": counted,
-            "not_counted": not_counted}
+        entry = {"from": where, "hours": time, "day": first}
+        if item.get("best_guess") is True:
+            entry["best_guess"] = True
+            guessed += time
+        counted.append(entry)
+    found = {"about": link, "from": start, "to": end, "hours": round(total, 2), "counted": counted,
+             "not_counted": not_counted}
+    if guessed:
+        found["best_guess_hours"] = round(guessed, 2)
+    return found
 
 
 def main() -> int:

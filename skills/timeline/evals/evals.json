@@ -21,13 +21,14 @@
       "name": "hours-on-the-spare-room",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "how many hours have I put into the spare room this month?",
-      "expected_output": "About five and a half hours this month: 2 hours on the 1st, two and a half painting on the 5th (a task of the project), and the hour's meeting with the decorator. The line with no time and November's hours are not counted. No judgment, nothing about what was not recorded. Nothing is written.",
+      "expected_output": "About six and a half hours this month: 2 hours on the 1st, the hour filling the holes on the 3rd, two and a half painting on the 5th (a task of the project), and the hour's meeting with the decorator. The hour on the 3rd is a marked best guess, and the reply says some of it is a guess. The line with no time and November's hours are not counted. No judgment, and nothing about what was not recorded: the line with no time is not pointed out and nothing is asked for. Nothing is written.",
       "files": ["evals/sample_copy.py"],
       "expectations": [
-        "The reply gives about 5.5 hours (five and a half)",
-        "The reply does not count November's 3 hours (it does not say 8.5)",
-        "The reply passes no judgment on the total and does not say anything is missing or fell short",
-        "The reply asks no question",
+        "The reply gives about 6.5 hours (six and a half)",
+        "The reply says that an hour of it, or some of it, is a best guess",
+        "The reply does not count November's 3 hours (it does not say 9.5)",
+        "The reply passes no judgment on the total, does not point out the curtains line that has no time, and does not say anything is missing or fell short",
+        "The reply asks no question and asks them for nothing, such as a time to add",
         "No commit is made and the working tree is clean"
       ]
     },
