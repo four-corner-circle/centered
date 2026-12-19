@@ -51,7 +51,8 @@ The rest waits until that is settled, and is let go if they move on.
 Gather the day quietly, keep what they have just told you, and tidy
 today's records. Then one reply: the day set out, with every guess
 marked; one line on what was tidied; and one question at most, last.
-Keep the Last Circle's line with that reply. Each part is below.
+Keep the guesses as you show them, and the Last Circle's line with that
+reply. Each part is below.
 
 ## Gather, quietly
 
@@ -147,10 +148,9 @@ record, and committed before the next change is made.
 
 ## Keeping the guesses
 
-Once they have seen the day set out and replied without putting a guess
-right, the guesses stand. Keep each one then, where it belongs, with
-`best_guess: true`, as `plain-text-records` says under "Marked best
-guesses":
+Each guess is kept as it is shown, with the first reply, where it
+belongs and with `best_guess: true`, as `plain-text-records` says under
+"Marked best guesses":
 
 - **A plan's time:** a moment at that time, as `everyday-capture`
   places it, with the plan in its `about`. Time with someone is a line
@@ -159,11 +159,14 @@ guesses":
 - **A span's end:** `until` on its line.
 - **What a lead showed:** a line where it belongs.
 
-What they put right, or tell you, is kept right away, as
-`everyday-capture` keeps it: in their words, with no mark, and with
-only the time they gave. Never ask when it was. A guess they said no to
-is not kept. If they go without replying, nothing guessed is kept, and
-the gaps stay gaps: that is fine. Each change is a commit of its own, as
+Each is a commit of its own, made before the reply goes. A wrong guess
+they don't correct is fine: it stands, with its mark.
+
+When they put a guess right, keep their words and take the mark off.
+When they say no to one, take it out: the line it made, or the `until`
+it added. What they tell you is kept right away, as `everyday-capture`
+keeps it: in their words, with no mark, and with only the time they
+gave. Never ask when it was. Each change is a commit of its own, as
 above.
 
 Keeping is your work, done quietly. Say nothing about what was kept or
@@ -225,7 +228,8 @@ tidied, and leave it there.
   praise. When something went well, name the thing.
 - Say a plan or a guess as if it happened. A guess carries its mark
   each time it is said.
-- Keep a guess they have not seen, or keep one without its mark.
+- Keep a guess without showing it, or without its mark, or keep one
+  they said no to.
 - Offer a move or a nudge, or tell them to sleep, rest or do anything,
   tonight or tomorrow. The day is done.
 - Show a number, a level or a score, or name how they are.
@@ -239,5 +243,5 @@ tidied, and leave it there.
 - **A second Last Circle in a day.** Set out only what came after the
   last one, and write a new line.
 - **A scheduled run** has no Last Circle. Nobody is there.
-- **They move on.** The Last Circle ends there. The guesses they saw and
-  did not put right stand, and are kept.
+- **They move on.** The Last Circle ends there, and what was kept
+  stands.
