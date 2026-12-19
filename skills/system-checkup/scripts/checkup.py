@@ -42,6 +42,11 @@ The checks:
     broken-link     a link to a record that is not there
     same-name       two records in one table have the same name
     not-plain-text  a file under records/ that is not .md, .json or .jsonl
+    ignored-records git leaves records/ out of the copy, so a new record is
+                    never committed: Centered itself has it do so, and setup
+                    takes that out. "path" and "line" say where the rule is,
+                    and "waiting" how many files under records/ are not in
+                    git because of it.
     own-page        AGENTS-user.md, a page of standing instructions from before
                     they were kept beside the skills they are about
     old-page        INSTALL.md, a page Centered no longer publishes, still at the
@@ -160,6 +165,15 @@ def main() -> int:
         fault("uncommitted", name, "changed or added, and never committed")
         if (copy / name).is_file():
             faults[-1]["minutes"] = max(0, int((time.time() - (copy / name).stat().st_mtime) // 60))
+
+    # A copy keeps its records in git. A rule that leaves records/ out, such
+    # as the one Centered itself has, means a new record is never committed.
+    rule = re.match(r"(.*):(\d+):([^\t]*)\t", git(copy, "check-ignore", "-v", "--no-index", "records/a-new-record.md"))
+    if rule:
+        waiting = git(copy, "ls-files", "--others", "--ignored", "--exclude-standard", "--", "records").splitlines()
+        fault("ignored-records", rule.group(1), f"git leaves records/ out here ({rule.group(3)}), "
+              "so a new record is never committed", int(rule.group(2)))
+        faults[-1]["waiting"] = len(waiting)
 
     if not (copy / "settings.md").is_file():
         fault("unreadable", "settings.md", "the file is missing")

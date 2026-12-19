@@ -28,10 +28,15 @@ Run from anywhere inside the copy.
     setup_copy.py try
         The person has not agreed to the terms and wants to look round with
         the sample records first. Write trying.md at the top of the copy, a
-        short page that says so. Nothing else is written: no manifest.json,
-        no settings, no names and no records. "look" then prints
-        "trying": true. "start" removes the page. Refuses in a copy that was
-        set up before.
+        short page that says so, and copy the samples from records-sample/
+        into records/, where the skills read them and git leaves them
+        alone. A file already in records/ is the person's: a .jsonl file
+        gets the sample lines it does not have yet at its end, and any other
+        is left as it is. "samples_placed" says how many files the samples
+        went into. Nothing else is written: no manifest.json, no settings,
+        no names and no records of theirs. "look" then prints "trying":
+        true. "start" removes the page. Refuses in a copy that was set up
+        before.
 
     setup_copy.py accept
         In a copy set up before acceptance was asked for: note in
@@ -51,11 +56,14 @@ Run from anywhere inside the copy.
         such as Europe/London; left out, the line stays empty. A name this
         machine does not know as a time zone is refused, and nothing is
         written.
-        Clear the invented samples from records/: every file and every line
-        marked as a sample, and the samples' own README. Anything else there
-        is the person's, and stays as it is. "cleared" lists the files the
-        samples were in, and "own_records" says how many files of the
-        person's own were kept.
+        Remove records-sample/, where Centered keeps its invented samples,
+        and clear any samples from records/: every file and every line
+        marked as a sample, and the samples' own README. Anything else
+        there is the person's, and stays as it is. "cleared" lists the
+        files the samples were in, and "own_records" says how many files of
+        the person's own were kept. "records" says whether records/ was
+        "kept" or "made". Take out the lines of .gitignore that have git
+        leave records/ alone, so that the copy keeps its records in git.
         Make the files of every skill read-only, since the skills a copy
         starts with change only by update. Refuses unless "look" finds the
         place safe for private records, and in a copy that was set up
@@ -71,7 +79,8 @@ Run from anywhere inside the copy.
     setup_copy.py restore [--attested]
         For a copy that was set up before and has lost manifest.json: put
         back manifest.json, and settings.md if that went too, as they were
-        last committed. Nothing is asked again. Looks again first, and
+        last committed, and take out any lines of .gitignore that have git
+        leave records/ alone. Nothing is asked again. Looks again first, and
         refuses, writing nothing, where "start" would. Makes no commit.
 
     setup_copy.py set NAME [VALUE]
@@ -358,6 +367,70 @@ def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
     return samples, own
 
 
+
+def place_samples(root: Path) -> int:
+    """For trying: copy the samples from records-sample/ into records/, where
+    the skills read them and git leaves them alone. A file already in
+    records/ is the person's: a .jsonl file gets the sample lines it does
+    not have yet at its end, and any other is left as it is. Returns how
+    many files the samples went into."""
+    source = root / SAMPLES
+    if not source.is_dir():
+        return 0
+    placed = 0
+    for path in sorted(p for p in source.rglob("*") if p.is_file() and not p.name.startswith(".")):
+        relative = path.relative_to(source)
+        if relative.as_posix() == "README.md":
+            continue
+        target = root / "records" / relative
+        text = path.read_text(encoding="utf-8")
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8")
+        elif target.suffix == ".jsonl" and target.is_file():
+            there = target.read_text(encoding="utf-8")
+            have = set(there.splitlines())
+            new = [line for line in text.splitlines() if line.strip() and line not in have]
+            if not new:
+                continue
+            joined = there if not there or there.endswith("\n") else there + "\n"
+            target.write_text(joined + "".join(line + "\n" for line in new), encoding="utf-8")
+        else:
+            continue
+        placed += 1
+    return placed
+
+
+def remove_samples(root: Path) -> bool:
+    """At setup: remove records-sample/, the samples as Centered keeps them.
+    Returns whether it was there."""
+    source = root / SAMPLES
+    if not source.is_dir():
+        return False
+    for path in sorted(source.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+        if path.is_dir() and not path.is_symlink():
+            path.rmdir()
+        else:
+            path.unlink()
+    source.rmdir()
+    return True
+
+
+def track_records(root: Path) -> bool:
+    """Take out the lines of .gitignore that have git leave records/ alone.
+    Centered keeps them so that nothing private is committed there, to a
+    fork, or while someone tries it out; a copy that is set up keeps its
+    records in git. Returns whether .gitignore changed."""
+    page = root / ".gitignore"
+    if not page.is_file():
+        return False
+    text = page.read_text(encoding="utf-8")
+    kept = IGNORE_RULE.sub("", IGNORED.sub("", text))
+    if kept == text:
+        return False
+    page.write_text(kept, encoding="utf-8")
+    return True
+
 def look(root: Path) -> dict:
     code, _ = run(["git", "rev-parse", "--git-dir"], root)
     is_git = code == 0
@@ -411,7 +484,10 @@ def look(root: Path) -> dict:
 
 ACCEPTED_PAGE = "docs/at-your-own-risk.md"
 TRYING = "trying.md"
-SAMPLES_PAGE = "records/README.md"  # the page that comes with the samples
+SAMPLES = "records-sample"  # where Centered keeps its invented samples
+SAMPLES_PAGE = "records/README.md"  # the samples' page, in records/ before they moved
+IGNORED = re.compile(r"(?m)^# --- A person's own records ---\n(?:#.*\n)*/records/\n\n?")
+IGNORE_RULE = re.compile(r"(?m)^/?records/?[ \t]*\n")
 SAMPLES_TITLE = "# Sample records"
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILINE)
 SAMPLE_MARK = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
@@ -830,7 +906,8 @@ def main() -> int:
             return 4
         if not (root / TRYING).is_file():
             (root / TRYING).write_text(TRYING_PAGE.format(day=today()), encoding="utf-8")
-        print(json.dumps({**found, "trying": True, "wrote": [TRYING]}, indent=2))
+        placed = place_samples(root)
+        print(json.dumps({**found, "trying": True, "wrote": [TRYING], "samples_placed": placed}, indent=2))
         return 0
     if args.action == "accept":
         if not found["set_up"]:
@@ -889,6 +966,8 @@ def main() -> int:
         if read_settings(root).get("privacy") != privacy:
             write_setting(root, "privacy", privacy)
             wrote.append("settings.md")
+        if track_records(root):
+            wrote.append(".gitignore")
         manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
         for entry in manifest.get("skills", []):
             if isinstance(entry, dict) and (root / "skills" / str(entry.get("name"))).is_dir():
@@ -942,9 +1021,14 @@ def main() -> int:
     tried = (root / TRYING).is_file()
     if tried:
         (root / TRYING).unlink()
-    # The invented samples go now. Anything else in records/ is the person's:
-    # brought from before, it stays as it is.
+    # The invented samples go now: the folder Centered keeps them in, and any
+    # placed in records/ for trying. Anything else in records/ is the
+    # person's: brought from before, it stays as it is.
+    had_samples = remove_samples(root)
     cleared, own = sort_records(root, clear=True)
+    (root / "records").mkdir(exist_ok=True)
+    if track_records(root):
+        wrote.append(".gitignore")
     record = own_record(root)
     if record:
         wrote.append(record)
@@ -958,10 +1042,11 @@ def main() -> int:
                 **found,
                 "set_up": True,
                 "wrote": wrote,
-                "removed": ["skills/catalog.json", *([TRYING] if tried else [])],
+                "removed": ["skills/catalog.json", *([TRYING] if tried else []), *([SAMPLES] if had_samples else [])],
                 "samples_cleared": len(cleared),
                 "cleared": cleared,
                 "own_records": own,
+                "records": "kept" if own else "made",
                 "settings": read_settings(root),
                 "skills_read_only": len(manifest["skills"]),
                 "pages_read_only": len(pages),

@@ -18,12 +18,16 @@ are asked afresh. Say in a clause that nothing was saved.
 python3 skills/centered-setup/scripts/setup_copy.py try
 ```
 
-The script writes one page, `trying.md`, and nothing else: no manifest,
-no settings, no names, no records. Commit it by itself (`copy: trying
-with the sample records`) if the folder is a git repository. It works
-wherever the copy lives, because nothing of theirs is written. Without a
-shell, write the page yourself: two or three lines that say the copy is
-being tried and the terms have not been agreed to.
+The script writes one page, `trying.md`, and copies the sample records
+from `records-sample/` into `records/`, where the skills read them and
+git leaves them alone. Nothing else is written: no manifest, no
+settings, no names, no records of theirs. Commit `trying.md` by itself
+(`copy: trying with the sample records`) if the folder is a git
+repository. It works wherever the copy lives, because nothing of theirs
+is written. Without a shell, write the page yourself, two or three lines
+that say the copy is being tried and the terms have not been agreed to,
+and copy each file in `records-sample/` but its README to the same place
+under `records/`.
 
 Then tell them, in three sentences or fewer: they can ask about the
 sample people and things, or just talk as they would; nothing they say

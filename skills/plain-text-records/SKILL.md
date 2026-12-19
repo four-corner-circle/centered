@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.8.1"
+  version: "1.8.2"
   centered-type: core
 ---
 
@@ -260,7 +260,7 @@ There is no separate page for them.
 | Field | Use |
 |---|---|
 | `name` | The plain name of the thing. |
-| `sample: true` | Marks an invented record in Centered itself. Never written in a person's copy. |
+| `sample: true` | Marks an invented record, one of those in `records-sample/`. Never written in a person's copy. |
 | `sensitivity: sensitive` | Add only when the person says so, or the content plainly is: health, grief, conflict, someone else's secret. Every record is private already. This marks the ones that need extra care before they appear in anything shown or shared. Mark the thing that is sensitive, and only that: the thread, the log line, or the one note, which ends `(sensitive)`. A person does not become sensitive because one detail about them is. Take a mark off when the person says it no longer matters, never on your own. |
 | `best_guess: true` | Marks something drafted from what was gathered, shown to the person and left to stand, as "Marked best guesses" below says. It goes on a log line too. |
 
@@ -315,10 +315,12 @@ are. It does not add states.
 
 ## Sample records
 
-Centered comes with a small set of invented records, so that a person
-can explore before any of it is about them. Nobody in them is real. They
-are only there in a copy that is not set up yet: setup removes all of
-them, so a person's own records never sit beside them. Read
+Centered comes with a small set of invented records, in
+`records-sample/`, so that a person can explore before any of it is
+about them. Nobody in them is real. Trying Centered copies them into
+`records/`. They are only there in a copy that is not set up yet: setup
+removes all of them, so a person's own records never sit beside them.
+Read
 [references/sample-records.md](references/sample-records.md) before you
 answer from one.
 
@@ -361,7 +363,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.8.1
+Skill: plain-text-records 1.8.2
 
 Rowan E. Hale, assisted by EF
 ```
