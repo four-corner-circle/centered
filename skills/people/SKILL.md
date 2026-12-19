@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   centered-type: core
 ---
 
@@ -99,7 +99,7 @@ We catch up every few months and pick up where we left off.
 | `to_me` | What they are to the person, in the person's own words. A list, because people are often several things at once. Use only what they said: "from my old job" is a former colleague, not yet a friend. See "What they are to the person" below. |
 | `met` | Where they came from in the person's life: a place, a time, an introduction. |
 | `met_through` | In place of `met`, when they met through an organization that has a page (`organizations`): the link to it. |
-| `circles` | The groups and settings they belong to in the person's life. Check which circle words are already in use before adding a new one, so the same group keeps the same word. |
+| `circles` | The groups and settings they belong to in the person's life. See "Circles" below. |
 | `born` | When they were born, as precisely as known: `"1988-03-03"`, `"1988-03"` or `"1988"`. An age is worked out from it and never stored. |
 | `died` | When they died, written the same way. Record it gently. |
 | `dates` | Other dates that matter: a `date`, `what` it is, and an optional `care` note for days that need gentleness. A birthday whose year is not known goes here (`"--03-03"`, `what: birthday`). When `born` has the day, do not write the birthday again. |
@@ -132,6 +132,23 @@ sister, friend, former colleague, "hired me at Northwind".
   ties table: `to_me` stays out.
 - **A favorite is a tie.** When the person calls someone a favorite,
   `to_me` gets "a favorite". There is no separate field for it.
+
+### Circles
+
+`circles` names the groups someone belongs to in the person's life, in
+the person's words: `family`, `northwind`, `climbing`. Before adding a
+word, see which are already in use, so that a group keeps one word.
+
+- **The person's own circle is them and you.** It is never written
+  down, and it is not a word in `circles`. A First Circle, a Last Circle
+  or a circle in between is this circle coming together, the person and
+  you, never a group of people.
+- **It sits inside their other circles:** their family, their friends,
+  the people they work with, and the communities they are part of. The
+  person belongs to every circle in their records, so their own record
+  carries no `circles`.
+- **Time with one of those circles is a shared moment**, kept as
+  `shared-moments` says.
 
 ### Words for people
 
