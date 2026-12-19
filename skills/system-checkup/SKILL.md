@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.20.0"
+  version: "0.20.1"
   centered-type: core
 ---
 
@@ -206,7 +206,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.20.0
+Skill: system-checkup 0.20.1
 
 <their full name>, assisted by <your name>
 ```
@@ -387,6 +387,6 @@ If `settings.md` has `telemetry: on`, follow `improvement-reports`.
   skip it. A scheduled run with nothing new to look at leaves none.
 - **Do not check a copy that is not set up.** No `manifest.json`, no
   checkup.
-- **Do not mend a published skill.** If a core, interest or shared skill
-  is damaged, `skill-updates` restores it. A fault in what a skill says
-  goes on a `Fault:` line.
+- **Do not mend a published skill.** If a published skill is damaged,
+  `skill-updates` restores it. A fault in what a skill says goes on a
+  `Fault:` line.

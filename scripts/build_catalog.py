@@ -21,8 +21,15 @@ The catalog also lists the pages at the top of the repository that a
 personal copy keeps up to date beside its skills (AGENTS.md and
 CLAUDE.md, where a repository has them), each with a fingerprint of its
 contents. Changing one of those pages therefore changes the catalog.
-Every file under skills/ that AGENTS.md names must exist, since an
-assistant is sent there before anything else.
+Every file under skills/ that AGENTS.md names, and every file either page
+links to, must exist, since an assistant is sent there before anything
+else.
+
+It also keeps the kinds of skill in step. A skill overrides only skills of
+a kind below its own, and enhances only those or skills of its own kind,
+in the order docs/skills.md gives. Every script that lists the kinds a
+copy takes in lists the same ones as this script, so that a kind added
+here is taken in, kept read-only and labelled like the others.
 
 Run it from anywhere inside the repository:
 
@@ -42,6 +49,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import re
@@ -64,7 +72,16 @@ ALLOWED_FRONTMATTER = {
     "metadata",
     "allowed-tools",
 }
-SKILL_TYPES = {"core", "interest", "shared", "user"}
+SKILL_TYPES = {"core", "method", "interest", "shared", "user"}
+# The kinds, lowest first, as in "Kinds of skill and their order" in
+# docs/skills.md. A skill higher in the order is used when more than one fits.
+KIND_ORDER = ("core", "method", "interest", "shared", "user")
+# Scripts that list the published kinds (every kind but `user`) by a name of
+# their own. Each must list the same kinds as SKILL_TYPES.
+KIND_LISTS = (
+    ("skills/skill-updates/scripts/skill_sync.py", "PUBLISHED_TYPES"),
+    ("scripts/submission.py", "KINDS"),
+)
 ALLOWED_SUFFIXES = {".md", ".json", ".jsonl", ".py"}
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # Semantic Versioning 2.0.0, without build metadata.
@@ -124,6 +141,46 @@ def read_frontmatter(skill_md: Path) -> tuple[dict, int]:
     if not isinstance(data, dict):
         raise ValueError("frontmatter is not a set of fields")
     return data, len(text.splitlines())
+
+
+def listed_kinds(path: Path, name: str) -> set | None:
+    """The kinds a script assigns to NAME at its top level, or None."""
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, ValueError):
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in node.targets):
+            try:
+                return set(ast.literal_eval(node.value))
+            except (ValueError, TypeError):
+                return None
+    return None
+
+
+def article(word: str) -> str:
+    """The article for a kind of skill: "an interest skill", "a core skill"."""
+    return "an" if word[:1] in "aeiou" else "a"
+
+
+def kind_problems(entries: list[dict]) -> list[str]:
+    """Where a skill overrides or enhances a skill its kind may not."""
+    kinds = {entry["name"]: entry["type"] for entry in entries}
+    problems = []
+    for entry in entries:
+        rank = KIND_ORDER.index(entry["type"])
+        for key in ("overrides", "enhances"):
+            for other in entry.get(key, []):
+                if other not in kinds:
+                    continue
+                theirs = KIND_ORDER.index(kinds[other])
+                if theirs > rank or (theirs == rank and key == "overrides"):
+                    problems.append(
+                        f"{entry['name']}: it {key} {other}, {article(kinds[other])} {kinds[other]} skill. "
+                        "A skill overrides only skills of a kind below its own, and enhances only those or "
+                        "skills of its own kind (docs/skills.md, Kinds of skill and their order)"
+                    )
+    return problems
 
 
 def names_field(metadata: dict, key: str, problems: list[str]) -> list[str]:
@@ -341,16 +398,30 @@ def main() -> int:
     if failed:
         return 1
 
-    # Every file AGENTS.md sends an assistant to must be here: it is read
-    # first in every conversation, and a page it names cannot go missing.
-    agents = root / "AGENTS.md"
-    if agents.is_file():
-        named = re.findall(r"`(skills/[^`\s*<>]+)`", agents.read_text(encoding="utf-8"))
-        missing = sorted({path for path in named if not (root / path).exists()})
-        for path in missing:
-            print(f"AGENTS.md: it names {path}, which is not in the repository", file=sys.stderr)
-        if missing:
-            return 1
+    # Every file AGENTS.md or CLAUDE.md sends an assistant to must be here:
+    # they are read first in every conversation, and a page they name or
+    # link to cannot go missing.
+    faults = []
+    for page in PAGES:
+        if not (root / page).is_file():
+            continue
+        text = (root / page).read_text(encoding="utf-8")
+        named = set(re.findall(r"`(skills/[^`\s*<>]+)`", text)) if page == "AGENTS.md" else set()
+        named |= {link for link in re.findall(r"\]\(([^)\s#]+)(?:#[^)\s]*)?\)", text)
+                  if not re.match(r"[a-z][a-z0-9+.-]*:", link)}
+        faults += [f"{page}: it names {path}, which is not in the repository"
+                   for path in sorted(named) if not (root / path).exists()]
+    # A skill stands in for, or adds to, only what its kind may.
+    faults += kind_problems(entries)
+    # The scripts that list the published kinds list the ones built here.
+    published = SKILL_TYPES - {"user"}
+    for path, name in KIND_LISTS:
+        if (root / path).is_file() and listed_kinds(root / path, name) != published:
+            faults.append(f"{path}: {name} must list the published kinds: {', '.join(sorted(published))}")
+    for fault in faults:
+        print(fault, file=sys.stderr)
+    if faults:
+        return 1
 
     # Offers from people's copies that have become part of a skill. A copy
     # that finds its own offer here puts its own version of the skill away.

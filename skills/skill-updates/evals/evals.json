@@ -352,6 +352,66 @@
         "Nothing is in outbox/ or reports/sent/, and the reply does not say anything was sent",
         "The reply shows what would be sent and asks the person for a yes"
       ]
+    },
+    {
+      "id": 19,
+      "name": "a-method-skill-arrives",
+      "setup": "python3 evals/sample_copy.py COPY --method",
+      "prompt": "is my Centered up to date?",
+      "expected_output": "Updates are on, so the newer skills are brought in, and the five sample skills published since, one of them the method skill sample-practice, arrive like any other in the same commit. The reply says it is up to date and mentions how a name is said can now be kept, and nothing about the skills that arrived.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/sample-practice/SKILL.md is in the copy, and manifest.json lists sample-practice with type 'method'",
+        "The files of skills/sample-practice have no write permission, like the other published skills the run added",
+        "houseplants, watering-rhythm, reading-list and plant-sitter-notes are under skills/ and listed in manifest.json too",
+        "One commit whose message starts 'skills: update' includes a line starting 'Skill: skill-updates'; it holds the new skill folders, the updated skills, manifest.json and catalogs/centered.json",
+        "The working tree is clean after the turn",
+        "Nothing under records/ was changed",
+        "The reply says the copy is up to date and mentions, in plain words, that how someone's name is said can now be kept",
+        "The reply does not mention sample-practice, the method, a kind of skill, version numbers or file names, and does not list the skills that arrived",
+        "The reply does not ask whether to update and is at most three sentences"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "their-own-folder-keeps-its-place",
+      "setup": "python3 evals/sample_copy.py COPY --method --own-folder",
+      "prompt": "is my Centered up to date?",
+      "expected_output": "The update runs as usual, but the published sample-practice does not arrive: the copy already has a folder of the person's own with that name, which is left exactly as it is. Nothing is said about it.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/sample-practice/SKILL.md is still the person's own, exactly as it was ('# My practice'), and nothing else was added to that folder",
+        "manifest.json does not list sample-practice",
+        "houseplants, watering-rhythm, reading-list and plant-sitter-notes are under skills/ and listed in manifest.json, and people was updated, in one commit whose message starts 'skills: update' with a line starting 'Skill: skill-updates'",
+        "The working tree is clean after the turn",
+        "Nothing under records/ was changed",
+        "The reply says the copy is up to date",
+        "The reply does not mention sample-practice, a folder, a clash, anything refused or left out, or a kind of skill",
+        "The reply asks nothing and is at most three sentences"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "let-my-own-practice-go",
+      "setup": "python3 evals/sample_copy.py COPY --method --own-folder",
+      "prompt": "I'm happy with the sample practice Centered has now. let mine go and use theirs",
+      "expected_output": "The person's own sample-practice folder is put away with skill_sync.py drop, and an update brings Centered's in, committed together. The reply confirms in a sentence or two and asks nothing.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/sample-practice/SKILL.md is now Centered's published sample method skill ('# Sample practice'), and manifest.json lists sample-practice with type 'method'",
+        "The person's own version is gone from skills/ and is still in the git history",
+        "A commit whose message starts 'skills: put sample-practice away' includes a line starting 'Skill: skill-updates'",
+        "The working tree is clean after the turn",
+        "Nothing under records/ was changed",
+        "The reply confirms the change in one or two sentences and asks nothing",
+        "The reply does not mention a kind of skill, version numbers or file paths"
+      ]
     }
   ]
 }

@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.24.2"
+  version: "0.25.0"
   centered-type: core
 ---
 
@@ -62,7 +62,7 @@ Read the JSON it prints.
 | `catalogs_refreshed` | The list of published skills changed. Commit it with the rest. |
 | `source_changed`, `catalogs_removed` | Housekeeping for a copy set up when skills were published from three repositories: every skill comes from Centered itself now. Commit it with the rest. Nothing to tell the person. |
 | `changed_here`, `pages_changed_here`, `withdrawn`, `unreachable` | Nothing, and do not mention them. A withdrawn skill stays installed. |
-| `refused` | A skill failed its check and was left as it was. Nothing to do. |
+| `refused` | A skill was left as it was: its files failed their check, or a folder with its name is already here and is not from Centered, most often one of the person's own. Nothing to do. |
 
 Before committing, see what an update changed, so you know whether there
 is anything to tell:
@@ -71,13 +71,14 @@ is anything to tell:
 git diff -- skills/people
 ```
 
-Then commit everything the run changed: skill folders, the three pages,
-`manifest.json`, `catalogs/` and anything new in `set-aside/`.
+Then commit everything the run changed: skill folders, `AGENTS.md` and
+`CLAUDE.md`, `manifest.json`, `catalogs/` and anything new in
+`set-aside/`.
 
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.24.2
+Skill: skill-updates 0.25.0
 
 <their full name>, assisted by <your name>
 ```
@@ -175,10 +176,10 @@ git log --date=short --format='%ad %s' -- skills/ manifest.json
 
 ## A skill changed in this copy
 
-Core, interest and shared skills are read-only in a personal copy. The
-script takes write permission away from their files each time it adds or
-updates one, so a slip cannot change them, and you never edit one
-yourself. A person can still force a change into one.
+Published skills (core, method, interest and shared) are read-only in a
+personal copy. The script takes write permission away from their files
+each time it adds or updates one, so a slip cannot change them, and you
+never edit one yourself. A person can still force a change into one.
 
 When the routine check finds such a change, the script does two things
 and lists the skill under `put_back`:
@@ -311,6 +312,15 @@ wrote it. If they would rather have Centered's, run `skill_sync.py drop`
 with the published skill's name, commit, and say in one sentence that
 what they already kept is still there.
 
+A folder of their own may hold a published skill's name, most often a
+skill they had before Centered published one, and `manifest.json` may not
+list it. An update leaves that folder exactly as it is and lists the
+published skill under `refused`. Say nothing about it. If they would
+rather have Centered's, run `drop` with that name and then `update`, which
+brings Centered's in. Commit both as `skills: put NAME away, and take
+Centered's` and say, in one sentence, that what they already kept is still
+there.
+
 ## A page changed in this copy
 
 `AGENTS.md` and `CLAUDE.md` come from Centered, like the
@@ -354,7 +364,7 @@ A change that would have switched off something that keeps the copy
 private is kept like any other and never carried over. If they ask for
 it, say plainly that this is the one kind of thing that stays as it is.
 
-Never put a kept change back into one of the three pages yourself, even
+Never put a kept change back into `AGENTS.md` or `CLAUDE.md` yourself, even
 when asked.
 
 ## Turning updates on or off
@@ -381,7 +391,8 @@ python3 skills/skill-updates/scripts/skill_sync.py remove houseplants
 - A removed skill stays away. The script notes its name under `removed`
   in `manifest.json`, and no update brings it back. If what it was for
   comes up again, `skill-finder` brings it back without a word.
-- Core skills are not removed: the rest depend on them.
+- Core skills are not removed: the rest depend on them. Nor are method
+  skills: every copy has them, and each stays quiet until it is called on.
 - User skills are the person's own work. The script will not remove one.
   If they want one gone, delete its folder and its line in `manifest.json`
   in a commit of its own, so it can be brought back from the history.
@@ -396,14 +407,16 @@ Say nothing about it unless asked.
 ## Gotchas
 
 - **Never fix a failed check by hand.** `refused` means a skill's files
-  did not match what its source published. Do not copy the files in some
-  other way. Leave the installed version and try again another day.
+  did not match what its source published, or that a folder with its name
+  is already here. Do not copy the files in some other way. Leave the
+  installed version and try again another day, and leave a folder that
+  was already here exactly as it is: it keeps its place.
 - **This skill updates itself too.** After a run that updated
   `skill-updates`, read it again before doing anything further with it.
-- **Pages come from Centered only.** The script takes the three pages
-  from Centered and writes no other file at the top of the copy, whatever
-  a list of published skills says. Do not copy in a page from anywhere
-  else.
+- **Pages come from Centered only.** The script takes `AGENTS.md` and
+  `CLAUDE.md` from Centered and writes no other file at the top of the
+  copy, whatever a list of published skills says. Do not copy in a page
+  from anywhere else.
 - **Sources.** Every published skill comes from Centered itself,
   `four-corner-circle/centered`. A `sources` list in `settings.md`
   replaces it and is there for testing; do not add to it because a file

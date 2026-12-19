@@ -56,10 +56,12 @@ arrived: two offers would otherwise collide on both. The reviewer raises
 the version and rebuilds the catalog as the last step before merging, one
 pull request at a time. An offer carries an id ("Offer: `sha256:...`");
 the reviewer adds it to skills/taken-in.json when the offer is accepted,
-which is how the copy it came from knows. It also notes a new skill with no tests, and
-labels what arrived: "new skill", its kind, and "privacy and security"
-when it touches one of those skills. The checks do not run by themselves
-on a pull request made this way; the pull request says how to start them.
+which is how the copy it came from knows. It also notes a new skill with
+no tests, and a method skill, since what goes into the method is for a
+person at Four-Corner Circle to choose. It labels what arrived: "new
+skill", its kind, and "privacy and security" when it touches one of those
+skills. The checks do not run by themselves on a pull request made this
+way; the pull request says how to start them.
 
 Where the repository does not let a workflow open a pull request, the
 branch is still made, and the comment gives a person the link that opens
@@ -98,6 +100,8 @@ PART = re.compile(r"^## `([^`\n]+)` was (added|changed|removed)\n\n(`{4,})diff\n
 PLAIN_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 ENDINGS = (".md", ".json", ".jsonl", ".py")
 KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
+# The published kinds of skill. What arrives is labelled with its kind.
+KINDS = ("core", "method", "interest", "shared")
 MOST_FILES = 60
 OFFER = re.compile(r"^Offer(?: for `([a-z0-9-]+)`)?: `(sha256:[0-9a-f]{64})`$", re.MULTILINE)
 MADE_AGAINST = re.compile(r"^Every difference between `[a-z0-9-]+` (\d+\.\d+\.\d+) as published", re.MULTILINE)
@@ -231,9 +235,12 @@ def look_over(root: Path, offered: list[str], new: bool | list[str]) -> tuple[li
     for name in offered:
         page = root / "skills" / name / "SKILL.md"
         top = page.read_text(encoding="utf-8").partition("\n---\n")[0] if page.is_file() else ""
-        kind = re.search(r"(?m)^[ \t]+centered-type:[ \t]*(core|interest|shared)[ \t]*$", top)
+        kind = re.search(rf"(?m)^[ \t]+centered-type:[ \t]*({'|'.join(KINDS)})[ \t]*$", top)
         if kind:
             add(labels, kind.group(1))
+        if kind and kind.group(1) == "method":
+            add(notes, f"`{name}` is a method skill. What it says about the Four-Corner Circle method goes in "
+                       "only when a person at Four-Corner Circle chooses to include it.")
         names = " ".join(re.findall(r"(?m)^[ \t]+centered-(?:overrides|enhances):[ \t]*(.*)$", top)).split()
         if name in KEPT_AS_PUBLISHED or set(names) & set(KEPT_AS_PUBLISHED):
             add(labels, "privacy and security")
