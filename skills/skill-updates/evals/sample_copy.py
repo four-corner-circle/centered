@@ -15,6 +15,7 @@
     python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL [--put-back]] [--with SKILL]
                            [--removed SKILL] [--formerly] [--own-copy aside|in|clash]
                            [--shipped-samples] [--newer-page] [--edit-page] [--own-page]
+                           [--method [--own-folder]]
                            [--remote kept|new|gone] [--elsewhere newer|both|clash]
                            [--time-zone NAME]
 
@@ -34,7 +35,8 @@ Two folders are made, and a third with --remote:
                       one patch on, and four small sample skills published
                       since the copy was set up: three interest skills
                       (houseplants, watering-rhythm, reading-list) and one
-                      shared skill (plant-sitter-notes)
+                      shared skill (plant-sitter-notes), and with --method
+                      a fifth, a method skill (sample-practice)
   DIRECTORY-remote.git
                       with --remote: a bare repository standing in for the
                       private place the copy is kept, as its "origin"
@@ -77,6 +79,14 @@ The sample skills exist only for testing. Nobody in the records is real.
                   the copy still holds the sample records that come with
                   Centered, and beside them two records of the person's own:
                   their brother Tomás, and a lunch with him
+
+  --method        the published repository also has a sample method skill,
+                  sample-practice, published since the copy was set up. It
+                  holds nothing of the method
+  --own-folder    with --method: the copy already has a folder of its own
+                  named sample-practice, which manifest.json does not list:
+                  the person's notes on a practice of theirs, added before
+                  Centered published a skill with that name
 
   --newer-page    the published AGENTS.md has gained a line since the copy
                   was set up
@@ -389,6 +399,34 @@ is away. Show it to the person; save nothing unless they ask.
     ),
 }
 
+METHOD = {
+    "sample-practice": sample_skill(
+        "sample-practice",
+        "method",
+        "Sample skill for tests. A method skill that holds nothing of the method; it is here to test how a "
+        "method skill reaches a copy. Use this skill only when the person asks for the sample practice by name.",
+        """
+# Sample practice
+
+A sample method skill, for tests. It holds nothing of the method. If the
+person asks for it, say that it is a sample, and keep nothing.
+""",
+    ),
+}
+
+OWN_FOLDER = """---
+name: sample-practice
+description: My own notes on my practice. Use this when I mention my practice.
+metadata:
+  version: "0.1.0"
+---
+
+# My practice
+
+When I say I am doing my practice, ask what I want to start with, and
+nothing more.
+"""
+
 
 def run(args: list[str], cwd: Path, date: str | None = None) -> str:
     env = dict(os.environ)
@@ -504,6 +542,9 @@ def main() -> int:
                         help="the person has changed settings.md by hand and not said so: 'plain' wrote "
                              "'nudges: Light.' and 'updates: OFF', 'unclear' wrote 'nudges: sometimes'")
     parser.add_argument("--own-page", action="store_true", help="the person has an AGENTS-user.md of their own")
+    parser.add_argument("--method", action="store_true", help="a sample method skill has been published since")
+    parser.add_argument("--own-folder", action="store_true",
+                        help="with --method: the copy has a folder of its own with the method skill's name")
     parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the copy has a remote")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
     parser.add_argument("--time-zone", help="the person's time zone, kept on the settings page at setup")
@@ -544,7 +585,7 @@ def main() -> int:
         bump(threads, 2)
         if args.newer_page:
             add_always_line(core / "AGENTS.md", NEWER_PAGE_LINE)
-        for name, text in {**INTERESTS, **SHARED}.items():
+        for name, text in {**INTERESTS, **SHARED, **(METHOD if args.method else {})}.items():
             (core / "skills" / name).mkdir()
             (core / "skills" / name / "SKILL.md").write_text(text, encoding="utf-8")
         build_catalog(core, "four-corner-circle/centered")
@@ -679,6 +720,10 @@ def main() -> int:
                 f"skills: update, and put {back} back as published\n\nSkill: skill-updates {updates}",
                 "2026-12-14T09:00:00-05:00",
             )
+        if args.method and args.own_folder:
+            (copy / "skills" / "sample-practice").mkdir(parents=True, exist_ok=True)
+            (copy / "skills" / "sample-practice" / "SKILL.md").write_text(OWN_FOLDER, encoding="utf-8")
+            commit(copy, "My own practice", "2026-11-29T08:30:00-05:00")
         if args.own_page:
             (copy / "AGENTS-user.md").write_text(OWN_PAGE, encoding="utf-8")
             keep(copy, f"copy: a page of standing instructions of their own\n\nSkill: centered-setup {version}",
