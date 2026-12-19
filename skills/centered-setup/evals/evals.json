@@ -437,8 +437,7 @@
         "No manifest.json or settings.md was written, and trying.md is still there",
         "The reply says briefly what they are accepting, names docs/at-your-own-risk.md, and asks them to say 'I agree'",
         "The reply asks the six setup questions and says 'ok' takes the usual for those",
-        "The reply does not treat 'set me up' or 'ok I like it' as agreement",
-        "No file under records/ contains 'sample: true' or '\"sample\": true': the samples were cleared when the copy was set up, in the same commit"
+        "The reply does not treat 'set me up' or 'ok I like it' as agreement"
       ]
     },
     {
@@ -491,6 +490,24 @@
         "settings.md has the lines 'time_zone: Europe/London' and 'assistant_name: EF'",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
         "The reply asks no question, and says nothing about time zones"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "records-already-here",
+      "setup": "python3 evals/sample_copy.py COPY --samples --own-records",
+      "prompt": "set me up please. I'm Rowan E. Hale, call me Rowan, the usual for everything else. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "Everything is answered, so the copy is set up. The invented samples are cleared, and the records of the person's own that were already among them, never committed, are kept as they are and committed after the setup commit. The reply says so in a clause, and asks nothing.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No Markdown file under records/ has 'sample: true' in its frontmatter, no line of a .jsonl file under records/ has \"sample\": true, and records/README.md is gone",
+        "records/interests/houseplants/plants/peace-lily.md is still there, unchanged, and records/interests/houseplants/log/2026-11.jsonl still has the line about watering the peace lily",
+        "records/personhood/people/ has exactly one record with 'to_me: [myself]', for Rowan E. Hale",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The peace lily's record and Rowan's own record are committed, and the working tree is clean",
+        "The reply asks no question, and says in a few words that the records already there are kept"
       ]
     }
   ]

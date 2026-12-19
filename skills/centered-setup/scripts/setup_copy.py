@@ -19,7 +19,9 @@ Run from anywhere inside the copy.
         whether the person has accepted docs/at-your-own-risk.md. Its
         "time_zone" is the zone this computer's clock is set to, given only
         when it names a place: a cloud machine set to UTC says nothing about
-        where the person is. Changes nothing.
+        where the person is. In a copy that is not set up, "own_records"
+        says how many files in records/ are not invented samples: records
+        of the person's own, which setup keeps. Changes nothing.
 
     setup_copy.py try
         The person has not agreed to the terms and wants to look round with
@@ -46,9 +48,11 @@ Run from anywhere inside the copy.
         such as Europe/London; left out, the line stays empty. A name this
         machine does not know as a time zone is refused, and nothing is
         written.
-        Remove everything under records/, which before setup is only the
-        invented samples, so that a copy in use starts empty;
-        "samples_cleared" says how many files went.
+        Clear the invented samples from records/: every file and every line
+        marked as a sample, and the samples' own README. Anything else there
+        is the person's, and stays as it is. "cleared" lists the files the
+        samples were in, and "own_records" says how many files of the
+        person's own were kept.
         Make the files of every skill read-only, since the skills a copy
         starts with change only by update. Refuses unless "look" finds the
         place safe for private records. Makes no commit.
@@ -118,7 +122,6 @@ import datetime
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -263,6 +266,64 @@ def classify(remote: str | None, facts: dict | None, readable: bool = False) -> 
     return "unknown", "GitHub did not say whether this repository is private."
 
 
+def sample_line(line: str) -> bool:
+    try:
+        return json.loads(line).get("sample") is True
+    except (ValueError, AttributeError):
+        return False
+
+
+def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
+    """Before setup, tell the invented samples in records/ from what is the
+    person's own. A sample is marked: "sample: true" in a Markdown file's
+    frontmatter, or "sample": true on a line of a .jsonl file; and
+    records/README.md is the samples' own page. With clear, the samples go:
+    a file that holds only samples is removed, a file that also holds lines
+    of the person's own keeps those, and folders left empty are removed.
+    Nothing of the person's is ever changed. Returns the files the samples
+    were in, and how many files hold something of the person's own."""
+    records = root / "records"
+    if not records.is_dir():
+        return [], 0
+    samples: list[str] = []
+    own = 0
+    for path in sorted(p for p in records.rglob("*") if p.is_file() and not p.name.startswith(".")):
+        shown = path.relative_to(root).as_posix()
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            own += 1  # not a page Centered wrote: the person's, left as it is
+            continue
+        if shown == SAMPLES_PAGE and text.startswith(SAMPLES_TITLE):
+            keep = ""
+        elif path.suffix == ".md":
+            front = FRONTMATTER.search(text)
+            keep = "" if front and SAMPLE_MARK.search(front.group(1)) else text
+        elif path.suffix == ".jsonl":
+            lines = [line for line in text.splitlines() if line.strip()]
+            theirs = [line for line in lines if not sample_line(line)]
+            keep = text if len(theirs) == len(lines) else "".join(line + "\n" for line in theirs)
+        else:
+            keep = text
+        if keep == text:
+            own += 1
+            continue
+        samples.append(shown)
+        own += 1 if keep else 0
+        if clear:
+            if keep:
+                path.write_text(keep, encoding="utf-8")
+            else:
+                path.unlink()
+    if clear:
+        for folder in sorted((p for p in records.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
+            if not any(folder.iterdir()):
+                folder.rmdir()
+        if not any(records.iterdir()):
+            records.rmdir()
+    return samples, own
+
+
 def look(root: Path) -> dict:
     code, _ = run(["git", "rev-parse", "--git-dir"], root)
     is_git = code == 0
@@ -294,9 +355,12 @@ def look(root: Path) -> dict:
             accepted = bool(json.loads((root / "manifest.json").read_text(encoding="utf-8")).get("accepted"))
         except (ValueError, AttributeError):
             accepted = False
+    set_up = (root / "manifest.json").is_file()
+    before = {} if set_up else {"own_records": sort_records(root)[1]}
     return {
-        "trying": (root / TRYING).is_file() and not (root / "manifest.json").is_file(),
-        "set_up": (root / "manifest.json").is_file(),
+        "trying": (root / TRYING).is_file() and not set_up,
+        "set_up": set_up,
+        **before,
         **({} if accepted is None else {"accepted": accepted}),
         "git": is_git,
         "remote": remote,
@@ -310,6 +374,10 @@ def look(root: Path) -> dict:
 
 ACCEPTED_PAGE = "docs/at-your-own-risk.md"
 TRYING = "trying.md"
+SAMPLES_PAGE = "records/README.md"  # the page that comes with the samples
+SAMPLES_TITLE = "# Sample records"
+FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILINE)
+SAMPLE_MARK = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
 TRYING_PAGE = """# Trying Centered
 
 This copy is being tried with the sample records that come with Centered.
@@ -801,13 +869,9 @@ def main() -> int:
     tried = (root / TRYING).is_file()
     if tried:
         (root / TRYING).unlink()
-    # A copy in use starts empty. Nothing is recorded before setup, so all
-    # that records/ holds is the invented samples: they go now.
-    cleared = 0
-    records = root / "records"
-    if records.is_dir():
-        cleared = sum(1 for path in records.rglob("*") if path.is_file())
-        shutil.rmtree(records)
+    # The invented samples go now. Anything else in records/ is the person's:
+    # brought from before, it stays as it is.
+    cleared, own = sort_records(root, clear=True)
     record = own_record(root)
     if record:
         wrote.append(record)
@@ -822,7 +886,9 @@ def main() -> int:
                 "set_up": True,
                 "wrote": wrote,
                 "removed": ["skills/catalog.json", *([TRYING] if tried else [])],
-                "samples_cleared": cleared,
+                "samples_cleared": len(cleared),
+                "cleared": cleared,
+                "own_records": own,
                 "settings": read_settings(root),
                 "skills_read_only": len(manifest["skills"]),
                 "pages_read_only": len(pages),

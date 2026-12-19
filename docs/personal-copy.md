@@ -75,11 +75,13 @@ said again.
 
 ## Sample records
 
-Centered comes with a small set of invented records in `records/`, so that
-a person can explore before any of it is about them. Each is marked
+Centered comes with a small set of invented records in `records/`, so
+that a person can explore before any of it is about them. Each is marked
 `sample: true`. They are only there until the copy is set up: setup
-empties `records/` in the same step, and the history keeps them. A person's own records never sit beside invented ones. See
-[`records/README.md`](../records/README.md).
+clears every one of them in the same step, keeps anything else in
+`records/` as the person's, and the history keeps the samples. A
+person's own records never sit beside invented ones once the copy is set
+up. See [`records/README.md`](../records/README.md).
 
 ## Settings
 

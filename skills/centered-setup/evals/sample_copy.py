@@ -13,7 +13,7 @@
 """Build a sample copy of Centered that has not been set up yet.
 
     python3 sample_copy.py DIRECTORY [--remote URL] [--no-git] [--platform KIND]
-                                     [--samples] [--trying]
+                                     [--samples] [--trying] [--own-records]
 
 DIRECTORY becomes a copy of this repository as someone would have it just
 after copying it: the skills and documents, no manifest, no settings and no
@@ -25,6 +25,10 @@ records. It is a git repository with one commit and no remote.
   --samples      keep the invented sample records that come with Centered
   --trying       with --samples: the person chose yesterday to try Centered
                  first, so trying.md is there and nothing is set up
+  --own-records  with --samples: records of the person's own sit among the
+                 samples, never committed, as if brought from an older
+                 copy: their own record in people, a peace lily, and a line
+                 about watering it in one of the samples' log files
   --platform KIND
                  also write DIRECTORY-platform.md, which stands in for the
                  platform the assistant runs on during a test, so that a
@@ -102,6 +106,16 @@ START = {
 }
 
 
+OWN_RECORDS = {
+    "records/personhood/people/rowan-hale.md": "---\nname: Rowan E. Hale\nto_me: [myself]\n---\n\n# Rowan E. Hale\n",
+    "records/interests/houseplants/plants/peace-lily.md":
+        '---\nname: Peace lily\ngot: "2026-05-02"\nwhere: kitchen windowsill\n---\n\n# Peace lily\n',
+}
+OWN_LINE = ("records/interests/houseplants/log/2026-11.jsonl",
+            '{"at": "2026-11-29", "what": "watered", "about": ["interests/houseplants/plants/peace-lily"]}\n')
+
+
+
 def run(args: list[str], cwd: Path) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True).stdout
 
@@ -116,8 +130,12 @@ def main() -> int:
     parser.add_argument("--no-git", action="store_true", help="leave it a plain folder")
     parser.add_argument("--samples", action="store_true", help="keep the sample records")
     parser.add_argument("--trying", action="store_true", help="the person is trying it first")
+    parser.add_argument("--own-records", action="store_true",
+                        help="with --samples: records of the person's own sit among the samples")
     parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the copy")
     args = parser.parse_args()
+    if args.own_records and not args.samples:
+        parser.error("--own-records goes with --samples")
 
     copy: Path = args.directory.resolve()
     if copy.exists() and any(copy.iterdir()):
@@ -154,6 +172,12 @@ def main() -> int:
                      "--date", "2026-12-14T20:10:00-05:00"], copy)
             if args.remote:
                 run(["git", "remote", "add", "origin", args.remote], copy)
+        if args.own_records:
+            for relative, text in OWN_RECORDS.items():
+                (copy / relative).parent.mkdir(parents=True, exist_ok=True)
+                (copy / relative).write_text(text, encoding="utf-8")
+            with (copy / OWN_LINE[0]).open("a", encoding="utf-8") as log:
+                log.write(OWN_LINE[1])
         if args.platform:
             beside = copy.with_name(copy.name + "-platform.md")
             tools = ""
