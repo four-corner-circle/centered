@@ -118,7 +118,7 @@
       "version": "0.1.0",
       "description": "The First Circle in the Four-Corner Circle method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words (\"first circle\", \"morning circle\", \"let's close out yesterday\") or with a word of their own for one. It gathers yesterday from the records quietly, sets it out in a line or two when there was no Last Circle, asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/first-circle",
-      "digest": "sha256:6ad3cda5eca0dcfd23ad2910841b9021cf9f9e3ba40247ca59e7648c32d93024"
+      "digest": "sha256:de740045b802ca41058ae5eda733805323a84945ca0d374cc989fa5fadd57dce"
     },
     {
       "name": "food",
