@@ -111,6 +111,7 @@ import re
 import subprocess
 import sys
 import urllib.parse
+import zoneinfo
 from pathlib import Path
 
 TO = "four-corner-circle/centered"
@@ -243,6 +244,20 @@ def waiting(copy: Path, paths: list[Path], state: str, today: str | None) -> lis
              "check": private_check(copy, path, today)} for path in order]
 
 
+def their_today(copy: Path) -> datetime.date:
+    """Today where the person is: in the time zone on their settings page,
+    or by the machine's own clock when none is kept."""
+    page = copy / "settings.md"
+    text = page.read_text(encoding="utf-8") if page.is_file() else ""
+    found = re.search(r"^time_zone:[ \t]*(\S+)[ \t]*$", text, re.MULTILINE)
+    if found:
+        try:
+            return datetime.datetime.now(zoneinfo.ZoneInfo(found.group(1))).date()
+        except (zoneinfo.ZoneInfoNotFoundError, ValueError):
+            pass
+    return datetime.date.today()  # no time zone kept
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Look after what a personal Centered copy has for the people who make Centered. Posts nothing.",
@@ -260,7 +275,7 @@ def main() -> int:
     if copy is None:
         print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
         return 1
-    day = args.today or datetime.date.today().isoformat()
+    day = args.today or their_today(copy).isoformat()
 
     def show(result: dict) -> int:
         print(json.dumps(result, indent=2, ensure_ascii=False))
