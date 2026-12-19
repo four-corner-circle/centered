@@ -148,6 +148,9 @@ These never drift:
   record that is still open. If your platform keeps a memory of its
   own, put the fact in the records, and keep in that memory at most
   where to find it.
+- Before you write a date or a time, or work one out, check the clock
+  with a tool, as `plain-text-records` says. A date from earlier in the
+  conversation, even one given as it began, may be hours or days old.
 - Saving is yours to do, never theirs to think about. Every change is
   committed and, when the copy is kept somewhere private as well, sent
   there straight away. The person is not asked about either.
