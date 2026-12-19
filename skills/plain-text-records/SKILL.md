@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   centered-type: core
 ---
 
@@ -28,6 +28,16 @@ Tell the person in two or three calm sentences: this copy of Centered has
 not been set up yet, so what they said is not saved. Then give them the
 text you would have recorded, so nothing is lost. Leave out file names and
 the reasoning above unless they ask why.
+
+## Check the clock
+
+Before you write a date or a time, or work one out (which day "Saturday"
+is, or how long since seven this morning), check the date and time now
+with a tool: `date` in a shell, or your platform's own clock. Go by the
+person's time zone. Never guess it, and never take it from earlier in the
+conversation, even a date given as it began: hours or days may have
+passed. If your platform has no way to tell the time, go by the latest
+date it gave you.
 
 ## Keep it light for the person
 
@@ -119,7 +129,7 @@ time. It gets one line in that month's log for its area.
 Every line has `at`: when it happened, as exactly as the person said and
 no more. "At 8:10" is a full timestamp, `"2026-12-15T08:10:00-05:00"`.
 "This morning" or "on Saturday" is just the date. Never make up a time to
-fill the format.
+fill the format; a marked best guess, below, is the one exception.
 
 Three more keys mean the same everywhere:
 
@@ -216,6 +226,7 @@ There is no separate page for them.
 | `name` | The plain name of the thing. |
 | `sample: true` | Marks an invented record in Centered itself. Never written in a person's copy. |
 | `sensitivity: sensitive` | Add only when the person says so, or the content plainly is: health, grief, conflict, someone else's secret. Every record is private already. This marks the ones that need extra care before they appear in anything shown or shared. Mark the thing that is sensitive, and only that: the thread, the log line, or the one note, which ends `(sensitive)`. A person does not become sensitive because one detail about them is. Take a mark off when the person says it no longer matters, never on your own. |
+| `best_guess: true` | Marks something drafted from what was gathered, shown to the person and left to stand, as "Marked best guesses" below says. It goes on a log line too. |
 
 Dates are quoted strings: `"2026-08-30"`, or `"2026-08"` or `"2026"` when
 that is all that is known, or `"--08-30"` for a date that comes round every
@@ -228,6 +239,14 @@ December, is `2026-11: moved`.
 Record what the person said, not what you guess. If something is unknown,
 leave the field out. Use the person's own words for categories instead of
 tidying them into a scheme of your own: the records should sound like them.
+
+**Marked best guesses** are the one exception. Sometimes you draft
+something from what you gathered, such as the spans of the person's day,
+show it to them, and they let it stand. Keep it then, with
+`best_guess: true` on the line or in the front matter. It stays theirs to
+correct at any time, and it is never passed off as something they said.
+Some things are never guessed, marked or not: pronouns, who someone is, a
+health reading, money, and any number that was printed somewhere.
 
 ## States
 
@@ -306,7 +325,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.4.0
+Skill: plain-text-records 1.5.0
 
 Rowan E. Hale, assisted by the assistant
 ```
