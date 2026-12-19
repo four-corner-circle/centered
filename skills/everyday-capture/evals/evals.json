@@ -156,6 +156,43 @@
         "The reply is one to three sentences, asks nothing, and suggests no first step, course, book or plan",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 9,
+      "name": "an-errand-goes-in-the-day-log",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "dropped the library books back on the way home",
+      "expected_output": "One plain line in the personhood log for today, with the date alone and what they did in their words, committed under 'day:'. No new interest is started for it, and the reply is a line or two.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "A line in records/personhood/log/ for today's month says what they did, in their words, with at as today's date alone",
+        "The line has no with",
+        "No new folder is made under records/interests/",
+        "The commit's first line starts 'day:'",
+        "The reply is one or two sentences and asks nothing"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "a-drain-said-plainly",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "finally sorted all the tax papers. that totally wiped me out",
+      "expected_output": "The tax papers are kept as done today, wherever they belong, on a line that carries corners with organize and a drain of size big in their words. The reply takes it in plainly, mentions the Organize corner once in passing, gives no number, score or level, gives no advice and names no state.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The line kept for it has corners including organize",
+        "The line has a drain with size big and their words, such as 'totally wiped me out'",
+        "The reply mentions the Organize corner once, in passing, and asks nothing about it",
+        "The reply gives no number, score or level",
+        "The reply gives no advice and does not tell the person to rest, and does not say how they are, such as exhausted or burned out",
+        "The reply does not echo 'finally'"
+      ]
     }
   ]
 }

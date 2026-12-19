@@ -3,7 +3,7 @@ name: everyday-capture
 description: Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.2"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -66,8 +66,16 @@ Go down this list and stop at the first that fits.
    on. The descriptions are the guide; read the skill.
 2. **An interest that already has a folder** under `records/interests/`.
    Follow the pattern of what is already there.
-3. **A new interest.** Start it as `plain-text-records` describes, then
-   follow `skill-finder`.
+3. **A new interest**, for a part of their life with things of its own
+   to keep: a first houseplant, a book, a run. Start it as
+   `plain-text-records` describes, then follow `skill-finder`.
+4. **The day log**, for anything else they did: an errand, a nap, an hour
+   reading in the garden. It is a plain line in
+   `records/personhood/log/YYYY-MM.jsonl`, with `at`, `until` if they said
+   when it ended, and `what` in their words. Time with someone is a moment
+   that `shared-moments` keeps in the same log; a day-log line has no
+   `with`. Commit it under `day:`. An errand never starts an interest of
+   its own.
 
 For parts of life that have no skill yet, name the interest folder with a
 plain word for that part of life: `health`, `home`, `car`, `food`. Things
@@ -116,6 +124,26 @@ A fact has one home. The second copy is the one that goes stale.
   coffee with Dee`). The old value stays in the history, which is enough.
 - **A later detail joins the earlier record.** "Oh, and it was at the
   garden centre" goes onto the line that is already there.
+
+## Corners, gains and drains
+
+The person is applying the Four-Corner Circle method. Read its page,
+`references/the-method.md` in `plain-text-records`, before this part.
+
+- **Read the corners.** For anything they did, read which corner or
+  corners it touched, from what they said: Organize, Build, Craft or
+  Recover. Keep them on the line, whichever skill writes it, as
+  `plain-text-records` describes.
+- **A gain or a drain**, when what they said makes one plain: "that wiped
+  me out", "a nice little lift". Keep it on the same line, in their
+  words, with small, medium or big only when their words make the size
+  plain.
+- **Your own reading** goes beside theirs, marked as yours, when they
+  haven't said or you read it differently. It is never said to them.
+- **Say the corner in passing** when you keep a gain or a drain they told
+  you about, once, so they can correct it: "kept as an Organize drain".
+  Not for every line, and never as a question.
+- Never a number, a level or a score, in the reply or anywhere they see.
 
 ## Their own words
 
