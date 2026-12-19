@@ -25,9 +25,12 @@ only to say it is never used.
     check_words.py              check the repository this file is in
     check_words.py --github     also print GitHub's error lines
 
-Looks through every .md and .py file git tracks, apart from the license
-texts. Prints one JSON object with a "found" list: path, line, the rule
-broken ("user", "name" or "ef") and the words around each place.
+The method's name and EF are looked for in every file git tracks, apart
+from the license texts: pages, skills, scripts, tests and settings alike.
+"user" is looked for in every .md and .py file; a test may hold another
+system's wording on purpose. Prints one JSON object with a "found" list:
+path, line, the rule broken ("user", "name" or "ef") and the words around
+each place.
 
 Exit codes:
     0  nothing found
@@ -59,16 +62,19 @@ KIND = re.compile(
 )
 # The method's name, written wrongly: 4C2, 4C^2, or Four Corner without the hyphen.
 NAME = re.compile(r"(?<![\w^-])4C(?:2|\^2)(?![\w^])|\bfour[ \t\n]+corner\b(?!s)", re.IGNORECASE)
-# Saying which forms are never used.
+# Saying which forms are never used, in a page or in a test's expectations.
 NEVER = re.compile(r"""(?ix)
-    \b(?:never|writing)\s+4C2\s+or\s+4C\^2
-    | "Four\s+Corner"\s+without\s+the\s+hyphen
+    \b(?:never|writing)\s+(?:writes\s+)?4C2\s+or\s+4C\^2
+    | \\?"Four\s+Corner\\?"\s+without\s+the\s+hyphen
+    | \bnever\s+Four\s+Corner\s+without\s+the\s+hyphen
 """)
 # The names line with no name for the assistant, which is EF from the start.
 ASSISTANT = re.compile(r"\bassisted\s+by\s+the\s+assistant\b", re.IGNORECASE)
 # Saying that form is never used.
 NEVER_ASSISTANT = re.compile(r'never\s+"assisted\s+by\s+the\s+assistant"', re.IGNORECASE)
 SKIP = ("LICENSES/", "scripts/check_words.py")
+# The files "user" is looked for in.
+PAGES_AND_SCRIPTS = (".md", ".py")
 MESSAGES = {
     "user": 'Say "the person" or "you", not "user". "User" is only for the kind of skill.',
     "name": "Write the Four-Corner Circle with the hyphen, and its short form as 4C² (or 4CC), never 4C2 or 4C^2.",
@@ -89,14 +95,17 @@ def main() -> int:
         return 3
 
     found = []
-    for path in sorted(p for p in out.decode("utf-8", "replace").split("\0") if p.endswith((".md", ".py"))):
+    for path in sorted(p for p in out.decode("utf-8", "replace").split("\0") if p):
         if path.startswith(SKIP):
             continue
         try:
             text = (args.root / path).read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        for rule, pattern, exceptions in (("user", WORD, KIND), ("name", NAME, NEVER), ("ef", ASSISTANT, NEVER_ASSISTANT)):
+        rules = [("name", NAME, NEVER), ("ef", ASSISTANT, NEVER_ASSISTANT)]
+        if path.endswith(PAGES_AND_SCRIPTS):
+            rules.insert(0, ("user", WORD, KIND))
+        for rule, pattern, exceptions in rules:
             allowed = [m.span() for m in exceptions.finditer(text)]
             for match in pattern.finditer(text):
                 if any(a <= match.start() < b for a, b in allowed):

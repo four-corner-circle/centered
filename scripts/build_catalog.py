@@ -21,8 +21,9 @@ The catalog also lists the pages at the top of the repository that a
 personal copy keeps up to date beside its skills (AGENTS.md and
 CLAUDE.md, where a repository has them), each with a fingerprint of its
 contents. Changing one of those pages therefore changes the catalog.
-Every file under skills/ that AGENTS.md names must exist, since an
-assistant is sent there before anything else.
+Every file under skills/ that AGENTS.md names, and every file either page
+links to, must exist, since an assistant is sent there before anything
+else.
 
 It also keeps the kinds of skill in step. A skill overrides only skills of
 a kind below its own, and enhances only those or skills of its own kind,
@@ -397,14 +398,19 @@ def main() -> int:
     if failed:
         return 1
 
-    # Every file AGENTS.md sends an assistant to must be here: it is read
-    # first in every conversation, and a page it names cannot go missing.
+    # Every file AGENTS.md or CLAUDE.md sends an assistant to must be here:
+    # they are read first in every conversation, and a page they name or
+    # link to cannot go missing.
     faults = []
-    agents = root / "AGENTS.md"
-    if agents.is_file():
-        named = re.findall(r"`(skills/[^`\s*<>]+)`", agents.read_text(encoding="utf-8"))
-        faults += [f"AGENTS.md: it names {path}, which is not in the repository"
-                   for path in sorted(set(named)) if not (root / path).exists()]
+    for page in PAGES:
+        if not (root / page).is_file():
+            continue
+        text = (root / page).read_text(encoding="utf-8")
+        named = set(re.findall(r"`(skills/[^`\s*<>]+)`", text)) if page == "AGENTS.md" else set()
+        named |= {link for link in re.findall(r"\]\(([^)\s#]+)(?:#[^)\s]*)?\)", text)
+                  if not re.match(r"[a-z][a-z0-9+.-]*:", link)}
+        faults += [f"{page}: it names {path}, which is not in the repository"
+                   for path in sorted(named) if not (root / path).exists()]
     # A skill stands in for, or adds to, only what its kind may.
     faults += kind_problems(entries)
     # The scripts that list the published kinds list the ones built here.
