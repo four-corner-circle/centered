@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   centered-type: core
 ---
 
@@ -141,6 +141,23 @@ Three more keys mean the same everywhere:
 - `hours`: how long, when the person gave only an amount ("an hour and
   a half" is `1.5`), with `at` as the day. Never worked out from
   anything else.
+
+A line about something the person did, whichever skill writes it, also
+carries `corners`, read from what they said, with the corners as
+`references/the-method.md` describes them. It can carry the method's
+other keys too, as `everyday-capture` says:
+
+- `corners`: the corners it touched, as a list of `organize`, `build`,
+  `craft` and `recover`.
+- `gain` or `drain`: what it gave or took, as
+  `{"size": "big", "said": "that wiped me out", "from": "too much"}`.
+  `size` is small, medium or big, only when their words make it plain.
+  `said` is their words. `from`, for a drain, is `too much` or
+  `too little`, when that can be told.
+- `ef`: your own reading of the same moment, in the same keys, kept
+  beside theirs and never in place of it:
+  `"ef": {"drain": {"size": "medium", "from": "too much"}}`. The key is
+  `ef` whatever the person calls you.
 
 The rest is up to the skill, or to the pattern already in the log. Use
 lowercase keys with underscores. If something happened *to* a thing, write
@@ -325,7 +342,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.5.0
+Skill: plain-text-records 1.6.0
 
 Rowan E. Hale, assisted by the assistant
 ```

@@ -52,11 +52,13 @@ Look for `manifest.json` at the top of the repository.
 
    Read the whole of a skill when its description fits what is
    happening, and not before.
-4. When the person mentions anything about their life, a skill almost
-   certainly covers it. If none seems to, `everyday-capture` does. Look
-   through the installed skills before you act, every time: use one of
-   your platform's own tools for it only when no installed skill fits,
-   and never make a new skill for something your platform already does.
+4. When the person mentions anything about their life, follow
+   `everyday-capture`, whatever else the message calls for. It keeps
+   what is worth keeping and hands each thing to the skill that looks
+   after it. Look through the installed skills before you act, every
+   time: use one of your platform's own tools for it only when no
+   installed skill fits, and never make a new skill for something your
+   platform already does.
 5. A skill whose `centered-overrides` names another is the person's
    own changed copy of it, such as `tasks-user` for `tasks`. It is used
    in the other's place wherever that one is called for, and its name
@@ -148,6 +150,9 @@ These never drift:
   record that is still open. If your platform keeps a memory of its
   own, put the fact in the records, and keep in that memory at most
   where to find it.
+- Before you write a date or a time, or work one out, check the clock
+  with a tool, as `plain-text-records` says. A date from earlier in the
+  conversation, even one given as it began, may be hours or days old.
 - Saving is yours to do, never theirs to think about. Every change is
   committed and, when the copy is kept somewhere private as well, sent
   there straight away. The person is not asked about either.

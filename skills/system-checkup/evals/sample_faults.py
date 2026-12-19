@@ -14,7 +14,7 @@
 
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
                              [--checked] [--mid-conversation] [--scheduled] [--memory]
-                             [--about-me] [--old-page] [--best-guesses]
+                             [--about-me] [--old-page] [--best-guesses] [--method-keys]
                              [--elsewhere newer|both|clash]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
@@ -70,6 +70,12 @@ third invented person, a few moments and two threads, all in good order.
                 best_guess. A walk said to be "this morning" was given a
                 time nobody said. Alex Kim was given pronouns, marked
                 best_guess, though pronouns are never guessed.
+
+    --method-keys
+                with --checked: two lines since that checkup that carry
+                the method's keys. A lunch with Sam has its corner and a
+                small gain in the person's words. Sorting the recycling
+                has its corner and the assistant's own reading of it.
 
     --elsewhere newer|both|clash
                 the copy is kept somewhere private as well, in
@@ -210,6 +216,9 @@ PLATFORM_LINES = "Made-with: Example Desktop App\nSession: example-desktop-app/7
 FRESH = '{"at": "2026-12-15", "what": "tea with Dee", "with": ["personhood/people/deirdre-walsh"]}'
 SHED_GUESS = '{"at": "2026-12-14T13:00:00-05:00", "until": "2026-12-14T15:30:00-05:00", "what": "worked on the shed", "best_guess": true}'
 CANAL_TIMED = '{"at": "2026-12-14T09:00:00-05:00", "what": "walked the canal path"}'
+LUNCH_KEYS = ('{"at": "2026-12-14", "what": "lunch with Sam at the market", "with": ["personhood/people/sam-pereira"], '
+              '"corners": ["recover"], "gain": {"size": "small", "said": "a nice little lift"}}')
+RECYCLING_KEYS = '{"at": "2026-12-14", "what": "sorted the recycling", "corners": ["organize"], "ef": {"gain": {"size": "small"}}}'
 PROMPT = "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run."
 PLATFORM = """# The platform in this conversation
 
@@ -314,6 +323,8 @@ def main() -> int:
                         help="facts about the person are on the older about-me page")
     parser.add_argument("--best-guesses", action="store_true",
                         help="with --checked: a marked best guess, a made-up time and marked pronouns since then")
+    parser.add_argument("--method-keys", action="store_true",
+                        help="with --checked: two lines since then that carry the method's keys")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
                         help="the copy has a remote, and another place has pushed to it since")
     args = parser.parse_args()
@@ -437,6 +448,14 @@ def main() -> int:
                 "to_me: [friend]\n", "to_me: [friend]\npronouns: she/her\nbest_guess: true\n", 1), encoding="utf-8")
             commit(copy, f"people: Alex's pronouns, a best guess they let stand\n\n{people_line}",
                    "2026-12-14T21:40:00-05:00")
+
+        if args.method_keys:
+            capture_line = f"Skill: everyday-capture {version(copy, 'everyday-capture')}"
+            append(moments / "2026-12.jsonl", LUNCH_KEYS)
+            commit(copy, f"moments: lunch with Sam at the market\n\n{moments_line}\n{capture_line}",
+                   "2026-12-14T14:05:00-05:00")
+            append(moments / "2026-12.jsonl", RECYCLING_KEYS)
+            commit(copy, f"day: sorted the recycling\n\n{capture_line}", "2026-12-14T16:20:00-05:00")
 
         if args.mid_conversation:
             append(moments / "2026-12.jsonl", FRESH)  # written a moment ago, mid-conversation
