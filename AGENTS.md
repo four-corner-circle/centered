@@ -52,11 +52,13 @@ Look for `manifest.json` at the top of the repository.
 
    Read the whole of a skill when its description fits what is
    happening, and not before.
-4. When the person mentions anything about their life, a skill almost
-   certainly covers it. If none seems to, `everyday-capture` does. Look
-   through the installed skills before you act, every time: use one of
-   your platform's own tools for it only when no installed skill fits,
-   and never make a new skill for something your platform already does.
+4. When the person mentions anything about their life, follow
+   `everyday-capture`, whatever else the message calls for. It keeps
+   what is worth keeping and hands each thing to the skill that looks
+   after it. Look through the installed skills before you act, every
+   time: use one of your platform's own tools for it only when no
+   installed skill fits, and never make a new skill for something your
+   platform already does.
 5. A skill whose `centered-overrides` names another is the person's
    own changed copy of it, such as `tasks-user` for `tasks`. It is used
    in the other's place wherever that one is called for, and its name
