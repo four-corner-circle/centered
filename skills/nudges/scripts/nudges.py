@@ -14,7 +14,8 @@
 
     nudges.py [--copy PATH] [--today YYYY-MM-DD]
 
-Run from anywhere inside the copy. Prints one JSON object:
+Run from anywhere inside the copy. Today is today where the person is, by
+the time zone on their settings page, unless --today gives another day. Prints one JSON object:
 
     setting        "nudges" in settings.md: "auto" (also when it is not
                    there), or "off", "light", "usual" or "more"
@@ -143,6 +144,7 @@ import re
 import statistics
 import subprocess
 import sys
+import zoneinfo
 from pathlib import Path
 
 LEVELS = {
@@ -579,6 +581,20 @@ def look(copy: Path, today: datetime.date) -> dict:
     return result
 
 
+def their_today(copy: Path) -> datetime.date:
+    """Today where the person is: in the time zone on their settings page,
+    or by the machine's own clock when none is kept."""
+    page = copy / "settings.md"
+    text = page.read_text(encoding="utf-8") if page.is_file() else ""
+    found = re.search(r"^time_zone:[ \t]*(\S+)[ \t]*$", text, re.MULTILINE)
+    if found:
+        try:
+            return datetime.datetime.now(zoneinfo.ZoneInfo(found.group(1))).date()
+        except (zoneinfo.ZoneInfoNotFoundError, ValueError):
+            pass
+    return datetime.date.today()  # no time zone kept
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy (default: here)")
@@ -588,7 +604,7 @@ def main() -> int:
     if copy is None:
         print("nudges: this is not a Centered copy that is set up", file=sys.stderr)
         return 2
-    today = datetime.date.fromisoformat(args.today) if args.today else datetime.date.today()
+    today = datetime.date.fromisoformat(args.today) if args.today else their_today(copy)
     print(json.dumps(look(copy, today), indent=2))
     return 0
 
