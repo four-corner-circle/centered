@@ -24,7 +24,9 @@ Run from anywhere inside a set-up personal copy.
                                    the person can change
     skill_sync.py drop NAME        remove such a copy; the published skill is used again.
                                    Also puts away any other skill of the person's own,
-                                   a preference (NAME-user-pref) included
+                                   a preference (NAME-user-pref) included, and a folder
+                                   manifest.json does not list, such as one under a
+                                   published skill's name
     skill_sync.py own              list the person's own skills against Centered, for
                                    the checkup: what each is to which published skill,
                                    its offer and whether Centered has moved on since
@@ -39,19 +41,23 @@ repository and is there for testing. An entry is "owner/name" on GitHub, or a
 path to a local checkout (a relative path starts at the top of the copy).
 
 A skill published after the copy was made arrives with the next "update" that
-is run without names. A skill the person had removed does not: "remove" notes
-its name under "removed" in manifest.json, and it stays away until "add"
-brings it back.
+is run without names, whatever its kind. A skill the person had removed does
+not: "remove" notes its name under "removed" in manifest.json, and it stays
+away until "add" brings it back. Nor does one whose name a folder in the copy
+already has, most often a skill of the person's own: that folder is left
+exactly as it is, and the published skill is listed under "refused". Once
+"drop" has put that folder away, the next "update" brings the published
+skill in.
 
 Skills used to be published from three repositories. A copy set up then is
 brought over by "update": a skill installed from one of the other two is
 taken from Centered from then on, and the lists of available skills kept for
 those two are removed from catalogs/.
 
-Core, interest and shared skills are read-only in a personal copy: they
-change only by update. So that a slip cannot change one, "add" and "update"
-take write permission away from the files of every such skill. A user skill
-is the person's own and is left as it is.
+Published skills (core, method, interest and shared) are read-only in a
+personal copy: they change only by update. So that a slip cannot change one,
+"add" and "update" take write permission away from the files of every such
+skill. A user skill is the person's own and is left as it is.
 
 A change can still be forced into one of them by hand. "update" does not
 leave it there and does not lose it: it writes what was changed to
@@ -170,7 +176,7 @@ from pathlib import Path
 DEFAULT_SOURCES = ["four-corner-circle/centered"]
 # Where interest and shared skills were published before they moved into Centered.
 FORMER_SOURCES = ("centered-interests", "centered-shared")
-PUBLISHED_TYPES = {"core", "interest", "shared"}
+PUBLISHED_TYPES = {"core", "method", "interest", "shared"}
 # The only files outside skills/ that an update may write, whatever a catalog lists.
 PAGES = ("AGENTS.md", "CLAUDE.md")
 # The core skills that keep a copy private and in step. They are only ever used
@@ -178,6 +184,8 @@ PAGES = ("AGENTS.md", "CLAUDE.md")
 KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
 # What is added to a published skill's name to name the person's copy of it.
 COPY_ENDING = "-user"
+# A skill's name, as docs/skills.md gives it: never a path.
+NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 def say(message: str) -> None:
@@ -1170,12 +1178,16 @@ def main() -> int:
                 mine = installed.get(given, {})
                 if mine.get("type") == "user" and (copy / "skills" / given).is_dir():
                     name, own, existing = given, given, mine
+                # So is a folder that manifest.json does not list: it is not from
+                # Centered, and while it is here an update leaves its name alone.
+                elif given not in installed and NAME.match(given) and (copy / "skills" / given).is_dir():
+                    name, own, existing = given, given, {"name": given}
             if existing is None:
                 result["refused"] = {args.names[0]: "there is no copy of the person's own for this skill"}
                 code = 5
             else:
                 clear(copy / "skills" / own)
-                del installed[own]
+                installed.pop(own, None)
                 save_manifest()
                 result["dropped"] = [{"name": own, "of": name}]
 
@@ -1337,7 +1349,7 @@ def main() -> int:
                     result["refused"] = {name: "no source offers a skill with this name"}
                     code = 3 if sources.unreachable else 6
                 elif entry["type"] not in PUBLISHED_TYPES:
-                    result["refused"] = {name: "it is not a core, interest or shared skill"}
+                    result["refused"] = {name: "it is not a published skill"}
                     code = 5
                 else:
                     reason = install(copy, sources, entry)

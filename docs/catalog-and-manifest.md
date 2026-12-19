@@ -126,10 +126,13 @@ copy is set up.
   the published catalog is higher than in the manifest.
 - **Finding a new skill.** A skill in the published catalog that the
   manifest neither lists nor names under `removed` has been published
-  since the copy last looked, and arrives with the next update.
-- **Noticing a changed skill.** Core, interest and shared skills are not
-  edited in a personal copy. If an installed skill's files no longer match
-  the `digest` in the manifest, it has been changed.
+  since the copy last looked, and arrives with the next update, whatever
+  its kind. If a folder with its name is already in the copy, most often a
+  skill of the person's own, that folder keeps its place and the
+  published skill does not arrive.
+- **Noticing a changed skill.** Published skills are not edited in a
+  personal copy. If an installed skill's files no longer match the
+  `digest` in the manifest, it has been changed.
 - **Keeping a person's own copy in step.** When a published skill's
   fingerprint differs from the one under `copy_of`, the skill has changed
   since the copy was last in step. What changed is folded into the copy.
@@ -139,10 +142,10 @@ copy is set up.
 - **Keeping the first pages current.** A page has an update when its
   `digest` in the published catalog differs from the one in the
   manifest. If the page in the copy no longer matches the manifest, it has
-  been changed by hand. Only these three pages are ever replaced this way,
-  and only from `centered`. A person's own standing instructions live in
-  preferences beside the skills they are about, which are user skills and
-  are never replaced.
+  been changed by hand. Only `AGENTS.md` and `CLAUDE.md` are ever
+  replaced this way, and only from `centered`. A person's own standing
+  instructions live in preferences beside the skills they are about, which
+  are user skills and are never replaced.
 - **Choosing between skills.** The `type` of each installed skill gives the
   order in which skills are considered. See
   [Kinds of skill and their order](skills.md#kinds-of-skill-and-their-order).
