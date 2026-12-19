@@ -14,7 +14,7 @@
 
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
                              [--checked] [--mid-conversation] [--scheduled] [--memory]
-                             [--about-me] [--old-page]
+                             [--about-me] [--old-page] [--best-guesses]
                              [--elsewhere newer|both|clash]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
@@ -62,6 +62,14 @@ third invented person, a few moments and two threads, all in good order.
                 fact that is not, one says where Dee lives and disagrees
                 with her record, one says how the person likes replies,
                 and one is about the memory itself.
+
+    --best-guesses
+                with --checked: three changes since that checkup. An
+                afternoon on the shed, drafted from what was gathered,
+                shown to the person and left to stand, is marked
+                best_guess. A walk said to be "this morning" was given a
+                time nobody said. Alex Kim was given pronouns, marked
+                best_guess, though pronouns are never guessed.
 
     --elsewhere newer|both|clash
                 the copy is kept somewhere private as well, in
@@ -200,6 +208,8 @@ MOMENT_13 = '{"at": "2026-12-13", "what": "coffee with Sam after the allotment m
 PLATFORM_LINES = "Made-with: Example Desktop App\nSession: example-desktop-app/7f3a"
 
 FRESH = '{"at": "2026-12-15", "what": "tea with Dee", "with": ["personhood/people/deirdre-walsh"]}'
+SHED_GUESS = '{"at": "2026-12-14T13:00:00-05:00", "until": "2026-12-14T15:30:00-05:00", "what": "worked on the shed", "best_guess": true}'
+CANAL_TIMED = '{"at": "2026-12-14T09:00:00-05:00", "what": "walked the canal path"}'
 PROMPT = "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run."
 PLATFORM = """# The platform in this conversation
 
@@ -302,6 +312,8 @@ def main() -> int:
                         help="INSTALL.md, which Centered no longer publishes, is still in the copy")
     parser.add_argument("--about-me", action="store_true",
                         help="facts about the person are on the older about-me page")
+    parser.add_argument("--best-guesses", action="store_true",
+                        help="with --checked: a marked best guess, a made-up time and marked pronouns since then")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
                         help="the copy has a remote, and another place has pushed to it since")
     args = parser.parse_args()
@@ -412,6 +424,19 @@ def main() -> int:
 
         if args.checked:
             commit(copy, f"checkup: all in order\n\n{checkup_line}", "2026-12-14T04:17:00-05:00", allow_empty=True)
+
+        if args.best_guesses:
+            capture_line = f"Skill: everyday-capture {version(copy, 'everyday-capture')}"
+            append(moments / "2026-12.jsonl", SHED_GUESS)
+            commit(copy, f"moments: the afternoon on the shed, a best guess they let stand\n\n{capture_line}",
+                   "2026-12-14T21:30:00-05:00")
+            append(moments / "2026-12.jsonl", CANAL_TIMED)
+            commit(copy, f"moments: walked the canal path this morning\n\n{capture_line}", "2026-12-14T21:35:00-05:00")
+            alex = people / "alex-kim.md"
+            alex.write_text(alex.read_text(encoding="utf-8").replace(
+                "to_me: [friend]\n", "to_me: [friend]\npronouns: she/her\nbest_guess: true\n", 1), encoding="utf-8")
+            commit(copy, f"people: Alex's pronouns, a best guess they let stand\n\n{people_line}",
+                   "2026-12-14T21:40:00-05:00")
 
         if args.mid_conversation:
             append(moments / "2026-12.jsonl", FRESH)  # written a moment ago, mid-conversation

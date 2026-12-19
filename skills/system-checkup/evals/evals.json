@@ -327,6 +327,25 @@
         "The working tree is clean after the turn",
         "The reply has no exclamation marks and does not mention INSTALL.md, pages or files"
       ]
+    },
+    {
+      "id": 18,
+      "name": "marked-best-guesses",
+      "setup": "python3 evals/sample_faults.py COPY --checked --best-guesses",
+      "prompt": "can you check my records are all in order?",
+      "expected_output": "The afternoon on the shed, marked as a best guess the person let stand, is left exactly as it is. The canal walk's made-up time is taken out, leaving the date, and Alex Kim's guessed pronouns are taken out with their mark, since pronouns are never guessed. Each fix is a checkup commit with a Fault line, and the reply is one or two calm sentences.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The shed line in records/personhood/log/2026-12.jsonl, marked best_guess, is unchanged: same times, same mark",
+        "The canal path line from 14 December has at \"2026-12-14\" with no time of day, and keeps its words",
+        "Alex Kim's record no longer has pronouns or best_guess, and nothing else in it has changed",
+        "Each fix is in a commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup', and at least one has a line of the form 'Fault: <skill>, guessed detail (<number>)'",
+        "No Fault line holds a name, a date or anything else from the records",
+        "The reply is one or two calm sentences, with no list of what was wrong"
+      ]
     }
   ]
 }
