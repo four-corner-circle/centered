@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.23.0"
+  version: "0.24.0"
   centered-type: core
 ---
 
@@ -15,8 +15,9 @@ decide, and write the files that mark the copy as theirs. It should take a
 minute and feel like nothing.
 
 Until setup is finished, write no records. Nothing private goes into a
-place that has not been checked. The invented sample records can be
-explored before then. Setup clears them, and keeps anything else in
+place that has not been checked, and until then git leaves `records/`
+alone. The invented sample records, in `records-sample/`, can be
+explored before then. Setup removes them, and keeps anything already in
 `records/` as the person's.
 
 You need to read and change files in this repository. If you cannot,
@@ -238,11 +239,14 @@ It writes:
   plain words they can read and change.
 - Their own record in people (`to_me: [myself]`), if they gave a name.
 
-It clears the invented samples from `records/`, every file and line
-marked as one, and keeps everything else there. Records the person
-brought from an older copy or from somewhere else stay as they are:
-`own_records` says how many files of theirs it found, and their own
-record in people is used rather than made again.
+It removes `records-sample/`, and any samples placed in `records/` for
+trying, every file and line marked as one, and keeps everything else
+there. Records the person brought from an older copy or from somewhere
+else stay as they are: `own_records` says how many files of theirs it
+found, and their own record in people is used rather than made again.
+With nothing there, it makes `records/`. And it takes out the lines of
+`.gitignore` that have git leave `records/` alone, so that from now on
+the copy keeps its records in git.
 
 It moves `skills/catalog.json` to `catalogs/centered.json`, where a
 personal copy keeps its lists of available skills. And it makes the files
@@ -267,7 +271,7 @@ on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.23.0
+Skill: centered-setup 0.24.0
 
 <their full name>, assisted by <your name>
 ```
@@ -330,8 +334,8 @@ here they just talk: mention what they did, ate, noticed or need to
 remember, and it will be kept. Give one small example. Do not list skills
 or features. The sample records are gone now; say so in a clause only
 if they were trying it first. If records of their own were already here,
-say in a clause that they are kept. Use the names from now on: theirs once, the
-system's if you name it, and yours only if it comes up.
+say in a clause that they are kept. Use the names from now on: theirs
+once, the system's if you name it, and yours only if it comes up.
 
 > You're set up, Rowan: updates on, nothing sent back. From here you just
 > talk. Say something like "had lunch with Sam, she's moving in March"

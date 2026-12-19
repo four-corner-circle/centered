@@ -2,6 +2,14 @@
 # This file keeps out what is not that: machine clutter, scratch work,
 # secrets, and binary files.
 
+# --- A person's own records ---
+# Records are kept only in a person's own copy, once setup has found it a
+# safe place for them. Until then git leaves records/ alone, so nothing in
+# it can be committed to Centered, to a fork, or while someone tries it
+# out. Setup takes these lines out of the copy it sets up. The invented
+# sample records are in records-sample/.
+/records/
+
 # --- Operating system clutter ---
 .DS_Store
 .AppleDouble

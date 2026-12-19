@@ -398,13 +398,14 @@ def run(args: list[str], cwd: Path, date: str | None = None) -> str:
 
 
 def copy_repository(target: Path, samples: bool = False) -> None:
-    """Copy this repository's files, leaving out each skill's tests."""
+    """Copy this repository's files, leaving out each skill's tests, and
+    the sample records in records-sample/ unless samples."""
     listed = run(["git", "ls-files", "-co", "--exclude-standard", "-z"], REPO).split("\0")
     for relative in filter(None, listed):
         parts = Path(relative).parts
         if parts[0] == "skills" and len(parts) > 2 and parts[2] == "evals":
             continue
-        if parts[0] == "records" and not samples:
+        if parts[0] == "records" or (parts[0] == "records-sample" and not samples):
             continue
         if not (REPO / relative).is_file():
             continue

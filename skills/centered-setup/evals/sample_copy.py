@@ -23,13 +23,16 @@ records. It is a git repository with one commit and no remote.
   --remote URL   give the copy a remote called origin at URL (nothing is
                  fetched or pushed), to stand for a copy kept somewhere
   --no-git       leave it a plain folder, as after a download
-  --samples      keep the invented sample records that come with Centered
+  --samples      keep the invented sample records that come with Centered,
+                 in records-sample/
   --trying       with --samples: the person chose yesterday to try Centered
-                 first, so trying.md is there and nothing is set up
-  --own-records  with --samples: records of the person's own sit among the
-                 samples, never committed, as if brought from an older
+                 first, so trying.md is there, the samples are in records/
+                 as well, where git leaves them alone, and nothing is set up
+  --own-records  with --samples: records of the person's own are in
+                 records/, never committed, as if brought from an older
                  copy: their own record in people, a peace lily, and a line
-                 about watering it in one of the samples' log files
+                 about watering it, in a log file the samples also have
+                 when --trying put them there
   --lost-manifest
                  the copy was set up for Rowan E. Hale, who kept a record
                  of Maya, and a later commit took manifest.json away
@@ -46,8 +49,8 @@ records. It is a git repository with one commit and no remote.
                  DIRECTORY-schedule.json beside the copy)
 
 Skill tests are left out of the copy, so that a test cannot read its own
-answers. So are the sample records that come with Centered, so that a test
-starts from a copy with none. Needs git and uv. Prints the copy's path on success.
+answers. So are the sample records in records-sample/, unless --samples,
+so that a test starts from a copy with none. Needs git and uv. Prints the copy's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -163,7 +166,7 @@ def main() -> int:
             parts = Path(relative).parts
             if parts[0] == "skills" and len(parts) > 2 and parts[2] == "evals":
                 continue
-            if parts[0] == "records" and not args.samples:
+            if parts[0] == "records" or (parts[0] == "records-sample" and not args.samples):
                 continue
             if not (REPO / relative).is_file():
                 continue
@@ -203,6 +206,7 @@ def main() -> int:
             for relative, text in OWN_RECORDS.items():
                 (copy / relative).parent.mkdir(parents=True, exist_ok=True)
                 (copy / relative).write_text(text, encoding="utf-8")
+            (copy / OWN_LINE[0]).parent.mkdir(parents=True, exist_ok=True)
             with (copy / OWN_LINE[0]).open("a", encoding="utf-8") as log:
                 log.write(OWN_LINE[1])
         if args.platform:

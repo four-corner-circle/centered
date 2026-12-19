@@ -11,7 +11,10 @@ A personal copy of Centered holds private records. This repository is
 public and must never receive them. This script looks through every file
 git tracks and reports anything that belongs only in a personal copy:
 
-  - a record under records/ that is not one of the invented samples
+  - anything under records/, where only a personal copy keeps records:
+    Centered's .gitignore leaves that folder out, so it is there only if
+    something was added on purpose;
+  - a file under records-sample/ that is not one of the invented samples
     (a sample is marked: "sample: true" in a Markdown file's frontmatter,
     or "sample": true on every line of a .jsonl file);
   - the pages a set-up or tried copy has at its top: manifest.json,
@@ -44,14 +47,16 @@ from pathlib import Path
 
 TOP_PAGES = {"manifest.json", "settings.md", "AGENTS-user.md", "trying.md"}
 TOP_FOLDERS = {"reports", "outbox", "set-aside"}
-RECORDS_PAGES = {"records/README.md"}
+SAMPLES = "records-sample"
+SAMPLES_PAGES = {"records-sample/README.md"}
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILINE)
 MARKED = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
 USER_TYPE = re.compile(r"^\s+centered-type:\s*[\"']?user[\"']?\s*$", re.MULTILINE)
 
 WHY = {
+    "own-record": "a record, kept where only a personal copy keeps records",
     "record": "a record that is not one of the invented samples",
-    "record-kind": "a file under records/ that is not Markdown or JSON Lines",
+    "record-kind": "a file under records-sample/ that is not Markdown or JSON Lines",
     "top-page": "a page that only a personal copy has",
     "top-folder": "a file in a folder that only a personal copy has",
     "own-skill": "a person's own skill",
@@ -103,7 +108,9 @@ def check(root: Path) -> list[dict]:
             add(path, "top-page")
         elif parts[0] in TOP_FOLDERS:
             add(path, "top-folder")
-        elif parts[0] == "records" and path not in RECORDS_PAGES:
+        elif parts[0] == "records":
+            add(path, "own-record")
+        elif parts[0] == SAMPLES and path not in SAMPLES_PAGES:
             if path.endswith(".md"):
                 if not is_sample_page(read(root / path)):
                     add(path, "record")
