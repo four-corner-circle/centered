@@ -34,7 +34,8 @@ Four choices shape everything else:
 |---|---|
 | [`skills/`](../skills/README.md) | Every published skill, one folder each, with an [index](../skills/README.md) and `catalog.json` |
 | [`drafts/`](../drafts/README.md) | Skills still being worked out. A draft is in no list and reaches no copy |
-| [`records/`](../records/README.md) | Invented sample records to explore before setup. Setup clears them, and a person's own records then live here |
+| [`records-sample/`](../records-sample/README.md) | Invented sample records to explore before setup. Setup removes them |
+| `records/` | Nothing, in Centered itself: git leaves it out, so no one's records are ever committed here. In a personal copy, everything the person has told Centered |
 | [`docs/`](https://github.com/four-corner-circle/centered/tree/main/docs) | This page and the pages it links to |
 | [`scripts/`](https://github.com/four-corner-circle/centered/tree/main/scripts) | The checks run on every change, and the helpers for what arrives from copies |
 | [`.github/`](https://github.com/four-corner-circle/centered/tree/main/.github) | Workflows, the pull request template, the link for reporting a security fault privately, and the rules on `main` |

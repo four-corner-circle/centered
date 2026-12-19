@@ -18,12 +18,16 @@ are asked afresh. Say in a clause that nothing was saved.
 python3 skills/centered-setup/scripts/setup_copy.py try
 ```
 
-The script writes one page, `trying.md`, and nothing else: no manifest,
-no settings, no names, no records. Commit it by itself (`copy: trying
-with the sample records`) if the folder is a git repository. It works
-wherever the copy lives, because nothing of theirs is written. Without a
-shell, write the page yourself: two or three lines that say the copy is
-being tried and the terms have not been agreed to.
+The script writes one page, `trying.md`, and copies the sample records
+from `records-sample/` into `records/`, where the skills read them and
+git leaves them alone. Nothing else is written: no manifest, no
+settings, no names, no records of theirs. Commit `trying.md` by itself
+(`copy: trying with the sample records`) if the folder is a git
+repository. It works wherever the copy lives, because nothing of theirs
+is written. Without a shell, write the page yourself, two or three lines
+that say the copy is being tried and the terms have not been agreed to,
+and copy each file in `records-sample/` but its README to the same place
+under `records/`.
 
 Then tell them, in three sentences or fewer: they can ask about the
 sample people and things, or just talk as they would; nothing they say
@@ -69,11 +73,10 @@ to try, such as "who is Dee?".
   then, try..." after it.
 
 **When they say "set me up", "I'm ready to use it for real" or "I
-agree"**, go back to step 1 and set up
-as usual: the check of where the copy lives, their agreement in so many
-words, and the six questions. `start` removes `trying.md` and every
-sample record, so their own records start in an empty place. What they said
-while trying was not kept. What they have said in this conversation can
-be kept now, if they would like: ask once. Answers to the six questions
-given earlier in this same conversation are used as given, not asked
-again.
+agree"**, go back to step 1 and set up as usual: the check of where the
+copy lives, their agreement in so many words, and the six questions.
+`start` removes `trying.md` and every sample record, so their own
+records never sit beside invented ones. What they said while trying was
+not kept. What they have said in this conversation can be kept now, if
+they would like: ask once. Answers to the six questions given earlier in
+this same conversation are used as given, not asked again.

@@ -13,7 +13,8 @@
 """Build a sample copy of Centered that has not been set up yet.
 
     python3 sample_copy.py DIRECTORY [--remote URL] [--no-git] [--platform KIND]
-                                     [--samples] [--trying]
+                                     [--samples] [--trying] [--own-records]
+                                     [--lost-manifest]
 
 DIRECTORY becomes a copy of this repository as someone would have it just
 after copying it: the skills and documents, no manifest, no settings and no
@@ -22,9 +23,19 @@ records. It is a git repository with one commit and no remote.
   --remote URL   give the copy a remote called origin at URL (nothing is
                  fetched or pushed), to stand for a copy kept somewhere
   --no-git       leave it a plain folder, as after a download
-  --samples      keep the invented sample records that come with Centered
+  --samples      keep the invented sample records that come with Centered,
+                 in records-sample/
   --trying       with --samples: the person chose yesterday to try Centered
-                 first, so trying.md is there and nothing is set up
+                 first, so trying.md is there, the samples are in records/
+                 as well, where git leaves them alone, and nothing is set up
+  --own-records  with --samples: records of the person's own are in
+                 records/, never committed, as if brought from an older
+                 copy: their own record in people, a peace lily, and a line
+                 about watering it, in a log file the samples also have
+                 when --trying put them there
+  --lost-manifest
+                 the copy was set up for Rowan E. Hale, who kept a record
+                 of Maya, and a later commit took manifest.json away
   --platform KIND
                  also write DIRECTORY-platform.md, which stands in for the
                  platform the assistant runs on during a test, so that a
@@ -38,8 +49,8 @@ records. It is a git repository with one commit and no remote.
                  DIRECTORY-schedule.json beside the copy)
 
 Skill tests are left out of the copy, so that a test cannot read its own
-answers. So are the sample records that come with Centered, so that a test
-starts from a copy with none. Needs git and uv. Prints the copy's path on success.
+answers. So are the sample records in records-sample/, unless --samples,
+so that a test starts from a copy with none. Needs git and uv. Prints the copy's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -47,6 +58,7 @@ Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
@@ -102,8 +114,23 @@ START = {
 }
 
 
+OWN_RECORDS = {
+    "records/personhood/people/rowan-hale.md": "---\nname: Rowan E. Hale\nto_me: [myself]\n---\n\n# Rowan E. Hale\n",
+    "records/interests/houseplants/plants/peace-lily.md":
+        '---\nname: Peace lily\ngot: "2026-05-02"\nwhere: kitchen windowsill\n---\n\n# Peace lily\n',
+}
+OWN_LINE = ("records/interests/houseplants/log/2026-11.jsonl",
+            '{"at": "2026-11-29", "what": "watered", "about": ["interests/houseplants/plants/peace-lily"]}\n')
+MAYA = "---\nname: Maya Okafor\nto_me: [friend]\n---\n\n# Maya Okafor\n\nFriends since university.\n"
+
+
 def run(args: list[str], cwd: Path) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+
+def commit(copy: Path, message: str, when: str) -> None:
+    run(["git", "add", "-A"], copy)
+    run(["git", "commit", "-q", "-m", message, "--date", when], copy)
 
 
 def main() -> int:
@@ -116,8 +143,16 @@ def main() -> int:
     parser.add_argument("--no-git", action="store_true", help="leave it a plain folder")
     parser.add_argument("--samples", action="store_true", help="keep the sample records")
     parser.add_argument("--trying", action="store_true", help="the person is trying it first")
+    parser.add_argument("--own-records", action="store_true",
+                        help="with --samples: records of the person's own sit among the samples")
+    parser.add_argument("--lost-manifest", action="store_true",
+                        help="the copy was set up, and a later commit took manifest.json away")
     parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the copy")
     args = parser.parse_args()
+    if args.own_records and not args.samples:
+        parser.error("--own-records goes with --samples")
+    if args.lost_manifest and (args.samples or args.trying or args.no_git):
+        parser.error("--lost-manifest goes without --samples, --trying and --no-git")
 
     copy: Path = args.directory.resolve()
     if copy.exists() and any(copy.iterdir()):
@@ -131,7 +166,7 @@ def main() -> int:
             parts = Path(relative).parts
             if parts[0] == "skills" and len(parts) > 2 and parts[2] == "evals":
                 continue
-            if parts[0] == "records" and not args.samples:
+            if parts[0] == "records" or (parts[0] == "records-sample" and not args.samples):
                 continue
             if not (REPO / relative).is_file():
                 continue
@@ -152,8 +187,28 @@ def main() -> int:
                 run(["git", "add", "-A"], copy)
                 run(["git", "commit", "-q", "-m", "copy: trying with the sample records",
                      "--date", "2026-12-14T20:10:00-05:00"], copy)
+            if args.lost_manifest:
+                run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted",
+                     "--updates", "on", "--telemetry", "off", "--full-name", "Rowan E. Hale", "--called", "Rowan"], copy)
+                version = next(entry["version"] for entry in json.loads((copy / "manifest.json").read_text())["skills"]
+                               if entry["name"] == "centered-setup")
+                commit(copy, f"copy: set up\n\nSkill: centered-setup {version}\n\nRowan E. Hale, assisted by EF",
+                       "2026-12-14T20:10:00-05:00")
+                maya = copy / "records" / "personhood" / "people" / "maya-okafor.md"
+                maya.write_text(MAYA, encoding="utf-8")
+                commit(copy, "people: add Maya\n\nSkill: people\n\nRowan E. Hale, assisted by EF",
+                       "2026-12-14T20:30:00-05:00")
+                run(["git", "rm", "-q", "manifest.json"], copy)
+                commit(copy, "Tidy up the top of the folder", "2026-12-14T21:00:00-05:00")
             if args.remote:
                 run(["git", "remote", "add", "origin", args.remote], copy)
+        if args.own_records:
+            for relative, text in OWN_RECORDS.items():
+                (copy / relative).parent.mkdir(parents=True, exist_ok=True)
+                (copy / relative).write_text(text, encoding="utf-8")
+            (copy / OWN_LINE[0]).parent.mkdir(parents=True, exist_ok=True)
+            with (copy / OWN_LINE[0]).open("a", encoding="utf-8") as log:
+                log.write(OWN_LINE[1])
         if args.platform:
             beside = copy.with_name(copy.name + "-platform.md")
             tools = ""

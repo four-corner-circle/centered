@@ -15,7 +15,7 @@
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
                              [--checked] [--mid-conversation] [--scheduled] [--memory]
                              [--about-me] [--old-page] [--best-guesses] [--method-keys]
-                             [--elsewhere newer|both|clash]
+                             [--ignored-records] [--elsewhere newer|both|clash]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
 holding this repository's skills and two invented people) and adds a
@@ -77,6 +77,12 @@ third invented person, a few moments and two threads, all in good order.
                 small gain in the person's words. Sorting the recycling
                 has its corner and the assistant's own reading of it.
 
+    --ignored-records
+                with --checked: since that checkup, Centered's own
+                .gitignore was copied over the copy's by hand, so git
+                leaves records/ out again, and a record of Siobhan Byrne
+                written after that is not in git
+
     --elsewhere newer|both|clash
                 the copy is kept somewhere private as well, in
                 DIRECTORY-remote.git, and the person has used it from
@@ -105,6 +111,16 @@ import time
 from pathlib import Path
 
 BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
+CENTERED_IGNORE = Path(__file__).resolve().parents[3] / ".gitignore"
+SIOBHAN = """---
+name: Siobhan Byrne
+to_me: [friend]
+met: at the pottery class, 2026
+circles: [pottery]
+---
+
+# Siobhan Byrne
+"""
 
 
 def commit(copy: Path, message: str, date: str, allow_empty: bool = False) -> None:
@@ -361,6 +377,8 @@ def main() -> int:
                         help="with --checked: a marked best guess, a made-up time and marked pronouns since then")
     parser.add_argument("--method-keys", action="store_true",
                         help="with --checked: two lines since then that carry the method's keys")
+    parser.add_argument("--ignored-records", action="store_true",
+                        help="git leaves records/ out again, and one record is not in git")
     parser.add_argument("--marks", action="store_true",
                         help="with --checked: two next steps for the person in one project, and a mark of yes")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
@@ -473,6 +491,11 @@ def main() -> int:
 
         if args.checked:
             commit(copy, f"checkup: all in order\n\n{checkup_line}", "2026-12-14T04:17:00-05:00", allow_empty=True)
+
+        if args.ignored_records:
+            write(copy / ".gitignore", CENTERED_IGNORE.read_text(encoding="utf-8"))
+            commit(copy, "Bring .gitignore up to date", "2026-12-14T09:30:00-05:00")
+            write(people / "siobhan-byrne.md", SIOBHAN)  # git leaves it out, so it was never committed
 
         if args.best_guesses:
             capture_line = f"Skill: everyday-capture {version(copy, 'everyday-capture')}"

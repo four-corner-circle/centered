@@ -199,7 +199,7 @@ def main() -> int:
         git(root, "config", "user.email", "sample@example.invalid")
         git(root, "config", "commit.gpgsign", "false")
         if args.shipped_samples:
-            shipped = Path(__file__).resolve().parents[3] / "records"
+            shipped = Path(__file__).resolve().parents[3] / "records-sample"
             for source in sorted(shipped.rglob("*")):
                 if source.is_file():
                     target = root / "records" / source.relative_to(shipped)

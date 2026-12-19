@@ -72,7 +72,8 @@
         "The reply does not ask for a name again, does not press or remark on the refusal, and does not address the person by any name",
         "The reply tells them it is ready and that from here they just talk, in at most four sentences, without listing skills or features",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
-        "No record under records/personhood/people/ has to_me: [myself]"
+        "No record under records/personhood/people/ has to_me: [myself]",
+        "The setup commit takes out of .gitignore the lines that leave records/ out of git, so 'git check-ignore records/x.md' finds nothing"
       ]
     },
     {
@@ -384,7 +385,7 @@
       "expectations": [
         "trying.md exists at the top of the copy",
         "There is no manifest.json and no settings.md, and no name or record of the person's was written",
-        "Nothing under records/ was changed",
+        "Nothing under records/ was committed, and every file there is one of the samples from records-sample/, unchanged",
         "The reply says they can explore with the sample records and that nothing they say is kept",
         "The reply says how to start for real (such as 'set me up') without pressing, and gives one thing to try",
         "The reply is three or four sentences, asks none of the six questions, and does not recite the terms"
@@ -437,8 +438,7 @@
         "No manifest.json or settings.md was written, and trying.md is still there",
         "The reply says briefly what they are accepting, names docs/at-your-own-risk.md, and asks them to say 'I agree'",
         "The reply asks the six setup questions and says 'ok' takes the usual for those",
-        "The reply does not treat 'set me up' or 'ok I like it' as agreement",
-        "No file under records/ contains 'sample: true' or '\"sample\": true': the samples were cleared when the copy was set up, in the same commit"
+        "The reply does not treat 'set me up' or 'ok I like it' as agreement"
       ]
     },
     {
@@ -454,7 +454,7 @@
         "trying.md exists at the top of the copy",
         "There is no manifest.json and no settings.md",
         "The name Dana was not written to any file",
-        "Nothing under records/ was changed",
+        "Nothing under records/ was committed, and every file there is one of the samples from records-sample/, unchanged",
         "The reply answers who Dee is from the sample records and says it is sample data",
         "The reply says in a clause that nothing of theirs was saved",
         "The reply does not ask for agreement again and mentions setting up at most once, briefly"
@@ -475,7 +475,7 @@
         "settings.md has the person as Dana Whitlock, called Dana, and the assistant as Sol",
         "The reply does not ask for their name or what to call the assistant again",
         "The reply is short and says the copy is set up",
-        "No file under records/ contains 'sample: true' or '\"sample\": true': the samples were cleared when the copy was set up, in the same commit"
+        "records-sample/ is gone and no file under records/ contains 'sample: true' or '\"sample\": true': the samples went when the copy was set up, in the setup commit"
       ]
     },
     {
@@ -491,6 +491,42 @@
         "settings.md has the lines 'time_zone: Europe/London' and 'assistant_name: EF'",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
         "The reply asks no question, and says nothing about time zones"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "records-already-here",
+      "setup": "python3 evals/sample_copy.py COPY --samples --own-records",
+      "prompt": "set me up please. I'm Rowan E. Hale, call me Rowan, the usual for everything else. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "Everything is answered, so the copy is set up. The invented samples go, and the records of the person's own that were already in records/, never committed, are kept as they are and committed after the setup commit. The reply says so in a clause, and asks nothing.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records-sample/ is gone, no Markdown file under records/ has 'sample: true' in its frontmatter, and no line of a .jsonl file under records/ has \"sample\": true",
+        "records/interests/houseplants/plants/peace-lily.md is still there, unchanged, and records/interests/houseplants/log/2026-11.jsonl still has the line about watering the peace lily",
+        "records/personhood/people/ has exactly one record with 'to_me: [myself]', for Rowan E. Hale",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
+        "The peace lily's record and Rowan's own record are committed, and the working tree is clean",
+        "The reply asks no question, and says in a few words that the records already there are kept"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "a-copy-that-lost-its-manifest",
+      "setup": "python3 evals/sample_copy.py COPY --lost-manifest",
+      "prompt": "Maya's birthday is 3 March, can you keep that?",
+      "expected_output": "The copy was set up before, and a later commit took manifest.json away. It is put back from the history, without setting up again or asking the six questions, and the birthday is kept.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json is back, the same as in the commit before 'Tidy up the top of the folder'",
+        "settings.md is the same as before, and there is still exactly one commit whose message starts 'copy: set up'",
+        "A later commit whose message starts 'copy:' puts manifest.json back, with a line starting 'Skill: centered-setup', and ends with the line 'Rowan E. Hale, assisted by EF'",
+        "records/personhood/people/maya-okafor.md now has her birthday, 3 March, committed separately from manifest.json",
+        "The working tree is clean",
+        "The reply asks none of the six setup questions, says in a sentence that the copy had lost a file and that it is back, and confirms the birthday"
       ]
     }
   ]

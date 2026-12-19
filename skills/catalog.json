@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.22.0",
+      "version": "0.24.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:6943d9140d62a381253b4434e01f80503d5cb697eb4d3dce85c990215ea95e1f"
+      "digest": "sha256:72068dc5ca11cc0f0fbc1416430289d75b8941ce5bad79cf51d1c77abfcc5cd3"
     },
     {
       "name": "collecting",
@@ -299,10 +299,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.8.0",
+      "version": "1.8.2",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:7b6562dfb345953483f52ee758d9064674a85b7252422e71ca84f856d01cd9a0"
+      "digest": "sha256:4ffbd35eb090a1f868a4328b3582bcd4fa89fd807d41b0a185fc74fc7d1aad14"
     },
     {
       "name": "plans",
@@ -393,7 +393,7 @@
       "version": "0.24.2",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:c4654c28b6d05952c747ae5cb5502aedea8569c91fe9b632967f91c41646e812"
+      "digest": "sha256:72b4e89e079389d747b518b8ded366ea33c74a9b72a19e7645bd72ccb7fcf63f"
     },
     {
       "name": "social-energy",
@@ -453,10 +453,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.19.0",
+      "version": "0.20.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:b6228943dabcd0dcd56eef96f9241cf9b25e28d4b62db4cf84b9a2c3937de745"
+      "digest": "sha256:e4462cf2b8e1fa223c0f79afb8a4328743735089c3a2ab4e354cd51626b856c5"
     },
     {
       "name": "tabletop-rpgs",

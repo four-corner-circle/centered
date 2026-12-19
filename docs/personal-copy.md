@@ -9,12 +9,12 @@ theirs when the `centered-setup` skill has run.
 | `AGENTS.md`, `CLAUDE.md` | What an assistant reads at the start of a conversation: whether the copy is set up, and how to find the skills. `CLAUDE.md` only points to `AGENTS.md`. | Updates only, like a published skill. They are read-only in the copy. |
 | `INSTALL.md` | Retired. Setup is in `centered-setup`, and the person's half is the front page of Centered. A copy set up before may still have it: the checkup removes it. | The checkup, once. |
 | `AGENTS-user.md` | Retired. A copy set up before may still have it: the checkup moves each line to a preference beside the skill it is about (`plain-text-records-user-pref` for how the person wants to be worked with in general), and removes it. | The checkup, once. |
-| `manifest.json` | The skills installed in this copy, and the pages that come with it. Its presence marks a copy that has been set up. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
+| `manifest.json` | The skills installed in this copy, and the pages that come with it. Its presence marks a copy that has been set up. A copy that loses it gets it back from its history, at setup. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
 | `settings.md` | The person's choices. | Setup, and the person, by asking. |
 | `catalogs/` | `centered.json`, the latest list of published skills this copy has seen. It is how a copy can tell what has been published since. | The `skill-updates` skill. |
 | `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. It is how Centered avoids building what is already there. It never leaves the copy. | The `native-skill-discovery` skill. |
 | `skills/` | The skills themselves: every published skill from the start, those published since as updates bring them, and the person's own user skills. Every skill but a user skill is read-only. | Updates, and the person's own user skills. |
-| `records/` | Everything the person has told Centered. Before setup it holds invented sample records; setup clears them. | The person, by talking. |
+| `records/` | Everything the person has told Centered. Before setup, git leaves it out, and while the person is trying Centered it holds the invented samples; setup clears them, and from then on git keeps it. | The person, by talking. |
 | `set-aside/` | Present only if a published skill, or one of the pages that come with the copy, was changed by hand: one plain file for each such change, showing what was changed, kept when the skill or page was put back as published. A file leaves once the change has become a skill or a standing instruction of the person's own, or they say it does not matter. | The `skill-updates` skill. |
 | `outbox/` | Present only while something is queued for the people who make Centered: a fault in a skill, an idea, a comment, or a change the person made to a published skill. One plain file for each, holding exactly what will be posted and nothing from their records. A file is here only once the person has seen it and said yes, and leaves when it is posted. Drafts are in `reports/drafts/`, what went is in `reports/sent/` with where it is, and what they decided against is in `reports/not-sent/`. [`issues.md`](issues.md) has the whole path. | The `outbox` skill, and `skill-updates` for an offered change. |
 | `reports/updates/` | Present only for a person who has offered something to Centered, between a scheduled checkup and the next conversation: what the updates changed and what became of their offers, told once and then removed. | The `system-checkup` and `skill-updates` skills. |
@@ -75,11 +75,16 @@ said again.
 
 ## Sample records
 
-Centered comes with a small set of invented records in `records/`, so that
-a person can explore before any of it is about them. Each is marked
-`sample: true`. They are only there until the copy is set up: setup
-empties `records/` in the same step, and the history keeps them. A person's own records never sit beside invented ones. See
-[`records/README.md`](../records/README.md).
+Centered comes with a small set of invented records in
+`records-sample/`, so that a person can explore before any of it is
+about them. Each is marked `sample: true`. Trying Centered copies them
+into `records/`, where the skills read them and git leaves them out.
+They are only there until the copy is set up: setup removes
+`records-sample/` and every sample in `records/` in the same step,
+keeps anything else in `records/` as the person's, and has git keep
+`records/` from then on. The history keeps the samples. A person's own
+records never sit beside invented ones once the copy is set up. See
+[`records-sample/README.md`](../records-sample/README.md).
 
 ## Settings
 
