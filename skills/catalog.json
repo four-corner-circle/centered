@@ -247,10 +247,10 @@
     {
       "name": "open-threads",
       "type": "core",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "description": "Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.",
       "path": "skills/open-threads",
-      "digest": "sha256:ed9c9e7942ec3e2474d294a02af410db02cc2fadd809f3b3e2342f688163aa5d"
+      "digest": "sha256:b10343d12051de5ec93cb2d26a187240fd074ccd93f1cf310ac5c9ada1f8b490"
     },
     {
       "name": "organizations",

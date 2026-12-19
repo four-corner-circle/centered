@@ -3,7 +3,7 @@ name: open-threads
 description: Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
   centered-type: core
 ---
 
@@ -80,8 +80,11 @@ What does not: a fact about someone (the `people` skill), something the two
 of them did (the `shared-moments` skill), something the two of them have
 arranged for a day, which is a plan and is kept the way
 `everyday-capture` describes for things still to come, and jobs with no
-other person in them. If another installed skill looks after tasks, the doing lives there;
-the thread keeps only who it is with and what is open between them.
+other person in them. If another installed skill looks after tasks, the
+doing lives there; the thread keeps only who it is with and what is open
+between them. So when someone says they will do part of a project, the
+work is a task with them as its `owner`, as `projects` describes, and
+the promise is a thread, linked in that task's `about`.
 
 ## Handing a thread back
 
@@ -129,6 +132,9 @@ person says they are waiting.
 
 - **Done.** When the person says it happened, set `state: done` and add a
   dated line. Acknowledge it lightly. Do not remark on how long it took.
+- **Someone else's part of a project.** When a task with an `owner`
+  links the thread in its `about`, the two are one piece of work. When
+  it is done, both are done, in one commit.
 - **Cancelled.** The person can cancel any thread at any time, for any
   reason or none. Set `state: cancelled` and add a dated line. It is a
   good ending, not a failure: do not ask why, and do not offer another
