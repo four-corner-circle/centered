@@ -5,10 +5,12 @@ assistant the way you would jot a note, and it remembers the tasks,
 people, plans and interests, privately, in files that stay yours. You
 don't have to hold it all in your head.
 
-It is the reference implementation of the Four-Corner Circle System, made
-to be used with the Four-Corner Circle Method. It is a cognitive
-prosthetic: support for executive function, built by a person with AuDHD
-and developed through that lens, and shared so anyone can use it.
+It is the reference implementation of the Four-Corner Circle System, the
+support a person builds for their practice of the Four-Corner Circle
+Method, 4C². Your own copy, with your assistant in it, is a cognitive
+prosthetic for executive function, which you design, fit and refit for
+yourself. Centered was built by a person with AuDHD, developed through
+that lens, and shared so anyone can use it.
 
 Centered is in pre-release: things may change, [the terms](docs/at-your-own-risk.md)
 are a first draft, and it is meant for adults deciding for themselves.
@@ -34,6 +36,21 @@ are a first draft, and it is meant for adults deciding for themselves.
   skills in the open [Agent Skills](https://agentskills.io/) format, so
   the same skills can work on many assistants. If you move to another
   one, your copy comes with you.
+
+## The method
+
+Centered is how you put 4C², said "four-see-squared", into practice.
+Your energy, measured in time and attention, goes into four corners:
+Organize, Build, Craft and Recover. The method keeps them in balance,
+with Recover level with the rest, because your energy rises from
+balance, never from pushing harder. A circle is a place you go with your
+assistant: the First Circle settles you into the day, a circle at any
+time brings you back to center, and the Last Circle closes out the day.
+None of them is ever due, late or missed.
+
+[The 4C² method](docs/the-method.md) explains it in a few minutes, and
+[fourcornercircle.com](https://fourcornercircle.com) has the method in
+full.
 
 ## Get started
 
