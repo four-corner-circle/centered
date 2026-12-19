@@ -281,6 +281,11 @@ Scripts are Python. A script:
 - states its own dependencies at the top of the file
   ([PEP 723](https://peps.python.org/pep-0723/));
 - prints results to standard output and messages to standard error;
+- takes today's date where the person is, by `time_zone` on the copy's
+  settings page, and never straight from the machine's clock, which may
+  be set to another zone. The one fallback, for a copy with no time zone
+  kept, is a line ending `# no time zone kept`. `scripts/build_catalog.py`
+  checks for any other use;
 - starts with the license notice shown in [`LICENSE.md`](../LICENSE.md).
 
 ## Test prompts
