@@ -19,14 +19,19 @@ Run from anywhere inside the copy.
         whether the person has accepted docs/at-your-own-risk.md. Its
         "time_zone" is the zone this computer's clock is set to, given only
         when it names a place: a cloud machine set to UTC says nothing about
-        where the person is. Changes nothing.
+        where the person is. In a copy that is not set up, "set_up_before"
+        says whether it was set up once and has since lost manifest.json,
+        and "own_records" how many files in records/ are not invented
+        samples: records of the person's own, which setup keeps. Changes
+        nothing.
 
     setup_copy.py try
         The person has not agreed to the terms and wants to look round with
         the sample records first. Write trying.md at the top of the copy, a
         short page that says so. Nothing else is written: no manifest.json,
         no settings, no names and no records. "look" then prints
-        "trying": true. "start" removes the page.
+        "trying": true. "start" removes the page. Refuses in a copy that was
+        set up before.
 
     setup_copy.py accept
         In a copy set up before acceptance was asked for: note in
@@ -46,12 +51,15 @@ Run from anywhere inside the copy.
         such as Europe/London; left out, the line stays empty. A name this
         machine does not know as a time zone is refused, and nothing is
         written.
-        Remove everything under records/, which before setup is only the
-        invented samples, so that a copy in use starts empty;
-        "samples_cleared" says how many files went.
+        Clear the invented samples from records/: every file and every line
+        marked as a sample, and the samples' own README. Anything else there
+        is the person's, and stays as it is. "cleared" lists the files the
+        samples were in, and "own_records" says how many files of the
+        person's own were kept.
         Make the files of every skill read-only, since the skills a copy
         starts with change only by update. Refuses unless "look" finds the
-        place safe for private records. Makes no commit.
+        place safe for private records, and in a copy that was set up
+        before. Makes no commit.
 
     setup_copy.py moved [--attested]
         For a copy that is already set up and is now kept somewhere else:
@@ -59,6 +67,12 @@ Run from anywhere inside the copy.
         Look again, and if the place is safe for private records, write
         what was found to "privacy" in settings.md. Refuses, and writes
         nothing, when it is not safe. Makes no commit.
+
+    setup_copy.py restore [--attested]
+        For a copy that was set up before and has lost manifest.json: put
+        back manifest.json, and settings.md if that went too, as they were
+        last committed. Nothing is asked again. Looks again first, and
+        refuses, writing nothing, where "start" would. Makes no commit.
 
     setup_copy.py set NAME [VALUE]
         Set one of the person's choices in settings.md, leaving every other
@@ -99,14 +113,17 @@ GitHub is asked through the gh command when it is there. When it cannot
 answer, the script tries to read the remote without signing in; a repository
 that anyone can read is public wherever it is kept.
 
-"start" and "moved" go ahead for local-only and private. For unknown they go
+"start", "moved" and "restore" go ahead for local-only and private. For unknown they go
 ahead only with --attested, which records that the person has said, in so many words,
 that the repository is private and secure.
 
 Exit codes:
   0  done
-  1  already set up (manifest.json exists); nothing was changed
-  2  bad usage, or "moved" in a copy that is not set up
+  1  already set up (manifest.json exists), or "start" or "try" in a copy
+     that was set up before, where "restore" is what it needs; nothing was
+     changed
+  2  bad usage, "moved" in a copy that is not set up, or "restore" in a
+     copy that was never set up
   3  skills/catalog.json was not found; this does not look like Centered
   4  this place is not safe for private records; nothing was written
 """
@@ -118,7 +135,6 @@ import datetime
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -180,6 +196,8 @@ def find_root(start: Path) -> Path | None:
     for folder in [start, *start.parents]:
         if (folder / "manifest.json").is_file() or (folder / "skills" / "catalog.json").is_file():
             return folder
+        if (folder / "catalogs").is_dir() and (folder / "skills").is_dir():
+            return folder  # set up once: setup moved the catalog here
     return None
 
 
@@ -263,6 +281,83 @@ def classify(remote: str | None, facts: dict | None, readable: bool = False) -> 
     return "unknown", "GitHub did not say whether this repository is private."
 
 
+def last_committed(root: Path, name: str) -> bytes | None:
+    """A top-level file as it was when last committed, if the history has
+    it: from HEAD, or else from just before the commit that took it away."""
+    def show(spec: str) -> bytes | None:
+        try:
+            done = subprocess.run(["git", "show", f"{spec}:{name}"], cwd=root, capture_output=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        return done.stdout if done.returncode == 0 else None
+
+    found = show("HEAD")
+    if found is not None:
+        return found
+    code, gone = run(["git", "rev-list", "-1", "HEAD", "--", name], root)
+    if code != 0 or not gone:
+        return None
+    return show(f"{gone}^1") or show(f"{gone}^2")
+
+
+def sample_line(line: str) -> bool:
+    try:
+        return json.loads(line).get("sample") is True
+    except (ValueError, AttributeError):
+        return False
+
+
+def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
+    """Before setup, tell the invented samples in records/ from what is the
+    person's own. A sample is marked: "sample: true" in a Markdown file's
+    frontmatter, or "sample": true on a line of a .jsonl file; and
+    records/README.md is the samples' own page. With clear, the samples go:
+    a file that holds only samples is removed, a file that also holds lines
+    of the person's own keeps those, and folders left empty are removed.
+    Nothing of the person's is ever changed. Returns the files the samples
+    were in, and how many files hold something of the person's own."""
+    records = root / "records"
+    if not records.is_dir():
+        return [], 0
+    samples: list[str] = []
+    own = 0
+    for path in sorted(p for p in records.rglob("*") if p.is_file() and not p.name.startswith(".")):
+        shown = path.relative_to(root).as_posix()
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            own += 1  # not a page Centered wrote: the person's, left as it is
+            continue
+        if shown == SAMPLES_PAGE and text.startswith(SAMPLES_TITLE):
+            keep = ""
+        elif path.suffix == ".md":
+            front = FRONTMATTER.search(text)
+            keep = "" if front and SAMPLE_MARK.search(front.group(1)) else text
+        elif path.suffix == ".jsonl":
+            lines = [line for line in text.splitlines() if line.strip()]
+            theirs = [line for line in lines if not sample_line(line)]
+            keep = text if len(theirs) == len(lines) else "".join(line + "\n" for line in theirs)
+        else:
+            keep = text
+        if keep == text:
+            own += 1
+            continue
+        samples.append(shown)
+        own += 1 if keep else 0
+        if clear:
+            if keep:
+                path.write_text(keep, encoding="utf-8")
+            else:
+                path.unlink()
+    if clear:
+        for folder in sorted((p for p in records.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
+            if not any(folder.iterdir()):
+                folder.rmdir()
+        if not any(records.iterdir()):
+            records.rmdir()
+    return samples, own
+
+
 def look(root: Path) -> dict:
     code, _ = run(["git", "rev-parse", "--git-dir"], root)
     is_git = code == 0
@@ -294,9 +389,15 @@ def look(root: Path) -> dict:
             accepted = bool(json.loads((root / "manifest.json").read_text(encoding="utf-8")).get("accepted"))
         except (ValueError, AttributeError):
             accepted = False
+    set_up = (root / "manifest.json").is_file()
+    before = {} if set_up else {
+        "set_up_before": is_git and last_committed(root, "manifest.json") is not None,
+        "own_records": sort_records(root)[1],
+    }
     return {
-        "trying": (root / TRYING).is_file() and not (root / "manifest.json").is_file(),
-        "set_up": (root / "manifest.json").is_file(),
+        "trying": (root / TRYING).is_file() and not set_up,
+        "set_up": set_up,
+        **before,
         **({} if accepted is None else {"accepted": accepted}),
         "git": is_git,
         "remote": remote,
@@ -310,6 +411,10 @@ def look(root: Path) -> dict:
 
 ACCEPTED_PAGE = "docs/at-your-own-risk.md"
 TRYING = "trying.md"
+SAMPLES_PAGE = "records/README.md"  # the page that comes with the samples
+SAMPLES_TITLE = "# Sample records"
+FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILINE)
+SAMPLE_MARK = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
 TRYING_PAGE = """# Trying Centered
 
 This copy is being tried with the sample records that come with Centered.
@@ -651,7 +756,7 @@ def main() -> int:
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["look", "start", "try", "moved", "accept", "set", "settings"])
+    parser.add_argument("action", choices=["look", "start", "try", "moved", "restore", "accept", "set", "settings"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"])
     parser.add_argument("--telemetry", choices=["on", "off"])
@@ -712,6 +817,10 @@ def main() -> int:
         print(json.dumps(found, indent=2))
         return 0
 
+    if args.action in ("start", "try") and found.get("set_up_before"):
+        print("This copy was set up before, and has lost manifest.json: restore puts it back. "
+              "Nothing was changed.", file=sys.stderr)
+        return 1
     if args.action == "try":
         if found["set_up"]:
             print("This copy is already set up. Nothing was changed.", file=sys.stderr)
@@ -751,6 +860,16 @@ def main() -> int:
     if args.action == "moved" and not (found["set_up"] and read_settings(root)):
         print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
         return 2
+    if args.action == "restore" and found["set_up"]:
+        print("manifest.json is there: this copy is set up. Nothing was changed.", file=sys.stderr)
+        return 1
+    if args.action == "restore" and not found.get("set_up_before"):
+        print("This copy has never been set up, so there is nothing to put back. Nothing was changed.",
+              file=sys.stderr)
+        return 2
+    if args.action == "start" and not (root / "skills" / "catalog.json").is_file():
+        print("skills/catalog.json was not found here.", file=sys.stderr)
+        return 3
     privacy = {"local-only": "local", "private": "checked"}.get(found["kind"])
     if privacy is None and found["kind"] == "unknown" and args.attested:
         privacy = "attested"
@@ -758,6 +877,28 @@ def main() -> int:
         print(json.dumps(found, indent=2))
         print("This place is not safe for private records. Nothing was written.", file=sys.stderr)
         return 4
+    if args.action == "restore":
+        restored = []
+        for name in ("manifest.json", "settings.md"):
+            if not (root / name).is_file():
+                kept = last_committed(root, name)
+                if kept is not None:
+                    (root / name).write_bytes(kept)
+                    restored.append(name)
+        wrote = []
+        if read_settings(root).get("privacy") != privacy:
+            write_setting(root, "privacy", privacy)
+            wrote.append("settings.md")
+        manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        for entry in manifest.get("skills", []):
+            if isinstance(entry, dict) and (root / "skills" / str(entry.get("name"))).is_dir():
+                read_only(root / "skills" / str(entry["name"]))
+        for page in manifest.get("pages", []):
+            if isinstance(page, dict) and (root / str(page.get("path"))).is_file():
+                (root / page["path"]).chmod((root / page["path"]).stat().st_mode & ~0o222)
+        print(json.dumps({**found, "set_up": True, "privacy": privacy, "restored": restored,
+                          "wrote": [name for name in wrote if name not in restored]}, indent=2))
+        return 0
     if args.action == "moved":
         changed = read_settings(root).get("privacy") != privacy or not (root / "settings.md").is_file()
         if changed:
@@ -801,13 +942,9 @@ def main() -> int:
     tried = (root / TRYING).is_file()
     if tried:
         (root / TRYING).unlink()
-    # A copy in use starts empty. Nothing is recorded before setup, so all
-    # that records/ holds is the invented samples: they go now.
-    cleared = 0
-    records = root / "records"
-    if records.is_dir():
-        cleared = sum(1 for path in records.rglob("*") if path.is_file())
-        shutil.rmtree(records)
+    # The invented samples go now. Anything else in records/ is the person's:
+    # brought from before, it stays as it is.
+    cleared, own = sort_records(root, clear=True)
     record = own_record(root)
     if record:
         wrote.append(record)
@@ -822,7 +959,9 @@ def main() -> int:
                 "set_up": True,
                 "wrote": wrote,
                 "removed": ["skills/catalog.json", *([TRYING] if tried else [])],
-                "samples_cleared": cleared,
+                "samples_cleared": len(cleared),
+                "cleared": cleared,
+                "own_records": own,
                 "settings": read_settings(root),
                 "skills_read_only": len(manifest["skills"]),
                 "pages_read_only": len(pages),

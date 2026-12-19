@@ -8,7 +8,9 @@ up, and setup removes every one of them.
 ## Before the copy is set up
 
 Nothing is recorded in a copy that is not set up, so the samples are all
-there is. `centered-setup` says how a person explores with them.
+there is, unless the person brought records of their own from before.
+Only a record marked as a sample is invented; anything else is theirs.
+`centered-setup` says how a person explores with the samples.
 
 - **Answer from them like any other record.** "Who's Dee?" or "do I know
   a Priya?" gets the sample record, and that is the whole answer.
@@ -20,7 +22,8 @@ there is. `centered-setup` says how a person explores with them.
 
 ## When the copy is set up
 
-`setup_copy.py start` removes everything under `records/` in the same
-step that makes the copy theirs. The history keeps the samples. Nothing
+`setup_copy.py start` clears every sample in the same step that makes
+the copy theirs, and keeps anything else in `records/` as theirs. The
+history keeps the samples. Nothing
 needs saying about it unless the person was exploring first, and then a
 clause is enough.

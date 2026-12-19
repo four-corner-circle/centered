@@ -69,11 +69,10 @@ to try, such as "who is Dee?".
   then, try..." after it.
 
 **When they say "set me up", "I'm ready to use it for real" or "I
-agree"**, go back to step 1 and set up
-as usual: the check of where the copy lives, their agreement in so many
-words, and the six questions. `start` removes `trying.md` and every
-sample record, so their own records start in an empty place. What they said
-while trying was not kept. What they have said in this conversation can
-be kept now, if they would like: ask once. Answers to the six questions
-given earlier in this same conversation are used as given, not asked
-again.
+agree"**, go back to step 1 and set up as usual: the check of where the
+copy lives, their agreement in so many words, and the six questions.
+`start` removes `trying.md` and every sample record, so their own
+records never sit beside invented ones. What they said while trying was
+not kept. What they have said in this conversation can be kept now, if
+they would like: ask once. Answers to the six questions given earlier in
+this same conversation are used as given, not asked again.

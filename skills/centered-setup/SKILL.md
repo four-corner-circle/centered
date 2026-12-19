@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.22.0"
+  version: "0.23.0"
   centered-type: core
 ---
 
@@ -16,7 +16,8 @@ minute and feel like nothing.
 
 Until setup is finished, write no records. Nothing private goes into a
 place that has not been checked. The invented sample records can be
-explored before then; setup removes them, so real use starts empty.
+explored before then. Setup clears them, and keeps anything else in
+`records/` as the person's.
 
 You need to read and change files in this repository. If you cannot,
 change nothing and tell the person that Centered needs an assistant that
@@ -68,6 +69,27 @@ answered.
 **Without a shell**, read the repository's details through the platform's
 GitHub connection: whether it is a fork, and whether it is private. If
 there is no way to find out, the kind is `unknown`.
+
+**A copy that was set up before.** If `look` says `set_up_before` is
+true, the copy was set up once and has since lost `manifest.json`, the
+file that marks it as set up. Do not set it up again, and ask nothing.
+Where the kind says stop, stop as above. Otherwise put back what it lost,
+adding `--attested` when the kind was `unknown` and they have said it is
+private and secure:
+
+```bash
+python3 skills/centered-setup/scripts/setup_copy.py restore
+```
+
+It looks again, and puts back `manifest.json`, and `settings.md` if that
+went too, as they were last committed. If that changed anything, commit
+what it lists under `restored` and `wrote` as `copy: put back
+manifest.json`, ending with the names line from the settings page, and
+send it on as in step 3. Tell the person in one plain sentence that their
+copy had lost the file that marks it as theirs, and that it is back. Then
+go on with what they came for. Without a shell, read the last committed
+`manifest.json` through the platform's GitHub connection, and write it
+back as it was.
 
 ## 2. Say what they are accepting, and ask six things, once
 
@@ -216,6 +238,12 @@ It writes:
   plain words they can read and change.
 - Their own record in people (`to_me: [myself]`), if they gave a name.
 
+It clears the invented samples from `records/`, every file and line
+marked as one, and keeps everything else there. Records the person
+brought from an older copy or from somewhere else stay as they are:
+`own_records` says how many files of theirs it found, and their own
+record in people is used rather than made again.
+
 It moves `skills/catalog.json` to `catalogs/centered.json`, where a
 personal copy keeps its lists of available skills. And it makes the files
 of every skill, and those three pages, read-only: what a copy starts with
@@ -232,19 +260,24 @@ says how the names are used from here on.
 Two more settings, `checkup` and `checkup_on`, are written in step 4 if a
 checkup is set to run by itself. `system-checkup` describes them.
 
-Commit all of it together. Like every commit in the copy from now on, it
-ends with the names line:
+Commit all of it together, staging by path what it lists under
+`wrote`, `removed` and `cleared`. Like every commit in the copy from now
+on, it ends with the names line:
 
 ```
 copy: set up
 
-Skill: centered-setup 0.22.0
+Skill: centered-setup 0.23.0
 
 <their full name>, assisted by <your name>
 ```
 
 With no full name, use what they are called. With neither, the line is
 `Assisted by EF`, or your name in its place if they gave you another.
+
+Records of the person's own that were there before and are not committed
+yet go in a commit of their own straight after, staged by path: `copy:
+keep the records that were already here`, ending the same way.
 
 If the copy has a remote, `look` has just found it private, so send the
 commit there now, without asking:
@@ -296,7 +329,8 @@ Tell the person, in two or three sentences, that it is ready and that from
 here they just talk: mention what they did, ate, noticed or need to
 remember, and it will be kept. Give one small example. Do not list skills
 or features. The sample records are gone now; say so in a clause only
-if they were trying it first. Use the names from now on: theirs once, the
+if they were trying it first. If records of their own were already here,
+say in a clause that they are kept. Use the names from now on: theirs once, the
 system's if you name it, and yours only if it comes up.
 
 > You're set up, Rowan: updates on, nothing sent back. From here you just

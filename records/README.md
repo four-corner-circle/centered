@@ -10,7 +10,8 @@ Nobody in these records is real.
 A sample record is marked `sample: true` at the top of its file, or
 `"sample": true` on its line. They are here to explore before you set
 up. When you set up for real, every one of them is cleared in the same
-step, so your own records start in an empty place.
+step. Anything here that is not marked as a sample is yours, and it
+stays.
 
 ---
 

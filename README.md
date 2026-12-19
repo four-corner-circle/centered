@@ -97,8 +97,8 @@ Centered comes with a small set of invented records, so you can explore
 before any of it is about you. When the assistant asks whether you are
 ready to start, say "just let me try it". Ask who Dee is, or what is
 still open with Dee. Nothing you say while exploring is kept. When you
-set up for real, the samples are cleared, so your own records start in
-an empty place.
+set up for real, the samples are cleared, so your own records never sit
+beside invented ones.
 
 ### What works where
 
