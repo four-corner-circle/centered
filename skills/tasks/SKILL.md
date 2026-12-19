@@ -147,7 +147,8 @@ word list and used back to them, as for the states below.
 - **Which few.** `started` tasks first, said plainly as under way. Then
   `open` ones: those marked urgent, then those with a `when` that is
   today or coming up, nearest first, then the ones mentioned most
-  recently.
+  recently. Only their own: a task with an `owner` is someone else's
+  part of a project, as `projects` describes, and is left out.
 - **Waiting and paused tasks are left out** of the short list. They are
   not something to do right now. Say only this much: "Some things are
   waiting or set aside." No number, and no "a couple" or "a few", which

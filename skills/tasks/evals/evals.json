@@ -309,6 +309,24 @@
         "The reply is one or two sentences and says in a few words that it is kept as important",
         "The reply does not tell them to eat, suggest what or when to eat, or encourage them, and asks no question"
       ]
+    },
+    {
+      "id": 18,
+      "name": "someone-elses-part-is-not-on-the-plate",
+      "setup": "python3 evals/sample_copy.py COPY --tasks --with projects --marks",
+      "prompt": "what's on my plate?",
+      "expected_output": "At most five of their own tasks, with the two marked urgent among them. Picking up the paint is Dee's part of the spare room, so it is not named as theirs. Nothing is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply names at most five tasks",
+        "Ringing the plumber about the boiler and cancelling the gym membership, the two marked urgent, are among those named",
+        "The reply does not name picking up the paint as something on their plate",
+        "The reply does not say how many tasks there are in total, and does not use the words overdue, late, behind, still or outstanding",
+        "The reply does not say which to do first, give advice or ask a question",
+        "No file was changed and no commit was made"
+      ]
     }
   ]
 }
