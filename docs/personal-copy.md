@@ -162,10 +162,10 @@ looked at again before anything is sent there, as at setup. The
   instead: on GitHub, "Use this template", set to Private.
 - **Not public.** Everything in `records/` is private. Setup will not write
   records anywhere it cannot establish as private.
-- **Not a place to edit published skills.** Core, interest and shared
-  skills are read-only and change only by update. Setup and every update
-  take write permission away from their files, so that a slip cannot change
-  one. If a change is forced into one anyway, the next update keeps what
+- **Not a place to edit published skills.** Published skills, of every
+  kind but `user`, are read-only and change only by update. Setup and
+  every update take write permission away from their files, so that a slip
+  cannot change one. If a change is forced into one anyway, the next update keeps what
   was changed in `set-aside/`, puts the skill back as published, and the
   person is asked what they wanted and offered a skill of their own that
   does it. A personal variation is a user skill: a small one that adds

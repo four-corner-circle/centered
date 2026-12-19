@@ -297,7 +297,7 @@ group.
 | `may hold private details` | The arrival check held its text back. Read it before anything else |
 | `fault`, `idea` | What kind of thing it is, from its headings |
 | `from-a-copy` | It was written in someone's copy and sent through their outbox. Put on when it ends the way an outbox item ends |
-| `core`, `interest`, `shared` | The kind of skill it is about. More than one may apply |
+| `core`, `method`, `interest`, `shared` | The kind of skill it is about. More than one may apply |
 | `new skill` | It asks for a skill that does not exist |
 | `privacy and security` | It touches what keeps a copy private |
 | `priority: highest`, `priority: soon`, `priority: later` | When it is looked at |

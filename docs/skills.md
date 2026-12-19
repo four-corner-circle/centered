@@ -111,7 +111,7 @@ A skill's name:
 
 A published skill that overrides or enhances another does not have to
 share its name. Where it otherwise would, add its own kind to the end:
-`-shared` or `-interest`.
+`-shared`, `-interest` or `-method`.
 
 A skill of a person's own always ends in `-user`, so that it is seen at a
 glance to be theirs and can never clash with a skill published later. No
@@ -157,7 +157,7 @@ Every value is a string.
 | Key | Required | Value |
 |---|---|---|
 | `version` | Yes | The skill's version. See [Versions](#versions). |
-| `centered-type` | Yes | `core`, `interest`, `shared` or `user`. |
+| `centered-type` | Yes | `core`, `method`, `interest`, `shared` or `user`. |
 | `centered-overrides` | No | Names of skills this one is used instead of, separated by spaces. In a user skill it names one skill: the published skill it is a copy of. |
 | `centered-enhances` | No | Names of skills this one adds to and cannot work without, separated by spaces. |
 
@@ -168,8 +168,9 @@ Every value is a string.
 | 1 | `user` | A person's own copy only |
 | 2 | `shared` | `four-corner-circle/centered` |
 | 3 | `interest` | `four-corner-circle/centered` |
-| 4 | `core` | `four-corner-circle/centered` |
-| 5 | (native) | The platform. Not stored in Centered. |
+| 4 | `method` | `four-corner-circle/centered` |
+| 5 | `core` | `four-corner-circle/centered` |
+| 6 | (native) | The platform. Not stored in Centered. |
 
 When more than one skill could apply, the one higher in the order is used.
 
@@ -180,17 +181,30 @@ When more than one skill could apply, the one higher in the order is used.
   them.
 
 It says so with `centered-overrides` or `centered-enhances`.
+`scripts/build_catalog.py` checks both rules for every published skill.
 
-In a personal copy, core, interest and shared skills are read-only. They
-change only by taking an update from Centered, and their files have write
-permission taken away when they are installed or updated. Only user
-skills are the person's to change. To change how a published skill
-behaves for yourself, add a user skill: a small one that enhances it for
-a preference, or a copy of the whole of it when the skill itself has to
-work differently. A change forced into a published skill by hand is not
-lost and not left in place: the next update keeps it in `set-aside/`,
-puts the skill back as published, and the person is offered a skill of
-their own that does what they wanted.
+A **method** skill holds part of the practice of the Four-Corner Circle
+method, 4C², which every copy applies (see
+[How Centered works](how-centered-works.md#the-method)). Method skills rest
+on the core: a method skill may add to a core skill, and the core takes on
+whatever the method skills need. Every copy has them, each stays quiet
+until the person calls on it, and, like core skills, they are not removed.
+What goes into the method is for Four-Corner Circle to choose: a skill of
+a person's own is never offered as a new method skill, and a change
+offered to one is taken in only when a person at Four-Corner Circle
+chooses to include it. A person can still have their own copy of one, as
+of any published skill.
+
+In a personal copy, published skills, of every kind but `user`, are
+read-only. They change only by taking an update from Centered, and their
+files have write permission taken away when they are installed or
+updated. Only user skills are the person's to change. To change how a
+published skill behaves for yourself, add a user skill: a small one that
+enhances it for a preference, or a copy of the whole of it when the skill
+itself has to work differently. A change forced into a published skill by
+hand is not lost and not left in place: the next update keeps it in
+`set-aside/`, puts the skill back as published, and the person is offered
+a skill of their own that does what they wanted.
 
 ## A person's own copy of a published skill
 

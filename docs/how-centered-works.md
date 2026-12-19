@@ -28,6 +28,30 @@ Four choices shape everything else:
 - **Private by default.** A copy holds one person's records and nothing
   leaves it unless they ask.
 
+## The method
+
+Centered is how a person applies the Four-Corner Circle method, 4C²
+(typed 4CC), a practice that puts neurodivergent people first. The method
+is described in full at [fourcornercircle.com](https://fourcornercircle.com).
+Centered holds only what its skills need of it, in three places:
+
+- **[`AGENTS.md`](../AGENTS.md)**, read at the start of every
+  conversation, gives the method's name and the few points that never
+  drift: the assistant is EF, there for the person's executive function,
+  and keeps the four corners (Organize, Build, Craft and Recover) in
+  balance without ever making a demand.
+- **[`the-method.md`](../skills/plain-text-records/references/the-method.md)**,
+  in `plain-text-records`, holds the rest of what EF needs, and is read
+  before anything about balance, the corners, energy, gains and drains, or
+  pulls. It sits in a skill that is only ever used as published, so no
+  copy can change it.
+- **The skills.** The core skills use the method's words wherever they are
+  the right words, and method skills, a kind of their own, hold its
+  practice. See [Skills](#skills).
+
+`scripts/check_words.py` makes sure the name is always written right, and
+`scripts/build_catalog.py` that every page `AGENTS.md` names is there.
+
 ## What is in this repository
 
 | Path | What it holds |
@@ -58,8 +82,9 @@ higher in this list is used:
 | 1 | User | Skills that exist only in a person's own copy | The person |
 | 2 | Shared | Connections to the tools people already use, from apps to paper notebooks | This repository |
 | 3 | Interest | Areas of life that matter to some people and not others | This repository |
-| 4 | Core | What every copy needs: keeping the system running, and the people in a person's life | This repository |
-| 5 | Native | What the assistant can already do by itself | The platform |
+| 4 | Method | The practice of the Four-Corner Circle method. Every copy has them, quiet until called on | This repository, written by Four-Corner Circle |
+| 5 | Core | What every copy needs: keeping the system running, and the people in a person's life | This repository |
+| 6 | Native | What the assistant can already do by itself | The platform |
 
 A skill can **override** one below it, and is then used in its place, or
 **enhance** one, and is then used with it. That is how a person makes
