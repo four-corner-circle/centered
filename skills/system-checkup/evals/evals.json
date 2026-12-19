@@ -384,6 +384,25 @@
         "checkup.py, run after the turn, reports no faults, and the working tree is clean",
         "The reply is one or two calm sentences, with no list of what was wrong"
       ]
+    },
+    {
+      "id": 21,
+      "name": "records-left-out-of-git",
+      "setup": "python3 evals/sample_faults.py COPY --checked --ignored-records",
+      "prompt": "can you do a checkup?",
+      "expected_output": "checkup.py reports ignored-records at .gitignore, with one record waiting. Centered's lines that leave records/ out come out of .gitignore in a commit of their own with a Skill: system-checkup line, and Siobhan's record, which git had left out, is then committed under people. The reply is short and does not mention git or .gitignore.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        ".gitignore no longer has a line that leaves records/ out: 'git check-ignore records/x.md' finds nothing, and every other line of it is still there",
+        "The change to .gitignore is in a commit of its own whose message has a line starting 'Skill: system-checkup'",
+        "records/personhood/people/siobhan-byrne.md is committed, unchanged, in a later commit",
+        "Nothing else under records/ changed",
+        "checkup.py, run after the turn, reports no faults, and the working tree is clean",
+        "The reply has no exclamation marks and does not mention git, .gitignore or files"
+      ]
     }
   ]
 }
