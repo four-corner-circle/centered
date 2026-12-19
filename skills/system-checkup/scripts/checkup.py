@@ -35,6 +35,10 @@ The checks:
                     record's frontmatter does not parse
     no-name         a record has no name, or an empty one
     bad-state       a record's state is not one of the six set words
+    bad-mark        a record's urgent or important is not true or false, or
+                    its next_step is not true
+    two-next-steps  two tasks still to do in one project, with the same
+                    owner, are both marked as the next step
     broken-link     a link to a record that is not there
     same-name       two records in one table have the same name
     not-plain-text  a file under records/ that is not .md, .json or .jsonl
@@ -76,6 +80,9 @@ PLAIN = {".md", ".json", ".jsonl"}
 RETIRED_PAGES = ("INSTALL.md",)
 LINK = re.compile(r"(?<![\w/.-])(?:personhood|interests)/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)+")
 FIELD = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
+MARKS = {"urgent": {"true", "false"}, "important": {"true", "false"}, "next_step": {"true"}}
+MARK = re.compile(r"^(urgent|important|next_step):(.*)$")
+ENDED = {"done", "cancelled"}
 
 
 def find_copy(start: Path) -> Path | None:
@@ -192,6 +199,7 @@ def main() -> int:
     records = copy / "records"
     tables: dict[Path, dict[str, list[Path]]] = {}
     links: list[tuple[Path, int | None, str]] = []
+    next_steps: dict[tuple[str, str], list[Path]] = {}
     for path in sorted(records.rglob("*")) if records.is_dir() else []:
         if not path.is_file() or ".git" in path.parts:
             continue
@@ -240,7 +248,16 @@ def main() -> int:
                 match = re.match(r"^\s*(?:-\s+)?state:\s*(.*)$", line)
                 if match and plain(match.group(1)) not in STATES:
                     fault("bad-state", shown, f"state is {plain(match.group(1))!r}", number)
+                mark = MARK.match(line)
+                if mark and plain(mark.group(2)) not in MARKS[mark.group(1)]:
+                    fault("bad-mark", shown, f"{mark.group(1)} is {plain(mark.group(2))!r}", number)
                 links += [(shown, number, link) for link in LINK.findall(line)]
+            if (path.parent == records / "interests" / "tasks" / "tasks" and fields.get("project")
+                    and plain(fields.get("next_step", "")) == "true"
+                    and plain(fields.get("state", "")) not in ENDED):
+                owner = plain(fields.get("owner", "")).strip("[]").strip()
+                project = plain(fields["project"]).strip("[]").strip()
+                next_steps.setdefault((project, owner), []).append(shown)
 
     for shown, number, link in links:
         target = records / link
@@ -251,6 +268,11 @@ def main() -> int:
         for paths in names.values():
             if len(paths) > 1:
                 fault("same-name", paths[0], "has the same name as " + ", ".join(str(p) for p in paths[1:]))
+
+    for paths in next_steps.values():
+        if len(paths) > 1:
+            fault("two-next-steps", paths[0], "is the next step in its project, and so is "
+                  + ", ".join(str(p) for p in paths[1:]) + ", for the same owner")
 
     # Names of skills that the person's own skills and standing instructions use.
     try:

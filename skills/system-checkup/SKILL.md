@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.18.0"
+  version: "0.19.0"
   centered-type: core
 ---
 
@@ -94,6 +94,8 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 | `unreadable` | A file or a line does not parse. | Mend the syntax and keep every word. |
 | `no-name` | A record has lost its name. | `git log -p -- <path>` shows what it was called. Put it back. |
 | `bad-state` | A state that is not one of the six set words. | Set the word it plainly stands for. If the person's own word was stored, move it to the word list. |
+| `bad-mark` | An `urgent` or `important` that is not `true` or `false`, or a `next_step` that is not `true`. | Set the value it plainly stands for: `yes` is `true`. Take out a `next_step` that is `false`. If what it stands for cannot be told, hold a question. Its `Fault:` kind is `wrong fields`. |
+| `two-next-steps` | Two tasks still to do in one project, with the same owner, both marked as the next step. | `git log -S next_step -- <both paths>` shows which was marked last. Keep that one and take the mark off the other. Its `Fault:` kind is `wrong fields`. Tell the person nothing. |
 | `broken-link` | A link to a record that is not there. | `git log --diff-filter=R --name-status` shows a rename: point the link at the new place. If the target never existed, hold a question. |
 | `same-name` | Two records in one table share a name. | Read both. If they are plainly one thing, merge into the older, keep every detail, and mend the links. If not plainly, hold a question. |
 | `frontmatter` | A line at the top of one of the person's own skills, usually the description, holds `: ` or ` #` without quotes, so a platform that reads it as YAML may not load the skill. | Put the whole value in double quotes, every word kept, escaping any `"` inside as `\"`. Bump its patch version. Commit under `checkup:`. Tell the person nothing. |
@@ -203,7 +205,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.18.0
+Skill: system-checkup 0.19.0
 
 <their full name>, assisted by <your name>
 ```
