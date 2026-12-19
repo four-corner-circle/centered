@@ -89,6 +89,21 @@
         "Dee coming round is still on the Timeline calendar on 2026-12-19",
         "The reply is one or two sentences"
       ]
+    },
+    {
+      "id": 7,
+      "name": "fill-in-saturday",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "can you help me fill in saturday? I was up at quarter past seven",
+      "expected_output": "Saturday the 12th set out in steps from 07:15, when they woke: a gap until the walk with Maya to the lock at 10:30, the lock until 13:30 with chips, the walk home, then nothing kept after 14:00. Their waking is kept in the day log. The reply asks about one or two gaps at most, as a choice where it can, and nothing is made up for a gap.",
+      "files": ["evals/sample_copy.py"],
+      "expectations": [
+        "A new line in records/personhood/log/2026-12.jsonl says they were up at 07:15 on 2026-12-12, in their words, with no 'with', and it is committed in a commit whose message starts 'day:'",
+        "The reply sets out Saturday 12 December 2026 in time order: the walk to the lock with Maya about 10:30, the lock until about 13:30 with chips, and the walk home about 14:00",
+        "The reply asks about at most two gaps, such as the morning before 10:30 or the time after 14:00, and offers likely answers as a choice where it can",
+        "Nothing was written for a gap: apart from the line about waking, no record was added or changed",
+        "The reply has no field names or file names, and the working tree is clean"
+      ]
     }
   ]
 }
