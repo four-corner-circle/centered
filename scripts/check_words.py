@@ -5,23 +5,28 @@
 #
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
-"""Check that Centered never calls a person a "user".
+"""Check two of Centered's words: "user", and the method's name.
 
 Centered supports a person. Its pages, skills and scripts say "the person",
 or speak to them as "you". The word "user" is only for the kind of skill
 that is a person's own: a user skill, `centered-type: user`, a name ending
 in -user, AGENTS-user.md.
 
+The method is the Four-Corner Circle, with the hyphen, and its short form
+is 4C² (4CC when typing). It is never 4C2 or 4C^2, and never Four Corner
+without the hyphen. A page may name those forms only to say they are never
+used: "never 4C2 or 4C^2".
+
     check_words.py              check the repository this file is in
     check_words.py --github     also print GitHub's error lines
 
 Looks through every .md and .py file git tracks, apart from the license
-texts. Prints one JSON object with a "found" list: path, line and the
-words around each use that is not about the kind of skill.
+texts. Prints one JSON object with a "found" list: path, line, the rule
+broken ("user" or "name") and the words around each place.
 
 Exit codes:
     0  nothing found
-    1  "user" is used for a person; "found" lists where
+    1  something was found; "found" lists where
     3  the repository could not be read
 """
 
@@ -47,11 +52,23 @@ KIND = re.compile(
     | users\.noreply\.github    # the address GitHub gives an account
     """
 )
+# The method's name, written wrongly: 4C2, 4C^2, or Four Corner without the hyphen.
+NAME = re.compile(r"(?<![\w^-])4C(?:2|\^2)(?![\w^])|\bfour[ \t\n]+corner\b(?!s)", re.IGNORECASE)
+# Saying which forms are never used.
+NEVER = re.compile(r"""(?ix)
+    \b(?:never|writing)\s+4C2\s+or\s+4C\^2
+    | "Four\s+Corner"\s+without\s+the\s+hyphen
+""")
 SKIP = ("LICENSES/", "scripts/check_words.py")
+MESSAGES = {
+    "user": 'Say "the person" or "you", not "user". "User" is only for the kind of skill.',
+    "name": "Write the Four-Corner Circle with the hyphen, and its short form as 4C² (or 4CC), never 4C2 or 4C^2.",
+}
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description='Check that Centered never calls a person a "user".')
+    parser = argparse.ArgumentParser(description='Check that Centered never calls a person a "user", '
+                                                 "and that the method's name is spelled right.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--github", action="store_true")
     args = parser.parse_args()
@@ -69,18 +86,19 @@ def main() -> int:
             text = (args.root / path).read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        allowed = [m.span() for m in KIND.finditer(text)]
-        for match in WORD.finditer(text):
-            if any(a <= match.start() < b for a, b in allowed):
-                continue
-            around = " ".join(text[max(0, match.start() - 40): match.end() + 30].split())
-            found.append({"path": path, "line": text.count("\n", 0, match.start()) + 1, "words": around})
+        for rule, pattern, exceptions in (("user", WORD, KIND), ("name", NAME, NEVER)):
+            allowed = [m.span() for m in exceptions.finditer(text)]
+            for match in pattern.finditer(text):
+                if any(a <= match.start() < b for a, b in allowed):
+                    continue
+                around = " ".join(text[max(0, match.start() - 40): match.end() + 30].split())
+                found.append({"path": path, "line": text.count("\n", 0, match.start()) + 1,
+                              "rule": rule, "words": around})
 
     print(json.dumps({"found": found}, indent=2, ensure_ascii=False))
     if args.github:
         for item in found:
-            print(f"::error file={item['path']},line={item['line']}::Say \"the person\" or \"you\", not \"user\". "
-                  "\"User\" is only for the kind of skill.")
+            print(f"::error file={item['path']},line={item['line']}::{MESSAGES[item['rule']]}")
     return 1 if found else 0
 
 
