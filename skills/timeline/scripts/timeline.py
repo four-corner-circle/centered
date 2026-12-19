@@ -10,9 +10,11 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Gather what the records say about a day, or add up time spent on something.
+"""Gather what the records say about a day, set a day out in steps, or add
+up time spent on something.
 
     python3 timeline.py day DATE [--to DATE] [--copy PATH]
+    python3 timeline.py spans DATE [--from HH:MM] [--until HH:MM] [--copy PATH]
     python3 timeline.py spent LINK --from DATE [--to DATE] [--copy PATH]
 
 Reads every record under records/ in a personal copy of Centered. Nothing
@@ -30,6 +32,22 @@ day     prints, as JSON, everything dated on each day from DATE to --to
             "born" and "dates" on a person's record.
         Exports kept under an exports/ folder are never read.
 
+spans   prints, as JSON, DATE set out in steps of a quarter of an hour, from
+        --from, when the person's day started, to --until. Left out, they are
+        the first and the last time anything was recorded that day. A step
+        belongs to whatever was going on at its middle: a log line from its
+        "at" to its "until", or a plan marked done, from its "when" to its
+        "until". Steps that hold the same things join into one span, and steps
+        that hold nothing join into a gap ("gap": true). Two lines are the
+        same thing when everything but their times is the same. A moment,
+        which has a time and no end, and a plan not marked done fill no time:
+        each is listed with the span or gap it falls in, under "moments" or
+        "planned". What falls before --from or after --until is listed under
+        "outside", and lines about the day with no time on it, or written on
+        another day, under "no_time". Times are read as they are written: the
+        person's own time when it happened. A day here runs from midnight to
+        midnight.
+
 spent   prints, as JSON, the time from DATE to --to that went on LINK (a
         link such as interests/projects/projects/redo-the-spare-room): every
         log line and every record whose "about" holds LINK, or holds a task
@@ -39,8 +57,8 @@ spent   prints, as JSON, the time from DATE to --to that went on LINK (a
 Days are passed in as YYYY-MM-DD, because the clock on the machine may not
 be on the person's time.
 
-Exit codes: 0 printed; 1 there are no records in the copy; 2 a date could
-not be read.
+Exit codes: 0 printed; 1 there are no records in the copy; 2 a date or a
+time could not be read.
 """
 
 from __future__ import annotations
@@ -171,6 +189,124 @@ def gather_day(records: Path, day: str) -> list[dict]:
     return sorted(found, key=lambda item: (len(item["time"]) > 10, item["time"]))
 
 
+STEP = 15  # minutes: about a quarter of an hour
+NOT_THE_THING = ("at", "until", "day", "hours", "source", "note")
+
+
+def minute_of(value, day: str, end: bool = False) -> int | None:
+    """Minutes from the day's midnight, as written, for a time on or around
+    the day: a time before it is 0, one after it the day's end. None for a
+    value with no time of day."""
+    text = str(value or "")
+    when = moment(text)
+    if when is None or len(text) < 13:
+        return None
+    if text[:10] < day:
+        return 0
+    if text[:10] > day:
+        return 24 * 60 if end else None
+    return when.hour * 60 + when.minute
+
+
+def clock(minutes: int) -> str:
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
+
+
+def set_out(records: Path, day: str, start: int | None = None, end: int | None = None) -> dict:
+    timed, moments, planned, no_time = [], [], [], []
+    for where, line in log_lines(records):
+        first, last = days_of(line)
+        if not first or not first <= day <= last:
+            continue
+        shown = {"from": where, "line": line}
+        written = str(line.get("at") or "")
+        begin = minute_of(written, day) if written[:10] <= day else None
+        if line.get("day") and written[:10] != str(line["day"])[:10]:
+            begin = None  # written on another day about this one
+        if begin is None:
+            no_time.append(shown)
+            continue
+        until = minute_of(line.get("until"), day, end=True)
+        if until is not None and until > begin:
+            key = json.dumps({k: v for k, v in line.items() if k not in NOT_THE_THING}, sort_keys=True)
+            timed.append((begin, until, key, shown))
+        else:
+            moments.append((begin, shown))
+    for link, fields in pages(records):
+        when = str(fields.get("when") or "")
+        if when[:10] != day:
+            continue
+        begin = minute_of(when, day)
+        if begin is None:
+            continue
+        shown = {"from": link, "name": fields.get("name"), "when": when, "until": fields.get("until"),
+                 "state": fields.get("state")}
+        until = minute_of(fields.get("until"), day, end=True)
+        if fields.get("state") == "done" and until is not None and until > begin:
+            timed.append((begin, until, link, shown))
+        else:
+            planned.append((begin, shown))
+    times = [a for a, *_ in timed] + [b for _, b, *_ in timed] + [a for a, _ in moments + planned]
+    if start is None and times:
+        start = min(times)
+    if end is None and times:
+        end = max(times)
+    if start is None and end is not None:
+        start = max(end - STEP, 0)
+    if end is None and start is not None:
+        end = start + STEP
+    found = {"day": day, "from": None, "until": None, "spans": [], "no_time": no_time}
+    if start is None or end is None:
+        return found  # nothing recorded with a time, and no times given
+    start = start // STEP * STEP
+    end = max(-(-end // STEP) * STEP, start + STEP)
+    found["from"], found["until"] = clock(start), clock(min(end, 24 * 60))
+    spans: list[dict] = []
+    for step in range(start, end, STEP):
+        middle = step + STEP / 2
+        here = [(begin, key, shown) for begin, until, key, shown in timed if begin <= middle < until]
+        things = sorted({key for _, key, _ in here})
+        if spans and spans[-1]["things"] == things:
+            span = spans[-1]
+        else:
+            span = {"from": clock(step), "things": things, "lines": []}
+            spans.append(span)
+        span["to"] = clock(min(step + STEP, 24 * 60))
+        for begin, _, shown in sorted(here, key=lambda item: item[0]):
+            if shown not in span["lines"]:
+                span["lines"].append(shown)
+    placed = [shown for span in spans for shown in span["lines"]]
+    outside = [shown for _, _, _, shown in sorted(timed, key=lambda item: item[0]) if shown not in placed]
+    for name, items in (("moments", moments), ("planned", planned)):
+        for begin, shown in sorted(items, key=lambda item: item[0]):
+            span = next((s for s in spans if s["from"] <= clock(begin) < s["to"]), None)
+            if span is None:
+                outside.append(shown)
+            else:
+                span.setdefault(name, []).append(shown)
+    for span in spans:
+        if not span.pop("things"):
+            span["gap"] = True
+            del span["lines"]
+        found["spans"].append({"from": span.pop("from"), "to": span.pop("to"), **span})
+    if outside:
+        found["outside"] = outside
+    return found
+
+
+def hhmm(value: str | None) -> int | None:
+    """Minutes from midnight for HH:MM, up to 24:00."""
+    if value is None:
+        return None
+    hours, sep, minutes = value.partition(":")
+    if not (sep and hours.isdigit() and minutes.isdigit() and len(minutes) == 2):
+        raise ValueError(f"not a time of day: {value!r}")
+    total = int(hours) * 60 + int(minutes)
+    if int(minutes) > 59 or total > 24 * 60:
+        raise ValueError(f"not a time of day: {value!r}")
+    return total
+
+
 def spent(records: Path, link: str, start: str, end: str) -> dict:
     tasks = {name for name, fields in pages(records) if fields.get("project") == link}
     targets = {link} | tasks
@@ -204,12 +340,17 @@ def spent(records: Path, link: str, start: str, end: str) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Gather a day, or time spent, from the records.",
-                                     epilog="Exit codes: 0 printed; 1 no records; 2 a date could not be read.")
+                                     epilog="Exit codes: 0 printed; 1 no records; 2 a date or a time could not be read.")
     sub = parser.add_subparsers(dest="action", required=True)
     one = sub.add_parser("day", help="everything dated on a day")
     one.add_argument("date")
     one.add_argument("--to")
     one.add_argument("--copy", type=Path, default=Path.cwd())
+    steps = sub.add_parser("spans", help="a day set out in steps of a quarter of an hour")
+    steps.add_argument("date")
+    steps.add_argument("--from", dest="start", help="when their day started, as HH:MM")
+    steps.add_argument("--until", help="where to stop, as HH:MM")
+    steps.add_argument("--copy", type=Path, default=Path.cwd())
     two = sub.add_parser("spent", help="time spent on something")
     two.add_argument("link")
     two.add_argument("--from", dest="start", required=True)
@@ -221,6 +362,18 @@ def main() -> int:
     if not records.is_dir():
         print("There are no records in this copy.", file=sys.stderr)
         return 1
+    if args.action == "spans":
+        try:
+            day = date.fromisoformat(args.date).isoformat()
+            start, end = hhmm(args.start), hhmm(args.until)
+        except ValueError as error:
+            print(f"Could not read a date or a time: {error}", file=sys.stderr)
+            return 2
+        if start is not None and end is not None and end <= start:
+            print("--until has to be later than --from.", file=sys.stderr)
+            return 2
+        print(json.dumps(set_out(records, day, start, end), indent=1, ensure_ascii=False))
+        return 0
     try:
         first = date.fromisoformat(args.date if args.action == "day" else args.start)
         last = date.fromisoformat(args.to) if args.to else first

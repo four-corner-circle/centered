@@ -1,9 +1,9 @@
 ---
 name: timeline
-description: Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day ("what did I say about the 11th?"), how much time went on something ("how many hours did I put into the spare room last month?"), what is coming up, or what a day looked or looks like; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.
+description: Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day ("what did I say about the 11th?"), how much time went on something ("how many hours did I put into the spare room last month?"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -27,6 +27,7 @@ Anything in the records with a day or a time is on the timeline. Mostly:
 |---|---|
 | Where they were, and the trips between | `locations` |
 | Time with people | the personhood log (`shared-moments`) |
+| Anything else they did, in their words | the day log, in the personhood log (`everyday-capture`) |
 | What they ate and drank | `food` |
 | Health, workouts, readings | the logs of the skills that keep them |
 | Appointments and arrangements | `plans` |
@@ -65,6 +66,22 @@ Lay it out in time order, in the person's time format, short:
 
 Days ahead have no spans, only what is planned or due. A loose date
 ("sometime in March") is mentioned once, not on every day.
+
+To set a day out in steps, use `spans`. It goes through the day a
+quarter of an hour at a time, from when it started for them, joins the
+steps that hold the same things into spans, and shows the gaps between
+them:
+
+```bash
+python3 skills/timeline/scripts/timeline.py spans 2026-12-12 [--from 07:15] [--until 21:00]
+```
+
+Pass `--from` the time their day started, when the records or the
+conversation say it, and for today `--until` the time it is now. Left
+out, the steps run from the first thing recorded that day to the last.
+A moment, or a plan that has not happened, fills no time: it comes with
+the span or gap it falls in. Lines about the day with no time on it come
+apart, under `no_time`.
 
 ## Asking about a day
 
@@ -119,11 +136,13 @@ judgment.
 ## Gaps
 
 A gap is time no record covers, and it stays one. Never point a gap out
-and never ask about one, unless the person asks to fill in a day. Then
-fill what you can from the records and what they said in this
-conversation, save each piece where it belongs, and ask about one or two
-gaps at most, as a choice where you can. A gap they can't recall stays a
-gap.
+and never ask about one, unless the person asks to fill in a day, or has
+called a circle, whose own skill says what to ask. Then set the day out
+with `spans`, fill what you can from the records and what they said in
+this conversation, save each piece where it belongs, in their words
+("I was up at quarter past seven" is up, not woke), and ask about one or
+two gaps at most, as a choice where you can. A gap they can't recall
+stays a gap.
 
 ## On a calendar of theirs
 
