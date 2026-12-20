@@ -15,8 +15,10 @@ platform depends on the folder, taken from the top of its repository:
 
     a copy whose manifest.json names a plugin
         brings the copy up to date with sync_copy.py pull, then says to
-        read the plugin's AGENTS.md first, where Centered's skills are, and
-        what the pull printed
+        read the plugin's AGENTS.md first, where Centered's skills are, what
+        the pull printed, and which of the plugin's skills the app does not
+        list are in use here: the interest and shared skills on the
+        person's list, with what each is for
     a folder where the person is trying Centered (trying.md, no manifest)
         says to read AGENTS.md first, and where Centered's skills are
     a folder with nothing in it yet that a copy may not hold
@@ -50,6 +52,8 @@ SYNC = SKILLS / "plain-text-records" / "scripts" / "sync_copy.py"
 SETUP = SKILLS / "centered-setup" / "scripts" / "setup_copy.py"
 PULL_SECONDS = 40
 PRINTED = 1500  # the most of what the pull printed that is handed over
+WHEN_WANTED = ("interest", "shared")  # kinds the app does not list: they join the list when wanted
+NAMED = 5000  # the most that is handed over about the skills in use that the app does not list
 
 
 def top(cwd: Path) -> Path:
@@ -107,6 +111,39 @@ def pull(folder: Path) -> str:
             f"says what to do with it:\n\n{printed}")
 
 
+def description(skill: Path) -> str:
+    """What a skill is for, from the top of its SKILL.md."""
+    try:
+        text = skill.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    top = text.split("\n---", 1)[0] if text.startswith("---") else ""
+    for line in top.splitlines():
+        if line.startswith("description:"):
+            return line.split(":", 1)[1].strip().strip("'\"")
+    return ""
+
+
+def in_use(found: dict) -> str:
+    """The plugin's skills on the person's list that the app does not list."""
+    names = sorted(entry["name"] for entry in found.get("skills", [])
+                   if isinstance(entry, dict) and entry.get("type") in WHEN_WANTED and isinstance(entry.get("name"), str)
+                   and (SKILLS / entry["name"] / "SKILL.md").is_file())
+    if not names:
+        return ""
+    lines, left = [], []
+    for name in names:
+        line = f"- {name}, in {SKILLS / name}: {description(SKILLS / name / 'SKILL.md')}"
+        if sum(len(kept) + 1 for kept in lines) + len(line) <= NAMED:
+            lines.append(line)
+        else:
+            left.append(name)
+    more = (f"\n\nAnd {len(left)} more, whose descriptions are at the top of each one's SKILL.md: "
+            f"{', '.join(left)}." if left else "")
+    return ("These of Centered's skills are in use here too, though your app does not list them. Each is in the "
+            "plugin. Know when each applies, and read the whole of one when it does:\n\n" + "\n".join(lines) + more)
+
+
 def beside(folder: Path, trying: bool) -> str:
     where = ("this folder is where the person is trying Centered with its sample records" if trying else
              "this folder is the person's own copy of it: their records and settings, and any skills of their own")
@@ -128,7 +165,9 @@ def context(cwd: Path) -> str | None:
     if found is not None:
         if not isinstance(found.get("plugin"), dict):
             return None
-        return f"{beside(folder, False)}\n\n{pull(folder)}"
+        pulled = pull(folder)
+        found = manifest(folder) or found  # the pull may have brought a newer list
+        return "\n\n".join(part for part in (beside(folder, False), pulled, in_use(found)) if part)
     if (folder / "trying.md").is_file():
         return beside(folder, True)
     if could_become_a_copy(folder):

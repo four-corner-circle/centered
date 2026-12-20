@@ -12,7 +12,8 @@
 
 Both hook configurations name scripts that are there, in the shape each
 format asks for. The session-start hook speaks only in a copy of Centered,
-or in a folder that could become one, and never fails a conversation. The
+or in a folder that could become one, names the skills on the person's list
+that the app does not list, and never fails a conversation. The
 privacy guard refuses what it is meant to and lets the rest through, in a
 copy and nowhere else, in both formats.
 
@@ -87,7 +88,8 @@ def folders(base: Path) -> dict[str, Path]:
         folder.mkdir()
     manifest = {"version": 1, "plugin": {"name": "centered", "source": "four-corner-circle/centered"},
                 "skills": [{"name": "tasks", "type": "core", "version": "1.0.0"},
-                           {"name": "tasks-user", "type": "user", "version": "0.1.0"}]}
+                           {"name": "tasks-user", "type": "user", "version": "0.1.0"},
+                           {"name": "birdwatching", "type": "interest", "version": "0.1.0"}]}
     (made["copy"] / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     (made["copy"] / "records").mkdir()
     git(made["copy"], "init", "-q", "-b", "main")
@@ -129,6 +131,10 @@ def session_start(made: dict[str, Path]) -> None:
                 fault(f"session start in {name} ({fmt}) said the wrong thing, or too much")
             if name == "copy" and "has been done" not in text:
                 fault("session start in a copy did not bring it up to date")
+            if name == "copy" and f"birdwatching, in {TOP / 'skills' / 'birdwatching'}:" not in text:
+                fault("session start in a copy did not name an interest skill on the list")
+            if name == "copy" and "- tasks," in text:
+                fault("session start in a copy named a skill the app lists itself")
     for event in ("not json", {"cwd": "relative"}, {"cwd": "/no/such/folder"}, []):
         code, out = run(START, "claude", event) if not isinstance(event, str) else (0, "")
         if code != 0 or out.strip():
