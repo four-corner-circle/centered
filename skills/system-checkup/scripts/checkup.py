@@ -63,6 +63,13 @@ The checks:
     read-only-own   files of one of the person's own skills cannot be
                     changed. Only published skills are read-only; a setup
                     that put back manifest.json once made theirs so too.
+    commands        the commands that call each skill by its name, in
+                    .claude/commands/centered/ and .agents/skills/, are not
+                    as manifest.json says: one is missing or out of date,
+                    or one Centered wrote is left from a skill that went.
+                    "files" lists them. The skill-updates script beside this
+                    skill's own folder works out what they should be; where
+                    it cannot be read, this is not looked at.
 
 Whether a record says what the person actually said is not something a
 program can check. The skill describes that part.
@@ -76,6 +83,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import stat
@@ -92,6 +100,22 @@ FIELD = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
 MARKS = {"urgent": {"true", "false"}, "important": {"true", "false"}, "next_step": {"true"}}
 MARK = re.compile(r"^(urgent|important|next_step):(.*)$")
 ENDED = {"done", "cancelled"}
+
+
+def commands_out_of_step(copy: Path, manifest: dict) -> list[str]:
+    """The files of the commands that are not as manifest.json says, as the
+    skill-updates script works them out, or nothing where it cannot be read."""
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "centered_skill_sync", Path(__file__).resolve().parents[2] / "skill-updates" / "scripts" / "skill_sync.py")
+        sync = importlib.util.module_from_spec(spec)
+        sys.modules["centered_skill_sync"] = sync
+        spec.loader.exec_module(sync)
+        out = sync.write_commands(copy, manifest, change=False)
+    except Exception:
+        sys.modules.pop("centered_skill_sync", None)
+        return []
+    return sorted(out["written"] + out["removed"])
 
 
 def find_copy(start: Path) -> Path | None:
@@ -304,6 +328,14 @@ def main() -> int:
         return name in here or (name.endswith("-user") and name[:-5] in here)
 
     pages = [copy / "skills" / e["name"] / "SKILL.md" for e in listed if e.get("type") == "user"]
+    try:
+        files = commands_out_of_step(copy, json.loads((copy / "manifest.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        files = []
+    if files:
+        fault("commands", ".claude/commands/centered", "the commands that call each skill by its name are not as "
+              "manifest.json says")
+        faults[-1]["files"] = files
     for entry in listed:
         folder = copy / "skills" / entry["name"]
         if entry.get("type") == "user" and folder.is_dir() and any(
