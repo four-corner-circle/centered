@@ -1661,8 +1661,9 @@ def main() -> int:
     finally:
         sources.close()
 
-    setter = copy / "skills" / "centered-setup" / "scripts" / "setup_copy.py"
-    if args.action in {"check", "update"} and not manifest.get("accepted") and "ACCEPTED_PAGE" in setter.read_text(encoding="utf-8"):
+    setter = Path(__file__).resolve().parents[2] / "centered-setup" / "scripts" / "setup_copy.py"
+    if (args.action in {"check", "update"} and not manifest.get("accepted") and setter.is_file()
+            and "ACCEPTED_PAGE" in setter.read_text(encoding="utf-8")):
         # Set up before acceptance was asked for; centered-setup says what to do.
         result["not_accepted"] = True
     if args.action in {"check", "update", "own"}:
