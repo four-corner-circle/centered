@@ -342,8 +342,8 @@ repository or in a pull request.
   and skill-creator's `quick_validate.py`.
 - Its test prompts have been run with and without the skill, and the results
   reviewed.
-- Its version is raised if its files changed, and a `Skill:` line in its
-  examples names that version.
+- Its version is raised if its files changed, and every `Skill:` line in
+  its examples, on every page, names that version.
 - `uv run scripts/build_catalog.py` runs clean. It checks the skill against
   this page and rebuilds the skills index and the catalog.
 
