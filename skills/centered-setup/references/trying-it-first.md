@@ -15,7 +15,7 @@ ask only what is still missing. In a later conversation the questions
 are asked afresh. Say in a clause that nothing was saved.
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py try
+python3 scripts/setup_copy.py try
 ```
 
 The script writes one page, `trying.md`, and copies the sample records

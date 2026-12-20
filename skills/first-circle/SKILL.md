@@ -3,7 +3,7 @@ name: first-circle
 description: The First Circle in the Four-Corner Circle method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words ("first circle", "morning circle", "let's close out yesterday") or with a word of their own for one. It gathers yesterday from the records quietly. When there was no Last Circle, it sets yesterday out in a line or two with the gaps it can fill drafted as marked guesses, and asks at most one or two quick choices about real gaps. Then it asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain "circle" is a circle, which has a skill of its own.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   centered-type: method
 ---
 
@@ -54,8 +54,8 @@ without saying so:
    `timeline` installed:
 
    ```bash
-   python3 skills/timeline/scripts/timeline.py spans <yesterday>
-   python3 skills/timeline/scripts/timeline.py day <yesterday>
+   python3 ../timeline/scripts/timeline.py spans <yesterday>
+   python3 ../timeline/scripts/timeline.py day <yesterday>
    ```
 
    `spans` sets the day out in time. `day` also lists what was written
@@ -76,7 +76,7 @@ without saying so:
 8. **Where they stand,** for the move at the end:
 
    ```bash
-   python3 skills/nudges/scripts/nudges.py
+   python3 ../nudges/scripts/nudges.py
    ```
 
    None of it is ever said.
@@ -266,7 +266,7 @@ under `first-circle:`, each time it changes:
 ```
 first-circle: yesterday's Headline
 
-Skill: first-circle 0.3.0
+Skill: first-circle 0.3.1
 
 <their full name>, assisted by <your name>
 ```

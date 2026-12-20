@@ -137,7 +137,8 @@ assistant's to follow, never the person's:
 - **Push after every commit.** Nothing is left where only one place can
   see it. The person is never asked whether to commit or to push.
 
-One script does both, `skills/plain-text-records/scripts/sync_copy.py`.
+One script does both: `scripts/sync_copy.py`, in the `plain-text-records`
+skill.
 When two places have each saved something, it merges them in a commit of
 its own and never rewrites history. When both changed the very same
 thing:

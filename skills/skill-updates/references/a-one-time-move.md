@@ -48,13 +48,13 @@ before anything else is written in the skill's records.
    the update and from any record the person gave today:
 
    ```bash
-   python3 skills/skill-updates/scripts/skill_sync.py moved OFFER
+   python3 scripts/skill_sync.py moved OFFER
    ```
 
    ```
    skills: move FROM records into SKILL's shape
 
-   Skill: skill-updates 0.24.2
+   Skill: skill-updates 0.25.2
 
    <their full name>, assisted by <your name>
    ```

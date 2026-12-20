@@ -68,6 +68,12 @@ NO_TIME_ZONE = "# no time zone kept"
 THROUGH_COPY = re.compile(r'/\s*"skills"\s*/\s*"([a-z0-9-]+)"')
 # A path to a skill's scripts, as a script finds another skill's beside it.
 SKILL_SCRIPTS = re.compile(r'"([a-z0-9-]+)"\s*/\s*"scripts"')
+# A skill's script named from the copy's top folder, and a script named as a
+# skill names it: from its own folder, or another skill's from beside it.
+FROM_THE_TOP = re.compile(r"(?<![\w./-])skills/([a-z0-9-]+)/scripts/")
+NAMED_SCRIPT = re.compile(r"(?<![\w./-])((?:\.\./[a-z0-9-]+/)?scripts/[A-Za-z0-9_.-]+\.py)")
+# A Skill: line in an example, as an assistant copies it into a commit.
+EXAMPLE_SKILL_LINE = re.compile(r"^\s*Skill: ([a-z0-9-]+) (\S+)\s*$")
 ALLOWED_FRONTMATTER = {
     "name",
     "description",
@@ -268,17 +274,6 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
     if line_count > MAX_SKILL_LINES:
         problems.append(f"SKILL.md is {line_count} lines; keep it under {MAX_SKILL_LINES}")
 
-    # A commit-message example names the skill's own version; an assistant
-    # copies it, so it must be the version the skill is now.
-    if isinstance(name, str) and isinstance(version, str):
-        body = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
-        pattern = rf"^Skill: {re.escape(name)} (\S+)$"
-        for shown in sorted(set(re.findall(pattern, body, re.M))):
-            if shown != version:
-                problems.append(
-                    f"an example says 'Skill: {name} {shown}'; the version is {version}"
-                )
-
     files = skill_files(skill_dir)
     for path in files:
         if path.suffix not in ALLOWED_SUFFIXES:
@@ -308,6 +303,24 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
                     f"{shown}, line {number}: it reaches {found.group(1)} through the copy's skills folder; "
                     f"find it from this script's own folder, as docs/skills.md says under Scripts"
                 )
+
+    # A skill names its files from its own folder, as the Agent Skills
+    # standard does: a skill is not always kept in the person's copy.
+    for path in files:
+        shown = path.relative_to(skill_dir).as_posix()
+        if shown.startswith("evals/") or path.suffix not in (".md", ".py"):
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            found = FROM_THE_TOP.search(line)
+            if found:
+                problems.append(
+                    f"{shown}, line {number}: it names a script of {found.group(1)} from the copy's top folder; "
+                    f"name it from this skill's own folder, as docs/skills.md says under Writing the instructions"
+                )
+            if path.suffix == ".md":
+                for named in NAMED_SCRIPT.findall(line):
+                    if not (skill_dir / named).resolve().is_file():
+                        problems.append(f"{shown}, line {number}: it names {named}, which is not there")
 
     if problems:
         return None, problems
@@ -431,6 +444,20 @@ def main() -> int:
                   if not re.match(r"[a-z][a-z0-9+.-]*:", link)}
         faults += [f"{page}: it names {path}, which is not in the repository"
                    for path in sorted(named) if not (root / path).exists()]
+    # A commit-message example names the version its skill is now, on every
+    # page of every skill, indented or not: an assistant copies it.
+    versions = {entry["name"]: entry["version"] for entry in entries}
+    for entry in entries:
+        skill_dir = root / entry["path"]
+        for page in skill_files(skill_dir):
+            shown = page.relative_to(skill_dir).as_posix()
+            if page.suffix != ".md" or shown.startswith("evals/"):
+                continue
+            for number, line in enumerate(page.read_text(encoding="utf-8").splitlines(), 1):
+                found = EXAMPLE_SKILL_LINE.match(line)
+                if found and versions.get(found.group(1), found.group(2)) != found.group(2):
+                    faults.append(f"{entry['name']}: {shown}, line {number}: an example says 'Skill: "
+                                  f"{found.group(1)} {found.group(2)}'; the version is {versions[found.group(1)]}")
     # A skill stands in for, or adds to, only what its kind may.
     faults += kind_problems(entries)
     # Every list of kinds in a script names every published kind.

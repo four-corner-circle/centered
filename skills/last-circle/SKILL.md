@@ -3,7 +3,7 @@ name: last-circle
 description: The Last Circle in the Four-Corner Circle method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words ("last circle", "let's wrap up today", "end of day") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain "circle" is a circle, which has a skill of its own.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: method
 ---
 
@@ -65,8 +65,8 @@ without saying so:
 2. **The day.** The records come first. With `timeline` installed:
 
    ```bash
-   python3 skills/timeline/scripts/timeline.py spans <day> --from <up> --until <now>
-   python3 skills/timeline/scripts/timeline.py day <day>
+   python3 ../timeline/scripts/timeline.py spans <day> --from <up> --until <now>
+   python3 ../timeline/scripts/timeline.py day <day>
    ```
 
    Pass `--from` the time a line says they were up. `day` also lists the
@@ -210,7 +210,7 @@ Commit it by itself, under `last-circle:`:
 ```
 last-circle: the day set out
 
-Skill: last-circle 0.2.0
+Skill: last-circle 0.2.1
 
 <their full name>, assisted by <your name>
 ```

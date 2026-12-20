@@ -90,6 +90,7 @@ import difflib
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import zoneinfo
@@ -412,10 +413,23 @@ def read_settings(copy: Path) -> dict:
 HOOK = """#!/bin/sh
 # Centered: check settings.md before every commit that changes it.
 if [ -f settings.md ] && ! git diff --quiet HEAD -- settings.md 2>/dev/null; then
-  python3 skills/centered-setup/scripts/setup_copy.py settings --at-commit && git add settings.md
+  python3 {setup} settings --at-commit && git add settings.md
 fi
 exit 0
 """
+
+
+def hook_for(copy: Path) -> str:
+    """The hook, naming setup's script where it is kept: from the top of the
+    copy when it is in the copy, so that the hook goes on working when the
+    copy is moved, and in full when it is kept somewhere else. Every pull and
+    push writes the hook again if that place has changed."""
+    setup = Path(__file__).resolve().parents[2] / "centered-setup" / "scripts" / "setup_copy.py"
+    try:
+        named = setup.relative_to(copy.resolve()).as_posix()
+    except ValueError:
+        named = setup.as_posix()
+    return HOOK.format(setup=shlex.quote(named))
 
 
 def keep_hook(copy: Path) -> None:
@@ -426,9 +440,10 @@ def keep_hook(copy: Path) -> None:
         path = (folder if folder.is_absolute() else copy / folder) / "pre-commit"
         if path.is_file() and "Centered:" not in path.read_text(encoding="utf-8", errors="replace"):
             return
-        if not path.is_file() or path.read_text(encoding="utf-8") != HOOK:
+        hook = hook_for(copy)
+        if not path.is_file() or path.read_text(encoding="utf-8") != hook:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(HOOK, encoding="utf-8")
+            path.write_text(hook, encoding="utf-8")
             path.chmod(0o755)
     except (OSError, GitFailed):
         return

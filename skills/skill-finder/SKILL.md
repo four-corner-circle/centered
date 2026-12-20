@@ -3,7 +3,7 @@ name: skill-finder
 description: Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.1"
+  version: "0.5.2"
   centered-type: core
 ---
 
@@ -54,14 +54,14 @@ at what it added. It says how the run is committed.
 until it is wanted again. See what is published and not here:
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py list
+python3 ../skill-updates/scripts/skill_sync.py list
 ```
 
 If one under `available` fits what the person is doing now, bring it
 back:
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py add houseplants
+python3 ../skill-updates/scripts/skill_sync.py add houseplants
 ```
 
 | Exit code | Meaning | What to do |
@@ -78,7 +78,7 @@ changed:
 ```
 skills: add houseplants
 
-Skill: skill-finder 0.5.1
+Skill: skill-finder 0.5.2
 ```
 
 Then read it and follow it. If it enhances a skill that was removed too,

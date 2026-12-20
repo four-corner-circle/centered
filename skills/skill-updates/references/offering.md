@@ -28,7 +28,7 @@ a change or a whole skill:
    offer says which.
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py offer tasks --why "A task with no day should sort after the ones that have one."
+python3 scripts/skill_sync.py offer tasks --why "A task with no day should sort after the ones that have one."
 ```
 
 `--why` is a sentence or two about the skill, never about the person. The
@@ -49,7 +49,7 @@ copy to the file it names under `written`, such as
 others could use as it stands:
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py offer sourdough-bakes-user --why "Keeps a log of bakes."
+python3 scripts/skill_sync.py offer sourdough-bakes-user --why "Keeps a log of bakes."
 ```
 
 It writes every file of the skill to `reports/drafts/new-skill-sourdough-bakes.md`,
@@ -74,7 +74,7 @@ to send this way yet: say so plainly, and that it is kept.
 together, by naming each:
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py offer loaves-user loaves-crumb-user --why "Keeps a line for each loaf, and how the crumb turned out."
+python3 scripts/skill_sync.py offer loaves-user loaves-crumb-user --why "Keeps a line for each loaf, and how the crumb turned out."
 ```
 
 It writes one draft, `reports/drafts/new-skills-loaves.md`, the one the

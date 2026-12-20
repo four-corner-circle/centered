@@ -75,10 +75,10 @@ the drafts. "drafts" and "ready" print "contributing": true or false.
 
     waiting   the items, "priority: highest" first, then oldest first. Each
               has id, name, kind, priority, since (the day it was first
-              kept), mentioned, and check: what
-              skills/privacy-guard/scripts/private_check.py --public found in
-              it. "found" must be empty before it can go. "look" lists things
-              for someone to read first.
+              kept), mentioned, and check: what privacy-guard's
+              private_check.py --public found in it. "found" must be empty
+              before it can go. "look" lists things for someone to read
+              first.
     returned  "ready" only: items that were in outbox/ and whose text has
               changed since the person said yes, or that the check now finds
               something in, or everything queued when "contributing" is

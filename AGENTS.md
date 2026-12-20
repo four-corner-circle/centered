@@ -51,7 +51,11 @@ Look for `manifest.json` at the top of the repository.
    ```
 
    Read the whole of a skill when its description fits what is
-   happening, and not before.
+   happening, and not before. A skill names its files from its own
+   folder: in `timeline`, `scripts/timeline.py` is
+   `skills/timeline/scripts/timeline.py`, and
+   `../nudges/scripts/nudges.py` is in the `nudges` skill beside it. Run
+   every script from the top of this copy.
 4. When the person mentions anything about their life, follow
    `everyday-capture`, whatever else the message calls for. It keeps
    what is worth keeping and hands each thing to the skill that looks

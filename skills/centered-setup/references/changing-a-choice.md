@@ -10,7 +10,7 @@ it is. Change one with the script, which leaves every other word of the
 page alone, or by editing that one line:
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py set updates off
+python3 scripts/setup_copy.py set updates off
 ```
 
 **What the page says is always honoured**, whoever wrote it. A person
@@ -24,7 +24,7 @@ commit prints a line starting `Centered settings:`, it holds the same
 already the checked one.
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py settings
+python3 scripts/setup_copy.py settings
 ```
 
 | It prints | What to do |
@@ -50,7 +50,7 @@ Ro`), with their own record in people if `set` changed it, and confirm
 in a few words using the new name. Nothing else is renamed.
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py set called Ro
+python3 scripts/setup_copy.py set called Ro
 ```
 
 A name written on the page by hand is taken as written. A name line
@@ -63,7 +63,7 @@ The script refuses a name it does not know as a time zone, and changes
 nothing:
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py set time_zone Europe/London
+python3 scripts/setup_copy.py set time_zone Europe/London
 ```
 
 Commit it under `copy` (`copy: their time zone`). When they asked for

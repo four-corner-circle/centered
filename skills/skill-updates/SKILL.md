@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.25.1"
+  version: "0.25.2"
   centered-type: core
 ---
 
@@ -16,7 +16,7 @@ that choice quietly, so that keeping Centered current is never a job.
 All of the work is done by one script:
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py --help
+python3 scripts/skill_sync.py --help
 ```
 
 It changes only `skills/`, `catalogs/`, `set-aside/`, `reports/drafts/`,
@@ -42,7 +42,7 @@ Once in a conversation, at a quiet moment. Handle what the person came to
 say first; do not make them wait for housekeeping.
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py update
+python3 scripts/skill_sync.py update
 ```
 
 Read the JSON it prints.
@@ -78,7 +78,7 @@ Then commit everything the run changed: skill folders, `AGENTS.md` and
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.25.1
+Skill: skill-updates 0.25.2
 
 <their full name>, assisted by <your name>
 ```
@@ -142,7 +142,7 @@ would rather hear less, or more, set it, commit under `copy`, and confirm
 in a few words:
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py set update_news quiet
+python3 ../centered-setup/scripts/setup_copy.py set update_news quiet
 ```
 
 A scheduled run with `open` writes what it would have said to
@@ -165,7 +165,7 @@ quiet moment in the next conversation, then remove the file
 To look without changing anything, at any time:
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py check
+python3 scripts/skill_sync.py check
 ```
 
 For what changed and when, the history has it:
@@ -280,7 +280,7 @@ altogether, drop the copy.
 clash:
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py drop tasks
+python3 scripts/skill_sync.py drop tasks
 ```
 
 Commit as `skills: put tasks-user away`. The history keeps the copy.
@@ -383,7 +383,7 @@ things to stay put.
 Only when the person asks.
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py remove houseplants
+python3 scripts/skill_sync.py remove houseplants
 ```
 
 - Interest and shared skills are removed this way. The records they looked
