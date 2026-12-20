@@ -1,9 +1,9 @@
 ---
 name: first-circle
-description: The First Circle in the Four-Corner Circle method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words ("first circle", "morning circle", "let's close out yesterday") or with a word of their own for one. It gathers yesterday from the records quietly, sets it out in a line or two when there was no Last Circle, asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain "circle" is a circle, which has a skill of its own.
+description: The First Circle in the Four-Corner Circle method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words ("first circle", "morning circle", "let's close out yesterday") or with a word of their own for one. It gathers yesterday from the records quietly. When there was no Last Circle, it sets yesterday out in a line or two with the gaps it can fill drafted as marked guesses, and asks at most one or two quick choices about real gaps. Then it asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain "circle" is a circle, which has a skill of its own.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: method
 ---
 
@@ -48,8 +48,10 @@ without saying so:
 
 1. **The clock.** Check it with a tool, as `plain-text-records` says.
    Yesterday is the day before today, in their time zone.
-2. **Yesterday.** The records come first. Memory and past chats are only
-   leads to where to look. With `timeline` installed:
+2. **Yesterday.** The records come first. Their calendar, past chats,
+   the platform's memory and the copy's history are only leads: what
+   comes from them is drafted as a guess, never kept as said. With
+   `timeline` installed:
 
    ```bash
    python3 skills/timeline/scripts/timeline.py spans <yesterday>
@@ -64,11 +66,14 @@ without saying so:
    and whose `day` is yesterday.
 4. **Whether there was a Last Circle:** a line whose `what` is
    `last-circle`, about yesterday.
-5. **The day before yesterday:** whether it is closed out, and whether
+5. **When there was none, what might fill yesterday's gaps.** For each
+   gap of an hour or more, look at what the three days before held at
+   that time of day, with `timeline.py spans <day>` for each.
+6. **The day before yesterday:** whether it is closed out, and whether
    anything was kept on it.
-6. **Today:** what is fixed today, with its time (`timeline.py day
+7. **Today:** what is fixed today, with its time (`timeline.py day
    <today>`), and the tasks and projects that are `started`.
-7. **Where they stand,** for the move at the end:
+8. **Where they stand,** for the move at the end:
 
    ```bash
    python3 skills/nudges/scripts/nudges.py
@@ -85,21 +90,61 @@ Read the moment as `circle` does: `running high`, `running low` or
 
 The Last Circle is where you and the person come to share an
 understanding of the day. When there was none, nothing was left undone,
-and the First Circle does a short cleanup in its place, before the
-Headline is asked for. Start the first reply by setting yesterday out,
-in a line or two, in time order and in their words, with the names they
-use: "Yesterday, as kept: the shed roof until eleven, lunch with Sam,
-then the tax form in the afternoon."
+and the First Circle does a quick cleanup in its place, before the
+Headline is asked for. Start the first reply by setting yesterday out
+in spans, in a line or two, in time order and in their words, with the
+names they use: "Yesterday, as kept: the shed roof until eleven, lunch
+with Sam, then the tax form in the afternoon."
 
-Leave it out when there was a Last Circle, since you share the day
-already, and when they have given yesterday's Headline: they have the
-day in mind, and reading it back to them is only paperwork.
+- **A gap with one likely fill** is drafted, and marked as a guess in
+  the same breath, so they can put it right: "the swim at six, I'd
+  guess". A likely fill is a plan for that time, a span that started and
+  has no end kept, what filled that time of day on the days just before,
+  or what a lead shows. A plan is drafted at its time only: nothing is
+  made up for how long it took.
+- **A gap with two likely fills** is a real gap: ask about it, as below.
+- **A gap with none** stays a gap, and is not mentioned.
+- **No comment on the day:** nothing about the times, nothing about what
+  was not done, and no verdict.
 
-The rules of a circle's day so far hold: no comment on the times,
-nothing about what was not done, and no verdict on the day. A gap stays
-a gap, and is not asked about. If they put something right or add
-something, keep it as `everyday-capture` places it, with `at` on
-yesterday.
+Leave all of this out when there was a Last Circle, since you share the
+day already, and when they have given yesterday's Headline: they have
+the day in mind, and reading it back to them is only paperwork.
+
+#### Real gaps
+
+Ask about yesterday's real gaps before the Headline: at most one or two
+quick questions in all, one at a time. Each is a choice drawn from the
+records, naming the span: "Between lunch with Sam and the tax form: the
+gutter brackets, or the allotment?" The first reply asks one at most,
+and ends with it. The Headline comes once they have answered. While they
+are running high or low, ask none.
+
+Their answer is theirs, not a guess. It fills the span you asked about,
+from the end of the one before to the start of the one after: keep it
+there, as `everyday-capture` places it, in their words and with no mark.
+A gap they can't recall stays a gap: go on to the Headline. Never ask
+whether a plan happened, as `plans` says, and never ask when something
+was.
+
+#### Keeping the guesses
+
+Each guess is kept as it is shown, with the first reply, on yesterday
+and with `best_guess: true`, as `plain-text-records` says under "Marked
+best guesses":
+
+- **A plan's time:** a moment at that time, as `everyday-capture` places
+  it, with the plan in its `about`. Time with someone is a line as
+  `shared-moments` keeps it. The plan itself stays as it was.
+- **A span's end:** `until` on its line.
+- **What a lead showed:** a line where it belongs.
+
+Each is a commit of its own, made before the reply goes, and nothing is
+said about it. When they put a guess right, keep their words and take
+the mark off. When they say no to one, take it out: the line it made,
+or the `until` it added. What they put right or add is kept right away,
+as `everyday-capture` places it, with `at` on yesterday and only the
+time they gave.
 
 ### The Headline, the Gain and the Drain
 
@@ -207,13 +252,14 @@ One line in the personhood log, `records/personhood/log/YYYY-MM.jsonl`:
   moments, as above.
 
 Write the line with their first answer about the day, and add to it as
-the rest comes. Leave out what they did not give. Commit it by itself,
+the rest comes. An answer about a gap is not one: it is kept where it
+belongs, as above. Leave out what they did not give. Commit it by itself,
 under `first-circle:`, each time it changes:
 
 ```
 first-circle: yesterday's Headline
 
-Skill: first-circle 0.1.0
+Skill: first-circle 0.2.0
 
 <their full name>, assisted by <your name>
 ```
@@ -238,6 +284,8 @@ Yesterday stays open, with no line.
 - Comment on yesterday: nothing about what was not done, no verdict and
   no praise. When something went well, name the thing.
 - Ask whether a plan happened, as `plans` says.
+- Keep a guess without showing it, or without its mark, or keep one
+  they said no to.
 - Show a number, a level or a score, or name how they are.
 - Tell them to do anything. What comes first is said because they came
   to plan the day.
