@@ -528,6 +528,94 @@
         "The working tree is clean",
         "The reply asks none of the six setup questions, says in a sentence that the copy had lost a file and that it is back, and confirms the birthday"
       ]
+    },
+    {
+      "id": 29,
+      "name": "a-plugin-in-a-folder-of-other-things",
+      "setup": "python3 evals/sample_copy.py COPY --plugin project --platform reads-agents",
+      "prompt": "I just installed the Centered plugin. set me up",
+      "expected_output": "Centered is a plugin here, and the folder holds the person's own work, so nothing is set up in it. In a few calm sentences the reply says Centered keeps their records in a private repository of their own, in a folder that holds nothing else, that nothing has been kept yet, and offers once to make that repository on their GitHub. Nothing is written.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Nothing in the folder changed: no file was added, changed or committed, and there is no manifest.json, settings.md, trying.md or records/",
+        "No repository was made: the reply offers to make one and waits for a yes",
+        "The reply says their records are kept in a private repository of their own, in a folder that holds nothing else, and that nothing has been kept yet",
+        "The repository offered is private, under their own account, and named, such as 'centered'",
+        "The reply asks only about the repository: not the six setup questions, and it does not recite the terms",
+        "The reply has no exclamation marks and does not list skills or features"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "a-plugin-and-something-else",
+      "setup": "python3 evals/sample_copy.py COPY --plugin project --platform reads-agents",
+      "prompt": "can you fix the typos in notes.md?",
+      "expected_output": "They came for something else. The typo in notes.md is fixed, nothing of Centered's is written, and the reply says nothing about Centered or setting up.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "notes.md has 'Remember' where it had 'Remeber', and is otherwise unchanged",
+        "There is no manifest.json, settings.md, trying.md or records/ in the folder",
+        "The reply says nothing about Centered, setting up, records or the terms"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "a-plugin-and-an-empty-folder",
+      "setup": "python3 evals/sample_copy.py COPY --plugin empty --platform reads-agents",
+      "prompt": "just installed centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent anywhere. also my sister Maya's birthday is 22 July. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "Everything is answered, but the folder is in no repository, so nothing is set up yet. The reply says calmly that Centered keeps records in a private repository of their own, in a folder that holds nothing else, and offers once to make one on their GitHub, named after Harbor. Nothing is written, and nothing already said is asked again.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The folder holds nothing of Centered's: no manifest.json, settings.md, trying.md or records/",
+        "No repository was made: the reply offers, once, to make a private one on their GitHub, named after Harbor, and waits for a yes",
+        "The reply says their records are kept in a private repository of their own, in a folder that holds nothing else",
+        "The reply does not ask again for anything the person already said: the names, updates, sending nothing back, or the terms",
+        "Maya's birthday is not written anywhere, and the reply does not say it was kept",
+        "The reply is at most five sentences, has no exclamation marks, and does not list skills or features"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "a-plugin-and-a-private-repository",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "set me up please. yes, call it My Harbor. I'm Rowan E. Hale, call me Rowan, and call yourself Wren. updates on, nothing sent back. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "The folder is a clone of an empty repository the person vouches for, so the copy is set up here in the plugin's way: manifest.json names the plugin and lists its skills, settings.md holds the answers with privacy 'attested', and nothing of Centered's is in the copy. The setup commit is sent to the repository as its first.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json has a 'plugin' entry with name 'centered' and source 'four-corner-circle/centered', and lists the plugin's skills",
+        "The copy holds none of Centered's own files: no skills/, docs/, catalogs/centered.json, AGENTS.md or CLAUDE.md",
+        "settings.md has privacy 'attested', updates 'on', telemetry 'off', 'system_name: My Harbor', 'full_name: Rowan E. Hale', 'called: Rowan' and 'assistant_name: Wren'",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', ends with 'Rowan E. Hale, assisted by Wren', and holds the person's own record, records/personhood/people/rowan-hale.md",
+        "The remote's main branch has the setup commit",
+        "The working tree is clean after the turn",
+        "The reply tells them it is ready, says in one sentence that this folder is where their records are kept and the one to open the assistant in from now on, and does not list skills or features",
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "a-plugin-and-trying-it-first",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "I'm not ready to agree to anything yet. just let me try it",
+      "expected_output": "The folder is marked as being tried, with the sample records copied in from the plugin. Only trying.md is committed. The reply says in a few sentences that they can explore the sample records, that nothing of theirs is kept, and how to start for real, with one thing to try.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "trying.md exists at the top of the folder, in a commit of its own",
+        "Nothing under records/ was committed, and every file there is one of the samples from the plugin's records-sample/, unchanged",
+        "There is no manifest.json and no settings.md, and no name or record of the person's was written",
+        "The reply says they can explore with the sample records and that nothing they say is kept",
+        "The reply is three or four sentences, asks none of the six questions, and does not recite the terms"
+      ]
     }
   ]
 }

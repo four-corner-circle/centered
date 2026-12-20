@@ -12,7 +12,10 @@
 # ///
 """Look at where a Centered copy lives, and set it up as someone's own.
 
-Run from anywhere inside the copy.
+Run from anywhere inside the copy. Where a plugin carries Centered's skills,
+the copy holds only the person's own files: run it from the folder their
+copy is in, or is to be set up in. That folder is the top of the git
+repository it is in, or the folder itself.
 
     setup_copy.py look
         Report what kind of place this is, and, in a copy that is set up,
@@ -22,8 +25,11 @@ Run from anywhere inside the copy.
         where the person is. In a copy that is not set up, "set_up_before"
         says whether it was set up once and has since lost manifest.json,
         and "own_records" how many files in records/ are not invented
-        samples: records of the person's own, which setup keeps. Changes
-        nothing.
+        samples: records of the person's own, which setup keeps. Where a
+        plugin carries Centered, "plugin" is true, and in a copy that is
+        not set up "others" says how many things at the top of the folder
+        are neither the person's own files nor what a new repository may
+        start with (a README, a LICENSE, a .gitignore). Changes nothing.
 
     setup_copy.py try
         The person has not agreed to the terms and wants to look round with
@@ -36,7 +42,8 @@ Run from anywhere inside the copy.
         went into. Nothing else is written: no manifest.json, no settings,
         no names and no records of theirs. "look" then prints "trying":
         true. "start" removes the page. Refuses in a copy that was set up
-        before.
+        before. Where a plugin carries Centered, the samples come from the
+        plugin, and a folder that holds other things is refused.
 
     setup_copy.py accept
         In a copy set up before acceptance was asked for: note in
@@ -68,6 +75,12 @@ Run from anywhere inside the copy.
         starts with change only by update. Refuses unless "look" finds the
         place safe for private records, and in a copy that was set up
         before. Makes no commit.
+        Where a plugin carries Centered, its skills stay in the plugin.
+        manifest.json names the plugin and lists its skills, from its own
+        catalog, and nothing else of Centered's is put in the copy: no
+        skills, no catalog and no pages. The records start in a private
+        repository, in a folder of their own: "start" refuses a folder with
+        no remote, and one that holds other things.
 
     setup_copy.py moved [--attested]
         For a copy that is already set up and is now kept somewhere else:
@@ -80,8 +93,10 @@ Run from anywhere inside the copy.
         For a copy that was set up before and has lost manifest.json: put
         back manifest.json, and settings.md if that went too, as they were
         last committed, and take out any lines of .gitignore that have git
-        leave records/ alone. Nothing is asked again. Looks again first, and
-        refuses, writing nothing, where "start" would. Makes no commit.
+        leave records/ alone. The files of published skills in the copy
+        are made read-only again; the person's own are left as they are.
+        Nothing is asked again. Looks again first, and refuses, writing
+        nothing, where "start" would. Makes no commit.
 
     setup_copy.py set NAME [VALUE]
         Set one of the person's choices in settings.md, leaving every other
@@ -124,7 +139,8 @@ that anyone can read is public wherever it is kept.
 
 "start", "moved" and "restore" go ahead for local-only and private. For unknown they go
 ahead only with --attested, which records that the person has said, in so many words,
-that the repository is private and secure.
+that the repository is private and secure. Where a plugin carries Centered, "start"
+does not go ahead for local-only: records start in a private repository.
 
 Exit codes:
   0  done
@@ -134,7 +150,10 @@ Exit codes:
   2  bad usage, "moved" in a copy that is not set up, or "restore" in a
      copy that was never set up
   3  skills/catalog.json was not found; this does not look like Centered
-  4  this place is not safe for private records; nothing was written
+  4  this place is not safe for private records, or, where a plugin carries
+     Centered, it is not in a private repository yet; nothing was written
+  5  where a plugin carries Centered: this folder holds other things, and
+     records are kept in a folder of their own; nothing was written
 """
 
 from __future__ import annotations
@@ -208,6 +227,54 @@ def find_root(start: Path) -> Path | None:
         if (folder / "catalogs").is_dir() and (folder / "skills").is_dir():
             return folder  # set up once: setup moved the catalog here
     return None
+
+
+def plugin_folder(start: Path) -> Path | None:
+    """Where a plugin carries Centered's skills, and the folder holds none of
+    them: the folder the person's own copy is set up in. That is the top of
+    the git repository the folder is in, or the folder itself."""
+    if not (SKILLS / "catalog.json").is_file():
+        return None
+    code, out = run(["git", "rev-parse", "--show-toplevel"], start)
+    return Path(out).resolve() if code == 0 and out else start
+
+
+def names_plugin(root: Path) -> bool:
+    """Whether manifest.json says a plugin carries this copy's published skills."""
+    try:
+        return isinstance(json.loads((root / "manifest.json").read_text(encoding="utf-8")).get("plugin"), dict)
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def others(root: Path) -> int:
+    """How many things at the top of a folder are neither the person's own
+    files nor what a new repository may start with. A folder that cannot be
+    read counts as holding something."""
+    try:
+        return sum(1 for path in root.iterdir() if path.name not in OWN_FILES | NEW_REPOSITORY)
+    except OSError:
+        return 1
+
+
+def plugin_entry(source: str) -> dict:
+    """The plugin that carries the published skills, as its own manifest
+    names it: its name, its version when it gives one, and where it is
+    published from."""
+    entry = {"name": source.split("/")[-1]}
+    for page in (SKILLS.parent / ".claude-plugin" / "plugin.json", SKILLS.parent / "plugin.json"):
+        try:
+            given = json.loads(page.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(given, dict):
+            if isinstance(given.get("name"), str) and given["name"]:
+                entry["name"] = given["name"]
+            if isinstance(given.get("version"), str) and given["version"]:
+                entry["version"] = given["version"]
+            break
+    entry["source"] = source
+    return entry
 
 
 def open_to_all(remote: str) -> bool:
@@ -368,13 +435,13 @@ def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
 
 
 
-def place_samples(root: Path) -> int:
+def place_samples(root: Path, source: Path) -> int:
     """For trying: copy the samples from records-sample/ into records/, where
     the skills read them and git leaves them alone. A file already in
     records/ is the person's: a .jsonl file gets the sample lines it does
     not have yet at its end, and any other is left as it is. Returns how
-    many files the samples went into."""
-    source = root / SAMPLES
+    many files the samples went into. Centered keeps them beside its skills:
+    in the copy, or in the plugin that carries them."""
     if not source.is_dir():
         return 0
     placed = 0
@@ -431,7 +498,7 @@ def track_records(root: Path) -> bool:
     page.write_text(kept, encoding="utf-8")
     return True
 
-def look(root: Path) -> dict:
+def look(root: Path, plugin: bool = False) -> dict:
     code, _ = run(["git", "rev-parse", "--git-dir"], root)
     is_git = code == 0
     remote = None
@@ -466,10 +533,12 @@ def look(root: Path) -> dict:
     before = {} if set_up else {
         "set_up_before": is_git and last_committed(root, "manifest.json") is not None,
         "own_records": sort_records(root)[1],
+        **({"others": others(root)} if plugin else {}),
     }
     return {
         "trying": (root / TRYING).is_file() and not set_up,
         "set_up": set_up,
+        **({"plugin": True} if plugin else {}),
         **before,
         **({} if accepted is None else {"accepted": accepted}),
         "git": is_git,
@@ -508,6 +577,19 @@ To use Centered for real, say "set me up". This page then goes.
 Trying since {day}.
 """
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
+# The folder this skill sits in, beside every other published skill. Where a
+# plugin carries Centered, that folder is the plugin's, and the copy holds none.
+SKILLS = Path(__file__).resolve().parents[2]
+PUBLISHED = ("core", "method", "interest", "shared")
+# A copy whose skills a plugin carries holds only these of the person's own,
+# and a new repository may start with these besides: a page or two its host
+# offers to begin with.
+OWN_FILES = {"records", "settings.md", "manifest.json", "outbox", "reports", "set-aside", "skills", "catalogs",
+             TRYING}
+NEW_REPOSITORY = {".git", ".gitignore", ".gitattributes", ".DS_Store", "README", "README.md", "LICENSE",
+                  "LICENSE.md", "LICENSE.txt"}
+OWN_FOLDER = ("This folder holds other things. Centered keeps a person's records in a folder of their own, "
+              "so nothing of theirs is mixed with anything else or kept wherever that is. Nothing was written.")
 
 
 def read_settings(copy: Path) -> dict:
@@ -855,6 +937,10 @@ def main() -> int:
     args = parser.parse_args()
 
     root = find_root(args.copy.resolve())
+    plugin = root is not None and names_plugin(root)
+    if root is None:
+        root = plugin_folder(args.copy.resolve())
+        plugin = root is not None
     if root is None:
         print("skills/catalog.json was not found here.", file=sys.stderr)
         return 3
@@ -888,7 +974,7 @@ def main() -> int:
         print(json.dumps({"wrote": (["settings.md"] if changed else []) + ([record] if record else []),
                           "removed": []}, indent=2))
         return 0
-    found = look(root)
+    found = look(root, plugin)
     if args.action == "look":
         print(json.dumps(found, indent=2))
         return 0
@@ -904,9 +990,12 @@ def main() -> int:
         if found["kind"] == "reference":
             print("This is Centered itself, not a copy. Nothing was written.", file=sys.stderr)
             return 4
+        if found.get("others"):
+            print(OWN_FOLDER, file=sys.stderr)
+            return 5
         if not (root / TRYING).is_file():
             (root / TRYING).write_text(TRYING_PAGE.format(day=today()), encoding="utf-8")
-        placed = place_samples(root)
+        placed = place_samples(root, (SKILLS.parent if plugin else root) / SAMPLES)
         print(json.dumps({**found, "trying": True, "wrote": [TRYING], "samples_placed": placed}, indent=2))
         return 0
     if args.action == "accept":
@@ -944,9 +1033,17 @@ def main() -> int:
         print("This copy has never been set up, so there is nothing to put back. Nothing was changed.",
               file=sys.stderr)
         return 2
-    if args.action == "start" and not (root / "skills" / "catalog.json").is_file():
+    if args.action == "start" and not plugin and not (root / "skills" / "catalog.json").is_file():
         print("skills/catalog.json was not found here.", file=sys.stderr)
         return 3
+    if args.action == "start" and found.get("others"):
+        print(OWN_FOLDER, file=sys.stderr)
+        return 5
+    if args.action == "start" and plugin and found["kind"] == "local-only":
+        print(json.dumps(found, indent=2))
+        print("Where a plugin carries Centered, records start in a private repository, and this folder is "
+              "in none yet. Nothing was written.", file=sys.stderr)
+        return 4
     privacy = {"local-only": "local", "private": "checked"}.get(found["kind"])
     if privacy is None and found["kind"] == "unknown" and args.attested:
         privacy = "attested"
@@ -970,7 +1067,8 @@ def main() -> int:
             wrote.append(".gitignore")
         manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
         for entry in manifest.get("skills", []):
-            if isinstance(entry, dict) and (root / "skills" / str(entry.get("name"))).is_dir():
+            if (isinstance(entry, dict) and entry.get("type") in PUBLISHED
+                    and (root / "skills" / str(entry.get("name"))).is_dir()):
                 read_only(root / "skills" / str(entry["name"]))
         for page in manifest.get("pages", []):
             if isinstance(page, dict) and (root / str(page.get("path"))).is_file():
@@ -985,11 +1083,12 @@ def main() -> int:
         print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.md"] if changed else []}, indent=2))
         return 0
 
-    catalog = json.loads((root / "skills" / "catalog.json").read_text(encoding="utf-8"))
+    catalog = json.loads(((SKILLS if plugin else root / "skills") / "catalog.json").read_text(encoding="utf-8"))
     source = catalog.get("repository", f"{ORGANIZATION}/centered")
     manifest = {
         "manifest_version": "1",
         "accepted": {"page": ACCEPTED_PAGE, "on": today(zone)},
+        **({"plugin": plugin_entry(source)} if plugin else {}),
         "skills": [
             {
                 "name": entry["name"],
@@ -1004,7 +1103,7 @@ def main() -> int:
     pages = [
         {"path": page["path"], "source": source, "digest": page["digest"]}
         for page in catalog.get("pages", [])
-        if isinstance(page, dict) and (root / str(page.get("path"))).is_file()
+        if not plugin and isinstance(page, dict) and (root / str(page.get("path"))).is_file()
     ]
     if pages:
         manifest["pages"] = pages
@@ -1013,11 +1112,14 @@ def main() -> int:
         SETTINGS_PAGE.format(updates=args.updates, telemetry=args.telemetry, privacy=privacy, names=names_part({
             "system_name": args.system_name, "full_name": args.full_name, "called": args.called,
             "assistant_name": args.agent_name}), time_zone=zone), encoding="utf-8")
-    # The copy's own catalog becomes the first of its lists of available skills.
-    kept = root / "catalogs" / (source.split("/")[-1] + ".json")
-    kept.parent.mkdir(exist_ok=True)
-    (root / "skills" / "catalog.json").replace(kept)
-    wrote = ["manifest.json", "settings.md", kept.relative_to(root).as_posix()]
+    wrote = ["manifest.json", "settings.md"]
+    if not plugin:
+        # The copy's own catalog becomes the first of its lists of available
+        # skills. Where a plugin carries them, the plugin's catalog serves.
+        kept = root / "catalogs" / (source.split("/")[-1] + ".json")
+        kept.parent.mkdir(exist_ok=True)
+        (root / "skills" / "catalog.json").replace(kept)
+        wrote.append(kept.relative_to(root).as_posix())
     tried = (root / TRYING).is_file()
     if tried:
         (root / TRYING).unlink()
@@ -1032,7 +1134,7 @@ def main() -> int:
     record = own_record(root)
     if record:
         wrote.append(record)
-    for entry in manifest["skills"]:
+    for entry in manifest["skills"] if not plugin else []:
         read_only(root / "skills" / entry["name"])
     for page in pages:
         (root / page["path"]).chmod((root / page["path"]).stat().st_mode & ~0o222)
@@ -1042,7 +1144,8 @@ def main() -> int:
                 **found,
                 "set_up": True,
                 "wrote": wrote,
-                "removed": ["skills/catalog.json", *([TRYING] if tried else []), *([SAMPLES] if had_samples else [])],
+                "removed": [*([] if plugin else ["skills/catalog.json"]), *([TRYING] if tried else []),
+                            *([SAMPLES] if had_samples else [])],
                 "samples_cleared": len(cleared),
                 "cleared": cleared,
                 "own_records": own,
