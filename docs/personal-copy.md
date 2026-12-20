@@ -50,6 +50,7 @@ copy of the template.
 | `catalogs/` | `centered.json`, the latest list of published skills this copy has seen. It is how a copy can tell what has been published since. Only in a copy of the template: beside the plugin, the plugin's own list serves. | The `skill-updates` skill. |
 | `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. It is how Centered avoids building what is already there. It never leaves the copy. | The `native-skill-discovery` skill. |
 | `skills/` | Beside the plugin, only the person's own user skills. In a copy of the template, every published skill from the start as well, and those published since as updates bring them; every skill but a user skill is read-only there. | Updates, and the person's own user skills. |
+| `.claude/commands/centered/`, `.agents/skills/` | The commands that call a skill by its name: `/centered:circle` and the like in Claude Code, and in most other apps `/circle`, `$circle` or `@circle`, as the app has it. See [Calling a skill by its name](skills.md#calling-a-skill-by-its-name). Each only says which skill to read and follow. In a copy of the template every skill on the list has one; beside the plugin, which gives the app its core and method skills itself, the interest and shared skills on the list have one, and the person's own. | Written from `manifest.json` by the scripts that change it, and put right by the checkup. Never by hand. |
 | `records/` | Everything the person has told Centered. Before setup, git leaves it out, and while the person is trying Centered it holds the invented samples; setup clears them, and from then on git keeps it. | The person, by talking. |
 | `set-aside/` | Present only if a published skill, or one of the pages that come with the copy, was changed by hand: one plain file for each such change, showing what was changed, kept when the skill or page was put back as published. A file leaves once the change has become a skill or a standing instruction of the person's own, or they say it does not matter. | The `skill-updates` skill. |
 | `outbox/` | Present only while something is queued for the people who make Centered: a fault in a skill, an idea, a comment, or a change the person made to a published skill. One plain file for each, holding exactly what will be posted and nothing from their records. A file is here only once the person has seen it and said yes, and leaves when it is posted. Drafts are in `reports/drafts/`, what went is in `reports/sent/` with where it is, and what they decided against is in `reports/not-sent/`. [`issues.md`](issues.md) has the whole path. | The `outbox` skill, and `skill-updates` for an offered change. |
@@ -57,7 +58,7 @@ copy of the template.
 | `reports/improvement/` | Improvement reports, if the person agreed to send them: one plain file for each, holding exactly what was or would be sent. [`usage-report.md`](usage-report.md) shows an invented one. | The `improvement-reports` skill. |
 
 The published repositories have none of `manifest.json`, `settings.md`,
-`catalogs/` or `reports/`.
+`catalogs/`, `reports/` or the commands.
 
 The person has a record of their own in `records/personhood/people/`,
 like everyone they know, found by `to_me: [myself]`. It holds the lasting
