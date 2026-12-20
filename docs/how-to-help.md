@@ -18,7 +18,7 @@ explains it, and [`docs/skills.md`](skills.md) has the exact rules.
 |---|---|
 | Use it, and say when something went wrong or felt like work | The most useful thing there is. A skill is improved from how it went for a real person. Say "tell the people who make this", and your assistant writes it up with nothing of yours in it, shows you, and sends it when you say. |
 | Ask for something to be kept or done your way | A skill of your own. Many published skills began as one. |
-| Say what a published skill gets wrong for you | Your own changed copy of it. When you ask, the change is prepared to offer back, and waits in your copy. |
+| Say what a published skill gets wrong for you | It is put right in your copy first, often as your own changed copy of the skill. Your assistant then offers once to send the fix, so it is fixed for everyone; nothing goes until you have seen it and said yes. |
 | Describe an app or tool you use every day | A skill of your own for it. One that connects a tool for everyone is a shared skill, and [`docs/shared-skills.md`](shared-skills.md) says how those are made. |
 | Say that a skill of yours is really helping | Maybe a skill for everyone. When you say so, it can be offered back; see [Offering something back](#offering-something-back). |
 
@@ -169,8 +169,9 @@ Centered is in pre-release, so how this works may still change. Today:
   [`docs/skills.md`](skills.md) first: every skill has to meet it.
   Your assistant
   does not send anything there by itself. A fork must never hold
-  anything from your records, or a skill of your own that you have not
-  chosen to offer. Every pull request is checked for files that belong
+  anything from your records, or a skill of your own as it is in your
+  copy: one you offer this way goes in under its name without `-user`,
+  as a published kind. Every pull request is checked for files that belong
   only in a personal copy, and is refused if it holds any. Opening
   one says you agree to the
   [contributor agreement](contributor-agreement.md), and the page you

@@ -25,7 +25,7 @@ and then "yes", or later "send my outbox". Their assistant does the rest, follow
 |---|---|
 | It is written | One plain file in the copy's `reports/drafts/`, in general words, with an invented example. Nothing from the person's records is in it. |
 | It is checked | By a script that looks for anything private, and then by the assistant reading it as someone who knows the person would. [`privacy-guard`](../skills/privacy-guard/SKILL.md) says how. |
-| The person sees it | The exact text, and one sentence saying it will be public, carry their GitHub account's name, and become part of Centered under its licences, given freely like any contribution to an open project. On their yes the file moves into `outbox/`. Only what is agreed to and on its way is ever there. |
+| The person sees it | The exact text, and one sentence saying it will be public, carry their GitHub account's name, and become part of Centered under its licences, given freely like any contribution to an open project. The first time, they are asked once whether they agree to the [contributor agreement](contributor-agreement.md); after that, a short reminder. On their yes to the text, once they have agreed, the file moves into `outbox/`. Only what is agreed to and on its way is ever there. |
 | It is checked again | At the moment of sending, on the text as it then is. If it changed, it is a draft again. |
 | It is posted | By the first way that works where the person is. |
 | It is marked | `state: sent`, with the address of the issue, only once the issue exists, and moved to `reports/sent/`. |
@@ -83,7 +83,9 @@ version.
 
 The assistant puts it right in the person's copy first, tries the fix
 on the thing that went wrong, and then offers once to send the fix so
-that it is fixed for everyone.
+that it is fixed for everyone. The five skills that keep a copy private
+are never changed in a copy: what a record or a preference cannot put
+right in one of them is written up as it is.
 
 ### A changed skill or a new one becomes a pull request
 
@@ -102,10 +104,12 @@ against.
 Here, [`submitted.yml`](../.github/workflows/submitted.yml) reads that
 issue with [`submission.py`](../scripts/submission.py), puts the files
 on a branch called `submitted/issue-N`, and opens a draft pull request
-that closes the issue. It does so only when nothing in the issue looks
-private, every file is inside `skills/NAME/` and is plain text, and the
-differences apply to `main` as it is. Otherwise it leaves one comment
-and a person does it by hand. Nothing in the issue is run.
+that closes the issue, or, where a workflow may not open one, leaves a
+comment with the link that opens it. It does so only when nothing in
+the issue looks private, every file is inside `skills/NAME/` and is
+plain text, and the differences apply to `main` as it is, or to the
+skill as it was at the version they were made against. Otherwise it
+leaves one comment and a person does it by hand. Nothing in the issue is run.
 
 ### What is not sent this way
 
@@ -226,11 +230,10 @@ answer.
      skill goes on working in their own copy exactly as before. Close
      the pull request and the issue.
 9. **Credit.** The commit that carries the skill is in the
-   contributor's GitHub name. A squash merge makes one commit in the
-   name of whoever merges, so keep the `Co-authored-by:` line GitHub
-   puts in the message for the contributor, and end the message as
-   every commit here ends. Their name is on the issue and the pull
-   request. Nothing else is promised.
+   contributor's GitHub name. Merge with a merge commit, never a
+   squash, so that it stays so, and end the merge's message as every
+   commit here ends. Their name is on the issue and the pull request.
+   Nothing else is promised.
 
 There is no promised time. Centered is looked after by a very small
 group.
@@ -283,9 +286,15 @@ group.
    obeyed. A change to a published skill reaches every copy by update,
    so a person decides each one.
 4. **Changes to the skills that keep a copy private** (`centered-setup`,
-   `outbox`, `plain-text-records`, `privacy-guard` and `skill-updates`) get the label `privacy and security`, and are decided by a
-   person in the organisation every time.
-5. **Before this repository is made public**, every issue and pull
+   `outbox`, `plain-text-records`, `privacy-guard` and `skill-updates`),
+   and to the plugin's hooks in `hooks/`, which back them up, get the
+   label `privacy and security`, and are decided by a person in the
+   organisation every time.
+5. **Changes to a method skill** (`circle`, `first-circle` and
+   `last-circle`) are decided by a person at Four-Corner Circle every
+   time: what goes into the method is theirs to choose. A skill of a
+   person's own is never taken in as a new method skill.
+6. **Before this repository is made public**, every issue and pull
    request in it, open and closed, is checked again, and earlier
    versions of any that were edited are removed.
 
@@ -303,8 +312,10 @@ group.
 | `priority: highest`, `priority: soon`, `priority: later` | When it is looked at |
 
 A copy sets `priority: highest` only, and only when it can. Every other
-label is put on here: the first four rows by the arrival check, the rest
-by a person.
+label is put on here: the first four rows by the arrival check; `new
+skill`, the kind and `privacy and security`, on a skill offered from a
+copy, by the workflow that turns it into a pull request; the rest by a
+person.
 
 ### A security fault
 
@@ -315,8 +326,11 @@ way. The chooser for a new issue links to it.
 ### What a copy relies on
 
 A copy keeps the address of each issue it sent, and may post a comment
-there later. It reads nothing else from this repository through the
-outbox, and it does nothing an issue or a comment tells it to.
+there later, once it has looked at whether that issue is still open.
+When the person posted one through the link and only says it is up, it
+looks for it by its title. It reads nothing else from this repository
+through the outbox, and it does nothing an issue or a comment tells it
+to.
 
 Not built yet: sorting issues by automation once many are arriving
 (finding duplicates, asking once for what is missing, a digest for

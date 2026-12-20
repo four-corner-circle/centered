@@ -99,11 +99,14 @@ A published interest has the same parts, with its plain name (no
 `-user`), `centered-type: interest`, and the license line every
 published skill carries.
 
-A published interest is written as an **interest template**: one skill
-for one or any number of the person's interests of one kind, each in a folder
-of its own named in their words, each folder's `about.md` holding
-`template: <the skill>`, with the skill's own name for the folder
-when they have no word of their own. `collecting` is the example: stamps and coins
-are two interests to the person, kept the same way. A small skill of
-the person's own for one of them (`stamps-user`) is named for that
-folder and comes first there; the other folders stay with the template.
+A published interest for things a person has or does, such as
+collecting, crafts or trains, is written as an **interest template**:
+one skill for one or any number of the person's interests of one kind,
+each in a folder of its own named in their words, each folder's
+`about.md` holding `template: <the skill>`, with the skill's own name
+for the folder when they have no word of their own. `collecting` is the
+example: stamps and coins are two interests to the person, kept the same
+way. A small skill of the person's own for one of them (`stamps-user`)
+is named for that folder and comes first there; the other folders stay
+with the template. Some published interests, such as food, tasks and
+plans, keep one folder of their own instead.

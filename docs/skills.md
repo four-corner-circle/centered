@@ -77,6 +77,7 @@ Every file is plain text that standard tools can read and git can diff:
 - Python (`.py`)
 - YAML (`.yml`) and the owners list (`CODEOWNERS`), only for the settings
   GitHub reads from `.github/`, and never in a skill or a record
+- git's own list of what is never committed, `.gitignore`
 
 No binary files: no databases, spreadsheets, word-processor documents,
 images or archives.
@@ -113,8 +114,9 @@ A published skill that overrides or enhances another does not have to
 share its name. Where it otherwise would, add its own kind to the end:
 `-shared`, `-interest` or `-method`.
 
-A skill of a person's own always ends in `-user`, so that it is seen at a
-glance to be theirs and can never clash with a skill published later. No
+A skill of a person's own always ends in `-user`, or in `-user-pref`
+when it holds their preferences, so that it is seen at a glance to be
+theirs and can never clash with a skill published later. No
 published skill has a name that ends in `-user` or `-user-pref`. The name
 also says which of three things it is:
 
@@ -176,9 +178,10 @@ When more than one skill could apply, the one higher in the order is used.
 
 - A skill may **override** only skills below its own kind. It is then used
   in their place.
-- A skill may **enhance** skills below its own kind, and published skills
-  of its own kind. It is then used together with them, and never without
-  them.
+- A skill may **enhance** skills below its own kind, and skills of its
+  own kind: a published skill other published skills, and a skill of the
+  person's own other skills of theirs. It is then used together with
+  them, and never without them.
 
 It says so with `centered-overrides` or `centered-enhances`.
 `scripts/build_catalog.py` checks both rules for every published skill.
@@ -193,7 +196,7 @@ What goes into the method is for Four-Corner Circle to choose: a skill of
 a person's own is never offered as a new method skill, and a change
 offered to one is taken in only when a person at Four-Corner Circle
 chooses to include it. A person can still have their own copy of one, as
-of any published skill.
+of any published skill but the five that keep a copy private (below).
 
 Published skills, of every kind but `user`, never change in a person's
 copy. With the plugin, the way we recommend, they are not in the copy at
@@ -240,10 +243,13 @@ theirs to change.
   published skill say the same, because the change was taken up or was
   undone, the copy is removed and the published skill is used again. The
   copy's history stays in git.
-- **Offering the change to Centered is the person's to bring up.** When
-  they do, what the copy changes is written to `reports/drafts/` and checked for
-  anything private. It is queued and sent on their yes, as the `outbox` skill
-  describes. Until then nothing about it leaves the copy.
+- **Offering the change to Centered is the person's to bring up**, with
+  one exception: when the copy was made to put right a fault, they are
+  asked once, in the turn where the fix works, whether to send it, as
+  `outbox` describes. When they want to offer it, what the copy changes
+  is written to `reports/drafts/` and checked for anything private. It is
+  queued and sent on their yes. Until then nothing about it leaves the
+  copy.
 - **Five skills are never copied**: `centered-setup`, `outbox`,
   `plain-text-records`, `privacy-guard` and `skill-updates`. They keep a
   copy private and in step, so they are only ever used as published. A
@@ -334,9 +340,10 @@ Scripts are Python. A script:
   A skill beside it is not always one the person has, either, so before
   it runs a script of a skill that is not core, it looks for that skill
   in `manifest.json`. `scripts/build_catalog.py` checks for both;
-- when it lists kinds of skill, lists every published kind, with `user`
-  or without it, so that no kind is left out when one is added.
-  `scripts/build_catalog.py` finds every such list;
+- when it lists every kind of skill, lists every published kind, with
+  `user` or without it, so that no kind is left out when one is added.
+  `scripts/build_catalog.py` checks every list of kinds that names
+  `core`;
 - uses only the fields of `manifest.json` that
   [The catalog and the manifest](catalog-and-manifest.md#the-manifest)
   describes. A script that needs a new one adds it there in the same

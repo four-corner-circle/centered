@@ -6,7 +6,8 @@ page adds what is particular to shared skills.
 ## What a shared skill is
 
 A shared skill connects Centered to a tool the person already uses. Its
-skills have `centered-type: shared`.
+skills have `centered-type: shared`. None is published yet: the first
+are still drafts.
 
 Talking with Centered is always enough by itself. A tool is there for a
 person who also wants to see or change the same things somewhere else.
@@ -101,17 +102,20 @@ person's own skill is built from.
 
 ## A person's own way
 
-What a person settles about a tool is kept as their own skill for it, a
-user skill that builds on the shared one. It says how they use the tool:
-which parts are kept in step, and the rule for each.
+What a person settles about a tool is kept as their preference for its
+shared skill, such as `tasks-todoist-user-pref`, which builds on it. It
+says how they use the tool: which parts are kept in step, and the rule
+for each.
 
 It holds nothing private. The tool's own ids, the link between a record
 and its item in the tool, and the person's own words stay in their
 records.
 
-That is what lets a person offer their way of using a tool to others. A
-skill offered to Centered arrives without anything private in it,
-and a person at Four-Corner Circle decides whether it is included.
+A preference is the person's own way, and is never offered. Their own
+skill for a tool nobody has written a shared skill for, built from the
+general one, can be offered to others: it arrives without anything
+private in it, and a person at Four-Corner Circle decides whether it is
+included.
 
 ## Private data
 

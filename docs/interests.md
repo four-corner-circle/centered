@@ -16,13 +16,13 @@ skill never adds or removes records.
 ## An interest of your own: the same start for everyone
 
 Any interest starts the same way, with no skill written for it. One
-person collects coins and another collects stamps, and what each needs
-at first is identical: a folder for the interest, a page for each thing
-in it, and a dated log of what happened. The `plain-text-records` skill
+person keeps houseplants and another keeps bees, and what each needs at
+first is identical: a folder for the interest, a page for each thing in
+it, and a dated log of what happened. The `plain-text-records` skill
 gives every new interest that shape the moment it is first mentioned.
-That shared start is the interest template. It is enough for most
-interests, for as long as the person has them. When a skill is made for
-one, it starts from the same template, written out in
+That same start is enough for most interests, for as long as the person
+has them. When a skill is made for one, it starts from the same parts,
+written out in
 [`skills/skill-maker/references/an-interest-skill.md`](../skills/skill-maker/references/an-interest-skill.md):
 what the interest is to them, the things in it, what happens in it, the
 people and places linked to it, its dates, and whether it is private or
@@ -30,13 +30,15 @@ only theirs. A published interest has the same parts, so the same
 questions get the same answers in every interest.
 
 ```
-records/interests/stamps/
-├── stamps/        one page per stamp, or album, or set
+records/interests/houseplants/
+├── plants/        one page per plant
 └── log/           what happened, and when
 ```
 
-Nothing has to be chosen or set up. The person says "picked up a 1935
-Silver Jubilee set today" and it is kept.
+Nothing has to be chosen or set up. The person says "got a fern for the
+bathroom today" and it is kept. Where a published interest template
+fits, such as `collecting` for a first stamp, the interest is kept its
+way from the start, as below.
 
 ## Interest templates: one skill, many interests
 
@@ -65,11 +67,14 @@ and kept the same way as `stamps/`. So any assistant reading the copy
 knows which skill keeps which folder: the skill named for the folder,
 if there is one, and otherwise the template its `about.md` names.
 
-Every published interest is written as a template, so the person never
-has to fit their interest to the skill. One person keeps a single
+A published interest for things a person has or does, such as
+collecting, crafts or trains, is written as a template, so the person
+never has to fit their interest to the skill. One person keeps a single
 `trains/`; another keeps `model-railway/` and `trainspotting/`; someone
 with a thousand coins may keep `british-coins/` and `world-coins/`.
-One folder or many is theirs, and it can change at any time.
+One folder or many is theirs, and it can change at any time. Some
+published interests, such as food, tasks and plans, keep one folder of
+their own instead.
 
 ### From an interest to a special interest
 
