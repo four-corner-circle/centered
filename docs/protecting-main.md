@@ -106,7 +106,8 @@ sending it is agreeing, as the
 change once there is more than one maintainer; until then it names who
 is asked to look. It lists the five skills that keep a copy private and
 in step, the plugin's manifests and hooks, the pages an assistant reads
-first, the licences and terms, the 4C² logo, and the checks themselves.
+first, the licences, the terms and the privacy policy, the 4C² logo,
+and the checks themselves.
 
 ## The rules on main
 
