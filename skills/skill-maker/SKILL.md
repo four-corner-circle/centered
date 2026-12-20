@@ -3,7 +3,7 @@ name: skill-maker
 description: Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on ("always put how I met them first", "can you keep my bakes the same way each time", "make me something for tracking X"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.7"
+  version: "0.8.0"
   centered-type: core
 ---
 
@@ -152,7 +152,8 @@ one is added.
 
    Exit code 0 means it is in `manifest.json`. Code 3 means it found
    problems and changed nothing: fix what it lists and run it again.
-5. **Commit** the skill folder and `manifest.json`:
+5. **Commit** the skill folder, `manifest.json`, and the files of the
+   commands it lists under `commands`, which call each skill by its name:
 
    ```
    skills: make sourdough-bakes-user
@@ -160,7 +161,7 @@ one is added.
    Asked for bakes to be kept the same way each time. Nothing installed
    or available covers baking.
 
-   Skill: skill-maker 0.7.7
+   Skill: skill-maker 0.8.0
 
    <their full name>, assisted by <your name>
    ```
@@ -247,14 +248,15 @@ they say they mean to offer the change back to Centered.
    with.
 3. **Check it:** `python3 scripts/new_skill.py check
    tasks-user`.
-4. **Commit** the copy and `manifest.json`:
+4. **Commit** the copy, `manifest.json`, and the files `copy` listed
+   under `commands`:
 
    ```
    skills: change tasks-user
 
    A task with no day now sorts after the ones that have one.
 
-   Skill: skill-maker 0.7.7
+   Skill: skill-maker 0.8.0
 
    <their full name>, assisted by <your name>
    ```
@@ -299,7 +301,7 @@ sentence and the usual one are the whole reply:
 A user skill is theirs to change. Edit it in place, raise its version
 (patch for wording, minor for something new, major when its records change
 shape), run `register` again, and commit as `skills: change <name>` with a
-line on what changed. A copy of a whole skill is the one exception: its
+line on what changed, with any files it lists under `commands`. A copy of a whole skill is the one exception: its
 version stays as it is, as above.
 
 ## What to say
