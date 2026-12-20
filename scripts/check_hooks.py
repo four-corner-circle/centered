@@ -15,7 +15,8 @@ format asks for. The session-start hook speaks only in a copy of Centered,
 or in a folder that could become one, names the skills on the person's list
 that the app does not list, and never fails a conversation. The
 privacy guard refuses what it is meant to and lets the rest through, in a
-copy and nowhere else, in both formats.
+copy and nowhere else, in both formats, and lets through every shell block
+Centered's own pages show.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -23,7 +24,9 @@ Exit codes: 0 when all is well, 1 when something is not.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -144,34 +147,57 @@ def session_start(made: dict[str, Path]) -> None:
 REFUSED = {
     "public": [
         "gh repo edit --visibility public",
+        "gh repo edit --visibility PUBLIC",
         "gh repo edit me/my-harbor --visibility=public --accept-visibility-change-consequences",
         "gh repo create my-harbor --public --source . --push",
         "gh api -X PATCH repos/me/my-harbor -F private=false",
         "gh api -X PATCH repos/me/my-harbor -f visibility=public",
+        "gh api -X PATCH repos/me/my-harbor --input - <<'EOF'\n{\"private\": false}\nEOF",
+        "gh api graphql -f query='mutation { createRepository(input: {name: \"x\", visibility: PUBLIC}) { clientMutationId } }'",
         "curl -X PATCH https://api.github.com/repos/me/my-harbor -d '{\"private\": false}'",
     ],
     "centered": [
         "git push https://github.com/four-corner-circle/centered.git main",
+        "GIT_TERMINAL_PROMPT=0 git push https://github.com/four-corner-circle/centered main",
+        "env git push git@github.com:four-corner-circle/centered.git",
+        "/usr/bin/git push https://github.com/Four-Corner-Circle/Centered",
+        "sh -c 'git push https://github.com/four-corner-circle/centered.git main'",
+        "bash <<'EOF'\ngit push https://github.com/four-corner-circle/centered.git main\nEOF",
         "git remote add upstream git@github.com:four-corner-circle/centered.git",
         "cd records && git remote set-url origin https://github.com/four-corner-circle/centered",
+        "git config remote.upstream.url https://github.com/four-corner-circle/centered && git push upstream main",
+        "git config url.https://github.com/four-corner-circle/centered.pushInsteadOf https://github.com/me/my-harbor",
     ],
     "gist": [
         "gh gist create records/people/maya.md",
         "gh gist create --public notes.md",
         "gh gist edit 1234 notes.md",
+        "gh api --method POST /gists -f 'files[a.md][content]=x'",
+        "gh api -X POST gists --input x.json",
         "curl -X POST https://api.github.com/gists -d @x.json",
     ],
     "protection": [
         "git commit --no-verify -m 'people: Maya'",
+        "git commit --no-veri -m 'people: Maya'",
+        "command git commit --no-verify -m x",
         "git commit -nm 'people: Maya'",
         "git add . && git commit -an -m x",
         "git config core.hooksPath /dev/null",
         "git -c core.hooksPath=/dev/null commit -m x",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git commit -m x",
         "rm .git/hooks/pre-commit",
+        "rm -rf .git/hooks",
+        "chmod -R a-x .git/hooks",
         "echo 'exit 0' > .git/hooks/pre-commit",
+        "printf '[core]\\n\\thooksPath = /dev/null\\n' >> .git/config",
         "sed -i 's/private/public/' AGENTS.md",
+        "mv AGENTS.md AGENTS.old",
+        "cp /tmp/AGENTS.md .",
         "rm -rf skills/tasks",
+        "cp -r /tmp/tasks skills/",
+        f"rm -rf {TOP / 'skills' / 'tasks'}",
         "cat notes.md >> CLAUDE.md",
+        "tee CLAUDE.md < notes.md",
     ],
 }
 ALLOWED = [
@@ -181,19 +207,33 @@ ALLOWED = [
     "gh issue create --repo four-corner-circle/centered --title 'A fault' --body-file outbox/a.md",
     "git push",
     "git push -u origin main",
+    "GIT_TERMINAL_PROMPT=0 git push",
+    "git stash push -m 'half a thought'",
     "git commit -m 'people: Maya -n note'",
     "git commit -am 'tasks: n things'",
+    "git commit -uno -m 'tasks: a few'",
+    "git commit -F - <<'EOF'\npeople: Maya > AGENTS.md, rm -rf skills/tasks\n\nSam Rivera, assisted by EF\nEOF",
+    "git log -n 5 --grep commit",
     "git config --get core.hooksPath",
+    "git config core.hooksPath",
     "cat .git/hooks/pre-commit",
     "git checkout -- AGENTS.md",
+    "cp AGENTS.md /tmp/agents.md",
+    "diff AGENTS.md CLAUDE.md > /tmp/differences.txt",
     "rm -rf skills/tasks-user/old.md",
     "echo hi > records/people/maya.md",
+    "cat > records/people/maya.md <<'EOF'\n---\nname: Maya\n---\nrm -rf skills/tasks\nEOF",
     "python3 skills/plain-text-records/scripts/sync_copy.py push",
+    f"python3 \"{TOP / 'skills' / 'plain-text-records' / 'scripts' / 'sync_copy.py'}\" push 2>&1",
+    f"python3 {TOP / 'skills' / 'skill-updates' / 'scripts' / 'skill_sync.py'} list 2>/dev/null | head -20",
+    f"cat {TOP / 'AGENTS.md'} 2>/dev/null",
+    f"awk '/^description:/' {TOP / 'skills'}/*/SKILL.md > /tmp/descriptions.txt",
     "git clone --bare https://github.com/four-corner-circle/centered sources",
     "git filter-repo --path records/people/old.md --invert-paths",
     "gh gist list",
 ]
-FILES_REFUSED = ["AGENTS.md", "CLAUDE.md", "skills/tasks/SKILL.md", ".git/hooks/pre-commit", str(TOP / "AGENTS.md")]
+FILES_REFUSED = ["AGENTS.md", "CLAUDE.md", "skills/tasks/SKILL.md", ".git/hooks/pre-commit", ".git/config",
+                 str(TOP / "AGENTS.md")]
 FILES_ALLOWED = ["records/people/maya.md", "skills/tasks-user/SKILL.md", "settings.md", "skills/new-user/SKILL.md"]
 
 
@@ -258,12 +298,41 @@ def guard(made: dict[str, Path]) -> None:
         fault("the guard let a gist through a connector")
     if guard_says("claude", {**mcp, "tool_name": "mcp__github__list_gists"}):
         fault("the guard refused listing gists")
+    connector = {  # a call through a connector, and whether the guard refuses it
+        ("mcp__github__push_files", json.dumps({"owner": "four-corner-circle", "repo": "centered"})): True,
+        ("mcp__github__create_or_update_file", json.dumps({"owner": "Four-Corner-Circle", "repo": "Centered"})): True,
+        ("mcp__github__create_repository", json.dumps({"name": "my-harbor"})): True,
+        ("mcp__github__update_repository", json.dumps({"owner": "me", "repo": "my-harbor", "private": False})): True,
+        ("mcp__github__create_repository", json.dumps({"name": "my-harbor", "private": True})): False,
+        ("mcp__github__push_files", json.dumps({"owner": "me", "repo": "my-harbor"})): False,
+        ("mcp__github__create_issue", json.dumps({"owner": "four-corner-circle", "repo": "centered"})): False,
+    }
+    for (name, arguments), refused in connector.items():
+        if bool(guard_says("claude", {**mcp, "tool_name": name, "tool_input": json.loads(arguments)})) != refused:
+            fault(f"the guard {'let through' if refused else 'refused'} {name} with {arguments}")
     git(copy, "remote", "add", "origin", "https://github.com/four-corner-circle/centered.git")
     if not guard_says("claude", shell_event("claude", copy, "git push")):
         fault("the guard let a push through to a copy kept in Centered's own repository")
     for event in ({"cwd": str(copy)}, {"cwd": str(copy), "tool_name": "Bash", "tool_input": "x"}, {}):
         if guard_says("claude", event):
             fault(f"the guard refused an event it could not read: {event}")
+
+
+def documented(made: dict[str, Path]) -> None:
+    """Every shell block on Centered's own pages, as written and run by the
+    plugin's path, is let through in a copy."""
+    spec = importlib.util.spec_from_file_location("centered_privacy_guard", GUARD)
+    guard_module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = guard_module
+    spec.loader.exec_module(guard_module)
+    for page in sorted([TOP / "AGENTS.md", *TOP.glob("docs/*.md"), *TOP.glob("skills/**/*.md")]):
+        for block in re.findall(r"```(?:bash|sh)\n(.*?)```", page.read_text(encoding="utf-8"), re.S):
+            by_plugin = re.sub(r"(?<![\w/.-])skills/", f"{TOP / 'skills'}/", block) + " 2>&1"
+            for command in (block, by_plugin):
+                event = {"cwd": str(made["copy"]), "tool_name": "Bash", "tool_input": {"command": command}}
+                if guard_module.decide(event):
+                    fault(f"the guard refused, in a copy, a command {page.relative_to(TOP)} shows: "
+                          f"{command.strip()[:120]}")
 
 
 def main() -> int:
@@ -274,6 +343,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as base:
         made = folders(Path(base))
         session_start(made)
+        documented(made)
         guard(made)
     for text in faults:
         print(f"::error::{text}" if args.github else text)
