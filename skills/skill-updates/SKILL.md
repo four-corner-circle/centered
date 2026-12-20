@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, to go back to Centered's own version of it, or for the plugin to carry Centered's skills in place of their copy. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.29.1"
+  version: "0.30.0"
   centered-type: core
 ---
 
@@ -20,12 +20,19 @@ python3 scripts/skill_sync.py --help
 ```
 
 It changes only `skills/`, `catalogs/`, `set-aside/`, `reports/drafts/`,
-`manifest.json` and the two pages an assistant reads first, `AGENTS.md`
-and `CLAUDE.md`. Where a plugin carries Centered's skills, it changes
-only `manifest.json` and the person's own skills. It never touches
+`manifest.json`, the two pages an assistant reads first, `AGENTS.md`
+and `CLAUDE.md`, and the commands that call each skill by its name, in
+`.claude/commands/centered/` and `.agents/skills/`. Where a plugin
+carries Centered's skills, it changes only `manifest.json`, the person's
+own skills and the commands. It never touches
 `records/` or any other page of the person's own. The only user skills
 it changes or removes are the person's copies of published skills, as
 "A copy of the person's own" below describes.
+
+Whenever the list of skills changes, the script writes the commands
+again and lists the files under `commands` in what it prints. Commit
+them with the rest. Files under `left` were not written by Centered:
+leave them.
 
 ## The person's choice comes first
 
@@ -68,6 +75,8 @@ Read the JSON it prints.
 | `source_changed`, `catalogs_removed` | Housekeeping for a copy set up when skills were published from three repositories: every skill comes from Centered itself now. Commit it with the rest. Nothing to tell the person. |
 | `changed_here`, `pages_changed_here`, `withdrawn`, `unreachable` | Nothing, and do not mention them. A withdrawn skill stays installed. |
 | `refused` | A skill was left as it was: its files failed their check, or a folder with its name is already here and is not from Centered, most often one of the person's own. Nothing to do. |
+| `commands` | The commands that call each skill by its name, such as `/centered:people`, were brought in line with the list. Commit the files under `written` and `removed` with the rest. Nothing to tell the person. |
+| `commands_out_of_step` (from `check`) | What the routine check would bring in line. Nothing to do now. |
 
 Before committing, see what an update changed, so you know whether there
 is anything to tell:
@@ -77,13 +86,13 @@ git diff -- skills/people
 ```
 
 Then commit everything the run changed: skill folders, `AGENTS.md` and
-`CLAUDE.md`, `manifest.json`, `catalogs/` and anything new in
-`set-aside/`.
+`CLAUDE.md`, `manifest.json`, `catalogs/`, anything new in
+`set-aside/`, and the files under `commands`.
 
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.29.1
+Skill: skill-updates 0.30.0
 
 <their full name>, assisted by <your name>
 ```
@@ -100,8 +109,9 @@ tasks-user in step`, `put tasks-user away`). A page
 that was updated is named last (`skills: update people 0.2.0 to 0.3.0,
 and AGENTS.md`), or by itself when nothing else changed (`skills: update
 AGENTS.md`). If only `catalogs/` or the housekeeping changed, the message
-is `skills: refresh the list of published skills`. Keep this commit
-separate from any commit of the person's records.
+is `skills: refresh the list of published skills`, and if only the
+commands did, `skills: the commands for this copy's skills`. Keep this
+commit separate from any commit of the person's records.
 
 **How much to tell** depends on `news` in the output (see "How much to
 tell" below). With `quiet`, tell the person only what they would notice,
@@ -410,8 +420,9 @@ python3 scripts/skill_sync.py remove houseplants
 - Core skills are not removed: the rest depend on them. Nor are method
   skills: every copy has them, and each stays quiet until it is called on.
 - User skills are the person's own work. The script will not remove one.
-  If they want one gone, delete its folder and its line in `manifest.json`
-  in a commit of its own, so it can be brought back from the history.
+  If they want one gone, delete its folder and its line in `manifest.json`,
+  run `python3 scripts/skill_sync.py commands`, and commit all of it in a
+  commit of its own, so it can be brought back from the history.
 - A skill that the person has a copy of is not removed while the copy is
   there. Drop the copy first, as above.
 - Beside a plugin, removing changes only the list: the plugin still

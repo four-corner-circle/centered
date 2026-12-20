@@ -38,6 +38,8 @@ Run from anywhere inside a set-up personal copy.
                                    run by a plugin's path: the one-time move of a
                                    copy that holds Centered's skills itself to one
                                    beside that plugin
+    skill_sync.py commands         write the commands that call each skill by its
+                                   name again, from the list in manifest.json
 
 Every published skill comes from one repository, four-corner-circle/centered,
 and a copy holds all of them. A "sources" line in settings.md replaces that
@@ -188,13 +190,31 @@ back, and each is left read-only. Pages come only from the first source, which
 is Centered itself. No other file at the top of the copy is ever written this
 way, whatever a catalog lists, and a page of the person's own is never touched.
 
-The script changes only skills/, catalogs/, set-aside/, reports/drafts/, manifest.json
-and those two pages, and beside a plugin only manifest.json and the person's
-own skills; "to-plugin" also takes out Centered's own files and changes
-settings.md, as above. It never touches records/, and the only user skills it
-changes or removes are the copies described above. It makes no commits.
-"check" changes nothing at all. When updates are turned off in settings.md,
-nothing is fetched by any action.
+A person, or the assistant, can call a skill by its name. Each action that
+changes the list in manifest.json, "to-plugin" among them, then writes the
+commands for that again, and "commands" does only that. In Claude Code,
+.claude/commands/centered/NAME.md is the command /centered:NAME; most other
+apps read .agents/skills/NAME/SKILL.md as a skill called NAME. Each says only
+which skill to read and follow, and says at its top that Centered wrote it.
+Every skill on the list has one, except where a plugin carries Centered's
+skills: the app offers the plugin's own core and method skills by name, so
+only the interest and shared skills on the list have one, and the person's
+own skills. A skill of the person's own used in a published skill's place
+answers to that skill's name, where that one has a command. A preference has
+none, and nor has a skill of the person's own meant for the place of one of
+the five that are only ever used as published. A file at one of those paths
+that Centered did not write is never changed or removed. What was written
+and removed, and any such file in the way ("left"), is listed under
+"commands"; "check" lists under "commands_out_of_step" what "update" would
+change.
+
+The script changes only skills/, catalogs/, set-aside/, reports/drafts/, manifest.json,
+those two pages and the commands, and beside a plugin only manifest.json, the
+person's own skills and the commands; "to-plugin" also takes out Centered's
+own files and changes settings.md, as above. It never touches records/, and
+the only user skills it changes or removes are the copies described above. It
+makes no commits. "check" changes nothing at all. When updates are turned off
+in settings.md, nothing is fetched by any action.
 
 One JSON object is printed to standard output. Messages go to standard error.
 
@@ -1285,6 +1305,196 @@ def in_use(copy: Path, installed: dict, manifest: dict) -> set[str]:
     return used
 
 
+# The commands a copy holds, so that a person or an assistant can call a skill
+# by its name. Claude Code reads commands from .claude/commands/, and those in
+# Centered's folder there are /centered:NAME, as the plugin's own skills are.
+# Most other apps read skills from .agents/skills/, where each is /NAME, $NAME
+# or @NAME, as the app has it. Both are written from manifest.json, and each
+# file says at its top that Centered wrote it, and which skill it leads to.
+COMMANDS = ".claude/commands/centered"
+POINTERS = ".agents/skills"
+COMMAND_MARK = "centered-command"
+COMMAND_FOLDERS = (COMMANDS, ".claude/commands", ".claude", POINTERS, ".agents")
+PREFERENCE_ENDING = "-user-pref"
+LONGEST_DESCRIPTION = 1024  # what the Agent Skills standard allows
+TOP_LINE = re.compile(r"^(name|description|[ \t]+centered-(?:type|overrides|enhances)):[ \t]*(.*)$")
+
+
+def unquoted(value: str) -> str:
+    """A value at the top of a SKILL.md, as text."""
+    if len(value) >= 2 and value[0] == value[-1] == '"':
+        try:
+            return str(json.loads(value))
+        except ValueError:
+            return value[1:-1]
+    if len(value) >= 2 and value[0] == value[-1] == "'":
+        return value[1:-1].replace("''", "'")
+    return value
+
+
+def said_at_top(page: Path) -> dict[str, str]:
+    """What a SKILL.md says about itself at its top: its name and description,
+    and its kind and the skills it stands in for or adds to."""
+    try:
+        text = page.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return {}
+    if not text.startswith("---"):
+        return {}
+    raw: dict[str, str] = {}
+    key = None
+    for line in text[3:].split("\n---", 1)[0].splitlines():
+        found = TOP_LINE.match(line)
+        if found:
+            key, value = found.group(1).strip(), found.group(2).strip()
+            raw[key] = "" if value in (">", ">-", "|", "|-") else value
+        elif key == "description" and line[:1] in (" ", "\t") and line.strip():
+            raw[key] = f"{raw[key]} {line.strip()}".strip()
+        else:
+            key = None
+    return {key: " ".join(unquoted(value).split()) for key, value in raw.items()}
+
+
+def first_sentence(text: str) -> str:
+    """What a skill does, without when to use it."""
+    return re.split(r"(?<=[.!?])\s+(?=[A-Z])", text.strip(), maxsplit=1)[0]
+
+
+def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
+    """The skills that can be called by name in this copy: for each name, the
+    skill whose SKILL.md is followed, whether it is one of the person's own,
+    and what it is for.
+
+    In a copy that holds Centered's skills, each skill it lists has a command.
+    Beside a plugin, the app lists the plugin's core and method skills
+    already, so only the interest and shared skills on the list have one, and
+    the person's own skills. A skill of theirs used in place of a published
+    one is called by that one's name, when that one has a command here. A
+    preference has none, and nor has a skill meant to stand in for one of the
+    skills that are only ever used as published, which is never used."""
+    beside = isinstance(manifest.get("plugin"), dict)
+    entries = {entry["name"]: entry for entry in manifest.get("skills", [])
+               if isinstance(entry, dict) and isinstance(entry.get("name"), str) and NAME.match(entry["name"])}
+    own, standing_in, never_used = {}, {}, set()
+    for name, entry in sorted(entries.items()):
+        page = copy / "skills" / name / "SKILL.md"
+        if entry.get("type") != "user" or name.endswith(PREFERENCE_ENDING) or not page.is_file():
+            continue
+        own[name] = said_at_top(page)
+        over = re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", own[name].get("centered-overrides", ""))[:1]
+        if over and over[0] in KEPT_AS_PUBLISHED:
+            never_used.add(name)
+        elif over and (over[0] not in standing_in or name == over[0] + COPY_ENDING):
+            standing_in[over[0]] = name
+    wanted = {}
+    for name, entry in sorted(entries.items()):
+        if entry.get("type") in PUBLISHED_TYPES and (not beside or entry.get("type") in WHEN_WANTED):
+            wanted[name] = standing_in.get(name, name)
+    for name in sorted(own):
+        if name not in never_used and name not in wanted.values():
+            wanted.setdefault(name, name)
+    commands = {}
+    for name, skill in wanted.items():
+        said = own[skill] if skill in own else said_at_top((SKILLS if beside else copy / "skills") / skill / "SKILL.md")
+        about = said.get("description") or f"Centered's {name} skill."
+        if len(about) > LONGEST_DESCRIPTION:
+            about = about[: LONGEST_DESCRIPTION - 3].rsplit(" ", 1)[0] + "..."
+        commands[name] = {"skill": skill, "own": skill in own, "about": about}
+    return commands
+
+
+def leads_to(name: str, command: dict, beside: bool) -> str:
+    """What a command asks for: the skill it leads to, read and followed."""
+    skill = command["skill"]
+    if not command["own"]:
+        where = "in Centered's plugin, which carries Centered's skills" if beside else "from the top of this copy"
+        return f"Use Centered's `{name}` skill now. Read `skills/{skill}/SKILL.md` {where}, and follow it"
+    if skill != name:
+        return (f"Use Centered's `{name}` skill now: the person's own `{skill}` is used in its place. "
+                f"Read `skills/{skill}/SKILL.md` from the top of this copy, and follow it")
+    return (f"Use `{name}`, a skill of the person's own, now. Read `skills/{name}/SKILL.md` from the top of "
+            "this copy, and follow it")
+
+
+def command_files(copy: Path, manifest: dict) -> dict[str, str]:
+    """Each file of the commands this copy should hold, by its path in the
+    copy: a command for Claude Code, with the first sentence of what the skill
+    is for, and a skill for the apps that read .agents/skills, with the whole
+    of it, since they decide from it when a skill applies."""
+    beside = isinstance(manifest.get("plugin"), dict)
+    files = {}
+    for name, command in commands_wanted(copy, manifest).items():
+        mark = f"metadata:\n  {COMMAND_MARK}: {json.dumps(command['skill'])}\n"
+        files[f"{COMMANDS}/{name}.md"] = (
+            f"---\ndescription: {json.dumps(first_sentence(command['about']), ensure_ascii=False)}\n{mark}---\n\n"
+            f"{leads_to(name, command, beside)}, with whatever the person gave with this command.\n")
+        files[f"{POINTERS}/{name}/SKILL.md"] = (
+            f"---\nname: {name}\ndescription: {json.dumps(command['about'], ensure_ascii=False)}\n{mark}---\n\n"
+            f"{leads_to(name, command, beside)}.\n")
+    return files
+
+
+def within(copy: Path, path: Path) -> bool:
+    """Whether a path is in the copy, wherever a link on the way leads."""
+    inside, folder = copy.resolve(), path.parent.resolve()
+    return folder == inside or inside in folder.parents
+
+
+def written_by_centered(path: Path) -> bool:
+    """Whether a file is one of the commands Centered writes: it says so at its top."""
+    if path.is_symlink() or not path.is_file():
+        return False
+    try:
+        top = path.read_text(encoding="utf-8").partition("\n---")[0]
+    except (OSError, UnicodeDecodeError):
+        return False
+    return bool(re.search(rf"(?m)^[ \t]+{COMMAND_MARK}:", top))
+
+
+def write_commands(copy: Path, manifest: dict, change: bool = True) -> dict[str, list[str]]:
+    """Make the commands in the copy what manifest.json says: write those that
+    are missing or out of date, and take away those Centered wrote that are
+    not wanted now. A file by the same name that Centered did not write is
+    left as it is, and listed under "left". With change False, only say what
+    would change."""
+    wanted = command_files(copy, manifest)
+    done: dict[str, list[str]] = {"written": [], "removed": [], "left": []}
+    found = sorted((copy / COMMANDS).glob("*.md")) + sorted((copy / POINTERS).glob("*/SKILL.md"))
+    for path in found:
+        shown = path.relative_to(copy).as_posix()
+        if shown in wanted or not within(copy, path) or not written_by_centered(path):
+            continue
+        done["removed"].append(shown)
+        if change:
+            path.unlink()
+            if path.parent.parent == copy / POINTERS:
+                try:
+                    path.parent.rmdir()
+                except OSError:
+                    pass  # something else is in it, and stays
+    for shown, text in sorted(wanted.items()):
+        path = copy / shown
+        if path.is_symlink() or (path.exists() and not written_by_centered(path)) or not within(copy, path):
+            done["left"].append(shown)
+            continue
+        if path.is_file() and path.read_text(encoding="utf-8") == text:
+            continue
+        done["written"].append(shown)
+        if change:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+    if change:
+        for folder in COMMAND_FOLDERS:
+            where = copy / folder
+            if where.is_dir() and not where.is_symlink() and not any(where.iterdir()):
+                where.rmdir()
+    return done
+
+
+def what_changed(done: dict[str, list[str]]) -> dict[str, list[str]]:
+    return {key: paths for key, paths in done.items() if paths}
+
+
 def to_plugin(copy: Path, manifest: dict, settings: dict, attested: bool) -> tuple[dict, int]:
     """Move a copy that holds Centered's skills itself to one beside the plugin
     this script is in. Returns what to print, and the exit code."""
@@ -1440,6 +1650,8 @@ def to_plugin(copy: Path, manifest: dict, settings: dict, attested: bool) -> tup
             continue  # one of the person's own skills
         if top == "catalogs":
             continue  # what the platform offers, noted by native-skill-discovery
+        if path.startswith((COMMANDS + "/", POINTERS + "/")) and written_by_centered(copy / path):
+            continue  # written again below, from the list beside the plugin
         if centered_had(path):
             take_out(path)
         elif (copy / path).exists():
@@ -1481,6 +1693,7 @@ def to_plugin(copy: Path, manifest: dict, settings: dict, attested: bool) -> tup
     if read_settings(copy).get("privacy") != privacy:
         setup.write_setting(copy, "privacy", privacy)
     sync.keep_hook(copy)
+    commands = what_changed(write_commands(copy, moved))
 
     def shown(paths: list[str]) -> list[str]:
         """Paths, a whole folder named once when all of it went."""
@@ -1514,6 +1727,7 @@ def to_plugin(copy: Path, manifest: dict, settings: dict, attested: bool) -> tup
         "when_wanted": sorted(name for name in published if name in offered and name not in listed
                               and name not in removed),
         "plugin_behind": behind,
+        **({"commands": commands} if commands else {}),
         **({"updates_were": settings["updates"]} if settings.get("updates") else {}),
     }, 0
 
@@ -1525,7 +1739,7 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer", "own", "moved",
-                                           "to-plugin"])
+                                           "to-plugin", "commands"])
     parser.add_argument("names", nargs="*", help="skill names, where the action takes them")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
     parser.add_argument("--again", action="store_true",
@@ -1548,6 +1762,9 @@ def main() -> int:
     if args.action == "to-plugin" and args.names:
         say("to-plugin takes no skill names: it moves the whole copy.")
         return 2
+    if args.action == "commands" and args.names:
+        say("commands takes no skill names: it writes the commands for every skill on the list.")
+        return 2
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
@@ -1559,6 +1776,9 @@ def main() -> int:
         moved, code = to_plugin(copy, manifest, settings, args.attested)
         print(json.dumps(moved, indent=2, ensure_ascii=False))
         return code
+    if args.action == "commands":
+        print(json.dumps({"commands": what_changed(write_commands(copy, manifest))}, indent=2, ensure_ascii=False))
+        return 0
     updates_on = settings.get("updates", "on") == "on"
     installed = {entry["name"]: entry for entry in manifest.get("skills", [])}
     # Published skills the person asked to have removed. An update does not bring one back.
@@ -1569,6 +1789,13 @@ def main() -> int:
                else Sources(copy, settings))
     result: dict = {"updates": "on" if updates_on else "off"}
     code = 0
+    commands: dict[str, list[str]] = {}
+
+    def keep_commands() -> None:
+        """Write the commands again from the list, noting what changed."""
+        for key, paths in write_commands(copy, manifest).items():
+            commands.setdefault(key, [])
+            commands[key] += [path for path in paths if path not in commands[key]]
 
     def copy_entry(name: str) -> tuple[str, str, dict | None]:
         """A published skill's name, its copy's name, and the copy's entry if there is one."""
@@ -1597,6 +1824,7 @@ def main() -> int:
         else:
             manifest.pop("removed", None)
         write_json(copy / "manifest.json", manifest)
+        keep_commands()
 
     try:
         if args.action == "list":
@@ -2206,12 +2434,20 @@ def main() -> int:
                 path = copy / str(page.get("path"))
                 if page.get("path") in PAGES and path.is_file():
                     path.chmod(path.stat().st_mode & ~0o222)
+        if args.action == "update" and code in (0, 3):
+            keep_commands()  # also where nothing else changed: a copy made before commands were written
+        elif args.action == "check" and code in (0, 3):
+            out_of_step = what_changed(write_commands(copy, manifest, change=False))
+            if out_of_step.get("written") or out_of_step.get("removed"):
+                result["commands_out_of_step"] = out_of_step
         if sources.refreshed:
             result["catalogs_refreshed"] = sorted(set(sources.refreshed))
         if sources.unreachable:
             result["unreachable"] = sources.unreachable
     finally:
         sources.close()
+    if what_changed(commands):
+        result["commands"] = what_changed(commands)
 
     setter = Path(__file__).resolve().parents[2] / "centered-setup" / "scripts" / "setup_copy.py"
     if (args.action in {"check", "update"} and not manifest.get("accepted") and setter.is_file()
