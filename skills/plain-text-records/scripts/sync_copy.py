@@ -412,8 +412,9 @@ def read_settings(copy: Path) -> dict:
 
 HOOK = """#!/bin/sh
 # Centered: check settings.md before every commit that changes it.
-if [ -f settings.md ] && ! git diff --quiet HEAD -- settings.md 2>/dev/null; then
-  python3 {setup} settings --at-commit && git add settings.md
+setup={setup}
+if [ -f settings.md ] && [ -f "$setup" ] && ! git diff --quiet HEAD -- settings.md 2>/dev/null; then
+  python3 "$setup" settings --at-commit && git add settings.md
 fi
 exit 0
 """
@@ -422,8 +423,10 @@ exit 0
 def hook_for(copy: Path) -> str:
     """The hook, naming setup's script where it is kept: from the top of the
     copy when it is in the copy, so that the hook goes on working when the
-    copy is moved, and in full when it is kept somewhere else. Every pull and
-    push writes the hook again if that place has changed."""
+    copy is moved, and in full when it is kept somewhere else, such as in a
+    plugin whose folder is named for its version. Every pull and push writes
+    the hook again if that place has changed, and until then a hook that
+    names a script no longer there lets the commit go on unchecked."""
     setup = Path(__file__).resolve().parents[2] / "centered-setup" / "scripts" / "setup_copy.py"
     try:
         named = setup.relative_to(copy.resolve()).as_posix()
