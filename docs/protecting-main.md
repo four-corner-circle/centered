@@ -78,7 +78,9 @@ Two more tidy up after them. [`personal-files-label.yml`](../.github/workflows/p
 labels a pull request `holds personal files` while it carries anything
 from a personal copy, including one from a fork, which cannot label
 itself: it reads the change's files with the check from `main` and runs
-none of them. [`submitted-closed.yml`](../.github/workflows/submitted-closed.yml)
+none of them. GitHub's checkout step will not fetch a change from a fork
+for such a workflow unless the step opts in, and this one does, because
+it only reads what it fetches. [`submitted-closed.yml`](../.github/workflows/submitted-closed.yml)
 deletes a `submitted/issue-N` branch once a day after its pull request
 was closed, merged or not, which leaves room to close one and open it
 again to start its checks. It touches no other branch.
@@ -91,10 +93,11 @@ does nothing while the repository is private.
 
 A last one, [`still-starting.yml`](../.github/workflows/still-starting.yml),
 makes sure once a day that `arriving.yml` and `personal-files-label.yml`
-still start on pull requests. It fails, and says why, when either is
-switched off, did not start on the latest pull request, or has not run
-on the newest one a person opened. It reads only the lists of
-workflows, runs and pull requests.
+still run. It looks at each one's latest run on every event it has run
+on lately, and fails, saying why, when either is switched off, when one
+of those runs did not start or did not finish, or when either has not
+run on the newest pull request a person opened. It reads only the lists
+of workflows, runs and pull requests.
 
 ## The contributor agreement
 
@@ -139,6 +142,29 @@ once: **Settings**, **Rules**, **Rulesets**, **New ruleset**, **Import a
 ruleset**, choose the file, and save. GitHub enforces rulesets on a
 public repository, and on a private one only on a paid plan.
 
+## The Actions policies
+
+GitHub blocks `pull_request_target` on a public repository unless an
+Actions policy allows it, so without one neither `arriving.yml` nor
+`personal-files-label.yml` starts on a pull request. Each has a policy
+of its own, which allows only the events that workflow starts on:
+
+- [`arriving.json`](../.github/actions-policies/arriving.json): new and
+  edited issues, comments and pull requests (`issues`, `issue_comment`
+  and `pull_request_target`);
+- [`personal-files-label.json`](../.github/actions-policies/personal-files-label.json):
+  pull requests (`pull_request_target`).
+
+A policy that names a workflow lets it start on the events it lists and
+nothing else, so one that allowed only `pull_request_target` for
+`arriving.yml` would stop it reading new issues and comments. When a workflow starts on something
+new, allow that in its file and in the policy GitHub holds.
+
+GitHub does not read these files by itself either. A maintainer imports
+each once: **Settings**, **Policies** under **Actions**, import the
+file, review it, and create the policy. Once a day,
+`still-starting.yml` says if either has stopped starting.
+
 ## Settings a maintainer checks by hand
 
 These live in GitHub's settings and not in a file:
@@ -147,10 +173,6 @@ These live in GitHub's settings and not in a file:
   workflows"**: require approval for first-time contributors.
 - **Actions, General, "Workflow permissions"**: read repository contents
   only.
-- **Actions, Policies**: an event policy that allows
-  `pull_request_target`, for `arriving.yml` and
-  `personal-files-label.yml` alone. GitHub blocks that event on a public
-  repository unless a policy allows it, and without one neither starts.
 - **Code security**: secret scanning and push protection on.
 
 Actions used in the workflows are pinned to an exact commit, and the

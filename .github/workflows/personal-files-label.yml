@@ -14,6 +14,17 @@
 # This runs as it stands on main. The change is fetched as files to read,
 # never run: the check from main reads which files it holds and prints
 # only their names. No credential is kept in either checkout.
+#
+# actions/checkout refuses to fetch a fork's change for a
+# pull_request_target workflow unless the step says
+# allow-unsafe-pr-checkout. The first step says it, because the change is
+# only ever read, which is when GitHub's guidance allows it:
+# https://gh.io/securely-using-pull_request_target
+#
+# GitHub starts it only on the events its Actions policy,
+# .github/actions-policies/personal-files-label.json, allows. When it
+# starts on something new, allow that there too: see
+# docs/protecting-main.md.
 
 name: Personal files label
 
@@ -39,6 +50,7 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           path: change
           persist-credentials: false
+          allow-unsafe-pr-checkout: true
       - name: Fetch the check from main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

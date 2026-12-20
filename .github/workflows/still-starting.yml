@@ -5,18 +5,21 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-# Once a day, makes sure the two workflows that read a pull request as it
-# arrives still start: arriving.yml, which holds back a description that
-# looks like it has private details in it, and personal-files-label.yml.
-# It fails, and says why, when either is switched off, when its latest
-# run on a pull request ended before any step ran ("startup failure"),
-# or when it has not run at all on the newest pull request a person
-# opened. GitHub then lets whoever looks after the repository know.
+# Once a day, makes sure the two workflows that read what arrives still
+# run: arriving.yml, which holds back an issue, a comment or a pull
+# request description that looks like it has private details in it, and
+# personal-files-label.yml. For each, it looks at the latest run on every
+# event it has run on lately. It fails, and says why, when either is
+# switched off, when one of those runs ended before any step ran
+# ("startup failure") or failed, or when it has not run at all on the
+# newest pull request a person opened. GitHub then lets whoever looks
+# after the repository know.
 #
-# The usual cause is the repository's Actions policy: GitHub blocks
-# pull_request_target on a public repository unless a policy allows it,
-# as docs/protecting-main.md says. A pull request the workflows opened
-# themselves starts no workflow, and is passed by.
+# The usual cause of a startup failure is the repository's Actions
+# policies: GitHub blocks pull_request_target on a public repository
+# unless a policy allows it, as docs/protecting-main.md says. A pull
+# request the workflows opened themselves starts no workflow, and is
+# passed by.
 #
 # It reads only the lists of workflows, runs and pull requests. Nothing
 # from a pull request is fetched or run.
@@ -34,11 +37,11 @@ permissions:
 
 jobs:
   watch:
-    name: The workflows that read pull requests still start
+    name: The workflows that read what arrives still run
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Look at each one's latest run on a pull request
+      - name: Look at each one's latest run on each event
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -49,17 +52,29 @@ jobs:
           stopped=0
           for file in arriving.yml personal-files-label.yml; do
             state=$(gh api "repos/$REPO/actions/workflows/$file" --jq .state)
-            last=$(gh api "repos/$REPO/actions/workflows/$file/runs?event=pull_request_target&per_page=1" \
-              --jq '.workflow_runs[0] // empty | "\(.created_at) \(.conclusion // .status) \(.html_url)"')
-            read -r ran_at outcome link <<< "$last"
-            echo "$file is $state. Its latest run on a pull request: ${last:-none yet}"
+            echo "$file is $state."
             if [ "$state" != active ]; then
               echo "::error::$file is switched off ($state). Switch it on again under Actions."
               stopped=1
-            elif [ "$outcome" = startup_failure ]; then
-              echo "::error::$file did not start on the latest pull request, and its page says why: $link. Most often the repository's Actions policy does not allow pull_request_target for it: see docs/protecting-main.md."
-              stopped=1
-            elif [ -n "$newest" ] && [[ "${newest% *}" < "$settled" && "$ran_at" < "${newest% *}" ]]; then
+              continue
+            fi
+            latest=$(gh api "repos/$REPO/actions/workflows/$file/runs?per_page=100" \
+              --jq '.workflow_runs | group_by(.event) | map(max_by(.created_at))[] | "\(.event) \(.created_at) \(.conclusion // .status) \(.html_url)"')
+            while read -r event ran_at outcome link; do
+              [ -n "$event" ] || continue
+              echo "Its latest run on $event: $ran_at $outcome $link"
+              case "$outcome" in
+                startup_failure)
+                  echo "::error::$file did not start on its latest $event event, and that run's page says why: $link. Most often the repository's Actions policy for it does not allow that event: see docs/protecting-main.md."
+                  stopped=1 ;;
+                failure|timed_out)
+                  echo "::error::$file started on its latest $event event but did not finish, and that run's page says why: $link. Once the cause is put right, run it again from that page."
+                  stopped=1 ;;
+              esac
+            done <<< "$latest"
+            ran_at=$(gh api "repos/$REPO/actions/workflows/$file/runs?event=pull_request_target&per_page=1" \
+              --jq '.workflow_runs[0].created_at // empty')
+            if [ -n "$newest" ] && [[ "${newest% *}" < "$settled" && "$ran_at" < "${newest% *}" ]]; then
               echo "::error::$file has not run on pull request #${newest#* }, opened at ${newest% *}. See docs/protecting-main.md."
               stopped=1
             fi
