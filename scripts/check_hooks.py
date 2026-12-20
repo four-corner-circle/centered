@@ -13,7 +13,8 @@
 Both hook configurations name scripts that are there, in the shape each
 format asks for. The session-start hook speaks only in a copy of Centered,
 or in a folder that could become one, names the skills on the person's list
-that the app does not list, and never fails a conversation. The
+that the app does not list, leaves a copy that holds Centered's skills itself
+to its own, and never fails a conversation. The
 privacy guard refuses what it is meant to and lets the rest through, in a
 copy and nowhere else, from its git folder and its other work trees as
 well, in both formats and in PowerShell, and lets through every shell block
@@ -90,7 +91,7 @@ def configs() -> None:
 
 
 def folders(base: Path) -> dict[str, Path]:
-    made = {name: base / name for name in ("copy", "template", "trying", "empty", "other", "project")}
+    made = {name: base / name for name in ("copy", "template", "held", "trying", "empty", "other", "project")}
     for folder in made.values():
         folder.mkdir()
     manifest = {"version": 1, "plugin": {"name": "centered", "source": "four-corner-circle/centered"},
@@ -111,6 +112,13 @@ def folders(base: Path) -> dict[str, Path]:
     (made["template"] / "AGENTS.md").write_text("# For the assistant\n", encoding="utf-8")
     (made["template"] / "manifest.json").write_text(json.dumps({"version": 1, "skills": manifest["skills"]}),
                                                     encoding="utf-8")
+    # A copy that holds Centered's skills itself, with the plugin installed as well.
+    (made["held"] / "AGENTS.md").write_text("# For the assistant\n", encoding="utf-8")
+    (made["held"] / "manifest.json").write_text(json.dumps({"version": 1, "skills": manifest["skills"]}),
+                                                encoding="utf-8")
+    (made["held"] / "skills" / "tasks").mkdir(parents=True)
+    (made["held"] / "skills" / "tasks" / "SKILL.md").write_text("---\nname: tasks\n---\n\n# Tasks\n",
+                                                               encoding="utf-8")
     (made["trying"] / "trying.md").write_text("# Trying Centered\n", encoding="utf-8")
     (made["other"] / "package.json").write_text("{}\n", encoding="utf-8")
     (made["project"] / "AGENTS.md").write_text("# Another project\n", encoding="utf-8")
@@ -196,7 +204,7 @@ def crowded(base: Path) -> None:
 
 def session_start(made: dict[str, Path]) -> None:
     says = {"copy": "read", "trying": "read", "empty": "nothing of anyone's yet",
-            "template": None, "other": None, "project": None}
+            "held": "moving-to-the-plugin.md", "template": None, "other": None, "project": None}
     for name, expected in says.items():
         for fmt in ("claude", "portable"):
             code, out = run(START, fmt, {"hook_event_name": "SessionStart", "session_id": "s",
@@ -219,6 +227,8 @@ def session_start(made: dict[str, Path]) -> None:
                 fault(f"session start in {name} (portable) printed fields the format does not have")
             if expected not in text or len(text) > 9500:
                 fault(f"session start in {name} ({fmt}) said the wrong thing, or too much")
+            if name == "held" and ("this folder's AGENTS.md" not in text or "has been done" in text):
+                fault("session start in a copy that holds Centered's skills did not leave it to its own AGENTS.md")
             if name == "copy" and "has been done" not in text:
                 fault("session start in a copy did not bring it up to date")
             if name == "copy" and f"birdwatching, in {TOP / 'skills' / 'birdwatching'}:" not in text:

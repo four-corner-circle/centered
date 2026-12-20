@@ -18,7 +18,7 @@ explains it, and [`docs/skills.md`](skills.md) has the exact rules.
 |---|---|
 | Use it, and say when something went wrong or felt like work | The most useful thing there is. A skill is improved from how it went for a real person. Say "tell the people who make this", and your assistant writes it up with nothing of yours in it, shows you, and sends it when you say. |
 | Ask for something to be kept or done your way | A skill of your own. Many published skills began as one. |
-| Say what a published skill gets wrong for you | Your own changed copy of it. When you ask, the change is prepared to offer back, and waits in your copy. |
+| Say what a published skill gets wrong for you | It is put right in your copy first, often as your own changed copy of the skill. Your assistant then offers once to send the fix, so it is fixed for everyone; nothing goes until you have seen it and said yes. |
 | Describe an app or tool you use every day | A skill of your own for it. One that connects a tool for everyone is a shared skill, and [`docs/shared-skills.md`](shared-skills.md) says how those are made. |
 | Say that a skill of yours is really helping | Maybe a skill for everyone. When you say so, it can be offered back; see [Offering something back](#offering-something-back). |
 
@@ -33,11 +33,11 @@ and it will know what you mean.
 |---|---|
 | **Skill** | A small folder of instructions your assistant picks up when what you are doing calls for it. |
 | **Records** | What Centered keeps about your life, as plain text. A skill says how to keep them. A skill is never a record, and holds nothing private. |
-| **Copy** | Your own private Centered. Everything personal lives there and nowhere else. |
-| **Published** | A skill that comes with Centered and reaches every copy. |
+| **Copy** | Your own private Centered, in a private repository on GitHub. Everything personal lives there and nowhere else. With the plugin, the way we recommend, it holds only what is yours: your records, your settings and any skills of your own. |
+| **Published** | A skill that comes with Centered, for everyone who uses it. |
 | **Draft** | A skill still being worked out. It says what is settled and what is still open. |
 
-A skill is one of five kinds. When more than one could apply, the kind
+A skill is one of six kinds. When more than one could apply, the kind
 higher in this list is used first.
 
 | Kind | What it is | An example |
@@ -45,6 +45,7 @@ higher in this list is used first.
 | **User** | A skill of your own, in your copy only. Its name ends in `-user`. | How you like your bakes written down |
 | **Shared** | A connection to a tool people already use | A tasks app, a calendar, a paper notebook |
 | **Interest** | An area of life that matters to some people and not others | Houseplants, food, tasks |
+| **Method** | Part of the Four-Corner Circle method, 4C², which Centered puts into practice. Every copy has them, and each stays quiet until you call on it. What goes in them is for Four-Corner Circle to choose | A circle, the First Circle of the day, the Last Circle |
 | **Core** | What every copy needs | Keeping records, the people in your life |
 | **Native** | What your assistant can already do by itself | Search, reminders, reading a picture |
 
@@ -168,8 +169,9 @@ Centered is in pre-release, so how this works may still change. Today:
   [`docs/skills.md`](skills.md) first: every skill has to meet it.
   Your assistant
   does not send anything there by itself. A fork must never hold
-  anything from your records, or a skill of your own that you have not
-  chosen to offer. Every pull request is checked for files that belong
+  anything from your records, or a skill of your own as it is in your
+  copy: one you offer this way goes in under its name without `-user`,
+  as a published kind. Every pull request is checked for files that belong
   only in a personal copy, and is refused if it holds any. Opening
   one says you agree to the
   [contributor agreement](contributor-agreement.md), and the page you

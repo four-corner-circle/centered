@@ -59,7 +59,7 @@ before anything else is written in the skill's records.
    ```
    skills: move FROM records into SKILL's shape
 
-   Skill: skill-updates 0.27.0
+   Skill: skill-updates 0.29.1
 
    <their full name>, assisted by <your name>
    ```

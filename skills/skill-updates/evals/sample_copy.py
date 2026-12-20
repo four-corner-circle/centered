@@ -17,7 +17,7 @@
                            [--shipped-samples] [--newer-page] [--edit-page] [--own-page]
                            [--method [--own-folder]]
                            [--remote kept|new|gone] [--elsewhere newer|both|clash]
-                           [--time-zone NAME]
+                           [--time-zone NAME] [--plugin-too]
     python3 sample_copy.py DIRECTORY --plugin [--unchanged] [--own-copy aside|in|clash]
                            [--pref] [--time-zone NAME]
 
@@ -119,6 +119,18 @@ The sample skills exist only for testing. Nobody in the records is real.
                            way (she cannot eat nuts) and added a different
                            line to the same log (a walk with Dee)
                   Not with --shipped-samples.
+
+  --plugin-too    the copy holds Centered's skills itself, as above, and
+                  Centered is installed as a plugin in the person's app as
+                  well: the published repository as it is today, at version
+                  0.4.0. Two more are made:
+                    DIRECTORY-plugin  the plugin as the app keeps it, with no
+                                      history of its own
+                    DIRECTORY-platform.md
+                                      stands in for the app: it names the
+                                      plugin, and says that the app keeps
+                                      it up to date by itself
+                  Not with --plugin.
 
   --plugin        Centered is installed as a plugin, and the copy holds only
                   the person's own files. It was set up beside version 0.3.0
@@ -704,6 +716,8 @@ def main() -> int:
                         help="with --plugin: the app has brought no newer version since the copy was set up")
     parser.add_argument("--plugin", action="store_true",
                         help="Centered is installed as a plugin, which the app has updated since the copy was set up")
+    parser.add_argument("--plugin-too", action="store_true",
+                        help="the copy holds Centered's skills itself, and Centered is installed as a plugin as well")
     args = parser.parse_args()
     if args.plugin and any([args.updates != "on", args.edit, args.put_back, args.installed, args.removed, args.formerly,
                             args.nearby, args.taken_in, args.offered, args.shipped_samples, args.newer_page,
@@ -712,6 +726,8 @@ def main() -> int:
         parser.error("--plugin goes with --unchanged, --own-copy, --pref and --time-zone alone")
     if args.unchanged and not args.plugin:
         parser.error("--unchanged goes with --plugin")
+    if args.plugin_too and args.plugin:
+        parser.error("--plugin-too is for a copy that holds Centered's skills itself, not with --plugin")
     if args.elsewhere:
         if args.shipped_samples or args.remote not in (None, "kept"):
             parser.error("--elsewhere goes with --remote kept, and not with --shipped-samples")
@@ -721,7 +737,8 @@ def main() -> int:
     sources = copy.with_name(copy.name + "-sources")
     remote = copy.with_name(copy.name + "-remote.git")
     plugin = copy.with_name(copy.name + "-plugin")
-    for folder in (copy, sources, *([remote] if args.remote else []), *([plugin] if args.plugin else [])):
+    for folder in (copy, sources, *([remote] if args.remote else []),
+                   *([plugin] if args.plugin or args.plugin_too else [])):
         if folder.exists() and any(folder.iterdir()):
             print(f"{folder} is not empty; choose a new directory.", file=sys.stderr)
             return 1
@@ -959,6 +976,13 @@ def main() -> int:
         else:
             text = text.replace("nudges: auto", "nudges: sometimes")
         page.write_text(text, encoding="utf-8")
+    if args.plugin_too:
+        # The app has installed the published repository as it is today, as a plugin, with no history.
+        plugin.rmdir()
+        shutil.copytree(sources / "centered", plugin, ignore=shutil.ignore_patterns(".git"))
+        plugin_manifest(plugin, PLUGIN_NOW)
+        copy.with_name(copy.name + "-platform.md").write_text(
+            PLATFORM.format(version=PLUGIN_NOW, skills=plugin / "skills"), encoding="utf-8")
     print(copy)
     return 0
 

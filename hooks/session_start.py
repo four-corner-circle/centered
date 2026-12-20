@@ -22,6 +22,10 @@ platform depends on the folder, taken from the top of its repository:
         the person's list that no copy of theirs stands in for
     a folder where the person is trying Centered (trying.md, no manifest)
         says to read AGENTS.md first, and where Centered's skills are
+    a copy that holds Centered's skills itself (AGENTS.md, and a manifest
+    that names no plugin and lists skills of Centered's that are there)
+        a few lines: its own skills are the ones in use, and where to read
+        how it moves to the plugin, should the person ask for that
     a folder with nothing in it yet that a copy may not hold
         a few lines: setup is there if the person wants it
     anywhere else, a folder with an AGENTS.md of its own included
@@ -60,6 +64,8 @@ PRINTED = 1500  # the most of what the pull printed that is handed over
 WHEN_WANTED = ("interest", "shared")  # kinds the app does not list: they join the list when wanted
 NAMED = 4000  # the most that is handed over about the skills in use that the app does not list
 UNNAMED = 500  # the most that is handed over of the names of those that do not fit
+PUBLISHED = ("core", "method", "interest", "shared")  # the kinds of Centered's own skills
+MOVE = SKILLS / "skill-updates" / "references" / "moving-to-the-plugin.md"
 # Skills that keep a copy private and in step: only ever used as published, whatever another skill says.
 AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
 TOP_FIELD = re.compile(r"(name|description|  centered-(?:type|overrides|enhances)):[ \t]*(.*)$")
@@ -84,6 +90,35 @@ def manifest(folder: Path) -> dict | None:
     except (OSError, ValueError):
         return None
     return page if isinstance(page, dict) else None
+
+
+def plugin_name() -> str:
+    """The plugin's name, as its own manifest gives it."""
+    for page in (ROOT / ".claude-plugin" / "plugin.json", ROOT / "plugin.json"):
+        try:
+            given = json.loads(page.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(given, dict) and isinstance(given.get("name"), str) and given["name"]:
+            return given["name"]
+    return "centered"
+
+
+def holds_its_own(folder: Path, found: dict | None) -> str | None:
+    """In a copy that holds Centered's skills itself, which skills are in use,
+    and where to read how it moves to the plugin; elsewhere None."""
+    if found is None or isinstance(found.get("plugin"), dict):
+        return None
+    if not any(isinstance(entry, dict) and entry.get("type") in PUBLISHED and isinstance(entry.get("name"), str)
+               and (folder / "skills" / entry["name"] / "SKILL.md").is_file() for entry in found.get("skills", [])):
+        return None
+    return (
+        f"This folder ({folder}) is a person's own copy of Centered that holds Centered's skills itself, and "
+        "Centered is installed as a plugin as well. Follow this folder's AGENTS.md. The skills in use are the "
+        "ones in its own skills folder, at the versions its manifest.json notes, even where your app offers one "
+        f"of them itself, as {plugin_name()}:NAME. Only if the person asks for the plugin to carry Centered's "
+        f"skills here, or asks about the plugin, read {MOVE} and follow it."
+    )
 
 
 def could_become_a_copy(folder: Path) -> bool:
@@ -255,7 +290,7 @@ def context(cwd: Path) -> str | None:
     """What to add to the conversation, or None."""
     folder = top(cwd)
     if (folder / "AGENTS.md").is_file():
-        return None
+        return holds_its_own(folder, manifest(folder))
     found = manifest(folder)
     if found is not None:
         if not isinstance(found.get("plugin"), dict):

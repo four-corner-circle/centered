@@ -17,6 +17,7 @@ yes, so that you can decide. The one below is invented.
   },
   "installed": [
     {"name": "everyday-capture", "type": "core", "version": "0.4.1"},
+    {"name": "first-circle", "type": "method", "version": "0.3.1"},
     {"name": "people", "type": "core", "version": "0.2.0"},
     {"name": "plain-text-records", "type": "core", "version": "0.11.0"},
     {"name": "system-checkup", "type": "core", "version": "0.6.0"},
@@ -59,11 +60,11 @@ yes, so that you can decide. The one below is invented.
 | Part | In plain words |
 |---|---|
 | `period` | The first and last month it covers. Never a day or a time. |
-| `installed` | The skills that come with Centered that your copy has, with their versions. |
+| `installed` | The skills that come with Centered that your copy uses, with their versions. |
 | `used` | How many times each of those skills shaped a change to your copy. A number, and nothing about what the change was. |
 | `user_skills` | How many skills of your own you have, and how many changes they shaped. Two numbers. Never their names or what they do. |
-| `faults` | What the routine checkup had to put right: which skill, and what kind of slip. A fault in a skill of your own is listed only as "user skill". |
-| `native` | Skills and tools of your assistant's own that appeared, went or changed, by name. The name of the assistant or app you use is left out. |
+| `faults` | What the routine checkup had to put right: which skill, and what kind of slip. A fault in a skill of your own is listed only as "user skill". It also counts the changes that do not say which skill shaped them, as "no skill line": a number and nothing else. |
+| `native` | Skills, tools, connectors and plug-ins that came with your assistant's app, never ones you added, that appeared, went or changed, by name. The name of the assistant or app you use is left out. |
 | `changed_for_themselves` | Which of Centered's skills you have changed or added to for yourself. The names of Centered's skills only. |
 | `notes` | At most three short sentences from your assistant, each about a skill. Never about you. |
 

@@ -34,8 +34,9 @@ set that up with them now. Then:
    `centered` when they have not said. Make it only on a yes: private,
    under their own account, and with nothing in it. Otherwise tell them
    how: on GitHub, "New repository", a name, "Private", and nothing
-   else. Then ask for its address. A private repository kept somewhere
-   else does as well.
+   else. Then ask for its address. A private repository somewhere other
+   than GitHub can do as well, but say what "Away from GitHub" in
+   `SKILL.md` says.
 2. **The folder.** An empty folder can be the one: run `git init -b main`
    and `git remote add origin ADDRESS` there. Otherwise clone the
    repository into a new folder named after it, beside the person's other

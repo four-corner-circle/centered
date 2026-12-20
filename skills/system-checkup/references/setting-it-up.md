@@ -19,7 +19,7 @@ Create one scheduled task:
 | Name | `Centered checkup` |
 | When | At the rhythm in `settings.md`, which is once a day unless the person chose another. At a quiet hour in their own time, such as between three and five in the morning, at a minute that is not on the hour. |
 | Where | This copy. |
-| Prompt | `Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.` |
+| Prompt | `Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.` |
 | Notifying the person | Off, or only when the run has something to say, if the platform offers the choice. |
 
 Leave everything else as the platform gives it. Then note it in
@@ -35,7 +35,7 @@ Change a line with `python3 ../centered-setup/scripts/setup_copy.py set checkup 
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.21.1
+Skill: system-checkup 0.21.2
 
 <their full name>, assisted by <your name>
 ```

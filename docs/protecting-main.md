@@ -1,9 +1,11 @@
 # How main is protected
 
-Every copy of Centered takes its skills from the `main` branch of this
-repository. What reaches `main` reaches every copy that keeps itself up
-to date, so GitHub is set to guard it. This page says what guards it and
-how a maintainer switches each part on.
+Centered reaches everyone from the `main` branch of this repository:
+the plugin is published from it, and a copy of the template takes its
+updates from it. What reaches `main` reaches everyone whose app updates
+the plugin, and every copy of the template that keeps itself up to date,
+so GitHub is set to guard it. This page says what guards it and how a
+maintainer switches each part on.
 
 ## What runs on every change
 
@@ -13,17 +15,28 @@ Both have read-only access and no secrets.
 | Check | What it refuses | Where it lives |
 |---|---|---|
 | **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal copy has, and a person's own skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
-| **Skills and catalog** | A catalog that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a person called a "user", and Python with errors. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, plugin manifests that disagree or are not valid Agent Plugins, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
 
-While a pull request is a draft, **Skills and catalog** only asks that
-the catalog can be built. Once it is marked ready for review the
-catalog must match. That lets the version and the catalog be settled
+While a pull request is a draft, the catalog only has to build. Once it
+is marked ready for review the catalog must match. That lets the version and the catalog be settled
 last, so two pull requests do not collide on them.
 
 You can run the same things before you send a change:
 
 ```bash
 python3 scripts/check_personal_files.py
+```
+
+```bash
+python3 scripts/check_words.py
+```
+
+```bash
+python3 scripts/check_hooks.py
+```
+
+```bash
+python3 scripts/check_plugin.py
 ```
 
 ```bash
@@ -42,14 +55,16 @@ requests and to nothing else, has no secrets, runs as it stands on
 `main`, and never runs what arrived.
 
 A fourth, [`submitted.yml`](../.github/workflows/submitted.yml), runs
-on every new issue. When the issue is a skill someone offered from
-their copy, it puts the files on a branch `submitted/issue-N` and opens
-a draft pull request. It is the only workflow that writes to the
+on every new issue. When the issue offers a skill, a change to one, or
+a set of skills from someone's copy, it puts the files on a branch
+`submitted/issue-N` and opens a draft pull request. It is the only workflow that writes to the
 repository's files, and it writes only that branch, only under `skills/NAME/`,
 and only plain-text files. It runs as it stands on `main`, has no
-secrets, and never runs what arrived. It needs "Allow GitHub Actions to
-create and approve pull requests" switched on in the repository's
-Actions settings.
+secrets, and never runs what arrived. To open the pull request itself
+it needs "Allow GitHub Actions to create and approve pull requests"
+switched on in the repository's Actions settings. Without it, the branch
+is still made, and a comment on the issue gives the link that opens
+one.
 
 Two more tidy up after them. [`personal-files-label.yml`](../.github/workflows/personal-files-label.yml)
 labels a pull request `holds personal files` while it carries anything
@@ -63,7 +78,8 @@ again to start its checks. It touches no other branch.
 One more, [`pages.yml`](../.github/workflows/pages.yml), builds the
 GitHub Pages site from the front page, `docs/` and `LICENSE.md` on every
 push to `main`, with [`build_pages.py`](../scripts/build_pages.py). It
-reads only this repository's own pages and can write only to Pages.
+reads only this repository's own pages and can write only to Pages. It
+does nothing while the repository is private.
 
 ## The contributor agreement
 
@@ -80,9 +96,9 @@ sending it is agreeing, as the
 
 [`.github/CODEOWNERS`](../.github/CODEOWNERS) names who must review a
 change once there is more than one maintainer; until then it names who
-is asked to look. It lists the five skills that keep a copy private and in step,
-the pages every copy reads first, the licences and terms, and the checks
-themselves.
+is asked to look. It lists the five skills that keep a copy private and
+in step, the plugin's manifests and hooks, the pages an assistant reads
+first, the licences and terms, and the checks themselves.
 
 ## The rules on main
 

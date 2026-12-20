@@ -7,7 +7,8 @@
 #
 # The checks every change must pass before it can become part of Centered:
 # the catalog matches the skills, every skill is a valid Agent Skill and
-# stays under 500 lines, the plugin's hooks do what they should, and the
+# stays under 500 lines, the plugin's hooks do what they should, its
+# manifests are valid and Claude Code loads the skills they name, and the
 # Python has no errors.
 #
 # While a pull request is a draft, the catalog only has to build: the
@@ -39,7 +40,7 @@ jobs:
       - name: Install the tools
         run: |
           python3 -m venv "$RUNNER_TEMP/tools"
-          "$RUNNER_TEMP/tools/bin/pip" install --quiet PyYAML==6.0.5 skills-ref==0.1.1 ruff==0.17.8
+          "$RUNNER_TEMP/tools/bin/pip" install --quiet PyYAML==6.0.5 skills-ref==0.1.1 ruff==0.17.8 jsonschema==4.26.0
       - name: The catalog can be built (a draft)
         if: github.event_name == 'pull_request' && github.event.pull_request.draft
         run: '"$RUNNER_TEMP/tools/bin/python" scripts/build_catalog.py'
@@ -70,3 +71,24 @@ jobs:
         run: '"$RUNNER_TEMP/tools/bin/ruff" check --select E9,F skills scripts hooks'
       - name: The plugin's hooks do what they should
         run: python3 scripts/check_hooks.py --github
+      - name: The plugin's manifests agree, and are valid Agent Plugins
+        env:
+          SPEC: https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/3d00b03add3144cf21697ece5b233cb2af41d886/schemas/1.1.0
+        run: |
+          mkdir -p "$RUNNER_TEMP/schemas"
+          for name in plugin hooks; do
+            curl --fail --silent --show-error --location --output "$RUNNER_TEMP/schemas/$name.schema.json" "$SPEC/$name.schema.json"
+          done
+          "$RUNNER_TEMP/tools/bin/python" scripts/check_plugin.py --schemas "$RUNNER_TEMP/schemas" --github
+      - name: Claude Code installs the plugin and loads the skills it names
+        env:
+          DISABLE_AUTOUPDATER: "1"
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+        run: |
+          npm install --global --no-fund --no-audit @anthropic-ai/claude-code@2.1.353
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude"
+          claude plugin validate .
+          claude plugin marketplace add "$GITHUB_WORKSPACE"
+          claude plugin install centered@four-corner-circle
+          claude plugin details centered@four-corner-circle | tee "$RUNNER_TEMP/details.txt"
+          python3 scripts/check_plugin.py --loaded "$RUNNER_TEMP/details.txt" --github

@@ -140,6 +140,11 @@ GitHub is asked through the gh command when it is there. When it cannot
 answer, the script tries to read the remote without signing in; a repository
 that anyone can read is public wherever it is kept.
 
+Its "github" says whether the copy is kept in a repository on GitHub, the one
+place Centered is made and tested for. It is false for a copy with no remote,
+and for one kept anywhere else: those can work, but Centered does not take
+them into account as it changes, so they may stop working at any point.
+
 "start", "moved" and "restore" go ahead for local-only and private. For unknown they go
 ahead only with --attested, which records that the person has said, in so many words,
 that the repository is private and secure. Where a plugin carries Centered, "start"
@@ -550,6 +555,7 @@ def look(root: Path, plugin: bool = False) -> dict:
         "renamed": bool(name) and name.lower() != SYSTEM_NAME.lower(),
         "kind": kind,
         "why": why,
+        "github": bool(match),
         "time_zone": machine_zone(),
     }
 

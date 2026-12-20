@@ -13,7 +13,14 @@
 /skills/privacy-guard/          @chleggett
 /skills/skill-updates/          @chleggett
 
-# The pages every copy reads first, and carries with its skills.
+# The plugin: its manifests, which say what an app loads, and its hooks,
+# which start each conversation and guard privacy.
+/.claude-plugin/                @chleggett
+/plugin.json                    @chleggett
+/hooks/                         @chleggett
+/hooks.json                     @chleggett
+
+# The pages an assistant reads first, from the plugin or a copy of the template.
 /AGENTS.md                      @chleggett
 /CLAUDE.md                      @chleggett
 

@@ -1,0 +1,24 @@
+{
+  "name": "centered",
+  "displayName": "Centered",
+  "description": "Executive-function support for neurodivergent people, used with the Four-Corner Circle Method, 4C². Your AI assistant remembers the tasks, people, plans and interests, privately, in plain-text files that stay yours.",
+  "author": {
+    "name": "Four-Corner Circle",
+    "url": "https://fourcornercircle.com"
+  },
+  "homepage": "https://centered.fourcornercircle.com",
+  "repository": "https://github.com/four-corner-circle/centered",
+  "license": "CC-BY-NC-SA-4.0 AND MPL-2.0",
+  "keywords": [
+    "executive-function",
+    "neurodivergent",
+    "plain-text",
+    "four-corner-circle"
+  ],
+  "network": {
+    "hosts": [
+      "github.com",
+      "api.github.com"
+    ]
+  }
+}

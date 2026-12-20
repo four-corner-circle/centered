@@ -38,7 +38,8 @@ is published, if you would like that.
 
 ## Which versions
 
-Only what is on `main`. A copy brings its skills up to date from there.
+Only what is on `main`. The plugin, and every copy of the template, take
+their skills from there.
 
 ---
 

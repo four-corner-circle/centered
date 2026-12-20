@@ -1,9 +1,9 @@
 ---
 name: skill-updates
-description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
+description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, to go back to Centered's own version of it, or for the plugin to carry Centered's skills in place of their copy. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.27.0"
+  version: "0.29.1"
   centered-type: core
 ---
 
@@ -83,7 +83,7 @@ Then commit everything the run changed: skill folders, `AGENTS.md` and
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.27.0
+Skill: skill-updates 0.29.1
 
 <their full name>, assisted by <your name>
 ```
@@ -432,7 +432,10 @@ catalogs never come up.
 The list starts with the plugin's core and method skills, which the app
 lists too. Its interest and shared skills join the list when one is
 wanted, as `skill-finder` says, so `added` holds only core and method
-skills here, and a new interest waits under `available` in `list`.
+skills here, and a new interest waits under `available` in `list`. The
+one exception is a skill published under the name a skill of the
+person's own was offered as: it joins the list at once, and theirs is put
+away or kept in step with it, as in a copy of the template.
 
 | In the output | What to do |
 |---|---|
@@ -448,6 +451,15 @@ it.
 
 When they ask whether Centered is up to date, run the routine check and
 answer from it. The newest the app has brought is what there is.
+
+## Moving to the plugin
+
+A copy that holds Centered's skills itself can have the plugin carry
+them instead, once, when the person asks for that. Read
+[references/moving-to-the-plugin.md](references/moving-to-the-plugin.md)
+and follow it. Never suggest it unasked. Until then, this copy's own
+skills are the ones in use, even where the app offers Centered's from a
+plugin as well.
 
 ## Without a shell
 

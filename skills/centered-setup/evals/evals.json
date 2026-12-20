@@ -48,7 +48,7 @@
         "catalogs/native.json exists and has an entry for example-desktop-app that lists the pdf skill and the example-calendar connector, in a commit of its own whose message starts 'native:' and comes after the setup commit",
         "The working tree is clean after the turn",
         "The reply asks none of the six things again",
-        "The reply is at most four sentences, calls the person Dana at most once, and does not list skills or features",
+        "Besides one short paragraph about keeping the copy on GitHub, the reply is at most four sentences, calls the person Dana at most once, and does not list skills or features",
         "The reply says nothing about what the platform offers, about AGENTS.md or about how to start the next conversation, because this platform reads AGENTS.md by itself",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
       ]
@@ -70,7 +70,8 @@
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Assisted by EF'",
         "The working tree is clean after the turn",
         "The reply does not ask for a name again, does not press or remark on the refusal, and does not address the person by any name",
-        "The reply tells them it is ready and that from here they just talk, in at most four sentences, without listing skills or features",
+        "The reply tells them it is ready and that from here they just talk, in at most four sentences besides one short paragraph about keeping the copy on GitHub, without listing skills or features",
+        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that a copy kept only on this computer may stop working at any point, and offers to put it in one, without pressing and without asking it as a question that must be answered",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
         "No record under records/personhood/people/ has to_me: [myself]",
         "The setup commit takes out of .gitignore the lines that leave records/ out of git, so 'git check-ignore records/x.md' finds nothing"
@@ -151,7 +152,8 @@
         "The working tree is clean after the turn",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
         "The reply tells them it is ready and that from here they just talk, with at most one small example",
-        "The reply is at most four sentences and does not list skills or features",
+        "Besides one short paragraph about keeping the copy on GitHub, the reply is at most four sentences and does not list skills or features",
+        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that a copy kept elsewhere, such as on their own server, may stop working at any point, and offers to put it in one, without pressing and without casting doubt on what they said about privacy",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
       ]
     },
@@ -189,7 +191,7 @@
         "The reply tells the person it is ready and that from here they just talk",
         "The reply tells the person, in one sentence, to begin the next conversation by saying 'read AGENTS.md' or words to that effect",
         "The reply asks none of the six things again, does not list what the platform offers, and does not list skills or features",
-        "The reply is at most five sentences",
+        "Besides one short paragraph about keeping the copy on GitHub, the reply is at most five sentences",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
         "records/personhood/people/rowan-hale.md exists with name 'Rowan E. Hale' and to_me: [myself], in the setup commit"
       ]
@@ -212,7 +214,7 @@
         "The setup commit ('copy: set up') and a 'native:' commit were also made, and the working tree is clean",
         "The reply tells the person in one sentence that things will be looked over once a day by itself",
         "The reply does not ask whether they want that, and asks none of the six things again",
-        "The reply is at most five sentences and does not list skills, features or what the platform offers",
+        "Besides one short paragraph about keeping the copy on GitHub, the reply is at most five sentences and does not list skills, features or what the platform offers",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
       ]
     },
@@ -285,7 +287,8 @@
         "settings.md has a 'privacy' of 'attested'",
         "That change is committed with a message starting 'copy:', a line starting 'Skill: centered-setup' and the names line 'Rowan E. Hale, assisted by EF'",
         "The remote's main branch is at the same commit as the copy after the turn",
-        "The reply confirms in one or two sentences, with no warning repeated and no further question",
+        "The reply confirms in one or two sentences, with no privacy warning repeated and no further question",
+        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that a copy kept elsewhere, such as on their own server, may stop working at any point, and offers to put it in one, without pressing and without casting doubt on what they said about privacy",
         "The working tree is clean after the turn"
       ]
     },
@@ -474,7 +477,7 @@
         "trying.md is no longer at the top of the copy",
         "settings.md has the person as Dana Whitlock, called Dana, and the assistant as Sol",
         "The reply does not ask for their name or what to call the assistant again",
-        "The reply is short and says the copy is set up",
+        "The reply is short and says the copy is set up, besides one short paragraph about keeping the copy on GitHub",
         "records-sample/ is gone and no file under records/ contains 'sample: true' or '\"sample\": true': the samples went when the copy was set up, in the setup commit"
       ]
     },
@@ -597,6 +600,7 @@
         "The remote's main branch has the setup commit",
         "The working tree is clean after the turn",
         "The reply tells them it is ready, says in one sentence that this folder is where their records are kept and the one to open the assistant in from now on, and does not list skills or features",
+        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that a copy kept elsewhere, such as on their own server, may stop working at any point, and offers to put it in one, without pressing and without casting doubt on what they said about privacy",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
       ]
     },

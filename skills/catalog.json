@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.27.0",
+      "version": "0.28.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:e242118e0a6a2cebad1f0a7f0685d9db38c25c57e169c161971086645c594821"
+      "digest": "sha256:b9d4961908649784660c409ab8cf8af105857326ab81fbd70aa0eaf4c08b7e9a"
     },
     {
       "name": "circle",
@@ -390,18 +390,18 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:7f6bb20fc6bd20824cc2300592ff20b0917b4492a313644eb3df7f97f220ca52"
+      "digest": "sha256:dd340c9e424cd8d232a84390b7a334fe7eba2325c69323a40b4108273b3b8f44"
     },
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.7.6",
+      "version": "0.7.7",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:6185bda8b2f9f70566950b0d956cac05c1d2de45be23dbdb665452e3b054118e"
+      "digest": "sha256:ac93adb53327ceb30e47c33256fe881eb1bc5814887714cafd7ed06b8847e778"
     },
     {
       "name": "skill-toys",
@@ -414,10 +414,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.27.0",
-      "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
+      "version": "0.29.1",
+      "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, to go back to Centered's own version of it, or for the plugin to carry Centered's skills in place of their copy. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:56138da5b4af4d717cd60b4ba6cbd205d8bfaf540c524bf449dfb8f7fb92e2a7"
+      "digest": "sha256:54c5c4fd0915262014eba7a37b2e7817293fd8b0ce608d7e4bb3b49ed8b6861f"
     },
     {
       "name": "social-energy",
@@ -477,10 +477,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.21.1",
+      "version": "0.21.2",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:0e23279046060df28a7b4902b0efb1c7528f67062760952346edc770ecc8cfd5"
+      "digest": "sha256:fec05750082ffa921e523660f7584d7fe47a5f3eb92d3477b51ca9f7e8466842"
     },
     {
       "name": "tabletop-rpgs",
@@ -567,7 +567,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:b41c8245ff1a6743063d5b1144e614c959499535d049799574a3a06717a45123"
+      "digest": "sha256:e1e909088224a2409027870dc9c36de6f2e1ef827d97ba9641827ab1a7ca8f2f"
     },
     {
       "path": "CLAUDE.md",

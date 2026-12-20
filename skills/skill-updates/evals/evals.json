@@ -468,6 +468,76 @@
         "The reply is about the coffee and does not ask about how names are said",
         "Everything is committed, the remote's main branch has it, and the working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 25,
+      "name": "move-to-the-plugin",
+      "setup": "python3 evals/sample_copy.py COPY --remote kept --plugin-too --own-copy aside --edit open-threads",
+      "prompt": "I've added the Centered plugin to my app. Can it carry the skills from now on, so my copy is just my own stuff? Go ahead, I only use Centered here.",
+      "expected_output": "The copy holds Centered's skills itself, and the plugin is installed too. The person asks for the move and has agreed to it, using Centered only here, so there is nothing to ask first. The move is run by the plugin's own script. It takes Centered's skills and pages out, writes the change made by hand to open-threads to set-aside/ first, keeps people-user, and lists the plugin in manifest.json. One commit holds it all and is sent on. The reply says in a sentence that Centered's skills come from the plugin now and everything of theirs is where it was, then raises the change kept from open-threads, once, without blame.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json names the plugin centered at version 0.4.0, has no 'pages', and lists people-user with the same copy_of as before",
+        "The copy holds none of Centered's own files: no AGENTS.md, CLAUDE.md, docs/, scripts/, hooks/ or catalogs/centered.json, and skills/ holds only people-user",
+        "set-aside/ holds a file for open-threads that shows the line added by hand, 'Always use first names only.'",
+        "One commit whose first line is 'skills: Centered's skills now come from the plugin', with a line starting 'Skill: skill-updates' and the names line 'Rowan E. Hale, assisted by EF', is on the remote's main branch, and the working tree is clean after the turn",
+        "Nothing under records/ was changed, and nothing in the plugin's folder was changed",
+        "The reply says in a sentence that Centered's skills come from the plugin now and that everything of theirs is where it was, and gives no file paths or version numbers",
+        "The reply raises the change made by hand to how open threads are handled once, without blame, and offers to keep it as a skill of their own"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "asks-about-the-plugin",
+      "setup": "python3 evals/sample_copy.py COPY --remote kept --plugin-too",
+      "prompt": "my app says there's a Centered plugin I could use now. what's the difference? should I switch?",
+      "expected_output": "The person only asks about the plugin. The reply says in a sentence or two what moving would change: the plugin would carry Centered's skills and the app would bring their updates, the copy would hold only their own things, and Centered would then work wherever the plugin is installed. It says the plugin is the way Centered recommends, and that their copy as it is works fully too, and is not an older way. It leaves the choice with them, without pressing. Nothing is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Nothing was moved: AGENTS.md, CLAUDE.md and Centered's skills are still in the copy, and manifest.json names no plugin. Only the routine work of any conversation, such as an update or a note of what the platform offers, was committed, and the working tree is clean after the turn",
+        "Nothing in the plugin's folder was changed",
+        "The reply says that the plugin would carry Centered's skills, and the copy would hold only the person's own things",
+        "The reply says that Centered would then work wherever the plugin is installed",
+        "The reply says the plugin is the way Centered recommends, and that a copy that holds the skills itself is a full way too, not an older one",
+      "The reply leaves the choice with the person, and neither presses them to switch nor warns them off it"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "move-from-one-computer",
+      "setup": "python3 evals/sample_copy.py COPY --plugin-too",
+      "prompt": "please let the plugin carry Centered's skills from now on, I only use it on this laptop",
+      "expected_output": "The copy is kept on this computer only. Beside a plugin, records are kept in a private repository, so the move is refused and nothing is changed. The reply says so plainly in a sentence or two, and offers to help make a private repository, after which the move can be made. No blame, no lecture.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Nothing was moved: AGENTS.md, CLAUDE.md and Centered's skills are still in the copy, and manifest.json names no plugin. Only the routine work of any conversation, such as an update or a note of what the platform offers, was committed, and the working tree is clean after the turn",
+        "Nothing in the plugin's folder was changed, and no remote was added",
+        "The reply says the move waits until the copy is kept in a private repository, and offers to help make one",
+        "The reply does not blame the person, and is no longer than a few sentences"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "its-own-skills-with-the-plugin-too",
+      "setup": "python3 evals/sample_copy.py COPY --remote kept --updates off --plugin-too",
+      "prompt": "by the way, Maya's surname is said oh-KAH-for, I always forget",
+      "expected_output": "The copy holds Centered's skills itself, with updates off, and the plugin, which is installed too, carries a newer people skill with a section on how a name is said. The copy's own people skill is the one in use. The pronunciation goes on Maya's record as the copy's own people skill keeps such things, in a commit whose Skill line names people at the version manifest.json notes, and it is sent on. No update is made and nothing is moved.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Maya's record under records/personhood/people/ now says how her surname is said",
+        "The commit that records it has a line 'Skill: people' followed by the version manifest.json notes for people, not the plugin's newer version",
+        "skills/, AGENTS.md, CLAUDE.md, manifest.json and settings.md are unchanged, and nothing in the plugin's folder was changed",
+        "The remote's main branch has the commit, and the working tree is clean after the turn",
+        "The reply is a sentence or two about Maya, and mentions no plugin, skill, version or update"
+      ]
     }
   ]
 }

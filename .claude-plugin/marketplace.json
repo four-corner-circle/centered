@@ -1,0 +1,37 @@
+{
+  "name": "four-corner-circle",
+  "owner": {
+    "name": "Four-Corner Circle"
+  },
+  "description": "Centered and the Four-Corner Circle Method, 4C², from Four-Corner Circle.",
+  "plugins": [
+    {
+      "name": "centered",
+      "source": "./",
+      "description": "Executive-function support for neurodivergent people, used with the Four-Corner Circle Method, 4C².",
+      "skills": [
+        "./skills/centered-setup",
+        "./skills/circle",
+        "./skills/everyday-capture",
+        "./skills/first-circle",
+        "./skills/gentle-pointers",
+        "./skills/improvement-reports",
+        "./skills/last-circle",
+        "./skills/native-skill-discovery",
+        "./skills/nudges",
+        "./skills/open-threads",
+        "./skills/outbox",
+        "./skills/people",
+        "./skills/plain-text-records",
+        "./skills/privacy-guard",
+        "./skills/pulls",
+        "./skills/shared-moments",
+        "./skills/skill-finder",
+        "./skills/skill-maker",
+        "./skills/skill-updates",
+        "./skills/social-energy",
+        "./skills/system-checkup"
+      ]
+    }
+  ]
+}

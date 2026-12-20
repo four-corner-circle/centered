@@ -31,6 +31,13 @@ in the order docs/skills.md gives. Every script that lists the kinds a
 copy takes in lists the same ones as this script, so that a kind added
 here is taken in, kept read-only and labelled like the others.
 
+It writes the list of skills that the plugin's entry in
+.claude-plugin/marketplace.json names: every published skill but those
+of the kinds that join a person's list only when one is wanted, so that
+an app loads the core and method skills as soon as the plugin is
+installed, and the rest only when a person comes to use one. Every
+script that names those kinds, as WHEN_WANTED, names the same ones.
+
 Run it from anywhere inside the repository:
 
     uv run scripts/build_catalog.py            build both files
@@ -42,7 +49,7 @@ standard error, one per line.
 Exit codes:
     0  everything is valid and up to date (or was just written)
     1  one or more skills break the conventions; nothing was written
-    2  --check only: the catalog or index is out of date
+    2  --check only: the catalog, the index or the plugin's list is out of date
     3  the repository layout could not be read
 """
 
@@ -102,6 +109,11 @@ SEMVER_RE = re.compile(
 )
 # Pages at the top of the repository that a personal copy receives by update.
 PAGES = ("AGENTS.md", "CLAUDE.md")
+# The published kinds that join a person's list beside the plugin only when
+# one is wanted. The plugin's entry in its marketplace names the skills of
+# every other published kind, which an app loads as soon as it is installed.
+WHEN_WANTED = ("interest", "shared")
+MARKETPLACE = ".claude-plugin/marketplace.json"
 INDEX_START = "<!-- skills-index:start -->"
 INDEX_END = "<!-- skills-index:end -->"
 MAX_SKILL_LINES = 500
@@ -180,6 +192,26 @@ def kind_lists(root: Path) -> list[tuple[str, str, set]]:
             for target in node.targets:
                 if isinstance(target, ast.Name):
                     found.append((path.relative_to(root).as_posix(), target.id, words))
+    return found
+
+
+def when_wanted_lists(root: Path) -> list[tuple[str, object]]:
+    """Every WHEN_WANTED a script or hook assigns at its top level, as (path, value)."""
+    found = []
+    for path in [*sorted(root.glob("skills/*/scripts/*.py")), *sorted(root.glob("scripts/*.py")),
+                 *sorted(root.glob("hooks/*.py"))]:
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except (OSError, SyntaxError, ValueError):
+            continue
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "WHEN_WANTED"
+                                                    for target in node.targets):
+                try:
+                    value = ast.literal_eval(node.value)
+                except (ValueError, TypeError, SyntaxError, MemoryError, RecursionError):
+                    value = None
+                found.append((path.relative_to(root).as_posix(), value))
     return found
 
 
@@ -496,6 +528,12 @@ def main() -> int:
         if kinds not in (published, SKILL_TYPES):
             faults.append(f"{path}: {name} lists {', '.join(sorted(kinds))}; a list of kinds names every "
                           f"published kind, {', '.join(sorted(published))}, with 'user' or without it")
+    # The kinds that join a person's list only when one is wanted are the
+    # same in every script and hook that names them.
+    for path, value in when_wanted_lists(root):
+        if not isinstance(value, (set, frozenset, list, tuple)) or set(value) != set(WHEN_WANTED):
+            faults.append(f"{path}: WHEN_WANTED names other kinds than {', '.join(WHEN_WANTED)}, the ones "
+                          f"scripts/build_catalog.py leaves out of the plugin's list")
     # A skill beside a script is not always one the person has, so a script
     # that runs one that is not core looks in manifest.json first.
     types = {entry["name"]: entry["type"] for entry in entries}
@@ -560,18 +598,42 @@ def main() -> int:
         lambda _: f"{INDEX_START}\n{index_table(entries)}\n{INDEX_END}", index_text
     )
 
+    # The skills an app loads as soon as the plugin is installed: the
+    # marketplace entry of the plugin this repository carries names them.
+    market_path = root / MARKETPLACE
+    market_text = new_market_text = ""
+    if market_path.is_file():
+        market_text = market_path.read_text(encoding="utf-8")
+        try:
+            market = json.loads(market_text)
+            carried = [plugin for plugin in market["plugins"]
+                       if isinstance(plugin, dict) and plugin.get("source") == "./"]
+        except (ValueError, KeyError, TypeError):
+            carried = []
+        if len(carried) != 1:
+            print(f'{MARKETPLACE}: it must list one plugin whose source is "./", the one this repository '
+                  f"carries", file=sys.stderr)
+            return 1
+        listed = SKILL_TYPES - {"user"} - set(WHEN_WANTED)
+        carried[0]["skills"] = [f"./skills/{entry['name']}" for entry in entries if entry["type"] in listed]
+        new_market_text = json.dumps(market, indent=2, ensure_ascii=False) + "\n"
+
     changed = []
     current_catalog = catalog_path.read_text(encoding="utf-8") if catalog_path.exists() else ""
     if catalog_text != current_catalog:
         changed.append("skills/catalog.json")
     if new_index_text != index_text:
         changed.append("skills/README.md")
+    if new_market_text and new_market_text != market_text:
+        changed.append(MARKETPLACE)
 
     if not args.check:
         if "skills/catalog.json" in changed:
             catalog_path.write_text(catalog_text, encoding="utf-8")
         if "skills/README.md" in changed:
             index_path.write_text(new_index_text, encoding="utf-8")
+        if MARKETPLACE in changed:
+            market_path.write_text(new_market_text, encoding="utf-8")
 
     print(
         json.dumps(
