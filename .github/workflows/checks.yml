@@ -7,7 +7,8 @@
 #
 # The checks every change must pass before it can become part of Centered:
 # the catalog matches the skills, every skill is a valid Agent Skill and
-# stays under 500 lines, and the Python has no errors.
+# stays under 500 lines, the plugin's hooks do what they should, and the
+# Python has no errors.
 #
 # While a pull request is a draft, the catalog only has to build: the
 # version and the catalog are settled last, so that two pull requests do
@@ -66,4 +67,6 @@ jobs:
       - name: Nobody is called a user, and the method and EF are named right
         run: python3 scripts/check_words.py --github
       - name: The Python has no errors
-        run: '"$RUNNER_TEMP/tools/bin/ruff" check --select E9,F skills scripts'
+        run: '"$RUNNER_TEMP/tools/bin/ruff" check --select E9,F skills scripts hooks'
+      - name: The plugin's hooks do what they should
+        run: python3 scripts/check_hooks.py --github
