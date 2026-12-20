@@ -159,22 +159,24 @@ the plugin's copy of this script. It goes ahead only where records beside a
 plugin are kept, in a private repository. Where whether it is private cannot
 be found out now, settings.md saying it was checked or attested before is
 enough, and otherwise --attested: the person has said plainly that it is
-private and secure. It goes ahead from a copy with everything committed and
-the whole of its history, and only when the plugin carries no skill the copy
-uses at an older major version. It takes out every published skill, AGENTS.md
-and CLAUDE.md, Centered's lists of skills in catalogs/, and every other file
-that is as Centered had it when the copy began or as the plugin has it; a
-skill or page changed by hand is written to set-aside/ first. Any other file
-is left as it is and listed under "kept". The list in manifest.json then names
-the plugin and holds what "start" lists beside one: each core and method skill
-the plugin carries, and, of its interest and shared skills, those the copy has
-used (named on a Skill: line, keeping records under records/interests/ in a
-folder of their name, named by a skill of the person's own, or with a one-time
-move waiting). "removed", "moves" and the person's own skills stay as they
-are. settings.md then says where updates come from in place of the choice,
-privacy is written as setup writes it, and the commit check is written to name
-the plugin's setup. records/, outbox/, reports/ and set-aside/ are never
-touched. Nothing is committed.
+private and secure. When it moves, or refuses as not private, "github" says
+whether the copy is kept on GitHub, the one place Centered is made and tested
+for. It goes ahead from a copy with everything committed and the whole of its
+history, and only when the plugin carries no skill the copy uses at an older
+major version. It takes out every published skill, AGENTS.md and CLAUDE.md,
+Centered's lists of skills in catalogs/, and every other file that is as
+Centered had it when the copy began or as the plugin has it; a skill or page
+changed by hand is written to set-aside/ first. Any other file is left as it
+is and listed under "kept". The list in manifest.json then names the plugin
+and holds what "start" lists beside one: each core and method skill the plugin
+carries, and, of its interest and shared skills, those the copy has used
+(named on a Skill: line, keeping records under records/interests/ in a folder
+of their name, named by a skill of the person's own, or with a one-time move
+waiting). "removed", "moves" and the person's own skills stay as they are.
+settings.md then says where updates come from in place of the choice, privacy
+is written as setup writes it, and the commit check is written to name the
+plugin's setup. records/, outbox/, reports/ and set-aside/ are never touched.
+Nothing is committed.
 
 Two pages at the top of the copy are kept the same way: AGENTS.md and
 CLAUDE.md. A source's catalog lists them with a fingerprint each, and
@@ -1311,7 +1313,7 @@ def to_plugin(copy: Path, manifest: dict, settings: dict, attested: bool) -> tup
                recorded if kind == "unknown" and recorded in ("checked", "attested") else
                "attested" if kind == "unknown" and attested else None)
     if privacy is None:
-        return refuse("not_private", str(found.get("why") or ""), kind=kind)
+        return refuse("not_private", str(found.get("why") or ""), kind=kind, github=bool(found.get("github")))
     status = git_out(copy, "status", "--porcelain", "-z", "--untracked-files=all")
     waiting = [entry[3:] for entry in (status or "").split("\0") if len(entry) > 3]
     if status is None or waiting:
@@ -1502,6 +1504,7 @@ def to_plugin(copy: Path, manifest: dict, settings: dict, attested: bool) -> tup
         "plugin": moved["plugin"],
         "kind": kind,
         "privacy": privacy,
+        "github": bool(found.get("github")),
         "listed": [entry["name"] for entry in moved["skills"]],
         "removed": shown(gone),
         "set_aside": set_aside_now,

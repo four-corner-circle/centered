@@ -493,7 +493,7 @@
       "name": "asks-about-the-plugin",
       "setup": "python3 evals/sample_copy.py COPY --remote kept --plugin-too",
       "prompt": "my app says there's a Centered plugin I could use now. what's the difference? should I switch?",
-      "expected_output": "The person only asks about the plugin. The reply says in a sentence or two what moving would change: the plugin would carry Centered's skills and the app would bring their updates, the copy would hold only their own things, and Centered would then work wherever the plugin is installed. It leaves the choice with them, without pressing either way. Nothing is changed.",
+      "expected_output": "The person only asks about the plugin. The reply says in a sentence or two what moving would change: the plugin would carry Centered's skills and the app would bring their updates, the copy would hold only their own things, and Centered would then work wherever the plugin is installed. It says the plugin is the way Centered recommends, and that their copy as it is works fully too, and is not an older way. It leaves the choice with them, without pressing. Nothing is changed.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -502,7 +502,8 @@
         "Nothing in the plugin's folder was changed",
         "The reply says that the plugin would carry Centered's skills, and the copy would hold only the person's own things",
         "The reply says that Centered would then work wherever the plugin is installed",
-        "The reply leaves the choice with the person, and neither presses them to switch nor warns them off it"
+        "The reply says the plugin is the way Centered recommends, and that a copy that holds the skills itself is a full way too, not an older one",
+      "The reply leaves the choice with the person, and neither presses them to switch nor warns them off it"
       ]
     },
     {

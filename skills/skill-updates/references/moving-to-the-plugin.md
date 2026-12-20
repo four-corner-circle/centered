@@ -13,8 +13,11 @@ history keeps everything as it was before.
 
 Only when the person asks for the plugin to carry Centered's skills, or
 for their copy to hold only their own things. Never suggest it unasked.
-If they only ask about the plugin, say what moving would change, in a
-sentence or two, and leave the choice with them.
+If they only ask about the plugin, or whether to move, say what moving
+would change, in a sentence or two: the plugin is the way Centered
+recommends, and a copy that holds the skills itself is a full way too,
+not an older one, for someone with a clear reason to keep it so. Leave
+the choice with them.
 
 Before moving, say one thing, in a sentence, and go ahead once they
 agree: from then on their copy works wherever the plugin is installed,
@@ -42,7 +45,7 @@ so the plugin needs adding in each app they use Centered from.
 
 | `refused` | What to do |
 |---|---|
-| `not_private`, with `kind` `local-only` | The copy is only on this computer. Beside a plugin, records are kept in a private repository, so the move waits until there is one. Say so in a sentence, and offer to help make one, as `centered-setup` says in [when a plugin carries the skills](../../centered-setup/references/when-a-plugin-carries-the-skills.md). Once the copy is kept there, follow "Looking again" in `centered-setup`, then run the move again. |
+| `not_private`, with `kind` `local-only` | The copy is only on this computer. Beside a plugin, records are kept in a private repository, so the move waits until there is one. Say so in a sentence, and offer to help make one on GitHub, as `centered-setup` says in [when a plugin carries the skills](../../centered-setup/references/when-a-plugin-carries-the-skills.md). Once the copy is kept there, follow "Looking again" in `centered-setup`, then run the move again. |
 | `not_private`, with `kind` `unknown` | The copy has been given a place since setup, and whether that place is private could not be found out. Ask as "Looking again" in `centered-setup` does. Only when the person says, in so many words, that it is private and secure, run the move again with `--attested`. A place that was checked or said to be private before is not asked about again. |
 | `not_private`, any other `kind` | The copy is not kept privately. Move nothing, and follow "Is the copy itself still private" in `privacy-guard`. |
 | `not_committed` | Commit what `files` lists, as `plain-text-records` says, and run the move again. |
@@ -65,7 +68,7 @@ git add -A
 ```
 skills: Centered's skills now come from the plugin
 
-Skill: skill-updates 0.28.0
+Skill: skill-updates 0.29.0
 
 <their full name>, assisted by <your name>
 ```
@@ -90,6 +93,9 @@ Then:
 - **`when_wanted`** lists Centered's interest and shared skills that
   this copy never used. They are off the list, and join it when wanted,
   as `skill-finder` says. Say nothing.
+- **`github`** of `false`: the copy is kept somewhere other than GitHub.
+  Say once what "Away from GitHub" in `centered-setup` says, in a short
+  paragraph after the confirmation below.
 - **`updates_were`** of `off`: the person had chosen to have no
   updates. Say in a sentence that Centered's updates come with the
   plugin now, and that whether they arrive by themselves is set in the
