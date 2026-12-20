@@ -23,7 +23,11 @@ Reads, in a personal copy of Centered, whichever of these are there:
     records/interests/health/log/         other health happenings
 
 If the food-numbers skill is installed, its food_totals.py is run for the
-calories, protein, carbohydrate and fat of each day. Nothing is written.
+calories, protein, carbohydrate and fat of each day. Installed means that
+manifest.json lists it: its script can sit beside this one when the
+person does not have it. A copy with no manifest.json yet, as when
+someone is trying Centered, has every skill that is there. Nothing is
+written.
 
     --from, --to  the days to cover, as YYYY-MM-DD. Always passed in,
                   because the clock on the machine may not be on the
@@ -63,6 +67,19 @@ def lines(folder: Path):
             except ValueError:
                 continue
             yield at, line
+
+
+def installed(copy: Path, name: str) -> bool:
+    """Whether the person has a skill: manifest.json lists every skill they
+    have. With no manifest.json yet, every skill that is there counts."""
+    try:
+        manifest = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return True
+    except (OSError, ValueError):
+        return False
+    listed = manifest.get("skills", []) if isinstance(manifest, dict) else []
+    return any(isinstance(entry, dict) and entry.get("name") == name for entry in listed)
 
 
 def main() -> int:
@@ -124,8 +141,10 @@ def main() -> int:
             row["other"].append(str(line.get("what", "")))
 
     counted = False
-    totals = args.copy / "skills" / "food-numbers" / "scripts" / "food_totals.py"
-    if totals.is_file():
+    # Numbers only for a person who has food-numbers: a removed skill's script
+    # can still sit beside this one.
+    totals = Path(__file__).resolve().parents[2] / "food-numbers" / "scripts" / "food_totals.py"
+    if installed(args.copy, "food-numbers") and totals.is_file():
         ran = subprocess.run([sys.executable, str(totals), "--from", args.start, "--to", args.end,
                               "--copy", str(args.copy), "--json"], capture_output=True, text=True)
         if ran.returncode == 0:

@@ -95,7 +95,7 @@ import sys
 import zoneinfo
 from pathlib import Path
 
-PUBLISHED_TYPES = {"core", "interest", "shared"}
+PUBLISHED_TYPES = {"core", "method", "interest", "shared"}
 PAGES = ("AGENTS.md", "CLAUDE.md")
 SHOWN_PAGES = (*PAGES, "AGENTS-user.md")
 
@@ -190,8 +190,8 @@ def their_today(copy: Path) -> datetime.date:
     return datetime.date.today()  # no time zone kept
 
 
-def skill_version(copy: Path) -> str:
-    skill_md = copy / "skills" / "plain-text-records" / "SKILL.md"
+def skill_version() -> str:
+    skill_md = Path(__file__).resolve().parents[1] / "SKILL.md"
     found = re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")) if skill_md.is_file() else None
     return found.group(1) if found else "unknown"
 
@@ -350,7 +350,7 @@ def bring_together(copy: Path, upstream: str, today: str) -> dict | None:
         message = "\n".join([
             "copy: bring together changes made in two places",
             "",
-            f"Skill: plain-text-records {skill_version(copy)}",
+            f"Skill: plain-text-records {skill_version()}",
             "",
             names_line(copy),
         ])
