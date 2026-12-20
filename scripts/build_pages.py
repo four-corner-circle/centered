@@ -16,8 +16,14 @@
 The site is the front page (README.md), the pages in docs/ and
 LICENSE.md, each turned into one HTML page with the same plain look,
 light or dark as the reader's device prefers. Nothing is kept in the
-repository but the Markdown and this script: the HTML is built each time
-and never committed.
+repository for it but the Markdown, the logo and this script: the HTML
+is built each time and never committed.
+
+The 4C² logo in docs/images/ is copied into the site. Its mark heads
+every page, black on a light page and white on a dark one, and its icons
+are the site's own. A page shows no HTML written into it: a <picture>
+block, such as the logo at the top of README.md, is left out, since the
+header carries the logo, and any other HTML is shown as text.
 
 A link to another of those pages goes to its HTML page. A link to any
 other file or folder in the repository goes to it on GitHub, so the
@@ -47,6 +53,11 @@ from mdit_py_plugins.anchors import anchors_plugin
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/four-corner-circle/centered"
 SITE_NAME = "Centered"
+IMAGES = "docs/images"
+MARK = {"light": f"{IMAGES}/4cc-logo-black-512.png", "dark": f"{IMAGES}/4cc-logo-white-512.png"}
+ICON_SIZES = (16, 32, 48, 192)
+TOUCH_ICON = f"{IMAGES}/4cc-favicon-light-180.png"
+PICTURE = re.compile(r"^<picture>\n.*?^</picture>[ \t]*\n", re.MULTILINE | re.DOTALL)
 
 FONTS = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap"
 FONT_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
@@ -71,7 +82,10 @@ html{background:var(--light);color:var(--darkgray);font:17px/1.6 var(--body);-we
 body{margin:0}
 .wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--lightgray);margin-bottom:2rem}
-header .name{font:700 1.15rem var(--title);color:var(--dark);text-decoration:none;margin-right:auto}
+header .name{display:flex;align-items:center;gap:.6rem;font:700 1.15rem var(--title);color:var(--dark);text-decoration:none;margin-right:auto}
+header .mark{display:block;width:2.25rem;height:2.25rem}
+header .mark.dark,:root[data-theme=dark] header .mark.light{display:none}
+:root[data-theme=dark] header .mark.dark{display:block}
 header nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
 header nav a{color:var(--darkgray);text-decoration:none;font-size:.95rem}
 header nav a:hover,header nav a[aria-current]{color:var(--secondary)}
@@ -139,12 +153,14 @@ def rewrite(href: str, source: str, pages: dict[str, str]) -> str:
     target_path = "/".join(parts)
     if target_path in pages:
         return relative(pages[source], pages[target_path]) + anchor
+    if target_path.startswith(f"{IMAGES}/") and (ROOT / target_path).is_file():
+        return relative(pages[source], target_path)
     kind = "tree" if (ROOT / target_path).is_dir() or not target_path else "blob"
     return f"{REPO}/{kind}/main/{target_path}{anchor}".replace("/main/#", "/main#")
 
 
 def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool) -> str:
-    text = (ROOT / source).read_text(encoding="utf-8")
+    text = PICTURE.sub("", (ROOT / source).read_text(encoding="utf-8"))
     tokens = md.parse(text)
     title = SITE_NAME
     for index, token in enumerate(tokens):
@@ -164,6 +180,15 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool) -> s
     ) + f'<a href="{REPO}">GitHub</a>'
     page_title = SITE_NAME if source == "README.md" else f"{title} · {SITE_NAME}"
     font_link = f'<link rel="stylesheet" href="{relative(here, "fonts/fonts.css")}">' if fonts else ""
+    icons = "\n".join(
+        f'<link rel="icon" type="image/png" sizes="{size}x{size}" '
+        f'href="{relative(here, f"{IMAGES}/4cc-favicon-{scheme}-{size}.png")}" media="(prefers-color-scheme: {scheme})">'
+        for scheme in ("light", "dark") for size in ICON_SIZES
+    ) + f'\n<link rel="apple-touch-icon" sizes="180x180" href="{relative(here, TOUCH_ICON)}">'
+    marks = "".join(
+        f'<img class="mark {scheme}" src="{relative(here, path)}" alt="" width="36" height="36">'
+        for scheme, path in MARK.items()
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -171,6 +196,7 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool) -> s
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(page_title)}</title>
 <meta name="description" content="Executive-function support for neurodivergent people: your AI assistant remembers the tasks, people, plans and interests, privately, in files that stay yours.">
+{icons}
 <script>{THEME}</script>
 {font_link}
 <style>{STYLE}</style>
@@ -178,7 +204,7 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool) -> s
 <body>
 <div class="wrap">
 <header>
-<a class="name" href="{relative(here, "index.html")}">{SITE_NAME}</a>
+<a class="name" href="{relative(here, "index.html")}">{marks}{SITE_NAME}</a>
 <nav aria-label="Pages">{nav}</nav>
 <button class="theme" type="button" onclick="toggleTheme()">Dark</button>
 </header>
@@ -224,6 +250,7 @@ def main() -> int:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     fonts = fetch_fonts(out) if args.fonts else False
+    shutil.copytree(ROOT / IMAGES, out / IMAGES)
     pages = published()
     for source, target in pages.items():
         try:

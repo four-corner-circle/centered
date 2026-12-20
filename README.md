@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/4cc-logo-white-512.png">
+  <img width="80" height="80" src="docs/images/4cc-logo-black-512.png" alt="4C²">
+</picture>
+
 # Centered
 
 Executive-function support for neurodivergent people. You talk to an AI
