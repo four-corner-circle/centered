@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.21.0"
+  version: "0.21.1"
   centered-type: core
 ---
 
@@ -63,7 +63,7 @@ python3 ../skill-updates/scripts/skill_sync.py own
 | `offered` with `state: taken_in`, `changed_since: true` | Centered took it in, and they have changed theirs since. A `copy` needs nothing: it stays in step and holds only their later change. Otherwise see what they changed since the offer (`git log -p` on its folder, from the commit of the draft). Put theirs away (`drop`); if that later change still matters, make a copy of Centered's (`copy`) and make the same change in it. |
 | `offered` with `state: waiting` | Nothing. |
 | `moves` in the output (not an entry) | A one-time move for an offer Centered took in is not made yet. Make it, as `skill-updates` says under `moves`. |
-| `changed_since_theirs` | Centered changed the skill theirs copies or adds to, after theirs last changed. Read both (for a copy, `diff -ru skills/NAME skills/NAME-user`). If Centered now does all of what theirs does, put theirs away (`drop`). If it does part, cut theirs down to the rest: in a preference or a skill that adds to another, take out what Centered now does; a copy is cut down by the update itself. If Centered took out what theirs relies on, leave it. |
+| `changed_since_theirs` | Centered changed the skill theirs copies or adds to, after theirs last changed. Read both (for a copy, `diff -ru skills/NAME skills/NAME-user`; beside a plugin, Centered's is `../NAME` from this skill's own folder). If Centered now does all of what theirs does, put theirs away (`drop`). If it does part, cut theirs down to the rest: in a preference or a skill that adds to another, take out what Centered now does; a copy is cut down by the update itself. If Centered took out what theirs relies on, leave it. |
 
 A preference (`-user-pref`) is put away only when Centered does by
 default exactly what it sets; one that turns something on or off that
@@ -207,7 +207,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.21.0
+Skill: system-checkup 0.21.1
 
 <their full name>, assisted by <your name>
 ```
