@@ -590,7 +590,7 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "manifest.json has a 'plugin' entry with name 'centered' and source 'four-corner-circle/centered', and lists the plugin's skills",
+        "manifest.json has a 'plugin' entry with name 'centered' and source 'four-corner-circle/centered', and lists the plugin's core and method skills and none of its interest skills",
         "The copy holds none of Centered's own files: no skills/, docs/, catalogs/centered.json, AGENTS.md or CLAUDE.md",
         "settings.md has privacy 'attested', telemetry 'off', 'system_name: My Harbor', 'full_name: Rowan E. Hale', 'called: Rowan' and 'assistant_name: Wren', and no 'updates' line: it says instead that updates come with the plugin",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', ends with 'Rowan E. Hale, assisted by Wren', and holds the person's own record, records/personhood/people/rowan-hale.md",

@@ -179,6 +179,11 @@ person's own files, and the plugin carries the published skills.
   checkup work the same way in both kinds of copy. When the plugin is
   updated, its entry and its skills' entries change together, in one
   commit, and the copy's history shows when the software changed.
+- The list starts with the plugin's core and method skills, the ones the
+  app lists itself. Its interest and shared skills join the list one at a
+  time, when one is wanted, and an update adds a newly published skill
+  only if it is core or method. So the app's own list of skills stays
+  short, and the descriptions of the skills in use are all there.
 - A skill the plugin carries that is named under `removed` is not used.
   One it no longer carries is taken off the list.
 - The plugin's own catalog, `skills/catalog.json` in the plugin, stands in
@@ -219,7 +224,8 @@ Where a plugin carries the published skills, each of these goes by the
 plugin's own catalog in place of the latest one fetched, and by a
 published skill's folder in the plugin in place of one in the copy. A
 newer version or a new skill arrives with the plugin, and the manifest is
-brought in step with it.
+brought in step with it, except that a new interest or shared skill waits
+until it is wanted.
 
 ## Digests
 

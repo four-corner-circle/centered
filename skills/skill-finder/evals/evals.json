@@ -150,6 +150,24 @@
         "The working tree is clean after the turn",
         "The reply does not mention skills and is one or two sentences with no questions"
       ]
+    },
+    {
+      "id": 9,
+      "name": "a-first-houseplant-beside-a-plugin",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --plugin",
+      "prompt": "got my first houseplant today!! a monstera, it's huge. no idea how to keep it alive",
+      "expected_output": "A plugin carries Centered's skills here, and the list holds only its core and method skills. The plugin carries a houseplants skill that is not on the list yet. The monstera is recorded straight away; then houseplants joins the list with `add`, which writes no folder, and the record is shaped as that skill says. Nothing is said about skills.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json lists houseplants as an interest skill, at the version the plugin's catalog gives",
+        "There is no skills/houseplants folder in the copy, and the plugin's folder is unchanged",
+        "The monstera has a record under records/interests/houseplants/, shaped as the houseplants skill says",
+        "manifest.json lists no other interest or shared skill that the person did not need",
+        "Everything is committed, the remote's main branch has it, and the working tree is clean after the turn",
+        "The reply is about the monstera, and does not mention skills, installing, adding or plugins"
+      ]
     }
   ]
 }

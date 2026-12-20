@@ -423,7 +423,7 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "manifest.json notes the plugin at version 0.4.0, lists people and open-threads at the versions the plugin's catalog gives, and lists houseplants, watering-rhythm, reading-list and plant-sitter-notes",
+        "manifest.json notes the plugin at version 0.4.0, lists people and open-threads at the versions the plugin's catalog gives, and does not list houseplants, watering-rhythm, reading-list or plant-sitter-notes, which join the list only when wanted",
         "skills/people-user/SKILL.md keeps the person's section 'Where they live', has gained the section 'How a name is said', and is at the version manifest.json now notes for people",
         "The copy holds none of Centered's own files: skills/ holds only people-user, and there is no catalogs/centered.json, AGENTS.md or CLAUDE.md",
         "A commit whose message starts 'skills: Centered 0.3.0 to 0.4.0' goes on to name the updated skills, and includes a line starting 'Skill: skill-updates'",

@@ -160,12 +160,15 @@ looked at again before anything is sent there, as at setup. The
 ## Where a plugin carries the skills
 
 Where the assistant's app installs Centered as a plugin, the copy holds
-only the person's own files, and the plugin brings two hooks, in the
-format Claude's apps read and in the portable Agent Plugins format:
+only the person's own files. The app lists the plugin's core and method
+skills. Its interest skills come with it too, and each joins the
+person's list in `manifest.json` the first time it is wanted, so the
+app's list stays short. The plugin brings two hooks, in the format
+Claude's apps read and in the portable Agent Plugins format:
 
 - **As a conversation starts**, in the person's copy, the first hook
-  brings the copy up to date and points the assistant to `AGENTS.md`, in
-  the plugin. Where the person is trying Centered, it points there too. In
+  brings the copy up to date, points the assistant to `AGENTS.md`, in
+  the plugin, and names the interest skills on the person's list. Where the person is trying Centered, it points there too. In
   an empty folder it says only that setup is there if they want it, and
   anywhere else it says nothing.
 - **Before each command the assistant runs** in a copy, the privacy guard

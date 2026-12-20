@@ -584,6 +584,10 @@ SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 # plugin carries Centered, that folder is the plugin's, and the copy holds none.
 SKILLS = Path(__file__).resolve().parents[2]
 PUBLISHED = ("core", "method", "interest", "shared")
+# Where a plugin carries Centered, the kinds of its skills that the app does not
+# list, and that join the person's list only when they are wanted. Every other
+# kind is listed from the start.
+WHEN_WANTED = ("interest", "shared")
 # A copy whose skills a plugin carries holds only these of the person's own,
 # and a new repository may start with these besides: a page or two its host
 # offers to begin with.
@@ -1121,6 +1125,7 @@ def main() -> int:
                 "digest": entry["digest"],
             }
             for entry in sorted(catalog.get("skills", []), key=lambda e: e["name"])
+            if not plugin or entry.get("type") not in WHEN_WANTED
         ],
     }
     pages = [
