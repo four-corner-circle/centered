@@ -89,6 +89,13 @@ push to `main`, with [`build_pages.py`](../scripts/build_pages.py). It
 reads only this repository's own pages and can write only to Pages. It
 does nothing while the repository is private.
 
+A last one, [`still-starting.yml`](../.github/workflows/still-starting.yml),
+makes sure once a day that `arriving.yml` and `personal-files-label.yml`
+still start on pull requests. It fails, and says why, when either is
+switched off, did not start on the latest pull request, or has not run
+on the newest one a person opened. It reads only the lists of
+workflows, runs and pull requests.
+
 ## The contributor agreement
 
 No check asks for it. A person agrees in their own copy: the first time
@@ -140,6 +147,10 @@ These live in GitHub's settings and not in a file:
   workflows"**: require approval for first-time contributors.
 - **Actions, General, "Workflow permissions"**: read repository contents
   only.
+- **Actions, Policies**: an event policy that allows
+  `pull_request_target`, for `arriving.yml` and
+  `personal-files-label.yml` alone. GitHub blocks that event on a public
+  repository unless a policy allows it, and without one neither starts.
 - **Code security**: secret scanning and push protection on.
 
 Actions used in the workflows are pinned to an exact commit, and the
