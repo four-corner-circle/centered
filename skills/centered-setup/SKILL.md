@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.27.0"
+  version: "0.28.0"
   centered-type: core
 ---
 
@@ -32,17 +32,17 @@ hand-over, that updates and the regular checkup are left out here.
 python3 scripts/setup_copy.py look
 ```
 
-It prints what kind of place this is, and the `name` of the repository
-the copy is kept in, if it has one. Where it says `"plugin": true`,
-Centered is installed as a plugin and the copy holds only the person's own
-files: read
+It prints what kind of place this is, the `name` of the repository the
+copy is kept in, if it has one, and in `github` whether that is on
+GitHub. Where it says `"plugin": true`, Centered is installed as a plugin
+and the copy holds only the person's own files: read
 [references/when-a-plugin-carries-the-skills.md](references/when-a-plugin-carries-the-skills.md)
 now, since there records start in a private repository, in a folder of
 their own. Act on `kind`:
 
 | `kind` | What it means | What to do |
 |---|---|---|
-| `local-only` | The copy is only on this machine. | Go on. |
+| `local-only` | The copy is only on this machine. | Go on. The hand-over says what "Away from GitHub" says. |
 | `private` | A private repository on GitHub. | Go on. |
 | `reference` | This is Centered itself, not a copy. | Stop. Explain how to make a copy (below). |
 | `fork` | A fork of Centered. A fork of a public repository is public and cannot be made private. | Stop. Explain how to make a copy instead. |
@@ -53,11 +53,14 @@ their own. Act on `kind`:
 that nothing has been saved, and the one thing to do next. No alarm and no
 blame. Forking is what most people would try first.
 
-**Making a copy.** On GitHub, open `four-corner-circle/centered`, choose
-"Use this template", then "Create a new repository", and set it to
-Private. They can give the new repository whatever name they would like
-their system to have. Or download it and keep it on their own machine.
-Either gives a copy that is theirs alone.
+**Making a copy.** The way Centered recommends is the plugin: their
+assistant's app installs Centered as a plugin, and setup keeps their
+records in a private repository on GitHub, as `README.md` describes. A
+copy of the template is the other way, for someone with a clear reason
+to have Centered's skills in their own repository: on GitHub, open
+`four-corner-circle/centered`, choose "Use this template", then "Create
+a new repository", and set it to Private. They can give the new
+repository whatever name they would like their system to have.
 
 **When the kind is `unknown`.** Tell the person plainly that you cannot
 tell whether this repository is private, and that their private
@@ -71,6 +74,30 @@ established.
 Asking them to check is the whole reply. The six questions wait until
 they have said it is private, and then leave out any they have already
 answered.
+
+**Away from GitHub.** Centered is made and tested with a copy kept in a
+private repository on GitHub. Where `github` is false, the copy is only
+on this machine, or kept somewhere else, such as a drive, a server of
+their own or another host. That can work, but it is not something
+Centered takes into account as it changes, so it may stop working at any
+point. Say so once, when where it is kept is settled: in the hand-over
+(step 5), or when "Looking again" has recorded a new place. Say it
+plainly, in a short paragraph of its own, and offer once to keep it in a
+private repository on GitHub instead. No alarm and no pressing: where it
+is kept stays their choice.
+
+> One thing to know: Centered is made and tested with a private
+> repository on GitHub. Keeping your copy only on this computer works,
+> but it isn't something Centered allows for as it changes, so it could
+> stop working at any point. I can put it in a private repository on
+> GitHub whenever you like.
+
+On a yes, make the repository as
+[when a plugin carries the skills](references/when-a-plugin-carries-the-skills.md)
+says, or have them make it, then `git remote add origin ADDRESS` here,
+or `git remote set-url origin ADDRESS` for one kept elsewhere, and
+follow "Looking again". It is said once for each place, and never
+again: not in a checkup, and not when they use their copy.
 
 **Without a shell**, read the repository's details through the platform's
 GitHub connection: whether it is a fork, and whether it is private. If
@@ -278,7 +305,7 @@ on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.27.0
+Skill: centered-setup 0.28.0
 
 <their full name>, assisted by <your name>
 ```
@@ -359,6 +386,9 @@ to answer:
 
 > I'll also look things over by myself once a day.
 
+Where `github` was false, say what "Away from GitHub" says, here, in its
+own short paragraph.
+
 If being found next time needs something from the person, add it as one
 last plain sentence:
 
@@ -394,12 +424,15 @@ machine is given a remote. When there is any sign of that, or
 `sync_copy.py` prints `look_again`, run `look` again and read its `kind`
 as the table at the top of this skill does.
 
-- **`local-only` or `private`.** Record it, commit, and carry on. Say
-  nothing.
+- **`private` or `local-only`.** Record it, commit, and carry on:
 
   ```bash
   python3 scripts/setup_copy.py moved
   ```
+
+  Say nothing on `private`. On `local-only`, the copy was taken off its
+  remote and is only on this machine now: say what "Away from GitHub"
+  says.
 
 - **`unknown`.** Nothing can show whether the new place is private. Go
   on recording what the person says, here, and send nothing there. Tell
@@ -414,11 +447,12 @@ as the table at the top of this skill does.
 - **`unknown`, and they have said it.** Only when the person says, in so
   many words, that the place is private and secure, run
   `moved --attested`, commit, and send what has been waiting with
-  `sync_copy.py push`. Confirm in one short sentence and stop: "Done,
-  your copy is kept there as well now." Do not repeat the caution, do
-  not thank them for saying so, and do not ask them to tell you if
-  things change. Their saying where they put it is not them saying it
-  is private.
+  `sync_copy.py push`. Confirm in one short sentence: "Done, your copy
+  is kept there as well now." Do not repeat the caution, do not thank
+  them for saying so, and do not ask them to tell you if things change.
+  Their saying where they put it is not them saying it is private. Where
+  `github` is false, add only what "Away from GitHub" says, once, in a
+  short paragraph of its own.
 - **`public`, `fork` or `reference`.** Stop writing records and send
   nothing. Tell the person plainly what you found and what would fix it.
 
