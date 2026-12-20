@@ -164,8 +164,14 @@ def main() -> int:
 
     manifest = read_json((copy / "manifest.json").read_text(encoding="utf-8"), {})
     kinds = {}
-    for path in sorted((copy / "catalogs").glob("*.json")) if (copy / "catalogs").is_dir() else []:
-        if path.name != "native.json":
+    lists = [path for path in (sorted((copy / "catalogs").glob("*.json")) if (copy / "catalogs").is_dir() else [])
+             if path.name != "native.json"]
+    if isinstance(manifest.get("plugin"), dict):
+        # Where a plugin carries the published skills, its catalog is in the
+        # skills folder this script is in, and the copy keeps none of its own.
+        lists.append(Path(__file__).resolve().parents[2] / "catalog.json")
+    for path in lists:
+        if path.is_file():
             for entry in read_json(path.read_text(encoding="utf-8"), {}).get("skills", []):
                 kinds[entry.get("name")] = entry.get("type")
     installed = [entry for entry in manifest.get("skills", []) if isinstance(entry, dict)]
