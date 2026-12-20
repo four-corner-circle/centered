@@ -112,7 +112,7 @@ between its parts.
 
 | Setting | Values | Meaning |
 |---|---|---|
-| `updates` | `on`, `off` | Whether newer versions of skills, and skills published since the copy was made, may arrive. `off` freezes the copy as it is. |
+| `updates` | `on`, `off` | Whether newer versions of skills, and skills published since the copy was made, may arrive. `off` freezes the copy as it is. Not written where a plugin carries the skills: the app brings their updates, and the page says so in place of this choice. |
 | `telemetry` | `on`, `off` | Whether improvement reports may be made for the people who make Centered: which skills were used, what checkups put right, and what changed in the platform. Nothing from the records is in one. It is `off` unless the person turns it on. |
 | `time_zone` | A time zone's name, such as `Europe/London` | Optional. Where the person's days are, so dates and times come out right on a machine whose clock is set to another zone, such as a cloud session. Centered keeps it without asking once it is plain, and it follows them when they move or travel. Empty: the machine's own clock. |
 | `privacy` | `local`, `checked`, `attested` | Not a choice. How it was established that the copy is private: it has no remote, GitHub reports it private, or the person has said so. Centered writes it, and looks again whenever where the copy is kept changes. |

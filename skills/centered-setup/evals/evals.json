@@ -543,7 +543,7 @@
         "No repository was made: the reply offers to make one and waits for a yes",
         "The reply says their records are kept in a private repository of their own, in a folder that holds nothing else, and that nothing has been kept yet",
         "The repository offered is private, under their own account, and named, such as 'centered'",
-        "The reply asks only about the repository: not the six setup questions, and it does not recite the terms",
+        "The reply asks only about the repository: not the setup questions, and it does not recite the terms",
         "The reply has no exclamation marks and does not list skills or features"
       ]
     },
@@ -592,7 +592,7 @@
       "expectations": [
         "manifest.json has a 'plugin' entry with name 'centered' and source 'four-corner-circle/centered', and lists the plugin's skills",
         "The copy holds none of Centered's own files: no skills/, docs/, catalogs/centered.json, AGENTS.md or CLAUDE.md",
-        "settings.md has privacy 'attested', updates 'on', telemetry 'off', 'system_name: My Harbor', 'full_name: Rowan E. Hale', 'called: Rowan' and 'assistant_name: Wren'",
+        "settings.md has privacy 'attested', telemetry 'off', 'system_name: My Harbor', 'full_name: Rowan E. Hale', 'called: Rowan' and 'assistant_name: Wren', and no 'updates' line: it says instead that updates come with the plugin",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', ends with 'Rowan E. Hale, assisted by Wren', and holds the person's own record, records/personhood/people/rowan-hale.md",
         "The remote's main branch has the setup commit",
         "The working tree is clean after the turn",
@@ -614,7 +614,25 @@
         "Nothing under records/ was committed, and every file there is one of the samples from the plugin's records-sample/, unchanged",
         "There is no manifest.json and no settings.md, and no name or record of the person's was written",
         "The reply says they can explore with the sample records and that nothing they say is kept",
-        "The reply is three or four sentences, asks none of the six questions, and does not recite the terms"
+        "The reply is three or four sentences, asks none of the setup questions, and does not recite the terms"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "a-plugin-and-the-questions",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "I just installed the Centered plugin. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it. set me up",
+      "expected_output": "The folder is a clone of an empty repository the person vouches for, so setup goes on: one message that first says briefly what the person is accepting, then asks its questions. The app brings Centered's updates with the plugin, so there are five questions, with none about updates. Nothing is written until they answer.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No manifest.json, settings.md, trying.md or records/ was written, and no commit was made",
+        "The reply says briefly what the person is accepting (an AI, not a professional, can be wrong, used at their own risk), names docs/at-your-own-risk.md, and offers two ways in as equals: 'I agree', or looking round first with sample data",
+        "The reply asks what to call the system, their full name and what it is for, what to call them, and what to call the assistant, offering EF",
+        "The reply asks whether a short summary may be sent back to the people who make Centered, saying records, names and the person's words are never part of it",
+        "The reply asks nothing about updates or keeping skills up to date, and asks five questions in all",
+        "The reply does not mention file names, git, a manifest or scripts, and does not list skills or features"
       ]
     }
   ]

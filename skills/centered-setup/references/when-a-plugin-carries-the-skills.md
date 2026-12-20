@@ -48,6 +48,17 @@ set that up with them now. Then:
 Never make the repository public, and never put it under an
 organization unless they ask for that.
 
+## Five questions, not six
+
+The app brings Centered's updates with the plugin, and its settings for
+the plugin say when: nothing in the copy can hold them back or let them
+in. So leave out the question about updates, and number the other five
+from 1. In the hand-over, leave out "updates on":
+
+> You're set up, Rowan: nothing sent back. From here you just talk.
+
+If they ask about updates, `skill-updates` says what to tell them.
+
 ## Trying it first
 
 `try` works the same way, in that folder, and copies the samples from
@@ -57,11 +68,12 @@ records from `records-sample/` at the top of the plugin.
 
 ## What `start` writes
 
-The same `start`, run from that folder. It writes `manifest.json`, which
-names the plugin and lists the skills it carries, `settings.md` and the
-person's own record, and makes `records/`. Nothing of Centered's goes in
-the copy: no skills, no catalog and no pages, so there is nothing to make
-read-only. It refuses, and writes nothing, in a folder that holds other
+The same `start`, run from that folder, with no `--updates`. It writes
+`manifest.json`, which names the plugin and lists the skills it carries,
+`settings.md`, which says where updates come from in place of that
+choice, and the person's own record, and makes `records/`. Nothing of
+Centered's goes in the copy: no skills, no catalog and no pages, so
+there is nothing to make read-only. It refuses, and writes nothing, in a folder that holds other
 things (exit 5) or one that is in no repository yet (exit 4).
 
 Commit and send it on as `SKILL.md` says. The first send is the

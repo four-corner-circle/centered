@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.25.0"
+  version: "0.26.0"
   centered-type: core
 ---
 
@@ -263,7 +263,7 @@ says how the names are used from here on.
 
 | Setting | Values |
 |---|---|
-| `updates` | `on` or `off` |
+| `updates` | `on` or `off`. Not written where a plugin carries the skills: the app brings their updates. |
 | `telemetry` | `on` or `off` |
 | `privacy` | How privacy was established: `local`, `checked` (GitHub says private) or `attested` (the person said so). |
 | `time_zone` | The person's time zone by its name, such as `Europe/London`, or empty. |
@@ -278,7 +278,7 @@ on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.25.0
+Skill: centered-setup 0.26.0
 
 <their full name>, assisted by <your name>
 ```

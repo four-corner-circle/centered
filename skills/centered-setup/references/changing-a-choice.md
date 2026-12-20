@@ -2,7 +2,8 @@
 
 "Stop updating things", "you can send usage info after all": change the
 value in `settings.md`, commit it (`copy: turn updates off`), and confirm
-in a line.
+in a line. Where a plugin carries the skills, updates are not a choice
+here: `skill-updates` says what to tell them.
 
 `settings.md` is a page the person can open and change by hand: each
 choice is a line such as `updates: on`, under a few words that say what

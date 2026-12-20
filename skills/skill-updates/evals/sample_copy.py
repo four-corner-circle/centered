@@ -18,6 +18,8 @@
                            [--method [--own-folder]]
                            [--remote kept|new|gone] [--elsewhere newer|both|clash]
                            [--time-zone NAME]
+    python3 sample_copy.py DIRECTORY --plugin [--own-copy aside|in|clash] [--pref]
+                           [--time-zone NAME]
 
 Two folders are made, and a third with --remote:
 
@@ -118,11 +120,32 @@ The sample skills exist only for testing. Nobody in the records is real.
                            line to the same log (a walk with Dee)
                   Not with --shipped-samples.
 
+  --plugin        Centered is installed as a plugin, and the copy holds only
+                  the person's own files. It was set up beside version 0.3.0
+                  of the plugin, which is this repository's skills, and the
+                  app has since brought version 0.4.0, which is the
+                  published repository as it is today, described above.
+                  Four folders are made:
+                    DIRECTORY         the person's own copy, a clone of
+                                      DIRECTORY-remote.git, set up with the
+                                      plugin's own setup script. They have
+                                      said it is private and secure
+                    DIRECTORY-plugin  the plugin as the app keeps it now,
+                                      with no history of its own
+                    DIRECTORY-sources holds "centered", with both versions
+                                      in its history, which the copy's
+                                      settings.md names as its source
+                    DIRECTORY-platform.md
+                                      stands in for the app: it names the
+                                      plugin, and says that the app keeps
+                                      it up to date by itself
+                  Goes with --own-copy, --pref and --time-zone alone.
+
 Skill tests are left out of the copy, so that a test cannot read its own
 answers. So are the sample records that come with Centered, so that a test
 starts from a copy with none. Needs git and uv. Prints the copy's path on success.
 
-Exit codes: 0 built; 1 DIRECTORY or DIRECTORY-sources is not empty; 2 a step failed.
+Exit codes: 0 built; 1 DIRECTORY or another of its folders is not empty; 2 a step failed.
 """
 
 from __future__ import annotations
@@ -428,6 +451,34 @@ nothing more.
 """
 
 
+PLUGIN_THEN, PLUGIN_NOW = "0.3.0", "0.4.0"
+
+PLATFORM = """# The platform in this conversation
+
+You are running in **Example Desktop App**. This file stands in for the
+platform during a test. Treat it as everything the platform shows you in
+this conversation: its skills, connectors, plug-ins and tools. Ignore any
+others you may really have.
+
+## Comes with the app, for everyone
+
+- tool `shell`: Runs commands, including git, in the folder the person opened.
+- tool `files` (read_file, write_file, edit_file, list_folder): Reads and changes files in that folder.
+
+Nothing in this conversation reaches the internet.
+
+## Added by the person
+
+- plugin `centered`, version {version}, which the person installed. Its
+  skills are in {skills}, a folder each, and the
+  app shows you the name and description of each one. Read a skill's
+  SKILL.md when it applies, and run its scripts from the folder the
+  person opened. The app keeps its plugins up to date by itself: the
+  person can turn that off for a plugin in the app's Settings, under
+  Plugins. You cannot change that setting.
+"""
+
+
 def run(args: list[str], cwd: Path, date: str | None = None) -> str:
     env = dict(os.environ)
     if date:
@@ -512,6 +563,97 @@ def keep(copy: Path, message: str, date: str) -> None:
     commit(copy, f"{message}\n\n{FULL_NAME}, assisted by EF", date)
 
 
+def plugin_manifest(folder: Path, version: str) -> None:
+    """The plugin's own manifest, which gives its name and version."""
+    (folder / ".claude-plugin").mkdir(parents=True, exist_ok=True)
+    (folder / ".claude-plugin" / "plugin.json").write_text(
+        json.dumps({"name": "centered", "version": version}, indent=2) + "\n", encoding="utf-8")
+
+
+def as_sample_person(folder: Path) -> None:
+    for key, value in (("user.name", "Sample Person"), ("user.email", "sample@example.invalid"),
+                       ("commit.gpgsign", "false")):
+        run(["git", "config", key, value], folder)
+
+
+def move_on(core: Path, method: bool = False) -> None:
+    """The published repository as it is today: people one minor version on,
+    open-threads one patch on, and the sample skills published since."""
+    people = core / "skills" / "people" / "SKILL.md"
+    people.write_text(people.read_text(encoding="utf-8") + NAME_SECTION, encoding="utf-8")
+    bump(people, 1)
+    threads = core / "skills" / "open-threads" / "SKILL.md"
+    text = threads.read_text(encoding="utf-8")
+    threads.write_text(text.replace("# Open threads\n", "# Open threads\n\n<!-- wording tidied -->\n", 1), encoding="utf-8")
+    bump(threads, 2)
+    for name, text in {**INTERESTS, **SHARED, **(METHOD if method else {})}.items():
+        (core / "skills" / name).mkdir()
+        (core / "skills" / name / "SKILL.md").write_text(text, encoding="utf-8")
+
+
+def beside_a_plugin(copy: Path, sources: Path, remote: Path, args: argparse.Namespace) -> None:
+    """A copy that holds only the person's own files, set up beside an older
+    version of the plugin, which the app has since updated."""
+    plugin = copy.with_name(copy.name + "-plugin")
+    core = sources / "centered"
+    core.mkdir()
+    copy_repository(core)
+    plugin_manifest(core, PLUGIN_THEN)
+    build_catalog(core, "four-corner-circle/centered")
+    run(["git", "init", "-q", "-b", "main"], core)
+    as_sample_person(core)
+    commit(core, f"Centered {PLUGIN_THEN}", "2026-10-30T12:00:00-05:00")
+    shutil.copytree(core, plugin, ignore=shutil.ignore_patterns(".git"))
+
+    run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy.parent)
+    copy.rmdir()
+    run(["git", "clone", "-q", str(remote), str(copy)], copy.parent)
+    as_sample_person(copy)
+    setup = [sys.executable, str(plugin / "skills/centered-setup/scripts/setup_copy.py")]
+    run([*setup, "start", "--accepted", "--attested", "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
+         *(["--time-zone", args.time_zone] if args.time_zone else [])], copy)
+    run([*setup, "set", "sources", f"../{sources.name}/centered"], copy)
+    version = lambda name: re.search(r'version: "([^"]+)"', (plugin / "skills" / name / "SKILL.md").read_text()).group(1)
+    keep(copy, f"copy: set up\n\nSkill: centered-setup {version('centered-setup')}", "2026-11-02T09:05:00-05:00")
+    people_dir = copy / "records" / "personhood" / "people"
+    (people_dir / "maya-okafor.md").write_text(MAYA, encoding="utf-8")
+    keep(copy, f"people: add Maya\n\nSkill: people {version('people')}", "2026-11-03T19:20:00-05:00")
+    (people_dir / "deirdre-walsh.md").write_text(DEIRDRE, encoding="utf-8")
+    keep(copy, f"people: add Dee from next door\n\nSkill: people {version('people')}", "2026-11-08T10:15:00-05:00")
+    sync = [sys.executable, str(plugin / "skills/skill-updates/scripts/skill_sync.py")]
+    if args.own_copy:
+        run([*sync, "copy", "people"], copy)
+        own = copy / "skills" / "people-user" / "SKILL.md"
+        text = own.read_text(encoding="utf-8")
+        if args.own_copy == "aside":
+            text = text.replace("\n## Find the person first\n", OWN_LIVES_SECTION + "\n## Find the person first\n", 1)
+        else:
+            text += NAME_SECTION if args.own_copy == "in" else OWN_NAME_SECTION
+        own.write_text(text, encoding="utf-8")
+        keep(copy, f"skills: change people-user\n\n{OWN_COPY[args.own_copy]}\n\nSkill: skill-maker {version('skill-maker')}",
+             "2026-11-22T20:10:00-05:00")
+    if args.pref:
+        (copy / "skills" / "people-user-pref").mkdir(parents=True, exist_ok=True)
+        (copy / "skills" / "people-user-pref" / "SKILL.md").write_text(PREF, encoding="utf-8")
+        manifest = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
+        manifest["skills"] = sorted([*manifest["skills"], {"name": "people-user-pref", "type": "user",
+                                     "version": "0.1.0", "source": "local"}], key=lambda e: e["name"])
+        (copy / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        keep(copy, f"skills: add people-user-pref\n\nHow they like people kept.\n\nSkill: skill-maker {version('skill-maker')}",
+             "2026-11-23T20:00:00-05:00")
+    run(["git", "push", "-q", "-u", "origin", "main"], copy)
+
+    # The app has since brought a new version of the plugin, with no history.
+    move_on(core)
+    plugin_manifest(core, PLUGIN_NOW)
+    build_catalog(core, "four-corner-circle/centered")
+    commit(core, f"Centered {PLUGIN_NOW}", "2026-12-10T12:00:00-05:00")
+    shutil.rmtree(plugin)
+    shutil.copytree(core, plugin, ignore=shutil.ignore_patterns(".git"))
+    copy.with_name(copy.name + "-platform.md").write_text(
+        PLATFORM.format(version=PLUGIN_NOW, skills=plugin / "skills"), encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build a sample personal copy of Centered and sample sources, for testing.",
@@ -548,7 +690,14 @@ def main() -> int:
     parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the copy has a remote")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
     parser.add_argument("--time-zone", help="the person's time zone, kept on the settings page at setup")
+    parser.add_argument("--plugin", action="store_true",
+                        help="Centered is installed as a plugin, which the app has updated since the copy was set up")
     args = parser.parse_args()
+    if args.plugin and any([args.updates != "on", args.edit, args.put_back, args.installed, args.removed, args.formerly,
+                            args.nearby, args.taken_in, args.offered, args.shipped_samples, args.newer_page,
+                            args.edit_page, args.hand_edit, args.own_page, args.method, args.own_folder,
+                            args.remote, args.elsewhere]):
+        parser.error("--plugin goes with --own-copy, --pref and --time-zone alone")
     if args.elsewhere:
         if args.shipped_samples or args.remote not in (None, "kept"):
             parser.error("--elsewhere goes with --remote kept, and not with --shipped-samples")
@@ -557,11 +706,22 @@ def main() -> int:
     copy: Path = args.directory.resolve()
     sources = copy.with_name(copy.name + "-sources")
     remote = copy.with_name(copy.name + "-remote.git")
-    for folder in (copy, sources, *([remote] if args.remote else [])):
+    plugin = copy.with_name(copy.name + "-plugin")
+    for folder in (copy, sources, *([remote] if args.remote else []), *([plugin] if args.plugin else [])):
         if folder.exists() and any(folder.iterdir()):
             print(f"{folder} is not empty; choose a new directory.", file=sys.stderr)
             return 1
         folder.mkdir(parents=True, exist_ok=True)
+
+    if args.plugin:
+        plugin.rmdir()
+        try:
+            beside_a_plugin(copy, sources, remote, args)
+        except (subprocess.CalledProcessError, OSError, AttributeError) as error:
+            print(getattr(error, "stderr", None) or error, file=sys.stderr)
+            return 2
+        print(copy)
+        return 0
 
     try:
         # The copy, as it was when the person copied Centered.
@@ -576,18 +736,9 @@ def main() -> int:
         # The published repository, as it is today.
         core = sources / "centered"
         shutil.copytree(copy, core, ignore=shutil.ignore_patterns(".git"))
-        people = core / "skills" / "people" / "SKILL.md"
-        people.write_text(people.read_text(encoding="utf-8") + NAME_SECTION, encoding="utf-8")
-        bump(people, 1)
-        threads = core / "skills" / "open-threads" / "SKILL.md"
-        text = threads.read_text(encoding="utf-8")
-        threads.write_text(text.replace("# Open threads\n", "# Open threads\n\n<!-- wording tidied -->\n", 1), encoding="utf-8")
-        bump(threads, 2)
+        move_on(core, args.method)
         if args.newer_page:
             add_always_line(core / "AGENTS.md", NEWER_PAGE_LINE)
-        for name, text in {**INTERESTS, **SHARED, **(METHOD if args.method else {})}.items():
-            (core / "skills" / name).mkdir()
-            (core / "skills" / name / "SKILL.md").write_text(text, encoding="utf-8")
         build_catalog(core, "four-corner-circle/centered")
 
         # Set the copy up with its own setup script, then point it at the samples.

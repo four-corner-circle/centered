@@ -49,7 +49,7 @@ repository it is in, or the folder itself.
         In a copy set up before acceptance was asked for: note in
         manifest.json that the person has now accepted it.
 
-    setup_copy.py start --accepted --updates on|off --telemetry on|off
+    setup_copy.py start --accepted [--updates on|off] --telemetry on|off
                         [--attested] [--system-name NAME] [--full-name NAME]
                         [--called NAME] [--agent-name NAME] [--time-zone NAME]
         --accepted says that the person has been told what
@@ -80,7 +80,9 @@ repository it is in, or the folder itself.
         catalog, and nothing else of Centered's is put in the copy: no
         skills, no catalog and no pages. The records start in a private
         repository, in a folder of their own: "start" refuses a folder with
-        no remote, and one that holds other things.
+        no remote, and one that holds other things. The app brings the
+        plugin's updates, so --updates is left out there: settings.md says
+        where they are set instead, and --updates off is refused.
 
     setup_copy.py moved [--attested]
         For a copy that is already set up and is now kept somewhere else:
@@ -103,7 +105,8 @@ repository it is in, or the folder itself.
         word of the page as it is: "set nudges light", "set checkup_on
         example-desktop-app, example-phone-app". No VALUE empties it.
         "set time_zone Europe/London" refuses a name that is not a time zone,
-        and changes nothing. Makes no commit.
+        and changes nothing. Where a plugin carries Centered, "set updates"
+        is refused: the app brings its updates. Makes no commit.
 
     setup_copy.py settings
         Check settings.md after the person may have changed it by hand,
@@ -621,17 +624,7 @@ break anything, and nothing here is urgent.
 Each choice below starts with the question you were asked when this
 copy was set up, then the answers you can give, then your answer.
 Whatever this page says is what happens.
-{names}<<time_zone>>
-## Shall skills keep themselves up to date?
-
-Skills are the small sets of instructions Centered works from. They get
-better over time, and new ones are published.
-
-- on: improvements and new skills arrive by themselves, quietly
-- off: this copy stays exactly as it is until you say otherwise
-
-updates: {updates}
-
+{names}<<time_zone>>{updates_part}
 ## May a short summary go back to the people who make Centered?
 
 It says which skills were used and where one fell short, so they can be
@@ -726,6 +719,29 @@ own clock is used.
 
 time_zone: {time_zone}
 """
+UPDATES_PART = """
+## Shall skills keep themselves up to date?
+
+Skills are the small sets of instructions Centered works from. They get
+better over time, and new ones are published.
+
+- on: improvements and new skills arrive by themselves, quietly
+- off: this copy stays exactly as it is until you say otherwise
+
+updates: {updates}
+"""
+# Where a plugin carries the skills, the app brings their updates: there is
+# nothing here to choose, so the page says where that is set instead.
+PLUGIN_UPDATES_PART = """
+## Where do updates come from?
+
+Skills are the small sets of instructions Centered works from. Here they
+come with the plugin your assistant's app installed, and they improve
+when the app updates it. Whether that happens by itself is set in the
+app's settings for plugins, not here.
+"""
+FROM_THE_APP = ("Where a plugin carries Centered, the app brings its updates, and its settings for the plugin "
+                "say when.")
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<contributing>>\n", CONTRIBUTING_PART + "\n")
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<time_zone>>", TIME_ZONE_PART)
 # A choice added after a copy was set up arrives with its whole explanation.
@@ -773,7 +789,8 @@ def write_setting(root: Path, key: str, value: str) -> bool:
     """Set one line of settings.md, leaving every other word as it is."""
     page = root / "settings.md"
     if not page.is_file():
-        page.write_text(SETTINGS_PAGE.format(updates="on", telemetry="off", privacy="local",
+        part = PLUGIN_UPDATES_PART if names_plugin(root) else UPDATES_PART.format(updates="on")
+        page.write_text(SETTINGS_PAGE.format(updates_part=part, telemetry="off", privacy="local",
                                              names=names_part({}), time_zone=""), encoding="utf-8")
     text = page.read_text(encoding="utf-8")
     line = f"{key}: {value}".rstrip()
@@ -959,6 +976,9 @@ def main() -> int:
         if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not (root / "manifest.json").is_file():
             print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
             return 2
+        if args.setting[0] == "updates" and plugin:
+            print(f"{FROM_THE_APP} Nothing was changed.", file=sys.stderr)
+            return 2
         value = " ".join(args.setting[1:])
         if args.setting[0] in NAMES:
             value = one_line(value) or USUAL.get(args.setting[0], "")
@@ -1012,8 +1032,11 @@ def main() -> int:
         print(f"start needs --accepted: the person has not accepted {ACCEPTED_PAGE}. Nothing was written.",
               file=sys.stderr)
         return 2
-    if args.action == "start" and (args.updates is None or args.telemetry is None):
-        print("start needs both --updates and --telemetry.", file=sys.stderr)
+    if args.action == "start" and plugin and args.updates == "off":
+        print(f"{FROM_THE_APP} Leave --updates out. Nothing was written.", file=sys.stderr)
+        return 2
+    if args.action == "start" and (args.telemetry is None or args.updates is None and not plugin):
+        print("start needs --telemetry." if plugin else "start needs both --updates and --telemetry.", file=sys.stderr)
         return 2
     if args.action == "start" and found["set_up"]:
         print("manifest.json already exists. Nothing was changed.", file=sys.stderr)
@@ -1109,7 +1132,8 @@ def main() -> int:
         manifest["pages"] = pages
     (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (root / "settings.md").write_text(
-        SETTINGS_PAGE.format(updates=args.updates, telemetry=args.telemetry, privacy=privacy, names=names_part({
+        SETTINGS_PAGE.format(updates_part=PLUGIN_UPDATES_PART if plugin else UPDATES_PART.format(updates=args.updates),
+                             telemetry=args.telemetry, privacy=privacy, names=names_part({
             "system_name": args.system_name, "full_name": args.full_name, "called": args.called,
             "assistant_name": args.agent_name}), time_zone=zone), encoding="utf-8")
     wrote = ["manifest.json", "settings.md"]
