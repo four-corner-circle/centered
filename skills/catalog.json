@@ -301,7 +301,7 @@
       "version": "1.6.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:67f8aea56f81f448c2c550512d32c4c13c94773dd8a4310de0420bd2ccb1790b",
+      "digest": "sha256:063c5bce13281ed71d94207699b9f2693329ddd8660ccf6f5d8dc40f85723d07",
       "taken_in": [
         "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
       ]
@@ -417,7 +417,7 @@
       "version": "0.27.0",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:7362c4dbc3a68749a460b7f16453cdb80a4cdbdc6ce0fbd814cafeb14f6ce8a1"
+      "digest": "sha256:56138da5b4af4d717cd60b4ba6cbd205d8bfaf540c524bf449dfb8f7fb92e2a7"
     },
     {
       "name": "social-energy",
@@ -518,7 +518,7 @@
       "version": "0.3.0",
       "description": "Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do (\"I need to\", \"I should\", \"must remember to\", \"gotta\"), says one is urgent or important, or is not, says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what is urgent or matters most, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.",
       "path": "skills/tasks",
-      "digest": "sha256:eef4da377a471a016249e93dd55bf56accc03229e8e414e278e89d295f00ae1f"
+      "digest": "sha256:5c190a3ae4089770d9ac6263aaae550a5610f218f2273cd85122ca38c55e1eee"
     },
     {
       "name": "television",
@@ -567,7 +567,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:61293c0271d79148f670babe465692e7844d95fdca8feb8e6f27f3eb729a7c39"
+      "digest": "sha256:b41c8245ff1a6743063d5b1144e614c959499535d049799574a3a06717a45123"
     },
     {
       "path": "CLAUDE.md",
