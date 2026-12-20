@@ -36,7 +36,8 @@ are a first draft, and it is meant for adults deciding for themselves.
 - **Your data is private and yours.** Everything is kept as plain text
   that you can read without Centered. Nothing is shared unless you ask.
   What you say to your assistant is still handled by the company that
-  provides it, under its own terms.
+  provides it, under its own terms. [The privacy policy](docs/privacy.md)
+  says what is kept, where, and every way anything can leave your copy.
 - **It works with the assistant you choose.** Centered is built from
   skills in the open [Agent Skills](https://agentskills.io/) format, so
   the same skills can work on many assistants. Your records are plain

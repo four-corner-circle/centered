@@ -24,11 +24,12 @@
 /AGENTS.md                      @chleggett
 /CLAUDE.md                      @chleggett
 
-# Licences and terms.
+# Licences, terms and the privacy policy.
 /LICENSE.md                     @chleggett
 /LICENSES/                      @chleggett
 /docs/at-your-own-risk.md       @chleggett
 /docs/contributor-agreement.md  @chleggett
+/docs/privacy.md                @chleggett
 
 # The 4C² logo, which is Four-Corner Circle's own. The plugin's icon is
 # under /.claude-plugin/ above.

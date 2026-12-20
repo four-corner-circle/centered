@@ -10,5 +10,7 @@
   "homepage": "https://centered.fourcornercircle.com",
   "repository": "https://github.com/four-corner-circle/centered",
   "license": "CC-BY-NC-SA-4.0 AND MPL-2.0",
+  "privacyPolicyUrl": "https://centered.fourcornercircle.com/docs/privacy.html",
+  "termsOfServiceUrl": "https://centered.fourcornercircle.com/docs/at-your-own-risk.html",
   "keywords": ["executive-function", "neurodivergent", "plain-text", "four-corner-circle"]
 }
