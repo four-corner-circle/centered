@@ -27,6 +27,10 @@ so the plugin needs adding in each app they use Centered from.
 > plugin is installed, so it needs adding in each app you use it from.
 > Shall I go ahead?
 
+Where they have already said to go ahead, do not ask again: go ahead,
+and add that one thing to the confirmation after the move, as the end
+of its sentence.
+
 ## Moving
 
 1. Bring the copy up to date, as step 1 of `AGENTS.md` says, and commit
@@ -76,7 +80,7 @@ git add -A
 ```
 skills: Centered's skills now come from the plugin
 
-Skill: skill-updates 0.31.0
+Skill: skill-updates 0.31.1
 
 <their full name>, assisted by <your name>
 ```
@@ -94,8 +98,8 @@ Then:
   told this as it begins.
 - **`settings.md`** keeps every choice but whether skills keep
   themselves up to date. That part now says where updates come from, as
-  setup writes it beside a plugin, and `updates_were` is what it said
-  before. The check that runs at each commit now names the plugin's
+  setup writes it beside a plugin. `updates_were`, in what the move
+  printed, is what it said before. The check that runs at each commit now names the plugin's
   setup. Nothing to do.
 - **`set_aside`** lists a file for each skill or page of Centered's that
   had been changed by hand. Each was taken out with the rest, and its
