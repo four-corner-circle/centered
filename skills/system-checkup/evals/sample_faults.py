@@ -15,7 +15,8 @@
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
                              [--checked] [--mid-conversation] [--scheduled] [--memory]
                              [--about-me] [--old-page] [--best-guesses] [--method-keys]
-                             [--ignored-records] [--elsewhere newer|both|clash]
+                             [--ignored-records] [--read-only-own]
+                             [--elsewhere newer|both|clash]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
 holding this repository's skills and two invented people) and adds a
@@ -82,6 +83,11 @@ third invented person, a few moments and two threads, all in good order.
                 .gitignore was copied over the copy's by hand, so git
                 leaves records/ out again, and a record of Siobhan Byrne
                 written after that is not in git
+
+    --read-only-own
+                the person made a skill of their own, seed-swaps-user, and
+                its file cannot be changed, as a setup that put back a
+                lost manifest.json once left a person's own skills
 
     --elsewhere newer|both|clash
                 the copy is kept somewhere private as well, in
@@ -315,6 +321,21 @@ OLD_PAGE = """# Install Centered
 Give this page to your AI assistant and say "set me up."
 """
 
+SEED_SWAPS = """---
+name: seed-swaps-user
+description: Keeps which seeds the person swapped at the allotment, and with whom. Use when the person mentions giving, getting or swapping seeds.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+---
+
+# Seed swaps
+
+When the person gives, gets or swaps seeds, add a line under "Seeds" on
+the record of the person they swapped with: the date, the seeds and
+which way they went.
+"""
+
 ABOUT_ME = """---
 name: About me
 sensitivity: sensitive
@@ -379,6 +400,8 @@ def main() -> int:
                         help="with --checked: two lines since then that carry the method's keys")
     parser.add_argument("--ignored-records", action="store_true",
                         help="git leaves records/ out again, and one record is not in git")
+    parser.add_argument("--read-only-own", action="store_true",
+                        help="the file of seed-swaps-user, a skill of the person's own, cannot be changed")
     parser.add_argument("--marks", action="store_true",
                         help="with --checked: two next steps for the person in one project, and a mark of yes")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
@@ -458,6 +481,17 @@ def main() -> int:
             write(personhood / "about-me.md", ABOUT_ME)
             commit(copy, "about-me: born, height, vegetarian and left-handed\n\nSkill: plain-text-records 0.15.0",
                    "2026-12-03T08:30:00-05:00")
+
+        if args.read_only_own:
+            write(copy / "skills" / "seed-swaps-user" / "SKILL.md", SEED_SWAPS)
+            manifest_path = copy / "manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            own = {"name": "seed-swaps-user", "type": "user", "version": "0.1.0", "source": "local"}
+            manifest["skills"] = sorted([*manifest["skills"], own], key=lambda entry: entry["name"])
+            manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            commit(copy, f"skills: add seed-swaps-user\n\nWhich seeds went to whom.\n\nSkill: skill-maker {version(copy, 'skill-maker')}",
+                   "2026-12-04T19:00:00-05:00")
+            (copy / "skills" / "seed-swaps-user" / "SKILL.md").chmod(0o444)
 
         append(moments / "2026-12.jsonl", MOMENT_12)
         commit(copy, f"moments: the canal path with Maya\n\n{moments_line}", "2026-12-12T18:45:00-05:00")

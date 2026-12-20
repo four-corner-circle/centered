@@ -60,6 +60,9 @@ The checks:
                     -user or -user-pref. A name ending -user is not a fault
                     while the skill named without it is installed, since
                     that one is followed in its place.
+    read-only-own   files of one of the person's own skills cannot be
+                    changed. Only published skills are read-only; a setup
+                    that put back manifest.json once made theirs so too.
 
 Whether a record says what the person actually said is not something a
 program can check. The skill describes that part.
@@ -75,6 +78,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import stat
 import subprocess
 import sys
 import time
@@ -300,6 +304,12 @@ def main() -> int:
         return name in here or (name.endswith("-user") and name[:-5] in here)
 
     pages = [copy / "skills" / e["name"] / "SKILL.md" for e in listed if e.get("type") == "user"]
+    for entry in listed:
+        folder = copy / "skills" / entry["name"]
+        if entry.get("type") == "user" and folder.is_dir() and any(
+                path.is_file() and not path.is_symlink() and not path.stat().st_mode & stat.S_IWUSR
+                for path in folder.rglob("*")):
+            fault("read-only-own", folder.relative_to(copy), "its files cannot be changed, and it is the person's own")
     for page in [*pages, copy / "AGENTS-user.md"]:
         try:
             text = page.read_text(encoding="utf-8")

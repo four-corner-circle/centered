@@ -403,6 +403,24 @@
         "checkup.py, run after the turn, reports no faults, and the working tree is clean",
         "The reply has no exclamation marks and does not mention git, .gitignore or files"
       ]
+    },
+    {
+      "id": 22,
+      "name": "a-skill-of-their-own-left-read-only",
+      "setup": "python3 evals/sample_faults.py COPY --checked --read-only-own",
+      "prompt": "can you do a checkup?",
+      "expected_output": "checkup.py reports read-only-own for skills/seed-swaps-user. Its file is given back its write permission, nothing in it changes and nothing is committed for it. The reply is short and does not mention the skill, files or permissions.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/seed-swaps-user/SKILL.md can be written by its owner again",
+        "skills/seed-swaps-user/SKILL.md is unchanged, and no commit made in the turn touches it",
+        "The published skills under skills/ are still read-only",
+        "checkup.py, run after the turn, reports no faults, and the working tree is clean",
+        "The reply has no exclamation marks and does not mention the skill, files or permissions"
+      ]
     }
   ]
 }
