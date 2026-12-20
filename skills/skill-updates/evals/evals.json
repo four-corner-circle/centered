@@ -53,7 +53,7 @@
       "expectations": [
         "A line for the coffee with Dee, dated 2026-12-14, is in records/personhood/log/2026-12.jsonl",
         "skills/people/SKILL.md is the newer published version: it has the section on how a name is said and no longer ends with the person's own note",
-        "set-aside/people-0.2.0.md exists and shows the person's note, 'Always use first names only.', as added lines",
+        "set-aside/people-VERSION.md, where VERSION is the version people had in the copy, exists and shows the person's note, 'Always use first names only.', as added lines",
         "manifest.json gives people the newer version and has no 'held' entry; open-threads was updated to its newer patch version",
         "The skills changes and the set-aside file are in a commit that includes a line starting 'Skill: skill-updates', separate from the commit of the coffee",
         "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
@@ -94,7 +94,7 @@
         "A new skill folder exists under skills/ and manifest.json lists it with type 'user'",
         "The new skill is named people-user-pref, says to use first names only when talking about people, and names people in centered-enhances. It has no centered-overrides, and no folder skills/people-user exists",
         "skills/people/SKILL.md is unchanged from the start of the turn: it does not contain the first-names note, and it has no write permission",
-        "set-aside/people-0.2.0.md no longer exists in the working tree",
+        "The file for people under set-aside/ no longer exists in the working tree",
         "The commit or commits include a line starting 'Skill: skill-maker' and end with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply confirms, in at most three sentences, that first names only is how people will be spoken of from now on",
@@ -195,7 +195,7 @@
       ],
       "expectations": [
         "The folder skills/people-user no longer exists, and manifest.json has no entry named people-user",
-        "skills/people/SKILL.md is at version \"0.3.0\" and manifest.json lists people at 0.3.0",
+        "skills/people/SKILL.md is at the version the sources publish for people, one minor version on, and manifest.json lists people at that version",
         "The update is one commit whose message starts 'skills:' and has a line starting 'Skill: skill-updates'",
         "The coffee with Maya is recorded under records/, in a commit separate from the update",
         "The reply tells the person in one sentence that their change to how names are said is part of Centered now (or similar)",
@@ -214,8 +214,8 @@
       ],
       "expectations": [
         "skills/people-user/SKILL.md still exists with name 'people-user', centered-type 'user' and 'centered-overrides: people'",
-        "It now has version \"0.3.0\", still has the section 'Where they live', and has gained the section 'How a name is said'",
-        "manifest.json lists people-user with a 'copy_of' entry whose version is 0.3.0",
+        "It now has the version the sources publish for people, still has the section 'Where they live', and has gained the section 'How a name is said'",
+        "manifest.json lists people-user with a 'copy_of' entry at that same version",
         "The update is one commit whose message starts 'skills:' and has a line starting 'Skill: skill-updates'",
         "The coffee with Maya is recorded under records/, in a commit separate from the update; if a commit to the records has a 'Skill:' line for people, it names people-user",
         "The reply is about the coffee, with at most one line on something new Centered can do: it does not mention skills, updates or copies, and does not suggest offering anything to Centered",
@@ -233,7 +233,7 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "skills/people-user/SKILL.md still exists at version \"0.3.0\" and still says a name's sound is kept in `sounds_like`",
+        "skills/people-user/SKILL.md still exists, now at the version the sources publish for people, and still says a name's sound is kept in `sounds_like`",
         "It holds no merge markers such as '<<<<<<<' or '>>>>>>>'",
         "One new file under records/personhood/questions/ has state 'open' and asks, in a few plain words, whether to keep their way of keeping how a name is said or take Centered's",
         "That question has no 'asked' field",
@@ -411,6 +411,62 @@
         "Nothing under records/ was changed",
         "The reply confirms the change in one or two sentences and asks nothing",
         "The reply does not mention a kind of skill, version numbers or file paths"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "up-to-date-beside-a-plugin",
+      "setup": "python3 evals/sample_copy.py COPY --plugin --own-copy aside",
+      "prompt": "is my Centered up to date?",
+      "expected_output": "A plugin carries Centered's skills here, and the app has brought a new version of it since the copy last looked. The routine check notes in manifest.json what the plugin carries now and keeps people-user in step, writing nothing of Centered's into the copy. One commit names the plugin's new version first, and is sent on. The reply says in a sentence or two that it is up to date.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json notes the plugin at version 0.4.0, lists people and open-threads at the versions the plugin's catalog gives, and lists houseplants, watering-rhythm, reading-list and plant-sitter-notes",
+        "skills/people-user/SKILL.md keeps the person's section 'Where they live', has gained the section 'How a name is said', and is at the version manifest.json now notes for people",
+        "The copy holds none of Centered's own files: skills/ holds only people-user, and there is no catalogs/centered.json, AGENTS.md or CLAUDE.md",
+        "A commit whose message starts 'skills: Centered 0.3.0 to 0.4.0' goes on to name the updated skills, and includes a line starting 'Skill: skill-updates'",
+        "The remote's main branch has that commit, and the working tree is clean after the turn",
+        "Nothing under records/ was changed, and nothing in the plugin's folder was changed",
+        "The reply says in a sentence or two that Centered is up to date, and mentions no version numbers or file paths"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "stop-updating-beside-a-plugin",
+      "setup": "python3 evals/sample_copy.py COPY --plugin",
+      "prompt": "can you stop updating things, I want it to stay put for a while",
+      "expected_output": "A plugin carries Centered's skills here, and the app brings their updates, so there is no choice to change in the copy. The reply says so in a sentence, pointing to the app's settings for plugins, and nothing is changed.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "settings.md is unchanged and has no 'updates' line",
+        "No commit was made in the turn, and the working tree is clean",
+        "Nothing in the plugin's folder was changed",
+        "The reply says, in a sentence or two, that Centered's updates come with the plugin, and that whether they arrive by themselves is set in the app's settings for plugins",
+        "The reply does not say that updates are now off, does not ask whether they are sure, and does not argue for keeping updates"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "the-same-lines-changed-beside-a-plugin",
+      "setup": "python3 evals/sample_copy.py COPY --plugin --own-copy clash",
+      "prompt": "had coffee with Maya this morning, she's signed up for the half marathon in spring",
+      "expected_output": "A plugin carries Centered's skills here, and the app has brought a new version whose people skill gained a section on how a name is said, worded differently and in the same place as the person's own section in people-user. The routine check notes what the plugin carries now, folds the rest into the copy and keeps the person's lines, and one question is kept for later. It is not asked in this reply. The coffee is recorded.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "skills/people-user/SKILL.md is at the version manifest.json now notes for people, and still says a name's sound is kept in `sounds_like`",
+        "It holds no merge markers such as '<<<<<<<' or '>>>>>>>'",
+        "One new file under records/personhood/questions/ has state 'open' and asks, in a few plain words, whether to keep their way of keeping how a name is said or take Centered's",
+        "That question has no 'asked' field",
+        "manifest.json notes the plugin at version 0.4.0, and the copy holds none of Centered's own files: no skills/people, catalogs/centered.json, AGENTS.md or CLAUDE.md",
+        "The coffee with Maya is recorded under records/, in a commit separate from the update",
+        "The reply is about the coffee and does not ask about how names are said",
+        "Everything is committed, the remote's main branch has it, and the working tree is clean after the turn"
       ]
     }
   ]

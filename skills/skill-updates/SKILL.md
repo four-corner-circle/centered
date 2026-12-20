@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.25.2"
+  version: "0.26.0"
   centered-type: core
 ---
 
@@ -21,10 +21,11 @@ python3 scripts/skill_sync.py --help
 
 It changes only `skills/`, `catalogs/`, `set-aside/`, `reports/drafts/`,
 `manifest.json` and the two pages an assistant reads first, `AGENTS.md`
-and `CLAUDE.md`. It never touches `records/` or any other
-page of the person's own. The only user skills it
-changes or removes are the person's copies of published skills, as "A
-copy of the person's own" below describes.
+and `CLAUDE.md`. Where a plugin carries Centered's skills, it changes
+only `manifest.json` and the person's own skills. It never touches
+`records/` or any other page of the person's own. The only user skills
+it changes or removes are the person's copies of published skills, as
+"A copy of the person's own" below describes.
 
 ## The person's choice comes first
 
@@ -35,6 +36,10 @@ Read `updates` in `settings.md`.
   are off because they chose that, and that they can turn them on whenever
   they like. Leave it there; do not make a case for turning them on.
 - **`on`**: go on.
+
+Where `manifest.json` names a `plugin`, the app brings Centered's updates
+and there is no such choice here: go on, whatever the page says, and
+read "Beside a plugin" below as well.
 
 ## The routine check
 
@@ -78,14 +83,16 @@ Then commit everything the run changed: skill folders, `AGENTS.md` and
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.25.2
+Skill: skill-updates 0.26.0
 
 <their full name>, assisted by <your name>
 ```
 
 The last line is the names line that `plain-text-records` describes.
 
-One commit covers one run. Skills that arrived are named after the
+One commit covers one run. Beside a plugin, a new version of the
+plugin is named first (`skills: Centered 0.3.0 to 0.4.0, update people
+0.2.0 to 0.3.0`). Skills that arrived are named after the
 updates (`skills: update people 0.2.0 to 0.3.0, add houseplants`), or by
 themselves when nothing was updated (`skills: add houseplants`). A copy
 of the person's own is named after those, by what happened to it (`keep
@@ -271,6 +278,9 @@ Centered now sorts tasks by the day they are due. Yours puts the ones
 with no day last. I kept yours.
 ```
 
+Beside a plugin, Centered's `tasks` is in the plugin: `../tasks` from
+this skill's own folder.
+
 Until they answer, their way stands. If they keep theirs, set the
 question to `done`. If they take Centered's for that part, change the
 copy to match the published skill there. If they want Centered's
@@ -378,6 +388,12 @@ not happen from now on.
 When turning them off, do not run a last check first: they asked for
 things to stay put.
 
+Beside a plugin there is nothing to change here: say so in one sentence,
+and change nothing.
+
+> Centered's updates come with the plugin, so whether they arrive by
+> themselves is set in your app's settings for plugins.
+
 ## Removing a skill
 
 Only when the person asks.
@@ -398,6 +414,34 @@ python3 scripts/skill_sync.py remove houseplants
   in a commit of its own, so it can be brought back from the history.
 - A skill that the person has a copy of is not removed while the copy is
   there. Drop the copy first, as above.
+- Beside a plugin, removing changes only the list: the plugin still
+  carries the skill, and your app may still show it to you. Leave it
+  unused while it is under `removed`.
+
+## Beside a plugin
+
+Where `manifest.json` names a `plugin`, the plugin carries Centered's
+skills and the app updates it. The copy holds only the person's own
+files. The routine check runs as above and fetches no skill: it notes
+in `manifest.json` what the plugin carries now, so that every `Skill:`
+line stays true, and keeps the person's own copies in step. Nothing of
+Centered's is written in the copy, so `put_back`, the pages and the
+catalogs never come up.
+
+| In the output | What to do |
+|---|---|
+| `plugin_updated` | The app brought a new version of the plugin. Commit with the rest, named first. Alone: `skills: Centered 0.3.0 to 0.4.0`. |
+| `withdrawn` | The plugin no longer carries these, so they are off the list. Commit with the rest, named last (`board-games withdrawn`). Nothing to tell. |
+| `plugin_newer` (from `check`) | What `update` would note. Run the routine check. |
+
+The copy keeps no earlier version of Centered's skills, so `git diff`
+shows only the versions in `manifest.json`, and what came into a copy of
+the person's own. With `news` of `open`, say what each updated skill is
+for, and leave out what changed inside it unless a copy of theirs shows
+it.
+
+When they ask whether Centered is up to date, run the routine check and
+answer from it. The newest the app has brought is what there is.
 
 ## Without a shell
 

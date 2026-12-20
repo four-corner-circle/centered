@@ -180,6 +180,7 @@ person's own files, and the plugin carries the published skills.
   updated, its entry and its skills' entries change together, in one
   commit, and the copy's history shows when the software changed.
 - A skill the plugin carries that is named under `removed` is not used.
+  One it no longer carries is taken off the list.
 - The plugin's own catalog, `skills/catalog.json` in the plugin, stands in
   for `catalogs/centered.json`, which such a copy does not keep.
 - `pages` lists only the pages the copy holds, as in any copy.

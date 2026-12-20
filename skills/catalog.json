@@ -414,10 +414,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.25.2",
+      "version": "0.26.0",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:10d16f3a11c73cbfe43847ebd00e27ed72ed6391cc1c8dd248ab86f9ee4b9489"
+      "digest": "sha256:f1f0a545d09b4ee1bdb55f679c5aa169efafd9839d827dd64ae074ee3c654298"
     },
     {
       "name": "social-energy",
