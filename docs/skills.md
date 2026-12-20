@@ -80,7 +80,7 @@ Every file is plain text that standard tools can read and git can diff:
 - git's own list of what is never committed, `.gitignore`
 
 No binary files: no databases, spreadsheets, word-processor documents,
-images or archives.
+images or archives. `scripts/check_files.py` checks every file git keeps.
 
 ## Say "the person", never "user"
 
