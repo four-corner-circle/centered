@@ -89,8 +89,14 @@ def folders(base: Path) -> dict[str, Path]:
     manifest = {"version": 1, "plugin": {"name": "centered", "source": "four-corner-circle/centered"},
                 "skills": [{"name": "tasks", "type": "core", "version": "1.0.0"},
                            {"name": "tasks-user", "type": "user", "version": "0.1.0"},
-                           {"name": "birdwatching", "type": "interest", "version": "0.1.0"}]}
+                           {"name": "birdwatching", "type": "interest", "version": "0.1.0"},
+                           {"name": "trains", "type": "interest", "version": "0.1.0"},
+                           *({"name": name, "type": "user", "version": "0.1.0"} for name in OWN if name != "tasks-user")]}
     (made["copy"] / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    for name, top in {**OWN, "weather": STRAY}.items():
+        (made["copy"] / "skills" / name).mkdir(parents=True)
+        (made["copy"] / "skills" / name / "SKILL.md").write_text(f"---\nname: {name}\n{top}---\n\n# {name}\n",
+                                                                encoding="utf-8")
     (made["copy"] / "records").mkdir()
     git(made["copy"], "init", "-q", "-b", "main")
     git(made["copy"], "add", ".")
@@ -102,6 +108,83 @@ def folders(base: Path) -> dict[str, Path]:
     (made["other"] / "package.json").write_text("{}\n", encoding="utf-8")
     (made["project"] / "AGENTS.md").write_text("# Another project\n", encoding="utf-8")
     return made
+
+
+# The person's own skills in the made-up copy, by what each says at its top.
+OWN = {
+    "tasks-user": "description: Their own way of keeping tasks.\nmetadata:\n  centered-type: user\n"
+                  "  centered-overrides: tasks\n",
+    "trains-user": "description: Their own way of keeping trains.\nmetadata:\n  centered-type: user\n"
+                   "  centered-overrides: trains\n",
+    "tasks-user-pref": "description: How they like tasks kept.\nmetadata:\n  centered-type: user\n"
+                       "  centered-enhances: tasks\n",
+    "outbox-user": "description: Their own way of sending things.\nmetadata:\n  centered-type: user\n"
+                   "  centered-overrides: outbox\n",
+    "sourdough-bakes-user": "description: >\n  Keeps each bake\n  and what changed.\nmetadata:\n"
+                            "  centered-type: user\n",
+}
+
+
+# A skill of Centered's left in the copy's skills folder, which is not the person's own.
+STRAY = "description: Keeps the weather.\nmetadata:\n  centered-type: interest\n"
+
+
+def own_skills(text: str, copy: Path, fmt: str) -> None:
+    """The person's own skills are named before Centered's, each with how it
+    stands to another, and a copy of theirs in place of the one it copies."""
+    said = {name: f"- {name}, in {copy / 'skills' / name}: " for name in OWN}
+    wanted = {
+        "tasks-user": "their own copy of tasks. Their own way of keeping tasks.",
+        "trains-user": "their own copy of trains.",
+        "tasks-user-pref": "adds to tasks. How they like tasks kept.",
+        "outbox-user": "only ever used as published, so it is never used.",
+        "sourdough-bakes-user": "Keeps each bake and what changed.",
+    }
+    for name, words in wanted.items():
+        at = text.find(said[name])
+        if at < 0 or words not in text[at:text.find("\n", at) if "\n" in text[at:] else len(text)]:
+            fault(f"session start in a copy ({fmt}) did not name {name}, the person's own, as it should")
+    if "as centered:tasks" not in text:
+        fault(f"session start in a copy ({fmt}) did not say how the app may offer the skill a copy stands in for")
+    if f"- trains, in {TOP / 'skills' / 'trains'}" in text:
+        fault(f"session start in a copy ({fmt}) named a skill that a copy of the person's own stands in for")
+    if f"- weather, in {copy / 'skills' / 'weather'}" in text:
+        fault(f"session start in a copy ({fmt}) named a skill of Centered's as the person's own")
+    order = [text.find(said[name]) for name in ("tasks-user", "tasks-user-pref", "sourdough-bakes-user")]
+    if min(order) < 0 or order != sorted(order) or order[-1] > text.find(f"- birdwatching, in {TOP / 'skills'}"):
+        fault(f"session start in a copy ({fmt}) did not name the person's copies first, then what adds to a skill, "
+              "then the rest, then Centered's")
+
+
+def crowded(base: Path) -> None:
+    """However many skills are in use, what is handed over stays short."""
+    copy = base / "crowded"
+    interests = sorted(path.parent.name for path in (TOP / "skills").glob("*/SKILL.md")
+                       if "centered-type: interest" in path.read_text(encoding="utf-8"))
+    (copy / "skills").mkdir(parents=True)
+    for number in range(40):
+        name = f"own-{number:02d}-user"
+        how = f"  centered-overrides: {interests[number]}\n" if number < 10 else ""
+        (copy / "skills" / name).mkdir()
+        (copy / "skills" / name / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: {'A long description. ' * 50}\nmetadata:\n  centered-type: user\n"
+            f"{how}---\n", encoding="utf-8")
+    manifest = {"version": 1, "plugin": {"name": "centered", "source": "four-corner-circle/centered"},
+                "skills": [{"name": name, "type": "interest", "version": "0.1.0"} for name in interests]}
+    (copy / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    git(copy, "init", "-q", "-b", "main")
+    git(copy, "add", ".")
+    git(copy, "commit", "-q", "-m", "copy: set up")
+    code, out = run(START, "claude", {"hook_event_name": "SessionStart", "session_id": "s", "cwd": str(copy)})
+    try:
+        text = json.loads(out)["hookSpecificOutput"]["additionalContext"]
+    except (ValueError, KeyError, TypeError):
+        fault("session start in a copy with many skills in use printed no context of the right shape")
+        return
+    if code != 0 or len(text) > 9500:
+        fault(f"session start in a copy with many skills in use handed over {len(text)} characters")
+    if "more, in this folder" not in text or "-user (their own copy of" not in text or "more, in the plugin" not in text:
+        fault("session start in a copy with many skills in use did not name those that did not fit")
 
 
 def session_start(made: dict[str, Path]) -> None:
@@ -135,10 +218,13 @@ def session_start(made: dict[str, Path]) -> None:
                 fault("session start in a copy did not name an interest skill on the list")
             if name == "copy" and "- tasks," in text:
                 fault("session start in a copy named a skill the app lists itself")
+            if name == "copy":
+                own_skills(text, made["copy"], fmt)
     for event in ("not json", {"cwd": "relative"}, {"cwd": "/no/such/folder"}, []):
         code, out = run(START, "claude", event) if not isinstance(event, str) else (0, "")
         if code != 0 or out.strip():
             fault(f"session start with a bad event {event!r} did not stay quiet")
+    crowded(made["copy"].parent)
 
 
 REFUSED = {
