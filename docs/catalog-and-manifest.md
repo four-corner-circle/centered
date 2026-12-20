@@ -190,6 +190,22 @@ person's own files, and the plugin carries the published skills.
   for `catalogs/centered.json`, which such a copy does not keep.
 - `pages` lists only the pages the copy holds, as in any copy.
 
+A copy of the template can move to this shape once, when the person asks:
+`skill_sync.py to-plugin`, run from the plugin, rewrites `manifest.json`
+as setup would have written it beside the plugin. `plugin` is added and
+`pages` goes. The list holds every core and method skill the plugin
+carries, and of its interest and shared skills those the copy has used:
+named on a `Skill:` line in its history, keeping records in a folder of
+their name under `records/interests/`, named by a skill of the person's
+own, or with a move under `moves` still to make. Each entry takes the
+version and fingerprint the plugin's catalog gives. `accepted`,
+`removed`, `moves` and the person's own skills stay as they were. A
+published skill the plugin does not carry leaves the list. One whose
+plugin version is a major version behind the copy's stops the move
+before anything changes, since its records may be kept differently.
+[What a personal copy holds](personal-copy.md#moving-to-the-plugin) says
+what else the move does.
+
 ## What the two files make possible
 
 - **Finding a newer version.** A skill has an update when its `version` in

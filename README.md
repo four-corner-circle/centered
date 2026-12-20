@@ -64,7 +64,10 @@ full.
   you.
 - A place to keep your copy that is yours alone: your own machine, or a
   **private** repository. A free GitHub account is enough, and you need
-  nothing else about GitHub.
+  nothing else about GitHub. Not a folder that iCloud Drive, Dropbox,
+  OneDrive or Google Drive keeps in step: those can break it.
+  [Where the records are kept](docs/personal-copy.md#where-the-records-are-kept)
+  says more.
 
 ### Three steps
 
