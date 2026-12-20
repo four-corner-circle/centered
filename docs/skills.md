@@ -308,6 +308,12 @@ Scripts are Python. A script:
   be set to another zone. The one fallback, for a copy with no time zone
   kept, is a line ending `# no time zone kept`. `scripts/build_catalog.py`
   checks for any other use;
+- finds another skill's script, or its own `SKILL.md`, from its own
+  folder, never through the copy's `skills/` folder. Centered's skills sit
+  side by side, and a published skill is not always kept in the copy.
+  A skill beside it is not always one the person has, either, so before
+  it runs a script of a skill that is not core, it looks for that skill
+  in `manifest.json`. `scripts/build_catalog.py` checks for both;
 - when it lists kinds of skill, lists every published kind, with `user`
   or without it, so that no kind is left out when one is added.
   `scripts/build_catalog.py` finds every such list;

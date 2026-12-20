@@ -64,6 +64,10 @@ CATALOG_VERSION = "1"
 # line where a script may fall back to it.
 MACHINE_CLOCK = re.compile(r"\b(?:date|datetime)\.(?:today|now)\(\s*\)|\btime\.localtime\(\s*\)")
 NO_TIME_ZONE = "# no time zone kept"
+# A path that reaches a skill through the copy's skills folder by name.
+THROUGH_COPY = re.compile(r'/\s*"skills"\s*/\s*"([a-z0-9-]+)"')
+# A path to a skill's scripts, as a script finds another skill's beside it.
+SKILL_SCRIPTS = re.compile(r'"([a-z0-9-]+)"\s*/\s*"scripts"')
 ALLOWED_FRONTMATTER = {
     "name",
     "description",
@@ -296,6 +300,14 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
                     f"{shown}, line {number}: today's date comes from the machine's clock; "
                     f"go by time_zone on the settings page, as docs/skills.md says under Scripts"
                 )
+            # Centered's skills sit side by side, and a published one is not
+            # always kept in the copy, so a script finds another from its own folder.
+            found = THROUGH_COPY.search(line)
+            if found:
+                problems.append(
+                    f"{shown}, line {number}: it reaches {found.group(1)} through the copy's skills folder; "
+                    f"find it from this script's own folder, as docs/skills.md says under Scripts"
+                )
 
     if problems:
         return None, problems
@@ -427,6 +439,16 @@ def main() -> int:
         if kinds not in (published, SKILL_TYPES):
             faults.append(f"{path}: {name} lists {', '.join(sorted(kinds))}; a list of kinds names every "
                           f"published kind, {', '.join(sorted(published))}, with 'user' or without it")
+    # A skill beside a script is not always one the person has, so a script
+    # that runs one that is not core looks in manifest.json first.
+    types = {entry["name"]: entry["type"] for entry in entries}
+    for script in sorted(root.glob("skills/*/scripts/*.py")):
+        text = script.read_text(encoding="utf-8")
+        for name in sorted(set(SKILL_SCRIPTS.findall(text))):
+            if name != script.parents[1].name and types.get(name, "core") != "core" and "manifest.json" not in text:
+                faults.append(f"{script.relative_to(root).as_posix()}: it runs a script of {name} without "
+                              f"looking in manifest.json for whether the person has {name}, as docs/skills.md "
+                              f"says under Scripts")
     for fault in faults:
         print(fault, file=sys.stderr)
     if faults:
