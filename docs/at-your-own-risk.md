@@ -185,9 +185,10 @@ one.
 
 ## Which assistant, and which device
 
-Centered is designed to work with any AI assistant that can read and
-change files in your copy, on any device. It is plain text and follows
-an open format for that reason.
+Centered is designed to work with any AI assistant whose app can install
+it as a plugin, or that can read and change files in a copy of the
+template, on any device. It is plain text and follows open formats for
+that reason.
 
 We cannot promise that all of it works everywhere. Assistants differ in
 what they can do, and they change. On some, parts of Centered will be
@@ -201,15 +202,26 @@ Where a part cannot be done, your assistant should say so. You should
 not assume a check, an update or a reminder happened unless it tells
 you.
 
+## Where your copy is kept
+
+Centered is made and tested with your copy kept in a private repository
+on GitHub. Anywhere else, such as only on your computer, on a drive or a
+server of your own, with another host, or in a folder that a service
+keeps in step, is not something we take into account as Centered
+changes. It may work for a while, and it may stop working at any point.
+Your assistant says this once if you choose such a place, and the choice
+stays yours.
+
 ## Other people's services
 
-Centered runs on things we do not provide: an AI assistant, somewhere to
-keep your copy, and anything you connect. Each has its own terms, prices
+Centered runs on things we do not provide: an AI assistant and its app,
+GitHub or wherever else you keep your copy, and anything you connect. Each has its own terms, prices
 and limits, and may change or stop. Those are between you and them.
 
 ## If you stop
 
-You can stop at any time by deleting your copy. Nothing of yours is held
+You can stop at any time by deleting your copy, and removing the plugin
+from your assistant's app if you installed it. Nothing of yours is held
 by us. Anything you sent to the project while using Centered stays part
 of it.
 
