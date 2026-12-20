@@ -416,38 +416,70 @@ setup={setup}
 if [ -f settings.md ] && [ -f "$setup" ] && ! git diff --quiet HEAD -- settings.md 2>/dev/null; then
   python3 "$setup" settings --at-commit && git add settings.md
 fi
-exit 0
+{after}exit 0
+"""
+HOOK_MARK = "\n".join(HOOK.split("\n")[:2])  # how a hook of Centered's begins
+# How the hook goes on to the person's own, where git keeps their hooks for every repository.
+AFTER = """theirs={theirs}
+if [ -x "$theirs" ]; then
+  exec "$theirs" "$@"
+fi
 """
 
 
-def hook_for(copy: Path) -> str:
+def hook_for(copy: Path, theirs: Path | None = None) -> str:
     """The hook, naming setup's script where it is kept: from the top of the
     copy when it is in the copy, so that the hook goes on working when the
     copy is moved, and in full when it is kept somewhere else, such as in a
     plugin whose folder is named for its version. Every pull and push writes
     the hook again if that place has changed, and until then a hook that
-    names a script no longer there lets the commit go on unchecked."""
+    names a script no longer there lets the commit go on unchecked. When
+    the person keeps hooks of their own for every repository, the hook runs
+    theirs after its check."""
     setup = Path(__file__).resolve().parents[2] / "centered-setup" / "scripts" / "setup_copy.py"
     try:
         named = setup.relative_to(copy.resolve()).as_posix()
     except ValueError:
         named = setup.as_posix()
-    return HOOK.format(setup=shlex.quote(named))
+    after = AFTER.format(theirs=shlex.quote(theirs.as_posix())) if theirs else ""
+    return HOOK.format(setup=shlex.quote(named), after=after)
 
 
 def keep_hook(copy: Path) -> None:
-    """Make sure this clone checks the settings page at every commit. A
-    hook of the person's own is left alone."""
+    """Make sure this clone checks the settings page at every commit. The
+    hook is kept in the copy's own git folder and nowhere else. Where git is
+    told to keep the hooks of every repository in one place of the person's,
+    the copy is told to use its own folder, and the hook there runs the
+    person's own from that place after its check; a hook of Centered's
+    found in that place, where it would run for every repository, is taken
+    away. A hook of the person's own in the copy's folder is left alone, and
+    so is a place for hooks set for this copy alone."""
     try:
-        folder = Path(text(git(copy, "rev-parse", "--git-path", "hooks")))
-        path = (folder if folder.is_absolute() else copy / folder) / "pre-commit"
+        common = Path(text(git(copy, "rev-parse", "--git-common-dir")))
+        folder = (common if common.is_absolute() else copy / common).resolve() / "hooks"
+        local = text(git(copy, "config", "--local", "--type=path", "--get", "core.hooksPath", check=False))
+        if local and (Path(local) if Path(local).is_absolute() else copy / local).resolve() != folder:
+            return
+        theirs = None
+        for scope in ("--global", "--system"):
+            everywhere = text(git(copy, "config", scope, "--type=path", "--get", "core.hooksPath", check=False))
+            if everywhere:
+                kept_at = (Path(everywhere) if Path(everywhere).is_absolute() else copy / everywhere).resolve()
+                theirs = None if kept_at == folder else kept_at / "pre-commit"
+                break
+        if theirs is not None and theirs.is_file() and theirs.read_text(
+                encoding="utf-8", errors="replace").startswith(HOOK_MARK):
+            theirs.unlink()  # Centered's, where it was once put by mistake
+        path = folder / "pre-commit"
         if path.is_file() and "Centered:" not in path.read_text(encoding="utf-8", errors="replace"):
             return
-        hook = hook_for(copy)
+        hook = hook_for(copy, theirs)
         if not path.is_file() or path.read_text(encoding="utf-8") != hook:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(hook, encoding="utf-8")
             path.chmod(0o755)
+        if theirs is not None and not local:
+            git(copy, "config", "--local", "core.hooksPath", str(folder))
     except (OSError, GitFailed):
         return
 
