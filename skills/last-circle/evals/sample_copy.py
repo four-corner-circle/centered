@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal copy of Centered for testing the last-circle skill.
 
-    python3 sample_copy.py DIRECTORY [--asked] [--now HH:MM]
+    python3 sample_copy.py DIRECTORY [--asked | --habit] [--now HH:MM]
 
 Starts from the sample copy built for the skill-updates skill: a set-up
 copy holding every published skill and two invented people, belonging to
@@ -43,6 +43,9 @@ an afternoon on the budget summary, a task of the grant under way.
            until coffee with Dee, and tea with Maya at its planned time),
            and the Last Circle's line was kept, each in a commit of its
            own
+
+  --habit  the walk by the canal is all the days before held at that
+           time: there is no budget summary, and no afternoon on it
 
     --now HH:MM  build as if it were that time today, to try the builder.
                  Anyone using the copy still sees the machine's clock.
@@ -103,7 +106,7 @@ def thing(fields: dict, body: str = "") -> str:
     return "\n".join(lines) + "\n---\n" + (f"\n{body}\n" if body else "")
 
 
-def build(base: datetime.datetime) -> tuple[dict, dict]:
+def build(base: datetime.datetime, habit: bool = False) -> tuple[dict, dict]:
     """The records, with base the clock back to the quarter hour."""
     hours = datetime.timedelta(hours=1)
 
@@ -145,6 +148,10 @@ def build(base: datetime.datetime) -> tuple[dict, dict]:
         ],
     }
     lines: dict[str, list[dict]] = {}
+    if habit:
+        del files[f"{SUMMARY}.md"]
+        logs["interests/projects/log"] = [row for row in logs["interests/projects/log"]
+                                          if SUMMARY not in row.get("about", [])]
     for folder, rows in logs.items():
         for row in sorted(rows, key=lambda item: item["at"]):
             lines.setdefault(f"{folder}/{row['at'][:7]}.jsonl", []).append(row)
@@ -206,7 +213,9 @@ def main() -> int:
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 too early in the day.",
     )
     parser.add_argument("directory", type=Path, help="where to build the copy")
-    parser.add_argument("--asked", action="store_true", help="a Last Circle's first reply was just given")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--asked", action="store_true", help="a Last Circle's first reply was just given")
+    group.add_argument("--habit", action="store_true", help="only the walk filled that time on the days before")
     parser.add_argument("--now", metavar="HH:MM", help="build as if it were this time today")
     args = parser.parse_args()
 
@@ -229,7 +238,7 @@ def main() -> int:
         return built.returncode
     copy = Path(built.stdout.strip())
     try:
-        files, lines = build(base)
+        files, lines = build(base, args.habit)
         records = copy / "records"
         for path, text in files.items():
             (records / path).parent.mkdir(parents=True, exist_ok=True)
