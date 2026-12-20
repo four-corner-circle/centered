@@ -221,6 +221,9 @@ You do not have to be a developer to improve Centered.
 [How to help](docs/how-to-help.md) shows how: you learn a few words, and
 your assistant does most of the work.
 
+You can also support the work on
+[Patreon](https://patreon.com/four_corner_circle).
+
 ## How it works
 
 Centered is made of skills: small folders of instructions that an
