@@ -234,8 +234,8 @@ of the copy everything that is Centered's: its skills, `AGENTS.md` and
 `CLAUDE.md`, the lists in `catalogs/`, and the pages and scripts the
 copy began with. A skill or page that was changed by hand is written to
 `set-aside/` first, as an update would. Everything of the person's stays
-as it is: `records/`, `outbox/`, `reports/`, `set-aside/`, `settings.md`,
-their own skills, and any file they changed or added. `manifest.json`
+as it is: `records/`, `outbox/`, `reports/`, `set-aside/`, their own
+skills, and any file they changed or added. `manifest.json`
 then names the plugin, as [the manifest page](catalog-and-manifest.md#where-a-plugin-carries-the-published-skills)
 describes, and `settings.md` says where updates come from in place of
 the choice. The move is one commit, and the history keeps everything as
@@ -245,8 +245,9 @@ It goes ahead only where records beside the plugin are kept: a private
 repository on GitHub, or, though it is not recommended, another place the
 person has said is private and secure. A copy on one computer only is
 given a private repository on GitHub first. The move also waits while
-anything is not committed, and while the plugin the app has is a major
-version behind a skill the copy uses.
+anything is not committed, while the place the copy is kept cannot be
+reached, and while the plugin the app has is a major version behind a
+skill the copy uses.
 
 From then on, the copy works wherever the plugin is installed. A copy
 used from more than one place brings the move in at each place with its
