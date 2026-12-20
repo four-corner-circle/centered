@@ -219,6 +219,12 @@ theirs to change.
   `centered-overrides: tasks`, and the skill's own name where its files
   give a path under `skills/` or a `Skill:` line.
 - **It is used in place of the original** for as long as it is there.
+  That holds where a plugin carries Centered too. There, the app lists
+  the plugin's skills under its name, such as `centered:tasks`, and not
+  the person's own, which are in their copy. The hook that starts each
+  conversation names the person's own skills, with the skill each
+  stands in for or adds to, and `AGENTS.md` says that the copy is used
+  even when the app offers the original.
 - **Its version is never raised.** It is the version of the published
   skill the copy is in step with. `manifest.json` notes that version and
   the published skill's fingerprint under `copy_of`.

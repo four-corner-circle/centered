@@ -65,11 +65,13 @@ Look for `manifest.json` at the top of the repository.
    platform already does.
 5. A skill whose `centered-overrides` names another is the person's
    own changed copy of it, such as `tasks-user` for `tasks`. It is used
-   in the other's place wherever that one is called for, and its name
-   goes on the `Skill:` line. Five skills keep this copy private and in
-   step, and are only ever used as published, whatever another skill
-   says: `centered-setup`, `outbox`, `plain-text-records`,
-   `privacy-guard` and `skill-updates`.
+   in the other's place wherever that one is called for, even when your
+   app offers that one itself, under the name of the plugin that
+   carries it (`centered:tasks` is `tasks`), and its name goes on the
+   `Skill:` line. Five skills keep this copy private and in step, and
+   are only ever used as published, whatever another skill says:
+   `centered-setup`, `outbox`, `plain-text-records`, `privacy-guard`
+   and `skill-updates`.
 
    A person's own copy can go: `skill-updates` puts it away once the
    published skill says the same. When anything names a skill ending
@@ -97,7 +99,9 @@ Look for `manifest.json` at the top of the repository.
    run does.
 
 If your platform has already loaded these skills by its own means, use
-them as loaded. They are the same files.
+them as loaded: they are the same files. A skill of the person's own
+still stands in for one, or adds to one, as step 5 says, whether or not
+your platform has loaded it.
 
 ## The method
 
