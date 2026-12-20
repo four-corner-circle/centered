@@ -259,6 +259,38 @@ theirs to change.
   change to one of them can be described and offered, and a preference
   can add to one, but no skill of a person's own is used in its place.
 
+## Calling a skill by its name
+
+A person, or an assistant, can call a skill in use by its name, in any
+app that offers commands. Each copy holds them, written from its
+`manifest.json`:
+
+- **In Claude Code**, `/centered:NAME`, from
+  `.claude/commands/centered/NAME.md`. Beside the plugin, the app lists
+  the plugin's core and method skills under those names already, so the
+  copy holds commands only for the interest and shared skills on the
+  person's list, and for their own. Where no other command has taken
+  it, `/NAME` calls the plugin's skill as well.
+- **In most other apps**, from `.agents/skills/NAME/SKILL.md`, the folder
+  that apps following the [Agent Skills](https://agentskills.io) standard
+  share: Codex, Gemini CLI, GitHub Copilot, OpenCode, Goose and Roo Code
+  among them. Most call it `/NAME`; some `$NAME` or `@NAME`.
+
+Each is a few lines that say which skill to read and follow, so the
+skill itself stays in one place. A skill of the person's own used in
+place of a published one answers to that one's name, since it is used
+wherever that one is called for. A preference has none: it is read with
+the skill it adds to.
+
+The scripts that change the list write them: setup, `skill_sync.py` in
+`skill-updates` (`skill_sync.py commands` writes them again by itself)
+and `new_skill.py` in `skill-maker`. Each file says at its top that
+Centered wrote it, and a file by the same name that something else wrote
+is left as it is. The checkup finds any that are out of step, and puts
+them right. Centered itself holds none: `scripts/check_personal_files.py`
+refuses them, and `scripts/check_commands.py` makes up a copy of each
+shape and checks that each of its skills can be called by its name.
+
 ## Skills that start light and grow
 
 People differ in how far they go into the same thing. Centered does not

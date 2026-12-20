@@ -8,8 +8,9 @@
 # The checks every change must pass before it can become part of Centered:
 # the catalog matches the skills, every skill is a valid Agent Skill and
 # stays under 500 lines, every file is plain text but for the 4C² logo,
-# the plugin's hooks do what they should, its manifests are valid and
-# Claude Code loads the skills they name, and the Python has no errors.
+# the plugin's hooks do what they should, a copy's commands call each of
+# its skills by name, the plugin's manifests are valid and Claude Code
+# loads the skills they name, and the Python has no errors.
 #
 # While a pull request is a draft, the catalog only has to build: the
 # version and the catalog are settled last, so that two pull requests do
@@ -73,6 +74,8 @@ jobs:
         run: '"$RUNNER_TEMP/tools/bin/ruff" check --select E9,F skills scripts hooks'
       - name: The plugin's hooks do what they should
         run: python3 scripts/check_hooks.py --github
+      - name: A copy's commands call each of its skills by name
+        run: '"$RUNNER_TEMP/tools/bin/python" scripts/check_commands.py --validator "$RUNNER_TEMP/tools/bin/agentskills" --github'
       - name: The plugin's manifests agree, and are valid Agent Plugins
         env:
           SPEC: https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/3d00b03add3144cf21697ece5b233cb2af41d886/schemas/1.1.0

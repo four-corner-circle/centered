@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+"""Check the commands a copy holds so that each skill can be called by its
+name, in copies made up for the purpose.
+
+    check_commands.py [--validator PATH] [--github]
+
+In a copy that holds Centered's skills, every skill on its list has a
+command. Beside the plugin, only the interest and shared skills on the list
+have one, and the person's own skills: the app lists the plugin's core and
+method skills itself. A copy of the person's own answers to the name of the
+skill it stands in for, when that one has a command. A preference has none,
+and nor has a skill meant to stand in for one of the skills that are only
+ever used as published. Every file reads as YAML at its top and leads to the
+skill's SKILL.md, and every skill written for the other apps is a valid Agent
+Skill: with --validator, by the agentskills command from skills-ref. Writing
+them again changes nothing, a skill that goes takes its command with it, and
+a file by the same name that Centered did not write is left as it is.
+
+Exit codes: 0 when all is well, 1 when something is not.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+TOP = Path(__file__).resolve().parent.parent
+SKILLS = TOP / "skills"
+faults: list[str] = []
+
+# The person's own skills in the made-up copies, by what each says at its top.
+OWN = {
+    "tasks-user": "description: Their own way of keeping tasks.\nmetadata:\n  centered-type: user\n"
+                  "  centered-overrides: tasks\n",
+    "people-user": "description: \"Their own way of keeping people: who they are.\"\nmetadata:\n"
+                   "  centered-type: user\n  centered-overrides: people\n",
+    "tasks-user-pref": "description: How they like tasks kept.\nmetadata:\n  centered-type: user\n"
+                       "  centered-enhances: tasks\n",
+    "outbox-user": "description: Their own way of sending things.\nmetadata:\n  centered-type: user\n"
+                   "  centered-overrides: outbox\n",
+    "sourdough-bakes-user": "description: >\n  Keeps each bake\n  and what changed. Use it for bakes.\nmetadata:\n"
+                            "  centered-type: user\n",
+}
+
+
+def fault(text: str) -> None:
+    faults.append(text)
+
+
+def load(path: Path):
+    spec = importlib.util.spec_from_file_location("centered_skill_sync", path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["centered_skill_sync"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def top_of(text: str) -> dict:
+    """The frontmatter of a file, read as YAML, or as simple lines without PyYAML."""
+    found = re.match(r"\A---\n(.*?)\n---\n", text, re.DOTALL)
+    if not found:
+        return {}
+    try:
+        import yaml
+    except ImportError:
+        said: dict = {}
+        for line in found.group(1).splitlines():
+            key, _, value = line.strip().partition(":")
+            value = value.strip()
+            said[key] = json.loads(value) if value.startswith('"') else value
+        return {**said, "metadata": {"centered-command": said.get("centered-command")}}
+    try:
+        said = yaml.safe_load(found.group(1))
+    except yaml.YAMLError as error:
+        return {"error": str(error)}
+    return said if isinstance(said, dict) else {}
+
+
+def make(base: Path, beside: bool, catalog: dict) -> Path:
+    """A copy made up for the purpose: one that holds Centered's skills, or
+    one beside the plugin that lists only its core and method skills and the
+    tasks skill. Each holds the person's own skills above."""
+    copy = base / ("beside" if beside else "template")
+    published = [entry for entry in catalog["skills"]
+                 if not beside or entry["type"] in ("core", "method") or entry["name"] == "tasks"]
+    for entry in published if not beside else []:
+        (copy / "skills" / entry["name"]).mkdir(parents=True)
+        (copy / "skills" / entry["name"] / "SKILL.md").write_bytes((SKILLS / entry["name"] / "SKILL.md").read_bytes())
+    for name, top in OWN.items():
+        (copy / "skills" / name).mkdir(parents=True)
+        (copy / "skills" / name / "SKILL.md").write_text(f"---\nname: {name}\n{top}---\n\n# {name}\n", encoding="utf-8")
+    manifest = {
+        "manifest_version": "1",
+        **({"plugin": {"name": "centered", "source": catalog.get("repository")}} if beside else {}),
+        "skills": sorted([{key: entry[key] for key in ("name", "type", "version", "digest")} for entry in published]
+                         + [{"name": name, "type": "user", "version": "0.1.0", "source": "local"} for name in OWN],
+                         key=lambda entry: entry["name"]),
+    }
+    (copy / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return copy
+
+
+def files_in(copy: Path) -> set[str]:
+    return {path.relative_to(copy).as_posix() for path in copy.rglob("*")
+            if path.is_file() and not path.relative_to(copy).as_posix().startswith(("skills/", "manifest.json"))}
+
+
+def check_copy(sync, copy: Path, expected: dict[str, str], validator: str | None) -> None:
+    shape = copy.name
+    manifest = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
+    wanted = {name: command["skill"] for name, command in sync.commands_wanted(copy, manifest).items()}
+    if wanted != expected:
+        missing = sorted(set(expected) - set(wanted))
+        extra = sorted(set(wanted) - set(expected))
+        wrong = sorted(name for name in set(expected) & set(wanted) if expected[name] != wanted[name])
+        fault(f"{shape}: the commands are not the skills they should be (missing {missing}, more than wanted "
+              f"{extra}, leading elsewhere {wrong})")
+    done = sync.write_commands(copy, manifest)
+    files = {f"{sync.COMMANDS}/{name}.md" for name in wanted} | {f"{sync.POINTERS}/{name}/SKILL.md" for name in wanted}
+    if set(done["written"]) != files or done["removed"] or done["left"]:
+        fault(f"{shape}: writing the commands did not write exactly one command and one skill for each")
+    if files_in(copy) != files:
+        fault(f"{shape}: writing the commands wrote something else as well: "
+              f"{sorted(files_in(copy) - files)[:5]}")
+    for name, skill in wanted.items():
+        command = (copy / sync.COMMANDS / f"{name}.md").read_text(encoding="utf-8")
+        said = top_of(command)
+        if not isinstance(said.get("description"), str) or not said["description"].strip():
+            fault(f"{shape}: the command {name} has no description that reads as YAML ({said.get('error', '')})")
+        if (said.get("metadata") or {}).get(sync.COMMAND_MARK) != skill:
+            fault(f"{shape}: the command {name} does not say that Centered wrote it, leading to {skill}")
+        if f"`skills/{skill}/SKILL.md`" not in command:
+            fault(f"{shape}: the command {name} does not lead to skills/{skill}/SKILL.md")
+        folder = copy / sync.POINTERS / name
+        said = top_of((folder / "SKILL.md").read_text(encoding="utf-8"))
+        if said.get("name") != name or not isinstance(said.get("description"), str) \
+                or not 0 < len(said["description"]) <= 1024:
+            fault(f"{shape}: the skill written for {name} has no name of its own or no description of the right length")
+        if validator:
+            checked = subprocess.run([validator, "validate", str(folder)], capture_output=True, text=True)
+            if checked.returncode != 0:
+                fault(f"{shape}: the skill written for {name} is not a valid Agent Skill: "
+                      f"{(checked.stdout + checked.stderr).strip()[:300]}")
+    again = sync.write_commands(copy, manifest)
+    if any(again.values()):
+        fault(f"{shape}: writing the commands a second time changed something: {sync.what_changed(again)}")
+
+    # A file by a wanted name that Centered did not write stays as it is, and
+    # so do files of other apps' that no skill here is named for.
+    name = sorted(wanted)[0]
+    theirs = copy / sync.POINTERS / name / "SKILL.md"
+    theirs.write_text(f"---\nname: {name}\ndescription: A skill from another app.\n---\n\nTheirs.\n", encoding="utf-8")
+    others = [copy / sync.POINTERS / "knitting" / "SKILL.md", copy / sync.COMMANDS / "knitting.md"]
+    for path in others:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("---\nname: knitting\ndescription: A skill from another app.\n---\n\nTheirs.\n",
+                        encoding="utf-8")
+    left = sync.write_commands(copy, manifest)
+    if left["left"] != [theirs.relative_to(copy).as_posix()] or left["removed"] \
+            or any("Theirs." not in path.read_text(encoding="utf-8") for path in [theirs, *others]):
+        fault(f"{shape}: a file of another app's in the folders Centered writes to was not left as it was")
+    for path in others:
+        path.unlink(missing_ok=True)
+    if (copy / sync.POINTERS / "knitting").is_dir():
+        (copy / sync.POINTERS / "knitting").rmdir()
+    # A skill that goes takes its command with it, and leaves no empty folder.
+    manifest["skills"] = [entry for entry in manifest["skills"] if entry["name"] != "sourdough-bakes-user"]
+    gone = sync.write_commands(copy, manifest)
+    expected_gone = sorted([f"{sync.COMMANDS}/sourdough-bakes-user.md", f"{sync.POINTERS}/sourdough-bakes-user/SKILL.md"])
+    if sorted(gone["removed"]) != expected_gone or (copy / sync.POINTERS / "sourdough-bakes-user").exists():
+        fault(f"{shape}: the command for a skill that went was not taken away whole")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Check the commands a copy holds for its skills.")
+    parser.add_argument("--validator", help="the agentskills command, to check each skill written for other apps")
+    parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
+    args = parser.parse_args()
+    sync = load(SKILLS / "skill-updates" / "scripts" / "skill_sync.py")
+    catalog = json.loads((SKILLS / "catalog.json").read_text(encoding="utf-8"))
+    names = {entry["name"]: entry["type"] for entry in catalog["skills"]}
+    if not {"tasks", "people", "outbox"} <= set(names) or names["tasks"] not in sync.WHEN_WANTED \
+            or names["people"] not in ("core", "method"):
+        fault("the made-up copies need tasks as an interest or shared skill, and people and outbox in the core")
+    else:
+        # Every skill on the list, and theirs in place of the two they stand in for.
+        template = {name: name for name in names}
+        template.update({"tasks": "tasks-user", "people": "people-user", "sourdough-bakes-user": "sourdough-bakes-user"})
+        # The plugin's core and method skills are the app's to list: tasks, and theirs.
+        beside = {"tasks": "tasks-user", "people-user": "people-user", "sourdough-bakes-user": "sourdough-bakes-user"}
+        with tempfile.TemporaryDirectory() as base:
+            check_copy(sync, make(Path(base), False, catalog), template, args.validator)
+            check_copy(sync, make(Path(base), True, catalog), beside, args.validator)
+    for text in faults:
+        print(f"::error::{text}" if args.github else text)
+    if not faults:
+        print("Each skill can be called by its name, in both shapes of a copy.")
+    return 1 if faults else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

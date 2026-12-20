@@ -168,6 +168,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import importlib.util
 import json
 import os
 import re
@@ -260,9 +261,26 @@ def others(root: Path) -> int:
     files nor what a new repository may start with. A folder that cannot be
     read counts as holding something."""
     try:
-        return sum(1 for path in root.iterdir() if path.name not in OWN_FILES | NEW_REPOSITORY)
+        return sum(1 for path in root.iterdir() if path.name not in OWN_FILES | NEW_REPOSITORY | APP_FOLDERS)
     except OSError:
         return 1
+
+
+def write_commands(root: Path) -> dict[str, list[str]]:
+    """The commands that let the person or an assistant call each skill by
+    its name, written from manifest.json as skill-updates keeps them: what was
+    written and what was taken away."""
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "centered_skill_sync", SKILLS / "skill-updates" / "scripts" / "skill_sync.py")
+        sync = importlib.util.module_from_spec(spec)
+        sys.modules["centered_skill_sync"] = sync
+        spec.loader.exec_module(sync)
+        manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        return sync.write_commands(root, manifest)
+    except Exception:  # without skill-updates the checkup finds them missing, and writes them
+        sys.modules.pop("centered_skill_sync", None)
+        return {"written": [], "removed": []}
 
 
 def plugin_entry(source: str) -> dict:
@@ -601,6 +619,9 @@ OWN_FILES = {"records", "settings.md", "manifest.json", "outbox", "reports", "se
              TRYING}
 NEW_REPOSITORY = {".git", ".gitignore", ".gitattributes", ".DS_Store", "README", "README.md", "LICENSE",
                   "LICENSE.md", "LICENSE.txt"}
+# Where an app keeps what it reads for a folder, such as Claude Code's settings
+# for it, and where the commands that call each skill by name are written.
+APP_FOLDERS = {".claude", ".agents"}
 OWN_FOLDER = ("This folder holds other things. Centered keeps a person's records in a folder of their own, "
               "so nothing of theirs is mixed with anything else or kept wherever that is. Nothing was written.")
 
@@ -1098,6 +1119,8 @@ def main() -> int:
             wrote.append("settings.md")
         if track_records(root):
             wrote.append(".gitignore")
+        commands = write_commands(root)
+        wrote += commands["written"] + commands["removed"]
         manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
         for entry in manifest.get("skills", []):
             if (isinstance(entry, dict) and entry.get("type") in PUBLISHED
@@ -1169,6 +1192,8 @@ def main() -> int:
     record = own_record(root)
     if record:
         wrote.append(record)
+    commands = write_commands(root)
+    wrote += commands["written"]
     for entry in manifest["skills"] if not plugin else []:
         read_only(root / "skills" / entry["name"])
     for page in pages:
@@ -1180,7 +1205,7 @@ def main() -> int:
                 "set_up": True,
                 "wrote": wrote,
                 "removed": [*([] if plugin else ["skills/catalog.json"]), *([TRYING] if tried else []),
-                            *([SAMPLES] if had_samples else [])],
+                            *([SAMPLES] if had_samples else []), *commands["removed"]],
                 "samples_cleared": len(cleared),
                 "cleared": cleared,
                 "own_records": own,

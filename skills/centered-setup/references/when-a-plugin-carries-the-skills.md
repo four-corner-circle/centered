@@ -13,8 +13,9 @@ nothing else. Two things in what `look` printed say whether this folder
 is the one:
 
 - **`others`** counts what is at the top of the folder besides the
-  person's own Centered files and what a new repository may start with,
-  such as a README. Above 0, the folder is something else, perhaps their
+  person's own Centered files, what a new repository may start with,
+  such as a README, and an app's own folder for it, such as `.claude`
+  or `.agents`. Above 0, the folder is something else, perhaps their
   home folder or a project of their own, and what was kept here would go
   wherever that goes. Never set up here. If they came for something
   else, help with that and say nothing about setting up.

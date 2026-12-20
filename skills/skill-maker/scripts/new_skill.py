@@ -20,8 +20,9 @@ Run from anywhere inside the copy.
 
     new_skill.py register NAME
         Run the same check, then add the skill to manifest.json as a user
-        skill, or bring its entry up to date if it is already there. Makes
-        no commit.
+        skill, or bring its entry up to date if it is already there, and
+        write again the commands that call each skill by its name, as
+        skill-updates keeps them. Makes no commit.
 
 A skill of the person's own has a name that ends in "-user". There are three
 kinds, and the name says which:
@@ -41,7 +42,9 @@ kinds, and the name says which:
                      which takes in its copy) and not round in a loop.
 
 Both print one JSON object: "name", "version", "problems" (empty when all is
-well), and for "register" whether the manifest entry is "new".
+well), and for "register" whether the manifest entry is "new", and under
+"commands" the files of the commands it wrote ("written") or took away
+("removed").
 
 The frontmatter at the top of SKILL.md is read in its simple form only: one
 "key: value" per line, and under "metadata:" one indented "key: value" per
@@ -58,6 +61,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import sys
@@ -70,6 +74,23 @@ VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 RELATED = ("centered-overrides", "centered-enhances")
 # The core skills that keep a copy private and in step: only ever used as published.
 KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
+
+
+def write_commands(copy: Path, manifest: dict) -> dict[str, list[str]]:
+    """The commands that call each skill by its name, written again by the
+    skill-updates script beside this skill's own folder. Where it cannot be
+    read, nothing is written: the checkup finds them out of step, and puts
+    them right."""
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "centered_skill_sync", Path(__file__).resolve().parents[2] / "skill-updates" / "scripts" / "skill_sync.py")
+        sync = importlib.util.module_from_spec(spec)
+        sys.modules["centered_skill_sync"] = sync
+        spec.loader.exec_module(sync)
+        return sync.what_changed(sync.write_commands(copy, manifest))
+    except Exception:
+        sys.modules.pop("centered_skill_sync", None)
+        return {}
 
 
 def find_copy(start: Path) -> Path | None:
@@ -301,6 +322,9 @@ def main() -> int:
         }
         manifest["skills"] = sorted(entries.values(), key=lambda entry: entry["name"])
         manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        commands = write_commands(copy, manifest)
+        if commands:
+            result["commands"] = commands
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
