@@ -1,9 +1,9 @@
 ---
 name: centered-setup
-description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
+description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.24.2"
+  version: "0.25.0"
   centered-type: core
 ---
 
@@ -33,7 +33,12 @@ python3 scripts/setup_copy.py look
 ```
 
 It prints what kind of place this is, and the `name` of the repository
-the copy is kept in, if it has one. Act on `kind`:
+the copy is kept in, if it has one. Where it says `"plugin": true`,
+Centered is installed as a plugin and the copy holds only the person's own
+files: read
+[references/when-a-plugin-carries-the-skills.md](references/when-a-plugin-carries-the-skills.md)
+now, since there records start in a private repository, in a folder of
+their own. Act on `kind`:
 
 | `kind` | What it means | What to do |
 |---|---|---|
@@ -248,10 +253,12 @@ With nothing there, it makes `records/`. And it takes out the lines of
 `.gitignore` that have git leave `records/` alone, so that from now on
 the copy keeps its records in git.
 
-It moves `skills/catalog.json` to `catalogs/centered.json`, where a
-personal copy keeps its lists of available skills. And it makes the files
-of every skill, and those three pages, read-only: what a copy starts with
-changes only by update, never by hand. The `plain-text-records` skill
+In a copy of the template, it moves `skills/catalog.json` to
+`catalogs/centered.json`, where a personal copy keeps its lists of
+available skills. And it makes the files of every skill, and those three
+pages, read-only: what a copy starts with changes only by update, never by
+hand. Where a plugin carries the skills, nothing of Centered's goes in the
+copy. The `plain-text-records` skill
 says how the names are used from here on.
 
 | Setting | Values |
@@ -271,7 +278,7 @@ on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.24.2
+Skill: centered-setup 0.25.0
 
 <their full name>, assisted by <your name>
 ```

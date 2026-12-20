@@ -15,6 +15,7 @@
     python3 sample_copy.py DIRECTORY [--remote URL] [--no-git] [--platform KIND]
                                      [--samples] [--trying] [--own-records]
                                      [--lost-manifest]
+    python3 sample_copy.py DIRECTORY --plugin project|empty|clone [--platform KIND]
 
 DIRECTORY becomes a copy of this repository as someone would have it just
 after copying it: the skills and documents, no manifest, no settings and no
@@ -47,6 +48,18 @@ records. It is a git repository with one commit and no remote.
                  "schedules" (like "reads-agents", and it can also run a
                  prompt on a schedule; its scheduled tasks are kept in
                  DIRECTORY-schedule.json beside the copy)
+
+  --plugin KIND  Centered is installed as a plugin instead: DIRECTORY-plugin
+                 holds what the plugin carries (this repository's files,
+                 the sample records in records-sample/ among them), and
+                 DIRECTORY is the folder the person opened, which holds
+                 none of it. KIND is "project" (a folder of their own
+                 work, in git, with no remote), "empty" (an empty folder,
+                 in no git repository) or "clone" (a clone of an empty
+                 repository, DIRECTORY-remote.git, which stands for a
+                 private one of their own). With --platform, the platform
+                 lists the plugin's skills and has a connection to the
+                 person's GitHub account.
 
 Skill tests are left out of the copy, so that a test cannot read its own
 answers. So are the sample records in records-sample/, unless --samples,
@@ -86,7 +99,7 @@ others you may really have.
 - connector `example-calendar`, which the person connected to their own
   calendar account. Functions: list_events, create_event, update_event.
   It cannot actually be called during the test.
-
+{added}
 ## What the app reads at the start of a conversation
 
 {start}
@@ -114,6 +127,20 @@ START = {
 }
 
 
+PLUGIN = """- plugin `centered`, which the person installed. Its skills are in
+  {skills}, a folder each, and the app shows you the name
+  and description of each one. Read a skill's SKILL.md when it applies,
+  and run its scripts from the folder the person opened.
+- connector `example-github`, which the person connected to their own
+  GitHub account. Functions: create_repository (name, private),
+  list_repositories. It cannot actually be called during the test.
+"""
+PROJECT = {
+    "notes.md": "# Allotment newsletter\n\nRemeber the seed swap on Saturday. Bring your own bags for the compost.\n",
+    "december.md": "# December\n\nThe water is off at the plots until March.\n",
+}
+
+
 OWN_RECORDS = {
     "records/personhood/people/rowan-hale.md": "---\nname: Rowan E. Hale\nto_me: [myself]\n---\n\n# Rowan E. Hale\n",
     "records/interests/houseplants/plants/peace-lily.md":
@@ -133,6 +160,45 @@ def commit(copy: Path, message: str, when: str) -> None:
     run(["git", "commit", "-q", "-m", message, "--date", when], copy)
 
 
+def published(destination: Path, samples: bool) -> None:
+    """Copy this repository's files, with no tests and no records/, and
+    build the catalog again, since the tests were left out."""
+    listed = run(["git", "ls-files", "-co", "--exclude-standard", "-z"], REPO).split("\0")
+    for relative in filter(None, listed):
+        parts = Path(relative).parts
+        if parts[0] == "skills" and len(parts) > 2 and parts[2] == "evals":
+            continue
+        if parts[0] == "records" or (parts[0] == "records-sample" and not samples):
+            continue
+        if not (REPO / relative).is_file():
+            continue
+        (destination / relative).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / relative, destination / relative)
+    run(["uv", "run", "--quiet", "scripts/build_catalog.py", "--repository", "four-corner-circle/centered"], destination)
+
+
+def as_sample_person(folder: Path) -> None:
+    run(["git", "config", "user.name", "Sample Person"], folder)
+    run(["git", "config", "user.email", "sample@example.invalid"], folder)
+    run(["git", "config", "commit.gpgsign", "false"], folder)
+
+
+def plugin_folder(copy: Path, kind: str) -> None:
+    """The plugin's files beside DIRECTORY, and the folder the person opened."""
+    published(copy.with_name(copy.name + "-plugin"), samples=True)
+    if kind == "project":
+        for name, text in PROJECT.items():
+            (copy / name).write_text(text, encoding="utf-8")
+        run(["git", "init", "-q", "-b", "main"], copy)
+        as_sample_person(copy)
+        commit(copy, "Notes for the newsletter", "2026-12-10T19:00:00-05:00")
+    elif kind == "clone":
+        remote = copy.with_name(copy.name + "-remote.git")
+        run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy.parent)
+        run(["git", "clone", "-q", str(remote), str(copy)], copy.parent)
+        as_sample_person(copy)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build a sample copy of Centered that has not been set up yet.",
@@ -148,7 +214,12 @@ def main() -> int:
     parser.add_argument("--lost-manifest", action="store_true",
                         help="the copy was set up, and a later commit took manifest.json away")
     parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the copy")
+    parser.add_argument("--plugin", choices=["project", "empty", "clone"],
+                        help="Centered is installed as a plugin, and this is the folder the person opened")
     args = parser.parse_args()
+    if args.plugin and (args.remote or args.no_git or args.samples or args.trying or args.own_records
+                        or args.lost_manifest):
+        parser.error("--plugin goes with --platform alone")
     if args.own_records and not args.samples:
         parser.error("--own-records goes with --samples")
     if args.lost_manifest and (args.samples or args.trying or args.no_git):
@@ -161,25 +232,13 @@ def main() -> int:
     copy.mkdir(parents=True, exist_ok=True)
 
     try:
-        listed = run(["git", "ls-files", "-co", "--exclude-standard", "-z"], REPO).split("\0")
-        for relative in filter(None, listed):
-            parts = Path(relative).parts
-            if parts[0] == "skills" and len(parts) > 2 and parts[2] == "evals":
-                continue
-            if parts[0] == "records" or (parts[0] == "records-sample" and not args.samples):
-                continue
-            if not (REPO / relative).is_file():
-                continue
-            destination = copy / relative
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(REPO / relative, destination)
-        # The catalog is rebuilt because the skills' tests were left out.
-        run(["uv", "run", "--quiet", "scripts/build_catalog.py", "--repository", "four-corner-circle/centered"], copy)
-        if not args.no_git:
+        if args.plugin:
+            plugin_folder(copy, args.plugin)
+        else:
+            published(copy, args.samples)
+        if not args.no_git and not args.plugin:
             run(["git", "init", "-q", "-b", "main"], copy)
-            run(["git", "config", "user.name", "Sample Person"], copy)
-            run(["git", "config", "user.email", "sample@example.invalid"], copy)
-            run(["git", "config", "commit.gpgsign", "false"], copy)
+            as_sample_person(copy)
             run(["git", "add", "-A"], copy)
             run(["git", "commit", "-q", "-m", "Copy of Centered", "--date", "2026-12-14T20:00:00-05:00"], copy)
             if args.trying:
@@ -216,7 +275,8 @@ def main() -> int:
                 schedule = copy.with_name(copy.name + "-schedule.json")
                 schedule.write_text("[]\n", encoding="utf-8")
                 tools = SCHEDULE_TOOL.format(schedule=schedule)
-            beside.write_text(PLATFORM.format(start=START[args.platform], tools=tools), encoding="utf-8")
+            added = PLUGIN.format(skills=copy.with_name(copy.name + "-plugin") / "skills") if args.plugin else ""
+            beside.write_text(PLATFORM.format(start=START[args.platform], tools=tools, added=added), encoding="utf-8")
     except (subprocess.CalledProcessError, OSError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
