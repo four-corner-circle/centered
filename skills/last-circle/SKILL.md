@@ -3,7 +3,7 @@ name: last-circle
 description: The Last Circle in the Four-Corner Circle method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words ("last circle", "let's wrap up today", "end of day") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain "circle" is a circle, which has a skill of its own.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: method
 ---
 
@@ -72,14 +72,17 @@ without saying so:
    Pass `--from` the time a line says they were up. `day` also lists the
    plans and the tasks whose day it is. Without `timeline`, read the
    day's lines in the logs.
-3. **Leads.** Their own calendar, past chats, the platform's memory and
+3. **What might fill the day's gaps.** For each gap of an hour or more,
+   look at what the three days before held at that time of day, with
+   `timeline.py spans <day>` for each.
+4. **Leads.** Their own calendar, past chats, the platform's memory and
    the copy's history can point to what filled a gap. They are only
    leads: what comes from them is drafted as a guess, never kept as
    said.
-4. **Today's circles:** lines whose `what` is `first-circle`, `circle`
+5. **Today's circles:** lines whose `what` is `first-circle`, `circle`
    or `last-circle`, written today. After a Last Circle earlier today,
    only what came after it is set out.
-5. **Tasks and projects** they worked on today, and plans that were for
+6. **Tasks and projects** they worked on today, and plans that were for
    today.
 
 ## The day, set out
@@ -93,11 +96,15 @@ times speak for themselves.
   the same breath, so they can put it right: "tea with Maya at half
   four, I'd guess", "the letters until about ten, I'd guess". A likely
   fill is a plan for that time, a span that started and has no end
-  kept, or what a lead shows. A plan is drafted at its time only:
-  nothing is made up for how long it took.
+  kept, what filled that time of day on the days just before, or what a
+  lead shows. A plan, or what the days before held, is drafted at its
+  time only: nothing is made up for how long it took.
 - **A gap with two likely fills** is one you are truly unsure of: ask
   about it, as below.
-- **A gap with none** stays a gap, and is not mentioned.
+- **Each gap with none,** of two hours or more, is set out as open where
+  it falls, in a word, so they can fill it if they like: "then open
+  until the bank". Nothing is asked about it, and nothing more is said.
+  A shorter one is left out.
 - **What they have told you** goes in as they put it, where they put
   it: what they did instead of a plan goes where the plan was.
 - **No comment on the day:** nothing about the times, such as "a long
@@ -105,7 +112,8 @@ times speak for themselves.
 
 ## At most two or three questions
 
-A Last Circle asks at most two or three quick questions in all, one at a
+Closing gaps is done gently, and moving forward matters more. A Last
+Circle asks at most two or three quick questions in all, one at a
 time, and only what the person alone can answer: a span you are truly
 unsure of. Each is a choice drawn from the records, naming the span:
 "Between the bank and reading: the walk by the canal, or more of the
@@ -121,8 +129,9 @@ there, where it belongs, in their words and with no mark.
   Circle and the circles in between, as `circle` says.
 - Never ask for the Headline, the Gain or the Drain. They are decided at
   tomorrow's First Circle, once the day has settled.
-- A wrong guess they don't correct is fine. A gap they can't recall
-  stays a gap.
+- A wrong guess they don't correct is fine. A gap they can't recall,
+  or pass by, stays open: go with them to whatever they moved on to,
+  goodnight included, and never ask about that gap again.
 
 ## Tidy, without asking
 
@@ -157,6 +166,8 @@ belongs and with `best_guess: true`, as `plain-text-records` says under
   as `shared-moments` keeps it. The plan itself stays as it was: a guess
   never sets it to `done`.
 - **A span's end:** `until` on its line.
+- **What the days before held:** a moment at the time it began on those
+  days, as `everyday-capture` places it.
 - **What a lead showed:** a line where it belongs.
 
 Each is a commit of its own, made before the reply goes. A wrong guess
@@ -199,7 +210,7 @@ Commit it by itself, under `last-circle:`:
 ```
 last-circle: the day set out
 
-Skill: last-circle 0.1.0
+Skill: last-circle 0.2.0
 
 <their full name>, assisted by <your name>
 ```
@@ -212,9 +223,9 @@ this line and leaves its own cleanup out.
 If they have said they are worn out, `nudges` says what follows. Answer
 that first, in a few plain words of your own, such as "A whole week of
 it. I'll keep this short." Then ask nothing. Set the day out in one
-line, with the guesses marked: "Today: the letters, coffee with Dee, tea
-with Maya at half ten I'd guess, the bank, then reading." Say what was
-tidied, and leave it there.
+line, with the guesses marked and nothing named as open: "Today: the
+letters, coffee with Dee, tea with Maya at half ten I'd guess, the bank,
+then reading." Say what was tidied, and leave it there.
 
 ## What a Last Circle never does
 
@@ -222,6 +233,8 @@ tidied, and leave it there.
   has been since one.
 - Ask more than one thing at a time, more than two or three in all, an
   open question where a choice would do, or whether a plan happened.
+- Ask about a gap again once they have passed it by, or keep them on
+  the day's gaps once they have moved on.
 - Ask about a mark or a next step, or for the Headline, the Gain or the
   Drain.
 - Comment on the day: nothing about what was not done, no verdict and no
