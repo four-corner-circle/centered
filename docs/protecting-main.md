@@ -142,6 +142,29 @@ once: **Settings**, **Rules**, **Rulesets**, **New ruleset**, **Import a
 ruleset**, choose the file, and save. GitHub enforces rulesets on a
 public repository, and on a private one only on a paid plan.
 
+## The Actions policies
+
+GitHub blocks `pull_request_target` on a public repository unless an
+Actions policy allows it, so without one neither `arriving.yml` nor
+`personal-files-label.yml` starts on a pull request. Each has a policy
+of its own, which allows only the events that workflow starts on:
+
+- [`arriving.json`](../.github/actions-policies/arriving.json): new and
+  edited issues, comments and pull requests (`issues`, `issue_comment`
+  and `pull_request_target`);
+- [`personal-files-label.json`](../.github/actions-policies/personal-files-label.json):
+  pull requests (`pull_request_target`).
+
+A policy that names a workflow lets it start on the events it lists and
+nothing else, so one that allowed only `pull_request_target` for
+`arriving.yml` would stop it reading new issues and comments. When a workflow starts on something
+new, allow that in its file and in the policy GitHub holds.
+
+GitHub does not read these files by itself either. A maintainer imports
+each once: **Settings**, **Policies** under **Actions**, import the
+file, review it, and create the policy. Once a day,
+`still-starting.yml` says if either has stopped starting.
+
 ## Settings a maintainer checks by hand
 
 These live in GitHub's settings and not in a file:
@@ -150,10 +173,6 @@ These live in GitHub's settings and not in a file:
   workflows"**: require approval for first-time contributors.
 - **Actions, General, "Workflow permissions"**: read repository contents
   only.
-- **Actions, Policies**: an event policy that allows
-  `pull_request_target`, for `arriving.yml` and
-  `personal-files-label.yml` alone. GitHub blocks that event on a public
-  repository unless a policy allows it, and without one neither starts.
 - **Code security**: secret scanning and push protection on.
 
 Actions used in the workflows are pinned to an exact commit, and the

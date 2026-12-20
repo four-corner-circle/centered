@@ -20,6 +20,11 @@
 # allow-unsafe-pr-checkout. The first step says it, because the change is
 # only ever read, which is when GitHub's guidance allows it:
 # https://gh.io/securely-using-pull_request_target
+#
+# GitHub starts it only on the events its Actions policy,
+# .github/actions-policies/personal-files-label.json, allows. When it
+# starts on something new, allow that there too: see
+# docs/protecting-main.md.
 
 name: Personal files label
 

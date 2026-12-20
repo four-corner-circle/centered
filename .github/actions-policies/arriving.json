@@ -1,0 +1,19 @@
+{
+  "name": "Arriving workflow events",
+  "target": "actions",
+  "enforcement": "active",
+  "conditions": {
+    "workflow_path": {
+      "include": [".github/workflows/arriving.yml"],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "restrict_action_events",
+      "parameters": {
+        "allowed_events": ["issues", "issue_comment", "pull_request_target"]
+      }
+    }
+  ]
+}
