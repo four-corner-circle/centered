@@ -99,9 +99,11 @@ Look for `manifest.json` at the top of the repository.
    run does.
 
 If your platform has already loaded these skills by its own means, use
-them as loaded: they are the same files. A skill of the person's own
-still stands in for one, or adds to one, as step 5 says, whether or not
-your platform has loaded it.
+them as loaded: they are the same files. Where this copy holds
+Centered's skills itself, under `skills/`, and your app offers them from
+a plugin as well, this copy's own are the ones in use. A skill of the
+person's own still stands in for one, or adds to one, as step 5 says,
+whether or not your platform has loaded it.
 
 ## The method
 
