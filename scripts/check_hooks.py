@@ -16,7 +16,8 @@ or in a folder that could become one, names the skills on the person's list
 that the app does not list, and never fails a conversation. The
 privacy guard refuses what it is meant to and lets the rest through, in a
 copy and nowhere else, in both formats, and lets through every shell block
-Centered's own pages show.
+Centered's own pages show. The commit check Centered keeps in a copy stays
+in the copy, wherever git keeps the person's other hooks.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -26,7 +27,9 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -335,6 +338,54 @@ def documented(made: dict[str, Path]) -> None:
                           f"{command.strip()[:120]}")
 
 
+def commit_check(base: Path) -> None:
+    """The commit check Centered keeps in a copy stays in the copy's own git
+    folder where git keeps a person's hooks for every repository somewhere
+    else, and their own hook there still runs after it."""
+    copy, everywhere, home = base / "kept-elsewhere", base / "everywhere", base / "home"
+    for folder in (copy, everywhere, home):
+        folder.mkdir()
+    ran, theirs = base / "theirs-ran", everywhere / "pre-commit"
+    own = f"#!/bin/sh\necho ran >> {shlex.quote(str(ran))}\n"
+    theirs.write_text(own, encoding="utf-8")
+    theirs.chmod(0o755)
+    (base / "gitconfig").write_text(f"[core]\n\thooksPath = {everywhere}\n", encoding="utf-8")
+    sample = {f"GIT_{who}_{what}": value for who in ("AUTHOR", "COMMITTER")
+              for what, value in (("NAME", "Sample Person"), ("EMAIL", "sample@example.invalid"))}
+    env = {**os.environ, **sample, "HOME": str(home), "GIT_CONFIG_GLOBAL": str(base / "gitconfig"),
+           "GIT_CONFIG_NOSYSTEM": "1"}
+    (copy / "manifest.json").write_text(json.dumps({"version": 1, "plugin": {"name": "centered"}, "skills": []}),
+                                        encoding="utf-8")
+    scripts = TOP / "skills" / "plain-text-records" / "scripts"
+    keep = [sys.executable, "-c", "import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); "
+            "import sync_copy; sync_copy.keep_hook(Path(sys.argv[2]))", str(scripts), str(copy)]
+
+    def in_copy(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(args, cwd=copy, env=env, capture_output=True, text=True)
+
+    in_copy("git", "init", "-q", "-b", "main")
+    for _ in range(2):  # the second time changes nothing
+        in_copy(*keep)
+    hook = copy / ".git" / "hooks" / "pre-commit"
+    if theirs.read_text(encoding="utf-8") != own:
+        fault("the commit check changed a hook the person keeps for every repository")
+    if not hook.is_file() or "Centered:" not in hook.read_text(encoding="utf-8"):
+        fault("the commit check is not in the copy's own git folder where hooks are kept elsewhere")
+    elif str(theirs) not in hook.read_text(encoding="utf-8"):
+        fault("the commit check does not go on to the person's own hook")
+    if Path(in_copy("git", "rev-parse", "--git-path", "hooks").stdout.strip()).resolve() != hook.parent.resolve():
+        fault("the copy does not use its own hooks where hooks are kept elsewhere")
+    in_copy("git", "add", "manifest.json")
+    in_copy("git", "commit", "-q", "-m", "copy: set up")
+    if not ran.is_file():
+        fault("the person's own hook did not run after the commit check")
+    theirs.write_text("#!/bin/sh\n# Centered: check settings.md before every commit that changes it.\nexit 0\n",
+                      encoding="utf-8")
+    in_copy(*keep)
+    if theirs.exists():
+        fault("a hook of Centered's was left where it would run for every repository")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the plugin's hooks.")
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
@@ -345,6 +396,7 @@ def main() -> int:
         session_start(made)
         documented(made)
         guard(made)
+        commit_check(Path(base))
     for text in faults:
         print(f"::error::{text}" if args.github else text)
     if not faults:
