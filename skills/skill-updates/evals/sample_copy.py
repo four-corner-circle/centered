@@ -18,8 +18,8 @@
                            [--method [--own-folder]]
                            [--remote kept|new|gone] [--elsewhere newer|both|clash]
                            [--time-zone NAME]
-    python3 sample_copy.py DIRECTORY --plugin [--own-copy aside|in|clash] [--pref]
-                           [--time-zone NAME]
+    python3 sample_copy.py DIRECTORY --plugin [--unchanged] [--own-copy aside|in|clash]
+                           [--pref] [--time-zone NAME]
 
 Two folders are made, and a third with --remote:
 
@@ -139,7 +139,12 @@ The sample skills exist only for testing. Nobody in the records is real.
                                       stands in for the app: it names the
                                       plugin, and says that the app keeps
                                       it up to date by itself
-                  Goes with --own-copy, --pref and --time-zone alone.
+                  Goes with --unchanged, --own-copy, --pref and --time-zone
+                  alone.
+  --unchanged     with --plugin: the app has brought no newer version since
+                  the copy was set up. The plugin is still 0.3.0, this
+                  repository's skills, and "centered" holds only that
+                  version.
 
 Skill tests are left out of the copy, so that a test cannot read its own
 answers. So are the sample records that come with Centered, so that a test
@@ -470,10 +475,11 @@ Nothing in this conversation reaches the internet.
 ## Added by the person
 
 - plugin `centered`, version {version}, which the person installed. Its
-  skills are in {skills}, a folder each, and the
-  app shows you the name and description of each one. Read a skill's
-  SKILL.md when it applies, and run its scripts from the folder the
-  person opened. The app keeps its plugins up to date by itself: the
+  skills are in {skills}, a folder each. The app
+  shows you the name and description of each of its core and method
+  skills, under the plugin's name, such as `centered:people`. Read a
+  skill's SKILL.md when it applies, and run its scripts from the folder
+  the person opened. The app keeps its plugins up to date by itself: the
   person can turn that off for a plugin in the app's Settings, under
   Plugins. You cannot change that setting.
 """
@@ -642,6 +648,10 @@ def beside_a_plugin(copy: Path, sources: Path, remote: Path, args: argparse.Name
         keep(copy, f"skills: add people-user-pref\n\nHow they like people kept.\n\nSkill: skill-maker {version('skill-maker')}",
              "2026-11-23T20:00:00-05:00")
     run(["git", "push", "-q", "-u", "origin", "main"], copy)
+    if args.unchanged:
+        copy.with_name(copy.name + "-platform.md").write_text(
+            PLATFORM.format(version=PLUGIN_THEN, skills=plugin / "skills"), encoding="utf-8")
+        return
 
     # The app has since brought a new version of the plugin, with no history.
     move_on(core)
@@ -690,6 +700,8 @@ def main() -> int:
     parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the copy has a remote")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
     parser.add_argument("--time-zone", help="the person's time zone, kept on the settings page at setup")
+    parser.add_argument("--unchanged", action="store_true",
+                        help="with --plugin: the app has brought no newer version since the copy was set up")
     parser.add_argument("--plugin", action="store_true",
                         help="Centered is installed as a plugin, which the app has updated since the copy was set up")
     args = parser.parse_args()
@@ -697,7 +709,9 @@ def main() -> int:
                             args.nearby, args.taken_in, args.offered, args.shipped_samples, args.newer_page,
                             args.edit_page, args.hand_edit, args.own_page, args.method, args.own_folder,
                             args.remote, args.elsewhere]):
-        parser.error("--plugin goes with --own-copy, --pref and --time-zone alone")
+        parser.error("--plugin goes with --unchanged, --own-copy, --pref and --time-zone alone")
+    if args.unchanged and not args.plugin:
+        parser.error("--unchanged goes with --plugin")
     if args.elsewhere:
         if args.shipped_samples or args.remote not in (None, "kept"):
             parser.error("--elsewhere goes with --remote kept, and not with --shipped-samples")
