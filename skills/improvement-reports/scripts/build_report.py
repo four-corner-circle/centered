@@ -63,7 +63,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-PUBLISHED = {"core", "interest", "shared"}
+PUBLISHED = {"core", "method", "interest", "shared"}
 KINDS = {"guessed detail", "recorded twice", "word in the wrong place", "stored count", "unmarked sensitive",
          "wrong fields", "bad state", "broken link", "unreadable", "no name", "uncommitted"}
 NATIVE_KINDS = {"skill", "connector", "plugin", "tool"}
