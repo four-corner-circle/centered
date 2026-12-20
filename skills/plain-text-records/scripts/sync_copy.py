@@ -95,7 +95,7 @@ import sys
 import zoneinfo
 from pathlib import Path
 
-PUBLISHED_TYPES = {"core", "interest", "shared"}
+PUBLISHED_TYPES = {"core", "method", "interest", "shared"}
 PAGES = ("AGENTS.md", "CLAUDE.md")
 SHOWN_PAGES = (*PAGES, "AGENTS-user.md")
 
