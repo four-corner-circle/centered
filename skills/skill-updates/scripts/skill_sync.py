@@ -34,6 +34,10 @@ Run from anywhere inside a set-up personal copy.
                                    and committed: it is no longer waiting
     skill_sync.py offer NAME [--why TEXT]
                                    write what such a copy changes to reports/drafts/
+    skill_sync.py to-plugin [--attested]
+                                   run by a plugin's path: the one-time move of a
+                                   copy that holds Centered's skills itself to one
+                                   beside that plugin
 
 Every published skill comes from one repository, four-corner-circle/centered,
 and a copy holds all of them. A "sources" line in settings.md replaces that
@@ -149,6 +153,29 @@ copy's history, then in the plugin's, then, when updates are on, in its
 source's. "remove" and "add" change only the list. No pages are kept beside a
 plugin, and no file is made read-only.
 
+A copy that holds Centered's skills itself can move, once, to keep only its
+own files beside a plugin that carries them: "to-plugin", run by the path of
+the plugin's copy of this script. It goes ahead only where records beside a
+plugin are kept, in a private repository. Where whether it is private cannot
+be found out now, settings.md saying it was checked or attested before is
+enough, and otherwise --attested: the person has said plainly that it is
+private and secure. It goes ahead from a copy with everything committed and
+the whole of its history, and only when the plugin carries no skill the copy
+uses at an older major version. It takes out every published skill, AGENTS.md
+and CLAUDE.md, Centered's lists of skills in catalogs/, and every other file
+that is as Centered had it when the copy began or as the plugin has it; a
+skill or page changed by hand is written to set-aside/ first. Any other file
+is left as it is and listed under "kept". The list in manifest.json then names
+the plugin and holds what "start" lists beside one: each core and method skill
+the plugin carries, and, of its interest and shared skills, those the copy has
+used (named on a Skill: line, keeping records under records/interests/ in a
+folder of their name, named by a skill of the person's own, or with a one-time
+move waiting). "removed", "moves" and the person's own skills stay as they
+are. settings.md then says where updates come from in place of the choice,
+privacy is written as setup writes it, and the commit check is written to name
+the plugin's setup. records/, outbox/, reports/ and set-aside/ are never
+touched. Nothing is committed.
+
 Two pages at the top of the copy are kept the same way: AGENTS.md and
 CLAUDE.md. A source's catalog lists them with a fingerprint each, and
 manifest.json notes the ones the copy holds. "check" and "update", run without
@@ -160,7 +187,8 @@ way, whatever a catalog lists, and a page of the person's own is never touched.
 
 The script changes only skills/, catalogs/, set-aside/, reports/drafts/, manifest.json
 and those two pages, and beside a plugin only manifest.json and the person's
-own skills. It never touches records/, and the only user skills it
+own skills; "to-plugin" also takes out Centered's own files and changes
+settings.md, as above. It never touches records/, and the only user skills it
 changes or removes are the copies described above. It makes no commits.
 "check" changes nothing at all. When updates are turned off in settings.md,
 nothing is fetched by any action.
@@ -175,7 +203,9 @@ Exit codes:
      the plugin's catalog could not be read
   4  updates are turned off in settings.md; nothing was fetched or changed
   5  add, remove, copy, drop, offer: the skill was refused (see "refused" in
-     the output); nothing was changed
+     the output); to-plugin: the move was refused ("refused" says why:
+     beside_a_plugin, not_the_plugin, not_private, not_committed, not_whole
+     or older); nothing was changed
   6  add: no source offers a skill with this name
 """
 
@@ -184,6 +214,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -350,9 +381,20 @@ def keep_aside(copy: Path, stem: str, text: str) -> str:
 
 
 def set_aside(copy: Path, name: str, version: str, against: str,
-              published: dict[str, bytes], changed: dict[str, bytes]) -> str:
-    """Write what was changed by hand in a skill to a plain-text file. Returns its path."""
+              published: dict[str, bytes], changed: dict[str, bytes], moving: bool = False) -> str:
+    """Write what was changed by hand in a skill to a plain-text file. Returns its path.
+    moving: the skill was taken out of the copy, as a plugin carries it now."""
     parts = differences(published, changed)
+    what = ([
+        f"The `{name}` skill comes from Centered, and skills that come from Centered",
+        "change only by update. It was changed by hand in this copy. Centered's skills",
+        "come from a plugin now, so it has been taken out of the copy and the plugin's",
+        "is used. What was changed is kept below, so nothing is lost.",
+    ] if moving else [
+        f"The `{name}` skill comes from Centered, and skills that come from Centered",
+        "change only by update. It was changed by hand in this copy, so it has been",
+        "put back as published. What was changed is kept below, so nothing is lost.",
+    ])
     text = "\n".join([
         "---",
         f"name: A change made by hand to {name}",
@@ -363,9 +405,7 @@ def set_aside(copy: Path, name: str, version: str, against: str,
         "",
         f"# A change made by hand to `{name}`",
         "",
-        f"The `{name}` skill comes from Centered, and skills that come from Centered",
-        "change only by update. It was changed by hand in this copy, so it has been",
-        "put back as published. What was changed is kept below, so nothing is lost.",
+        *what,
         "A line starting `-` was in the published skill; a line starting `+` is what",
         "the change had in its place.",
         "",
@@ -374,8 +414,19 @@ def set_aside(copy: Path, name: str, version: str, against: str,
     return keep_aside(copy, f"{name}-{version}", text)
 
 
-def set_page_aside(copy: Path, path: str, published: bytes, changed: bytes) -> str:
-    """Write what was changed by hand in a page to a plain-text file. Returns its path."""
+def set_page_aside(copy: Path, path: str, published: bytes, changed: bytes, moving: bool = False) -> str:
+    """Write what was changed by hand in a page to a plain-text file. Returns its path.
+    moving: the page was taken out of the copy, as a plugin carries Centered now."""
+    what = ([
+        f"`{path}` comes from Centered and changes only by update. It was changed by",
+        "hand in this copy. Centered's skills come from a plugin now, and the plugin's",
+        "own page is read in its place, so it has been taken out of the copy. What was",
+        "changed is kept below, so nothing is lost.",
+    ] if moving else [
+        f"`{path}` comes from Centered and changes only by update. It was changed by",
+        "hand in this copy, so it has been put back as published. What was changed is",
+        "kept below, so nothing is lost.",
+    ])
     text = "\n".join([
         "---",
         f"name: A change made by hand to {path}",
@@ -384,12 +435,10 @@ def set_page_aside(copy: Path, path: str, published: bytes, changed: bytes) -> s
         "",
         f"# A change made by hand to `{path}`",
         "",
-        f"`{path}` comes from Centered and changes only by update. It was changed by",
-        "hand in this copy, so it has been put back as published. What was changed is",
-        "kept below, so nothing is lost. A line starting `-` was in the published",
-        "page; a line starting `+` is what the change had in its place. Standing",
-        "instructions of the person's own belong in a preference beside the skill they",
-        "are about, as centered-setup says.",
+        *what,
+        "A line starting `-` was in the published page; a line starting `+` is what",
+        "the change had in its place. Standing instructions of the person's own belong",
+        "in a preference beside the skill they are about, as centered-setup says.",
         "",
         *differences({path: published}, {path: changed}),
     ])
@@ -1160,13 +1209,319 @@ def read_settings(copy: Path) -> dict:
     return found
 
 
+# The one-time move of a copy that holds Centered's skills itself to one beside
+# a plugin that carries them. These are the person's, or git's, and stay as
+# they are, whatever they hold.
+THEIRS = ("records", "outbox", "reports", "set-aside")
+THEIRS_FILES = ("settings.md", "manifest.json", "trying.md", ".gitignore", ".gitattributes")
+# Pages a new repository may start with, so they may be the person's own: taken
+# out only when they are Centered's as the copy began, or as the plugin has them.
+STARTED_WITH = ("README", "README.md", "LICENSE", "LICENSE.md", "LICENSE.txt")
+SHOWN = 10  # the most files named in a refusal
+
+
+def git_out(where: Path, *args: str) -> str | None:
+    done = subprocess.run(["git", *args], cwd=where, capture_output=True)
+    return done.stdout.decode("utf-8", "surrogateescape") if done.returncode == 0 else None
+
+
+def tree(copy: Path, commit: str) -> dict[str, str]:
+    """The files of a commit, by path, with the id of each one's contents."""
+    found = {}
+    for line in (git_out(copy, "ls-tree", "-r", "-z", commit) or "").split("\0"):
+        info, _, path = line.partition("\t")
+        parts = info.split()
+        if path and len(parts) == 3 and parts[1] == "blob":
+            found[path] = parts[2]
+    return found
+
+
+def blob_ids(data: bytes, algorithm: str) -> set[str]:
+    """The ids git gives these contents, with Windows line endings or without."""
+    return {hashlib.new(algorithm, b"blob %d\0" % len(each) + each).hexdigest()
+            for each in {data, data.replace(b"\r\n", b"\n")}}
+
+
+def load(name: str, path: Path):
+    """A script of another published skill, as a module, or None."""
+    try:
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module  # a dataclass looks its module up
+        spec.loader.exec_module(module)
+        return module
+    except Exception:  # a script that cannot be read is no script
+        sys.modules.pop(name, None)
+        return None
+
+
+def in_use(copy: Path, installed: dict, manifest: dict) -> set[str]:
+    """The skills this copy has used: named on the Skill: line of a commit,
+    keeping records in a folder of their name, named by a skill of the
+    person's own, or with a one-time move waiting."""
+    used = set(re.findall(r"(?m)^Skill:[ \t]*([a-z0-9]+(?:-[a-z0-9]+)*)", git_out(copy, "log", "--format=%B") or ""))
+    used |= {name[: -len(COPY_ENDING)] for name in used if name.endswith(COPY_ENDING)}
+    interests = copy / "records" / "interests"
+    if interests.is_dir():
+        used |= {path.name for path in interests.iterdir() if path.is_dir()}
+    for name, entry in installed.items():
+        if entry.get("type") != "user":
+            continue
+        if isinstance(entry.get("copy_of"), dict):
+            used.add(str(entry["copy_of"].get("name")))
+        if isinstance(entry.get("apart_from"), str):
+            used.add(entry["apart_from"])
+        page = copy / "skills" / name / "SKILL.md"
+        head = page.read_text(encoding="utf-8", errors="replace").partition("\n---\n")[0] if page.is_file() else ""
+        for field in ("centered-overrides", "centered-enhances"):
+            said = " ".join(re.findall(rf"(?m)^[ \t]+{field}:[ \t]*(.*)$", head))
+            used.update(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", said))
+    for move in manifest.get("moves", []):
+        if isinstance(move, dict) and isinstance(move.get("skill"), str):
+            used.add(move["skill"])
+    return used
+
+
+def to_plugin(copy: Path, manifest: dict, settings: dict, attested: bool) -> tuple[dict, int]:
+    """Move a copy that holds Centered's skills itself to one beside the plugin
+    this script is in. Returns what to print, and the exit code."""
+
+    def refuse(reason: str, why: str, **more) -> tuple[dict, int]:
+        return {"refused": reason, "why": why, **more}, 5
+
+    if isinstance(manifest.get("plugin"), dict):
+        return refuse("beside_a_plugin", "A plugin carries this copy's skills already. There is nothing to move.")
+    try:
+        catalog = json.loads((SKILLS / "catalog.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        catalog = None
+    setup = load("centered_setup_copy", SKILLS / "centered-setup" / "scripts" / "setup_copy.py")
+    sync = load("centered_sync_copy", SKILLS / "plain-text-records" / "scripts" / "sync_copy.py")
+    here, plugin = copy.resolve(), SKILLS.parent.resolve()
+    if (not isinstance(catalog, dict) or setup is None or sync is None
+            or here == plugin or here in plugin.parents or plugin in here.parents):
+        return refuse("not_the_plugin", "Run this by the path of the plugin that is to carry Centered's skills: "
+                                        "this script is not in one, or the plugin could not be read.")
+
+    found = setup.look(copy, plugin=True)
+    kind, recorded = found.get("kind"), settings.get("privacy")
+    # Where it cannot be found out now, what was found or said before stands: the copy is kept
+    # where it was, and what is settled is not asked again.
+    privacy = ("checked" if kind == "private" else
+               recorded if kind == "unknown" and recorded in ("checked", "attested") else
+               "attested" if kind == "unknown" and attested else None)
+    if privacy is None:
+        return refuse("not_private", str(found.get("why") or ""), kind=kind)
+    status = git_out(copy, "status", "--porcelain", "-z", "--untracked-files=all")
+    waiting = [entry[3:] for entry in (status or "").split("\0") if len(entry) > 3]
+    if status is None or waiting:
+        return refuse("not_committed", "Not everything here is committed yet.", files=waiting[:SHOWN])
+    if (git_out(copy, "rev-parse", "--is-shallow-repository") or "").strip() == "true":
+        # What came with the copy, and what it has used, are known from its whole history.
+        return refuse("not_whole", "Only part of this copy's history is here. Fetch the rest first, with "
+                                   "git fetch --unshallow.")
+
+    # What the list holds beside the plugin: each core and method skill it
+    # carries, and the interest and shared skills this copy has used.
+    source = str(catalog.get("repository") or DEFAULT_SOURCES[0])
+    offered = {entry["name"]: {**entry, "source": source} for entry in catalog.get("skills", [])
+               if isinstance(entry, dict) and isinstance(entry.get("name"), str) and entry.get("type") in PUBLISHED_TYPES}
+    installed = {entry["name"]: entry for entry in manifest.get("skills", [])
+                 if isinstance(entry, dict) and isinstance(entry.get("name"), str)}
+    published = {name: entry for name, entry in installed.items() if entry.get("type") in PUBLISHED_TYPES}
+    removed = {name for name in manifest.get("removed", []) if isinstance(name, str)}
+    used = in_use(copy, installed, manifest)
+    listed, older, behind = {}, [], []
+    for name, entry in sorted(offered.items()):
+        if name in removed or (entry["type"] in WHEN_WANTED and name not in used):
+            continue
+        if name not in published and (name in installed or (copy / "skills" / name).exists()):
+            continue  # a skill or folder of the person's own has this name, and keeps it
+        listed[name] = manifest_entry(entry)
+        had = published.get(name)
+        if had is not None and version_key(entry["version"]) < version_key(str(had.get("version"))):
+            change = {"name": name, "here": had.get("version"), "plugin": entry["version"]}
+            (older if version_key(entry["version"])[0] < version_key(str(had.get("version")))[0] else behind).append(change)
+    if older:
+        return refuse("older", "The plugin carries an older version of skills this copy uses, and their records may "
+                               "be kept differently now. Nothing was moved.", skills=older)
+
+    algorithm = (git_out(copy, "rev-parse", "--show-object-format") or "sha1").strip() or "sha1"
+    head = tree(copy, "HEAD")
+    # Centered's files as the copy began: its first commit, and the commit
+    # before each that put manifest.json in, when it was set up.
+    firsts = (git_out(copy, "rev-list", "--max-parents=0", "HEAD") or "").split()
+    began = [tree(copy, commit) for commit in firsts]
+    before_setup = [tree(copy, parents.split()[0]) for parents in
+                    (git_out(copy, "log", "--diff-filter=A", "--format=%P", "--", "manifest.json") or "").splitlines()
+                    if parents.split()]
+
+    def centered_had(path: str) -> bool:
+        """Whether a file is as Centered had it when the copy began, or as the plugin has it."""
+        blob = head.get(path)
+        theirs_maybe = path.split("/", 1)[0] in STARTED_WITH
+        if blob is None:
+            return False
+        if any(each.get(path) == blob for each in began + ([] if theirs_maybe else before_setup)):
+            return True
+        kept_by_plugin = SKILLS.parent / path
+        return kept_by_plugin.is_file() and blob in blob_ids(kept_by_plugin.read_bytes(), algorithm)
+
+    gone, set_aside_now, kept = [], [], []
+
+    def take_out(path: str) -> None:
+        target = copy / path
+        try:
+            target.chmod(target.stat().st_mode | 0o200)
+        except OSError:
+            pass
+        try:
+            target.unlink()
+        except FileNotFoundError:
+            return
+        gone.append(path)
+
+    # Centered's skills: each changed by hand is set aside first.
+    for name, entry in sorted(published.items()):
+        folder = copy / "skills" / name
+        if not NAME.match(name) or not folder.is_dir():
+            continue
+        files, wanted = contents(folder), str(entry.get("digest"))
+        if fingerprint(files) != wanted:
+            before, against = published_before(copy, name, wanted), f"{name} {entry.get('version')} as published"
+            carried = contents(SKILLS / name) if (SKILLS / name).is_dir() else None
+            if before is None and carried is not None and fingerprint(carried) == wanted:
+                before = carried
+            if before is None:
+                before = published_before(SKILLS.parent, name, wanted)
+            if before is None and carried is not None:
+                before, against = carried, f"{name} {offered.get(name, {}).get('version')} as the plugin carries it"
+            if before is None:
+                before, against = {}, "nothing: the plugin does not carry it"
+            set_aside_now.append(set_aside(copy, name, str(entry.get("version")), against, before, files, moving=True))
+        gone.extend(path for path in head if path.startswith(f"skills/{name}/"))
+        clear(folder)
+
+    # The pages an assistant read first in this copy: the plugin's are read now.
+    held = {page["path"]: page for page in manifest.get("pages", []) if isinstance(page, dict)}
+    for path in PAGES:
+        page = copy / path
+        if not page.is_file():
+            continue
+        data = page.read_bytes()
+        noted = held.get(path, {}).get("digest")
+        if not (page_digest(data) == noted or centered_had(path)):
+            before = page_before(copy, path, str(noted)) if noted else None
+            if before is None:
+                at_first = next((each[path] for each in began if path in each), None)
+                shown = subprocess.run(["git", "cat-file", "blob", at_first], cwd=copy, capture_output=True) \
+                    if at_first else None
+                before = shown.stdout if shown is not None and shown.returncode == 0 else None
+            if before is None and (SKILLS.parent / path).is_file():
+                before = (SKILLS.parent / path).read_bytes()
+            set_aside_now.append(set_page_aside(copy, path, before or b"", data, moving=True))
+        take_out(path)
+
+    # Centered's lists of the skills it publishes: the plugin's own list serves now.
+    lists = {f"catalogs/{short_name(source)}.json" for source in [*DEFAULT_SOURCES, *(settings.get("sources") or [])]}
+    lists |= {f"catalogs/{former}.json" for former in FORMER_SOURCES}
+    for path in sorted(lists):
+        take_out(path)
+
+    # Everything else of Centered's that came with the copy.
+    for path in sorted(head):
+        top = path.split("/", 1)[0]
+        if top in THEIRS or path in THEIRS_FILES or path in PAGES or path in lists or path in gone:
+            continue
+        if top == "skills" and path.count("/") >= 2 and path.split("/")[1] in installed:
+            continue  # one of the person's own skills
+        if top == "catalogs":
+            continue  # what the platform offers, noted by native-skill-discovery
+        if centered_had(path):
+            take_out(path)
+        elif (copy / path).exists():
+            kept.append(path)
+
+    # Folders left empty, but for what git ignores and the system leaves behind.
+    for folder in sorted({parent for path in gone for parent in Path(path).parents if parent != Path(".")},
+                         key=lambda each: len(each.parts), reverse=True):
+        where = copy / folder
+        if not where.is_dir():
+            continue
+        for leftover in where.iterdir():
+            if leftover.name == "__pycache__" and leftover.is_dir():
+                clear(leftover)
+            elif leftover.name == ".DS_Store" and leftover.is_file():
+                leftover.unlink()
+        try:
+            where.rmdir()
+        except OSError:
+            pass
+
+    # The list, then the settings page, then the commit check.
+    own_entries = {name: entry for name, entry in installed.items() if name not in published}
+    moved = {key: manifest[key] for key in ("manifest_version", "accepted") if key in manifest}
+    moved["plugin"] = setup.plugin_entry(source)
+    moved["skills"] = sorted({**listed, **own_entries}.values(), key=lambda entry: entry["name"])
+    moved.update({key: value for key, value in manifest.items() if key not in {*moved, "pages"}})
+    write_json(copy / "manifest.json", moved)
+
+    page = copy / "settings.md"
+    if page.is_file():
+        text = page.read_text(encoding="utf-8")
+        part = re.compile(r"(?ms)^## Shall skills keep themselves up to date\?[ \t]*\n.*?^updates:[^\n]*(?:\n|\Z)")
+        changed, count = part.subn(setup.PLUGIN_UPDATES_PART.lstrip("\n"), text, count=1)
+        if not count:
+            changed = re.sub(r"(?m)^updates:[^\n]*(?:\n|\Z)", "", text, count=1)
+        if changed != text:
+            page.write_text(changed, encoding="utf-8")
+    if read_settings(copy).get("privacy") != privacy:
+        setup.write_setting(copy, "privacy", privacy)
+    sync.keep_hook(copy)
+
+    def shown(paths: list[str]) -> list[str]:
+        """Paths, a whole folder named once when all of it went."""
+        groups: dict[str, list[str]] = {}
+        for path in paths:
+            parts = path.split("/")
+            groups.setdefault("/".join(parts[:2]) if parts[0] == "skills" and len(parts) > 2 else parts[0],
+                              []).append(path)
+        named = []
+        for key, members in groups.items():
+            under = [path for path in head if path.startswith(key + "/")]
+            if members == [key]:
+                named.append(key)
+            elif under and set(under) <= set(members):
+                named.append(key + "/")
+            else:
+                named.extend(members)
+        return sorted(named)
+
+    return {
+        "moved": True,
+        "plugin": moved["plugin"],
+        "kind": kind,
+        "privacy": privacy,
+        "listed": [entry["name"] for entry in moved["skills"]],
+        "removed": shown(gone),
+        "set_aside": set_aside_now,
+        "kept": kept,
+        "withdrawn": sorted(name for name in published if name not in offered),
+        "when_wanted": sorted(name for name in published if name in offered and name not in listed
+                              and name not in removed),
+        "plugin_behind": behind,
+        **({"updates_were": settings["updates"]} if settings.get("updates") else {}),
+    }, 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Keep the skills in a personal Centered copy in step with their sources.",
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer", "own", "moved"])
+    parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer", "own", "moved",
+                                           "to-plugin"])
     parser.add_argument("names", nargs="*", help="skill names, where the action takes them")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
     parser.add_argument("--again", action="store_true",
@@ -1174,6 +1529,8 @@ def main() -> int:
     parser.add_argument("--why", default="", help="offer: a sentence or two on what the change is for")
     parser.add_argument("--type", default="interest", choices=["core", "interest", "shared"],
                         help="offer, for a skill of the person's own: the kind it is offered as")
+    parser.add_argument("--attested", action="store_true",
+                        help="to-plugin: the person has said plainly that the repository is private and secure")
     args = parser.parse_args()
     if args.action in {"add", "remove", "copy", "drop"} and len(args.names) != 1:
         say(f"{args.action} takes exactly one skill name.")
@@ -1184,6 +1541,9 @@ def main() -> int:
     if args.action == "moved" and not args.names:
         say("moved takes the offer id, or the skill, whose one-time move was made.")
         return 2
+    if args.action == "to-plugin" and args.names:
+        say("to-plugin takes no skill names: it moves the whole copy.")
+        return 2
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
@@ -1191,6 +1551,10 @@ def main() -> int:
         return 1
     manifest = read_json(copy / "manifest.json", {})
     settings = read_settings(copy)
+    if args.action == "to-plugin":
+        moved, code = to_plugin(copy, manifest, settings, args.attested)
+        print(json.dumps(moved, indent=2, ensure_ascii=False))
+        return code
     updates_on = settings.get("updates", "on") == "on"
     installed = {entry["name"]: entry for entry in manifest.get("skills", [])}
     # Published skills the person asked to have removed. An update does not bring one back.
