@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.26.0"
+  version: "0.27.0"
   centered-type: core
 ---
 
@@ -83,7 +83,7 @@ Then commit everything the run changed: skill folders, `AGENTS.md` and
 ```
 skills: update people 0.2.0 to 0.3.0, open-threads 0.1.0 to 0.1.1
 
-Skill: skill-updates 0.26.0
+Skill: skill-updates 0.27.0
 
 <their full name>, assisted by <your name>
 ```
@@ -415,8 +415,9 @@ python3 scripts/skill_sync.py remove houseplants
 - A skill that the person has a copy of is not removed while the copy is
   there. Drop the copy first, as above.
 - Beside a plugin, removing changes only the list: the plugin still
-  carries the skill, and your app may still show it to you. Leave it
-  unused while it is under `removed`.
+  carries the skill. Your app does not show an interest or shared skill,
+  but it may still show a core or method one. Leave it unused while it
+  is under `removed`.
 
 ## Beside a plugin
 
@@ -427,6 +428,11 @@ in `manifest.json` what the plugin carries now, so that every `Skill:`
 line stays true, and keeps the person's own copies in step. Nothing of
 Centered's is written in the copy, so `put_back`, the pages and the
 catalogs never come up.
+
+The list starts with the plugin's core and method skills, which the app
+lists too. Its interest and shared skills join the list when one is
+wanted, as `skill-finder` says, so `added` holds only core and method
+skills here, and a new interest waits under `available` in `list`.
 
 | In the output | What to do |
 |---|---|

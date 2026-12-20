@@ -137,8 +137,10 @@ folder this script is in, stands in for Centered's, and the app that installed
 the plugin brings its updates: this script fetches no published skill and
 writes none into the copy, and leaves the plugin exactly as it is. "update"
 notes in manifest.json what the plugin carries now: each published skill's
-version and fingerprint, a skill it has newly published ("added"), one it no
-longer carries ("withdrawn", taken off the list), and the plugin's version when
+version and fingerprint, a core or method skill it has newly published
+("added"; an interest or shared skill joins the list only by "add", when it is
+wanted), one it no longer carries ("withdrawn", taken off the list), and the
+plugin's version when
 it gives one ("plugin_updated"). Nothing is fetched for that, so it does so
 whatever "updates" says in settings.md. A skill the person had removed stays
 off the list. A copy of the person's own is kept in step as below; the
@@ -195,6 +197,9 @@ DEFAULT_SOURCES = ["four-corner-circle/centered"]
 # Where interest and shared skills were published before they moved into Centered.
 FORMER_SOURCES = ("centered-interests", "centered-shared")
 PUBLISHED_TYPES = {"core", "method", "interest", "shared"}
+# Where a plugin carries Centered, the kinds of its skills that the app does not
+# list, and that join the person's list only when they are wanted ("add").
+WHEN_WANTED = {"interest", "shared"}
 # The only files outside skills/ that an update may write, whatever a catalog lists.
 PAGES = ("AGENTS.md", "CLAUDE.md")
 # The core skills that keep a copy private and in step. They are only ever used
@@ -1612,6 +1617,8 @@ def main() -> int:
             if not args.names:
                 for name, offered in sorted(available.items()):
                     if name in installed or name in removed or offered["type"] not in PUBLISHED_TYPES:
+                        continue
+                    if beside and offered["type"] in WHEN_WANTED:  # it joins the list when wanted
                         continue
                     arrival = {k: offered[k] for k in ("name", "type", "version")}
                     new.append(arrival)

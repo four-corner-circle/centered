@@ -69,7 +69,9 @@ records from `records-sample/` at the top of the plugin.
 ## What `start` writes
 
 The same `start`, run from that folder, with no `--updates`. It writes
-`manifest.json`, which names the plugin and lists the skills it carries,
+`manifest.json`, which names the plugin and lists its core and method
+skills (an interest skill joins the list when it is wanted, as
+`skill-finder` says),
 `settings.md`, which says where updates come from in place of that
 choice, and the person's own record, and makes `records/`. Nothing of
 Centered's goes in the copy: no skills, no catalog and no pages, so

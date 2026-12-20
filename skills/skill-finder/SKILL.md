@@ -3,7 +3,7 @@ name: skill-finder
 description: Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.2"
+  version: "0.6.0"
   centered-type: core
 ---
 
@@ -25,6 +25,15 @@ comes after, and never holds up the reply or the record.
 start, and `manifest.json` lists them. You read each one's name and
 description at the start of the conversation; the description says when
 the skill is wanted. Read the whole of the one that fits, and follow it.
+
+Where a plugin carries Centered's skills (`manifest.json` names a
+`plugin`), the list starts with its core and method skills only. Its
+interest and shared skills are in the plugin too, and join the list when
+one is wanted: if nothing on the list fits, run `list` as in step 3, and
+add the one under `available` that fits before going on to step 2. That
+changes only the list, so the commit holds only `manifest.json`. Add it
+the moment it is wanted, at a person's first task or first bird, and
+never ask.
 
 Match on what the person is doing, not on a shared word. A skill for
 houseplants fits "my monstera is drooping"; it does not fit "the plant is
@@ -78,7 +87,7 @@ changed:
 ```
 skills: add houseplants
 
-Skill: skill-finder 0.5.2
+Skill: skill-finder 0.6.0
 ```
 
 Then read it and follow it. If it enhances a skill that was removed too,
@@ -91,7 +100,8 @@ someone's private records open.
 
 When `updates` in `settings.md` is `off`, nothing arrives and nothing
 is brought back. Steps 2 and 3 are skipped. Do not mention it unless the
-person asks.
+person asks. Beside a plugin there is no such choice: a skill the plugin
+carries is always added when it is wanted.
 
 ## After a skill is found
 
