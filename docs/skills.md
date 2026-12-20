@@ -293,6 +293,14 @@ the same commit.
   foresee.
 - Write for the person the skill serves: no shame, no guilt, no pressure, in
   their own words where known.
+- Name a file from the skill's own folder, as the Agent Skills standard
+  does, such as `scripts/timeline.py`, and a script of another skill from
+  beside it, such as `../nudges/scripts/nudges.py`. A path from the copy's
+  top folder, such as `skills/timeline/scripts/timeline.py`, can lead
+  nowhere: a skill is not always kept in the person's copy. Every script
+  runs from the top of the copy. `scripts/build_catalog.py` checks for a
+  script named from the copy's top folder, and that every script a skill
+  names is there.
 
 ## Scripts
 

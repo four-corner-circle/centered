@@ -68,6 +68,10 @@ NO_TIME_ZONE = "# no time zone kept"
 THROUGH_COPY = re.compile(r'/\s*"skills"\s*/\s*"([a-z0-9-]+)"')
 # A path to a skill's scripts, as a script finds another skill's beside it.
 SKILL_SCRIPTS = re.compile(r'"([a-z0-9-]+)"\s*/\s*"scripts"')
+# A skill's script named from the copy's top folder, and a script named as a
+# skill names it: from its own folder, or another skill's from beside it.
+FROM_THE_TOP = re.compile(r"(?<![\w./-])skills/([a-z0-9-]+)/scripts/")
+NAMED_SCRIPT = re.compile(r"(?<![\w./-])((?:\.\./[a-z0-9-]+/)?scripts/[A-Za-z0-9_.-]+\.py)")
 ALLOWED_FRONTMATTER = {
     "name",
     "description",
@@ -308,6 +312,24 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
                     f"{shown}, line {number}: it reaches {found.group(1)} through the copy's skills folder; "
                     f"find it from this script's own folder, as docs/skills.md says under Scripts"
                 )
+
+    # A skill names its files from its own folder, as the Agent Skills
+    # standard does: a skill is not always kept in the person's copy.
+    for path in files:
+        shown = path.relative_to(skill_dir).as_posix()
+        if shown.startswith("evals/") or path.suffix not in (".md", ".py"):
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            found = FROM_THE_TOP.search(line)
+            if found:
+                problems.append(
+                    f"{shown}, line {number}: it names a script of {found.group(1)} from the copy's top folder; "
+                    f"name it from this skill's own folder, as docs/skills.md says under Writing the instructions"
+                )
+            if path.suffix == ".md":
+                for named in NAMED_SCRIPT.findall(line):
+                    if not (skill_dir / named).resolve().is_file():
+                        problems.append(f"{shown}, line {number}: it names {named}, which is not there")
 
     if problems:
         return None, problems
