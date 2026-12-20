@@ -143,11 +143,12 @@ writes none into the copy, and leaves the plugin exactly as it is. "update"
 notes in manifest.json what the plugin carries now: each published skill's
 version and fingerprint, a core or method skill it has newly published
 ("added"; an interest or shared skill joins the list only by "add", when it is
-wanted), one it no longer carries ("withdrawn", taken off the list), and the
-plugin's version when
-it gives one ("plugin_updated"). Nothing is fetched for that, so it does so
-whatever "updates" says in settings.md. A skill the person had removed stays
-off the list. A copy of the person's own is kept in step as below; the
+wanted, or when it is published under the name a skill of the person's own was
+offered as, so that theirs is put away or kept in step with it), one it no
+longer carries ("withdrawn", taken off the list), and the plugin's version
+when it gives one ("plugin_updated"). Nothing is fetched for that, so it does
+so whatever "updates" says in settings.md. A skill the person had removed
+stays off the list. A copy of the person's own is kept in step as below; the
 published skill as it was when the copy was last in step is looked for in the
 copy's history, then in the plugin's, then, when updates are on, in its
 source's. "remove" and "add" change only the list. No pages are kept beside a
@@ -2011,6 +2012,14 @@ def main() -> int:
                         and not isinstance(mine.get("copy_of"), dict)):
                     name, entry = str(mark["as"]), installed.get(str(mark["as"]))
                     folder = copy / "skills" / own
+                    carried = available.get(name)
+                    if (beside and entry is None and carried is not None and carried["type"] in WHEN_WANTED
+                            and name not in removed and not (copy / "skills" / name).exists() and folder.is_dir()
+                            and (not args.names or {name, own} & set(args.names))):
+                        # The plugin carries a skill under the name theirs was offered as. It joins the
+                        # list now, as "add" puts one there, just as it arrives in a copy of the template.
+                        entry = installed[name] = manifest_entry(carried)
+                        added.append({k: carried[k] for k in ("name", "type", "version")})
                     if (entry is not None and entry["type"] in PUBLISHED_TYPES and folder.is_dir()
                             and (not args.names or {name, own} & set(args.names))):
                         if (mark.get("id") in available.get(name, {}).get("taken_in", [])

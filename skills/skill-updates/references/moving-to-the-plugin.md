@@ -68,7 +68,7 @@ git add -A
 ```
 skills: Centered's skills now come from the plugin
 
-Skill: skill-updates 0.29.0
+Skill: skill-updates 0.29.1
 
 <their full name>, assisted by <your name>
 ```
