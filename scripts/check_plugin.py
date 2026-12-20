@@ -19,6 +19,8 @@ apps read, and in plugin.json, in the portable Agent Plugins format. Both
 say the same of it, and the marketplace in .claude-plugin/marketplace.json
 offers it under the same name, from the top of this repository.
 scripts/build_catalog.py writes and checks the skills that entry names.
+The icon Claude's manifest names for a plugin directory is a square PNG
+image in the plugin, 512 to 2048 pixels on a side.
 
 With --schemas, plugin.json and hooks.json must also be valid against the
 Agent Plugins schemas kept in DIR as plugin.schema.json and
@@ -47,6 +49,7 @@ MARKETPLACE = ".claude-plugin/marketplace.json"
 SCHEMA = "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json"
 # What both manifests say about the plugin, which must be the same in each.
 SHARED = ("name", "displayName", "description", "author", "homepage", "repository", "license", "keywords")
+PNG = b"\x89PNG\r\n\x1a\n"
 faults: list[str] = []
 
 
@@ -62,12 +65,31 @@ def read(path: str) -> dict:
     return found
 
 
+def png_size(path: str) -> tuple[int, int] | None:
+    """The width and height of a PNG image inside the plugin, or None."""
+    try:
+        found = (TOP / path).resolve()
+        if not found.is_relative_to(TOP):
+            return None
+        with found.open("rb") as image:
+            head = image.read(24)
+    except (OSError, ValueError):
+        return None
+    if head[:8] != PNG or head[12:16] != b"IHDR":
+        return None
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
 def agree(claude: dict, portable: dict, market: dict) -> None:
     if portable.get("$schema") != SCHEMA:
         faults.append(f"{PORTABLE}: its $schema is not {SCHEMA}")
     for field in SHARED:
         if claude.get(field) != portable.get(field):
             faults.append(f"{CLAUDE} and {PORTABLE} say different things for {field}")
+    if "icon" in claude:
+        size = png_size(str(claude["icon"]))
+        if size is None or size[0] != size[1] or not 512 <= size[0] <= 2048:
+            faults.append(f"{CLAUDE}: its icon is not a square PNG image in the plugin, 512 to 2048 pixels on a side")
     offered = [plugin for plugin in market.get("plugins", []) if isinstance(plugin, dict)]
     from_here = [plugin for plugin in offered if plugin.get("source") == "./"]
     if len(from_here) != 1 or from_here[0].get("name") != claude.get("name"):

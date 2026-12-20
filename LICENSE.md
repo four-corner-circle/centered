@@ -8,12 +8,13 @@ file.
 | What | License | SPDX identifier |
 |---|---|---|
 | Code: every `.py` file, every file inside a `scripts/` folder, and the workflow files under `.github/` | [Mozilla Public License 2.0](LICENSES/MPL-2.0.md) | `MPL-2.0` |
-| Everything else: skill instructions (`SKILL.md` and the files a skill keeps in `references/`, `assets/` and `evals/`), documentation, and data files | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSES/CC-BY-NC-SA-4.0.md) | `CC-BY-NC-SA-4.0` |
+| Everything else, but for the 4C² logo: skill instructions (`SKILL.md` and the files a skill keeps in `references/`, `assets/` and `evals/`), documentation, and data files | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSES/CC-BY-NC-SA-4.0.md) | `CC-BY-NC-SA-4.0` |
 
 Put simply: every Python file is MPL 2.0, and every Markdown file is
 CC BY-NC-SA 4.0. Files of any other kind, such as JSON, JSON Lines and
 YAML, are CC BY-NC-SA 4.0 too, unless they sit inside a `scripts/` folder
-or under `.github/`. Those are code, and MPL 2.0.
+or under `.github/`. Those are code, and MPL 2.0. The 4C² logo is under
+neither license: see [What the licenses do not cover](#what-the-licenses-do-not-cover).
 
 **A skill's instructions are under CC BY-NC-SA 4.0 even though an assistant
 acts on them much as a computer runs a program.** A `SKILL.md` and the
@@ -118,6 +119,9 @@ license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md i
 **JSON and JSON Lines files** cannot hold a notice. The table at the top of
 this page is their notice.
 
+**The logo images** are the only files here that are not text, and carry
+no notice. They are Four-Corner Circle's own, as the next section says.
+
 ## What the licenses do not cover
 
 - **Your own data.** When you use a personal copy of Centered, the records
@@ -126,5 +130,12 @@ this page is their notice.
   "Four-Corner Circle", "Four-Corner Circle System", "Four-Corner Circle
   Method", "4C²" or "4CC" to present your own work as ours or as endorsed
   by us.
+- **The 4C² logo.** The logo images in `docs/images/`, and the plugin's
+  icon, `.claude-plugin/icon.png`, are Four-Corner Circle's own. All
+  rights in them are reserved, and neither license covers them. They come
+  with Centered to show where it is from, and you may keep them,
+  unchanged, in your own copy and in a change you offer to us. Any other
+  use needs permission, including with a changed version of Centered that
+  you share.
 - **The license texts.** The texts in `LICENSES/` belong to the Mozilla
   Foundation and to Creative Commons, and are reproduced unchanged.

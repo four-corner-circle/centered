@@ -15,7 +15,7 @@ Both have read-only access and no secrets.
 | Check | What it refuses | Where it lives |
 |---|---|---|
 | **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal copy has, and a person's own skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
-| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, plugin manifests that disagree or are not valid Agent Plugins, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, plugin manifests that disagree or are not valid Agent Plugins, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
 
 While a pull request is a draft, the catalog only has to build. Once it
 is marked ready for review the catalog must match. That lets the version and the catalog be settled
@@ -25,6 +25,10 @@ You can run the same things before you send a change:
 
 ```bash
 python3 scripts/check_personal_files.py
+```
+
+```bash
+python3 scripts/check_files.py
 ```
 
 ```bash
@@ -98,7 +102,7 @@ sending it is agreeing, as the
 change once there is more than one maintainer; until then it names who
 is asked to look. It lists the five skills that keep a copy private and
 in step, the plugin's manifests and hooks, the pages an assistant reads
-first, the licences and terms, and the checks themselves.
+first, the licences and terms, the 4C² logo, and the checks themselves.
 
 ## The rules on main
 
