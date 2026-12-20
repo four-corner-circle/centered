@@ -15,7 +15,7 @@ Both have read-only access and no secrets.
 | Check | What it refuses | Where it lives |
 |---|---|---|
 | **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal copy has, a person's own skills, and the commands a copy writes for its skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
-| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in a copy by its name, plugin manifests that disagree or are not valid Agent Plugins, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in a copy by its name, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
 
 While a pull request is a draft, the catalog only has to build. Once it
 is marked ready for review the catalog must match. That lets the version and the catalog be settled
@@ -89,6 +89,13 @@ push to `main`, with [`build_pages.py`](../scripts/build_pages.py). It
 reads only this repository's own pages and can write only to Pages. It
 does nothing while the repository is private.
 
+A last one, [`still-starting.yml`](../.github/workflows/still-starting.yml),
+makes sure once a day that `arriving.yml` and `personal-files-label.yml`
+still start on pull requests. It fails, and says why, when either is
+switched off, did not start on the latest pull request, or has not run
+on the newest one a person opened. It reads only the lists of
+workflows, runs and pull requests.
+
 ## The contributor agreement
 
 No check asks for it. A person agrees in their own copy: the first time
@@ -106,7 +113,8 @@ sending it is agreeing, as the
 change once there is more than one maintainer; until then it names who
 is asked to look. It lists the five skills that keep a copy private and
 in step, the plugin's manifests and hooks, the pages an assistant reads
-first, the licences and terms, the 4C² logo, and the checks themselves.
+first, the licences, the terms and the privacy policy, the 4C² logo,
+and the checks themselves.
 
 ## The rules on main
 
@@ -139,6 +147,10 @@ These live in GitHub's settings and not in a file:
   workflows"**: require approval for first-time contributors.
 - **Actions, General, "Workflow permissions"**: read repository contents
   only.
+- **Actions, Policies**: an event policy that allows
+  `pull_request_target`, for `arriving.yml` and
+  `personal-files-label.yml` alone. GitHub blocks that event on a public
+  repository unless a policy allows it, and without one neither starts.
 - **Code security**: secret scanning and push protection on.
 
 Actions used in the workflows are pinned to an exact commit, and the

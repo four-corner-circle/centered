@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.9.5"
+  version: "1.9.6"
   centered-type: core
 ---
 
@@ -366,7 +366,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.9.5
+Skill: plain-text-records 1.9.6
 
 Rowan E. Hale, assisted by EF
 ```
@@ -394,7 +394,9 @@ Rowan E. Hale, assisted by EF
   their place. An older commit that lacks ours stays as it is: its skill
   is simply not known.
 - Stage only the files you changed, by path. `git add -A` sweeps in
-  whatever else happens to be lying around.
+  whatever else happens to be lying around, so use it only where a
+  skill's steps give it for a change of their own, as the move to the
+  plugin does.
 - After committing, send it on as "Keeping in step" says below. Never
   ask the person whether to commit or to push. Both are part of saving.
 - Never rewrite history: no amending, rebasing or force-pushing. Fix a
@@ -445,7 +447,7 @@ anything from you.
 | `"settings_edited": true`, beside anything else | The person changed their settings page by hand. Check it before going by it, as `centered-setup` says ("Changing a choice later"). The same check runs by itself before every commit that changes the page: if a commit prints a line starting `Centered settings:`, do what `centered-setup` says for it. |
 | only `branch`, `pulled`, `records_changed`, `merged`, `"pushed": true` | Nothing. Trust no record you read before the run: read it again when you need it. |
 | `skills_changed` or `pages_changed` | Read again any of those you had already read in this conversation, before going on. |
-| `"reached": false` | Work from what is here, and commit as always. Tell the person once in the conversation, in a few words at the end of a reply, that you could not reach where their copy is kept and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. |
+| `"reached": false` | Work from what is here, and commit as always. `waiting_to_push` counts the commits not sent yet. Tell the person once in the conversation, in a few words at the end of a reply, that you could not reach where their copy is kept and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. |
 | anything else, or the script fails | Read [references/keeping-in-step.md](references/keeping-in-step.md) and do what it says for that key: `both_kept`, `joined`, `stayed_removed`, `took_remote`, `uncommitted`, `look_again`, `other_branch`, `"pushed": false`. |
 
 ## Looking back

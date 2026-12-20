@@ -20,7 +20,12 @@ say the same of it, and the marketplace in .claude-plugin/marketplace.json
 offers it under the same name, from the top of this repository.
 scripts/build_catalog.py writes and checks the skills that entry names.
 The icon Claude's manifest names for a plugin directory is a square PNG
-image in the plugin, 512 to 2048 pixels on a side.
+image in the plugin, 512 to 2048 pixels on a side. A directory listing
+also shows four links from it: the documentation, support, the privacy
+policy and the terms. Each is there, starts https://, and leads to a page
+that is kept: on Centered's site (the homepage), a page the site is
+built from (README.md, LICENSE.md or a page in docs/), and anywhere else,
+somewhere in this repository on GitHub.
 
 With --schemas, plugin.json and hooks.json must also be valid against the
 Agent Plugins schemas kept in DIR as plugin.schema.json and
@@ -48,7 +53,10 @@ PORTABLE = "plugin.json"
 MARKETPLACE = ".claude-plugin/marketplace.json"
 SCHEMA = "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json"
 # What both manifests say about the plugin, which must be the same in each.
-SHARED = ("name", "displayName", "description", "author", "homepage", "repository", "license", "keywords")
+SHARED = ("name", "displayName", "description", "author", "homepage", "repository", "license", "keywords",
+          "privacyPolicyUrl", "termsOfServiceUrl")
+# The links a directory shows on the plugin's listing, read from Claude's manifest.
+LISTING = ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl")
 PNG = b"\x89PNG\r\n\x1a\n"
 faults: list[str] = []
 
@@ -96,6 +104,32 @@ def agree(claude: dict, portable: dict, market: dict) -> None:
         faults.append(f'{MARKETPLACE}: it does not offer {claude.get("name")!r}, from "./", once')
 
 
+def kept(url: str, claude: dict) -> bool:
+    """Whether a link leads to a page this repository keeps: on the site, a page
+    it is built from, as scripts/build_pages.py builds it; otherwise a place
+    in the repository on GitHub."""
+    site, repository = str(claude.get("homepage", "")).rstrip("/"), str(claude.get("repository", "")).rstrip("/")
+    page = url.split("#")[0]
+    if site and (page.startswith(site + "/") or page == site):
+        path = page[len(site):].lstrip("/")
+        if path in ("", "index.html", "LICENSE.html"):
+            return True
+        match = re.fullmatch(r"docs/([a-z0-9-]+)\.html", path)
+        return bool(match) and (TOP / "docs" / f"{match.group(1)}.md").is_file()
+    return bool(repository) and (page == repository or page.startswith(repository + "/"))
+
+
+def listing(claude: dict) -> None:
+    for field in LISTING:
+        url = claude.get(field)
+        if url is None:
+            faults.append(f"{CLAUDE}: it does not give {field}, a link its directory listing shows")
+        elif not isinstance(url, str) or not url.startswith("https://"):
+            faults.append(f"{CLAUDE}: {field}, a link its directory listing shows, is not an https:// address")
+        elif not kept(url, claude):
+            faults.append(f"{CLAUDE}: {field} leads to {url}, which is not a page this repository keeps")
+
+
 def valid(schemas: Path) -> None:
     try:
         from jsonschema import Draft202012Validator
@@ -140,7 +174,9 @@ def main() -> int:
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
     args = parser.parse_args()
     market = read(MARKETPLACE)
-    agree(read(CLAUDE), read(PORTABLE), market)
+    claude = read(CLAUDE)
+    agree(claude, read(PORTABLE), market)
+    listing(claude)
     if args.schemas:
         valid(args.schemas)
     if args.loaded:

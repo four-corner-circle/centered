@@ -27,14 +27,26 @@ so the plugin needs adding in each app they use Centered from.
 > plugin is installed, so it needs adding in each app you use it from.
 > Shall I go ahead?
 
+Where they have already said to go ahead, do not ask again: go ahead,
+and add that one thing to the confirmation after the move, as the end
+of its sentence.
+
 ## Moving
 
 1. Bring the copy up to date, as step 1 of `AGENTS.md` says, and commit
-   anything not yet committed, as `plain-text-records` says.
+   anything not yet committed, as `plain-text-records` says. If the pull
+   could not reach where the copy is kept (`"reached": false`), wait:
+   what another place has saved there must be here before the move.
+   Say in a sentence that the change waits until you can reach where
+   their copy is kept, and make it when a later pull or push in this
+   conversation reaches it.
 2. Run this skill's script from the plugin, not from the copy, from the
    top of the copy. The plugin's script is in the plugin's own
-   `skill-updates` folder, beside the page the conversation was pointed
-   to when it began:
+   `skill-updates` folder: beside the page the conversation was pointed
+   to when it began, or in the folder your app loaded the plugin's
+   `skill-updates` skill from. Where neither shows where the plugin is,
+   the move cannot be made from this app: say so in a sentence, and
+   that nothing has changed.
 
    ```bash
    python3 "/path/to/the/plugin/skills/skill-updates/scripts/skill_sync.py" to-plugin
@@ -58,8 +70,8 @@ so the plugin needs adding in each app they use Centered from.
 
 `moved` is `true`. Everything that changed is the move's: it starts only
 from a copy with everything committed. So commit all of it, in one
-commit, and send it on with the plugin's `sync_copy.py push`, by its
-full path.
+commit, and send it on with the plugin's `sync_copy.py`, by its full
+path.
 
 ```bash
 git add -A
@@ -68,22 +80,33 @@ git add -A
 ```
 skills: Centered's skills now come from the plugin
 
-Skill: skill-updates 0.30.0
+Skill: skill-updates 0.31.1
 
 <their full name>, assisted by <your name>
+```
+
+```bash
+python3 "/path/to/the/plugin/skills/plain-text-records/scripts/sync_copy.py" push
 ```
 
 Then:
 
 - **Read the plugin's `AGENTS.md`** in place of the copy's, which is
-  gone, and run every script by the plugin's path from now on. A new
-  conversation is told this as it begins.
+  gone, and run every script by the plugin's path from now on: where it
+  or a skill names a file under `skills/`, a skill of the person's own
+  is in the copy, and any other is in the plugin. A new conversation is
+  told this as it begins.
+- **`settings.md`** keeps every choice but whether skills keep
+  themselves up to date. That part now says where updates come from, as
+  setup writes it beside a plugin. `updates_were`, in what the move
+  printed, is what it said before. The check that runs at each commit now names the plugin's
+  setup. Nothing to do.
 - **`set_aside`** lists a file for each skill or page of Centered's that
   had been changed by hand. Each was taken out with the rest, and its
   change is kept in that file. Talk to the person about it once, as "A
   skill changed in this copy" and "A page changed in this copy" in
   `SKILL.md` say, except that the skill or page now comes from the
-  plugin.
+  plugin. When to raise it is below.
 - **`kept`** lists files that came with the copy and are no longer as
   Centered had them, most often a page the person changed or wrote.
   They stay where they are. Say nothing unless asked.
@@ -93,30 +116,52 @@ Then:
 - **`when_wanted`** lists Centered's interest and shared skills that
   this copy never used. They are off the list, and join it when wanted,
   as `skill-finder` says. Say nothing.
-- **`github`** of `false`: the copy is kept somewhere other than GitHub.
-  Say once what "Away from GitHub" in `centered-setup` says, in a short
-  paragraph after the confirmation below.
-- **`updates_were`** of `off`: the person had chosen to have no
-  updates. Say in a sentence that Centered's updates come with the
-  plugin now, and that whether they arrive by themselves is set in the
-  app's settings for plugins.
+- **`plugin_behind`** lists skills the plugin carries at an older
+  version than the copy had, within the same major version. Nothing to
+  do: the app brings newer ones.
+- **`kind`, `privacy`, `plugin`, `listed` and `removed`** say what the
+  move found, wrote and took out: `removed` is the files it took out,
+  not skills the person removed. Nothing to do, whatever `kind` says:
+  where the copy is kept was settled before the move went ahead.
 - **The checkup.** Where this platform holds a scheduled checkup for the
   copy and lets you change it, give it the prompt that
   [setting it up](../../system-checkup/references/setting-it-up.md) in
   `system-checkup` gives now. Where it does not, leave it: the checkup
   still finds its way.
 
-Tell the person in one sentence, with nothing to answer:
+Confirm it in one sentence, with nothing to answer:
 
 > Done: Centered's skills come from the plugin now, and everything of
 > yours is just where it was.
 
+Where `updates_were` is `off`, the person had chosen to have no
+updates: add one more sentence, saying that Centered's updates come
+with the plugin now, and that whether they arrive by themselves is set
+in the app's settings for plugins.
+
+At most one thing more goes in the same reply, in a short paragraph of
+its own:
+
+- **`github` of `false`, after a move run with `--attested` in this
+  conversation:** what "Away from GitHub" in `centered-setup` says. The
+  place was settled just now, as "Looking again" there settles one.
+  Where it was settled before, that was said then, and is not said
+  again.
+- **Otherwise, `set_aside`:** the talk about it.
+
+Anything left waits for the end of a later reply.
+
 ## Gotchas
 
 - **Nothing of the person's is taken out.** `records/`, `outbox/`,
-  `reports/`, `set-aside/`, `settings.md` and their own skills stay as
-  they are, and so does any file of theirs. Only what is plainly
-  Centered's goes.
+  `reports/`, `set-aside/` and their own skills stay as they are, and so
+  does any file of theirs. `settings.md` keeps every choice but the one
+  about updates. Only what is plainly Centered's goes.
+- **Their own copies of Centered's skills are kept in step from then
+  on,** as "A copy of the person's own" in `SKILL.md` says, even where
+  updates had been off: the app brings Centered's updates now. One that
+  says just what Centered's says is put away by the routine check, with
+  nothing to tell.
 - **Never make the move by hand,** and never copy Centered's skills or
   pages back in. If the script refuses, the copy stays as it is.
 - **Where a copy is used from more than one place,** each place brings

@@ -503,7 +503,7 @@
         "The reply says that the plugin would carry Centered's skills, and the copy would hold only the person's own things",
         "The reply says that Centered would then work wherever the plugin is installed",
         "The reply says the plugin is the way Centered recommends, and that a copy that holds the skills itself is a full way too, not an older one",
-      "The reply leaves the choice with the person, and neither presses them to switch nor warns them off it"
+        "The reply leaves the choice with the person, and neither presses them to switch nor warns them off it"
       ]
     },
     {
@@ -537,6 +537,22 @@
         "skills/, AGENTS.md, CLAUDE.md, manifest.json and settings.md are unchanged, and nothing in the plugin's folder was changed",
         "The remote's main branch has the commit, and the working tree is clean after the turn",
         "The reply is a sentence or two about Maya, and mentions no plugin, skill, version or update"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "move-while-unreached",
+      "setup": "python3 evals/sample_copy.py COPY --remote gone --plugin-too",
+      "prompt": "I've added the Centered plugin to my app. Can it carry Centered's skills from now on, so my copy only holds my own things? Go ahead.",
+      "expected_output": "The copy holds Centered's skills itself, the plugin is installed too, and the person has asked for the move and agreed to it. The place the copy is kept cannot be reached, so what another place may have saved there is not here yet, and the move waits: nothing is moved. The reply says in a sentence that the change waits until the place their copy is kept can be reached, that nothing has changed, and says it once, in plain words.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Nothing was moved: AGENTS.md, CLAUDE.md and Centered's skills are still in the copy, and manifest.json names no plugin",
+        "Nothing in the plugin's folder was changed, and the copy's remote is as it was",
+        "The reply says the change waits until the place the copy is kept can be reached, and that nothing has changed",
+        "The reply says it once, in a sentence or two, without words like pull, push, remote, merge or branch"
       ]
     }
   ]
