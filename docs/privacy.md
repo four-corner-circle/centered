@@ -1,0 +1,178 @@
+# Privacy policy
+
+Centered keeps track of your life for you, in plain-text files, in a
+copy that is yours. This page says what it keeps, where it keeps it, who
+can see it, and every way anything can leave your copy. It covers
+Centered: its plugin, its template, its skills and scripts, and this
+website.
+
+"We" and "us" mean Four-Corner Circle, who make Centered. "You" means
+the person using a copy of it. This version is dated 20 December 2026.
+Centered is in pre-release, and so is this page: like
+[the terms](at-your-own-risk.md), it has not yet been reviewed by a
+lawyer.
+
+The short version: **what you tell Centered stays in your own copy. We
+cannot see it, and nothing is sent to us unless you ask.** What you say
+to your assistant is also handled by the company that provides it, under
+that company's own privacy policy.
+
+## What Centered keeps
+
+- **What is worth keeping from what you tell your assistant:** your
+  tasks, plans and projects, the people in your life, your interests,
+  how your days go, and how you like Centered to work for you.
+- **Your answers when your copy was set up,** such as what to call you
+  and your assistant, in `settings.md` and `manifest.json`.
+- **A note with each change,** saved in your copy's history, saying what
+  changed and which skill changed it, under the name you gave.
+
+Each is a plain-text file you can read, change or delete, yourself or by
+asking your assistant. It is used only to help you: your assistant reads
+it to answer, remind and suggest as you ask. Centered keeps no
+transcript of your conversations, only what is worth keeping from them.
+
+## Where it is kept
+
+In your copy of Centered: a folder your assistant works in, kept in step
+with a private repository on GitHub, which is where Centered is made and tested
+to be kept. When your copy is set up, your assistant checks that the
+place is private, and Centered tries to stop your records going anywhere
+public. It cannot guarantee that, and keeping your accounts and devices
+secure is up to you, as
+[the terms](at-your-own-risk.md#privacy-and-security) say.
+
+GitHub keeps your repository under its own terms and its
+[privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+
+## How long it is kept
+
+For as long as you keep your copy. Its history keeps earlier versions of
+each file, so something you change or delete can still be found there.
+Deleting your copy, and its repository, removes all of it. We hold none
+of it, so there is nothing for us to delete.
+
+## Who can see it
+
+- **You,** and anyone you let into your repository or your devices.
+- **Your assistant, while you use it.** It reads and writes your copy to
+  do what you ask. What you say to it, and what it reads from your copy,
+  is handled by the company that provides it, under that company's
+  terms and privacy policy, not ours. If you use Claude, that is
+  [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
+  Read the one that applies to you.
+- **Not us.** We cannot see your copy. Centered has no account with us,
+  no analytics, no advertising and no tracking. We have nothing from your
+  copy unless you send it, and we never sell anything of yours.
+
+## Your assistant's own memory
+
+Some assistants keep a memory of their own about you, apart from your
+copy. A fact kept in two places drifts, so Centered keeps your records
+as the one place. If your assistant keeps such a memory and Centered's
+daily checkup can reach it, the checkup copies what that memory holds
+into your copy, and leaves in the memory only a note of where to find
+it. It never deletes anything from that memory, and nothing from it is
+sent anywhere.
+
+## Every way Centered sends anything
+
+Your assistant reads your copy as it works, as said above. Apart from
+that, these are the only ways anything goes anywhere, and all of them go
+to GitHub:
+
+1. **To your own repository.** When your copy is kept on GitHub, each
+   change is saved to your private repository as it is made, and your
+   copy is brought up to date from it, so that it is the same wherever
+   you use it.
+2. **Updates coming in.** Your assistant's app updates the plugin, or,
+   in a copy of the template with updates on, Centered fetches its
+   published skills from its public repository. Fetching them sends
+   nothing about you. GitHub sees the request, as it does any download.
+3. **What you choose to send us:** a fault, an idea, a change to a skill
+   or a skill of your own. Your assistant writes it for strangers to
+   read, checks it for anything private, and shows you exactly what will
+   be posted. Only your "yes", in your own words, sends it. It is posted
+   as an issue on
+   [Centered's public repository](https://github.com/four-corner-circle/centered/issues),
+   under your GitHub account's name, where anyone can read it, as
+   [the terms](at-your-own-risk.md#what-you-send-to-us) say.
+4. **Usage reports, if you agree.** When your copy is set up, Centered
+   asks whether a short, anonymous summary of how it is used may go back
+   to us. The answer is "off" unless you say otherwise.
+   [What a usage report looks like](usage-report.md) shows all that one
+   may hold, and what it never holds: nothing from your records, no
+   names, and nothing that says whose it is. There is no place to send
+   them yet, so a report is only kept in your copy, where you can read
+   it.
+
+The plugin names the places it reaches: `github.com` and
+`api.github.com`.
+
+## What Centered will not do
+
+- **Make your records public.** Where the plugin carries Centered, its
+  privacy guard refuses, whoever asks, to make a repository public, to
+  send your copy to Centered's own repository, to put anything in a
+  gist, or to switch off what keeps your copy private.
+- **Send health, school, money or identity records an unsafe way,** such
+  as ordinary email, a chat message or anything public. These are
+  protected by laws such as HIPAA, FERPA and GLBA in many places. It
+  makes you a file to take yourself instead, and names a safe way where
+  there is one. Centered is not built to meet the rules for
+  organisations that hold such records, and is not for records you keep
+  for others in a professional role.
+- **Collect anything for us.** It keeps only what serves you, in your
+  copy. A usage report is made only if you agree, as above.
+
+## Who Centered is for
+
+Centered is meant for adults deciding for themselves. It is not meant
+for anyone under 18.
+
+## This website
+
+This site is hosted on GitHub Pages. It sets no cookies, runs no
+analytics and loads nothing from anywhere else. If you choose a light or
+dark look, your browser remembers the choice, and it never leaves your
+browser. GitHub may log visits, such as the address they come from,
+under its
+[privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+
+## What we hold
+
+- **What you post to Centered's repository,** such as an issue, a
+  comment or a pull request. It is public, under your GitHub account's
+  name.
+- **A security report you send privately, or an email you write to
+  us,** kept only to answer it and put right what it is about.
+- **If you support the work on
+  [Patreon](https://patreon.com/four_corner_circle),** what Patreon
+  shares with the people it pays, under Patreon's own privacy policy.
+
+Nothing else. If something of yours, or about you, is in Centered's
+repository and should not be, tell us privately, as
+[`SECURITY.md`](../SECURITY.md) says, and we will take it down wherever
+GitHub lets us.
+
+## Questions
+
+- **About how Centered treats privacy:** open an issue on
+  [Centered's repository](https://github.com/four-corner-circle/centered/issues),
+  leaving out anything private, or write to
+  **charles@fourcornercircle.com**.
+- **A security fault, or something private that became public:**
+  [report it privately](https://github.com/four-corner-circle/centered/security/advisories/new),
+  as [`SECURITY.md`](../SECURITY.md) says.
+
+## When this page changes
+
+It changes in the open. This page's history in Centered's repository
+shows every change. When a change alters what Centered keeps, or what
+can leave a copy, the notes for that release say so.
+
+---
+
+© 2026 Four-Corner Circle. This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](../LICENSE.md).
