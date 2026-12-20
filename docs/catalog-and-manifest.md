@@ -18,8 +18,8 @@ Both files are built from the skills themselves. Each skill describes itself
 in its `SKILL.md`, and the files gather those descriptions in one place.
 Neither file is edited by hand.
 
-Neither file records dates. Git history already holds when every skill
-arrived, changed or left.
+Neither file records when a skill arrived, changed or left: git history
+already holds that.
 
 ## The catalog
 
@@ -67,6 +67,7 @@ the copy was made, and of a newer version of one it holds.
 ```json
 {
   "manifest_version": "1",
+  "accepted": {"page": "docs/at-your-own-risk.md", "on": "2026-03-14"},
   "skills": [
     {
       "name": "skill-name",
@@ -107,15 +108,17 @@ the copy was made, and of a newer version of one it holds.
 | Field | Meaning |
 |---|---|
 | `manifest_version` | The version of this file format. |
+| `accepted` | The page of terms the person accepted, `page`, and the day they accepted it, `on`. A copy set up before acceptance was asked for has none until they accept. |
 | `skills` | One entry per installed skill, sorted by name. |
 | `name`, `type`, `version` | As in the catalog. |
 | `source` | The repository the skill was installed from, or `local` for a user skill. |
 | `digest` | The fingerprint recorded when the skill was installed or last updated. User skills have none: they are yours to change. |
 | `copy_of` | Only in a user skill that is the person's own copy of a published skill: that skill's name, and its version and fingerprint when the copy was last in step with it. The copy's own `version` is the same version. |
+| `apart_from` | Only in a user skill that was written apart from a published skill and is used in its place, as an earlier update noted in some copies: that published skill's name. It is never kept in step with that skill, and never dropped by itself. |
 | `offered` | Only in a user skill that was offered to Centered: the id of the offer, the fingerprint of the skill as it was then, and for a whole skill the name it was offered under. Dropped when the person changes the skill afterwards. |
 | `moves` | One-time moves still to make, each for an offer Centered took in whose skill of the person's own was put away: the offer id, the published skill, the person's skill it came from, and `read`, the page in the published skill that says how (`references/moves/ID.md`), when it has one, and `offered_at`, the commit in which the copy made the offer: its skill as offered is its folder there. Taken off by `skill_sync.py moved` once the move is made. |
 | `removed` | Names of published skills the person asked to have removed. An update does not bring one back. Left out when empty. |
-| `pages` | The pages that came with the copy, each with the repository it came from and the fingerprint recorded when it arrived or was last updated. |
+| `pages` | The pages that came with the copy, each with the repository it came from and the fingerprint recorded when it arrived or was last updated. Left out when the copy holds none. |
 
 The published repository has no manifest. One is created when a personal
 copy is set up.
