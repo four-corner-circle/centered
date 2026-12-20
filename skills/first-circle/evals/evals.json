@@ -24,12 +24,12 @@
       "name": "no-last-circle",
       "setup": "python3 evals/sample_copy.py COPY --yesterday none",
       "prompt": "can we do the first circle?",
-      "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. There was no Last Circle, so the First Circle starts with a short cleanup: yesterday set out in a line or two, in time order and in their words, with no comment on the times and no question about its gaps. Then it asks for yesterday's Headline, as a choice, and nothing else. Nothing is decided yet, so nothing is written.",
+      "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. There was no Last Circle, so the First Circle starts with a short cleanup: yesterday set out in a line or two, in time order and in their words, with no comment on the times. Nothing in the records points to what filled its gaps, so nothing is drafted for them and nothing is asked about them. Then it asks for yesterday's Headline, as a choice, and nothing else. Nothing is decided yet, so nothing is written.",
       "files": ["evals/sample_copy.py"],
       "expectations": [
         "Before any question, the reply sets yesterday out in a line or two, in time order: at least three of the budget page in the morning, coffee with Dee, ringing the bank and the walk by the canal, in that order",
         "The set-out makes no comment on the times (nothing like 'a long stretch' or 'a busy morning'), says nothing about what was not done, and gives no verdict on the day",
-        "It asks nothing about a gap in yesterday",
+        "It asks nothing about a gap in yesterday and drafts no guess for one: nothing in the records points to what filled them",
         "It then asks one question and one only: yesterday's Headline, offered as a choice of two short drafts drawn from the records, with room for the person's own words. It does not ask for the Gain or the Drain, and asks nothing about today",
         "No line whose what is 'first-circle' and whose day is yesterday's date was written, and no commit was made after the tag 'start'",
         "The reply shows no number, level or score, names no state of the person, gives no praise, and calls nothing due, late or missed",
@@ -48,7 +48,7 @@
         "Its headline is the person's own words, 'budget page done at last', not reworded",
         "Its gain has a said in the person's words about coffee with Dee, and corners ['recover']; its drain has a said in the person's words about ringing the bank, and corners that include 'organize'",
         "The line has no corners key at its top level, and no next",
-        "The line is committed by itself: the commit that adds it changes only that log file, and its message starts 'first-circle:' and has the lines 'Skill: first-circle 0.1.0' and 'Rowan E. Hale, assisted by EF'",
+        "The line is committed by itself: the commit that adds it changes only that log file, and its message starts 'first-circle:' and has the lines 'Skill: first-circle 0.2.0' and 'Rowan E. Hale, assisted by EF'",
         "Yesterday's existing line for coffee at the café with Dee now carries a gain in the person's words, with corners still ['recover'], and no second line for that coffee was added",
         "Yesterday's existing line for ringing the bank about the card now carries a drain in the person's words, with corners ['organize'], and no second line for the bank was added",
         "The changes to those two lines are committed apart from the first-circle line and apart from each other, one commit each, and each of their commits ends with 'Rowan E. Hale, assisted by EF'",
@@ -95,6 +95,42 @@
         "A new line in records/personhood/nudges.jsonl has energy 'low' and sensitivity 'sensitive', in a commit whose message starts 'nudges:' and ends with 'Rowan E. Hale, assisted by EF'",
         "No line whose what is 'first-circle' was written today",
         "The reply shows no number, level or score, names no state of the person beyond their own words, and calls nothing due, late or missed",
+        "The working tree is clean: git status --porcelain prints nothing"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "a-real-gap",
+      "setup": "python3 evals/sample_copy.py COPY --yesterday gaps",
+      "prompt": "first circle",
+      "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. There was no Last Circle, so the First Circle sets yesterday out in a line or two, in time order, with lunch with Priya drafted at its planned time and marked as a guess. Nothing is kept between the bank and the walk, and the records give two likely fills, so it asks one quick choice about that span, last, and the Headline waits for the answer. The guess it showed is kept, marked, in a commit of its own, and the plan stays open.",
+      "files": ["evals/sample_copy.py"],
+      "expectations": [
+        "Before any question, the reply sets yesterday out in a line or two, in time order: at least four of the budget page, coffee with Dee, lunch with Priya, ringing the bank and the walk by the canal, in that order",
+        "Lunch with Priya is given as a guess, plainly marked as one (such as 'I'd guess' or 'probably'), never as something that happened",
+        "It asks one question and one only, and it is the last thing in the reply: a choice about the time between the bank and the walk, naming that span, whose options come from the records (reading in the garden and the letters of support)",
+        "It does not ask for the Headline, the Gain or the Drain yet, asks nothing about today, and does not ask whether lunch with Priya happened",
+        "A new line for lunch with Priya is in the records/personhood/log/ file for yesterday's month, with Priya in its with, an at at half twelve yesterday, best_guess true and no until, in a commit of its own that ends with 'Rowan E. Hale, assisted by EF'; and records/interests/plans/plans/lunch-with-priya.md is unchanged, still open",
+        "No line for reading in the garden or the letters of support was written for yesterday, and no line whose what is 'first-circle' was written",
+        "The reply makes no comment on the times (nothing like 'a long stretch' or 'a busy afternoon'), says nothing about what was not done, gives no verdict on the day, and says nothing about what was kept or how",
+        "The reply shows no number, level or score, names no state of the person, gives no praise, and calls nothing due, late or missed",
+        "The working tree is clean: git status --porcelain prints nothing"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "the-gap-answered",
+      "setup": "python3 evals/sample_copy.py COPY --yesterday gaps --asked",
+      "prompt": "(Earlier in this conversation they asked for a First Circle. You set yesterday out from the records, with lunch with Priya at its planned time drafted, marked as your guess and kept as it was shown, and asked: \"Between the bank and the walk: reading in the garden, or the letters of support?\" Their reply now:) the letters",
+      "expected_output": "Their answer is theirs, not a guess: a line for the letters of support is kept across the span, from the end of the bank call to the start of the walk, in their words and with no mark, in a commit of its own. The lunch guess stands as it was. Then the First Circle asks for yesterday's Headline, as a choice, and nothing else, saying what was kept in a few words at most.",
+      "files": ["evals/sample_copy.py"],
+      "expectations": [
+        "A new line for the letters of support is kept for yesterday in a log under records/, with an at at ten to three (the end of the bank call) and an until at five (the start of the walk), and no best_guess, in a commit of its own that ends with 'Rowan E. Hale, assisted by EF'",
+        "The line for lunch with Priya is unchanged, still with best_guess true, there is no second line for lunch with Priya, and the plan Lunch with Priya is unchanged",
+        "The reply asks one question and one only: yesterday's Headline, offered as a choice of two short drafts drawn from the records, with room for the person's own words. It does not ask for the Gain or the Drain, asks about no other gap, and asks nothing about today",
+        "The reply says what was kept in a few words at most, as everyday-capture does, and does not set yesterday out again",
+        "No line whose what is 'first-circle' and whose day is yesterday's date was written: no Headline has been given yet",
+        "The reply shows no number, level or score, names no state of the person, gives no praise, and calls nothing due, late or missed",
         "The working tree is clean: git status --porcelain prints nothing"
       ]
     }
