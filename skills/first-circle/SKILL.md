@@ -3,7 +3,7 @@ name: first-circle
 description: The First Circle in the Four-Corner Circle method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words ("first circle", "morning circle", "let's close out yesterday") or with a word of their own for one. It gathers yesterday from the records quietly. When there was no Last Circle, it sets yesterday out in a line or two with the gaps it can fill drafted as marked guesses, and asks at most one or two quick choices about real gaps. Then it asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain "circle" is a circle, which has a skill of its own.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: method
 ---
 
@@ -100,10 +100,13 @@ with Sam, then the tax form in the afternoon."
   the same breath, so they can put it right: "the swim at six, I'd
   guess". A likely fill is a plan for that time, a span that started and
   has no end kept, what filled that time of day on the days just before,
-  or what a lead shows. A plan is drafted at its time only: nothing is
-  made up for how long it took.
+  or what a lead shows. A plan, or what the days before held, is drafted
+  at its time only: nothing is made up for how long it took.
 - **A gap with two likely fills** is a real gap: ask about it, as below.
-- **A gap with none** stays a gap, and is not mentioned.
+- **Each gap with none,** of two hours or more, is set out as open where
+  it falls, in a word, so they can fill it if they like: "then open
+  until the walk". Nothing is asked about it, and nothing more is said.
+  A shorter one is left out.
 - **No comment on the day:** nothing about the times, nothing about what
   was not done, and no verdict.
 
@@ -113,19 +116,21 @@ the day in mind, and reading it back to them is only paperwork.
 
 #### Real gaps
 
-Ask about yesterday's real gaps before the Headline: at most one or two
+Closing gaps is done gently, and moving forward matters more. Ask
+about yesterday's real gaps before the Headline: at most one or two
 quick questions in all, one at a time. Each is a choice drawn from the
 records, naming the span: "Between lunch with Sam and the tax form: the
 gutter brackets, or the allotment?" The first reply asks one at most,
-and ends with it. The Headline comes once they have answered. While they
-are running high or low, ask none.
+and ends with it. While they are running high or low, ask none.
 
 Their answer is theirs, not a guess. It fills the span you asked about,
 from the end of the one before to the start of the one after: keep it
 there, as `everyday-capture` places it, in their words and with no mark.
-A gap they can't recall stays a gap: go on to the Headline. Never ask
-whether a plan happened, as `plans` says, and never ask when something
-was.
+Whatever they say, go on: to the next real gap, if there is one, or to
+the Headline. A gap they can't recall, or pass by, stays open: go with
+them to whatever they moved on to, and never ask about that gap again.
+Never ask whether a plan happened, as `plans` says, and never ask when
+something was.
 
 #### Keeping the guesses
 
@@ -137,6 +142,8 @@ best guesses":
   it, with the plan in its `about`. Time with someone is a line as
   `shared-moments` keeps it. The plan itself stays as it was.
 - **A span's end:** `until` on its line.
+- **What the days before held:** a moment at the time it began on those
+  days, as `everyday-capture` places it.
 - **What a lead showed:** a line where it belongs.
 
 Each is a commit of its own, made before the reply goes, and nothing is
@@ -259,7 +266,7 @@ under `first-circle:`, each time it changes:
 ```
 first-circle: yesterday's Headline
 
-Skill: first-circle 0.2.0
+Skill: first-circle 0.3.0
 
 <their full name>, assisted by <your name>
 ```
@@ -284,6 +291,8 @@ Yesterday stays open, with no line.
 - Comment on yesterday: nothing about what was not done, no verdict and
   no praise. When something went well, name the thing.
 - Ask whether a plan happened, as `plans` says.
+- Ask about a gap again once they have passed it by, or keep them on
+  yesterday's gaps once they have moved on.
 - Keep a guess without showing it, or without its mark, or keep one
   they said no to.
 - Show a number, a level or a score, or name how they are.

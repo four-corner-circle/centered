@@ -115,10 +115,10 @@
     {
       "name": "first-circle",
       "type": "method",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "The First Circle in the Four-Corner Circle method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words (\"first circle\", \"morning circle\", \"let's close out yesterday\") or with a word of their own for one. It gathers yesterday from the records quietly. When there was no Last Circle, it sets yesterday out in a line or two with the gaps it can fill drafted as marked guesses, and asks at most one or two quick choices about real gaps. Then it asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/first-circle",
-      "digest": "sha256:d19978894caacc7f2e03e054393397a65684241f9bc098cabff8d8d246719215"
+      "digest": "sha256:19e239e4584afb690dd168cc9c779a986500fb3f07059664f1ff7f1e441831b9"
     },
     {
       "name": "food",
@@ -204,10 +204,10 @@
     {
       "name": "last-circle",
       "type": "method",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "The Last Circle in the Four-Corner Circle method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words (\"last circle\", \"let's wrap up today\", \"end of day\") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/last-circle",
-      "digest": "sha256:00aa749c710b4c8405a2209f12b77f1eb73a059797a218347e5742305e73da8f"
+      "digest": "sha256:abbd807b1bbc6a289ba9ac85a60d736e82a17753dda8f3c414353a1fd38ff8c6"
     },
     {
       "name": "locations",
