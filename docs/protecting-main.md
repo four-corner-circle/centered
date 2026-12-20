@@ -78,7 +78,9 @@ Two more tidy up after them. [`personal-files-label.yml`](../.github/workflows/p
 labels a pull request `holds personal files` while it carries anything
 from a personal copy, including one from a fork, which cannot label
 itself: it reads the change's files with the check from `main` and runs
-none of them. [`submitted-closed.yml`](../.github/workflows/submitted-closed.yml)
+none of them. GitHub's checkout step will not fetch a change from a fork
+for such a workflow unless the step opts in, and this one does, because
+it only reads what it fetches. [`submitted-closed.yml`](../.github/workflows/submitted-closed.yml)
 deletes a `submitted/issue-N` branch once a day after its pull request
 was closed, merged or not, which leaves room to close one and open it
 again to start its checks. It touches no other branch.
