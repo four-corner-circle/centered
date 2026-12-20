@@ -1,0 +1,67 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# Once a day, makes sure the two workflows that read a pull request as it
+# arrives still start: arriving.yml, which holds back a description that
+# looks like it has private details in it, and personal-files-label.yml.
+# It fails, and says why, when either is switched off, when its latest
+# run on a pull request ended before any step ran ("startup failure"),
+# or when it has not run at all on the newest pull request a person
+# opened. GitHub then lets whoever looks after the repository know.
+#
+# The usual cause is the repository's Actions policy: GitHub blocks
+# pull_request_target on a public repository unless a policy allows it,
+# as docs/protecting-main.md says. A pull request the workflows opened
+# themselves starts no workflow, and is passed by.
+#
+# It reads only the lists of workflows, runs and pull requests. Nothing
+# from a pull request is fetched or run.
+
+name: Still starting
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  pull-requests: read
+
+jobs:
+  watch:
+    name: The workflows that read pull requests still start
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Look at each one's latest run on a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          settled=$(date -u -d '15 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+          newest=$(gh api "repos/$REPO/pulls?state=all&sort=created&direction=desc&per_page=20" \
+            --jq '[.[] | select(.user.login != "github-actions[bot]")][0] // empty | "\(.created_at) \(.number)"')
+          stopped=0
+          for file in arriving.yml personal-files-label.yml; do
+            state=$(gh api "repos/$REPO/actions/workflows/$file" --jq .state)
+            last=$(gh api "repos/$REPO/actions/workflows/$file/runs?event=pull_request_target&per_page=1" \
+              --jq '.workflow_runs[0] // empty | "\(.created_at) \(.conclusion // .status) \(.html_url)"')
+            read -r ran_at outcome link <<< "$last"
+            echo "$file is $state. Its latest run on a pull request: ${last:-none yet}"
+            if [ "$state" != active ]; then
+              echo "::error::$file is switched off ($state). Switch it on again under Actions."
+              stopped=1
+            elif [ "$outcome" = startup_failure ]; then
+              echo "::error::$file did not start on the latest pull request, and its page says why: $link. Most often the repository's Actions policy does not allow pull_request_target for it: see docs/protecting-main.md."
+              stopped=1
+            elif [ -n "$newest" ] && [[ "${newest% *}" < "$settled" && "$ran_at" < "${newest% *}" ]]; then
+              echo "::error::$file has not run on pull request #${newest#* }, opened at ${newest% *}. See docs/protecting-main.md."
+              stopped=1
+            fi
+          done
+          exit $stopped
