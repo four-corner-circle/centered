@@ -67,7 +67,7 @@ Look for `manifest.json` at the top of the repository.
    own changed copy of it, such as `tasks-user` for `tasks`. It is used
    in the other's place wherever that one is called for, even when your
    app offers that one itself, under the name of the plugin that
-   carries it (`centered:tasks` is `tasks`), and its name goes on the
+   carries it (`centered:people` is `people`), and its name goes on the
    `Skill:` line. Five skills keep this copy private and in step, and
    are only ever used as published, whatever another skill says:
    `centered-setup`, `outbox`, `plain-text-records`, `privacy-guard`
