@@ -80,8 +80,10 @@ Run from anywhere inside the copy.
         For a copy that was set up before and has lost manifest.json: put
         back manifest.json, and settings.md if that went too, as they were
         last committed, and take out any lines of .gitignore that have git
-        leave records/ alone. Nothing is asked again. Looks again first, and
-        refuses, writing nothing, where "start" would. Makes no commit.
+        leave records/ alone. The files of published skills in the copy
+        are made read-only again; the person's own are left as they are.
+        Nothing is asked again. Looks again first, and refuses, writing
+        nothing, where "start" would. Makes no commit.
 
     setup_copy.py set NAME [VALUE]
         Set one of the person's choices in settings.md, leaving every other
@@ -508,6 +510,7 @@ To use Centered for real, say "set me up". This page then goes.
 Trying since {day}.
 """
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
+PUBLISHED = ("core", "method", "interest", "shared")
 
 
 def read_settings(copy: Path) -> dict:
@@ -970,7 +973,8 @@ def main() -> int:
             wrote.append(".gitignore")
         manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
         for entry in manifest.get("skills", []):
-            if isinstance(entry, dict) and (root / "skills" / str(entry.get("name"))).is_dir():
+            if (isinstance(entry, dict) and entry.get("type") in PUBLISHED
+                    and (root / "skills" / str(entry.get("name"))).is_dir()):
                 read_only(root / "skills" / str(entry["name"]))
         for page in manifest.get("pages", []):
             if isinstance(page, dict) and (root / str(page.get("path"))).is_file():
