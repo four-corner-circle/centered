@@ -173,8 +173,9 @@ Claude's apps read and in the portable Agent Plugins format:
   anywhere else it says nothing.
 - **Before each command the assistant runs** in a copy, the privacy guard
   refuses four things, even when the person asks: making a repository
-  public, sending the copy to Centered's own repository, putting anything
-  in a gist, and switching off the copy's protections. That last is a
+  public, or making one that is public from the start, as every fork of
+  Centered is; sending the copy to Centered's own repository; putting
+  anything in a gist; and switching off the copy's protections. That last is a
   commit without its settings check, another place for its git hooks, a
   change to its commit check, or a change to `AGENTS.md`, `CLAUDE.md`, a
   published skill or the plugin's own files. The guard reads only the

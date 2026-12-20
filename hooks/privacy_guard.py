@@ -12,11 +12,12 @@ private, where a plugin carries Centered.
 Run as a hook before each tool call. The platform sends one JSON object on
 standard input: the conversation's working folder as "cwd", and the call.
 Only in a copy of Centered (a manifest.json, or trying.md, at the top of the
-repository the conversation is in) does it look at the call, and there it
-refuses, whoever asked for it:
+repository the conversation is in, even from inside its git folder) does it
+look at the call, and there it refuses, whoever asked for it:
 
     public      making a repository public: changing its visibility to
-                public, or creating a public one
+                public, creating one without saying it is private, or
+                forking Centered, whose forks are all public
     centered    pushing the copy to Centered's own repository, or adding
                 that repository as a place the copy is kept
     gist        making or changing a gist, which anyone with its link can read
@@ -27,12 +28,16 @@ refuses, whoever asked for it:
                 plugin's own files
 
 A command line is read the way a shell reads it, one simple command at a
-time: the command each runs, past the variables set for it and the commands
-that only run another (env, sudo, sh -c and the like), and the files it
-writes, moves or removes. A file that is only read is never a reason to
-refuse, so Centered's scripts run by the plugin's path as usual, wherever
-their output goes. What a heredoc holds is read as commands only when a
-shell is given it, and as what a request sends when a request is.
+time: past the words that only shape the line (if, then, do, braces and the
+like), the variables set earlier on the line and the commands that only
+run another (env, sudo, sh -c and the like), to the command each runs, the
+folder it runs in, which a subshell keeps to itself, and the files it
+writes, moves or removes. Wildcards are matched against the files a copy
+keeps as they are, never against the whole disk. A file that is only read
+is never a reason to refuse, and neither is a request that only reads, so
+Centered's scripts run by the plugin's path as usual, wherever their output
+goes. What a heredoc holds is read as commands only when a shell is given
+it, and as what a request sends when a request is.
 
 Anything else it lets through, with no opinion, to the platform's own way
 of asking. It reads only the obvious shapes of these commands, made by the
@@ -51,7 +56,8 @@ the format is not given.
 from __future__ import annotations
 
 import argparse
-import glob
+import fnmatch
+import functools
 import json
 import os
 import re
@@ -59,17 +65,26 @@ import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISHED = {"core", "method", "interest", "shared"}
 CENTERED = re.compile(r"four-corner-circle/centered(?:\.git)?(?![\w.-])", re.I)
+GIST = re.compile(r"gist\.github(?:usercontent)?\.com", re.I)
 FILE_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 SHELL_TOOLS = {"Bash", "PowerShell"}
-# What a request sends to make a repository public, in each shape it may take.
-PUBLIC = re.compile(r"\bprivate['\"]?\s*[:=]\s*['\"]?false\b|\bvisibility['\"]?\s*[:=]\s*['\"]?public\b", re.I)
+# What a request sends to make a repository public, and to keep one private, in each shape it may take.
+PUBLIC = re.compile(r"\bprivate['\"]?\s*(?::=|[:=])\s*['\"]?\$?false\b"
+                    r"|\bvisibility['\"]?\s*(?::=|[:=])\s*['\"]?public\b", re.I)
+PRIVATE = re.compile(r"\bprivate['\"]?\s*(?::=|[:=])\s*['\"]?\$?true\b"
+                     r"|\bvisibility['\"]?\s*(?::=|[:=])\s*['\"]?(?:private|internal)\b", re.I)
 HOOKS_PATH = re.compile(r"core\.hookspath\b", re.I)
-# A request that writes into Centered's own repository through GitHub's API.
-WRITES_CENTERED = re.compile(r"four-corner-circle/centered/(?:contents|git/|merges|merge-upstream)", re.I)
+# Paths in GitHub's API: those that write into Centered's own repository, those that make a repository,
+# which is public unless the request says otherwise, and the one that forks Centered.
+WRITES_CENTERED = re.compile(r"repos/four-corner-circle/centered/(?:contents|git/|merges|merge-upstream)", re.I)
+MAKES_REPOSITORY = re.compile(r"(?:(?:[a-z]+|orgs/[^/?#]+)/repos|repos/[^/?#]+/[^/?#]+/generate)/?(?:[?#]|$)", re.I)
+FORKS_CENTERED = re.compile(r"repos/four-corner-circle/centered/forks/?(?:[?#]|$)", re.I)
+READS = {"GET", "HEAD", "OPTIONS"}
 
 REASONS = {
     "public": "it would make a repository public",
@@ -83,6 +98,18 @@ OPERATORS = ("&>>", "<<<", "<<-", "&&", "||", "|&", ";;", ">>", "<<", ">&", "<&"
              ";", "&", "|", "(", ")", "<", ">")
 WRITTEN_BY = {">", ">>", ">|", "&>", "&>>", "<>", ">&"}  # redirections that write the file named after them
 REDIRECTIONS = WRITTEN_BY | {"<", "<&", "<<<", "<<", "<<-"}
+# Quoted characters a shell takes as they are: a $ that starts no variable, braces and commas that expand nothing.
+QUOTED = {"$": "\ue000", "{": "\ue001", "}": "\ue002", ",": "\ue003"}
+UNQUOTED = str.maketrans({mark: char for char, mark in QUOTED.items()})
+# Words that only shape a command line, where a command would start, in a POSIX shell or PowerShell.
+KEYWORDS = {"!", "{", "}", "if", "then", "else", "elif", "fi", "do", "done", "while", "until", "esac", "coproc",
+            "elseif", "try", "catch", "finally", "foreach", "switch"}
+ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\+?=.*", re.S)
+SETS_IN_POWERSHELL = re.compile(r"\$(?:env:)?[A-Za-z_]\w*(?:=.*)?", re.S | re.I)
+VARIABLE = re.compile(r"\$(?:\{(?P<braced>(?:env:)?[A-Za-z_]\w*)\}|(?P<plain>(?:env:)?[A-Za-z_]\w*))", re.I)
+# Command substitutions whose output is known without running anything but git's own answer about a folder.
+KNOWN = re.compile(r"\$\(\s*(?:(pwd)(?:\s+-[LP])?|git\s+rev-parse\s+"
+                   r"(--show-toplevel|--git-dir|--absolute-git-dir|--git-common-dir|--git-path\s+[\w./-]+))\s*\)")
 # Commands that only run the rest of their line, and those of their options that take a value.
 RUNNERS = {
     "builtin": set(), "caffeinate": set(), "chronic": set(), "command": set(), "exec": set(), "noglob": set(),
@@ -97,16 +124,45 @@ RUNNERS = {
               "--arg-file"},
 }
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "fish", "pwsh", "powershell"}
-REQUESTERS = {"curl", "wget", "http", "https", "xh", "invoke-restmethod", "invoke-webrequest", "irm", "iwr"}
-SENDS = {"-d", "--data", "--data-raw", "--data-binary", "--data-urlencode", "--json", "-F", "--form", "-T",
-         "--upload-file", "-body", "-infile", "--body-data", "--body-file", "--post-data", "--post-file"}
+REQUESTERS = {"curl", "wget", "http", "https", "xh", "xhs", "invoke-restmethod", "invoke-webrequest", "irm", "iwr"}
+POWERSHELL_REQUESTERS = {"invoke-restmethod", "invoke-webrequest", "irm", "iwr"}
+# Commands that change the folder a shell is in, or go back to one it was in.
+MOVES_TO = {"cd", "chdir", "pushd", "set-location", "sl", "push-location"}
+GOES_BACK = {"popd", "pop-location"}
+# Commands that set variables: as NAME=VALUE, or as a name and a value.
+DECLARES = {"export", "declare", "typeset", "local", "readonly"}
+SETS = {"set", "setx", "set-variable", "sv", "set-item", "si"}
 # Commands that write, move or remove the files they name, by what they do to them.
 REMOVERS = {"rm", "rmdir", "unlink", "shred", "srm", "trash", "trash-put", "remove-item", "del", "erase", "ri", "rd",
             "chmod", "chown", "chgrp", "chattr", "setfacl"}
 MOVERS = {"mv", "move", "move-item", "mi", "rename-item", "ren", "rni"}
 COPIERS = {"cp", "copy", "copy-item", "cpi", "install", "ln", "rsync", "ditto"}
-WRITERS = {"tee", "truncate", "patch", "set-content", "add-content", "out-file", "clear-content", "sc", "ac"}
+WRITERS = {"tee", "truncate", "patch", "set-content", "add-content", "out-file", "clear-content", "sc", "ac", "clc",
+           "new-item", "ni", "tee-object"}
 IN_PLACE = {"sed", "gsed", "perl", "ruby"}
+CHMOD_OPTIONS = {"-R", "-v", "-c", "-f", "-h", "-H", "-L", "-P", "--recursive", "--verbose", "--changes", "--silent",
+                 "--quiet", "--preserve-root", "--no-preserve-root"}
+# PowerShell's file commands, and the parameters they and its requests take.
+POWERSHELL_FILES = {"copy-item", "cpi", "copy", "cp", "move-item", "mi", "move", "mv", "rename-item", "rni", "ren",
+                    "remove-item", "ri", "rm", "del", "erase", "rd", "rmdir", "new-item", "ni", "set-content", "sc",
+                    "add-content", "ac", "clear-content", "clc", "out-file", "tee-object", "tee"}
+PARAMETERS = ("path", "literalpath", "destination", "newname", "name", "value", "itemtype", "encoding", "filter",
+              "include", "exclude", "credential", "stream", "filepath", "width", "inputobject", "delimiter",
+              "outfile", "uri", "method", "custommethod", "body", "headers", "contenttype", "infile", "erroraction",
+              "warningaction", "informationaction", "errorvariable", "warningvariable", "informationvariable",
+              "outvariable", "outbuffer", "pipelinevariable", "force", "recurse", "passthru", "whatif", "confirm",
+              "append", "noclobber", "nonewline", "container")
+SWITCHES = {"force", "recurse", "passthru", "whatif", "confirm", "append", "noclobber", "nonewline", "container"}
+SHORT = {"lp": "literalpath", "pspath": "literalpath", "type": "itemtype", "ea": "erroraction",
+         "wa": "warningaction", "infa": "informationaction", "ev": "errorvariable", "wv": "warningvariable",
+         "iv": "informationvariable", "ov": "outvariable", "ob": "outbuffer", "pv": "pipelinevariable"}
+# curl's short options that take a value, those of them that name a file it writes, and its long ones that do.
+CURL_VALUES = set("dFHXTuAebcDwKExmrCyYzPUQto")
+CURL_FILES = {"o", "D", "c"}
+CURL_WRITES = {"-o", "--output", "-D", "--dump-header", "-c", "--cookie-jar", "--trace", "--trace-ascii",
+               "--stderr", "--etag-save", "--libcurl"}
+CURL_SENDS = {"-d", "--data", "--data-raw", "--data-binary", "--data-urlencode", "--data-ascii", "--json", "-F",
+              "--form", "--form-string"}
 # git's own options that take the next word as their value.
 GIT_VALUES = {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--super-prefix", "--config-env", "--attr-source"}
 # git commit's options that take the next word as their value.
@@ -119,56 +175,160 @@ CONFIG_WRITES = {"--unset", "--unset-all", "--add", "--replace-all", "--rename-s
 CONFIG_VALUES = {"-f", "--file", "--blob", "--type", "--default", "--comment"}
 GH_API_VALUES = {"-X", "--method", "-H", "--header", "-f", "--raw-field", "-F", "--field", "--input", "-q", "--jq",
                  "-t", "--template", "--hostname", "-p", "--preview", "--cache"}
+# A connector's tool, by the words of its name.
+REPOSITORY = {"repo", "repos", "repository", "repositories"}
+GISTS = {"gist", "gists"}
+LOOKS = {"get", "list", "read", "search", "view", "fetch", "find", "show", "describe", "query", "download"}
+MAKES = {"create", "new", "generate", "make"}
+WRITES_FILES = {"create", "update", "put", "write", "upload"}
 
 
 @dataclass(eq=False)
 class Simple:
-    """One simple command: its words, the files its redirections write, and
-    what any heredoc gives it."""
+    """One simple command: its words, the files its redirections write and
+    read from, what any heredoc or here-string gives it, and the command
+    lines its words run first, as $(...) does."""
     words: list[str] = field(default_factory=list)
     writes: list[str] = field(default_factory=list)
+    inputs: list[str] = field(default_factory=list)
     bodies: list[str] = field(default_factory=list)
+    runs: list[str] = field(default_factory=list)
+
+
+@dataclass(eq=False)
+class Copy:
+    """A copy of Centered: the top of the work tree the conversation is in,
+    and of the copy's main work tree when that is another; the git folder
+    they share; and the skills its manifest lists as published."""
+    top: Path
+    tops: list[Path]
+    git_folder: Path | None
+    published: set[str]
+    kept: list[Path] | None = None
+
+
+@dataclass(eq=False)
+class Place:
+    """Where a shell is as it reads a line: its folder, the one it was in
+    before, the folders pushd keeps, and the variables the line has set."""
+    here: Path
+    before: Path
+    pushed: list[Path] = field(default_factory=list)
+    values: dict[str, list[str]] = field(default_factory=dict)
+
+    def inner(self) -> Place:
+        """The same place, for a subshell: what it changes stays in it."""
+        return Place(self.here, self.before, list(self.pushed), dict(self.values))
+
+
+def closing(line: str, at: int, escape: str) -> int:
+    """Where the $( that opens just before `at` is closed, past what any
+    heredoc inside it holds."""
+    depth, size, waiting = 1, len(line), []
+    while at < size:
+        char = line[at]
+        if char == escape:
+            at += 2
+            continue
+        heredoc = re.match(r"<<(-?)[ \t]*(['\"]?)([^\s'\"();&|<>]+)\2", line[at:]) if line.startswith(
+            "<<", at) and not line.startswith("<<<", at) else None
+        if heredoc:
+            waiting.append((heredoc[3], heredoc[1] == "-"))
+            at += heredoc.end()
+            continue
+        if char == "\n" and waiting:
+            at += 1
+            for delimiter, tabs in waiting:
+                while at < size:
+                    end = line.find("\n", at)
+                    end = size if end < 0 else end
+                    text, at = line[at:end], end + 1
+                    if (text.lstrip("\t") if tabs else text) == delimiter:
+                        break
+            waiting.clear()
+            continue
+        if char == "'":
+            end = line.find("'", at + 1)
+            at = size if end < 0 else end + 1
+            continue
+        if char == '"':
+            at += 1
+            while at < size and line[at] != '"':
+                at += 2 if line[at] == escape else 1
+            at += 1
+            continue
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                return at
+        at += 1
+    return size
 
 
 def tokens(line: str, escape: str = "\\") -> list[tuple[str, str]]:
-    """A command line as a shell reads it: ("word", text), ("op", text) and,
-    after the line a heredoc is on, ("body", what it holds)."""
+    """A command line as a shell reads it: ("word", text), ("op", text),
+    ("runs", a command line a word runs first) and, after the line a
+    heredoc is on, ("body", what it holds)."""
     found: list[tuple[str, str]] = []
     waiting: list[tuple[str, bool]] = []  # heredocs to read once the line ends: delimiter, tabs taken off
     word: list[str] = []
     started = quoted = False
     at, size = 0, len(line)
+    powershell = escape == "`"
 
     def finish() -> None:
         nonlocal word, started, quoted
         if started:
             text = "".join(word)
             if found and found[-1] in (("op", "<<"), ("op", "<<-")):
-                waiting.append((text, found[-1][1] == "<<-"))
+                waiting.append((text.translate(UNQUOTED), found[-1][1] == "<<-"))
             found.append(("word", text))
         word, started, quoted = [], False, False
+
+    def substitution(start: int) -> int:
+        """Take in the $(...) or `...` at `start` as part of the word, and
+        say where it ends."""
+        if line[start] == "`":
+            end = start + 1
+            while end < size and line[end] != "`":
+                end += 2 if line[end] == "\\" else 1
+        else:
+            end = closing(line, start + 2, escape)
+        inner = line[start + (1 if line[start] == "`" else 2):end]
+        if not inner.startswith("("):  # not $((...)), which only counts
+            found.append(("runs", inner))
+        word.append(f"$({inner})")
+        return end + 1
 
     while at < size:
         char = line[at]
         if char == escape and at + 1 < size:
             if line[at + 1] != "\n":
-                word.append(line[at + 1])
+                word.append(QUOTED.get(line[at + 1], line[at + 1]))
                 started = quoted = True
             at += 2
             continue
         if char == "'":
             end = line.find("'", at + 1)
             end = size if end < 0 else end
-            word.append(line[at + 1:end])
+            word.append(line[at + 1:end].translate(str.maketrans(QUOTED)))
             started = quoted = True
             at = end + 1
             continue
         if char == '"':
             at += 1
             while at < size and line[at] != '"':
+                if line.startswith("$(", at) or (line[at] == "`" and not powershell):
+                    at = substitution(at)
+                    continue
                 if line[at] == escape and at + 1 < size and line[at + 1] in f'"{escape}$`\n':
-                    at += 1
-                word.append(line[at])
+                    if line[at + 1] != "\n":
+                        word.append(QUOTED.get(line[at + 1], line[at + 1]))
+                    at += 2
+                    continue
+                word.append(line[at] if line[at] == "$" else QUOTED.get(line[at], line[at]))
                 at += 1
             started = quoted = True
             at += 1
@@ -197,10 +357,12 @@ def tokens(line: str, escape: str = "\\") -> list[tuple[str, str]]:
                 found.append(("body", "\n".join(body)))
             waiting.clear()
             continue
-        if line.startswith("$(", at) or (char == "`" and escape != "`"):
-            finish()
-            found.append(("op", "$(" if char == "$" else "`"))
-            at += 2 if char == "$" else 1
+        if line.startswith("$(", at) or (char == "`" and not powershell):
+            at = substitution(at)
+            started = True
+            continue
+        if powershell and char == "*" and not started and line.startswith(">", at + 1):
+            at += 1  # *> sends every stream to the file named after it
             continue
         operator = next((op for op in OPERATORS if line.startswith(op, at)), None)
         if operator:
@@ -217,13 +379,25 @@ def tokens(line: str, escape: str = "\\") -> list[tuple[str, str]]:
     return found
 
 
-def simple_commands(line: str, escape: str = "\\") -> list[Simple]:
-    """The simple commands of a command line, in order."""
-    done: list[Simple] = []
+def simple_commands(line: str, escape: str = "\\") -> list[Simple | str]:
+    """The simple commands of a command line, in order, with "(" and ")"
+    where a subshell starts and ends."""
+    done: list[Simple | str] = []
     current = Simple()
     fed: list[Simple] = []  # commands waiting for what their heredocs hold
     redirection = None
+
+    def close() -> None:
+        nonlocal current
+        if current.words or current.writes or current.runs or current.bodies or any(
+                current is waiting for waiting in fed):
+            done.append(current)
+        current = Simple()
+
     for kind, text in tokens(line, escape):
+        if kind == "runs":
+            current.runs.append(text)
+            continue
         if kind == "body":
             if fed:
                 fed.pop(0).bodies.append(text)
@@ -233,6 +407,10 @@ def simple_commands(line: str, escape: str = "\\") -> list[Simple]:
                 current.words.append(text)
             elif redirection in ("<<", "<<-"):
                 fed.append(current)
+            elif redirection == "<<<":
+                current.bodies.append(text.translate(UNQUOTED))
+            elif redirection == "<":
+                current.inputs.append(text)
             elif redirection in WRITTEN_BY and not (redirection == ">&" and (text.isdigit() or text == "-")):
                 current.writes.append(text)
             redirection = None
@@ -241,11 +419,10 @@ def simple_commands(line: str, escape: str = "\\") -> list[Simple]:
             redirection = text
             continue
         redirection = None
-        if current.words or current.writes or any(current is waiting for waiting in fed):
-            done.append(current)
-        current = Simple()
-    if current.words or current.writes or any(current is waiting for waiting in fed):
-        done.append(current)
+        close()
+        if text in ("(", ")"):
+            done.append(text)
+    close()
     return done
 
 
@@ -257,11 +434,18 @@ def name_of(word: str) -> str:
 
 def unwrap(words: list[str]) -> tuple[list[str], list[str]]:
     """The variables a simple command sets for itself, and the command it
-    runs, past any command that only runs another."""
+    runs, past the words that only shape the line and any command that only
+    runs another."""
     settings, at = [], 0
     while at < len(words):
         word = words[at]
-        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*=.*", word, re.S):
+        if word.lower() in KEYWORDS:
+            at += 1
+            continue
+        if word == "function":
+            at += 2  # and the function's name
+            continue
+        if ASSIGNMENT.fullmatch(word):
             settings.append(word)
             at += 1
             continue
@@ -276,74 +460,204 @@ def unwrap(words: list[str]) -> tuple[list[str], list[str]]:
     return settings, words[at:]
 
 
-def place(folder: Path, word: str) -> Path:
-    path = Path(os.path.expandvars(os.path.expanduser(word)))
-    return path if path.is_absolute() else folder / path
-
-
-def expand(folder: Path, word: str) -> list[Path]:
-    """The files a word names, its wildcards filled in where they match."""
-    path = place(folder, word)
-    if any(mark in word for mark in "*?["):
-        return [Path(found) for found in glob.glob(str(path))] or [path]
-    return [path]
-
-
 def git(folder: Path, *args: str) -> str:
     try:
         done = subprocess.run(["git", *args], cwd=folder, capture_output=True, text=True, timeout=10)
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, ValueError, subprocess.SubprocessError):
         return ""
     return done.stdout.strip() if done.returncode == 0 else ""
 
 
-def copy_at(cwd: Path) -> Path | None:
-    """The top of the copy of Centered the conversation is in, or None."""
-    folder = Path(git(cwd, "rev-parse", "--show-toplevel") or cwd)
-    if (folder / "trying.md").is_file():
-        return folder
+def resolved(path: Path) -> Path:
     try:
-        page = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+        return path.resolve()
+    except (OSError, ValueError, RuntimeError):
+        return path
+
+
+def answer(here: Path, match: re.Match) -> str:
+    """What $(pwd) or $(git rev-parse ...) gives in a folder."""
+    if match[1]:
+        return str(here)
+    said = git(here, "rev-parse", *match[2].split())
+    if not said:
+        return match[0]
+    return str(Path(said) if Path(said).is_absolute() else here / said)
+
+
+def braced(word: str) -> list[str]:
+    """A word with its braces expanded, as {AGENTS,CLAUDE}.md gives two."""
+    depth, start, commas = 0, None, []
+    for at, char in enumerate(word):
+        if char == "{" and not (at and word[at - 1] == "$"):
+            if depth == 0:
+                start, commas = at, []
+            depth += 1
+        elif char == "}" and depth:
+            depth -= 1
+            if depth == 0 and start is not None:
+                if commas:
+                    parts, last = [], start + 1
+                    for comma in [*commas, at]:
+                        parts.append(word[last:comma])
+                        last = comma + 1
+                    return [form for part in parts for form in braced(word[:start] + part + word[at + 1:])][:64]
+                start = None
+        elif char == "," and depth == 1:
+            commas.append(at)
+    return [word]
+
+
+def spelled(place: Place, words: list[str], posix: bool = True) -> list[str]:
+    """Words as a shell gives them to a command: their braces expanded, and
+    the variables set earlier on the line, the folder it is in and what git
+    says of that folder put in. A variable that holds a list, as a for
+    loop's does, gives a word for each of its values."""
+    found: list[str] = []
+    for given in words:
+        for word in braced(given) if posix else [given]:
+            forms, at = [""], 0
+            for match in VARIABLE.finditer(word):
+                name = match["braced"] or match["plain"]
+                name = name[4:] if name.lower().startswith("env:") else name
+                if name == "PWD":
+                    values = [str(place.here)]
+                else:
+                    values = place.values.get(name) or next(
+                        (value for key, value in place.values.items() if key.lower() == name.lower()), [match[0]])
+                forms = [form + word[at:match.start()] + value for form in forms for value in values][:64]
+                at = match.end()
+            for form in forms:
+                form += word[at:]
+                if "$(" in form:
+                    form = KNOWN.sub(lambda known: answer(place.here, known), form)
+                found.append(form.translate(UNQUOTED))
+    return found
+
+
+def located(folder: Path, word: str) -> Path:
+    path = Path(os.path.expandvars(os.path.expanduser(word)))
+    return path if path.is_absolute() else folder / path
+
+
+def is_copy(top: Path) -> bool:
+    if (top / "trying.md").is_file():
+        return True
+    try:
+        page = json.loads((top / "manifest.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return None
-    return folder if isinstance(page, dict) and isinstance(page.get("skills"), list) else None
+        return False
+    return isinstance(page, dict) and isinstance(page.get("skills"), list)
 
 
-def published(copy: Path) -> set[str]:
+def published(top: Path) -> set[str]:
     """The skills manifest.json lists as published: never changed in a copy."""
     try:
-        page = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
+        page = json.loads((top / "manifest.json").read_text(encoding="utf-8"))
         return {entry["name"] for entry in page["skills"]
                 if isinstance(entry, dict) and entry.get("type") in PUBLISHED and isinstance(entry.get("name"), str)}
     except (OSError, ValueError, KeyError, TypeError):
         return set()
 
 
-def kept_as_is(copy: Path, path: Path) -> bool:
-    """Whether a file is one a copy never changes."""
-    path, copy = path.resolve(), copy.resolve()
-    if copy != ROOT and (path == ROOT or ROOT in path.parents):
-        return True  # the plugin's own files, unless this is Centered itself
+@functools.lru_cache(maxsize=32)
+def copy_at(folder: str) -> Copy | None:
+    """The copy of Centered a folder is in, from anywhere in its work tree,
+    in another work tree of it, or in its git folder; or None."""
+    where = Path(folder)
+    said = git(where, "rev-parse", "--git-common-dir", "--is-inside-git-dir").splitlines()
+    shared = None
+    if len(said) == 2:
+        shared = resolved(where / said[0])
+        top = (shared.parent if shared.name == ".git" else None) if said[1] == "true" else (
+            Path(git(where, "rev-parse", "--show-toplevel") or where))
+    else:
+        top = where
+    if top is None or not is_copy(top):
+        return None
+    tops = [resolved(top)]
+    if shared is not None and shared.name == ".git" and shared.parent != tops[0]:
+        tops.append(shared.parent)  # the copy's main work tree, for a conversation in another
+    if shared is None and (top / ".git").is_dir():
+        shared = resolved(top / ".git")
+    return Copy(tops[0], tops, shared, set().union(*(published(each) for each in tops)))
+
+
+def kept(copy: Copy) -> list[Path]:
+    """The files and folders a copy never changes."""
+    if copy.kept is None:
+        items = []
+        for top in copy.tops:
+            items += [top / "AGENTS.md", top / "CLAUDE.md", *(top / "skills" / name for name in sorted(copy.published))]
+        if copy.git_folder is not None:
+            items += [copy.git_folder / "config", copy.git_folder / "hooks" / "pre-commit"]
+        if ROOT not in copy.tops:
+            items.append(ROOT)  # the plugin's own files, unless this is Centered itself
+        copy.kept = [resolved(item) for item in items]
+    return copy.kept
+
+
+def kept_as_is(copy: Copy, path: Path) -> bool:
+    """Whether a file is one a copy never changes, or is inside one."""
     try:
-        inside = path.relative_to(copy).parts
-    except ValueError:
+        path = path.resolve()
+        return any(path == item or item in path.parents for item in kept(copy))
+    except (OSError, ValueError, RuntimeError):
         return False
-    if inside in (("AGENTS.md",), ("CLAUDE.md",), (".git", "config"), (".git", "hooks", "pre-commit")):
-        return True
-    return len(inside) >= 2 and inside[0] == "skills" and inside[1] in published(copy)
 
 
-def holds_kept(copy: Path, path: Path) -> bool:
+def holds_kept(copy: Copy, path: Path) -> bool:
     """Whether a folder holds a file a copy never changes: the copy itself,
     and the folders that hold it, aside."""
-    path, copy = path.resolve(), copy.resolve()
-    if path == copy or path in copy.parents or not path.is_dir():
+    try:
+        path = path.resolve()
+        if any(path == top or path in top.parents for top in copy.tops):
+            return False
+        return any(path in item.parents for item in kept(copy) if item.exists())
+    except (OSError, ValueError, RuntimeError):
         return False
-    kept = [copy / "AGENTS.md", copy / "CLAUDE.md", copy / ".git" / "config", copy / ".git" / "hooks" / "pre-commit"]
-    kept += [copy / "skills" / name for name in published(copy)]
-    if copy != ROOT:
-        kept.append(ROOT)
-    return any(path in item.parents for item in kept if item.exists())
+
+
+def fits(patterns: tuple[str, ...], names: tuple[str, ...]) -> bool:
+    """Whether names match wildcards, one folder at a time, as a shell
+    matches them: a name starting with a dot only where the pattern does."""
+    for pattern, name in zip(patterns, names):
+        if any(mark in pattern for mark in "*?["):
+            if (name.startswith(".") and not pattern.startswith(".")) or not fnmatch.fnmatchcase(name, pattern):
+                return False
+        elif pattern != name:
+            return False
+    return True
+
+
+def matches_kept(copy: Copy, pattern: Path, removed: bool) -> bool:
+    """Whether a word with wildcards names a file a copy never changes, or,
+    when it is removed, a folder that holds one. Wildcards only ever match
+    files that are there."""
+    parts = Path(os.path.normpath(pattern)).parts
+    first = next((at for at, part in enumerate(parts) if any(mark in part for mark in "*?[")), len(parts))
+    parts = resolved(Path(*parts[:first])).parts + parts[first:]
+    for item in kept(copy):
+        whole = item.parts
+        holder = whole[:len(parts)]
+        within = len(parts) >= len(whole) and fits(parts[:len(whole)], whole)
+        holds = (removed and len(parts) < len(whole) and fits(parts, holder)
+                 and not any(top.parts[:len(holder)] == holder for top in copy.tops))
+        if (within or holds) and item.exists():
+            return True
+    return False
+
+
+def touches_kept(copy: Copy, folder: Path, word: str, removed: bool) -> bool:
+    """Whether a file a command writes, moves or removes is one a copy never
+    changes, or, when it is removed, a folder that holds one."""
+    try:
+        path = located(folder, word)
+        if any(mark in word for mark in "*?["):
+            return matches_kept(copy, path, removed)
+        return kept_as_is(copy, path) or (removed and holds_kept(copy, path))
+    except (OSError, ValueError, RuntimeError):
+        return False
 
 
 def centered_in(word: str) -> bool:
@@ -353,18 +667,24 @@ def centered_in(word: str) -> bool:
     return any(CENTERED.search(re.sub(r"(?i)^url\.(.+)\.(?:push)?insteadof$", r"\1", part)) for part in parts)
 
 
-def keeps_centered(copy: Path) -> bool:
-    """Whether one of the copy's remotes is Centered's own repository."""
-    return any(CENTERED.search(line) for line in git(copy, "remote", "-v").splitlines())
-
-
 def small_file(folder: Path, word: str) -> str:
     """What a small file holds, for a request that sends it."""
     try:
-        path = place(folder, word)
+        path = located(folder, word)
         return path.read_text(encoding="utf-8", errors="replace") if path.stat().st_size < 65536 else ""
     except (OSError, ValueError):
         return ""
+
+
+def hooks_elsewhere(name: str, value: str) -> bool:
+    """Whether a variable tells git to look for its hooks somewhere else."""
+    name = name[4:] if name.lower().startswith("env:") else name
+    return name.upper().startswith("GIT_CONFIG") and bool(HOOKS_PATH.search(value))
+
+
+def assigned(words: list[str]) -> list[tuple[str, str]]:
+    """The variables NAME=VALUE words set."""
+    return [(word.split("=", 1)[0].rstrip("+"), word.split("=", 1)[1]) for word in words if ASSIGNMENT.fullmatch(word)]
 
 
 def skips_the_check(rest: list[str]) -> bool:
@@ -412,15 +732,47 @@ def writes_config(rest: list[str]) -> bool:
     return len(named) >= 2
 
 
-def git_refusal(copy: Path, here: Path, args: list[str],
+def restored(command: str, rest: list[str]) -> list[str]:
+    """The files git checkout or git restore brings back from a commit other
+    than the last one."""
+    source, paths = None, []
+    if command == "restore":
+        at = 0
+        while at < len(rest):
+            word = rest[at]
+            if word == "--":
+                paths += rest[at + 1:]
+                break
+            if word in ("-s", "--source"):
+                source = rest[at + 1] if at + 1 < len(rest) else ""
+                at += 2
+                continue
+            if word.startswith("--source="):
+                source = word.split("=", 1)[1]
+            elif re.fullmatch(r"-s.+", word):
+                source = word[2:]
+            elif not word.startswith("-"):
+                paths.append(word)
+            at += 1
+    else:
+        given = rest.index("--") if "--" in rest else len(rest)
+        before = [word for word in rest[:given] if not word.startswith("-")]
+        if given < len(rest):
+            source, paths = (before[0] if before else None), rest[given + 1:]
+        elif len(before) >= 2:
+            source, paths = before[0], before[1:]
+    return paths if source and source not in ("HEAD", "@") else []
+
+
+def git_refusal(place: Place, args: list[str],
                 settings: list[str]) -> tuple[str | None, list[tuple[Path, str, bool]]]:
-    folder, at = here, 0
+    folder, at = place.here, 0
     while at < len(args) and args[at].startswith("-"):
         option = args[at]
         if option in GIT_VALUES:
             value = args[at + 1] if at + 1 < len(args) else ""
             if option == "-C":
-                folder = place(folder, value)
+                folder = located(folder, value)
             elif option in ("-c", "--config-env"):
                 settings = [*settings, value]
             at += 2
@@ -428,29 +780,65 @@ def git_refusal(copy: Path, here: Path, args: list[str],
         if option.startswith("--config-env="):
             settings = [*settings, option.split("=", 1)[1]]
         at += 1
-    if any(HOOKS_PATH.match(setting) or HOOKS_PATH.search(setting) and setting.upper().startswith("GIT_CONFIG")
-           for setting in settings):
+    if any(HOOKS_PATH.match(setting) for setting in settings):
         return "protection", []
     command, rest = (args[at], args[at + 1:]) if at < len(args) else ("", [])
+    named = [word for word in rest if not word.startswith("-")]
     names_centered = any(centered_in(word) for word in [*args, *settings])
-    if command == "push" and (names_centered or keeps_centered(copy)):
-        return "centered", []
-    if command == "remote" and names_centered and next(
-            (word for word in rest if not word.startswith("-")), "") in ("add", "set-url"):
-        return "centered", []
+    names_gist = any(GIST.search(word) for word in [*args, *settings])
+    if command == "push":
+        remotes = git(folder, "remote", "-v")
+        if names_centered or CENTERED.search(remotes):
+            return "centered", []
+        if names_gist or GIST.search(remotes):
+            return "gist", []
+    if command == "remote" and named[:1] in (["add"], ["set-url"]):
+        if names_centered:
+            return "centered", []
+        if names_gist:
+            return "gist", []
     if command == "config" and writes_config(rest):
-        if any(HOOKS_PATH.search(word) for word in rest):
+        everywhere = any(word in ("--global", "--system") for word in rest)
+        if any(HOOKS_PATH.search(word) for word in rest) and (everywhere or copy_at(str(folder)) is not None):
             return "protection", []
         if names_centered:
             return "centered", []
-    if command == "commit" and skips_the_check(rest):
+        if names_gist:
+            return "gist", []
+    if command == "commit" and skips_the_check(rest) and copy_at(str(folder)) is not None:
         return "protection", []
     if command in ("rm", "mv"):
-        return None, [(folder, word, True) for word in rest if not word.startswith("-")]
+        return None, [(folder, word, True) for word in named]
+    if command in ("checkout", "restore"):
+        return None, [(folder, word, False) for word in restored(command, rest)]
     return None, []
 
 
-def gh_refusal(here: Path, args: list[str], bodies: list[str]) -> str | None:
+def github_path(word: str) -> str | None:
+    """The path a word names in GitHub's API, without its host, or None."""
+    found = re.search(r"(?i)(?:https?://)?api\.github\.com(?::\d+)?(/[^\s'\"]*)?", word)
+    return None if found is None else (found[1] or "").lstrip("/").lower()
+
+
+def api_refusal(path: str, method: str, sent: str) -> str | None:
+    """What a request to GitHub's API meets, by its path, its method and
+    what it sends. A request that only reads meets nothing."""
+    if method in READS:
+        return None
+    if re.match(r"gists(?:/|$|\?)", path):
+        return "gist" if method in ("POST", "PATCH", "PUT") else None
+    if re.match(r"graphql(?:$|\?)", path):
+        return "public" if re.search(r"\bmutation\b", sent, re.I) and PUBLIC.search(sent) else None
+    if PUBLIC.search(sent):
+        return "public"
+    if method == "POST" and (FORKS_CENTERED.match(path) or (MAKES_REPOSITORY.match(path) and not PRIVATE.search(sent))):
+        return "public"
+    if WRITES_CENTERED.match(path):
+        return "centered"
+    return None
+
+
+def gh_refusal(place: Place, args: list[str], simple: Simple, whole: str) -> str | None:
     named = [word for word in args if not word.startswith("-")]
     group, action = (named + ["", ""])[:2]
     if group == "repo" and action in ("create", "edit"):
@@ -461,8 +849,14 @@ def gh_refusal(here: Path, args: list[str], bodies: list[str]) -> str | None:
                 args[at + 1] if word == "--visibility" and at + 1 < len(args) else "")
             if given.lower() == "public":
                 return "public"
-    if group == "repo" and action == "sync" and len(named) > 2 and CENTERED.search(named[2]):
-        return "centered"
+    if group == "repo" and action == "fork" and any(centered_in(word) for word in args):
+        return "public"
+    if group == "repo" and action == "sync":
+        rest = args[args.index("sync") + 1:]
+        given = [word for at, word in enumerate(rest)
+                 if not word.startswith("-") and not (at and rest[at - 1] in ("-s", "--source", "-b", "--branch"))]
+        if given and CENTERED.search(given[0]):
+            return "centered"
     if group == "gist" and action in ("create", "new", "edit", "rename"):
         return "gist"
     if group != "api":
@@ -489,34 +883,90 @@ def gh_refusal(here: Path, args: list[str], bodies: list[str]) -> str | None:
         endpoint = endpoint or word
         at += 1
     method = method or ("POST" if fields or inputs else "GET")
-    path = re.sub(r"^https?://[^/]+/", "", endpoint.strip("/").lower())
-    sent = "\n".join(fields + bodies + [small_file(here, given) for given in inputs if given != "-"])
-    if method != "GET" and re.match(r"gists(?:/|$|\?)", path):
-        return "gist"
-    if PUBLIC.search(sent):
-        return "public"
-    if method != "GET" and WRITES_CENTERED.search(path):
-        return "centered"
-    return None
+    path = github_path(endpoint)
+    path = endpoint.strip().lstrip("/").lower() if path is None else path
+    sent = "\n".join([*fields, *simple.bodies, *(small_file(place.here, given) for given in inputs if given != "-"),
+                      *(small_file(place.here, given) for given in simple.inputs), whole])
+    return api_refusal(path, method, sent)
 
 
-def request_refusal(here: Path, args: list[str], bodies: list[str]) -> str | None:
-    """A request to GitHub's API made by a command such as curl."""
-    addresses = [word for word in args if "api.github.com" in word.lower()]
-    if not addresses:
+def parameter(word: str) -> str | None:
+    """The PowerShell parameter a word names, as -Dest names -Destination."""
+    if not re.fullmatch(r"-[A-Za-z]\w*(?::.*)?", word, re.S):
         return None
-    sends = bool(bodies) or any(word in SENDS or word.lower() in SENDS
-                                or word.lower().startswith(("--data", "--json", "--form"))
-                                or re.fullmatch(r"(?:-X|--request=?)?(?:post|patch|put)", word, re.I)
-                                for word in args)
-    sent = "\n".join(args + bodies + [small_file(here, word[1:]) for word in args if word.startswith("@")])
-    if sends and any("api.github.com/gists" in address.lower() for address in addresses):
-        return "gist"
-    if PUBLIC.search(sent):
-        return "public"
-    if sends and any(WRITES_CENTERED.search(address) for address in addresses):
-        return "centered"
-    return None
+    given = word[1:].split(":", 1)[0].lower()
+    if given in SHORT:
+        return SHORT[given]
+    if given in PARAMETERS:
+        return given
+    matching = [name for name in PARAMETERS if name.startswith(given)]
+    return matching[0] if len(matching) == 1 else None
+
+
+def says_parameters(args: list[str]) -> bool:
+    """Whether a command is given PowerShell's parameters, by their full names."""
+    return any(re.fullmatch(r"-[A-Za-z]\w*(?::.*)?", word, re.S) and word[1:].split(":", 1)[0].lower() in PARAMETERS
+               for word in args)
+
+
+def parameters(args: list[str]) -> tuple[dict[str, list[str]], list[str]]:
+    """A PowerShell command's named parameters, with their values, and the
+    words it is given by position."""
+    named: dict[str, list[str]] = {}
+    positional: list[str] = []
+    at = 0
+    while at < len(args):
+        word = args[at]
+        name = parameter(word)
+        if name is None:
+            if not word.startswith("-"):
+                positional.extend(part for part in word.split(",") if part)
+            at += 1
+            continue
+        if ":" in word:
+            named.setdefault(name, []).extend(part for part in word.split(":", 1)[1].split(",") if part)
+            at += 1
+        elif name in SWITCHES:
+            named.setdefault(name, [])
+            at += 1
+        else:
+            value = args[at + 1] if at + 1 < len(args) else ""
+            named.setdefault(name, []).extend(part for part in value.split(",") if part)
+            at += 2
+    return named, positional
+
+
+def powershell_targets(program: str, args: list[str]) -> list[tuple[str, bool]]:
+    """The files one of PowerShell's file commands writes, moves or removes."""
+    named, positional = parameters(args)
+    paths = named.get("path") or named.get("literalpath") or positional[:1]
+    if program in ("copy-item", "cpi", "copy", "cp", "move-item", "mi", "move", "mv"):
+        ends = named.get("destination") or positional[1:2]
+        found = [(end, False) for end in ends]
+        found += [(os.path.join(end, os.path.basename(path.rstrip("/\\"))), False) for end in ends for path in paths]
+        if program in MOVERS:
+            found += [(path, True) for path in paths]
+        return found
+    if program in ("rename-item", "rni", "ren"):
+        return [(path, True) for path in paths]
+    if program in ("remove-item", "ri", "rm", "del", "erase", "rd", "rmdir"):
+        return [(path, True) for path in (named.get("path") or named.get("literalpath") or positional)]
+    if program in ("new-item", "ni"):
+        names = named.get("name", [])
+        if names:
+            return [(os.path.join(base, name), False) for base in (paths or ["."]) for name in names]
+        return [(path, False) for path in paths]
+    if program in ("out-file", "tee-object", "tee"):
+        return [(path, False) for path in (named.get("filepath") or named.get("literalpath") or positional[:1])]
+    return [(path, False) for path in paths]
+
+
+def adds_only(mode: str) -> bool:
+    """Whether a chmod mode only adds permissions, or leaves its owner able
+    to read and run the file, as making a hook runnable does."""
+    if re.fullmatch(r"[0-7]{1,4}", mode):
+        return len(mode) >= 3 and mode[-3] in "57"
+    return all(re.fullmatch(r"[ugoa]*\+[rwxXst]*", clause) for clause in mode.split(","))
 
 
 def in_place(program: str, args: list[str]) -> bool:
@@ -534,15 +984,26 @@ def in_place(program: str, args: list[str]) -> bool:
     return False
 
 
-def file_targets(program: str, args: list[str], here: Path) -> list[tuple[Path, str, bool]]:
-    """The files a command writes, moves or removes: where each is named
-    from, its name, and whether it is moved or removed."""
+def file_targets(program: str, args: list[str], escape: str) -> list[tuple[str, bool]]:
+    """The files a command writes, moves or removes: each one's name, and
+    whether it is moved or removed."""
+    if program in POWERSHELL_FILES and ("-" in program or escape == "`" or says_parameters(args)):
+        return powershell_targets(program, args)
+    if program == "chmod":
+        at = 0
+        while at < len(args) and args[at] in CHMOD_OPTIONS:
+            at += 1
+        if at < len(args) and args[at].startswith("--reference"):
+            return [(word, True) for word in args[at + (1 if "=" in args[at] else 2):]]
+        if at >= len(args) or adds_only(args[at]):
+            return []
+        return [(word, True) for word in args[at + 1:]]
     if program in REMOVERS:
-        return [(here, word, True) for word in args]
+        return [(word, True) for word in args]
     if program in WRITERS or (program in IN_PLACE and in_place(program, args)):
-        return [(here, word, False) for word in args]
+        return [(word, False) for word in args]
     if program == "dd":
-        return [(here, word[3:], False) for word in args if word.startswith("of=")]
+        return [(word[3:], False) for word in args if word.startswith("of=")]
     if program == "find" and ("-delete" in args or any(
             word in ("-exec", "-execdir") and name_of(after) in REMOVERS for word, after in zip(args, args[1:]))):
         starts = []
@@ -550,7 +1011,7 @@ def file_targets(program: str, args: list[str], here: Path) -> list[tuple[Path, 
             if word.startswith(("-", "(", "!")):
                 break
             starts.append(word)
-        return [(here, word, True) for word in starts]
+        return [(word, True) for word in starts]
     if program not in MOVERS and program not in COPIERS:
         return []
     named = [word for word in args if not word.startswith("-")]
@@ -562,12 +1023,136 @@ def file_targets(program: str, args: list[str], here: Path) -> list[tuple[Path, 
         sources, ends = named, [into]
     else:
         sources, ends = named[:-1], named[-1:]
-    found = [(here, end, False) for end in ends]
-    found += [(here, os.path.join(end, os.path.basename(source.rstrip("/\\"))), False)
-              for end in ends for source in sources]
+    found = [(end, False) for end in ends]
+    found += [(os.path.join(end, os.path.basename(source.rstrip("/\\"))), False) for end in ends for source in sources]
     if program in MOVERS:
-        found += [(here, source, True) for source in sources]
+        found += [(source, True) for source in sources]
     return found
+
+
+def request_method(program: str, args: list[str], simple: Simple) -> str:
+    """The method a request is made with: one that only reads, unless it
+    says otherwise or sends something."""
+    if program in POWERSHELL_REQUESTERS or says_parameters(args):
+        named, _ = parameters(args)
+        return (named.get("method") or named.get("custommethod") or ["GET"])[0].upper()
+    if program in ("http", "https", "xh", "xhs"):
+        given = [word for word in args if not word.startswith("-")]
+        if len(given) > 1 and given[0].upper() in ("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"):
+            return given[0].upper()
+        sends = any(re.match(r"[^=:@\s]+(?::=@|=@|:=|=(?!=)|@)", word) for word in given[1:])
+        return "POST" if sends or simple.bodies or simple.inputs else "GET"
+    if program == "wget":
+        for at, word in enumerate(args):
+            if word.startswith("--method="):
+                return word.split("=", 1)[1].upper()
+            if word == "--method" and at + 1 < len(args):
+                return args[at + 1].upper()
+            if word.startswith(("--post-data", "--post-file")):
+                return "POST"
+        return "GET"
+    method, sends, at = "", "", 0
+    while at < len(args):
+        word = args[at]
+        given = args[at + 1] if at + 1 < len(args) else ""
+        if word in ("-X", "--request"):
+            method, at = given.upper(), at + 2
+            continue
+        if word in CURL_SENDS or word.startswith(("--data", "--json", "--form")):
+            sends = sends or "POST"
+        elif word in ("-T", "--upload-file"):
+            sends = "PUT"
+        elif word in ("-G", "--get"):
+            sends = "GET"
+        elif word in ("-I", "--head"):
+            sends = "HEAD"
+        elif re.fullmatch(r"-[A-Za-z]+", word):
+            for end, letter in enumerate(word[1:], start=2):
+                rest = word[end:]
+                if letter == "X":
+                    method = (rest or given).upper()
+                elif letter in "dF":
+                    sends = sends or "POST"
+                elif letter == "T":
+                    sends = "PUT"
+                elif letter == "G":
+                    sends = "GET"
+                elif letter == "I":
+                    sends = "HEAD"
+                if letter in CURL_VALUES:
+                    at += 0 if rest else 1
+                    break
+        at += 1
+    return method or sends or "GET"
+
+
+def downloads(program: str, args: list[str]) -> list[str]:
+    """The files a request writes what it fetches into, and any record of it."""
+    if program in POWERSHELL_REQUESTERS or says_parameters(args):
+        return parameters(args)[0].get("outfile", [])
+    found, remote, folder, addresses, at = [], False, "", [], 0
+    while at < len(args):
+        word = args[at]
+        given = args[at + 1] if at + 1 < len(args) else ""
+        if re.match(r"(?i)https?://", word):
+            addresses.append(word)
+        if program == "curl":
+            if word in CURL_WRITES:
+                found.append(given)
+                at += 2
+                continue
+            if word == "--output-dir":
+                folder, at = given, at + 2
+                continue
+            if word in ("-O", "--remote-name", "--remote-name-all"):
+                remote = True
+            elif re.fullmatch(r"-[A-Za-z]+", word):
+                for end, letter in enumerate(word[1:], start=2):
+                    rest = word[end:]
+                    if letter == "O":
+                        remote = True
+                    if letter in CURL_VALUES:
+                        if letter in CURL_FILES:
+                            found.append(rest or given)
+                        at += 0 if rest else 1
+                        break
+        elif program == "wget":
+            if word in ("-O", "--output-document", "-o", "--output-file", "-a", "--append-output"):
+                found.append(given)
+                at += 2
+                continue
+            if word.startswith(("--output-document=", "--output-file=", "--append-output=")):
+                found.append(word.split("=", 1)[1])
+            elif re.fullmatch(r"-[Ooa].+", word):
+                found.append(word[2:])
+        else:
+            if word in ("-o", "--output"):
+                found.append(given)
+                at += 2
+                continue
+            if word.startswith("--output="):
+                found.append(word.split("=", 1)[1])
+            elif word in ("-d", "--download"):
+                remote = True
+        at += 1
+    if remote and program != "wget":
+        found += [name for name in (os.path.basename(urlsplit(address).path) for address in addresses) if name]
+    return [os.path.join(folder, name) for name in found] if folder else found
+
+
+def request_refusal(place: Place, program: str, args: list[str], simple: Simple, whole: str) -> str | None:
+    """A request to GitHub's API made by a command such as curl."""
+    paths = [path for path in (github_path(word) for word in args) if path is not None]
+    if not paths:
+        return None
+    method = request_method(program, args, simple)
+    if method in READS:
+        return None
+    attached = [small_file(place.here, found[1]) for word in args
+                for found in [re.match(r"(?:-[dFT]|[^=:@\s]*:?=?)@(.+)", word)] if found]
+    sent = "\n".join([*args, *simple.bodies, *attached, *(small_file(place.here, given) for given in simple.inputs),
+                      whole])
+    return next((kind for kind in (api_refusal(path, method, sent) for path in paths) if kind), None)
 
 
 def inline_script(program: str, args: list[str]) -> str | None:
@@ -583,57 +1168,135 @@ def inline_script(program: str, args: list[str]) -> str | None:
     return None
 
 
-def refusal(copy: Path, here: Path, simple: Simple, depth: int) -> str | None:
-    """Which kind of refusal one simple command meets, or None."""
-    settings, words = unwrap(simple.words)
-    if any(HOOKS_PATH.search(setting) for setting in settings if setting.upper().startswith("GIT_CONFIG")):
+def declared(program: str, args: list[str]) -> list[tuple[str, str]]:
+    """The variables export, set and the like set, by name and value."""
+    if program in DECLARES:
+        return assigned(args)
+    if says_parameters(args):
+        named, positional = parameters(args)
+    else:
+        named, positional = {}, [word for word in args if not word.startswith("-")]
+    names = named.get("name") or named.get("path") or named.get("literalpath") or positional[:1]
+    value = " ".join(named.get("value") or positional[1:])
+    return [(name[4:] if name.lower().startswith("env:") else name, value) for name in names[:1]]
+
+
+def command_refusal(copy: Copy, place: Place, simple: Simple, depth: int, escape: str, whole: str,
+                    targets: list[tuple[Path, str, bool]]) -> str | None:
+    """Which kind of refusal a simple command's words meet, with the files
+    it writes, moves or removes added to `targets`. What it changes for the
+    rest of the line, its folder or a variable, it changes in `place`."""
+    posix = escape != "`"
+    raw = simple.words
+    if not posix and raw and SETS_IN_POWERSHELL.fullmatch(raw[0]):
+        name, _, value = raw[0][1:].partition("=")  # PowerShell's $name = value
+        if value or raw[1:2] == ["="]:
+            value = " ".join(spelled(place, [value, *raw[1:]] if value else raw[2:], posix))
+            name = name[4:] if name.lower().startswith("env:") else name
+            place.values[name] = [value]
+            return "protection" if hooks_elsewhere(name, value) else None
+    settings, words = unwrap(spelled(place, raw, posix))
+    if any(hooks_elsewhere(name, value) for name, value in assigned(settings)):
         return "protection"
-    targets = [(here, written, False) for written in simple.writes]
-    program, args = (name_of(words[0]), words[1:]) if words else ("", [])
-    kind = None
+    if not words:  # only variables set, which last for the rest of the line
+        for name, value in assigned(settings):
+            place.values[name] = [value]
+        return None
+    program, args = name_of(words[0]), words[1:]
+    if program in DECLARES or program in SETS:
+        found = declared(program, args)
+        for name, value in found:
+            place.values[name] = [value]
+        return "protection" if any(hooks_elsewhere(name, value) for name, value in found) else None
+    if program in ("for", "select"):
+        if len(args) >= 2 and args[1] == "in":
+            place.values[args[0]] = args[2:]
+        return None
+    if program == "case":
+        return None
+    if program in MOVES_TO:
+        if says_parameters(args):
+            named, positional = parameters(args)
+            given = (named.get("path") or named.get("literalpath") or positional)[:1]
+        else:
+            given = [word for word in args if word == "-" or not word.startswith("-")][:1]
+        if program in ("pushd", "push-location"):
+            place.pushed.append(place.here)
+        if given or program in ("cd", "chdir", "set-location", "sl"):
+            target = place.before if given == ["-"] else (located(place.here, given[0]) if given else Path.home())
+            place.before, place.here = place.here, target
+        return None
+    if program in GOES_BACK:
+        if place.pushed:
+            place.before, place.here = place.here, place.pushed.pop()
+        return None
     if program in SHELLS:
         script = inline_script(program, args)
         if script is None and simple.bodies and not [word for word in args if not word.startswith("-")]:
             script = "\n".join(simple.bodies)  # a shell given its commands as a heredoc
         if script is not None and depth < 4:
-            kind = shell(copy, here, script, depth=depth + 1)
-    elif program == "eval" and depth < 4:
-        kind = shell(copy, here, " ".join(args), depth=depth + 1)
-    elif program == "git":
-        kind, more = git_refusal(copy, here, args, settings)
+            inner = "`" if program in ("pwsh", "powershell") else "\\"
+            return shell(copy, place.inner(), script, depth + 1, inner, whole)
+        return None
+    if program == "eval":
+        return shell(copy, place, " ".join(args), depth + 1, escape, whole) if depth < 4 else None
+    if program == "git":
+        kind, more = git_refusal(place, args, settings)
         targets += more
-    elif program == "gh":
-        kind = gh_refusal(here, args, simple.bodies)
-    elif program in REQUESTERS:
-        kind = request_refusal(here, args, simple.bodies)
-    else:
-        targets += file_targets(program, args, here)
-    if kind:
         return kind
-    for folder, word, removed in targets:
-        for path in expand(folder, word):
-            if kept_as_is(copy, path) or (removed and holds_kept(copy, path)):
-                return "protection"
+    if program == "gh":
+        return gh_refusal(place, args, simple, whole)
+    if program in REQUESTERS:
+        targets += [(place.here, word, False) for word in downloads(program, args)]
+        return request_refusal(place, program, args, simple, whole)
+    targets += [(place.here, word, removed) for word, removed in file_targets(program, args, escape)]
+    text = "\n".join([*words, *simple.bodies])
+    if "api.github.com" in text.lower():  # a request in a shape not read above, as in a script
+        if PUBLIC.search(text):
+            return "public"
+        if "api.github.com/gists" in text.lower() and re.search(
+                r"(?i)\b(?:post|patch|put)\b|\s(?:-d|--data\S*|--json|-F|--form|-Body|-InFile)\b", text):
+            return "gist"
     return None
 
 
-def shell(copy: Path, cwd: Path, command: str, depth: int = 0, escape: str = "\\") -> str | None:
-    here = cwd
-    for simple in simple_commands(command, escape):
-        _, words = unwrap(simple.words)
-        if words and name_of(words[0]) in ("cd", "pushd", "set-location", "sl"):
-            named = [word for word in words[1:] if not word.startswith("-")]
-            here = place(here, named[0]) if named else (here if len(words) > 1 else Path.home())
+def judge(copy: Copy, place: Place, simple: Simple, depth: int, escape: str, whole: str) -> str | None:
+    """Which kind of refusal one simple command meets, or None: in what it
+    runs first, in its words, and in the files it writes, moves or removes."""
+    for inner in simple.runs:
+        if depth < 4:
+            kind = shell(copy, place.inner(), inner, depth + 1, escape, whole)
+            if kind:
+                return kind
+    targets = [(place.here, word, False) for word in spelled(place, simple.writes, escape != "`")]
+    kind = command_refusal(copy, place, simple, depth, escape, whole, targets)
+    if kind:
+        return kind
+    return "protection" if any(touches_kept(copy, folder, word, removed)
+                               for folder, word, removed in targets) else None
+
+
+def shell(copy: Copy, place: Place, command: str, depth: int = 0, escape: str = "\\",
+          whole: str | None = None) -> str | None:
+    """Which kind of refusal a command line meets, or None."""
+    whole = command if whole is None else whole
+    outer: list[Place] = []
+    for entry in simple_commands(command, escape):
+        if entry == "(":
+            if escape != "`":  # in PowerShell, brackets only group
+                outer.append(place)
+                place = place.inner()
             continue
-        kind = refusal(copy, here, simple, depth)
+        if entry == ")":
+            if outer:
+                place = outer.pop()
+            continue
+        try:
+            kind = judge(copy, place, entry, depth, escape, whole)
+        except Exception:  # a command it cannot read never lets the rest of the line through
+            kind = None
         if kind:
             return kind
-    if depth == 0 and "api.github.com" in command.lower():  # a request in a shape not read above
-        if PUBLIC.search(command):
-            return "public"
-        if "api.github.com/gists" in command.lower() and re.search(
-                r"(?i)\b(?:post|patch|put)\b|\s(?:-d|--data\S*|--json|-F|--form|-Body|-InFile)\b", command):
-            return "gist"
     return None
 
 
@@ -648,27 +1311,39 @@ def names_centered(arguments: object) -> bool:
     return owner == "four-corner-circle" and repo in ("centered", "centered.git")
 
 
+def segments(name: str) -> set[str]:
+    """The words a tool's name is made of: create and repository, in create_repository."""
+    spaced = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", name)
+    return {part.lower() for part in re.split(r"[^A-Za-z0-9]+", spaced) if part}
+
+
 def mcp(name: str, arguments: object) -> str | None:
     text = json.dumps(arguments, ensure_ascii=False) if isinstance(arguments, (dict, list)) else ""
-    lowered = name.lower()
-    if "gist" in lowered and not re.search(r"get|list|read|search|view|fetch", lowered):
+    words = segments(name)
+    if words & GISTS and not words & LOOKS:
         return "gist"
-    if re.search(r'"private"\s*:\s*false|"visibility"\s*:\s*"public"', text, re.I):
-        return "public"
-    if re.search(r"create_?repo", lowered) and not re.search(
-            r'"private"\s*:\s*true|"visibility"\s*:\s*"(?:private|internal)"', text, re.I):
-        return "public"  # a repository made without saying it is private is public
-    if re.search(r"push|commit|(?:create|update|put|write|upload)_?files?\b", lowered) and names_centered(arguments):
+    if words & REPOSITORY and not words & LOOKS:
+        if re.search(r'"private"\s*:\s*false|"visibility"\s*:\s*"public"', text, re.I):
+            return "public"
+        if words & MAKES and not re.search(r'"private"\s*:\s*true|"visibility"\s*:\s*"(?:private|internal)"',
+                                           text, re.I):
+            return "public"  # a repository made without saying it is private is public
+        if "fork" in words and names_centered(arguments):
+            return "public"
+    if (words & {"push", "commit"} or (words & WRITES_FILES and words & {"file", "files"})) and names_centered(
+            arguments):
         return "centered"
     return None
 
 
 def decide(event: dict) -> str | None:
     """Which kind of refusal a call meets, or None."""
-    cwd = Path(event.get("cwd") or "")
+    if not isinstance(event.get("cwd"), str) or not event["cwd"]:
+        return None
+    cwd = Path(event["cwd"])
     if not cwd.is_absolute() or not cwd.is_dir():
         return None
-    copy = copy_at(cwd)
+    copy = copy_at(str(cwd))
     if copy is None:
         return None
     profile = event.get("tool_profile") if isinstance(event.get("tool_profile"), dict) else None
@@ -677,22 +1352,23 @@ def decide(event: dict) -> str | None:
     if profile and isinstance(profile.get("input"), dict):
         kind, data = profile.get("name"), profile["input"]
         if kind == "shell" and isinstance(data.get("command"), str):
-            return shell(copy, cwd, data["command"])
+            return shell(copy, Place(cwd, cwd), data["command"])
         if kind == "file.modify":
-            for operation in data.get("operations") or []:
+            operations = data.get("operations")
+            for operation in operations if isinstance(operations, list) else []:
                 for key in ("path", "from", "to"):
                     if isinstance(operation, dict) and isinstance(operation.get(key), str):
-                        if kept_as_is(copy, place(cwd, operation[key])):
+                        if kept_as_is(copy, located(cwd, operation[key])):
                             return "protection"
             return None
         if kind == "mcp" and isinstance(data.get("name"), str):
             return mcp(data["name"], data.get("arguments"))
     if name in SHELL_TOOLS and isinstance(given.get("command"), str):
-        return shell(copy, cwd, given["command"], escape="`" if name == "PowerShell" else "\\")
+        return shell(copy, Place(cwd, cwd), given["command"], escape="`" if name == "PowerShell" else "\\")
     if name in FILE_TOOLS:
         target = given.get("file_path") or given.get("notebook_path")
         if isinstance(target, str):
-            return "protection" if kept_as_is(copy, place(cwd, target)) else None
+            return "protection" if kept_as_is(copy, located(cwd, target)) else None
     if name.startswith("mcp__"):
         return mcp(name, given)
     return None

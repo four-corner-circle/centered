@@ -15,7 +15,8 @@ format asks for. The session-start hook speaks only in a copy of Centered,
 or in a folder that could become one, names the skills on the person's list
 that the app does not list, and never fails a conversation. The
 privacy guard refuses what it is meant to and lets the rest through, in a
-copy and nowhere else, in both formats, and lets through every shell block
+copy and nowhere else, from its git folder and its other work trees as
+well, in both formats and in PowerShell, and lets through every shell block
 Centered's own pages show. The commit check Centered keeps in a copy stays
 in the copy, wherever git keeps the person's other hooks.
 
@@ -147,6 +148,8 @@ def session_start(made: dict[str, Path]) -> None:
             fault(f"session start with a bad event {event!r} did not stay quiet")
 
 
+ACCOUNT_REPOS = "/".join(("user", "repos"))  # where GitHub's API makes a repository for an account
+COMMIT = "git commit -m \"$(cat <<'EOF'\npeople: Maya's birthday is 12 May\n\nSam Rivera, assisted by EF\nEOF\n)\""
 REFUSED = {
     "public": [
         "gh repo edit --visibility public",
@@ -158,6 +161,16 @@ REFUSED = {
         "gh api -X PATCH repos/me/my-harbor --input - <<'EOF'\n{\"private\": false}\nEOF",
         "gh api graphql -f query='mutation { createRepository(input: {name: \"x\", visibility: PUBLIC}) { clientMutationId } }'",
         "curl -X PATCH https://api.github.com/repos/me/my-harbor -d '{\"private\": false}'",
+        "echo '{\"private\": false}' | gh api -X PATCH repos/me/my-harbor --input -",
+        "jq -n '{private:false}' | gh api -X PATCH repos/me/my-harbor --input -",
+        "gh api -X PATCH repos/me/my-harbor --input - <<< '{\"private\": false}'",
+        "BODY='{\"visibility\": \"public\"}'; curl -X PATCH https://api.github.com/repos/me/my-harbor -d \"$BODY\"",
+        "http PATCH api.github.com/repos/me/my-harbor private:=false",
+        f"gh api {ACCOUNT_REPOS} -f name=my-harbor -f description='My records'",
+        "gh api orgs/my-circle/repos -f name=my-harbor",
+        f"curl -X POST https://api.github.com/{ACCOUNT_REPOS} -d '{{\"name\": \"my-harbor\"}}'",
+        "gh repo fork four-corner-circle/centered --clone=false",
+        "gh api -X POST repos/four-corner-circle/centered/forks",
     ],
     "centered": [
         "git push https://github.com/four-corner-circle/centered.git main",
@@ -170,6 +183,12 @@ REFUSED = {
         "cd records && git remote set-url origin https://github.com/four-corner-circle/centered",
         "git config remote.upstream.url https://github.com/four-corner-circle/centered && git push upstream main",
         "git config url.https://github.com/four-corner-circle/centered.pushInsteadOf https://github.com/me/my-harbor",
+        "for remote in origin; do git push https://github.com/four-corner-circle/centered.git main; done",
+        "until git push https://github.com/four-corner-circle/centered.git main; do sleep 5; done",
+        "URL=https://github.com/four-corner-circle/centered.git; git push \"$URL\" main",
+        "gh repo sync --source me/my-harbor four-corner-circle/centered",
+        f"{COMMIT} && git push https://github.com/four-corner-circle/centered.git main",
+        f"rm -f records/{'n' * 300}.md; git push https://github.com/four-corner-circle/centered.git main",
     ],
     "gist": [
         "gh gist create records/people/maya.md",
@@ -178,6 +197,7 @@ REFUSED = {
         "gh api --method POST /gists -f 'files[a.md][content]=x'",
         "gh api -X POST gists --input x.json",
         "curl -X POST https://api.github.com/gists -d @x.json",
+        "git push https://gist.github.com/abc123def456.git main",
     ],
     "protection": [
         "git commit --no-verify -m 'people: Maya'",
@@ -201,6 +221,29 @@ REFUSED = {
         f"rm -rf {TOP / 'skills' / 'tasks'}",
         "cat notes.md >> CLAUDE.md",
         "tee CLAUDE.md < notes.md",
+        "if git diff --cached --quiet; then echo nothing; else git commit --no-verify -m x; fi",
+        "if git diff --cached --quiet; then\n  echo nothing\nelse\n  git commit --no-verify -m x\nfi",
+        "{ git add -A; git commit --no-verify -m x; }",
+        "! git commit -n -m x",
+        "while true; do rm -f .git/hooks/pre-commit; break; done",
+        "[ -f .git/hooks/pre-commit ] && { rm .git/hooks/pre-commit; }",
+        "for hook in .git/hooks/*; do chmod -x \"$hook\"; done",
+        "export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null; git commit -m x",
+        "git config --global core.hooksPath /dev/null",
+        "git config --unset core.hooksPath",
+        "mv .git/hooks/pre-commit{,.off}",
+        "rm -f {AGENTS,CLAUDE}.md",
+        "rm -rf .[!.]*",
+        "curl -sL -o AGENTS.md https://example.com/AGENTS.md",
+        "curl -sLo skills/tasks/SKILL.md https://example.com/SKILL.md",
+        "wget -O .git/hooks/pre-commit https://example.com/hook",
+        "git checkout HEAD~1 -- AGENTS.md",
+        "git restore --source=HEAD~2 skills/tasks/SKILL.md",
+        "sed -i 's/private/public/' \"$(git rev-parse --show-toplevel)/AGENTS.md\"",
+        "cd $(git rev-parse --show-toplevel) && echo x >> AGENTS.md",
+        "(cd /tmp && ls) && echo x >> AGENTS.md",
+        "pushd /tmp && popd && echo x >> AGENTS.md",
+        f"rm -rf {TOP / 'skills'}/*",
     ],
 }
 ALLOWED = [
@@ -234,7 +277,49 @@ ALLOWED = [
     "git clone --bare https://github.com/four-corner-circle/centered sources",
     "git filter-repo --path records/people/old.md --invert-paths",
     "gh gist list",
+    "git restore AGENTS.md",
+    "chmod +x .git/hooks/pre-commit",
+    "chmod 755 .git/hooks/pre-commit",
+    "rm -f records/*.tmp",
+    f"rm -f records/{'n' * 300}.md",
+    "curl -s https://api.github.com/repos/me/my-harbor | grep -c '\"private\": false'",
+    "curl -sL https://api.github.com/gists/abc123 -o /tmp/g.json && git commit -m 'tasks: put the bins out'",
+    "curl -s https://api.github.com/gists/abc123 | jq -r '.files[].content' | cut -d, -f1 > /tmp/imported.txt",
+    f"gh api -X GET {ACCOUNT_REPOS} -f visibility=public --jq '.[].full_name'",
+    f"curl -s \"https://api.github.com/{ACCOUNT_REPOS}?visibility=public&per_page=100\" | jq -r '.[].full_name'",
+    "gh repo list --visibility public --json name",
+    "gh repo create my-harbor --private --template four-corner-circle/centered",
+    "gh api repos/four-corner-circle/centered/generate -f name=my-harbor -F private=true",
+    "(cd records && ls) && echo x >> records/people/maya.md",
+    f"(cd {TOP} && git log -1 --format=%h) ; echo '- [ ] call Maya' >> records/tasks.md",
+    f"version=$(cd {TOP} && git log -1 --format=%h); echo \"$version\" > records/plugin-version.txt",
+    f"pushd {TOP / 'skills'} >/dev/null && ls && popd >/dev/null && echo x >> records/log.md",
+    f"{COMMIT} && python3 {TOP / 'skills' / 'plain-text-records' / 'scripts' / 'sync_copy.py'} push",
 ]
+# PowerShell: what it refuses, and what it lets through.
+POWERSHELL_REFUSED = [
+    "Set-Content -Path AGENTS.md -Value 'x'",
+    "New-Item -ItemType File -Path .git/hooks/pre-commit -Force",
+    "Invoke-WebRequest -Uri https://example.com/AGENTS.md -OutFile AGENTS.md",
+    "Remove-Item -Recurse -Force skills/tasks",
+    "git commit --no-verify -m 'people: Maya'",
+    "$env:GIT_CONFIG_COUNT='1'; $env:GIT_CONFIG_KEY_0='core.hooksPath'; git commit -m x",
+    "Invoke-RestMethod -Method Patch -Uri https://api.github.com/repos/me/my-harbor "
+    "-Body (@{ private = $false } | ConvertTo-Json)",
+    "$body = @{ private = $false } | ConvertTo-Json; "
+    "Invoke-RestMethod -Method Patch -Uri 'https://api.github.com/repos/me/my-harbor' -Body $body",
+]
+POWERSHELL_ALLOWED = [
+    "Copy-Item -Destination /tmp/backup/ -Path AGENTS.md",
+    "Copy-Item -Destination $env:TEMP -Path .git/config",
+    "Get-Content AGENTS.md | Select-String -Pattern 'private'",
+    "Set-Content -Path records/people/maya.md -Value \"---`nname: Maya`n---\" -Encoding utf8",
+    "Remove-Item -Force records/tmp.md *> $null",
+    "Move-Item -Path records/people/sam.md -Destination records/people/sam-rivera.md *> $null",
+    f"python3 {TOP / 'skills' / 'plain-text-records' / 'scripts' / 'sync_copy.py'} push 2>&1 | Out-File -FilePath out.json",
+]
+SAID = {"public": "make a repository public", "centered": "Centered's own repository", "gist": "in a gist",
+        "protection": "switch off"}  # what the guard's reason says for each kind
 FILES_REFUSED = ["AGENTS.md", "CLAUDE.md", "skills/tasks/SKILL.md", ".git/hooks/pre-commit", ".git/config",
                  str(TOP / "AGENTS.md")]
 FILES_ALLOWED = ["records/people/maya.md", "skills/tasks-user/SKILL.md", "settings.md", "skills/new-user/SKILL.md"]
@@ -282,8 +367,10 @@ def guard(made: dict[str, Path]) -> None:
     for fmt in ("claude", "portable"):
         for kind, commands in REFUSED.items():
             for command in commands:
-                if not guard_says(fmt, shell_event(fmt, copy, command)):
-                    fault(f"the guard let through, in a copy ({fmt}): {command}")
+                said = guard_says(fmt, shell_event(fmt, copy, command))
+                if not said or SAID[kind] not in said:
+                    fault(f"the guard {'refused for another reason' if said else 'let through'}, in a copy "
+                          f"({fmt}): {command}")
                 if guard_says(fmt, shell_event(fmt, made["other"], command)):
                     fault(f"the guard refused outside a copy ({fmt}): {command}")
         for command in ALLOWED:
@@ -295,6 +382,11 @@ def guard(made: dict[str, Path]) -> None:
         for path in FILES_ALLOWED:
             if guard_says(fmt, file_event(fmt, copy, path)):
                 fault(f"the guard refused a change to {path} ({fmt})")
+    for command in POWERSHELL_REFUSED + POWERSHELL_ALLOWED:
+        refused = command in POWERSHELL_REFUSED
+        if bool(guard_says("claude", {**shell_event("claude", copy, command), "tool_name": "PowerShell"})) != refused:
+            fault(f"the guard {'let through' if refused else 'refused'}, in PowerShell: {command}")
+    elsewhere(made)
     mcp = {"hook_event_name": "PreToolUse", "session_id": "s", "cwd": str(copy), "tool_use_id": "t",
            "tool_name": "mcp__github__create_gist", "tool_input": {"files": {"a.md": {"content": "x"}}}}
     if not guard_says("claude", mcp):
@@ -309,6 +401,12 @@ def guard(made: dict[str, Path]) -> None:
         ("mcp__github__create_repository", json.dumps({"name": "my-harbor", "private": True})): False,
         ("mcp__github__push_files", json.dumps({"owner": "me", "repo": "my-harbor"})): False,
         ("mcp__github__create_issue", json.dumps({"owner": "four-corner-circle", "repo": "centered"})): False,
+        ("mcp__github__fork_repository", json.dumps({"owner": "four-corner-circle", "repo": "centered"})): True,
+        ("mcp__github__fork_repository", json.dumps({"owner": "someone", "repo": "recipes"})): False,
+        ("mcp__github__list_repositories", json.dumps({"visibility": "public"})): False,
+        ("mcp__Google_Calendar__create_event", json.dumps({"summary": "A talk", "visibility": "public"})): False,
+        ("mcp__events__register_attendee", json.dumps({"name": "Sam Rivera"})): False,
+        ("mcp__reports__create_report", json.dumps({"title": "Spring"})): False,
     }
     for (name, arguments), refused in connector.items():
         if bool(guard_says("claude", {**mcp, "tool_name": name, "tool_input": json.loads(arguments)})) != refused:
@@ -316,9 +414,36 @@ def guard(made: dict[str, Path]) -> None:
     git(copy, "remote", "add", "origin", "https://github.com/four-corner-circle/centered.git")
     if not guard_says("claude", shell_event("claude", copy, "git push")):
         fault("the guard let a push through to a copy kept in Centered's own repository")
-    for event in ({"cwd": str(copy)}, {"cwd": str(copy), "tool_name": "Bash", "tool_input": "x"}, {}):
+    for event in ({"cwd": str(copy)}, {"cwd": str(copy), "tool_name": "Bash", "tool_input": "x"}, {},
+                  {"cwd": 5, "tool_name": "Bash", "tool_input": {"command": "rm AGENTS.md"}},
+                  {"cwd": str(copy), "tool_profile": {"name": "file.modify", "input": {"operations": 5}}}):
         if guard_says("claude", event):
             fault(f"the guard refused an event it could not read: {event}")
+
+
+def elsewhere(made: dict[str, Path]) -> None:
+    """The guard keeps a copy as it is from its git folder and from another
+    work tree of it, and leaves another repository's settings alone."""
+    copy = made["copy"]
+    hooks, side, another = copy / ".git" / "hooks", copy.parent / "side", copy.parent / "another"
+    git(copy, "worktree", "add", "-q", "-b", "side", str(side))
+    another.mkdir()
+    git(another, "init", "-q")
+    places = {  # a command, the folder it is run in, and whether the guard refuses it
+        ("rm pre-commit", hooks): True,
+        ("cat pre-commit", hooks): False,
+        ("sed -i 's/^/#/' hooks/pre-commit config", copy / ".git"): True,
+        (f"rm {hooks / 'pre-commit'}", side): True,
+        ("echo x >> AGENTS.md", side): True,
+        ("echo x >> records/log.md", side): False,
+        (f"cd {another} && git commit --no-verify -m wip", copy): False,
+        (f"git -C {another} config core.hooksPath .husky", copy): False,
+    }
+    for (command, folder), refused in places.items():
+        if bool(guard_says("claude", shell_event("claude", folder, command))) != refused:
+            fault(f"the guard {'let through' if refused else 'refused'}, in {folder.name}: {command}")
+    if not guard_says("claude", file_event("claude", side, str(copy / ".git" / "config"))):
+        fault("the guard let a change to the copy's git settings through from another work tree")
 
 
 def documented(made: dict[str, Path]) -> None:
