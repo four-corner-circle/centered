@@ -37,7 +37,7 @@ and it will know what you mean.
 | **Published** | A skill that comes with Centered, for everyone who uses it. |
 | **Draft** | A skill still being worked out. It says what is settled and what is still open. |
 
-A skill is one of five kinds. When more than one could apply, the kind
+A skill is one of six kinds. When more than one could apply, the kind
 higher in this list is used first.
 
 | Kind | What it is | An example |
@@ -45,6 +45,7 @@ higher in this list is used first.
 | **User** | A skill of your own, in your copy only. Its name ends in `-user`. | How you like your bakes written down |
 | **Shared** | A connection to a tool people already use | A tasks app, a calendar, a paper notebook |
 | **Interest** | An area of life that matters to some people and not others | Houseplants, food, tasks |
+| **Method** | Part of the Four-Corner Circle method, 4C², which Centered puts into practice. Every copy has them, and each stays quiet until you call on it. What goes in them is for Four-Corner Circle to choose | A circle, the First Circle of the day, the Last Circle |
 | **Core** | What every copy needs | Keeping records, the people in your life |
 | **Native** | What your assistant can already do by itself | Search, reminders, reading a picture |
 

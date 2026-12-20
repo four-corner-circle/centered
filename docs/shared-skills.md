@@ -20,6 +20,7 @@ Take a person's tasks and a tasks app:
 | User | The person's own way of using the app with Centered, and their own skill for an app nobody has written a shared skill for |
 | Shared | How Centered's records meet an outside app |
 | Interest | What a task is, and how it is recorded |
+| Method | The circles, where the day's tasks come up and what was done with them is kept |
 | Core | Recording anything at all, and finding the skills that fit |
 | Native | The assistant's own connection to the app, which does the talking |
 

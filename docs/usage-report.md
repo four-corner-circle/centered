@@ -17,6 +17,7 @@ yes, so that you can decide. The one below is invented.
   },
   "installed": [
     {"name": "everyday-capture", "type": "core", "version": "0.4.1"},
+    {"name": "first-circle", "type": "method", "version": "0.3.1"},
     {"name": "people", "type": "core", "version": "0.2.0"},
     {"name": "plain-text-records", "type": "core", "version": "0.11.0"},
     {"name": "system-checkup", "type": "core", "version": "0.6.0"},
