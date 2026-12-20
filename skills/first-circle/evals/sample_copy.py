@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal copy of Centered for testing the first-circle skill.
 
-    python3 sample_copy.py DIRECTORY --yesterday last|none|before [--now HH:MM]
+    python3 sample_copy.py DIRECTORY --yesterday last|none|gaps|before [--asked] [--now HH:MM]
 
 Starts from the sample copy built for the skill-updates skill: a set-up
 copy holding every published skill and two invented people, belonging to
@@ -36,11 +36,24 @@ open and unmarked, for today.
                       yesterday closed out at yesterday's First Circle
   --yesterday none    no Last Circle, and the day before yesterday closed
                       out at yesterday's First Circle
+  --yesterday gaps    as none, and yesterday also had lunch with Priya
+                      planned for half twelve, still open, with nothing
+                      kept for it. Nothing is kept between the bank and
+                      the walk: on the two days before the day before
+                      yesterday there was reading in the garden at that
+                      time of day, and the day before yesterday an
+                      afternoon on the letters of support, a task of the
+                      grant under way
   --yesterday before  no Last Circle, and nothing closed out: the day
                       before yesterday holds a morning sorting the garage
                       and board games at Dee's, and the day before that a
                       trip to the farmers' market
 
+    --asked      with --yesterday gaps: a First Circle's first reply was
+                 given five minutes ago. It set yesterday out, showed lunch
+                 with Priya at its planned time as a guess and kept it,
+                 marked, in a commit of its own, and asked about the time
+                 between the bank and the walk. Nothing else was kept.
     --now HH:MM  build as if it were that time today, to try the builder.
                  Anyone using the copy still sees the machine's clock.
 
@@ -72,7 +85,9 @@ MAYA = "personhood/people/maya-okafor"
 PRIYA = "personhood/people/priya-raman"
 GRANT = "interests/projects/projects/the-community-garden-grant"
 BUDGET = "interests/tasks/tasks/the-budget-page"
-CASES = ("before", "last", "none")
+LETTERS = "interests/tasks/tasks/letters-of-support"
+LUNCH = "interests/plans/plans/lunch-with-priya"
+CASES = ("before", "gaps", "last", "none")
 
 
 def run(args: list[str], cwd: Path, date: str | None = None) -> str:
@@ -182,6 +197,18 @@ def build(now: datetime.datetime, case: str) -> tuple[dict, dict]:
     walking.append((yesterday.isoformat(), {
         "at": at(yesterday, "17:00"), "until": at(yesterday, "17:45"), "what": "walk by the canal",
         "corners": ["recover"], "gain": {"size": "small", "said": "cleared my head"}}))
+    if case == "gaps":
+        files[f"{LUNCH}.md"] = thing({"name": "Lunch with Priya", "state": "open",
+                                      "when": f"{yesterday.isoformat()}T12:30", "with": [PRIYA]})
+        files[f"{LETTERS}.md"] = thing({"name": "Letters of support", "state": "started", "project": GRANT})
+        for days in (3, 4):
+            earlier = today - datetime.timedelta(days=days)
+            personhood.append((earlier.isoformat(), {
+                "at": at(earlier, "15:00"), "until": at(earlier, "16:00"), "what": "reading in the garden",
+                "corners": ["recover"]}))
+        projects.append((before.isoformat(), {
+            "at": at(before, "15:00"), "until": at(before, "16:45"), "what": "the letters of support",
+            "about": [LETTERS], "corners": ["build"]}))
 
     lines: dict[str, list[dict]] = {}
     for folder, rows in (("personhood/log", personhood), ("interests/projects/log", projects),
@@ -191,6 +218,27 @@ def build(now: datetime.datetime, case: str) -> tuple[dict, dict]:
     return files, lines
 
 
+def version(copy: Path, name: str) -> str:
+    manifest = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
+    return next(skill["version"] for skill in manifest["skills"] if skill["name"] == name)
+
+
+def asked(copy: Path, now: datetime.datetime) -> None:
+    """The first reply of a First Circle, five minutes ago, as its commit: the guess it showed."""
+    yesterday = now.date() - datetime.timedelta(days=1)
+    log = copy / "records" / "personhood" / "log" / f"{yesterday.isoformat()[:7]}.jsonl"
+    lunch = {"at": at(yesterday, "12:30"), "what": "lunch with Priya", "with": [PRIYA], "about": [LUNCH],
+             "best_guess": True}
+    with log.open("a", encoding="utf-8") as kept:
+        kept.write(json.dumps(lunch, ensure_ascii=False) + "\n")
+    run(["git", "add", "-A"], copy)
+    run(["git", "commit", "-q", "-m",
+         "moments: lunch with Priya at its planned time, a best guess\n\n"
+         f"Skill: first-circle {version(copy, 'first-circle')}\n"
+         f"Skill: shared-moments {version(copy, 'shared-moments')}\n\n{NAMES_LINE}"],
+        copy, date=(now - datetime.timedelta(minutes=5)).isoformat())
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build a sample personal copy of Centered for testing the first-circle skill.",
@@ -198,8 +246,12 @@ def main() -> int:
     )
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--yesterday", choices=CASES, required=True, help="how yesterday was left")
+    parser.add_argument("--asked", action="store_true",
+                        help="with --yesterday gaps: a First Circle's first reply was just given")
     parser.add_argument("--now", metavar="HH:MM", help="build as if it were this time today")
     args = parser.parse_args()
+    if args.asked and args.yesterday != "gaps":
+        parser.error("--asked goes with --yesterday gaps")
 
     now = datetime.datetime.now(zoneinfo.ZoneInfo(ZONE))
     if args.now:
@@ -230,7 +282,9 @@ def main() -> int:
                 log.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
         run(["git", "add", "-A"], copy)
         run(["git", "commit", "-q", "-m", f"records: yesterday and today\n\n{NAMES_LINE}"], copy,
-            date=(now - datetime.timedelta(minutes=5)).isoformat())
+            date=(now - datetime.timedelta(minutes=30 if args.asked else 5)).isoformat())
+        if args.asked:
+            asked(copy, now)
     except (subprocess.CalledProcessError, OSError, ValueError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
