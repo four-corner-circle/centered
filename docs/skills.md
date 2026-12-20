@@ -195,16 +195,20 @@ offered to one is taken in only when a person at Four-Corner Circle
 chooses to include it. A person can still have their own copy of one, as
 of any published skill.
 
-In a personal copy, published skills, of every kind but `user`, are
-read-only. They change only by taking an update from Centered, and their
-files have write permission taken away when they are installed or
-updated. Only user skills are the person's to change. To change how a
-published skill behaves for yourself, add a user skill: a small one that
-enhances it for a preference, or a copy of the whole of it when the skill
-itself has to work differently. A change forced into a published skill by
-hand is not lost and not left in place: the next update keeps it in
-`set-aside/`, puts the skill back as published, and the person is offered
-a skill of their own that does what they wanted.
+Published skills, of every kind but `user`, never change in a person's
+copy. With the plugin, the way we recommend, they are not in the copy at
+all: the plugin carries them, the app updates it, and the plugin's
+privacy guard refuses a change to its files. In a copy of the template
+they are in the copy and read-only: they change only by taking an update
+from Centered, and their files have write permission taken away when
+they are installed or updated. Only user skills are the person's to
+change. To change how a published skill behaves for yourself, add a user
+skill: a small one that enhances it for a preference, or a copy of the
+whole of it when the skill itself has to work differently. In a copy of
+the template, a change forced into a published skill by hand is not lost
+and not left in place: the next update keeps it in `set-aside/`, puts
+the skill back as published, and the person is offered a skill of their
+own that does what they wanted.
 
 ## A person's own copy of a published skill
 
@@ -218,13 +222,13 @@ theirs to change.
   the same, apart from the name, `centered-type: user`,
   `centered-overrides: tasks`, and the skill's own name where its files
   give a path under `skills/` or a `Skill:` line.
-- **It is used in place of the original** for as long as it is there.
-  That holds where a plugin carries Centered too. There, the app lists
-  the plugin's skills under its name, such as `centered:tasks`, and not
-  the person's own, which are in their copy. The hook that starts each
-  conversation names the person's own skills, with the skill each
-  stands in for or adds to, and `AGENTS.md` says that the copy is used
-  even when the app offers the original.
+- **It is used in place of the original** for as long as it is there,
+  with the plugin or in a copy of the template. With the plugin, the app
+  lists the plugin's core and method skills under its name, such as
+  `centered:people`, and not the person's own, which are in their copy.
+  The hook that starts each conversation names the person's own skills,
+  with the skill each stands in for or adds to, and `AGENTS.md` says
+  that the copy is used even when the app offers the original.
 - **Its version is never raised.** It is the version of the published
   skill the copy is in step with. `manifest.json` notes that version and
   the published skill's fingerprint under `copy_of`.
@@ -259,8 +263,10 @@ a person has grows with how they use it.
   skill in `centered-enhances`, and its description says when it is
   wanted, as every description does. That description is its sign.
 - **It is read when its sign is seen, not before.** Every published skill
-  is in a copy from the start, but one that enhances another stays unread
-  until the person does what its description names.
+  is there from the start, in the plugin or in a copy of the template,
+  but one that enhances another stays unread until the person does what
+  its description names. With the plugin, an interest or shared skill
+  also joins the person's list only then, as `skill-finder` says.
 - **It only adds.** It may add fields, tables and things it can do. It
   never changes the shape of what another skill wrote, so the simplest
   record stays valid however far the person goes.

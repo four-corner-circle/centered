@@ -34,8 +34,9 @@ are a first draft, and it is meant for adults deciding for themselves.
   provides it, under its own terms.
 - **It works with the assistant you choose.** Centered is built from
   skills in the open [Agent Skills](https://agentskills.io/) format, so
-  the same skills can work on many assistants. If you move to another
-  one, your copy comes with you.
+  the same skills can work on many assistants. Your records are plain
+  text in a repository of your own, so if you move to another assistant,
+  they come with you.
 
 ## The method
 
@@ -54,22 +55,63 @@ full.
 
 ## Get started
 
+There are two ways to have Centered, and **we strongly recommend the
+first**:
+
+- **The plugin, with your records on GitHub.** Your assistant's app
+  installs Centered as a plugin and brings its updates. Your own copy is
+  a private repository on GitHub that holds only what is yours: your
+  records, your choices and any skills of your own.
+- **A copy of the template.** Your own private repository holds all of
+  Centered as well as your records, and keeps itself up to date. It is a
+  full way to use Centered, not an older one, but choose it only if you
+  have a clear reason to, such as an assistant that cannot install
+  plugins, and you know how the two differ.
+  [The two ways](docs/personal-copy.md#the-two-ways) sets them side by
+  side.
+
+Either way, keep your copy in a **private repository on GitHub**: that
+is where Centered is made and tested. Anywhere else, such as only on your
+computer, on a drive or a server of your own, with another host, or in a
+folder that iCloud Drive, Dropbox, OneDrive or Google Drive keeps in step,
+is not something we take into account as Centered changes, so it may stop
+working at any point.
+[Where the records are kept](docs/personal-copy.md#where-the-records-are-kept)
+says more.
+
 ### What you need
 
-- An AI assistant that can **read and change files in a folder** and,
-  best of all, **run commands** there. Most coding assistants and desktop
-  assistant apps can. One that can may need a paid plan.
+- An AI assistant app that can **install plugins** and **run commands**
+  in a folder. One that can may need a paid plan.
 - **git** and **Python 3.9 or later** on the computer the assistant
   works on. Many already have both, and your assistant can check for
   you.
-- A place to keep your copy that is yours alone: your own machine, or a
-  **private** repository. A free GitHub account is enough, and you need
-  nothing else about GitHub. Not a folder that iCloud Drive, Dropbox,
-  OneDrive or Google Drive keeps in step: those can break it.
-  [Where the records are kept](docs/personal-copy.md#where-the-records-are-kept)
-  says more.
+- A free **GitHub** account. You need nothing else about GitHub: your
+  assistant makes the private repository for your records, or shows you
+  how.
 
-### Three steps
+### The recommended way: three steps
+
+1. **Add the plugin to your assistant's app.** It is published from
+   this repository, `four-corner-circle/centered`. In Claude Code, for
+   example, type these two lines:
+
+   ```
+   /plugin marketplace add four-corner-circle/centered
+   /plugin install centered@four-corner-circle
+   ```
+
+   Other apps that take plugins have their own way to add one from a
+   GitHub repository, and your assistant can tell you how in yours.
+2. **Open an empty folder with your assistant**, one that will hold
+   nothing but your records.
+3. **Say "Set me up."** Your assistant offers to make a private
+   repository on your GitHub for your records, and sets up there.
+
+### A copy of the template: three steps
+
+You need the same, except that your assistant needs only to **read and
+change files** in a folder, and best of all **run commands** there.
 
 1. **Make your own copy.** Signed in to GitHub, open
    [Centered on GitHub](https://github.com/four-corner-circle/centered):
@@ -81,28 +123,30 @@ full.
 
    Use **Use this template**, not the Fork button. A fork of Centered is
    public, so it is the wrong place for anything about you, and Centered
-   will not set up in one. You can also keep your copy only on your own
-   computer: press **Code**, then **Download ZIP**, unzip it, and open
-   that folder with your assistant.
+   will not set up in one.
 2. **Open your copy with your assistant**, the same way you would open
    any folder or repository with it.
 3. **Say "Set me up."** If your assistant doesn't seem to know what that
    means, say "Read AGENTS.md first."
 
+A copy of the template can move to the plugin later, once: ask your
+assistant to let the plugin carry Centered's skills.
+
 ### What happens then
 
-Your assistant checks that your copy is somewhere private. Then it tells
-you, once and briefly, what you are accepting: it is an AI and not a
-doctor, a lawyer or any other professional, it can be wrong, and you use
-Centered and keep your copy private at your own risk.
+Your assistant checks that your copy will be somewhere private. Then it
+tells you, once and briefly, what you are accepting: it is an AI and not
+a doctor, a lawyer or any other professional, it can be wrong, and you
+use Centered and keep your copy private at your own risk.
 [The terms](docs/at-your-own-risk.md) have all of it, and nothing is set
 up unless you say "I agree".
 
-It asks six short things: what to call the system, your full name (it
+It asks five short things: what to call the system, your full name (it
 goes on the note saved with each change), what to call you, what to call
-your assistant, whether skills should keep themselves up to date, and
-whether anything may be sent back to the people who make Centered. "ok" takes the usual answer for any of them,
-and every one can be changed later just by saying so.
+your assistant, and whether anything may be sent back to the people who
+make Centered. In a copy of the template it asks a sixth: whether its
+skills should keep themselves up to date. "ok" takes the usual answer
+for any of them, and every one can be changed later just by saying so.
 
 After that there is nothing to learn. You talk, and it keeps track.
 
@@ -128,32 +172,35 @@ everywhere.
 
 | Your assistant can | What works |
 |---|---|
-| Read and change files in your copy, and run commands | Everything. |
-| Read and change files, but not run commands | Your records are kept. Updates and the daily checkup are left out, and the assistant tells you so. |
+| Install plugins, read and change files, and run commands | Everything, the recommended way. |
+| Read and change files and run commands, but not install plugins | Everything, in a copy of the template. |
+| Read and change files, but not run commands | In a copy of the template, your records are kept. Updates and the daily checkup are left out, and the assistant tells you so. |
 | Only chat, with no way into your copy | Nothing can be kept, so the assistant should say so and stop. |
 
-Some assistants read `AGENTS.md` by themselves at the start of every
-conversation and find Centered without being told. If yours does not, it
-tells you the one line to begin with.
+The plugin tells your assistant where to begin, at the start of every
+conversation. In a copy of the template, some assistants read
+`AGENTS.md` by themselves and find Centered without being told. If
+yours does not, it tells you the one line to begin with.
 [The terms](docs/at-your-own-risk.md#which-assistant-and-which-device)
 say what this means for you.
 
 ### Later
 
-- **Change your mind** about any of the six answers by saying so.
-- **Do something differently.** The skills that come with Centered are
-  read-only and change only by update. Ask for what you want changed, and
-  it is made as a skill of your own that sits on top.
+- **Change your mind** about any of your answers by saying so.
+- **Do something differently.** The skills that come with Centered
+  change only by update. Ask for what you want changed, and it is made
+  as a skill of your own that sits on top.
 - **Say how you like things done.** "From now on, always…" is kept beside
   the skill it is about, and no update touches it.
 - **Use it from more than one place.** Wherever your assistant can open
   your copy, on your computer, your phone or in the daily checkup, all
-  of them work on the same copy. You are never asked to
-  save, commit or push.
-- **Leave.** Your copy is one repository and nothing is installed
-  anywhere else. Delete it, and it is gone. If the daily checkup was set
-  up, that is one scheduled task in your assistant app: say "stop
-  checking by yourself", or remove it there.
+  of them work on the same copy, through GitHub. With the plugin, add it
+  in each app you use. You are never asked to save, commit or push.
+- **Leave.** Your copy is one repository. Delete it, and remove the
+  plugin from your app, and it is gone; a copy of the template installs
+  nothing anywhere else. If the daily checkup was set up, that is one
+  scheduled task in your assistant app: say "stop checking by
+  yourself", or remove it there.
 
 ## Help make it better
 
@@ -164,9 +211,9 @@ your assistant does most of the work.
 ## How it works
 
 Centered is made of skills: small folders of instructions that an
-assistant picks up when what you are doing calls for them. Your copy
-holds every published skill from the start, and each stays out of the
-way until it is needed.
+assistant picks up when what you are doing calls for them. The plugin
+carries every published skill, or a copy of the template holds them
+itself, and each stays out of the way until it is needed.
 [How Centered works](docs/how-centered-works.md) explains the whole
 design for anyone who wants the details.
 

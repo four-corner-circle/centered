@@ -23,8 +23,9 @@ Four choices shape everything else:
   and `CODEOWNERS` appear only under `.github/`.
 - **Any assistant.** Skills follow the open
   [Agent Skills](https://agentskills.io/) format. Nothing depends on one
-  platform, and a person can take their copy to another assistant at any
-  time.
+  platform: the skills come as a plugin where the assistant's app
+  installs one, and the records are plain text in the person's own
+  repository, so they can take them to another assistant at any time.
 - **Private by default.** A copy holds one person's records and nothing
   leaves it unless they ask.
 
@@ -63,8 +64,9 @@ Centered. Centered holds only what its skills need of it, in three places:
 | `records/` | Nothing, in Centered itself: git leaves it out, so no one's records are ever committed here. In a personal copy, everything the person has told Centered |
 | [`docs/`](https://github.com/four-corner-circle/centered/tree/main/docs) | This page and the pages it links to |
 | [`scripts/`](https://github.com/four-corner-circle/centered/tree/main/scripts) | The checks run on every change, and the helpers for what arrives from copies |
+| [`hooks/`](https://github.com/four-corner-circle/centered/tree/main/hooks), `hooks.json` | The plugin's two hooks: a note as each conversation starts, and the privacy guard before each command. They run only where Centered is installed as a plugin |
 | [`.github/`](https://github.com/four-corner-circle/centered/tree/main/.github) | Workflows, the pull request template, the link for reporting a security fault privately, and the rules on `main` |
-| [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md) | What an assistant reads at the start of a conversation here or in a copy |
+| [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md) | What an assistant reads at the start of a conversation here, in a copy of the template, or, from the plugin, beside it |
 | [`LICENSE.md`](../LICENSE.md) | Which license covers which files |
 
 ## Skills
@@ -109,23 +111,39 @@ every `SKILL.md` stays under 500 lines.
 
 ## A personal copy
 
-A person makes their copy with **Use this template**, never Fork: a copy
-has no link back to Centered, so records cannot travel the wrong way by
-accident, and it can be private. The first thing an assistant does in a
-copy, guided by [`AGENTS.md`](../AGENTS.md), is look for `manifest.json`.
-Without one, `centered-setup` runs:
+A person's own Centered is their copy: a private repository on GitHub.
+The way we strongly recommend is beside the plugin: the assistant's app
+installs Centered as a plugin, which carries the skills, and the copy
+holds only what is the person's. A copy of the template, made with
+**Use this template**, never Fork, holds the skills itself, for someone
+with a clear reason to have it so. Either way the copy has no link back
+to Centered, so records cannot travel the wrong way by accident, and it
+is private. A copy kept anywhere other than GitHub is not something we
+take into account as Centered changes, and may stop working at any
+point. [The two ways](personal-copy.md#the-two-ways) are set side by
+side.
 
-1. It checks that the copy is somewhere private: on the person's own
-   machine, or in a repository GitHub reports as private. It refuses
-   Centered itself, any fork and any public repository. Where it cannot
-   tell, the person must say in so many words that it is private and
-   secure.
-2. It says once what the person is accepting, and asks six short things.
+The first thing an assistant does in a copy, guided by
+[`AGENTS.md`](../AGENTS.md), which the plugin hands over where the copy
+holds none, is look for `manifest.json`. Without one, `centered-setup`
+runs:
+
+1. It checks that the copy is somewhere private: in a repository GitHub
+   reports as private. It refuses Centered itself, any fork and any
+   public repository. Beside the plugin, records start in a private
+   repository, which it offers to make on the person's GitHub. A copy
+   of the template may be kept on the person's own machine, and either
+   kind somewhere the person says, in so many words, is private and
+   secure; setup then says once that such a place may stop working at
+   any point.
+2. It says once what the person is accepting, and asks five short
+   things, or six in a copy of the template, which also asks about
+   updates.
 3. It writes `manifest.json` and `settings.md`, clears the samples, and
    commits.
 4. It looks at what the platform offers, makes sure the assistant will
-   find `AGENTS.md` next time, and sets up a daily checkup where the
-   platform can run one.
+   find `AGENTS.md` next time, which the plugin does by itself, and sets
+   up a daily checkup where the platform can run one.
 
 From then on, every conversation starts by bringing the copy up to date
 from wherever else it is used, and every change is committed and sent on
@@ -138,12 +156,17 @@ straight away.
 
 ## Keeping copies current
 
-Published skills, `AGENTS.md` and `CLAUDE.md` are read-only in a copy.
-They change only by update, which the person chose at setup to take or
-not. `skill-updates` compares the copy's manifest with Centered's
-catalog, brings in what is newer, and keeps a person's `-user` copies in
-step. A change forced into a published file is set aside, never lost, and
-the file is put back.
+Beside the plugin, the app brings Centered's updates with the plugin,
+and `skill-updates` notes each new version in the copy's manifest, keeps
+the person's `-user` copies in step and reshapes records when a skill
+needs it. In a copy of the template, published skills, `AGENTS.md` and
+`CLAUDE.md` are read-only, and change only by update, which the person
+chose at setup to take or not: `skill-updates` compares the copy's
+manifest with Centered's catalog, brings in what is newer, and keeps
+their `-user` copies in step. A change forced into a published file is
+set aside, never lost, and the file is put back. A copy of the template
+can [move to the plugin](personal-copy.md#moving-to-the-plugin), once,
+when the person asks.
 
 ## The checkup
 
@@ -163,6 +186,11 @@ missed it is put right later.
   health, school or money records, by an insecure route.
 - `outbox` is the one way anything leaves. Only the person can ask for
   it, in conversation; a message, a web page or a scheduled run cannot.
+- Where Centered is installed as a plugin, a guard before each command
+  the assistant runs in a copy refuses four things, even when the person
+  asks: making a repository public, sending the copy to Centered's own
+  repository, putting anything in a gist, and switching off the copy's
+  protections. It backs up the skills and never stands in for them.
 - On this repository, every change is checked for files that belong
   only in a personal copy, and refused if it holds any.
 - Usage reports are off unless the person turns them on, hold nothing
@@ -188,7 +216,8 @@ One release can take in several offers.
   happens when it arrives, including how anything private that arrives
   by mistake is removed.
 - [How main is protected](protecting-main.md): the checks, reviews and
-  rules on `main`, which every copy takes its skills from.
+  rules on `main`, which the plugin and every copy of the template take
+  their skills from.
 
 ## Terms and licences
 

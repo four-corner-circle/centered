@@ -59,7 +59,7 @@ yes, so that you can decide. The one below is invented.
 | Part | In plain words |
 |---|---|
 | `period` | The first and last month it covers. Never a day or a time. |
-| `installed` | The skills that come with Centered that your copy has, with their versions. |
+| `installed` | The skills that come with Centered that your copy uses, with their versions. |
 | `used` | How many times each of those skills shaped a change to your copy. A number, and nothing about what the change was. |
 | `user_skills` | How many skills of your own you have, and how many changes they shaped. Two numbers. Never their names or what they do. |
 | `faults` | What the routine checkup had to put right: which skill, and what kind of slip. A fault in a skill of your own is listed only as "user skill". |

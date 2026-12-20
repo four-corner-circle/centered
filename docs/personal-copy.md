@@ -1,34 +1,55 @@
 # What a personal copy holds
 
 A personal copy of Centered is a private git repository that belongs to one
-person. It becomes theirs when the `centered-setup` skill has run, and it
-has one of two shapes:
+person, kept on GitHub. It becomes theirs when the `centered-setup` skill
+has run. There are two ways to have one:
 
+- **Beside the plugin**, the way we strongly recommend. The assistant's
+  app installs Centered as a plugin, which carries Centered's skills and
+  brings their updates. The copy holds only what is the person's:
+  `records/`, `settings.md`, `manifest.json`, any skills of their own,
+  and the folders that skills write for them. See
+  [Where a plugin carries the skills](#where-a-plugin-carries-the-skills).
 - **A copy of the template.** It starts as a copy of
   `four-corner-circle/centered`, holds Centered's skills itself and keeps
-  them up to date itself. Any assistant that can read its files can use
-  it.
-- **A copy beside a plugin.** Where the assistant's app installs Centered
-  as a plugin, the plugin carries Centered's skills and the app brings
-  their updates. The copy holds only what is the person's: `records/`,
-  `settings.md`, `manifest.json`, any skills of their own, and the folders
-  that skills write for them. See
-  [Where a plugin carries the skills](#where-a-plugin-carries-the-skills).
+  them up to date itself. It is a full way to use Centered, not an older
+  one, for someone with a clear reason to have it so who knows how the
+  two differ. It can [move to the plugin](#moving-to-the-plugin) later,
+  once.
 
-A copy of the template can [move to the plugin](#moving-to-the-plugin)
-later, once. The table is of a copy of the template; beside a plugin, the
-rows that say so do not apply.
+## The two ways
+
+| | Beside the plugin (recommended) | A copy of the template |
+|---|---|---|
+| Centered's skills | In the plugin, installed in the assistant's app | In the copy, under `skills/` |
+| Updates | The app brings them with the plugin. Its settings for plugins say when. | The copy fetches them itself, if the person chose that at setup |
+| What the copy holds | Only the person's own files | All of Centered, and the person's own files |
+| Which assistant | One whose app can install the plugin. A copy opened anywhere the plugin is not installed finds none of Centered's skills | Any that can read and change files in a folder, best of all one that can run commands |
+| From more than one app | The plugin is added in each | Any assistant that opens the copy |
+| The privacy guard before each command | Yes | Only where the plugin is installed too. The skills keep the copy private either way |
+| How it starts | Setup, in an empty folder, makes a private repository on GitHub or uses one the person made | "Use this template" on GitHub, set to Private, then setup |
+| Setup asks | Five things | Six: the sixth is whether skills keep themselves up to date |
+| Later | It stays as it is | It can move to the plugin, once, when the person asks |
+
+Either way, the copy is kept in a private repository on GitHub, where
+Centered is made and tested. See
+[Where the records are kept](#where-the-records-are-kept).
+
+## What a copy holds
+
+The table lists what a copy can hold. A row that says so is only in a
+copy of the template.
 
 | Path | What it is | Who changes it |
 |---|---|---|
-| `AGENTS.md`, `CLAUDE.md` | What an assistant reads at the start of a conversation: whether the copy is set up, and how to find the skills. `CLAUDE.md` only points to `AGENTS.md`. Not in a copy beside a plugin: the plugin's are read. | Updates only, like a published skill. They are read-only in the copy. |
-| `INSTALL.md` | Retired. Setup is in `centered-setup`, and the person's half is the front page of Centered. A copy set up before may still have it: the checkup removes it. | The checkup, once. |
-| `AGENTS-user.md` | Retired. A copy set up before may still have it: the checkup moves each line to a preference beside the skill it is about (`plain-text-records-user-pref` for how the person wants to be worked with in general), and removes it. | The checkup, once. |
-| `manifest.json` | The skills installed in this copy, and the pages that come with it. Its presence marks a copy that has been set up. A copy that loses it gets it back from its history, at setup. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
+| `AGENTS.md`, `CLAUDE.md` | What an assistant reads at the start of a conversation: whether the copy is set up, and how to find the skills. `CLAUDE.md` only points to `AGENTS.md`. Only in a copy of the template: beside the plugin, the plugin's are read. | Updates only, like a published skill. They are read-only in the copy. |
+| `INSTALL.md` | Retired. Setup is in `centered-setup`, and the person's half is the front page of Centered. A copy of the template set up before may still have it: the checkup removes it. | The checkup, once. |
+| `AGENTS-user.md` | Retired. A copy of the template set up before may still have it: the checkup moves each line to a preference beside the skill it is about (`plain-text-records-user-pref` for how the person wants to be worked with in general), and removes it. | The checkup, once. |
+| `manifest.json` | The skills in use in this copy, the plugin that carries them where there is one, and in a copy of the template the pages that come with it. Its presence marks a copy that has been set up. A copy that loses it gets it back from its history, at setup. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
 | `settings.md` | The person's choices. | Setup, and the person, by asking. |
-| `catalogs/` | `centered.json`, the latest list of published skills this copy has seen. It is how a copy can tell what has been published since. Not beside a plugin: the plugin's own list serves. | The `skill-updates` skill. |
+| `catalogs/` | `centered.json`, the latest list of published skills this copy has seen. It is how a copy can tell what has been published since. Only in a copy of the template: beside the plugin, the plugin's own list serves. | The `skill-updates` skill. |
 | `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. It is how Centered avoids building what is already there. It never leaves the copy. | The `native-skill-discovery` skill. |
-| `skills/` | The skills themselves: every published skill from the start, those published since as updates bring them, and the person's own user skills. Every skill but a user skill is read-only. Beside a plugin, only the person's own. | Updates, and the person's own user skills. |
+| `skills/` | Beside the plugin, only the person's own user skills. In a copy of the template, every published skill from the start as well, and those published since as updates bring them; every skill but a user skill is read-only there. | Updates, and the person's own user skills. |
 | `records/` | Everything the person has told Centered. Before setup, git leaves it out, and while the person is trying Centered it holds the invented samples; setup clears them, and from then on git keeps it. | The person, by talking. |
 | `set-aside/` | Present only if a published skill, or one of the pages that come with the copy, was changed by hand: one plain file for each such change, showing what was changed, kept when the skill or page was put back as published. A file leaves once the change has become a skill or a standing instruction of the person's own, or they say it does not matter. | The `skill-updates` skill. |
 | `outbox/` | Present only while something is queued for the people who make Centered: a fault in a skill, an idea, a comment, or a change the person made to a published skill. One plain file for each, holding exactly what will be posted and nothing from their records. A file is here only once the person has seen it and said yes, and leaves when it is posted. Drafts are in `reports/drafts/`, what went is in `reports/sent/` with where it is, and what they decided against is in `reports/not-sent/`. [`issues.md`](issues.md) has the whole path. | The `outbox` skill, and `skill-updates` for an offered change. |
@@ -111,15 +132,16 @@ question the person was asked at setup, and the page opens by saying how
 to change something: ask, or change the word after the colon.
 
 ```
-## Shall skills keep themselves up to date?
+## May a short summary go back to the people who make Centered?
 
-Skills are the small sets of instructions Centered works from. They get
-better over time, and new ones are published.
+It says which skills were used and where one fell short, so they can be
+improved. It never holds your records, names or words, and you keep a
+copy of anything sent. docs/usage-report.md shows an example.
 
-- on: improvements and new skills arrive by themselves, quietly
-- off: this copy stays exactly as it is until you say otherwise
+- on: a summary may be made now and then
+- off: nothing leaves
 
-updates: on
+telemetry: off
 ```
 
 What the page says is always honoured. A list is written with commas
@@ -127,10 +149,10 @@ between its parts.
 
 | Setting | Values | Meaning |
 |---|---|---|
-| `updates` | `on`, `off` | Whether newer versions of skills, and skills published since the copy was made, may arrive. `off` freezes the copy as it is. Not written where a plugin carries the skills: the app brings their updates, and the page says so in place of this choice. |
+| `updates` | `on`, `off` | Only in a copy of the template. Whether newer versions of skills, and skills published since the copy was made, may arrive. `off` freezes the copy as it is. Beside the plugin, the app brings their updates, and the page says so in place of this choice. |
 | `telemetry` | `on`, `off` | Whether improvement reports may be made for the people who make Centered: which skills were used, what checkups put right, and what changed in the platform. Nothing from the records is in one. It is `off` unless the person turns it on. |
 | `time_zone` | A time zone's name, such as `Europe/London` | Optional. Where the person's days are, so dates and times come out right on a machine whose clock is set to another zone, such as a cloud session. Centered keeps it without asking once it is plain, and it follows them when they move or travel. Empty: the machine's own clock. |
-| `privacy` | `local`, `checked`, `attested` | Not a choice. How it was established that the copy is private: it has no remote, GitHub reports it private, or the person has said so. Centered writes it, and looks again whenever where the copy is kept changes. |
+| `privacy` | `local`, `checked`, `attested` | Not a choice. How it was established that the copy is private: it has no remote, GitHub reports it private, or the person has said so. Centered writes it, and looks again whenever where the copy is kept changes. See [Where the records are kept](#where-the-records-are-kept). |
 | `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop. Absent where no platform could. |
 | `checkup_on` | A list of platform names | Optional. The platforms that hold a scheduled task for this copy, by the names used in `catalogs/native.json`. |
 | `nudges` | `auto`, `off`, `light`, `usual`, `more` | Optional. How much Centered may speak first, for every kind of nudge. `auto`, also when absent: Centered looks after the level, easing off when a nudge grates and coming back lightly after a rest. `off`: no nudge, ever. `light`: about one a fortnight at most. `usual`: about one a week. `more`: one every few days. A fixed value is always honoured as it stands. |
@@ -144,7 +166,7 @@ and changed.
 
 A person may use their copy from a phone, a computer and a task that
 runs by itself. Each place has the files to itself, and they meet at the
-copy's remote. Two rules keep them in step, and both are the
+copy's repository on GitHub, its remote. Two rules keep them in step, and both are the
 assistant's to follow, never the person's:
 
 - **Pull first.** Every conversation starts by bringing in what other
@@ -175,23 +197,28 @@ looked at again before anything is sent there, as at setup. The
 ## Where the records are kept
 
 A copy is a git repository, and its records go only where git sends
-them. It can be kept in three places:
+them. Centered is made and tested with a copy kept in a **private
+repository on GitHub**, either way it is had. GitHub can say that the
+repository is private (`checked`), the copy's history is safe if a
+computer is lost, and the copy can be used from more than one place.
 
-| Where | A copy of the template | A copy beside a plugin | How Centered knows it is private |
-|---|---|---|---|
-| On one computer only, with no remote | Yes | No: beside a plugin, records start in a private repository | There is nowhere else for them to go (`local`) |
-| A private repository on GitHub | Yes | Yes | GitHub says so (`checked`) |
-| A drive the person owns, such as a USB drive or a home server, or a private repository somewhere other than GitHub | Yes | Yes | The person says it is private and secure (`attested`) |
+Anywhere else is **not something we take into account as Centered
+changes, so it may stop working at any point**:
 
-A copy on one computer only is lost with that computer, and can be used
-from nowhere else. One that is kept somewhere private as well can be
-used from more than one place, as above, and its history is safe if a
-computer is not.
+| Where | What happens |
+|---|---|
+| On one computer only, with no remote | A copy of the template can be set up there (`local`). Beside the plugin, setup asks for a private repository first. The copy is lost with that computer, and can be used from nowhere else. |
+| A drive the person owns, such as a USB drive or a home server, or a private repository with another host | Setup goes ahead once the person has said, in so many words, that it is private and secure (`attested`). |
 
-**Not in a sync folder.** A folder that iCloud Drive, Dropbox, OneDrive
-or Google Drive keeps in step is no place for a copy. Such a service
-copies each file on its own, so when two places change the copy before
-it has caught up, git's own files in it can end up mixed, and the
+Setup says so once, when such a place is chosen, or when a copy is kept
+somewhere new, and offers to keep the copy on GitHub instead. Where it
+is kept stays the person's choice, and they are not asked about it
+again.
+
+**Never in a sync folder.** A folder that iCloud Drive, Dropbox,
+OneDrive or Google Drive keeps in step is no place for a copy. Such a
+service copies each file on its own, so when two places change the copy
+before it has caught up, git's own files in it can end up mixed, and the
 repository broken. And a folder there is easily shared, or linked to,
 in ways that Centered cannot see or check. Keep the copy in a folder of
 its own outside them, and let git carry it between places, through its
@@ -213,11 +240,12 @@ describes, and `settings.md` says where updates come from in place of
 the choice. The move is one commit, and the history keeps everything as
 it was.
 
-It goes ahead only where records beside a plugin are kept: a private
-repository, or a place the person has said is private and secure. A
-copy on one computer only is given a private repository first. The move
-also waits while anything is not committed, and while the plugin the app
-has is a major version behind a skill the copy uses.
+It goes ahead only where records beside the plugin are kept: a private
+repository on GitHub, or, though it is not recommended, another place the
+person has said is private and secure. A copy on one computer only is
+given a private repository on GitHub first. The move also waits while
+anything is not committed, and while the plugin the app has is a major
+version behind a skill the copy uses.
 
 From then on, the copy works wherever the plugin is installed. A copy
 used from more than one place brings the move in at each place with its
@@ -257,16 +285,18 @@ Claude's apps read and in the portable Agent Plugins format:
 
 ## What a personal copy is not
 
-- **Not a fork.** A fork of a public repository is public. Make a copy
-  instead: on GitHub, "Use this template", set to Private.
+- **Not a fork.** A fork of a public repository is public. Beside the
+  plugin, setup makes a private repository; a copy of the template is
+  made on GitHub with "Use this template", set to Private.
 - **Not public.** Everything in `records/` is private. Setup will not write
   records anywhere it cannot establish as private.
 - **Not in a sync folder.** See
   [Where the records are kept](#where-the-records-are-kept).
-- **Not a place to edit published skills.** Published skills, of every
-  kind but `user`, are read-only and change only by update. Setup and
-  every update take write permission away from their files, so that a slip
-  cannot change one. If a change is forced into one anyway, the next update keeps what
+- **Not a place to edit published skills.** Beside the plugin, they are
+  not in the copy at all. In a copy of the template, published skills,
+  of every kind but `user`, are read-only and change only by update.
+  Setup and every update take write permission away from their files, so
+  that a slip cannot change one. If a change is forced into one anyway, the next update keeps what
   was changed in `set-aside/`, puts the skill back as published, and the
   person is asked what they wanted and offered a skill of their own that
   does it. A personal variation is a user skill: a small one that adds

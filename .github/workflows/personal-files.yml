@@ -63,6 +63,7 @@ jobs:
           3. If something private was public even briefly, tell us in the
              pull request and we will help you have it removed for good.
 
-          Your own Centered belongs in a private copy made with
-          "Use this template", never in a fork.
+          Your own Centered belongs in a private repository of your own
+          on GitHub, beside the plugin or made with "Use this template",
+          never in a fork.
           EOF

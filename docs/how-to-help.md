@@ -33,8 +33,8 @@ and it will know what you mean.
 |---|---|
 | **Skill** | A small folder of instructions your assistant picks up when what you are doing calls for it. |
 | **Records** | What Centered keeps about your life, as plain text. A skill says how to keep them. A skill is never a record, and holds nothing private. |
-| **Copy** | Your own private Centered. Everything personal lives there and nowhere else. |
-| **Published** | A skill that comes with Centered and reaches every copy. |
+| **Copy** | Your own private Centered, in a private repository on GitHub. Everything personal lives there and nowhere else. With the plugin, the way we recommend, it holds only what is yours: your records, your settings and any skills of your own. |
+| **Published** | A skill that comes with Centered, for everyone who uses it. |
 | **Draft** | A skill still being worked out. It says what is settled and what is still open. |
 
 A skill is one of five kinds. When more than one could apply, the kind
