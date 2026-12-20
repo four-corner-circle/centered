@@ -163,8 +163,12 @@ answer.
    out `evals/`, since sample data made in a copy is where a real
    detail slips in most easily. Write its tests on the branch, with
    invented data, run them in a sample copy and read what comes out.
-6. **Settle the name and the kind on the branch.** In a set, each skill
-   is decided on its own: one that adds to another can only be taken in
+6. **Settle the kind on the branch, and keep the name.** A skill taken
+   in keeps the name it has on the branch, the one it was offered as:
+   the copy it came from looks for its id under that name alone. Under
+   another name it is never found, and the person's own version carries
+   on beside the published one. In a set, each skill is decided on its
+   own: one that adds to another can only be taken in
    with it, or after it. Drop from the branch what is not taken in, and
    say why in the answer. Leave the version and the catalog alone for
    now. While the pull request is a draft,
@@ -191,7 +195,7 @@ answer.
      as long as their changes merge cleanly: each id goes in the list,
      with a move page of its own;
    - if what is published differs in shape from what was offered (a
-     field renamed, records in another folder, another name), write the
+     field renamed, records in another folder), write the
      one-time move for the copy it came from in
      `skills/NAME/references/moves/ID.md`, where `ID` is the first 12
      characters after `sha256:` in the offer id. Say, step by step, how
