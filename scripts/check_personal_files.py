@@ -21,7 +21,10 @@ git tracks and reports anything that belongs only in a personal copy:
     settings.md, AGENTS-user.md, trying.md;
   - anything under reports/, outbox/ or set-aside/;
   - a person's own skill: one marked "centered-type: user", or in a folder
-    whose name ends in -user or -user-pref.
+    whose name ends in -user or -user-pref;
+  - the commands a copy writes from its list of skills, so that each can be
+    called by its name: anything under .claude/commands/centered/ or
+    .agents/skills/.
 
     check_personal_files.py              check the repository this file is in
     check_personal_files.py --root DIR   check the repository at DIR
@@ -47,6 +50,7 @@ from pathlib import Path
 
 TOP_PAGES = {"manifest.json", "settings.md", "AGENTS-user.md", "trying.md"}
 TOP_FOLDERS = {"reports", "outbox", "set-aside"}
+COMMAND_FOLDERS = (".claude/commands/centered/", ".agents/skills/")
 SAMPLES = "records-sample"
 SAMPLES_PAGES = {"records-sample/README.md"}
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILINE)
@@ -60,6 +64,7 @@ WHY = {
     "top-page": "a page that only a personal copy has",
     "top-folder": "a file in a folder that only a personal copy has",
     "own-skill": "a person's own skill",
+    "command": "a command a personal copy writes from its own list of skills",
 }
 
 
@@ -119,6 +124,8 @@ def check(root: Path) -> list[dict]:
                     add(path, "record")
             else:
                 add(path, "record-kind")
+        elif path.startswith(COMMAND_FOLDERS):
+            add(path, "command")
         elif any(p.endswith(("-user", "-user-pref")) for p in parts[:-1]):
             add(path, "own-skill")
         elif parts[-1] == "SKILL.md":
