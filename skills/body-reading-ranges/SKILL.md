@@ -3,7 +3,7 @@ name: body-reading-ranges
 description: Adds a person's own usual range to the body-readings skill, worked out from their history, so that a reading can be placed against what is normal for them. Use this skill when the person asks whether a reading is high or low for them, what their usual or baseline is, how a reading has been trending or how this week compares, and, once it is installed, to say in a few words where a new HRV reading sits whenever they give one. It compares like with like, uses neutral words and gives no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
   centered-enhances: body-readings
 ---
@@ -20,7 +20,7 @@ first.
 Run the script. Always pass the person's own date:
 
 ```bash
-python3 skills/body-reading-ranges/scripts/usual_range.py --reading hrv --on 2026-12-15
+python3 scripts/usual_range.py --reading hrv --on 2026-12-15
 ```
 
 It looks back 60 days and keeps kinds and sources apart, because only

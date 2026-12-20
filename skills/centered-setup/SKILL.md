@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when there is no manifest.json at the top of the repository, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.24.0"
+  version: "0.24.1"
   centered-type: core
 ---
 
@@ -29,7 +29,7 @@ hand-over, that updates and the regular checkup are left out here.
 ## 1. Look at where the copy lives
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py look
+python3 scripts/setup_copy.py look
 ```
 
 It prints what kind of place this is, and the `name` of the repository
@@ -79,7 +79,7 @@ adding `--attested` when the kind was `unknown` and they have said it is
 private and secure:
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py restore
+python3 scripts/setup_copy.py restore
 ```
 
 It looks again, and puts back `manifest.json`, and `settings.md` if that
@@ -207,7 +207,7 @@ extra question is a reason to put this off.
 If the folder is not a git repository yet, run `git init -b main` first.
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py start --accepted --updates on --telemetry off \
+python3 scripts/setup_copy.py start --accepted --updates on --telemetry off \
   --system-name "My Harbor" --full-name "Rowan E. Hale" --called "Rowan" --agent-name "Sol" \
   --time-zone "Europe/London"
 ```
@@ -271,7 +271,7 @@ on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.24.0
+Skill: centered-setup 0.24.1
 
 <their full name>, assisted by <your name>
 ```
@@ -287,7 +287,7 @@ If the copy has a remote, `look` has just found it private, so send the
 commit there now, without asking:
 
 ```bash
-python3 skills/plain-text-records/scripts/sync_copy.py push
+python3 ../plain-text-records/scripts/sync_copy.py push
 ```
 
 From here on every commit is sent the same way, as `plain-text-records`
@@ -391,7 +391,7 @@ as the table at the top of this skill does.
   nothing.
 
   ```bash
-  python3 skills/centered-setup/scripts/setup_copy.py moved
+  python3 scripts/setup_copy.py moved
   ```
 
 - **`unknown`.** Nothing can show whether the new place is private. Go

@@ -30,12 +30,12 @@ checkup: daily
 checkup_on: example-desktop-app
 ```
 
-Change a line with `python3 skills/centered-setup/scripts/setup_copy.py set checkup daily`, or by hand, leaving the rest of the page as it is.
+Change a line with `python3 ../centered-setup/scripts/setup_copy.py set checkup daily`, or by hand, leaving the rest of the page as it is.
 
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.18.0
+Skill: system-checkup 0.20.3
 
 <their full name>, assisted by <your name>
 ```

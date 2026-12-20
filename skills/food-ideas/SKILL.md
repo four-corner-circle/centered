@@ -3,7 +3,7 @@ name: food-ideas
 description: Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. Use this skill when the person asks what they should eat or what to have for a meal, asks what they should be aiming for each day or how much they have left today, or sets or changes a target themselves. Targets start as a suggestion worked out from their height, weight, age and how active they say they are, and are theirs to change. It never calls a day over or under and never brings up food unasked.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: interest
   centered-enhances: food
 ---
@@ -68,7 +68,7 @@ Then run the script, with their height in centimetres and weight in
 kilograms:
 
 ```bash
-python3 skills/food-ideas/scripts/targets.py --height-cm 170 --weight-kg 73.8 \
+python3 scripts/targets.py --height-cm 170 --weight-kg 73.8 \
     --born 1988-05-20 --sex female --activity light --on 2026-12-15
 ```
 
@@ -106,7 +106,7 @@ Do not rework targets because a weight changed. They will ask.
 Gather what there is. None of it is required:
 
 - **Targets and today so far.** If `food-numbers` is installed, run
-  `python3 skills/food-numbers/scripts/food_totals.py --from <today> --targets`.
+  `python3 ../food-numbers/scripts/food_totals.py --from <today> --targets`.
 - **What is probably in the house.** If `groceries-at-home` is installed,
   run its `at_home.py`. Otherwise read the last trip or two in the
   groceries log, if there is one.

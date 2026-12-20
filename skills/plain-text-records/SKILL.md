@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.9.2"
+  version: "1.9.3"
   centered-type: core
 ---
 
@@ -366,7 +366,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.9.2
+Skill: plain-text-records 1.9.3
 
 Rowan E. Hale, assisted by EF
 ```
@@ -424,7 +424,7 @@ records or writes over newer ones:
   conversation is picked up after hours away:
 
   ```bash
-  python3 skills/plain-text-records/scripts/sync_copy.py pull
+  python3 scripts/sync_copy.py pull
   ```
 
 - **After committing**, the same script with `push`. A turn that made

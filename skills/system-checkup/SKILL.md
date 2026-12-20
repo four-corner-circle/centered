@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.20.2"
+  version: "0.20.3"
   centered-type: core
 ---
 
@@ -36,8 +36,8 @@ came to say. A checkup can always wait.
 ## 1. Is the copy still safe, and its skills whole
 
 ```bash
-python3 skills/centered-setup/scripts/setup_copy.py look
-python3 skills/skill-updates/scripts/skill_sync.py check
+python3 ../centered-setup/scripts/setup_copy.py look
+python3 ../skill-updates/scripts/skill_sync.py check
 ```
 
 If `look` says the copy is no longer private, stop here and follow
@@ -54,7 +54,7 @@ Centered moves on, and a skill of the person's own can come to say less
 than it did, or nothing Centered does not. Look each over:
 
 ```bash
-python3 skills/skill-updates/scripts/skill_sync.py own
+python3 ../skill-updates/scripts/skill_sync.py own
 ```
 
 | In an entry | What to do |
@@ -81,7 +81,7 @@ keep a question.
 ## 2. The faults a program can see
 
 ```bash
-python3 skills/system-checkup/scripts/checkup.py
+python3 scripts/checkup.py
 ```
 
 It changes nothing. It prints `faults`, each with a `check`, a `path` and
@@ -206,7 +206,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.20.2
+Skill: system-checkup 0.20.3
 
 <their full name>, assisted by <your name>
 ```
@@ -328,7 +328,7 @@ Nobody is there. The run looks, mends and leaves.
 
 1. **Pull first.** Bring the copy up to date before looking at
    anything, as `AGENTS.md` and `plain-text-records` say:
-   `python3 skills/plain-text-records/scripts/sync_copy.py pull`. The
+   `python3 ../plain-text-records/scripts/sync_copy.py pull`. The
    person may have recorded things from another place since this one
    last ran. Where "Keeping in step" would have you tell the person
    something, keep a question instead, or say nothing.

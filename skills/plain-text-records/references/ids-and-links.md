@@ -14,7 +14,7 @@ hyphens, taken from the plain name of the thing.
   course, without asking and without making the person explain:
 
   ```bash
-  python3 skills/plain-text-records/scripts/change_id.py rename personhood/people/sam-garden-club sam-whitfield
+  python3 scripts/change_id.py rename personhood/people/sam-garden-club sam-whitfield
   ```
 
   It moves the file and every link to it. Never do this by hand.

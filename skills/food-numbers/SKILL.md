@@ -3,7 +3,7 @@ name: food-numbers
 description: Adds numbers to the food skill - calories, protein, carbohydrate and fat for what the person eats, and a small table of the foods they eat often so that the same food counts the same every time. Use this skill when the person asks to count or track calories or macros, asks how many calories or how much protein something had or what a day or a week adds up to, gives numbers from a label or packet, or corrects a number. Estimates are marked as estimates and are replaced when better numbers arrive. It never calls a total over, under, good or bad.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
   centered-enhances: food
 ---
@@ -102,8 +102,8 @@ An estimate never replaces a label or their own figure.
 Never add up in your head. Run the script and say what it says:
 
 ```bash
-python3 skills/food-numbers/scripts/food_totals.py --from 2026-12-15
-python3 skills/food-numbers/scripts/food_totals.py --from 2026-12-09 --to 2026-12-15
+python3 scripts/food_totals.py --from 2026-12-15
+python3 scripts/food_totals.py --from 2026-12-09 --to 2026-12-15
 ```
 
 Always pass the day, taken from the person's own date. The script prints
