@@ -325,6 +325,12 @@ Scripts are Python. A script:
 - when it lists kinds of skill, lists every published kind, with `user`
   or without it, so that no kind is left out when one is added.
   `scripts/build_catalog.py` finds every such list;
+- uses only the fields of `manifest.json` that
+  [The catalog and the manifest](catalog-and-manifest.md#the-manifest)
+  describes. A script that needs a new one adds it there in the same
+  change. `scripts/build_catalog.py` checks that every field a script
+  uses at the top of `manifest.json` is described, and that every field
+  described is used;
 - starts with the license notice shown in [`LICENSE.md`](../LICENSE.md).
 
 ## Test prompts

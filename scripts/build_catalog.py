@@ -74,6 +74,13 @@ FROM_THE_TOP = re.compile(r"(?<![\w./-])skills/([a-z0-9-]+)/scripts/")
 NAMED_SCRIPT = re.compile(r"(?<![\w./-])((?:\.\./[a-z0-9-]+/)?scripts/[A-Za-z0-9_.-]+\.py)")
 # A Skill: line in an example, as an assistant copies it into a commit.
 EXAMPLE_SKILL_LINE = re.compile(r"^\s*Skill: ([a-z0-9-]+) (\S+)\s*$")
+# A key a script reads or writes at the top of manifest.json, and the page
+# that describes every one of them.
+MANIFEST_KEY = (
+    re.compile(r'\bmanifest(?:\[|\.(?:get|setdefault|pop)\()\s*"([a-z_]+)"'),
+    re.compile(r'"manifest\.json"\)\)?\.read_(?:text|bytes)\([^()]*\)\)\.get\(\s*"([a-z_]+)"'),
+)
+MANIFEST_PAGE = "docs/catalog-and-manifest.md"
 ALLOWED_FRONTMATTER = {
     "name",
     "description",
@@ -174,6 +181,29 @@ def kind_lists(root: Path) -> list[tuple[str, str, set]]:
                 if isinstance(target, ast.Name):
                     found.append((path.relative_to(root).as_posix(), target.id, words))
     return found
+
+
+def manifest_keys(root: Path) -> tuple[set[str], dict[str, str]]:
+    """The fields of manifest.json its page describes, and where scripts use each top-level one.
+
+    The page's table of fields is under "## The manifest". A script uses a key
+    when it reads or writes it on a value named manifest, or straight from
+    the file as it reads it.
+    """
+    described: set[str] = set()
+    page = root / MANIFEST_PAGE
+    text = page.read_text(encoding="utf-8") if page.is_file() else ""
+    section = text.partition("\n## The manifest\n")[2].split("\n## ")[0]
+    for line in section.splitlines():
+        if line.startswith("| `"):
+            described |= set(re.findall(r"`([a-z_]+)`", line.split("|")[1]))
+    used: dict[str, str] = {}
+    for path in sorted(root.glob("skills/*/scripts/*.py")) + sorted(root.glob("scripts/*.py")):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for pattern in MANIFEST_KEY:
+                for key in pattern.findall(line):
+                    used.setdefault(key, f"{path.relative_to(root).as_posix()}, line {number}")
+    return described, used
 
 
 def article(word: str) -> str:
@@ -476,6 +506,15 @@ def main() -> int:
                 faults.append(f"{script.relative_to(root).as_posix()}: it runs a script of {name} without "
                               f"looking in manifest.json for whether the person has {name}, as docs/skills.md "
                               f"says under Scripts")
+    # Every field of manifest.json that a script uses is described on its
+    # page, and every field described there is one a script uses.
+    described, used = manifest_keys(root)
+    faults += [f"{place}: it uses '{key}' in manifest.json, which {MANIFEST_PAGE} does not describe"
+               for key, place in sorted(used.items()) if key not in described]
+    scripts = "\n".join(path.read_text(encoding="utf-8")
+                        for path in [*root.glob("skills/*/scripts/*.py"), *root.glob("scripts/*.py")])
+    faults += [f"{MANIFEST_PAGE}: it describes '{key}' in manifest.json, which no script uses"
+               for key in sorted(described) if f'"{key}"' not in scripts]
     for fault in faults:
         print(fault, file=sys.stderr)
     if faults:
