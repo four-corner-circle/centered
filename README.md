@@ -101,8 +101,12 @@ says more.
    /plugin install centered@four-corner-circle
    ```
 
-   Other apps that take plugins have their own way to add one from a
-   GitHub repository, and your assistant can tell you how in yours.
+   Then type `/plugin`, open **Marketplaces**, choose
+   **four-corner-circle** and turn on auto-update, so that Centered's
+   updates arrive by themselves: Claude Code leaves that off for a
+   marketplace like this one until you turn it on. Other apps that take
+   plugins have their own way to add one from a GitHub repository and
+   keep it up to date, and your assistant can tell you how in yours.
 2. **Open an empty folder with your assistant**, one that will hold
    nothing but your records.
 3. **Say "Set me up."** Your assistant offers to make a private

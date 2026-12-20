@@ -344,6 +344,12 @@ Scripts are Python. A script:
   `user` or without it, so that no kind is left out when one is added.
   `scripts/build_catalog.py` checks every list of kinds that names
   `core`;
+- names the kinds that join a person's list beside the plugin only when
+  one is wanted, where it needs them, as `WHEN_WANTED`: `interest` and
+  `shared`. The plugin's entry in `.claude-plugin/marketplace.json` lists
+  the skills of every other published kind, which an app loads as soon
+  as the plugin is installed. `scripts/build_catalog.py` writes that list
+  and checks every `WHEN_WANTED`;
 - uses only the fields of `manifest.json` that
   [The catalog and the manifest](catalog-and-manifest.md#the-manifest)
   describes. A script that needs a new one adds it there in the same

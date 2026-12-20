@@ -13,7 +13,10 @@
 /skills/privacy-guard/          @chleggett
 /skills/skill-updates/          @chleggett
 
-# The plugin's hooks, which start each conversation and guard privacy.
+# The plugin: its manifests, which say what an app loads, and its hooks,
+# which start each conversation and guard privacy.
+/.claude-plugin/                @chleggett
+/plugin.json                    @chleggett
 /hooks/                         @chleggett
 /hooks.json                     @chleggett
 

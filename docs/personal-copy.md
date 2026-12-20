@@ -255,9 +255,14 @@ next pull, so the plugin is wanted in each app the person uses.
 
 Where the assistant's app installs Centered as a plugin, the copy holds
 only the person's own files. The app lists the plugin's core and method
-skills. Its interest skills come with it too, and each joins the
+skills: the plugin's entry in
+[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)
+names them, and `scripts/build_catalog.py` writes that list from the
+catalog. Its interest skills come with it too, and each joins the
 person's list in `manifest.json` the first time it is wanted, so the
-app's list stays short. The plugin brings two hooks, in the format
+app's list stays short. An app that takes the plugin in the portable
+Agent Plugins format reads every folder under `skills/`, so it lists
+them all. The plugin brings two hooks, in the format
 Claude's apps read and in the portable Agent Plugins format:
 
 - **As a conversation starts**, in the person's copy, the first hook

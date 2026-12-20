@@ -93,8 +93,8 @@ sending it is agreeing, as the
 [`.github/CODEOWNERS`](../.github/CODEOWNERS) names who must review a
 change once there is more than one maintainer; until then it names who
 is asked to look. It lists the five skills that keep a copy private and
-in step, the plugin's hooks, the pages an assistant reads first, the
-licences and terms, and the checks themselves.
+in step, the plugin's manifests and hooks, the pages an assistant reads
+first, the licences and terms, and the checks themselves.
 
 ## The rules on main
 
