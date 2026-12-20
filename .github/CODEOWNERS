@@ -13,7 +13,11 @@
 /skills/privacy-guard/          @chleggett
 /skills/skill-updates/          @chleggett
 
-# The pages every copy reads first, and carries with its skills.
+# The plugin's hooks, which start each conversation and guard privacy.
+/hooks/                         @chleggett
+/hooks.json                     @chleggett
+
+# The pages an assistant reads first, from the plugin or a copy of the template.
 /AGENTS.md                      @chleggett
 /CLAUDE.md                      @chleggett
 
