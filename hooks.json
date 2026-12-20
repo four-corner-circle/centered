@@ -4,7 +4,21 @@
     "SessionStart": [
       {
         "command": "python3",
-        "args": ["${PLUGIN_ROOT}/hooks/session_start.py", "--format", "portable"]
+        "args": [
+          "${PLUGIN_ROOT}/hooks/session_start.py",
+          "--format",
+          "portable"
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "command": "python3",
+        "args": [
+          "${PLUGIN_ROOT}/hooks/privacy_guard.py",
+          "--format",
+          "portable"
+        ]
       }
     ]
   }

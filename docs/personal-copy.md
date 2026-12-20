@@ -157,6 +157,29 @@ A copy that was set up on one machine and is later given a remote is
 looked at again before anything is sent there, as at setup. The
 `privacy` setting then records what was found.
 
+## Where a plugin carries the skills
+
+Where the assistant's app installs Centered as a plugin, the copy holds
+only the person's own files, and the plugin brings two hooks, in the
+format Claude's apps read and in the portable Agent Plugins format:
+
+- **As a conversation starts**, in the person's copy, the first hook
+  brings the copy up to date and points the assistant to `AGENTS.md`, in
+  the plugin. Where the person is trying Centered, it points there too. In
+  an empty folder it says only that setup is there if they want it, and
+  anywhere else it says nothing.
+- **Before each command the assistant runs** in a copy, the privacy guard
+  refuses four things, even when the person asks: making a repository
+  public, sending the copy to Centered's own repository, putting anything
+  in a gist, and switching off the copy's protections. That last is a
+  commit without its settings check, another place for its git hooks, a
+  change to its commit check, or a change to `AGENTS.md`, `CLAUDE.md`, a
+  published skill or the plugin's own files. The guard reads only the
+  plain shapes of those commands, so it backs up the skills and never
+  stands in for them.
+
+`scripts/check_hooks.py` tries both in made-up folders with every change.
+
 ## What a personal copy is not
 
 - **Not a fork.** A fork of a public repository is public. Make a copy
