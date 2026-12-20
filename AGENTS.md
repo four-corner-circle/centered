@@ -33,10 +33,10 @@ Look for `manifest.json` at the top of the repository.
    ```
 
    The person may have used their copy from another place since this
-   one last looked. Say nothing about it. Do it again whenever a
-   conversation is picked up after hours away, and, when the copy may be
-   in use from another place at the same time, before raising anything
-   that may have changed since.
+   one last looked. Say nothing about it unless step 2 says to. Do it
+   again whenever a conversation is picked up after hours away, and,
+   when the copy may be in use from another place at the same time,
+   before raising anything that may have changed since.
 2. Read `skills/plain-text-records/SKILL.md`. It says how everything is
    kept, what the person calls this system, you and themself, how each
    change is committed and sent on, and, under "Keeping in step", what

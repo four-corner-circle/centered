@@ -567,7 +567,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:e1e909088224a2409027870dc9c36de6f2e1ef827d97ba9641827ab1a7ca8f2f"
+      "digest": "sha256:1d16850af4d5f4009bda02b9482b8e090114d1a80293700eac2b17b9262a013a"
     },
     {
       "path": "CLAUDE.md",
