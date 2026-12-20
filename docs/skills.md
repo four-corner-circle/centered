@@ -308,6 +308,9 @@ Scripts are Python. A script:
   be set to another zone. The one fallback, for a copy with no time zone
   kept, is a line ending `# no time zone kept`. `scripts/build_catalog.py`
   checks for any other use;
+- when it lists kinds of skill, lists every published kind, with `user`
+  or without it, so that no kind is left out when one is added.
+  `scripts/build_catalog.py` finds every such list;
 - starts with the license notice shown in [`LICENSE.md`](../LICENSE.md).
 
 ## Test prompts

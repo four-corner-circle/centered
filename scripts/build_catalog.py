@@ -76,12 +76,6 @@ SKILL_TYPES = {"core", "method", "interest", "shared", "user"}
 # The kinds, lowest first, as in "Kinds of skill and their order" in
 # docs/skills.md. A skill higher in the order is used when more than one fits.
 KIND_ORDER = ("core", "method", "interest", "shared", "user")
-# Scripts that list the published kinds (every kind but `user`) by a name of
-# their own. Each must list the same kinds as SKILL_TYPES.
-KIND_LISTS = (
-    ("skills/skill-updates/scripts/skill_sync.py", "PUBLISHED_TYPES"),
-    ("scripts/submission.py", "KINDS"),
-)
 ALLOWED_SUFFIXES = {".md", ".json", ".jsonl", ".py"}
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # Semantic Versioning 2.0.0, without build metadata.
@@ -143,19 +137,33 @@ def read_frontmatter(skill_md: Path) -> tuple[dict, int]:
     return data, len(text.splitlines())
 
 
-def listed_kinds(path: Path, name: str) -> set | None:
-    """The kinds a script assigns to NAME at its top level, or None."""
-    try:
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-    except (OSError, SyntaxError, ValueError):
-        return None
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in node.targets):
+def kind_lists(root: Path) -> list[tuple[str, str, set]]:
+    """Every list of kinds a script assigns at its top level, as (path, name, kinds).
+
+    A list of kinds is a set, list or tuple of two or more kind names,
+    "core" among them. Each must name every published kind, with "user"
+    or without it, so that a kind added later is never left out of one.
+    """
+    found = []
+    for path in sorted(root.glob("skills/*/scripts/*.py")) + sorted(root.glob("scripts/*.py")):
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except (OSError, SyntaxError, ValueError):
+            continue
+        for node in tree.body:
+            if not isinstance(node, ast.Assign):
+                continue
             try:
-                return set(ast.literal_eval(node.value))
-            except (ValueError, TypeError):
-                return None
-    return None
+                value = ast.literal_eval(node.value)
+                words = set(value) if isinstance(value, (set, frozenset, list, tuple)) else set()
+            except (ValueError, TypeError, SyntaxError, MemoryError, RecursionError):
+                continue
+            if len(words) < 2 or "core" not in words or not words <= SKILL_TYPES:
+                continue
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    found.append((path.relative_to(root).as_posix(), target.id, words))
+    return found
 
 
 def article(word: str) -> str:
@@ -413,11 +421,12 @@ def main() -> int:
                    for path in sorted(named) if not (root / path).exists()]
     # A skill stands in for, or adds to, only what its kind may.
     faults += kind_problems(entries)
-    # The scripts that list the published kinds list the ones built here.
+    # Every list of kinds in a script names every published kind.
     published = SKILL_TYPES - {"user"}
-    for path, name in KIND_LISTS:
-        if (root / path).is_file() and listed_kinds(root / path, name) != published:
-            faults.append(f"{path}: {name} must list the published kinds: {', '.join(sorted(published))}")
+    for path, name, kinds in kind_lists(root):
+        if kinds not in (published, SKILL_TYPES):
+            faults.append(f"{path}: {name} lists {', '.join(sorted(kinds))}; a list of kinds names every "
+                          f"published kind, {', '.join(sorted(published))}, with 'user' or without it")
     for fault in faults:
         print(fault, file=sys.stderr)
     if faults:
