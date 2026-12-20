@@ -93,10 +93,11 @@ does nothing while the repository is private.
 
 A last one, [`still-starting.yml`](../.github/workflows/still-starting.yml),
 makes sure once a day that `arriving.yml` and `personal-files-label.yml`
-still start on pull requests. It fails, and says why, when either is
-switched off, did not start on the latest pull request, or has not run
-on the newest one a person opened. It reads only the lists of
-workflows, runs and pull requests.
+still run. It looks at each one's latest run on every event it has run
+on lately, and fails, saying why, when either is switched off, when one
+of those runs did not start or did not finish, or when either has not
+run on the newest pull request a person opened. It reads only the lists
+of workflows, runs and pull requests.
 
 ## The contributor agreement
 
