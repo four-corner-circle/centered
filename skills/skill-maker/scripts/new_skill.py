@@ -132,10 +132,16 @@ def frontmatter(text: str) -> tuple[dict, dict, list[str]]:
 def taken_names(copy: Path, manifest: dict) -> dict[str, str]:
     """Names in use by skills that are not the person's own, with where from."""
     taken: dict[str, str] = {}
-    for path in sorted((copy / "catalogs").glob("*.json")):
+    lists = [(path, path.stem) for path in sorted((copy / "catalogs").glob("*.json"))]
+    plugin = manifest.get("plugin")
+    if isinstance(plugin, dict):
+        # Where a plugin carries the published skills, its catalog is in the
+        # skills folder this script is in, and the copy keeps none of its own.
+        lists.append((Path(__file__).resolve().parents[2] / "catalog.json", str(plugin.get("name") or "plugin")))
+    for path, where in lists:
         try:
             for entry in json.loads(path.read_text(encoding="utf-8")).get("skills", []):
-                taken.setdefault(entry["name"], path.stem)
+                taken.setdefault(entry["name"], where)
         except (json.JSONDecodeError, KeyError, TypeError, OSError):
             continue
     for entry in manifest.get("skills", []):

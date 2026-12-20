@@ -9,10 +9,21 @@ questions.
 | `skills/catalog.json` | The published repository, `centered` | Which skills does Centered publish, and at what version? |
 | `manifest.json` | The top of a personal copy | Which skills are installed here, at what version, and where did each come from? |
 
-Every published skill, of every kind, is in the one catalog. A personal
-copy starts with all of them, and keeps the latest catalog it has seen as
-`catalogs/centered.json`, so it can tell what has been published since.
-See [What a personal copy holds](personal-copy.md).
+Every published skill, of every kind, is in the one catalog, and a
+personal copy starts with all of them. See
+[What a personal copy holds](personal-copy.md).
+
+A copy holds the published skills in one of two ways, and `manifest.json`
+lists them the same way in both:
+
+- **In the copy.** A copy of the template keeps every published skill in
+  its own `skills/` folder, beside the person's own skills. It keeps the
+  latest catalog it has seen as `catalogs/centered.json`, so it can tell
+  what has been published since.
+- **In a plugin.** Where Centered is installed as a plugin, the copy can
+  hold only the person's own files, and the plugin carries the published
+  skills and its own catalog. See
+  [Where a plugin carries the published skills](#where-a-plugin-carries-the-published-skills).
 
 Both files are built from the skills themselves. Each skill describes itself
 in its `SKILL.md`, and the files gather those descriptions in one place.
@@ -109,9 +120,10 @@ the copy was made, and of a newer version of one it holds.
 |---|---|
 | `manifest_version` | The version of this file format. |
 | `accepted` | The page of terms the person accepted, `page`, and the day they accepted it, `on`. A copy set up before acceptance was asked for has none until they accept. |
+| `plugin` | Only where a plugin carries the published skills: the plugin's `name`, its `version` when it gives one, and `source`, the repository it is published from. Left out in a copy that holds the published skills itself. |
 | `skills` | One entry per installed skill, sorted by name. |
 | `name`, `type`, `version` | As in the catalog. |
-| `source` | The repository the skill was installed from, or `local` for a user skill. |
+| `source` | The repository the skill comes from, or `local` for a user skill. |
 | `digest` | The fingerprint recorded when the skill was installed or last updated. User skills have none: they are yours to change. |
 | `copy_of` | Only in a user skill that is the person's own copy of a published skill: that skill's name, and its version and fingerprint when the copy was last in step with it. The copy's own `version` is the same version. |
 | `apart_from` | Only in a user skill that was written apart from a published skill and is used in its place, as an earlier update noted in some copies: that published skill's name. It is never kept in step with that skill, and never dropped by itself. |
@@ -122,6 +134,55 @@ the copy was made, and of a newer version of one it holds.
 
 The published repository has no manifest. One is created when a personal
 copy is set up.
+
+### Where a plugin carries the published skills
+
+Where Centered is installed as a plugin, a copy can hold only the
+person's own files, and the plugin carries the published skills.
+`manifest.json` has the same shape there, with one entry more:
+
+```json
+{
+  "manifest_version": "1",
+  "accepted": {"page": "docs/at-your-own-risk.md", "on": "2026-03-14"},
+  "plugin": {
+    "name": "centered",
+    "version": "0.3.0",
+    "source": "four-corner-circle/centered"
+  },
+  "skills": [
+    {
+      "name": "skill-name",
+      "type": "core",
+      "version": "0.1.0",
+      "source": "four-corner-circle/centered",
+      "digest": "sha256:…"
+    },
+    {
+      "name": "sourdough-bakes-user",
+      "type": "user",
+      "version": "0.1.0",
+      "source": "local"
+    }
+  ]
+}
+```
+
+- `plugin` names the plugin. Where it is kept on a computer is not
+  recorded: that differs from one computer to the next, and each script
+  finds the others from its own folder.
+- Each published skill in use is listed as in a copy of the template, with
+  the version and fingerprint the plugin's catalog gives it. Its folder is
+  in the plugin, not in the copy. The person's own skills are in the
+  copy's `skills/` folder, as always.
+- The versions listed are the ones in use, so `Skill:` lines and the
+  checkup work the same way in both kinds of copy. When the plugin is
+  updated, its entry and its skills' entries change together, in one
+  commit, and the copy's history shows when the software changed.
+- A skill the plugin carries that is named under `removed` is not used.
+- The plugin's own catalog, `skills/catalog.json` in the plugin, stands in
+  for `catalogs/centered.json`, which such a copy does not keep.
+- `pages` lists only the pages the copy holds, as in any copy.
 
 ## What the two files make possible
 
@@ -152,6 +213,12 @@ copy is set up.
 - **Choosing between skills.** The `type` of each installed skill gives the
   order in which skills are considered. See
   [Kinds of skill and their order](skills.md#kinds-of-skill-and-their-order).
+
+Where a plugin carries the published skills, each of these goes by the
+plugin's own catalog in place of the latest one fetched, and by a
+published skill's folder in the plugin in place of one in the copy. A
+newer version or a new skill arrives with the plugin, and the manifest is
+brought in step with it.
 
 ## Digests
 
