@@ -114,6 +114,8 @@ import urllib.parse
 import zoneinfo
 from pathlib import Path
 
+# Centered's skills sit side by side, in a copy or wherever else they are kept.
+SKILLS = Path(__file__).resolve().parents[2]
 TO = "four-corner-circle/centered"
 POSTED = re.compile(r"^https://github\.com/four-corner-circle/centered/(?:issues|pull)/\d+(?:#issuecomment-\d+)?$")
 LONGEST_LINK = 6000
@@ -121,7 +123,7 @@ LONGEST_LINK = 6000
 
 def find_copy(start: Path) -> Path | None:
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file() and (folder / "skills").is_dir():
+        if (folder / "manifest.json").is_file():
             return folder
     return None
 
@@ -223,7 +225,7 @@ def first_kept(copy: Path, path: Path) -> str:
 
 
 def private_check(copy: Path, path: Path, today: str | None) -> dict:
-    script = copy / "skills" / "privacy-guard" / "scripts" / "private_check.py"
+    script = SKILLS / "privacy-guard" / "scripts" / "private_check.py"
     command = [sys.executable, str(script), "--public", str(path), "--copy", str(copy)]
     if today:
         command += ["--today", today]
