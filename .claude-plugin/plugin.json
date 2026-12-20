@@ -15,6 +15,7 @@
     "plain-text",
     "four-corner-circle"
   ],
+  "icon": "./.claude-plugin/icon.png",
   "network": {
     "hosts": [
       "github.com",

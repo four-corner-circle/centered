@@ -7,9 +7,9 @@
 #
 # The checks every change must pass before it can become part of Centered:
 # the catalog matches the skills, every skill is a valid Agent Skill and
-# stays under 500 lines, every file is plain text, the plugin's hooks do
-# what they should, its manifests are valid and Claude Code loads the
-# skills they name, and the Python has no errors.
+# stays under 500 lines, every file is plain text but for the 4C² logo,
+# the plugin's hooks do what they should, its manifests are valid and
+# Claude Code loads the skills they name, and the Python has no errors.
 #
 # While a pull request is a draft, the catalog only has to build: the
 # version and the catalog are settled last, so that two pull requests do
@@ -65,7 +65,7 @@ jobs:
             fi
           done
           exit "$failed"
-      - name: Every file is plain text
+      - name: Every file is plain text, but for the 4C² logo
         run: python3 scripts/check_files.py --github
       - name: Nobody is called a user, and the method and EF are named right
         run: python3 scripts/check_words.py --github

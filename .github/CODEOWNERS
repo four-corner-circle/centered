@@ -30,6 +30,10 @@
 /docs/at-your-own-risk.md       @chleggett
 /docs/contributor-agreement.md  @chleggett
 
+# The 4C² logo, which is Four-Corner Circle's own. The plugin's icon is
+# under /.claude-plugin/ above.
+/docs/images/                   @chleggett
+
 # The checks themselves.
 /.github/                       @chleggett
 /scripts/                       @chleggett

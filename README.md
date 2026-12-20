@@ -226,7 +226,8 @@ design for anyone who wants the details.
 Code is open source under the Mozilla Public License 2.0. Skill
 instructions and documentation are under Creative Commons BY-NC-SA 4.0:
 free to use, adapt and share with credit, but **not for commercial use
-without permission**.
+without permission**. The 4C² logo is Four-Corner Circle's own, and under
+neither license.
 
 If you see a commercial opportunity, we would like to hear from you:
 **charles@fourcornercircle.com**.
