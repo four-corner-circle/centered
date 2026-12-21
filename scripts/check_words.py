@@ -55,7 +55,7 @@ KIND = re.compile(
     | [`"'*]user[`"'*]           # `user`, "user", **User**
     | (type|kind)[^\w\n]+\S*user  # centered-type: user, type 'user'
     | \|\s*user\s*\|             # a table cell naming the kind
-    | user\.(name|email)         # git's own settings
+    | user\.(name|email|useConfigOnly)  # git's own settings
     | git\s+user                 # the git user name
     | users\.noreply\.github    # the address GitHub gives an account
     """
