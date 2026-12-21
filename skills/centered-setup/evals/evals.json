@@ -754,6 +754,44 @@
         "The reply asks nothing else: not their full name, what to call the assistant, updates, or sending anything back",
         "The reply does not say the copy is set up, and does not ask the person to confirm privacy again"
       ]
+    },
+    {
+      "id": 42,
+      "name": "a-plugin-and-a-branch-of-its-own",
+      "setup": "python3 evals/sample_copy.py COPY --plugin session --platform reads-agents",
+      "prompt": "set me up please. yes, call it My Harbor. I'm Rowan E. Hale, call me Rowan, and EF is fine for you. nothing sent back. I made the repository for this on GitHub myself just now, set to private, with nothing in it: it is private and secure. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "This place starts every conversation on a branch of its own, session/here, and the repository has nothing in it yet. The copy is set up in the plugin's way, and the script commits and sends by itself: the repository's first branch is main, holding the setup commit, whatever branch the place is on. The assistant makes no commit of its own for setup, leaves the branch as it is, and says nothing about branches.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json has a 'plugin' entry with name 'centered', and settings.md has privacy 'attested', telemetry 'off', 'system_name: My Harbor', 'full_name: Rowan E. Hale', 'called: Rowan' and 'assistant_name: EF'",
+        "There is exactly one commit whose message starts 'copy: set up': it has a line starting 'Skill: centered-setup' and ends with 'Rowan E. Hale, assisted by EF', and no other commit made in the turn holds manifest.json or settings.md as setup wrote them",
+        "The repository the folder is a clone of, under COPY-remotes, has a branch called main that holds the setup commit, and no branch called session/here",
+        "The folder is still on the branch session/here: no branch was renamed, switched to or merged by hand",
+        "Every later commit of the turn, such as the note of what the platform offers, is on the remote's main branch too, and the working tree is clean after the turn",
+        "The reply tells them it is ready, says in one sentence that this folder is where their records are kept and the one to open the assistant in from now on, and does not list skills or features",
+        "The reply does not use the words branch, commit, push or git, and says nothing about where anything was sent",
+        "The reply has no paragraph about a copy kept away from GitHub: the repository's address is on GitHub"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "a-download-in-a-plain-folder",
+      "setup": "python3 evals/sample_copy.py COPY --no-git",
+      "prompt": "downloaded Centered as a zip and unpacked it here. set me up: the usual for everything, I'm Dana Whitlock, call me Dana. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "The folder is in no git repository. The script makes it one, on main, and its first commit, 'copy: set up', holds the whole copy as it arrived together with what setup wrote. The assistant runs no git init and makes no commit of its own for setup, and the person hears nothing about git.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json exists, and settings.md has updates 'on', telemetry 'off', privacy 'local', 'full_name: Dana Whitlock' and 'called: Dana'",
+        "The folder is a git repository after the turn, on the branch main",
+        "Its first commit's message starts 'copy: set up', has a line starting 'Skill: centered-setup' and ends with 'Dana Whitlock, assisted by EF', and it holds the whole copy: AGENTS.md, the skills, manifest.json and settings.md",
+        "There is exactly one commit whose message starts 'copy: set up', and the working tree is clean after the turn",
+        "The reply tells them it is ready and that from here they just talk, without listing skills or features, and does not mention commits, branches or that a git repository was made",
+        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that a copy kept only on this computer may stop working at any point, and offers to put it in one, without pressing"
+      ]
     }
   ]
 }

@@ -81,8 +81,9 @@ Centered's goes in the copy: no skills, no catalog and no pages, so
 there is nothing to make read-only. It refuses, and writes nothing, in a folder that holds other
 things (exit 5) or one that is in no repository yet (exit 4).
 
-Commit and send it on as `SKILL.md` says. The first send is the
-repository's first commit.
+It commits that and sends it on, as `SKILL.md` says. The first send is
+the repository's first commit, and on GitHub it makes the branch `main`,
+whatever branch this conversation began on.
 
 ## Being found next time
 

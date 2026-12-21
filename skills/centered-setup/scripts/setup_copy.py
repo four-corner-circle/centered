@@ -81,7 +81,8 @@ repository it is in, or the folder itself.
         terms are said, and prints "step": "stop". Writes nothing, ever.
 
     setup_copy.py start --accepted [--attested] [--time-zone NAME]
-                        and every question settled, as for "ask"
+                        [--no-commit] and every question settled, as for
+                        "ask"
         --accepted says that the person has been told what
         docs/at-your-own-risk.md says and has accepted it. Without it
         nothing is written. The day is noted in manifest.json.
@@ -108,7 +109,28 @@ repository it is in, or the folder itself.
         Make the files of every skill read-only, since the skills a copy
         starts with change only by update. Refuses unless "look" finds the
         place safe for private records, and in a copy that was set up
-        before. Makes no commit.
+        before.
+        Then commit it, as "copy: set up", with this skill's "Skill:" line
+        and the names line that every commit in the copy ends with: what
+        was written, removed and cleared. Any records of the person's own
+        that were already there go in a commit of their own after it. A
+        folder that is in no git repository becomes one. A history that has
+        not begun, in a copy kept nowhere else, begins on main, where git
+        by itself would begin on master; a copy with a remote stays on the
+        branch it is on, since plain-text-records sends what is here to the
+        copy's main branch whatever this one is called. Where nothing was
+        committed before and the folder holds Centered itself, that first
+        commit holds all of it, as it arrived. On a machine where git has
+        been told no name to put on a commit, this repository is given the
+        person's, or the system's, and no address: "identity" lists what
+        was set. Where the copy has a remote, the commits are sent on with
+        the plain-text-records script, and "sent" is what that printed.
+        "commits" lists the commits made, "committed" says whether they
+        were, "message" is the first one's, and "commit_problem" is what
+        git said when one could not be made: the files are written all the
+        same. "then" says what is left to do. With --no-commit nothing is
+        committed or sent: the tests that build a made-up copy with a
+        history of its own use it.
         Where a plugin carries Centered, its skills stay in the plugin.
         manifest.json names the plugin and lists its skills, from its own
         catalog, and nothing else of Centered's is put in the copy: no
@@ -996,6 +1018,118 @@ def check_settings(root: Path) -> dict:
 # The setup interview: what is said to the person, in order, and what each
 # reply settles. One page holds it, for this script and for an assistant that
 # cannot run it.
+SET_UP = "copy: set up"
+KEPT_RECORDS = "copy: keep the records that were already here"
+THEN = {
+    "committed": "Setup is committed, and sent on where the copy has a remote: make no commit for it, and send "
+                 "nothing. Go on to step 4 of the skill. If sent is there, read it as plain-text-records says "
+                 "under \"Keeping in step\".",
+    "not_committed": "The files are written, and git could not make the commit: commit_problem is what it said. "
+                     "Do as step 3 of the skill says for a commit that could not be made.",
+    "left": "Nothing was committed or sent: --no-commit leaves both to whoever ran this.",
+}
+
+
+def git(root: Path, *words: str) -> tuple[int, str, str]:
+    """Run git in the copy: its exit code, what it printed, and what it said besides."""
+    try:
+        done = subprocess.run(["git", *words], cwd=root, capture_output=True, text=True, timeout=120,
+                              stdin=subprocess.DEVNULL, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return 1, "", str(error)
+    return done.returncode, done.stdout.strip(), done.stderr.strip()
+
+
+def start_history(root: Path, is_git: bool, remote: str | None) -> tuple[str, bool]:
+    """See that the copy is a git repository. Where its history has not
+    begun and it is kept nowhere else, see that it begins on main: git by
+    itself still begins on master, on a machine not told otherwise. A copy
+    with a remote is left on the branch it is on. Some places start every
+    conversation on a branch of their own and may send from no other, and
+    plain-text-records sends what is here to the copy's main branch whatever
+    this one is called. Returns the branch, and whether nothing is committed
+    yet."""
+    if not is_git and git(root, "init", "-q", "-b", "main")[0] != 0:
+        git(root, "init", "-q")  # a git from before it took -b
+    unborn = git(root, "rev-parse", "--verify", "--quiet", "HEAD")[0] != 0
+    branch = git(root, "symbolic-ref", "--quiet", "--short", "HEAD")[1]
+    if unborn and not remote and branch == "master":
+        git(root, "symbolic-ref", "HEAD", "refs/heads/main")
+        branch = "main"
+    return branch, unborn
+
+
+def give_identity(root: Path, name: str) -> list[str]:
+    """Git puts a name and an address on every commit, and makes none on a
+    machine that has told it neither. There, give this repository the
+    person's name, or the system's, and no address: none is asked for, and
+    none is made up. Returns what was set."""
+    if git(root, "var", "GIT_AUTHOR_IDENT")[0] == 0:
+        return []
+    made = []
+    for key, value in (("user.name", name), ("user.email", "")):
+        if git(root, "config", "--get", key)[0] != 0 and git(root, "config", "--local", key, value)[0] == 0:
+            made.append(key)
+    return made
+
+
+def names_line(names: dict) -> str:
+    """The line every commit in the copy ends with."""
+    person = one_line(names.get("full_name")) or one_line(names.get("called"))
+    agent = one_line(names.get("assistant_name")) or AGENT_NAME
+    return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
+
+
+def commit_setup(root: Path, message: str, kept: str, paths: list[str], whole: bool) -> dict:
+    """Commit what setup wrote, and then, by themselves, any records of the
+    person's own that were already here. Where nothing was committed before
+    and the folder holds Centered itself, the first commit holds all of it
+    as it arrived, since the rest of the copy would otherwise never be in
+    git. Returns the first line of each commit made, and what git said if
+    one could not be made."""
+    made: list[str] = []
+    said: list[str] = []
+
+    def add(*what: str) -> None:
+        code, _, err = git(root, "add", "-A", "--", *what)
+        if code != 0:
+            said.append(err or "git could not take in a file")
+
+    def commit(text: str) -> str | None:
+        if git(root, "diff", "--cached", "--quiet")[0] == 0:
+            return said[0] if said else "git found nothing of it to commit"
+        code, _, err = git(root, "commit", "-q", "--no-verify", "-m", text)
+        if code != 0:
+            return err or "git could not make the commit"
+        made.append(text.partition("\n")[0])
+        return None
+
+    if whole:
+        add(".", ":(exclude)records")
+    for shown in paths:
+        if (root / shown).exists() or git(root, "ls-files", "--error-unmatch", "--", shown)[0] == 0:
+            add(shown)
+    problem = commit(message)
+    if problem is None and git(root, "status", "--porcelain", "--untracked-files=all", "--", "records")[1]:
+        add("records")
+        problem = commit(kept)
+    return {"commits": made, **({"commit_problem": problem} if problem else {})}
+
+
+def send_on(root: Path) -> dict | None:
+    """Send what was committed to where the copy is kept, with the script
+    plain-text-records sends every commit with: what it printed, or None
+    where it could not be run or read."""
+    script = SKILLS / "plain-text-records" / "scripts" / "sync_copy.py"
+    try:
+        done = subprocess.run([sys.executable, str(script), "push", "--copy", str(root)], capture_output=True,
+                              text=True, timeout=300, stdin=subprocess.DEVNULL)
+        sent = json.loads(done.stdout)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+    return sent if isinstance(sent, dict) else None
+
+
 INTERVIEW = Path(__file__).resolve().parents[1] / "assets" / "interview.json"
 # Where each question's own answer is held among this script's options.
 ANSWERS = {"called": "called", "full_name": "full_name", "system_name": "system_name",
@@ -1252,6 +1386,8 @@ def main() -> int:
     parser.add_argument("--unclear", action="store_true",
                         help="with ask: their last reply did not settle the step; print its second wording")
     parser.add_argument("--time-zone", help="with start: the person's time zone by its name, such as Europe/London")
+    parser.add_argument("--no-commit", action="store_true",
+                        help="with start: write the files, and commit and send nothing")
     parser.add_argument("--at-commit", action="store_true",
                         help="with settings: called by git before a commit; print only when something was mended or put back")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
@@ -1424,6 +1560,7 @@ def main() -> int:
         print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.md"] if changed else []}, indent=2))
         return 0
 
+    branch, unborn = start_history(root, found["git"], found["remote"])
     catalog = json.loads(((SKILLS if plugin else root / "skills") / "catalog.json").read_text(encoding="utf-8"))
     source = catalog.get("repository", f"{ORGANIZATION}/centered")
     manifest = {
@@ -1483,24 +1620,40 @@ def main() -> int:
         read_only(root / "skills" / entry["name"])
     for page in pages:
         (root / page["path"]).chmod((root / page["path"]).stat().st_mode & ~0o222)
-    print(
-        json.dumps(
-            {
-                **found,
-                "set_up": True,
-                "wrote": wrote,
-                "removed": [*([] if plugin else ["skills/catalog.json"]), *([TRYING] if tried else []),
-                            *([SAMPLES] if had_samples else []), *commands["removed"]],
-                "samples_cleared": len(cleared),
-                "cleared": cleared,
-                "own_records": own,
-                "records": "kept" if own else "made",
-                "settings": read_settings(root),
-                "skills_read_only": 0 if plugin else len(manifest["skills"]),
-                "pages_read_only": len(pages),
-            },
-            indent=2,
-        )
+    removed = [*([] if plugin else ["skills/catalog.json"]), *([TRYING] if tried else []),
+               *([SAMPLES] if had_samples else []), *commands["removed"]]
+    version = next((entry["version"] for entry in manifest["skills"] if entry["name"] == "centered-setup"), "unknown")
+    ends = f"Skill: centered-setup {version}\n\n{names_line(settled)}"
+    saved: dict = {"committed": False, "commits": [], "then": THEN["left"]}
+    if not args.no_commit:
+        person = one_line(settled.get("full_name")) or one_line(settled.get("called"))
+        given = give_identity(root, person or one_line(settled.get("system_name")) or SYSTEM_NAME)
+        saved = commit_setup(root, f"{SET_UP}\n\n{ends}", f"{KEPT_RECORDS}\n\n{ends}",
+                             [*wrote, *removed, *cleared], whole=unborn and not plugin)
+        saved["committed"] = bool(saved["commits"]) and "commit_problem" not in saved
+        if given:
+            saved["identity"] = given
+        if saved["committed"] and found["remote"]:
+            saved["sent"] = send_on(root)
+        saved["then"] = THEN["committed" if saved["committed"] else "not_committed"]
+    show(
+        {
+            **found,
+            "git": found["git"] or git(root, "rev-parse", "--git-dir")[0] == 0,
+            "set_up": True,
+            "wrote": wrote,
+            "removed": removed,
+            "samples_cleared": len(cleared),
+            "cleared": cleared,
+            "own_records": own,
+            "records": "kept" if own else "made",
+            "settings": read_settings(root),
+            "skills_read_only": 0 if plugin else len(manifest["skills"]),
+            "pages_read_only": len(pages),
+            "branch": branch,
+            "message": f"{SET_UP}\n\n{ends}",
+            **saved,
+        }
     )
     return 0
 

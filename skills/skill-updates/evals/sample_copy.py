@@ -654,8 +654,9 @@ def beside_a_plugin(copy: Path, sources: Path, remote: Path, args: argparse.Name
     run(["git", "clone", "-q", str(remote), str(copy)], copy.parent)
     as_sample_person(copy)
     setup = [sys.executable, str(plugin / "skills/centered-setup/scripts/setup_copy.py")]
+    # --no-commit: every commit of this made-up copy is made below, with its own day.
     run([*setup, "start", "--accepted", "--attested", "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
-         "--usual", "system_name", "assistant_name",
+         "--usual", "system_name", "assistant_name", "--no-commit",
          *(["--time-zone", args.time_zone] if args.time_zone else [])], copy)
     run([*setup, "set", "sources", f"../{sources.name}/centered"], copy)
     version = lambda name: re.search(r'version: "([^"]+)"', (plugin / "skills" / name / "SKILL.md").read_text()).group(1)
@@ -810,7 +811,7 @@ def main() -> int:
         run(
             [sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted", "--updates", "on",
              "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
-             "--usual", "system_name", "assistant_name",
+             "--usual", "system_name", "assistant_name", "--no-commit",
              *(["--time-zone", args.time_zone] if args.time_zone else [])],
             copy,
         )

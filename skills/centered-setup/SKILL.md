@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.30.0"
+  version: "0.31.0"
   centered-type: core
 ---
 
@@ -38,7 +38,9 @@ of the copy.
 
 It prints what kind of place this is, the `name` of the repository the
 copy is kept in, if it has one, and in `github` whether that is on
-GitHub. Where it says `"plugin": true`, Centered is installed as a plugin
+GitHub. `renamed` says only that the name is not Centered's own, so it
+may be one the person chose: it is no sign that anything has moved.
+Where it says `"plugin": true`, Centered is installed as a plugin
 and the copy holds only the person's own files: read
 [references/when-a-plugin-carries-the-skills.md](references/when-a-plugin-carries-the-skills.md)
 now, since there records start in a private repository, in a folder of
@@ -223,10 +225,9 @@ words, in the same order, one step in each message.
 
 ## 3. Write the copy's files
 
-If the folder is not a git repository yet, run `git init -b main` first.
-Then run `start` with the options `ask` printed under `start` when it
-was ready, exactly as they are. Do not build them again from `settled`,
-and add nothing but their time zone:
+Run `start` with the options `ask` printed under `start` when it was
+ready, exactly as they are. Do not build them again from `settled`, and
+add nothing but their time zone:
 
 ```bash
 python3 scripts/setup_copy.py start --accepted --called Rowan --system-name 'My Harbor' \
@@ -269,7 +270,7 @@ the copy keeps its records in git.
 
 In a copy of the template, it moves `skills/catalog.json` to
 `catalogs/centered.json`, where a personal copy keeps its lists of
-available skills. And it makes the files of every skill, and those three
+available skills. And it makes the files of every skill, and those two
 pages, read-only: what a copy starts with changes only by update, never by
 hand. Where a plugin carries the skills, nothing of Centered's goes in the
 copy. The `plain-text-records` skill
@@ -285,36 +286,57 @@ says how the names are used from here on.
 Two more settings, `checkup` and `checkup_on`, are written in step 4 if a
 checkup is set to run by itself. `system-checkup` describes them.
 
-Commit all of it together, staging by path what it lists under
-`wrote`, `removed` and `cleared`. Like every commit in the copy from now
-on, it ends with the names line:
+`start` then commits what it did, and sends it on. Make no commit for
+setup yourself, and send nothing. A folder that was in no git repository
+becomes one first. The commit holds what is listed under `wrote`,
+`removed` and `cleared`, and `message` shows it whole. Like every commit
+in the copy from now on, it ends with the names line:
 
 ```
 copy: set up
 
-Skill: centered-setup 0.30.0
+Skill: centered-setup 0.31.0
 
 <their full name>, assisted by <your name>
 ```
 
-With no full name, use what they are called. With neither, the line is
-`Assisted by EF`, or your name in its place if they gave you another.
+With no full name, the line has what they are called. With neither, it
+is `Assisted by EF`, or your name in its place if they gave you another.
+Records of the person's own that were there before and were not
+committed yet go in a commit of their own straight after: `copy: keep
+the records that were already here`, ending the same way. `commits`
+lists the commits made.
 
-Records of the person's own that were there before and are not committed
-yet go in a commit of their own straight after, staged by path: `copy:
-keep the records that were already here`, ending the same way.
+If the copy has a remote, `look` has just found it private, so the
+commits are sent there, by the script that sends every commit from here
+on, and `sent` is what that script printed: read it as
+`plain-text-records` says under "Keeping in step". The history goes to
+the copy's main branch whatever branch this conversation began on, so
+leave the branch as it is: never rename it, switch to another, or merge
+by hand. The person is never asked whether to commit or to push. That
+the place is private was settled here, and is looked at again only as
+"Looking again" says.
 
-If the copy has a remote, `look` has just found it private, so send the
-commit there now, without asking:
+`"committed": false` means git would not make the commit, and
+`commit_problem` is what it said. The files are written all the same:
+never run `start` again. Put right what stood in the way, if it is yours
+to put right. Then commit by hand, staging by path what `wrote`,
+`removed` and `cleared` list, with the message under `message`, and any
+records of theirs that were already here in a commit of their own, and
+send it on:
 
 ```bash
 python3 ../plain-text-records/scripts/sync_copy.py push
 ```
 
-From here on every commit is sent the same way, as `plain-text-records`
-says under "Keeping in step". The person is never asked whether to
-commit or to push. That the place is private was settled here, and is
-looked at again only as "Looking again" says.
+If you cannot, go on, and say so in one plain sentence when you hand
+over: `system-checkup` finds what is not committed. Where git had been
+told no name to put on a commit, `identity` lists what `start` set, for
+this repository alone: the person's name, and no address. Say nothing
+about it.
+
+**Without a shell**, write the same files yourself, and commit them
+together, with that message, the way your platform saves a change.
 
 ## 4. Bootstrap yourself
 

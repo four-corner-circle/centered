@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.30.0",
+      "version": "0.31.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:059e69c68d42479f4a9d824b717dc4dc57cb93675bc83c7097a90a6b2d046e22"
+      "digest": "sha256:a247725d4233ad0ac4c71b21216b3b0d0b9c52dbf59b112fdcfccdd0b5317996"
     },
     {
       "name": "circle",
@@ -417,7 +417,7 @@
       "version": "0.31.1",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, to go back to Centered's own version of it, or for the plugin to carry Centered's skills in place of their copy. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:de14084056eb92b378548e29d9a3e5b3363bc2bb461126349d20df1313e282fd"
+      "digest": "sha256:6473c420f082dae7783e8e12113d940a1e545b816649486333817c9da834a86e"
     },
     {
       "name": "social-energy",
