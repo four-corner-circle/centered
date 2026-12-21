@@ -14,11 +14,13 @@ is the one:
 
 - **`others`** counts what is at the top of the folder besides the
   person's own Centered files, what a new repository may start with,
-  such as a README, and an app's own folder for it, such as `.claude`
-  or `.agents`. Above 0, the folder is something else, perhaps their
-  home folder or a project of their own, and what was kept here would go
-  wherever that goes. Never set up here. If they came for something
-  else, help with that and say nothing about setting up.
+  such as a README, and what an app or an editor keeps for a folder it
+  has opened, such as `.claude`, `.agents`, `.vscode` or `.idea`. What
+  those hold is left as it is: setup commits only what it wrote. Above
+  0, the folder is something else, perhaps their home folder or a
+  project of their own, and what was kept here would go wherever that
+  goes. Never set up here. If they came for something else, help with
+  that and say nothing about setting up.
 - **`kind`** is read as the table in `SKILL.md` says, except that
   `local-only` does not go on: a folder that is in no repository is not
   where records start.
