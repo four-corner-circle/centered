@@ -248,7 +248,8 @@ def main() -> int:
                      "--date", "2026-12-14T20:10:00-05:00"], copy)
             if args.lost_manifest:
                 run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted",
-                     "--updates", "on", "--telemetry", "off", "--full-name", "Rowan E. Hale", "--called", "Rowan"], copy)
+                     "--called", "Rowan", "--full-name", "Rowan E. Hale", "--updates", "on", "--telemetry", "off",
+                     "--usual", "system_name", "assistant_name"], copy)
                 version = next(entry["version"] for entry in json.loads((copy / "manifest.json").read_text())["skills"]
                                if entry["name"] == "centered-setup")
                 commit(copy, f"copy: set up\n\nSkill: centered-setup {version}\n\nRowan E. Hale, assisted by EF",

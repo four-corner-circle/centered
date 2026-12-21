@@ -4,15 +4,16 @@ A person may want to see what Centered is like before agreeing to
 anything. That is welcome, and it is not second best.
 
 They get here in one of two ways. They ask to try it. Or setup began,
-they were asked to agree, and they did not: they said "ok", answered
-some of the questions, or just started talking. They were then asked
+they were asked to agree, and they did not: they said "ok", gave their
+name or some other answer, or just started talking. They were then asked
 once whether they would like to agree or to keep checking it out, and
 they chose to look, or carried on without saying "I agree". Either way
 it is the same from here. Whatever they answered on the way, their name
 included, is written nowhere. Hold it in mind for the rest of this
-conversation only: if they agree before it ends, use those answers and
-ask only what is still missing. In a later conversation the questions
-are asked afresh. Say in a clause that nothing was saved.
+conversation only: if they agree before it ends, give `ask` those
+answers as its options, and it asks only what is still open. In a later
+conversation the questions are asked afresh. Say in a clause that
+nothing was saved.
 
 ```bash
 python3 scripts/setup_copy.py try
@@ -74,9 +75,12 @@ to try, such as "who is Dee?".
 
 **When they say "set me up", "I'm ready to use it for real" or "I
 agree"**, go back to step 1 and set up as usual: the check of where the
-copy lives, their agreement in so many words, and the six questions.
-`start` removes `trying.md` and every sample record, so their own
-records never sit beside invented ones. What they said while trying was
-not kept. What they have said in this conversation can be kept now, if
-they would like: ask once. Answers to the six questions given earlier in
-this same conversation are used as given, not asked again.
+copy lives, their agreement in so many words, and the questions, one at
+a time. While `trying.md` is there, `ask` words the two ways in for
+someone who has been looking round. "Set me up" is not agreeing: "I
+agree" is. `start` removes `trying.md` and every sample record, so their
+own records never sit beside invented ones. What they said while trying
+was not kept. What they have said in this conversation can be kept now,
+if they would like: ask once. Answers to the questions given earlier in
+this same conversation are given to `ask` as its options, and are not
+asked again.
