@@ -47,6 +47,12 @@ The checks:
                     takes that out. "path" and "line" say where the rule is,
                     and "waiting" how many files under records/ are not in
                     git because of it.
+    off-main        commits here are where the copy is kept, on a branch of
+                    their own, and its main branch does not have them: it
+                    would not take them from the place that saved them.
+                    "main" names the main branch, and "commits" says how
+                    many. Goes by what this place last saw of the remote,
+                    and asks it nothing.
     own-page        AGENTS-user.md, a page of standing instructions from before
                     they were kept beside the skills they are about
     old-page        INSTALL.md, a page Centered no longer publishes, still at the
@@ -202,6 +208,25 @@ def main() -> int:
         fault("ignored-records", rule.group(1), f"git leaves records/ out here ({rule.group(3)}), "
               "so a new record is never committed", int(rule.group(2)))
         faults[-1]["waiting"] = len(waiting)
+
+    # A copy has one line of history, on its main branch. What a place could
+    # send only to a branch of its own is safe there, and every place brings
+    # it in, but it is not on the main branch until a place that may send
+    # there does.
+    remotes = git(copy, "remote").split()
+    remote = "origin" if "origin" in remotes else next(iter(remotes), None)
+    if remote:
+        prefix = f"refs/remotes/{remote}/"
+        main = "main" if git(copy, "rev-parse", "--verify", "--quiet", prefix + "main").strip() \
+            else git(copy, "symbolic-ref", "--quiet", prefix + "HEAD").strip()[len(prefix):]
+        if main and git(copy, "rev-parse", "--verify", "--quiet", prefix + main).strip():
+            not_sent = set(git(copy, "rev-list", "HEAD", "--not", f"--remotes={remote}").split())
+            apart = [commit for commit in git(copy, "rev-list", f"{prefix}{main}..HEAD").split()
+                     if commit not in not_sent]
+            if apart:
+                fault("off-main", ".", "what was saved here is on a branch of its own where the copy is kept, "
+                      f"and its main branch, {main}, does not have it")
+                faults[-1].update(main=main, commits=len(apart))
 
     if not (copy / "settings.md").is_file():
         fault("unreadable", "settings.md", "the file is missing")
