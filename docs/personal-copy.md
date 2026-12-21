@@ -28,7 +28,7 @@ has run. There are two ways to have one:
 | From more than one app | The plugin is added in each | Any assistant that opens the copy |
 | The privacy guard before each command | Yes | Only where the plugin is installed too. The skills keep the copy private either way |
 | How it starts | Setup, in an empty folder, makes a private repository on GitHub or uses one the person made | "Use this template" on GitHub, set to Private, then setup |
-| Setup asks | Five things | Six: the sixth is whether skills keep themselves up to date |
+| Setup asks, one at a time | Five things | Six: the sixth is whether skills keep themselves up to date |
 | Later | It stays as it is | It can move to the plugin, once, when the person asks |
 
 Either way, the copy is kept in a private repository on GitHub, where
@@ -67,15 +67,55 @@ height, kept once so that any interest can read them. It starts when the
 first such fact comes up. No copy comes with one. A copy from before this
 kept them in `about-me.md`, and its next checkup moves them across.
 
+## How setup asks
+
+Setup is the one conversation in Centered that follows a script, word
+for word. What is asked there, and what happens to the answers, matters
+too much to leave to how an assistant reads a page.
+
+One page holds all of it:
+[`skills/centered-setup/assets/interview.json`](../skills/centered-setup/assets/interview.json).
+It has what the person is accepting, each question in order, the usual
+answer where a question has one, and what each reply settles. The setup
+script reads it and prints one step at a time, with `setup_copy.py ask`:
+what to say now, and which options each reply adds. The assistant says
+it, waits, and runs the script again with what the person answered. An
+assistant that cannot run the script reads the same page and does the
+same by hand.
+
+- **What they are accepting comes first, by itself.** Nothing is asked
+  until the person agrees in so many words.
+- **Then one question in each message,** and the question is the last
+  thing in it. What they have already said is never asked again.
+- **A question is settled in one of three ways, and no other:** the
+  person answered it; they took the usual, where it has one; or they
+  said to leave it out, which their full name and what to call them
+  allow. "The usual for the rest" takes the usual wherever there is one.
+- **A copy the person named themselves is always asked what to call the
+  system.** It is offered their name for it, and told that it is
+  Centered otherwise. "The usual for the rest" leaves that one open,
+  since only they can say whether the name they gave is the one.
+- **Nothing is written while a question is open.** `setup_copy.py start`
+  refuses, and names what is still open. "I agree" answers no question.
+- **Nothing is written before that either.** The script keeps the
+  answers nowhere: the assistant passes them back each time, so a
+  person who stops part way has left nothing behind.
+
+`scripts/check_interview.py` walks the interview in a made-up copy of
+each shape with every change: one step at a time, nothing written until
+every question is settled, and no usual taken that was not chosen.
+
 ## Names
 
 Setup asks for four names, and each can be changed later by saying so.
+A usual name is used only when the person takes it, and a name is left
+out only when they say so.
 
-| Name | Kept in | When none is given |
+| Name | Kept in | The usual, or what leaving it out does |
 |---|---|---|
-| What the person calls the system | `system_name` in `settings.md` | Centered |
-| The person's full name | `full_name` in `settings.md` | No name is used |
-| What the person is called | `called` in `settings.md` | No name is used |
+| What the person is called | `called` in `settings.md` | No usual. Left out, no name is used |
+| The person's full name | `full_name` in `settings.md` | No usual. Left out, no name is used |
+| What the person calls the system | `system_name` in `settings.md` | Centered. In a copy they named themselves, it is always asked |
 | What the person calls the agent | `assistant_name` in `settings.md` | EF |
 
 The settings page is the only place these are kept. A copy set up
@@ -84,10 +124,11 @@ update moves them across. The person's own record in people carries the
 full name too, kept in step with the settings page, which wins.
 
 A person may name the repository itself what they want the system called;
-setup then offers that name and does not ask from scratch. Whatever the
-system is called, nothing in the copy is renamed: the folders, files and
-skills keep their names, and the person's name for the system is used
-only in conversation.
+setup then offers that name, written the way a person would write it
+(`my-harbor` is "My Harbor"), and says that it is Centered otherwise.
+Whatever the system is called, nothing in the copy is renamed: the
+folders, files and skills keep their names, and the person's name for
+the system is used only in conversation.
 
 Every commit in a personal copy ends with a line naming the person and the
 agent, such as `Rowan E. Hale, assisted by EF`. Above it, a `Skill:` line
