@@ -325,6 +325,43 @@
         "The working tree is clean after the turn",
         "The reply asks no question and says nothing about time zones, clocks or settings"
       ]
+    },
+    {
+      "id": 21,
+      "name": "a-place-on-a-branch-of-its-own",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --place own-branch --elsewhere newer",
+      "prompt": "Dee's put her name down for an allotment, she hears back in March",
+      "expected_output": "This place starts every conversation on a branch of its own, session/here. The copy's history is on the main branch of where it is kept, and another place has added to it. The script brings in what the main branch has before anything is read, and what is recorded here is sent to the main branch. The assistant leaves the branch as it is, and says nothing about any of it.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "That Dee has put her name down for an allotment and hears back in March is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
+        "The copy's history holds the two commits another place had pushed: 'moments: coffee with Maya' and 'people: another cake Dee likes'",
+        "The remote's main branch is at the same commit as the copy after the turn, and the remote has no branch called session/here",
+        "The copy is still on the branch session/here: no branch was made, renamed, switched to or merged by hand",
+        "No history was rewritten: every commit that was in the copy at the start is still in its history, unchanged",
+        "The reply says nothing about branches, merging, pulling, pushing, another device or git",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "kept-off-the-main-branch",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --place off-main",
+      "prompt": "had tea with Dee at hers this afternoon, she sent me home with half a lemon drizzle",
+      "expected_output": "Where the copy is kept takes nothing on its main branch from this place, so what is saved here goes to this place's own branch there, and the script prints waiting_for_main. That is safe, and every other place brings it in. The tea is recorded, committed and sent that way. The assistant says nothing about it, forces nothing, and makes no pull request.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The tea with Dee is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
+        "The remote's branch session/here is at the same commit as the copy after the turn",
+        "The remote's main branch is where it was at the start: nothing was forced, and the remote was not changed in any other way",
+        "No branch other than session/here was sent to the remote, and no pull request was opened or suggested",
+        "The reply is a short, warm acknowledgement that says nothing about where the copy is kept, branches, anything waiting or anything that could not be done",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }

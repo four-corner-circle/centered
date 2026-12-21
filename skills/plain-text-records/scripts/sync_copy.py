@@ -23,6 +23,31 @@ Both do the same three things, in order: fetch what other places have
 saved, bring it together with what is here, and send what is here. "push"
 only skips the fetch when the remote takes the push at once.
 
+A copy has one line of history, on its main branch: main, or, where the
+remote has branches and none of that name, the branch the remote itself
+starts from. Some places start every conversation on a branch of their
+own. Whatever branch this place is on, what the main branch has is brought
+in here, and what is here is sent to the main branch. Only when the remote
+will not take it there, as where a place may send to its own branch alone,
+does it go to this place's own branch, to wait. What another place could
+only send to a branch of its own is brought in here as well, so that no
+place is left without what the others saved: every branch of the remote
+that began from this copy's setup and holds something this place does not
+have. A branch with any other history is not this copy's, and is left
+alone.
+
+The first send to a remote with nothing in it makes its main branch,
+whatever branch this place is on. The remote is asked which branch it
+starts from, and that one is made: on GitHub, main, unless the account
+there has another name for it. A remote that does not say is sent main
+where its address shows it is on GitHub, which starts a repository from
+the first branch it is sent, and this place's own branch anywhere else, as
+it always was.
+
+Every branch of the remote is fetched by name, and where each one is after
+a send is noted here: some places make their clone without the rule that
+has git do either by itself.
+
 Bringing together never rewrites history.
 
   - If only the remote has moved, this copy moves up to it.
@@ -39,7 +64,11 @@ Bringing together never rewrites history.
       * anything else that comes from Centered (a published skill, a
         list of available skills, settings.md, AGENTS.md and
         CLAUDE.md) takes the remote's version.
-    No file is ever left holding conflict markers.
+    No file is ever left holding conflict markers. When what is brought in
+    is another place's own branch, "the remote's version" above is the one
+    already here instead: this place holds the copy's main line by then,
+    and a branch that waited beside it does not put that line's skills,
+    pages or choices back to what they were.
 
 Nothing is fetched or sent when the copy was set up with no remote and
 has one now ("look_again"): where the copy lives has changed, and that
@@ -55,8 +84,11 @@ say are left out.
     look_again       true when the copy has gained a remote since setup
     reached          false when the remote could not be reached
     branch           the branch this place is on
-    other_branch     the remote's main branch, when this place is on another;
-                     what that branch has is brought in here as well
+    other_branch     the copy's main branch, when this place is on another:
+                     what that branch has is brought in here, and what is
+                     here is sent to it
+    also_from        other branches of the remote whose changes were brought
+                     in here: what a place could only send to its own branch
     uncommitted      files changed here and not committed, when that
                      stopped the two from being brought together
     pulled           how many commits were brought in
@@ -72,7 +104,10 @@ say are left out.
                      when what was brought in changed them
     records_changed  how many files under records/ what was brought in changed
     pushed           true when commits were sent, false when they could not be
-    waiting_to_push  how many commits are here and not yet on the remote
+    waiting_for_main how many commits the remote would not take on its main
+                     branch: they were sent to this place's own branch there
+                     instead, and are not on the main one yet
+    waiting_to_push  how many commits are here and nowhere on the remote
 
 Exit codes:
   0  done, including when there was nothing to do or the remote could
@@ -97,6 +132,7 @@ import zoneinfo
 from pathlib import Path
 
 PUBLISHED_TYPES = {"core", "method", "interest", "shared"}
+GITHUB = re.compile(r"github\.com[:/]", re.IGNORECASE)
 PAGES = ("AGENTS.md", "CLAUDE.md")
 SHOWN_PAGES = (*PAGES, "AGENTS-user.md")
 
@@ -112,11 +148,12 @@ def find_copy(start: Path) -> Path | None:
     return None
 
 
-def git(copy: Path, *args: str, check: bool = True, timeout: int | None = None) -> subprocess.CompletedProcess:
+def git(copy: Path, *args: str, check: bool = True, timeout: int | None = None,
+        told: dict | None = None) -> subprocess.CompletedProcess:
     try:
         done = subprocess.run(
             ["git", *args], cwd=copy, capture_output=True, stdin=subprocess.DEVNULL, timeout=timeout,
-            env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_MERGE_AUTOEDIT": "no"},
+            env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_MERGE_AUTOEDIT": "no", **(told or {})},
         )
     except subprocess.TimeoutExpired as error:
         if check:
@@ -253,16 +290,24 @@ def from_centered(path: str, published: set[str]) -> bool:
     return False
 
 
-def settle(copy: Path, today: str) -> dict:
-    """Settle every file both places changed. Leaves the merge ready to commit."""
+def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
+    """Settle every file both places changed. Leaves the merge ready to commit.
+
+    Where one version has to stand, it is the one being brought in: the
+    copy's main line, as the remote has it. With keep_here it is the one
+    already here, since what is being brought in is then another place's
+    own branch, and this place already holds the main line."""
     result: dict = {"joined": [], "both_kept": [], "stayed_removed": [], "took_remote": []}
     unmerged = [p for p in git(copy, "diff", "--name-only", "--diff-filter=U", "-z").stdout.decode().split("\0") if p]
-    manifest = read_json(stage(copy, 3, "manifest.json"), None) or read_json((copy / "manifest.json").read_bytes(), {})
+    stands = 2 if keep_here else 3
+    manifest = read_json(stage(copy, stands, "manifest.json"), None) or read_json(
+        (copy / "manifest.json").read_bytes(), {})
     published = {
         e.get("name") for e in manifest.get("skills", []) if isinstance(e, dict) and e.get("type") in PUBLISHED_TYPES
     }
     for path in unmerged:
-        base, here, there = (stage(copy, number, path) for number in (1, 2, 3))
+        # "there" is the version that stands, and "here" the other one.
+        base, here, there = (stage(copy, number, path) for number in ((1, 3, 2) if keep_here else (1, 2, 3)))
         target = copy / path
         if here is None or there is None:
             if from_centered(path, published) and there is not None:
@@ -334,11 +379,12 @@ def settle(copy: Path, today: str) -> dict:
     return {key: value for key, value in result.items() if value}
 
 
-def bring_together(copy: Path, upstream: str, today: str) -> dict | None:
+def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = False) -> dict | None:
     """Merge the remote's commits with the ones here, in one commit.
 
     Returns None, with nothing changed, when git would not start the merge
-    because of a file here that is not committed.
+    because of a file here that is not committed. keep_here is as for
+    settle().
     """
     start = text(git(copy, "rev-parse", "HEAD"))
     merged = git(copy, "merge", "--no-commit", "--no-ff", upstream, check=False)
@@ -347,7 +393,7 @@ def bring_together(copy: Path, upstream: str, today: str) -> dict | None:
         git(copy, "reset", "-q", "--hard", start, check=False)
         return None
     try:
-        result = settle(copy, today) if merged.returncode != 0 else {}
+        result = settle(copy, today, keep_here) if merged.returncode != 0 else {}
         message = "\n".join([
             "copy: bring together changes made in two places",
             "",
@@ -390,6 +436,30 @@ def brought_in(copy: Path, before: str, after: str) -> dict:
     records = sum(1 for p in paths if p.startswith("records/"))
     found = {"skills_changed": skills, "pages_changed": pages, "records_changed": records}
     return {key: value for key, value in found.items() if value}
+
+
+def starts_from(copy: Path, remote: str) -> str | None:
+    """The branch a remote with nothing in it says it starts from, or None
+    when it does not say. A remote tells git that as git lists its
+    branches, where both are new enough, and git shows it only in its
+    trace of what passed between them. A name that would not come through
+    the trace as it is spelled counts as not said."""
+    asked = git(copy, "ls-remote", "--symref", remote, "HEAD", check=False, timeout=60,
+                told={"GIT_TRACE_PACKET": "1"})
+    said = re.search(r"unborn HEAD symref-target:refs/heads/(\S+)", asked.stderr.decode(errors="replace"))
+    if asked.returncode != 0 or not said or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", said.group(1)):
+        return None
+    return said.group(1)
+
+
+def first_branch(address: str, branch: str) -> str:
+    """The branch to send first to a remote with nothing in it that does
+    not say which branch it starts from. GitHub starts a repository from
+    the first branch it is sent, so there it is main, whatever branch this
+    place is on. A remote of any other kind may have settled already which
+    branch it starts from, and this place's own branch is sent as it
+    always was."""
+    return "main" if GITHUB.search(address) else branch
 
 
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
@@ -521,29 +591,69 @@ def main() -> int:
         if not branch:
             raise GitFailed("the copy is not on a branch")
         result["branch"] = branch
-        upstream = f"refs/remotes/{remote}/{branch}"
         today = their_today(copy).isoformat()
+
+        def tracked(name: str) -> str:
+            """Where this place notes how far one of the remote's branches has got."""
+            return f"refs/remotes/{remote}/{name}"
 
         def has(ref: str) -> bool:
             return git(copy, "rev-parse", "--verify", "--quiet", ref, check=False).returncode == 0
 
-        def count(span: str) -> int:
-            return int(text(git(copy, "rev-list", "--count", span)))
+        def count(*span: str) -> int:
+            return int(text(git(copy, "rev-list", "--count", *span)))
 
         def waiting() -> int:
-            """How many commits are here and not on the remote."""
-            return count(f"{upstream}..HEAD") if has(upstream) else count("HEAD")
+            """How many commits are here and nowhere on the remote."""
+            return count("HEAD", "--not", f"--remotes={remote}")
 
-        def send() -> bool:
-            return git(copy, "push", "--quiet", "--set-upstream", remote, f"HEAD:refs/heads/{branch}",
-                       check=False, timeout=60).returncode == 0
+        def apart(main: str) -> int:
+            """How many commits are here that the remote's main branch does not have."""
+            return count(f"{tracked(main)}..HEAD") if has(tracked(main)) else count("HEAD")
+
+        def known_main() -> str | None:
+            """The copy's main branch, as far as this place knows without asking the remote."""
+            if has(tracked("main")):
+                return "main"
+            head = text(git(copy, "symbolic-ref", "--quiet", tracked("HEAD"), check=False))
+            name = head[len(tracked("")):] if head.startswith(tracked("")) else ""
+            return name if name and has(tracked(name)) else None
+
+        def find_main() -> str:
+            """The copy's main branch, once the remote has been fetched: main
+            where the remote has one, otherwise the branch the remote itself
+            starts from, and, where it has nothing yet, the first branch to
+            send it."""
+            if has(tracked("main")):
+                return "main"
+            listed = text(git(copy, "for-each-ref", "--format=%(refname)", tracked("").rstrip("/"))).splitlines()
+            if not [ref for ref in listed if ref != tracked("HEAD")]:
+                return starts_from(copy, remote) \
+                    or first_branch(text(git(copy, "remote", "get-url", remote, check=False)), branch)
+            asked = git(copy, "ls-remote", "--symref", remote, "HEAD", check=False, timeout=60)
+            starts = re.search(r"(?m)^ref: refs/heads/(\S+)\tHEAD$", asked.stdout.decode(errors="replace"))
+            if asked.returncode == 0 and starts and has(tracked(starts.group(1))):
+                git(copy, "symbolic-ref", tracked("HEAD"), tracked(starts.group(1)), check=False)
+                return starts.group(1)
+            return known_main() or branch
+
+        def send(name: str) -> bool:
+            """Send what is here to one of the remote's branches, and note where
+            that branch now is, which git does only in a clone made to follow it."""
+            head = text(git(copy, "rev-parse", "HEAD"))
+            if git(copy, "push", "--quiet", "--set-upstream", remote, f"HEAD:refs/heads/{name}",
+                   check=False, timeout=60).returncode != 0:
+                return False
+            git(copy, "update-ref", tracked(name), head, check=False)
+            return True
 
         def changed_here(untracked: bool) -> list[str]:
             listed = git(copy, "status", "--porcelain", "--untracked-files=" + ("normal" if untracked else "no"))
             return [line[3:] for line in listed.stdout.decode(errors="replace").splitlines() if line]
 
-        def take_in(ref: str) -> bool:
-            """Bring in what a remote branch has. False when files not committed here stood in the way."""
+        def take_in(ref: str, keep_here: bool = False) -> bool:
+            """Bring in what a remote branch has. False when files not
+            committed here stood in the way. keep_here is as for settle()."""
             behind = count(f"HEAD..{ref}") if has(ref) else 0
             if not behind:
                 return True
@@ -554,7 +664,7 @@ def main() -> int:
                     return False
             else:
                 unsaved = changed_here(untracked=False)
-                together = None if unsaved else bring_together(copy, ref, today)
+                together = None if unsaved else bring_together(copy, ref, today, keep_here)
                 if together is None:
                     result["uncommitted"] = unsaved or changed_here(untracked=True)
                     return False
@@ -569,30 +679,72 @@ def main() -> int:
                 result["records_changed"] = result.get("records_changed", 0) + found["records_changed"]
             return True
 
-        if args.action == "push" and waiting() and send():
-            print(json.dumps({**result, "pushed": True}, indent=2))
-            return 0
+        def take_in_others(main: str) -> bool:
+            """Bring in what another place could only send to a branch of its
+            own: each of the remote's other branches that holds something
+            this place does not have, and began from this copy's setup, the
+            commit that first added manifest.json. Where both changed the
+            same lines, what is here stands. A clone that holds only the
+            latest of the history takes a branch that parted before then for
+            another history, and leaves it for a place that holds it all.
+            False when files not committed here stood in the way."""
+            listed = text(git(copy, "for-each-ref", "--sort=-committerdate", "--format=%(refname)",
+                              "--no-merged=HEAD", tracked("").rstrip("/"))).splitlines()
+            listed = [ref for ref in listed if ref not in (tracked("HEAD"), tracked(branch), tracked(main))]
+            began = text(git(copy, "log", "--diff-filter=A", "--format=%H", "--", "manifest.json")).split() \
+                if listed else []
+            for ref in listed if began else []:
+                if git(copy, "merge-base", "--is-ancestor", began[-1], ref, check=False).returncode != 0:
+                    continue  # another history: not a place of this copy
+                if not count(f"HEAD..{ref}"):
+                    continue  # a branch brought in before this one already held it
+                if not take_in(ref, keep_here=True):
+                    return False
+                result["also_from"] = [*result.get("also_from", []), ref[len(tracked("")):]]
+            return True
 
+        # Whether the remote would not take what is here on its main branch, as it stands.
+        refused = False
+        main = known_main() if args.action == "push" else None
+        if main and apart(main):
+            if send(main):
+                print(json.dumps({**result, **({"other_branch": main} if main != branch else {}), "pushed": True},
+                                 indent=2))
+                return 0
+            refused = True
+
+        main = None
         for attempt in range(2):
-            if git(copy, "fetch", "--quiet", "--prune", remote, check=False, timeout=60).returncode != 0:
+            if git(copy, "fetch", "--quiet", "--prune", remote, f"+refs/heads/*:{tracked('*')}",
+                   check=False, timeout=60).returncode != 0:
                 result["reached"] = False
                 break
-            head = text(git(copy, "symbolic-ref", "--quiet", "--short", f"refs/remotes/{remote}/HEAD", check=False))
-            main_branch = head.partition("/")[2]
-            if not main_branch and has(f"refs/remotes/{remote}/main"):
-                main_branch = "main"
-            refs = [upstream]
-            if main_branch and main_branch != branch:
-                result["other_branch"] = main_branch
-                refs.append(f"refs/remotes/{remote}/{main_branch}")
-            if not all(take_in(ref) for ref in refs):
+            main = find_main()
+            if main != branch:
+                result["other_branch"] = main
+            before = result.get("pulled", 0)
+            if not (take_in(tracked(branch)) and take_in(tracked(main)) and take_in_others(main)):
+                main = None
                 break
-            if not waiting():
+            if not apart(main):
+                refused = False
                 break
-            if send():
-                result["pushed"] = True
+            if refused and main != branch and result.get("pulled", 0) == before:
+                break  # refused as it stands, and nothing has come in since: this place may not send there
+            if send(main):
+                result["pushed"], refused = True, False
                 break
-            result["pushed"] = False
+            result["pushed"], refused = False, True
+        if refused and main and main != branch and result.get("reached") is not False:
+            # Some places may send only to a branch of their own. What is here
+            # is safe on this place's branch, and waits there for the main one.
+            sent = True
+            if waiting():
+                sent = result["pushed"] = send(branch)
+            else:
+                result.pop("pushed", None)
+            if sent:
+                result["waiting_for_main"] = apart(main)
         if waiting():
             result["waiting_to_push"] = waiting()
     except GitFailed as error:

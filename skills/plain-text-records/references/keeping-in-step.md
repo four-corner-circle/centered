@@ -12,7 +12,7 @@ The everyday results are in the skill itself, under "Keeping in step".
 - [`took_remote`](#took_remote)
 - [`uncommitted`](#uncommitted)
 - [`look_again`](#look_again)
-- [`other_branch`](#other_branch)
+- [`waiting_for_main`](#waiting_for_main)
 - [`"pushed": false`](#pushed-false)
 - [The script fails](#the-script-fails)
 
@@ -22,6 +22,13 @@ When two places have both saved since they last met, the script merges
 them in one commit, `copy: bring together changes made in two places`.
 Almost always the two touched different things and nothing more is
 printed than `"merged": true`.
+
+Some places start every conversation on a branch of their own. The
+script works the same there: it brings in what the copy's main branch
+has, which `other_branch` names, and sends what is here to that branch.
+What another place could only send to a branch of its own is brought in
+as well, and `also_from` names those branches. Neither key needs
+anything from you.
 
 When both changed the same lines of one file, the script settles the
 file itself, so that no file is ever left holding conflict markers, and
@@ -108,10 +115,11 @@ the history (see [looking-back.md](looking-back.md)).
 
 ## `took_remote`
 
-Things that come from Centered took the version that was already where
-the copy is kept: a published skill, a list of available skills,
-`settings.md`, one of the first pages. `manifest.json` keeps every
-skill either place lists. Nothing to say.
+Things that come from Centered took the version on the copy's main
+branch: a published skill, a list of available skills, `settings.md`,
+one of the first pages. When it was another place's own branch that was
+brought in (`also_from`), that is the version this place already had.
+`manifest.json` keeps every skill either place lists. Nothing to say.
 
 If a skill or `manifest.json` is listed, follow `skill-updates` at this
 conversation's quiet moment as usual. Its check puts right anything
@@ -141,29 +149,35 @@ kept has changed, so nothing was fetched or sent. Follow "Looking
 again" in `centered-setup` before anything else. Run the script again
 once the new place is recorded as safe.
 
-## `other_branch`
+## `waiting_for_main`
 
-This place is on a branch that is not the main one, which `other_branch`
-names. Some platforms start every conversation on a branch of its own.
-The script brought in what the main branch has, so what you read is up
-to date, and it sent this branch to the remote.
+Where the copy is kept would not take what is here on its main branch.
+Some places let a conversation send to a branch of its own and nowhere
+else. So the script sent it to this place's own branch there, and
+`waiting_for_main` counts the commits the main branch does not have
+yet.
 
-A copy has one line of history, on its main branch, and that is where
-every other place looks. So:
+They are safe. Every other place brings them in from that branch when
+it next looks, as this one brings in theirs, and every run of the script
+tries the main branch again first. So carry on, run `push` after each
+commit as always, and say nothing to the person: what they saved is
+saved, and their other places get it.
 
-- If this place lets you work on the main branch, do: check it out,
-  merge the branch you were on into it (never rebase), and run the
-  script again.
-- If it does not, carry on where you are. At the end of the
-  conversation's first reply that saved something, tell the person
-  once, in one sentence, that what is saved from here reaches their
-  other places only when it is merged into their main copy, in those
-  plain words.
+Do not try another way to get it onto the main branch: no force, no
+change to the remote, no pull request for the person to see to. It gets
+there when a place that may send to the main branch next looks, and
+`system-checkup` tries again by itself (`off-main`).
+
+If the person asks why the place their copy is kept shows an older
+state, or more than one branch, tell them in a sentence or two, in plain
+words: from here you can only save beside their main copy, all of it is
+kept, and it joins the main copy when a place that may write there next
+looks.
 
 ## `"pushed": false`
 
-The remote was reached and would not take what is here, twice. The
-commits are safe here, and `waiting_to_push` counts them. Treat it as
+The remote was reached and would not take what is here, on any branch.
+The commits are safe here, and `waiting_to_push` counts them. Treat it as
 `"reached": false`: say so once, in a few words, and keep trying after
 each commit. Do not force anything, and do not change the remote.
 
