@@ -235,11 +235,20 @@ each commit. Do not force anything, and do not change the remote.
 ## The script fails
 
 Exit code 1 means this is not a set-up copy: there is nothing to keep
-in step. Exit code 2 means git failed in a way the script does not
-handle, and the copy was put back as it was. Work from what is here,
-commit as always, and treat it as `"reached": false`. Never try to
-repair it by rewriting history, forcing a push, or deleting and cloning
-again.
+in step. Nothing in a file called `manifest.json` can prove whose it
+is, so one that does not read as a copy's list of skills is left alone,
+and the script says so. In a project of another kind that is all there
+is to it. In the person's own copy it means that file is damaged, and
+nothing is sent or brought in until it is put back: put back the one
+last committed that lists skills (`git checkout HEAD -- manifest.json`
+where the damage was not committed), commit, and run the script again.
+What was saved in the meantime is sent then.
+
+Exit code 2 means git failed in a way the script does not handle, and
+the copy was put back as it was. It says what git said. Work from what
+is here, commit as always, and treat it as `"reached": false`. Never
+try to repair it by rewriting history, forcing a push, or deleting and
+cloning again.
 
 One thing it says is not like `"reached": false`: that what is kept
 there did not begin from this copy. The repository this copy is meant

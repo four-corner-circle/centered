@@ -171,6 +171,13 @@ PUBLISHED_TYPES = {"core", "method", "interest", "shared"}
 GITHUB = re.compile(r"(?:^|[/@.])github\.com[:/]", re.IGNORECASE)
 # What a new repository may start with, before a copy is kept in it.
 NEW_REPOSITORY = {".gitignore", ".gitattributes", "README", "README.md", "LICENSE", "LICENSE.md", "LICENSE.txt"}
+NOT_A_COPYS = ("The manifest.json here does not read as a Centered copy's list of skills, so nothing was done. "
+               "If this is the person's copy, that file is damaged: put back the one last committed that lists "
+               "skills, and run this again.")
+# Git is asked for its own words, untranslated, where what it says is gone by.
+PLAINLY = {"LC_ALL": "C"}
+# What git says when a file or a folder here that is not committed is in the way of a merge.
+IN_THE_WAY = re.compile(r"would be overwritten by merge|would be removed by merge|would lose untracked files")
 PAGES = ("AGENTS.md", "CLAUDE.md")
 SHOWN_PAGES = (*PAGES, "AGENTS-user.md")
 
@@ -179,19 +186,26 @@ class GitFailed(Exception):
     pass
 
 
-def a_copys(page: Path) -> bool:
-    """Whether a manifest.json is a copy's. Other things go by that name, a
-    browser extension's among them, and a folder that holds one of those is
-    not a copy: one that reads as JSON and lists no skills is not
-    Centered's. One that cannot be read is taken for a copy's all the same,
-    so that a copy whose manifest is damaged is still found and mended."""
+def lists_skills(held: str | bytes) -> bool:
+    """Whether what a manifest.json holds is a copy's list of skills. Other
+    things go by that name, a browser extension's among them, and nothing
+    in a file of that name can prove whose it is. So only one that reads as
+    a list of skills is taken for a copy's. Anything else, one that cannot
+    be read included, is left alone: where it cannot be told, nothing is
+    done, and a copy whose manifest is damaged waits until it is put back."""
     try:
-        found = json.loads(page.read_text(encoding="utf-8"))
+        found = json.loads(held)
+    except ValueError:
+        return False
+    return isinstance(found, dict) and isinstance(found.get("skills"), list)
+
+
+def a_copys(page: Path) -> bool:
+    """Whether a manifest.json is there, and is a copy's."""
+    try:
+        return lists_skills(page.read_bytes())
     except OSError:
         return False
-    except ValueError:
-        return True
-    return isinstance(found, dict) and isinstance(found.get("skills"), list)
 
 
 def find_copy(start: Path) -> Path | None:
@@ -331,39 +345,60 @@ def give_identity(copy: Path) -> None:
             git(copy, "config", "--local", key, value, check=False)
 
 
-def one_side(held: bytes, ours: bool) -> bytes:
-    """What one of two places had, from a file in which git has left both
-    between its markers. A file git could put in one place only may hold
-    its try at joining the two versions, where the folder was renamed in one
-    place and the file in the other: only that place's own lines are kept.
-    A file with no such markers is returned as it is."""
-    opened = re.compile(rb"<{7,}( |\r?\n?$)")
-    earlier = re.compile(rb"\|{7,}( |\r?\n?$)")
-    between = re.compile(rb"={7,}\r?\n?$")
-    closed = re.compile(rb">{7,}( |\r?\n?$)")
-    lines = held.splitlines(keepends=True)
-    if not (any(opened.match(line) for line in lines) and any(closed.match(line) for line in lines)):
-        return held
-    kept, part = [], ""
-    for line in lines:
-        if not part and opened.match(line):
-            part = "ours"
-        elif part in ("ours", "earlier") and earlier.match(line):
-            part = "earlier"
-        elif part in ("ours", "earlier") and between.match(line):
-            part = "theirs"
-        elif part == "theirs" and closed.match(line):
-            part = ""
-        elif not part or part == ("ours" if ours else "theirs"):
-            kept.append(line)
-    return b"".join(kept)
-
-
 def committed(copy: Path, side: str, path: str) -> bytes | None:
     """A file as one of the two places being brought together committed it:
     HEAD is this place, and MERGE_HEAD the one being brought in."""
     done = git(copy, "show", f"{side}:{path}", check=False)
     return done.stdout if done.returncode == 0 else None
+
+
+def as_that_place_had_it(copy: Path, side: str, other: str, path: str, held: bytes) -> bytes:
+    """One place's own version of a file that git could put in one place
+    only, where that place did not commit it under this name: the other
+    place renamed a folder, and git moved the file along with it.
+
+    What git holds for such a file is the file as it was committed, or, for
+    a file renamed two ways, its own try at joining the two versions, with
+    its markers in it. Those markers are never looked for: a record may
+    hold lines of its own that look like them. The place's own commit is
+    asked for the file instead, under the name it had there. Where that
+    cannot be told, what git holds is kept as it is."""
+    def names(*words: str) -> list[str]:
+        listed = git(copy, *words, check=False)
+        return [os.fsdecode(name) for name in listed.stdout.split(b"\0")] if listed.returncode == 0 else []
+
+    # The file as git holds it is in that place's commit as it stands: nothing of git's is in it.
+    staged = {entry.split("\t")[0].split(" ")[1] for entry in
+              names("--literal-pathspecs", "ls-files", "--stage", "-z", "--", path) if "\t" in entry}
+    there = {entry.split("\t")[0].split(" ")[2] for entry in names("ls-tree", "-r", "-z", side) if "\t" in entry}
+    if staged and staged <= there:
+        return held
+    began = text(git(copy, "merge-base", "HEAD", "MERGE_HEAD", check=False)).split()
+    if not began:
+        return held
+
+    def renamed(to: str) -> list[tuple[str, str]]:
+        found = names("diff", "-z", "--name-status", "-M", "--diff-filter=R", began[0], to)
+        return [(found[at + 1], found[at + 2]) for at in range(0, len(found) - 2, 3)]
+
+    # The folders the other place renamed: where one of its files went, by that file's own folders.
+    moved: set[tuple[str, str]] = set()
+    for was, now in renamed(other):
+        before, after = Path(was).parts, Path(now).parts
+        if before[-1] != after[-1]:
+            continue
+        before, after = before[:-1], after[:-1]
+        while before and after and before != after:
+            moved.add(("/".join(before), "/".join(after)))
+            if before[-1] != after[-1]:
+                break
+            before, after = before[:-1], after[:-1]
+    under = [now for _, now in renamed(side) if Path(now).name == Path(path).name]
+    fits = [now for now in under
+            if any(now.startswith(was + "/") and new + now[len(was):] == path for was, new in moved)]
+    found = fits if len(fits) == 1 else under if len(under) == 1 else []
+    own = committed(copy, side, found[0]) if found else None
+    return held if own is None else own
 
 
 def lines_of(data: bytes | None) -> list[str]:
@@ -434,6 +469,8 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
     stands = 2 if keep_here else 3
     manifest = read_json(stage(copy, stands, "manifest.json"), None) or read_json(
         (copy / "manifest.json").read_bytes(), {})
+    if not isinstance(manifest, dict):
+        manifest = {}
     published = {
         e.get("name") for e in manifest.get("skills", []) if isinstance(e, dict) and e.get("type") in PUBLISHED_TYPES
     }
@@ -455,9 +492,11 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
                 # or where a folder the other renamed now is. It is kept there,
                 # as that place committed it where it committed it under this
                 # name: for a file renamed two ways, what git holds instead is
-                # its own try at joining the two, markers and all.
-                ours = stage(copy, 2, path) is not None
-                put(target, committed(copy, "HEAD" if ours else "MERGE_HEAD", path) or one_side(only, ours))
+                # its own try at joining the two, markers and all. Where it
+                # did not, its own commit is asked for it by another name.
+                side, other = ("HEAD", "MERGE_HEAD") if stage(copy, 2, path) is not None else ("MERGE_HEAD", "HEAD")
+                own = committed(copy, side, path)
+                put(target, as_that_place_had_it(copy, side, other, path, only) if own is None else own)
                 git(copy, "add", "--", path)
                 result["kept_renamed"].append(path)
             else:
@@ -552,36 +591,41 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
     def unmerged() -> bool:
         return bool(git(copy, "diff", "--name-only", "--diff-filter=U", check=False).stdout.strip())
 
+    def forget() -> None:
+        """Have git forget a merge, with its index and every file left as
+        they are. No merge may be left under way: the next ordinary commit
+        here would conclude it, with this place's files alone. Where git
+        cannot forget it, its note of it is taken away."""
+        git(copy, "merge", "--quit", check=False)
+        for name in ("MERGE_HEAD", "MERGE_MODE", "MERGE_MSG"):
+            kept = text(git(copy, "rev-parse", "--git-path", name, check=False))
+            if kept and (copy / kept).is_file() and under_way():
+                (copy / kept).unlink()
+
     def put_back() -> None:
         git(copy, "merge", "--abort", check=False)
         git(copy, "reset", "-q", "--hard", start, check=False)
-        if under_way():
-            # Git could not undo it, as when its index is locked. No merge
-            # may be left under way: the next ordinary commit here would
-            # conclude it, with this place's files alone. Git is told to
-            # forget it, and where it cannot, its note of it is taken away.
-            git(copy, "merge", "--quit", check=False)
-            for name in ("MERGE_HEAD", "MERGE_MODE", "MERGE_MSG"):
-                kept = text(git(copy, "rev-parse", "--git-path", name, check=False))
-                if kept and (copy / kept).is_file() and under_way():
-                    (copy / kept).unlink()
+        forget()  # where git could not undo it, as when its index is locked
 
     def strangers() -> bool:
         return git(copy, "merge-base", "HEAD", upstream, check=False).returncode != 0
 
     more: list[str] = []
+    fetched = False
     shallow = text(git(copy, "rev-parse", "--is-shallow-repository", check=False)) == "true"
     if strangers() and shallow and remote:
         # Some places hold only the latest of a copy's history, and what they
         # are given later may not join up with it. The rest is fetched before
         # the two are taken for histories that never met.
-        git(copy, "fetch", "--quiet", "--unshallow", remote, f"+refs/heads/*:refs/remotes/{remote}/*",
-            check=False, timeout=120)
+        fetched = git(copy, "fetch", "--quiet", "--unshallow", remote, f"+refs/heads/*:refs/remotes/{remote}/*",
+                      check=False, timeout=120).returncode == 0
         shallow = text(git(copy, "rev-parse", "--is-shallow-repository", check=False)) == "true"
     if strangers():
         there = text(git(copy, "ls-tree", "--name-only", upstream)).splitlines()
         if not there or any(name not in NEW_REPOSITORY for name in there):
-            if shallow:
+            if shallow and not fetched:
+                # Where the rest was fetched and the two still never met, the
+                # remote holds something else, however this place was cloned.
                 raise GitFailed("this place holds only the latest of the copy's history, and could not fetch the "
                                 "rest to bring the two together")
             raise GitFailed("what is kept there did not begin from this copy, and holds more than a new repository does")
@@ -589,19 +633,30 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
     # A setting of the person's own may have git put unsaved changes away and
     # bring them back around a merge, which can leave its markers in a file.
     merged = git(copy, "-c", "merge.autoStash=false", "merge", "--no-commit", "--no-ff", *more, upstream,
-                 check=False)
+                 check=False, told=PLAINLY)
     said = merged.stderr.decode(errors="replace").strip()
     if not under_way():
-        git(copy, "reset", "-q", "--hard", start, check=False)
-        if merged.returncode == 128:
-            raise GitFailed(f"git merge: {said}")
-        return None  # a file or a folder here that is not committed stood in the way
-    if merged.returncode != 0 and not unmerged():
-        # Git says it failed, and has left nothing to settle: it merged
-        # nothing, as when it cannot write its index. Committing now would
-        # keep this place's files alone and drop what was being brought in.
-        put_back()
+        if git(copy, "diff", "--cached", "--quiet", start, check=False).returncode == 0:
+            # Git may have stopped part-way through writing files: they are
+            # put back as committed. Where something is staged, another
+            # program staged it meanwhile, and nothing is touched.
+            git(copy, "reset", "-q", "--hard", start, check=False)
+        if merged.returncode != 128 and IN_THE_WAY.search(said):
+            return None  # a file or a folder here that is not committed stood in the way
         raise GitFailed(f"git merge: {said}")
+    if merged.returncode != 0 and not unmerged() and b"CONFLICT (" not in merged.stdout:
+        # Git says it failed, names nothing it could not join and has left
+        # nothing to settle: it merged nothing, as when another program
+        # holds its index. Committing now would keep this place's files
+        # alone and drop what was being brought in. Git touched no file, so
+        # it is only told to forget the merge: the index and the files stay
+        # as they are, with whatever that program has staged since.
+        forget()
+        raise GitFailed(f"git merge: {said}")
+    # Where git names something it could not join and has left no path to
+    # settle, it has kept everything from both places: it could not tell
+    # where a new file belongs once its folder was split in two, or made one
+    # of two, and has left that file where it was.
     try:
         result = settle(copy, today, keep_here) if merged.returncode != 0 else {}
         message = "\n".join([
@@ -639,7 +694,10 @@ def protect(copy: Path) -> None:
     Git does not carry that from place to place, so a file another place
     saved arrives here writable.
     """
-    manifest = read_json((copy / "manifest.json").read_bytes(), {})
+    try:
+        manifest = read_json((copy / "manifest.json").read_bytes(), {})
+    except OSError:
+        return  # what was brought in took the file away: the next look says this is no copy
     if not isinstance(manifest, dict):
         return
     files = [copy / str(e.get("path")) for e in manifest.get("pages") or [] if isinstance(e, dict)]
@@ -792,7 +850,9 @@ def main() -> int:
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+        here = args.copy.resolve()
+        print(NOT_A_COPYS if any((folder / "manifest.json").is_file() for folder in [here, *here.parents])
+              else "No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
         return 1
 
     # Inside a larger repository this script stands aside: nothing is fetched,
@@ -897,8 +957,12 @@ def main() -> int:
                 return True
             before = text(git(copy, "rev-parse", "HEAD"))
             if count(f"{ref}..HEAD") == 0:
-                if git(copy, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", ref,
-                       check=False).returncode != 0:
+                moved = git(copy, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", ref,
+                            check=False, told=PLAINLY)
+                if moved.returncode != 0:
+                    said = moved.stderr.decode(errors="replace").strip()
+                    if not IN_THE_WAY.search(said):
+                        raise GitFailed(f"git merge: {said}")
                     result["uncommitted"] = changed_here(untracked=True)
                     return False
             else:
@@ -919,12 +983,17 @@ def main() -> int:
             return True
 
         def setup_commit() -> str | None:
-            """The commit this copy began with: the oldest that added
-            manifest.json. Asked for with git told to show a first commit's
-            changes, which a setting of the person's own may have turned off."""
+            """The commit this copy began with: the oldest that added a
+            manifest.json that lists skills. A repository may have held
+            something else with a file of that name before. Asked for with
+            git told to show a first commit's changes, which a setting of
+            the person's own may have turned off."""
             listed = text(git(copy, "-c", "log.showRoot=true", "log", "--diff-filter=A", "--format=%H", "--",
                               "manifest.json")).split()
-            return listed[-1] if listed else None
+            for commit in reversed(listed):
+                if lists_skills(git(copy, "show", f"{commit}:./manifest.json", check=False).stdout):
+                    return commit
+            return None
 
         def tidy(main: str) -> None:
             """Remove, where the copy is kept, the branches that waited beside
