@@ -8,6 +8,14 @@ page adds what is particular to interest skills.
 An interest is a part of life that matters to some people and not to
 others. Its skills have `centered-type: interest`.
 
+The word was chosen on purpose, for all that it means: wanting to know
+or learn about something, and the subject a person is curious or
+enthusiastic about; what is paid for the use of what was lent; a
+person's advantage or benefit, as in their best interest; a stake or
+share in how something turns out; and a group with a concern in common.
+An interest here can be any of these to the person, which is why this
+kind of skill has that one name and no narrower one.
+
 An interest keeps its records in a folder of its own,
 `records/interests/<interest>/`, in the shape the `plain-text-records`
 skill describes. One interest, one folder. Adding or removing an interest
