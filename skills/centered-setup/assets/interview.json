@@ -13,7 +13,9 @@
     "Where the person gave their copy a name of their own, which is when its repository is called anything but centered, what to call the system is always asked, in the words under say_when_named: \"the usual for the rest\" does not settle it. There {name} is the repository's name, and {offered} is that name the way a person would write it: my-harbor is My Harbor. When \"the usual for the rest\" was their reply to that very question, say again_when_named next.",
     "When a reply does not settle the question, say what it holds under again, once. When the reply to that does not settle it either, do as after_again says.",
     "A reply may settle more than one question. Never ask what is already settled.",
-    "Write the copy's files only when every question is settled."
+    "Write the copy's files only when every question is settled.",
+    "When the copy's files are written and step 4 of the skill is done, say what hand_over holds, and nothing else about setup being ready. Settle each fact under facts first: from the copy where from names a file, and as by_hand says under that fact where you cannot run the script. commands is false for you.",
+    "Then say each line under lines whose when holds, in the order they have there, filling each place in braces as fill says. A line whose when does not hold is left out, never bent to fit. Join the lines of one paragraph with a space, and leave an empty line between paragraphs. Afterwards do as then says, or as then_with_a_question says where the last line said is a question."
   ],
   "terms": {
     "say": "Before we start, one thing to know. I'm an AI, not a doctor, lawyer, therapist or financial adviser, and I can get things wrong. Nothing I say is professional advice, and this isn't an emergency service. Keeping your copy private and secure is yours to do, and what you tell me is handled by whoever provides me. You use this at your own risk; docs/at-your-own-risk.md has all of it.",
@@ -233,5 +235,353 @@
     "usual": "Do not ask a third time. Say in a few words that you will go with the usual for this one, and that it is easy to change later.",
     "skip": "Do not ask a third time. Say in a few words that you will go without it for now, and that they can tell you any time."
   },
-  "ready": "Every question is settled. Ask nothing more. Run start with the options under start, exactly as they are printed: add only a time zone, where step 3 says to. settled is what each question came to."
+  "ready": "Every question is settled. Ask nothing more. Run start with the options under start, exactly as they are printed: add only a time zone, where step 3 says to. settled is what each question came to.",
+  "hand_over": {
+    "about": [
+      "What setup says at the end, when the copy is written and step 4 of the skill is done.",
+      "The hand-over action of scripts/setup_copy.py reads this part and prints the words under say: it holds no words of its own. An assistant that cannot run the script says the same words by hand, as by_hand says.",
+      "A line is said when everything under its when holds: each name there is one of the facts, and the value is what the fact has to be, or a list of what it may be. Lines are said in the order they have here. Lines with the same paragraph are joined with one space, and paragraphs with an empty line between them."
+    ],
+    "facts": {
+      "has_name": {
+        "is": "Whether the person gave something to call them.",
+        "from": "settings.md, called"
+      },
+      "updates": {
+        "is": "on or off, as they chose; none where a plugin carries the skills, since the app brings the updates there.",
+        "from": "settings.md, updates, and manifest.json, plugin"
+      },
+      "telemetry": {
+        "is": "on when a short summary may go back to the people who make Centered, otherwise off.",
+        "from": "settings.md, telemetry"
+      },
+      "system_named": {
+        "is": "Whether they gave the system a name that is not Centered.",
+        "from": "settings.md, system_name"
+      },
+      "assistant_named": {
+        "is": "Whether they gave you a name that is not EF.",
+        "from": "settings.md, assistant_name"
+      },
+      "tried": {
+        "is": "Whether they were looking round with the sample records before this setup.",
+        "from": "start, which found trying.md, and keeps what it found for this action",
+        "by_hand": "trying.md was at the top of the copy when you began."
+      },
+      "own_records": {
+        "is": "Whether records of their own were already in the copy before setup.",
+        "from": "start, which counted them, and keeps what it found for this action",
+        "by_hand": "records/ held files that were not samples when you began."
+      },
+      "kept": {
+        "is": "Whether they have already told you something to keep, and it is kept.",
+        "from": "you: --kept"
+      },
+      "sam_here": {
+        "is": "Whether Sam is one of the names in settings.md, so that the made-up friend in the example needs another name.",
+        "from": "settings.md, the four names"
+      },
+      "checkup": {
+        "is": "daily, weekly or monthly where a checkup was set to run by itself in step 4; otherwise none.",
+        "from": "settings.md, checkup"
+      },
+      "commands": {
+        "is": "Whether you can run commands here. The script can only say yes.",
+        "from": "the script running at all",
+        "by_hand": "No: you are reading this by hand because you cannot."
+      },
+      "saved": {
+        "is": "Whether what setup wrote is saved the way every change is saved.",
+        "from": "git: manifest.json and settings.md are committed as they are",
+        "by_hand": "You saved setup's files together the way your platform saves a change."
+      },
+      "where": {
+        "is": "github when the copy is kept in a repository on GitHub; here when it is only on this computer; elsewhere when it is kept anywhere else.",
+        "from": "the copy's remote and its address",
+        "by_hand": "What step 1 found: github is true, there is no remote, or there is another."
+      },
+      "away_said": {
+        "is": "Whether you have already said, in this conversation, what \"Away from GitHub\" in the skill says about this place.",
+        "from": "you: --away-said"
+      },
+      "plugin": {
+        "is": "Whether a plugin carries Centered's skills, so that the copy holds only the person's own files.",
+        "from": "manifest.json, plugin"
+      },
+      "next_time": {
+        "is": "What step 4's table came to. reads: your platform reads AGENTS.md or CLAUDE.md by itself. say: it has no place for standing instructions. line: it keeps them somewhere outside the copy, and the person puts the line there. offer: the same, and you can write the line there yourself on a yes. none: a plugin carries the skills.",
+        "from": "you: --next-time, with --place for line and offer"
+      },
+      "new_folder": {
+        "is": "Beside a plugin: whether you made the copy's folder in this conversation, somewhere other than the folder the conversation began in.",
+        "from": "you: --folder-in"
+      },
+      "told_while_trying": {
+        "is": "Whether they told you things in this conversation, while looking round, that could be kept now.",
+        "from": "you: --told-while-trying"
+      }
+    },
+    "fill": {
+      "{called}": "What they asked to be called.",
+      "{choices}": "Each choice under choices whose when holds, in the order they have there, with a comma and a space between them.",
+      "{system_name}": "Their name for the system.",
+      "{assistant_name}": "Their name for you. Where a name ends in a full stop, a question mark or an exclamation mark, leave out the full stop that would follow it.",
+      "{kept}": "What they told you to keep, in a few words from your side that fit after \"I've got\": their \"my mum's birthday\" is \"your mum's birthday\". With two things, join them with \"and\"; with more, put a comma after each but the last two. At most 60 letters each, on one line, with no quotation mark, no exclamation mark and nothing at the end such as a full stop.",
+      "{place}": "Where your platform keeps standing instructions, in a few words that fit after \"in\", such as: this project's instructions. Held to the same shape as {kept}.",
+      "{folder}": "The name of the folder the copy is in.",
+      "{folder_in}": "Where that folder is, in a few words that fit after \"in\", such as: your Documents folder. Held to the same shape as {kept}."
+    },
+    "choices": [
+      {
+        "when": {
+          "updates": "on"
+        },
+        "say": "updates on"
+      },
+      {
+        "when": {
+          "updates": "off"
+        },
+        "say": "updates off"
+      },
+      {
+        "when": {
+          "telemetry": "off"
+        },
+        "say": "nothing sent back"
+      },
+      {
+        "when": {
+          "telemetry": "on"
+        },
+        "say": "a short summary may go back"
+      }
+    ],
+    "lines": [
+      {
+        "name": "set_up",
+        "paragraph": 1,
+        "when": {
+          "has_name": true
+        },
+        "say": "You're set up, {called}: {choices}."
+      },
+      {
+        "name": "set_up_no_name",
+        "paragraph": 1,
+        "when": {
+          "has_name": false
+        },
+        "say": "You're set up: {choices}."
+      },
+      {
+        "name": "names",
+        "paragraph": 1,
+        "when": {
+          "system_named": true,
+          "assistant_named": true
+        },
+        "say": "This is {system_name} now, and I'm {assistant_name}."
+      },
+      {
+        "name": "names_system",
+        "paragraph": 1,
+        "when": {
+          "system_named": true,
+          "assistant_named": false
+        },
+        "say": "This is {system_name} now."
+      },
+      {
+        "name": "names_assistant",
+        "paragraph": 1,
+        "when": {
+          "system_named": false,
+          "assistant_named": true
+        },
+        "say": "I'm {assistant_name} now."
+      },
+      {
+        "name": "samples_gone",
+        "paragraph": 1,
+        "when": {
+          "tried": true
+        },
+        "say": "The sample records are gone."
+      },
+      {
+        "name": "records_kept",
+        "paragraph": 1,
+        "when": {
+          "own_records": true
+        },
+        "say": "The records you already had here are kept."
+      },
+      {
+        "name": "just_talk",
+        "paragraph": 1,
+        "when": {
+          "kept": false,
+          "sam_here": false
+        },
+        "say": "From here you just talk. Say something like \"had lunch with Sam, she's moving in March\" and it's kept."
+      },
+      {
+        "name": "just_talk_other_name",
+        "paragraph": 1,
+        "when": {
+          "kept": false,
+          "sam_here": true
+        },
+        "say": "From here you just talk. Say something like \"had lunch with Alex, she's moving in March\" and it's kept."
+      },
+      {
+        "name": "kept",
+        "paragraph": 1,
+        "when": {
+          "kept": true
+        },
+        "say": "And I've got {kept}."
+      },
+      {
+        "name": "checkup_daily",
+        "paragraph": 1,
+        "when": {
+          "checkup": "daily"
+        },
+        "say": "I'll also look things over by myself once a day."
+      },
+      {
+        "name": "checkup_weekly",
+        "paragraph": 1,
+        "when": {
+          "checkup": "weekly"
+        },
+        "say": "I'll also look things over by myself once a week."
+      },
+      {
+        "name": "checkup_monthly",
+        "paragraph": 1,
+        "when": {
+          "checkup": "monthly"
+        },
+        "say": "I'll also look things over by myself once a month."
+      },
+      {
+        "name": "no_commands_updates",
+        "paragraph": 2,
+        "when": {
+          "commands": false,
+          "updates": "on",
+          "checkup": "none"
+        },
+        "say": "In this app I can't run commands, so updates and the regular checkup are left out here."
+      },
+      {
+        "name": "no_commands",
+        "paragraph": 2,
+        "when": {
+          "commands": false,
+          "updates": [
+            "off",
+            "none"
+          ],
+          "checkup": "none"
+        },
+        "say": "In this app I can't run commands, so the regular checkup is left out here."
+      },
+      {
+        "name": "no_commands_updates_only",
+        "paragraph": 2,
+        "when": {
+          "commands": false,
+          "updates": "on",
+          "checkup": [
+            "daily",
+            "weekly",
+            "monthly"
+          ]
+        },
+        "say": "In this app I can't run commands, so updates are left out here."
+      },
+      {
+        "name": "not_saved",
+        "paragraph": 3,
+        "when": {
+          "saved": false
+        },
+        "say": "I couldn't finish saving the setup just now, and I'll try again the next time I look things over."
+      },
+      {
+        "name": "away_here",
+        "paragraph": 4,
+        "when": {
+          "where": "here",
+          "away_said": false
+        },
+        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your copy only on this computer works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
+      },
+      {
+        "name": "away_elsewhere",
+        "paragraph": 4,
+        "when": {
+          "where": "elsewhere",
+          "away_said": false
+        },
+        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your copy somewhere else works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
+      },
+      {
+        "name": "next_time_say",
+        "paragraph": 5,
+        "when": {
+          "next_time": "say"
+        },
+        "say": "One thing for next time: start by saying \"read AGENTS.md\", and I'll pick up from here."
+      },
+      {
+        "name": "next_time_line",
+        "paragraph": 5,
+        "when": {
+          "next_time": "line"
+        },
+        "say": "One thing for next time: if you put the line \"Read AGENTS.md first.\" in {place}, I'll pick up from here by myself."
+      },
+      {
+        "name": "next_time_offer",
+        "paragraph": 5,
+        "when": {
+          "next_time": "offer"
+        },
+        "say": "One thing for next time: I can put the line \"Read AGENTS.md first.\" in {place} whenever you like, and then I'll pick up from here by myself."
+      },
+      {
+        "name": "folder",
+        "paragraph": 5,
+        "when": {
+          "plugin": true,
+          "new_folder": false
+        },
+        "say": "This folder, \"{folder}\", is where your records are kept, and it's the one to open me in from now on."
+      },
+      {
+        "name": "folder_new",
+        "paragraph": 5,
+        "when": {
+          "plugin": true,
+          "new_folder": true
+        },
+        "say": "Your records are kept in a new folder, \"{folder}\", in {folder_in}, and that's the one to open me in from now on."
+      },
+      {
+        "name": "keep_what_was_said",
+        "paragraph": 6,
+        "when": {
+          "told_while_trying": true
+        },
+        "say": "You told me a few things while you were looking round. Would you like me to keep them now?"
+      }
+    ],
+    "then": "Say what is under say to the person, as it is written: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It asks nothing, so wait for no answer. If plain-text-records has you tell them something about what sent printed, say that after it, once. Run this once, in the conversation that set the copy up, and never in a later one.",
+    "then_with_a_question": "Say what is under say to the person, as it is written: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It ends with one question: wait for the reply. On a yes, keep what they told you in this conversation, as everyday-capture says; on a no, keep none of it and say no more about it. Run this once, in the conversation that set the copy up, and never in a later one."
+  }
 }

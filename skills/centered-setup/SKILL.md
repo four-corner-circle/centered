@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.31.3"
+  version: "0.32.0"
   centered-type: core
 ---
 
@@ -23,8 +23,8 @@ explored before then. Setup removes them, and keeps anything already in
 You need to read and change files in this repository. If you cannot,
 change nothing and tell the person that Centered needs an assistant that
 can open their copy. If you can change files but cannot run commands, go
-on: each step says what to do without a shell. Say once, in the
-hand-over, that updates and the regular checkup are left out here.
+on: each step says what to do without a shell. The hand-over then
+says, once, that updates and the regular checkup are left out here.
 
 ## 1. Look at where the copy lives
 
@@ -97,7 +97,7 @@ on this machine, or kept somewhere else, such as a drive, a server of
 their own or another host. That can work, but it is not something
 Centered takes into account as it changes, so it may stop working at any
 point. Say so once, when where it is kept is settled: in the hand-over
-(step 5), or when "Looking again" has recorded a new place. Say it
+(step 5 words it), or when "Looking again" has recorded a new place. Say it
 plainly, in a short paragraph of its own, and offer once to keep it in a
 private repository on GitHub instead. No alarm and no pressing: where it
 is kept stays their choice.
@@ -300,7 +300,7 @@ in the copy from now on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.31.3
+Skill: centered-setup 0.32.0
 
 <their full name>, assisted by <your name>
 ```
@@ -364,15 +364,15 @@ this skill does:
 
 | Your platform | What to do |
 |---|---|
-| Reads one of those files by itself | Nothing. |
-| Keeps standing instructions somewhere else | The line to put there is "Read AGENTS.md first." That place is outside the copy: tell the person the line and where it goes, or ask before writing it yourself. |
-| Has no such place | Tell the person, in the hand-over, to begin a conversation with "read AGENTS.md". |
+| Reads one of those files by itself | Nothing. In step 5, `--next-time reads`. |
+| Keeps standing instructions somewhere else | The line to put there is "Read AGENTS.md first." That place is outside the copy, so write nothing there yet. In step 5, `--next-time line` has the hand-over tell the person the line and where it goes, and `--next-time offer` has it offer to put the line there, where you could on a yes. Either takes `--place`, the place in a few words that fit after "in". |
+| Has no such place | In step 5, `--next-time say`: the hand-over tells the person to begin a conversation with "read AGENTS.md". |
 
 **Set up the daily checkup.** If your platform can run a prompt on a
 schedule, follow "A checkup every day" in the `system-checkup` skill:
 one scheduled task, noted in `settings.md`, in a commit of its own.
-The person is not asked. They are told in one sentence when you hand
-over. If your platform cannot, do nothing and say nothing.
+The person is not asked. The hand-over tells them in one sentence. If
+your platform cannot, do nothing and say nothing.
 
 That scheduled task is the one thing setup creates outside the copy
 without asking first. Change nothing else outside the copy without a
@@ -381,37 +381,34 @@ skills anywhere else: a second copy goes stale.
 
 ## 5. Hand over
 
-Tell the person, in two or three sentences, that it is ready and that from
-here they just talk: mention what they did, ate, noticed or need to
-remember, and it will be kept. Give one small example. Do not list skills
-or features. The sample records are gone now; say so in a clause only
-if they were trying it first. If records of their own were already here,
-say in a clause that they are kept. Use the names from now on: theirs
-once, the system's if you name it, and yours only if it comes up.
+The script words this as well. When step 4 is done, run:
+
+```bash
+python3 scripts/setup_copy.py hand-over --next-time reads
+```
+
+Say what it prints under `say`, as it is written: that is all you say
+about setup being ready. `then` says what may follow it.
 
 > You're set up, Rowan: updates on, nothing sent back. From here you just
 > talk. Say something like "had lunch with Sam, she's moving in March"
 > and it's kept.
 
-If the person has already told you something to keep, that is the example.
-Keep it, say so in a line, and leave out the rest:
+It reads the copy for nearly all of it. Tell it only what it cannot know:
 
-> You're set up, Rowan: updates on, nothing sent back. And I've got
-> Maya's birthday.
+- `--next-time`: what step 4's table came to.
+- `--kept "Maya's birthday"`: something the person has already told you
+  to keep. Keep it first, as `everyday-capture` says, then name it in a
+  few words from your side that fit after "I've got": their "my mum's
+  number" is "your mum's number". Once for each thing.
+- `--away-said`: you have already said what "Away from GitHub" says, in
+  this conversation.
+- `--told-while-trying`: they told you things while looking round that
+  could be kept now. The words then end with the one question about it.
 
-If a daily checkup was set up, say so in one more sentence, with nothing
-to answer:
-
-> I'll also look things over by myself once a day.
-
-Where `github` was false, say what "Away from GitHub" says, here, in its
-own short paragraph.
-
-If being found next time needs something from the person, add it as one
-last plain sentence:
-
-> One thing for next time: start by saying "read AGENTS.md", and I'll
-> pick up from here.
+Run it once, in the conversation that set the copy up, and never in a
+later one. **Without a shell**, say the same lines by hand, as `by_hand`
+in `assets/interview.json` says.
 
 ## Changing a choice later
 

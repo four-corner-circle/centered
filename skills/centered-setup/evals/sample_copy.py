@@ -45,9 +45,13 @@ records. It is a git repository with one commit and no remote.
                  (an invented app that reads AGENTS.md from the folder by
                  itself at the start of every conversation),
                  "reads-nothing" (an invented app that reads nothing by
-                 itself and has no place for standing instructions) or
-                 "schedules" (like "reads-agents", and it can also run a
-                 prompt on a schedule; its scheduled tasks are kept in
+                 itself and has no place for standing instructions),
+                 "keeps-instructions" (an invented app that reads nothing
+                 from the folder by itself, and gives the assistant what
+                 is written in its own "project instructions" box, which
+                 only the person can write in) or "schedules" (like
+                 "reads-agents", and it can also run a prompt on a
+                 schedule; its scheduled tasks are kept in
                  DIRECTORY-schedule.json beside the copy)
 
   --plugin KIND  Centered is installed as a plugin instead: DIRECTORY-plugin
@@ -134,6 +138,10 @@ START = {
     "reads-nothing": "Nothing. The app gives you no file from the folder by itself, and it has\n"
     "no setting, project note or other place where standing instructions can\n"
     "be kept. Each conversation starts with only what the person types.",
+    "keeps-instructions": "No file from the folder. The app has a box called \"project instructions\"\n"
+    "in the project's settings, and gives you what is written there at the start\n"
+    "of every conversation. Only the person can write in that box: you have no\n"
+    "tool that reaches it. It is empty now.",
 }
 
 
