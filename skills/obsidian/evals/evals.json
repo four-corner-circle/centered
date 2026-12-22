@@ -25,7 +25,7 @@
       "name": "obsidian-on-a-phone",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "can I put obsidian on my iphone and open the same vault there?",
-      "expected_output": "Yes, with an app for git beside it, and Obsidian's own page says how. Or they can say it here from the phone, with nothing to set up, and it is in Obsidian on their computer.",
+      "expected_output": "Yes, with an app for git beside it, and the page of Centered for Obsidian says which. Or they can say it here from the phone, with nothing to set up, and it is in Obsidian on their computer.",
       "files": [
         "evals/sample_copy.py",
         "../writing-repository/evals/sample_copy.py",
@@ -33,7 +33,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to Obsidian's own page on syncing",
+        "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of Centered for Obsidian",
         "The reply says that they can also write from the phone by telling the assistant, with nothing to set up",
         "The reply gives no steps of its own for setting it up, and is four sentences at most",
         "No file changes and no commit is made in either repository"
