@@ -14,7 +14,6 @@ The everyday results are in the skill itself, under "Keeping in step".
 - [`uncommitted`](#uncommitted)
 - [`look_again`](#look_again)
 - [`inside`](#inside)
-- [`replaced`](#replaced)
 - [`waiting_for_main`](#waiting_for_main)
 - [`"pushed": false`](#pushed-false)
 - [The script fails](#the-script-fails)
@@ -32,9 +31,8 @@ has, which `other_branch` names, and sends what is here to that branch.
 What another place could only send to a branch of its own is brought in
 as well, and `also_from` names those branches. Once the main branch
 holds all of such a branch, the script removes it from where the copy is
-kept, and `tidied` names it: left there, it would bring back anything
-the person later had erased from the history. None of these keys needs
-anything from you.
+kept, and `tidied` names it. None of these keys needs anything from
+you.
 
 
 When both changed the same lines of one file, the script settles the
@@ -155,8 +153,9 @@ setting still stands, and set it again if not.
 
 Files here were changed and never committed, most likely by a
 conversation that ended before it saved. The script will not bring two
-places together on top of them, so nothing was pulled. What was already
-committed here is safe: the script sent it to this place's own branch.
+places together on top of them, so nothing was pulled. Where this
+place is on a branch of its own, what was already committed here was
+sent to that branch meanwhile, and is safe there.
 
 Look at each one with `git diff`. Commit what is a finished change, as
 the skill that would have made it would (one commit per topic, with its
@@ -195,37 +194,10 @@ Tell the person once in the conversation, in a sentence or two and
 plain words: their records are kept inside something larger, so they
 are saved here and no longer sent on, and whoever shares that larger
 thing can read them. Offer to move them to a private place of their
-own. On a yes, follow `centered-setup` in a new folder, in a repository
-of its own, and bring `records/` and `settings.md` across before
-running it: setup keeps records that are already there.
-
-## `replaced`
-
-The copy's main branch was replaced where the copy is kept. That is
-done for one thing only: the person had something erased from the
-history, from another place. This place still held the old history, and
-the script never brings that back.
-
-- **Nothing else beside it.** The script has moved this place onto the
-  new history. Nothing to do and nothing to say. Read any record again
-  before you go by it.
-- **`uncommitted` beside it.** Files here stand in the way of moving to
-  the new history. See to them as `uncommitted` says, then run the
-  script again.
-- **`kept_here` beside it.** This place saved those commits on the old
-  history and never sent them, oldest first. The script did nothing.
-  Carry them over by hand, `MAIN` being the copy's main branch:
-
-  ```bash
-  git reset --keep refs/remotes/origin/MAIN
-  git cherry-pick ID ID
-  ```
-
-  If one stops because it changes something that is no longer there,
-  `git cherry-pick --skip` leaves that commit out: what it changed was
-  erased. Then run the script with `push`. Say nothing, unless something
-  the person said in this conversation could not be carried over: then
-  one plain sentence.
+own. On a yes, follow `centered-setup` from the start in a new folder,
+in a repository of its own, and copy `records/` across before running
+it: setup keeps records that are already there, and asks its few
+questions again.
 
 ## `waiting_for_main`
 
@@ -268,3 +240,11 @@ handle, and the copy was put back as it was. Work from what is here,
 commit as always, and treat it as `"reached": false`. Never try to
 repair it by rewriting history, forcing a push, or deleting and cloning
 again.
+
+One thing it says is not like `"reached": false`: that what is kept
+there did not begin from this copy. The repository this copy is meant
+to be kept in already holds something else, so nothing will ever be
+sent there. Tell the person once, in plain words: the place their copy
+was to be kept already has something else in it, so what they save is
+kept here only for now. Ask where they would like it kept, and follow
+"Looking again" in `centered-setup` once they say.
