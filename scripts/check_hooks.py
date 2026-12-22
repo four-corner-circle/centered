@@ -668,6 +668,18 @@ def names_stay_in(base: Path) -> None:
     if not {("platform", "example desktop app"), ("platform", "example")} <= looked:
         fault("the check before sending did not find a platform that only catalogs/native.json names, by its "
               "whole name and by its first word")
+    # A script someone shares has the license notice at its top, which Centered wrote. Its address goes through, and
+    # no other does, however much it looks like that one.
+    notice = "# file, You can obtain one at https://mozilla.org/MPL/2.0/.\n"
+    others = ["https://mozilla.org/MPL/2.0/?from=wren", "https://mozilla.org/MPL/2.0", "http://mozilla.org/MPL/2.0/",
+              "https://mozilla.org/", "https://mozilla.org.example.invalid/MPL/2.0/"]
+    for text, links in ((notice, []), (notice + "".join(f"See {link} too\n" for link in others), others)):
+        (copy / "script.md").write_text(f"---\nname: A skill\n---\n\n{text}", encoding="utf-8")
+        done = subprocess.run([sys.executable, str(PRIVATE), "--public", "--copy", str(copy), str(copy / "script.md")],
+                              capture_output=True, text=True)
+        said = [entry["text"] for entry in json.loads(done.stdout or "{}").get("found", []) if entry["kind"] == "link"]
+        if said != links:
+            fault(f"the check before sending did not let through the license's address and no other: it found {said}")
 
 
 def main() -> int:

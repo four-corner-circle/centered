@@ -61,7 +61,8 @@ always written round.
 With --public, for text that is to be posted where anyone can read it,
 such as an issue for Centered, the check is stricter. A file's frontmatter
 is not posted, so only its "name" line and its body are searched, and a
-link to Centered's own repository is allowed. A second list, "look", holds
+link to Centered's own repository is allowed, and so is the one address of
+the license that Centered writes at the top of a script. A second list, "look", holds
 things that are not certainly private and that someone must read before
 the text goes:
 
@@ -113,6 +114,7 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 LINK = re.compile(r"\b(?:https?://|www\.)[^\s<>()\"']+", re.IGNORECASE)
 NUMBER = re.compile(r"(?<![\w.])\+?\d(?:[ -]?\d){6,}(?!\w|\.\d)")
 CENTERED = re.compile(r"^https://github\.com/four-corner-circle/centered(?:[/#?][^\s]*)?$", re.IGNORECASE)
+LICENSE = "https://mozilla.org/MPL/2.0/"  # as it is in the notice at the top of every script; no other address there
 RELATIONS = ("mother mum mom father dad parent parents sister brother sibling wife husband spouse partner girlfriend "
              "boyfriend fiance fiancee ex son daughter child children kid kids baby aunt uncle cousin niece nephew "
              "grandmother grandfather grandma grandpa grandparent neighbour neighbor friend flatmate roommate boss "
@@ -354,7 +356,8 @@ def check(path: Path, terms: dict[str, str], public: bool = False) -> tuple[list
             if any(span[0] < end and start < span[1] for start, end in taken):
                 return
             taken.append(span)
-            if public and kind == "link" and CENTERED.match(match.group(0).rstrip(".,)")):
+            address = match.group(0).rstrip(".,)")
+            if public and kind == "link" and (CENTERED.match(address) or address == LICENSE):
                 return
             if public and kind in IN_CONTEXT and " ".join(match.group(0).lower().split()) in read:
                 passed.append({"file": str(path), "line": number, "kind": "in-context", "text": match.group(0)})

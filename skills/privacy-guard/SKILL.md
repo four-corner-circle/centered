@@ -3,7 +3,7 @@ name: privacy-guard
 description: Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the copy for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.3"
+  version: "0.4.4"
   centered-type: core
 ---
 
@@ -171,7 +171,8 @@ what they call their assistant and their system) whatever their length,
 names, each word of a name, nicknames and the person's own words taken from
 the records, the names of recorded things, what identifies this copy, and anything shaped like
 an email address, a phone number, a long number (a date is not one) or a link (a link to
-Centered's own repository is allowed). `look` holds what may be fine
+Centered's own repository is allowed, and so is the address of the
+license in the notice at the top of a script). `look` holds what may be fine
 and must be read first: words for how people are related, ages, dates,
 counts of records, quoted text that is also in the records or in the
 person's standing instructions, the name of a skill of their own, health,
