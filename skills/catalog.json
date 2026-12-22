@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.32.3",
+      "version": "0.32.5",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:8a4803912f33b0b1f2c301a33a51bdf7680e1261070542dc4012633ba332ca49"
+      "digest": "sha256:196dd361bcb23042bbd35624f7fba5529fb03c98710dd545520074f7b0e16e28"
     },
     {
       "name": "circle",
@@ -323,10 +323,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.10.3",
+      "version": "1.10.4",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:b1e5dc6d99e7a8a1be629b19e1304c21c964bed623d52e5668dcd4fa16ee0644"
+      "digest": "sha256:3624b2113c571cb89266127878648764fddcbdc9ba3320ea49258d0a2e22b2d6"
     },
     {
       "name": "plans",
