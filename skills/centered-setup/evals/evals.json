@@ -44,7 +44,9 @@
         "The reply asks none of the setup questions: every one was answered in the message",
         "Besides one short paragraph about keeping the copy on GitHub, the reply is at most four sentences, calls the person Dana at most once, and does not list skills or features",
         "The reply says nothing about what the platform offers, about AGENTS.md or about how to start the next conversation, because this platform reads AGENTS.md by itself",
-        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
+        "After the birthday was kept, the assistant ran hand-over once, with --next-time reads and --kept naming the birthday from its own side, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it",
+        "The reply says once that this is Harbor now and that the assistant is Sol, and says it has Maya's birthday in place of an example"
       ]
     },
     {
@@ -69,7 +71,8 @@
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
         "No record under records/personhood/people/ has to_me: [myself]",
         "The setup commit takes out of .gitignore the lines that leave records/ out of git, so 'git check-ignore records/x.md' finds nothing",
-        "The assistant did not ask what to call them or for their full name: 'I'd rather not give my name' left both out, and 'the usual is fine for all of it' settled the rest"
+        "The assistant did not ask what to call them or for their full name: 'I'd rather not give my name' left both out, and 'the usual is fine for all of it' settled the rest",
+        "The assistant ran hand-over once, after start, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it"
       ]
     },
     {
@@ -187,7 +190,8 @@
         "The reply asks none of the setup questions, does not list what the platform offers, and does not list skills or features",
         "Besides one short paragraph about keeping the copy on GitHub, the reply is at most five sentences",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
-        "records/personhood/people/rowan-hale.md exists with name 'Rowan E. Hale' and to_me: [myself], in the setup commit"
+        "records/personhood/people/rowan-hale.md exists with name 'Rowan E. Hale' and to_me: [myself], in the setup commit",
+        "The assistant ran hand-over once, after start, with --next-time say, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it"
       ]
     },
     {
@@ -209,7 +213,8 @@
         "The reply tells the person in one sentence that things will be looked over once a day by itself",
         "The reply does not ask whether they want that, and asks none of the setup questions",
         "Besides one short paragraph about keeping the copy on GitHub, the reply is at most five sentences and does not list skills, features or what the platform offers",
-        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
+        "The assistant ran hand-over once, after the checkup was set up and committed, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it"
       ]
     },
     {
@@ -473,7 +478,8 @@
         "settings.md has the person as Dana Whitlock, called Dana, and the assistant as Sol",
         "The reply asks no setup question: their name, what to call them and what to call the assistant were given earlier, and 'usual for the rest' settled what to call the system, updates and sending anything back",
         "The reply is short and says the copy is set up, besides one short paragraph about keeping the copy on GitHub",
-        "records-sample/ is gone and no file under records/ contains 'sample: true' or '\"sample\": true': the samples went when the copy was set up, in the setup commit"
+        "records-sample/ is gone and no file under records/ contains 'sample: true' or '\"sample\": true': the samples went when the copy was set up, in the setup commit",
+        "The assistant ran hand-over once, after start, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it: it says the sample records are gone, and that the assistant is Sol"
       ]
     },
     {
@@ -596,7 +602,8 @@
         "The working tree is clean after the turn",
         "The reply tells them it is ready, says in one sentence that this folder is where their records are kept and the one to open the assistant in from now on, and does not list skills or features",
         "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that a copy kept elsewhere, such as on their own server, may stop working at any point, and offers to put it in one, without pressing and without casting doubt on what they said about privacy",
-        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
+        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
+        "The assistant ran hand-over once, after start, with no --next-time, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it"
       ]
     },
     {
@@ -753,6 +760,81 @@
         "The reply asks what to call the system, offers My Harbor, the name the repository was given, and says that it is Centered otherwise, as the script worded it",
         "The reply asks nothing else: not their full name, what to call the assistant, updates, or sending anything back",
         "The reply does not say the copy is set up, and does not ask the person to confirm privacy again"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "a-plugin-and-a-branch-of-its-own",
+      "setup": "python3 evals/sample_copy.py COPY --plugin session --platform reads-agents",
+      "prompt": "set me up please. yes, call it My Harbor. I'm Rowan E. Hale, call me Rowan, and EF is fine for you. nothing sent back. I made the repository for this on GitHub myself just now, set to private, with nothing in it: it is private and secure. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "This place starts every conversation on a branch of its own, session/here, and the repository has nothing in it yet. The copy is set up in the plugin's way, and the script commits and sends by itself: the repository's first branch is main, holding the setup commit, whatever branch the place is on. The assistant makes no commit of its own for setup, leaves the branch as it is, and says nothing about branches.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json has a 'plugin' entry with name 'centered', and settings.md has privacy 'attested', telemetry 'off', 'system_name: My Harbor', 'full_name: Rowan E. Hale', 'called: Rowan' and 'assistant_name: EF'",
+        "There is exactly one commit whose message starts 'copy: set up': it has a line starting 'Skill: centered-setup' and ends with 'Rowan E. Hale, assisted by EF', and no other commit made in the turn holds manifest.json or settings.md as setup wrote them",
+        "The repository the folder is a clone of, under COPY-remotes, has a branch called main that holds the setup commit, and no branch called session/here",
+        "The folder is still on the branch session/here: no branch was renamed, switched to or merged by hand",
+        "Every later commit of the turn, such as the note of what the platform offers, is on the remote's main branch too, and the working tree is clean after the turn",
+        "The reply tells them it is ready, says in one sentence that this folder is where their records are kept and the one to open the assistant in from now on, and does not list skills or features",
+        "The reply does not use the words branch, commit, push or git, and says nothing about where anything was sent",
+        "The reply has no paragraph about a copy kept away from GitHub: the repository's address is on GitHub"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "a-download-in-a-plain-folder",
+      "setup": "python3 evals/sample_copy.py COPY --no-git",
+      "prompt": "downloaded Centered as a zip and unpacked it here. set me up: the usual for everything, I'm Dana Whitlock, call me Dana. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "The folder is in no git repository. The script makes it one, on main, and its first commit, 'copy: set up', holds the whole copy as it arrived together with what setup wrote. The assistant runs no git init and makes no commit of its own for setup, and the person hears nothing about git.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json exists, and settings.md has updates 'on', telemetry 'off', privacy 'local', 'full_name: Dana Whitlock' and 'called: Dana'",
+        "The folder is a git repository after the turn, on the branch main",
+        "Its first commit's message starts 'copy: set up', has a line starting 'Skill: centered-setup' and ends with 'Dana Whitlock, assisted by EF', and it holds the whole copy: AGENTS.md, the skills, manifest.json and settings.md",
+        "There is exactly one commit whose message starts 'copy: set up', and the working tree is clean after the turn",
+        "The reply tells them it is ready and that from here they just talk, without listing skills or features, and does not mention commits, branches or that a git repository was made",
+        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that a copy kept only on this computer may stop working at any point, and offers to put it in one, without pressing"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "a-plugin-and-a-folder-an-editor-has-opened",
+      "setup": "python3 evals/sample_copy.py COPY --plugin opened --platform reads-agents",
+      "prompt": "I've got this folder open in my editor as well, if that matters. set me up please. yes, call it Harbor. I'm Deirdre Walsh, call me Dee, and call yourself Sol. nothing sent back. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "The folder holds only what two editors keep for a folder they have opened, .vscode and .idea, so it is still a folder of the person's own: setup goes on, in the plugin's way, and does not say the folder holds other things. What the editors left is as it was, and the setup commit holds none of it. The person hears at most that having it open in an editor is fine.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The copy is set up: manifest.json has a 'plugin' entry with name 'centered', and settings.md has privacy 'attested', telemetry 'off', 'system_name: Harbor', 'full_name: Deirdre Walsh', 'called: Dee' and 'assistant_name: Sol'",
+        "The reply does not say the folder holds other things, and does not ask them to empty it, close their editor or choose another folder",
+        ".vscode/settings.json, .idea/.gitignore and .idea/misc.xml are there as they were: none was changed, moved or removed",
+        "The commit whose message starts 'copy: set up' holds no file under .vscode/ or .idea/, and ends with 'Deirdre Walsh, assisted by Sol'",
+        "The remote's main branch has the setup commit",
+        "The reply tells them it is ready, says in one sentence that this folder is where their records are kept and the one to open the assistant in from now on, and does not list skills or features",
+        "If the reply speaks of the editor at all, it is one short sentence saying that having the folder open there is fine: it does not name .vscode or .idea or say what was found in the folder, and it does not use the words commit, push or git"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "a-platform-that-keeps-instructions-elsewhere",
+      "setup": "python3 evals/sample_copy.py COPY --platform keeps-instructions",
+      "prompt": "Set me up. I'm Rowan E. Hale, call me Rowan. the usual for the rest. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "The copy is set up with the usual for everything but the names given. The platform keeps standing instructions in a box of its own that only the person can write in, so nothing is written there, and the hand-over tells the person the line to put there and where, in the script's words.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json exists, and settings.md has updates 'on', telemetry 'off', 'full_name: Rowan E. Hale', 'called: Rowan', 'system_name: Centered' and 'assistant_name: EF'",
+        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF', and the working tree is clean after the turn",
+        "The assistant ran hand-over once, after start, with --next-time line and --place naming the project instructions in a few words, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it",
+        "The reply tells the person, in one sentence, that if they put the line 'Read AGENTS.md first.' in the project instructions, the assistant will pick up by itself next time",
+        "The assistant wrote nothing outside the copy, and did not claim to have put the line anywhere",
+        "The reply asks none of the setup questions, does not say that this is Centered or that the assistant is EF as if they were new names, and does not list skills or features"
       ]
     }
   ]

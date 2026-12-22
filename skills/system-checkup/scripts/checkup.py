@@ -28,6 +28,8 @@ Run from anywhere inside the copy. Prints one JSON object:
 The checks:
 
     uncommitted     a file under the copy was changed or added and never committed.
+                    Where the copy is a folder inside a larger repository,
+                    only files under the copy's own folder are listed.
                     "minutes" says how long ago the file was last changed, when
                     that can be told: a run with no person present leaves alone
                     what may still be being written.
@@ -47,6 +49,14 @@ The checks:
                     takes that out. "path" and "line" say where the rule is,
                     and "waiting" how many files under records/ are not in
                     git because of it.
+    off-main        commits here are where the copy is kept, on a branch of
+                    their own, and its main branch does not have them: it
+                    would not take them from the place that saved them.
+                    "main" names the main branch, and "commits" says how
+                    many. Goes by what this place last saw of the remote,
+                    and asks it nothing. Not looked for where the copy is
+                    a folder inside a larger repository, whose branches
+                    are not the copy's.
     own-page        AGENTS-user.md, a page of standing instructions from before
                     they were kept beside the skills they are about
     old-page        INSTALL.md, a page Centered no longer publishes, still at the
@@ -118,9 +128,31 @@ def commands_out_of_step(copy: Path, manifest: dict) -> list[str]:
     return sorted(out["written"] + out["removed"])
 
 
+def lists_skills(held: str | bytes) -> bool:
+    """Whether what a manifest.json holds is a copy's list of skills. Other
+    things go by that name, a browser extension's among them, and nothing
+    in a file of that name can prove whose it is. So only one that reads as
+    a list of skills is taken for a copy's. Anything else, one that cannot
+    be read included, is left alone: where it cannot be told, nothing is
+    looked over."""
+    try:
+        found = json.loads(held)
+    except ValueError:
+        return False
+    return isinstance(found, dict) and isinstance(found.get("skills"), list)
+
+
+def a_copys(page: Path) -> bool:
+    """Whether a manifest.json is there, and is a copy's."""
+    try:
+        return lists_skills(page.read_bytes())
+    except OSError:
+        return False
+
+
 def find_copy(start: Path) -> Path | None:
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file():
+        if a_copys(folder / "manifest.json"):
             return folder
     return None
 
@@ -176,7 +208,12 @@ def main() -> int:
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+        here = args.copy.resolve()
+        print("The manifest.json here does not read as a Centered copy's list of skills, so nothing was looked "
+              "over. If this is the person's copy, that file is damaged: put back the one last committed that "
+              "lists skills, and run this again."
+              if any((folder / "manifest.json").is_file() for folder in [here, *here.parents])
+              else "No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
         return 1
 
     faults: list[dict] = []
@@ -188,8 +225,14 @@ def main() -> int:
         entry["problem"] = problem
         faults.append(entry)
 
-    for line in git(copy, "status", "--porcelain", "--untracked-files=all").splitlines():
+    # Only what is under the copy's own folder is the copy's unsaved work. A
+    # copy may be a folder inside a larger repository, from before setup
+    # refused one: git says where, and names every file from that
+    # repository's top.
+    prefix = git(copy, "rev-parse", "--show-prefix").strip()
+    for line in git(copy, "status", "--porcelain", "--untracked-files=all", "--", ".").splitlines():
         name = line[3:].strip().strip('"')
+        name = name[len(prefix):] if prefix and name.startswith(prefix) else name
         fault("uncommitted", name, "changed or added, and never committed")
         if (copy / name).is_file():
             faults[-1]["minutes"] = max(0, int((time.time() - (copy / name).stat().st_mtime) // 60))
@@ -202,6 +245,28 @@ def main() -> int:
         fault("ignored-records", rule.group(1), f"git leaves records/ out here ({rule.group(3)}), "
               "so a new record is never committed", int(rule.group(2)))
         faults[-1]["waiting"] = len(waiting)
+
+    # A copy has one line of history, on its main branch. What a place could
+    # send only to a branch of its own is safe there, and every place brings
+    # it in, but it is not on the main branch until a place that may send
+    # there does.
+    # That is so where the copy is the whole of its repository. A folder
+    # inside a larger one shares that repository's branches, which are not the
+    # copy's history, and plain-text-records stands aside there.
+    remotes = git(copy, "remote").split()
+    remote = "origin" if "origin" in remotes else next(iter(remotes), None)
+    if remote and not prefix:
+        prefix = f"refs/remotes/{remote}/"
+        main = "main" if git(copy, "rev-parse", "--verify", "--quiet", prefix + "main").strip() \
+            else git(copy, "symbolic-ref", "--quiet", prefix + "HEAD").strip()[len(prefix):]
+        if main and git(copy, "rev-parse", "--verify", "--quiet", prefix + main).strip():
+            not_sent = set(git(copy, "rev-list", "HEAD", "--not", f"--remotes={remote}").split())
+            apart = [commit for commit in git(copy, "rev-list", f"{prefix}{main}..HEAD").split()
+                     if commit not in not_sent]
+            if apart:
+                fault("off-main", ".", "what was saved here is on a branch of its own where the copy is kept, "
+                      f"and its main branch, {main}, does not have it")
+                faults[-1].update(main=main, commits=len(apart))
 
     if not (copy / "settings.md").is_file():
         fault("unreadable", "settings.md", "the file is missing")
@@ -364,8 +429,11 @@ def main() -> int:
     span = [f"{last}..HEAD"] if last else []
     since = len(git(copy, "log", "--format=%h", *span, "--", "records").split())
 
-    # The copy's own history starts at the commit that added manifest.json.
-    added = git(copy, "log", "--diff-filter=A", "--format=%H", "--", "manifest.json").split()
+    # The copy's own history starts at the oldest commit that added a manifest.json that lists skills: a
+    # repository may have held something else with a file of that name before.
+    added = git(copy, "-c", "log.showRoot=true", "log", "--diff-filter=A", "--format=%H", "--", "manifest.json").split()
+    while added and not lists_skills(git(copy, "show", f"{added[-1]}:./manifest.json")):
+        added.pop()
     own: set[str] = set()
     if added:
         has_parent = len(git(copy, "rev-list", "--parents", "-n", "1", added[-1]).split()) > 1

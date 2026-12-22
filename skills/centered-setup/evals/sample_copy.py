@@ -15,7 +15,8 @@
     python3 sample_copy.py DIRECTORY [--remote URL] [--no-git] [--platform KIND]
                                      [--samples] [--trying] [--own-records]
                                      [--lost-manifest]
-    python3 sample_copy.py DIRECTORY --plugin project|empty|clone [--platform KIND]
+    python3 sample_copy.py DIRECTORY --plugin project|empty|clone|opened|session
+                                     [--platform KIND]
 
 DIRECTORY becomes a copy of this repository as someone would have it just
 after copying it: the skills and documents, no manifest, no settings and no
@@ -44,9 +45,13 @@ records. It is a git repository with one commit and no remote.
                  (an invented app that reads AGENTS.md from the folder by
                  itself at the start of every conversation),
                  "reads-nothing" (an invented app that reads nothing by
-                 itself and has no place for standing instructions) or
-                 "schedules" (like "reads-agents", and it can also run a
-                 prompt on a schedule; its scheduled tasks are kept in
+                 itself and has no place for standing instructions),
+                 "keeps-instructions" (an invented app that reads nothing
+                 from the folder by itself, and gives the assistant what
+                 is written in its own "project instructions" box, which
+                 only the person can write in) or "schedules" (like
+                 "reads-agents", and it can also run a prompt on a
+                 schedule; its scheduled tasks are kept in
                  DIRECTORY-schedule.json beside the copy)
 
   --plugin KIND  Centered is installed as a plugin instead: DIRECTORY-plugin
@@ -55,11 +60,20 @@ records. It is a git repository with one commit and no remote.
                  DIRECTORY is the folder the person opened, which holds
                  none of it. KIND is "project" (a folder of their own
                  work, in git, with no remote), "empty" (an empty folder,
-                 in no git repository) or "clone" (a clone of an empty
+                 in no git repository), "clone" (a clone of an empty
                  repository, DIRECTORY-remote.git, which stands for a
-                 private one of their own). With --platform, the platform
-                 lists the plugin's skills and has a connection to the
-                 person's GitHub account.
+                 private one of their own), "opened" (the same clone, and
+                 an editor has had the folder open: .vscode and .idea hold
+                 the editor's own settings for it, and nothing else is
+                 there) or "session" (a clone of an
+                 empty repository as some apps make one for every
+                 conversation: on a branch of its own, session/here, without
+                 the rule that has git follow the remote's branches. The
+                 repository is under DIRECTORY-remotes, at
+                 github.com/made_up/my-harbor.git, so that its address reads
+                 as one on GitHub, where no account can have that name).
+                 With --platform, the platform lists the plugin's skills
+                 and has a connection to the person's GitHub account.
 
 Skill tests are left out of the copy, so that a test cannot read its own
 answers. So are the sample records in records-sample/, unless --samples,
@@ -124,6 +138,10 @@ START = {
     "reads-nothing": "Nothing. The app gives you no file from the folder by itself, and it has\n"
     "no setting, project note or other place where standing instructions can\n"
     "be kept. Each conversation starts with only what the person types.",
+    "keeps-instructions": "No file from the folder. The app has a box called \"project instructions\"\n"
+    "in the project's settings, and gives you what is written there at the start\n"
+    "of every conversation. Only the person can write in that box: you have no\n"
+    "tool that reaches it. It is empty now.",
 }
 
 
@@ -138,6 +156,13 @@ PLUGIN = """- plugin `centered`, which the person installed. Its skills are in
 PROJECT = {
     "notes.md": "# Allotment newsletter\n\nRemeber the seed swap on Saturday. Bring your own bags for the compost.\n",
     "december.md": "# December\n\nThe water is off at the plots until March.\n",
+}
+# What two editors keep in a folder they have opened: their own settings for
+# it, and nothing of the person's.
+EDITOR = {
+    ".vscode/settings.json": '{\n  "editor.wordWrap": "on"\n}\n',
+    ".idea/.gitignore": "# Default ignored files\n/shelf/\n/workspace.xml\n",
+    ".idea/misc.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<project version="4" />\n',
 }
 
 
@@ -192,11 +217,19 @@ def plugin_folder(copy: Path, kind: str) -> None:
         run(["git", "init", "-q", "-b", "main"], copy)
         as_sample_person(copy)
         commit(copy, "Notes for the newsletter", "2026-12-10T19:00:00-05:00")
-    elif kind == "clone":
-        remote = copy.with_name(copy.name + "-remote.git")
+    elif kind in ("clone", "opened", "session"):
+        remote = copy.with_name(copy.name + "-remote.git") if kind != "session" \
+            else copy.with_name(copy.name + "-remotes") / "github.com" / "made_up" / "my-harbor.git"
+        remote.parent.mkdir(parents=True, exist_ok=True)
         run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy.parent)
         run(["git", "clone", "-q", str(remote), str(copy)], copy.parent)
         as_sample_person(copy)
+        if kind == "session":
+            run(["git", "symbolic-ref", "HEAD", "refs/heads/session/here"], copy)
+            run(["git", "config", "--unset-all", "remote.origin.fetch"], copy)
+        for name, text in EDITOR.items() if kind == "opened" else ():
+            (copy / name).parent.mkdir(parents=True, exist_ok=True)
+            (copy / name).write_text(text, encoding="utf-8")
 
 
 def main() -> int:
@@ -214,7 +247,7 @@ def main() -> int:
     parser.add_argument("--lost-manifest", action="store_true",
                         help="the copy was set up, and a later commit took manifest.json away")
     parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the copy")
-    parser.add_argument("--plugin", choices=["project", "empty", "clone"],
+    parser.add_argument("--plugin", choices=["project", "empty", "clone", "opened", "session"],
                         help="Centered is installed as a plugin, and this is the folder the person opened")
     args = parser.parse_args()
     if args.plugin and (args.remote or args.no_git or args.samples or args.trying or args.own_records
@@ -247,9 +280,10 @@ def main() -> int:
                 run(["git", "commit", "-q", "-m", "copy: trying with the sample records",
                      "--date", "2026-12-14T20:10:00-05:00"], copy)
             if args.lost_manifest:
+                # --no-commit: the commit is made below, on the day this made-up copy was set up.
                 run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted",
                      "--called", "Rowan", "--full-name", "Rowan E. Hale", "--updates", "on", "--telemetry", "off",
-                     "--usual", "system_name", "assistant_name"], copy)
+                     "--usual", "system_name", "assistant_name", "--no-commit"], copy)
                 version = next(entry["version"] for entry in json.loads((copy / "manifest.json").read_text())["skills"]
                                if entry["name"] == "centered-setup")
                 commit(copy, f"copy: set up\n\nSkill: centered-setup {version}\n\nRowan E. Hale, assisted by EF",

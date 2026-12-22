@@ -9,10 +9,12 @@ The everyday results are in the skill itself, under "Keeping in step".
 - [`both_kept`: one thing changed in two places](#both_kept-one-thing-changed-in-two-places)
 - [`joined`](#joined)
 - [`stayed_removed`](#stayed_removed)
+- [`kept_renamed`](#kept_renamed)
 - [`took_remote`](#took_remote)
 - [`uncommitted`](#uncommitted)
 - [`look_again`](#look_again)
-- [`other_branch`](#other_branch)
+- [`inside`](#inside)
+- [`waiting_for_main`](#waiting_for_main)
 - [`"pushed": false`](#pushed-false)
 - [The script fails](#the-script-fails)
 
@@ -22,6 +24,16 @@ When two places have both saved since they last met, the script merges
 them in one commit, `copy: bring together changes made in two places`.
 Almost always the two touched different things and nothing more is
 printed than `"merged": true`.
+
+Some places start every conversation on a branch of their own. The
+script works the same there: it brings in what the copy's main branch
+has, which `other_branch` names, and sends what is here to that branch.
+What another place could only send to a branch of its own is brought in
+as well, and `also_from` names those branches. Once the main branch
+holds all of such a branch, the script removes it from where the copy is
+kept, and `tidied` names it. None of these keys needs anything from
+you.
+
 
 When both changed the same lines of one file, the script settles the
 file itself, so that no file is ever left holding conflict markers, and
@@ -106,12 +118,30 @@ something you should know, tell them in one sentence that it was removed
 from another place, and offer to put it back. The earlier version is in
 the history (see [looking-back.md](looking-back.md)).
 
+## `kept_renamed`
+
+One place renamed a record, or the folder it is in, and the other place
+did something to the same record or folder in the meantime. Nothing was
+removed for that. Each file listed is kept, where the rename left it:
+
+- A record each place renamed its own way is there under both names.
+  They are one record: bring them together under the name that fits
+  what the person last said, in a commit of its own, as the skill that
+  keeps that record would.
+- A record one place added to a folder the other renamed is in the
+  folder under its new name. That is where it belongs: nothing to do.
+- A file whose name ends in `~` and a branch's name is one a folder took
+  the place of. Read it, and keep what it holds where it now belongs.
+
+Say nothing to the person.
+
 ## `took_remote`
 
-Things that come from Centered took the version that was already where
-the copy is kept: a published skill, a list of available skills,
-`settings.md`, one of the first pages. `manifest.json` keeps every
-skill either place lists. Nothing to say.
+Things that come from Centered took the version on the copy's main
+branch: a published skill, a list of available skills, `settings.md`,
+one of the first pages. When it was another place's own branch that was
+brought in (`also_from`), that is the version this place already had.
+`manifest.json` keeps every skill either place lists. Nothing to say.
 
 If a skill or `manifest.json` is listed, follow `skill-updates` at this
 conversation's quiet moment as usual. Its check puts right anything
@@ -123,7 +153,9 @@ setting still stands, and set it again if not.
 
 Files here were changed and never committed, most likely by a
 conversation that ended before it saved. The script will not bring two
-places together on top of them, so nothing was pulled.
+places together on top of them, so nothing was pulled. Where this
+place is on a branch of its own, what was already committed here was
+sent to that branch meanwhile, and is safe there.
 
 Look at each one with `git diff`. Commit what is a finished change, as
 the skill that would have made it would (one commit per topic, with its
@@ -141,37 +173,87 @@ kept has changed, so nothing was fetched or sent. Follow "Looking
 again" in `centered-setup` before anything else. Run the script again
 once the new place is recorded as safe.
 
-## `other_branch`
+## `inside`
 
-This place is on a branch that is not the main one, which `other_branch`
-names. Some platforms start every conversation on a branch of its own.
-The script brought in what the main branch has, so what you read is up
-to date, and it sent this branch to the remote.
+The copy is a folder inside a larger repository: a project's, or one
+the person keeps many things in. Setup refuses such a folder now, and
+this copy is from before it did. That repository's branches, hooks and
+settings are not the copy's, and it may be shared with other people, so
+the script did nothing, and does nothing there: nothing was brought in,
+and nothing is sent.
 
-A copy has one line of history, on its main branch, and that is where
-every other place looks. So:
+Go on working from what is here. Commit as always, and name the files
+in the commit itself, so that nothing else that is staged in that
+repository goes with them:
 
-- If this place lets you work on the main branch, do: check it out,
-  merge the branch you were on into it (never rebase), and run the
-  script again.
-- If it does not, carry on where you are. At the end of the
-  conversation's first reply that saved something, tell the person
-  once, in one sentence, that what is saved from here reaches their
-  other places only when it is merged into their main copy, in those
-  plain words.
+```bash
+git commit -m "..." -- records/personhood/people/sam.md
+```
+
+Tell the person once in the conversation, in a sentence or two and
+plain words: their records are kept inside something larger, so they
+are saved here and no longer sent on, and whoever shares that larger
+thing can read them. Offer to move them to a private place of their
+own. On a yes, follow `centered-setup` from the start in a new folder,
+in a repository of its own, and copy `records/` across before running
+it: setup keeps records that are already there, and asks its few
+questions again.
+
+## `waiting_for_main`
+
+Where the copy is kept would not take what is here on its main branch.
+Some places let a conversation send to a branch of its own and nowhere
+else. So the script sent it to this place's own branch there, and
+`waiting_for_main` counts the commits the main branch does not have
+yet. The same is printed when all that the main branch lacks is what
+another place sent to a branch of its own: that is safe there too.
+
+They are safe. Every other place brings them in from that branch when
+it next looks, as this one brings in theirs, and every run of the script
+tries the main branch again first. So carry on, run `push` after each
+commit as always, and say nothing to the person: what they saved is
+saved, and their other places get it.
+
+Do not try another way to get it onto the main branch: no force, no
+change to the remote, no pull request for the person to see to. It gets
+there when a place that may send to the main branch next looks, and
+`system-checkup` tries again by itself (`off-main`).
+
+If the person asks why the place their copy is kept shows an older
+state, or more than one branch, tell them in a sentence or two, in plain
+words: from here you can only save beside their main copy, all of it is
+kept, and it joins the main copy when a place that may write there next
+looks.
 
 ## `"pushed": false`
 
-The remote was reached and would not take what is here, twice. The
-commits are safe here, and `waiting_to_push` counts them. Treat it as
+The remote was reached and would not take what is here, on any branch.
+The commits are safe here, and `waiting_to_push` counts them. Treat it as
 `"reached": false`: say so once, in a few words, and keep trying after
 each commit. Do not force anything, and do not change the remote.
 
 ## The script fails
 
 Exit code 1 means this is not a set-up copy: there is nothing to keep
-in step. Exit code 2 means git failed in a way the script does not
-handle, and the copy was put back as it was. Work from what is here,
-commit as always, and treat it as `"reached": false`. Never try to
-repair it by rewriting history, forcing a push, or deleting and cloning
-again.
+in step. Nothing in a file called `manifest.json` can prove whose it
+is, so one that does not read as a copy's list of skills is left alone,
+and the script says so. In a project of another kind that is all there
+is to it. In the person's own copy it means that file is damaged, and
+nothing is sent or brought in until it is put back: put back the one
+last committed that lists skills (`git checkout HEAD -- manifest.json`
+where the damage was not committed), commit, and run the script again.
+What was saved in the meantime is sent then.
+
+Exit code 2 means git failed in a way the script does not handle, and
+the copy was put back as it was. It says what git said. Work from what
+is here, commit as always, and treat it as `"reached": false`. Never
+try to repair it by rewriting history, forcing a push, or deleting and
+cloning again.
+
+One thing it says is not like `"reached": false`: that what is kept
+there did not begin from this copy. The repository this copy is meant
+to be kept in already holds something else, so nothing will ever be
+sent there. Tell the person once, in plain words: the place their copy
+was to be kept already has something else in it, so what they save is
+kept here only for now. Ask where they would like it kept, and follow
+"Looking again" in `centered-setup` once they say.

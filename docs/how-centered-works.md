@@ -143,8 +143,10 @@ runs:
    when each is settled, so none is left out and none is settled for
    the person: see
    [How setup asks](personal-copy.md#how-setup-asks).
-3. It writes `manifest.json` and `settings.md`, clears the samples, and
-   commits.
+3. It writes `manifest.json` and `settings.md`, clears the samples,
+   commits, and sends the commit to where the copy is kept, on its main
+   branch. The same script does all of it, so a copy's history begins in
+   one place whatever assistant set it up.
 4. It looks at what the platform offers, makes sure the assistant will
    find `AGENTS.md` next time, which the plugin does by itself, and sets
    up a daily checkup where the platform can run one.

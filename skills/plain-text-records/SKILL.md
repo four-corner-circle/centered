@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.9.6"
+  version: "1.10.3"
   centered-type: core
 ---
 
@@ -17,12 +17,12 @@ every change.
 
 ## Before writing anything
 
-Check that `manifest.json` exists at the top of the repository. It marks a
-set-up personal copy.
+Check that `manifest.json` is at the top of the repository and lists the
+copy's skills. That marks a set-up personal copy.
 
-If it is missing, this is not a personal copy. It may be the public
-reference or a fork of it, and private records must never land there. Do
-not write the record.
+If it is missing, or is another kind of file by that name, this is not a
+personal copy: it may be the public reference, a fork, or some other
+project. Private records must never land there. Do not write the record.
 
 Tell the person in two or three calm sentences: this copy of Centered has
 not been set up yet, so what they said is not saved. Then give them the
@@ -366,7 +366,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.9.6
+Skill: plain-text-records 1.10.3
 
 Rowan E. Hale, assisted by EF
 ```
@@ -435,6 +435,12 @@ records or writes over newer ones:
 Both fetch what other places have saved, bring it together with what is
 here without ever rewriting history, and send what is here. Neither is
 asked about, announced or reported: "saved" already means all of it.
+
+A copy has one line of history, on its main branch, and some places
+start every conversation on a branch of their own. The script brings in
+what the main branch has and sends what is here to it, whatever branch
+this place is on: `other_branch` names the main one when they differ.
+Never rename a branch, switch to another or merge one by hand.
 Words like pull, push, merge and branch are never said to the person about
 this. A pull in the method's sense is another thing, which `pulls` keeps.
 
@@ -445,10 +451,10 @@ anything from you.
 |---|---|
 | `"remote": false` | Nothing. The copy lives only here. |
 | `"settings_edited": true`, beside anything else | The person changed their settings page by hand. Check it before going by it, as `centered-setup` says ("Changing a choice later"). The same check runs by itself before every commit that changes the page: if a commit prints a line starting `Centered settings:`, do what `centered-setup` says for it. |
-| only `branch`, `pulled`, `records_changed`, `merged`, `"pushed": true` | Nothing. Trust no record you read before the run: read it again when you need it. |
+| only `branch`, `other_branch`, `also_from`, `tidied`, `pulled`, `records_changed`, `merged`, `"pushed": true` | Nothing. Trust no record you read before the run: read it again when you need it. |
 | `skills_changed` or `pages_changed` | Read again any of those you had already read in this conversation, before going on. |
 | `"reached": false` | Work from what is here, and commit as always. `waiting_to_push` counts the commits not sent yet. Tell the person once in the conversation, in a few words at the end of a reply, that you could not reach where their copy is kept and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. |
-| anything else, or the script fails | Read [references/keeping-in-step.md](references/keeping-in-step.md) and do what it says for that key: `both_kept`, `joined`, `stayed_removed`, `took_remote`, `uncommitted`, `look_again`, `other_branch`, `"pushed": false`. |
+| anything else, or the script fails | Read [references/keeping-in-step.md](references/keeping-in-step.md) and do what it says for that key: `both_kept`, `joined`, `stayed_removed`, `kept_renamed`, `took_remote`, `uncommitted`, `look_again`, `inside`, `waiting_for_main`, `"pushed": false`. |
 
 ## Looking back
 

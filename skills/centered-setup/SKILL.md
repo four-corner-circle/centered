@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.30.0"
+  version: "0.32.3"
   centered-type: core
 ---
 
@@ -23,8 +23,8 @@ explored before then. Setup removes them, and keeps anything already in
 You need to read and change files in this repository. If you cannot,
 change nothing and tell the person that Centered needs an assistant that
 can open their copy. If you can change files but cannot run commands, go
-on: each step says what to do without a shell. Say once, in the
-hand-over, that updates and the regular checkup are left out here.
+on: each step says what to do without a shell. The hand-over then
+says, once, that updates and the regular checkup are left out here.
 
 ## 1. Look at where the copy lives
 
@@ -38,11 +38,18 @@ of the copy.
 
 It prints what kind of place this is, the `name` of the repository the
 copy is kept in, if it has one, and in `github` whether that is on
-GitHub. Where it says `"plugin": true`, Centered is installed as a plugin
+GitHub. `renamed` says only that the name is not Centered's own, so it
+may be one the person chose: it is no sign that anything has moved.
+Where it says `"plugin": true`, Centered is installed as a plugin
 and the copy holds only the person's own files: read
 [references/when-a-plugin-carries-the-skills.md](references/when-a-plugin-carries-the-skills.md)
 now, since there records start in a private repository, in a folder of
-their own. Act on `kind`:
+their own. `"inside": true` means this folder is inside a larger
+repository, a project's or one the person keeps many things in. Never
+set up or try it there: that repository is not the copy's, and whoever
+shares it could read the records. Say so as "When you stop" says, and
+offer to set it up in a folder of its own, outside that one. Otherwise
+act on `kind`:
 
 | `kind` | What it means | What to do |
 |---|---|---|
@@ -90,7 +97,7 @@ on this machine, or kept somewhere else, such as a drive, a server of
 their own or another host. That can work, but it is not something
 Centered takes into account as it changes, so it may stop working at any
 point. Say so once, when where it is kept is settled: in the hand-over
-(step 5), or when "Looking again" has recorded a new place. Say it
+(step 5 words it), or when "Looking again" has recorded a new place. Say it
 plainly, in a short paragraph of its own, and offer once to keep it in a
 private repository on GitHub instead. No alarm and no pressing: where it
 is kept stays their choice.
@@ -183,7 +190,7 @@ settled in one of three ways, and in no other:
 
 | The person | Add |
 |---|---|
-| answered it | the question's own option, with what they said: `--called "Rowan"` |
+| answered it | the question's own option, with what they said: `--called "Rowan"`, `--full-name`, `--system-name`, `--assistant-name`, `--updates on` or `off`, `--telemetry on` or `off` |
 | took the usual answer | `--usual` and the question's name: `--usual assistant_name` |
 | said to leave it out | `--skipped` and its name: `--skipped full_name` |
 
@@ -223,10 +230,9 @@ words, in the same order, one step in each message.
 
 ## 3. Write the copy's files
 
-If the folder is not a git repository yet, run `git init -b main` first.
-Then run `start` with the options `ask` printed under `start` when it
-was ready, exactly as they are. Do not build them again from `settled`,
-and add nothing but their time zone:
+Run `start` with the options `ask` printed under `start` when it was
+ready, exactly as they are. Do not build them again from `settled`, and
+add nothing but their time zone:
 
 ```bash
 python3 scripts/setup_copy.py start --accepted --called Rowan --system-name 'My Harbor' \
@@ -269,7 +275,7 @@ the copy keeps its records in git.
 
 In a copy of the template, it moves `skills/catalog.json` to
 `catalogs/centered.json`, where a personal copy keeps its lists of
-available skills. And it makes the files of every skill, and those three
+available skills. And it makes the files of every skill, and those two
 pages, read-only: what a copy starts with changes only by update, never by
 hand. Where a plugin carries the skills, nothing of Centered's goes in the
 copy. The `plain-text-records` skill
@@ -285,41 +291,68 @@ says how the names are used from here on.
 Two more settings, `checkup` and `checkup_on`, are written in step 4 if a
 checkup is set to run by itself. `system-checkup` describes them.
 
-Commit all of it together, staging by path what it lists under
-`wrote`, `removed` and `cleared`. Like every commit in the copy from now
-on, it ends with the names line:
+`start` then commits what it did, and sends it on. Make no commit for
+setup yourself, and send nothing. A folder that was in no git repository
+becomes one first. The commit holds what is listed under `wrote`,
+`removed` and `cleared`, and `message` shows it whole. Like every commit
+in the copy from now on, it ends with the names line:
 
 ```
 copy: set up
 
-Skill: centered-setup 0.30.0
+Skill: centered-setup 0.32.3
 
 <their full name>, assisted by <your name>
 ```
 
-With no full name, use what they are called. With neither, the line is
-`Assisted by EF`, or your name in its place if they gave you another.
+With no full name, the line has what they are called. With neither, it
+is `Assisted by EF`, or your name in its place if they gave you another.
+Records of the person's own that were there before and were not
+committed yet go in a commit of their own straight after: `copy: keep
+the records that were already here`, ending the same way. `commits`
+lists the commits made, `branch` is the branch this place is on, and
+`then` says what to do next. `left_out` lists what git would not take,
+by a rule of the copy's own or for a reason it gives: leave it as it is.
 
-Records of the person's own that were there before and are not committed
-yet go in a commit of their own straight after, staged by path: `copy:
-keep the records that were already here`, ending the same way.
+If the copy has a remote, `look` has just found it private, so the
+commits are sent there, by the script that sends every commit from here
+on, and `sent` is what that script printed: read it as
+`plain-text-records` says under "Keeping in step". Where it could not
+be sent, there is no `sent`, and `send_problem` is what was said: run
+that script with `push` yourself after step 4. The history goes to
+the copy's main branch whatever branch this conversation began on, so
+leave the branch as it is: never rename it, switch to another, or merge
+by hand. The person is never asked whether to commit or to push. That
+the place is private was settled here, and is looked at again only as
+"Looking again" says.
 
-If the copy has a remote, `look` has just found it private, so send the
-commit there now, without asking:
+`"committed": false` means git would not make the commit, and
+`commit_problem` is what it said. The files are written all the same:
+never run `start` again. Put right what stood in the way, if it is yours
+to put right. Then commit by hand, staging by path what `wrote`,
+`removed` and `cleared` list, with the message under `message`, and any
+records of theirs that were already here in a commit of their own, and
+send it on:
 
 ```bash
 python3 ../plain-text-records/scripts/sync_copy.py push
 ```
 
-From here on every commit is sent the same way, as `plain-text-records`
-says under "Keeping in step". The person is never asked whether to
-commit or to push. That the place is private was settled here, and is
-looked at again only as "Looking again" says.
+If you cannot, go on: the hand-over says so, in one plain sentence, and
+`system-checkup` finds what is not committed. Where git had been
+told no name to put on a commit, `identity` lists what `start` set, for
+this repository alone: the person's name, and no address. Say nothing
+about it.
+
+**Without a shell**, write the same files yourself, and commit them
+together, with that message, the way your platform saves a change.
 
 ## 4. Bootstrap yourself
 
 Three things, straight after the setup commit and before you hand over.
-None of them is a question.
+None of them is a question. Nothing else comes before the hand-over:
+what `AGENTS.md` has a set-up copy do once in a conversation waits for
+a quiet moment after it.
 
 **Look at where you are running.** Follow the `native-skill-discovery`
 skill and take its first look at what your platform offers. The note
@@ -333,15 +366,15 @@ this skill does:
 
 | Your platform | What to do |
 |---|---|
-| Reads one of those files by itself | Nothing. |
-| Keeps standing instructions somewhere else | The line to put there is "Read AGENTS.md first." That place is outside the copy: tell the person the line and where it goes, or ask before writing it yourself. |
-| Has no such place | Tell the person, in the hand-over, to begin a conversation with "read AGENTS.md". |
+| Reads one of those files by itself | Nothing. In step 5, `--next-time reads`. |
+| Keeps standing instructions somewhere else | The line to put there is "Read AGENTS.md first." That place is outside the copy, so write nothing there yet. In step 5, `--next-time line` has the hand-over tell the person the line and where it goes, and `--next-time offer` has it offer to put the line there, where you could on a yes. Either takes `--place`, the place in a few words that fit after "in", such as "this project's instructions". |
+| Has no such place | In step 5, `--next-time say`: the hand-over tells the person to begin a conversation with "read AGENTS.md". |
 
 **Set up the daily checkup.** If your platform can run a prompt on a
 schedule, follow "A checkup every day" in the `system-checkup` skill:
 one scheduled task, noted in `settings.md`, in a commit of its own.
-The person is not asked. They are told in one sentence when you hand
-over. If your platform cannot, do nothing and say nothing.
+The person is not asked. The hand-over tells them in one sentence. If
+your platform cannot, do nothing and say nothing.
 
 That scheduled task is the one thing setup creates outside the copy
 without asking first. Change nothing else outside the copy without a
@@ -350,37 +383,35 @@ skills anywhere else: a second copy goes stale.
 
 ## 5. Hand over
 
-Tell the person, in two or three sentences, that it is ready and that from
-here they just talk: mention what they did, ate, noticed or need to
-remember, and it will be kept. Give one small example. Do not list skills
-or features. The sample records are gone now; say so in a clause only
-if they were trying it first. If records of their own were already here,
-say in a clause that they are kept. Use the names from now on: theirs
-once, the system's if you name it, and yours only if it comes up.
+The script words this as well. When step 4 is done, run:
+
+```bash
+python3 scripts/setup_copy.py hand-over --next-time reads
+```
+
+Say what it prints under `say`, as it is written, in the language they
+write in: that is all you say about setup being ready. `then` says what
+may follow it.
 
 > You're set up, Rowan: updates on, nothing sent back. From here you just
 > talk. Say something like "had lunch with Sam, she's moving in March"
 > and it's kept.
 
-If the person has already told you something to keep, that is the example.
-Keep it, say so in a line, and leave out the rest:
+It reads the copy for nearly all of it. Tell it only what it cannot know:
 
-> You're set up, Rowan: updates on, nothing sent back. And I've got
-> Maya's birthday.
+- `--next-time`: what step 4's table came to.
+- `--kept "Maya's birthday"`: something the person has already told you
+  to keep. Keep it first, as `everyday-capture` says, then name it in a
+  few words from your side that fit after "I've got": their "my mum's
+  number" is "your mum's number". Once for each thing.
+- `--away-said`: you have already said what "Away from GitHub" says, in
+  this conversation.
+- `--told-while-trying`: they told you things while looking round that
+  could be kept now. The words then end with the one question about it.
 
-If a daily checkup was set up, say so in one more sentence, with nothing
-to answer:
-
-> I'll also look things over by myself once a day.
-
-Where `github` was false, say what "Away from GitHub" says, here, in its
-own short paragraph.
-
-If being found next time needs something from the person, add it as one
-last plain sentence:
-
-> One thing for next time: start by saying "read AGENTS.md", and I'll
-> pick up from here.
+Run it once, in the conversation that set the copy up, and never in a
+later one. **Without a shell**, say the same lines by hand, as `by_hand`
+in `assets/interview.json` says.
 
 ## Changing a choice later
 

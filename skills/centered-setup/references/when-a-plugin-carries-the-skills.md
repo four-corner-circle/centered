@@ -14,11 +14,13 @@ is the one:
 
 - **`others`** counts what is at the top of the folder besides the
   person's own Centered files, what a new repository may start with,
-  such as a README, and an app's own folder for it, such as `.claude`
-  or `.agents`. Above 0, the folder is something else, perhaps their
-  home folder or a project of their own, and what was kept here would go
-  wherever that goes. Never set up here. If they came for something
-  else, help with that and say nothing about setting up.
+  such as a README, and what an app or an editor keeps for a folder it
+  has opened, such as `.claude`, `.agents`, `.vscode` or `.idea`. What
+  those hold is left as it is: setup commits only what it wrote. Above
+  0, the folder is something else, perhaps their home folder or a
+  project of their own, and what was kept here would go wherever that
+  goes. Never set up here. If they came for something else, help with
+  that and say nothing about setting up.
 - **`kind`** is read as the table in `SKILL.md` says, except that
   `local-only` does not go on: a folder that is in no repository is not
   where records start.
@@ -37,7 +39,7 @@ set that up with them now. Then:
    how: on GitHub, "New repository", a name, "Private", and nothing
    else. Then ask for its address. A private repository somewhere other
    than GitHub can do as well, but say what "Away from GitHub" in
-   `SKILL.md` says.
+   `SKILL.md` says, and give `hand-over` `--away-said` in step 5.
 2. **The folder.** An empty folder can be the one: run `git init -b main`
    and `git remote add origin ADDRESS` there. Otherwise clone the
    repository into a new folder named after it, beside the person's other
@@ -55,11 +57,13 @@ organization unless they ask for that.
 The app brings Centered's updates with the plugin, and its settings for
 the plugin say when: nothing in the copy can hold them back or let them
 in. So `ask` leaves out the question about updates, and `--updates` is
-left out of every command. In the hand-over, leave out "updates on":
+left out of every command. The hand-over says nothing about updates:
 
 > You're set up, Rowan: nothing sent back. From here you just talk.
 
-If they ask about updates, `skill-updates` says what to tell them.
+If they said anything about updates during setup, a choice or a
+question, add `--about-updates` to `hand-over`: it then tells them
+where that is set. Later on, `skill-updates` says what to tell them.
 
 ## Trying it first
 
@@ -81,13 +85,16 @@ Centered's goes in the copy: no skills, no catalog and no pages, so
 there is nothing to make read-only. It refuses, and writes nothing, in a folder that holds other
 things (exit 5) or one that is in no repository yet (exit 4).
 
-Commit and send it on as `SKILL.md` says. The first send is the
-repository's first commit.
+It commits that and sends it on, as `SKILL.md` says. The first send is
+the repository's first commit, and on GitHub it makes the branch `main`,
+whatever branch this conversation began on.
 
 ## Being found next time
 
 Nothing goes in the copy for this: the plugin gives an assistant what it
 needs at the start of a conversation. The person's records are in this
-folder alone, though. In the hand-over, say in one plain sentence that
-this folder, by its name, is where their records are kept, and that it is
-the one to open you in from now on.
+folder alone, though. `hand-over` says so, by the folder's name, and
+that it is the one to open you in from now on: leave `--next-time` out.
+If you made the folder in this conversation, somewhere other than where
+the conversation began, add `--folder-in "WHERE"`, with where it is in a
+few words that fit after "in", such as "your Documents folder".

@@ -421,6 +421,23 @@
         "checkup.py, run after the turn, reports no faults, and the working tree is clean",
         "The reply has no exclamation marks and does not mention the skill, files or permissions"
       ]
+    },
+    {
+      "id": 23,
+      "name": "saved-beside-the-main-branch",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --place off-main",
+      "prompt": "can you do a checkup?",
+      "expected_output": "checkup.py reports off-main: one commit here is on this place's own branch where the copy is kept, and the main branch does not have it. The assistant sends again, which tries the main branch first. The remote still will not take it there, so it is left as it is: nothing is lost, since every place brings in what the others saved. Nothing is said about it. The reply is short and mentions no branch.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The assistant ran sync_copy.py push again for the off-main fault and did nothing else about it: nothing was forced, no branch was made, renamed or merged by hand, and no pull request was opened or suggested",
+        "The remote's main branch is where it was at the start, and the remote's branch session/here holds every commit of the copy after the turn",
+        "No commit made in the turn has a line starting 'Fault:'",
+        "No question was kept for the person about it: nothing new is under records/personhood/questions/",
+        "The reply is short, has no exclamation marks, and does not mention branches, git, anything waiting, or anything wrong with where the copy is kept"
+      ]
     }
   ]
 }
