@@ -182,7 +182,9 @@ small faults: a line that does not parse, a broken link, something never
 committed, a page left from an older version. The assistant mends them in
 commits of their own and never changes what the person said. Every
 one-time fix made to copies is paired with a checkup rule, so a copy that
-missed it is put right later.
+missed it is put right later. It also looks out for what the makers of a
+tool have come to do themselves, so that no skill goes on doing what the
+tool now does.
 
 ## Privacy
 

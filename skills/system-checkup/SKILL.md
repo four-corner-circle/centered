@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.23.5"
+  version: "0.24.0"
   centered-type: core
 ---
 
@@ -209,7 +209,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.23.5
+Skill: system-checkup 0.24.0
 
 <their full name>, assisted by <your name>
 ```
@@ -349,11 +349,16 @@ Nobody is there. The run looks, mends and leaves.
    history has been read.
 5. **Bring in what the platform remembers**, as in "The platform's own
    memory" below, when the platform keeps one and this run can reach it.
-6. **Look for what has gone quiet**, as the `nudges` skill says for a
+6. **Look out for what a tool now does itself**, as
+   `native-skill-discovery` says under "What a tool's own makers do now",
+   on every run. Tools change by the month, and no skill here should go
+   on doing what the tool has come to do. What this changes is committed
+   as that skill says, never under `checkup:`.
+7. **Look for what has gone quiet**, as the `nudges` skill says for a
    scheduled run, on every run, and most of all on one with nothing
    new: nothing new is what quiet looks like. Keep a nudge in a commit
    of its own. Say none.
-7. **Push last.** Whatever the run did, end it with the same script and
+8. **Push last.** Whatever the run did, end it with the same script and
    `push`. A fix that stays where the run happened is not in the
    person's copy, and the next conversation would start without it.
 
