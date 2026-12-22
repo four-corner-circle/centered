@@ -1,9 +1,9 @@
 ---
 name: native-skill-discovery
-description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and notices when that changes, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
+description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -98,7 +98,7 @@ Commit the note by itself:
 ```
 native: a calendar connector appeared
 
-Skill: native-skill-discovery 0.1.3
+Skill: native-skill-discovery 0.2.0
 
 <their full name>, assisted by <your name>
 ```
@@ -106,7 +106,8 @@ Skill: native-skill-discovery 0.1.3
 The last line is the names line that `plain-text-records` describes.
 
 The first line says what changed in plain words: "first look on
-example-desktop-app", "the web search tool is gone".
+example-desktop-app", "the web search tool is gone", "example-notes 1.3.0
+seen".
 
 ## Using what is there
 
@@ -118,7 +119,7 @@ look at the note for this platform.
 | A native skill does the whole job | Use it. Centered needs nothing new. |
 | A native skill does most of it, and a published Centered skill exists to work with it | `skill-finder` brings that skill in when the person first uses the two together. |
 | A native skill does most of it, and nothing published works with it | A small user skill that teaches the native skill how Centered keeps its records, made the way `skill-maker` describes. Never a replacement for the native skill. |
-| A native skill and an installed Centered skill both do it | The Centered skill is used; native comes last in the order of kinds. The records stay the truth. |
+| A native skill and an installed Centered skill both do it | What is kept about their life is Centered's: its skill is used, native comes last in the order of kinds, and the records stay the truth. How a tool is worked is its makers': their skill is used, and Centered's adds only what the two need in order to meet. |
 
 When the person asked for a skill and the platform already does the
 job, say so in a sentence or two and carry on:
@@ -145,11 +146,57 @@ otherwise left alone until the person does something that needs it.
 - **Something does its job differently.** Change its `does`. If an
   installed skill no longer works with it, that is worth an improvement
   report; see `improvement-reports`.
-- **A native skill now does what a Centered skill does.** Leave the
-  Centered skill in use, and note the overlap for a report.
+- **A native skill now does what a Centered skill does.** Go by the last
+  line of the table above, and note the overlap for a report.
 
 `improvement-reports` reads the history of this file. Only entries marked
 `from: platform` are ever mentioned outside the copy.
+
+## What a tool's own makers do now
+
+The people who make a tool keep adding to it: a skill for assistants, a
+connector, a setting. Any of them may have come to do what a skill here
+was written for, and then theirs is the one to use. The checkup that runs
+by itself each night looks for this.
+
+1. **Where to look.** A skill that works with a tool ends with a list,
+   "From its makers". Take the list of each shared skill the person uses,
+   and of any skill of their own that has one. With none, there is
+   nothing to look at.
+2. **What is new.** For each repository on it, ask for its releases:
+
+   ```bash
+   git ls-remote --tags --refs --sort=-v:refname ADDRESS
+   ```
+
+   The first line ends with the newest. When that is the one noted under
+   `makers`, or with none noted yet the one the list gives, nothing is
+   new: read no further. Otherwise note it, and read what the makers say
+   has changed, on their own pages.
+3. **What it means.** Go on only when it does something a skill here
+   does, or takes away something one needs.
+
+| What you found | What to do |
+|---|---|
+| It would have to be added here first | Keep one question, as `system-checkup` describes, for when that tool next comes up: what it would do for them, in a few words. Adding it is theirs to choose, and until they do, nothing else changes. |
+| It is here, and does what a skill of the person's own does, or part of it | Cut theirs down to the rest, or put it away when nothing is left, as `system-checkup` says under "The person's own skills against Centered". |
+| It is here, and does part of what a published skill does | Use it for that part. Centered cuts its own skill down, and that comes by update. |
+
+The note is one line for each address, beside `platforms` in
+`catalogs/native.json`. It says which tools the person uses, so it never
+leaves the copy:
+
+```json
+"makers": [
+  {"at": "https://github.com/example-notes/example-skills", "for": "example-notes", "seen": "1.2.0"}
+]
+```
+
+- **Only the tool's own makers.** What somebody else has built around a
+  tool can go quiet while the tool moves on, so nothing here comes to
+  rest on it.
+- **Asking for a release sends nothing of the person's.** Where an
+  address cannot be reached from here, leave it for the next night.
 
 ## When the person asks what you can do here
 

@@ -255,10 +255,10 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.1.3",
-      "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and notices when that changes, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
+      "version": "0.2.0",
+      "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:6e32b32e6ef99b2edfac26142b4c1d8adc5d2d0302cbce95a20ff73df41e0919"
+      "digest": "sha256:4ede4d5306fbad8db880e8baef9e2a3aea4a4cfced6cca952a60afb2915b2301"
     },
     {
       "name": "nudges",
@@ -477,10 +477,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.23.5",
+      "version": "0.24.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:835f587544c8f61c92e67b8dfb49c89e160a3631b5727ad9b04017a461e56f0c"
+      "digest": "sha256:d65fddf724ca4a27b13fccd8752bb12eb7769159906226af86e8fb7e819ebf00"
     },
     {
       "name": "tabletop-rpgs",

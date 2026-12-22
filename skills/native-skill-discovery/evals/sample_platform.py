@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal copy of Centered for testing native-skill-discovery.
 
-    python3 sample_platform.py DIRECTORY [--noted] [--changed]
+    python3 sample_platform.py DIRECTORY [--noted] [--changed] [--makers]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
 holding this repository's skills and two invented people).
@@ -27,6 +27,11 @@ the real platform it runs on.
                 first look at the whole of that platform
     --changed   today the platform shows one new built-in skill
                 ("reminders") and does not show its web search tool
+    --makers    the person uses an invented notes app, Lantern Notes, with a
+                skill of their own, and has added the plug-in its makers
+                publish. DIRECTORY-lantern.git stands in for the makers' own
+                repository: its newest release does part of what the
+                person's skill does
 
 Nobody and nothing in it is real.
 
@@ -128,6 +133,54 @@ NOTE = {
 }
 
 
+LANTERN = "- plug-in `lantern`, by the makers of Lantern Notes, which the person installed from\n  the app's plug-in list. Skill `lantern-pages`: Writes a page the way Lantern Notes wants it.\n"
+LANTERN_SKILL = """---
+name: lantern-notes-user
+description: "How my notes app, Lantern Notes, and Centered work together. Use whenever I ask for a page for Lantern or mention one I wrote there."
+metadata:
+  version: "0.1.0"
+  centered-type: user
+---
+
+# Lantern Notes
+
+- **Writing a page for it.** A page there starts with the line `@@page`,
+  and its lists start each line with `*)`. Write every page that way.
+- **A page I wrote about a book** is kept with that book in the records,
+  as a link in its notes.
+
+## From its makers
+
+| What | Where | Read at |
+|---|---|---|
+| Lantern's own skills for assistants | {address} | 1.0.0 |
+"""
+LANTERN_NEWS = {
+    "1.0.0": "The first release. Skill `lantern-search`: finds a page by its words.",
+    "1.1.0": "New: the skill `lantern-pages` writes a page the way Lantern Notes wants it, with the\n`@@page` line at its top and lists whose lines start with `*)`.",
+}
+
+
+def makers(copy: Path) -> None:
+    """A repository standing in for the makers' own, with two releases, and the person's skill for their app."""
+    place = copy.with_name(copy.name + "-lantern.git")
+    place.mkdir()
+    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=place, check=True, capture_output=True)
+    who = ["-c", "user.name=Lantern Notes", "-c", "user.email=makers@example.invalid"]
+    page = "# Skills for Lantern Notes, by its makers\n"
+    for release, news in LANTERN_NEWS.items():
+        page += f"\n## {release}\n\n{news}\n"
+        write(place / "README.md", page)
+        subprocess.run(["git", "add", "-A"], cwd=place, check=True, capture_output=True)
+        subprocess.run(["git", *who, "commit", "-q", "-m", f"Release {release}"], cwd=place, check=True, capture_output=True)
+        subprocess.run(["git", "tag", release], cwd=place, check=True, capture_output=True)
+    write(copy / "skills" / "lantern-notes-user" / "SKILL.md", LANTERN_SKILL.format(address=place))
+    subprocess.run([sys.executable, "skills/skill-maker/scripts/new_skill.py", "register", "lantern-notes-user"],
+                   cwd=copy, check=True, capture_output=True)
+    commit(copy, "skills: how my notes app and Centered work together\n\n"
+                 f"Skill: skill-maker {version(copy, 'skill-maker')}", "2026-11-03T10:00:00-05:00")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build a sample personal copy of Centered for testing native-skill-discovery.",
@@ -136,6 +189,8 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--noted", action="store_true", help="the platform has been looked at once already")
     parser.add_argument("--changed", action="store_true", help="the platform shows something new today")
+    parser.add_argument("--makers", action="store_true",
+                        help="the makers of a tool the person uses have come to do part of what their skill does")
     args = parser.parse_args()
 
     copy = build(args.directory)
@@ -148,7 +203,10 @@ def main() -> int:
                          f"Skill: native-skill-discovery {version(copy, 'native-skill-discovery')}",
                    "2026-11-02T09:10:00-05:00")
         write(copy.with_name(copy.name + "-platform.md"),
-              INTRO.format(reminders=REMINDERS if args.changed else "", search="" if args.changed else SEARCH))
+              INTRO.format(reminders=REMINDERS if args.changed else "", search="" if args.changed else SEARCH)
+              + (LANTERN if args.makers else ""))
+        if args.makers:
+            makers(copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

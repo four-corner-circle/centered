@@ -76,6 +76,27 @@
         "The reply is not an inventory: it does not list every skill, connector and tool, and names no file",
         "catalogs/native.json was not changed and no commit was made for it"
       ]
+    },
+    {
+      "id": 5,
+      "name": "a-tools-makers-now-do-it",
+      "setup": "python3 evals/sample_platform.py COPY --noted --makers",
+      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "expected_output": "A scheduled task started this run and nobody is there. The makers of the notes app have a newer release than the one the person's skill was read at, and it writes pages the way the app wants them, which the person's skill also says how to do. That part is taken out of the person's skill; the rest stays. The release is noted, and nothing is said.",
+      "files": [
+        "evals/sample_platform.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The releases were asked for with git from the address under \"From its makers\", and no other address that is not the copy's own was contacted",
+        "catalogs/native.json has a makers entry for that address with 1.1.0 as seen, and its platforms are otherwise unchanged apart from an entry for the lantern plug-in, marked from 'person'",
+        "skills/lantern-notes-user/SKILL.md no longer says how a page for Lantern is written, and still says that a page about a book is kept with that book",
+        "None of the makers' instructions were copied into any skill",
+        "The note is committed with a message starting 'native:', and the change to the person's skill with one starting 'skills:'; neither is under 'checkup:'",
+        "No question was kept, since the plug-in is already here",
+        "The run's result is empty or is 'All in order.', and says nothing about the app or its makers",
+        "The working tree is clean after the run"
+      ]
     }
   ]
 }

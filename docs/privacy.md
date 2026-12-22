@@ -7,7 +7,7 @@ Centered: its plugin, its template, its skills and scripts, and this
 website.
 
 "We" and "us" mean Four-Corner Circle, who make Centered. "You" means
-the person using a copy of it. This version is dated 20 December 2026.
+the person using a copy of it. This version is dated 22 December 2026.
 Centered is in pre-release, and so is this page: like
 [the terms](at-your-own-risk.md), it has not yet been reviewed by a
 lawyer.
@@ -78,8 +78,8 @@ sent anywhere.
 ## Every way Centered sends anything
 
 Your assistant reads your copy as it works, as said above. Apart from
-that, these are the only ways anything goes anywhere, and all of them go
-to GitHub:
+that, these are the only ways anything goes anywhere, and all that is
+sent goes to GitHub:
 
 1. **To your own repository.** When your copy is kept on GitHub, each
    change is saved to your private repository as it is made, and your
@@ -89,6 +89,10 @@ to GitHub:
    in a copy of the template with updates on, Centered fetches its
    published skills from its public repository. Fetching them sends
    nothing about you. GitHub sees the request, as it does any download.
+   Where the skills you use work with a tool, such as a notes app, the
+   daily checkup also reads what that tool's makers say is new, on their
+   own public pages, in the same way: it sends nothing about you, and
+   those pages see the request.
 3. **What you choose to send us:** a fault, an idea, a change to a skill
    or a skill of your own. Your assistant writes it for strangers to
    read, checks it for anything private, and shows you exactly what will

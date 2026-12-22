@@ -36,6 +36,27 @@ check:
    them. The records are that plain text. Two small skills used together
    are better than a third that repeats them.
 
+### As little as possible
+
+A skill does as little as it can: one thing, done well. What a tool
+already does is left to the tool, and used to the full. A skill that
+works with a tool is only the thin piece between the two, and repeats
+nothing the tool does or its documentation says.
+
+- **Look before you write, and again before you change it.** Read the
+  tool's documentation as it is today, and see what its makers offer: a
+  skill, a connector, a plugin, a setting. Where one of those does the
+  job, use it. Never build it again, and never copy its instructions.
+- **Rest only on what the tool's own makers make.** Something built on a
+  tool by somebody else may be good, and a person may well use it, but it
+  can go quiet while the tool moves on. No skill here stops working when
+  that happens.
+- **Keep looking.** Tools change by the month: what was worth building in
+  October may come with the tool by December. The nightly checkup looks
+  out for it, as `native-skill-discovery` describes. When a tool takes
+  over part of what a skill does, the skill is cut down to the rest, and
+  one with nothing left is taken out.
+
 Skills are original work. A skill found elsewhere is not added until someone
 in the Four-Corner Circle organization has reviewed its license and its
 contents.

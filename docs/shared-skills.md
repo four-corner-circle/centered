@@ -29,6 +29,21 @@ A shared skill does not talk to the tool itself. The assistant's own
 connection does that. The shared skill says what Centered's records mean
 in the tool's terms, and what to do when the two differ.
 
+## As little as possible
+
+A shared skill is a thin piece between two things that already work. It
+does only what they need in order to meet, and leaves everything else to
+the tool, as [Skill conventions](skills.md#as-little-as-possible) says.
+How the tool is set up and used is in its own documentation, and in any
+skills its makers publish for assistants.
+
+So a shared skill ends with a short list, "From its makers": where that
+documentation and those skills are, and the release each was last read
+at. It says what each is for, and repeats nothing that is in them. The
+nightly checkup goes by the same list when it looks for what is new.
+Only the tool's own makers are on it: a skill does not rest on what
+somebody else has built around the tool.
+
 ## The records are the truth
 
 The person's records are the truth. The tool is a view of them that can
