@@ -412,10 +412,10 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:79150eb3a13307158941d42d61cdce3893be50fa6b590cd213db7f411e394d05"
+      "digest": "sha256:b1706aebe30133bcb264c752ff7fc76f068880aea9af164a906107000000bef7"
     },
     {
       "name": "skill-maker",
@@ -436,10 +436,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.31.4",
+      "version": "0.31.5",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, to go back to Centered's own version of it, or for the plugin to carry Centered's skills in place of their copy. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:1ce8ff92b5ea95f1a994607885b2671c5fa9a1af62e1f2ba6250b7e1e4423cf1"
+      "digest": "sha256:0384e022c8fcd5ea6a849cd867b88ed73902e3efdd3d1a36f5f039877eee1f4f"
     },
     {
       "name": "social-energy",
@@ -619,7 +619,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:53e853bd85c5cc250f083717e7e984a1e355dc2e144a05cdac0e5d4f41876e43"
+      "digest": "sha256:990f41ef40cc5d3f3764589991034b71f56232304c27512574826c207b35d977"
     },
     {
       "path": "CLAUDE.md",

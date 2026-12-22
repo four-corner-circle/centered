@@ -1875,7 +1875,8 @@ def main() -> int:
             ]
             result["available"] = [
                 {
-                    **{k: e[k] for k in ("name", "type", "source", "description", "enhances") if k in e},
+                    **{k: first_sentence(e[k]) if k == "description" else e[k]
+                       for k in ("name", "type", "source", "description", "enhances") if k in e},
                     **({"removed": True} if name in removed else {}),
                 }
                 for name, e in sorted(available.items())
