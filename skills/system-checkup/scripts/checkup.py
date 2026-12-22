@@ -128,19 +128,26 @@ def commands_out_of_step(copy: Path, manifest: dict) -> list[str]:
     return sorted(out["written"] + out["removed"])
 
 
-def a_copys(page: Path) -> bool:
-    """Whether a manifest.json is a copy's. Other things go by that name, a
-    browser extension's among them, and a folder that holds one of those is
-    not a copy: one that reads as JSON and lists no skills is not
-    Centered's. One that cannot be read is taken for a copy's all the same,
-    so that a copy whose manifest is damaged is still found and mended."""
+def lists_skills(held: str | bytes) -> bool:
+    """Whether what a manifest.json holds is a copy's list of skills. Other
+    things go by that name, a browser extension's among them, and nothing
+    in a file of that name can prove whose it is. So only one that reads as
+    a list of skills is taken for a copy's. Anything else, one that cannot
+    be read included, is left alone: where it cannot be told, nothing is
+    looked over."""
     try:
-        found = json.loads(page.read_text(encoding="utf-8"))
+        found = json.loads(held)
+    except ValueError:
+        return False
+    return isinstance(found, dict) and isinstance(found.get("skills"), list)
+
+
+def a_copys(page: Path) -> bool:
+    """Whether a manifest.json is there, and is a copy's."""
+    try:
+        return lists_skills(page.read_bytes())
     except OSError:
         return False
-    except ValueError:
-        return True
-    return isinstance(found, dict) and isinstance(found.get("skills"), list)
 
 
 def find_copy(start: Path) -> Path | None:
@@ -201,7 +208,12 @@ def main() -> int:
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+        here = args.copy.resolve()
+        print("The manifest.json here does not read as a Centered copy's list of skills, so nothing was looked "
+              "over. If this is the person's copy, that file is damaged: put back the one last committed that "
+              "lists skills, and run this again."
+              if any((folder / "manifest.json").is_file() for folder in [here, *here.parents])
+              else "No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
         return 1
 
     faults: list[dict] = []
@@ -417,8 +429,11 @@ def main() -> int:
     span = [f"{last}..HEAD"] if last else []
     since = len(git(copy, "log", "--format=%h", *span, "--", "records").split())
 
-    # The copy's own history starts at the commit that added manifest.json.
+    # The copy's own history starts at the oldest commit that added a manifest.json that lists skills: a
+    # repository may have held something else with a file of that name before.
     added = git(copy, "-c", "log.showRoot=true", "log", "--diff-filter=A", "--format=%H", "--", "manifest.json").split()
+    while added and not lists_skills(git(copy, "show", f"{added[-1]}:./manifest.json")):
+        added.pop()
     own: set[str] = set()
     if added:
         has_parent = len(git(copy, "rev-list", "--parents", "-n", "1", added[-1]).split()) > 1
