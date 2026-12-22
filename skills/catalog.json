@@ -255,10 +255,10 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and notices when that changes, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:f63180ebed80fed2279bae137c152a8ca6eebbc2586274b2661699915d71005c"
+      "digest": "sha256:6e32b32e6ef99b2edfac26142b4c1d8adc5d2d0302cbce95a20ff73df41e0919"
     },
     {
       "name": "nudges",
@@ -567,7 +567,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:0b45f337a23b8366f4832907f118e4f4439fb6abd0b265c85605bbfa6aaac3aa"
+      "digest": "sha256:53e853bd85c5cc250f083717e7e984a1e355dc2e144a05cdac0e5d4f41876e43"
     },
     {
       "path": "CLAUDE.md",

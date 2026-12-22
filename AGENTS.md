@@ -50,6 +50,10 @@ Look for `manifest.json` at the top of the repository.
    awk 'FNR==1{n=0} /^---$/{n++} n==1 && /^(name|description|  centered-(type|overrides|enhances)):/' skills/*/SKILL.md
    ```
 
+   Where a plugin carries Centered's skills, that finds only the
+   person's own: Centered's own skills are in the plugin's folder,
+   which the words handed over as the conversation began name.
+
    Read the whole of a skill when its description fits what is
    happening, and not before. A skill names its files from its own
    folder: in `timeline`, `scripts/timeline.py` is
