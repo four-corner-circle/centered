@@ -114,6 +114,26 @@ PAGES = ("AGENTS.md", "CLAUDE.md")
 # every other published kind, which an app loads as soon as it is installed.
 WHEN_WANTED = ("interest", "shared")
 MARKETPLACE = ".claude-plugin/marketplace.json"
+# Some apps leave the SKILL.md of a skill that the plugin does not list out of the plugin they install, and keep
+# every other file. So the page of each such skill is in this folder as well, word for word.
+AGAIN = "when-wanted"
+AGAIN_PAGE = """# The skills that join when they are wanted
+
+Each page here is the `SKILL.md` of an interest or a shared skill once more,
+word for word. The plugin lists only Centered's core and method skills, so
+that an app's own list of skills stays short. Some apps then leave the
+`SKILL.md` of every other skill out of the plugin they install. They keep the
+rest of its folder, and they keep this one.
+
+Do not change a page here. Change the skill in `skills/`, and run
+`python3 scripts/build_catalog.py`, which writes them.
+
+---
+
+© 2026 Four-Corner Circle. This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](../LICENSE.md).
+"""
 INDEX_START = "<!-- skills-index:start -->"
 INDEX_END = "<!-- skills-index:end -->"
 MAX_SKILL_LINES = 500
@@ -626,6 +646,12 @@ def main() -> int:
         changed.append("skills/README.md")
     if new_market_text and new_market_text != market_text:
         changed.append(MARKETPLACE)
+    again = {f"{AGAIN}/README.md": AGAIN_PAGE.encode("utf-8")}
+    again.update({f"{AGAIN}/{entry['name']}.md": (root / entry["path"] / "SKILL.md").read_bytes()
+                  for entry in entries if entry["type"] in WHEN_WANTED})
+    there = {path.relative_to(root).as_posix(): path.read_bytes() for path in (root / AGAIN).rglob("*") if path.is_file()}
+    out_of_step = sorted(name for name in again.keys() | there.keys() if again.get(name) != there.get(name))
+    changed += out_of_step
 
     if not args.check:
         if "skills/catalog.json" in changed:
@@ -634,6 +660,12 @@ def main() -> int:
             index_path.write_text(new_index_text, encoding="utf-8")
         if MARKETPLACE in changed:
             market_path.write_text(new_market_text, encoding="utf-8")
+        for name in out_of_step:
+            if name in again:
+                (root / name).parent.mkdir(exist_ok=True)
+                (root / name).write_bytes(again[name])
+            else:
+                (root / name).unlink()
 
     print(
         json.dumps(

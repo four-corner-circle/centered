@@ -61,6 +61,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
+# The pages of the interest and shared skills once more: some apps leave the SKILL.md of a skill the plugin does
+# not list out of the plugin they install, and keep every other file.
+AGAIN = ROOT / "when-wanted"
 SYNC = SKILLS / "plain-text-records" / "scripts" / "sync_copy.py"
 SETUP = SKILLS / "centered-setup" / "scripts" / "setup_copy.py"
 PULL_SECONDS = 40
@@ -230,6 +233,12 @@ def own(folder: Path, found: dict) -> tuple[list[tuple[str, str]], list[str], bo
     return copies + adds + rest, standing_in, bool(adds)
 
 
+def plugins_page(name: str) -> Path:
+    """The page of one of Centered's skills in the plugin, in whichever of its two places it is."""
+    page, again = SKILLS / name / "SKILL.md", AGAIN / f"{name}.md"
+    return again if again.is_file() and not page.is_file() else page
+
+
 def fitted(lines: list[tuple[str, str]], left: int) -> tuple[list[str], list[str], int]:
     """The lines that fit in what is left, the names of those that do not, and
     what is left after them."""
@@ -243,7 +252,7 @@ def fitted(lines: list[tuple[str, str]], left: int) -> tuple[list[str], list[str
     return kept, over, left
 
 
-def more(over: list[str], where: str) -> str:
+def more(over: list[str], where: str, page: str) -> str:
     """The names of those that did not fit, as many as fit."""
     if not over:
         return ""
@@ -254,7 +263,7 @@ def more(over: list[str], where: str) -> str:
         shown.append(name)
         length += len(name) + 2
     rest = f", and {len(over) - len(shown)} others" if len(shown) < len(over) else ""
-    return (f"\n\nAnd {len(over)} more, {where}, whose descriptions are at the top of each one's SKILL.md: "
+    return (f"\n\nAnd {len(over)} more, {where}, whose descriptions are at the top of each one's {page}: "
             f"{', '.join(shown)}{rest}.")
 
 
@@ -266,7 +275,7 @@ def in_use(folder: Path, found: dict) -> str:
     plugin = plugin if isinstance(plugin, str) and plugin else "centered"
     theirs = sorted(entry["name"] for entry in found.get("skills", [])
                     if isinstance(entry, dict) and entry.get("type") in WHEN_WANTED and isinstance(entry.get("name"), str)
-                    and entry["name"] not in standing_in and (SKILLS / entry["name"] / "SKILL.md").is_file())
+                    and entry["name"] not in standing_in and plugins_page(entry["name"]).is_file())
     kept, over, left = fitted(mine, NAMED)
     parts = []
     if mine:
@@ -280,14 +289,16 @@ def in_use(folder: Path, found: dict) -> str:
                        "copy in its place, whatever its description says.")
         parts.append(" ".join(["These skills are the person's own, in this folder, and your app does not list them.",
                                *how, "Know when each applies, and read the whole of one when it does:"])
-                     + "\n\n" + "\n".join(kept) + more(over, "in this folder"))
+                     + "\n\n" + "\n".join(kept) + more(over, "in this folder", "SKILL.md"))
     if theirs:
-        lines = [(name, f"- {name}, in {SKILLS / name}: {top_of(SKILLS / name / 'SKILL.md').get('description', '')}")
+        lines = [(name, f"- {name}, in {plugins_page(name)}: {top_of(plugins_page(name)).get('description', '')}")
                  for name in theirs]
         kept, over, _ = fitted(lines, left)
-        parts.append("These of Centered's skills are in use here too, though your app does not list them. Each is in "
-                     "the plugin. Know when each applies, and read the whole of one when it does:\n\n"
-                     + "\n".join(kept) + more(over, "in the plugin"))
+        parts.append("These of Centered's skills are in use here too, though your app does not list them. The page of "
+                     "each is in the plugin, as given here. Know when each applies, and read the whole of one when it "
+                     f"does. The other files that a page names are in that skill's own folder in {SKILLS}.\n\n"
+                     + "\n".join(kept)
+                     + more(over, "in the plugin", f"page, {SKILLS}/NAME/SKILL.md or {AGAIN}/NAME.md"))
     return "\n\n".join(parts)
 
 

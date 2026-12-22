@@ -384,7 +384,10 @@ Scripts are Python. A script:
   `shared`. The plugin's entry in `.claude-plugin/marketplace.json` lists
   the skills of every other published kind, which an app loads as soon
   as the plugin is installed. `scripts/build_catalog.py` writes that list
-  and checks every `WHEN_WANTED`;
+  and checks every `WHEN_WANTED`. It also writes the page of each interest
+  and shared skill a second time, in `when-wanted/`, for the apps that
+  leave the `SKILL.md` of a skill the plugin does not list out of what
+  they install. Never change a page there;
 - uses only the fields of `manifest.json` that
   [The catalog and the manifest](catalog-and-manifest.md#the-manifest)
   describes. A script that needs a new one adds it there in the same
