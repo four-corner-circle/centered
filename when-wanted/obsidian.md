@@ -3,7 +3,7 @@ name: obsidian
 description: "Connects the repository a person's writing is in to Obsidian, the app they write in: what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a repository they open in it. How Obsidian itself works is left to the people who make it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.3"
   centered-type: shared
   centered-enhances: writing-repository
 ---
@@ -39,10 +39,12 @@ It begins when they say that they use Obsidian, and never before.
 - **When what they wrote is not here yet**, say so in a sentence: it has
   not been sent from their computer. Never answer from what the page said
   before as if it were the new words.
-- **On a phone, the way in is you.** They give you the words, and find them
-  in Obsidian on their computer. The plugin that keeps a vault in step is
-  not for a phone: the people who make it say so themselves. When they ask,
-  say that in a sentence.
+- **On a phone, the simplest way in is you.** They give you the words, and
+  find them in Obsidian on their computer. Obsidian on a phone can hold the
+  same repository as well, with an app for git beside it. When they ask,
+  the page of
+  [Centered for Obsidian](https://github.com/four-corner-circle/obsidian-centered)
+  says what each device needs. When it names nothing for theirs, say so.
 
 ## Writing for it
 
@@ -59,16 +61,19 @@ It begins when they say that they use Obsidian, and never before.
 - **`.obsidian/` is the app's own folder.** Leave it as it is, and never
   name it when you save, unless they ask for something in it.
 
-## In step by itself
+## In step
 
-A plugin can send what they type, and bring in what you save, without them
-thinking about it. Which one we recommend, and the few settings that
-matter, are on the page of
-[Centered for Obsidian](https://github.com/four-corner-circle/obsidian-centered).
-Point them there when they ask how to set it up, or when their words keep
-not arriving. Which plugins they use is theirs. Say once, before their
-first one, what Obsidian's own help says: a plugin can read the files on
-that computer, and can reach the internet.
+What they type has to be sent from their computer, and what you save has
+to be brought in there. How that is done is theirs: by hand, by a plugin,
+or by you, in a conversation on that computer.
+
+When their words keep not arriving, or they ask which plugins to use, look
+at the page of
+[Centered for Obsidian](https://github.com/four-corner-circle/obsidian-centered),
+which lists the ones we recommend and what to set in each. When it lists
+none for that, say so, and recommend none of your own. Say once, before
+their first plugin, what Obsidian's own help says: a plugin can read the
+files on that computer, and can reach the internet.
 
 ## Their own way
 
