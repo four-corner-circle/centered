@@ -223,6 +223,8 @@ CHOSEN = {
                  "copy only on this computer works, but it isn't something Centered allows for as it changes, so it "
                  "could stop working at any point. I can put it in a private repository on GitHub whenever you like.",
     "next_time_say": "One thing for next time: start by saying \"read AGENTS.md\", and I'll pick up from here.",
+    "updates_with_the_plugin": "Centered's updates come with the plugin, so whether they arrive by themselves is "
+                               "set in your app's settings for plugins.",
 }
 CHOSEN_CHOICES = ["updates on", "nothing sent back"]
 # Lines that say one thing in more than one way: how many of each may be said at once, at least and at most.
@@ -233,6 +235,7 @@ FAMILIES = {
     ("records_kept",): (0, 1),
     ("just_talk", "just_talk_other_name", "kept"): (1, 1),
     ("checkup_daily", "checkup_weekly", "checkup_monthly"): (0, 1),
+    ("updates_with_the_plugin",): (0, 1),
     ("no_commands_updates", "no_commands", "no_commands_updates_only"): (0, 1),
     ("not_saved",): (0, 1),
     ("away_here", "away_elsewhere"): (0, 1),
@@ -277,6 +280,8 @@ def states(setup):
         if facts["plugin"] != (facts["updates"] == "none") or facts["plugin"] != (facts["next_time"] == "none"):
             continue
         if (facts["new_folder"] and not facts["plugin"]) or (facts["told_while_trying"] and not facts["tried"]):
+            continue
+        if facts["about_updates"] and not facts["plugin"]:
             continue
         yield facts
 
@@ -330,6 +335,10 @@ def check_hand_over(page: dict, setup) -> None:
     for name, said in CHOSEN.items():
         if by_name[name]["say"] != said:
             fault(f"hand_over, {name}: the sentence the skill chose is not on the page word for word")
+    updates = " ".join((TOP / "skills" / "skill-updates" / "SKILL.md").read_text(encoding="utf-8")
+                       .replace("\n> ", " ").split())
+    if CHOSEN["updates_with_the_plugin"] not in updates:
+        fault("hand_over: what is said of updates beside a plugin is not the sentence skill-updates has for it")
     if [each["say"] for each in part["choices"] if each["say"] in CHOSEN_CHOICES] != CHOSEN_CHOICES:
         fault("hand_over: the choices do not hold \"updates on\" and \"nothing sent back\", in that order")
     last = [line for line in lines if line["say"].endswith("?")]
@@ -615,8 +624,11 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: boo
         refused("told how the assistant is found next time, beside a plugin", "--next-time", "reads")
         expect("with a folder made in this conversation", ["--folder-in", "your Documents folder"],
                [*opening, "just_talk", *away, "folder_new"], {"{folder_in}": "your Documents folder"})
+        expect("where they said something about updates", ["--about-updates"],
+               [*opening, "just_talk", "updates_with_the_plugin", *away, *found])
     else:
         refused("not told how the assistant is found next time")
+        refused("told that they spoke of updates, where the first line says what they chose", *how, "--about-updates")
         refused("told where a new folder is, away from a plugin", *how, "--folder-in", "your Documents folder")
         refused("a line to put somewhere, and no place", "--next-time", "line")
         refused("a place, and no line to put there", *how, "--place", "this project's instructions")

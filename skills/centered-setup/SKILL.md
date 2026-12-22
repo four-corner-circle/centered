@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.32.0"
+  version: "0.32.1"
   centered-type: core
 ---
 
@@ -190,7 +190,7 @@ settled in one of three ways, and in no other:
 
 | The person | Add |
 |---|---|
-| answered it | the question's own option, with what they said: `--called "Rowan"` |
+| answered it | the question's own option, with what they said: `--called "Rowan"`, `--full-name`, `--system-name`, `--assistant-name`, `--updates on` or `off`, `--telemetry on` or `off` |
 | took the usual answer | `--usual` and the question's name: `--usual assistant_name` |
 | said to leave it out | `--skipped` and its name: `--skipped full_name` |
 
@@ -300,7 +300,7 @@ in the copy from now on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.32.0
+Skill: centered-setup 0.32.1
 
 <their full name>, assisted by <your name>
 ```
@@ -350,7 +350,9 @@ together, with that message, the way your platform saves a change.
 ## 4. Bootstrap yourself
 
 Three things, straight after the setup commit and before you hand over.
-None of them is a question.
+None of them is a question. Nothing else comes before the hand-over:
+what `AGENTS.md` has a set-up copy do once in a conversation waits for
+a quiet moment after it.
 
 **Look at where you are running.** Follow the `native-skill-discovery`
 skill and take its first look at what your platform offers. The note
@@ -365,7 +367,7 @@ this skill does:
 | Your platform | What to do |
 |---|---|
 | Reads one of those files by itself | Nothing. In step 5, `--next-time reads`. |
-| Keeps standing instructions somewhere else | The line to put there is "Read AGENTS.md first." That place is outside the copy, so write nothing there yet. In step 5, `--next-time line` has the hand-over tell the person the line and where it goes, and `--next-time offer` has it offer to put the line there, where you could on a yes. Either takes `--place`, the place in a few words that fit after "in". |
+| Keeps standing instructions somewhere else | The line to put there is "Read AGENTS.md first." That place is outside the copy, so write nothing there yet. In step 5, `--next-time line` has the hand-over tell the person the line and where it goes, and `--next-time offer` has it offer to put the line there, where you could on a yes. Either takes `--place`, the place in a few words that fit after "in", such as "this project's instructions". |
 | Has no such place | In step 5, `--next-time say`: the hand-over tells the person to begin a conversation with "read AGENTS.md". |
 
 **Set up the daily checkup.** If your platform can run a prompt on a

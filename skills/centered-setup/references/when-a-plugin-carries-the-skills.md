@@ -61,7 +61,9 @@ left out of every command. The hand-over says nothing about updates:
 
 > You're set up, Rowan: nothing sent back. From here you just talk.
 
-If they ask about updates, `skill-updates` says what to tell them.
+If they said anything about updates during setup, a choice or a
+question, add `--about-updates` to `hand-over`: it then tells them
+where that is set. Later on, `skill-updates` says what to tell them.
 
 ## Trying it first
 

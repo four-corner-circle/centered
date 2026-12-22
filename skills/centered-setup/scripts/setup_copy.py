@@ -56,7 +56,7 @@ repository it is in, or the folder itself.
 
     setup_copy.py hand-over [--kept WHAT ...] [--next-time reads|say|line|offer]
                             [--place PLACE] [--away-said] [--folder-in WHERE]
-                            [--told-while-trying]
+                            [--about-updates] [--told-while-trying]
         Print what to tell the person when setup is done, word for word,
         under "say": every sentence is on assets/interview.json, under
         hand_over, with the fact it is said under, and this action holds
@@ -75,7 +75,10 @@ repository it is in, or the folder itself.
         place for standing instructions in a few words. --away-said leaves
         out what "Away from GitHub" says, where it has been said already.
         Beside a plugin, --folder-in says where a folder made in this
-        conversation is. --told-while-trying adds the one question about
+        conversation is, and --about-updates that they said something
+        about updates, which are not theirs to choose in the copy there:
+        they are told where that is set. --told-while-trying adds the one
+        question about
         what they said while looking round. "lines" names the lines said,
         "went_by" is every fact as it was taken, and "then" says what to
         do with the words. Writes nothing, asks nothing outside this
@@ -1373,7 +1376,8 @@ def show(step: dict) -> None:
 # The facts hand-over goes by, each with what it may be. The page's lines are
 # said under these, and under nothing else.
 FACTS = {
-    "has_name": (True, False), "updates": ("on", "off", "none"), "telemetry": ("on", "off"),
+    "has_name": (True, False), "updates": ("on", "off", "none"), "about_updates": (True, False),
+    "telemetry": ("on", "off"),
     "system_named": (True, False), "assistant_named": (True, False), "tried": (True, False),
     "own_records": (True, False), "kept": (True, False), "sam_here": (True, False),
     "checkup": ("daily", "weekly", "monthly", "none"), "commands": (True, False), "saved": (True, False),
@@ -1469,6 +1473,8 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
         return refuse("--place goes with --next-time line or offer, and with nothing else.")
     if args.folder_in and not plugin:
         return refuse("--folder-in is for a copy beside a plugin.")
+    if args.about_updates and not plugin:
+        return refuse("--about-updates is for a copy beside a plugin: here the first line says what they chose.")
     fills, problems = {}, []
     for option, given, place, yours in (("--place", args.place, "{place}", False),
                                         ("--folder-in", args.folder_in, "{folder_in}", False)):
@@ -1499,6 +1505,7 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
     facts = {
         "has_name": bool(names.get("called")),
         "updates": "none" if plugin else settings.get("updates") if settings.get("updates") in ("on", "off") else "none",
+        "about_updates": bool(args.about_updates),
         "telemetry": "on" if settings.get("telemetry") == "on" else "off",
         "system_named": bool(system) and system.casefold() != SYSTEM_NAME.casefold(),
         "assistant_named": bool(assistant) and assistant.casefold() != AGENT_NAME.casefold(),
@@ -1669,6 +1676,8 @@ def main() -> int:
     parser.add_argument("--folder-in", metavar="WHERE",
                         help="with hand-over, beside a plugin: where the folder you made for the copy is, in a few "
                              "words that fit after \"in\"")
+    parser.add_argument("--about-updates", action="store_true",
+                        help="with hand-over, beside a plugin: they said something about updates during setup")
     parser.add_argument("--told-while-trying", action="store_true",
                         help="with hand-over: they told you things while looking round that could be kept now")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")

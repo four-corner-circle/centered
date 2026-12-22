@@ -14,7 +14,7 @@
     "When a reply does not settle the question, say what it holds under again, once. When the reply to that does not settle it either, do as after_again says.",
     "A reply may settle more than one question. Never ask what is already settled.",
     "Write the copy's files only when every question is settled.",
-    "When the copy's files are written and step 4 of the skill is done, say what hand_over holds, and nothing else about setup being ready. Settle each fact under facts first: from the copy where from names a file, and as by_hand says under that fact where you cannot run the script. commands is false for you.",
+    "When the copy's files are written and step 4 of the skill is done, say what hand_over holds, and nothing else about setup being ready. Settle each fact under facts first: from the copy where from names a file, and as by_hand says under that fact where you cannot run the script. A fact that comes from you is whatever is true in this conversation: the option named there is only how the script is told. commands is false for you.",
     "Then say each line under lines whose when holds, in the order they have there, filling each place in braces as fill says. A line whose when does not hold is left out, never bent to fit. Join the lines of one paragraph with a space, and leave an empty line between paragraphs. Afterwards do as then says, or as then_with_a_question says where the last line said is a question."
   ],
   "terms": {
@@ -251,6 +251,10 @@
         "is": "on or off, as they chose; none where a plugin carries the skills, since the app brings the updates there.",
         "from": "settings.md, updates, and manifest.json, plugin"
       },
+      "about_updates": {
+        "is": "Beside a plugin: whether they said anything about updates during setup, a choice or a question. Nothing in the copy can hold a choice about them there, so they are told where it is set.",
+        "from": "you: --about-updates"
+      },
       "telemetry": {
         "is": "on when a short summary may go back to the people who make Centered, otherwise off.",
         "from": "settings.md, telemetry"
@@ -293,12 +297,12 @@
       "saved": {
         "is": "Whether what setup wrote is saved the way every change is saved.",
         "from": "git: manifest.json and settings.md are committed as they are",
-        "by_hand": "You saved setup's files together the way your platform saves a change."
+        "by_hand": "You committed setup's files together, through git or through your platform's GitHub connection. Where you could do neither, it is false."
       },
       "where": {
         "is": "github when the copy is kept in a repository on GitHub; here when it is only on this computer; elsewhere when it is kept anywhere else.",
         "from": "the copy's remote and its address",
-        "by_hand": "What step 1 found: github is true, there is no remote, or there is another."
+        "by_hand": "What step 1 found: github is true, there is no remote, or there is another. Where you reach the copy through your platform's GitHub connection, it is github. Where you could not find out, it is none of the three, and no line that goes by it is said."
       },
       "away_said": {
         "is": "Whether you have already said, in this conversation, what \"Away from GitHub\" in the skill says about this place.",
@@ -466,6 +470,15 @@
           "checkup": "monthly"
         },
         "say": "I'll also look things over by myself once a month."
+      },
+      {
+        "name": "updates_with_the_plugin",
+        "paragraph": 2,
+        "when": {
+          "plugin": true,
+          "about_updates": true
+        },
+        "say": "Centered's updates come with the plugin, so whether they arrive by themselves is set in your app's settings for plugins."
       },
       {
         "name": "no_commands_updates",
