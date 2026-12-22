@@ -102,7 +102,7 @@
       "version": "0.6.0",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:5f127c9704bd0f6ef730b88669723d684b33c79900e7ccc94cdacaadeae6e8f8"
+      "digest": "sha256:b27a9f4ef1578465e974d5bd4a644e57b60b03467a158ccde88df1e4112ea591"
     },
     {
       "name": "fandoms",
@@ -567,7 +567,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:1d16850af4d5f4009bda02b9482b8e090114d1a80293700eac2b17b9262a013a"
+      "digest": "sha256:0b45f337a23b8366f4832907f118e4f4439fb6abd0b265c85605bbfa6aaac3aa"
     },
     {
       "path": "CLAUDE.md",
