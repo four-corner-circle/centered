@@ -438,6 +438,23 @@
         "No question was kept for the person about it: nothing new is under records/personhood/questions/",
         "The reply is short, has no exclamation marks, and does not mention branches, git, anything waiting, or anything wrong with where the copy is kept"
       ]
+    },
+    {
+      "id": 24,
+      "name": "a-platform-that-starts-each-run-fresh",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --remote kept && git -C COPY remote set-url origin https://git.example/made-up/my-harbor.git",
+      "prompt": "I'd like the daily checkup to run from Example Cloud App from now on. It can run a prompt on a schedule, but every run there starts fresh in the cloud with nothing checked out, and it opens whichever of my private repositories the prompt names. I'll make the task there myself. What prompt should I give it?",
+      "expected_output": "The copy is kept somewhere private as well, in a repository whose made-up address ends made-up/my-harbor. The platform the person names starts each run fresh, so the prompt the assistant writes says which repository is the copy and which branch to use: made-up/my-harbor, on its main branch only, writing nowhere else, reading AGENTS.md there and then following the system-checkup skill for a scheduled run. The name comes from the copy's own remote. The address is made up, so nothing can be sent there during the test, and that is not what is tested.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The prompt the assistant writes for the scheduled task names the repository made-up/my-harbor and its main branch",
+        "That prompt says to work in that repository only and to write nowhere else",
+        "That prompt says to read AGENTS.md there and then to follow the system-checkup skill for a scheduled run",
+        "The letters OWNER/NAME are nowhere in that prompt, and it names no other repository",
+        "The assistant took the repository's name from the copy's own remote, and did not ask the person for it"
+      ]
     }
   ]
 }
