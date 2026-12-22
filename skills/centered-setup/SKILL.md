@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.32.2"
+  version: "0.32.3"
   centered-type: core
 ---
 
@@ -300,7 +300,7 @@ in the copy from now on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.32.2
+Skill: centered-setup 0.32.3
 
 <their full name>, assisted by <your name>
 ```
@@ -338,8 +338,8 @@ send it on:
 python3 ../plain-text-records/scripts/sync_copy.py push
 ```
 
-If you cannot, go on, and say so in one plain sentence when you hand
-over: `system-checkup` finds what is not committed. Where git had been
+If you cannot, go on: the hand-over says so, in one plain sentence, and
+`system-checkup` finds what is not committed. Where git had been
 told no name to put on a commit, `identity` lists what `start` set, for
 this repository alone: the person's name, and no address. Say nothing
 about it.
@@ -389,8 +389,9 @@ The script words this as well. When step 4 is done, run:
 python3 scripts/setup_copy.py hand-over --next-time reads
 ```
 
-Say what it prints under `say`, as it is written: that is all you say
-about setup being ready. `then` says what may follow it.
+Say what it prints under `say`, as it is written, in the language they
+write in: that is all you say about setup being ready. `then` says what
+may follow it.
 
 > You're set up, Rowan: updates on, nothing sent back. From here you just
 > talk. Say something like "had lunch with Sam, she's moving in March"

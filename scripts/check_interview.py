@@ -85,6 +85,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import re
 import shlex
 import shutil
@@ -279,7 +280,7 @@ def states(setup):
         facts = dict(zip(names, values))
         if facts["plugin"] != (facts["updates"] == "none") or facts["plugin"] != (facts["next_time"] == "none"):
             continue
-        if (facts["new_folder"] and not facts["plugin"]) or (facts["told_while_trying"] and not facts["tried"]):
+        if facts["new_folder"] and not facts["plugin"]:
             continue
         if facts["about_updates"] and not facts["plugin"]:
             continue
@@ -612,6 +613,20 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: boo
         if code != 2 or step or not said.endswith("Nothing was printed to say."):
             fault(f"{shape}, the hand-over, {label}: it was not refused with nothing printed ({code} {said[:120]})")
 
+    # Setup's own commit is kept by its name for this action, so that something is said to be kept only once
+    # it is, whatever the person has told git about reading what a commit says.
+    if git(made, "config", "--local", "--get", "centered.setup.commit") != git(made, "rev-parse", "HEAD"):
+        fault(f"{shape}, the hand-over: start did not keep which commit was setup's")
+    for kept_by_name in (True, False):
+        was = git(made, "config", "--local", "--get", "centered.setup.commit")
+        git(made, "config", "--local", "grep.patternType", "fixed")
+        if not kept_by_name:
+            git(made, "config", "--local", "--unset", "centered.setup.commit")
+        refused("something named as kept before anything is, where git has been told to read a pattern as plain "
+                f"text ({'setup commit kept by name' if kept_by_name else 'found by what it says'})",
+                *how, "--kept", "Maya's birthday")
+        git(made, "config", "--local", "--unset", "grep.patternType")
+        git(made, "config", "--local", "centered.setup.commit", was)
     before = holds(made), git(made, "config", "--local", "--list"), git(made, "rev-parse", "HEAD")
     plainly = [*opening, "just_talk", *away, *found]
     step = expect("as it stands", how, plainly)
@@ -626,10 +641,12 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: boo
                [*opening, "just_talk", *away, "folder_new"], {"{folder_in}": "your Documents folder"})
         expect("where they said something about updates", ["--about-updates"],
                [*opening, "just_talk", "updates_with_the_plugin", *away, *found])
+        refused("a new folder's place named from the person's side", "--folder-in", "my Documents folder")
     else:
         refused("not told how the assistant is found next time")
         refused("told that they spoke of updates, where the first line says what they chose", *how, "--about-updates")
         refused("told where a new folder is, away from a plugin", *how, "--folder-in", "your Documents folder")
+        refused("a place named from the person's side", "--next-time", "line", "--place", "my project notes")
         refused("a line to put somewhere, and no place", "--next-time", "line")
         refused("a place, and no line to put there", *how, "--place", "this project's instructions")
         expect("where the platform reads nothing", ["--next-time", "say"], [*plainly, "next_time_say"])
@@ -651,13 +668,41 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: boo
     expect("with three things kept", [*how, "--kept", "Maya's birthday", "--kept", "your mum's number", "--kept",
                                      "the vet's address"], kept,
            {"{kept}": "Maya's birthday, your mum's number and the vet's address"})
+    # Capitals are gone by: a country, an illness and a numeral are nobody's side, and a place in braces that
+    # the words happen to hold is said as it was given.
+    expect("with things kept whose words only look like the person's side",
+           [*how, "--kept", "your US visa appointment", "--kept", "your ME clinic visit", "--kept",
+            "your Type I diabetes check"], kept,
+           {"{kept}": "your US visa appointment, your ME clinic visit and your Type I diabetes check"})
+    expect("with a thing kept whose words hold a place in braces", [*how, "--kept", "the {choices} list"], kept,
+           {"{kept}": "the {choices} list"})
+    code, step, said = run(script, made, "hand-over", *how, "--kept", "Maya's birthday", "your mum's number")
+    if code != 2 or step:
+        fault(f"{shape}, the hand-over, a second thing after one --kept: it was passed over without a word "
+              f"({code} {said[:120]})")
     for label, words in (("from the person's side", "my mum's birthday"), ("with a quotation mark", 'the "blue" one'),
+                         ("from the person's side, as a sentence begins", "My mum's birthday"),
+                         ("from the person's side, further in", "what I need from Sam"),
+                         ("from the person's side, shortened", "what we\u2019ll bring to Dee's"),
                          ("ending in a full stop", "Maya's birthday."), ("with an exclamation mark", "Maya's birthday!"),
                          ("far too long", "the name of every plant on the allotment and the day each one was planted"),
                          ("empty", " ")):
         refused(f"something kept, named {label}", *how, "--kept", words)
     record.unlink()
-    refused("told of things said while trying, in a copy that was not tried", *how, "--told-while-trying")
+    # What they said while looking round is the assistant's to say: they may have looked round in another folder.
+    step = expect("told of things said while looking round, somewhere else", [*how, "--told-while-trying"],
+                  [*plainly, "keep_what_was_said"])
+    if step.get("then") != part["then_with_a_question"]:
+        fault(f"{shape}, the hand-over: it ends with a question, and does not say to wait for the reply")
+    # A settings page the script cannot read ends in one plain line, never in a traceback.
+    page_of_theirs = made / "settings.md"
+    as_it_was = page_of_theirs.read_bytes()
+    page_of_theirs.write_bytes(as_it_was + "\n<!-- caf\u00e9 -->\n".encode("latin-1"))
+    code, step, said = run(script, made, "hand-over", *how)
+    page_of_theirs.write_bytes(as_it_was)
+    if code != 2 or step or "Traceback" in said or not said.endswith("Nothing was printed to say."):
+        fault(f"{shape}, the hand-over, with a settings page that is not UTF-8: it did not end in one plain line "
+              f"({code} {said[:160]})")
     if (holds(made), git(made, "config", "--local", "--list"), git(made, "rev-parse", "HEAD")) != before:
         fault(f"{shape}, the hand-over: it wrote something, or changed what git holds")
     # A checkup that runs by itself is said, as often as it runs; and setup that is not saved is said too.
@@ -774,6 +819,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Check the setup interview, and walk it in made-up copies.")
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
     args = parser.parse_args()
+    # The made-up copies are built with git as it ships: none of the settings of whoever runs this reach them.
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
     try:
         page = json.loads(PAGE.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:

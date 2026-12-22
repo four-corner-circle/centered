@@ -77,8 +77,8 @@ repository it is in, or the folder itself.
         Beside a plugin, --folder-in says where a folder made in this
         conversation is, and --about-updates that they said something
         about updates, which are not theirs to choose in the copy there:
-        they are told where that is set. --told-while-trying adds the one
-        question about
+        they are told where that is set. --told-while-trying, wherever
+        they were looking round, adds the one question about
         what they said while looking round. "lines" names the lines said,
         "went_by" is every fact as it was taken, and "then" says what to
         do with the words. Writes nothing, asks nothing outside this
@@ -1409,7 +1409,25 @@ FACTS = {
     "told_while_trying": (True, False),
 }
 # Words of the person's own side, which a thing named for the hand-over must not hold.
-FIRST_PERSON = re.compile(r"(?i)(?<![\w'])(i|i'm|i've|i'd|i'll|me|my|mine|myself|we|we're|we've|us|our|ours)(?![\w'])")
+# Words from the person's side, as English writes them in a sentence. Capitals are gone by: US is a country
+# and ME an illness, and a name may hold "Our" or "My". At the very start of the words a capital is only how a
+# sentence begins.
+FIRST_PERSON = re.compile(r"(?<![\w'\u2019])(?:my|myself|me|we|us|our|ours|ourselves)(?!\w)"
+                          r"|\A(?:My|Myself|Me|We|Us|Our|Ours|Ourselves)(?!\w)")
+ALSO_I = re.compile(r"(?<![\w'\u2019])I(['\u2019](?:m|ve|d|ll))?(?!\w)")
+
+
+def from_their_side(words: str) -> bool:
+    """Whether a few words speak as the person does: "my mum's birthday",
+    "what I need". An I that follows a word with a capital, or a number, is
+    a numeral ("Type I", "World War I"), and is not that."""
+    if FIRST_PERSON.search(words):
+        return True
+    for found in ALSO_I.finditer(words):
+        before = words[:found.start()].split()
+        if found.group(1) or not before or not (before[-1][0].isupper() or before[-1][0].isdigit()):
+            return True
+    return False
 
 
 def few_words(value: str | None, what: str, from_your_side: bool = False) -> tuple[str | None, str | None]:
@@ -1422,7 +1440,7 @@ def few_words(value: str | None, what: str, from_your_side: bool = False) -> tup
     if len(words) > 60 or re.search(r'["\u201c\u201d!]', words) or words[-1] in ".,;:?":
         return None, (f"{what} has to be a few plain words: one line of 60 letters at most, with no quotation "
                       "mark, no exclamation mark and nothing at its end")
-    if from_your_side and FIRST_PERSON.search(words):
+    if from_your_side and from_their_side(words):
         return None, f"{what} has to be worded from your side: their \"my\" is \"your\""
     return words, None
 
@@ -1436,10 +1454,14 @@ def changed_since_setup(root: Path) -> bool:
     """Whether anything under records/ has changed since setup's own commits:
     committed since, or waiting to be. True where setup made no commit, since
     nothing can then be told."""
-    code, last, _ = git(root, "log", "-1", "--format=%H", "--grep=^copy: set up$",
-                        "--grep=^copy: keep the records that were already here$")
-    if code != 0 or not last:
-        return True
+    last = git(root, "config", "--local", "--get", "centered.setup.commit")[1]
+    if not last or git(root, "cat-file", "-e", f"{last}^{{commit}}")[0] != 0:
+        # A copy whose setup commit was made by hand: found by what it says, with git's own way of reading it.
+        code, last, _ = git(root, "-c", "grep.patternType=basic", "-c", "log.showSignature=false", "log", "-1",
+                            "--format=%H", "--grep=^copy: set up$",
+                            "--grep=^copy: keep the records that were already here$")
+        if code != 0 or not last:
+            return True
     return git(root, "diff", "--quiet", last, "--", "records")[0] != 0 \
         or bool(git(root, "status", "--porcelain", "--untracked-files=all", "--", "records")[1])
 
@@ -1461,9 +1483,7 @@ def say_hand_over(part: dict, facts: dict, fills: dict) -> tuple[str, list[str]]
     for line in part["lines"]:
         if not holds(line["when"], facts):
             continue
-        text = line["say"]
-        for place, words in fills.items():
-            text = text.replace(place, words)
+        text = re.sub(r"\{[a-z_]+\}", lambda place: fills.get(place.group(0), place.group(0)), line["say"])
         # A name of theirs that ends a sentence may bring its own full stop, or a mark in its place.
         text = re.sub(r"([.!?])\.$", r"\1", text)
         paragraphs.setdefault(int(line["paragraph"]), []).append(text)
@@ -1482,6 +1502,9 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
     part = page.get("hand_over") if page else None
     if not isinstance(part, dict):
         return refuse(f"assets/{INTERVIEW.name} could not be read beside this script, or has no hand_over.", 3)
+    if args.setting:
+        return refuse(f"hand-over takes no words by themselves, and was given {' '.join(args.setting)!r}: each "
+                      "thing kept has a --kept of its own.")
     if not a_copys(root / "manifest.json"):
         return refuse("This copy is not set up yet.")
     settings = read_settings(root)
@@ -1499,10 +1522,9 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
     if args.about_updates and not plugin:
         return refuse("--about-updates is for a copy beside a plugin: here the first line says what they chose.")
     fills, problems = {}, []
-    for option, given, place, yours in (("--place", args.place, "{place}", False),
-                                        ("--folder-in", args.folder_in, "{folder_in}", False)):
+    for option, given, place in (("--place", args.place, "{place}"), ("--folder-in", args.folder_in, "{folder_in}")):
         if given is not None:
-            words, problem = few_words(given, option)
+            words, problem = few_words(given, option, from_your_side=True)
             problems += [problem] if problem else []
             fills[place] = words or ""
     kept = []
@@ -1516,8 +1538,6 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
         return refuse("Nothing under records/ has changed since setup, so nothing is kept yet. Keep it first, as "
                       "everyday-capture says, and then run hand-over again.")
     tried = git(root, "config", "--local", "--get", "centered.setup.tried")[1] == "true"
-    if args.told_while_trying and not tried:
-        return refuse("--told-while-trying is for a copy the person was looking round in before this setup.")
     own = git(root, "config", "--local", "--get", "centered.setup.ownrecords")[1]
     found = look(root, plugin, here_only=True)
     names = {key: one_line(settings.get(key)) or "" for key in NAMES}
@@ -1750,7 +1770,13 @@ def main() -> int:
     if args.action == "ask":
         return ask(root, plugin, args)
     if args.action == "hand-over":
-        return hand_over(root, plugin, args)
+        try:
+            return hand_over(root, plugin, args)
+        except Exception as error:  # noqa: BLE001
+            # Never a traceback where an assistant is waiting for words to say: one plain line.
+            print(f"The hand-over could not be worded here ({type(error).__name__}: {error}). "
+                  "Nothing was printed to say.", file=sys.stderr)
+            return 2
     found = look(root, plugin)
     if args.action == "look":
         print(json.dumps(found, indent=2))
@@ -1957,6 +1983,9 @@ def main() -> int:
         saved = commit_setup(root, f"{SET_UP}\n\n{ends}", f"{KEPT_RECORDS}\n\n{ends}",
                              [*wrote, *removed, *cleared], whole=unborn and not plugin)
         saved["committed"] = bool(saved["commits"]) and "commit_problem" not in saved
+        if saved["commits"]:
+            # Kept for the hand-over, which says a thing is kept only where something changed after this.
+            git(root, "config", "--local", "centered.setup.commit", git(root, "rev-parse", "HEAD")[1])
         if given:
             saved["identity"] = given
         saved["then"] = THEN["committed" if saved["committed"] else "not_committed"]

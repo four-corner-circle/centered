@@ -321,7 +321,7 @@
         "from": "you: --folder-in"
       },
       "told_while_trying": {
-        "is": "Whether they told you things in this conversation, while looking round, that could be kept now.",
+        "is": "Whether they told you things in this conversation, while looking round, that could be kept now: wherever they were looking, in this folder or another.",
         "from": "you: --told-while-trying"
       }
     },
@@ -594,7 +594,7 @@
         "say": "You told me a few things while you were looking round. Would you like me to keep them now?"
       }
     ],
-    "then": "Say what is under say to the person, as it is written: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It asks nothing, so wait for no answer. If plain-text-records has you tell them something about what sent printed, say that after it, once. Run this once, in the conversation that set the copy up, and never in a later one.",
-    "then_with_a_question": "Say what is under say to the person, as it is written: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It ends with one question: wait for the reply. On a yes, keep what they told you in this conversation, as everyday-capture says; on a no, keep none of it and say no more about it. Run this once, in the conversation that set the copy up, and never in a later one."
+    "then": "Say what is under say to the person, as it is written, in the language they are writing in: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It asks nothing, so wait for no answer. If plain-text-records has you tell them something about what sent printed, say that after it, once. Run this once, in the conversation that set the copy up, and never in a later one.",
+    "then_with_a_question": "Say what is under say to the person, as it is written, in the language they are writing in: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It ends with one question: wait for the reply. On a yes, keep what they told you in this conversation, as everyday-capture says; on a no, keep none of it and say no more about it. Run this once, in the conversation that set the copy up, and never in a later one."
   }
 }
