@@ -335,7 +335,8 @@ Agent Plugins format reads every folder under `skills/`, so it lists
 them all. The plugin brings two hooks, in the format
 Claude's apps read and in the portable Agent Plugins format:
 
-- **As a conversation starts**, in the person's copy, the first hook
+- **As a conversation starts**, in the person's copy, or in a folder that
+  holds only repositories and has it among them, the first hook
   brings the copy up to date, points the assistant to `AGENTS.md`, in
   the plugin, and names the skills in use that the app does not list:
   the person's own, with the skill each stands in for or adds to, and

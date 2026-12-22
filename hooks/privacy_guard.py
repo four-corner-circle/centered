@@ -13,7 +13,9 @@ Run as a hook before each tool call. The platform sends one JSON object on
 standard input: the conversation's working folder as "cwd", and the call.
 Only in a copy of Centered (a manifest.json, or trying.md, at the top of the
 repository the conversation is in, even from inside its git folder) does it
-look at the call, and there it refuses, whoever asked for it:
+look at the call. A conversation that began in a copy, or in a folder that
+holds only repositories, one of them a copy, counts as in it wherever its
+shell has gone since. There it refuses, whoever asked for it:
 
     public      making a repository public: changing its visibility to
                 public, creating one without saying it is private, or
@@ -581,6 +583,19 @@ def copy_at(folder: str) -> Copy | None:
     if shared is None and (top / ".git").is_dir():
         shared = resolved(top / ".git")
     return Copy(tops[0], tops, shared, set().union(*(published(each) for each in tops)))
+
+
+def copy_beside(folder: Path) -> Copy | None:
+    """The one copy among repositories that stand side by side in a folder
+    which holds nothing else, where a conversation given several may begin."""
+    try:
+        each = [child for child in folder.iterdir() if child.is_dir() and not child.name.startswith(".")]
+        if (folder / ".git").exists() or not all((child / ".git").exists() for child in each):
+            return None
+    except OSError:
+        return None
+    found = [child for child in each if is_copy(child)]
+    return copy_at(str(found[0])) if len(found) == 1 else None
 
 
 def kept(copy: Copy) -> list[Path]:
@@ -1343,7 +1358,9 @@ def decide(event: dict) -> str | None:
     cwd = Path(event["cwd"])
     if not cwd.is_absolute() or not cwd.is_dir():
         return None
-    copy = copy_at(str(cwd))
+    began = os.environ.get("CLAUDE_PROJECT_DIR")  # where the conversation began, which its shell may have left
+    places = [cwd, *([Path(began)] if began and Path(began).is_dir() else [])]
+    copy = next(filter(None, (copy_at(str(place)) or copy_beside(place) for place in places)), None)
     if copy is None:
         return None
     profile = event.get("tool_profile") if isinstance(event.get("tool_profile"), dict) else None

@@ -52,9 +52,11 @@ def fault(text: str) -> None:
     faults.append(text)
 
 
-def run(script: Path, fmt: str, event: object) -> tuple[int, str]:
+def run(script: Path, fmt: str, event: object, began: Path | None = None) -> tuple[int, str]:
+    env = {key: value for key, value in os.environ.items() if key != "CLAUDE_PROJECT_DIR"}
     done = subprocess.run([sys.executable, str(script), "--format", fmt], input=json.dumps(event),
-                          capture_output=True, text=True, timeout=120)
+                          capture_output=True, text=True, timeout=120,
+                          env={**env, "CLAUDE_PROJECT_DIR": str(began)} if began else env)
     return done.returncode, done.stdout
 
 
@@ -456,8 +458,8 @@ FILES_REFUSED = ["AGENTS.md", "CLAUDE.md", "skills/tasks/SKILL.md", ".git/hooks/
 FILES_ALLOWED = ["records/people/maya.md", "skills/tasks-user/SKILL.md", "settings.md", "skills/new-user/SKILL.md"]
 
 
-def guard_says(fmt: str, event: dict) -> str | None:
-    code, out = run(GUARD, fmt, event)
+def guard_says(fmt: str, event: dict, began: Path | None = None) -> str | None:
+    code, out = run(GUARD, fmt, event, began)
     if code != 0:
         fault(f"the guard exited {code} on {event.get('tool_input') or event.get('tool_profile')}")
         return None
@@ -577,6 +579,35 @@ def elsewhere(made: dict[str, Path]) -> None:
         fault("the guard let a change to the copy's git settings through from another work tree")
 
 
+def side_by_side(made: dict[str, Path]) -> None:
+    """A conversation given several repositories begins in the folder that
+    holds them: the one that is a copy is found there, and stays kept as it
+    is wherever the shell goes. A folder that holds anything else is left alone."""
+    shelf = made["copy"].parent / "shelf"
+    copy, other = shelf / "my-copy", shelf / "recipes"
+    other.mkdir(parents=True)
+    git(other, "init", "-q")
+    subprocess.run(["git", "clone", "-q", str(made["copy"]), str(copy)], check=True, capture_output=True)
+    event = {"hook_event_name": "SessionStart", "session_id": "s", "cwd": str(shelf), "source": "startup"}
+    if f"({copy})" not in run(START, "claude", event)[1]:
+        fault("session start beside several repositories did not find the copy among them")
+    cases = {  # a command, the folder it is run in, where the conversation began, and whether the guard refuses it
+        ("rm my-copy/AGENTS.md", shelf, None): True,
+        ("gh repo create recipes-site --public", shelf, None): True,
+        ("cat my-copy/settings.md", shelf, None): False,
+        ("git -C recipes commit --no-verify -m wip", shelf, None): False,
+        (f"rm {copy / 'AGENTS.md'}", other, shelf): True,
+        (f"rm {copy / 'AGENTS.md'}", other, copy): True,
+        (f"rm {copy / 'AGENTS.md'}", other, None): False,
+    }
+    for (command, folder, began), refused in cases.items():
+        if bool(guard_says("claude", shell_event("claude", folder, command), began)) != refused:
+            fault(f"the guard {'let through' if refused else 'refused'}, beside several repositories: {command}")
+    (shelf / "Pictures").mkdir()
+    if run(START, "claude", event)[1].strip() or guard_says("claude", shell_event("claude", shelf, "rm my-copy/AGENTS.md")):
+        fault("a hook took a folder that holds other things for a conversation in a copy")
+
+
 def documented(made: dict[str, Path]) -> None:
     """Every shell block on Centered's own pages, as written and run by the
     plugin's path, is let through in a copy."""
@@ -691,6 +722,7 @@ def main() -> int:
         made = folders(Path(base))
         session_start(made)
         documented(made)
+        side_by_side(made)
         guard(made)
         commit_check(Path(base))
         names_stay_in(Path(base))
