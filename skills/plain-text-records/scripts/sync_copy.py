@@ -982,18 +982,25 @@ def main() -> int:
                 result["records_changed"] = result.get("records_changed", 0) + found["records_changed"]
             return True
 
-        def setup_commit() -> str | None:
-            """The commit this copy began with: the oldest that added a
-            manifest.json that lists skills. A repository may have held
-            something else with a file of that name before. Asked for with
-            git told to show a first commit's changes, which a setting of
-            the person's own may have turned off."""
-            listed = text(git(copy, "-c", "log.showRoot=true", "log", "--diff-filter=A", "--format=%H", "--",
-                              "manifest.json")).split()
-            for commit in reversed(listed):
-                if lists_skills(git(copy, "show", f"{commit}:./manifest.json", check=False).stdout):
-                    return commit
-            return None
+        def setup_commits() -> list[str]:
+            """The commits this copy began with: each one in its history
+            that added a manifest.json that lists skills. A repository may
+            have held something else with a file of that name before. There
+            is more than one where setup was run in two places before either
+            had the other's, and the two were brought together since: git is
+            asked for the whole history, since it would otherwise follow one
+            of two lines that hold the same file. It is also told to show a
+            first commit's changes, which a setting of the person's own may
+            have turned off."""
+            listed = text(git(copy, "-c", "log.showRoot=true", "log", "--full-history", "--diff-filter=A",
+                              "--format=%H", "--", "manifest.json")).split()
+            return [commit for commit in listed
+                    if lists_skills(git(copy, "show", f"{commit}:./manifest.json", check=False).stdout)]
+
+        def began_here(commit: str, began: list[str]) -> bool:
+            """Whether a commit comes after one of this copy's setups."""
+            return any(git(copy, "merge-base", "--is-ancestor", setup, commit, check=False).returncode == 0
+                       for setup in began)
 
         def tidy(main: str) -> None:
             """Remove, where the copy is kept, the branches that waited beside
@@ -1008,9 +1015,8 @@ def main() -> int:
             waited = dict(line.split() for line in listed)
             for ref in (tracked("HEAD"), tracked(main)):
                 waited.pop(ref, None)
-            began = setup_commit() if waited else None
-            waited = {ref[len(tracked("")):]: commit for ref, commit in waited.items()
-                      if began and git(copy, "merge-base", "--is-ancestor", began, commit, check=False).returncode == 0}
+            began = setup_commits() if waited else []
+            waited = {ref[len(tracked("")):]: commit for ref, commit in waited.items() if began_here(commit, began)}
             if not waited:
                 return
             asked = git(copy, "ls-remote", "--symref", remote, "HEAD", check=False, timeout=60)
@@ -1042,9 +1048,9 @@ def main() -> int:
             listed = text(git(copy, "for-each-ref", "--sort=-committerdate", "--format=%(refname)",
                               "--no-merged=HEAD", tracked("").rstrip("/"))).splitlines()
             listed = [ref for ref in listed if ref not in (tracked("HEAD"), tracked(branch), tracked(main))]
-            began = setup_commit() if listed else None
-            for ref in listed if began else []:
-                if git(copy, "merge-base", "--is-ancestor", began, ref, check=False).returncode != 0:
+            began = setup_commits() if listed else []
+            for ref in listed:
+                if not began_here(ref, began):
                     continue  # another history: not a place of this copy
                 if not count(f"HEAD..{ref}"):
                     continue  # a branch brought in before this one already held it
