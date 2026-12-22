@@ -142,7 +142,7 @@ def setup() -> list:
             "2026-02-01T18:40:00-05:00",
             "copy: set up",
             "plain-text-records",
-            {"manifest.json": json.dumps(MANIFEST, indent=2) + "\n"},
+            {"manifest.json": json.dumps(MANIFEST, indent=2) + "\n", "settings.md": "# Settings\n\nprivacy: local\n"},
         ),
         (
             "2026-02-01T18:52:00-05:00",

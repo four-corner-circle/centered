@@ -655,6 +655,12 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: boo
                    ["--next-time", way, "--place", "this project's instructions"], [*plainly, f"next_time_{way}"],
                    {"{place}": "this project's instructions"})
         refused("a place that is not a few plain words", "--next-time", "line", "--place", "the \"rules\" box")
+    # An option that belongs to another action is refused by its name, and never passed over without a word.
+    for option in (["--called", "Rowan"], ["--updates", "on"], ["--usual", "rest"], ["--unclear"]):
+        code, step, said = run(script, made, "hand-over", *how, *option)
+        if code != 2 or step or option[0] not in said or "\n" in said or not said.endswith("Nothing was printed to say."):
+            fault(f"{shape}, the hand-over, given {option[0]}, which belongs to another action: it was not refused "
+                  f"in one line that names it, with nothing printed ({code} {said[:120]})")
     # Something is said to be kept only once it is, and in a few words from the assistant's side.
     refused("something named as kept before anything is", *how, "--kept", "Maya's birthday")
     record = made / "records" / "personhood" / "people" / "maya-okafor.md"
@@ -716,6 +722,21 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: boo
                                                                            *found])
     git(made, "commit", "-q", "--no-verify", "-am", "copy: no checkup")
     expect("once that is saved", how, plainly)
+    # A settings page that a rule of the person's own keeps out of git is not saved, though git has nothing waiting.
+    rules = made / ".git" / "info" / "exclude"
+    rules_were = rules.read_text(encoding="utf-8") if rules.is_file() else ""
+    rules.parent.mkdir(exist_ok=True)
+    rules.write_text(rules_were + "settings.md\n", encoding="utf-8")
+    git(made, "rm", "-q", "--cached", "settings.md")
+    git(made, "commit", "-q", "--no-verify", "-m", "copy: a rule of their own")
+    if git(made, "status", "--porcelain") or not (made / "settings.md").is_file():
+        fault(f"{shape}, the hand-over: the made-up copy whose settings page git leaves out was not made")
+    expect("with a settings page that a rule of the person's own keeps out of git", how,
+           [*opening, "just_talk", "not_saved", *away, *found])
+    rules.write_text(rules_were, encoding="utf-8")
+    git(made, "add", "settings.md")
+    git(made, "commit", "-q", "--no-verify", "-m", "copy: the settings page again")
+    expect("once the page is in git again", how, plainly)
     # Where the copy is kept is told from its address alone, and nothing outside this machine is asked.
     was = git(made, "remote", "get-url", "origin")
     git(made, "remote", "remove" if was else "add", "origin", *([] if was else ["/srv/made-up/my-harbor.git"]))

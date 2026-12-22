@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.32.5",
+      "version": "0.32.7",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:196dd361bcb23042bbd35624f7fba5529fb03c98710dd545520074f7b0e16e28"
+      "digest": "sha256:c065c59f092836138df87eb067baa752bca262d421dcf41c9656e46c5dfcfeb0"
     },
     {
       "name": "circle",
@@ -274,7 +274,7 @@
       "version": "0.3.0",
       "description": "Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.",
       "path": "skills/open-threads",
-      "digest": "sha256:b10343d12051de5ec93cb2d26a187240fd074ccd93f1cf310ac5c9ada1f8b490"
+      "digest": "sha256:39b17c6747a09768b67a44a73a60667a22fe07b93180a9b60f45385f71e190d0"
     },
     {
       "name": "organizations",
@@ -301,7 +301,7 @@
       "version": "1.6.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:063c5bce13281ed71d94207699b9f2693329ddd8660ccf6f5d8dc40f85723d07",
+      "digest": "sha256:e3c20ae5308d5430054b72d9b96db966a9e315a5075b49789513cd24bae6128f",
       "taken_in": [
         "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
       ]
@@ -323,10 +323,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.10.4",
+      "version": "1.10.5",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:3624b2113c571cb89266127878648764fddcbdc9ba3320ea49258d0a2e22b2d6"
+      "digest": "sha256:72d4332cc79458f1b1ebfb3269bc2c6d0183e31bc2c698e93aad318f7d09b874"
     },
     {
       "name": "plans",
@@ -339,10 +339,10 @@
     {
       "name": "privacy-guard",
       "type": "core",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "description": "Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the copy for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.",
       "path": "skills/privacy-guard",
-      "digest": "sha256:a31480cc0bd0d8151d458f0e04579fcf30745173be35fa46912828dbddc7992a"
+      "digest": "sha256:7dc2c26d9ee9c16e61e975dbb7b14be68b1e0264ec00cf8620106ce83ee0ae61"
     },
     {
       "name": "projects",
@@ -385,7 +385,7 @@
       "version": "0.1.1",
       "description": "Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. Use this skill whenever the person mentions doing something with someone (a coffee, a walk, a call, a visit, a trip, a party), tells a story about a time with someone, marks a first, a last or a big day in a relationship, or asks what they have done with someone, when they last saw them, or what happened on a trip or occasion. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/shared-moments",
-      "digest": "sha256:caf74035356cfa76d36f98323549639d33ed33b2ff472b436eba966a3bfd6a67"
+      "digest": "sha256:09f7b54887eb81f7419be4ec5a48f386c75cad2cb8cac7acbe69d62337a0c073"
     },
     {
       "name": "skill-finder",
@@ -425,7 +425,7 @@
       "version": "0.1.0",
       "description": "Keeps track of what time with people costs the person and what it gives back - which people, groups and settings leave them drained or restored, how much masking an occasion took, and what recovery they needed - in their own words, so they can plan around their real limits. Use this skill whenever the person says how they felt during or after being with people (wiped, buzzing, peopled out, had to perform, easy company), describes a pattern in who or what drains or restores them, mentions masking or needing recovery time, or asks whether a plan is too much, why they are so tired after seeing people, or who is easy to be around. Use it even when the remark is in passing and they have not asked for anything to be saved.",
       "path": "skills/social-energy",
-      "digest": "sha256:d7f1b34b871e60648df79b4808db4d2d2529e490dec31457bfba50418c49a201"
+      "digest": "sha256:462ea0c91577d950ee16a669540d426579df7f4fee70c028ed59f9617b4d0c98"
     },
     {
       "name": "space",
@@ -477,10 +477,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.23.3",
+      "version": "0.23.4",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:df1188b580738535dc9e49a614414cdadb400bca85d90d21b5c800b7b340bbb6"
+      "digest": "sha256:825d19d9d67f22936f3140aafde9451c68741d10692c066cb6d45e3a03631979"
     },
     {
       "name": "tabletop-rpgs",

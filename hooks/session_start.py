@@ -13,13 +13,16 @@ Run as a session-start hook. The platform sends one JSON object on standard
 input, with the conversation's working folder as "cwd". What this hands the
 platform depends on the folder, taken from the top of its repository:
 
-    a copy whose manifest.json names a plugin
+    a copy (signs) whose manifest.json names a plugin
         brings the copy up to date with sync_copy.py pull, then says to
         read the plugin's AGENTS.md first, where Centered's skills are, what
         the pull printed, and which skills in use here the app does not
         list, with what each is for: the person's own, with the skill each
         stands in for or adds to, then the interest and shared skills on
         the person's list that no copy of theirs stands in for
+    a copy whose list of skills is lost or damaged (settings.md has the
+    line setup writes, and manifest.json is gone or lists no skills)
+        says to run centered-setup's restore before anything else
     a folder where the person is trying Centered (trying.md, no manifest)
         says to read AGENTS.md first, and where Centered's skills are
     a copy that holds Centered's skills itself (AGENTS.md, and a manifest
@@ -28,7 +31,8 @@ platform depends on the folder, taken from the top of its repository:
         how it moves to the plugin, should the person ask for that
     a folder with nothing in it yet that a copy may not hold
         a few lines: setup is there if the person wants it
-    anywhere else, a folder with an AGENTS.md of its own included
+    anywhere else, a folder with an AGENTS.md of its own included, or a
+    manifest.json that lists skills with no settings page of a copy
         nothing
 
     session_start.py --format claude     Claude Code and Cowork
@@ -68,6 +72,8 @@ PUBLISHED = ("core", "method", "interest", "shared")  # the kinds of Centered's 
 MOVE = SKILLS / "skill-updates" / "references" / "moving-to-the-plugin.md"
 # Skills that keep a copy private and in step: only ever used as published, whatever another skill says.
 AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
+# The line setup writes on the settings page of every copy, and nothing else would.
+PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*\r?$")
 TOP_FIELD = re.compile(r"(name|description|  centered-(?:type|overrides|enhances)):[ \t]*(.*)$")
 
 
@@ -90,6 +96,17 @@ def manifest(folder: Path) -> dict | None:
     except (OSError, ValueError):
         return None
     return page if isinstance(page, dict) else None
+
+
+def signs(folder: Path) -> tuple[bool, bool]:
+    """The two signs of a set-up copy, as the scripts read them: a
+    manifest.json that lists skills, and the settings page's privacy line."""
+    found = manifest(folder)
+    try:
+        page = (folder / "settings.md").read_bytes()
+    except OSError:
+        page = b""
+    return found is not None and isinstance(found.get("skills"), list), bool(PRIVACY_LINE.search(page))
 
 
 def plugin_name() -> str:
@@ -289,11 +306,18 @@ def beside(folder: Path, trying: bool) -> str:
 def context(cwd: Path) -> str | None:
     """What to add to the conversation, or None."""
     folder = top(cwd)
-    if (folder / "AGENTS.md").is_file():
-        return holds_its_own(folder, manifest(folder))
+    listed, page = signs(folder)
     found = manifest(folder)
+    if (folder / "AGENTS.md").is_file():
+        return holds_its_own(folder, found if listed and page else None)
+    if page and not listed:
+        return (
+            f"This folder ({folder}) is a person's own copy of Centered, and its list of skills, manifest.json, is "
+            "lost or damaged. Run centered-setup's restore before anything else, as \"A copy that was set up "
+            f"before\" says in {SKILLS / 'centered-setup' / 'SKILL.md'}."
+        )
     if found is not None:
-        if not isinstance(found.get("plugin"), dict):
+        if not page or not isinstance(found.get("plugin"), dict):
             return None
         pulled = pull(folder)
         found = manifest(folder) or found  # the pull may have brought a newer list
