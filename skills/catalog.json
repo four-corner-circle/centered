@@ -271,13 +271,13 @@
     {
       "name": "obsidian",
       "type": "shared",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Connects the repository a person's writing is in to Obsidian, the app they write in: what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a repository they open in it. How Obsidian itself works is left to the people who make it.",
       "enhances": [
         "writing-repository"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:01902a51c2a4ed5d9510586eba011276a0d162aee64714d5c789ff7f70881ead"
+      "digest": "sha256:cebbbcca42798de4ce66901eae98e0684efdbf1628a5562f3fecc226d28c3312"
     },
     {
       "name": "open-threads",

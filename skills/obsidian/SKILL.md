@@ -3,7 +3,7 @@ name: obsidian
 description: "Connects the repository a person's writing is in to Obsidian, the app they write in: what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a repository they open in it. How Obsidian itself works is left to the people who make it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: shared
   centered-enhances: writing-repository
 ---
@@ -39,9 +39,11 @@ It begins when they say that they use Obsidian, and never before.
 - **When what they wrote is not here yet**, say so in a sentence: it has
   not been sent from their computer. Never answer from what the page said
   before as if it were the new words.
-- **On a phone, the way in is you.** They give you the words, and find them
-  in Obsidian on their computer. Obsidian on a phone cannot be relied on to
-  keep in step with a repository. When they ask, say that in a sentence.
+- **On a phone, the simplest way in is you.** They give you the words, and
+  find them in Obsidian on their computer. Obsidian on a phone can hold the
+  same repository as well, with an app for git beside it. When they ask,
+  point them to [its makers' page on syncing](https://help.obsidian.md/sync-notes),
+  which names one and says how.
 
 ## Writing for it
 
