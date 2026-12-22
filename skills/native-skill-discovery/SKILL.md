@@ -3,7 +3,7 @@ name: native-skill-discovery
 description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: core
 ---
 
@@ -98,7 +98,7 @@ Commit the note by itself:
 ```
 native: a calendar connector appeared
 
-Skill: native-skill-discovery 0.2.0
+Skill: native-skill-discovery 0.2.1
 
 <their full name>, assisted by <your name>
 ```
@@ -166,13 +166,13 @@ by itself each night looks for this.
 2. **What is new.** For each repository on it, ask for its releases:
 
    ```bash
-   git ls-remote --tags --refs --sort=-v:refname ADDRESS
+   git ls-remote --tags --refs ADDRESS | sed 's|.*refs/tags/v\{0,1\}||' | sort -V | tail -1
    ```
 
-   The first line ends with the newest. When that is the one noted under
-   `makers`, or with none noted yet the one the list gives, nothing is
-   new: read no further. Otherwise note it, and read what the makers say
-   has changed, on their own pages.
+   It prints the newest. When that is the one noted under `makers`, or
+   with none noted yet the one the list gives, nothing is new: read no
+   further. Otherwise note it, and read what the makers say has changed, on
+   their own pages.
 3. **What it means.** Go on only when it does something a skill here
    does, or takes away something one needs.
 
