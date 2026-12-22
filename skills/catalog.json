@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.31.2",
+      "version": "0.31.3",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:4fd9a0d88c11b5836372064d53e7c6ebf5efa1a46efe4f4d32497fb3ab48de2c"
+      "digest": "sha256:748f9de76eafdfc1f6366104c602546be0f74bb403533923129c366822750974"
     },
     {
       "name": "circle",
@@ -323,10 +323,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.10.1",
+      "version": "1.10.2",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:d98e31221de314d4db308c22be54ed98dd45dc134f54f5451a74e7a86e320d99"
+      "digest": "sha256:8c7881725fdebc220cff8768f318689bb1e5ba92ae672bb64929414a2e64bd92"
     },
     {
       "name": "plans",
@@ -477,10 +477,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.23.1",
+      "version": "0.23.2",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:e28ca95332bb78e6eb2dc683704f231b95d11b8e97bf743e7b5886f3d15467cb"
+      "digest": "sha256:b513bd935e8302042dc9917527b8a50066f1fbf4bd716e7ac3e0e79ba2ca7c34"
     },
     {
       "name": "tabletop-rpgs",

@@ -39,8 +39,7 @@ alone.
 A branch that waited is removed from the remote once the main branch
 holds all of it, by a place that may send to the main branch. Left there,
 every place would go on bringing it in, whatever became of its history
-since, and something the person had erased from the history would come
-back. It is removed only as this place last saw it, so one that has been
+since. It is removed only as this place last saw it, so one that has been
 sent more since stays, and the branch the remote itself starts from is
 never removed.
 
@@ -63,9 +62,7 @@ Every branch of the remote is fetched by name, and where each one is after
 a send is noted here: some places make their clone without the rule that
 has git do either by itself.
 
-Bringing together never rewrites history, and nothing is ever forced. A
-send says where this place last saw the branch, and is taken only if the
-branch is still there.
+Bringing together never rewrites history, and nothing is ever forced.
 
   - If only the remote has moved, this copy moves up to it.
   - If both have moved, they are merged in one commit, which ends with the
@@ -100,12 +97,6 @@ takes it as it stands. "pull" ends by making the published skills and
 pages read-only again, since git does not carry that from one place to
 another.
 
-The main branch is replaced where the copy is kept for one thing only:
-the person had something erased from the history. A place that still
-holds the old history never brings it back. With nothing of its own saved
-on it, it moves to the new history. What it did save there and never sent
-is listed, and nothing is done.
-
 A place may be on no branch at all, where an app checked out a commit by
 itself. It is kept in step like any other: what the main branch has is
 brought in, and what is saved here is sent to the main branch. Only the
@@ -119,12 +110,6 @@ say are left out.
                      nothing was done, and nothing is, until it has one of
                      its own
     look_again       true when the copy has gained a remote since setup
-    replaced         true when the main branch was replaced where the copy is
-                     kept, as it is when something is erased from the history,
-                     and this place still held the old one. With nothing else
-                     beside it, this place has moved to the new history
-    kept_here        beside replaced: commits this place made on the old
-                     history and never sent, oldest first. Nothing was done
     reached          false when the remote could not be reached
     branch           the branch this place is on, left out where it is on none
     other_branch     the copy's main branch, when this place is on another:
@@ -194,9 +179,24 @@ class GitFailed(Exception):
     pass
 
 
+def a_copys(page: Path) -> bool:
+    """Whether a manifest.json is a copy's. Other things go by that name, a
+    browser extension's among them, and a folder that holds one of those is
+    not a copy: one that reads as JSON and lists no skills is not
+    Centered's. One that cannot be read is taken for a copy's all the same,
+    so that a copy whose manifest is damaged is still found and mended."""
+    try:
+        found = json.loads(page.read_text(encoding="utf-8"))
+    except OSError:
+        return False
+    except ValueError:
+        return True
+    return isinstance(found, dict) and isinstance(found.get("skills"), list)
+
+
 def find_copy(start: Path) -> Path | None:
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file():
+        if a_copys(folder / "manifest.json"):
             return folder
     return None
 
@@ -331,6 +331,34 @@ def give_identity(copy: Path) -> None:
             git(copy, "config", "--local", key, value, check=False)
 
 
+def one_side(held: bytes, ours: bool) -> bytes:
+    """What one of two places had, from a file in which git has left both
+    between its markers. A file git could put in one place only may hold
+    its try at joining the two versions, where the folder was renamed in one
+    place and the file in the other: only that place's own lines are kept.
+    A file with no such markers is returned as it is."""
+    opened = re.compile(rb"<{7,}( |\r?\n?$)")
+    earlier = re.compile(rb"\|{7,}( |\r?\n?$)")
+    between = re.compile(rb"={7,}\r?\n?$")
+    closed = re.compile(rb">{7,}( |\r?\n?$)")
+    lines = held.splitlines(keepends=True)
+    if not (any(opened.match(line) for line in lines) and any(closed.match(line) for line in lines)):
+        return held
+    kept, part = [], ""
+    for line in lines:
+        if not part and opened.match(line):
+            part = "ours"
+        elif part in ("ours", "earlier") and earlier.match(line):
+            part = "earlier"
+        elif part in ("ours", "earlier") and between.match(line):
+            part = "theirs"
+        elif part == "theirs" and closed.match(line):
+            part = ""
+        elif not part or part == ("ours" if ours else "theirs"):
+            kept.append(line)
+    return b"".join(kept)
+
+
 def committed(copy: Path, side: str, path: str) -> bytes | None:
     """A file as one of the two places being brought together committed it:
     HEAD is this place, and MERGE_HEAD the one being brought in."""
@@ -379,10 +407,13 @@ def join_manifest(here: bytes, there: bytes) -> str | None:
     return json.dumps(theirs, indent=2, ensure_ascii=False) + "\n"
 
 
-def from_centered(path: str, published: set[str]) -> bool:
-    """Whether a path holds something that comes from Centered, not the person's own."""
+def from_centered(path: str, published: set[str], pages: set[str]) -> bool:
+    """Whether a path holds something that comes from Centered, not the
+    person's own. A first page is Centered's where the copy's manifest
+    lists it: where a plugin carries the skills it lists none, and an
+    AGENTS.md or CLAUDE.md in the copy is then the person's."""
     parts = Path(path).parts
-    if path in PAGES or path in {"settings.md", "manifest.json"} or parts[0] == "catalogs":
+    if path in pages or path in {"settings.md", "manifest.json"} or parts[0] == "catalogs":
         return True
     if parts[0] == "skills":
         return len(parts) < 3 or parts[1] in published
@@ -406,17 +437,18 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
     published = {
         e.get("name") for e in manifest.get("skills", []) if isinstance(e, dict) and e.get("type") in PUBLISHED_TYPES
     }
+    pages = {str(e.get("path")) for e in manifest.get("pages", []) if isinstance(e, dict)}
     for path in unmerged:
         # "there" is the version that stands, and "here" the other one.
         base, here, there = (stage(copy, number, path) for number in ((1, 3, 2) if keep_here else (1, 2, 3)))
         target = copy / path
         if here is None or there is None:
             only = here if there is None else there
-            if from_centered(path, published) and there is not None:
+            if from_centered(path, published, pages) and there is not None:
                 put(target, there)
                 git(copy, "add", "--", path)
                 result["took_remote"].append(path)
-            elif only is not None and base is None and not from_centered(path, published):
+            elif only is not None and base is None and not from_centered(path, published, pages):
                 # Not a removal: neither place had this before under this
                 # name. One of them renamed a file or a folder, and git could
                 # put it in one place only: under the name that place gave it,
@@ -424,8 +456,8 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
                 # as that place committed it where it committed it under this
                 # name: for a file renamed two ways, what git holds instead is
                 # its own try at joining the two, markers and all.
-                side = "HEAD" if stage(copy, 2, path) is not None else "MERGE_HEAD"
-                put(target, committed(copy, side, path) or only)
+                ours = stage(copy, 2, path) is not None
+                put(target, committed(copy, "HEAD" if ours else "MERGE_HEAD", path) or one_side(only, ours))
                 git(copy, "add", "--", path)
                 result["kept_renamed"].append(path)
             else:
@@ -442,7 +474,7 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
         if path == "manifest.json" and (joined := join_manifest(here, there)) is not None:
             put(target, joined)
             result["took_remote"].append(path)
-        elif from_centered(path, published):
+        elif from_centered(path, published, pages):
             put(target, there)
             result["took_remote"].append(path)
         elif path.endswith(".jsonl"):
@@ -497,12 +529,14 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
     return {key: value for key, value in result.items() if value}
 
 
-def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = False) -> dict | None:
+def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = False,
+                   remote: str | None = None) -> dict | None:
     """Merge the remote's commits with the ones here, in one commit.
 
     Returns None, with nothing changed, when git would not start the merge
-    because of a file here that is not committed. keep_here is as for
-    settle().
+    because of a file or a folder here that is not committed. keep_here is
+    as for settle(). The remote is named so that a place that holds only the
+    latest of the history can fetch the rest of it.
 
     What is here and what is being brought in may have no beginning in
     common: the copy was set up in a folder of its own, and the repository
@@ -511,21 +545,62 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
     Anything more there is another history, and nothing is done with it.
     """
     start = text(git(copy, "rev-parse", "HEAD"))
+
+    def under_way() -> bool:
+        return git(copy, "rev-parse", "--verify", "--quiet", "MERGE_HEAD", check=False).returncode == 0
+
+    def unmerged() -> bool:
+        return bool(git(copy, "diff", "--name-only", "--diff-filter=U", check=False).stdout.strip())
+
+    def put_back() -> None:
+        git(copy, "merge", "--abort", check=False)
+        git(copy, "reset", "-q", "--hard", start, check=False)
+        if under_way():
+            # Git could not undo it, as when its index is locked. No merge
+            # may be left under way: the next ordinary commit here would
+            # conclude it, with this place's files alone. Git is told to
+            # forget it, and where it cannot, its note of it is taken away.
+            git(copy, "merge", "--quit", check=False)
+            for name in ("MERGE_HEAD", "MERGE_MODE", "MERGE_MSG"):
+                kept = text(git(copy, "rev-parse", "--git-path", name, check=False))
+                if kept and (copy / kept).is_file() and under_way():
+                    (copy / kept).unlink()
+
+    def strangers() -> bool:
+        return git(copy, "merge-base", "HEAD", upstream, check=False).returncode != 0
+
     more: list[str] = []
-    if git(copy, "merge-base", "HEAD", upstream, check=False).returncode != 0:
+    shallow = text(git(copy, "rev-parse", "--is-shallow-repository", check=False)) == "true"
+    if strangers() and shallow and remote:
+        # Some places hold only the latest of a copy's history, and what they
+        # are given later may not join up with it. The rest is fetched before
+        # the two are taken for histories that never met.
+        git(copy, "fetch", "--quiet", "--unshallow", remote, f"+refs/heads/*:refs/remotes/{remote}/*",
+            check=False, timeout=120)
+        shallow = text(git(copy, "rev-parse", "--is-shallow-repository", check=False)) == "true"
+    if strangers():
         there = text(git(copy, "ls-tree", "--name-only", upstream)).splitlines()
         if not there or any(name not in NEW_REPOSITORY for name in there):
+            if shallow:
+                raise GitFailed("this place holds only the latest of the copy's history, and could not fetch the "
+                                "rest to bring the two together")
             raise GitFailed("what is kept there did not begin from this copy, and holds more than a new repository does")
         more, keep_here = ["--allow-unrelated-histories"], True
-    # In English, whatever language git speaks here: what it says is read below.
-    merged = git(copy, "merge", "--no-commit", "--no-ff", *more, upstream, check=False,
-                 told={"LC_ALL": "C", "LANGUAGE": "C"})
-    merging = git(copy, "rev-parse", "--verify", "--quiet", "MERGE_HEAD", check=False).returncode == 0
-    if not merging:
+    # A setting of the person's own may have git put unsaved changes away and
+    # bring them back around a merge, which can leave its markers in a file.
+    merged = git(copy, "-c", "merge.autoStash=false", "merge", "--no-commit", "--no-ff", *more, upstream,
+                 check=False)
+    said = merged.stderr.decode(errors="replace").strip()
+    if not under_way():
         git(copy, "reset", "-q", "--hard", start, check=False)
-        said = merged.stderr.decode(errors="replace").strip()
-        if merged.returncode == 0 or "would be overwritten" in said:
-            return None
+        if merged.returncode == 128:
+            raise GitFailed(f"git merge: {said}")
+        return None  # a file or a folder here that is not committed stood in the way
+    if merged.returncode != 0 and not unmerged():
+        # Git says it failed, and has left nothing to settle: it merged
+        # nothing, as when it cannot write its index. Committing now would
+        # keep this place's files alone and drop what was being brought in.
+        put_back()
         raise GitFailed(f"git merge: {said}")
     try:
         result = settle(copy, today, keep_here) if merged.returncode != 0 else {}
@@ -539,10 +614,23 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
         git(copy, "commit", "-q", "--no-verify", "-m", message)
     except BaseException:
         # Whatever went wrong, a merge is never left half done.
-        git(copy, "merge", "--abort", check=False)
-        git(copy, "reset", "-q", "--hard", start, check=False)
+        put_back()
         raise
     return {"merged": True, **result}
+
+
+def left_under_way(copy: Path) -> None:
+    """Put back a merge that is under way here with nothing in it: nothing
+    staged, nothing to settle. That is what a run leaves when git could
+    start a merge and could not go on, and the next ordinary commit would
+    conclude it with this place's files alone. A merge that holds changes
+    is someone's work, and is left: its files are listed as not committed."""
+    if git(copy, "rev-parse", "--verify", "--quiet", "MERGE_HEAD", check=False).returncode != 0:
+        return
+    if git(copy, "status", "--porcelain", "--untracked-files=no", check=False).stdout.strip():
+        return
+    git(copy, "merge", "--abort", check=False)
+    git(copy, "merge", "--quit", check=False)
 
 
 def protect(copy: Path) -> None:
@@ -552,8 +640,10 @@ def protect(copy: Path) -> None:
     saved arrives here writable.
     """
     manifest = read_json((copy / "manifest.json").read_bytes(), {})
-    files = [copy / str(e.get("path")) for e in manifest.get("pages", []) if isinstance(e, dict)]
-    for entry in manifest.get("skills", []):
+    if not isinstance(manifest, dict):
+        return
+    files = [copy / str(e.get("path")) for e in manifest.get("pages") or [] if isinstance(e, dict)]
+    for entry in manifest.get("skills") or []:
         if isinstance(entry, dict) and entry.get("type") in PUBLISHED_TYPES:
             files += (copy / "skills" / str(entry.get("name"))).rglob("*")
     for path in files:
@@ -738,6 +828,7 @@ def main() -> int:
         if branch:
             result["branch"] = branch
         give_identity(copy)
+        left_under_way(copy)
         today = their_today(copy).isoformat()
 
         def tracked(name: str) -> str:
@@ -786,19 +877,9 @@ def main() -> int:
 
         def send(name: str) -> bool:
             """Send what is here to one of the remote's branches, and note where
-            that branch now is, which git does only in a clone made to follow it.
-
-            Where this place holds all it last saw of that branch, the send
-            says where it saw it, and the remote takes it only if the branch
-            is still there. That is git's lease, and nothing is forced by it
-            here: such a send only adds to what was seen. It is what stops a
-            place from sending an old history back after the branch was
-            replaced with an earlier state of itself."""
+            that branch now is, which git does only in a clone made to follow it."""
             head = text(git(copy, "rev-parse", "HEAD"))
-            seen = text(git(copy, "rev-parse", "--verify", "--quiet", tracked(name), check=False))
-            holds = seen and git(copy, "merge-base", "--is-ancestor", seen, "HEAD", check=False).returncode == 0
-            lease = [f"--force-with-lease=refs/heads/{name}:{seen}"] if holds else []
-            if git(copy, "push", "--quiet", "--set-upstream", *lease, remote, f"HEAD:refs/heads/{name}",
+            if git(copy, "push", "--quiet", "--set-upstream", remote, f"HEAD:refs/heads/{name}",
                    check=False, timeout=60).returncode != 0:
                 return False
             git(copy, "update-ref", tracked(name), head, check=False)
@@ -816,12 +897,13 @@ def main() -> int:
                 return True
             before = text(git(copy, "rev-parse", "HEAD"))
             if count(f"{ref}..HEAD") == 0:
-                if git(copy, "merge", "--quiet", "--ff-only", ref, check=False).returncode != 0:
+                if git(copy, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", ref,
+                       check=False).returncode != 0:
                     result["uncommitted"] = changed_here(untracked=True)
                     return False
             else:
                 unsaved = changed_here(untracked=False)
-                together = None if unsaved else bring_together(copy, ref, today, keep_here)
+                together = None if unsaved else bring_together(copy, ref, today, keep_here, remote)
                 if together is None:
                     result["uncommitted"] = unsaved or changed_here(untracked=True)
                     return False
@@ -848,8 +930,7 @@ def main() -> int:
             """Remove, where the copy is kept, the branches that waited beside
             its main branch, once the main branch holds all of each. Left
             there, every place would go on bringing one in, whatever became of
-            its history since: something the person had erased from the
-            history would come back. Only a branch that began from this
+            its history since. Only a branch that began from this
             copy's setup is the copy's to remove, never the one the remote
             itself starts from, and only where it still is as this place saw
             it: one that has been sent more since stays."""
@@ -915,8 +996,6 @@ def main() -> int:
 
         main = None
         for attempt in range(2):
-            knew = known_main()
-            was = text(git(copy, "rev-parse", "--verify", "--quiet", tracked(knew), check=False)) if knew else ""
             if git(copy, "fetch", "--quiet", "--prune", remote, f"+refs/heads/*:{tracked('*')}",
                    check=False, timeout=60).returncode != 0:
                 result["reached"] = False
@@ -924,25 +1003,6 @@ def main() -> int:
             main = find_main()
             if main != branch:
                 result["other_branch"] = main
-            if was and main == knew and count(f"{tracked(main)}..HEAD") \
-                    and git(copy, "merge-base", "--is-ancestor", was, tracked(main), check=False).returncode != 0:
-                # The main branch was replaced where the copy is kept, which is
-                # done for one thing only: the person had something erased from
-                # its history, from another place. What this place still holds
-                # of the old history is never brought back. With nothing of its
-                # own saved on it, this place moves to the new history, unless
-                # a file here stands in the way. What it did save on the old
-                # one is for the assistant to carry over: nothing is done.
-                result["replaced"] = True
-                mine = text(git(copy, "rev-list", "--reverse", "--abbrev-commit", "HEAD", "--not", tracked(main),
-                                was)).split()
-                if mine:
-                    result["kept_here"] = mine
-                elif git(copy, "reset", "-q", "--keep", tracked(main), check=False).returncode != 0:
-                    result["uncommitted"] = changed_here(untracked=True)
-                if mine or "uncommitted" in result:
-                    main = None
-                    break
             before = result.get("pulled", 0)
             if not ((not branch or take_in(tracked(branch))) and take_in(tracked(main)) and take_in_others(main)):
                 main = None
@@ -972,22 +1032,17 @@ def main() -> int:
                 result["waiting_for_main"] = apart(main)
         elif main and result.get("reached") is not False and not refused and not apart(main):
             tidy(main)
-        elif main is None and branch and result.get("uncommitted") is not None and not result.get("replaced") \
+        elif main is None and branch and result.get("uncommitted") is not None \
                 and result.get("reached") is not False and waiting():
             # Files not committed here stood in the way of bringing the places
             # together. What is committed goes to this place's own branch
             # meanwhile, where the remote takes it as it stands, so that it is
             # safe where the copy is kept whatever becomes of this place.
             send(branch)
-        if waiting() and not (result.get("replaced") and main is None):
+        if waiting():
             result["waiting_to_push"] = waiting()
     except GitFailed as error:
         print(error, file=sys.stderr)
-        return 2
-    except (OSError, ValueError) as error:
-        # Not git's doing, and not a reason to show a person a traceback:
-        # what was being brought together has been put back as it was.
-        print(f"{type(error).__name__}: {error}", file=sys.stderr)
         return 2
 
     if args.action == "pull":
@@ -1000,4 +1055,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as error:  # noqa: BLE001
+        # Not git's doing, and a traceback is never what an assistant is left
+        # to read: one plain line, and what was being brought together has
+        # been put back as it was.
+        print(f"{type(error).__name__}: {error}", file=sys.stderr)
+        sys.exit(2)

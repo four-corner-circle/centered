@@ -128,9 +128,24 @@ def commands_out_of_step(copy: Path, manifest: dict) -> list[str]:
     return sorted(out["written"] + out["removed"])
 
 
+def a_copys(page: Path) -> bool:
+    """Whether a manifest.json is a copy's. Other things go by that name, a
+    browser extension's among them, and a folder that holds one of those is
+    not a copy: one that reads as JSON and lists no skills is not
+    Centered's. One that cannot be read is taken for a copy's all the same,
+    so that a copy whose manifest is damaged is still found and mended."""
+    try:
+        found = json.loads(page.read_text(encoding="utf-8"))
+    except OSError:
+        return False
+    except ValueError:
+        return True
+    return isinstance(found, dict) and isinstance(found.get("skills"), list)
+
+
 def find_copy(start: Path) -> Path | None:
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file():
+        if a_copys(folder / "manifest.json"):
             return folder
     return None
 
@@ -403,7 +418,7 @@ def main() -> int:
     since = len(git(copy, "log", "--format=%h", *span, "--", "records").split())
 
     # The copy's own history starts at the commit that added manifest.json.
-    added = git(copy, "log", "--diff-filter=A", "--format=%H", "--", "manifest.json").split()
+    added = git(copy, "-c", "log.showRoot=true", "log", "--diff-filter=A", "--format=%H", "--", "manifest.json").split()
     own: set[str] = set()
     if added:
         has_parent = len(git(copy, "rev-list", "--parents", "-n", "1", added[-1]).split()) > 1

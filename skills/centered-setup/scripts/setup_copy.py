@@ -136,7 +136,9 @@ repository it is in, or the folder itself.
         "commits" lists the commits made, "committed" says whether they
         were, "message" is the first one's, and "commit_problem" is what
         git said when one could not be made: the files are written all the
-        same. "then" says what is left to do. With --no-commit nothing is
+        same. "left_out" lists what setup wrote and git would not take
+        into the commit, with "left_out_why". "then" says what is left to
+        do. With --no-commit nothing is
         committed or sent: the tests that build a made-up copy with a
         history of its own use it.
         Where a plugin carries Centered, its skills stay in the plugin.
@@ -297,9 +299,30 @@ def run(args: list[str], cwd: Path) -> tuple[int, str]:
     return done.returncode, done.stdout.strip()
 
 
+def lists_skills(held: str | bytes) -> bool:
+    """Whether what a manifest.json holds is a copy's. Other things go by
+    that name, a browser extension's among them: one that reads as JSON and
+    lists no skills is not Centered's. One that cannot be read is taken for
+    a copy's all the same, so that a copy whose manifest is damaged is still
+    found and mended."""
+    try:
+        found = json.loads(held)
+    except ValueError:
+        return True
+    return isinstance(found, dict) and isinstance(found.get("skills"), list)
+
+
+def a_copys(page: Path) -> bool:
+    """Whether a manifest.json is there, and is a copy's."""
+    try:
+        return lists_skills(page.read_bytes())
+    except OSError:
+        return False
+
+
 def find_root(start: Path) -> Path | None:
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file() or (folder / "skills" / "catalog.json").is_file():
+        if a_copys(folder / "manifest.json") or (folder / "skills" / "catalog.json").is_file():
             return folder
         if (folder / "catalogs").is_dir() and (folder / "skills").is_dir():
             return folder  # set up once: setup moved the catalog here
@@ -331,7 +354,9 @@ def others(root: Path) -> int:
     counts as holding something."""
     counted_out = OWN_FILES | NEW_REPOSITORY | APP_FOLDERS | EDITOR_FOLDERS
     try:
-        return sum(1 for path in root.iterdir() if path.name not in counted_out)
+        # A manifest.json that is not a copy's is something else of theirs, whatever it is called.
+        return sum(1 for path in root.iterdir() if path.name not in counted_out
+                   or (path.name == "manifest.json" and not a_copys(path)))
     except OSError:
         return 1
 
@@ -458,7 +483,8 @@ def last_committed(root: Path, name: str) -> bytes | None:
     it: from HEAD, or else from just before the commit that took it away."""
     def show(spec: str) -> bytes | None:
         try:
-            done = subprocess.run(["git", "show", f"{spec}:{name}"], cwd=root, capture_output=True, timeout=30)
+            # From the copy's own folder, which is not always the top of its repository.
+            done = subprocess.run(["git", "show", f"{spec}:./{name}"], cwd=root, capture_output=True, timeout=30)
         except (OSError, subprocess.TimeoutExpired):
             return None
         return done.stdout if done.returncode == 0 else None
@@ -624,14 +650,15 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
     kind, why = classify(remote, facts, readable)
     name = remote_name(remote)
     accepted = None
-    if (root / "manifest.json").is_file():
+    if a_copys(root / "manifest.json"):
         try:
             accepted = bool(json.loads((root / "manifest.json").read_text(encoding="utf-8")).get("accepted"))
         except (ValueError, AttributeError):
             accepted = False
-    set_up = (root / "manifest.json").is_file()
+    set_up = a_copys(root / "manifest.json")
     before = {} if set_up else {
-        "set_up_before": is_git and last_committed(root, "manifest.json") is not None,
+        "set_up_before": is_git and (kept := last_committed(root, "manifest.json")) is not None
+        and lists_skills(kept),
         "own_records": sort_records(root)[1],
         **({"others": others(root)} if plugin else {}),
         **({"inside": True} if inside else {}),
@@ -1120,10 +1147,13 @@ def commit_setup(root: Path, message: str, kept: str, paths: list[str], whole: b
     said: list[str] = []
     taken: list[str] = []
 
+    left: list[str] = []
+
     def add(*what: str) -> None:
         code, _, err = git(root, "add", "-A", "--", *what)
         if code != 0:
             said.append(err or "git could not take in a file")
+            left.extend(what)
         else:
             taken.extend(what)
 
@@ -1132,9 +1162,10 @@ def commit_setup(root: Path, message: str, kept: str, paths: list[str], whole: b
         that was already staged goes with it: in a folder inside a larger
         repository, that may be someone's unfinished work."""
         what, taken[:] = list(taken), []
-        if not what or git(root, "diff", "--cached", "--quiet", "--", *what)[0] == 0:
+        if not what or git(root, "--literal-pathspecs", "diff", "--cached", "--quiet", "--", *what)[0] == 0:
             return said[0] if said else "git found nothing of it to commit"
-        code, _, err = git(root, "commit", "-q", "--no-verify", "-m", text, "--", *what)
+        # Each name as it is: one that begins with a colon, or holds a star, is a name here and no more.
+        code, _, err = git(root, "--literal-pathspecs", "commit", "-q", "--no-verify", "-m", text, "--", *what)
         if code != 0:
             return err or "git could not make the commit"
         made.append(text.partition("\n")[0])
@@ -1154,7 +1185,10 @@ def commit_setup(root: Path, message: str, kept: str, paths: list[str], whole: b
     if problem is None and git(root, "status", "--porcelain", "--untracked-files=all", "--", "records")[1]:
         add("records")
         problem = commit(kept)
-    return {"commits": made, **({"commit_problem": problem} if problem else {})}
+    # What git would not take is said, and not passed over: a rule of the
+    # person's own may leave a path out that setup wrote.
+    return {"commits": made, **({"commit_problem": problem} if problem else {}),
+            **({"left_out": left, "left_out_why": said[0]} if left and not problem else {})}
 
 
 def send_on(root: Path) -> tuple[dict | None, str]:
@@ -1512,7 +1546,11 @@ def main() -> int:
         if not found["set_up"]:
             print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
             return 2
-        kept = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        try:
+            kept = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        except ValueError:
+            print("manifest.json cannot be read as it is. Nothing was changed.", file=sys.stderr)
+            return 2
         if not kept.get("accepted"):
             kept["accepted"] = {"page": ACCEPTED_PAGE, "on": today(read_settings(root).get("time_zone"))}
             (root / "manifest.json").write_text(json.dumps(kept, indent=2) + "\n", encoding="utf-8")
