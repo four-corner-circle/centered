@@ -137,9 +137,12 @@ runs:
    kind somewhere the person says, in so many words, is private and
    secure; setup then says once that such a place may stop working at
    any point.
-2. It says once what the person is accepting, and asks five short
-   things, or six in a copy of the template, which also asks about
-   updates.
+2. It says once what the person is accepting, by itself, and then asks
+   five short things, one at a time, or six in a copy of the template,
+   which also asks about updates. A script holds the words and decides
+   when each is settled, so none is left out and none is settled for
+   the person: see
+   [How setup asks](personal-copy.md#how-setup-asks).
 3. It writes `manifest.json` and `settings.md`, clears the samples, and
    commits.
 4. It looks at what the platform offers, makes sure the assistant will

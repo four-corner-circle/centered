@@ -3,16 +3,16 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.29.1"
+  version: "0.30.0"
   centered-type: core
 ---
 
 # Centered setup
 
 A fresh copy of Centered becomes someone's own in three steps: make sure it
-is a safe place for private records, ask the six things only the person can
-decide, and write the files that mark the copy as theirs. It should take a
-minute and feel like nothing.
+is a safe place for private records, ask the few things only the person can
+decide, one at a time, and write the files that mark the copy as theirs. It
+should take a minute and feel like nothing.
 
 Until setup is finished, write no records. Nothing private goes into a
 place that has not been checked, and until then git leaves `records/`
@@ -31,6 +31,10 @@ hand-over, that updates and the regular checkup are left out here.
 ```bash
 python3 scripts/setup_copy.py look
 ```
+
+Like every skill, this one names its files from its own folder: the
+script is in the `scripts` folder beside this page. Run it from the top
+of the copy.
 
 It prints what kind of place this is, the `name` of the repository the
 copy is kept in, if it has one, and in `github` whether that is on
@@ -71,9 +75,14 @@ said so in so many words. "Probably", "I think so" or silence is not a
 yes. Their word is recorded, so that it is clear later how privacy was
 established.
 
-Asking them to check is the whole reply. The six questions wait until
-they have said it is private, and then leave out any they have already
-answered.
+Asking them to check is the whole reply. What they are accepting and
+the questions wait until they have said it is private. When they have,
+whether just now or before you asked, do not ask again: `ask` takes
+`--attested`, and carries it in `so_far` to `start`.
+
+```bash
+python3 scripts/setup_copy.py ask --attested
+```
 
 **Away from GitHub.** Centered is made and tested with a copy kept in a
 private repository on GitHub. Where `github` is false, the copy is only
@@ -124,133 +133,110 @@ go on with what they came for. Without a shell, read the last committed
 `manifest.json` through the platform's GitHub connection, and write it
 back as it was.
 
-## 2. Say what they are accepting, and ask six things, once
+## 2. Ask, one thing at a time
 
-One short message holds both: first what they are accepting, then the
-six questions.
+The script leads this step. It holds what is said to the person, word
+for word, and it decides when a question is settled, so that nothing is
+left out and nothing is settled for them.
 
-**What they are accepting.** `docs/at-your-own-risk.md` is the whole of
-it. Open the message with its short version, in three or four plain
-sentences and your own calm voice:
+```bash
+python3 scripts/setup_copy.py ask
+```
 
-- you are an AI, not a doctor, a lawyer, a therapist or a financial
-  adviser, and you can be wrong;
-- nothing you say is medical, legal or other professional advice, and
-  this is not an emergency service;
-- keeping their copy private and secure is theirs to do, and what they
-  tell you is handled by whoever provides you, under that company's
-  terms;
-- they use Centered at their own risk, and the page has all of it.
+It prints one step at a time:
 
-Then offer the two ways in as equals. It is a matter of temperament, not
-of readiness: some people dive in and find out as they go, by saying "I
-agree"; others look round first with invented sample data, by saying
-"just let me try it", with nothing of theirs kept. Neither is the
-better choice, and they can switch at any time.
+- **`say`** is what to tell the person now. Say it as it is written, in
+  the language they are writing in, with nothing added and nothing left
+  out. A word or two that takes in what they just said may come first
+  ("Thanks.", "Harbor it is."). Then stop, and wait for their reply.
+- **`replies`** lists what they may answer. Find the one that fits their
+  reply, and take the options it says to `add`, or do what it says to
+  `do`.
+- **`so_far`** holds the options for everything settled up to now.
 
-It is said once, here, and never again. No capital letters, no alarm,
-no longer list. It is not a seventh question.
+Then run `ask` again with everything in `so_far` and what their reply
+added, and say the step it prints. Go on until it prints `"step":
+"ready"`. One step is one message: never two steps together, and never
+a list of what is still to come.
 
-- **They accept** in so many words: "I agree", "I accept", or a "yes"
-  that is plainly about this. Go on.
-- **"Ok", "sure", only answers to the six questions, or anything else
-  that is not acceptance.** Write nothing. Say once, in one line, that
-  they have started setting up but have not agreed to the terms, and
-  ask which they would like: "I agree", or to just keep checking it
-  out with the sample records.
-- **They carry on without agreeing, or want to try it first.** Follow
-  "Trying it first" below. No name or answer of theirs is written.
-- **They already said they read the page and agree.** Do not recite it.
-- **They say no.** Set nothing up and keep nothing. Say that is fine,
-  and that they are welcome to keep looking round. Do not persuade.
-- **They ask about it.** Answer from the page, plainly, and wait.
-- **They accept "except" some part.** A no until they accept all of it.
+```bash
+python3 scripts/setup_copy.py ask --accepted --called "Rowan"
+```
 
-**The six questions.** A numbered list with a line or two each. Say they
-can answer any they like and that "ok" takes the usual for the rest.
+**First, what they are accepting**, by itself (`"step": "terms"`).
+`docs/at-your-own-risk.md` is the whole of it, and `say` holds its short
+version and the two ways in: dive in by saying "I agree", or look round
+first with invented sample data. It is a matter of temperament, not of
+readiness, and neither is the better choice. Nothing is asked in that
+message. It is said once and never again, with no capital letters and
+no alarm. Add `--accepted` only when they agree in so many words: "ok",
+"sure" and answers to the questions are not agreeing, and "Trying it
+first" below is where a person who has not agreed goes. When they have
+already said that they read the page and agree, add `--accepted` from
+the start, and do not recite it.
 
-1. **What to call this.** If `look` says `renamed` is true, they named
-   their copy when they made it. Offer that name, written the way a
-   person would write it (`my-harbor` is "My Harbor"), and ask whether
-   to use it. Otherwise ask what they would like to call it. The usual
-   is "Centered", and they can keep "Centered" whatever the repository
-   is called.
-2. **Their full name.** Say what it is for: it goes on the note that is
-   kept with every change.
-3. **What to call them.**
-4. **What to call you.** You start out as EF, there to support their
-   executive function. Offer it: they may keep it or choose another
-   name. Until they do, EF is what the names line says.
-5. **Updates.** *On:* skills improve by themselves, quietly, and a new
-   one arrives when something comes up that needs it. *Off:* this copy
-   stays exactly as it is, and nothing arrives until they say otherwise.
-   The usual is on.
-6. **Sending anything back.** *On:* now and then a short summary is made
-   for the people who make Centered, saying which skills were used and
-   where one fell short. There is nowhere to send one yet, so each stays
-   in their copy, where they can read it, until there is, and a copy of
-   anything sent is kept there too. It never contains records, names or
-   the person's words. *Off:* nothing leaves. The usual is off. If they
-   want to see one before deciding, `docs/usage-report.md` has an
-   example: say what it holds in two or three plain sentences.
+**Then the questions**, one in each message (`"step": "question"`):
+what to call them, their full name, what to call the system, what to
+call you, whether skills keep themselves up to date, and whether a short
+summary may go back to the people who make Centered. A question is
+settled in one of three ways, and in no other:
 
-> Before we start, one thing to know. I'm an AI, not a doctor, lawyer,
-> therapist or financial adviser, and I can get things wrong. Nothing I
-> say is professional advice, and this isn't an emergency service.
-> Keeping your copy private and secure is yours to do, and what you
-> tell me is handled by whoever provides me. You use this at your own
-> risk; docs/at-your-own-risk.md has all of it.
->
-> There are two ways in, and it's just a matter of how you like to
-> meet something new. To dive in and find out as you go, say "I agree".
-> To look round first with made-up sample data, say "just let me try
-> it"; nothing of yours is kept, and you can start for real any time.
->
-> Then a few quick things and you're set. Answer any you like; "ok"
-> takes the usual for the rest.
->
-> 1. You named this copy my-harbor. Shall I call it My Harbor?
-> 2. What's your full name? It goes on the note kept with every change.
-> 3. What should I call you?
-> 4. I'm EF, here to support your executive function. Happy with EF,
->    or would you like to call me something else?
-> 5. Shall skills keep themselves up to date, with new ones arriving
->    when something needs them? Usually yes.
-> 6. May a short summary of which skills were used go back to the
->    people who make this? Never your records, names or words, and you
->    keep a copy of anything sent. Usually no.
+| The person | Add |
+|---|---|
+| answered it | the question's own option, with what they said: `--called "Rowan"` |
+| took the usual answer | `--usual` and the question's name: `--usual assistant_name` |
+| said to leave it out | `--skipped` and its name: `--skipped full_name` |
 
-Use plain words: no file names, no git, no "manifest". Ask nothing else.
-No goals, no tour. Everything else is learned as they use it, and each
-extra question is a reason to put this off.
+`--usual` and `--skipped` say what the person chose. Never add one
+yourself: not because a reply was short, not because they seem in a
+hurry, and not to save a question. "I agree" answers none of them.
 
-- **Do not ask what they have already answered** in what they said.
-- **Leaving a name out is an answer.** Do not ask twice, do not press,
-  and do not mention afterwards that it was left out. Without a name
-  for them, speak to them without one. A full name is never worked out
-  from what they are called, nor the other way round.
-- **What they are accepting and the six questions are the whole reply.**
-  Leave the hand-over in step 5 until they have answered.
-- **When they gave every answer up front**, before being told what they
-  are accepting, the reply is the short version alone, and the copy is
-  set up when they say they agree.
+- **"The usual for the rest"**, in any words, is `--usual rest`: it takes
+  the usual for every open question that has one. Their full name and
+  what to call them have no usual, so those are still asked, and each
+  can be left out by saying so.
+- **A copy they named themselves** is offered that name, written the way
+  a person would write it (`my-harbor` is "My Harbor"), and told that it
+  is Centered otherwise. That one is always asked: `--usual rest` leaves
+  it open, since only they can say whether the name they gave is the one.
+- **A reply that settles more than one question** adds an option for
+  each, as `open` lists them. What they said earlier in this
+  conversation counts as well: add it, and it is not asked again.
+- **A reply that does not settle the question** adds `--unclear`, which
+  prints a second wording of it. That is said once: its `replies` say
+  what to do if it is still not settled.
+- **Give each name exactly as the person gave it.** A full name is never
+  worked out from what they are called, nor the other way round.
+- **A name left out is an answer.** Do not press, and do not mention it
+  afterwards. Without a name for them, speak to them without one.
+- **Ask nothing else.** No goals, no tour, no file names, no git, no
+  "manifest". Everything else is learned as they use it, and each extra
+  question is a reason to put this off.
+- **`"step": "stop"`** means setup cannot begin here. Read `kind` and
+  `why_not`, and stop as step 1 says.
+
+Their time zone is never a question: step 3 says how it is kept.
+
+**Without a shell**, read [assets/interview.json](assets/interview.json),
+the page the script works from, and do as its `by_hand` says: the same
+words, in the same order, one step in each message.
 
 ## 3. Write the copy's files
 
 If the folder is not a git repository yet, run `git init -b main` first.
+Then run `start` with the options `ask` printed under `start` when it
+was ready, exactly as they are. Do not build them again from `settled`,
+and add nothing but their time zone:
 
 ```bash
-python3 scripts/setup_copy.py start --accepted --updates on --telemetry off \
-  --system-name "My Harbor" --full-name "Rowan E. Hale" --called "Rowan" --agent-name "Sol" \
-  --time-zone "Europe/London"
+python3 scripts/setup_copy.py start --accepted --called Rowan --system-name 'My Harbor' \
+  --usual assistant_name updates telemetry --skipped full_name --time-zone "Europe/London"
 ```
 
-Add `--accepted` only when the person has been told what they are
-accepting and has accepted it. The script writes nothing without it, and
-notes the day in `manifest.json`.
-
-Give each name exactly as the person gave it. Leave an option out when
-they gave no name, or kept the usual one.
+It writes nothing without `--accepted`, and notes the day in
+`manifest.json`. It writes nothing while a question is open, either,
+and names the ones that are: run `ask` with what the person has said,
+which says what to ask. Never settle one yourself to get past it.
 
 Keep their time zone too, without asking, when it is plain: your
 platform names it or where they are, they said where they live, or
@@ -306,7 +292,7 @@ on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.29.1
+Skill: centered-setup 0.30.0
 
 <their full name>, assisted by <your name>
 ```
@@ -467,7 +453,10 @@ refuses when the place is not safe.
 ## Gotchas
 
 - **A copy that is already set up.** If `manifest.json` exists, do not run
-  `start`. Go straight to what the person asked for.
+  `ask` or `start`. Go straight to what the person asked for.
+- **"I agree" answers no question.** It settles what they are accepting
+  and nothing else. Each question is still asked, one at a time, unless
+  they answered it or took the usual for it in so many words.
 - **A private fork is still a fork.** Updates to Centered would arrive as
   pull requests from a public project into private records, and a slip
   could send records the other way. A copy has no such link.
