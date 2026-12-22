@@ -90,8 +90,9 @@ repository it is in, or the folder itself.
         they were looking round, adds the one question about
         what they said while looking round. "lines" names the lines said,
         "went_by" is every fact as it was taken, and "then" says what to
-        do with the words. Writes nothing, asks nothing outside this
-        machine, and prints the same words when run again.
+        do with the words. An option that another action takes is refused
+        by its name. Writes nothing, asks nothing outside this machine,
+        and prints the same words when run again.
 
     setup_copy.py ask [--accepted] [--attested] [--called NAME]
                       [--full-name NAME] [--system-name NAME]
@@ -1522,6 +1523,9 @@ FACTS = {
     "next_time": ("reads", "say", "line", "offer", "none"), "new_folder": (True, False),
     "told_while_trying": (True, False),
 }
+# What the other actions take, as argparse names each. hand-over refuses these, and never passes one over.
+OTHER_ACTIONS = ("updates", "telemetry", "attested", "accepted", "system_name", "full_name", "called", "agent_name",
+                 "usual", "skipped", "unclear", "time_zone", "no_commit", "at_commit")
 # Words of the person's own side, which a thing named for the hand-over must not hold.
 # Words from the person's side, as English writes them in a sentence. Capitals are gone by: US is a country
 # and ME an illness, and a name may hold "Our" or "My". At the very start of the words a capital is only how a
@@ -1619,6 +1623,10 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
     if args.setting:
         return refuse(f"hand-over takes no words by themselves, and was given {' '.join(args.setting)!r}: each "
                       "thing kept has a --kept of its own.")
+    not_its_own = [f"--{name.replace('_', '-')}" for name in OTHER_ACTIONS if getattr(args, name) not in (None, False)]
+    if not_its_own:
+        return refuse(f"hand-over was given {listed(not_its_own)}, which another action takes and this one does "
+                      "not: run it again without.")
     if not a_copys(root / "manifest.json"):
         return refuse("This copy is not set up yet.")
     settings = read_settings(root)
@@ -1657,7 +1665,10 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
     names = {key: one_line(settings.get(key)) or "" for key in NAMES}
     system, assistant = names.get("system_name", ""), names.get("assistant_name", "")
     checkup = settings.get("checkup")
-    committed = git(root, "rev-parse", "--verify", "--quiet", "HEAD:./manifest.json")[0] == 0 \
+    # Saved is both files in the last commit, as they are: a settings page that a rule of the person's own
+    # keeps out of git is in no commit, and git reports nothing waiting for it.
+    committed = all(git(root, "rev-parse", "--verify", "--quiet", f"HEAD:./{name}")[0] == 0
+                    for name in ("manifest.json", "settings.md")) \
         and not git(root, "status", "--porcelain", "--", "manifest.json", "settings.md")[1]
     facts = {
         "has_name": bool(names.get("called")),
