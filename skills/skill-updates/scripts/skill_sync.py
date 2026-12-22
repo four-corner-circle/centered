@@ -153,10 +153,11 @@ so whatever "updates" says in settings.md. A skill the person had removed
 stays off the list. A copy of the person's own is kept in step as below; the
 published skill as it was when the copy was last in step is looked for in the
 copy's history, then in the plugin's, then, when updates are on, in its
-source's. "remove" and "add" change only the list. "add" refuses a skill whose
-SKILL.md the plugin as it is installed does not carry, and says so in one
-line: its command would lead to instructions that are not there. No pages are
-kept beside a plugin, and no file is made read-only.
+source's. "remove" and "add" change only the list. Some apps leave the SKILL.md
+of an interest or shared skill out of the plugin they install; the plugin
+carries the same page in when-wanted/ for them, and "add" says under "read"
+which of the two is there. Where neither is, it refuses, and says so in one
+line. No pages are kept beside a plugin, and no file is made read-only.
 
 A copy that holds Centered's skills itself can move, once, to keep only its
 own files beside a plugin that carries them: "to-plugin", run by the path of
@@ -206,8 +207,8 @@ answers to that skill's name, where that one has a command. A preference has
 none, and nor has a skill of the person's own meant for the place of one of
 the five that are only ever used as published. A file at one of those paths
 that Centered did not write is never changed or removed. Nor is the command
-of a skill whose SKILL.md cannot be found, as where the plugin as it is
-installed lacks an interest skill's page: it stays as it was last written,
+of a skill whose page cannot be found, as where the plugin as it is
+installed has it in neither place: it stays as it was last written,
 and one is written only where there is none. What was written
 and removed, and any such file in the way ("left"), is listed under
 "commands"; "check" lists under "commands_out_of_step" what "update" would
@@ -271,6 +272,9 @@ NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 # The folder this skill sits in, beside every other published skill. Where a
 # plugin carries Centered's skills, it is the plugin's, and the copy holds none.
 SKILLS = Path(__file__).resolve().parents[2]
+# The pages of the interest and shared skills once more, beside the plugin's skills folder: some apps leave the
+# SKILL.md of a skill the plugin does not list out of the plugin they install, and keep every other file.
+AGAIN = "when-wanted"
 
 
 def say(message: str) -> None:
@@ -1365,6 +1369,14 @@ def first_sentence(text: str) -> str:
     return re.split(r"(?<=[.!?])\s+(?=[A-Z])", text.strip(), maxsplit=1)[0]
 
 
+def plugins_page(name: str) -> Path:
+    """The page of one of Centered's skills in the plugin: its SKILL.md, or
+    the same page as the plugin carries it a second time, where the app that
+    installed the plugin left that one out."""
+    page, again = SKILLS / name / "SKILL.md", SKILLS.parent / AGAIN / f"{name}.md"
+    return again if again.is_file() and not page.is_file() else page
+
+
 def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
     """The skills that can be called by name in this copy: for each name, the
     skill whose SKILL.md is followed, whether it is one of the person's own,
@@ -1378,7 +1390,8 @@ def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
     preference has none, and nor has a skill meant to stand in for one of the
     skills that are only ever used as published, which is never used. "found"
     says whether the skill's page is there to read: beside a plugin that, as
-    it is installed, lacks an interest skill's page, it is not."""
+    it is installed, has an interest skill's page in neither place, it is
+    not."""
     beside = isinstance(manifest.get("plugin"), dict)
     entries = {entry["name"]: entry for entry in manifest.get("skills", [])
                if isinstance(entry, dict) and isinstance(entry.get("name"), str) and NAME.match(entry["name"])}
@@ -1402,7 +1415,7 @@ def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
             wanted.setdefault(name, name)
     commands = {}
     for name, skill in wanted.items():
-        page = (SKILLS if beside else copy / "skills") / skill / "SKILL.md"
+        page = plugins_page(skill) if beside else copy / "skills" / skill / "SKILL.md"
         said = own[skill] if skill in own else said_at_top(page)
         about = said.get("description") or f"Centered's {name} skill."
         if len(about) > LONGEST_DESCRIPTION:
@@ -1424,6 +1437,17 @@ def leads_to(name: str, command: dict, beside: bool) -> str:
             "this copy, and follow it")
 
 
+def or_else(command: dict, beside: bool) -> str:
+    """Where the same page is when the app has left it out of the plugin. Said
+    in every command of such a skill, whether or not this app has: a copy can
+    be used from two apps, and its commands are the same in both."""
+    if command["own"] or not beside:
+        return ""
+    skill = command["skill"]
+    return (f" Where your app has left that page out, it is `{AGAIN}/{skill}.md` in the plugin, and the skill's "
+            f"other files are in `skills/{skill}`.")
+
+
 def command_files(copy: Path, manifest: dict) -> dict[str, str]:
     """Each file of the commands this copy should hold, by its path in the
     copy: a command for Claude Code, with the first sentence of what the skill
@@ -1435,10 +1459,11 @@ def command_files(copy: Path, manifest: dict) -> dict[str, str]:
         mark = f"metadata:\n  {COMMAND_MARK}: {json.dumps(command['skill'])}\n"
         files[f"{COMMANDS}/{name}.md"] = (
             f"---\ndescription: {json.dumps(first_sentence(command['about']), ensure_ascii=False)}\n{mark}---\n\n"
-            f"{leads_to(name, command, beside)}, with whatever the person gave with this command.\n")
+            f"{leads_to(name, command, beside)}, with whatever the person gave with this command."
+            f"{or_else(command, beside)}\n")
         files[f"{POINTERS}/{name}/SKILL.md"] = (
             f"---\nname: {name}\ndescription: {json.dumps(command['about'], ensure_ascii=False)}\n{mark}---\n\n"
-            f"{leads_to(name, command, beside)}.\n")
+            f"{leads_to(name, command, beside)}.{or_else(command, beside)}\n")
     return files
 
 
@@ -2102,7 +2127,7 @@ def main() -> int:
                     if beside:  # the plugin carries it: it goes back on the list
                         reason = ("a folder with this name is already here, and it is not from Centered"
                                   if (copy / "skills" / name).exists() else None)
-                        if reason is None and not (SKILLS / name / "SKILL.md").is_file():
+                        if reason is None and not plugins_page(name).is_file():
                             reason = "the plugin as installed here does not carry its instructions"
                             say(f"The plugin as installed here does not carry the instructions for {name}, so "
                                 f"{name} cannot be added in this copy yet. Nothing was changed.")
@@ -2116,7 +2141,8 @@ def main() -> int:
                         removed.discard(name)
                         save_manifest()
                         result["added"] = [
-                            {k: entry[k] for k in ("name", "type", "version", "source")}
+                            {**{k: entry[k] for k in ("name", "type", "version", "source")},
+                             **({"read": str(plugins_page(name))} if beside else {})}
                         ]
 
         elif beside and sources.catalog(sources.source, "no") is None:  # check, update

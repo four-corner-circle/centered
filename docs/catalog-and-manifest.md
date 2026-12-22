@@ -188,7 +188,10 @@ person's own files, and the plugin carries the published skills.
   time, when one is wanted, and an update adds a newly published skill
   only if it is core or method, or if a skill of the person's own was
   offered under its name. So the app's own list of skills stays
-  short, and the descriptions of the skills in use are all there.
+  short, and the descriptions of the skills in use are all there. Some
+  apps leave the `SKILL.md` of a skill they do not list out of the plugin
+  they install, so the plugin carries the page of each of those skills in
+  `when-wanted/` as well.
 - A skill the plugin carries that is named under `removed` is not used.
   One it no longer carries is taken off the list.
 - The plugin's own catalog, `skills/catalog.json` in the plugin, stands in

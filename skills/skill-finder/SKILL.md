@@ -3,7 +3,7 @@ name: skill-finder
 description: Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.1"
+  version: "0.6.2"
   centered-type: core
 ---
 
@@ -33,7 +33,9 @@ one is wanted: if nothing on the list fits, run `list` as in step 3, and
 add the one under `available` that fits before going on to step 2. That
 changes only the list, so the commit holds only `manifest.json`. Add it
 the moment it is wanted, at a person's first task or first bird, and
-never ask.
+never ask. `read` in what `add` prints is where its page is on this
+machine: some apps leave the `SKILL.md` of such a skill out of the
+plugin, which then has the same page as `when-wanted/NAME.md`.
 
 Match on what the person is doing, not on a shared word. A skill for
 houseplants fits "my monstera is drooping"; it does not fit "the plant is
@@ -87,7 +89,7 @@ changed:
 ```
 skills: add houseplants
 
-Skill: skill-finder 0.6.1
+Skill: skill-finder 0.6.2
 ```
 
 Then read it and follow it. If it enhances a skill that was removed too,
