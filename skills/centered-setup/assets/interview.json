@@ -1,0 +1,237 @@
+{
+  "about": [
+    "What setup says to a person, in order, and what each reply settles.",
+    "scripts/setup_copy.py reads this page. Its ask action prints one step of it at a time, and its start action writes nothing while a question is open.",
+    "An assistant that cannot run the script reads this page and does the same by hand, as by_hand says."
+  ],
+  "by_hand": [
+    "Say the terms first, by themselves: say, then ways_in, or ways_in_when_trying while trying.md is at the top of the copy. Until the person agrees in so many words, ask nothing and write nothing.",
+    "Then ask the questions that are still open, in the order they have here, one in each message. Say what the question holds under say, as it is written, and wait for the reply. Leave out a question marked without_plugin where a plugin carries the skills.",
+    "Before the first question, when nothing is settled yet, say opening. Before the first question that \"the usual for the rest\" would settle, when none of those is settled yet, say usual_hint. Each message ends with its question.",
+    "A question is settled in one of three ways: the person answered it, they took the usual where the question has one, or they said to leave it out where may_skip is true. Nothing else settles a question, and none is settled for them.",
+    "\"The usual for the rest\" settles every open question that has a usual. A question with none is still asked, with no_usual said first.",
+    "Where the person gave their copy a name of their own, which is when its repository is called anything but centered, what to call the system is always asked, in the words under say_when_named: \"the usual for the rest\" does not settle it. There {name} is the repository's name, and {offered} is that name the way a person would write it: my-harbor is My Harbor. When \"the usual for the rest\" was their reply to that very question, say again_when_named next.",
+    "When a reply does not settle the question, say what it holds under again, once. When the reply to that does not settle it either, do as after_again says.",
+    "A reply may settle more than one question. Never ask what is already settled.",
+    "Write the copy's files only when every question is settled."
+  ],
+  "terms": {
+    "say": "Before we start, one thing to know. I'm an AI, not a doctor, lawyer, therapist or financial adviser, and I can get things wrong. Nothing I say is professional advice, and this isn't an emergency service. Keeping your copy private and secure is yours to do, and what you tell me is handled by whoever provides me. You use this at your own risk; docs/at-your-own-risk.md has all of it.",
+    "ways_in": "There are two ways in, and it's just a matter of how you like to meet something new. To dive in and find out as you go, say \"I agree\". To look round first with made-up sample data, say \"just let me try it\"; nothing of yours is kept, and you can start for real any time.",
+    "ways_in_when_trying": "You've been looking round with the made-up sample data, and you can carry on for as long as you like. To start for real, say \"I agree\".",
+    "again": "You've started setting up, but haven't agreed to the terms yet. Would you like to say \"I agree\", or just keep checking it out with the sample records?",
+    "replies": [
+      {
+        "they": "They agree in so many words: \"I agree\", \"I accept\", or a yes that is plainly about this.",
+        "add": "--accepted"
+      },
+      {
+        "they": "They would rather look round first: \"just let me try it\".",
+        "do": "Follow \"Trying it first\". None of their answers is written."
+      },
+      {
+        "they": "They say no.",
+        "do": "Set nothing up and keep nothing. Say that is fine, and that they are welcome to keep looking round. Do not persuade."
+      },
+      {
+        "they": "They ask about it.",
+        "do": "Answer from docs/at-your-own-risk.md, plainly, and wait."
+      },
+      {
+        "they": "They agree to all but some part.",
+        "do": "That is a no until they agree to all of it. Say so in a sentence, and wait."
+      },
+      {
+        "they": "They say \"ok\" or \"sure\", only answer questions, or say anything else that is not agreeing.",
+        "add": "--unclear"
+      }
+    ],
+    "replies_again": [
+      {
+        "they": "They agree in so many words.",
+        "add": "--accepted"
+      },
+      {
+        "they": "Anything else: they choose to look round, carry on with something else, or say nothing about it.",
+        "do": "Follow \"Trying it first\". Do not ask a third time. None of their answers is written."
+      }
+    ]
+  },
+  "opening": "A few quick things now, one at a time.",
+  "usual_hint": "From here on, each one has a usual answer, so you can say \"the usual for the rest\" at any point.",
+  "no_usual": "This one has no usual.",
+  "questions": [
+    {
+      "name": "called",
+      "option": "--called",
+      "asks": "What should I call you?",
+      "say": "What should I call you? No name at all is fine too.",
+      "again": "I didn't catch a name there. Is there something you'd like me to call you, or shall I go without?",
+      "may_skip": true,
+      "replies": [
+        {
+          "they": "They say what to call them.",
+          "add": "--called \"WHAT THEY SAID\""
+        },
+        {
+          "they": "They would rather not be called anything, or would rather not say.",
+          "add": "--skipped called"
+        },
+        {
+          "they": "They would rather give no name of any kind.",
+          "add": "--skipped called full_name"
+        }
+      ],
+      "if_asked": "It is how you speak to them. It goes on the note kept with every change only when they give no full name. It can be changed or taken away later, just by saying so."
+    },
+    {
+      "name": "full_name",
+      "option": "--full-name",
+      "asks": "What's your full name?",
+      "say": "What's your full name? It goes on the note kept with every change. You can leave it out.",
+      "again": "I didn't catch a full name. Would you like one on the note kept with every change, or shall I leave it out?",
+      "may_skip": true,
+      "replies": [
+        {
+          "they": "They give their full name.",
+          "add": "--full-name \"THEIR FULL NAME\""
+        },
+        {
+          "they": "They say it is the same as what they are called.",
+          "add": "--full-name \"WHAT THEY ARE CALLED\""
+        },
+        {
+          "they": "They would rather leave it out: \"skip\", \"leave it out\", \"I'd rather not\", \"no\".",
+          "add": "--skipped full_name"
+        }
+      ],
+      "if_asked": "It goes on the note kept with every change, and on their own record among the people in their life. It is never worked out from what they are called. It can be changed or taken away later, just by saying so."
+    },
+    {
+      "name": "system_name",
+      "option": "--system-name",
+      "asks": "What would you like to call this?",
+      "say": "What would you like to call this? It's Centered unless you'd like another name.",
+      "say_when_named": "What would you like to call this? You named your copy {name}: shall I call it {offered}? Otherwise it's Centered.",
+      "again": "Shall I call this Centered, or would you like another name?",
+      "again_when_named": "Shall I call this {offered}, or Centered, or something else?",
+      "usual": "Centered",
+      "asked_when_named": true,
+      "note": "Where the person gave their copy a name of their own, this is always asked, since only they can say whether that name is the one. \"The usual for the rest\" does not settle it there.",
+      "replies": [
+        {
+          "they": "They give a name.",
+          "add": "--system-name \"THE NAME\""
+        },
+        {
+          "they": "They keep Centered: \"ok\", \"Centered is fine\", \"the usual\".",
+          "add": "--usual system_name"
+        }
+      ],
+      "replies_when_named": [
+        {
+          "they": "They say yes: \"yes\", \"ok\", \"sure\", or the name itself.",
+          "add": "--system-name \"{offered}\""
+        },
+        {
+          "they": "They give another name.",
+          "add": "--system-name \"THE NAME\""
+        },
+        {
+          "they": "They say no, or keep Centered: \"no\", \"Centered\", \"the usual\".",
+          "add": "--usual system_name"
+        }
+      ],
+      "if_asked": "Any name they like. It is used when you talk, and no file or folder is renamed. It can be changed later, just by saying so."
+    },
+    {
+      "name": "assistant_name",
+      "option": "--assistant-name",
+      "asks": "What would you like to call me?",
+      "say": "What would you like to call me? I start out as EF: I'm here to support your executive function. Keep EF, or choose any name you like.",
+      "again": "Shall I stay EF, or would you like to call me something else?",
+      "usual": "EF",
+      "replies": [
+        {
+          "they": "They give a name.",
+          "add": "--assistant-name \"THE NAME\""
+        },
+        {
+          "they": "They keep EF: \"ok\", \"EF is fine\", \"the usual\", \"no need for a name\".",
+          "add": "--usual assistant_name"
+        }
+      ],
+      "if_asked": "EF is short for executive function, which is what you are there to support. Any name they like, and it can be changed later, just by saying so."
+    },
+    {
+      "name": "updates",
+      "option": "--updates",
+      "without_plugin": true,
+      "note": "Asked only in a copy that holds Centered's skills. Where a plugin carries them, the app brings their updates, so there is nothing to choose.",
+      "asks": "Shall skills keep themselves up to date?",
+      "say": "Shall skills keep themselves up to date? Skills are the small sets of instructions I work from. They improve quietly, and a new one arrives when something needs it. Usually yes.",
+      "again": "Shall I keep the skills up to date by themselves? Yes or no is enough.",
+      "usual": "on",
+      "replies": [
+        {
+          "they": "They say yes, ok, or that the usual is fine.",
+          "add": "--updates on"
+        },
+        {
+          "they": "They say no: this copy is to stay exactly as it is.",
+          "add": "--updates off"
+        }
+      ],
+      "if_asked": "On: improvements and new skills arrive by themselves, quietly. Off: this copy stays exactly as it is, and nothing arrives until they say otherwise. It can be changed later, just by saying so."
+    },
+    {
+      "name": "telemetry",
+      "option": "--telemetry",
+      "asks": "May a short summary go back to the people who make Centered?",
+      "say": "May a short summary go back to the people who make Centered? It says which skills were used and where one fell short, never your records, names or words, and you keep a copy of anything sent. Usually no: it stays off unless you say yes.",
+      "again": "May a short summary of which skills were used go back to the people who make Centered? It stays off unless you say yes.",
+      "usual": "off",
+      "replies": [
+        {
+          "they": "They say yes in so many words: \"yes\", \"that's fine\", \"send them\".",
+          "add": "--telemetry on"
+        },
+        {
+          "they": "They say no, ok, or that the usual is fine.",
+          "add": "--telemetry off"
+        }
+      ],
+      "if_asked": "It says which skills were used and where one fell short, and never holds records, names or the person's words. There is nowhere to send one yet, so each stays in their copy, where they can read it, until there is, and a copy of anything sent is kept there too. docs/usage-report.md has an example: say what it holds in two or three plain sentences. It can be changed later, just by saying so."
+    }
+  ],
+  "any_question": [
+    {
+      "they": "They want the usual for everything that is left: \"the usual for the rest\", \"ok for the rest\", \"you choose\".",
+      "add": "--usual rest",
+      "more_open": true
+    },
+    {
+      "they": "They answer other questions as well.",
+      "do": "Add the option for each answer they gave, as open lists them.",
+      "more_open": true
+    },
+    {
+      "they": "They ask about it.",
+      "do": "Answer from if_asked, plainly, and wait."
+    },
+    {
+      "they": "Their reply does not settle this question.",
+      "add": "--unclear"
+    },
+    {
+      "they": "They would rather stop.",
+      "do": "Stop. Nothing has been written, and none of their answers is kept. Say so in a sentence."
+    }
+  ],
+  "after_again": {
+    "they": "Their reply still does not settle it.",
+    "usual": "Do not ask a third time. Say in a few words that you will go with the usual for this one, and that it is easy to change later.",
+    "skip": "Do not ask a third time. Say in a few words that you will go without it for now, and that they can tell you any time."
+  },
+  "ready": "Every question is settled. Ask nothing more. Run start with the options under start, exactly as they are printed: add only a time zone, where step 3 says to. settled is what each question came to."
+}

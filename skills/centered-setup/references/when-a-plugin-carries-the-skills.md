@@ -54,8 +54,8 @@ organization unless they ask for that.
 
 The app brings Centered's updates with the plugin, and its settings for
 the plugin say when: nothing in the copy can hold them back or let them
-in. So leave out the question about updates, and number the other five
-from 1. In the hand-over, leave out "updates on":
+in. So `ask` leaves out the question about updates, and `--updates` is
+left out of every command. In the hand-over, leave out "updates on":
 
 > You're set up, Rowan: nothing sent back. From here you just talk.
 
@@ -70,7 +70,8 @@ records from `records-sample/` at the top of the plugin.
 
 ## What `start` writes
 
-The same `start`, run from that folder, with no `--updates`. It writes
+The same `start`, run from that folder, with the options `ask` printed
+and no `--updates`. It writes
 `manifest.json`, which names the plugin and lists its core and method
 skills (an interest skill joins the list when it is wanted, as
 `skill-finder` says),

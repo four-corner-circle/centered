@@ -629,6 +629,7 @@ def beside_a_plugin(copy: Path, sources: Path, remote: Path, args: argparse.Name
     as_sample_person(copy)
     setup = [sys.executable, str(plugin / "skills/centered-setup/scripts/setup_copy.py")]
     run([*setup, "start", "--accepted", "--attested", "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
+         "--usual", "system_name", "assistant_name",
          *(["--time-zone", args.time_zone] if args.time_zone else [])], copy)
     run([*setup, "set", "sources", f"../{sources.name}/centered"], copy)
     version = lambda name: re.search(r'version: "([^"]+)"', (plugin / "skills" / name / "SKILL.md").read_text()).group(1)
@@ -776,6 +777,7 @@ def main() -> int:
         run(
             [sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted", "--updates", "on",
              "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
+             "--usual", "system_name", "assistant_name",
              *(["--time-zone", args.time_zone] if args.time_zone else [])],
             copy,
         )

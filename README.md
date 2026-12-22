@@ -151,12 +151,15 @@ use Centered and keep your copy private at your own risk.
 [The terms](docs/at-your-own-risk.md) have all of it, and nothing is set
 up unless you say "I agree".
 
-It asks five short things: what to call the system, your full name (it
-goes on the note saved with each change), what to call you, what to call
-your assistant, and whether anything may be sent back to the people who
-make Centered. In a copy of the template it asks a sixth: whether its
-skills should keep themselves up to date. "ok" takes the usual answer
-for any of them, and every one can be changed later just by saying so.
+Then it asks five short things, one at a time: what to call you, your
+full name (it goes on the note saved with each change), what to call
+the system, what to call your assistant, and whether anything may be
+sent back to the people who make Centered. In a copy of the template it
+asks a sixth: whether its skills should keep themselves up to date. You
+can leave either name out, "the usual for the rest" takes the usual
+answer wherever there is one, and every one can be changed later just
+by saying so. Nothing is decided for you: each is asked, or settled by
+something you said.
 
 After that there is nothing to learn. You talk, and it keeps track.
 

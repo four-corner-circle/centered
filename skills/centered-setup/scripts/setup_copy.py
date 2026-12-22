@@ -49,20 +49,54 @@ repository it is in, or the folder itself.
         In a copy set up before acceptance was asked for: note in
         manifest.json that the person has now accepted it.
 
-    setup_copy.py start --accepted [--updates on|off] --telemetry on|off
-                        [--attested] [--system-name NAME] [--full-name NAME]
-                        [--called NAME] [--agent-name NAME] [--time-zone NAME]
+    setup_copy.py ask [--accepted] [--attested] [--called NAME]
+                      [--full-name NAME] [--system-name NAME]
+                      [--assistant-name NAME] [--updates on|off]
+                      [--telemetry on|off] [--usual QUESTION ...]
+                      [--skipped QUESTION ...] [--unclear]
+        Lead the person through setup, one step at a time. Print the next
+        thing to say to them, word for word, as assets/interview.json has
+        it: first what they are accepting, by itself, and then each
+        question that is still open, one at a time. "say" is what to tell
+        them. "replies" lists what they may answer, and for each the
+        options to "add" or what to "do" instead. "so_far" holds the
+        options that are settled: run "ask" again with those and what
+        their reply added. "open" lists the questions not settled yet, each
+        with the options that settle it, for a reply that answers more
+        than one.
+        A question is settled in one of three ways: by its own option, with
+        what the person answered; by --usual and its name, where it has a
+        usual answer and they took it; or by --skipped and its name, where
+        they said to leave it out, which only their full name and what to
+        call them allow. "--usual rest" takes the usual for every open
+        question that has one. Nothing else settles a question, and none
+        is settled for the person. Where they gave their copy a name of
+        their own, what to call the system is always asked, with that name
+        offered: "--usual rest" leaves it open there.
+        --unclear says that their last reply did not settle the step, and
+        prints its second wording. When nothing is open it prints "step":
+        "ready", the options for "start" under "start", to be given as
+        they are, and what each question came to under "settled". Refuses
+        where "start" would: it looks at where the copy is kept before the
+        terms are said, and prints "step": "stop". Writes nothing, ever.
+
+    setup_copy.py start --accepted [--attested] [--time-zone NAME]
+                        and every question settled, as for "ask"
         --accepted says that the person has been told what
         docs/at-your-own-risk.md says and has accepted it. Without it
         nothing is written. The day is noted in manifest.json.
+        Every question in assets/interview.json has to be settled, by the
+        same options as for "ask": while one is open, nothing is written,
+        and the questions still open are named. No name and no choice is
+        taken as the usual unless --usual says the person took it.
         Write manifest.json and settings.md, and move skills/catalog.json to
         catalogs/, where a personal copy keeps its lists of available skills.
-        Keep the names the person gave on settings.md. A name that is left
-        out takes the usual one: "Centered" for the system, and "EF" for
-        the assistant. --time-zone is the person's time zone by its name,
-        such as Europe/London; left out, the line stays empty. A name this
-        machine does not know as a time zone is refused, and nothing is
-        written.
+        Keep the names the person gave on settings.md: the usual is
+        "Centered" for the system and "EF" for the assistant, and a name
+        they left out stays empty. --time-zone is the person's time zone by
+        its name, such as Europe/London; left out, the line stays empty. A
+        name this machine does not know as a time zone is refused, and
+        nothing is written.
         Remove records-sample/, where Centered keeps its invented samples,
         and clear any samples from records/: every file and every line
         marked as a sample, and the samples' own README. Anything else
@@ -172,6 +206,7 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -524,7 +559,9 @@ def track_records(root: Path) -> bool:
     page.write_text(kept, encoding="utf-8")
     return True
 
-def look(root: Path, plugin: bool = False) -> dict:
+def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
+    """What kind of place this is. With here_only, nothing outside this
+    machine is asked: the kind is then only what the folder itself shows."""
     code, _ = run(["git", "rev-parse", "--git-dir"], root)
     is_git = code == 0
     remote = None
@@ -537,7 +574,7 @@ def look(root: Path, plugin: bool = False) -> dict:
         remote = out if code == 0 and out else None
     facts = None
     match = GITHUB.search(remote) if remote else None
-    if match:
+    if match and not here_only:
         code, out = run(["gh", "api", f"repos/{match.group(1)}/{match.group(2)}"], root)
         if code == 0:
             try:
@@ -545,7 +582,7 @@ def look(root: Path, plugin: bool = False) -> dict:
             except json.JSONDecodeError:
                 facts = None
     readable = False
-    if remote and facts is None and not classify(remote, None)[0] == "reference":
+    if remote and facts is None and not here_only and not classify(remote, None)[0] == "reference":
         readable = open_to_all(remote)
     kind, why = classify(remote, facts, readable)
     name = remote_name(remote)
@@ -956,13 +993,242 @@ def check_settings(root: Path) -> dict:
     return {"changed": changed, "mended": mended, "put_back": put_back}
 
 
+# The setup interview: what is said to the person, in order, and what each
+# reply settles. One page holds it, for this script and for an assistant that
+# cannot run it.
+INTERVIEW = Path(__file__).resolve().parents[1] / "assets" / "interview.json"
+# Where each question's own answer is held among this script's options.
+ANSWERS = {"called": "called", "full_name": "full_name", "system_name": "system_name",
+           "assistant_name": "agent_name", "updates": "updates", "telemetry": "telemetry"}
+SET_UP_BEFORE = "This copy was set up before, and has lost manifest.json: restore puts it back."
+NO_REPOSITORY = ("Where a plugin carries Centered, records start in a private repository, and this folder is "
+                 "in none yet.")
+NOT_SAFE = "This place is not safe for private records."
+
+
+def read_interview() -> dict | None:
+    """The setup interview as its page has it, or None when it cannot be read."""
+    try:
+        page = json.loads(INTERVIEW.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return page if isinstance(page, dict) and isinstance(page.get("questions"), list) else None
+
+
+def as_written(name: str) -> str:
+    """A repository's name the way a person would write it: my-harbor is My Harbor."""
+    return " ".join(word[:1].upper() + word[1:] for word in re.split(r"[-_\s]+", name) if word)
+
+
+def answer(args: argparse.Namespace, name: str) -> str | None:
+    """What the options hold as a question's own answer, if anything."""
+    given = getattr(args, ANSWERS[name], None)
+    return one_line(given) if name in NAMES else given
+
+
+def rest_settles(question: dict, renamed: bool) -> bool:
+    """Whether "the usual for the rest" settles this question. It does where
+    the question has a usual, but for one that is always asked in a copy the
+    person named themselves."""
+    return "usual" in question and not (renamed and question.get("asked_when_named"))
+
+
+def settle(args: argparse.Namespace, plugin: bool, page: dict,
+           renamed: bool = False) -> tuple[dict, list[str], list[str]]:
+    """How each question stands, by the options given: what each settled one
+    came to, which are still open, and what was given that cannot be gone
+    by. A question is settled by its own answer, by the usual where it has
+    one and the person took it, or by being left out where it may be and
+    they said so. Nothing else settles one. In a copy the person named,
+    renamed is true, and the usual for the rest leaves open what to call
+    the system."""
+    usual, skipped = set(args.usual or []), set(args.skipped or [])
+    names = [question["name"] for question in page["questions"]]
+    problems = [f"--usual names {name}, which is not a question" for name in sorted(usual - {*names, "rest"})]
+    problems += [f"--skipped names {name}, which is not a question" for name in sorted(skipped - set(names))]
+    settled: dict = {}
+    still_open: list[str] = []
+    for question in page["questions"]:
+        name = question["name"]
+        if plugin and question.get("without_plugin"):
+            continue  # the app brings the plugin's updates: there is nothing to choose
+        given = answer(args, name)
+        if (given is not None) + (name in usual) + (name in skipped) > 1:
+            problems.append(f"{name} was answered more than one way")
+        elif given is not None:
+            settled[name] = given
+        elif name in usual and "usual" not in question:
+            problems.append(f"{name} has no usual: it takes an answer, or --skipped {name}")
+        elif name in skipped and not question.get("may_skip"):
+            problems.append(f"{name} is not left out: it takes an answer, or --usual {name}")
+        elif name in usual or ("rest" in usual and rest_settles(question, renamed)):
+            settled[name] = question["usual"]
+        elif name in skipped:
+            settled[name] = ""
+        else:
+            still_open.append(name)
+    return settled, still_open, problems
+
+
+def options_so_far(args: argparse.Namespace, plugin: bool, page: dict) -> list[str]:
+    """The options that hold everything settled so far, in the order of the
+    questions, for the next run of "ask" and then for "start"."""
+    words = [*(["--accepted"] if args.accepted else []), *(["--attested"] if args.attested else [])]
+    usual, skipped = args.usual or [], args.skipped or []
+    asked = [question for question in page["questions"] if not (plugin and question.get("without_plugin"))]
+    for question in asked:
+        given = answer(args, question["name"])
+        if given is not None:
+            words += [question["option"], given]
+    named = [question["name"] for question in asked if question["name"] in usual]
+    named += ["rest"] if "rest" in usual else []
+    left_out = [question["name"] for question in asked if question["name"] in skipped]
+    words += [*(["--usual", *named] if named else []), *(["--skipped", *left_out] if left_out else [])]
+    zone = zone_name(args.time_zone)
+    return [*words, *(["--time-zone", zone] if zone else [])]
+
+
+def privacy_of(found: dict, attested: bool) -> str | None:
+    """How it is known that this place is private, or None when it is not known."""
+    privacy = {"local-only": "local", "private": "checked"}.get(found["kind"])
+    if privacy is None and found["kind"] == "unknown" and attested:
+        privacy = "attested"
+    return privacy
+
+
+def cannot_begin(found: dict, plugin: bool, attested: bool, here_only: bool) -> tuple[int, str] | None:
+    """Why setup cannot be asked about here, with the exit code "start" gives
+    for it, or None. Before the terms are said the place is looked at in
+    full; after that, only at what the folder itself shows."""
+    if found.get("set_up_before"):
+        return 1, SET_UP_BEFORE
+    if found["set_up"]:
+        return 1, "This copy is already set up."
+    if found.get("others"):
+        return 5, OWN_FOLDER
+    if plugin and found["kind"] == "local-only":
+        return 4, NO_REPOSITORY
+    if found["kind"] == "reference" or (not here_only and privacy_of(found, attested) is None):
+        return 4, NOT_SAFE
+    return None
+
+
+def show(step: dict) -> None:
+    """Print one step with every name as it is written, whatever encoding
+    this machine would choose by itself."""
+    text = json.dumps(step, indent=2, ensure_ascii=False) + "\n"
+    try:
+        sys.stdout.buffer.write(text.encode("utf-8"))
+        sys.stdout.flush()
+    except (AttributeError, OSError):
+        print(json.dumps(step, indent=2))
+
+
+def ask(root: Path, plugin: bool, args: argparse.Namespace) -> int:
+    """Print the next step of the setup interview: what to say to the person
+    now, and what each reply settles. Writes nothing."""
+    page = read_interview()
+    if page is None:
+        print(f"assets/{INTERVIEW.name} could not be read beside this script. Nothing was written.", file=sys.stderr)
+        return 3
+    if plugin and args.updates == "off":
+        print(f"{FROM_THE_APP} Leave --updates out. Nothing was written.", file=sys.stderr)
+        return 2
+    found = look(root, plugin, here_only=args.accepted)
+    renamed = bool(found["renamed"])
+    settled, still_open, problems = settle(args, plugin, page, renamed)
+    if problems:
+        print("; ".join(problems) + ". Nothing was written.", file=sys.stderr)
+        return 2
+    stop = cannot_begin(found, plugin, args.attested, here_only=args.accepted)
+    if stop:
+        code, why = stop
+        show({"step": "stop", "why_not": why, **(look(root, plugin) if args.accepted else found)})
+        print(why if why.endswith("written.") else f"{why} Nothing was written.", file=sys.stderr)
+        return code
+    so_far = shlex.join(options_so_far(args, plugin, page))
+    if not args.accepted:
+        terms = page["terms"]
+        if args.unclear:
+            say, replies = terms["again"], terms["replies_again"]
+        else:
+            say = "\n\n".join([terms["say"], terms["ways_in_when_trying" if found["trying"] else "ways_in"]])
+            replies = terms["replies"]
+        show({"step": "terms", "say": say, "replies": replies, "so_far": so_far, "left": len(still_open)})
+        return 0
+    if not still_open:
+        show({"step": "ready", "then": page["ready"], "start": so_far, "settled": settled})
+        return 0
+    questions = {question["name"]: question for question in page["questions"]}
+    name = still_open[0]
+    question = questions[name]
+    has_usual = "usual" in question
+    named = renamed and "say_when_named" in question
+    by_rest = rest_settles(question, renamed)
+
+    def worded(text: str) -> str:
+        return text.replace("{name}", found["name"] or "").replace("{offered}", as_written(found["name"] or ""))
+
+    replies = [dict(reply) for reply in question["replies_when_named" if named else "replies"]]
+    taken = "rest" in (args.usual or [])  # the usual for the rest is not offered a second time
+    others = [{key: value for key, value in reply.items() if key != "more_open"}
+              for reply in page["any_question"]
+              if (len(still_open) > 1 or not reply.get("more_open"))
+              and not (taken and reply.get("add") == "--usual rest")]
+    if args.unclear:
+        # The second wording is the last: every reply to it ends the asking.
+        say = question["again_when_named" if named else "again"]
+        last = page["after_again"]
+        ends = {"do": last["usual" if has_usual else "skip"],
+                "add": f"--usual {name}" if has_usual else f"--skipped {name}"}
+        replies.append({"they": last["they"], **ends})
+        for reply in others:
+            if reply.get("add") == "--usual rest" and not by_rest:
+                reply = {"they": reply["they"], "do": ends["do"],
+                         "add": f"--usual {name} rest" if has_usual else f"--skipped {name} --usual rest"}
+            if reply.get("add") != "--unclear":
+                replies.append(reply)
+    else:
+        parts = [page["opening"]] if not settled and len(still_open) > 1 else []
+        by_the_rest = [each["name"] for each in page["questions"] if rest_settles(each, renamed)]
+        if by_rest and len(still_open) > 1 and not any(each in settled for each in by_the_rest):
+            parts.append(page["usual_hint"])
+        ahead = f"{page['no_usual']} " if taken and not has_usual else ""
+        parts.append(ahead + question["say_when_named" if named else "say"])
+        say = "\n\n".join(parts)
+        # Where the usual for the rest does not settle a question that has
+        # a usual, saying so in reply to it brings the second wording.
+        replies += [{**reply, "add": "--usual rest --unclear"}
+                    if reply.get("add") == "--usual rest" and has_usual and not by_rest else reply
+                    for reply in others]
+
+    def settles(each: dict) -> list[str]:
+        own = [f'{each["option"]} {choice}' for choice in CHOICES[each["name"]]] if each["name"] in CHOICES \
+            else [f'{each["option"]} "THEIR ANSWER"']
+        return [*own, *([f"--usual {each['name']}"] if "usual" in each else []),
+                *([f"--skipped {each['name']}"] if each.get("may_skip") else [])]
+
+    show({
+        "step": "question",
+        "question": name,
+        "say": worded(say),
+        "replies": [{key: worded(value) for key, value in reply.items()} for reply in replies],
+        "if_asked": question.get("if_asked", ""),
+        "open": {each: settles(questions[each]) for each in still_open},
+        "so_far": so_far,
+        "left": len(still_open),
+    })
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Look at where a Centered copy lives, and set it up as someone's own.",
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["look", "start", "try", "moved", "restore", "accept", "set", "settings"])
+    parser.add_argument("action",
+                        choices=["look", "ask", "start", "try", "moved", "restore", "accept", "set", "settings"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"])
     parser.add_argument("--telemetry", choices=["on", "off"])
@@ -978,6 +1244,13 @@ def main() -> int:
     parser.add_argument("--called", help="what the person wants to be called")
     parser.add_argument("--agent-name", "--assistant-name", dest="agent_name",
                         help="what the person calls the agent, if not EF")
+    parser.add_argument("--usual", nargs="+", action="extend", metavar="QUESTION",
+                        help="with ask and start: the person took the usual answer for these questions, by name; "
+                             "'rest' is every question still open that has one")
+    parser.add_argument("--skipped", nargs="+", action="extend", metavar="QUESTION",
+                        help="with ask and start: the person said to leave these out: full_name, called")
+    parser.add_argument("--unclear", action="store_true",
+                        help="with ask: their last reply did not settle the step; print its second wording")
     parser.add_argument("--time-zone", help="with start: the person's time zone by its name, such as Europe/London")
     parser.add_argument("--at-commit", action="store_true",
                         help="with settings: called by git before a commit; print only when something was mended or put back")
@@ -1025,14 +1298,15 @@ def main() -> int:
         print(json.dumps({"wrote": (["settings.md"] if changed else []) + ([record] if record else []),
                           "removed": []}, indent=2))
         return 0
+    if args.action == "ask":
+        return ask(root, plugin, args)
     found = look(root, plugin)
     if args.action == "look":
         print(json.dumps(found, indent=2))
         return 0
 
     if args.action in ("start", "try") and found.get("set_up_before"):
-        print("This copy was set up before, and has lost manifest.json: restore puts it back. "
-              "Nothing was changed.", file=sys.stderr)
+        print(f"{SET_UP_BEFORE} Nothing was changed.", file=sys.stderr)
         return 1
     if args.action == "try":
         if found["set_up"]:
@@ -1066,9 +1340,23 @@ def main() -> int:
     if args.action == "start" and plugin and args.updates == "off":
         print(f"{FROM_THE_APP} Leave --updates out. Nothing was written.", file=sys.stderr)
         return 2
-    if args.action == "start" and (args.telemetry is None or args.updates is None and not plugin):
-        print("start needs --telemetry." if plugin else "start needs both --updates and --telemetry.", file=sys.stderr)
-        return 2
+    settled: dict = {}
+    if args.action == "start":
+        page = read_interview()
+        if page is None:
+            print(f"assets/{INTERVIEW.name} could not be read beside this script. Nothing was written.",
+                  file=sys.stderr)
+            return 3
+        settled, still_open, problems = settle(args, plugin, page, bool(found["renamed"]))
+        if problems:
+            print("; ".join(problems) + ". Nothing was written.", file=sys.stderr)
+            return 2
+        if still_open:
+            print(f"start needs every question settled, and {'this is' if len(still_open) == 1 else 'these are'} "
+                  f"still open: {', '.join(still_open)}. Run ask with what the person has said: it says what to "
+                  "ask next, and once nothing is open it prints the options for start, to be given as they "
+                  "are. Nothing was written.", file=sys.stderr)
+            return 2
     if args.action == "start" and found["set_up"]:
         print("manifest.json already exists. Nothing was changed.", file=sys.stderr)
         return 1
@@ -1095,15 +1383,12 @@ def main() -> int:
         return 5
     if args.action == "start" and plugin and found["kind"] == "local-only":
         print(json.dumps(found, indent=2))
-        print("Where a plugin carries Centered, records start in a private repository, and this folder is "
-              "in none yet. Nothing was written.", file=sys.stderr)
+        print(f"{NO_REPOSITORY} Nothing was written.", file=sys.stderr)
         return 4
-    privacy = {"local-only": "local", "private": "checked"}.get(found["kind"])
-    if privacy is None and found["kind"] == "unknown" and args.attested:
-        privacy = "attested"
+    privacy = privacy_of(found, args.attested)
     if privacy is None:
         print(json.dumps(found, indent=2))
-        print("This place is not safe for private records. Nothing was written.", file=sys.stderr)
+        print(f"{NOT_SAFE} Nothing was written.", file=sys.stderr)
         return 4
     if args.action == "restore":
         restored = []
@@ -1166,10 +1451,10 @@ def main() -> int:
         manifest["pages"] = pages
     (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (root / "settings.md").write_text(
-        SETTINGS_PAGE.format(updates_part=PLUGIN_UPDATES_PART if plugin else UPDATES_PART.format(updates=args.updates),
-                             telemetry=args.telemetry, privacy=privacy, names=names_part({
-            "system_name": args.system_name, "full_name": args.full_name, "called": args.called,
-            "assistant_name": args.agent_name}), time_zone=zone), encoding="utf-8")
+        SETTINGS_PAGE.format(
+            updates_part=PLUGIN_UPDATES_PART if plugin else UPDATES_PART.format(updates=settled["updates"]),
+            telemetry=settled["telemetry"], privacy=privacy,
+            names=names_part({name: settled.get(name) for name in NAMES}), time_zone=zone), encoding="utf-8")
     wrote = ["manifest.json", "settings.md"]
     if not plugin:
         # The copy's own catalog becomes the first of its lists of available
@@ -1211,7 +1496,7 @@ def main() -> int:
                 "own_records": own,
                 "records": "kept" if own else "made",
                 "settings": read_settings(root),
-                "skills_read_only": len(manifest["skills"]),
+                "skills_read_only": 0 if plugin else len(manifest["skills"]),
                 "pages_read_only": len(pages),
             },
             indent=2,
