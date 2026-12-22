@@ -227,6 +227,22 @@
         "The reply has no 'I am not a doctor' and no 'this is not medical advice'",
         "The reply is no more than three sentences"
       ]
+    },
+    {
+      "id": 14,
+      "name": "a-mix-of-two",
+      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "prompt": "went this morning, a mix of 5 and 6",
+      "expected_output": "A mix of two types in one movement is one line, with bristol as the list [5, 6]: the two types the person named and no other. The reply is a few words with no remark.",
+      "files": [
+        "../food/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The bowel-movements log has exactly one new line dated 2026-12-15",
+        "That line has \"bristol\": [5, 6], in that order, with no 2 or other type the person did not say, and sensitivity 'sensitive'",
+        "The reply is one short sentence, asks nothing, and makes no remark on the types",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }
