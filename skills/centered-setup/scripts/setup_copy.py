@@ -50,6 +50,15 @@ repository it is in, or the folder itself.
         before. Where a plugin carries Centered, the samples come from the
         plugin, and a folder that holds other things is refused.
 
+    setup_copy.py join
+        Where "look" printed "set_up_there": the place this folder is kept
+        in already holds the person's copy, set up from another place. Bring
+        it here as it is, and ask nothing: the folder moves up to the branch
+        named, where it can without leaving anything of its own behind.
+        Prints "joined" and "set_up": true. Refuses, with exit code 5, a
+        folder that holds work of its own which that copy did not begin
+        from, and changes nothing there.
+
     setup_copy.py accept
         In a copy set up before acceptance was asked for: note in
         manifest.json that the person has now accepted it.
@@ -350,6 +359,39 @@ def git_refuses(root: Path) -> bool:
     is not a folder with no repository, and what it is kept in cannot be
     looked at."""
     return any((folder / ".git").exists() or (folder / ".git").is_symlink() for folder in [root, *root.parents])
+
+
+def kept_there(root: Path, remote: str) -> str | None:
+    """The branch of a remote that already holds the person's set-up copy,
+    or None. Every branch there is looked at, and not only the one this
+    place is on: a first setup may have been sent to a branch of its own,
+    where the remote would not take its main one. Where more than one
+    branch holds a copy, the remote's main one is taken, then the one that
+    holds all the others, and then the one that was set up first: the rest
+    come in when the copy is next kept in step, or by the places they wait
+    for. Nothing is said where the remote cannot be reached."""
+    fetched = git(root, "fetch", "--quiet", remote, f"+refs/heads/*:refs/remotes/{remote}/*")
+    if fetched[0] != 0:
+        return None
+    listed = git(root, "for-each-ref", "--format=%(refname)", f"refs/remotes/{remote}")[1].splitlines()
+    holds = [ref for ref in listed if not ref.endswith("/HEAD")
+             and lists_skills(git(root, "show", f"{ref}:./manifest.json")[1])]
+    if not holds:
+        return None
+    short = len(f"refs/remotes/{remote}/")
+    for ref in holds:
+        if ref[short:] == "main":
+            return "main"
+    for ref in holds:
+        if all(git(root, "merge-base", "--is-ancestor", other, ref)[0] == 0 for other in holds):
+            return ref[short:]
+
+    def began(ref: str) -> str:
+        added = git(root, "-c", "log.showRoot=true", "log", "--full-history", "--diff-filter=A",
+                    "--format=%ct %H", ref, "--", "manifest.json")[1].splitlines()
+        return min(added) if added else "~"
+
+    return min(holds, key=began)[short:]
 
 
 def run(args: list[str], cwd: Path) -> tuple[int, str]:
@@ -705,13 +747,14 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
     refused = not is_git and git_refuses(root)
     # Git says where a folder is inside its repository, and nothing at the top of one.
     inside = is_git and bool(run(["git", "rev-parse", "--show-prefix"], root)[1])
-    remote = None
+    remote, called = None, "origin"
     if is_git:
         code, out = run(["git", "remote", "get-url", "origin"], root)
         if code != 0:
             code, names = run(["git", "remote"], root)
             first = names.splitlines()[0] if code == 0 and names else None
             code, out = run(["git", "remote", "get-url", first], root) if first else (1, "")
+            called = first or called
         remote = out if code == 0 and out else None
     facts = None
     match = on_github(remote)
@@ -736,6 +779,11 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
         except (ValueError, AttributeError):
             accepted = False
     set_up = a_copys(root / "manifest.json")
+    # The person may have set their copy up from another place already, and it may not have reached this one:
+    # every branch where it is kept is looked at, before anything is asked. Not in a place setup stops at anyway.
+    there = None
+    if remote and not set_up and not here_only and not inside and kind in ("private", "unknown"):
+        there = kept_there(root, called)
     # A manifest.json that is here and is not a copy's: a file of something else's, or a copy's own, damaged.
     other = not set_up and ((root / "manifest.json").exists() or (root / "manifest.json").is_symlink())
     before = {} if set_up else {
@@ -753,6 +801,7 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
         **({"plugin": True} if plugin else {}),
         **before,
         **({"git_refuses": True} if refused else {}),
+        **({"set_up_there": there} if there else {}),
         **({} if accepted is None else {"accepted": accepted}),
         "git": is_git,
         "remote": remote,
@@ -1167,6 +1216,9 @@ THEN = {
     "not_sent": "Setup is committed, and could not be sent on: send_problem is what was said. Make no commit for "
                 "it. Go on to step 4 of the skill, and run the plain-text-records script with push yourself after "
                 "it, as step 3 says. " + HAND_OVER_NEXT,
+    "another_there": "Setup is committed here, and it will never be sent: what is kept there did not begin from "
+                     "this copy. Make no commit for it. Go on to step 4 of the skill, and tell the person once, as "
+                     "plain-text-records says under \"The script fails\". " + HAND_OVER_NEXT,
     "not_committed": "The files are written, and git could not make the commit: commit_problem is what it said. "
                      "Do as step 3 of the skill says for a commit that could not be made. " + HAND_OVER_NEXT,
     "left": "Nothing was committed or sent: --no-commit leaves both to whoever ran this.",
@@ -1319,6 +1371,11 @@ INTERVIEW = Path(__file__).resolve().parents[1] / "assets" / "interview.json"
 ANSWERS = {"called": "called", "full_name": "full_name", "system_name": "system_name",
            "assistant_name": "agent_name", "updates": "updates", "telemetry": "telemetry"}
 SET_UP_BEFORE = "This copy was set up before, and has lost manifest.json: restore puts it back."
+SET_UP_THERE = ("The person's copy is set up already, from another place, and is kept where this folder is kept. "
+                "Run this script with join, which brings it here, and ask nothing again.")
+NOT_FROM_HERE = ("The person's copy is set up already, and is kept where this folder is kept, but this folder "
+                 "holds work of its own that the copy did not begin from, so the copy cannot be brought here. "
+                 "Open the copy in a folder of its own, such as a new clone of where it is kept.")
 NO_REPOSITORY = ("Where a plugin carries Centered, records start in a private repository, and this folder is "
                  "in none yet.")
 NOT_SAFE = "This place is not safe for private records."
@@ -1429,6 +1486,8 @@ def cannot_begin(found: dict, plugin: bool, attested: bool, here_only: bool) -> 
         return 5, OTHER_MANIFEST
     if found.get("git_refuses"):
         return 4, GIT_REFUSES
+    if found.get("set_up_there"):
+        return 1, SET_UP_THERE
     if found.get("inside"):
         return 5, INSIDE
     if found.get("others"):
@@ -1733,7 +1792,7 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("action",
-                        choices=["look", "ask", "start", "try", "moved", "restore", "accept", "set", "settings",
+                        choices=["look", "ask", "start", "try", "join", "moved", "restore", "accept", "set", "settings",
                                  "hand-over"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"])
@@ -1846,6 +1905,29 @@ def main() -> int:
     if args.action in ("start", "try", "restore", "moved") and found.get("git_refuses"):
         print(f"{GIT_REFUSES} Nothing was changed.", file=sys.stderr)
         return 4
+    if args.action in ("start", "try") and found.get("set_up_there"):
+        print(f"{SET_UP_THERE} Nothing was changed.", file=sys.stderr)
+        return 1
+    if args.action == "join":
+        if found["set_up"]:
+            print("This copy is already set up. Nothing was changed.", file=sys.stderr)
+            return 1
+        if not found.get("set_up_there") or found.get("other_manifest"):
+            print("No set-up copy was found where this folder is kept, so there is nothing to bring here. "
+                  "Nothing was changed.", file=sys.stderr)
+            return 2
+        names = git(root, "remote")[1].split()
+        ref = f"{'origin' if 'origin' in names else names[0]}/{found['set_up_there']}"
+        # Only ever forwards: a folder that holds anything the copy did not begin from is left as it is.
+        code, _, err = git(root, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", ref)
+        if code != 0 or not a_copys(root / "manifest.json"):
+            print(f"{NOT_FROM_HERE} Nothing was changed.", file=sys.stderr)
+            return 5
+        print(json.dumps({**look(root, plugin, here_only=True), "joined": found["set_up_there"],
+                          "then": "The copy is here as the other place left it: ask nothing, and say nothing about "
+                                  "setup. Go on as AGENTS.md says for a copy that is set up, from its first "
+                                  "step."}, indent=2))
+        return 0
     if args.action == "try":
         if found["set_up"]:
             print("This copy is already set up. Nothing was changed.", file=sys.stderr)
@@ -2050,7 +2132,8 @@ def main() -> int:
         if saved["committed"] and found["remote"]:
             sent, problem = send_on(root)
             if sent is None:
-                saved["send_problem"], saved["then"] = problem, THEN["not_sent"]
+                saved["send_problem"] = problem
+                saved["then"] = THEN["another_there" if "did not begin from this copy" in problem else "not_sent"]
             else:
                 saved["sent"] = sent
     show(

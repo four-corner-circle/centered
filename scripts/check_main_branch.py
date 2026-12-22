@@ -102,6 +102,16 @@ repository: setup stops there, whoever vouches for it. Whether a place can
 be read without signing in is asked with nothing that could sign git in,
 and not at all where what is asked would go through a proxy.
 
+Setup is never run a second time for a copy that is already kept where a
+folder is kept. Before anything is asked, every branch there is looked at:
+a first setup may wait on a branch of its own. Where the copy is there, ask
+and start stop, and join brings it here as it is, in a clone and in an
+empty folder given the address alike. A folder with work of its own that
+the copy did not begin from is left as it is. Where setup was run in two
+places before either had the other's, a new place takes the one set up
+first, and once the two are brought together, a branch that waited from
+either is the copy's.
+
 None of the three scripts takes a project for a copy because it has a
 manifest.json of its own, as a browser extension has, whether or not that
 file reads as JSON. Nothing in a file of that name can prove whose it is,
@@ -1355,6 +1365,10 @@ for word in "$@"; do
     echo "0000000000000000000000000000000000000000	refs/heads/main"
     exit 0
   fi
+  if [ "$word" = "fetch" ]; then
+    echo "fatal: unable to access the made-up host" >&2
+    exit 128
+  fi
 done
 exec REAL_GIT "$@"
 """
@@ -1466,6 +1480,135 @@ def where_kept(world: World, plain: Path) -> None:
         world.env.clear()
         world.env.update(usual)
         wrapper.unlink()
+
+
+def set_up_once(world: World) -> None:
+    """A copy that is already kept where a folder is kept is brought here,
+    and nobody is taken through setup a second time."""
+    plants = "records/interests/houseplants/plants"
+
+    def with_a_readme(name: str) -> Path:
+        kept = world.kept("github", name)
+        seed = world.base / f"{name}-begun"
+        seed.mkdir()
+        world.git(seed, "init", "-q", "-b", "main")
+        (seed / "README.md").write_text("# My records\n", encoding="utf-8")
+        world.git(seed, "add", "-A")
+        world.git(seed, "commit", "-q", "-m", "Initial commit")
+        world.git(seed, "push", "-q", str(kept), "main")
+        return kept
+
+    def set_up_from(name: str, kept: Path, branch: str) -> Path:
+        """Set a copy up from a place that may send only to a branch of its own."""
+        place = world.place(name, kept, branch)
+        code, said, err = world.run(SETUP, place, "start", *BESIDE)
+        if code != 0 or (said.get("sent") or {}).get("waiting_for_main") is None:
+            raise RuntimeError(f"{name}: setup was not left waiting on a branch of its own: {said.get('sent')} {err[:120]}")
+        return place
+
+    # A first setup that could only be sent to a branch of its own, in a repository begun with a page. The next
+    # place finds nothing on the main branch, and is told all the same that the copy is set up there: nothing is
+    # asked, start writes nothing, and join brings the copy here. From then on every place has the same copy.
+    kept = with_a_readme("set-up-elsewhere")
+    world.refuses_main(kept)
+    one = set_up_from("set-up-elsewhere-one", kept, "session/one")
+    world.save(one, "fern", "Fern")
+    world.sync(one, "push")
+    world.refuses_main(kept, False)
+    two = world.base / "set-up-elsewhere-two"
+    world.git(world.base, "clone", "-q", str(kept), str(two))
+    _, found, _ = world.run(SETUP, two, "look")
+    _, step, _ = world.run(SETUP, two, "ask")
+    code, said, err = world.run(SETUP, two, "start", *BESIDE)
+    expect(found.get("set_up") is False and found.get("set_up_there") == "session/one" and step.get("step") == "stop"
+           and "with join" in str(step.get("why_not")) and code == 1 and not said
+           and not (two / "manifest.json").exists() and world.git(two, "status", "--porcelain") == "",
+           f"a copy set up from another place, waiting on a branch of its own: a second place was not told, or was "
+           f"taken through setup again: {found.get('set_up_there')} {step.get('step')} {code} {err[:120]}")
+    code, said, err = world.run(SETUP, two, "join")
+    expect(code == 0 and said.get("joined") == "session/one" and said.get("set_up") is True and world.has(two, "fern")
+           and world.git(two, "rev-parse", "HEAD") == world.git(one, "rev-parse", "HEAD"),
+           f"a copy set up from another place: join did not bring it here as it is: {code} {said.get('joined')} "
+           f"{err[:120]}")
+    said = world.sync(two, "push")
+    world.save(two, "moss", "Moss")
+    world.sync(two, "push")
+    again = world.sync(one, "pull")
+    expect(said.get("pushed") is True and {"manifest.json", f"{plants}/fern.md", f"{plants}/moss.md"} <= world.files(kept)
+           and world.has(one, "moss"),
+           f"a copy brought here by join: the places did not end up with the same copy on the main branch: {said} "
+           f"{again}")
+    code, _, err = world.run(SETUP, two, "join")
+    expect(code == 1, f"join in a copy that is set up: it did not say so: {code} {err[:120]}")
+
+    # An empty folder given the address of the repository that holds the copy, as the plugin's page has it for an
+    # empty folder. Setup does not make a second copy there, which could never be sent: join brings the one there.
+    empty = world.base / "an-empty-folder"
+    empty.mkdir()
+    world.git(empty, "init", "-q", "-b", "main")
+    world.git(empty, "remote", "add", "origin", str(kept))
+    _, found, _ = world.run(SETUP, empty, "look")
+    code, said, err = world.run(SETUP, empty, "start", *BESIDE)
+    joined, brought, _ = world.run(SETUP, empty, "join")
+    expect(found.get("set_up_there") == "main" and code == 1 and not said and joined == 0
+           and brought.get("joined") == "main" and world.has(empty, "moss")
+           and world.sync(empty, "pull").get("uncommitted") is None,
+           f"an empty folder given the address of the copy's repository: a second copy was made, or the one there "
+           f"was not brought here: {found.get('set_up_there')} {code} {joined} {err[:120]}")
+
+    # A folder with work of its own that the copy did not begin from is left exactly as it is.
+    own = world.base / "work-of-its-own"
+    own.mkdir()
+    world.git(own, "init", "-q", "-b", "main")
+    world.git(own, "remote", "add", "origin", str(kept))
+    (own / "notes.md").write_text("Something of mine.\n", encoding="utf-8")
+    world.git(own, "add", "-A")
+    world.git(own, "commit", "-q", "-m", "A note")
+    head = world.git(own, "rev-parse", "HEAD")
+    code, said, err = world.run(SETUP, own, "join")
+    began, _, _ = world.run(SETUP, own, "start", *BESIDE)
+    expect(code == 5 and not said and "did not begin from" in err and began == 1
+           and world.git(own, "rev-parse", "HEAD") == head and not (own / "manifest.json").exists()
+           and world.git(own, "status", "--porcelain") == "",
+           f"a folder with work of its own, where the copy is kept: join or start changed it: {code} {began} "
+           f"{err[:120]}")
+
+    # Setup run in two places before either had the other's: each wrote and committed before anything of the
+    # other's was where the copy is kept, and each waits on a branch of its own. A new place takes the one set
+    # up first. Once the other place has brought the two together, a branch that waited from its own setup is
+    # the copy's too, and is tidied away like any other.
+    kept = with_a_readme("set-up-twice")
+    places = []
+    for number, (name, when) in enumerate((("one", "2030-01-01T09:00:00+00:00"), ("two", "2030-01-01T10:00:00+00:00"))):
+        place = world.place(f"set-up-twice-{name}", kept, f"session/{name}")
+        code, said, err = world.run(SETUP, place, "start", *BESIDE, "--no-commit")
+        if code != 0:
+            raise RuntimeError(f"set-up-twice-{name}: setup did not write its files: {err[:160]}")
+        world.git(place, "add", "-A")
+        world.env["GIT_COMMITTER_DATE"] = when
+        world.git(place, "commit", "-q", "-m", f"copy: set up\n\nSkill: centered-setup {version()}\n\n{NAMES}")
+        del world.env["GIT_COMMITTER_DATE"]
+        places.append(place)
+    first, second = places
+    world.save(second, "sage", "Sage")
+    world.git(first, "push", "-q", "origin", "HEAD:refs/heads/session/one")
+    world.git(second, "push", "-q", "origin", "HEAD:refs/heads/session/two", "HEAD:refs/heads/session/two-earlier")
+    third = world.base / "set-up-twice-three"
+    world.git(world.base, "clone", "-q", str(kept), str(third))
+    _, found, _ = world.run(SETUP, third, "look")
+    code, said, _ = world.run(SETUP, third, "join")
+    expect(found.get("set_up_there") == "session/one" and code == 0 and said.get("joined") == "session/one",
+           f"setup run in two places, each waiting on a branch of its own: a new place did not take the one set "
+           f"up first: {found.get('set_up_there')} {code}")
+    world.sync(third, "push")
+    world.sync(second, "push")
+    world.sync(third, "pull")
+    world.save(third, "rue", "Rue")
+    said = world.sync(third, "push")
+    expect(world.has(third, "sage") and f"{plants}/sage.md" in world.files(kept)
+           and set(world.branches(kept)) == {"main"},
+           f"two setups brought together: a branch that waited from one of them was not taken for the copy's, and "
+           f"is still there: {said} {sorted(world.branches(kept))}")
 
 
 def own_page(world: World) -> None:
@@ -1822,7 +1965,8 @@ def begun_apart(world: World) -> None:
     world.git(folder, "remote", "add", "origin", str(kept))
     code, said, err = world.run(SETUP, folder, "start", *BESIDE)
     expect(code == 0 and said.get("committed") is True and "sent" not in said
-           and "did not begin from this copy" in said.get("send_problem", "") and world.branches(kept) == there
+           and "did not begin from this copy" in said.get("send_problem", "")
+           and "will never be sent" in said.get("then", "") and world.branches(kept) == there
            and not (folder / "plan.md").exists() and world.git(folder, "status", "--porcelain") == "",
            f"a repository that holds something else: setup joined the copy to it, or did not say why it could not "
            f"send: {said.get('sent')} {said.get('send_problem')!r}")
@@ -2089,6 +2233,7 @@ def main() -> int:
             not_a_copy(world)
             other_manifests(world, plain)
             where_kept(world, plain)
+            set_up_once(world)
             no_name_for_git(base)
         except (OSError, RuntimeError, LookupError, subprocess.SubprocessError) as error:
             faults.append(f"a made-up copy could not be built or used: {type(error).__name__}: {error}")
