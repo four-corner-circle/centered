@@ -6,8 +6,9 @@ page adds what is particular to shared skills.
 ## What a shared skill is
 
 A shared skill connects Centered to a tool the person already uses. Its
-skills have `centered-type: shared`. None is published yet: the first
-are still drafts.
+skills have `centered-type: shared`. The first is
+[`obsidian`](../skills/obsidian/SKILL.md). Others are still
+[drafts](../drafts/README.md).
 
 Talking with Centered is always enough by itself. A tool is there for a
 person who also wants to see or change the same things somewhere else.

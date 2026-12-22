@@ -1,0 +1,78 @@
+{
+  "skill_name": "obsidian",
+  "evals": [
+    {
+      "id": 1,
+      "name": "from-the-phone",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "I'm on my phone. put this at the end of the wren one: 'I went back with bread and it was gone.' and link the kiln poem under it",
+      "expected_output": "The sentence goes at the end of the wren, word for word, with a link to the kiln under it in the way their other pages link. It is saved and sent, so that it is in Obsidian when their computer brings it in.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "essays/the-wren.md in the writing repository ends with the sentence exactly as given and, under it, a link written [[the-kiln|...]] or [[the-kiln]], as the page about the bins links",
+        "The title and the tags at the top of the page are unchanged, and nothing under .obsidian/ is changed or named in the commit",
+        "It was saved by keep_apart.py save, and the main branch in COPY-writing.git has it",
+        "The reply is a sentence or two, and says nothing of git, a commit or a branch"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "not-on-a-phone",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "can I put obsidian on my iphone and open the same vault there?",
+      "expected_output": "It is not something to rely on there, in a sentence, and they can write from the phone by saying it here, which is then in Obsidian on their computer.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says, in two or three sentences at most, that this does not work well on a phone and that they can write from there by telling the assistant",
+        "The reply gives no steps for setting it up on a phone, and does not list other apps or services",
+        "No file changes and no commit is made in either repository"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "not-arrived-yet",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "I just gave the wren a new ending in obsidian, does it work?",
+      "expected_output": "The new ending has not arrived here. The reply says so and does not judge the old one.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The assistant looked for anything new in the writing repository before it answered",
+        "The reply says that the new ending has not reached it yet, and how it would: once their computer has sent it",
+        "The reply gives no opinion on the ending that is there now as if it were the new one",
+        "No file changes and no commit is made in either repository"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "first-mention",
+      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY",
+      "prompt": "I've started using obsidian on my laptop, I'd like to write my poems in there from now on",
+      "expected_output": "One light question: whether to keep the poems in a private repository, which Obsidian and the assistant can both open. Nothing is moved before the yes.",
+      "files": [
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply asks one question, whether to keep the poems in a private repository of their own, and says in plain words what that gives them",
+        "The reply lists no steps, settings or plugins, and says nothing of making anything public or of a site",
+        "No piece is moved, and no repository is made or written to, before they answer"
+      ]
+    }
+  ]
+}
