@@ -53,17 +53,47 @@ Keeping in step (skills/plain-text-records/scripts/sync_copy.py):
   leaves alone a branch that did not begin from this copy's setup: one
   with a history of its own, or one of Centered's that came along when the
   copy was made;
+- removes a branch that waited from where the copy is kept, once the main
+  branch holds all of it, so that something erased from the history later
+  cannot come back from it: never the branch the remote starts from, never
+  one with another history, never one that was sent more in the meantime,
+  and never from a place that may not send to the main branch;
+- never brings back a history that was replaced where the copy is kept: a
+  place that still holds it moves to the new one, and one that saved
+  something of its own on it does nothing and says what it saved;
 - where two places changed the same lines, has the copy's main line stand:
   over what is here when the main line is brought in, and over a branch
   that waited beside it when that branch is, with both versions of a
   record kept in the record;
 - brings back together a copy whose history was split before, between the
   branch its remote starts from and a main branch made later;
-- says so when the remote cannot be reached, and loses nothing.
+- says so when the remote cannot be reached, and loses nothing;
+- takes no rename for a removal: a record each place renamed its own way
+  is kept under both names, as each place committed it, and a record added
+  to a folder the other place renamed is kept in the folder's new place,
+  while a record one place removed and the other changed or renamed stays
+  removed;
+- goes by a branch's own name beside a tag of that name, and keeps a place
+  that is on no branch in step like any other;
+- says nothing of this place's is unsent when all that the main branch
+  lacks is on another place's branch, and sends what is committed to this
+  place's own branch while files that are not committed stand in the way;
+- inside a larger repository, stands aside: it fetches, brings together
+  and sends nothing, and changes nothing of that repository's.
+
+Setup refuses a folder that is inside a larger repository, and writes
+nothing there. It commits only what it wrote, and says so when what it
+committed could not be sent. A folder begun by
+itself is joined to a repository that was begun with a page or two, and
+to no repository that holds more. An address that only looks like one on
+GitHub is not taken for one. On a machine where git has been told no
+name, a place that comes to the copy later is given the person's too.
 
 The checkup (skills/system-checkup/scripts/checkup.py) finds commits that
 were sent to a branch of their own and are not on the main one, and finds
-nothing where all is on it, or where a commit has only not been sent yet.
+nothing where all is on it, where a commit has only not been sent yet, or
+where the copy is a folder inside a larger repository. There it lists as
+unsaved work only what is under the copy's own folder.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -199,6 +229,28 @@ class World:
         self.git(folder, "commit", "-q", "-m", f"houseplants: {text}\n\nSkill: plain-text-records\n\n{NAMES}")
         return self.git(folder, "rev-parse", "HEAD")
 
+    def write(self, folder: Path, shown: str, text: str, about: str) -> str:
+        """Keep a made-up file at a path of its own, in one commit."""
+        (folder / shown).parent.mkdir(parents=True, exist_ok=True)
+        (folder / shown).write_text(text, encoding="utf-8")
+        self.git(folder, "add", "--", shown)
+        self.git(folder, "commit", "-q", "-m", f"{about}\n\nSkill: plain-text-records\n\n{NAMES}")
+        return self.git(folder, "rev-parse", "HEAD")
+
+    def files(self, kept: Path, branch: str = "main") -> set[str]:
+        """Every file a branch holds where the copy is kept."""
+        return set(self.git(kept, "ls-tree", "-r", "--name-only", branch).splitlines())
+
+    def refuses_main(self, kept: Path, refuses: bool = True) -> None:
+        """Have a made-up remote take no change to its main branch, or take them again."""
+        hook = kept / "hooks" / "pre-receive"
+        hook.parent.mkdir(exist_ok=True)
+        if refuses:
+            hook.write_text(REFUSE_MAIN, encoding="utf-8")
+            hook.chmod(0o755)
+        elif hook.exists():
+            hook.unlink()
+
     def has(self, folder: Path, name: str) -> bool:
         return (folder / "records" / "interests" / "houseplants" / "plants" / f"{name}.md").is_file()
 
@@ -242,6 +294,17 @@ def centered(base: Path) -> Path:
             (copy / shown).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(TOP / shown, copy / shown)
     return copy
+
+
+def a_copy(world: World, name: str, branch: str | None = "session/one") -> tuple[Path, Path]:
+    """A made-up copy, set up beside the plugin from a first place and sent
+    to where it is kept."""
+    kept = world.kept("github", name)
+    first = world.place(f"{name}-one", kept, branch)
+    code, said, err = world.run(SETUP, first, "start", *BESIDE)
+    if code != 0 or said.get("committed") is not True or (said.get("sent") or {}).get("pushed") is not True:
+        raise RuntimeError(f"{name}: a made-up copy could not be set up and sent: {err[:160]}")
+    return kept, first
 
 
 def version() -> str:
@@ -347,7 +410,7 @@ def setup_inside_kept(world: World, plain: Path) -> None:
     world.git(seed, "add", "-A")
     world.git(seed, "commit", "-q", "-m", "Copy of Centered")
     world.git(seed, "remote", "add", "origin", str(kept))
-    world.git(seed, "push", "-q", "origin", "main")
+    world.git(seed, "push", "-q", "origin", "main", "main:refs/heads/core/released")
     world.git(seed, "checkout", "-q", "-b", "core/not-released-yet")
     (seed / "a-change-of-centered.md").write_text("# A change that is not released\n", encoding="utf-8")
     world.git(seed, "add", "a-change-of-centered.md")
@@ -364,8 +427,10 @@ def setup_inside_kept(world: World, plain: Path) -> None:
     check_setup_commit(world, "a copy of the template kept on GitHub", place, ["copy: set up"])
     pulled = world.sync(place, "pull", place / INSIDE["sync"])
     expect(pulled == {"branch": "session/template", "other_branch": "main"}
-           and not (place / "a-change-of-centered.md").exists(),
-           f"a branch of Centered's that came along with the copy: it was brought into the records: {pulled}")
+           and not (place / "a-change-of-centered.md").exists()
+           and {"core/released", "core/not-released-yet"} <= set(world.branches(kept)),
+           f"a branch of Centered's that came along with the copy: it was brought into the records, or removed "
+           f"from where the copy is kept: {pulled} {sorted(world.branches(kept))}")
 
 
 def setup_beside(world: World) -> tuple[Path, Path]:
@@ -526,8 +591,9 @@ def keeping_in_step(world: World, kept: Path, first: Path) -> None:
     world.git(apart, "commit", "-q", "-m", "Something else kept in the same repository")
     world.git(apart, "push", "-q", "origin", "pages")
     pulled = world.sync(first, "pull")
-    expect(not (first / "index.md").exists() and "also_from" not in pulled and "uncommitted" not in pulled,
-           f"a branch with another history: it was brought into the copy, or stood in the way: {pulled}")
+    expect(not (first / "index.md").exists() and "also_from" not in pulled and "uncommitted" not in pulled
+           and "pages" in world.branches(kept) and "pages" not in pulled.get("tidied", []),
+           f"a branch with another history: it was brought into the copy, stood in the way, or was removed: {pulled}")
 
     # The remote cannot be reached.
     away = kept.with_name("away.git")
@@ -584,6 +650,12 @@ def split_before(world: World) -> None:
     expect(sent.get("pushed") is True and there.get("main") == world.git(new, "rev-parse", "HEAD", ok=False)
            and there.get("session/old") != there.get("main"),
            f"a copy split before: a place on the old branch does not send to main: {sent}")
+    # Some remotes would let the branch they start from be removed. It stays all the same.
+    world.git(kept, "config", "receive.denyDeleteCurrent", "ignore")
+    pulled = world.sync(later, "pull")
+    expect("session/old" in world.branches(kept) and "tidied" not in pulled and world.has(later, "ash"),
+           f"a copy split before: the branch its repository starts from was removed, though main holds all of it: "
+           f"{pulled}")
 
 
 def elsewhere(world: World) -> None:
@@ -632,6 +704,462 @@ def elsewhere(world: World) -> None:
            f"alone: {sorted(world.branches(kept))}")
 
 
+def renamed(world: World) -> None:
+    """A record, or the folder it is in, renamed in one place while another
+    place does something to the same record or folder. Git can put such a
+    file in one place only, and that is not a removal."""
+    people, plants = "records/personhood/people", "records/interests/houseplants"
+    kept, one = a_copy(world, "renamed")
+    body = "---\nname: Sam\n---\n\n# Sam\n\n" + "".join(f"- A thing about Sam, number {n}.\n" for n in range(1, 12))
+    world.write(one, f"{people}/sam.md", body, "people: Sam")
+    for name in ("fern", "moss", "sage"):
+        world.write(one, f"{plants}/plants/{name}.md", f"---\nname: {name}\n---\n\n# {name}\n\nOn the sill.\n",
+                    f"houseplants: {name}")
+    world.sync(one, "push")
+    two = world.place("renamed-two", kept, "session/two")
+    world.sync(two, "pull")
+
+    # Each place gives one record a fuller name of its own, and adds a line to it.
+    for place, name, line in ((one, "sam-jones", "- Loves walnut cake.\n"), (two, "samantha-jones", "- Has a dog.\n")):
+        world.git(place, "mv", f"{people}/sam.md", f"{people}/{name}.md")
+        (place / people / f"{name}.md").write_text(body.replace("name: Sam", f"name: {name}") + line, encoding="utf-8")
+        world.git(place, "commit", "-q", "-am", f"people: a fuller name\n\nSkill: people\n\n{NAMES}")
+    world.sync(one, "push")
+    said = world.sync(two, "push")
+    both = [f"{people}/sam-jones.md", f"{people}/samantha-jones.md"]
+    held = {shown: (two / shown).read_text(encoding="utf-8") if (two / shown).is_file() else "" for shown in both}
+    expect(sorted(said.get("kept_renamed", [])) == both and "stayed_removed" not in said and said.get("pushed") is True,
+           f"a record renamed two ways: it is not kept under both names, and said so: {said}")
+    expect("walnut cake" in held[both[0]] and "name: sam-jones" in held[both[0]] and "Has a dog" in held[both[1]]
+           and "name: samantha-jones" in held[both[1]],
+           "a record renamed two ways: each name does not hold what its own place committed")
+    expect(not any(mark in text for text in held.values() for mark in ("<<<<<<<", ">>>>>>>")),
+           "a record renamed two ways: a file was left holding git's conflict markers")
+    expect(set(both) <= world.files(kept) and f"{people}/sam.md" not in world.files(kept)
+           and world.git(two, "status", "--porcelain") == "",
+           "a record renamed two ways: both names did not reach the main branch, or the place was left unsettled")
+
+    # One place renames a folder, and the other keeps a new record in it under
+    # its old name. First the place that added brings the two together, then,
+    # with another folder name, the place that renamed.
+    world.sync(one, "pull")
+    for renamer, adder, old, new, plant in ((one, two, "houseplants", "plants", "ivy"), (two, one, "plants", "green", "orchid")):
+        world.git(renamer, "mv", f"records/interests/{old}", f"records/interests/{new}")
+        world.git(renamer, "commit", "-q", "-m", f"plants: another name for the folder\n\nSkill: plain-text-records\n\n{NAMES}")
+        world.write(adder, f"records/interests/{old}/plants/{plant}.md", f"---\nname: {plant}\n---\n\n# {plant}\n",
+                    f"houseplants: {plant}")
+        first, last = (renamer, adder) if plant == "ivy" else (adder, renamer)
+        world.sync(first, "push")
+        said = world.sync(last, "push")
+        now = f"records/interests/{new}/plants/{plant}.md"
+        expect(said.get("kept_renamed") == [now] and "stayed_removed" not in said and (last / now).is_file()
+               and f"name: {plant}" in (last / now).read_text(encoding="utf-8"),
+               f"a record added to a folder the other place renamed ({plant}): it is not kept in the folder's new "
+               f"place: {said}")
+        expect({now, f"records/interests/{new}/plants/fern.md"} <= world.files(kept)
+               and not any(shown.startswith(f"records/interests/{old}/") for shown in world.files(kept)),
+               f"a record added to a folder the other place renamed ({plant}): the main branch does not hold the "
+               "folder under its new name, with the new record in it")
+        world.sync(first, "pull")
+
+    # A removal still stands against a change, and against a rename.
+    world.git(one, "rm", "-q", "records/interests/green/plants/fern.md")
+    world.git(one, "commit", "-q", "-m", f"houseplants: the fern is gone\n\nSkill: plain-text-records\n\n{NAMES}")
+    world.git(one, "rm", "-q", "records/interests/green/plants/moss.md")
+    world.git(one, "commit", "-q", "-m", f"houseplants: the moss is gone\n\nSkill: plain-text-records\n\n{NAMES}")
+    world.write(two, "records/interests/green/plants/fern.md", "---\nname: fern\n---\n\n# fern\n\nRepotted.\n",
+                "houseplants: the fern is repotted")
+    world.git(two, "mv", "records/interests/green/plants/moss.md", "records/interests/green/plants/cushion-moss.md")
+    world.git(two, "commit", "-q", "-m", f"houseplants: the moss by its name\n\nSkill: plain-text-records\n\n{NAMES}")
+    world.sync(one, "push")
+    said = world.sync(two, "push")
+    gone = ["records/interests/green/plants/cushion-moss.md", "records/interests/green/plants/fern.md"]
+    expect(sorted(said.get("stayed_removed", [])) == gone and "kept_renamed" not in said
+           and not any((two / shown).exists() for shown in gone) and not set(gone) & world.files(kept),
+           f"a record one place removed and the other changed or renamed: it did not stay removed: {said}")
+
+
+MOVES_ON = """#!/bin/sh
+# Stands for a place that sends more to its own branch at the very moment
+# another place sends to main: once main has moved, so has that branch.
+while read old new ref; do
+  if [ "$ref" = "refs/heads/main" ] && git rev-parse -q --verify refs/held/more >/dev/null; then
+    git update-ref refs/heads/session/one "$(git rev-parse refs/held/more)"
+    git update-ref -d refs/held/more
+  fi
+done
+"""
+
+
+def tidied(world: World) -> None:
+    """A branch that waited beside the main branch is removed from where the
+    copy is kept once the main branch holds all of it, so that nothing the
+    person later erases from the history can come back from it."""
+    kept, one = a_copy(world, "tidied")
+    laptop = world.place("tidied-laptop", kept)
+    # A setting of the person's own for git, which hides what a first commit changed.
+    world.git(laptop, "config", "log.showRoot", "false")
+    world.sync(laptop, "pull")
+
+    # A place that may send only to its own branch keeps a record of someone.
+    world.refuses_main(kept)
+    alex = "records/personhood/people/alex-kim.md"
+    world.write(one, alex, "---\nname: Alex Kim\n---\n\n# Alex Kim\n", "people: Alex")
+    said = world.sync(one, "push")
+    expect(said.get("waiting_for_main") == 1 and "session/one" in world.branches(kept) and "tidied" not in said,
+           f"a branch that waits: {said}")
+    world.refuses_main(kept, False)
+
+    # A place that may send to main brings it in, sends it there, and removes the branch that waited.
+    before = world.git(laptop, "rev-parse", "HEAD")
+    said = world.sync(laptop, "pull")
+    head = world.git(laptop, "rev-parse", "HEAD")
+    expect(said.get("also_from") == ["session/one"] and said.get("pushed") is True
+           and said.get("tidied") == ["session/one"] and world.branches(kept) == {"main": head}
+           and alex in world.files(kept) and world.git(laptop, "for-each-ref", "refs/remotes/origin/session") == "",
+           f"a branch that waited, once main holds all of it: it was not removed from where the copy is kept: {said} "
+           f"{sorted(world.branches(kept))}")
+
+    # Two more places hold the copy as it now is. One of them saves something it has not sent yet.
+    desk, shed = world.place("tidied-desk", kept), world.place("tidied-shed", kept)
+    for place in (desk, shed):
+        world.sync(place, "pull")
+    kept_there = world.save(shed, "ivy", "Ivy")
+
+    # The person has it erased from the history: by hand, in the one way history is ever rewritten.
+    world.git(laptop, "reset", "-q", "--hard", before)
+    world.git(laptop, "push", "-q", "--force", "origin", "HEAD:refs/heads/main")
+    said = world.sync(laptop, "pull")
+    expect(not (laptop / alex).exists() and alex not in world.files(kept) and "also_from" not in said
+           and world.branches(kept) == {"main": before},
+           f"something erased from the history: it came back from a branch that had waited: {said}")
+
+    # A place that still holds the old history lets go of it, and brings nothing back.
+    said = world.sync(desk, "pull")
+    expect(said == {"branch": "main", "replaced": True} and not (desk / alex).exists()
+           and world.git(desk, "rev-parse", "HEAD") == before and world.branches(kept) == {"main": before},
+           f"something erased from the history: a place that still held it brought it back, or did not move to "
+           f"the new history: {said}")
+    # One that saved something of its own on the old history does nothing, and says what it saved.
+    said = world.sync(shed, "push")
+    expect(said.get("replaced") is True and len(said.get("kept_here", [])) == 1
+           and kept_there.startswith(said["kept_here"][0]) and "pushed" not in said and "waiting_to_push" not in said
+           and world.git(shed, "rev-parse", "HEAD") == kept_there and world.branches(kept) == {"main": before},
+           f"something erased from the history: a place with something of its own on the old history sent it "
+           f"back, or does not say what it saved there: {said}")
+    # Carried over as the page says, it reaches main, and what was erased does not.
+    world.git(shed, "reset", "-q", "--keep", "refs/remotes/origin/main")
+    world.git(shed, "cherry-pick", *said.get("kept_here", []))
+    said = world.sync(shed, "push")
+    expect(said == {"branch": "main", "pushed": True} and world.has(shed, "ivy") and not (shed / alex).exists()
+           and alex not in world.files(kept),
+           f"something erased from the history: what a place saved since could not be carried over: {said}")
+    world.sync(laptop, "pull")
+
+    # A branch that is sent more while this place looks is left as it is: only what was seen is removed.
+    world.sync(one, "pull")
+    world.refuses_main(kept)
+    world.save(one, "fern", "Fern")
+    world.sync(one, "push")
+    more = world.save(one, "moss", "Moss")
+    world.git(one, "push", "-q", "origin", "HEAD:refs/held/more")
+    world.refuses_main(kept, False)
+    hook = kept / "hooks" / "post-receive"
+    hook.write_text(MOVES_ON, encoding="utf-8")
+    hook.chmod(0o755)
+    said = world.sync(laptop, "pull")
+    hook.unlink()
+    expect(said.get("also_from") == ["session/one"] and said.get("pushed") is True and "tidied" not in said
+           and world.branches(kept).get("session/one") == more and world.has(laptop, "fern")
+           and not world.has(laptop, "moss"),
+           f"a branch sent more while another place looked: it was removed, or not left as it was: {said}")
+    said = world.sync(laptop, "pull")
+    expect(said.get("tidied") == ["session/one"] and world.has(laptop, "moss")
+           and world.branches(kept) == {"main": world.git(laptop, "rev-parse", "HEAD")},
+           f"a branch sent more while another place looked: the next look did not bring the rest in and remove it: "
+           f"{said}")
+
+    # A place that may not send to main removes nothing, and neither does a send with nothing fetched.
+    world.refuses_main(kept)
+    world.sync(one, "pull")
+    world.save(one, "sage", "Sage")
+    said = world.sync(one, "push")
+    said = world.sync(one, "pull")
+    expect("tidied" not in said and "session/one" in world.branches(kept),
+           f"a place that may not send to main: it removed a branch from where the copy is kept: {said}")
+    world.refuses_main(kept, False)
+
+
+def odd_places(world: World) -> None:
+    """Places that are not on a branch of the usual kind, and a remote that
+    will take nothing on its main branch."""
+    kept, one = a_copy(world, "odd")
+
+    # A branch that shares its name with a tag, which git's short names tell apart as heads/NAME.
+    tagged = world.place("odd-tagged", kept, "v1")
+    world.git(tagged, "tag", "v1")
+    head = world.save(tagged, "fern", "Fern")
+    said = world.sync(tagged, "push")
+    expect(said == {"branch": "v1", "other_branch": "main", "pushed": True} and world.branches(kept) == {"main": head},
+           f"a branch named as a tag is: what was saved there did not go to main under the branch's own name: {said}")
+
+    # A place on no branch at all, where an app checked out a commit by itself.
+    loose = world.place("odd-loose", kept)
+    world.git(loose, "checkout", "-q", "--detach")
+    world.save(one, "ivy", "Ivy")
+    world.sync(one, "push")
+    said = world.sync(loose, "pull")
+    expect("branch" not in said and said.get("pulled") == 2 and world.has(loose, "ivy"),
+           f"a place on no branch: it did not bring in what the main branch has: {said}")
+    head = world.save(loose, "moss", "Moss")
+    said = world.sync(loose, "push")
+    expect(said.get("pushed") is True and world.branches(kept) == {"main": head}
+           and world.git(loose, "symbolic-ref", "--quiet", "HEAD", ok=False) == "",
+           f"a place on no branch: what it saved did not go to main, or it was put on a branch: {said}")
+    world.refuses_main(kept)
+    world.save(loose, "sage", "Sage")
+    said = world.sync(loose, "push")
+    expect(said.get("pushed") is False and said.get("waiting_to_push") == 1 and "waiting_for_main" not in said
+           and world.branches(kept) == {"main": head},
+           f"a place on no branch, where the remote will not take main: it does not say what is waiting: {said}")
+    world.refuses_main(kept, False)
+    world.sync(loose, "push")
+
+    # All that the main branch lacks is on another place's own branch: nothing of this place's waits.
+    world.sync(one, "pull")
+    world.refuses_main(kept)
+    world.save(one, "orchid", "Orchid")
+    said = world.sync(one, "push")
+    expect(said.get("waiting_for_main") == 1, f"a remote that will not take main: {said}")
+    plain = world.place("odd-plain", kept)
+    said = world.sync(plain, "pull")
+    expect(said.get("also_from") == ["session/one"] and world.has(plain, "orchid") and "pushed" not in said
+           and "waiting_to_push" not in said and said.get("waiting_for_main") == 1,
+           f"a place that only brought in another's branch, where the remote will not take main: it says something "
+           f"of its own could not be sent: {said}")
+    world.refuses_main(kept, False)
+    said = world.sync(plain, "push")
+    expect(said.get("pushed") is True and "waiting_for_main" not in said
+           and world.branches(kept).get("main") == world.git(plain, "rev-parse", "HEAD"),
+           f"once the remote takes main again, what waited beside it did not go there: {said}")
+
+    # Files not committed stand in the way of bringing two places together:
+    # what is committed here is sent to this place's own branch meanwhile.
+    two = world.place("odd-two", kept, "session/two")
+    world.sync(two, "pull")
+    world.save(one, "sorrel", "Sorrel")
+    world.sync(one, "pull")
+    world.sync(one, "push")
+    main = world.branches(kept)["main"]
+    world.save(two, "thyme", "Thyme")
+    page = two / "records" / "interests" / "houseplants" / "plants" / "fern.md"
+    page.write_text(page.read_text(encoding="utf-8") + "\nhalf a line\n", encoding="utf-8")
+    said = world.sync(two, "push")
+    expect(said.get("uncommitted") == ["records/interests/houseplants/plants/fern.md"] and "waiting_to_push" not in said
+           and "half a line" in page.read_text(encoding="utf-8")
+           and world.branches(kept).get("session/two") == world.git(two, "rev-parse", "HEAD")
+           and world.branches(kept)["main"] == main,
+           f"files not committed in the way: what was committed was not sent to the place's own branch, or "
+           f"something else was touched: {said}")
+    world.git(two, "commit", "-q", "-am", f"houseplants: the fern\n\nSkill: plain-text-records\n\n{NAMES}")
+    said = world.sync(two, "push")
+    expect(said.get("pushed") is True and world.branches(kept)["main"] == world.git(two, "rev-parse", "HEAD")
+           and world.has(two, "sorrel"),
+           f"once the files are committed, the two places were not brought together on main: {said}")
+
+
+def inside_larger(world: World, plain: Path) -> None:
+    """A folder inside a larger repository: a project's, on a branch of
+    unfinished work, with other people's branches beside it and something
+    staged. None of that is the copy's, and whoever shares the project could
+    read what was kept there. Setup refuses the folder, and in a copy kept
+    that way from before, nothing of the repository's is touched."""
+    kept = world.kept("github", "a-project")
+    outer = world.base / "a-project"
+    outer.mkdir()
+    world.git(outer, "init", "-q", "-b", "main")
+    world.git(outer, "remote", "add", "origin", str(kept))
+    (outer / "plan.md").write_text("# The plan\n", encoding="utf-8")
+    world.git(outer, "add", "plan.md")
+    world.git(outer, "commit", "-q", "-m", "The plan")
+    world.git(outer, "push", "-q", "origin", "main")
+    world.git(outer, "checkout", "-q", "-b", "work/unfinished")
+    (outer / "draft.md").write_text("Half done.\n", encoding="utf-8")
+    world.git(outer, "add", "draft.md")
+    world.git(outer, "commit", "-q", "-m", "A draft")
+    world.git(outer, "push", "-q", "origin", "work/unfinished")
+    (outer / "staged.md").write_text("Staged for the project, and not the copy's.\n", encoding="utf-8")
+    world.git(outer, "add", "staged.md")
+    head, there = world.git(outer, "rev-parse", "HEAD"), world.branches(kept)
+
+    def untouched() -> bool:
+        """The project is as it was: its branch, what is staged, its remote, its hooks and its settings."""
+        return world.git(outer, "rev-parse", "HEAD") == head and world.branches(kept) == there \
+            and world.git(outer, "status", "--porcelain", "--", "staged.md") == "A  staged.md" \
+            and world.git(outer, "config", "--get", "core.hooksPath", ok=False) == "" \
+            and not (outer / ".git" / "hooks" / "pre-commit").exists()
+
+    # Setup refuses a folder there, and writes nothing.
+    copy = outer / "life"
+    shutil.copytree(plain, copy)
+    held = sorted(path.relative_to(copy).as_posix() for path in copy.rglob("*") if path.is_file())
+    _, found, _ = world.run(copy / INSIDE["setup"], copy, "look")
+    code, step, _ = world.run(copy / INSIDE["setup"], copy, "ask", "--attested")
+    expect(found.get("inside") is True and code == 5 and step.get("step") == "stop"
+           and "inside a larger repository" in step.get("why_not", ""),
+           f"a folder inside a larger repository: setup does not say so and stop: {found.get('inside')} {code} "
+           f"{step.get('step')}")
+    for words in (["start", *INSIDE_ANSWERS], ["try"]):
+        code, said, err = world.run(copy / INSIDE["setup"], copy, *words)
+        expect(code == 5 and not said and "inside a larger repository" in err,
+               f"a folder inside a larger repository: setup did not refuse to {words[0]} there: {code} {err[:120]}")
+    expect(held == sorted(path.relative_to(copy).as_posix() for path in copy.rglob("*") if path.is_file())
+           and untouched(),
+           "a folder inside a larger repository: setup wrote something there, or touched the project")
+
+    # A copy kept this way from before setup refused it.
+    made = world.base / "made-before"
+    shutil.copytree(plain, made)
+    code, _, err = world.run(made / INSIDE["setup"], made, "start", *INSIDE_ANSWERS, "--no-commit")
+    if code != 0:
+        raise RuntimeError(f"a copy from before could not be set up: {err[:160]}")
+    old = outer / "old-life"
+    shutil.copytree(made, old, ignore=shutil.ignore_patterns(".git"))
+    world.git(outer, "add", "--", "old-life")
+    world.git(outer, "commit", "-q", "-m", "A copy set up here before", "--", "old-life")
+    world.git(outer, "push", "-q", "origin", "work/unfinished")
+    head, there = world.git(outer, "rev-parse", "HEAD"), world.branches(kept)
+    sync = old / INSIDE["sync"]
+
+    # Someone else works in the project meanwhile: on the same branch, and on one of their own.
+    other = world.base / "a-colleague"
+    world.git(world.base, "clone", "-q", "-b", "work/unfinished", str(kept), str(other))
+    (other / "draft.md").write_text("Half done.\n\nAnd a little more.\n", encoding="utf-8")
+    world.git(other, "commit", "-q", "-am", "A little more of the draft")
+    world.git(other, "push", "-q", "origin", "work/unfinished")
+    world.git(other, "checkout", "-q", "-b", "work/colleague")
+    (other / "theirs.md").write_text("Someone else's unfinished work.\n", encoding="utf-8")
+    world.git(other, "add", "theirs.md")
+    world.git(other, "commit", "-q", "-m", "Someone else's work")
+    world.git(other, "push", "-q", "origin", "work/colleague")
+    there = world.branches(kept)
+
+    said = world.sync(old, "pull", sync)
+    expect(said == {"inside": True} and untouched() and not (outer / "theirs.md").exists()
+           and "a little more" not in (outer / "draft.md").read_text(encoding="utf-8"),
+           f"a copy inside a larger repository: keeping in step did something to the project: {said}")
+    fern = "records/interests/houseplants/plants/fern.md"
+    (old / fern).parent.mkdir(parents=True, exist_ok=True)
+    (old / fern).write_text("---\nname: Fern\n---\n\n# Fern\n", encoding="utf-8")
+    world.git(old, "add", "--", fern)
+    world.git(old, "commit", "-q", "-m", f"houseplants: Fern\n\nSkill: plain-text-records\n\n{NAMES}", "--", fern)
+    head = world.git(outer, "rev-parse", "HEAD")
+    said = world.sync(old, "push", sync)
+    expect(said == {"inside": True} and untouched(),
+           f"a copy inside a larger repository: what was saved was sent, or the project was touched: {said}")
+
+    # The checkup takes neither the project's branches nor its files for the copy's.
+    (outer / "app.md").write_text("The project's own unfinished file.\n", encoding="utf-8")
+    moss = "records/interests/houseplants/plants/moss.md"
+    (old / moss).write_text("---\nname: Moss\n---\n\n# Moss\n", encoding="utf-8")
+    _, printed, _ = world.run(CHECKUP, old)
+    unsaved = sorted(fault.get("path") for fault in printed.get("faults", []) if fault.get("check") == "uncommitted")
+    expect(unsaved == [moss] and not world.off_main(old),
+           f"a copy inside a larger repository: the checkup takes the project's files or branches for the copy's: "
+           f"{unsaved} {world.off_main(old)}")
+
+
+def only_its_own(world: World) -> None:
+    """Setup's commit holds what setup wrote, and nothing else that was staged."""
+    kept = world.kept("github", "staged-before")
+    folder = world.place("staged-before", kept)
+    (folder / "README.md").write_text("# Mine, and not finished\n", encoding="utf-8")
+    world.git(folder, "add", "README.md")
+    code, said, err = world.run(SETUP, folder, "start", *BESIDE)
+    held = world.git(folder, "show", "--name-only", "--format=", "HEAD", ok=False).splitlines()
+    expect(code == 0 and said.get("committed") is True and "manifest.json" in held and "README.md" not in held
+           and world.git(folder, "status", "--porcelain", "--", "README.md") == "A  README.md",
+           f"something staged before setup: it went into setup's commit, or is no longer staged: {held[:6]} "
+           f"{err[:120]}")
+
+
+def not_sent(world: World, plain: Path) -> None:
+    """Setup says so when what it committed could not be sent on."""
+    copy = world.base / "cannot-send"
+    shutil.copytree(plain, copy)
+    # It prints something that reads as sent, and ends as a script that failed does.
+    (copy / INSIDE["sync"]).write_text("import sys\nprint('{\"pushed\": true}')\n"
+                                       "print('this made-up script cannot send', file=sys.stderr)\nsys.exit(2)\n",
+                                       encoding="utf-8")
+    world.git(copy, "init", "-q", "-b", "main")
+    world.git(copy, "remote", "add", "origin", str(world.kept("github", "cannot-send")))
+    code, said, err = world.run(copy / INSIDE["setup"], copy, "start", *INSIDE_ANSWERS)
+    expect(code == 0 and said.get("committed") is True and "sent" not in said
+           and said.get("send_problem") == "this made-up script cannot send" and "send_problem" in said.get("then", ""),
+           f"a send that could not be made: setup does not say so: sent {said.get('sent')!r}, "
+           f"send_problem {said.get('send_problem')!r}, then {said.get('then')!r} {err[:120]}")
+
+
+def begun_apart(world: World) -> None:
+    """A folder begun by itself, with git init, for a repository that was
+    begun too: with a page or two, as a host offers to, or with more."""
+    kept = world.kept("github", "begun-with-a-readme")
+    seed = world.base / "a-readme"
+    seed.mkdir()
+    world.git(seed, "init", "-q", "-b", "main")
+    (seed / "README.md").write_text("# My records\n", encoding="utf-8")
+    (seed / ".gitignore").write_text(".DS_Store\n", encoding="utf-8")
+    world.git(seed, "add", "-A")
+    world.git(seed, "commit", "-q", "-m", "Initial commit")
+    world.git(seed, "push", "-q", str(kept), "main")
+    folder = world.base / "begun-apart"
+    folder.mkdir()
+    world.git(folder, "init", "-q", "-b", "main")
+    world.git(folder, "remote", "add", "origin", str(kept))
+    code, said, err = world.run(SETUP, folder, "start", *BESIDE)
+    sent = said.get("sent") or {}
+    expect(code == 0 and said.get("committed") is True and sent.get("pushed") is True and "uncommitted" not in sent
+           and {"README.md", ".gitignore", "manifest.json", "settings.md"} <= world.files(kept)
+           and (folder / "README.md").is_file() and world.git(folder, "status", "--porcelain") == "",
+           f"a repository begun with a page of its own: the copy was not joined to it and sent: {sent} "
+           f"{said.get('send_problem', '')} {err[:120]}")
+    world.save(folder, "fern", "Fern")
+    said = world.sync(folder, "push")
+    expect(said == {"branch": "main", "pushed": True}, f"a repository begun with a page of its own: {said}")
+
+    # A repository that holds more than that is another history: nothing is joined, and it is said plainly.
+    kept = world.kept("github", "begun-with-a-project")
+    (seed / "plan.md").write_text("# A project of its own\n", encoding="utf-8")
+    world.git(seed, "add", "-A")
+    world.git(seed, "commit", "-q", "-m", "A project")
+    world.git(seed, "push", "-q", str(kept), "main")
+    there = world.branches(kept)
+    folder = world.base / "begun-apart-from-a-project"
+    folder.mkdir()
+    world.git(folder, "init", "-q", "-b", "main")
+    world.git(folder, "remote", "add", "origin", str(kept))
+    code, said, err = world.run(SETUP, folder, "start", *BESIDE)
+    expect(code == 0 and said.get("committed") is True and "sent" not in said
+           and "did not begin from this copy" in said.get("send_problem", "") and world.branches(kept) == there
+           and not (folder / "plan.md").exists() and world.git(folder, "status", "--porcelain") == "",
+           f"a repository that holds something else: setup joined the copy to it, or did not say why it could not "
+           f"send: {said.get('sent')} {said.get('send_problem')!r}")
+    code, said, err = world.run(SYNC, folder, "pull")
+    expect(code == 2 and not said and "did not begin from this copy" in err and world.branches(kept) == there,
+           f"a repository that holds something else: keeping in step did not stop and say so: {code} {said} {err[:160]}")
+
+    # An address that only looks like one on GitHub is not looked up there.
+    # It is a folder on this machine, so that no test asks anything of a host.
+    folder = world.base / "a-look-alike"
+    folder.mkdir()
+    world.git(folder, "init", "-q", "-b", "main")
+    world.git(folder, "remote", "add", "origin", str(world.base / "srv" / "notgithub.com" / "made_up" / "my-harbor.git"))
+    code, said, err = world.run(SETUP, folder, "look")
+    expect(said.get("github") is False and said.get("kind") == "unknown",
+           f"an address that only looks like GitHub's: setup took it for one there: {said.get('kind')} "
+           f"{said.get('github')}")
+
+
 def no_name_for_git(base: Path) -> None:
     """A machine where git has been told no name and no address."""
     world = World(base, told=False)
@@ -643,6 +1171,22 @@ def no_name_for_git(base: Path) -> None:
            and author == "Rowan E. Hale <>",
            f"git told no name: setup did not commit as the person, with no address: {author!r} {err[:120]} "
            f"{said.get('commit_problem', '')}")
+
+    # A place that comes to the copy later, on such a machine, can still bring two places together.
+    first = folder
+    later = world.place("told-nothing-later", kept)
+    as_them = ["-c", "user.name=Rowan E. Hale", "-c", "user.email="]
+    for place, name in ((first, "fern"), (later, "moss")):
+        page = place / "records" / "interests" / "houseplants" / "plants" / f"{name}.md"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(f"---\nname: {name}\n---\n\n# {name}\n", encoding="utf-8")
+        world.git(place, "add", "-A")
+        world.git(place, *as_them, "commit", "-q", "-m", f"houseplants: {name}\n\nSkill: plain-text-records\n\n{NAMES}")
+    world.sync(first, "push")
+    said = world.sync(later, "push")
+    expect(said.get("merged") is True and said.get("pushed") is True and "uncommitted" not in said
+           and world.has(later, "fern") and world.git(later, "log", "-1", "--format=%an <%ae>") == "Rowan E. Hale <>",
+           f"git told no name, in a place that came later: the two places were not brought together: {said}")
 
     # A commit that cannot be made is said plainly, and the files are written all the same.
     kept = world.kept("github", "cannot-commit")
@@ -664,7 +1208,8 @@ def first_send() -> None:
     for address in ("https://github.com/made_up/my-harbor.git", "git@github.com:made_up/my-harbor.git",
                     "ssh://git@github.com/made_up/my-harbor"):
         expect(sync.first_branch(address, "session/first") == "main", f"{address}: its first branch is not main")
-    for address in ("/srv/git/my-harbor.git", "https://git.example.invalid/made_up/my-harbor.git"):
+    for address in ("/srv/git/my-harbor.git", "https://git.example.invalid/made_up/my-harbor.git",
+                    "https://notgithub.com/made_up/my-harbor.git", "https://github.com.example.invalid/made_up/x.git"):
         expect(sync.first_branch(address, "session/first") == "session/first",
                f"{address}: its first branch is not the one this place is on")
 
@@ -684,6 +1229,13 @@ def main() -> int:
             keeping_in_step(world, *setup_beside(world))
             split_before(world)
             elsewhere(world)
+            renamed(world)
+            tidied(world)
+            odd_places(world)
+            inside_larger(world, plain)
+            only_its_own(world)
+            not_sent(world, plain)
+            begun_apart(world)
             no_name_for_git(base)
         except (OSError, RuntimeError, LookupError, subprocess.SubprocessError) as error:
             faults.append(f"a made-up copy could not be built or used: {type(error).__name__}: {error}")

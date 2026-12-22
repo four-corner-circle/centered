@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.31.1"
+  version: "0.31.2"
   centered-type: core
 ---
 
@@ -44,7 +44,12 @@ Where it says `"plugin": true`, Centered is installed as a plugin
 and the copy holds only the person's own files: read
 [references/when-a-plugin-carries-the-skills.md](references/when-a-plugin-carries-the-skills.md)
 now, since there records start in a private repository, in a folder of
-their own. Act on `kind`:
+their own. `"inside": true` means this folder is inside a larger
+repository, a project's or one the person keeps many things in. Never
+set up or try it there: that repository is not the copy's, and whoever
+shares it could read the records. Say so as "When you stop" says, and
+offer to set it up in a folder of its own, outside that one. Otherwise
+act on `kind`:
 
 | `kind` | What it means | What to do |
 |---|---|---|
@@ -295,7 +300,7 @@ in the copy from now on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.31.1
+Skill: centered-setup 0.31.2
 
 <their full name>, assisted by <your name>
 ```
@@ -310,7 +315,9 @@ lists the commits made.
 If the copy has a remote, `look` has just found it private, so the
 commits are sent there, by the script that sends every commit from here
 on, and `sent` is what that script printed: read it as
-`plain-text-records` says under "Keeping in step". The history goes to
+`plain-text-records` says under "Keeping in step". Where it could not
+be sent, there is no `sent`, and `send_problem` is what was said: run
+that script with `push` yourself after step 4. The history goes to
 the copy's main branch whatever branch this conversation began on, so
 leave the branch as it is: never rename it, switch to another, or merge
 by hand. The person is never asked whether to commit or to push. That

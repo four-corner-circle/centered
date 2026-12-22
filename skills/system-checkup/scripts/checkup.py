@@ -28,6 +28,8 @@ Run from anywhere inside the copy. Prints one JSON object:
 The checks:
 
     uncommitted     a file under the copy was changed or added and never committed.
+                    Where the copy is a folder inside a larger repository,
+                    only files under the copy's own folder are listed.
                     "minutes" says how long ago the file was last changed, when
                     that can be told: a run with no person present leaves alone
                     what may still be being written.
@@ -52,7 +54,9 @@ The checks:
                     would not take them from the place that saved them.
                     "main" names the main branch, and "commits" says how
                     many. Goes by what this place last saw of the remote,
-                    and asks it nothing.
+                    and asks it nothing. Not looked for where the copy is
+                    a folder inside a larger repository, whose branches
+                    are not the copy's.
     own-page        AGENTS-user.md, a page of standing instructions from before
                     they were kept beside the skills they are about
     old-page        INSTALL.md, a page Centered no longer publishes, still at the
@@ -194,8 +198,14 @@ def main() -> int:
         entry["problem"] = problem
         faults.append(entry)
 
-    for line in git(copy, "status", "--porcelain", "--untracked-files=all").splitlines():
+    # Only what is under the copy's own folder is the copy's unsaved work. A
+    # copy may be a folder inside a larger repository, from before setup
+    # refused one: git says where, and names every file from that
+    # repository's top.
+    prefix = git(copy, "rev-parse", "--show-prefix").strip()
+    for line in git(copy, "status", "--porcelain", "--untracked-files=all", "--", ".").splitlines():
         name = line[3:].strip().strip('"')
+        name = name[len(prefix):] if prefix and name.startswith(prefix) else name
         fault("uncommitted", name, "changed or added, and never committed")
         if (copy / name).is_file():
             faults[-1]["minutes"] = max(0, int((time.time() - (copy / name).stat().st_mtime) // 60))
@@ -213,9 +223,12 @@ def main() -> int:
     # send only to a branch of its own is safe there, and every place brings
     # it in, but it is not on the main branch until a place that may send
     # there does.
+    # That is so where the copy is the whole of its repository. A folder
+    # inside a larger one shares that repository's branches, which are not the
+    # copy's history, and plain-text-records stands aside there.
     remotes = git(copy, "remote").split()
     remote = "origin" if "origin" in remotes else next(iter(remotes), None)
-    if remote:
+    if remote and not prefix:
         prefix = f"refs/remotes/{remote}/"
         main = "main" if git(copy, "rev-parse", "--verify", "--quiet", prefix + "main").strip() \
             else git(copy, "symbolic-ref", "--quiet", prefix + "HEAD").strip()[len(prefix):]
