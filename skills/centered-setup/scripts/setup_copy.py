@@ -300,15 +300,16 @@ def run(args: list[str], cwd: Path) -> tuple[int, str]:
 
 
 def lists_skills(held: str | bytes) -> bool:
-    """Whether what a manifest.json holds is a copy's. Other things go by
-    that name, a browser extension's among them: one that reads as JSON and
-    lists no skills is not Centered's. One that cannot be read is taken for
-    a copy's all the same, so that a copy whose manifest is damaged is still
-    found and mended."""
+    """Whether what a manifest.json holds is a copy's list of skills. Other
+    things go by that name, a browser extension's among them, and nothing
+    in a file of that name can prove whose it is. So only one that reads as
+    a list of skills is taken for a copy's. Anything else, one that cannot
+    be read included, is something setup will not touch: where it cannot be
+    told, nothing is written."""
     try:
         found = json.loads(held)
     except ValueError:
-        return True
+        return False
     return isinstance(found, dict) and isinstance(found.get("skills"), list)
 
 
@@ -656,10 +657,14 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
         except (ValueError, AttributeError):
             accepted = False
     set_up = a_copys(root / "manifest.json")
+    # A manifest.json that is here and is not a copy's: a file of something else's, or a copy's own, damaged.
+    other = not set_up and ((root / "manifest.json").exists() or (root / "manifest.json").is_symlink())
     before = {} if set_up else {
-        "set_up_before": is_git and (kept := last_committed(root, "manifest.json")) is not None
+        # Lost is not the same as there and unreadable: only a file that is gone is put back.
+        "set_up_before": not other and is_git and (kept := last_committed(root, "manifest.json")) is not None
         and lists_skills(kept),
         "own_records": sort_records(root)[1],
+        **({"other_manifest": True} if other else {}),
         **({"others": others(root)} if plugin else {}),
         **({"inside": True} if inside else {}),
     }
@@ -730,6 +735,9 @@ APP_FOLDERS = {".claude", ".agents"}
 EDITOR_FOLDERS = {".vscode", ".idea", ".zed", ".obsidian"}
 OWN_FOLDER = ("This folder holds other things. Centered keeps a person's records in a folder of their own, "
               "so nothing of theirs is mixed with anything else or kept wherever that is. Nothing was written.")
+OTHER_MANIFEST = ("The manifest.json here does not read as a Centered copy's list of skills, and setup writes "
+                  "nothing over it. If this is the person's copy, that file is damaged: put back the one last "
+                  "committed that lists skills. If it is something else's, this is not a folder for Centered.")
 INSIDE = ("This folder is inside a larger repository. Centered keeps a person's records in a repository of their "
           "own, so nothing of theirs is mixed with anything else, or goes wherever that repository goes and to "
           "whoever shares it. Nothing was written.")
@@ -1171,13 +1179,26 @@ def commit_setup(root: Path, message: str, kept: str, paths: list[str], whole: b
         made.append(text.partition("\n")[0])
         return None
 
+    if whole and git(root, "add", "-A", "--", ".", ":(exclude)records")[0] != 0:
+        # Git would not take the folder as a whole. Each thing at its top is
+        # tried by itself, so that the one it will not take does not keep
+        # the rest of the copy out of the first commit, and is named.
+        for entry in sorted(path.name for path in root.iterdir() if path.name not in {".git", "records"}):
+            if git(root, "--literal-pathspecs", "check-ignore", "-q", "--", entry)[0] == 0:
+                continue
+            code, _, err = git(root, "--literal-pathspecs", "add", "-A", "--", entry)
+            if code != 0:
+                said.append(err or "git could not take in a file")
+                left.append(entry)
     if whole:
-        add(".", ":(exclude)records")
         # Named from here on by what is at the top of the folder: an
         # exclusion among a commit's paths would leave out everything it
         # matches, and the person's own record with it.
-        listed = git(root, "diff", "--cached", "--name-only", "--relative", "-z", "--", ".", ":(exclude)records")[1]
-        taken[:] = sorted({shown.split("/")[0] for shown in listed.split("\0") if shown})
+        # Read as git printed it, with nothing taken off either end: a name may begin with a space.
+        listed = subprocess.run(["git", "diff", "--cached", "--name-only", "--relative", "-z", "--", ".",
+                                 ":(exclude)records"], cwd=root, capture_output=True, stdin=subprocess.DEVNULL,
+                                check=False).stdout
+        taken[:] = sorted({os.fsdecode(shown).split("/")[0] for shown in listed.split(b"\0") if shown})
     for shown in paths:
         if (root / shown).exists() or git(root, "ls-files", "--error-unmatch", "--", shown)[0] == 0:
             add(shown)
@@ -1319,6 +1340,8 @@ def cannot_begin(found: dict, plugin: bool, attested: bool, here_only: bool) -> 
         return 1, SET_UP_BEFORE
     if found["set_up"]:
         return 1, "This copy is already set up."
+    if found.get("other_manifest"):
+        return 5, OTHER_MANIFEST
     if found.get("inside"):
         return 5, INSIDE
     if found.get("others"):
@@ -1485,8 +1508,8 @@ def main() -> int:
         print("skills/catalog.json was not found here.", file=sys.stderr)
         return 3
     if args.action == "settings":
-        if not (root / "settings.md").is_file():
-            print("There is no settings.md here. Nothing was changed.", file=sys.stderr)
+        if not (root / "settings.md").is_file() or not a_copys(root / "manifest.json"):
+            print("There is no settings.md of a set-up copy here. Nothing was changed.", file=sys.stderr)
             return 2
         checked = check_settings(root)
         if args.at_commit:
@@ -1496,7 +1519,7 @@ def main() -> int:
         print(json.dumps(checked, indent=2))
         return 0
     if args.action == "set":
-        if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not (root / "manifest.json").is_file():
+        if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not a_copys(root / "manifest.json"):
             print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
             return 2
         if args.setting[0] == "updates" and plugin:
@@ -1527,6 +1550,9 @@ def main() -> int:
     if args.action in ("start", "try") and found.get("set_up_before"):
         print(f"{SET_UP_BEFORE} Nothing was changed.", file=sys.stderr)
         return 1
+    if args.action in ("start", "try", "restore") and found.get("other_manifest"):
+        print(f"{OTHER_MANIFEST} Nothing was changed.", file=sys.stderr)
+        return 5
     if args.action == "try":
         if found["set_up"]:
             print("This copy is already set up. Nothing was changed.", file=sys.stderr)

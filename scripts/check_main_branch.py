@@ -75,7 +75,16 @@ Keeping in step (skills/plain-text-records/scripts/sync_copy.py):
   lacks is on another place's branch, and sends what is committed to this
   place's own branch while files that are not committed stand in the way;
 - inside a larger repository, stands aside: it fetches, brings together
-  and sends nothing, and changes nothing of that repository's.
+  and sends nothing, and changes nothing of that repository's;
+- reads rightly what git's own merge leaves behind, whatever language git
+  speaks: a merge git made and found something odd in, with nothing left
+  to settle, is concluded; one it did not make is forgotten, with
+  everything another program staged meanwhile left as it is; and one it
+  gave up for a reason of its own ends the run with git's words, and is
+  not put down to files that are not committed;
+- never reads git's markers out of a record: each place's version of a
+  file is taken from that place's own commit, so that a line of the
+  person's own that looks like a marker stays where it is.
 
 Setup refuses a folder that is inside a larger repository, and writes
 nothing there. It commits only what it wrote, and says so when what it
@@ -86,7 +95,15 @@ GitHub is not taken for one. On a machine where git has been told no
 name, a place that comes to the copy later is given the person's too.
 
 None of the three scripts takes a project for a copy because it has a
-manifest.json of its own, as a browser extension has.
+manifest.json of its own, as a browser extension has, whether or not that
+file reads as JSON. Nothing in a file of that name can prove whose it is,
+so where it does not read as a copy's list of skills nothing is done:
+setup writes nothing over it or beside it, in a folder that holds
+Centered itself too, and a copy whose own manifest is damaged is left as
+it is, with a line that says how to put it right. The commit a copy began
+with is the oldest that added a manifest.json that lists skills, so a
+repository that held something else before gives the copy none of its
+branches. A pull that takes manifest.json away still says what it brought.
 
 The checkup (skills/system-checkup/scripts/checkup.py) finds commits that
 were sent to a branch of their own and are not on the main one, and finds
@@ -975,22 +992,32 @@ def hard_to_join(world: World) -> None:
            f"{said}")
 
     # One place renames a folder, the other renames a record in it, and both change one of its lines.
+    # Each record holds lines of the person's own that look like the ones git puts between two versions: an
+    # underlined heading, and a row of a table with nothing in it yet. Each is kept as its own place committed it.
     world.sync(one, "pull")
     world.git(one, "mv", people, "records/personhood/folks")
-    (one / "records/personhood/folks/sam.md").write_text(body.replace("name: Sam", "name: Sam of the folks"),
-                                                         encoding="utf-8")
+    (one / "records/personhood/folks/sam.md").write_text(
+        body.replace("name: Sam", "name: Sam of the folks") + "\nSam of the folks\n================\n", encoding="utf-8")
     world.git(one, "commit", "-q", "-am", f"people: another name for the folder\n\nSkill: people\n\n{NAMES}")
     world.git(two, "mv", f"{people}/sam.md", f"{people}/sam-jones.md")
-    (two / people / "sam-jones.md").write_text(body.replace("name: Sam", "name: Sam Jones"), encoding="utf-8")
+    (two / people / "sam-jones.md").write_text(
+        body.replace("name: Sam", "name: Sam Jones") + "\nSam Jones\n=========\n\n|a|b|c|d|e|f|g|\n||||||||\n",
+        encoding="utf-8")
     world.git(two, "commit", "-q", "-am", f"people: a fuller name\n\nSkill: people\n\n{NAMES}")
+    theirs = world.git(one, "rev-parse", "HEAD:records/personhood/folks/sam.md")
+    mine = world.git(two, "rev-parse", f"HEAD:{people}/sam-jones.md")
     world.sync(one, "push")
     said = world.sync(two, "push")
     held = {shown: world.git(kept, "show", f"main:{shown}") for shown in world.files(kept) if "/sam" in shown}
-    expect(held and not any(mark in text for text in held.values() for mark in ("<<<<<<<", ">>>>>>>", "\n=======\n"))
+    expect(held and not any(mark in text for text in held.values() for mark in ("<<<<<<<", ">>>>>>>"))
            and any("Sam Jones" in text for text in held.values())
            and any("Sam of the folks" in text for text in held.values()),
            f"a folder renamed in one place and a record in the other: a record went to main holding git's "
            f"markers, or one place's version is in neither file: {sorted(held)} {said}")
+    expect(world.git(kept, "rev-parse", "main:records/personhood/folks/sam.md", ok=False) == theirs
+           and world.git(kept, "rev-parse", "main:records/personhood/folks/sam-jones.md", ok=False) == mine,
+           f"a folder renamed in one place and a record in the other: a record is not as its own place committed "
+           f"it, where it holds lines of the person's own that look like git's: {sorted(held)} {said}")
 
     # A setting of the person's own has git put unsaved changes away around a merge. Unsaved work stays as it is.
     world.sync(one, "pull")
@@ -1085,6 +1112,220 @@ def hard_to_join(world: World) -> None:
     expect(world.has(again, "yarrow") and said.get("pulled"),
            f"a second conversation on a place's own branch: it lacks what the first one saved there: {said}")
     world.refuses_main(kept, False)
+
+
+SPEAKS_ANOTHER_LANGUAGE = """#!/bin/sh
+# Stands for a git that speaks another language, unless it is asked for its
+# own words: what it says of a merge is then not what anyone goes by.
+for word in "$@"; do
+  if [ "$word" = "merge" ] && [ "$LC_ALL" != "C" ]; then
+    out=$(mktemp) && err=$(mktemp) || exit 1
+    REAL_GIT "$@" > "$out" 2> "$err"
+    code=$?
+    sed 's/CONFLICT/KONFLIKT/' "$out"
+    sed 's/would be overwritten by merge/wuerde ueberschrieben/' "$err" >&2
+    rm -f "$out" "$err"
+    exit $code
+  fi
+done
+exec REAL_GIT "$@"
+"""
+HOLDS_WHILE_ANOTHER_SAVES = """#!/bin/sh
+# Stands for another program that holds git's index while two places are
+# merged, and has staged a record of its own by the time it lets go.
+for word in "$@"; do
+  if [ "$word" = "--no-commit" ]; then
+    : > .git/index.lock
+    REAL_GIT "$@"
+    code=$?
+    rm -f .git/index.lock
+    REAL_GIT add -- records/personhood/people/alex-kim.md
+    exit $code
+  fi
+done
+exec REAL_GIT "$@"
+"""
+STOPS_WHILE_ANOTHER_SAVES = """#!/bin/sh
+# Stands for a git that could not begin a merge at all, because another
+# program held its index, and that program has staged a record meanwhile.
+for word in "$@"; do
+  if [ "$word" = "--no-commit" ]; then
+    REAL_GIT add -- records/personhood/people/alex-kim.md
+    echo "fatal: Unable to create '.git/index.lock': File exists." >&2
+    exit 128
+  fi
+done
+exec REAL_GIT "$@"
+"""
+CANNOT_DEEPEN = """#!/bin/sh
+# Stands for a remote that will not give the rest of a history to a place
+# that holds only the latest of it.
+for word in "$@"; do
+  if [ "$word" = "--unshallow" ]; then
+    echo "fatal: the remote end hung up unexpectedly" >&2
+    exit 128
+  fi
+done
+exec REAL_GIT "$@"
+"""
+
+
+def stand_in(world: World, text: str) -> Path:
+    """Put a made-up git in front of the real one, for as long as the file is there."""
+    wrapper = world.base / "bin" / "git"
+    wrapper.write_text(text.replace("REAL_GIT", shutil.which("git", path=world.env["PATH"]) or "git"),
+                       encoding="utf-8")
+    wrapper.chmod(0o755)
+    return wrapper
+
+
+def another_project(world: World, kept: Path, name: str) -> None:
+    """Make a repository anew where a copy was kept, with a project of another kind in it."""
+    shutil.rmtree(kept)
+    world.git(world.base, "init", "-q", "--bare", "-b", "main", str(kept))
+    seed = world.base / name
+    seed.mkdir()
+    world.git(seed, "init", "-q", "-b", "main")
+    (seed / "README.md").write_text("# Something else\n", encoding="utf-8")
+    (seed / "plan.md").write_text("# A plan of its own\n", encoding="utf-8")
+    world.git(seed, "add", "-A")
+    world.git(seed, "commit", "-q", "-m", "A project")
+    world.git(seed, "push", "-q", str(kept), "main")
+
+
+def left_by_git(world: World) -> None:
+    """What git's own merge leaves behind, read rightly: a merge it made and
+    found something odd in, one it did not make, and one it gave up."""
+    people, plants = "records/personhood/people", "records/interests/houseplants/plants"
+    garden, music = "records/interests/garden", "records/interests/music"
+    kept, one = a_copy(world, "left")
+    for name in ("fern", "moss"):
+        world.save(one, name, name.capitalize())
+    world.write(one, f"{music}/nocturne.md", "# Nocturne\n\nSlowly.\n", "music: a nocturne")
+    world.write(one, f"{music}/arabesque.md", "# Arabesque\n\nLightly.\n", "music: an arabesque")
+    world.write(one, "records/interests/reading/notes.md", "# Notes\n\nA page kept for later.\n", "reading: notes")
+    world.sync(one, "push")
+    two = world.place("left-two", kept, "session/two")
+    world.sync(two, "pull")
+
+    def under_way(folder: Path) -> bool:
+        return world.git(folder, "rev-parse", "--verify", "--quiet", "MERGE_HEAD", ok=False) != ""
+
+    # One place sorts a folder into two, and the other saves a record in the folder as it was. Git cannot tell
+    # where the record belongs, says so, and leaves nothing to settle: it has kept everything from both. That is
+    # concluded, also by a git that says it in another language.
+    for name, to in (("fern", "ferns"), ("moss", "mosses")):
+        (one / garden / to).mkdir(parents=True)
+        world.git(one, "mv", f"{plants}/{name}.md", f"{garden}/{to}/{name}.md")
+    world.git(one, "commit", "-q", "-m", f"houseplants: sorted in two\n\nSkill: plain-text-records\n\n{NAMES}")
+    world.sync(one, "push")
+    world.save(two, "sage", "Sage")
+    wrapper = stand_in(world, SPEAKS_ANOTHER_LANGUAGE)
+    code, said, err = world.run(SYNC, two, "push")
+    wrapper.unlink()
+    held = world.files(kept)
+    expect(code == 0 and said.get("merged") is True and said.get("pushed") is True and not under_way(two)
+           and {f"{garden}/ferns/fern.md", f"{garden}/mosses/moss.md"} <= held
+           and any(shown.endswith("/sage.md") for shown in held),
+           f"a folder sorted into two in one place, and a record saved in it in the other: the two were not "
+           f"brought together: {code} {said} {err[:160]}")
+    code, said, err = world.run(SYNC, two, "pull")
+    expect(code == 0 and "merged" not in said and "pulled" not in said,
+           f"a folder sorted into two: the next look found something to do again: {code} {said} {err[:160]}")
+
+    # Another program holds git's index while the two are merged, and has staged a record of its own by the time
+    # it lets go. Git merged nothing, so there is nothing to put back: what that program staged stays staged.
+    world.sync(one, "pull")
+    world.write(one, f"{garden}/rue.md", "# Rue\n", "garden: rue")
+    world.sync(one, "push")
+    mine = world.write(two, f"{garden}/mint.md", "# Mint\n", "garden: mint")
+    new = two / people / "alex-kim.md"
+    new.parent.mkdir(parents=True, exist_ok=True)
+    new.write_text("---\nname: Alex Kim\n---\n\n# Alex Kim\n", encoding="utf-8")
+    for stands_for, text in (("holds git's index while two places are merged", HOLDS_WHILE_ANOTHER_SAVES),
+                             ("held git's index, so that the merge could not begin", STOPS_WHILE_ANOTHER_SAVES)):
+        wrapper = stand_in(world, text)
+        code, said, err = world.run(SYNC, two, "pull")
+        wrapper.unlink()
+        expect(code == 2 and not said and not under_way(two) and world.git(two, "rev-parse", "HEAD") == mine
+               and new.is_file() and world.git(two, "status", "--porcelain") == f"A  {people}/alex-kim.md",
+               f"another program {stands_for}, and staged a record meanwhile: the record it staged was taken "
+               f"away, or something was made of the merge: {code} {said} {err[:160]} "
+               f"{world.git(two, 'status', '--porcelain')!r}")
+        world.git(two, "rm", "-q", "--cached", "--", f"{people}/alex-kim.md", ok=False)
+    world.git(two, "add", "--", f"{people}/alex-kim.md")
+    world.git(two, "commit", "-q", "-m", f"people: Alex Kim\n\nSkill: people\n\n{NAMES}")
+    said = world.sync(two, "pull")
+    expect(said.get("merged") is True and (two / garden / "rue.md").is_file()
+           and {f"{garden}/rue.md", f"{garden}/mint.md", f"{people}/alex-kim.md"} <= world.files(kept),
+           f"git's index held by a program that was saving: afterwards the two were not brought together: {said}")
+
+    # A record whose own lines look like the ones git puts between two versions, saved in a folder the other
+    # place renamed. Git has put nothing of its own in it, and it is kept byte for byte. The place that wrote it
+    # also gave another page that very file name elsewhere, which is not taken for it.
+    world.sync(one, "pull")
+    world.git(two, "mv", music, "records/interests/piano")
+    world.git(two, "commit", "-q", "-m", f"music: another name for the folder\n\nSkill: plain-text-records\n\n{NAMES}")
+    marked = ("# Practice\n\n<<<<<<<<<<<< louder through bar 4\nCount aloud.\n============\n"
+              ">>>>>>>>>>>> softer to the end of bar 8\n\nNext lesson is on Thursday.\n")
+    world.write(one, f"{music}/practice.md", marked, "music: practice")
+    world.git(one, "mv", "records/interests/reading/notes.md", "records/interests/reading/practice.md")
+    world.git(one, "commit", "-q", "-m", f"reading: another name for the notes\n\nSkill: plain-text-records\n\n{NAMES}")
+    wrote = world.git(one, "rev-parse", f"HEAD:{music}/practice.md")
+    world.sync(one, "push")
+    said = world.sync(two, "push")
+    expect(said.get("merged") is True
+           and world.git(kept, "rev-parse", "main:records/interests/piano/practice.md", ok=False) == wrote
+           and (two / "records/interests/piano/practice.md").read_text(encoding="utf-8") == marked,
+           f"a record with lines of its own that look like git's, saved in a folder the other place renamed: it "
+           f"is not kept as it was written: {said}")
+
+    # Git gives a merge up for a reason of its own: the other place saved a record under a name this place cannot
+    # write. That ends the run with git's words. It is not put down to files that are not committed here, though
+    # there is one, and neither that file nor anything else is touched.
+    kept, one = a_copy(world, "gave-up")
+    world.save(one, "fern", "Fern")
+    world.sync(one, "push")
+    two = world.place("gave-up-two", kept, "session/two")
+    three = world.place("gave-up-three", kept, "session/three")
+    for place in (two, three):
+        world.sync(place, "pull")
+    long = "records/interests/" + "a-very-long-name-for-a-record-" * 10 + ".md"
+    world.git(one, "update-index", "--add", "--cacheinfo",
+              f"100644,{world.git(one, 'rev-parse', 'HEAD:settings.md')},{long}")
+    world.git(one, "commit", "-q", "-m", f"interests: a long name\n\nSkill: plain-text-records\n\n{NAMES}")
+    world.git(one, "push", "-q", "origin", "HEAD:refs/heads/main")
+    mine = world.save(two, "sage", "Sage")
+    (two / "a-note-of-mine.md").write_text("Not for anyone else.\n", encoding="utf-8")
+    (three / "a-note-of-mine.md").write_text("Not for anyone else.\n", encoding="utf-8")
+    for place, was, how in ((two, mine, "bring the two together"),
+                            (three, world.git(three, "rev-parse", "HEAD"), "move up")):
+        code, said, err = world.run(SYNC, place, "pull")
+        expect(code == 2 and not said and "git merge" in err and "Traceback" not in err and not under_way(place)
+               and world.git(place, "rev-parse", "HEAD") == was and (place / "a-note-of-mine.md").is_file(),
+               f"git could not {how} for a reason of its own: the run did not end with git's words, or put it "
+               f"down to files that are not committed: {code} {said} {err[:160]}")
+
+    # A place that holds only the latest of the history, where the repository now holds another project. It
+    # fetched all there is and the two still never met: that is said as it is for any other place. Only where
+    # the rest could not be fetched is that what is said.
+    for name, text, words in (("fetched", None, "did not begin from this copy"),
+                              ("not-fetched", CANNOT_DEEPEN, "could not fetch the rest")):
+        kept, one = a_copy(world, f"thin-{name}")
+        world.save(one, "fern", "Fern")
+        world.sync(one, "push")
+        thin = world.base / f"thin-{name}-place"
+        world.git(world.base, "clone", "-q", "--depth", "1", f"file://{kept}", str(thin))
+        world.save(thin, "dill", "Dill")
+        another_project(world, kept, f"thin-{name}-project")
+        there = world.branches(kept)
+        wrapper = stand_in(world, text) if text else None
+        code, said, err = world.run(SYNC, thin, "push")
+        if wrapper:
+            wrapper.unlink()
+        expect(code == 2 and not said and words in err and world.branches(kept) == there and world.has(thin, "dill"),
+               f"a place with only the latest of the history, and a repository that now holds another project "
+               f"({name}): it was not told {words!r}: {code} {said} {err[:200]}")
 
 
 def own_page(world: World) -> None:
@@ -1328,6 +1569,22 @@ def left_out(world: World, plain: Path) -> None:
            and not any(shown.startswith(".claude/") for shown in tracked),
            f"what a rule of the copy's own keeps out of git: setup does not say what it left out: {left[:3]}")
 
+    # A name that begins with a space is taken as it is, and a folder git will not take, here a repository of
+    # the person's own with nothing committed in it, does not keep the rest of the copy out of the first commit.
+    copy = world.base / "more-at-the-top"
+    shutil.copytree(plain, copy)
+    (copy / " a note.md").write_text("A file whose name begins with a space.\n", encoding="utf-8")
+    (copy / "my-app").mkdir()
+    world.git(copy / "my-app", "init", "-q", "-b", "main")
+    (copy / "my-app" / "app.js").write_text("// not Centered's\n", encoding="utf-8")
+    code, said, err = world.run(copy / INSIDE["setup"], copy, "start", *INSIDE_ANSWERS)
+    held = [shown for shown in (" a note.md", "AGENTS.md", "manifest.json", "skills/centered-setup/SKILL.md")
+            if world.git(copy, "rev-parse", "--verify", "--quiet", f"HEAD:{shown}", ok=False)]
+    expect(code == 0 and said.get("committed") is True and said.get("left_out") == ["my-app"] and len(held) == 4,
+           f"a folder git will not take, and a name that begins with a space, at the top of the folder: the first "
+           f"commit does not hold the rest of the copy, or what was left out is not named: {code} "
+           f"{said.get('left_out')} {said.get('commit_problem', '')} {err[:120]}")
+
 
 def only_its_own(world: World) -> None:
     """Setup's commit holds what setup wrote, and nothing else that was staged."""
@@ -1482,6 +1739,133 @@ def not_a_copy(world: World) -> None:
            and world.git(folder, "config", "--get", "core.hooksPath", ok=False) == "",
            "a project with a manifest.json of its own: something of the project's was changed")
 
+    # The same where that file does not read as JSON, as a browser reads one with a comment in it: nothing in the
+    # name can prove whose it is, so nothing is done. No action of setup writes anything into the project either.
+    theirs = '// What the extension is.\n{"manifest_version": 3, "name": "A made-up extension"}\n'
+    (folder / "manifest.json").write_text(theirs, encoding="utf-8")
+    (folder / "settings.md").write_text("# Settings of the extension\n\nupdates: sometimes\n", encoding="utf-8")
+    world.git(folder, "add", "settings.md")
+    world.git(folder, "commit", "-q", "-am", "A comment, and a page about settings")
+    world.git(folder, "push", "-q", "origin", "main")
+    head, there = world.git(folder, "rev-parse", "HEAD"), world.branches(kept)
+    for script, words in ((SYNC, ["pull"]), (SYNC, ["push"]), (CHECKUP, [])):
+        code, said, err = world.run(script, folder, *words)
+        expect(code == 1 and not said and "does not read as a Centered copy's list" in err,
+               f"a project whose manifest.json does not read as JSON: {script.name} {' '.join(words)} took it for "
+               f"a copy, or said there is no such file: {code} {said} {err[:120]}")
+    _, found, _ = world.run(SETUP, folder, "look")
+    expect(found.get("set_up") is False and found.get("set_up_before") is False and found.get("other_manifest") is True,
+           f"a project whose manifest.json does not read as JSON: setup took it for a copy, or for one that lost "
+           f"its manifest: {found.get('set_up')} {found.get('set_up_before')} {found.get('other_manifest')}")
+    for words in (["ask"], ["try"], ["start", *BESIDE], ["restore", "--attested"], ["accept"], ["moved", "--attested"],
+                  ["set", "nudges", "light"], ["set", "full_name", "Alex Kim"], ["settings"]):
+        code, said, err = world.run(SETUP, folder, *words)
+        expect(code != 0 and said.get("step", "stop") == "stop"
+               and world.git(folder, "status", "--porcelain", "--untracked-files=all") == ""
+               and (folder / "manifest.json").read_text(encoding="utf-8") == theirs,
+               f"a project whose manifest.json is not a copy's: setup's {words[0]} went ahead, or wrote something "
+               f"there: {code} {world.git(folder, 'status', '--porcelain', '--untracked-files=all')!r} {err[:120]}")
+    expect(world.git(folder, "rev-parse", "HEAD") == head and world.branches(kept) == there,
+           "a project whose manifest.json does not read as JSON: something of the project's was changed")
+
+
+def other_manifests(world: World, plain: Path) -> None:
+    """A manifest.json that is not a copy's, where it could be taken for
+    one: in a folder that holds Centered itself, in a copy whose own was
+    damaged, and in the history of a repository that held something else."""
+    plants = "records/interests/houseplants/plants"
+
+    # A folder that holds Centered itself, and a file of the person's own by that name: nothing is written over it.
+    copy = world.base / "with-an-extension"
+    shutil.copytree(plain, copy)
+    theirs = '{"manifest_version": 3, "name": "A made-up extension"}\n'
+    (copy / "manifest.json").write_text(theirs, encoding="utf-8")
+    _, found, _ = world.run(copy / INSIDE["setup"], copy, "ask", "--accepted")
+    code, said, err = world.run(copy / INSIDE["setup"], copy, "start", *INSIDE_ANSWERS)
+    expect(found.get("step") == "stop" and code == 5 and not said and "writes nothing over it" in err
+           and (copy / "manifest.json").read_text(encoding="utf-8") == theirs and not (copy / "settings.md").exists(),
+           f"a folder that holds Centered itself, with a manifest.json of another kind: setup went ahead, or "
+           f"wrote over the file: {found.get('step')} {code} {err[:160]}")
+
+    # A copy whose own manifest is damaged is not taken for a copy while it is: nothing is sent, brought in or
+    # looked over, nothing is put back over the file, and the line says what is wrong with which file. Once the
+    # one last committed is put back, everything goes on, with what was saved in the meantime.
+    kept, one = a_copy(world, "damaged")
+    world.save(one, "fern", "Fern")
+    world.sync(one, "push")
+    whole = (one / "manifest.json").read_text(encoding="utf-8")
+    for damage in ("{}\n", whole[: len(whole) // 2]):
+        (one / "manifest.json").write_text(damage, encoding="utf-8")
+        mine = world.save(one, "moss", "Moss") if not world.has(one, "moss") else world.git(one, "rev-parse", "HEAD")
+        there = world.branches(kept)
+        _, found, _ = world.run(SETUP, one, "look")
+        expect(found.get("set_up") is False and found.get("set_up_before") is False
+               and found.get("other_manifest") is True,
+               f"a copy whose manifest.json is damaged: setup takes the file for one that was lost, which restore "
+               f"would put back over it: {found.get('set_up')} {found.get('set_up_before')}")
+        for script, words in ((SYNC, ["pull"]), (SYNC, ["push"]), (CHECKUP, []), (SETUP, ["restore", "--attested"]),
+                              (SETUP, ["start", *BESIDE])):
+            code, said, err = world.run(script, one, *words)
+            expect(code != 0 and not said and "does not read as a Centered copy's list" in err
+                   and (one / "manifest.json").read_text(encoding="utf-8") == damage
+                   and world.branches(kept) == there and world.git(one, "rev-parse", "HEAD") == mine,
+                   f"a copy whose manifest.json is damaged: {script.name} {words[0] if words else ''} did "
+                   f"something, or did not say which file is wrong: {code} {said} {err[:120]}")
+    world.git(one, "checkout", "-q", "HEAD", "--", "manifest.json")
+    said = world.sync(one, "push")
+    expect(said.get("pushed") is True and f"{plants}/moss.md" in world.files(kept),
+           f"a copy whose manifest.json was put back: what was saved meanwhile was not sent: {said}")
+
+    # A pull that brings in the removal of manifest.json says what it brought, and does not end as a failure:
+    # the copy has moved. The next look says it is no copy, and setup says its manifest was lost.
+    two = world.place("damaged-two", kept, "session/two")
+    world.sync(two, "pull")
+    world.git(one, "rm", "-q", "manifest.json")
+    world.git(one, "commit", "-q", "-m", f"copy: by mistake\n\nSkill: plain-text-records\n\n{NAMES}")
+    world.git(one, "push", "-q", "origin", "HEAD:refs/heads/main")
+    code, said, err = world.run(SYNC, two, "pull")
+    _, found, _ = world.run(SETUP, two, "look")
+    expect(code == 0 and said.get("pulled") == 1 and not (two / "manifest.json").exists()
+           and found.get("set_up") is False and found.get("set_up_before") is True,
+           f"a pull that takes manifest.json away: it ended as a failure, or setup does not say the file was "
+           f"lost: {code} {said} {err[:120]} {found.get('set_up_before')}")
+
+    # A repository that held a project of another kind, with a manifest.json and a branch of its own, and was
+    # emptied before a copy was set up in it. The copy began with its own setup: that project's branch did not
+    # begin from it, and is neither brought in nor removed, and the checkup counts none of its commits.
+    kept = world.kept("github", "held-something-else")
+    old = world.base / "held-something-else-before"
+    old.mkdir()
+    world.git(old, "init", "-q", "-b", "main")
+    world.git(old, "remote", "add", "origin", str(kept))
+    (old / "manifest.json").write_text(theirs, encoding="utf-8")
+    world.git(old, "add", "-A")
+    world.git(old, "commit", "-q", "-m", "An extension")
+    world.git(old, "checkout", "-q", "-b", "feature/unfinished")
+    (old / "experiment.js").write_text("// not finished\n", encoding="utf-8")
+    world.git(old, "add", "-A")
+    world.git(old, "commit", "-q", "-m", "An experiment")
+    world.git(old, "checkout", "-q", "main")
+    world.git(old, "rm", "-q", "manifest.json")
+    (old / "README.md").write_text("# For my records now\n", encoding="utf-8")
+    world.git(old, "add", "-A")
+    world.git(old, "commit", "-q", "-m", "Emptied")
+    world.git(old, "push", "-q", "origin", "main", "feature/unfinished")
+    place = world.base / "held-something-else"
+    world.git(world.base, "clone", "-q", str(kept), str(place))
+    code, said, err = world.run(SETUP, place, "start", *BESIDE)
+    world.save(place, "fern", "Fern")
+    said = world.sync(place, "push")
+    again = world.sync(place, "pull")
+    _, checked, _ = world.run(CHECKUP, place)
+    expect(code == 0 and said.get("pushed") is True and "also_from" not in {**said, **again}
+           and "tidied" not in {**said, **again} and "feature/unfinished" in world.branches(kept)
+           and not (place / "experiment.js").exists()
+           and not [fault for fault in checked.get("faults", []) if fault.get("check") == "no-skill-line"],
+           f"a repository that held something else before the copy: that project's branch was taken for one of "
+           f"the copy's, or its commits were counted as the copy's: {code} {said} {again} {err[:120]} "
+           f"{[fault.get('check') for fault in checked.get('faults', [])]}")
+
 
 def no_name_for_git(base: Path) -> None:
     """A machine where git has been told no name and no address."""
@@ -1554,6 +1938,7 @@ def main() -> int:
             elsewhere(world)
             renamed(world)
             hard_to_join(world)
+            left_by_git(world)
             own_page(world)
             tidied(world)
             odd_places(world)
@@ -1563,6 +1948,7 @@ def main() -> int:
             not_sent(world, plain)
             begun_apart(world)
             not_a_copy(world)
+            other_manifests(world, plain)
             no_name_for_git(base)
         except (OSError, RuntimeError, LookupError, subprocess.SubprocessError) as error:
             faults.append(f"a made-up copy could not be built or used: {type(error).__name__}: {error}")
