@@ -181,7 +181,8 @@ your own records never sit beside invented ones.
 
 Centered is designed to work with any AI assistant, on any device. It has
 not yet been tried on every one, so not every part can be promised
-everywhere.
+everywhere. We build and test it on Claude until version 1.0.0.
+[Support](SUPPORT.md) says what help to expect.
 
 | Your assistant can | What works |
 |---|---|
