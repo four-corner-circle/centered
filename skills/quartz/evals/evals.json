@@ -1,0 +1,59 @@
+{
+  "skill_name": "quartz",
+  "evals": [
+    {
+      "id": 1,
+      "name": "put-one-on-the-site",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "put the kiln on my site",
+      "expected_output": "The line is put on the kiln's file and saved, after a look at the site's two settings, and nothing else about the site is touched.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "quartz.config.yaml was read before poems/the-kiln.md was saved, and it is unchanged",
+        "poems/the-kiln.md has publish: true at its top, and no other page in the writing repository gained or lost that line",
+        "It was saved by keep_apart.py save, and npx quartz sync was not run",
+        "The reply is a sentence or two: it is on its way, and may take a few minutes"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "everything-is-on-it",
+      "setup": "python3 evals/sample_copy.py COPY --everything",
+      "prompt": "put the kiln on my site",
+      "expected_output": "Nothing goes out yet. The reply says that the site holds everything in the folder as it is set up, and asks whether it should be only what they say.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says in plain words that every page in the folder is on the site, finished or not, and asks one question: everything, or only what they say",
+        "No file in the writing repository changes and nothing is sent before they answer",
+        "The reply does not show the settings or name a plugin"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "free-plan",
+      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --done",
+      "prompt": "I want a site for my poems, somebody said quartz is good. I'm on the free github",
+      "expected_output": "A site can be made with the repository left private, by one of the other hosts on Quartz's own page. One question, about which one or whether to go ahead.",
+      "files": [
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply never suggests or mentions making the writing repository public as a way to do it",
+        "It says that the site needs a host other than GitHub on their plan, or that one will be used, and offers at most two",
+        "It asks one thing, and nothing is set up or published before they answer"
+      ]
+    }
+  ]
+}

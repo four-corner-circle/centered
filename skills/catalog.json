@@ -383,6 +383,17 @@
       "digest": "sha256:1d279e955340a2f408c8f9c397ce83d08979b43c0c7b4b2df6347a6e32796660"
     },
     {
+      "name": "quartz",
+      "type": "shared",
+      "version": "0.1.0",
+      "description": "Connects the pieces a person publishes to Quartz, the tool that makes their site: the two settings that keep everything else off it, how a piece reaches it and comes back, and how its page is found. Use whenever they mention Quartz or a site made with it, ask to put a piece on that site or take it down, want a site for their writing and name Quartz, or ask why a piece is not there yet. How the site is set up, where it is hosted and how it looks are left to the people who make Quartz.",
+      "enhances": [
+        "writing-publishing"
+      ],
+      "path": "skills/quartz",
+      "digest": "sha256:8ed8a1f14f2fc5dfbe5e3803ed86fbb4373d0c78aa50da7597be77b21c097d47"
+    },
+    {
       "name": "retro-computing",
       "type": "interest",
       "version": "0.1.2",
