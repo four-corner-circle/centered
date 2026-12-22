@@ -5,9 +5,7 @@ an answer, a fix or a date.
 
 - **For help, ask each other** in
   [Discussions](https://github.com/four-corner-circle/centered/discussions).
-- **We build and test on Claude** until version 1.0.0. The skills are in
-  an open format, so Centered may work with other assistants too. If it
-  does, or does not, say so in Discussions.
+  That is also the place to say how Centered works with your assistant.
 - **Privacy and security are the exception.** A person always reads those
   reports and writes back: see [`SECURITY.md`](SECURITY.md).
 
