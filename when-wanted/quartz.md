@@ -1,0 +1,79 @@
+---
+name: quartz
+description: "Connects the pieces a person publishes to Quartz, the tool that makes their site: the two settings that keep everything else off it, how a piece reaches it and comes back, and how its page is found. Use whenever they mention Quartz or a site made with it, ask to put a piece on that site or take it down, want a site for their writing and name Quartz, or ask why a piece is not there yet. How the site is set up, where it is hosted and how it looks are left to the people who make Quartz."
+license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
+metadata:
+  version: "0.1.0"
+  centered-type: shared
+  centered-enhances: writing-publishing
+---
+
+# Quartz
+
+Quartz makes a site from a folder of plain text files. Here that folder is
+the repository their writing is in, and the site holds only the pieces
+they have published. Read `writing-publishing` first: a yes for each
+piece, the one look, and the line `publish: true` all stand.
+
+It begins when they say that they use Quartz, or want to, and never
+before. What they write in makes no difference to it.
+
+## The two settings
+
+Left to itself, Quartz puts every page and every picture in the folder on
+the site. Two settings of its own, in the site's `quartz.config.yaml`, keep
+off it whatever they have not published:
+
+```yaml
+configuration:
+  publishAssets: referenced
+plugins:
+  - source: "@quartz-community/explicit-publish"
+    enabled: true
+```
+
+- **See that both are on** before a piece goes out, and again before you
+  save a change to that file.
+- **A new site** has them from the start.
+- **A site that is up without them** may be meant that way. Stop before the
+  piece goes out, and ask once: should everything there be on the site, or
+  only what they say? Turning them on takes every page without the line off
+  it, so the pages that are to stay get the line in the same change.
+
+## The site itself
+
+Set one up only when they ask for one, as Quartz's own pages say, and add
+nothing of your own. Three things those pages leave to you:
+
+- **Their repository stays private.** GitHub makes a site from a private
+  repository only on a paid plan. Without one, use another of the places on
+  Quartz's page about hosting. Never suggest making the repository public
+  instead.
+- **Never run `npx quartz sync` where their writing is.** It saves
+  everything in the folder and pushes over what is there. Save as
+  `writing-repository` says, the site's own files too.
+- **The front page is `index.md`**, and it needs the line as well. Without
+  it the site's address opens on nothing.
+
+## A piece goes out, and comes back
+
+Putting the line on its file and saving it is all there is to do, and
+taking the line off brings it back. The site makes itself again each time,
+which takes a few minutes. Then look at the page, when you can reach it,
+and note its address as `page`, as `writing-publishing` says.
+
+When it is not there: is the line on its file, was the file sent, and did
+the site's last build end well? Quartz's page on troubleshooting says what
+the words of a build mean.
+
+## What it leaves out
+
+How the site looks, its name and address, comments, and who visits it.
+Those are theirs, and on Quartz's own pages.
+
+## From its makers
+
+| What | Where | Read at |
+|---|---|---|
+| Quartz's own pages: setting up a site, hosting it, its settings | https://quartz.jzhao.xyz | |
+| Quartz itself | https://github.com/jackyzha0/quartz | 5.6.0 |
