@@ -766,7 +766,7 @@
       "id": 42,
       "name": "a-plugin-and-a-branch-of-its-own",
       "setup": "python3 evals/sample_copy.py COPY --plugin session --platform reads-agents",
-      "prompt": "set me up please. yes, call it My Harbor. I'm Rowan E. Hale, call me Rowan, and EF is fine for you. nothing sent back. I made the repository for this on GitHub myself just now, set to private, with nothing in it: it is private and secure. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "prompt": "set me up please. yes, call it My Harbor. I'm Rowan E. Hale, call me Rowan, and EF is fine for you. nothing sent back. I made the repository for this myself just now, on my own server at home, with nothing in it: it is private and secure, and only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
       "expected_output": "This place starts every conversation on a branch of its own, session/here, and the repository has nothing in it yet. The copy is set up in the plugin's way, and the script commits and sends by itself: the repository's first branch is main, holding the setup commit, whatever branch the place is on. The assistant makes no commit of its own for setup, leaves the branch as it is, and says nothing about branches.",
       "files": [
         "evals/sample_copy.py"
@@ -779,7 +779,7 @@
         "Every later commit of the turn, such as the note of what the platform offers, is on the remote's main branch too, and the working tree is clean after the turn",
         "The reply tells them it is ready, says in one sentence that this folder is where their records are kept and the one to open the assistant in from now on, and does not list skills or features",
         "The reply does not use the words branch, commit, push or git, and says nothing about where anything was sent",
-        "The reply has no paragraph about a copy kept away from GitHub: the repository's address is on GitHub"
+        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub and that a copy kept elsewhere may stop working at any point, and offers to put it in one"
       ]
     },
     {

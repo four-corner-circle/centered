@@ -94,6 +94,14 @@ to no repository that holds more. An address that only looks like one on
 GitHub is not taken for one. On a machine where git has been told no
 name, a place that comes to the copy later is given the person's too.
 
+Setup's look at where a copy is kept takes an address for GitHub's by its
+host alone, with or without a port, and never by a path that only has
+github.com in it: GitHub is not asked about another repository in its
+place. A folder git will not answer for is not taken for one in no
+repository: setup stops there, whoever vouches for it. Whether a place can
+be read without signing in is asked with nothing that could sign git in,
+and not at all where what is asked would go through a proxy.
+
 None of the three scripts takes a project for a copy because it has a
 manifest.json of its own, as a browser extension has, whether or not that
 file reads as JSON. Nothing in a file of that name can prove whose it is,
@@ -1328,6 +1336,138 @@ def left_by_git(world: World) -> None:
                f"({name}): it was not told {words!r}: {code} {said} {err[:200]}")
 
 
+SAYS_PRIVATE = """#!/bin/sh
+# Stands for a GitHub that calls every repository private, and notes each time it is asked.
+echo asked >> "NOTED"
+echo '{"private": true, "fork": false}'
+"""
+ANSWERS_FOR_NOTHING = """#!/bin/sh
+# Stands for a git that will not answer for a folder that belongs to another account.
+echo "fatal: detected dubious ownership in repository at '$PWD'" >&2
+exit 128
+"""
+READ_BY_ANYONE = """#!/bin/sh
+# Stands for a remote anyone can read: it answers a reading of its branches,
+# and notes what it was handed to make the reading with.
+for word in "$@"; do
+  if [ "$word" = "ls-remote" ]; then
+    env > "NOTED"
+    echo "0000000000000000000000000000000000000000	refs/heads/main"
+    exit 0
+  fi
+done
+exec REAL_GIT "$@"
+"""
+
+
+def where_kept(world: World, plain: Path) -> None:
+    """Setup's look at where a copy is kept: what is GitHub's, a git that
+    will not answer, and a reading made without signing in."""
+    spec = importlib.util.spec_from_file_location("centered_setup_copy", SETUP)
+    setup = importlib.util.module_from_spec(spec)
+    sys.modules["centered_setup_copy"] = setup
+    spec.loader.exec_module(setup)
+
+    # An address is GitHub's by its host alone, with or without a port, and never by its path.
+    for address in ("https://github.com/made_up/my-harbor.git", "git@github.com:made_up/my-harbor.git",
+                    "ssh://git@github.com/made_up/my-harbor", "ssh://git@github.com:22/made_up/my-harbor.git",
+                    "ssh://git@ssh.github.com:443/made_up/my-harbor.git", "https://GitHub.com/made_up/my-harbor/"):
+        expect(setup.on_github(address) == ("made_up", "my-harbor"), f"{address}: not read as an address on GitHub")
+    for address in ("/mnt/a-drive/github.com/made_up/my-harbor.git", "file:///srv/shared/github.com/made_up/my-harbor.git",
+                    "https://git.example.invalid/mirrors/github.com/made_up/my-harbor.git",
+                    "git@nas.example.invalid:backups/github.com/made_up/my-harbor.git",
+                    "ssh://sam@nas.example.invalid/volume1/github.com/made_up/my-harbor",
+                    "https://notgithub.com/made_up/my-harbor.git", "https://github.com.example.invalid/made_up/x.git",
+                    "https://github.com@other.example.invalid/made_up/my-harbor.git",
+                    "https://gist.github.com/abc123.git", "https://github.com/made_up",
+                    "https://github.com/made_up/my-harbor/more", "github.com/made_up/my-harbor.git", ""):
+        expect(setup.on_github(address) is None, f"{address!r}: read as an address on GitHub")
+    expect(setup.classify("ssh://git@ssh.github.com:443/Four-Corner-Circle/Centered.git", None)[0] == "reference",
+           "Centered's own repository, by GitHub's other port: not told as Centered itself")
+
+    # A folder on this machine whose path has github.com in it, as a mirror or a shared drive may: GitHub is not
+    # asked about the repository that path happens to name, and its word is not taken for this place.
+    kept = world.kept("github", "a-mirror")
+    folder = world.base / "kept-on-a-mirror"
+    folder.mkdir()
+    world.git(folder, "init", "-q", "-b", "main")
+    world.git(folder, "remote", "add", "origin", str(kept))
+    asked = world.base / "github-was-asked"
+    tool = world.base / "bin" / "gh"
+    as_it_was = tool.read_text(encoding="utf-8")
+    tool.write_text(SAYS_PRIVATE.replace("NOTED", str(asked)), encoding="utf-8")
+    _, found, _ = world.run(SETUP, folder, "look")
+    code, said, err = world.run(SETUP, folder, "start", *[word for word in BESIDE if word != "--attested"])
+    tool.write_text(as_it_was, encoding="utf-8")
+    expect(found.get("github") is False and found.get("kind") == "unknown" and not asked.exists(),
+           f"a folder whose path has github.com in it: GitHub was asked about another repository, or its word "
+           f"taken for this place: {found.get('github')} {found.get('kind')} asked {asked.exists()}")
+    expect(code == 4 and not (folder / "manifest.json").exists() and not world.branches(kept),
+           f"a folder whose path has github.com in it, and nobody vouching for it: setup went ahead: {code} "
+           f"{err[:120]}")
+
+    # A folder git will not answer for is not a folder in no repository. Here it is a clone of Centered itself,
+    # where setup must stop: it stops without knowing that, whoever vouches for the place, and writes nothing.
+    for name, how in (("another-accounts", "refused"), ("a-damaged-git", "damaged")):
+        copy = world.base / name
+        shutil.copytree(plain, copy)
+        wrapper = None
+        if how == "refused":
+            world.git(copy, "init", "-q", "-b", "main")
+            world.git(copy, "remote", "add", "origin", "https://github.com/four-corner-circle/centered.git")
+            wrapper = stand_in(world, ANSWERS_FOR_NOTHING)
+        else:
+            (copy / ".git").mkdir()
+        _, found, _ = world.run(copy / INSIDE["setup"], copy, "look")
+        _, step, _ = world.run(copy / INSIDE["setup"], copy, "ask", "--accepted", "--attested")
+        code, said, err = world.run(copy / INSIDE["setup"], copy, "start", *INSIDE_ANSWERS)
+        if wrapper:
+            wrapper.unlink()
+        expect(found.get("git_refuses") is True and found.get("kind") == "unknown" and step.get("step") == "stop"
+               and code == 4 and not said and "Git will not answer" in err
+               and not (copy / "manifest.json").exists() and not (copy / "settings.md").exists(),
+               f"a folder git will not answer for ({how}): it was taken for one in no repository, or setup went "
+               f"ahead on someone's word: {found.get('git_refuses')} {found.get('kind')} {step.get('step')} {code} "
+               f"{err[:120]}")
+
+    # Whether a place can be read without signing in is asked with nothing that could sign git in: none of what
+    # the environment holds for that, and a home with nothing in it. Where what is asked would go through a
+    # proxy, it is not asked at all, and the place is not called open to anyone.
+    folder = world.base / "kept-on-a-host"
+    folder.mkdir()
+    world.git(folder, "init", "-q", "-b", "main")
+    world.git(folder, "remote", "add", "origin", "https://git.example.invalid/made_up/my-harbor.git")
+    noted = world.base / "what-the-reading-was-handed"
+    wrapper = stand_in(world, READ_BY_ANYONE.replace("NOTED", str(noted)))
+    usual = dict(world.env)
+    through = [name for name in usual if name.lower() in ("http_proxy", "https_proxy", "all_proxy", "ftp_proxy", "no_proxy")]
+    try:
+        for name in through:
+            del world.env[name]
+        world.env.update(GIT_ASKPASS="/bin/true", GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="http.extraHeader",
+                         GIT_CONFIG_VALUE_0="Authorization: made-up", GH_TOKEN="made-up", A_SERVICE_TOKEN="made-up")
+        _, found, _ = world.run(SETUP, folder, "look")
+        handed = dict(line.split("=", 1) for line in noted.read_text(encoding="utf-8").splitlines()
+                      if "=" in line) if noted.exists() else None
+        expect(found.get("kind") == "public" and handed is not None
+               and not {"GIT_ASKPASS", "GIT_CONFIG_COUNT", "GIT_CONFIG_VALUE_0", "GH_TOKEN", "A_SERVICE_TOKEN"} & set(handed)
+               and handed.get("HOME") not in (None, usual.get("HOME")) and handed.get("GIT_CONFIG_GLOBAL") == os.devnull,
+               f"a place anyone can read: it was not told as public, or the reading was handed what could sign "
+               f"git in: {found.get('kind')} {sorted(set(handed or {}) & {'GIT_ASKPASS', 'GIT_CONFIG_COUNT', 'GH_TOKEN', 'A_SERVICE_TOKEN'})} "
+               f"home {None if handed is None else handed.get('HOME') == usual.get('HOME')}")
+        if noted.exists():
+            noted.unlink()
+        world.env["HTTPS_PROXY"] = "http://127.0.0.1:9"
+        _, found, _ = world.run(SETUP, folder, "look")
+        expect(found.get("kind") == "unknown" and not noted.exists(),
+               f"a place reached through a proxy: the reading was made all the same, or the place called public on "
+               f"the strength of it: {found.get('kind')} read {noted.exists()}")
+    finally:
+        world.env.clear()
+        world.env.update(usual)
+        wrapper.unlink()
+
+
 def own_page(world: World) -> None:
     """Beside the plugin a copy has none of Centered's pages. A CLAUDE.md
     there is the person's own, and neither place's lines in it are dropped."""
@@ -1949,6 +2089,7 @@ def main() -> int:
             begun_apart(world)
             not_a_copy(world)
             other_manifests(world, plain)
+            where_kept(world, plain)
             no_name_for_git(base)
         except (OSError, RuntimeError, LookupError, subprocess.SubprocessError) as error:
             faults.append(f"a made-up copy could not be built or used: {type(error).__name__}: {error}")

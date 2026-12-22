@@ -280,9 +280,11 @@ ORGANIZATION = "four-corner-circle"
 REFERENCE_NAMES = {"centered", "centered-interests", "centered-shared"}
 SYSTEM_NAME = "Centered"
 AGENT_NAME = "EF"  # the assistant starts out as EF: it supports the person's executive function
-# An address on GitHub: github.com as the host, not the tail of another host's
-# name, whose repository GitHub would then be asked about in its place.
-GITHUB = re.compile(r"(?:^|[/@.])github\.com[:/]+([^/\s]+)/([^/\s]+?)(?:\.git)?/?$", re.IGNORECASE)
+# GitHub's own hosts: the one its addresses name, and the one it takes ssh on, by another port.
+GITHUB_HOSTS = {"github.com", "www.github.com", "ssh.github.com"}
+# A git address with its host said outright: SCHEME://[WHO@]HOST[:PORT]/PATH, or [WHO@]HOST:PATH as ssh takes it.
+WITH_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*://(?:[^/@]*@)?(\[[^\]]*\]|[^/:@]*)(?::\d*)?/(.*)$")
+AS_SSH_TAKES_IT = re.compile(r"^(?:[^/@:]+@)?([^/:@\\]+):(?!/)(.*)$")
 ZONE = re.compile(r"[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+")
 
 
@@ -319,6 +321,35 @@ def today(zone: str | None = None) -> str:
         except (zoneinfo.ZoneInfoNotFoundError, ValueError):
             pass
     return datetime.date.today().isoformat()  # no time zone kept
+
+
+def on_github(remote: str | None) -> tuple[str, str] | None:
+    """The owner and the name of the repository an address names on GitHub,
+    or None where the address is not GitHub's. An address is GitHub's by its
+    host alone, with or without a port. A folder, or a path on another host,
+    that only has github.com somewhere in it is not: GitHub would be asked
+    about some other repository in its place, and its answer taken for this
+    one's."""
+    address = (remote or "").strip()
+    found = WITH_SCHEME.match(address)
+    if found and address.lower().startswith("file:"):
+        return None
+    found = found or AS_SSH_TAKES_IT.match(address)
+    if not found or found.group(1).lower().rstrip(".") not in GITHUB_HOSTS:
+        return None
+    parts = re.sub(r"\.git$", "", found.group(2).strip("/"), flags=re.IGNORECASE).split("/")
+    if len(parts) != 2 or not all(parts) or any(re.search(r"\s", part) for part in parts):
+        return None
+    return parts[0], parts[1]
+
+
+def git_refuses(root: Path) -> bool:
+    """Whether a folder that git would not answer for is in a repository all
+    the same: a .git is here or above it. Git refuses a folder that belongs
+    to another account on the machine, and one whose .git is damaged. That
+    is not a folder with no repository, and what it is kept in cannot be
+    looked at."""
+    return any((folder / ".git").exists() or (folder / ".git").is_symlink() for folder in [root, *root.parents])
 
 
 def run(args: list[str], cwd: Path) -> tuple[int, str]:
@@ -429,8 +460,20 @@ def plugin_entry(source: str) -> dict:
     return entry
 
 
+# What an environment may sign git in with, or send what it asks through: none of it is handed on.
+SIGNS_IN = re.compile(r"(?i)^(GIT_|SSH_|GH_|GITHUB_|GCM_|.*(?:TOKEN|PASSWORD|CREDENTIAL|ASKPASS|NETRC)).*$")
+GOES_THROUGH = re.compile(r"(?i)^(?:https?|all|ftp|no)_proxy$")
+
+
 def open_to_all(remote: str) -> bool:
-    """True when the remote can be read with no sign-in at all."""
+    """True when the remote can be read with no sign-in at all. The reading
+    is made with nothing that could sign git in: none of the settings and
+    none of the environment a sign-in can come from, and a home with nothing
+    in it. Where what is asked would go through a proxy, the reading is not
+    made, and the answer is no: some proxies sign in by themselves, and what
+    they let through says nothing about who else can read it."""
+    if any(GOES_THROUGH.match(name) and value for name, value in os.environ.items()):
+        return False
     url = remote
     scp_like = re.match(r"^(?:ssh://)?git@([^:/]+)[:/](.+)$", remote)
     if scp_like:
@@ -438,23 +481,26 @@ def open_to_all(remote: str) -> bool:
     if not url.lower().startswith(("https://", "http://")):
         return False
     url = re.sub(r"//[^/@]*@", "//", url, count=1)
-    env = {
-        **os.environ,
-        "GIT_TERMINAL_PROMPT": "0",
-        "GIT_CONFIG_GLOBAL": os.devnull,
-        "GIT_CONFIG_NOSYSTEM": "1",
-    }
-    try:
-        done = subprocess.run(
-            ["git", "-c", "credential.helper=", "-c", "core.askPass=", "ls-remote", "--heads", url],
-            cwd=tempfile.gettempdir(),
-            capture_output=True,
-            stdin=subprocess.DEVNULL,
-            env=env,
-            timeout=20,
-        )
-    except (OSError, subprocess.TimeoutExpired):
-        return False
+    with tempfile.TemporaryDirectory() as nobody:
+        env = {
+            **{name: value for name, value in os.environ.items() if not SIGNS_IN.match(name)},
+            "GIT_TERMINAL_PROMPT": "0",
+            "GIT_CONFIG_GLOBAL": os.devnull,
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "HOME": nobody,
+            "XDG_CONFIG_HOME": nobody,
+        }
+        try:
+            done = subprocess.run(
+                ["git", "-c", "credential.helper=", "-c", "core.askPass=", "ls-remote", "--heads", url],
+                cwd=nobody,
+                capture_output=True,
+                stdin=subprocess.DEVNULL,
+                env=env,
+                timeout=20,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return False
     return done.returncode == 0
 
 
@@ -486,9 +532,9 @@ def classify(remote: str | None, facts: dict | None, readable: bool = False) -> 
     and whether the remote could be read without signing in."""
     if not remote:
         return "local-only", "There is no remote, so the copy exists only on this machine."
-    match = GITHUB.search(remote)
+    match = on_github(remote)
     if match:
-        owner, name = match.group(1).lower(), match.group(2).lower()
+        owner, name = match[0].lower(), match[1].lower()
         if owner == ORGANIZATION and name in REFERENCE_NAMES:
             return "reference", "This is a Four-Corner Circle repository itself, not a personal copy."
     if facts is None:
@@ -656,6 +702,7 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
     machine is asked: the kind is then only what the folder itself shows."""
     code, _ = run(["git", "rev-parse", "--git-dir"], root)
     is_git = code == 0
+    refused = not is_git and git_refuses(root)
     # Git says where a folder is inside its repository, and nothing at the top of one.
     inside = is_git and bool(run(["git", "rev-parse", "--show-prefix"], root)[1])
     remote = None
@@ -667,9 +714,9 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
             code, out = run(["git", "remote", "get-url", first], root) if first else (1, "")
         remote = out if code == 0 and out else None
     facts = None
-    match = GITHUB.search(remote) if remote else None
+    match = on_github(remote)
     if match and not here_only:
-        code, out = run(["gh", "api", f"repos/{match.group(1)}/{match.group(2)}"], root)
+        code, out = run(["gh", "api", f"repos/{match[0]}/{match[1]}"], root)
         if code == 0:
             try:
                 facts = json.loads(out)
@@ -679,6 +726,8 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
     if remote and facts is None and not here_only and not classify(remote, None)[0] == "reference":
         readable = open_to_all(remote)
     kind, why = classify(remote, facts, readable)
+    if refused:
+        kind, why = "unknown", GIT_REFUSES
     name = remote_name(remote)
     accepted = None
     if a_copys(root / "manifest.json"):
@@ -703,6 +752,7 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
         "set_up": set_up,
         **({"plugin": True} if plugin else {}),
         **before,
+        **({"git_refuses": True} if refused else {}),
         **({} if accepted is None else {"accepted": accepted}),
         "git": is_git,
         "remote": remote,
@@ -1272,6 +1322,9 @@ SET_UP_BEFORE = "This copy was set up before, and has lost manifest.json: restor
 NO_REPOSITORY = ("Where a plugin carries Centered, records start in a private repository, and this folder is "
                  "in none yet.")
 NOT_SAFE = "This place is not safe for private records."
+GIT_REFUSES = ("Git will not answer for this folder: it belongs to another account on this machine, or its .git "
+               "is damaged. So where it is kept could not be looked at, and nobody's word can stand in for that. "
+               "Once git works here, look again.")
 
 
 def read_interview() -> dict | None:
@@ -1374,6 +1427,8 @@ def cannot_begin(found: dict, plugin: bool, attested: bool, here_only: bool) -> 
         return 1, "This copy is already set up."
     if found.get("other_manifest"):
         return 5, OTHER_MANIFEST
+    if found.get("git_refuses"):
+        return 4, GIT_REFUSES
     if found.get("inside"):
         return 5, INSIDE
     if found.get("others"):
@@ -1788,6 +1843,9 @@ def main() -> int:
     if args.action in ("start", "try", "restore") and found.get("other_manifest"):
         print(f"{OTHER_MANIFEST} Nothing was changed.", file=sys.stderr)
         return 5
+    if args.action in ("start", "try", "restore", "moved") and found.get("git_refuses"):
+        print(f"{GIT_REFUSES} Nothing was changed.", file=sys.stderr)
+        return 4
     if args.action == "try":
         if found["set_up"]:
             print("This copy is already set up. Nothing was changed.", file=sys.stderr)

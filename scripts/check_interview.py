@@ -587,8 +587,8 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: boo
     named = (system.lower() != "centered", assistant.lower() != "ef")
     opening += {(True, True): ["names"], (True, False): ["names_system"], (False, True): ["names_assistant"]}.get(
         named, [])
-    away = [] if plugin and "github.com" in git(made, "remote", "get-url", "origin") else \
-        ["away_elsewhere" if git(made, "remote") else "away_here"]
+    # A made-up copy is kept in a folder on this machine or nowhere, and a folder never reads as GitHub.
+    away = ["away_elsewhere" if git(made, "remote") else "away_here"]
     found = ["folder"] if plugin else []
     how = [] if plugin else ["--next-time", "reads"]
 

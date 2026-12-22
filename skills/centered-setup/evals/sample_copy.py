@@ -70,8 +70,8 @@ records. It is a git repository with one commit and no remote.
                  conversation: on a branch of its own, session/here, without
                  the rule that has git follow the remote's branches. The
                  repository is under DIRECTORY-remotes, at
-                 github.com/made_up/my-harbor.git, so that its address reads
-                 as one on GitHub, where no account can have that name).
+                 made_up/my-harbor.git, and stands for one on a server of
+                 the person's own: a folder never reads as one on GitHub).
                  With --platform, the platform lists the plugin's skills
                  and has a connection to the person's GitHub account.
 
@@ -219,7 +219,7 @@ def plugin_folder(copy: Path, kind: str) -> None:
         commit(copy, "Notes for the newsletter", "2026-12-10T19:00:00-05:00")
     elif kind in ("clone", "opened", "session"):
         remote = copy.with_name(copy.name + "-remote.git") if kind != "session" \
-            else copy.with_name(copy.name + "-remotes") / "github.com" / "made_up" / "my-harbor.git"
+            else copy.with_name(copy.name + "-remotes") / "made_up" / "my-harbor.git"
         remote.parent.mkdir(parents=True, exist_ok=True)
         run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy.parent)
         run(["git", "clone", "-q", str(remote), str(copy)], copy.parent)
