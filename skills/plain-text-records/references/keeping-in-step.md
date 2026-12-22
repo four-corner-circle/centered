@@ -236,12 +236,12 @@ each commit. Do not force anything, and do not change the remote.
 
 Exit code 1 means this is not a set-up copy: there is nothing to keep
 in step. Nothing in a file called `manifest.json` can prove whose it
-is, so one that does not read as a copy's list of skills is left alone,
-and the script says so. In a project of another kind that is all there
-is to it. In the person's own copy it means that file is damaged, and
-nothing is sent or brought in until it is put back: put back the one
-last committed that lists skills (`git checkout HEAD -- manifest.json`
-where the damage was not committed), commit, and run the script again.
+is, so a folder is a copy only where that file reads as a list of skills
+and `settings.md` has the privacy line that setup writes, and the script
+says which is missing. In a project of another kind that is all there
+is to it. In the person's own copy, nothing is sent or brought in until
+`centered-setup`'s restore has put the file back ("A copy that was set
+up before" in its `SKILL.md`): run it, commit, and run the script again.
 What was saved in the meantime is sent then.
 
 Exit code 2 means git failed in a way the script does not handle, and

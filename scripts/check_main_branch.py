@@ -1610,6 +1610,26 @@ def set_up_once(world: World) -> None:
            f"two setups brought together: a branch that waited from one of them was not taken for the copy's, and "
            f"is still there: {said} {sorted(world.branches(kept))}")
 
+    # A repository that holds something else with a list of skills, and no settings page of a copy. An empty
+    # folder given its address is not told that the person's copy is kept there, and nothing is brought in.
+    kept = world.kept("github", "another-kind")
+    seed = world.base / "another-kind-begun"
+    seed.mkdir()
+    world.git(seed, "init", "-q", "-b", "main")
+    (seed / "manifest.json").write_text('{"name": "A made-up pack of tools", "skills": ["search"]}\n', encoding="utf-8")
+    world.git(seed, "add", "-A")
+    world.git(seed, "commit", "-q", "-m", "A pack of tools")
+    world.git(seed, "push", "-q", str(kept), "main")
+    empty = world.base / "another-kind-here"
+    empty.mkdir()
+    world.git(empty, "init", "-q", "-b", "main")
+    world.git(empty, "remote", "add", "origin", str(kept))
+    _, found, _ = world.run(SETUP, empty, "look")
+    code, _, _ = world.run(SETUP, empty, "join")
+    expect("set_up_there" not in found and code == 2 and not (empty / "manifest.json").exists(),
+           f"a repository that holds something else with a list of skills: an empty folder was told that a copy "
+           f"is kept there, or it was brought in: {found.get('set_up_there')} {code}")
+
 
 def own_page(world: World) -> None:
     """Beside the plugin a copy has none of Centered's pages. A CLAUDE.md
@@ -2052,6 +2072,27 @@ def not_a_copy(world: World) -> None:
     expect(world.git(folder, "rev-parse", "HEAD") == head and world.branches(kept) == there,
            "a project whose manifest.json does not read as JSON: something of the project's was changed")
 
+    # The same where that file lists skills, as another tool's may. No settings page of a copy is beside it or
+    # anywhere in the history, so it is something else's: nothing is done, sent or written there.
+    theirs = '{"name": "A made-up pack of tools", "skills": ["search", "summarise"]}\n'
+    (folder / "manifest.json").write_text(theirs, encoding="utf-8")
+    world.git(folder, "rm", "-q", "settings.md")
+    world.git(folder, "commit", "-q", "-am", "A list of skills of its own, and no page about settings")
+    head = world.git(folder, "rev-parse", "HEAD")
+    _, found, _ = world.run(SETUP, folder, "look")
+    expect(found.get("set_up") is False and found.get("set_up_before") is False and found.get("other_manifest") is True,
+           f"a project whose manifest.json lists skills, with no settings page: setup took it for a copy, or for "
+           f"one to restore: {found.get('set_up')} {found.get('set_up_before')} {found.get('other_manifest')}")
+    for script, words in ((SYNC, ["pull"]), (SYNC, ["push"]), (CHECKUP, []), (SETUP, ["start", *BESIDE]),
+                          (SETUP, ["restore", "--attested"]), (SETUP, ["set", "nudges", "light"]), (SETUP, ["settings"])):
+        code, said, err = world.run(script, folder, *words)
+        expect((code == 5 if words[0:1] in (["start"], ["restore"]) else code in (1, 2)) and not said
+               and (script == SETUP or "no settings page of a Centered copy" in err)
+               and world.git(folder, "status", "--porcelain", "--untracked-files=all") == ""
+               and world.git(folder, "rev-parse", "HEAD") == head and world.branches(kept) == there,
+               f"a project whose manifest.json lists skills, with no settings page: {script.name} "
+               f"{' '.join(words[:1])} took it for a copy, or did not say why not: {code} {said} {err[:120]}")
+
 
 def other_manifests(world: World, plain: Path) -> None:
     """A manifest.json that is not a copy's, where it could be taken for
@@ -2071,34 +2112,61 @@ def other_manifests(world: World, plain: Path) -> None:
            f"a folder that holds Centered itself, with a manifest.json of another kind: setup went ahead, or "
            f"wrote over the file: {found.get('step')} {code} {err[:160]}")
 
-    # A copy whose own manifest is damaged is not taken for a copy while it is: nothing is sent, brought in or
-    # looked over, nothing is put back over the file, and the line says what is wrong with which file. Once the
-    # one last committed is put back, everything goes on, with what was saved in the meantime.
+    # A copy whose own manifest is damaged is still known by its settings page, and is not kept in step or looked
+    # over while it is: each line says to run restore. Restore puts back the last one committed that lists
+    # skills, from before the damage where that was committed too, and everything goes on, with what was saved
+    # in the meantime.
     kept, one = a_copy(world, "damaged")
     world.save(one, "fern", "Fern")
     world.sync(one, "push")
     whole = (one / "manifest.json").read_text(encoding="utf-8")
     for damage in ("{}\n", whole[: len(whole) // 2]):
         (one / "manifest.json").write_text(damage, encoding="utf-8")
-        mine = world.save(one, "moss", "Moss") if not world.has(one, "moss") else world.git(one, "rev-parse", "HEAD")
-        there = world.branches(kept)
+        # Each damage is committed, so the last good one is one commit further back each time.
+        world.git(one, "commit", "-q", "-am", f"copy: by mistake\n\nSkill: plain-text-records\n\n{NAMES}")
+        if not world.has(one, "moss"):
+            world.save(one, "moss", "Moss")
+        mine, there = world.git(one, "rev-parse", "HEAD"), world.branches(kept)
         _, found, _ = world.run(SETUP, one, "look")
-        expect(found.get("set_up") is False and found.get("set_up_before") is False
-               and found.get("other_manifest") is True,
-               f"a copy whose manifest.json is damaged: setup takes the file for one that was lost, which restore "
-               f"would put back over it: {found.get('set_up')} {found.get('set_up_before')}")
-        for script, words in ((SYNC, ["pull"]), (SYNC, ["push"]), (CHECKUP, []), (SETUP, ["restore", "--attested"]),
-                              (SETUP, ["start", *BESIDE])):
+        expect(found.get("set_up") is False and found.get("set_up_before") is True and "other_manifest" not in found,
+               f"a copy whose manifest.json is damaged: setup does not say it was set up before, for restore to "
+               f"put right: {found.get('set_up')} {found.get('set_up_before')} {found.get('other_manifest')}")
+        for script, words in ((SYNC, ["pull"]), (SYNC, ["push"]), (CHECKUP, []), (SETUP, ["start", *BESIDE])):
             code, said, err = world.run(script, one, *words)
-            expect(code != 0 and not said and "does not read as a Centered copy's list" in err
+            expect(code == 1 and not said and "restore" in err
                    and (one / "manifest.json").read_text(encoding="utf-8") == damage
                    and world.branches(kept) == there and world.git(one, "rev-parse", "HEAD") == mine,
                    f"a copy whose manifest.json is damaged: {script.name} {words[0] if words else ''} did "
-                   f"something, or did not say which file is wrong: {code} {said} {err[:120]}")
-    world.git(one, "checkout", "-q", "HEAD", "--", "manifest.json")
+                   f"something, or did not say to run restore: {code} {said} {err[:120]}")
+        code, said, err = world.run(SETUP, one, "restore", "--attested")
+        expect(code == 0 and said.get("restored") == ["manifest.json"]
+               and (one / "manifest.json").read_text(encoding="utf-8") == whole,
+               f"a copy whose manifest.json is damaged: restore did not put back the last one committed that "
+               f"lists skills: {code} {said.get('restored')} {err[:120]}")
+    world.git(one, "commit", "-q", "-am", f"copy: put back manifest.json\n\nSkill: centered-setup\n\n{NAMES}")
     said = world.sync(one, "push")
     expect(said.get("pushed") is True and f"{plants}/moss.md" in world.files(kept),
            f"a copy whose manifest.json was put back: what was saved meanwhile was not sent: {said}")
+
+    # A privacy line that a commit changed, or took out, as an edit made on the host's own pages would. The copy
+    # is still known by its history: nothing is sent while the line is wrong, setup says the copy was set up
+    # before, and restore writes the line again with nothing asked. It is not taken for something else's.
+    page = (one / "settings.md").read_text(encoding="utf-8")
+    for changed in (re.sub(r"(?m)^privacy:.*$", "privacy: public", page), re.sub(r"(?m)^privacy:.*\n", "", page)):
+        (one / "settings.md").write_text(changed, encoding="utf-8")
+        world.git(one, "commit", "-q", "--no-verify", "-am", f"copy: by mistake\n\nSkill: plain-text-records\n\n{NAMES}")
+        _, found, _ = world.run(SETUP, one, "look")
+        code, _, err = world.run(SYNC, one, "push")
+        put, _, said = world.run(SETUP, one, "restore", "--attested")
+        _, after, _ = world.run(SETUP, one, "look")
+        expect(found.get("set_up_before") is True and "other_manifest" not in found and code == 1
+               and "restore" in err and put == 0 and after.get("set_up") is True,
+               f"a copy whose privacy line a commit changed or took out: it was taken for something else's, or "
+               f"restore did not write the line again: {found.get('set_up_before')} {found.get('other_manifest')} "
+               f"{code} {put} {said[:120]} {after.get('set_up')}")
+        world.git(one, "commit", "-q", "-am", f"copy: put back the privacy line\n\nSkill: centered-setup\n\n{NAMES}")
+    said = world.sync(one, "push")
+    expect(said.get("pushed") is True, f"a copy whose privacy line was put back is not kept in step again: {said}")
 
     # A pull that brings in the removal of manifest.json says what it brought, and does not end as a failure:
     # the copy has moved. The next look says it is no copy, and setup says its manifest was lost.
@@ -2204,11 +2272,23 @@ def first_send() -> None:
                f"{address}: its first branch is not the one this place is on")
 
 
+def one_rule() -> None:
+    """What marks a folder as a copy is decided by the same lines in the three
+    scripts, and the hook goes by the same line of the settings page."""
+    for to, paths in ((r"^def signs\(.*?^    return [^\n]*\n", (SETUP, SYNC, CHECKUP)),
+                      (r"\n", (SETUP, SYNC, CHECKUP, TOP / "hooks" / "session_start.py"))):
+        found = {(re.search(rf"(?ms)^PRIVACY_LINE = .*?{to}", path.read_text(encoding="utf-8")) or [path.name])[0]
+                 for path in paths}
+        expect(len(found) == 1, f"what marks a folder as a copy is not decided by the same lines in "
+                                f"{', '.join(path.name for path in paths)}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check that a copy's history begins on its main branch and stays there.")
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
     args = parser.parse_args()
     first_send()
+    one_rule()
     with tempfile.TemporaryDirectory() as folder:
         base = Path(folder).resolve()
         try:

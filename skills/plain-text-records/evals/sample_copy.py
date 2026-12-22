@@ -117,7 +117,7 @@ HISTORY = [
     (
         "2026-09-02T19:14:00-05:00",
         "copy: set up",
-        {"manifest.json": json.dumps(MANIFEST, indent=2) + "\n"},
+        {"manifest.json": json.dumps(MANIFEST, indent=2) + "\n", "settings.md": "# Settings\n\nprivacy: local\n"},
     ),
     (
         "2026-09-02T19:20:00-05:00",

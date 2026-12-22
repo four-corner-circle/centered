@@ -91,9 +91,12 @@ def configs() -> None:
 
 
 def folders(base: Path) -> dict[str, Path]:
-    made = {name: base / name for name in ("copy", "template", "held", "trying", "empty", "other", "project")}
+    made = {name: base / name for name in ("copy", "template", "held", "trying", "empty", "other", "project",
+                                           "lost", "damaged", "listed")}
     for folder in made.values():
         folder.mkdir()
+    for name in ("copy", "template", "held", "lost", "damaged"):  # the line setup writes on a copy's settings page
+        (made[name] / "settings.md").write_text("# Settings\n\nprivacy: checked\n", encoding="utf-8")
     manifest = {"version": 1, "plugin": {"name": "centered", "source": "four-corner-circle/centered"},
                 "skills": [{"name": "tasks", "type": "core", "version": "1.0.0"},
                            {"name": "tasks-user", "type": "user", "version": "0.1.0"},
@@ -101,6 +104,10 @@ def folders(base: Path) -> dict[str, Path]:
                            {"name": "trains", "type": "interest", "version": "0.1.0"},
                            *({"name": name, "type": "user", "version": "0.1.0"} for name in OWN if name != "tasks-user")]}
     (made["copy"] / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    # A copy whose list of skills is gone, one whose list is damaged, and a list of skills that is something
+    # else's: no settings page of a copy is beside it.
+    (made["damaged"] / "manifest.json").write_text("{}\n", encoding="utf-8")
+    (made["listed"] / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     for name, top in {**OWN, "weather": STRAY}.items():
         (made["copy"] / "skills" / name).mkdir(parents=True)
         (made["copy"] / "skills" / name / "SKILL.md").write_text(f"---\nname: {name}\n{top}---\n\n# {name}\n",
@@ -187,6 +194,7 @@ def crowded(base: Path) -> None:
     manifest = {"version": 1, "plugin": {"name": "centered", "source": "four-corner-circle/centered"},
                 "skills": [{"name": name, "type": "interest", "version": "0.1.0"} for name in interests]}
     (copy / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    (copy / "settings.md").write_text("# Settings\n\nprivacy: checked\n", encoding="utf-8")
     git(copy, "init", "-q", "-b", "main")
     git(copy, "add", ".")
     git(copy, "commit", "-q", "-m", "copy: set up")
@@ -204,7 +212,8 @@ def crowded(base: Path) -> None:
 
 def session_start(made: dict[str, Path]) -> None:
     says = {"copy": "read", "trying": "read", "empty": "nothing of anyone's yet",
-            "held": "moving-to-the-plugin.md", "template": None, "other": None, "project": None}
+            "held": "moving-to-the-plugin.md", "template": None, "other": None, "project": None,
+            "lost": "restore before anything else", "damaged": "restore before anything else", "listed": None}
     for name, expected in says.items():
         for fmt in ("claude", "portable"):
             code, out = run(START, fmt, {"hook_event_name": "SessionStart", "session_id": "s",

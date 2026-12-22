@@ -23,7 +23,7 @@ repository it is in, or the folder itself.
         "time_zone" is the zone this computer's clock is set to, given only
         when it names a place: a cloud machine set to UTC says nothing about
         where the person is. In a copy that is not set up, "set_up_before"
-        says whether it was set up once and has since lost manifest.json,
+        says whether it was a copy once, for restore to put right (signs),
         and "own_records" how many files in records/ are not invented
         samples: records of the person's own, which setup keeps. Where a
         plugin carries Centered, "plugin" is true, and in a copy that is
@@ -198,9 +198,9 @@ repository it is in, or the folder itself.
         nothing, when it is not safe. Makes no commit.
 
     setup_copy.py restore [--attested]
-        For a copy that was set up before and has lost manifest.json: put
-        back manifest.json, and settings.md if that went too, as they were
-        last committed, and take out any lines of .gitignore that have git
+        For a copy that was set up before: put back a lost or damaged
+        manifest.json as last committed with its list of skills, and a lost
+        settings.md, and take out any lines of .gitignore that have git
         leave records/ alone. The files of published skills in the copy
         are made read-only again; the person's own are left as they are.
         Nothing is asked again. Looks again first, and refuses, writing
@@ -376,7 +376,8 @@ def kept_there(root: Path, remote: str) -> str | None:
         return None
     listed = git(root, "for-each-ref", "--format=%(refname)", f"refs/remotes/{remote}")[1].splitlines()
     holds = [ref for ref in listed if not ref.endswith("/HEAD")
-             and lists_skills(git(root, "show", f"{ref}:./manifest.json")[1])]
+             and lists_skills(git(root, "show", f"{ref}:./manifest.json")[1])
+             and PRIVACY_LINE.search(git(root, "show", f"{ref}:./settings.md")[1].encode())]  # both signs
     if not holds:
         return None
     short = len(f"refs/remotes/{remote}/")
@@ -403,13 +404,16 @@ def run(args: list[str], cwd: Path) -> tuple[int, str]:
     return done.returncode, done.stdout.strip()
 
 
+# The line setup writes on the settings page of every copy, and nothing else would.
+PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*\r?$")
+
+
 def lists_skills(held: str | bytes) -> bool:
     """Whether what a manifest.json holds is a copy's list of skills. Other
     things go by that name, a browser extension's among them, and nothing
     in a file of that name can prove whose it is. So only one that reads as
-    a list of skills is taken for a copy's. Anything else, one that cannot
-    be read included, is something setup will not touch: where it cannot be
-    told, nothing is written."""
+    a list of skills is taken for a copy's, and only beside the settings
+    page of one: see signs."""
     try:
         found = json.loads(held)
     except ValueError:
@@ -417,17 +421,22 @@ def lists_skills(held: str | bytes) -> bool:
     return isinstance(found, dict) and isinstance(found.get("skills"), list)
 
 
-def a_copys(page: Path) -> bool:
-    """Whether a manifest.json is there, and is a copy's."""
-    try:
-        return lists_skills(page.read_bytes())
-    except OSError:
-        return False
+def signs(folder: Path) -> tuple[bool, bool]:
+    """The two signs of a set-up copy at the top of a folder: a manifest.json
+    that reads as a list of skills, and the privacy line that setup writes
+    in settings.md. A copy has both. The list alone is something else's.
+    The line alone is a copy whose manifest.json is lost or damaged."""
+    def held(name: str) -> bytes:
+        try:
+            return (folder / name).read_bytes()
+        except OSError:
+            return b""
+    return lists_skills(held("manifest.json")), bool(PRIVACY_LINE.search(held("settings.md")))
 
 
 def find_root(start: Path) -> Path | None:
     for folder in [start, *start.parents]:
-        if a_copys(folder / "manifest.json") or (folder / "skills" / "catalog.json").is_file():
+        if all(signs(folder)) or (folder / "skills" / "catalog.json").is_file():
             return folder
         if (folder / "catalogs").is_dir() and (folder / "skills").is_dir():
             return folder  # set up once: setup moved the catalog here
@@ -461,7 +470,7 @@ def others(root: Path) -> int:
     try:
         # A manifest.json that is not a copy's is something else of theirs, whatever it is called.
         return sum(1 for path in root.iterdir() if path.name not in counted_out
-                   or (path.name == "manifest.json" and not a_copys(path)))
+                   or (path.name == "manifest.json" and not all(signs(root))))
     except OSError:
         return 1
 
@@ -598,24 +607,35 @@ def classify(remote: str | None, facts: dict | None, readable: bool = False) -> 
     return "unknown", "GitHub did not say whether this repository is private."
 
 
-def last_committed(root: Path, name: str) -> bytes | None:
+def last_committed(root: Path, name: str, wanted=None) -> bytes | None:
     """A top-level file as it was when last committed, if the history has
-    it: from HEAD, or else from just before the commit that took it away."""
+    it: from HEAD, or else from just before the commit that took it away.
+    With wanted, the last one committed that passes it, looking back
+    through the history as far as it must."""
     def show(spec: str) -> bytes | None:
         try:
             # From the copy's own folder, which is not always the top of its repository.
             done = subprocess.run(["git", "show", f"{spec}:./{name}"], cwd=root, capture_output=True, timeout=30)
         except (OSError, subprocess.TimeoutExpired):
             return None
-        return done.stdout if done.returncode == 0 else None
+        return done.stdout if done.returncode == 0 and (wanted is None or wanted(done.stdout)) else None
 
     found = show("HEAD")
     if found is not None:
         return found
-    code, gone = run(["git", "rev-list", "-1", "HEAD", "--", name], root)
-    if code != 0 or not gone:
-        return None
-    return show(f"{gone}^1") or show(f"{gone}^2")
+    code, changed = run(["git", "rev-list", "HEAD", "--", name], root)
+    for commit in changed.split()[:None if wanted else 1] if code == 0 else []:
+        found = show(commit) or show(f"{commit}^1") or show(f"{commit}^2")
+        if found:
+            return found
+    return None
+
+
+def had_the_line(root: Path) -> bool:
+    """Whether the copy's history holds a settings.md with the privacy line
+    that setup writes, however far back: a line that a later commit changed
+    or took out does not make the copy something else's."""
+    return last_committed(root, "settings.md", PRIVACY_LINE.search) is not None
 
 
 def sample_line(line: str) -> bool:
@@ -774,23 +794,31 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
         kind, why = "unknown", GIT_REFUSES
     name = remote_name(remote)
     accepted = None
-    if a_copys(root / "manifest.json"):
+    listed, page = signs(root)
+    set_up = listed and page
+    if set_up:
         try:
             accepted = bool(json.loads((root / "manifest.json").read_text(encoding="utf-8")).get("accepted"))
         except (ValueError, AttributeError):
             accepted = False
-    set_up = a_copys(root / "manifest.json")
     # The person may have set their copy up from another place already, and it may not have reached this one:
     # every branch where it is kept is looked at, before anything is asked. Not in a place setup stops at anyway.
     there = None
     if remote and not set_up and not here_only and not inside and kind in ("private", "unknown"):
         there = kept_there(root, called)
-    # A manifest.json that is here and is not a copy's: a file of something else's, or a copy's own, damaged.
-    other = not set_up and ((root / "manifest.json").exists() or (root / "manifest.json").is_symlink())
+    # Whether this was a copy once, for restore to put right: the settings line is here, and manifest.json is
+    # gone or is a file of its own that is damaged; or a list of skills is here, and a page in the history
+    # has the line; or neither is here, and the manifest.json last committed lists skills.
+    manifest = root / "manifest.json"
+    here = manifest.exists() or manifest.is_symlink()
+    was = not set_up and is_git and (
+        (not here or manifest.is_file() and not manifest.is_symlink()) if page
+        else had_the_line(root) if listed
+        else not here and lists_skills(last_committed(root, "manifest.json") or b""))
+    # A manifest.json that is here and is not a copy's, nor one that was: a file of something else's.
+    other = not set_up and not was and here
     before = {} if set_up else {
-        # Lost is not the same as there and unreadable: only a file that is gone is put back.
-        "set_up_before": not other and is_git and (kept := last_committed(root, "manifest.json")) is not None
-        and lists_skills(kept),
+        "set_up_before": was,
         "own_records": sort_records(root)[1],
         **({"other_manifest": True} if other else {}),
         **({"others": others(root)} if plugin else {}),
@@ -865,7 +893,7 @@ APP_FOLDERS = {".claude", ".agents"}
 EDITOR_FOLDERS = {".vscode", ".idea", ".zed", ".obsidian"}
 OWN_FOLDER = ("This folder holds other things. Centered keeps a person's records in a folder of their own, "
               "so nothing of theirs is mixed with anything else or kept wherever that is. Nothing was written.")
-OTHER_MANIFEST = ("The manifest.json here does not read as a Centered copy's list of skills, and setup writes "
+OTHER_MANIFEST = ("The manifest.json here is not a Centered copy's list of skills, and setup writes "
                   "nothing over it. If this is the person's copy, that file is damaged: put back the one last "
                   "committed that lists skills. If it is something else's, this is not a folder for Centered.")
 INSIDE = ("This folder is inside a larger repository. Centered keeps a person's records in a repository of their "
@@ -1371,7 +1399,7 @@ INTERVIEW = Path(__file__).resolve().parents[1] / "assets" / "interview.json"
 # Where each question's own answer is held among this script's options.
 ANSWERS = {"called": "called", "full_name": "full_name", "system_name": "system_name",
            "assistant_name": "agent_name", "updates": "updates", "telemetry": "telemetry"}
-SET_UP_BEFORE = "This copy was set up before, and has lost manifest.json: restore puts it back."
+SET_UP_BEFORE = "This copy was set up before, and has lost manifest.json or its settings page: restore puts it back."
 SET_UP_THERE = ("The person's copy is set up already, from another place, and is kept where this folder is kept. "
                 "Run this script with join, which brings it here, and ask nothing again.")
 NOT_FROM_HERE = ("The person's copy is set up already, and is kept where this folder is kept, but this folder "
@@ -1627,7 +1655,7 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
     if not_its_own:
         return refuse(f"hand-over was given {listed(not_its_own)}, which another action takes and this one does "
                       "not: run it again without.")
-    if not a_copys(root / "manifest.json"):
+    if not all(signs(root)):
         return refuse("This copy is not set up yet.")
     settings = read_settings(root)
     plugin = names_plugin(root)
@@ -1860,7 +1888,8 @@ def main() -> int:
         print("skills/catalog.json was not found here.", file=sys.stderr)
         return 3
     if args.action == "settings":
-        if not (root / "settings.md").is_file() or not a_copys(root / "manifest.json"):
+        listed, page = signs(root)  # a privacy line changed by hand is put back here, from the page last committed
+        if not (root / "settings.md").is_file() or not listed or not (page or had_the_line(root)):
             print("There is no settings.md of a set-up copy here. Nothing was changed.", file=sys.stderr)
             return 2
         checked = check_settings(root)
@@ -1871,7 +1900,7 @@ def main() -> int:
         print(json.dumps(checked, indent=2))
         return 0
     if args.action == "set":
-        if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not a_copys(root / "manifest.json"):
+        if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not all(signs(root)):
             print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
             return 2
         if args.setting[0] == "updates" and plugin:
@@ -1931,7 +1960,7 @@ def main() -> int:
         ref = f"{'origin' if 'origin' in names else names[0]}/{found['set_up_there']}"
         # Only ever forwards: a folder that holds anything the copy did not begin from is left as it is.
         code, _, err = git(root, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", ref)
-        if code != 0 or not a_copys(root / "manifest.json"):
+        if code != 0 or not all(signs(root)):
             print(f"{NOT_FROM_HERE} Nothing was changed.", file=sys.stderr)
             return 5
         print(json.dumps({**look(root, plugin, here_only=True), "joined": found["set_up_there"],
@@ -2027,12 +2056,17 @@ def main() -> int:
         return 4
     if args.action == "restore":
         restored = []
-        for name in ("manifest.json", "settings.md"):
-            if not (root / name).is_file():
-                kept = last_committed(root, name)
-                if kept is not None:
-                    (root / name).write_bytes(kept)
-                    restored.append(name)
+        # A list of skills that is gone or damaged is put back as it last was in good order, however far back.
+        for name, lost, good in (("manifest.json", not signs(root)[0], lists_skills),
+                                 ("settings.md", not (root / "settings.md").is_file(), None)):
+            kept = last_committed(root, name, good) if lost else None
+            if kept is not None:
+                (root / name).write_bytes(kept)
+                restored.append(name)
+            elif lost and good:
+                print("No manifest.json that lists skills is in this copy's history, so restore has nothing to "
+                      "put back. Nothing was changed.", file=sys.stderr)
+                return 2
         wrote = []
         if read_settings(root).get("privacy") != privacy:
             write_setting(root, "privacy", privacy)

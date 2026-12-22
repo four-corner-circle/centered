@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.32.6"
+  version: "0.32.7"
   centered-type: core
 ---
 
@@ -120,8 +120,8 @@ GitHub connection: whether it is a fork, and whether it is private. If
 there is no way to find out, the kind is `unknown`.
 
 **A copy that was set up before.** If `look` says `set_up_before` is
-true, the copy was set up once and has since lost `manifest.json`, the
-file that marks it as set up. Do not set it up again, and ask nothing.
+true, the copy was set up once, and `manifest.json` or `settings.md`
+is lost or damaged. Do not set it up again, and ask nothing.
 Where the kind says stop, stop as above. Otherwise put back what it lost,
 adding `--attested` when the kind was `unknown` and they have said it is
 private and secure:
@@ -130,8 +130,8 @@ private and secure:
 python3 scripts/setup_copy.py restore
 ```
 
-It looks again, and puts back `manifest.json`, and `settings.md` if that
-went too, as they were last committed. If that changed anything, commit
+It looks again, and puts back the last committed `manifest.json` that
+lists skills, and `settings.md` if that went. If anything changed, commit
 what it lists under `restored` and `wrote` as `copy: put back
 manifest.json`, ending with the names line from the settings page, and
 send it on as in step 3. Tell the person in one plain sentence that their
@@ -300,7 +300,7 @@ in the copy from now on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.32.6
+Skill: centered-setup 0.32.7
 
 <their full name>, assisted by <your name>
 ```

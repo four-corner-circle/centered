@@ -86,7 +86,8 @@ program can check. The skill describes that part.
 
 Exit codes:
   0  no faults
-  1  this is not a set-up Centered copy (no manifest.json above here)
+  1  this is not a set-up Centered copy (no manifest.json that lists
+     skills, beside the settings page of one, here or above)
   3  faults were found
 """
 
@@ -128,13 +129,16 @@ def commands_out_of_step(copy: Path, manifest: dict) -> list[str]:
     return sorted(out["written"] + out["removed"])
 
 
+# The line setup writes on the settings page of every copy, and nothing else would.
+PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*\r?$")
+
+
 def lists_skills(held: str | bytes) -> bool:
     """Whether what a manifest.json holds is a copy's list of skills. Other
     things go by that name, a browser extension's among them, and nothing
     in a file of that name can prove whose it is. So only one that reads as
-    a list of skills is taken for a copy's. Anything else, one that cannot
-    be read included, is left alone: where it cannot be told, nothing is
-    looked over."""
+    a list of skills is taken for a copy's, and only beside the settings
+    page of one: see signs."""
     try:
         found = json.loads(held)
     except ValueError:
@@ -142,17 +146,22 @@ def lists_skills(held: str | bytes) -> bool:
     return isinstance(found, dict) and isinstance(found.get("skills"), list)
 
 
-def a_copys(page: Path) -> bool:
-    """Whether a manifest.json is there, and is a copy's."""
-    try:
-        return lists_skills(page.read_bytes())
-    except OSError:
-        return False
+def signs(folder: Path) -> tuple[bool, bool]:
+    """The two signs of a set-up copy at the top of a folder: a manifest.json
+    that reads as a list of skills, and the privacy line that setup writes
+    in settings.md. A copy has both. The list alone is something else's.
+    The line alone is a copy whose manifest.json is lost or damaged."""
+    def held(name: str) -> bytes:
+        try:
+            return (folder / name).read_bytes()
+        except OSError:
+            return b""
+    return lists_skills(held("manifest.json")), bool(PRIVACY_LINE.search(held("settings.md")))
 
 
 def find_copy(start: Path) -> Path | None:
     for folder in [start, *start.parents]:
-        if a_copys(folder / "manifest.json"):
+        if all(signs(folder)):
             return folder
     return None
 
@@ -209,7 +218,13 @@ def main() -> int:
     copy = find_copy(args.copy.resolve())
     if copy is None:
         here = args.copy.resolve()
-        print("The manifest.json here does not read as a Centered copy's list of skills, so nothing was looked "
+        found = next((each for each in map(signs, [here, *here.parents]) if any(each)), None)
+        print("This folder has a list of skills in manifest.json but no settings page of a Centered copy, so nothing "
+              "was looked over. If this is the person's copy, centered-setup's restore puts the page back."
+              if found == (True, False) else
+              "This copy's manifest.json is lost or does not read as its list of skills, so nothing was looked "
+              "over. Run centered-setup's restore, which puts it back, and then run this again." if found else
+              "The manifest.json here does not read as a Centered copy's list of skills, so nothing was looked "
               "over. If this is the person's copy, that file is damaged: put back the one last committed that "
               "lists skills, and run this again."
               if any((folder / "manifest.json").is_file() for folder in [here, *here.parents])
