@@ -566,10 +566,32 @@
     {
       "name": "writing",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, or ask what they are writing, where they were or what a piece said before.",
       "path": "skills/writing",
-      "digest": "sha256:a723b32d8e2d7267812ee436c4010062566aef98ed88e87cb354c7e1ba852bf5"
+      "digest": "sha256:2b3dc2b15a74352a154b1d5d1cbe65bbcb99d1ca26a10b0c83d95d243d237efd"
+    },
+    {
+      "name": "writing-publishing",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Adds one thing to the writing skill: a piece goes out for others to read when the person says so, one piece at a time, and comes back when they change their mind. Use whenever they say publish, post, put up, share it with the world or take it down about something they wrote, ask what they have published or whether a piece is out, or change a piece that is. It says what counts as a yes, the one look to take before anything goes, and the one line that marks a page as published. Never offers it.",
+      "enhances": [
+        "writing"
+      ],
+      "path": "skills/writing-publishing",
+      "digest": "sha256:ff29a0cff5b93e7e2942848a126fb05895ce5da4a161edfaf444fa0fa33172b6"
+    },
+    {
+      "name": "writing-repository",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Adds one thing to the writing skill: the words of a person's pieces can live in a git repository of their own, private and apart from their records, so that they can open and edit them with any tool they like. Use whenever they say they keep or want their writing in a repository, a vault or a folder of its own, name one they have already, ask to move writing out of their records or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository.",
+      "enhances": [
+        "writing"
+      ],
+      "path": "skills/writing-repository",
+      "digest": "sha256:aa591a53fcb7477b085ec63acfb0b5c64f52fe09e4239446d82c6bf05a30b025"
     }
   ],
   "pages": [

@@ -3,7 +3,7 @@ name: writing
 description: "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, or ask what they are writing, where they were or what a piece said before."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -143,14 +143,19 @@ of it is said only when they ask.
 
 ## What it leaves out
 
-This skill starts small on purpose. It leaves out publishing a piece or
-sending it to anyone, keeping the parts of a long work together and in
-order, and working on a piece in another app. The writing lives here, in
-the records, and none of these is done, asked about or brought up until
-the person asks. Then keep what they said, and follow `skill-finder`.
-Until a long work needs more, a chapter is a piece like any other. No
-word counts, streaks, targets, totals or comparisons are kept or offered
-unless the person asks for one.
+This skill starts small on purpose. The writing lives here, in the
+records, and none of what follows is done, asked about or brought up until
+the person asks:
+
+- keeping their words in a repository of their own, where they can open
+  them with a tool they like: `writing-repository` adds that to this skill;
+- putting a piece out for others to read: `writing-publishing` adds that;
+- keeping the parts of a long work together and in order. Until one needs
+  more, a chapter is a piece like any other.
+
+For anything else, keep what they said, and follow `skill-finder`. No word
+counts, streaks, targets, totals or comparisons are kept or offered unless
+the person asks for one.
 
 ## The people and places in it
 
