@@ -19,7 +19,9 @@ privacy guard refuses what it is meant to and lets the rest through, in a
 copy and nowhere else, from its git folder and its other work trees as
 well, in both formats and in PowerShell, and lets through every shell block
 Centered's own pages show. The commit check Centered keeps in a copy stays
-in the copy, wherever git keeps the person's other hooks.
+in the copy, wherever git keeps the person's other hooks. The check a copy
+runs before it sends anything finds the names chosen at setup, and a
+platform that only the copy's own note names.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -41,6 +43,7 @@ TOP = Path(__file__).resolve().parent.parent
 HOOKS = TOP / "hooks"
 START = HOOKS / "session_start.py"
 GUARD = HOOKS / "privacy_guard.py"
+PRIVATE = TOP / "skills" / "privacy-guard" / "scripts" / "private_check.py"
 PORTABLE = "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json"
 faults: list[str] = []
 
@@ -616,6 +619,34 @@ def commit_check(base: Path) -> None:
         fault("a hook of Centered's was left where it would run for every repository")
 
 
+def names_stay_in(base: Path) -> None:
+    """Before anything is sent, a name chosen at setup is found however short
+    or ordinary a word it is, and however its words are parted, and cannot
+    be passed. So is a platform that only the copy's own note names, by its
+    whole name or its first word."""
+    copy = base / "named"
+    (copy / "catalogs").mkdir(parents=True)
+    (copy / "manifest.json").write_text('{"version": 1, "skills": []}', encoding="utf-8")
+    (copy / "settings.md").write_text("called: Wren\nassistant_name: Bo\nsystem_name: My Harbor\n", encoding="utf-8")
+    (copy / "catalogs" / "native.json").write_text(
+        json.dumps({"platforms": [{"platform": "example-desktop-app", "native": []}]}), encoding="utf-8")
+    (copy / "item.md").write_text("---\nread_in_context: [bo, wren]\n---\n\nA wren sang, and bo said so in "
+                                  "the Example Desktop App.\nExample showed it, and so did the list in My\n"
+                                  "Harbor, twice.\n", encoding="utf-8")
+    done = subprocess.run([sys.executable, str(PRIVATE), "--public", "--copy", str(copy), str(copy / "item.md")],
+                          capture_output=True, text=True)
+    result = json.loads(done.stdout or "{}")
+    found = {entry["text"].lower(): entry.get("note", "") for entry in result.get("found", [])}
+    for name, what in (("bo", "an assistant's name of two letters"), ("wren", "the person's own name that is a word"),
+                       ("my harbor", "a system's name that is broken over the end of a line")):
+        if "chosen at setup" not in found.get(name, ""):
+            fault(f"the check before sending let {what} through, or let it be passed")
+    looked = {(entry["kind"], entry["text"].lower()) for entry in result.get("look", [])}
+    if not {("platform", "example desktop app"), ("platform", "example")} <= looked:
+        fault("the check before sending did not find a platform that only catalogs/native.json names, by its "
+              "whole name and by its first word")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the plugin's hooks.")
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
@@ -627,6 +658,7 @@ def main() -> int:
         documented(made)
         guard(made)
         commit_check(Path(base))
+        names_stay_in(Path(base))
     for text in faults:
         print(f"::error::{text}" if args.github else text)
     if not faults:
