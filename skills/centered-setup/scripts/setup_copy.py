@@ -28,12 +28,13 @@ repository it is in, or the folder itself.
         samples: records of the person's own, which setup keeps. Where a
         plugin carries Centered, "plugin" is true, and in a copy that is
         not set up "others" says how many things at the top of the folder
-        are neither the person's own files nor what a new repository may
-        start with (a README, a LICENSE, a .gitignore). "inside" is true
-        where the folder is inside a larger git repository, and not at the
-        top of one of its own: nothing is set up or tried there, since
-        that repository is not the copy's, and may be shared. Changes
-        nothing.
+        are neither the person's own files, nor what a new repository may
+        start with (a README, a LICENSE, a .gitignore), nor a folder that
+        an app or an editor keeps for the folder it has opened (.claude,
+        .vscode, .idea and the like). "inside" is true where the folder is
+        inside a larger git repository, and not at the top of one of its
+        own: nothing is set up or tried there, since that repository is
+        not the copy's, and may be shared. Changes nothing.
 
     setup_copy.py try
         The person has not agreed to the terms and wants to look round with
@@ -349,11 +350,13 @@ def names_plugin(root: Path) -> bool:
 
 def others(root: Path) -> int:
     """How many things at the top of a folder are neither the person's own
-    files nor what a new repository may start with. A folder that cannot be
-    read counts as holding something."""
+    files, nor what a new repository may start with, nor what an app or an
+    editor keeps for a folder it has opened. A folder that cannot be read
+    counts as holding something."""
+    counted_out = OWN_FILES | NEW_REPOSITORY | APP_FOLDERS | EDITOR_FOLDERS
     try:
         # A manifest.json that is not a copy's is something else of theirs, whatever it is called.
-        return sum(1 for path in root.iterdir() if path.name not in OWN_FILES | NEW_REPOSITORY | APP_FOLDERS
+        return sum(1 for path in root.iterdir() if path.name not in counted_out
                    or (path.name == "manifest.json" and not a_copys(path)))
     except OSError:
         return 1
@@ -726,6 +729,10 @@ NEW_REPOSITORY = {".git", ".gitignore", ".gitattributes", ".DS_Store", "README",
 # Where an app keeps what it reads for a folder, such as Claude Code's settings
 # for it, and where the commands that call each skill by name are written.
 APP_FOLDERS = {".claude", ".agents"}
+# What an editor keeps in a folder it has opened: its own settings for that
+# folder, which say nothing of what the folder is for. A new folder opened
+# in one before setup is still a folder of the person's own.
+EDITOR_FOLDERS = {".vscode", ".idea", ".zed", ".obsidian"}
 OWN_FOLDER = ("This folder holds other things. Centered keeps a person's records in a folder of their own, "
               "so nothing of theirs is mixed with anything else or kept wherever that is. Nothing was written.")
 OTHER_MANIFEST = ("The manifest.json here does not read as a Centered copy's list of skills, and setup writes "

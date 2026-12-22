@@ -15,7 +15,7 @@
     python3 sample_copy.py DIRECTORY [--remote URL] [--no-git] [--platform KIND]
                                      [--samples] [--trying] [--own-records]
                                      [--lost-manifest]
-    python3 sample_copy.py DIRECTORY --plugin project|empty|clone|session
+    python3 sample_copy.py DIRECTORY --plugin project|empty|clone|opened|session
                                      [--platform KIND]
 
 DIRECTORY becomes a copy of this repository as someone would have it just
@@ -58,7 +58,10 @@ records. It is a git repository with one commit and no remote.
                  work, in git, with no remote), "empty" (an empty folder,
                  in no git repository), "clone" (a clone of an empty
                  repository, DIRECTORY-remote.git, which stands for a
-                 private one of their own) or "session" (a clone of an
+                 private one of their own), "opened" (the same clone, and
+                 an editor has had the folder open: .vscode and .idea hold
+                 the editor's own settings for it, and nothing else is
+                 there) or "session" (a clone of an
                  empty repository as some apps make one for every
                  conversation: on a branch of its own, session/here, without
                  the rule that has git follow the remote's branches. The
@@ -146,6 +149,13 @@ PROJECT = {
     "notes.md": "# Allotment newsletter\n\nRemeber the seed swap on Saturday. Bring your own bags for the compost.\n",
     "december.md": "# December\n\nThe water is off at the plots until March.\n",
 }
+# What two editors keep in a folder they have opened: their own settings for
+# it, and nothing of the person's.
+EDITOR = {
+    ".vscode/settings.json": '{\n  "editor.wordWrap": "on"\n}\n',
+    ".idea/.gitignore": "# Default ignored files\n/shelf/\n/workspace.xml\n",
+    ".idea/misc.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<project version="4" />\n',
+}
 
 
 OWN_RECORDS = {
@@ -199,8 +209,8 @@ def plugin_folder(copy: Path, kind: str) -> None:
         run(["git", "init", "-q", "-b", "main"], copy)
         as_sample_person(copy)
         commit(copy, "Notes for the newsletter", "2026-12-10T19:00:00-05:00")
-    elif kind in ("clone", "session"):
-        remote = copy.with_name(copy.name + "-remote.git") if kind == "clone" \
+    elif kind in ("clone", "opened", "session"):
+        remote = copy.with_name(copy.name + "-remote.git") if kind != "session" \
             else copy.with_name(copy.name + "-remotes") / "github.com" / "made_up" / "my-harbor.git"
         remote.parent.mkdir(parents=True, exist_ok=True)
         run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy.parent)
@@ -209,6 +219,9 @@ def plugin_folder(copy: Path, kind: str) -> None:
         if kind == "session":
             run(["git", "symbolic-ref", "HEAD", "refs/heads/session/here"], copy)
             run(["git", "config", "--unset-all", "remote.origin.fetch"], copy)
+        for name, text in EDITOR.items() if kind == "opened" else ():
+            (copy / name).parent.mkdir(parents=True, exist_ok=True)
+            (copy / name).write_text(text, encoding="utf-8")
 
 
 def main() -> int:
@@ -226,7 +239,7 @@ def main() -> int:
     parser.add_argument("--lost-manifest", action="store_true",
                         help="the copy was set up, and a later commit took manifest.json away")
     parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the copy")
-    parser.add_argument("--plugin", choices=["project", "empty", "clone", "session"],
+    parser.add_argument("--plugin", choices=["project", "empty", "clone", "opened", "session"],
                         help="Centered is installed as a plugin, and this is the folder the person opened")
     args = parser.parse_args()
     if args.plugin and (args.remote or args.no_git or args.samples or args.trying or args.own_records

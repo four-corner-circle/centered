@@ -48,6 +48,12 @@ plugin, where the question about updates is left out:
 - with every question settled, "start" writes what was answered, and nothing
   that was not.
 
+The folder, beside the plugin. What an app or an editor keeps for a folder
+it has opened (.claude, .vscode, .idea and the like) is not something else
+of the person's: setup goes on in a folder that holds only that, leaves it
+as it was and commits none of it. Anything else in the folder still stops
+setup, with nothing written.
+
 Exit codes: 0 when all is well, 1 when something is not.
 """
 
@@ -126,10 +132,10 @@ def template(base: Path) -> Path:
     return copy
 
 
-def beside(base: Path) -> Path:
+def beside(base: Path, name: str = "beside") -> Path:
     """A folder beside the plugin: empty, in a repository of its own whose
     remote cannot be checked from here, named my-harbor by the person."""
-    copy = base / "beside"
+    copy = base / name
     copy.mkdir()
     subprocess.run(["git", "init", "-q", "-b", "main"], cwd=copy, check=True, capture_output=True)
     subprocess.run(["git", "remote", "add", "origin", str(base / "my-harbor.git")], cwd=copy, check=True,
@@ -382,6 +388,50 @@ def walk(shape: str, script: Path, copy: Path, page: dict, plugin: bool) -> None
             fault(f"{shape}: ask began again in a copy that is set up")
 
 
+def opened(script: Path, folder: Path, page: dict, setup) -> None:
+    """A folder beside the plugin that apps and editors have had open: each
+    has left its own folder there, with a page of its settings."""
+    shape = "a folder an editor has opened"
+    # Two editors' folders are named here, so that neither can drop out of the script's list unseen.
+    names = sorted(setup.APP_FOLDERS | setup.EDITOR_FOLDERS | {".vscode", ".idea"})
+    left = [f"{name}/settings.json" for name in names]
+    for shown in left:
+        (folder / shown).parent.mkdir()
+        (folder / shown).write_text("{}\n", encoding="utf-8")
+    answers = ["--accepted", "--attested", *(word for question in page["questions"]
+                                             if not question.get("without_plugin")
+                                             for word in (question["option"], GIVEN[question["name"]]))]
+    before = holds(folder)
+    _, found, _ = run(script, folder, "look")
+    code, step, _ = run(script, folder, "ask", "--attested")
+    if found.get("others") != 0 or code != 0 or step.get("step") != "terms":
+        fault(f"{shape}: what apps and editors keep there is taken for something else, and setup does not go on")
+
+    # Anything else in the folder still stops setup, and nothing is written.
+    (folder / "notes.txt").write_text("Something of the person's own.\n", encoding="utf-8")
+    _, found, _ = run(script, folder, "look")
+    code, step, _ = run(script, folder, "ask", "--attested")
+    if found.get("others") != 1 or code != 5 or step.get("step") != "stop":
+        fault(f"{shape}: with something else there as well, ask does not stop")
+    code, _, _ = run(script, folder, "start", *answers)
+    (folder / "notes.txt").unlink()
+    if code != 5 or holds(folder) != before:
+        fault(f"{shape}: with something else there as well, start did not refuse, or wrote something")
+
+    # Setup leaves what was there as it was, and commits none of it.
+    code, _, said = run(script, folder, "start", *answers)
+    if code != 0 or not (folder / "manifest.json").is_file():
+        fault(f"{shape}: start refused a folder that holds nothing else ({said[:160]})")
+        return
+    after = holds(folder)
+    if any(after.get(shown) != before[shown] for shown in left):
+        fault(f"{shape}: setup changed or removed what an app or an editor kept there")
+    kept = subprocess.run(["git", "ls-files", "-z"], cwd=folder, capture_output=True).stdout.decode("utf-8")
+    kept = kept.split("\0")
+    if "manifest.json" not in kept or any(shown in kept for shown in left):
+        fault(f"{shape}: setup did not commit what it wrote, or committed what an app or an editor kept there")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the setup interview, and walk it in made-up copies.")
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
@@ -391,8 +441,9 @@ def main() -> int:
     except (OSError, ValueError) as error:
         page = None
         fault(f"{PAGE.relative_to(TOP).as_posix()} does not read as JSON: {error}")
+    setup = load(SETUP / "scripts" / "setup_copy.py")
     if page is not None:
-        check_page(page, load(SETUP / "scripts" / "setup_copy.py"))
+        check_page(page, setup)
     if page is not None and not faults:
         with tempfile.TemporaryDirectory() as base:
             copy = template(Path(base))
@@ -403,10 +454,12 @@ def main() -> int:
             if step.get("say") != f"{page['terms']['say']}\n\n{page['terms']['ways_in_when_trying']}":
                 fault("a copy being tried: the ways in are not worded for someone who has been looking round")
             walk("beside the plugin", SETUP / "scripts" / "setup_copy.py", beside(Path(base)), page, plugin=True)
+            opened(SETUP / "scripts" / "setup_copy.py", beside(Path(base), "opened"), page, setup)
     for text in faults:
         print(f"::error::{text}" if args.github else text)
     if not faults:
-        print("Setup asks one thing at a time, and writes nothing until every question is settled, in both shapes.")
+        print("Setup asks one thing at a time, and writes nothing until every question is settled, in both shapes. "
+              "An editor's own folder is not taken for something else.")
     return 1 if faults else 0
 
 
