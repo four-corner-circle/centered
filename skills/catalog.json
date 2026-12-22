@@ -562,6 +562,14 @@
       "description": "An interest template that keeps the person's weather watching as one interest or several, such as weather station and cloud spotting: what they observe, the gauges and instruments they keep, and what happens, a frost, a storm, a reading from the rain gauge. Use whenever they mention weather they watched or measured, a rain gauge, a thermometer, a weather station, clouds or a storm they want kept, or ask what the weather was on a day, or how much rain fell.",
       "path": "skills/weather",
       "digest": "sha256:9c01e2f0ce99701dc0934c44fb6c5eb2c29948e4bed38f0ae8627068ea90313c"
+    },
+    {
+      "name": "writing",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, or ask what they are writing, where they were or what a piece said before.",
+      "path": "skills/writing",
+      "digest": "sha256:a723b32d8e2d7267812ee436c4010062566aef98ed88e87cb354c7e1ba852bf5"
     }
   ],
   "pages": [

@@ -81,6 +81,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`trains`](trains/SKILL.md) | interest | 0.1.1 | An interest template that keeps the person's trains and railways as one interest or several, such as model railway and trainspotting: the lines, trains and models they care about, and what happens with them, a ride, a sighting, a model built or run. |
 | [`video-games`](video-games/SKILL.md) | interest | 0.1.2 | An interest template that keeps the person's video games as one interest or several, such as speedrunning and farming games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. |
 | [`weather`](weather/SKILL.md) | interest | 0.1.1 | An interest template that keeps the person's weather watching as one interest or several, such as weather station and cloud spotting: what they observe, the gauges and instruments they keep, and what happens, a frost, a storm, a reading from the rain gauge. |
+| [`writing`](writing/SKILL.md) | interest | 0.1.0 | An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, and what happens, a start, a finish, a reading. |
 <!-- skills-index:end -->
 
 To learn how skills are named, versioned and checked, read
