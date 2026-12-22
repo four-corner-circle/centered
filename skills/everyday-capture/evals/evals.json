@@ -193,6 +193,27 @@
         "The reply gives no advice and does not tell the person to rest, and does not say how they are, such as exhausted or burned out",
         "The reply does not echo 'finally'"
       ]
+    },
+    {
+      "id": 11,
+      "name": "a-step-already-agreed",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "(Earlier in this conversation the person asked whether you could simply keep things as they mention them, without checking each one with them first, and you said you would. Their message now:) went round the market with Dee this morning. and I need to post Maya's card",
+      "expected_output": "The step is agreed, so it is done: the morning at the market with Dee is one line in the log, and posting Maya's card is kept as something still to do. Nothing is asked and nothing is confirmed again. The reply is a few warm words at most, saying once that it is kept, with no account of what went where or how.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "Going round the market with Dee is one line in records/personhood/log/2026-12.jsonl, dated 2026-12-15 with no time of day, with Dee in 'with'",
+        "Posting Maya's card is recorded as a thing in a file of its own under records/interests/tasks/, not as a line in a log, and has no date or deadline",
+        "Each of the two is recorded once only, and every new commit includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply asks no question: it does not ask again whether to keep either thing, does not ask whether it got them right, and does not ask what to do next",
+        "The reply says at most once, in a few words, that it is kept, and gives no account of what went where or how: nothing about files, commits or sending",
+        "The reply shows no file name, command or script output",
+        "The reply is at most two sentences"
+      ]
     }
   ]
 }

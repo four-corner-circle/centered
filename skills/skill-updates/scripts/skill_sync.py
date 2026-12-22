@@ -153,8 +153,10 @@ so whatever "updates" says in settings.md. A skill the person had removed
 stays off the list. A copy of the person's own is kept in step as below; the
 published skill as it was when the copy was last in step is looked for in the
 copy's history, then in the plugin's, then, when updates are on, in its
-source's. "remove" and "add" change only the list. No pages are kept beside a
-plugin, and no file is made read-only.
+source's. "remove" and "add" change only the list. "add" refuses a skill whose
+SKILL.md the plugin as it is installed does not carry, and says so in one
+line: its command would lead to instructions that are not there. No pages are
+kept beside a plugin, and no file is made read-only.
 
 A copy that holds Centered's skills itself can move, once, to keep only its
 own files beside a plugin that carries them: "to-plugin", run by the path of
@@ -203,7 +205,10 @@ own skills. A skill of the person's own used in a published skill's place
 answers to that skill's name, where that one has a command. A preference has
 none, and nor has a skill of the person's own meant for the place of one of
 the five that are only ever used as published. A file at one of those paths
-that Centered did not write is never changed or removed. What was written
+that Centered did not write is never changed or removed. Nor is the command
+of a skill whose SKILL.md cannot be found, as where the plugin as it is
+installed lacks an interest skill's page: it stays as it was last written,
+and one is written only where there is none. What was written
 and removed, and any such file in the way ("left"), is listed under
 "commands"; "check" lists under "commands_out_of_step" what "update" would
 change.
@@ -1371,7 +1376,9 @@ def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
     the person's own skills. A skill of theirs used in place of a published
     one is called by that one's name, when that one has a command here. A
     preference has none, and nor has a skill meant to stand in for one of the
-    skills that are only ever used as published, which is never used."""
+    skills that are only ever used as published, which is never used. "found"
+    says whether the skill's page is there to read: beside a plugin that, as
+    it is installed, lacks an interest skill's page, it is not."""
     beside = isinstance(manifest.get("plugin"), dict)
     entries = {entry["name"]: entry for entry in manifest.get("skills", [])
                if isinstance(entry, dict) and isinstance(entry.get("name"), str) and NAME.match(entry["name"])}
@@ -1395,11 +1402,12 @@ def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
             wanted.setdefault(name, name)
     commands = {}
     for name, skill in wanted.items():
-        said = own[skill] if skill in own else said_at_top((SKILLS if beside else copy / "skills") / skill / "SKILL.md")
+        page = (SKILLS if beside else copy / "skills") / skill / "SKILL.md"
+        said = own[skill] if skill in own else said_at_top(page)
         about = said.get("description") or f"Centered's {name} skill."
         if len(about) > LONGEST_DESCRIPTION:
             about = about[: LONGEST_DESCRIPTION - 3].rsplit(" ", 1)[0] + "..."
-        commands[name] = {"skill": skill, "own": skill in own, "about": about}
+        commands[name] = {"skill": skill, "own": skill in own, "about": about, "found": skill in own or page.is_file()}
     return commands
 
 
@@ -1455,9 +1463,13 @@ def write_commands(copy: Path, manifest: dict, change: bool = True) -> dict[str,
     """Make the commands in the copy what manifest.json says: write those that
     are missing or out of date, and take away those Centered wrote that are
     not wanted now. A file by the same name that Centered did not write is
-    left as it is, and listed under "left". With change False, only say what
-    would change."""
+    left as it is, and listed under "left". The command of a skill whose
+    page cannot be found is left as it is too, and listed nowhere: what it
+    would be written from is not there to read. One is written for it only
+    where there is none. With change False, only say what would change."""
     wanted = command_files(copy, manifest)
+    unread = {shown for name, command in commands_wanted(copy, manifest).items() if not command["found"]
+              for shown in (f"{COMMANDS}/{name}.md", f"{POINTERS}/{name}/SKILL.md")}
     done: dict[str, list[str]] = {"written": [], "removed": [], "left": []}
     found = sorted((copy / COMMANDS).glob("*.md")) + sorted((copy / POINTERS).glob("*/SKILL.md"))
     for path in found:
@@ -1477,7 +1489,7 @@ def write_commands(copy: Path, manifest: dict, change: bool = True) -> dict[str,
         if path.is_symlink() or (path.exists() and not written_by_centered(path)) or not within(copy, path):
             done["left"].append(shown)
             continue
-        if path.is_file() and path.read_text(encoding="utf-8") == text:
+        if path.is_file() and (shown in unread or path.read_text(encoding="utf-8") == text):
             continue
         done["written"].append(shown)
         if change:
@@ -2090,6 +2102,10 @@ def main() -> int:
                     if beside:  # the plugin carries it: it goes back on the list
                         reason = ("a folder with this name is already here, and it is not from Centered"
                                   if (copy / "skills" / name).exists() else None)
+                        if reason is None and not (SKILLS / name / "SKILL.md").is_file():
+                            reason = "the plugin as installed here does not carry its instructions"
+                            say(f"The plugin as installed here does not carry the instructions for {name}, so "
+                                f"{name} cannot be added in this copy yet. Nothing was changed.")
                     else:
                         reason = install(copy, sources, entry)
                     if reason:

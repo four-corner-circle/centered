@@ -22,6 +22,18 @@ Create one scheduled task:
 | Prompt | `Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.` |
 | Notifying the person | Off, or only when the run has something to say, if the platform offers the choice. |
 
+Where the platform starts each run fresh, as a session in the cloud
+with nothing checked out, a run cannot tell which repository is the
+copy or which branch to use. Give the task this prompt in place of the
+one above:
+
+`Work in the private repository OWNER/NAME on its main branch only, and write nowhere else. Read AGENTS.md there, or the Centered plugin's where that repository has none, then follow the system-checkup skill for a scheduled run.`
+
+Fill in OWNER/NAME from the copy's own remote when you set the schedule
+up, and never from anywhere else. A copy kept only on this machine
+cannot be reached by a platform that starts fresh, so no such schedule
+is set for it.
+
 Leave everything else as the platform gives it. Then note it in
 `settings.md` and commit that by itself:
 
@@ -35,7 +47,7 @@ Change a line with `python3 ../centered-setup/scripts/setup_copy.py set checkup 
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.23.4
+Skill: system-checkup 0.23.5
 
 <their full name>, assisted by <your name>
 ```
