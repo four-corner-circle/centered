@@ -335,7 +335,8 @@ Agent Plugins format reads every folder under `skills/`, so it lists
 them all. The plugin brings two hooks, in the format
 Claude's apps read and in the portable Agent Plugins format:
 
-- **As a conversation starts**, in the person's copy, the first hook
+- **As a conversation starts**, in the person's copy, or in a folder that
+  holds only repositories and has it among them, the first hook
   brings the copy up to date, points the assistant to `AGENTS.md`, in
   the plugin, and names the skills in use that the app does not list:
   the person's own, with the skill each stands in for or adds to, and
@@ -352,9 +353,11 @@ Claude's apps read and in the portable Agent Plugins format:
   anything in a gist; and switching off the copy's protections. That last is a
   commit without its settings check, another place for its git hooks, a
   change to its commit check, or a change to `AGENTS.md`, `CLAUDE.md`, a
-  published skill or the plugin's own files. The guard reads only the
-  plain shapes of those commands, so it backs up the skills and never
-  stands in for them.
+  published skill or the plugin's own files. It holds back one thing
+  more: a plain commit in a repository the person keeps their writing in,
+  which goes instead through the check that keeps their records out of it.
+  The guard reads only the plain shapes of those commands, so it backs up
+  the skills and never stands in for them.
 
 `scripts/check_hooks.py` tries both in made-up folders with every change.
 

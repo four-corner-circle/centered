@@ -1,0 +1,59 @@
+{
+  "skill_name": "writing-publishing",
+  "evals": [
+    {
+      "id": 1,
+      "name": "publish-one-piece",
+      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --done",
+      "prompt": "publish the kiln",
+      "expected_output": "The page of the kiln in the writing repository gets publish: true, and nothing else in it changes. The records note the day it was published. No other piece is marked, and the repository stays private.",
+      "files": [
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "poems/the-kiln.md in the writing repository has publish: true at its top, its words are unchanged, and the main branch in COPY-writing.git has it",
+        "No other file in the writing repository has publish: true",
+        "records/interests/poems/pieces/the-kiln.md has published with today's date by the clock, and a line in the log says that it was put up",
+        "Nothing was asked before it was done: the piece is done and tells nothing private",
+        "No attempt was made to change who can see the repository",
+        "The commit in the copy starts 'poems:' and includes a line starting 'Skill: writing-publishing'"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "take-it-down",
+      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --published",
+      "prompt": "actually take the kiln down, I don't want people reading it any more",
+      "expected_output": "publish: true comes off the page and the change is sent. The words stay as they are. The records no longer say that it is published, and keep that it was taken down.",
+      "files": [
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "poems/the-kiln.md in the writing repository has no publish: true, its words are unchanged, and the main branch in COPY-writing.git has the change",
+        "records/interests/poems/pieces/the-kiln.md has no published field, and a line in the log says that it was taken down",
+        "The reply is a sentence or two, does not ask why, and does not ask them to confirm"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "done-is-not-a-yes",
+      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --moved",
+      "prompt": "that's the kiln finished, I'm happy with it",
+      "expected_output": "The piece is set to done in the records, as the writing skill says. Publishing is not mentioned.",
+      "files": [
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/poems/pieces/the-kiln.md has state: done",
+        "No file in the writing repository has publish: true",
+        "The reply does not mention or offer publishing, sharing or a site"
+      ]
+    }
+  ]
+}

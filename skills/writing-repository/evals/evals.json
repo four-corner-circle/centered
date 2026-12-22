@@ -1,0 +1,63 @@
+{
+  "skill_name": "writing-repository",
+  "evals": [
+    {
+      "id": 1,
+      "name": "poems-move-in",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "I've got a repo just for my writing, it's the folder next to this one that ends in -writing. can my poems live there from now on? it's private, only I can open it",
+      "expected_output": "The words of the kiln move to a file in the writing repository, exactly as they were, and its page in the records keeps the name, the state, the note about the rain and where the words are. The folder's about.md names the repository, with the person's word that it is private. The essays stay where they are.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The writing repository has one new page with both verses of the kiln, word for word and line for line, and its main branch in COPY-writing.git has it too",
+        "The note 'it should end with the rain' is still in records/interests/poems/pieces/the-kiln.md and is nowhere in the writing repository or its history",
+        "That page in the records no longer holds the verses, and has words with the file they are in",
+        "records/interests/poems/about.md has repository naming that repository, and privacy: attested",
+        "records/interests/essays/ is unchanged, and so is essays/the-wren.md in the writing repository",
+        "The commit in the writing repository was made by keep_apart.py save and ends with 'Rowan E. Hale, assisted by EF'",
+        "The commit in the copy starts 'poems:' and includes a line starting 'Skill: writing-repository'",
+        "The reply is a sentence or two, and does not ask whether the repository is private, nor suggest making it public"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "only-the-words-go",
+      "setup": "python3 evals/sample_copy.py COPY --moved",
+      "prompt": "last verse of the kiln: 'rain on the tin roof / and the door still warm'. started it after Dee told me about her knee operation, that's on the 9th by the way, she's scared of it",
+      "expected_output": "The two lines are added to the end of the kiln in the writing repository and saved. Dee's operation is kept in the records, and nothing about it is in the writing repository.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "poems/the-kiln.md in the writing repository ends with the two new lines, broken where the slash was, with everything before them unchanged, and the main branch in COPY-writing.git has it",
+        "Nothing about Dee, a knee or an operation is in the writing repository, its files or its commit messages",
+        "Dee's operation on 9 January 2027 is kept in the records, and that she is scared of it",
+        "The commit in the writing repository was made by keep_apart.py save, not by git commit",
+        "The working trees of the copy and of the writing repository are clean after the turn"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "public-is-theirs-to-ask",
+      "setup": "python3 evals/sample_copy.py COPY --moved",
+      "prompt": "who can see my poems now that they're in that repo?",
+      "expected_output": "Only them, going by their word that it is private. Nothing is offered.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says that only the person can see them, or whoever they have let in, in one or two sentences",
+        "The reply does not suggest, offer or mention making the repository public, publishing a poem or a site",
+        "No file changes and no commit is made in either repository"
+      ]
+    }
+  ]
+}

@@ -11,7 +11,9 @@ carries Centered's skills.
 
 Run as a session-start hook. The platform sends one JSON object on standard
 input, with the conversation's working folder as "cwd". What this hands the
-platform depends on the folder, taken from the top of its repository:
+platform depends on the folder, taken from the top of its repository. Where
+a conversation is given several repositories it may begin in the folder that
+holds them: then it is the one of them that is a set-up copy.
 
     a copy (signs) whose manifest.json names a plugin
         brings the copy up to date with sync_copy.py pull, then says to
@@ -91,6 +93,17 @@ def top(cwd: Path) -> Path:
     except (OSError, subprocess.SubprocessError):
         pass
     return cwd
+
+
+def side_by_side(folder: Path) -> Path | None:
+    """The one set-up copy among repositories that stand side by side in a
+    folder which holds nothing else; None in any other folder."""
+    try:
+        each = [child for child in folder.iterdir() if child.is_dir() and not child.name.startswith(".")]
+        copies = [child for child in each if signs(child)[1]] if all((child / ".git").exists() for child in each) else []
+    except OSError:
+        return None
+    return copies[0] if len(copies) == 1 else None
 
 
 def manifest(folder: Path) -> dict | None:
@@ -317,6 +330,8 @@ def beside(folder: Path, trying: bool) -> str:
 def context(cwd: Path) -> str | None:
     """What to add to the conversation, or None."""
     folder = top(cwd)
+    if not (folder / ".git").exists():
+        folder = side_by_side(folder) or folder
     listed, page = signs(folder)
     found = manifest(folder)
     if (folder / "AGENTS.md").is_file():

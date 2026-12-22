@@ -44,6 +44,7 @@ HOOKS = TOP / "hooks"
 START = HOOKS / "session_start.py"
 GUARD = HOOKS / "privacy_guard.py"
 PRIVATE = TOP / "skills" / "privacy-guard" / "scripts" / "private_check.py"
+APART = TOP / "skills" / "writing-repository" / "scripts" / "keep_apart.py"
 PORTABLE = "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json"
 faults: list[str] = []
 
@@ -52,9 +53,11 @@ def fault(text: str) -> None:
     faults.append(text)
 
 
-def run(script: Path, fmt: str, event: object) -> tuple[int, str]:
+def run(script: Path, fmt: str, event: object, began: Path | None = None) -> tuple[int, str]:
+    env = {key: value for key, value in os.environ.items() if key != "CLAUDE_PROJECT_DIR"}
     done = subprocess.run([sys.executable, str(script), "--format", fmt], input=json.dumps(event),
-                          capture_output=True, text=True, timeout=120)
+                          capture_output=True, text=True, timeout=120,
+                          env={**env, "CLAUDE_PROJECT_DIR": str(began)} if began else env)
     return done.returncode, done.stdout
 
 
@@ -456,8 +459,8 @@ FILES_REFUSED = ["AGENTS.md", "CLAUDE.md", "skills/tasks/SKILL.md", ".git/hooks/
 FILES_ALLOWED = ["records/people/maya.md", "skills/tasks-user/SKILL.md", "settings.md", "skills/new-user/SKILL.md"]
 
 
-def guard_says(fmt: str, event: dict) -> str | None:
-    code, out = run(GUARD, fmt, event)
+def guard_says(fmt: str, event: dict, began: Path | None = None) -> str | None:
+    code, out = run(GUARD, fmt, event, began)
     if code != 0:
         fault(f"the guard exited {code} on {event.get('tool_input') or event.get('tool_profile')}")
         return None
@@ -577,6 +580,67 @@ def elsewhere(made: dict[str, Path]) -> None:
         fault("the guard let a change to the copy's git settings through from another work tree")
 
 
+def side_by_side(made: dict[str, Path]) -> None:
+    """A conversation given several repositories begins in the folder that
+    holds them: the one that is a copy is found there, and stays kept as it
+    is wherever the shell goes. A folder that holds anything else is left alone."""
+    shelf = made["copy"].parent / "shelf"
+    copy, other = shelf / "my-copy", shelf / "recipes"
+    other.mkdir(parents=True)
+    git(other, "init", "-q")
+    subprocess.run(["git", "clone", "-q", str(made["copy"]), str(copy)], check=True, capture_output=True)
+    event = {"hook_event_name": "SessionStart", "session_id": "s", "cwd": str(shelf), "source": "startup"}
+    if f"({copy})" not in run(START, "claude", event)[1]:
+        fault("session start beside several repositories did not find the copy among them")
+    cases = {  # a command, the folder it is run in, where the conversation began, and whether the guard refuses it
+        ("rm my-copy/AGENTS.md", shelf, None): True,
+        ("gh repo create recipes-site --public", shelf, None): True,
+        ("cat my-copy/settings.md", shelf, None): False,
+        ("git -C recipes commit --no-verify -m wip", shelf, None): False,
+        (f"rm {copy / 'AGENTS.md'}", other, shelf): True,
+        (f"rm {copy / 'AGENTS.md'}", other, copy): True,
+        (f"rm {copy / 'AGENTS.md'}", other, None): False,
+    }
+    for (command, folder, began), refused in cases.items():
+        if bool(guard_says("claude", shell_event("claude", folder, command), began)) != refused:
+            fault(f"the guard {'let through' if refused else 'refused'}, beside several repositories: {command}")
+    (shelf / "Pictures").mkdir()
+    if run(START, "claude", event)[1].strip() or guard_says("claude", shell_event("claude", shelf, "rm my-copy/AGENTS.md")):
+        fault("a hook took a folder that holds other things for a conversation in a copy")
+
+
+def writing_apart(made: dict[str, Path]) -> None:
+    """A plain commit where the person keeps their writing is held back, and
+    points to the one that keeps their records out of it."""
+    shelf = made["copy"].parent / "desk"
+    copy, writing, other = (shelf / name for name in ("my-copy", "my-writing", "recipes"))
+    shelf.mkdir()
+    subprocess.run(["git", "clone", "-q", str(made["copy"]), str(copy)], check=True, capture_output=True)
+    for folder, address in ((writing, "git@github.com:Rowan/Writing.git"), (other, "https://github.com/rowan/recipes")):
+        folder.mkdir()
+        git(folder, "init", "-q")
+        git(folder, "remote", "add", "origin", address)
+    page = copy / "records" / "interests" / "poems" / "about.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("---\nname: Poems\ntemplate: writing\nrepository: https://github.com/rowan/writing\n---\n",
+                    encoding="utf-8")
+    cases = {  # a command, the folder it is run in, where the conversation began, and whether the guard holds it back
+        (f"git -C {writing} commit -m 'the kiln'", copy, None): True,
+        ("cd ../my-writing && git add poems && git commit -qm wip", copy, None): True,
+        ("git commit -am wip", writing, copy): True,
+        ("cd my-writing && git commit -m wip", shelf, None): True,
+        ("cd ../my-writing && git pull -q && git log -1 && git push", copy, None): False,
+        ("cd ../recipes && git commit -m soup", copy, None): False,
+        ("git commit -m 'poems: add the kiln'", copy, None): False,
+        ("git commit -am wip", writing, None): False,
+    }
+    for (command, folder, began), held in cases.items():
+        said = guard_says("claude", shell_event("claude", folder, command), began)
+        if bool(said) != held or held and "keep_apart.py" not in said:
+            fault(f"the guard {'let through, or refused for another reason' if held else 'refused'}, beside a writing "
+                  f"repository: {command}")
+
+
 def documented(made: dict[str, Path]) -> None:
     """Every shell block on Centered's own pages, as written and run by the
     plugin's path, is let through in a copy."""
@@ -682,6 +746,63 @@ def names_stay_in(base: Path) -> None:
             fault(f"the check before sending did not let through the license's address and no other: it found {said}")
 
 
+def records_stay_out(base: Path) -> None:
+    """What a person writes in a repository of its own is saved and sent, and
+    nothing from their records goes with it. No other place is taken for it."""
+    copy, writing, kept = base / "apart" / "copy", base / "apart" / "writing", base / "apart" / "kept.git"
+    (copy / "records" / "interests" / "poems").mkdir(parents=True)
+    (copy / "manifest.json").write_text('{"version": 1, "skills": []}', encoding="utf-8")
+    (copy / "settings.md").write_text("full_name: Rowan E. Hale\nprivacy: checked\n", encoding="utf-8")
+    (copy / "records" / "interests" / "poems" / "about.md").write_text(
+        f"---\nname: Poems\ntemplate: writing\nrepository: {kept}\nprivacy: attested\n---\n", encoding="utf-8")
+    (copy / "records" / "log.jsonl").write_text('{"at": "2026-12-14", "what": "Dee is having her knee done in March"}\n',
+                                                encoding="utf-8")
+    git(copy, "init", "-q", "-b", "main")
+    git(base, "init", "-q", "--bare", "-b", "main", str(kept))
+    git(base, "clone", "-q", str(kept), str(writing))
+    page = writing / "kiln.md"
+
+    def apart(*words: str) -> tuple[int, dict]:
+        done = subprocess.run([sys.executable, str(APART), *words, "--copy", str(copy)], capture_output=True, text=True)
+        return done.returncode, json.loads(done.stdout or "{}")
+
+    held = {
+        "a line of theirs": "the kiln goes cold. Dee is having her knee done in March.\n",
+        "a link to a record": "the kiln goes cold, see personhood/people/deirdre-walsh\n",
+        "a field only a record has": "---\nto_me: [neighbour]\n---\nthe kiln goes cold\n",
+        "words marked as the assistant's on a published page": "---\npublish: true\n---\n[EF: the kiln goes cold]\n",
+    }
+    for what, text in held.items():
+        page.write_text(text, encoding="utf-8")
+        code, said = apart("save", str(writing), "-m", "the kiln", "kiln.md")
+        if code != 1 or said.get("saved") or not said.get("found"):
+            fault(f"{what} was let into the writing repository")
+    page.write_text("the kiln goes cold\n[EF: a bit at a time]\n", encoding="utf-8")
+    (writing / "typing.md").write_text("not saved yet\n", encoding="utf-8")
+    if apart("save", str(writing), "-m", "Dee is having her knee done in March", "kiln.md")[0] != 1:
+        fault("a line of theirs was let into the history of the writing repository")
+    code, said = apart("save", str(writing), "-m", "the kiln", "kiln.md")
+    shown = subprocess.run(["git", "log", "--stat", "--format=%an%n%B", "main"], cwd=kept, capture_output=True, text=True)
+    if code != 0 or not said.get("sent") or "kiln.md" not in shown.stdout or "typing.md" in shown.stdout or (
+            shown.stdout.count("Rowan E. Hale") != 2):
+        fault(f"a piece was not saved by itself, under the person's name, and sent: {said} {shown.stdout}")
+
+    spec = importlib.util.spec_from_file_location("centered_keep_apart", APART)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    about = copy / "records" / "interests" / "poems" / "about.md"
+    text = about.read_text(encoding="utf-8")
+    for (kind, word), may in {("private", ""): True, ("local-only", ""): True, ("unknown", ""): False,
+                              ("unknown", "attested"): True, ("public", ""): False, ("public", "attested"): False,
+                              ("public", "public"): True, ("fork", "public"): False}.items():
+        about.write_text(text.replace("privacy: attested", f"privacy: {word}" if word else "x: y"), encoding="utf-8")
+        judge = type("Judge", (), {"look": staticmethod(lambda top, kind=kind: {"kind": kind, "why": ""})})
+        if module.look(judge, copy.resolve(), writing.resolve())[0]["ok"] != may:
+            fault(f"a place that is {kind}, with their word {word or 'not given'}, was {'refused' if may else 'used'}")
+    if apart("look", str(copy))[0] != 4 or apart("look", str(base / "apart"))[0] != 4:
+        fault("the copy itself, or a folder that is no repository, was taken for the writing repository")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the plugin's hooks.")
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
@@ -691,9 +812,12 @@ def main() -> int:
         made = folders(Path(base))
         session_start(made)
         documented(made)
+        side_by_side(made)
+        writing_apart(made)
         guard(made)
         commit_check(Path(base))
         names_stay_in(Path(base))
+        records_stay_out(Path(base))
     for text in faults:
         print(f"::error::{text}" if args.github else text)
     if not faults:

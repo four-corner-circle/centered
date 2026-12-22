@@ -78,8 +78,8 @@ sent anywhere.
 ## Every way Centered sends anything
 
 Your assistant reads your copy as it works, as said above. Apart from
-that, these are the only ways anything goes anywhere, and all that is
-sent goes to GitHub:
+that, these are the only ways anything goes anywhere. All that is sent
+goes to GitHub, but for the last, which goes to wherever you keep it:
 
 1. **To your own repository.** When your copy is kept on GitHub, each
    change is saved to your private repository as it is made, and your
@@ -109,6 +109,12 @@ sent goes to GitHub:
    names, and nothing that says whose it is. There is no place to send
    them yet, so a report is only kept in your copy, where you can read
    it.
+5. **To a repository for your writing, if you ask for one.** The words of
+   your pieces can be kept apart from your records, in a repository of
+   your own. Only those words go there, and a check with every change
+   keeps your records out. Your assistant writes there only while it is
+   private, unless you asked for it to be public. A piece you say is to be
+   published goes on from there to your own site.
 
 The plugin names the places it reaches: `github.com` and
 `api.github.com`.
