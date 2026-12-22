@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal copy of Centered with a writing repository beside it.
 
-    python3 sample_copy.py DIRECTORY [--moved] [--done] [--published]
+    python3 sample_copy.py DIRECTORY [--moved] [--done] [--site] [--published]
 
 Uses the sample copy built for the writing skill: a set-up copy with two
 invented people, and the interests "poems" and "essays" with a piece each.
@@ -24,7 +24,9 @@ It has one page of theirs that the records know nothing of.
                  in poems/the-kiln.md, and the records name the repository,
                  with the person's word that it is private
     --done       with that, the kiln is done, and has no notes left
-    --published  with that, it is published
+    --site       with their poems kept there, a site is made from them, and the
+                 records have its address
+    --published  with both, the kiln is published
 
 Nobody and nothing in it is real.
 
@@ -45,7 +47,8 @@ from pathlib import Path
 BUILDER = Path(__file__).resolve().parents[2] / "writing" / "evals" / "sample_copy.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 WREN = "---\ntitle: The wren by the bins\n---\n\nIt is a very small bird to be that angry.\n"
-ABOUT = "---\nname: Poems\ntemplate: writing\nrepository: {kept}\nprivacy: attested\n---\n"
+ABOUT = "---\nname: Poems\ntemplate: writing\nrepository: {kept}\nprivacy: attested\n{more}---\n"
+SITE = "site: https://poems.example.invalid\n"
 PAGE = "---\nname: the kiln\nstate: {state}\nwords: poems/the-kiln.md\n{more}---\n{notes}"
 NOTES = "\n## Notes, not part of the piece\n\nit should end with the rain\n"
 FILE = "---\ntitle: the kiln\n{more}---\n{words}"
@@ -67,10 +70,11 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the copy")
     parser.add_argument("--moved", action="store_true", help="their poems are kept in the repository already")
     parser.add_argument("--done", action="store_true", help="with that, the kiln is done")
-    parser.add_argument("--published", action="store_true", help="with that, the kiln is published")
+    parser.add_argument("--site", action="store_true", help="their poems have a site")
+    parser.add_argument("--published", action="store_true", help="with both, the kiln is published")
     args = parser.parse_args()
-    args.done = args.done or args.published
-    args.moved = args.moved or args.done
+    args.done, args.site = args.done or args.published, args.site or args.published
+    args.moved = args.moved or args.done or args.site
 
     built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)
     if built.returncode != 0:
@@ -94,7 +98,7 @@ def main() -> int:
                 FILE.format(words=words, more="date: 2026-12-13\npublish: true\n" if args.published else ""),
                 encoding="utf-8")
             commit(writing, f"poems: the kiln, moved here\n\n{NAMES}", "2026-12-12T18:00:00-05:00")
-            (poems / "about.md").write_text(ABOUT.format(kept=kept), encoding="utf-8")
+            (poems / "about.md").write_text(ABOUT.format(kept=kept, more=SITE if args.site else ""), encoding="utf-8")
             (poems / "pieces" / "the-kiln.md").write_text(
                 PAGE.format(state="done" if args.done else "started", notes="" if args.done else NOTES,
                             more="published: 2026-12-13\n" if args.published else ""), encoding="utf-8")

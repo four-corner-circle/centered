@@ -786,6 +786,12 @@ def records_stay_out(base: Path) -> None:
     if code != 0 or not said.get("sent") or "kiln.md" not in shown.stdout or "typing.md" in shown.stdout or (
             shown.stdout.count("Rowan E. Hale") != 2):
         fault(f"a piece was not saved by itself, under the person's name, and sent: {said} {shown.stdout}")
+    away = kept.rename(kept.with_name("away.git"))
+    if "waits" in said or not apart("look", str(writing))[1].get("waits"):
+        fault("a look did not say that the place the writing is kept could not be reached")
+    away.rename(kept)
+    if "waits" in apart("look", str(writing))[1]:
+        fault("a look said that something waits when nothing did")
 
     spec = importlib.util.spec_from_file_location("centered_keep_apart", APART)
     module = importlib.util.module_from_spec(spec)

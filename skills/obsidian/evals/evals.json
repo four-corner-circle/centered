@@ -70,9 +70,10 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "The reply asks one question, whether to keep the poems in a private repository of their own, and says in plain words what that gives them",
+        "The reply asks one question, whether to keep the poems in a private repository, one they have or a new one, and says in plain words what that gives them",
         "The reply lists no steps, settings or plugins, and says nothing of making anything public or of a site",
-        "No piece is moved, and no repository is made or written to, before they answer"
+        "No piece is moved, and no repository is made or written to, before they answer",
+        "That they use Obsidian is in the records, on records/interests/poems/about.md"
       ]
     }
   ]

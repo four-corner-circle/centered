@@ -271,13 +271,13 @@
     {
       "name": "obsidian",
       "type": "shared",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Connects the repository a person's writing is in to Obsidian, the app they write in: what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a repository they open in it. How Obsidian itself works is left to the people who make it.",
       "enhances": [
         "writing-repository"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:de0cfe152c78afbe115b1213bb637d03f3f35cc9efa917bb42d7f232ce648852"
+      "digest": "sha256:59d64c414b610aa534d3663dd8ae88cd44692200f6cea7c980ee1592285fe308"
     },
     {
       "name": "open-threads",
@@ -385,13 +385,13 @@
     {
       "name": "quartz",
       "type": "shared",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Connects the pieces a person publishes to Quartz, the tool that makes their site: the two settings that keep everything else off it, how a piece reaches it and comes back, and how its page is found. Use whenever they mention Quartz or a site made with it, ask to put a piece on that site or take it down, want a site for their writing and name Quartz, or ask why a piece is not there yet. How the site is set up, where it is hosted and how it looks are left to the people who make Quartz.",
       "enhances": [
         "writing-publishing"
       ],
       "path": "skills/quartz",
-      "digest": "sha256:8ed8a1f14f2fc5dfbe5e3803ed86fbb4373d0c78aa50da7597be77b21c097d47"
+      "digest": "sha256:240ea5f30fa48ca49a98ef2cc7a4796f9db92eb51dcbceb323f2cf039adb9ae6"
     },
     {
       "name": "retro-computing",
@@ -596,24 +596,24 @@
     {
       "name": "writing-publishing",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Adds one thing to the writing skill: a piece goes out for others to read when the person says so, one piece at a time, and comes back when they change their mind. Use whenever they say publish, post, put up, share it with the world or take it down about something they wrote, ask what they have published or whether a piece is out, or change a piece that is. It says what counts as a yes, the one look to take before anything goes, and the one line that marks a page as published. Never offers it.",
       "enhances": [
         "writing"
       ],
       "path": "skills/writing-publishing",
-      "digest": "sha256:ff29a0cff5b93e7e2942848a126fb05895ce5da4a161edfaf444fa0fa33172b6"
+      "digest": "sha256:ef9c303f55366110ee6cb8d5855526b68ffe148a5a666c73e5a530b9a3ea36d0"
     },
     {
       "name": "writing-repository",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Adds one thing to the writing skill: the words of a person's pieces can live in a git repository of their own, private and apart from their records, so that they can open and edit them with any tool they like. Use whenever they say they keep or want their writing in a repository, a vault or a folder of its own, name one they have already, ask to move writing out of their records or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository.",
       "enhances": [
         "writing"
       ],
       "path": "skills/writing-repository",
-      "digest": "sha256:aa591a53fcb7477b085ec63acfb0b5c64f52fe09e4239446d82c6bf05a30b025"
+      "digest": "sha256:f7624d0f4fec7febbf34e991aee293ef4b1e07ca832a1aeb0b7e3315095ea0f4"
     }
   ],
   "pages": [

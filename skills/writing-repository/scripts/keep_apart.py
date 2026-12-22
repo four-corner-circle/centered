@@ -247,8 +247,11 @@ def bring_in(top: Path, names: str, told: dict[str, str]) -> tuple[str | None, s
     here = git(top, "symbolic-ref", "--short", "-q", "HEAD").stdout.strip()
     if remote is None:
         return None, here, {}
-    said = re.search(r"^ref: refs/heads/(\S+)\s+HEAD$", git(top, "ls-remote", "--symref", remote, "HEAD").stdout, re.M)
-    if not said:  # nothing has been sent there yet, or it cannot be reached
+    asked = git(top, "ls-remote", "--symref", remote, "HEAD")
+    if asked.returncode != 0:  # it cannot be reached from here
+        return remote, here or "main", {"waits": asked.stderr.strip()}
+    said = re.search(r"^ref: refs/heads/(\S+)\s+HEAD$", asked.stdout, re.M)
+    if not said:  # nothing has been sent there yet
         return remote, here or "main", {}
     got, both = git(top, "fetch", "-q", remote, said.group(1)), []
     if got.returncode == 0 and git(top, "merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD").returncode != 0:

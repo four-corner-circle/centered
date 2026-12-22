@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 BUILDER = Path(__file__).resolve().parents[2] / "writing-repository" / "evals" / "sample_copy.py"
-SETTINGS = "extends: default\nconfiguration:\n  pageTitle: Kilns and birds\n  baseUrl: rowan.example.invalid\n"
+SETTINGS = "extends: default\nconfiguration:\n  pageTitle: Kilns and birds\n  baseUrl: poems.example.invalid\n"
 CHOSEN = ("  publishAssets: referenced\nplugins:\n"
           '  - source: "@quartz-community/explicit-publish"\n    enabled: true\n')
 FRONT = "---\ntitle: Kilns and birds\n{line}---\n\nPoems, and the odd bird.\n"
@@ -52,7 +52,8 @@ def main() -> int:
     parser.add_argument("--everything", action="store_true", help="the site is set up to hold every page")
     args = parser.parse_args()
 
-    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--done"], capture_output=True, text=True)
+    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--done", "--site"], capture_output=True,
+                           text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
