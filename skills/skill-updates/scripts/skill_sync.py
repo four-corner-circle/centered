@@ -153,8 +153,10 @@ so whatever "updates" says in settings.md. A skill the person had removed
 stays off the list. A copy of the person's own is kept in step as below; the
 published skill as it was when the copy was last in step is looked for in the
 copy's history, then in the plugin's, then, when updates are on, in its
-source's. "remove" and "add" change only the list. No pages are kept beside a
-plugin, and no file is made read-only.
+source's. "remove" and "add" change only the list. "add" refuses a skill whose
+SKILL.md the plugin as it is installed does not carry, and says so in one
+line: its command would lead to instructions that are not there. No pages are
+kept beside a plugin, and no file is made read-only.
 
 A copy that holds Centered's skills itself can move, once, to keep only its
 own files beside a plugin that carries them: "to-plugin", run by the path of
@@ -2100,6 +2102,10 @@ def main() -> int:
                     if beside:  # the plugin carries it: it goes back on the list
                         reason = ("a folder with this name is already here, and it is not from Centered"
                                   if (copy / "skills" / name).exists() else None)
+                        if reason is None and not (SKILLS / name / "SKILL.md").is_file():
+                            reason = "the plugin as installed here does not carry its instructions"
+                            say(f"The plugin as installed here does not carry the instructions for {name}, so "
+                                f"{name} cannot be added in this copy yet. Nothing was changed.")
                     else:
                         reason = install(copy, sources, entry)
                     if reason:

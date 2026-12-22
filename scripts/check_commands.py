@@ -25,7 +25,8 @@ a file by the same name that Centered did not write is left as it is.
 Where the plugin as it is installed lacks the page of an interest skill on
 the list, the command that skill already has is left exactly as it is,
 whether the commands are written again or a skill of the person's own is
-registered.
+registered. An interest skill whose page the plugin lacks cannot be added
+there, and nothing is written; one whose page it carries is added.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -195,10 +196,10 @@ def run(script: Path, copy: Path, *args: str) -> subprocess.CompletedProcess:
 def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
     """A copy beside a plugin that, as it is installed, lacks the page of an
     interest skill on the copy's list: the command that skill already has is
-    left exactly as it is."""
+    left exactly as it is. A skill whose page it lacks is not added."""
     entries = {entry["name"]: entry for entry in catalog["skills"]}
-    listed, new = "tasks", sorted(name for name, entry in entries.items()
-                                  if entry["type"] in sync.WHEN_WANTED and name != "tasks")[0]
+    listed, (new, lacking, carried) = "tasks", sorted(name for name, entry in entries.items()
+                                                      if entry["type"] in sync.WHEN_WANTED and name != "tasks")[:3]
     plugin = base / "plugin" / "skills"
     for part in ("catalog.json", "skill-updates/scripts/skill_sync.py", "skill-maker/scripts/new_skill.py"):
         (plugin / part).parent.mkdir(parents=True, exist_ok=True)
@@ -239,6 +240,27 @@ def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
         if written != {"written": sorted([f"{sync.COMMANDS}/{own}.md", f"{sync.POINTERS}/{own}/SKILL.md"])}:
             fault("page not carried: registering a skill of the person's own did not write only its own command: "
                   f"{written}")
+
+    # Adding a skill: refused where the plugin lacks its page, with nothing written, and done where it is there.
+    # As the app installed it, the plugin holds only the evals of an interest skill whose page it lacks.
+    for part in (f"{carried}/SKILL.md", f"{lacking}/evals/evals.json"):
+        (plugin / part).parent.mkdir(parents=True)
+        (plugin / part).write_bytes((SKILLS / part).read_bytes())
+    listing, files = (copy / "manifest.json").read_bytes(), files_in(copy)
+    done = run(plugin / "skill-updates" / "scripts" / "skill_sync.py", copy, "add", lacking)
+    said = done.stderr.strip()
+    if done.returncode != 5 or (copy / "manifest.json").read_bytes() != listing or files_in(copy) != files:
+        fault(f"page not carried: adding {lacking}, whose page the plugin does not carry, was not refused with "
+              f"nothing changed (exit code {done.returncode})")
+    if len(said.splitlines()) != 1 or f"does not carry the instructions for {lacking}" not in said \
+            or "Nothing was changed" not in said:
+        fault(f"page not carried: adding {lacking} did not say in one line that it cannot be added here yet: {said!r}")
+    done = run(plugin / "skill-updates" / "scripts" / "skill_sync.py", copy, "add", carried)
+    names = [entry.get("name") for entry in json.loads((copy / "manifest.json").read_text(encoding="utf-8"))["skills"]]
+    command = copy / sync.COMMANDS / f"{carried}.md"
+    if done.returncode != 0 or done.stderr.strip() or carried not in names or lacking in names \
+            or not command.is_file() or f"`skills/{carried}/SKILL.md`" not in command.read_text(encoding="utf-8"):
+        fault(f"page not carried: adding {carried}, whose page the plugin carries, did not add it with its command")
 
 
 def main() -> int:
