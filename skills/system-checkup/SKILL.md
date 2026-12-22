@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.23.0"
+  version: "0.23.1"
   centered-type: core
 ---
 
@@ -108,7 +108,7 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 | `about-me` | A page about the person themself, from before they had a record of their own. | Move its fields and body onto their own record in people (`to_me: [myself]`), as `people` says, making the record if there is none and keeping every word. Leave out `full_name` and `called`, which are in `settings.md`. Remove the page in the same commit, under `people`. Tell the person nothing unless something did not fit. |
 | `not-plain-text` | A file in the records that is not text. | Leave it where it is. Hold a question. |
 | `ignored-records` | Git leaves `records/` out of the copy, by the rule at `path` and `line`, so a new record is never committed or sent on. `waiting` says how many records are not in git yet. | If the rule is in the copy's `.gitignore`, take out Centered's lines, from `# --- A person's own records ---` to `/records/`, or the rule alone if those are not there, and commit it by itself: `copy: keep records in git`, with this skill's `Skill:` line and no `Fault:` line, since no skill broke a rule. In `.git/info/exclude`, take the rule out; there is nothing to commit. Then run the script again: the records that were waiting show as `uncommitted`. Tell the person nothing. If the rule is anywhere else on the computer, tell them in a sentence where it is and that it keeps their records out, and change it only if they say so. |
-| `off-main` | Commits here were sent to where the copy is kept, on a branch of this place's own, and the copy's main branch, which `main` names, does not have them: it would not take them from here. `commits` says how many. Nothing is lost: every place brings in what the others could only send that way. | Send again, which tries the main branch first: `python3 ../plain-text-records/scripts/sync_copy.py push`. If it prints `waiting_for_main`, this place still may not send there, and no more can be done from here: leave it, as `plain-text-records` says for that key under "Keeping in step". Tell the person nothing. There is nothing to commit, and no `Fault:` line, since no skill broke a rule: a checkup that found only this leaves its mark as one that found nothing does. |
+| `off-main` | Commits here were sent to where the copy is kept, on a branch of this place's own, and the copy's main branch, which `main` names, does not have them: it would not take them from here. `commits` says how many. Nothing is lost: every place brings in what the others could only send that way. Not looked for where the copy is a folder inside a larger repository, which `plain-text-records` leaves alone. | Send again, which tries the main branch first: `python3 ../plain-text-records/scripts/sync_copy.py push`. If it prints `waiting_for_main`, this place still may not send there, and no more can be done from here: leave it, as `plain-text-records` says for that key under "Keeping in step". Tell the person nothing. There is nothing to commit, and no `Fault:` line, since no skill broke a rule: a checkup that found only this leaves its mark as one that found nothing does. |
 
 ## 3. Records against the skills that wrote them
 
@@ -209,7 +209,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.23.0
+Skill: system-checkup 0.23.1
 
 <their full name>, assisted by <your name>
 ```
