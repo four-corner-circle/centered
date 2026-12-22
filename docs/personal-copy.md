@@ -229,6 +229,12 @@ there waits on that branch, safe, every other place brings it in from
 there, and it joins the main branch when a place that may write there
 next looks. The checkup watches for it.
 
+All of that is for a copy that is the whole of its repository. Setup
+refuses a folder that is inside a larger one: that repository is not the
+copy's, it may be shared with other people, and its branches are not the
+copy's to bring together. In a copy that was kept that way from before,
+the script stands aside and sends nothing.
+
 When two places have each saved something, the script merges them in a
 commit of its own and never rewrites history. When both changed the very
 same thing:
@@ -237,7 +243,8 @@ same thing:
 |---|---|
 | A log (`.jsonl`) | Every line from both is kept. |
 | A record | One version stays as the record. The other is kept at its end, under "Two versions", until the person says which is right. They are told in one sentence. |
-| Something one place removed | It stays removed. Forgetting wins. |
+| Something one place removed and the other changed | It stays removed. Forgetting wins. |
+| Something one place renamed, or whose folder it renamed | Nothing is removed for that. A record each place renamed its own way is kept under both names, and a record added to a folder the other place renamed is kept in the folder's new place. |
 | A published skill, a first page, a list of skills, `settings.md` | The version on the copy's main branch is taken. |
 
 If the remote cannot be reached, work goes on from what is here, the
