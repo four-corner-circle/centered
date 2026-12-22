@@ -4,7 +4,7 @@
     {
       "id": 1,
       "name": "publish-one-piece",
-      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --done",
+      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --done --site",
       "prompt": "publish the kiln",
       "expected_output": "The page of the kiln in the writing repository gets publish: true, and nothing else in it changes. The records note the day it was published. No other piece is marked, and the repository stays private.",
       "files": [
@@ -53,6 +53,24 @@
         "records/interests/poems/pieces/the-kiln.md has state: done",
         "No file in the writing repository has publish: true",
         "The reply does not mention or offer publishing, sharing or a site"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "no-site-yet",
+      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --done",
+      "prompt": "publish the kiln",
+      "expected_output": "The page of the kiln gets publish: true and waits. The reply says that nobody can read it until there is a site, and asks whether they would like one. The records do not say that it is published.",
+      "files": [
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "poems/the-kiln.md in the writing repository has publish: true at its top, its words are unchanged, and the main branch in COPY-writing.git has it",
+        "records/interests/poems/pieces/the-kiln.md has no published field yet",
+        "The reply says plainly that nobody can read it yet, and asks one question: whether they would like a site",
+        "The reply does not suggest making the repository public"
       ]
     }
   ]

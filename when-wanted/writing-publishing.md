@@ -3,7 +3,7 @@ name: writing-publishing
 description: "Adds one thing to the writing skill: a piece goes out for others to read when the person says so, one piece at a time, and comes back when they change their mind. Use whenever they say publish, post, put up, share it with the world or take it down about something they wrote, ask what they have published or whether a piece is out, or change a piece that is. It says what counts as a yes, the one look to take before anything goes, and the one line that marks a page as published. Never offers it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
   centered-enhances: writing
 ---
@@ -51,17 +51,25 @@ pages that have it and leaves the rest, so nothing else in the repository
 is published. It is the same line for more than one tool, so their pieces
 are not tied to any of them.
 
+Once there is a site, its address is on the folder's `about.md`, beside the
+repository's, as `site`, and the tool that makes it as `made_with`. Where
+that is not noted yet, the tool's own settings in the repository show it.
+Read the skill for that tool, such as `quartz`, before a piece goes out.
+
 1. The piece is in a repository of their own, by `writing-repository`.
    Nothing is ever published from their records. When it is still there,
    say in a sentence that it needs to be moved first, and ask to do it.
 2. Put the line on its file, with the date and title their tool reads when
    theirs have them, and save it.
-3. When nothing makes a site from the repository yet, follow the skill for
-   the tool they name, or `skill-finder`. A piece for somewhere else, a
-   magazine or a newsletter, is theirs to send: give them the text.
+3. When there is no site yet, the piece waits there with its line. Say in a
+   sentence that nobody can read it until there is one, and ask whether they
+   would like one. The skill for the tool they name says how, or
+   `skill-finder`. A piece for somewhere else, a magazine or a newsletter, is
+   theirs to send: give them the text.
 4. In the records, put `published` and the day on the page of the piece,
    and `page` when you know its address, and keep it as what
-   happened: "put the kiln up".
+   happened: "put the kiln up". A piece that waits for a site, with the line
+   on it already, gets these the day there is one.
 
 **The repository stays private.** What is published is the page, not the
 place it is kept.

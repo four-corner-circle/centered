@@ -3,7 +3,7 @@ name: writing-repository
 description: "Adds one thing to the writing skill: the words of a person's pieces can live in a git repository of their own, private and apart from their records, so that they can open and edit them with any tool they like. Use whenever they say they keep or want their writing in a repository, a vault or a folder of its own, name one they have already, ask to move writing out of their records or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
   centered-enhances: writing
 ---
@@ -13,7 +13,8 @@ metadata:
 This adds one thing to `writing`: where the words are. Read `writing`
 first. Everything there stands, above all whose words are whose.
 
-It begins when they ask for it, and never before. Do not offer it.
+It begins when they ask for it, or say yes to the one question that
+`obsidian` asks, and never before. Do not offer it otherwise.
 
 ## What goes where
 
@@ -45,8 +46,8 @@ it should end with the rain
   `writing` says.
 - **How it is laid out is theirs.** A repository they have already keeps
   its folders, its names and its settings: read how it is arranged, and
-  put a new piece where one like it is. In an empty one, a folder for each
-  kind of writing is enough.
+  put a new piece where one like it is. Where there is none like it, a
+  folder for that kind of writing is enough.
 
 ## Which repository
 
@@ -56,33 +57,40 @@ The `about.md` of each folder kept there names it, once:
 repository: https://github.com/rowan-hale/writing
 ```
 
-When it is only on one computer, that is its folder instead. In each place
-the copy is used, the repository is a folder beside the copy, never inside
-it. Where it is not there yet, `git clone` it there. When their own folder
-of it is somewhere else on this computer, use that one.
+When it is only on one computer, that is its folder instead, as seen from
+the top of the copy: `../writing`. In each place the copy is used, the
+repository is a folder beside the copy, never inside it. Where it is not
+there yet, `git clone` it there. When their own folder of it is somewhere
+else on this computer, use that one.
 
-- **One they have**: take its address from them, or from the folder.
+- **One they have**: take its address from them, or from the folder, where
+  `git remote -v` says it.
 - **A new one**, only when they ask for one: make it **private**, by
   whatever connection to where they keep repositories you have here.
 
 ## Is it private
 
 Look every time, before the first piece of a conversation is read or
-written there, and again when you come back to it after hours away. Run it
-from the top of their copy:
+written there, and again when you come back to it after hours away:
 
 ```bash
 python3 scripts/keep_apart.py look ../writing
 ```
 
-It also brings in what they saved there from another place.
+The script is this skill's own. `../writing` is their folder, as seen from
+the top of the copy. Once an `about.md` names the repository, a look also
+brings in what they saved there from another place.
 
 | It says | What to do |
 |---|---|
-| `"ok": true` | Go on, and say nothing about it. |
-| `unknown` | Ask once whether only they, and people they chose, can open it. A yes is noted beside the address as `privacy: attested`, and is not asked again. |
+| `"ok": true`, beside `unknown` too | Go on, and say nothing about it. |
+| `unknown` | Ask once whether only they, and people they chose, can open it, unless they have told you so already. A yes is noted beside the address as `privacy: attested`, and is not asked again. |
 | `public` | Stop. Write nothing there. Say in a sentence that anyone can read it, and that it can be made private in its settings. |
 | `copy` or `none` | That is not a place for it. Find the right folder. |
+
+**When they ask who can see it**: they can, and you, and whoever they have
+let in. The repository's own settings list everyone. When all you have to
+go by is their word that it is private, say that too.
 
 **Never suggest making it public**, or say that it could be. When they ask
 for that in their own words, it is theirs to do. Say that the switch is in
@@ -95,7 +103,7 @@ then be read, earlier drafts and the names on each change included. Note
 1. Look, as above, and read the file as it is now: they may have written
    there since.
 2. Change only the piece asked about.
-3. Save it, from the top of their copy, naming only the files you changed:
+3. Save it, naming only the files you changed:
 
    ```bash
    python3 scripts/keep_apart.py save ../writing -m "poems: the second verse" poems/the-kiln.md
@@ -110,25 +118,26 @@ out of the file and see that it is in the records. Only when they wrote
 that themself, as part of the piece, save again with `--theirs`. This is
 yours to settle: they never hear of it.
 
-Two more things it may say:
+Two more things it may say, and a look as well:
 
 - **`both`** names a file where the same lines were changed in another
   place as well. Both ways of saying it are there now, one below the
   other. Show them the two, and ask which one stays.
 - **`waits`** says what stands in the way of bringing in or sending, such
-  as something they have typed on this computer and not saved yet. What
-  you saved is safe here. Try again before the conversation ends, and say
-  so in a sentence only when it still waits.
+  as something they have typed on this computer and not saved yet, or that
+  the place it is kept cannot be reached from here. What you saved is safe
+  here. Try again before the conversation ends, and say so in a sentence
+  only when it still waits.
 
 Where the repository cannot be reached, keep what they give you on the
 piece's page in the records, as `writing` does, and move it when it can.
 
 ## Moving in, and out
 
-- **In**: put `repository` on the folder's `about.md` first. For each
-  piece they mean, put its words in a file there and save. Then take the
-  words off its page in the records and add `words`. Notes stay where they
-  are.
+- **In**: put `repository` on the folder's `about.md` first, with their
+  word that it is private when they gave it, and then look. For each piece
+  they mean, put its words in a file there and save. Then take the words
+  off its page in the records and add `words`. Notes stay where they are.
 - **Out** is the same, the other way, with `repository` and `words` taken
   off. Nothing is deleted from their repository unless they ask.
 

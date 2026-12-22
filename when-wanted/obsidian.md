@@ -3,7 +3,7 @@ name: obsidian
 description: "Connects the repository a person's writing is in to Obsidian, the app they write in: what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a repository they open in it. How Obsidian itself works is left to the people who make it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
   centered-type: shared
   centered-enhances: writing-repository
 ---
@@ -17,15 +17,21 @@ is saved all stand. What you share is the files, never the app: they can
 type in Obsidian on their computer and talk to you anywhere else, and it
 is the same piece.
 
-It begins when they say that they use Obsidian, and never before.
+It begins when they say that they use Obsidian, or when the repository has
+its folder in it, `.obsidian/`, and never before.
 
 ## Where their writing is
 
-- **In a repository of its own**: that is the vault. Go on.
+- **In a repository of its own**: that is the vault. Go on. When it has
+  only just become one, say once how Obsidian opens it on their computer:
+  with "Open folder as vault".
 - **In a vault that is no repository, or still in their records**: ask
-  once whether to keep it in a private repository, which you and Obsidian
-  can both open. A yes is what `writing-repository` waits for. With a no,
-  everything stays where it is.
+  once whether to keep it in a private repository, one they have or a new
+  one, which you and Obsidian can both open. A yes is what
+  `writing-repository` waits for. With a no, everything stays where it is.
+
+That they use Obsidian, and that you have asked, with a no if they gave
+one, is a line on the interest's `about.md`, so that nothing is asked twice.
 
 ## What each side sees
 
@@ -37,7 +43,8 @@ It begins when they say that they use Obsidian, and never before.
 - **Look before each change**, as `writing-repository` says, and read the
   page again. They may be typing in it now.
 - **When what they wrote is not here yet**, say so in a sentence: it has
-  not been sent from their computer. Never answer from what the page said
+  not been sent from their computer, or, when the look says that something
+  `waits`, you could not fetch it. Never answer from what the page said
   before as if it were the new words.
 - **On a phone, the simplest way in is you.** They give you the words, and
   find them in Obsidian on their computer. Obsidian on a phone can hold the
@@ -53,8 +60,8 @@ It begins when they say that they use Obsidian, and never before.
   same way.
 - **What only Obsidian reads**, such as a link in double brackets, a boxed
   note or the lines at the top of a page, is written as its makers' skill
-  `obsidian-markdown` says, when it is here. Without it, plain Markdown
-  always reads right.
+  `obsidian-markdown` says, when it is here. Without it, go by their
+  pages, or write plain Markdown, which always reads right.
 - **A page is renamed or moved only when they ask**, and every link to it
   is put right in the same change. On their computer Obsidian does that by
   itself, by its makers' skill `obsidian-cli`.

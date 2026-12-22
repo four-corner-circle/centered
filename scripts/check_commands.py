@@ -27,6 +27,8 @@ the list, the command that skill already has is left exactly as it is,
 whether the commands are written again or a skill of the person's own is
 registered. An interest skill whose page the plugin lacks cannot be added
 there, and nothing is written; one whose page it carries is added.
+Beside the plugin, the list of what else is published stays short enough to
+be shown whole: an assistant's tool may show it 30,000 characters and no more.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -44,6 +46,7 @@ from pathlib import Path
 
 TOP = Path(__file__).resolve().parent.parent
 SKILLS = TOP / "skills"
+SHOWN = 25_000  # characters, with room to grow under what a tool shows
 faults: list[str] = []
 
 # The person's own skills in the made-up copies, by what each says at its top.
@@ -304,7 +307,11 @@ def main() -> int:
         beside = {"tasks": "tasks-user", "people-user": "people-user", "sourdough-bakes-user": "sourdough-bakes-user"}
         with tempfile.TemporaryDirectory() as base:
             check_copy(sync, make(Path(base), False, catalog), template, args.validator)
-            check_copy(sync, make(Path(base), True, catalog), beside, args.validator)
+            copy = make(Path(base), True, catalog)
+            check_copy(sync, copy, beside, args.validator)
+            listed = run(SKILLS / "skill-updates" / "scripts" / "skill_sync.py", copy, "list").stdout
+            if not 0 < len(listed) < SHOWN or not all(name in listed for name in names):
+                fault(f"beside the plugin, the list of skills is {len(listed)} characters, or lacks one")
             check_page_not_carried(sync, Path(base), catalog)
     for text in faults:
         print(f"::error::{text}" if args.github else text)

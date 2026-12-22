@@ -50,6 +50,9 @@ Look for `manifest.json` at the top of the repository.
    awk 'FNR==1{n=0} /^---$/{n++} n==1 && /^(name|description|  centered-(type|overrides|enhances)):/' skills/*/SKILL.md
    ```
 
+   It is a long list. Where only a part of it is shown to you, print the
+   rest before you go on.
+
    Where a plugin carries Centered's skills, that finds only the
    person's own: Centered's own skills are in the plugin's folder,
    which the words handed over as the conversation began name.
