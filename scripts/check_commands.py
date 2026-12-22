@@ -196,7 +196,9 @@ def run(script: Path, copy: Path, *args: str) -> subprocess.CompletedProcess:
 def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
     """A copy beside a plugin that, as it is installed, lacks the page of an
     interest skill on the copy's list: the command that skill already has is
-    left exactly as it is. A skill whose page it lacks is not added."""
+    left exactly as it is. A skill whose page it lacks is not added. One whose
+    page the app left out, and the plugin carries a second time, is added and
+    read like any other."""
     entries = {entry["name"]: entry for entry in catalog["skills"]}
     listed, (new, lacking, carried) = "tasks", sorted(name for name, entry in entries.items()
                                                       if entry["type"] in sync.WHEN_WANTED and name != "tasks")[:3]
@@ -261,6 +263,26 @@ def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
     if done.returncode != 0 or done.stderr.strip() or carried not in names or lacking in names \
             or not command.is_file() or f"`skills/{carried}/SKILL.md`" not in command.read_text(encoding="utf-8"):
         fault(f"page not carried: adding {carried}, whose page the plugin carries, did not add it with its command")
+
+    # The page the app left out is in when-wanted/ too, word for word: the skill is added, its command says what it
+    # is for and where to read it, and "read" is the page that is there. The one whose SKILL.md is there says so.
+    again = base / "plugin" / sync.AGAIN / f"{lacking}.md"
+    again.parent.mkdir(parents=True)
+    again.write_bytes((SKILLS / lacking / "SKILL.md").read_bytes())
+    said = json.loads(done.stdout or "{}").get("added", [{}])[0].get("read")
+    if said != str(plugin / carried / "SKILL.md"):
+        fault(f"page carried twice: adding {carried} did not say that its SKILL.md is the page to read: {said}")
+    done = run(plugin / "skill-updates" / "scripts" / "skill_sync.py", copy, "add", lacking)
+    added = json.loads(done.stdout or "{}").get("added", [{}])
+    pages = [copy / sync.COMMANDS / f"{lacking}.md", copy / sync.POINTERS / lacking / "SKILL.md"]
+    texts = [page.read_text(encoding="utf-8") if page.is_file() else "" for page in pages]
+    about = sync.first_sentence(sync.said_at_top(SKILLS / lacking / "SKILL.md")["description"])
+    if done.returncode != 0 or done.stderr.strip() or added[0].get("read") != str(again):
+        fault(f"page carried twice: {lacking} was not added, or was not said to be read where its page is: "
+              f"{done.returncode} {added} {done.stderr.strip()[:120]}")
+    if not all(f"`skills/{lacking}/SKILL.md`" in text and f"`{sync.AGAIN}/{lacking}.md`" in text
+               and about[:40] in text for text in texts):
+        fault(f"page carried twice: the commands of {lacking} do not say what it is for and both places it can be read")
 
 
 def main() -> int:

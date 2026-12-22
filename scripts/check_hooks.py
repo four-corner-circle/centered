@@ -243,7 +243,7 @@ def session_start(made: dict[str, Path]) -> None:
                 fault("session start in a copy that holds Centered's skills did not leave it to its own AGENTS.md")
             if name == "copy" and "has been done" not in text:
                 fault("session start in a copy did not bring it up to date")
-            if name == "copy" and f"birdwatching, in {TOP / 'skills' / 'birdwatching'}:" not in text:
+            if name == "copy" and f"birdwatching, in {TOP / 'skills' / 'birdwatching' / 'SKILL.md'}:" not in text:
                 fault("session start in a copy did not name an interest skill on the list")
             if name == "copy" and "- tasks," in text:
                 fault("session start in a copy named a skill the app lists itself")
@@ -254,6 +254,29 @@ def session_start(made: dict[str, Path]) -> None:
         if code != 0 or out.strip():
             fault(f"session start with a bad event {event!r} did not stay quiet")
     crowded(made["copy"].parent)
+    page_left_out(made["copy"])
+
+
+def page_left_out(copy: Path) -> None:
+    """A plugin from which the app left out the SKILL.md of an interest skill,
+    as some do for a skill that the plugin does not list: the conversation is
+    told what the skill is for, and to read the page the plugin carries a
+    second time."""
+    plugin = copy.parent / "plugin-as-installed"
+    for part in ("hooks/session_start.py", "skills/plain-text-records/scripts/sync_copy.py", ".claude-plugin/plugin.json",
+                 "skills/birdwatching/evals/evals.json", "when-wanted/birdwatching.md"):
+        (plugin / part).parent.mkdir(parents=True, exist_ok=True)
+        (plugin / part).write_bytes((TOP / part).read_bytes())
+    about = re.search(r"(?m)^description: \"?(.{40})", (TOP / "skills/birdwatching/SKILL.md").read_text(encoding="utf-8"))
+    code, out = run(plugin / "hooks" / "session_start.py", "claude",
+                    {"hook_event_name": "SessionStart", "session_id": "s", "cwd": str(copy), "source": "startup"})
+    try:
+        text = json.loads(out)["hookSpecificOutput"]["additionalContext"]
+    except (ValueError, KeyError, TypeError):
+        text = ""
+    if code != 0 or f"birdwatching, in {plugin / 'when-wanted' / 'birdwatching.md'}: {about.group(1)}" not in text:
+        fault("session start beside a plugin whose app left a page out did not say what the skill is for, or where "
+              "its page is")
 
 
 ACCOUNT_REPOS = "/".join(("user", "repos"))  # where GitHub's API makes a repository for an account
