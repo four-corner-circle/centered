@@ -81,6 +81,7 @@ someone who has been looking round. "Set me up" is not agreeing: "I
 agree" is. `start` removes `trying.md` and every sample record, so their
 own records never sit beside invented ones. What they said while trying
 was not kept. What they have said in this conversation can be kept now,
-if they would like: ask once. Answers to the questions given earlier in
-this same conversation are given to `ask` as its options, and are not
-asked again.
+if they would like. Where they told you anything that could be kept,
+give `hand-over` `--told-while-trying`, and it asks, once. Answers to
+the questions given earlier in this same conversation are given to `ask`
+as its options, and are not asked again.

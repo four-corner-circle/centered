@@ -100,10 +100,19 @@ same by hand.
 - **Nothing is written before that either.** The script keeps the
   answers nowhere: the assistant passes them back each time, so a
   person who stops part way has left nothing behind.
+- **What setup says at the end is on the page too.** Every sentence is
+  there with the fact it is said under: the names and choices, a checkup
+  that runs by itself, where the copy is kept, how the assistant is
+  found next time. `setup_copy.py hand-over` reads the copy for nearly
+  all of those and prints the words, and the assistant says them as
+  they are. It tells the script only what the script cannot know, such
+  as something the person has already asked to have kept.
 
 `scripts/check_interview.py` walks the interview in a made-up copy of
 each shape with every change: one step at a time, nothing written until
-every question is settled, and no usual taken that was not chosen.
+every question is settled, and no usual taken that was not chosen. It
+also holds the script to the page's words at the end, whatever is true
+of the copy.
 
 ## Names
 

@@ -54,6 +54,36 @@ repository it is in, or the folder itself.
         In a copy set up before acceptance was asked for: note in
         manifest.json that the person has now accepted it.
 
+    setup_copy.py hand-over [--kept WHAT ...] [--next-time reads|say|line|offer]
+                            [--place PLACE] [--away-said] [--folder-in WHERE]
+                            [--about-updates] [--told-while-trying]
+        Print what to tell the person when setup is done, word for word,
+        under "say": every sentence is on assets/interview.json, under
+        hand_over, with the fact it is said under, and this action holds
+        no words of its own. Most facts are read from the copy: the names
+        and choices in settings.md, whether a plugin carries the skills,
+        where the copy is kept by its address alone, and whether setup is
+        committed. Two are what "start" found and kept for this action in
+        the repository's own git settings, which are never committed or
+        sent: whether the person was trying it first, and whether records
+        of their own were already here. The rest only the assistant knows.
+        --kept names something they have already told it to keep, once it
+        is kept, in a few words from the assistant's side that fit after
+        "I've got", and may be given more than once. --next-time is what
+        step 4's table came to, and has to be given where the copy holds
+        Centered's skills: reads, say, or line or offer with --place, the
+        place for standing instructions in a few words. --away-said leaves
+        out what "Away from GitHub" says, where it has been said already.
+        Beside a plugin, --folder-in says where a folder made in this
+        conversation is, and --about-updates that they said something
+        about updates, which are not theirs to choose in the copy there:
+        they are told where that is set. --told-while-trying, wherever
+        they were looking round, adds the one question about
+        what they said while looking round. "lines" names the lines said,
+        "went_by" is every fact as it was taken, and "then" says what to
+        do with the words. Writes nothing, asks nothing outside this
+        machine, and prints the same words when run again.
+
     setup_copy.py ask [--accepted] [--attested] [--called NAME]
                       [--full-name NAME] [--system-name NAME]
                       [--assistant-name NAME] [--updates on|off]
@@ -221,8 +251,8 @@ Exit codes:
   1  already set up (manifest.json exists), or "start" or "try" in a copy
      that was set up before, where "restore" is what it needs; nothing was
      changed
-  2  bad usage, "moved" in a copy that is not set up, or "restore" in a
-     copy that was never set up
+  2  bad usage, "moved" or "hand-over" in a copy that is not set up, or
+     "restore" in a copy that was never set up
   3  skills/catalog.json was not found; this does not look like Centered
   4  this place is not safe for private records, or, where a plugin carries
      Centered, it is not in a private repository yet; nothing was written
@@ -1078,15 +1108,17 @@ def check_settings(root: Path) -> dict:
 # cannot run it.
 SET_UP = "copy: set up"
 KEPT_RECORDS = "copy: keep the records that were already here"
+HAND_OVER_NEXT = ("Tell the person nothing about setup being ready yet: when step 4 is done, hand-over words "
+                  "that, as step 5 says.")
 THEN = {
     "committed": "Setup is committed: make no commit for it, and send nothing for it. Go on to step 4 of the "
                  "skill. Where the copy has a remote, sent is what sending it printed: read it as "
-                 "plain-text-records says under \"Keeping in step\".",
+                 "plain-text-records says under \"Keeping in step\". " + HAND_OVER_NEXT,
     "not_sent": "Setup is committed, and could not be sent on: send_problem is what was said. Make no commit for "
                 "it. Go on to step 4 of the skill, and run the plain-text-records script with push yourself after "
-                "it, as step 3 says.",
+                "it, as step 3 says. " + HAND_OVER_NEXT,
     "not_committed": "The files are written, and git could not make the commit: commit_problem is what it said. "
-                     "Do as step 3 of the skill says for a commit that could not be made.",
+                     "Do as step 3 of the skill says for a commit that could not be made. " + HAND_OVER_NEXT,
     "left": "Nothing was committed or sent: --no-commit leaves both to whoever ran this.",
 }
 
@@ -1364,6 +1396,184 @@ def show(step: dict) -> None:
         print(json.dumps(step, indent=2))
 
 
+# The facts hand-over goes by, each with what it may be. The page's lines are
+# said under these, and under nothing else.
+FACTS = {
+    "has_name": (True, False), "updates": ("on", "off", "none"), "about_updates": (True, False),
+    "telemetry": ("on", "off"),
+    "system_named": (True, False), "assistant_named": (True, False), "tried": (True, False),
+    "own_records": (True, False), "kept": (True, False), "sam_here": (True, False),
+    "checkup": ("daily", "weekly", "monthly", "none"), "commands": (True, False), "saved": (True, False),
+    "where": ("github", "here", "elsewhere"), "away_said": (True, False), "plugin": (True, False),
+    "next_time": ("reads", "say", "line", "offer", "none"), "new_folder": (True, False),
+    "told_while_trying": (True, False),
+}
+# Words of the person's own side, which a thing named for the hand-over must not hold.
+# Words from the person's side, as English writes them in a sentence. Capitals are gone by: US is a country
+# and ME an illness, and a name may hold "Our" or "My". At the very start of the words a capital is only how a
+# sentence begins.
+FIRST_PERSON = re.compile(r"(?<![\w'\u2019])(?:my|myself|me|we|us|our|ours|ourselves)(?!\w)"
+                          r"|\A(?:My|Myself|Me|We|Us|Our|Ours|Ourselves)(?!\w)")
+ALSO_I = re.compile(r"(?<![\w'\u2019])I(['\u2019](?:m|ve|d|ll))?(?!\w)")
+
+
+def from_their_side(words: str) -> bool:
+    """Whether a few words speak as the person does: "my mum's birthday",
+    "what I need". An I that follows a word with a capital, or a number, is
+    a numeral ("Type I", "World War I"), and is not that."""
+    if FIRST_PERSON.search(words):
+        return True
+    for found in ALSO_I.finditer(words):
+        before = words[:found.start()].split()
+        if found.group(1) or not before or not (before[-1][0].isupper() or before[-1][0].isdigit()):
+            return True
+    return False
+
+
+def few_words(value: str | None, what: str, from_your_side: bool = False) -> tuple[str | None, str | None]:
+    """A few words given for the hand-over, as they will stand inside one of
+    its sentences, or why they cannot: one line of 60 letters at most, with
+    no quotation mark, no exclamation mark, and nothing at its end."""
+    words = one_line(value)
+    if not words:
+        return None, f"{what} is empty"
+    if len(words) > 60 or re.search(r'["\u201c\u201d!]', words) or words[-1] in ".,;:?":
+        return None, (f"{what} has to be a few plain words: one line of 60 letters at most, with no quotation "
+                      "mark, no exclamation mark and nothing at its end")
+    if from_your_side and from_their_side(words):
+        return None, f"{what} has to be worded from your side: their \"my\" is \"your\""
+    return words, None
+
+
+def listed(things: list[str]) -> str:
+    """Several things as one phrase: A; A and B; A, B and C."""
+    return things[0] if len(things) == 1 else f"{', '.join(things[:-1])} and {things[-1]}"
+
+
+def changed_since_setup(root: Path) -> bool:
+    """Whether anything under records/ has changed since setup's own commits:
+    committed since, or waiting to be. True where setup made no commit, since
+    nothing can then be told."""
+    last = git(root, "config", "--local", "--get", "centered.setup.commit")[1]
+    if not last or git(root, "cat-file", "-e", f"{last}^{{commit}}")[0] != 0:
+        # A copy whose setup commit was made by hand: found by what it says, with git's own way of reading it.
+        code, last, _ = git(root, "-c", "grep.patternType=basic", "-c", "log.showSignature=false", "log", "-1",
+                            "--format=%H", "--grep=^copy: set up$",
+                            "--grep=^copy: keep the records that were already here$")
+        if code != 0 or not last:
+            return True
+    return git(root, "diff", "--quiet", last, "--", "records")[0] != 0 \
+        or bool(git(root, "status", "--porcelain", "--untracked-files=all", "--", "records")[1])
+
+
+def holds(when: dict, facts: dict) -> bool:
+    """Whether everything a line is said under holds: each fact is what the
+    line names, or one of the things it lists."""
+    return all(facts.get(name) in (value if isinstance(value, list) else [value]) for name, value in when.items())
+
+
+def say_hand_over(part: dict, facts: dict, fills: dict) -> tuple[str, list[str]]:
+    """The words of the hand-over for these facts, as the page has them: each
+    line whose when holds, in the page's order, with its places filled;
+    lines of one paragraph joined with a space, and paragraphs with an empty
+    line. Also the names of the lines said."""
+    fills = {**fills, "{choices}": ", ".join(each["say"] for each in part["choices"] if holds(each["when"], facts))}
+    paragraphs: dict[int, list[str]] = {}
+    said = []
+    for line in part["lines"]:
+        if not holds(line["when"], facts):
+            continue
+        text = re.sub(r"\{[a-z_]+\}", lambda place: fills.get(place.group(0), place.group(0)), line["say"])
+        # A name of theirs that ends a sentence may bring its own full stop, or a mark in its place.
+        text = re.sub(r"([.!?])\.$", r"\1", text)
+        paragraphs.setdefault(int(line["paragraph"]), []).append(text)
+        said.append(line["name"])
+    return "\n\n".join(" ".join(paragraphs[number]) for number in sorted(paragraphs)), said
+
+
+def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
+    """Print what to tell the person when setup is done, word for word, from
+    the page. Writes nothing."""
+    def refuse(why: str, code: int = 2) -> int:
+        print(f"{why} Nothing was printed to say.", file=sys.stderr)
+        return code
+
+    page = read_interview()
+    part = page.get("hand_over") if page else None
+    if not isinstance(part, dict):
+        return refuse(f"assets/{INTERVIEW.name} could not be read beside this script, or has no hand_over.", 3)
+    if args.setting:
+        return refuse(f"hand-over takes no words by themselves, and was given {' '.join(args.setting)!r}: each "
+                      "thing kept has a --kept of its own.")
+    if not a_copys(root / "manifest.json"):
+        return refuse("This copy is not set up yet.")
+    settings = read_settings(root)
+    plugin = names_plugin(root)
+    if plugin and (args.next_time or args.place):
+        return refuse("A plugin carries the skills here, and gives an assistant what it needs at the start of a "
+                      "conversation: leave --next-time and --place out.")
+    if not plugin and not args.next_time:
+        return refuse("Say how you will be found next time, as step 4's table came to: --next-time reads, say, "
+                      "line or offer.")
+    if (args.next_time in ("line", "offer")) != bool(args.place):
+        return refuse("--place goes with --next-time line or offer, and with nothing else.")
+    if args.folder_in and not plugin:
+        return refuse("--folder-in is for a copy beside a plugin.")
+    if args.about_updates and not plugin:
+        return refuse("--about-updates is for a copy beside a plugin: here the first line says what they chose.")
+    fills, problems = {}, []
+    for option, given, place in (("--place", args.place, "{place}"), ("--folder-in", args.folder_in, "{folder_in}")):
+        if given is not None:
+            words, problem = few_words(given, option, from_your_side=True)
+            problems += [problem] if problem else []
+            fills[place] = words or ""
+    kept = []
+    for given in args.kept or []:
+        words, problem = few_words(given, "--kept", from_your_side=True)
+        problems += [problem] if problem else []
+        kept += [words] if words else []
+    if problems:
+        return refuse("; ".join(dict.fromkeys(problems)) + ".")
+    if kept and not changed_since_setup(root):
+        return refuse("Nothing under records/ has changed since setup, so nothing is kept yet. Keep it first, as "
+                      "everyday-capture says, and then run hand-over again.")
+    tried = git(root, "config", "--local", "--get", "centered.setup.tried")[1] == "true"
+    own = git(root, "config", "--local", "--get", "centered.setup.ownrecords")[1]
+    found = look(root, plugin, here_only=True)
+    names = {key: one_line(settings.get(key)) or "" for key in NAMES}
+    system, assistant = names.get("system_name", ""), names.get("assistant_name", "")
+    checkup = settings.get("checkup")
+    committed = git(root, "rev-parse", "--verify", "--quiet", "HEAD:./manifest.json")[0] == 0 \
+        and not git(root, "status", "--porcelain", "--", "manifest.json", "settings.md")[1]
+    facts = {
+        "has_name": bool(names.get("called")),
+        "updates": "none" if plugin else settings.get("updates") if settings.get("updates") in ("on", "off") else "none",
+        "about_updates": bool(args.about_updates),
+        "telemetry": "on" if settings.get("telemetry") == "on" else "off",
+        "system_named": bool(system) and system.casefold() != SYSTEM_NAME.casefold(),
+        "assistant_named": bool(assistant) and assistant.casefold() != AGENT_NAME.casefold(),
+        "tried": tried,
+        "own_records": own.isdigit() and int(own) > 0,
+        "kept": bool(kept),
+        "sam_here": any(re.search(r"(?i)\bsam\b", name) for name in names.values()),
+        "checkup": checkup if checkup in ("daily", "weekly", "monthly") else "none",
+        "commands": True,
+        "saved": committed,
+        "where": "github" if found["github"] else "elsewhere" if found["remote"] else "here",
+        "away_said": bool(args.away_said),
+        "plugin": plugin,
+        "next_time": args.next_time or "none",
+        "new_folder": bool(args.folder_in),
+        "told_while_trying": bool(args.told_while_trying),
+    }
+    fills.update({"{called}": names.get("called", ""), "{system_name}": system, "{assistant_name}": assistant,
+                  "{kept}": listed(kept) if kept else "", "{folder}": root.name})
+    say, said = say_hand_over(part, facts, fills)
+    then = part["then_with_a_question" if say.endswith("?") else "then"]
+    show({"say": say, "lines": said, "went_by": facts, "then": then})
+    return 0
+
+
 def ask(root: Path, plugin: bool, args: argparse.Namespace) -> int:
     """Print the next step of the setup interview: what to say to the person
     now, and what each reply settles. Writes nothing."""
@@ -1468,7 +1678,8 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("action",
-                        choices=["look", "ask", "start", "try", "moved", "restore", "accept", "set", "settings"])
+                        choices=["look", "ask", "start", "try", "moved", "restore", "accept", "set", "settings",
+                                 "hand-over"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"])
     parser.add_argument("--telemetry", choices=["on", "off"])
@@ -1496,6 +1707,22 @@ def main() -> int:
                         help="with start: write the files, and commit and send nothing")
     parser.add_argument("--at-commit", action="store_true",
                         help="with settings: called by git before a commit; print only when something was mended or put back")
+    parser.add_argument("--kept", action="append", metavar="WHAT",
+                        help="with hand-over: something they have already told you to keep, once it is kept, in a "
+                             "few words from your side that fit after \"I've got\"; may be given more than once")
+    parser.add_argument("--next-time", choices=["reads", "say", "line", "offer"],
+                        help="with hand-over, where the copy holds the skills: what step 4's table came to")
+    parser.add_argument("--place", help="with --next-time line or offer: where your platform keeps standing "
+                                        "instructions, in a few words that fit after \"in\"")
+    parser.add_argument("--away-said", action="store_true",
+                        help="with hand-over: what \"Away from GitHub\" says has been said in this conversation")
+    parser.add_argument("--folder-in", metavar="WHERE",
+                        help="with hand-over, beside a plugin: where the folder you made for the copy is, in a few "
+                             "words that fit after \"in\"")
+    parser.add_argument("--about-updates", action="store_true",
+                        help="with hand-over, beside a plugin: they said something about updates during setup")
+    parser.add_argument("--told-while-trying", action="store_true",
+                        help="with hand-over: they told you things while looking round that could be kept now")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
     args = parser.parse_args()
 
@@ -1542,6 +1769,14 @@ def main() -> int:
         return 0
     if args.action == "ask":
         return ask(root, plugin, args)
+    if args.action == "hand-over":
+        try:
+            return hand_over(root, plugin, args)
+        except Exception as error:  # noqa: BLE001
+            # Never a traceback where an assistant is waiting for words to say: one plain line.
+            print(f"The hand-over could not be worded here ({type(error).__name__}: {error}). "
+                  "Nothing was printed to say.", file=sys.stderr)
+            return 2
     found = look(root, plugin)
     if args.action == "look":
         print(json.dumps(found, indent=2))
@@ -1721,6 +1956,10 @@ def main() -> int:
     # person's: brought from before, it stays as it is.
     had_samples = remove_samples(root)
     cleared, own = sort_records(root, clear=True)
+    # Two things only this run knows, kept for hand-over in the repository's
+    # own git settings: they are never committed, and never sent anywhere.
+    git(root, "config", "--local", "centered.setup.tried", "true" if tried else "false")
+    git(root, "config", "--local", "centered.setup.ownrecords", str(own))
     (root / "records").mkdir(exist_ok=True)
     if track_records(root):
         wrote.append(".gitignore")
@@ -1744,6 +1983,9 @@ def main() -> int:
         saved = commit_setup(root, f"{SET_UP}\n\n{ends}", f"{KEPT_RECORDS}\n\n{ends}",
                              [*wrote, *removed, *cleared], whole=unborn and not plugin)
         saved["committed"] = bool(saved["commits"]) and "commit_problem" not in saved
+        if saved["commits"]:
+            # Kept for the hand-over, which says a thing is kept only where something changed after this.
+            git(root, "config", "--local", "centered.setup.commit", git(root, "rev-parse", "HEAD")[1])
         if given:
             saved["identity"] = given
         saved["then"] = THEN["committed" if saved["committed"] else "not_committed"]

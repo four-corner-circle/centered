@@ -39,7 +39,7 @@ set that up with them now. Then:
    how: on GitHub, "New repository", a name, "Private", and nothing
    else. Then ask for its address. A private repository somewhere other
    than GitHub can do as well, but say what "Away from GitHub" in
-   `SKILL.md` says.
+   `SKILL.md` says, and give `hand-over` `--away-said` in step 5.
 2. **The folder.** An empty folder can be the one: run `git init -b main`
    and `git remote add origin ADDRESS` there. Otherwise clone the
    repository into a new folder named after it, beside the person's other
@@ -57,11 +57,13 @@ organization unless they ask for that.
 The app brings Centered's updates with the plugin, and its settings for
 the plugin say when: nothing in the copy can hold them back or let them
 in. So `ask` leaves out the question about updates, and `--updates` is
-left out of every command. In the hand-over, leave out "updates on":
+left out of every command. The hand-over says nothing about updates:
 
 > You're set up, Rowan: nothing sent back. From here you just talk.
 
-If they ask about updates, `skill-updates` says what to tell them.
+If they said anything about updates during setup, a choice or a
+question, add `--about-updates` to `hand-over`: it then tells them
+where that is set. Later on, `skill-updates` says what to tell them.
 
 ## Trying it first
 
@@ -91,6 +93,8 @@ whatever branch this conversation began on.
 
 Nothing goes in the copy for this: the plugin gives an assistant what it
 needs at the start of a conversation. The person's records are in this
-folder alone, though. In the hand-over, say in one plain sentence that
-this folder, by its name, is where their records are kept, and that it is
-the one to open you in from now on.
+folder alone, though. `hand-over` says so, by the folder's name, and
+that it is the one to open you in from now on: leave `--next-time` out.
+If you made the folder in this conversation, somewhere other than where
+the conversation began, add `--folder-in "WHERE"`, with where it is in a
+few words that fit after "in", such as "your Documents folder".
