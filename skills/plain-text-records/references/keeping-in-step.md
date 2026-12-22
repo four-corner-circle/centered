@@ -9,9 +9,12 @@ The everyday results are in the skill itself, under "Keeping in step".
 - [`both_kept`: one thing changed in two places](#both_kept-one-thing-changed-in-two-places)
 - [`joined`](#joined)
 - [`stayed_removed`](#stayed_removed)
+- [`kept_renamed`](#kept_renamed)
 - [`took_remote`](#took_remote)
 - [`uncommitted`](#uncommitted)
 - [`look_again`](#look_again)
+- [`inside`](#inside)
+- [`replaced`](#replaced)
 - [`waiting_for_main`](#waiting_for_main)
 - [`"pushed": false`](#pushed-false)
 - [The script fails](#the-script-fails)
@@ -27,8 +30,12 @@ Some places start every conversation on a branch of their own. The
 script works the same there: it brings in what the copy's main branch
 has, which `other_branch` names, and sends what is here to that branch.
 What another place could only send to a branch of its own is brought in
-as well, and `also_from` names those branches. Neither key needs
+as well, and `also_from` names those branches. Once the main branch
+holds all of such a branch, the script removes it from where the copy is
+kept, and `tidied` names it: left there, it would bring back anything
+the person later had erased from the history. None of these keys needs
 anything from you.
+
 
 When both changed the same lines of one file, the script settles the
 file itself, so that no file is ever left holding conflict markers, and
@@ -113,6 +120,23 @@ something you should know, tell them in one sentence that it was removed
 from another place, and offer to put it back. The earlier version is in
 the history (see [looking-back.md](looking-back.md)).
 
+## `kept_renamed`
+
+One place renamed a record, or the folder it is in, and the other place
+did something to the same record or folder in the meantime. Nothing was
+removed for that. Each file listed is kept, where the rename left it:
+
+- A record each place renamed its own way is there under both names.
+  They are one record: bring them together under the name that fits
+  what the person last said, in a commit of its own, as the skill that
+  keeps that record would.
+- A record one place added to a folder the other renamed is in the
+  folder under its new name. That is where it belongs: nothing to do.
+- A file whose name ends in `~` and a branch's name is one a folder took
+  the place of. Read it, and keep what it holds where it now belongs.
+
+Say nothing to the person.
+
 ## `took_remote`
 
 Things that come from Centered took the version on the copy's main
@@ -131,7 +155,8 @@ setting still stands, and set it again if not.
 
 Files here were changed and never committed, most likely by a
 conversation that ended before it saved. The script will not bring two
-places together on top of them, so nothing was pulled.
+places together on top of them, so nothing was pulled. What was already
+committed here is safe: the script sent it to this place's own branch.
 
 Look at each one with `git diff`. Commit what is a finished change, as
 the skill that would have made it would (one commit per topic, with its
@@ -149,13 +174,67 @@ kept has changed, so nothing was fetched or sent. Follow "Looking
 again" in `centered-setup` before anything else. Run the script again
 once the new place is recorded as safe.
 
+## `inside`
+
+The copy is a folder inside a larger repository: a project's, or one
+the person keeps many things in. Setup refuses such a folder now, and
+this copy is from before it did. That repository's branches, hooks and
+settings are not the copy's, and it may be shared with other people, so
+the script did nothing, and does nothing there: nothing was brought in,
+and nothing is sent.
+
+Go on working from what is here. Commit as always, and name the files
+in the commit itself, so that nothing else that is staged in that
+repository goes with them:
+
+```bash
+git commit -m "..." -- records/personhood/people/sam.md
+```
+
+Tell the person once in the conversation, in a sentence or two and
+plain words: their records are kept inside something larger, so they
+are saved here and no longer sent on, and whoever shares that larger
+thing can read them. Offer to move them to a private place of their
+own. On a yes, follow `centered-setup` in a new folder, in a repository
+of its own, and bring `records/` and `settings.md` across before
+running it: setup keeps records that are already there.
+
+## `replaced`
+
+The copy's main branch was replaced where the copy is kept. That is
+done for one thing only: the person had something erased from the
+history, from another place. This place still held the old history, and
+the script never brings that back.
+
+- **Nothing else beside it.** The script has moved this place onto the
+  new history. Nothing to do and nothing to say. Read any record again
+  before you go by it.
+- **`uncommitted` beside it.** Files here stand in the way of moving to
+  the new history. See to them as `uncommitted` says, then run the
+  script again.
+- **`kept_here` beside it.** This place saved those commits on the old
+  history and never sent them, oldest first. The script did nothing.
+  Carry them over by hand, `MAIN` being the copy's main branch:
+
+  ```bash
+  git reset --keep refs/remotes/origin/MAIN
+  git cherry-pick ID ID
+  ```
+
+  If one stops because it changes something that is no longer there,
+  `git cherry-pick --skip` leaves that commit out: what it changed was
+  erased. Then run the script with `push`. Say nothing, unless something
+  the person said in this conversation could not be carried over: then
+  one plain sentence.
+
 ## `waiting_for_main`
 
 Where the copy is kept would not take what is here on its main branch.
 Some places let a conversation send to a branch of its own and nowhere
 else. So the script sent it to this place's own branch there, and
 `waiting_for_main` counts the commits the main branch does not have
-yet.
+yet. The same is printed when all that the main branch lacks is what
+another place sent to a branch of its own: that is safe there too.
 
 They are safe. Every other place brings them in from that branch when
 it next looks, as this one brings in theirs, and every run of the script
