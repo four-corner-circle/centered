@@ -15,7 +15,7 @@ Both have read-only access and no secrets.
 | Check | What it refuses | Where it lives |
 |---|---|---|
 | **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal copy has, a person's own skills, and the commands a copy writes for its skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
-| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in a copy by its name, a setup interview that asks two things at once, writes before every question is settled or takes a usual answer nobody chose, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in a copy by its name, a setup interview that asks two things at once, writes before every question is settled or takes a usual answer nobody chose, a setup that leaves its commit unmade or off the copy's main branch, a place that does not send what it saved to that branch or bring in what the others saved, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
 
 While a pull request is a draft, the catalog only has to build. Once it
 is marked ready for review the catalog must match. That lets the version and the catalog be settled
@@ -45,6 +45,10 @@ python3 scripts/check_commands.py
 
 ```bash
 python3 scripts/check_interview.py
+```
+
+```bash
+python3 scripts/check_main_branch.py
 ```
 
 ```bash

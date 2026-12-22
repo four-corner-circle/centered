@@ -79,6 +79,8 @@ jobs:
         run: '"$RUNNER_TEMP/tools/bin/python" scripts/check_commands.py --validator "$RUNNER_TEMP/tools/bin/agentskills" --github'
       - name: Setup asks one thing at a time, and settles nothing for the person
         run: python3 scripts/check_interview.py --github
+      - name: A copy's history begins on its main branch, and every place sends there
+        run: python3 scripts/check_main_branch.py --github
       - name: The plugin's manifests agree, and are valid Agent Plugins
         env:
           SPEC: https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/3d00b03add3144cf21697ece5b233cb2af41d886/schemas/1.1.0

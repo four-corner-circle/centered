@@ -29,7 +29,11 @@ repository it is in, or the folder itself.
         plugin carries Centered, "plugin" is true, and in a copy that is
         not set up "others" says how many things at the top of the folder
         are neither the person's own files nor what a new repository may
-        start with (a README, a LICENSE, a .gitignore). Changes nothing.
+        start with (a README, a LICENSE, a .gitignore). "inside" is true
+        where the folder is inside a larger git repository, and not at the
+        top of one of its own: nothing is set up or tried there, since
+        that repository is not the copy's, and may be shared. Changes
+        nothing.
 
     setup_copy.py try
         The person has not agreed to the terms and wants to look round with
@@ -81,7 +85,8 @@ repository it is in, or the folder itself.
         terms are said, and prints "step": "stop". Writes nothing, ever.
 
     setup_copy.py start --accepted [--attested] [--time-zone NAME]
-                        and every question settled, as for "ask"
+                        [--no-commit] and every question settled, as for
+                        "ask"
         --accepted says that the person has been told what
         docs/at-your-own-risk.md says and has accepted it. Without it
         nothing is written. The day is noted in manifest.json.
@@ -108,7 +113,33 @@ repository it is in, or the folder itself.
         Make the files of every skill read-only, since the skills a copy
         starts with change only by update. Refuses unless "look" finds the
         place safe for private records, and in a copy that was set up
-        before. Makes no commit.
+        before.
+        Then commit it, as "copy: set up", with this skill's "Skill:" line
+        and the names line that every commit in the copy ends with: what
+        was written, removed and cleared. Any records of the person's own
+        that were already there go in a commit of their own after it. A
+        folder that is in no git repository becomes one. A history that has
+        not begun, in a copy kept nowhere else, begins on main, where git
+        by itself would begin on master; a copy with a remote stays on the
+        branch it is on, since plain-text-records sends what is here to the
+        copy's main branch whatever this one is called. Where nothing was
+        committed before and the folder holds Centered itself, that first
+        commit holds all of it, as it arrived. On a machine where git has
+        been told no name to put on a commit, this repository is given the
+        person's, or the system's, and no address: "identity" lists what
+        was set. Where the copy has a remote, the commits are sent on with
+        the plain-text-records script, and "sent" is what that printed.
+        Where that script could not be run or did not finish, there is no
+        "sent", and "send_problem" is what was said. "branch" is the
+        branch the place is on, left out where it is on none.
+        "commits" lists the commits made, "committed" says whether they
+        were, "message" is the first one's, and "commit_problem" is what
+        git said when one could not be made: the files are written all the
+        same. "left_out" lists what setup wrote and git would not take
+        into the commit, with "left_out_why". "then" says what is left to
+        do. With --no-commit nothing is
+        committed or sent: the tests that build a made-up copy with a
+        history of its own use it.
         Where a plugin carries Centered, its skills stay in the plugin.
         manifest.json names the plugin and lists its skills, from its own
         catalog, and nothing else of Centered's is put in the copy: no
@@ -194,8 +225,9 @@ Exit codes:
   3  skills/catalog.json was not found; this does not look like Centered
   4  this place is not safe for private records, or, where a plugin carries
      Centered, it is not in a private repository yet; nothing was written
-  5  where a plugin carries Centered: this folder holds other things, and
-     records are kept in a folder of their own; nothing was written
+  5  this folder is inside a larger repository, or, where a plugin carries
+     Centered, holds other things: records are kept in a folder and a
+     repository of their own; nothing was written
 """
 
 from __future__ import annotations
@@ -217,7 +249,9 @@ ORGANIZATION = "four-corner-circle"
 REFERENCE_NAMES = {"centered", "centered-interests", "centered-shared"}
 SYSTEM_NAME = "Centered"
 AGENT_NAME = "EF"  # the assistant starts out as EF: it supports the person's executive function
-GITHUB = re.compile(r"github\.com[:/]+([^/\s]+)/([^/\s]+?)(?:\.git)?/?$", re.IGNORECASE)
+# An address on GitHub: github.com as the host, not the tail of another host's
+# name, whose repository GitHub would then be asked about in its place.
+GITHUB = re.compile(r"(?:^|[/@.])github\.com[:/]+([^/\s]+)/([^/\s]+?)(?:\.git)?/?$", re.IGNORECASE)
 ZONE = re.compile(r"[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+")
 
 
@@ -264,9 +298,31 @@ def run(args: list[str], cwd: Path) -> tuple[int, str]:
     return done.returncode, done.stdout.strip()
 
 
+def lists_skills(held: str | bytes) -> bool:
+    """Whether what a manifest.json holds is a copy's list of skills. Other
+    things go by that name, a browser extension's among them, and nothing
+    in a file of that name can prove whose it is. So only one that reads as
+    a list of skills is taken for a copy's. Anything else, one that cannot
+    be read included, is something setup will not touch: where it cannot be
+    told, nothing is written."""
+    try:
+        found = json.loads(held)
+    except ValueError:
+        return False
+    return isinstance(found, dict) and isinstance(found.get("skills"), list)
+
+
+def a_copys(page: Path) -> bool:
+    """Whether a manifest.json is there, and is a copy's."""
+    try:
+        return lists_skills(page.read_bytes())
+    except OSError:
+        return False
+
+
 def find_root(start: Path) -> Path | None:
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file() or (folder / "skills" / "catalog.json").is_file():
+        if a_copys(folder / "manifest.json") or (folder / "skills" / "catalog.json").is_file():
             return folder
         if (folder / "catalogs").is_dir() and (folder / "skills").is_dir():
             return folder  # set up once: setup moved the catalog here
@@ -296,7 +352,9 @@ def others(root: Path) -> int:
     files nor what a new repository may start with. A folder that cannot be
     read counts as holding something."""
     try:
-        return sum(1 for path in root.iterdir() if path.name not in OWN_FILES | NEW_REPOSITORY | APP_FOLDERS)
+        # A manifest.json that is not a copy's is something else of theirs, whatever it is called.
+        return sum(1 for path in root.iterdir() if path.name not in OWN_FILES | NEW_REPOSITORY | APP_FOLDERS
+                   or (path.name == "manifest.json" and not a_copys(path)))
     except OSError:
         return 1
 
@@ -423,7 +481,8 @@ def last_committed(root: Path, name: str) -> bytes | None:
     it: from HEAD, or else from just before the commit that took it away."""
     def show(spec: str) -> bytes | None:
         try:
-            done = subprocess.run(["git", "show", f"{spec}:{name}"], cwd=root, capture_output=True, timeout=30)
+            # From the copy's own folder, which is not always the top of its repository.
+            done = subprocess.run(["git", "show", f"{spec}:./{name}"], cwd=root, capture_output=True, timeout=30)
         except (OSError, subprocess.TimeoutExpired):
             return None
         return done.stdout if done.returncode == 0 else None
@@ -564,6 +623,8 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
     machine is asked: the kind is then only what the folder itself shows."""
     code, _ = run(["git", "rev-parse", "--git-dir"], root)
     is_git = code == 0
+    # Git says where a folder is inside its repository, and nothing at the top of one.
+    inside = is_git and bool(run(["git", "rev-parse", "--show-prefix"], root)[1])
     remote = None
     if is_git:
         code, out = run(["git", "remote", "get-url", "origin"], root)
@@ -587,16 +648,22 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
     kind, why = classify(remote, facts, readable)
     name = remote_name(remote)
     accepted = None
-    if (root / "manifest.json").is_file():
+    if a_copys(root / "manifest.json"):
         try:
             accepted = bool(json.loads((root / "manifest.json").read_text(encoding="utf-8")).get("accepted"))
         except (ValueError, AttributeError):
             accepted = False
-    set_up = (root / "manifest.json").is_file()
+    set_up = a_copys(root / "manifest.json")
+    # A manifest.json that is here and is not a copy's: a file of something else's, or a copy's own, damaged.
+    other = not set_up and ((root / "manifest.json").exists() or (root / "manifest.json").is_symlink())
     before = {} if set_up else {
-        "set_up_before": is_git and last_committed(root, "manifest.json") is not None,
+        # Lost is not the same as there and unreadable: only a file that is gone is put back.
+        "set_up_before": not other and is_git and (kept := last_committed(root, "manifest.json")) is not None
+        and lists_skills(kept),
         "own_records": sort_records(root)[1],
+        **({"other_manifest": True} if other else {}),
         **({"others": others(root)} if plugin else {}),
+        **({"inside": True} if inside else {}),
     }
     return {
         "trying": (root / TRYING).is_file() and not set_up,
@@ -661,6 +728,12 @@ NEW_REPOSITORY = {".git", ".gitignore", ".gitattributes", ".DS_Store", "README",
 APP_FOLDERS = {".claude", ".agents"}
 OWN_FOLDER = ("This folder holds other things. Centered keeps a person's records in a folder of their own, "
               "so nothing of theirs is mixed with anything else or kept wherever that is. Nothing was written.")
+OTHER_MANIFEST = ("The manifest.json here does not read as a Centered copy's list of skills, and setup writes "
+                  "nothing over it. If this is the person's copy, that file is damaged: put back the one last "
+                  "committed that lists skills. If it is something else's, this is not a folder for Centered.")
+INSIDE = ("This folder is inside a larger repository. Centered keeps a person's records in a repository of their "
+          "own, so nothing of theirs is mixed with anything else, or goes wherever that repository goes and to "
+          "whoever shares it. Nothing was written.")
 
 
 def read_settings(copy: Path) -> dict:
@@ -996,6 +1069,162 @@ def check_settings(root: Path) -> dict:
 # The setup interview: what is said to the person, in order, and what each
 # reply settles. One page holds it, for this script and for an assistant that
 # cannot run it.
+SET_UP = "copy: set up"
+KEPT_RECORDS = "copy: keep the records that were already here"
+THEN = {
+    "committed": "Setup is committed: make no commit for it, and send nothing for it. Go on to step 4 of the "
+                 "skill. Where the copy has a remote, sent is what sending it printed: read it as "
+                 "plain-text-records says under \"Keeping in step\".",
+    "not_sent": "Setup is committed, and could not be sent on: send_problem is what was said. Make no commit for "
+                "it. Go on to step 4 of the skill, and run the plain-text-records script with push yourself after "
+                "it, as step 3 says.",
+    "not_committed": "The files are written, and git could not make the commit: commit_problem is what it said. "
+                     "Do as step 3 of the skill says for a commit that could not be made.",
+    "left": "Nothing was committed or sent: --no-commit leaves both to whoever ran this.",
+}
+
+
+def git(root: Path, *words: str) -> tuple[int, str, str]:
+    """Run git in the copy: its exit code, what it printed, and what it said besides."""
+    try:
+        done = subprocess.run(["git", *words], cwd=root, capture_output=True, text=True, timeout=120,
+                              stdin=subprocess.DEVNULL, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return 1, "", str(error)
+    return done.returncode, done.stdout.strip(), done.stderr.strip()
+
+
+def start_history(root: Path, is_git: bool, remote: str | None) -> tuple[str, bool]:
+    """See that the copy is a git repository. Where its history has not
+    begun and it is kept nowhere else, see that it begins on main: git by
+    itself still begins on master, on a machine not told otherwise. A copy
+    with a remote is left on the branch it is on. Some places start every
+    conversation on a branch of their own and may send from no other, and
+    plain-text-records sends what is here to the copy's main branch whatever
+    this one is called. Returns the branch, and whether nothing is committed
+    yet."""
+    if not is_git and git(root, "init", "-q", "-b", "main")[0] != 0:
+        git(root, "init", "-q")  # a git from before it took -b
+    unborn = git(root, "rev-parse", "--verify", "--quiet", "HEAD")[0] != 0
+    # By its whole name: git's short one is "heads/NAME" beside a tag called
+    # NAME. Empty where the place is on no branch at all.
+    head = git(root, "symbolic-ref", "--quiet", "HEAD")[1]
+    branch = head[len("refs/heads/"):] if head.startswith("refs/heads/") else ""
+    if unborn and not remote and branch == "master":
+        git(root, "symbolic-ref", "HEAD", "refs/heads/main")
+        branch = "main"
+    return branch, unborn
+
+
+def give_identity(root: Path, name: str) -> list[str]:
+    """Git puts a name and an address on every commit, and makes none on a
+    machine that has told it neither. There, give this repository the
+    person's name, or the system's, and no address: none is asked for, and
+    none is made up. Returns what was set."""
+    if git(root, "var", "GIT_AUTHOR_IDENT")[0] == 0:
+        return []
+    made = []
+    for key, value in (("user.name", name), ("user.email", "")):
+        if git(root, "config", "--get", key)[0] != 0 and git(root, "config", "--local", key, value)[0] == 0:
+            made.append(key)
+    return made
+
+
+def names_line(names: dict) -> str:
+    """The line every commit in the copy ends with."""
+    person = one_line(names.get("full_name")) or one_line(names.get("called"))
+    agent = one_line(names.get("assistant_name")) or AGENT_NAME
+    return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
+
+
+def commit_setup(root: Path, message: str, kept: str, paths: list[str], whole: bool) -> dict:
+    """Commit what setup wrote, and then, by themselves, any records of the
+    person's own that were already here. Where nothing was committed before
+    and the folder holds Centered itself, the first commit holds all of it
+    as it arrived, since the rest of the copy would otherwise never be in
+    git. Returns the first line of each commit made, and what git said if
+    one could not be made."""
+    made: list[str] = []
+    said: list[str] = []
+    taken: list[str] = []
+
+    left: list[str] = []
+
+    def add(*what: str) -> None:
+        code, _, err = git(root, "add", "-A", "--", *what)
+        if code != 0:
+            said.append(err or "git could not take in a file")
+            left.extend(what)
+        else:
+            taken.extend(what)
+
+    def commit(text: str) -> str | None:
+        """Commit what was just taken in, by its paths, so that nothing else
+        that was already staged goes with it: in a folder inside a larger
+        repository, that may be someone's unfinished work."""
+        what, taken[:] = list(taken), []
+        if not what or git(root, "--literal-pathspecs", "diff", "--cached", "--quiet", "--", *what)[0] == 0:
+            return said[0] if said else "git found nothing of it to commit"
+        # Each name as it is: one that begins with a colon, or holds a star, is a name here and no more.
+        code, _, err = git(root, "--literal-pathspecs", "commit", "-q", "--no-verify", "-m", text, "--", *what)
+        if code != 0:
+            return err or "git could not make the commit"
+        made.append(text.partition("\n")[0])
+        return None
+
+    if whole and git(root, "add", "-A", "--", ".", ":(exclude)records")[0] != 0:
+        # Git would not take the folder as a whole. Each thing at its top is
+        # tried by itself, so that the one it will not take does not keep
+        # the rest of the copy out of the first commit, and is named.
+        for entry in sorted(path.name for path in root.iterdir() if path.name not in {".git", "records"}):
+            if git(root, "--literal-pathspecs", "check-ignore", "-q", "--", entry)[0] == 0:
+                continue
+            code, _, err = git(root, "--literal-pathspecs", "add", "-A", "--", entry)
+            if code != 0:
+                said.append(err or "git could not take in a file")
+                left.append(entry)
+    if whole:
+        # Named from here on by what is at the top of the folder: an
+        # exclusion among a commit's paths would leave out everything it
+        # matches, and the person's own record with it.
+        # Read as git printed it, with nothing taken off either end: a name may begin with a space.
+        listed = subprocess.run(["git", "diff", "--cached", "--name-only", "--relative", "-z", "--", ".",
+                                 ":(exclude)records"], cwd=root, capture_output=True, stdin=subprocess.DEVNULL,
+                                check=False).stdout
+        taken[:] = sorted({os.fsdecode(shown).split("/")[0] for shown in listed.split(b"\0") if shown})
+    for shown in paths:
+        if (root / shown).exists() or git(root, "ls-files", "--error-unmatch", "--", shown)[0] == 0:
+            add(shown)
+    problem = commit(message)
+    if problem is None and git(root, "status", "--porcelain", "--untracked-files=all", "--", "records")[1]:
+        add("records")
+        problem = commit(kept)
+    # What git would not take is said, and not passed over: a rule of the
+    # person's own may leave a path out that setup wrote.
+    return {"commits": made, **({"commit_problem": problem} if problem else {}),
+            **({"left_out": left, "left_out_why": said[0]} if left and not problem else {})}
+
+
+def send_on(root: Path) -> tuple[dict | None, str]:
+    """Send what was committed to where the copy is kept, with the script
+    plain-text-records sends every commit with: what it printed. Where it
+    could not be run, or did not finish, None and what it said."""
+    script = SKILLS / "plain-text-records" / "scripts" / "sync_copy.py"
+    try:
+        done = subprocess.run([sys.executable, str(script), "push", "--copy", str(root)], capture_output=True,
+                              text=True, encoding="utf-8", errors="replace", timeout=300, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return None, one_line(str(error)) or "the script could not be run"
+    try:
+        sent = json.loads(done.stdout)
+    except ValueError:
+        sent = None
+    if done.returncode != 0 or not isinstance(sent, dict):
+        said = [line.strip() for line in done.stderr.splitlines() if line.strip()]
+        return None, said[-1] if said else f"the script ended with {done.returncode} and said nothing"
+    return sent, ""
+
+
 INTERVIEW = Path(__file__).resolve().parents[1] / "assets" / "interview.json"
 # Where each question's own answer is held among this script's options.
 ANSWERS = {"called": "called", "full_name": "full_name", "system_name": "system_name",
@@ -1104,6 +1333,10 @@ def cannot_begin(found: dict, plugin: bool, attested: bool, here_only: bool) -> 
         return 1, SET_UP_BEFORE
     if found["set_up"]:
         return 1, "This copy is already set up."
+    if found.get("other_manifest"):
+        return 5, OTHER_MANIFEST
+    if found.get("inside"):
+        return 5, INSIDE
     if found.get("others"):
         return 5, OWN_FOLDER
     if plugin and found["kind"] == "local-only":
@@ -1252,6 +1485,8 @@ def main() -> int:
     parser.add_argument("--unclear", action="store_true",
                         help="with ask: their last reply did not settle the step; print its second wording")
     parser.add_argument("--time-zone", help="with start: the person's time zone by its name, such as Europe/London")
+    parser.add_argument("--no-commit", action="store_true",
+                        help="with start: write the files, and commit and send nothing")
     parser.add_argument("--at-commit", action="store_true",
                         help="with settings: called by git before a commit; print only when something was mended or put back")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
@@ -1266,8 +1501,8 @@ def main() -> int:
         print("skills/catalog.json was not found here.", file=sys.stderr)
         return 3
     if args.action == "settings":
-        if not (root / "settings.md").is_file():
-            print("There is no settings.md here. Nothing was changed.", file=sys.stderr)
+        if not (root / "settings.md").is_file() or not a_copys(root / "manifest.json"):
+            print("There is no settings.md of a set-up copy here. Nothing was changed.", file=sys.stderr)
             return 2
         checked = check_settings(root)
         if args.at_commit:
@@ -1277,7 +1512,7 @@ def main() -> int:
         print(json.dumps(checked, indent=2))
         return 0
     if args.action == "set":
-        if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not (root / "manifest.json").is_file():
+        if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not a_copys(root / "manifest.json"):
             print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
             return 2
         if args.setting[0] == "updates" and plugin:
@@ -1308,6 +1543,9 @@ def main() -> int:
     if args.action in ("start", "try") and found.get("set_up_before"):
         print(f"{SET_UP_BEFORE} Nothing was changed.", file=sys.stderr)
         return 1
+    if args.action in ("start", "try", "restore") and found.get("other_manifest"):
+        print(f"{OTHER_MANIFEST} Nothing was changed.", file=sys.stderr)
+        return 5
     if args.action == "try":
         if found["set_up"]:
             print("This copy is already set up. Nothing was changed.", file=sys.stderr)
@@ -1315,8 +1553,8 @@ def main() -> int:
         if found["kind"] == "reference":
             print("This is Centered itself, not a copy. Nothing was written.", file=sys.stderr)
             return 4
-        if found.get("others"):
-            print(OWN_FOLDER, file=sys.stderr)
+        if found.get("inside") or found.get("others"):
+            print(INSIDE if found.get("inside") else OWN_FOLDER, file=sys.stderr)
             return 5
         if not (root / TRYING).is_file():
             (root / TRYING).write_text(TRYING_PAGE.format(day=today()), encoding="utf-8")
@@ -1327,7 +1565,11 @@ def main() -> int:
         if not found["set_up"]:
             print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
             return 2
-        kept = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        try:
+            kept = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        except ValueError:
+            print("manifest.json cannot be read as it is. Nothing was changed.", file=sys.stderr)
+            return 2
         if not kept.get("accepted"):
             kept["accepted"] = {"page": ACCEPTED_PAGE, "on": today(read_settings(root).get("time_zone"))}
             (root / "manifest.json").write_text(json.dumps(kept, indent=2) + "\n", encoding="utf-8")
@@ -1378,8 +1620,8 @@ def main() -> int:
     if args.action == "start" and not plugin and not (root / "skills" / "catalog.json").is_file():
         print("skills/catalog.json was not found here.", file=sys.stderr)
         return 3
-    if args.action == "start" and found.get("others"):
-        print(OWN_FOLDER, file=sys.stderr)
+    if args.action == "start" and (found.get("inside") or found.get("others")):
+        print(INSIDE if found.get("inside") else OWN_FOLDER, file=sys.stderr)
         return 5
     if args.action == "start" and plugin and found["kind"] == "local-only":
         print(json.dumps(found, indent=2))
@@ -1424,6 +1666,7 @@ def main() -> int:
         print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.md"] if changed else []}, indent=2))
         return 0
 
+    branch, unborn = start_history(root, found["git"], found["remote"])
     catalog = json.loads(((SKILLS if plugin else root / "skills") / "catalog.json").read_text(encoding="utf-8"))
     source = catalog.get("repository", f"{ORGANIZATION}/centered")
     manifest = {
@@ -1483,24 +1726,44 @@ def main() -> int:
         read_only(root / "skills" / entry["name"])
     for page in pages:
         (root / page["path"]).chmod((root / page["path"]).stat().st_mode & ~0o222)
-    print(
-        json.dumps(
-            {
-                **found,
-                "set_up": True,
-                "wrote": wrote,
-                "removed": [*([] if plugin else ["skills/catalog.json"]), *([TRYING] if tried else []),
-                            *([SAMPLES] if had_samples else []), *commands["removed"]],
-                "samples_cleared": len(cleared),
-                "cleared": cleared,
-                "own_records": own,
-                "records": "kept" if own else "made",
-                "settings": read_settings(root),
-                "skills_read_only": 0 if plugin else len(manifest["skills"]),
-                "pages_read_only": len(pages),
-            },
-            indent=2,
-        )
+    removed = [*([] if plugin else ["skills/catalog.json"]), *([TRYING] if tried else []),
+               *([SAMPLES] if had_samples else []), *commands["removed"]]
+    version = next((entry["version"] for entry in manifest["skills"] if entry["name"] == "centered-setup"), "unknown")
+    ends = f"Skill: centered-setup {version}\n\n{names_line(settled)}"
+    saved: dict = {"committed": False, "commits": [], "then": THEN["left"]}
+    if not args.no_commit:
+        person = one_line(settled.get("full_name")) or one_line(settled.get("called"))
+        given = give_identity(root, person or one_line(settled.get("system_name")) or SYSTEM_NAME)
+        saved = commit_setup(root, f"{SET_UP}\n\n{ends}", f"{KEPT_RECORDS}\n\n{ends}",
+                             [*wrote, *removed, *cleared], whole=unborn and not plugin)
+        saved["committed"] = bool(saved["commits"]) and "commit_problem" not in saved
+        if given:
+            saved["identity"] = given
+        saved["then"] = THEN["committed" if saved["committed"] else "not_committed"]
+        if saved["committed"] and found["remote"]:
+            sent, problem = send_on(root)
+            if sent is None:
+                saved["send_problem"], saved["then"] = problem, THEN["not_sent"]
+            else:
+                saved["sent"] = sent
+    show(
+        {
+            **found,
+            "git": found["git"] or git(root, "rev-parse", "--git-dir")[0] == 0,
+            "set_up": True,
+            "wrote": wrote,
+            "removed": removed,
+            "samples_cleared": len(cleared),
+            "cleared": cleared,
+            "own_records": own,
+            "records": "kept" if own else "made",
+            "settings": read_settings(root),
+            "skills_read_only": 0 if plugin else len(manifest["skills"]),
+            "pages_read_only": len(pages),
+            **({"branch": branch} if branch else {}),
+            "message": f"{SET_UP}\n\n{ends}",
+            **saved,
+        }
     )
     return 0
 

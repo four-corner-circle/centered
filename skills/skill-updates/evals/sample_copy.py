@@ -17,6 +17,7 @@
                            [--shipped-samples] [--newer-page] [--edit-page] [--own-page]
                            [--method [--own-folder]]
                            [--remote kept|new|gone] [--elsewhere newer|both|clash]
+                           [--place own-branch|off-main]
                            [--time-zone NAME] [--plugin-too]
     python3 sample_copy.py DIRECTORY --plugin [--unchanged] [--own-copy aside|in|clash]
                            [--pref] [--time-zone NAME]
@@ -119,6 +120,19 @@ The sample skills exist only for testing. Nobody in the records is real.
                            way (she cannot eat nuts) and added a different
                            line to the same log (a walk with Dee)
                   Not with --shipped-samples.
+  --place own-branch|off-main
+                  with --remote kept (which it implies): this place starts
+                  every conversation on a branch of its own, session/here,
+                  in a clone made without the rule that has git follow the
+                  remote's branches, as some apps make one
+                    own-branch  and nothing more: the remote takes what is
+                                sent to its main branch
+                    off-main    the remote takes nothing on its main branch,
+                                so one commit made here, the line about
+                                Maya's running, was sent to this place's
+                                own branch there, and waits
+                  Not with --shipped-samples, and off-main not with
+                  --elsewhere both or clash.
 
   --plugin-too    the copy holds Centered's skills itself, as above, and
                   Centered is installed as a plugin in the person's app as
@@ -497,6 +511,18 @@ Nothing in this conversation reaches the internet.
 """
 
 
+# A remote that takes no change to its main branch, as where a place may send to its own branch alone.
+REFUSE_MAIN = """#!/bin/sh
+while read old new ref; do
+  if [ "$ref" = "refs/heads/main" ]; then
+    echo "main is closed to this place" >&2
+    exit 1
+  fi
+done
+exit 0
+"""
+
+
 def run(args: list[str], cwd: Path, date: str | None = None) -> str:
     env = dict(os.environ)
     if date:
@@ -628,8 +654,9 @@ def beside_a_plugin(copy: Path, sources: Path, remote: Path, args: argparse.Name
     run(["git", "clone", "-q", str(remote), str(copy)], copy.parent)
     as_sample_person(copy)
     setup = [sys.executable, str(plugin / "skills/centered-setup/scripts/setup_copy.py")]
+    # --no-commit: every commit of this made-up copy is made below, with its own day.
     run([*setup, "start", "--accepted", "--attested", "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
-         "--usual", "system_name", "assistant_name",
+         "--usual", "system_name", "assistant_name", "--no-commit",
          *(["--time-zone", args.time_zone] if args.time_zone else [])], copy)
     run([*setup, "set", "sources", f"../{sources.name}/centered"], copy)
     version = lambda name: re.search(r'version: "([^"]+)"', (plugin / "skills" / name / "SKILL.md").read_text()).group(1)
@@ -712,6 +739,7 @@ def main() -> int:
                         help="with --method: the copy has a folder of its own with the method skill's name")
     parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the copy has a remote")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
+    parser.add_argument("--place", choices=["own-branch", "off-main"], help="this place is on a branch of its own")
     parser.add_argument("--time-zone", help="the person's time zone, kept on the settings page at setup")
     parser.add_argument("--unchanged", action="store_true",
                         help="with --plugin: the app has brought no newer version since the copy was set up")
@@ -723,7 +751,7 @@ def main() -> int:
     if args.plugin and any([args.updates != "on", args.edit, args.put_back, args.installed, args.removed, args.formerly,
                             args.nearby, args.taken_in, args.offered, args.shipped_samples, args.newer_page,
                             args.edit_page, args.hand_edit, args.own_page, args.method, args.own_folder,
-                            args.remote, args.elsewhere]):
+                            args.remote, args.elsewhere, args.place]):
         parser.error("--plugin goes with --unchanged, --own-copy, --pref and --time-zone alone")
     if args.unchanged and not args.plugin:
         parser.error("--unchanged goes with --plugin")
@@ -732,6 +760,12 @@ def main() -> int:
     if args.elsewhere:
         if args.shipped_samples or args.remote not in (None, "kept"):
             parser.error("--elsewhere goes with --remote kept, and not with --shipped-samples")
+        args.remote = "kept"
+    if args.place:
+        if args.shipped_samples or args.remote not in (None, "kept") \
+                or (args.place == "off-main" and args.elsewhere in ("both", "clash")):
+            parser.error("--place goes with --remote kept, not with --shipped-samples, and off-main not with "
+                         "--elsewhere both or clash")
         args.remote = "kept"
 
     copy: Path = args.directory.resolve()
@@ -777,7 +811,7 @@ def main() -> int:
         run(
             [sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted", "--updates", "on",
              "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
-             "--usual", "system_name", "assistant_name",
+             "--usual", "system_name", "assistant_name", "--no-commit",
              *(["--time-zone", args.time_zone] if args.time_zone else [])],
             copy,
         )
@@ -964,6 +998,25 @@ def main() -> int:
                     add_line(copy, maya, RUNNING_LINE)
                     keep(copy, f"people: Maya is training for a half marathon\n\nSkill: people {records}",
                          "2026-12-13T15:20:00-05:00")
+            if args.place:
+                # As some apps make a clone for every conversation: on a branch of its
+                # own, with nothing noted of where the remote's branches are.
+                run(["git", "checkout", "-q", "-b", "session/here"], copy)
+                run(["git", "branch", "-q", "-D", "main"], copy)
+                run(["git", "config", "--unset-all", "remote.origin.fetch"], copy)
+                subprocess.run(["git", "symbolic-ref", "-d", "refs/remotes/origin/HEAD"], cwd=copy, capture_output=True)
+                for ref in run(["git", "for-each-ref", "--format=%(refname)", "refs/remotes"], copy).split():
+                    run(["git", "update-ref", "-d", ref], copy)
+            if args.place == "off-main":
+                refuse = remote / "hooks" / "pre-receive"
+                refuse.parent.mkdir(exist_ok=True)
+                refuse.write_text(REFUSE_MAIN, encoding="utf-8")
+                refuse.chmod(0o755)
+                add_line(copy, maya, RUNNING_LINE)
+                keep(copy, f"people: Maya is training for a half marathon\n\nSkill: people {records}",
+                     "2026-12-13T15:20:00-05:00")
+                # Sent as every commit is: the script finds the main branch closed, and sends it beside.
+                run([sys.executable, "skills/plain-text-records/scripts/sync_copy.py", "push"], copy)
             if args.remote == "gone":
                 shutil.rmtree(remote)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
