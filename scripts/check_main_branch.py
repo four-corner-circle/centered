@@ -2000,11 +2000,10 @@ def other_manifests(world: World, plain: Path) -> None:
     _, checked, _ = world.run(CHECKUP, place)
     expect(code == 0 and said.get("pushed") is True and "also_from" not in {**said, **again}
            and "tidied" not in {**said, **again} and "feature/unfinished" in world.branches(kept)
-           and not (place / "experiment.js").exists()
-           and not [fault for fault in checked.get("faults", []) if fault.get("check") == "no-skill-line"],
+           and not (place / "experiment.js").exists() and checked.get("no_skill_line") == 0,
            f"a repository that held something else before the copy: that project's branch was taken for one of "
            f"the copy's, or its commits were counted as the copy's: {code} {said} {again} {err[:120]} "
-           f"{[fault.get('check') for fault in checked.get('faults', [])]}")
+           f"commits with no skill line {checked.get('no_skill_line')}")
 
 
 def no_name_for_git(base: Path) -> None:
