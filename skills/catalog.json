@@ -43,10 +43,10 @@
     {
       "name": "bowel-movements",
       "type": "interest",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use (\"went this morning, type 4\", \"pooped\", \"BM\"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.",
       "path": "skills/bowel-movements",
-      "digest": "sha256:4864985862da9002cfa57d80058c5e5e4bf1d00b7dcec8ea727403a5722bdc9f"
+      "digest": "sha256:e6b41a13d68336c0edd7ab65b40f0cbfffcffcdd4933249d2042844103101fb4"
     },
     {
       "name": "building-sets",
@@ -102,7 +102,7 @@
       "version": "0.6.0",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:5f127c9704bd0f6ef730b88669723d684b33c79900e7ccc94cdacaadeae6e8f8"
+      "digest": "sha256:b27a9f4ef1578465e974d5bd4a644e57b60b03467a158ccde88df1e4112ea591"
     },
     {
       "name": "fandoms",
@@ -255,10 +255,10 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and notices when that changes, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:f63180ebed80fed2279bae137c152a8ca6eebbc2586274b2661699915d71005c"
+      "digest": "sha256:6e32b32e6ef99b2edfac26142b4c1d8adc5d2d0302cbce95a20ff73df41e0919"
     },
     {
       "name": "nudges",
@@ -414,10 +414,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.31.1",
+      "version": "0.31.3",
       "description": "Keeps the skills in a person's Centered copy current, along with the pages an assistant reads first (AGENTS.md and CLAUDE.md), and brings in skills published since the copy was made, without asking them each time. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they want updates turned on or off, when a skill or one of those pages seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, to go back to Centered's own version of it, or for the plugin to carry Centered's skills in place of their copy. It also keeps a person's own changed copy of a published skill in step with the published one. Updates were agreed to at setup, so never ask permission for a routine one.",
       "path": "skills/skill-updates",
-      "digest": "sha256:6473c420f082dae7783e8e12113d940a1e545b816649486333817c9da834a86e"
+      "digest": "sha256:84926ababaf0405b4b6109b92477bbeb35b3961d8764dd7425c5a1b59492e23e"
     },
     {
       "name": "social-energy",
@@ -477,10 +477,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.23.4",
+      "version": "0.23.5",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:825d19d9d67f22936f3140aafde9451c68741d10692c066cb6d45e3a03631979"
+      "digest": "sha256:835f587544c8f61c92e67b8dfb49c89e160a3631b5727ad9b04017a461e56f0c"
     },
     {
       "name": "tabletop-rpgs",
@@ -575,7 +575,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:1d16850af4d5f4009bda02b9482b8e090114d1a80293700eac2b17b9262a013a"
+      "digest": "sha256:53e853bd85c5cc250f083717e7e984a1e355dc2e144a05cdac0e5d4f41876e43"
     },
     {
       "path": "CLAUDE.md",

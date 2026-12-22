@@ -3,7 +3,7 @@ name: bowel-movements
 description: Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use ("went this morning, type 4", "pooped", "BM"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   centered-type: interest
 ---
 
@@ -42,7 +42,7 @@ with the names line that `plain-text-records` describes.
 ```
 bowel-movements: this morning, type 4
 
-Skill: bowel-movements 0.4.0
+Skill: bowel-movements 0.4.1
 
 <their full name>, assisted by <your name>
 ```
@@ -90,12 +90,13 @@ The seven types:
   in `note`. Do not pick the nearer one, and do not ask.
 - "Between a 3 and a 4" is kept as they said it, in `note`, with no
   `bristol`.
-- **One movement can be a combination.** "Started as a 2, then a 6" or
-  "a mix of 5 and 6" is one line with `"bristol": [2, 6]`: both forms
-  were there. That is different from "between", where there was one
-  form and they could not place it. Keep every type they name, in
-  their order. Never pick a main one, never average them, and never
-  split one movement into two lines.
+- **One movement can be a combination.** "Started as a 2, then a 6" is
+  one line with `"bristol": [2, 6]`, and "a mix of 5 and 6" is one line
+  with `"bristol": [5, 6]`: both forms were there. That is different
+  from "between", where there was one form and they could not place
+  it. Keep every type they name, in their order. Never pick a main
+  one, never average them, and never split one movement into two
+  lines.
 
 The scale itself gives one type to one stool, and the bowel diaries
 that clinics hand out have a box for one type per movement. None of
