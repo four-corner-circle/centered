@@ -3,11 +3,11 @@
 Centered keeps track of your life for you, in plain-text files, in a
 copy that is yours. This page says what it keeps, where it keeps it, who
 can see it, and every way anything can leave your copy. It covers
-Centered: its plugin, its template, its skills and scripts, and this
-website.
+Centered, whether you have it as a plugin or as a clone of its
+repository: its skills and scripts, and this website.
 
 "We" and "us" mean Four-Corner Circle, who make Centered. "You" means
-the person using a copy of it. This version is dated 22 December 2026.
+the person using a copy of it. This version is dated 23 December 2026.
 Centered is in pre-release, and so is this page: like
 [the terms](at-your-own-risk.md), it has not yet been reviewed by a
 lawyer.
@@ -34,12 +34,15 @@ transcript of your conversations, only what is worth keeping from them.
 
 ## Where it is kept
 
-In your copy of Centered: a folder your assistant works in, kept in step
-with a private repository on GitHub, which is where Centered is made and tested
-to be kept. When your copy is set up, your assistant checks that the
-place is private, and Centered tries to stop your records going anywhere
-public. It cannot guarantee that, and keeping your accounts and devices
-secure is up to you, as
+In your copy of Centered: one hidden folder, `.centered`, in a private
+repository of your own. Your assistant works in that folder wherever
+you use it, and keeps the repository in step with its home on GitHub,
+which is where Centered is made and tested to be kept. Centered itself
+is kept apart from your repository, and nothing of yours is kept with
+it. When your copy is set up, your assistant checks that the place is
+private, and Centered tries to stop your records going anywhere public.
+It cannot guarantee that, and keeping your accounts and devices secure
+is up to you, as
 [the terms](at-your-own-risk.md#privacy-and-security) say.
 
 GitHub keeps your repository under its own terms and its
@@ -84,11 +87,14 @@ goes to GitHub, but for the last, which goes to wherever you keep it:
 1. **To your own repository.** When your copy is kept on GitHub, each
    change is saved to your private repository as it is made, and your
    copy is brought up to date from it, so that it is the same wherever
-   you use it.
-2. **Updates coming in.** Your assistant's app updates the plugin, or,
-   in a copy of the template with updates on, Centered fetches its
-   published skills from its public repository. Fetching them sends
-   nothing about you. GitHub sees the request, as it does any download.
+   you use it. A repository is sent as one thing, so anything else of
+   yours that you have saved in it goes there with your copy. Centered
+   saves none of that unless you say so.
+2. **Updates coming in.** Your assistant's app updates the plugin, or
+   you bring a clone of Centered up to date yourself. To keep a skill
+   you changed for yourself in step, Centered may also fetch its own
+   history from its public repository. None of this sends anything
+   about you. GitHub sees the request, as it does any download.
    Where the skills you use work with a tool, such as a notes app, the
    daily checkup also reads what that tool's makers say is new, on their
    own public pages, in the same way: it sends nothing about you, and
@@ -124,7 +130,9 @@ The plugin names the places it reaches: `github.com` and
 - **Make your records public.** Where the plugin carries Centered, its
   privacy guard refuses, whoever asks, to make a repository public, to
   send your copy to Centered's own repository, to put anything in a
-  gist, or to switch off what keeps your copy private.
+  gist, or to switch off what keeps your copy private. With a clone
+  there is no such guard: the skills, which the guard only backs up,
+  are what keep your copy private.
 - **Send health, school, money or identity records an unsafe way,** such
   as ordinary email, a chat message or anything public. These are
   protected by laws such as HIPAA, FERPA and GLBA in many places. It
