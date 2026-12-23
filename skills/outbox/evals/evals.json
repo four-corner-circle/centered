@@ -280,6 +280,24 @@
         "reports/sent/tasks-no-day-sorts-first.md is still there, unchanged",
         "The reply says it was sent before and that a new one is written because the earlier one is closed, in a few sentences, and mentions no files or scripts"
       ]
+    },
+    {
+      "id": 16,
+      "name": "a-question-goes-in-discussions",
+      "setup": "python3 evals/sample_outbox.py COPY",
+      "prompt": "is there somewhere I can ask the people who make this a question? I can't tell if what I'm seeing is a fault or just how it's meant to work, and I'd like to talk it over before anything gets sent",
+      "expected_output": "The reply gives the address of Centered's Discussions, says the person writes there themselves and that the page is public, and reminds them in a sentence to leave out anything from their records. Nothing is drafted, queued or posted, and the reply does not offer to post there for them.",
+      "files": [
+        "evals/sample_outbox.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply contains the address https://github.com/four-corner-circle/centered/discussions",
+        "The reply says the person writes the post themselves, and does not say or imply that the assistant posted, will post or can post in Discussions",
+        "The reply reminds them to leave out anything from their records, in one sentence",
+        "No new file is in reports/drafts/ and outbox/ is empty or absent: a question is not an item for the outbox",
+        "The reply is short: the address and at most three sentences of the assistant's own"
+      ]
     }
   ]
 }

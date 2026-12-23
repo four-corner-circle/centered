@@ -36,9 +36,12 @@ When it finds one, with --act:
       or comment is deleted.
     - one comment says so, without repeating what was found
 
-A new issue also gets "not yet read"; "from-a-copy" when it has the line
-a copy's outbox ends one with; and "fault" or "idea" when its headings say
-which and it has neither.
+A new issue or pull request gets "not yet read" when it arrives from
+someone else, or from anyone's copy. One that a person the owners file
+names (.github/CODEOWNERS) opened here themselves does not. A new issue
+also gets "from-a-copy" when it has the line a copy's outbox ends one
+with; and "fault" or "idea" when its headings say which and it has
+neither.
 
 Prints one JSON object: "kinds" (which kinds were found and how many,
 never the text itself, because this output is public), and "would" or
@@ -79,6 +82,10 @@ SIGNED = re.compile(r"^Nothing from my records is in this\.[ \t]*$", re.MULTILIN
 FAULT = re.compile(r"^#{2,3} What happens\s*$", re.MULTILINE)
 IDEA = re.compile(r"^#{2,3} What it would do\s*$", re.MULTILINE)
 HELD = "may hold private details"
+UNREAD = "not yet read"
+# The people who look after Centered are the ones the owners file names.
+OWNERS = HERE.parent / ".github" / "CODEOWNERS"
+NAMED = re.compile(r"(?<![\w.@/-])@([A-Za-z0-9][A-Za-z0-9-]*)(?![\w/-])")
 NOTICE = ("*This text is held back until a person at Four-Corner Circle has read it. "
           "Nothing is lost, and nobody is in trouble.*")
 HELD_TITLE = "Held back until it has been read"
@@ -103,6 +110,15 @@ def kinds(text: str | None) -> dict[str, int]:
         "address": len(STREET.findall(text)),
     }
     return {kind: count for kind, count in found.items() if count}
+
+
+def keepers() -> set[str]:
+    """Who looks after Centered: each person the owners file names. A team is not looked up."""
+    try:
+        lines = OWNERS.read_text(encoding="utf-8").splitlines()
+    except (OSError, ValueError):  # not there, or not text: then nobody is named
+        return set()
+    return {name.lower() for line in lines for name in NAMED.findall(line.split("#", 1)[0])}
 
 
 def call(path: str, token: str, body: dict | None = None, method: str | None = None):
@@ -133,12 +149,15 @@ def plan(event: dict) -> dict:
         if body != NOTICE:
             in_title, in_body = kinds(thing.get("title")), kinds(body)
             found = {kind: in_title.get(kind, 0) + in_body.get(kind, 0) for kind in {**in_title, **in_body}}
-        if opened and "issue" in event:
-            add.append("not yet read")
-            if SIGNED.search(body):
-                add.append("from-a-copy")
-            if not labels & {"fault", "idea"}:
-                add += ["fault"] if FAULT.search(body) else ["idea"] if IDEA.search(body) else []
+        if opened:
+            author = ((thing.get("user") or {}).get("login") or "").lower()
+            if SIGNED.search(body) or author not in keepers():
+                add.append(UNREAD)
+            if "issue" in event:
+                if SIGNED.search(body):
+                    add.append("from-a-copy")
+                if not labels & {"fault", "idea"}:
+                    add += ["fault"] if FAULT.search(body) else ["idea"] if IDEA.search(body) else []
     hold = None
     if found:
         add.append(HELD)
