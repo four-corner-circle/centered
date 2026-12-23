@@ -11,9 +11,8 @@ There is one place for all of it: the
 Faults, ideas, comments and changes offered to a published skill all
 arrive there.
 
-Centered is in pre-release. Until this repository is public, only people
-who have been invited can post an issue. Everything here is written as
-if it were public already, and every issue is written that way too.
+Centered is in pre-release, and this repository is public: anyone can
+read what arrives here. Every issue is written with that in mind.
 
 ## From a copy
 

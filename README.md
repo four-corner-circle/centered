@@ -188,10 +188,12 @@ checking by yourself" changes that.
 
 Centered comes with a small set of invented records, in
 `records-sample/`, so you can explore before any of it is about you.
-When the assistant asks whether you are ready to start, say "just let me
-try it". Ask who Dee is, or what is still open with Dee. Nothing you say
-while exploring is kept. When you set up for real, the samples go, so
-your own records never sit beside invented ones.
+Say "just let me try it" in place of "Set me up", or whenever the
+assistant asks whether you are ready to start. It takes no repository
+and no agreement, only a folder. Ask who Dee is, or what is still open
+with Dee. Nothing you say while exploring is kept. When you set up for
+real, the samples go, so your own records never sit beside invented
+ones.
 
 ### What works where
 
