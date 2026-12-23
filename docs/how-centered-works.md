@@ -202,7 +202,9 @@ tool now does.
   the assistant runs in a repository that holds a copy refuses four
   things, even when the person asks: making a repository public, sending
   the copy to Centered's own repository, putting anything in a gist, and
-  switching off the copy's protections. It backs up the skills and never
+  switching off the copy's protections. It also holds back a plain commit
+  in another repository that the person keeps some of their writing in,
+  which goes through a check of its own. It backs up the skills and never
   stands in for them.
 - On this repository, every change is checked for files that belong
   only in a personal copy, and refused if it holds any.
