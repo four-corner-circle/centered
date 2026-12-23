@@ -192,9 +192,10 @@ or in the folder itself.
         skills, no catalog and no pages. The records start in a private
         repository, in .centered at its top: "start" refuses a folder with
         no remote and one that holds Centered itself, and leaves whatever
-        else the repository holds as it is. The app brings the
-        plugin's updates, so nothing is asked about them: settings.md says
-        where they are set instead, and --updates off is refused.
+        else the repository holds as it is. Updates come with Centered
+        itself, by the app with the plugin or by bringing a clone up to
+        date, so nothing is asked about them: settings.md says where they
+        come from instead, and --updates off is refused.
 
     setup_copy.py moved [--attested]
         For a copy that is already set up and is now kept somewhere else:
@@ -216,7 +217,7 @@ or in the folder itself.
         example-desktop-app, example-phone-app". No VALUE empties it.
         "set time_zone Europe/London" refuses a name that is not a time zone,
         and changes nothing. "set updates"
-        is refused: the app brings the plugin's updates. Makes no commit.
+        is refused: updates come with Centered itself. Makes no commit.
 
     setup_copy.py settings
         Check settings.md after the person may have changed it by hand,
@@ -994,18 +995,23 @@ own clock is used.
 
 time_zone: {time_zone}
 """
-# The app brings the plugin's updates: there is nothing here to choose, so the
-# page says where that is set instead.
+# Updates come with Centered itself, which nothing here can tell to be a plugin
+# or a clone: there is nothing to choose, so the page says where they come
+# from, either way.
 UPDATES_PART = """
 ## Where do updates come from?
 
-Skills are the small sets of instructions Centered works from. Here they
-come with the plugin your assistant's app installed, and they improve
-when the app updates it. Whether that happens by itself is set in the
-app's settings for plugins, not here.
+Skills are the small sets of instructions Centered works from. They come
+with Centered itself, which is kept apart from your records, and they
+improve when it is updated. If you have Centered as a plugin, your
+assistant's app updates it, and whether that happens by itself is set in
+the app's settings for plugins, not here. If you keep a clone of
+Centered's repository, it is updated when you bring the clone up to
+date, or ask your assistant to.
 """
-FROM_THE_APP = ("A plugin carries Centered, so the app brings its updates, and its settings for the plugin "
-                "say when.")
+WITH_CENTERED = ("Updates come with Centered itself: the app brings them with the plugin, when its settings for "
+                 "plugins say so, and a clone has them when it is brought up to date. No choice about them is "
+                 "kept here.")
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<contributing>>\n", CONTRIBUTING_PART + "\n")
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<time_zone>>", TIME_ZONE_PART)
 # A choice added after a copy was set up arrives with its whole explanation.
@@ -1667,7 +1673,7 @@ def ask(root: Path, args: argparse.Namespace) -> int:
         print(f"assets/{INTERVIEW.name} could not be read beside this script. Nothing was written.", file=sys.stderr)
         return 3
     if args.updates == "off":
-        print(f"{FROM_THE_APP} Leave --updates out. Nothing was written.", file=sys.stderr)
+        print(f"{WITH_CENTERED} Leave --updates out. Nothing was written.", file=sys.stderr)
         return 2
     found = look(root, here_only=args.accepted)
     renamed = bool(found["renamed"])
@@ -1770,7 +1776,7 @@ def main() -> int:
                                  "hand-over"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"],
-                        help="not a choice kept in the copy: the app brings the plugin's updates, and off is refused")
+                        help="not a choice kept in the copy: updates come with Centered itself, and off is refused")
     parser.add_argument("--telemetry", choices=["on", "off"])
     parser.add_argument(
         "--attested",
@@ -1832,7 +1838,7 @@ def main() -> int:
             print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
             return 2
         if args.setting[0] == "updates":
-            print(f"{FROM_THE_APP} Nothing was changed.", file=sys.stderr)
+            print(f"{WITH_CENTERED} Nothing was changed.", file=sys.stderr)
             return 2
         value = " ".join(args.setting[1:])
         if args.setting[0] in NAMES:
@@ -1931,7 +1937,7 @@ def main() -> int:
               file=sys.stderr)
         return 2
     if args.action == "start" and args.updates == "off":
-        print(f"{FROM_THE_APP} Leave --updates out. Nothing was written.", file=sys.stderr)
+        print(f"{WITH_CENTERED} Leave --updates out. Nothing was written.", file=sys.stderr)
         return 2
     settled: dict = {}
     if args.action == "start":

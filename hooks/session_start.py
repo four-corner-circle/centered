@@ -297,15 +297,17 @@ def in_use(folder: Path, found: dict) -> str:
 def beside(copy: Path, trying: bool) -> str:
     what = ("where the person is trying Centered with its sample records" if trying else
             "the person's own copy of it: their records and settings, and any skills of their own")
+    # A try needs no repository, so the folder it is in may be none.
+    place = "repository" if (copy.parent / ".git").exists() else "folder"
     return (
-        f"Centered is installed as a plugin, and the hidden folder {copy}, at the top of the repository this "
+        f"Centered is installed as a plugin, and the hidden folder {copy}, at the top of the {place} this "
         f"conversation is in, is {what}. Before anything else, read {ROOT / 'AGENTS.md'} and follow it. That "
         "folder is \"the copy\" wherever AGENTS.md or a skill says so, and every file they name, such as "
         "`records/`, `settings.md` or `manifest.json`, is named from the top of it. Work from there: run every "
         "script and every git command in that folder, a script by the plugin's path, as in "
         f"`cd \"{copy}\" && python3 \"{SYNC}\" push`. Centered's own skills are in the plugin, in {SKILLS}: "
         "where AGENTS.md or a skill names a file under `skills/`, a skill of the person's own is in the copy and "
-        "any other is in the plugin. Whatever else the repository holds, beside that folder, is the person's "
+        f"any other is in the plugin. Whatever else the {place} holds, beside that folder, is the person's "
         "own: leave it as it is unless they ask."
     )
 
