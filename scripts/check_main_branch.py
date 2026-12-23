@@ -123,11 +123,12 @@ first, and once the two are brought together, a branch that waited from
 either is the copy's.
 
 A settings page the person changed by hand is checked against the page
-last committed: a privacy line changed by hand is put back, a value that
-cannot be understood is put back to the one last committed and not to the
-usual one, and what was changed is named. The same is done by itself
-before a commit that changes the page goes in, in a second working folder
-of the copy's repository as in the first.
+last committed: a privacy line changed by hand is put back, a second one
+written below it as well, a value that cannot be understood is put back
+to the one last committed and not to the usual one, and what was changed
+is named. The same is done by itself before a commit that changes the
+page goes in, in a second working folder of the copy's repository as in
+the first.
 
 None of the three scripts takes a repository for a copy because it has a
 manifest.json of its own at the top, as a browser extension has: that
@@ -2419,6 +2420,15 @@ def settings_by_hand(world: World) -> None:
            f"a settings page changed by hand in a second working folder, then committed: the page in the commit is "
            f"not the checked one: privacy {held.get('privacy')} (it was {was}), nudges {held.get('nudges')} (it was "
            f"light), telemetry {held.get('telemetry')}; left uncommitted {left.splitlines()[:3]}")
+
+    # A second privacy line, written by hand below the first. The last line for a setting is the one that is
+    # read, so every line for it is put back, and the page in the history says one thing.
+    page.write_text(page.read_text(encoding="utf-8").rstrip("\n") + f"\nprivacy: {other}\n", encoding="utf-8")
+    world.git(one, "commit", "-q", "-am", f"copy: a second line by hand\n\nSkill: centered-setup\n\n{NAMES}")
+    twice = re.findall(r"(?m)^privacy:[ \t]*(.*)$", world.git(one, "show", "HEAD:./settings.md"))
+    expect(len(twice) == 2 and set(twice) == {was},
+           f"a second privacy line written by hand, then committed: the page in the commit says {twice}, and "
+           f"each line should say {was}")
 
 
 def no_name_for_git(base: Path) -> None:

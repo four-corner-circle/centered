@@ -1063,9 +1063,10 @@ def write_setting(root: Path, key: str, value: str) -> bool:
                                              names=names_part({}), time_zone=""), encoding="utf-8")
     text = page.read_text(encoding="utf-8")
     line = f"{key}: {value}".rstrip()
-    found = re.search(rf"^{re.escape(key)}:[ \t]*.*$", text, re.MULTILINE)
-    if found:
-        changed = text[:found.start()] + line + text[found.end():]
+    written = re.compile(rf"^{re.escape(key)}:[ \t]*.*$", re.MULTILINE)
+    if written.search(text):
+        # Every line there is for it: a page changed by hand may have two, and the last is the one that is read.
+        changed = written.sub(lambda _: line, text)
     elif key in LATER_PARTS:
         changed = text.rstrip("\n") + "\n" + re.sub(rf"^{key}:.*$", line, LATER_PARTS[key], flags=re.MULTILINE)
     else:
