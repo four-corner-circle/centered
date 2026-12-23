@@ -266,6 +266,11 @@ def session_start(made: dict[str, Path]) -> None:
                 fault("session start in a copy named a skill the app lists itself")
             if name in ("copy", "trying") and str(made[name] / C) not in text:
                 fault(f"session start in {name} ({fmt}) did not say where the copy is")
+            # The copy is in a repository. The try is in a folder that is none, and is not called one.
+            place = {"copy": "repository", "trying": "folder"}.get(name)
+            if place and (f"at the top of the {place} this conversation is in" not in text
+                          or f"Whatever else the {place} holds" not in text):
+                fault(f"session start in {name} ({fmt}) did not call where the copy is a {place}")
             if name == "copy":
                 own_skills(text, made["copy"] / C, fmt)
             if name in ("copy", "trying"):
