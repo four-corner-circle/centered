@@ -30,8 +30,9 @@ folder named `Writing`, where any app you like can open them.
 
 ## Keep it private
 
-Your records are in this folder. If you keep it on GitHub or anywhere
-else online, keep it private.
+Your records are in this folder, and it is kept in a private repository
+of your own, on GitHub or wherever you chose. Keep that repository
+private.
 
 ## More
 

@@ -13,7 +13,9 @@ the person wants something done: beside the skill that does it.
 
 This page and Centered's own skills are in Centered's folder, most
 often a plugin's, which the words handed over as the conversation began
-name. A copy is one hidden folder, `.centered`, at the top of a private
+name. Where a skill says "the plugin", it means that folder, whether an
+app installed it or the person keeps a clone of Centered's repository
+there. A copy is one hidden folder, `.centered`, at the top of a private
 repository of the person's own, and it holds only what is theirs. Every
 file this page or a skill names in a copy, such as `records/`,
 `settings.md` or `manifest.json`, is named from the top of that folder.
@@ -198,8 +200,8 @@ These never drift:
   with a tool, as `plain-text-records` says. A date from earlier in the
   conversation, even one given as it began, may be hours or days old.
 - Saving is yours to do, never theirs to think about. Every change is
-  committed and, when the copy is kept somewhere private as well, sent
-  there straight away. The person is not asked about either.
+  committed and sent straight away to where the copy is kept, as
+  `plain-text-records` says. The person is not asked about either.
 - A copy has one cleanup task, the checkup. Everything that looks after
   the records (tidying, audits, the platform's memory, updates) is
   something the checkup does, as `system-checkup` describes, never a
