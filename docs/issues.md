@@ -325,7 +325,7 @@ private in a post is taken down as step 2 says.
 
 | Label | Means |
 |---|---|
-| `not yet read` | Nobody here has read it yet. Put on every new issue as it arrives; take it off when you have read it |
+| `not yet read` | Nobody here has read it yet. Put on each issue and pull request that arrives from someone else, and on everything sent from a copy. Take it off when you have read it |
 | `may hold private details` | The arrival check held its text back. Read it before anything else |
 | `fault`, `idea` | What kind of thing it is, from its headings |
 | `from-a-copy` | It was written in someone's copy and sent through their outbox. Put on when it ends the way an outbox item ends |
@@ -339,6 +339,14 @@ label is put on here: the first four rows by the arrival check; `new
 skill`, the kind and `privacy and security`, on a skill offered from a
 copy, by the workflow that turns it into a pull request; the rest by a
 person.
+
+`not yet read` is for what comes from outside. An issue or a pull
+request that one of the people who look after Centered opens here
+themselves does not get it. The arrival check takes those people from
+the owners file, [`CODEOWNERS`](../.github/CODEOWNERS). What a copy
+sends gets it whoever the copy belongs to, and an offered skill carries
+it on its issue. A post in Discussions gets no label: the check does
+not start on one.
 
 ### A security fault
 
