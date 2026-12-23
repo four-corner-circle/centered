@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.35.0",
+      "version": "0.35.1",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:565e8d80348933ab74c649b886a13f603670cc621ee420e9a766bcf1e87234e7"
+      "digest": "sha256:b6135334352429e099688eee1c002826841c6ae3ac012de5474063c70341284b"
     },
     {
       "name": "circle",
@@ -334,10 +334,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:328dd727abe848778dcee352facb4e4e0f86590a09f368345c4743cca2bdd539"
+      "digest": "sha256:0087beb8be1d2ec7aeade3e89b03dd4efc00509689d5e6e16f1b78f4ce8c76a9"
     },
     {
       "name": "plans",
@@ -588,10 +588,10 @@
     {
       "name": "writing",
       "type": "interest",
-      "version": "0.1.1",
-      "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, or ask what they are writing, where they were or what a piece said before.",
+      "version": "0.2.0",
+      "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before.",
       "path": "skills/writing",
-      "digest": "sha256:2b3dc2b15a74352a154b1d5d1cbe65bbcb99d1ca26a10b0c83d95d243d237efd"
+      "digest": "sha256:4403c2cae0053b14ff9d34c37fee06292161fb8ef11fa3823c0a3ff86d22d751"
     },
     {
       "name": "writing-publishing",
@@ -619,7 +619,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:d6afc2e364e1298f49966b2e20b62a431d001e9d1b665fbd2c0839d5bf18e00e"
+      "digest": "sha256:9226b61d7040d26d520cb376ddda25686ad651c95f9c2bcaf73730685a63c371"
     },
     {
       "path": "CLAUDE.md",

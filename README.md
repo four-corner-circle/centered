@@ -233,6 +233,11 @@ say what this means for you.
 - **Keep other things beside it.** Notes, a journal, anything you like
   can live in the same repository. Centered keeps to its own folder,
   and what is yours is saved when you say so.
+- **Open what you write with any app.** Your records are in Centered's
+  hidden folder, out of your way. What you write is in plain sight
+  beside it, in a folder named `Writing`: one plain file for each
+  piece, such as `Writing/Poems/The Kiln.md`. Name the folders another
+  way, or keep one kind of writing somewhere else, by saying so.
 - **Leave.** What Centered kept for you is in your own repository.
   Delete the repository, and remove the plugin from your app or delete
   the clone, and it is gone. To keep the repository for other things,

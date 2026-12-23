@@ -16,6 +16,9 @@ learn first. For example:
 Anything you want to keep here is welcome too: notes, a journal,
 whatever you like. Everything you can see in this folder is yours.
 
+If you write, your pieces are kept here in plain sight as well, in a
+folder named `Writing`, where any app you like can open them.
+
 ## What else is here
 
 - **`AGENTS.md`** is a page for your assistant. It says that this is

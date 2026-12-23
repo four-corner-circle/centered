@@ -29,6 +29,7 @@ Find Centered before anything else, whatever the person opened with:
    it is found.
 
 Whatever else this repository holds, beside `.centered`, is the
-person's own: leave it as it is unless they ask.
+person's own: leave it as it is unless they ask, or one of Centered's
+skills keeps it there for them, as it does what they write.
 
 <!-- Centered writes this page and keeps it current: a change made here is replaced. -->

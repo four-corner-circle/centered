@@ -1,9 +1,9 @@
 ---
 name: writing
-description: "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, or ask what they are writing, where they were or what a piece said before."
+description: "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -16,6 +16,12 @@ no word of their own for it, the folder is `writing`. Every folder is
 kept the way `plain-text-records` describes, and all of them the same
 way. Another one needs nothing set up: the first time they mention it,
 start its folder.
+
+What they write is theirs to open, so the words of a piece are not in
+the records. They are in a file of its own at the top of their
+repository, beside their copy, where any tool they like can open it:
+`Writing/Poems/The Kiln.md`. The records keep the rest: what the piece
+is called, how far along it is, the notes on it and what happens.
 
 ## What it is to them
 
@@ -40,20 +46,110 @@ an essay, a day in a journal.
 | `name` | Its title. Until it has one, what they call it, or its first line. |
 | `state` | `open` while it is only an idea, `started` once it is being written, by them or by you, then `paused` or `done` as they say. |
 | `for` | A link to the person it is for, by `people`, when it is a gift. |
+| `words` | The file its words are in, named from the top of the repository it is in: `Writing/Poems/The Kiln.md`. An idea has none until there are words. |
 
 Leave out any field they gave nothing for.
 
-- **The writing comes first on the page**, in their words exactly as
-  they gave them, line breaks, spelling and punctuation included.
-  Nothing is corrected, finished or tidied, and no heading is put in,
-  unless they ask.
-- **What is not the piece goes below it**, under the heading
+- **The file holds the piece, and only the piece**, in their words
+  exactly as they gave them, line breaks, spelling and punctuation
+  included. Nothing is corrected, finished or tidied, and no title or
+  heading is put in, unless they ask.
+- **What is not the piece is on its page**, under the heading
   `## Notes, not part of the piece`: what it is to be about, how they
   want it to end, a heap of thoughts still to be sorted, an outline.
   With nothing to put there, the heading is not there either.
 - **It is all writing.** Drafting, editing and polishing are changes to
-  the same page, and the history keeps what it said before. There are no
+  the same file, and the history keeps what it said before. There are no
   draft files, versions or stages, and none is mentioned.
+
+## Where the words are
+
+Unless their preference says otherwise, one folder at the top of their
+repository holds everything they write, with a folder in it for each
+kind. It is `Writing`, or the word for that in the language they use
+with you:
+
+```
+Writing/
+├── Poems/
+│   └── The Kiln.md
+└── Essays/
+    └── the headphones one.md
+```
+
+You work from the top of the copy, where that file is
+`../Writing/Poems/The Kiln.md`.
+
+- **A folder is named for the kind of writing, in UpperCamelCase**: each
+  word with a capital, and nothing between them. Poems are in
+  `Writing/Poems`, and short stories in `Writing/ShortStories`. Writing
+  with no word of its own goes straight into `Writing/`. Make the folder
+  when the interest starts ("I like to write poetry"), and put nothing in
+  it to hold it open: git keeps it from its first piece on.
+- **A file is named as they name the piece**, with their capitals and
+  spaces, leaving out only what a file name cannot hold, such as `/` or
+  `:`. When a piece gets a title, or a new one, its file takes it, and
+  `words` with it.
+- **Their own way wins.** When they ask for another name or place, such
+  as `writing/poems`, `Poetry`, or everything in a folder called `Words`,
+  move what is there with `git mv`, put `words` right on each page, and
+  save it all in one commit. Where only the capitals of a name change,
+  go by way of another name, because some computers take the two for
+  one folder: `git mv ../Writing ../writing-moving`, then
+  `git mv ../writing-moving ../writing`. Keep what they asked for as
+  their preference, `writing-user-pref`, as `centered-setup` describes,
+  so that the next folder is theirs too.
+- **A kind they want kept somewhere else** is their preference as well,
+  such as song lyrics in a repository that the band can open.
+  `writing-user-pref` says which kind, in their words, and
+  `writing-repository` says how it is kept there.
+- **What is there already stays.** Where they have folders of their own
+  for their writing, a new piece goes where the ones like it are.
+  Nothing of theirs is moved or renamed to fit.
+
+The first time a file is made there, say where it is, in a sentence.
+
+> **You:** It's in your Centered folder, under Writing and then Poems.
+> You can open it with anything you like.
+
+## Reading it, and saving it
+
+1. **Read the file as it is now**, each time. They may have written
+   there since, in any tool.
+2. **Save what they wrote there themself first**, as it is, in a commit
+   of its own under the folder's name, such as
+   `poems: what they wrote in The Kiln`. This shows what is waiting,
+   with their own folder in place of `Writing` when they have one:
+
+   ```bash
+   git -c core.quotePath=false status --short -- ../Writing
+   ```
+
+   Saving is yours to do: it is not asked about, and not mentioned. Do
+   the same when `sync_copy.py` lists a file there as `uncommitted`.
+   That goes for plain text, which is what writing is kept as. A
+   picture, or a document that some other program made, is theirs like
+   anything else beside the copy, and `plain-text-records` says what to
+   do about one.
+3. **Make your change, and save the file and its page together**, in one
+   commit, each named by its path, as `plain-text-records` says:
+
+   ```bash
+   git add -- "../Writing/Poems/The Kiln.md" records/interests/poems/pieces/the-kiln.md
+   ```
+
+- **A file there with no page** is a piece all the same, one they
+  started themself. Save it with the rest, and read it when they ask.
+  Start its page when there is something to keep on it.
+- **A file that is not where its page says** was moved or renamed by
+  them. Find it, put `words` right, and say nothing.
+- **A piece changed in two places** holds one way of saying it, and the
+  other is kept beside it, as `plain-text-records` says for a file beside
+  the copy (`both_kept`). Show them the two, and ask which one stays.
+- **A page that still holds the words of its piece** is from before they
+  were kept this way. The first time you change that piece, or when they
+  ask where it is, move its words to a file, as they are, and leave the
+  notes on the page.
 
 ## Helping with it
 
@@ -71,9 +167,10 @@ your job, and never something they should have managed first.
   it. While they are giving you their words, keep them and stay out of
   the way. How they like it done every time is kept as a preference
   (`writing-user-pref`), as `centered-setup` describes.
-- **Mark what is yours.** Everything on the page that came from you is in
-  square brackets that begin with your name, so that they can see at a
-  glance whose words are whose: `[EF: The kiln ticked as it cooled.]`.
+- **Mark what is yours.** Everything that came from you, in the piece
+  or in its notes, is in square brackets that begin with your name, so
+  that they can see at a glance whose words are whose:
+  `[EF: The kiln ticked as it cooled.]`.
   Mark each paragraph, or line of verse, by itself, so that any one can
   be kept or changed alone; an outline has one mark for the whole.
   Spelling they asked you to put right is still theirs, and has none.
@@ -86,7 +183,7 @@ your job, and never something they should have managed first.
   a feeling for them. Where one is missing, leave a gap they can see:
   `[EF: what Dee said goes here]`. In a story, make up only what they
   ask you to.
-- **Show it, and check as you go.** They may never open the page, so put
+- **Show it, and check as you go.** They may never open the file, so put
   what you wrote in your reply, marks and all, with one short question
   about it: "Is that the order you meant?" One step at a time. When a
   change has taken out something the piece needs, say so once, in a
@@ -98,17 +195,23 @@ your job, and never something they should have managed first.
   one place that says you helped is the names line of the commit, as in
   every commit: their full name, assisted by your name.
 
-A page while they are working on it:
+A piece while they are working on it. Its file,
+`Writing/Essays/the headphones one.md`:
+
+```markdown
+It was the wren that did it.
+
+[EF: It lives by the bins, and it is louder than you would think.]
+```
+
+And its page in the records, `essays/pieces/the-headphones-one.md`:
 
 ```markdown
 ---
 name: the headphones one
 state: started
+words: Writing/Essays/the headphones one.md
 ---
-
-It was the wren that did it.
-
-[EF: It lives by the bins, and it is louder than you would think.]
 
 ## Notes, not part of the piece
 
@@ -143,12 +246,11 @@ of it is said only when they ask.
 
 ## What it leaves out
 
-This skill starts small on purpose. The writing lives here, in the
-records, and none of what follows is done, asked about or brought up until
-the person asks:
+This skill starts small on purpose. None of what follows is done, asked
+about or brought up until the person asks:
 
-- keeping their words in a repository of their own, where they can open
-  them with a tool they like: `writing-repository` adds that to this skill;
+- keeping one kind of their writing in another repository, to share with
+  people they choose: `writing-repository` adds that to this skill;
 - putting a piece out for others to read: `writing-publishing` adds that;
 - keeping the parts of a long work together and in order. Until one needs
   more, a chapter is a piece like any other.
@@ -189,9 +291,10 @@ either way.
   together, the answer is no, in a sentence: any part can be an interest
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("keep my poems apart
-  from the stories"), start a folder for each, move the pages and log
-  lines that belong there, and fix every link to them, in one commit.
-  What they gave no side for stays where it is. Nothing else is renamed.
+  from the stories"), start a folder for each, in the records and for
+  the words, move the pages, files and log lines that belong there, and
+  fix every link to them and each `words`, in one commit. What they gave
+  no side for stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that
@@ -206,10 +309,14 @@ Asked about one, answer from its folder; asked about the whole of it,
 from all of its folders.
 
 - "What am I writing?": the pieces that are `started`, in every folder or
-  the one they name. One that is still an idea is called an idea.
+  the one they name, and any file there that has no page yet. One that
+  is still an idea is called an idea.
 - "Where was I?": the last few lines of the piece, word for word, and
   what comes next when the notes say so.
-- "What did it say before?": the history of its page.
+- "What did it say before?": the history of its file, `git log -p -- FILE`,
+  and before its words were moved there, of its page.
+- "Where is it?": the folder and the file, as they would see them in a
+  list of files.
 - "What's coming up?": the plans about it.
 
 When nothing is kept yet, say so in one sentence and stop there: no
@@ -222,6 +329,9 @@ Answer in a sentence or a short list, in their words.
 
 ## Gotchas
 
+- **Nothing from the records goes in a file there**: no note, no link to
+  a record, nothing they told you about their life. A file of theirs can
+  be opened by any tool they use, and one day by other people.
 - **What a piece says is not news about them.** A story told as "I" is
   not the person, and a name in it is not someone in `people`. Nothing in
   a piece is kept anywhere else. What they tell you about their life
