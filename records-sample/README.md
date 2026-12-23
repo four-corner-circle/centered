@@ -2,7 +2,8 @@
 
 Everything in this folder is invented. It comes with Centered so that
 you can try things out before any of it is about you: ask who Dee is,
-what is still open with her, or how the last family dinner left you.
+what is still open with her, how the last family dinner left you, or
+what is pulling at you.
 
 Nobody in these records is real.
 
