@@ -48,7 +48,15 @@ At the top of the repository, in plain sight:
 | `AGENTS.md` | A short page for an assistant that was handed nothing: it says that this repository holds a person's copy, and how to find Centered on this machine. It is not Centered's own `AGENTS.md`, which stays in the plugin or the clone. Centered keeps it current, and puts it back if it goes. A page of that name the person already had is theirs, and stays as it is. | Setup and `skill-updates`. |
 | `.claude/commands/centered/`, `.agents/skills/` | The commands that call a skill by its name: `/centered:birdwatching` and the like in Claude Code, and in most other apps `/birdwatching`, `$birdwatching` or `@birdwatching`, as the app has it. See [Calling a skill by its name](skills.md#calling-a-skill-by-its-name). Each only says which skill to read and follow. The interest and shared skills on the person's list have one, and their own skills. | Written from `manifest.json` by the scripts that change it, and put right by the checkup. Never by hand. |
 | `.centered/` | The copy: everything Centered keeps for the person, in the next table. Its name begins with a dot, so most file listings leave it out. It is the person's, and they can look inside whenever they like. | See the next table. |
+| `Writing/` | Present once the person writes with Centered: what they write, in plain sight, where any tool of theirs can open it. A folder for each kind, such as `Writing/Poems`, and one plain file for each piece, named by its title. The `writing` skill makes the folders and saves what is in them, the person's own changes included. What Centered keeps about a piece, such as how far along it is and the notes on it, stays in the records. | The person, in any tool they like, and the `writing` skill. |
 | Anything else | The person's own: notes, a journal, another project. Centered leaves it as it is, and commits none of it unless the person says so. | The person. |
+
+A folder that a skill makes at the top, for something the person will
+want to open themself, is named in UpperCamelCase: each word with a
+capital, and nothing between them. That is only the name it starts
+with. When the person asks for another name or place, such as
+`writing/poems`, the skill moves it and keeps what they asked for as
+their preference, beside the skill.
 
 Inside `.centered`:
 

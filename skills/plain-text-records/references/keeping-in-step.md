@@ -181,6 +181,10 @@ folder is not saved yet, and that what they changed in another place
 waits until it is, and offer to save it. On a yes, commit it by itself,
 naming it in the commit, and run the script again.
 
+The one exception is a folder that a skill keeps for them there, as
+`writing` keeps what they write. Save what is in it as that skill says,
+without asking, and run the script again.
+
 If nothing can be committed and the script still stops here, work from
 what is here and treat it as `"reached": false`.
 

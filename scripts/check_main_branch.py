@@ -1832,6 +1832,21 @@ def beside_other_things(world: World) -> None:
            f"a file of the person's own that two places changed: it was joined as one of the copy's, or one "
            f"version was lost: {said}")
 
+    # A file of theirs that is changed and not committed, where both places have moved, stands in the way. It is
+    # listed by its name as it is, from the top of the copy, whatever that name holds.
+    named = "notes/Café at noon.md"
+    (top / named).write_text("A first line.\n", encoding="utf-8")
+    world.git(top, "add", "--", named)
+    world.git(top, "commit", "-q", "-m", "Mine, with a name of my own", "--", named)
+    world.save(two, "ivy", "Ivy")
+    world.sync(two, "push")
+    (top / named).write_text("A first line.\nAnd one not saved.\n", encoding="utf-8")
+    said = world.sync(place, "pull")
+    expect(said.get("uncommitted") == [f"../{named}"] and "merged" not in said,
+           f"a file of the person's own with a space and an accent in its name, not committed: it is not listed "
+           f"by its name as it is: {said}")
+    world.git(top, "checkout", "-q", "--", named)
+
     # A copy's folder that is not at the top of the repository it is in, as one put there by hand is. That
     # repository is not the copy's to keep in step: nothing is fetched, brought together or sent, and nothing of
     # the repository's is touched. The checkup takes neither its branches nor its files for the copy's.

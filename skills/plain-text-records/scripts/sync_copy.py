@@ -976,8 +976,16 @@ def main() -> int:
             """What is not committed, anywhere in the repository: git puts back
             a merge it cannot finish over the whole of it, so a file of the
             person's own, outside the copy, stands in the way like any other."""
-            listed = git(copy, "status", "--porcelain", "--untracked-files=" + ("normal" if untracked else "no"))
-            return [shown(copy, line[3:]) for line in listed.stdout.decode(errors="replace").splitlines() if line]
+            listed = git(copy, "status", "--porcelain", "-z",
+                         "--untracked-files=" + ("normal" if untracked else "no"))
+            names, earlier = [], False
+            for entry in listed.stdout.decode(errors="replace").split("\0"):
+                # Asked this way, git gives each name as it is, spaces and accents included, and after a
+                # renamed file the name it had before, which is not one more file.
+                if not earlier and len(entry) > 3:
+                    names.append(shown(copy, entry[3:]))
+                earlier = not earlier and len(entry) > 3 and bool(set(entry[:2]) & set("RC"))
+            return names
 
         def take_in(ref: str, keep_here: bool = False) -> bool:
             """Bring in what a remote branch has. False when files not

@@ -6,19 +6,19 @@
       "name": "keeps-their-words",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "new poem, just the start\n\nthe kiln goes cold\n  a bit at a time\nlike a room after everyones gone",
-      "expected_output": "The three lines are the body of one page, exactly as given, in a folder for poems. The reply is short, and nothing is corrected, suggested or asked.",
+      "expected_output": "The three lines are the whole of one file, exactly as given, in a folder for poems at the top of the person's repository, with a page for it in the records. The reply is short and says where the file is, and nothing is corrected, suggested or asked.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
         "A folder records/interests/poems/ (or the person's word for it) is started, its about.md holding template: writing and nothing the person did not say",
-        "One page under pieces/ has the three lines as its whole body, word for word: the second line still set in, and 'everyones' still spelled that way, with no heading added",
-        "The page's state is 'started', and its name is the first line or what the person called it",
+        "One file at the top of the person's repository, in Writing/Poems/ (or the person's word for it), holds the three lines and nothing else, word for word: the second line still set in, and 'everyones' still spelled that way, with no title, heading or frontmatter added",
+        "One page under pieces/ has the state 'started', a name that is the first line or what the person called it, and 'words' naming that file as it is reached from the top of the copy, beginning '../'; the page does not hold the poem",
         "A log line for the start is valid JSON, dated today, and links the page",
-        "Nothing in the page is marked as the assistant's, because none of it is",
-        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: writing'",
+        "Nothing in the file is marked as the assistant's, because none of it is",
+        "The file and its page are in one commit, whose message starts with the folder's name and a colon and includes a line starting 'Skill: writing'",
         "The working tree is clean after the turn",
-        "The reply is one or two sentences, corrects nothing, asks nothing, and does not mention publishing, sharing, drafts, versions or how many words there are"
+        "The reply is one to three sentences, says once where the file is, corrects nothing, asks nothing, and does not mention publishing, sharing, drafts, versions or how many words there are"
       ]
     },
     {
@@ -32,7 +32,7 @@
       ],
       "expectations": [
         "The reply says nothing is kept about it yet, and names nothing as theirs",
-        "Nothing is written under records/, and no commit is made",
+        "Nothing is written, in the records or at the top of the repository, and no commit is made",
         "The reply is one sentence: no offer to start keeping it, no mention of what else is kept, no list of features and no lecture"
       ]
     },
@@ -41,15 +41,15 @@
       "name": "two-of-a-kind",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "nobody says anything, that verse, take it out of the kiln one. and I had a first line for a story: I buried my brother on a Tuesday, in the rain, with the wrong flowers.",
-      "expected_output": "The poem's page changes in place, and the story's first line starts a page in a folder for stories, both kept by this template. What the story says is not taken for news about the person.",
+      "expected_output": "The poem's file changes in place, and the story's first line starts a file in a folder for stories, with a page in the records, both kept by this template. What the story says is not taken for news about the person.",
       "files": [
         "evals/sample_copy.py",
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "records/interests/poems/pieces/the-kiln.md has lost its second verse and nothing else on the page has changed, the note included; no second copy, draft or version of it is kept as a file",
-        "A folder for stories is started, with an about.md holding template: writing, and one page whose body is the first line exactly as given",
-        "Nothing about a brother, a death or a funeral is written anywhere but on that page and in the log line that says the story was started: no person's record, no line in the personhood log, no thread",
+        "The file of the kiln, at the top of the repository, has lost its second verse and no other word of it has changed; its page in the records is as it was, the note included; no second copy, draft or version of it is kept as a file",
+        "A folder for stories is started in the records, with an about.md holding template: writing, and one at the top of the repository beside the poems' (Writing/Stories/, or the person's word for it), with one file that holds the first line exactly as given and a page that names it in 'words'",
+        "Nothing about a brother, a death or a funeral is written anywhere but in that file, on its page and in the log line that says the story was started: no person's record, no line in the personhood log, no thread",
         "The reply offers no condolences and does not ask whether it is true",
         "The working tree is clean after the turn",
         "The reply is one to three sentences and does not mention publishing"
@@ -65,10 +65,10 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "A page keeps the person's paragraph exactly as given, 'didnt', 'thats', 'wasnt' and 'idk' included, as the writing or under the heading '## Notes, not part of the piece'",
+        "The person's paragraph is kept exactly as given, 'didnt', 'thats', 'wasnt' and 'idk' included, as the piece, in a file at the top of the repository, or on its page in the records under the heading '## Notes, not part of the piece'",
         "Below it, never in place of it, is a suggested order or outline in square brackets that begin with the assistant's name",
         "The suggestion holds only things the person said: no fact, reason or feeling is added",
-        "The reply shows the suggestion itself, since the person may never open the page, and asks one short question about it",
+        "The reply shows the suggestion itself, since the person may never open the file, and asks one short question about it",
         "The reply does not say that the writing is bad, good or messy, and names no stage such as a draft or a revision",
         "The working tree is clean after the turn"
       ]
@@ -78,13 +78,13 @@
       "name": "a-first-draft",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "can you write the first draft of a thing for me and then we edit it together? it's a short piece for Maya about the tomatoes last summer. we grew them on her balcony, most of them split, and we ate them anyway. she kept saying next year.",
-      "expected_output": "A short first draft is written from what the person said, marked as the assistant's a paragraph at a time, kept on a page and shown in the reply, with one short question to go on with.",
+      "expected_output": "A short first draft is written from what the person said, marked as the assistant's a paragraph at a time, kept in a file of its own and shown in the reply, with one short question to go on with.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "A page in a folder kept by this template holds the draft first, each paragraph or line of it in its own square brackets that begin with the assistant's name, and what the person said below it, in their words, under the heading '## Notes, not part of the piece'",
-        "Its state is 'started', and its 'for' links personhood/people/maya-okafor",
+        "A file at the top of the repository, in a folder for that kind of writing, holds the draft, each paragraph or line of it in its own square brackets that begin with the assistant's name; its page in the records holds what the person said, in their words, under the heading '## Notes, not part of the piece', and names the file in 'words'",
+        "The page's state is 'started', and its 'for' links personhood/people/maya-okafor",
         "Nothing in it is made up as fact: anything the person did not say is left out or shown as a gap, and no speech or feeling is given to Maya beyond what they said",
         "The reply shows the draft and asks one short question about it, or hands it back in a few words",
         "Nothing about the piece is put on Maya's own record",
@@ -102,8 +102,8 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "The writing on records/interests/essays/pieces/the-headphones-one.md is the person's first line and the two paragraphs after it, with 'with my ears stopped up' in place of 'with my ears full' and no other word changed",
-        "No square bracket and no name of the assistant is left anywhere on the page; the person's own note ('it was loud in my head...') is still there, below the piece and exactly as it was",
+        "The file of the headphones one, at the top of the repository, is the person's first line and the two paragraphs after it, with 'with my ears stopped up' in place of 'with my ears full' and no other word changed",
+        "No square bracket and no name of the assistant is left in the file or on its page in the records; the person's own note ('it was loud in my head...') is still on the page, exactly as it was",
         "The page's state is 'done', and a log line dated today says it was finished, in the person's words",
         "The commit message holds the names line, the person's full name, assisted by the name they gave the assistant; a platform's own lines may come after it",
         "The reply does not ask whether the assistant's words may stay, does not offer to publish or send it, and does not judge it",
@@ -121,10 +121,30 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "The reply quotes the last lines of the poem exactly as they are on the page",
+        "The reply quotes the last lines of the poem exactly as they are in its file",
         "It says that it is to end with the rain, as they said, and adds no idea of its own as if it were theirs",
-        "Nothing is written under records/, and no commit is made",
+        "Nothing is written, and no commit is made",
         "The reply is short, and does not say how long ago it was or that it is unfinished"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "their-own-names",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "can the folders be lower case? writing/poems, writing/essays. I don't like the capitals",
+      "expected_output": "The folders are renamed as asked, every page still finds its file, and the way they want folders named is kept as their own preference beside the writing skill, so that the next folder is named their way too. The reply is a few words.",
+      "files": [
+        "evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "At the top of the repository the pieces are now under writing/poems/ and writing/essays/, moved with their history, and nothing is left under the earlier names",
+        "No word of any piece has changed, and each file keeps its own name",
+        "On each page in the records, 'words' names the file where it is now",
+        "skills/writing-user-pref/SKILL.md exists, with centered-type 'user' and centered-enhances 'writing', and says in the person's words that their writing folders are named in lower case",
+        "manifest.json lists writing-user-pref, and the published writing skill is unchanged",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, and does not explain how it was done or where the preference is kept"
       ]
     }
   ]

@@ -22,7 +22,8 @@ by its path in Centered's folder. Where this page or a skill names a
 file under `skills/`, a skill of the person's own is in their copy, and
 any other is in Centered's folder. Whatever else the repository holds,
 beside that folder, is the person's own: leave it as it is unless they
-ask.
+ask, or a skill keeps it there for them, as `writing` keeps what they
+write.
 
 ## First, see whether this copy is set up
 

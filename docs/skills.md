@@ -151,6 +151,24 @@ also says which of three things it is:
 | `sourdough-bakes-user-pref` | Their preferences for a skill of their own, `sourdough-bakes-user`: which of its options they use. The skill itself stays the same for everyone. |
 | `sourdough-bakes-user` | A skill for something no published skill covers. |
 
+### Folders a skill makes for the person
+
+Records are in the copy, out of the way. What a person will want to open
+themself, such as their writing, a skill keeps at the top of their
+repository instead, in plain sight.
+
+- A folder made there is named in UpperCamelCase, each word with a
+  capital and nothing between them: `Writing/Poems`,
+  `Writing/ShortStories`.
+- That is only the name it starts with. When the person asks for another
+  name or place, the skill moves the folder and keeps what they asked
+  for as their preference, such as `writing-user-pref`.
+- What the person had there already stays as they named it.
+- What the skill writes there is plain text, like everything Centered
+  writes, and it puts nothing of Centered's own beside it. A file of
+  another kind that the person keeps there is theirs, like anything
+  else beside the copy.
+
 ## Frontmatter
 
 `SKILL.md` starts with YAML frontmatter. Only the six fields in the
