@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps a person's Centered copy in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.34.0"
+  version: "0.34.1"
   centered-type: core
 ---
 
@@ -13,7 +13,9 @@ Skills get better over time, and new ones are published. A plugin carries
 Centered's skills, and the person's app brings its updates: the copy holds
 only the person's own files. This skill keeps the copy in step with what
 the plugin carries, quietly, so that keeping Centered current is never a
-job.
+job. Where the person keeps a clone of Centered's repository in the
+plugin's place, all of it holds for the clone, but for one thing: no app
+brings its updates, so the person does, or asks you to.
 
 All of the work is done by one script:
 
@@ -94,7 +96,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.34.0
+Skill: skill-updates 0.34.1
 
 <their full name>, assisted by <your name>
 ```
@@ -174,6 +176,10 @@ Run the routine check now, if it has not run in this conversation, and
 answer from it in a sentence or two: it is up to date, and the one thing
 they would notice, if there is one. The newest the app has brought is
 what there is.
+
+With a clone in the plugin's place, "update Centered" is yours to do
+when they ask: run `git pull` in Centered's folder, change nothing else
+there, and then run the routine check, which notes what arrived.
 
 To look without changing anything, at any time:
 
@@ -285,6 +291,11 @@ nothing.
 
 > Centered's updates come with the plugin, so whether they arrive by
 > themselves is set in your app's settings for plugins.
+
+With a clone in the plugin's place, say this instead:
+
+> Centered's updates come when your clone of it is brought up to date.
+> I can do that whenever you ask.
 
 ## Removing a skill
 

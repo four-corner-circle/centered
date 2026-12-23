@@ -2,8 +2,8 @@
 
 "You can send usage info after all", "fewer nudges, please": change the
 value in `settings.md`, commit it (`copy: send a short summary back`),
-and confirm in a line. Updates are not a choice here, since the app
-brings them with the plugin: `skill-updates` says what to tell them.
+and confirm in a line. Updates are not a choice here, since they come
+with Centered itself: `skill-updates` says what to tell them.
 
 `settings.md` is a page the person can open and change by hand: each
 choice is a line such as `telemetry: off`, under a few words that say
