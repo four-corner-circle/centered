@@ -123,11 +123,11 @@ first, and once the two are brought together, a branch that waited from
 either is the copy's.
 
 A settings page the person changed by hand is checked against the page
-last committed, which is read from the copy's own folder, wherever in the
-repository that folder is: a privacy line changed by hand is put back, a
-value that cannot be understood is put back to the one last committed and
-not to the usual one, and what was changed is named. The same is done by
-itself before a commit that changes the page goes in.
+last committed: a privacy line changed by hand is put back, a value that
+cannot be understood is put back to the one last committed and not to the
+usual one, and what was changed is named. The same is done by itself
+before a commit that changes the page goes in, in a second working folder
+of the copy's repository as in the first.
 
 None of the three scripts takes a repository for a copy because it has a
 manifest.json of its own at the top, as a browser extension has: that
@@ -2357,15 +2357,16 @@ def other_manifests(world: World, plain: Path) -> None:
 
 def settings_by_hand(world: World) -> None:
     """A settings page the person changed by hand is checked against the
-    page last committed, read from the copy's own folder: when the settings
-    action is run, and by itself before a commit goes in."""
+    page last committed: when the settings action is run, and by itself
+    before a commit goes in, in a second working folder of the repository
+    as well."""
     _, one = a_copy(world, "by-hand")
     page = one / "settings.md"
 
     def lines(text: str) -> dict[str, str]:
         return dict(re.findall(r"(?m)^([a-z_]+):[ \t]*(.*)$", text))
 
-    def by_hand(**wrote: str) -> None:
+    def by_hand(page: Path = page, **wrote: str) -> None:
         text = page.read_text(encoding="utf-8")
         for name, value in wrote.items():
             text, found = re.subn(rf"(?m)^{name}:.*$", f"{name}: {value}", text)
@@ -2404,6 +2405,20 @@ def settings_by_hand(world: World) -> None:
            f"a settings page changed by hand, then committed: the page in the commit is not the checked one: "
            f"privacy {held.get('privacy')} (it was {was}), nudges {held.get('nudges')} (it was light), telemetry "
            f"{held.get('telemetry')}; left uncommitted {left.splitlines()[:3]}")
+
+    # The same in a second working folder of the repository, as some apps make one for each conversation. Before
+    # a commit there git is told which repository it is in, and the page last committed has to be found all the same.
+    second = one.parent.parent / "by-hand-two"
+    world.git(one.parent, "worktree", "add", "-q", "-b", "session/two", str(second))
+    two = second / C
+    by_hand(two / "settings.md", privacy=other, nudges="sometimes")
+    world.git(two, "commit", "-q", "-am", f"copy: a choice made by hand, elsewhere\n\nSkill: centered-setup\n\n{NAMES}")
+    held = lines(world.git(two, "show", "HEAD:./settings.md"))
+    left = world.git(two, "status", "--porcelain", "--untracked-files=all")
+    expect((held.get("privacy"), held.get("nudges"), held.get("telemetry")) == (was, "light", "on") and left == "",
+           f"a settings page changed by hand in a second working folder, then committed: the page in the commit is "
+           f"not the checked one: privacy {held.get('privacy')} (it was {was}), nudges {held.get('nudges')} (it was "
+           f"light), telemetry {held.get('telemetry')}; left uncommitted {left.splitlines()[:3]}")
 
 
 def no_name_for_git(base: Path) -> None:
