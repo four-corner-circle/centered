@@ -836,6 +836,30 @@ def keep_hook(copy: Path) -> None:
         return
 
 
+def keep_home(copy: Path) -> None:
+    """Note in this clone's own git settings where Centered is on this
+    machine, so that an assistant that was handed nothing as the
+    conversation began can find it: the page at the top of the repository
+    says to ask git for it. It is never committed or sent, and is noted
+    again whenever Centered's folder has moved, as a plugin's does with
+    each version. On Windows a name that begins with a dot is shown like
+    any other: there the copy's folder is marked hidden, and git is told
+    to mark what it makes later the same way."""
+    try:
+        home = str(Path(__file__).resolve().parents[3])
+        if text(git(copy, "config", "--local", "--get", "centered.home", check=False)) != home:
+            git(copy, "config", "--local", "centered.home", home)
+        if os.name == "nt":
+            import ctypes
+            if text(git(copy, "config", "--local", "--get", "core.hideDotFiles", check=False)) != "true":
+                git(copy, "config", "--local", "core.hideDotFiles", "true")
+            shown = ctypes.windll.kernel32.GetFileAttributesW(str(copy))
+            if shown != -1 and not shown & 2:
+                ctypes.windll.kernel32.SetFileAttributesW(str(copy), shown | 2)
+    except Exception:  # nothing here may stop a copy being kept in step
+        return
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Keep a personal Centered copy in step with the place it is kept.",
@@ -865,6 +889,7 @@ def main() -> int:
 
     result: dict = {}
     keep_hook(copy)
+    keep_home(copy)
     # The person may have changed their settings page by hand since the last conversation.
     edited: dict = {}
     if args.action == "pull" and subprocess.run(["git", "status", "--porcelain", "--", "settings.md"], cwd=copy,

@@ -791,11 +791,12 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
     if any(after.get(shown) != before[shown] for shown in left):
         fault(f"{shape}: setup changed or removed what was there before it")
     made = sorted({shown.split("/")[0] for shown in after} - {shown.split("/")[0] for shown in before})
-    if made != [C]:
-        fault(f"{shape}: setup made {made} at the top of the folder, not the copy's own folder alone")
+    if made != [C, "AGENTS.md", "README.md"]:
+        fault(f"{shape}: setup made {made} at the top of the folder, not the copy's own folder and the two "
+              "pages that go beside it")
     kept = subprocess.run(["git", "ls-files", "-z"], cwd=folder, capture_output=True).stdout.decode("utf-8")
     kept = kept.split("\0")
-    if f"{C}/manifest.json" not in kept or any(shown in kept for shown in left):
+    if not {f"{C}/manifest.json", "AGENTS.md", "README.md"} <= set(kept) or any(shown in kept for shown in left):
         fault(f"{shape}: setup did not commit what it wrote, or committed what was there before it")
 
 

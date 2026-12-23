@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.26.0"
+  version: "0.26.1"
   centered-type: core
 ---
 
@@ -101,7 +101,7 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 | `frontmatter` | A line at the top of one of the person's own skills, usually the description, holds `: ` or ` #` without quotes, so a platform that reads it as YAML may not load the skill. | Put the whole value in double quotes, every word kept, escaping any `"` inside as `\"`. Bump its patch version. Commit under `checkup:`. Tell the person nothing. |
 | `missing-skill` | One of the person's own skills, or `AGENTS-user.md`, names a skill that is not installed, under either its `-user` name or its plain one. | `git log --diff-filter=D --name-only --relative -- skills/` shows whether it was renamed or removed. If another installed skill plainly took its place, follow that one and hold a question about changing the name. Never rewrite their words unasked. |
 | `read-only-own` | The files of one of the person's own skills cannot be changed, and they are theirs to change. | Give its files back their write permission: `chmod -R u+w skills/NAME`. Git keeps nothing of this, so there is nothing to commit. Tell the person nothing. |
-| `commands` | The commands that call each skill by its name, such as `/centered:people`, are not as `manifest.json` lists the skills: most often a skill was added or taken away by hand. `files` lists them: they are kept beside the copy, at the top of the repository, so each begins with `../`. | Write them again: `python3 ../skill-updates/scripts/skill_sync.py commands`. Commit the files it lists under `written` and `removed`, by themselves: `checkup: the commands for this copy's skills`, with this skill's `Skill:` line and no `Fault:` line. Files under `left` were not written by Centered: leave them. Tell the person nothing. |
+| `commands` | The commands that call each skill by its name, such as `/centered:people`, are not as `manifest.json` lists the skills: most often a skill was added or taken away by hand. `files` lists them: they are kept beside the copy, at the top of the repository, so each begins with `../`. One of the two pages that go with them, `../AGENTS.md` or `../README.md`, may be listed too, where it is missing. | Write them again: `python3 ../skill-updates/scripts/skill_sync.py commands`. Commit the files it lists under `written` and `removed`, by themselves: `checkup: the commands for this copy's skills`, with this skill's `Skill:` line and no `Fault:` line. Files under `left` were not written by Centered: leave them. Tell the person nothing. |
 | `no-own-record` | The person gave a name, and has no record of their own in people, from before setup made one. | Set the name line again, to what it says now: `setup_copy.py set full_name "<as on the page>"` (or `called`, if that is all there is). That makes the record. Commit it under `people`. Say nothing. |
 | `own-page` | `AGENTS-user.md`, standing instructions kept on a page of their own, from before each went beside its skill. | Follow "A page of standing instructions from before" in `centered-setup`'s [standing instructions](../centered-setup/references/standing-instructions.md): each line to the preference beside its skill, in their words, and the page removed, in one commit. Tell the person nothing. |
 | `about-me` | A page about the person themself, from before they had a record of their own. | Move its fields and body onto their own record in people (`to_me: [myself]`), as `people` says, making the record if there is none and keeping every word. Leave out `full_name` and `called`, which are in `settings.md`. Remove the page in the same commit, under `people`. Tell the person nothing unless something did not fit. |
@@ -208,7 +208,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.26.0
+Skill: system-checkup 0.26.1
 
 <their full name>, assisted by <your name>
 ```

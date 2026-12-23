@@ -607,6 +607,9 @@ def elsewhere(made: dict[str, Path]) -> None:
         ("cd records && rm -rf ../skills/tasks", inner): True,
         ("echo x >> records/log.md && rm -rf ../skills/tasks && rm AGENTS.md", inner): False,
         ("git commit -m 'people: Maya' -- records/people/maya.md", inner): False,
+        # What the page at the top of the repository says to ask git: where Centered is on this machine.
+        ("git config --get centered.home", copy): False,
+        ("git config --get centered.home", inner): False,
         # A folder that is no repository, where Centered is being tried: from its top, and from the copy's folder.
         ("gh repo create my-harbor --public", made["trying"]): True,
         ("gh repo create my-harbor --public", made["trying"] / C): True,

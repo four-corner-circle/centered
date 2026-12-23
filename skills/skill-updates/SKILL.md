@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps a person's Centered copy in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.33.0"
+  version: "0.34.0"
   centered-type: core
 ---
 
@@ -35,6 +35,20 @@ Whenever the list of skills changes, the script writes the commands
 again and lists the files under `commands` in what it prints. Commit
 them with the rest. Files under `left` were not written by Centered:
 leave them.
+
+Two pages go with the commands, at the top of the repository, and are
+listed with them:
+
+- `../AGENTS.md` leads an assistant that was handed nothing as the
+  conversation began to Centered. It is Centered's page, and says so in
+  its last line: the script writes it again whenever it is missing or
+  says something else. One without that line is the person's own, and
+  is listed under `left`.
+- `../README.md` is the page the person sees first, and says how to use
+  what is here. The script writes it once, where the repository has
+  never had one. From then on it is theirs: it is never written again,
+  whether they change it or remove it. If they ask for Centered's page
+  back, copy `assets/top-README.md` from `centered-setup` there.
 
 ## The routine check
 
@@ -80,7 +94,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.33.0
+Skill: skill-updates 0.34.0
 
 <their full name>, assisted by <your name>
 ```

@@ -1,0 +1,36 @@
+# Welcome to your Centered
+
+This is your own private place. Centered keeps track of your life here,
+in plain text files that belong to you.
+
+## How to use it
+
+Open this folder with your assistant and just talk. There is nothing to
+learn first. For example:
+
+- Tell it what happened today, or what's on your mind.
+- Ask "what's coming up?"
+- Say "can we circle up?" to catch up and come back to center.
+- Ask "is everything in order?" whenever you wonder.
+
+Anything you want to keep here is welcome too: notes, a journal,
+whatever you like. Everything you can see in this folder is yours.
+
+## What else is here
+
+- **`AGENTS.md`** is a page for your assistant. It says that this is
+  your Centered, and where to find what it needs. Please leave it as it
+  is.
+- **`.centered`** is a hidden folder with the rest of what makes Centered
+  work, your records among them. It is hidden to stay out of your way. It
+  is still yours, and you can look inside whenever you like.
+
+## Keep it private
+
+Your records are in this folder. If you keep it on GitHub or anywhere
+else online, keep it private.
+
+## More
+
+How Centered works, and everything else, is at
+[centered.fourcornercircle.com](https://centered.fourcornercircle.com).

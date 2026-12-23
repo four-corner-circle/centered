@@ -174,6 +174,13 @@ or in the folder itself.
         rule such as ".*", two lines that let it through are added at the
         end of the .gitignore at the top of the repository, and "wrote"
         lists that file as "../.gitignore": nothing else in it is changed.
+        Two pages are written at the top of the repository, beside the
+        copy's folder, and listed the same way: "../README.md", which the
+        person sees first and which says how to use what is here, and
+        "../AGENTS.md", which leads an assistant that was handed nothing
+        to Centered. The skill-updates script writes both, with the
+        commands, from assets/ here. One the person already has is theirs,
+        and is left as it is.
         "left_out" lists what setup wrote and git would not take
         into the commit, with "left_out_why". "then" says what is left to
         do. With --no-commit nothing is

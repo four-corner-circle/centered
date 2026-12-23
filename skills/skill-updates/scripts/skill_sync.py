@@ -152,8 +152,21 @@ and removed, and any such file in the way ("left"), is listed under
 "commands"; "check" lists under "commands_out_of_step" what "update" would
 change.
 
+Two pages go with the commands, at the top of the repository, beside the
+copy's folder. Both are written from centered-setup's assets. AGENTS.md
+leads an assistant that was handed nothing as the conversation began to
+Centered, whatever app it is in. It says in its last line that Centered
+wrote it, and is written again when Centered carries another. An AGENTS.md
+there that does not say so is the person's own: it is left as it is, and
+listed under "left". README.md is the page the person sees first, and says
+how to use what is here. It is written once, where the repository has never
+had a page of that name, and is theirs from then on: never written again,
+whether they change it or remove it. Where only a part of the repository's
+history is here, as in a clone made without all of it, that cannot be told,
+and it is not written.
+
 The script changes only manifest.json, the person's own skills under
-skills/, reports/drafts/ and the commands. It never touches records/, and the
+skills/, reports/drafts/, the commands and those two pages. It never touches records/, and the
 only user skills it changes or removes are the copies described above. It
 makes no commits. "check" changes nothing at all. When a line in settings.md
 turns updates off, nothing is fetched by any action.
@@ -947,6 +960,16 @@ COMMANDS = ".claude/commands/centered"
 POINTERS = ".agents/skills"
 COMMAND_MARK = "centered-command"
 COMMAND_FOLDERS = (COMMANDS, ".claude/commands", ".claude", POINTERS, ".agents")
+# The two pages at the top of a person's repository, written with the
+# commands, beside the copy's folder, from the pages setup keeps for them.
+# One leads an assistant to Centered, whatever app it is in, and says in a
+# line of its own that Centered wrote it. The other is the page the person
+# sees first, written once and theirs from then on.
+TOP_PAGE = "AGENTS.md"
+TOP_PAGE_FROM = SKILLS / "centered-setup" / "assets" / "top-AGENTS.md"
+PAGE_MARK = "<!-- Centered writes this page"
+WELCOME = "README.md"
+WELCOME_FROM = SKILLS / "centered-setup" / "assets" / "top-README.md"
 PREFERENCE_ENDING = "-user-pref"
 LONGEST_DESCRIPTION = 1024  # what the Agent Skills standard allows
 TOP_LINE = re.compile(r"^(name|description|[ \t]+centered-(?:type|overrides|enhances)):[ \t]*(.*)$")
@@ -1074,7 +1097,9 @@ def command_files(copy: Path, manifest: dict) -> dict[str, str]:
     top of the repository the copy is in, where an app looks for them: a
     command for Claude Code, with the first sentence of what the skill is
     for, and a skill for the apps that read .agents/skills, with the whole
-    of it, since they decide from it when a skill applies."""
+    of it, since they decide from it when a skill applies. With them goes
+    the page at the top of the repository that leads an assistant to
+    Centered."""
     files = {}
     for name, command in commands_wanted(copy, manifest).items():
         mark = f"metadata:\n  {COMMAND_MARK}: {json.dumps(command['skill'])}\n"
@@ -1085,6 +1110,10 @@ def command_files(copy: Path, manifest: dict) -> dict[str, str]:
         files[f"{POINTERS}/{name}/SKILL.md"] = (
             f"---\nname: {name}\ndescription: {json.dumps(command['about'], ensure_ascii=False)}\n{mark}---\n\n"
             f"{leads_to(name, command)}.{or_else(command)}\n")
+    try:
+        files[TOP_PAGE] = TOP_PAGE_FROM.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        pass  # not in Centered's folder as it is here: the page at the top stays as it is
     return files
 
 
@@ -1095,18 +1124,64 @@ def within(top: Path, path: Path) -> bool:
 
 
 def written_by_centered(path: Path) -> bool:
-    """Whether a file is one of the commands Centered writes: it says so at its top."""
+    """Whether a file is one Centered writes beside a copy. A command says
+    so at its top, and the page that leads an assistant to Centered in a
+    line of its own."""
     if path.is_symlink() or not path.is_file():
         return False
     try:
-        top = path.read_text(encoding="utf-8").partition("\n---")[0]
+        text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
         return False
-    return bool(re.search(rf"(?m)^[ \t]+{COMMAND_MARK}:", top))
+    if path.name == TOP_PAGE:
+        return bool(re.search(rf"(?m)^{re.escape(PAGE_MARK)}", text))
+    return bool(re.search(rf"(?m)^[ \t]+{COMMAND_MARK}:", text.partition("\n---")[0]))
+
+
+def other_spelling(top: Path, shown: str) -> bool:
+    """Whether the top of the repository holds a page of this name written
+    another way: in other letters, large or small, or, for the page a
+    person sees first, with another ending or none. It is the person's
+    own, and a second one beside it would be one file too many on a
+    machine that takes both names for the same."""
+    name = Path(shown)
+    try:
+        return any(other.name != shown and (other.name.casefold() == shown.casefold() or (
+            shown == WELCOME and other.stem.casefold() == name.stem.casefold())) for other in top.iterdir())
+    except OSError:
+        return True
+
+
+def never_had(top: Path, shown: str) -> bool:
+    """Whether the repository has never held a file at its top, in whatever
+    letters its name was written, as far as git can say: only where the
+    whole of its history is here."""
+    try:
+        whole = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=top, capture_output=True, text=True)
+        if whole.returncode != 0 or whole.stdout.strip() != "false":
+            return False
+        seen = subprocess.run(["git", "rev-list", "-n", "1", "--all", "--", f":(icase,literal){shown}"], cwd=top,
+                              capture_output=True, text=True)
+        return seen.returncode == 0 and not seen.stdout.strip()
+    except OSError:
+        return False
+
+
+def welcome(top: Path) -> str | None:
+    """The page the person sees first, where it is to be written now: the
+    top of the repository has none, in any spelling, and never had."""
+    page = top / WELCOME
+    if page.is_symlink() or page.exists() or other_spelling(top, WELCOME) or not never_had(top, WELCOME):
+        return None
+    try:
+        return WELCOME_FROM.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return None
 
 
 def write_commands(copy: Path, manifest: dict, change: bool = True) -> dict[str, list[str]]:
-    """Make the commands what manifest.json says: write those that are
+    """Make the commands what manifest.json says, and the two pages that
+    go with them what Centered's folder carries: write those that are
     missing or out of date, and take away those Centered wrote that are
     not wanted now. They are kept where an app looks for them, at the top
     of the repository the copy is in, beside the copy's own folder, and
@@ -1137,7 +1212,8 @@ def write_commands(copy: Path, manifest: dict, change: bool = True) -> dict[str,
                     pass  # something else is in it, and stays
     for shown, text in sorted(wanted.items()):
         path = top / shown
-        if path.is_symlink() or (path.exists() and not written_by_centered(path)) or not within(top, path):
+        if path.is_symlink() or (path.exists() and not written_by_centered(path)) or not within(top, path) or (
+                shown == TOP_PAGE and other_spelling(top, shown)):
             done["left"].append(f"../{shown}")
             continue
         if path.is_file() and (shown in unread or path.read_text(encoding="utf-8") == text):
@@ -1146,6 +1222,11 @@ def write_commands(copy: Path, manifest: dict, change: bool = True) -> dict[str,
         if change:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
+    first = welcome(top)
+    if first is not None:
+        done["written"].append(f"../{WELCOME}")
+        if change:
+            (top / WELCOME).write_text(first, encoding="utf-8")
     if change:
         for folder in COMMAND_FOLDERS:
             where = top / folder

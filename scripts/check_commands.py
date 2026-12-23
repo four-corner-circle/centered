@@ -154,9 +154,10 @@ def check_copy(sync, copy: Path, expected: dict[str, str], validator: str | None
               f"{extra}, leading elsewhere {wrong})")
     done = sync.write_commands(copy, manifest)
     files = ({f"../{sync.COMMANDS}/{name}.md" for name in wanted}
-             | {f"../{sync.POINTERS}/{name}/SKILL.md" for name in wanted})
+             | {f"../{sync.POINTERS}/{name}/SKILL.md" for name in wanted} | {f"../{sync.TOP_PAGE}"})
     if set(done["written"]) != files or done["removed"] or done["left"]:
-        fault(f"{shape}: writing the commands did not write exactly one command and one skill for each")
+        fault(f"{shape}: writing the commands did not write exactly one command and one skill for each, and the "
+              "page that leads an assistant to Centered")
     if files_in(copy) != files:
         fault(f"{shape}: writing the commands wrote something else as well: "
               f"{sorted(files_in(copy) - files)[:5]}")
@@ -184,6 +185,33 @@ def check_copy(sync, copy: Path, expected: dict[str, str], validator: str | None
     again = sync.write_commands(copy, manifest)
     if any(again.values()):
         fault(f"{shape}: writing the commands a second time changed something: {sync.what_changed(again)}")
+
+    # The page at the top that leads an assistant to Centered is the one setup keeps for it. It says that
+    # Centered wrote it, so one that was changed is written again. One that does not say so is the person's
+    # own, and is left as it is. So is one whose name is spelled in other letters: no second page goes beside it.
+    page, leads = top / sync.TOP_PAGE, sync.TOP_PAGE_FROM.read_text(encoding="utf-8")
+    if page.read_text(encoding="utf-8") != leads or not sync.written_by_centered(page) \
+            or "git config --get centered.home" not in leads:
+        fault(f"{shape}: the page at the top is not the one that leads an assistant to Centered")
+    page.write_text(leads.replace("one person's own", "nobody's"), encoding="utf-8")
+    again = sync.write_commands(copy, manifest)
+    if again["written"] != [f"../{sync.TOP_PAGE}"] or page.read_text(encoding="utf-8") != leads:
+        fault(f"{shape}: the page at the top, changed, was not written again: {sync.what_changed(again)}")
+    own = "# How we work here\n"
+    for spelled in (sync.TOP_PAGE, sync.TOP_PAGE.lower()):
+        page.unlink()
+        (top / spelled).write_text(own, encoding="utf-8")
+        left = sync.write_commands(copy, manifest)
+        there = sorted(path.name for path in top.iterdir() if path.name.lower() == sync.TOP_PAGE.lower())
+        if left["left"] != [f"../{sync.TOP_PAGE}"] or left["written"] or there != [spelled] \
+                or (top / spelled).read_text(encoding="utf-8") != own:
+            fault(f"{shape}: a page of the person's own at the top, {spelled}, was not left as it was: "
+                  f"{sync.what_changed(left)} {there}")
+        (top / spelled).unlink()
+        sync.write_commands(copy, manifest)
+    # In a folder that is in no repository, nothing says whether it ever had a page for the person: none is written.
+    if (top / sync.WELCOME).exists():
+        fault(f"{shape}: the page a person sees first was written where git could not say there never was one")
 
     # A file by a wanted name that Centered did not write stays as it is, and
     # so do files of other apps' that no skill here is named for.
