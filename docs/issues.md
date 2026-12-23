@@ -11,9 +11,8 @@ There is one place for all of it: the
 Faults, ideas, comments and changes offered to a published skill all
 arrive there.
 
-Centered is in pre-release. Until this repository is public, only people
-who have been invited can post an issue. Everything here is written as
-if it were public already, and every issue is written that way too.
+Centered is in pre-release, and this repository is public: anyone can
+read what arrives here. Every issue is written with that in mind.
 
 ## From a copy
 
@@ -242,6 +241,8 @@ answer.
 There is no promised time. Centered is looked after by a very small
 group.
 
+### Every issue and pull request
+
 0. **A check reads everything as it arrives.** Every issue, comment and
    pull request description is searched for a phone or account number,
    an email address and a street address. If one is found, the text is
@@ -298,9 +299,6 @@ group.
    `last-circle`) are decided by a person at Four-Corner Circle every
    time: what goes into the method is theirs to choose. A skill of a
    person's own is never taken in as a new method skill.
-6. **Before this repository is made public**, every issue and pull
-   request in it, open and closed, is checked again, and earlier
-   versions of any that were edited are removed.
 
 ### Labels
 

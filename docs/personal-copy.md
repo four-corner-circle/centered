@@ -239,7 +239,8 @@ between its parts.
 Updates are not a choice on this page, which only says where they come
 from. Centered is kept apart from the copy: it arrives with the plugin,
 when the app's own settings for plugins say, or with the clone, when
-the person brings it up to date.
+the person brings it up to date. The page's own words about this are
+written for the plugin, whichever way Centered is kept.
 
 The file records no dates. The git history shows when each choice was made
 and changed.
@@ -264,7 +265,9 @@ and sent: the copy, and whatever the person has saved beside it. The
 script commits nothing of theirs out there. A note of their own that is
 changed and not saved yet is theirs to save: the assistant says so
 once, offers, and saves it on a yes. What another place changed waits
-until then.
+until then. The one exception is a folder that a skill keeps for them
+there, as `writing` keeps `Writing/`: what they change in it is saved
+as that skill says, without asking.
 
 A copy has one line of history, on its main branch, `main`. Some places
 start every conversation on a branch of their own, and the script works
@@ -370,8 +373,9 @@ Claude's apps read and in the portable Agent Plugins format:
   check, another place for its git hooks, a change to its commit check,
   or a change to the `AGENTS.md` or `CLAUDE.md` at the top of the
   repository or to the plugin's own files. It holds back one thing
-  more: a plain commit in a repository the person keeps their writing in,
-  which goes instead through the check that keeps their records out of it.
+  more: a plain commit in another repository that the person keeps some
+  of their writing in, which goes instead through the check that keeps
+  their records out of it.
   The guard reads only the plain shapes of those commands, so it backs up
   the skills and never stands in for them.
 
