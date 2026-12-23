@@ -266,7 +266,9 @@ A question, or an idea to talk over first, goes in
 assistive tools, and how to tell us about a barrier.
 
 You can also support the work on
-[Patreon](https://patreon.com/four_corner_circle).
+[Patreon](https://patreon.com/four_corner_circle), or through GitHub
+Sponsors, with the Sponsor button on
+[Centered's page on GitHub](https://github.com/four-corner-circle/centered).
 
 ## How it works
 
