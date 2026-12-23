@@ -43,7 +43,8 @@ owners file names (.github/CODEOWNERS). Their edit of a text that was the
 notice, or of a title that was the held one, says that they have read
 what they saved and that it is fine: the check does not read that edit,
 neither its title nor its text, whatever they hold. Put back by anyone
-else, the text is held again. Every other edit is read as it arrives.
+else, the text is held again. Every other edit is read as it arrives,
+a new title for a text that is held back included.
 
 A new issue or pull request gets "not yet read" when it arrives from
 someone else, or from anyone's copy. One that a person the owners file
@@ -182,9 +183,9 @@ def plan(event: dict) -> dict:
             found = kinds(comment.get("body"))
     else:
         body = thing.get("body") or ""
-        if body != NOTICE:
-            in_title, in_body = kinds(thing.get("title")), kinds(body)
-            found = {kind: in_title.get(kind, 0) + in_body.get(kind, 0) for kind in {**in_title, **in_body}}
+        # Read while the text is held back as well: the notice has nothing in it, and the title can still be changed.
+        in_title, in_body = kinds(thing.get("title")), kinds(body)
+        found = {kind: in_title.get(kind, 0) + in_body.get(kind, 0) for kind in {**in_title, **in_body}}
         if opened:
             author = ((thing.get("user") or {}).get("login") or "").lower()
             if SIGNED.search(body) or author not in keepers():

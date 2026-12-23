@@ -31,7 +31,9 @@ What is tried:
 - the edit by which one of the people the owners file names puts a held
   text back is not read: the text of an issue, of a pull request or of a
   comment, or a title. Put back by anyone else, it is held again, and so
-  is every other edit, theirs included.
+  is every other edit, theirs included;
+- a title is read while its text is held back as well: given a private
+  detail then, it is held back too.
 
     check_arriving.py            try them
     check_arriving.py --github   also print GitHub's error lines
@@ -113,12 +115,13 @@ def arrives(body: str, comment: bool = False, by: str = SOMEONE) -> dict:
     return {"action": "opened", "issue": issue, "sender": who}
 
 
-def edited(by: str, before, what: str = "issue", title: str = "The list sorts wrong", kind: str = "User") -> dict:
-    """A made-up event: someone changes a text that was held back and now has a private detail in it again.
-    It is the text of an issue or of a pull request that Sam opened, or of a comment Sam made. "before" is
-    what GitHub says the title and the text were until then."""
+def edited(by: str, before, what: str = "issue", title: str = "The list sorts wrong", kind: str = "User",
+           body: str = PRIVATE) -> dict:
+    """A made-up event: someone changes a text that was held back and now has a private detail in it again,
+    unless another body is given. It is the text of an issue or of a pull request that Sam opened, or of a
+    comment Sam made. "before" is what GitHub says the title and the text were until then."""
     author = {"login": SOMEONE, "type": "User"}
-    thing = {"number": 7, "title": title, "body": "It sorts wrong." if what == "comment" else PRIVATE,
+    thing = {"number": 7, "title": title, "body": "It sorts wrong." if what == "comment" else body,
              "labels": [{"name": "may hold private details"}], "user": author}
     event = {"action": "edited", "pull_request" if what == "pull request" else "issue": thing,
              "sender": {"login": by, "type": kind}}
@@ -177,6 +180,16 @@ def events(notice: str, held_title: str) -> tuple:
         ("an edit that does not say who made it", edited(None, was_held), "text", False),
         ("a text that only began with the notice, changed by one of them",
          edited(KEEPER, {"body": {"from": notice + " And more."}}), "text", False),
+        # A title is read while its text is held back as well. The notice and the held title have nothing in them.
+        ("a new title with an email address in it, while the text is held back",
+         edited(SOMEONE, {"title": {"from": "The list sorts wrong"}}, title=named, body=notice), "text", False),
+        ("a new pull request title with an email address in it, while its text is held back",
+         edited(SOMEONE, {"title": {"from": "The list sorts wrong"}}, what="pull request", title=named, body=notice),
+         "text", False),
+        ("a new title with nothing private in it, while the text is held back",
+         edited(SOMEONE, {"title": {"from": "The list"}}, title="The list sorts wrong in summer", body=notice), None, False),
+        ("a held text and its held title, as the check left them",
+         edited(SOMEONE, {"title": {"from": "The list"}}, title=held_title, body=notice), None, False),
         # What a program writes is left alone, as the check's own notice is: it is no one putting a text back.
         ("a text changed by a program", edited("a-program[bot]", {"body": {"from": "It sorted wrong."}}, kind="Bot"),
          None, False),

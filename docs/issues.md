@@ -264,10 +264,10 @@ group.
    that it is fine. That holds for whatever they saved, so a text
    written again in general words is read once more before it is saved.
    Put back by anyone else, the text is held again. Every other change
-   is read as it arrives, so a text that still has what set the check
-   off is held again when it is changed later, and is put back the same
-   way. The check cannot read meaning, so step 1 is still done by a
-   person, every time.
+   is read as it arrives, a new title for a held text included, so a
+   text that still has what set the check off is held again when it is
+   changed later, and is put back the same way. The check cannot read
+   meaning, so step 1 is still done by a person, every time.
    [`arriving.yml`](../.github/workflows/arriving.yml) runs it, and
    [`check_issue.py`](../scripts/check_issue.py) is the check.
 1. **Check every new issue and pull request for leaks first.** Before
