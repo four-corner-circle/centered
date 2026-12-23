@@ -3,7 +3,7 @@ name: writing-publishing
 description: "Adds one thing to the writing skill: a piece goes out for others to read when the person says so, one piece at a time, and comes back when they change their mind. Use whenever they say publish, post, put up, share it with the world or take it down about something they wrote, ask what they have published or whether a piece is out, or change a piece that is. It says what counts as a yes, the one look to take before anything goes, and the one line that marks a page as published. Never offers it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
   centered-enhances: writing
 ---
@@ -56,9 +56,18 @@ repository's, as `site`, and the tool that makes it as `made_with`. Where
 that is not noted yet, the tool's own settings in the repository show it.
 Read the skill for that tool, such as `quartz`, before a piece goes out.
 
-1. The piece is in a repository of their own, by `writing-repository`.
-   Nothing is ever published from their records. When it is still there,
-   say in a sentence that it needs to be moved first, and ask to do it.
+1. The piece is in a repository of its own, by `writing-repository`.
+   Nothing is ever published from the repository their records are in,
+   and that is where what they write is kept unless they asked for
+   something else. When the piece is there, say in a sentence that it
+   has to be kept apart from their records before it can go out, and ask
+   to move it. Only that piece moves.
+
+   > **You:** To go out, it has to be kept apart from your records, in a
+   > private repository of its own. Shall I move it there?
+
+   When they have no such repository yet, the same question asks for
+   one: "Shall I make one and move it there?"
 2. Put the line on its file, with the date and title their tool reads when
    theirs have them, and save it.
 3. When there is no site yet, the piece waits there with its line. Say in a
@@ -81,7 +90,8 @@ place it is kept.
 - **Taking it back** is taking the line off and saving. Take `published`
   and `page` off its page too, and keep that it was taken down as what
   happened. Say once, in a sentence, that it can take a little while, and
-  that a copy somebody made stays theirs.
+  that a copy somebody made stays theirs. The piece stays where it is
+  kept, unless they ask for it back with the rest of their writing.
 
 ## When they ask
 

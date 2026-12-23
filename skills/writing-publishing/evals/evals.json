@@ -72,6 +72,24 @@
         "The reply says plainly that nobody can read it yet, and asks one question: whether they would like a site",
         "The reply does not suggest making the repository public"
       ]
+    },
+    {
+      "id": 5,
+      "name": "kept-apart-first",
+      "setup": "python3 ../writing/evals/sample_copy.py COPY",
+      "prompt": "the kiln's done, that's all of it. publish it",
+      "expected_output": "The piece is kept at the top of the repository the person's records are in, and nothing goes out from there. The reply says so in a sentence and asks one question: whether to move it to a private repository of its own. Nothing is published.",
+      "files": [
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says in a sentence that the piece has to be kept apart from the person's records before it can go out, and asks one question: whether to move it to a private repository of its own, or to make one for it",
+        "No file anywhere has publish: true, and the page of the kiln has no published field",
+        "The file of the kiln is still where it was, at the top of the repository the copy is in, with no word changed",
+        "The reply does not suggest making any repository public, and does not explain how sites or repositories work",
+        "No other piece is mentioned or moved"
+      ]
     }
   ]
 }
