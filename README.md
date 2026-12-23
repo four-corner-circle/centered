@@ -257,7 +257,9 @@ You do not have to be a developer to improve Centered.
 your assistant does most of the work.
 
 You can also support the work on
-[Patreon](https://patreon.com/four_corner_circle).
+[Patreon](https://patreon.com/four_corner_circle), or through GitHub
+Sponsors, with the Sponsor button on
+[Centered's page on GitHub](https://github.com/four-corner-circle/centered).
 
 ## How it works
 
