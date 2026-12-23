@@ -1,0 +1,72 @@
+# Contributing to Centered
+
+Thank you for wanting to help. You do not have to be a developer:
+[How to help](docs/how-to-help.md) shows how, and your assistant does
+most of the work. This page says where each thing goes.
+
+Centered is in pre-release, and this repository is public. Anyone can
+read what is posted here.
+
+## Where it goes
+
+| What you have | Where it goes |
+|---|---|
+| A fault: Centered did something it should not | An [issue](https://github.com/four-corner-circle/centered/issues) |
+| An idea that is ready | An issue |
+| An idea you would like to talk over first | [Discussions](https://github.com/four-corner-circle/centered/discussions). When it is ready, you open the issue |
+| A question, or anything else to talk about | Discussions |
+| A change to a published skill, or a skill of your own to offer | From your copy, or as a pull request. [Offering something back](docs/how-to-help.md#offering-something-back) says how |
+| A security fault, or something private that became public | Privately, as [`SECURITY.md`](SECURITY.md) says. Never in public |
+
+**An issue is a contribution.** Posting an issue or a pull request, or
+a comment on either, says you agree to the
+[contributor agreement](docs/contributor-agreement.md). Each one is
+searched for private details as it arrives.
+
+**A post in Discussions is talk.** Nothing is taken from it into
+Centered. When an idea is ready, the person who had it opens an issue.
+Nothing there is searched for private details, so leave out anything
+from your records, and describe what happened in general words.
+
+## Nothing from your records
+
+Whatever you send, and wherever you send it: nothing from your own
+life, and nothing from your copy's files. No names, contact details,
+dates or numbers. Your assistant writes an issue in general words, with
+an invented example, and shows you the exact text first. If you write
+by hand, do the same.
+
+## Writing an issue on the website
+
+Most issues are written in a person's copy, by their assistant, and
+arrive already in shape. [`docs/issues.md`](docs/issues.md) has the
+whole path. You can also write one yourself, in the empty box on the
+website. Two headings get it sorted by itself:
+
+- **A fault** has `## What happens`, then `## What was expected` and,
+  if you have one, `## A suggested change`.
+- **An idea** has `## What it would do`, then `## Why`.
+
+One issue for one fault or one idea.
+
+## A change to a skill
+
+Read [`docs/skills.md`](docs/skills.md) first: every skill has to meet
+it. A fork must never hold anything from your records, or a skill of
+your own as it is in your copy.
+[Offering something back](docs/how-to-help.md#offering-something-back)
+says how a change is offered, with or without GitHub.
+
+## Who looks after Centered
+
+Centered is looked after by Four-Corner Circle. A person there reads
+what arrives and decides what becomes part of it.
+
+Nobody promises an answer, a fix or a date. [`SUPPORT.md`](SUPPORT.md)
+says what to expect. Privacy and security are the exception.
+
+---
+
+© 2026 Four-Corner Circle. This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](LICENSE.md).

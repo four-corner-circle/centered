@@ -154,7 +154,16 @@ Centered is in pre-release, so how this works may still change. Today:
   public under your GitHub name. On your yes it goes into your copy's
   outbox and is posted. Where it cannot
   post, it gives you a link that opens the page with everything filled
-  in. [`docs/issues.md`](issues.md) has the whole path.
+  in. [`docs/issues.md`](issues.md) has the whole path. You can also
+  write one yourself, on the website:
+  [`CONTRIBUTING.md`](../CONTRIBUTING.md) names the headings that get
+  it sorted.
+- **A question, or an idea to talk over first.** That goes in
+  [Discussions](https://github.com/four-corner-circle/centered/discussions).
+  You write there yourself, on the website. A post there is talk:
+  nothing is taken from it into Centered, and when your idea is ready,
+  you send it as above. Leave out anything from your records, because
+  nothing there is searched for private details the way issues are.
 - **A change to a published skill.** When you ask, your assistant
   prepares the change, with nothing of yours in it, and keeps it in
   your copy. It goes the same way, when you say.
