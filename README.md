@@ -262,6 +262,8 @@ A question, or an idea to talk over first, goes in
 [Discussions](https://github.com/four-corner-circle/centered/discussions).
 [`CONTRIBUTING.md`](CONTRIBUTING.md) says where each thing goes, and
 [`SECURITY.md`](SECURITY.md) how to report a security fault privately.
+[`ACCESSIBILITY.md`](ACCESSIBILITY.md) says what has been tried with
+assistive tools, and how to tell us about a barrier.
 
 You can also support the work on
 [Patreon](https://patreon.com/four_corner_circle).
