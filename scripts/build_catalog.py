@@ -17,10 +17,10 @@ gathers those descriptions into skills/catalog.json and into the table in
 skills/README.md, and checks each skill against the Centered conventions in
 docs/skills.md on the way.
 
-The catalog also lists the pages at the top of the repository that a
-personal copy keeps up to date beside its skills (AGENTS.md and
-CLAUDE.md, where a repository has them), each with a fingerprint of its
-contents. Changing one of those pages therefore changes the catalog.
+The catalog also lists the pages at the top of the repository that an
+assistant reads first (AGENTS.md and CLAUDE.md, where a repository has
+them), each with a fingerprint of its contents. Changing one of those
+pages therefore changes the catalog.
 Every file under skills/ that AGENTS.md names, and every file either page
 links to, must exist, since an assistant is sent there before anything
 else.
@@ -423,7 +423,7 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
 
 
 def page_entries(root: Path) -> list[dict]:
-    """List the top-level pages a copy receives by update, with fingerprints."""
+    """List the top-level pages an assistant reads first, with fingerprints."""
     return [
         {"path": name, "digest": "sha256:" + hashlib.sha256((root / name).read_bytes()).hexdigest()}
         for name in PAGES

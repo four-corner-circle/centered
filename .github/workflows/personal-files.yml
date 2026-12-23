@@ -64,6 +64,5 @@ jobs:
              pull request and we will help you have it removed for good.
 
           Your own Centered belongs in a private repository of your own
-          on GitHub, beside the plugin or made with "Use this template",
-          never in a fork.
+          on GitHub, never in this one, a clone of it or a fork.
           EOF

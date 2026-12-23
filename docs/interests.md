@@ -132,12 +132,11 @@ So each interest is built as a family of small skills:
 - **A base skill**, named for the interest, that is deliberately light. It
   is all that most people will ever need.
 - **Further small skills**, each adding one ability, such as steps within a
-  task. All of them are there from the start, in the plugin or in a
-  copy of the template, but one is used only when the way the person
-  uses Centered shows the need for it. With the plugin, it joins the
-  person's list at that moment. They are
-  not asked, and it is not a ladder: someone may use the third and never
-  the first.
+  task. All of them are there from the start, in the plugin or the
+  clone, but one is used only when the way the person uses Centered
+  shows the need for it, and it joins the person's list at that moment.
+  They are not asked, and it is not a ladder: someone may use the third
+  and never the first.
 
 Three rules keep this working:
 
