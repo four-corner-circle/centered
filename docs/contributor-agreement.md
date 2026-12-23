@@ -47,7 +47,7 @@ Centered is built for the good of the people who use it, and
 Contributions are given freely. To keep the project sustainable,
 Four-Corner Circle may distribute and license the Work, whole or in
 part, under the licences in [`LICENSE.md`](../LICENSE.md), under the
-licence kept with Centered for Obsidian in its own repository, or under
+licences named in Centered for Obsidian's own repository, or under
 other terms, including commercial terms. The licences You grant below are
 granted at no charge, and making a Contribution does not entitle You to
 payment or to a share of any revenue from the Work.
