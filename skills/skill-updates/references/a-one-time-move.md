@@ -17,8 +17,8 @@ Centered published it. `moves` in the output of `check`, `update` or
 "moves": [{"offer": "sha256:...", "skill": "locations", "from": "my-places", "read": "skills/locations/references/moves/90337dfe56cf.md", "offered_at": "COMMIT"}]
 ```
 
-`read` is from the top of wherever Centered's skills are kept: this
-copy, or the plugin that carries them. From this skill's own folder,
+`read` is from the top of the plugin, which carries Centered's skills.
+From this skill's own folder,
 `skills/locations/references/moves/90337dfe56cf.md` is
 `../locations/references/moves/90337dfe56cf.md`.
 
@@ -59,7 +59,7 @@ before anything else is written in the skill's records.
    ```
    skills: move FROM records into SKILL's shape
 
-   Skill: skill-updates 0.31.5
+   Skill: skill-updates 0.32.0
 
    <their full name>, assisted by <your name>
    ```

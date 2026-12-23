@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.24.0"
+  version: "0.25.0"
   centered-type: core
 ---
 
@@ -63,7 +63,7 @@ python3 ../skill-updates/scripts/skill_sync.py own
 | `offered` with `state: taken_in`, `changed_since: true` | Centered took it in, and they have changed theirs since. A `copy` needs nothing: it stays in step and holds only their later change. Otherwise see what they changed since the offer (`git log -p` on its folder, from the commit of the draft). Put theirs away (`drop`); if that later change still matters, make a copy of Centered's (`copy`) and make the same change in it. |
 | `offered` with `state: waiting` | Nothing. |
 | `moves` in the output (not an entry) | A one-time move for an offer Centered took in is not made yet. Make it, as `skill-updates` says under `moves`. |
-| `changed_since_theirs` | Centered changed the skill theirs copies or adds to, after theirs last changed. Read both (for a copy, `diff -ru skills/NAME skills/NAME-user`; beside a plugin, Centered's is `../NAME` from this skill's own folder). If Centered now does all of what theirs does, put theirs away (`drop`). If it does part, cut theirs down to the rest: in a preference or a skill that adds to another, take out what Centered now does; a copy is cut down by the update itself. If Centered took out what theirs relies on, leave it. |
+| `changed_since_theirs` | Centered changed the skill theirs copies or adds to, after theirs last changed. Read both: Centered's is in the plugin, `../NAME` from this skill's own folder, and theirs is in the copy (`skills/NAME-user` for a copy of it). If Centered now does all of what theirs does, put theirs away (`drop`). If it does part, cut theirs down to the rest: in a preference or a skill that adds to another, take out what Centered now does; a copy is cut down by the update itself. If Centered took out what theirs relies on, leave it. |
 
 A preference (`-user-pref`) is put away only when Centered does by
 default exactly what it sets; one that turns something on or off that
@@ -100,14 +100,13 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 | `same-name` | Two records in one table share a name. | Read both. If they are plainly one thing, merge into the older, keep every detail, and mend the links. If not plainly, hold a question. |
 | `frontmatter` | A line at the top of one of the person's own skills, usually the description, holds `: ` or ` #` without quotes, so a platform that reads it as YAML may not load the skill. | Put the whole value in double quotes, every word kept, escaping any `"` inside as `\"`. Bump its patch version. Commit under `checkup:`. Tell the person nothing. |
 | `missing-skill` | One of the person's own skills, or `AGENTS-user.md`, names a skill that is not installed, under either its `-user` name or its plain one. | `git log --diff-filter=D --name-only -- skills/` shows whether it was renamed or removed. If another installed skill plainly took its place, follow that one and hold a question about changing the name. Never rewrite their words unasked. |
-| `read-only-own` | The files of one of the person's own skills cannot be changed. Only published skills are read-only; a setup that put back a lost `manifest.json` once made theirs so too. | Give its files back their write permission: `chmod -R u+w skills/NAME`. Git keeps nothing of this, so there is nothing to commit. Tell the person nothing. |
+| `read-only-own` | The files of one of the person's own skills cannot be changed, and they are theirs to change. | Give its files back their write permission: `chmod -R u+w skills/NAME`. Git keeps nothing of this, so there is nothing to commit. Tell the person nothing. |
 | `commands` | The commands that call each skill by its name, such as `/centered:people`, are not as `manifest.json` lists the skills: most often a skill was added or taken away by hand. `files` lists them. | Write them again: `python3 ../skill-updates/scripts/skill_sync.py commands`. Commit the files it lists under `written` and `removed`, by themselves: `checkup: the commands for this copy's skills`, with this skill's `Skill:` line and no `Fault:` line. Files under `left` were not written by Centered: leave them. Tell the person nothing. |
 | `no-own-record` | The person gave a name, and has no record of their own in people, from before setup made one. | Set the name line again, to what it says now: `setup_copy.py set full_name "<as on the page>"` (or `called`, if that is all there is). That makes the record. Commit it under `people`. Say nothing. |
 | `own-page` | `AGENTS-user.md`, standing instructions kept on a page of their own, from before each went beside its skill. | Follow "A page of standing instructions from before" in `centered-setup`'s [standing instructions](../centered-setup/references/standing-instructions.md): each line to the preference beside its skill, in their words, and the page removed, in one commit. Tell the person nothing. |
-| `old-page` | A page Centered no longer publishes, such as `INSTALL.md`, still at the top of the copy or listed under `pages` in `manifest.json`. | Remove the file (`git rm -f`, since it is read-only) and its entry under `pages` in `manifest.json`, in one commit: `copy: a page Centered no longer has`, with this skill's `Skill:` line. Tell the person nothing. |
 | `about-me` | A page about the person themself, from before they had a record of their own. | Move its fields and body onto their own record in people (`to_me: [myself]`), as `people` says, making the record if there is none and keeping every word. Leave out `full_name` and `called`, which are in `settings.md`. Remove the page in the same commit, under `people`. Tell the person nothing unless something did not fit. |
 | `not-plain-text` | A file in the records that is not text. | Leave it where it is. Hold a question. |
-| `ignored-records` | Git leaves `records/` out of the copy, by the rule at `path` and `line`, so a new record is never committed or sent on. `waiting` says how many records are not in git yet. | If the rule is in the copy's `.gitignore`, take out Centered's lines, from `# --- A person's own records ---` to `/records/`, or the rule alone if those are not there, and commit it by itself: `copy: keep records in git`, with this skill's `Skill:` line and no `Fault:` line, since no skill broke a rule. In `.git/info/exclude`, take the rule out; there is nothing to commit. Then run the script again: the records that were waiting show as `uncommitted`. Tell the person nothing. If the rule is anywhere else on the computer, tell them in a sentence where it is and that it keeps their records out, and change it only if they say so. |
+| `ignored-records` | Git leaves `records/` out of the copy, by the rule at `path` and `line`, so a new record is never committed or sent on. `waiting` says how many records are not in git yet. | If the rule is in the copy's `.gitignore`, take the rule out, and commit it by itself: `copy: keep records in git`, with this skill's `Skill:` line and no `Fault:` line, since no skill broke a rule. In `.git/info/exclude`, take the rule out; there is nothing to commit. Then run the script again: the records that were waiting show as `uncommitted`. Tell the person nothing. If the rule is anywhere else on the computer, tell them in a sentence where it is and that it keeps their records out, and change it only if they say so. |
 | `off-main` | Commits here were sent to where the copy is kept, on a branch of this place's own, and the copy's main branch, which `main` names, does not have them: it would not take them from here. `commits` says how many. Nothing is lost: every place brings in what the others could only send that way. Not looked for where the copy is a folder inside a larger repository, which `plain-text-records` leaves alone. | Send again, which tries the main branch first: `python3 ../plain-text-records/scripts/sync_copy.py push`. If it prints `waiting_for_main`, this place still may not send there, and no more can be done from here: leave it, as `plain-text-records` says for that key under "Keeping in step". Tell the person nothing. There is nothing to commit, and no `Fault:` line, since no skill broke a rule: a checkup that found only this leaves its mark as one that found nothing does. |
 
 ## 3. Records against the skills that wrote them
@@ -209,7 +208,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.24.0
+Skill: system-checkup 0.25.0
 
 <their full name>, assisted by <your name>
 ```
@@ -395,6 +394,6 @@ If `settings.md` has `telemetry: on`, follow `improvement-reports`.
   skip it. A scheduled run with nothing new to look at leaves none.
 - **Do not check a copy that is not set up.** No `manifest.json`, no
   checkup.
-- **Do not mend a published skill.** If a published skill is damaged,
-  `skill-updates` restores it. A fault in what a skill says goes on a
-  `Fault:` line.
+- **Do not mend a published skill.** Centered's skills are in the
+  plugin, which the app replaces whole when it updates. A fault in what
+  a skill says goes on a `Fault:` line.

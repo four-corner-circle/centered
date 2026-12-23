@@ -45,8 +45,7 @@ The checks:
     same-name       two records in one table have the same name
     not-plain-text  a file under records/ that is not .md, .json or .jsonl
     ignored-records git leaves records/ out of the copy, so a new record is
-                    never committed: Centered itself has it do so, and setup
-                    takes that out. "path" and "line" say where the rule is,
+                    never committed. "path" and "line" say where the rule is,
                     and "waiting" how many files under records/ are not in
                     git because of it.
     off-main        commits here are where the copy is kept, on a branch of
@@ -59,8 +58,6 @@ The checks:
                     are not the copy's.
     own-page        AGENTS-user.md, a page of standing instructions from before
                     they were kept beside the skills they are about
-    old-page        INSTALL.md, a page Centered no longer publishes, still at the
-                    top of the copy or listed under pages in manifest.json
     frontmatter     a line at the top of one of the person's own skills holds
                     ': ' or ' #' without quotes, which YAML cannot read, so a
                     platform may not load the skill
@@ -71,8 +68,7 @@ The checks:
                     while the skill named without it is installed, since
                     that one is followed in its place.
     read-only-own   files of one of the person's own skills cannot be
-                    changed. Only published skills are read-only; a setup
-                    that put back manifest.json once made theirs so too.
+                    changed, and they are the person's to change.
     commands        the commands that call each skill by its name, in
                     .claude/commands/centered/ and .agents/skills/, are not
                     as manifest.json says: one is missing or out of date,
@@ -105,7 +101,6 @@ from pathlib import Path
 
 STATES = {"open", "started", "waiting", "paused", "done", "cancelled"}
 PLAIN = {".md", ".json", ".jsonl"}
-RETIRED_PAGES = ("INSTALL.md",)
 LINK = re.compile(r"(?<![\w/.-])(?:personhood|interests)/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)+")
 FIELD = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
 MARKS = {"urgent": {"true", "false"}, "important": {"true", "false"}, "next_step": {"true"}}
@@ -297,16 +292,6 @@ def main() -> int:
 
     if (copy / "AGENTS-user.md").is_file():
         fault("own-page", "AGENTS-user.md", "standing instructions belong beside the skills they are about")
-
-    listed = []
-    try:
-        listed = [p.get("path") for p in json.loads((copy / "manifest.json").read_text(encoding="utf-8")).get("pages", [])
-                  if isinstance(p, dict)]
-    except (OSError, ValueError, AttributeError):
-        pass
-    for page in RETIRED_PAGES:
-        if (copy / page).is_file() or page in listed:
-            fault("old-page", page, "Centered no longer publishes this page")
 
     if (copy / "records" / "personhood" / "about-me.md").is_file():
         fault("about-me", "records/personhood/about-me.md", "facts about the person belong on their own record in people")
