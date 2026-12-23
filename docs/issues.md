@@ -311,7 +311,13 @@ group.
 | `core`, `method`, `interest`, `shared` | The kind of skill it is about. More than one may apply |
 | `new skill` | It asks for a skill that does not exist |
 | `privacy and security` | It touches what keeps a copy private |
+| `accessibility` | It is about a barrier: something that gets in the way of using Centered |
 | `priority: highest`, `priority: soon`, `priority: later` | When it is looked at |
+| `bug`, `enhancement`, `documentation`, `question` | What kind of thing it is, in GitHub's own words, on an issue written here by hand |
+| `good first issue`, `help wanted` | A small thing that is a good place to start, and one where help is welcome. GitHub shows the first to people who are looking for a place to start |
+| `duplicate`, `invalid`, `wontfix` | Why it was closed with nothing changed: it is here already, it is not a fault, or it will not be done |
+| `release: v0.5.0` and the like | The release it has to be resolved before. Once that release is out, the release it went into |
+| `release: future` | Put off on purpose, to a later release that is still to be chosen |
 
 A copy sets `priority: highest` only, and only when it can. Every other
 label is put on here: the first four rows by the arrival check; `new
@@ -327,11 +333,35 @@ sends gets it whoever the copy belongs to, and an offered skill carries
 it on its issue. A post in Discussions gets no label: the check does
 not start on one.
 
+Two sets of words say what kind of thing an issue is, and both are
+kept. `fault` and `idea` are the words a copy uses: the arrival check
+puts one on when an issue has the headings a copy writes. `bug`,
+`enhancement`, `documentation` and `question` are GitHub's own. A
+person puts them on, mostly on issues that the people who look after
+Centered write themselves.
+
+A release label and a milestone say different things, and an issue can
+have both. A milestone names what the issue is part of. A release label
+says which release it has to be resolved before. An open issue with no
+release label has not been given a release yet. `release: future` is
+for one that was put off on purpose.
+
+### A stub
+
+A stub is a short issue that notes one thing so that it is not lost,
+before anyone has looked into it or decided anything. It says what was
+noticed and where, and what there is to choose from when it is a
+choice. Its last line, in italics, says that it is a stub. One stub
+holds one thing to decide, so that it can be answered, given a release
+or closed without the others. A stub can be rewritten, answered in a
+comment, or closed when nothing is to change.
+
 ### A security fault
 
 [`SECURITY.md`](../SECURITY.md) says how to report one privately, and
 that something private which is already public is reported the same
-way. The chooser for a new issue links to it.
+way. The chooser for a new issue links to the form for a private
+report.
 
 ### What a copy relies on
 
