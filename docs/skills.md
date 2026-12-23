@@ -223,19 +223,13 @@ chooses to include it. A person can still have their own copy of one, as
 of any published skill but the five that keep a copy private (below).
 
 Published skills, of every kind but `user`, never change in a person's
-copy. With the plugin, the way we recommend, they are not in the copy at
-all: the plugin carries them, the app updates it, and the plugin's
-privacy guard refuses a change to its files. In a copy of the template
-they are in the copy and read-only: they change only by taking an update
-from Centered, and their files have write permission taken away when
-they are installed or updated. Only user skills are the person's to
-change. To change how a published skill behaves for yourself, add a user
-skill: a small one that enhances it for a preference, or a copy of the
-whole of it when the skill itself has to work differently. In a copy of
-the template, a change forced into a published skill by hand is not lost
-and not left in place: the next update keeps it in `set-aside/`, puts
-the skill back as published, and the person is offered a skill of their
-own that does what they wanted.
+copy, because they are not in it. The plugin carries them, or a clone
+of Centered's repository does, and they change only by update. With the
+plugin, its privacy guard also refuses a change to its files. Only user
+skills are the person's to change. To change how a published skill
+behaves for yourself, add a user skill: a small one that enhances it for
+a preference, or a copy of the whole of it when the skill itself has to
+work differently.
 
 ## A person's own copy of a published skill
 
@@ -249,13 +243,13 @@ theirs to change.
   the same, apart from the name, `centered-type: user`,
   `centered-overrides: tasks`, and the skill's own name where its files
   give a path under `skills/` or a `Skill:` line.
-- **It is used in place of the original** for as long as it is there,
-  with the plugin or in a copy of the template. With the plugin, the app
-  lists the plugin's core and method skills under its name, such as
-  `centered:people`, and not the person's own, which are in their copy.
-  The hook that starts each conversation names the person's own skills,
-  with the skill each stands in for or adds to, and `AGENTS.md` says
-  that the copy is used even when the app offers the original.
+- **It is used in place of the original** for as long as it is there.
+  With the plugin, the app lists the plugin's core and method skills
+  under its name, such as `centered:people`, and not the person's own,
+  which are in their copy. The hook that starts each conversation names
+  the person's own skills, with the skill each stands in for or adds to,
+  and `AGENTS.md` says that the copy is used even when the app offers
+  the original.
 - **Its version is never raised.** It is the version of the published
   skill the copy is in step with. `manifest.json` notes that version and
   the published skill's fingerprint under `copy_of`.
@@ -283,15 +277,16 @@ theirs to change.
 ## Calling a skill by its name
 
 A person, or an assistant, can call a skill in use by its name, in any
-app that offers commands. Each copy holds them, written from its
+app that offers commands. They are kept at the top of the person's
+repository, where an app looks for them, and written from the copy's
 `manifest.json`:
 
 - **In Claude Code**, `/centered:NAME`, from
-  `.claude/commands/centered/NAME.md`. Beside the plugin, the app lists
+  `.claude/commands/centered/NAME.md`. With the plugin, the app lists
   the plugin's core and method skills under those names already, so the
-  copy holds commands only for the interest and shared skills on the
-  person's list, and for their own. Where no other command has taken
-  it, `/NAME` calls the plugin's skill as well.
+  repository holds commands only for the interest and shared skills on
+  the person's list, and for their own. Where no other command has
+  taken it, `/NAME` calls the plugin's skill as well.
 - **In most other apps**, from `.agents/skills/NAME/SKILL.md`, the folder
   that apps following the [Agent Skills](https://agentskills.io) standard
   share: Codex, Gemini CLI, GitHub Copilot, OpenCode, Goose and Roo Code
@@ -301,7 +296,9 @@ Each is a few lines that say which skill to read and follow, so the
 skill itself stays in one place. A skill of the person's own used in
 place of a published one answers to that one's name, since it is used
 wherever that one is called for. A preference has none: it is read with
-the skill it adds to.
+the skill it adds to. The same commands are written where Centered is a
+clone, which no app lists skills from: there the core and method skills
+have none, and are called by asking.
 
 The scripts that change the list write them: setup, `skill_sync.py` in
 `skill-updates` (`skill_sync.py commands` writes them again by itself)
@@ -309,8 +306,8 @@ and `new_skill.py` in `skill-maker`. Each file says at its top that
 Centered wrote it, and a file by the same name that something else wrote
 is left as it is. The checkup finds any that are out of step, and puts
 them right. Centered itself holds none: `scripts/check_personal_files.py`
-refuses them, and `scripts/check_commands.py` makes up a copy of each
-shape and checks that each of its skills can be called by its name.
+refuses them, and `scripts/check_commands.py` makes up a copy and checks
+that each of its skills can be called by its name.
 
 ## Skills that start light and grow
 
@@ -325,10 +322,10 @@ a person has grows with how they use it.
   skill in `centered-enhances`, and its description says when it is
   wanted, as every description does. That description is its sign.
 - **It is read when its sign is seen, not before.** Every published skill
-  is there from the start, in the plugin or in a copy of the template,
-  but one that enhances another stays unread until the person does what
-  its description names. With the plugin, an interest or shared skill
-  also joins the person's list only then, as `skill-finder` says.
+  is there from the start, in the plugin or the clone, but one that
+  enhances another stays unread until the person does what its
+  description names. An interest or shared skill also joins the person's
+  list only then, as `skill-finder` says.
 - **It only adds.** It may add fields, tables and things it can do. It
   never changes the shape of what another skill wrote, so the simplest
   record stays valid however far the person goes.
@@ -371,10 +368,10 @@ the same commit.
   does, such as `scripts/timeline.py`, and a script of another skill from
   beside it, such as `../nudges/scripts/nudges.py`. A path from the copy's
   top folder, such as `skills/timeline/scripts/timeline.py`, can lead
-  nowhere: a skill is not always kept in the person's copy. Every script
-  runs from the top of the copy. `scripts/build_catalog.py` checks for a
-  script named from the copy's top folder, and that every script a skill
-  names is there.
+  nowhere: a published skill is never kept in the person's copy. Every
+  script runs from the top of the copy. `scripts/build_catalog.py`
+  checks for a script named from the copy's top folder, and that every
+  script a skill names is there.
 
 ## Scripts
 
@@ -392,7 +389,7 @@ Scripts are Python. A script:
   checks for any other use;
 - finds another skill's script, or its own `SKILL.md`, from its own
   folder, never through the copy's `skills/` folder. Centered's skills sit
-  side by side, and a published skill is not always kept in the copy.
+  side by side, and a published skill is never kept in the copy.
   A skill beside it is not always one the person has, either, so before
   it runs a script of a skill that is not core, it looks for that skill
   in `manifest.json`. `scripts/build_catalog.py` checks for both;
@@ -400,8 +397,8 @@ Scripts are Python. A script:
   `user` or without it, so that no kind is left out when one is added.
   `scripts/build_catalog.py` checks every list of kinds that names
   `core`;
-- names the kinds that join a person's list beside the plugin only when
-  one is wanted, where it needs them, as `WHEN_WANTED`: `interest` and
+- names the kinds that join a person's list only when one is wanted,
+  where it needs them, as `WHEN_WANTED`: `interest` and
   `shared`. The plugin's entry in `.claude-plugin/marketplace.json` lists
   the skills of every other published kind, which an app loads as soon
   as the plugin is installed. `scripts/build_catalog.py` writes that list

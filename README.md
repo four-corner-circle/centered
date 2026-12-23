@@ -61,34 +61,42 @@ full.
 
 ## Get started
 
-There are two ways to have Centered, and **we strongly recommend the
-first**:
+Centered is the tool, and what it keeps for you is yours. The two are
+never in the same place: Centered comes to your assistant, and your
+records go in a **private repository of your own**, which is where you
+work.
 
-- **The plugin, with your records on GitHub.** Your assistant's app
-  installs Centered as a plugin and brings its updates. Your own copy is
-  a private repository on GitHub that holds only what is yours: your
-  records, your choices and any skills of your own.
-- **A copy of the template.** Your own private repository holds all of
-  Centered as well as your records, and keeps itself up to date. It is a
-  full way to use Centered, not an older one, but choose it only if you
-  have a clear reason to, such as an assistant that cannot install
-  plugins, and you know how the two differ.
-  [The two ways](docs/personal-copy.md#the-two-ways) sets them side by
-  side.
+There are two ways to have Centered:
 
-Either way, keep your copy in a **private repository on GitHub**: that
-is where Centered is made and tested. Anywhere else, such as only on your
-computer, on a drive or a server of your own, with another host, or in a
-folder that iCloud Drive, Dropbox, OneDrive or Google Drive keeps in step,
-is not something we take into account as Centered changes, so it may stop
-working at any point.
+- **The plugin, which we recommend.** Your assistant's app installs
+  Centered as a plugin and brings its updates.
+- **A clone of this repository,** if you would rather not use the
+  plugin, whatever your reason. You clone Centered to your own computer,
+  and that clone is the tool. Nothing of yours is ever kept in it.
+
+Either way, what is yours is the same: a private repository with a
+welcome page for you, a page for your assistant, and one hidden folder,
+`.centered`, which holds your records and everything else Centered
+keeps for you. Anything else you keep in that repository is your own,
+and Centered leaves it alone.
+[The two ways](docs/personal-copy.md#the-two-ways) sets them side by
+side.
+
+Keep that repository **private, on GitHub**: that is where Centered is
+made and tested. Anywhere else, such as a drive or a server of your own,
+or another host, is not something we take into account as Centered
+changes, so it may stop working at any point. Setup does not begin
+where your records would be on one computer and nowhere else, and a
+folder that iCloud Drive, Dropbox, OneDrive or Google Drive keeps in
+step is no place for them at all.
 [Where the records are kept](docs/personal-copy.md#where-the-records-are-kept)
 says more.
 
 ### What you need
 
-- An AI assistant app that can **install plugins** and **run commands**
-  in a folder. One that can may need a paid plan.
+- An AI assistant app that can **run commands** in a folder and, for
+  the recommended way, **install plugins**. One that can may need a
+  paid plan.
 - **git** and **Python 3.9 or later** on the computer the assistant
   works on. Many already have both, and your assistant can check for
   you.
@@ -113,34 +121,40 @@ says more.
    marketplace like this one until you turn it on. Other apps that take
    plugins have their own way to add one from a GitHub repository and
    keep it up to date, and your assistant can tell you how in yours.
-2. **Open an empty folder with your assistant**, one that will hold
-   nothing but your records.
-3. **Say "Set me up."** Your assistant offers to make a private
-   repository on your GitHub for your records, and sets up there.
+2. **Open a folder with your assistant:** an empty one, or a private
+   repository of your own that you would like Centered in.
+3. **Say "Set me up."** Your assistant sets up there. If the folder is
+   not in a private repository yet, it offers to make one on your
+   GitHub first.
 
-### A copy of the template: three steps
+### With a clone: three steps
 
-You need the same, except that your assistant needs only to **read and
-change files** in a folder, and best of all **run commands** there.
+You need the same, apart from the plugins: your assistant reads and
+changes files, and runs commands, on the computer the clone is on.
 
-1. **Make your own copy.** Signed in to GitHub, open
-   [Centered on GitHub](https://github.com/four-corner-circle/centered):
-   - press the green **Use this template** button near the top right,
-     then **Create a new repository**;
-   - give it whatever name you would like your system to have. It does
-     not have to be called Centered;
-   - choose **Private**, then press **Create repository**.
+1. **Clone Centered to your computer,** somewhere it can stay:
 
-   Use **Use this template**, not the Fork button. A fork of Centered is
-   public, so it is the wrong place for anything about you, and Centered
-   will not set up in one.
-2. **Open your copy with your assistant**, the same way you would open
-   any folder or repository with it.
-3. **Say "Set me up."** If your assistant doesn't seem to know what that
-   means, say "Read AGENTS.md first."
+   ```
+   git clone https://github.com/four-corner-circle/centered.git
+   ```
 
-A copy of the template can move to the plugin later, once: ask your
-assistant to let the plugin carry Centered's skills.
+   That folder is the tool. Centered will not set up inside it, so
+   nothing of yours can end up there.
+2. **Open a folder of your own with your assistant:** an empty one, or
+   a private repository of yours. This is where you work from now on,
+   not the clone.
+3. **Say where Centered is, and "set me up":** for example, "Read
+   AGENTS.md in the centered folder in my home folder, and set me up."
+   Your assistant sets up there, and offers to make a private
+   repository on your GitHub first if the folder is not in one.
+
+From then on your own repository says where Centered is. To update
+Centered, run `git pull` in the clone, or ask your assistant to.
+
+A clone goes without what only a plugin brings. Your app does not
+update Centered for you, and no guard checks each command before your
+assistant runs it. The skills keep your records private either way.
+[With a clone](docs/personal-copy.md#with-a-clone) has the rest.
 
 ### What happens then
 
@@ -154,14 +168,14 @@ up unless you say "I agree".
 Then it asks five short things, one at a time: what to call you, your
 full name (it goes on the note saved with each change), what to call
 the system, what to call your assistant, and whether anything may be
-sent back to the people who make Centered. In a copy of the template it
-asks a sixth: whether its skills should keep themselves up to date. You
-can leave either name out, "the usual for the rest" takes the usual
-answer wherever there is one, and every one can be changed later just
-by saying so. Nothing is decided for you: each is asked, or settled by
-something you said.
+sent back to the people who make Centered. You can leave either name
+out, "the usual for the rest" takes the usual answer wherever there is
+one, and every one can be changed later just by saying so. Nothing is
+decided for you: each is asked, or settled by something you said.
 
 After that there is nothing to learn. You talk, and it keeps track.
+Setup leaves a short welcome page, `README.md`, at the top of your
+repository, for the day you want a reminder of how.
 
 Where your assistant can run things on a schedule, Centered also looks
 itself over once a day: it mends small slips in how things were kept and
@@ -186,14 +200,15 @@ everywhere. [Support](SUPPORT.md) says what help to expect.
 | Your assistant can | What works |
 |---|---|
 | Install plugins, read and change files, and run commands | Everything, the recommended way. |
-| Read and change files and run commands, but not install plugins | Everything, in a copy of the template. |
-| Read and change files, but not run commands | In a copy of the template, your records are kept. Updates and the daily checkup are left out, and the assistant tells you so. |
-| Only chat, with no way into your copy | Nothing can be kept, so the assistant should say so and stop. |
+| Read and change files and run commands, but not install plugins | Everything but what only a plugin brings, with a clone. |
+| Read Centered's skills and change files in your repository, but not run commands | Your records are kept, by hand. The daily checkup is left out, and the assistant tells you so. |
+| Only chat, or open your repository where Centered is not | Nothing can be kept, so the assistant should say so and stop. |
 
 The plugin tells your assistant where to begin, at the start of every
-conversation. In a copy of the template, some assistants read
-`AGENTS.md` by themselves and find Centered without being told. If
-yours does not, it tells you the one line to begin with.
+conversation. With a clone, the `AGENTS.md` at the top of your
+repository does: most assistants read it by themselves and find
+Centered without being told. If yours does not, begin with "Read
+AGENTS.md".
 [The terms](docs/at-your-own-risk.md#which-assistant-and-which-device)
 say what this means for you.
 
@@ -205,16 +220,24 @@ say what this means for you.
   as a skill of your own that sits on top.
 - **Say how you like things done.** "From now on, always…" is kept beside
   the skill it is about, and no update touches it.
-- **Go straight to a skill** by its name, when you like:
-  `/centered:circle` for a circle in Claude Code, and `/circle` in most
-  other apps. Saying what you want works just as well.
+- **Go straight to a skill** by its name, when you like: with the
+  plugin, `/centered:circle` for a circle in Claude Code, and `/circle`
+  in most other apps. Saying what you want works just as well,
+  everywhere.
 - **Use it from more than one place.** Wherever your assistant can open
-  your copy, on your computer, your phone or in the daily checkup, all
-  of them work on the same copy, through GitHub. With the plugin, add it
-  in each app you use. You are never asked to save, commit or push.
-- **Leave.** Your copy is one repository. Delete it, and remove the
-  plugin from your app, and it is gone; a copy of the template installs
-  nothing anywhere else. If the daily checkup was set up, that is one
+  your repository, on your computer, your phone or in the daily
+  checkup, all of them work on the same records, through GitHub.
+  Centered has to be in each place too: add the plugin in each app you
+  use, or keep a clone on each computer. You are never asked to save,
+  commit or push.
+- **Keep other things beside it.** Notes, a journal, anything you like
+  can live in the same repository. Centered keeps to its own folder,
+  and what is yours is saved when you say so.
+- **Leave.** What Centered kept for you is in your own repository.
+  Delete the repository, and remove the plugin from your app or delete
+  the clone, and it is gone. To keep the repository for other things,
+  delete its `.centered` folder instead: the repository's history still
+  holds your records then. If the daily checkup was set up, that is one
   scheduled task in your assistant app: say "stop checking by
   yourself", or remove it there.
 
@@ -230,9 +253,9 @@ You can also support the work on
 ## How it works
 
 Centered is made of skills: small folders of instructions that an
-assistant picks up when what you are doing calls for them. The plugin
-carries every published skill, or a copy of the template holds them
-itself, and each stays out of the way until it is needed.
+assistant picks up when what you are doing calls for them. The plugin,
+or a clone, carries every published skill, and each stays out of the
+way until it is needed.
 [How Centered works](docs/how-centered-works.md) explains the whole
 design for anyone who wants the details.
 
