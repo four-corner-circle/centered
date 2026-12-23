@@ -6,10 +6,16 @@ people who make Centered, and what happens to it when it arrives. The
 first half is about a person's copy. The second half is for whoever
 looks after this repository.
 
-There is one place for all of it: the
+What a person sends arrives in one place: the
 [issues of this repository](https://github.com/four-corner-circle/centered/issues).
 Faults, ideas, comments and changes offered to a published skill all
 arrive there.
+
+A question, or an idea someone wants to talk over first, goes in
+[Discussions](https://github.com/four-corner-circle/centered/discussions)
+instead. A post there is talk: nothing is taken from it into Centered,
+and when an idea is ready, the person who had it opens an issue.
+[`CONTRIBUTING.md`](../CONTRIBUTING.md) says where each thing goes.
 
 Centered is in pre-release, and this repository is public: anyone can
 read what arrives here. Every issue is written with that in mind.
@@ -299,6 +305,21 @@ group.
    `last-circle`) are decided by a person at Four-Corner Circle every
    time: what goes into the method is theirs to choose. A skill of a
    person's own is never taken in as a new method skill.
+
+### A post in Discussions
+
+A post in
+[Discussions](https://github.com/four-corner-circle/centered/discussions)
+is talk. Nothing is taken from it into Centered: not its words, and not
+a change made from it. When an idea there is ready, the person who had
+it is asked to open an issue, and the
+[contributor agreement](contributor-agreement.md) applies to that
+issue.
+
+The arrival check does not read Discussions. Each page that sends
+people there asks them to leave out anything from their records, and
+whoever reads a post reads it for leaks too, as in step 1. Something
+private in a post is taken down as step 2 says.
 
 ### Labels
 
