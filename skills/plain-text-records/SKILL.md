@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.10.5"
+  version: "1.11.0"
   centered-type: core
 ---
 
@@ -318,7 +318,7 @@ are. It does not add states.
 
 ## Sample records
 
-Centered comes with a small set of invented records, in
+Centered comes with a small set of invented records, in the plugin's
 `records-sample/`, so that a person can explore before any of it is
 about them. Nobody in them is real. Trying Centered copies them into
 `records/`. They are only there in a copy that is not set up yet: setup
@@ -366,7 +366,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.10.5
+Skill: plain-text-records 1.11.0
 
 Rowan E. Hale, assisted by EF
 ```
@@ -394,9 +394,7 @@ Rowan E. Hale, assisted by EF
   their place. An older commit that lacks ours stays as it is: its skill
   is simply not known.
 - Stage only the files you changed, by path. `git add -A` sweeps in
-  whatever else happens to be lying around, so use it only where a
-  skill's steps give it for a change of their own, as the move to the
-  plugin does.
+  whatever else happens to be lying around.
 - After committing, send it on as "Keeping in step" says below. Never
   ask the person whether to commit or to push. Both are part of saving.
 - Never rewrite history: no amending, rebasing or force-pushing. Fix a
@@ -486,9 +484,10 @@ hearing what it means.
   such as a name gone empty or a field dropped, put that right first. A
   record that loses something quietly is the worst thing that can happen
   here.
-- **Skills are not records.** Never change a file under `skills/` unless
-  `manifest.json` lists that skill as `user`. Every other skill is
-  read-only in a copy and changes only by update. What the person wants
-  different goes in a skill of their own, which `skill-maker` writes.
+- **Skills are not records.** The skills under `skills/` in a copy are
+  the person's own, and `manifest.json` lists each as `user`. Centered's
+  are in the plugin, and change only when the app updates it: never
+  change a file there. What the person wants different goes in a skill
+  of their own, which `skill-maker` writes.
 - A commit's date is when something was *recorded*, not when it happened.
   For when it happened, use `at` and the dates inside the records.

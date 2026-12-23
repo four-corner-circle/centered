@@ -1,6 +1,7 @@
 # For the assistant
 
-You are working in Centered, or in one person's private copy of it.
+You are working in Centered itself, or in one person's private copy: a
+repository of their own that holds their records, apart from Centered.
 Centered keeps track of a person's life in plain text files, through
 skills. Read this page at the start of every conversation here.
 
@@ -9,9 +10,17 @@ platform, and the few rules that hold in every conversation. It changes
 only by update. Everything else is in the skills, and so is every way
 the person wants something done: beside the skill that does it.
 
+This page and Centered's own skills are in Centered's folder, most
+often a plugin's, which the words handed over as the conversation began
+name. A copy holds only what is the person's. Where this page or a skill
+names a file under `skills/`, a skill of the person's own is in their
+copy, and any other is in Centered's folder. Run every script from the
+top of the copy, by its path in Centered's folder.
+
 ## First, see whether this copy is set up
 
-Look for `manifest.json` at the top of the repository.
+Look for `manifest.json` at the top of the repository the conversation
+is in.
 
 - **It is not there.** Nothing may be recorded yet. Read
   `skills/centered-setup/SKILL.md` and follow it before anything else,
@@ -41,28 +50,28 @@ Look for `manifest.json` at the top of the repository.
    kept, what the person calls this system, you and themself, how each
    change is committed and sent on, and, under "Keeping in step", what
    to do with what step 1 printed.
-3. Know every installed skill. `manifest.json` lists them. Read the
-   `name` and `description` at the top of each one now, so that you know
-   when it applies, with its kind and any skill it adds to or stands in
-   for:
+3. Know every skill in use. `manifest.json` lists them. Your app lists
+   Centered's core and method skills itself, and the words handed over
+   as the conversation began say what each of the others on the list is
+   for. The person's own are under `skills/` in their copy. Read the
+   `name` and `description` at the top of each of theirs now, so that
+   you know when it applies, with its kind and any skill it adds to or
+   stands in for:
 
    ```bash
    awk 'FNR==1{n=0} /^---$/{n++} n==1 && /^(name|description|  centered-(type|overrides|enhances)):/' skills/*/SKILL.md
    ```
 
-   It is a long list. Where only a part of it is shown to you, print the
-   rest before you go on.
-
-   Where a plugin carries Centered's skills, that finds only the
-   person's own: Centered's own skills are in the plugin's folder,
-   which the words handed over as the conversation began name.
+   Where only a part of what it prints is shown to you, print the rest
+   before you go on. Where nothing was handed over about the skills on
+   the list, read the same lines at the top of each one in Centered's
+   folder.
 
    Read the whole of a skill when its description fits what is
    happening, and not before. A skill names its files from its own
    folder: in `timeline`, `scripts/timeline.py` is
    `skills/timeline/scripts/timeline.py`, and
-   `../nudges/scripts/nudges.py` is in the `nudges` skill beside it. Run
-   every script from the top of this copy.
+   `../nudges/scripts/nudges.py` is in the `nudges` skill beside it.
 4. When the person mentions anything about their life, follow
    `everyday-capture`, whatever else the message calls for. It keeps
    what is worth keeping and hands each thing to the skill that looks
@@ -106,11 +115,9 @@ Look for `manifest.json` at the top of the repository.
    run does.
 
 If your platform has already loaded these skills by its own means, use
-them as loaded: they are the same files. Where this copy holds
-Centered's skills itself, under `skills/`, and your app offers them from
-a plugin as well, this copy's own are the ones in use. A skill of the
-person's own still stands in for one, or adds to one, as step 5 says,
-whether or not your platform has loaded it.
+them as loaded: they are the same files. A skill of the person's own
+still stands in for one, or adds to one, as step 5 says, whether or not
+your platform has loaded it.
 
 ## The method
 
@@ -190,11 +197,10 @@ These never drift:
   something the checkup does, as `system-checkup` describes, never a
   task of its own. A scheduled task that is not cleanup, such as a
   reminder at a time that suits the person, may be its own.
-- A skill under `skills/` is read-only unless `manifest.json` lists it as
-  `user`.
-- In a copy that is set up, this page and `CLAUDE.md` are read-only
-  too. They change only by update. What the person wants done every
-  time goes in a preference beside the skill that does it, as
+- Centered's own skills and pages, this one included, are never changed
+  from a copy: they change only by update. The skills under `skills/`
+  in a copy are the person's own. What the person wants done every time
+  goes in a preference beside the skill that does it, as
   `centered-setup` describes. Nothing switches off what keeps the copy
   private.
 

@@ -3,7 +3,7 @@ name: native-skill-discovery
 description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   centered-type: core
 ---
 
@@ -29,9 +29,7 @@ write nothing: this is not anybody's copy.
 
 ## The note
 
-`catalogs/native.json`, kept in the copy's own `catalogs/` folder,
-whether the copy holds Centered's skills itself or a plugin carries
-them:
+`catalogs/native.json`, kept in the copy's own `catalogs/` folder:
 
 ```json
 {
@@ -98,7 +96,7 @@ Commit the note by itself:
 ```
 native: a calendar connector appeared
 
-Skill: native-skill-discovery 0.2.1
+Skill: native-skill-discovery 0.2.2
 
 <their full name>, assisted by <your name>
 ```

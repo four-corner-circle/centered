@@ -137,15 +137,15 @@ Say nothing to the person.
 
 ## `took_remote`
 
-Things that come from Centered took the version on the copy's main
-branch: a published skill, a list of available skills, `settings.md`,
-one of the first pages. When it was another place's own branch that was
-brought in (`also_from`), that is the version this place already had.
-`manifest.json` keeps every skill either place lists. Nothing to say.
+What Centered keeps for the copy took the version on the copy's main
+branch: `settings.md`, or a list kept under `catalogs/`. When it was
+another place's own branch that was brought in (`also_from`), that is
+the version this place already had. `manifest.json` keeps every skill
+either place lists. Nothing to say.
 
-If a skill or `manifest.json` is listed, follow `skill-updates` at this
+If `manifest.json` is listed, follow `skill-updates` at this
 conversation's quiet moment as usual. Its check puts right anything
-that is out of step with what is installed. If `settings.md` is
+that is out of step with what the plugin carries. If `settings.md` is
 listed and this conversation changed a setting, look at whether that
 setting still stands, and set it again if not.
 

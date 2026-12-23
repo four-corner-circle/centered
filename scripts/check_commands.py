@@ -11,10 +11,9 @@ name, in copies made up for the purpose.
 
     check_commands.py [--validator PATH] [--github]
 
-In a copy that holds Centered's skills, every skill on its list has a
-command. Beside the plugin, only the interest and shared skills on the list
-have one, and the person's own skills: the app lists the plugin's core and
-method skills itself. A copy of the person's own answers to the name of the
+Only the interest and shared skills on a copy's list have a command, and
+the person's own skills: the app lists the plugin's core and method skills
+itself. A copy of the person's own answers to the name of the
 skill it stands in for, when that one has a command. A preference has none,
 and nor has a skill meant to stand in for one of the skills that are only
 ever used as published. Every file reads as YAML at its top and leads to the
@@ -27,8 +26,10 @@ the list, the command that skill already has is left exactly as it is,
 whether the commands are written again or a skill of the person's own is
 registered. An interest skill whose page the plugin lacks cannot be added
 there, and nothing is written; one whose page it carries is added.
-Beside the plugin, the list of what else is published stays short enough to
-be shown whole: an assistant's tool may show it 30,000 characters and no more.
+The list of what else is published stays short enough to be shown whole: an
+assistant's tool may show it 30,000 characters and no more. A list of skills
+that names no plugin, from a copy that held Centered's skills itself, is
+refused in one line, and nothing is written.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -97,22 +98,20 @@ def top_of(text: str) -> dict:
     return said if isinstance(said, dict) else {}
 
 
-def make(base: Path, beside: bool, catalog: dict) -> Path:
-    """A copy made up for the purpose: one that holds Centered's skills, or
-    one beside the plugin that lists only its core and method skills and the
-    tasks skill. Each holds the person's own skills above."""
-    copy = base / ("beside" if beside else "template")
+def make(base: Path, catalog: dict, plugin: bool = True) -> Path:
+    """A copy made up for the purpose, beside the plugin: its list holds the
+    plugin's core and method skills and the tasks skill, and it holds the
+    person's own skills above. Without plugin, its list names none, as one
+    from a copy that held Centered's skills itself."""
+    copy = base / ("beside" if plugin else "names-no-plugin")
     published = [entry for entry in catalog["skills"]
-                 if not beside or entry["type"] in ("core", "method") or entry["name"] == "tasks"]
-    for entry in published if not beside else []:
-        (copy / "skills" / entry["name"]).mkdir(parents=True)
-        (copy / "skills" / entry["name"] / "SKILL.md").write_bytes((SKILLS / entry["name"] / "SKILL.md").read_bytes())
+                 if entry["type"] in ("core", "method") or entry["name"] == "tasks"]
     for name, top in OWN.items():
         (copy / "skills" / name).mkdir(parents=True)
         (copy / "skills" / name / "SKILL.md").write_text(f"---\nname: {name}\n{top}---\n\n# {name}\n", encoding="utf-8")
     manifest = {
         "manifest_version": "1",
-        **({"plugin": {"name": "centered", "source": catalog.get("repository")}} if beside else {}),
+        **({"plugin": {"name": "centered", "source": catalog.get("repository")}} if plugin else {}),
         "skills": sorted([{key: entry[key] for key in ("name", "type", "version", "digest")} for entry in published]
                          + [{"name": name, "type": "user", "version": "0.1.0", "source": "local"} for name in OWN],
                          key=lambda entry: entry["name"]),
@@ -194,6 +193,23 @@ def check_copy(sync, copy: Path, expected: dict[str, str], validator: str | None
 
 def run(script: Path, copy: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, str(script), *args], cwd=copy, capture_output=True, text=True)
+
+
+def check_names_no_plugin(base: Path, catalog: dict) -> None:
+    """A list of skills that names no plugin is from a copy that held
+    Centered's skills itself. Every action refuses it in one line, and
+    writes nothing."""
+    copy = make(base, catalog, plugin=False)
+    before = {path.relative_to(copy).as_posix(): path.read_bytes() for path in copy.rglob("*") if path.is_file()}
+    for action in (["list"], ["check"], ["update"], ["commands"], ["add", "tasks"], ["remove", "tasks"]):
+        done = run(SKILLS / "skill-updates" / "scripts" / "skill_sync.py", copy, *action)
+        said = done.stderr.strip()
+        after = {path.relative_to(copy).as_posix(): path.read_bytes() for path in copy.rglob("*") if path.is_file()}
+        if done.returncode != 1 or done.stdout.strip() or after != before:
+            fault(f"names no plugin: {' '.join(action)} was not refused with nothing written "
+                  f"(exit code {done.returncode})")
+        if len(said.splitlines()) != 1 or "names no plugin" not in said or "Nothing was changed" not in said:
+            fault(f"names no plugin: {' '.join(action)} did not say so in one line: {said!r}")
 
 
 def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
@@ -300,23 +316,20 @@ def main() -> int:
             or names["people"] not in ("core", "method"):
         fault("the made-up copies need tasks as an interest or shared skill, and people and outbox in the core")
     else:
-        # Every skill on the list, and theirs in place of the two they stand in for.
-        template = {name: name for name in names}
-        template.update({"tasks": "tasks-user", "people": "people-user", "sourdough-bakes-user": "sourdough-bakes-user"})
         # The plugin's core and method skills are the app's to list: tasks, and theirs.
         beside = {"tasks": "tasks-user", "people-user": "people-user", "sourdough-bakes-user": "sourdough-bakes-user"}
         with tempfile.TemporaryDirectory() as base:
-            check_copy(sync, make(Path(base), False, catalog), template, args.validator)
-            copy = make(Path(base), True, catalog)
+            copy = make(Path(base), catalog)
             check_copy(sync, copy, beside, args.validator)
             listed = run(SKILLS / "skill-updates" / "scripts" / "skill_sync.py", copy, "list").stdout
             if not 0 < len(listed) < SHOWN or not all(name in listed for name in names):
-                fault(f"beside the plugin, the list of skills is {len(listed)} characters, or lacks one")
+                fault(f"the list of skills is {len(listed)} characters, or lacks one")
+            check_names_no_plugin(Path(base), catalog)
             check_page_not_carried(sync, Path(base), catalog)
     for text in faults:
         print(f"::error::{text}" if args.github else text)
     if not faults:
-        print("Each skill can be called by its name, in both shapes of a copy.")
+        print("Each skill can be called by its name.")
     return 1 if faults else 0
 
 

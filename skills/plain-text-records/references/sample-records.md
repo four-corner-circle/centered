@@ -1,11 +1,11 @@
 # Sample records
 
-Centered comes with a small set of invented records, in
+Centered comes with a small set of invented records, in the plugin's
 `records-sample/`. Each is marked: `sample: true` in a thing's
 frontmatter, `"sample": true` on a log or word line. They are there so
 that a person can explore before they set up. Trying Centered copies
-them into `records/`, where the skills read them and git leaves them
-out, and setup removes every one of them.
+them into `records/`, where the skills read them and nothing commits
+them, and setup removes every one of them.
 
 ## Before the copy is set up
 
@@ -24,8 +24,7 @@ Only a record marked as a sample is invented; anything else is theirs.
 
 ## When the copy is set up
 
-`setup_copy.py start` removes `records-sample/` and every sample in
-`records/` in the same step that makes the copy theirs, and keeps
-anything else in `records/` as theirs. The history keeps the samples.
-Nothing needs saying about it unless the person was exploring first,
-and then a clause is enough.
+`setup_copy.py start` removes every sample in `records/` in the same
+step that makes the copy theirs, and keeps anything else in `records/`
+as theirs. Nothing needs saying about it unless the person was
+exploring first, and then a clause is enough.

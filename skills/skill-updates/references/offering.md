@@ -23,9 +23,7 @@ a change or a whole skill:
    Centered publishes, written apart from it, is offered as a change to
    Centered's as it is now.
    Tell the person in a line only when it means their idea is already
-   in Centered, or waiting there. With updates turned off, a copy behind
-   Centered is still offered, against the version they have, and the
-   offer says which.
+   in Centered, or waiting there.
 
 ```bash
 python3 scripts/skill_sync.py offer tasks --why "A task with no day should sort after the ones that have one."

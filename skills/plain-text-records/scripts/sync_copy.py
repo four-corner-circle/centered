@@ -79,23 +79,20 @@ Bringing together never rewrites history, and nothing is ever forced.
         place gave it one, and in the folder's new place where one place
         renamed the folder and the other added to it;
       * manifest.json keeps every skill either place lists;
-      * anything else that comes from Centered (a published skill, a
-        list of available skills, settings.md, AGENTS.md and
-        CLAUDE.md) takes the remote's version.
+      * settings.md, and a list kept under catalogs/, takes the remote's
+        version.
     No file is ever left holding conflict markers. When what is brought in
     is another place's own branch, "the remote's version" above is the one
     already here instead: this place holds the copy's main line by then,
-    and a branch that waited beside it does not put that line's skills,
-    pages or choices back to what they were.
+    and a branch that waited beside it does not put that line's lists
+    or choices back to what they were.
 
 Nothing is fetched or sent when the copy was set up with no remote and
 has one now ("look_again"): where the copy lives has changed, and that
 is looked at before anything else. Nothing is merged while files here are
 changed and not committed; they are listed and left alone, and what is
 committed here goes to this place's own branch meanwhile, where the remote
-takes it as it stands. "pull" ends by making the published skills and
-pages read-only again, since git does not carry that from one place to
-another.
+takes it as it stands.
 
 A place may be on no branch at all, where an app checked out a commit by
 itself. It is kept in step like any other: what the main branch has is
@@ -167,7 +164,6 @@ import sys
 import zoneinfo
 from pathlib import Path
 
-PUBLISHED_TYPES = {"core", "method", "interest", "shared"}
 # An address on GitHub: github.com as the host, not the tail of another host's name.
 GITHUB = re.compile(r"(?:^|[/@.])github\.com[:/]", re.IGNORECASE)
 # What a new repository may start with, before a copy is kept in it.
@@ -183,8 +179,7 @@ NO_LIST = ("This copy's manifest.json is lost or does not read as its list of sk
 PLAINLY = {"LC_ALL": "C"}
 # What git says when a file or a folder here that is not committed is in the way of a merge.
 IN_THE_WAY = re.compile(r"would be overwritten by merge|would be removed by merge|would lose untracked files")
-PAGES = ("AGENTS.md", "CLAUDE.md")
-SHOWN_PAGES = (*PAGES, "AGENTS-user.md")
+SHOWN_PAGES = ("AGENTS.md", "CLAUDE.md", "AGENTS-user.md")
 
 
 class GitFailed(Exception):
@@ -332,9 +327,8 @@ def stage(copy: Path, number: int, path: str) -> bytes | None:
 
 
 def put(target: Path, data: bytes | str) -> None:
-    """Write a file where it belongs, over one that is read-only too, as a
-    published skill's files are in a copy that holds them. It is left as
-    it was found: read-only again."""
+    """Write a file where it belongs, over one that is read-only too. It is
+    left as it was found: read-only again."""
     target.parent.mkdir(parents=True, exist_ok=True)
     mode = target.stat().st_mode if target.exists() else None
     if mode is not None and not mode & stat.S_IWUSR:
@@ -448,24 +442,19 @@ def join_manifest(here: bytes, there: bytes) -> str | None:
     extra = [e for e in ours.get("skills", []) if isinstance(e, dict) and e.get("name") not in listed]
     theirs["skills"] = sorted([*theirs.get("skills", []), *extra], key=lambda e: str(e.get("name")))
     # Skills the person had removed, in either place. If one is also listed as
-    # installed now, the next update settles it by whether its folder is there.
+    # installed now, the next update settles it.
     removed = {n for side in (ours, theirs) for n in side.get("removed", []) if isinstance(n, str)}
     if removed:
         theirs["removed"] = sorted(removed)
     return json.dumps(theirs, indent=2, ensure_ascii=False) + "\n"
 
 
-def from_centered(path: str, published: set[str], pages: set[str]) -> bool:
-    """Whether a path holds something that comes from Centered, not the
-    person's own. A first page is Centered's where the copy's manifest
-    lists it: where a plugin carries the skills it lists none, and an
-    AGENTS.md or CLAUDE.md in the copy is then the person's."""
-    parts = Path(path).parts
-    if path in pages or path in {"settings.md", "manifest.json"} or parts[0] == "catalogs":
-        return True
-    if parts[0] == "skills":
-        return len(parts) < 3 or parts[1] in published
-    return False
+def from_centered(path: str) -> bool:
+    """Whether a path holds something Centered keeps for the copy, not a
+    record or a page of the person's own: its choices, its list of skills,
+    and a list kept under catalogs/. The plugin carries Centered's skills,
+    so every skill in a copy is the person's."""
+    return path in {"settings.md", "manifest.json"} or Path(path).parts[0] == "catalogs"
 
 
 def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
@@ -479,26 +468,17 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
     # A name is taken as the system holds it, so that one that is not UTF-8 comes back to git as it was.
     listed = git(copy, "diff", "--name-only", "--diff-filter=U", "-z").stdout
     unmerged = [os.fsdecode(name) for name in listed.split(b"\0") if name]
-    stands = 2 if keep_here else 3
-    manifest = read_json(stage(copy, stands, "manifest.json"), None) or read_json(
-        (copy / "manifest.json").read_bytes(), {})
-    if not isinstance(manifest, dict):
-        manifest = {}
-    published = {
-        e.get("name") for e in manifest.get("skills", []) if isinstance(e, dict) and e.get("type") in PUBLISHED_TYPES
-    }
-    pages = {str(e.get("path")) for e in manifest.get("pages", []) if isinstance(e, dict)}
     for path in unmerged:
         # "there" is the version that stands, and "here" the other one.
         base, here, there = (stage(copy, number, path) for number in ((1, 3, 2) if keep_here else (1, 2, 3)))
         target = copy / path
         if here is None or there is None:
             only = here if there is None else there
-            if from_centered(path, published, pages) and there is not None:
+            if from_centered(path) and there is not None:
                 put(target, there)
                 git(copy, "add", "--", path)
                 result["took_remote"].append(path)
-            elif only is not None and base is None and not from_centered(path, published, pages):
+            elif only is not None and base is None and not from_centered(path):
                 # Not a removal: neither place had this before under this
                 # name. One of them renamed a file or a folder, and git could
                 # put it in one place only: under the name that place gave it,
@@ -526,7 +506,7 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
         if path == "manifest.json" and (joined := join_manifest(here, there)) is not None:
             put(target, joined)
             result["took_remote"].append(path)
-        elif from_centered(path, published, pages):
+        elif from_centered(path):
             put(target, there)
             result["took_remote"].append(path)
         elif path.endswith(".jsonl"):
@@ -699,30 +679,6 @@ def left_under_way(copy: Path) -> None:
         return
     git(copy, "merge", "--abort", check=False)
     git(copy, "merge", "--quit", check=False)
-
-
-def protect(copy: Path) -> None:
-    """Make what comes from Centered read-only again.
-
-    Git does not carry that from place to place, so a file another place
-    saved arrives here writable.
-    """
-    try:
-        manifest = read_json((copy / "manifest.json").read_bytes(), {})
-    except OSError:
-        return  # what was brought in took the file away: the next look says this is no copy
-    if not isinstance(manifest, dict):
-        return
-    files = [copy / str(e.get("path")) for e in manifest.get("pages") or [] if isinstance(e, dict)]
-    for entry in manifest.get("skills") or []:
-        if isinstance(entry, dict) and entry.get("type") in PUBLISHED_TYPES:
-            files += (copy / "skills" / str(entry.get("name"))).rglob("*")
-    for path in files:
-        try:
-            if path.is_file() and not path.is_symlink():
-                path.chmod(path.stat().st_mode & ~0o222)
-        except OSError:
-            pass
 
 
 def brought_in(copy: Path, before: str, after: str) -> dict:
@@ -1135,8 +1091,6 @@ def main() -> int:
         print(error, file=sys.stderr)
         return 2
 
-    if args.action == "pull":
-        protect(copy)
     try:
         print(json.dumps({**result, **edited}, indent=2, ensure_ascii=False))
     except UnicodeEncodeError:
