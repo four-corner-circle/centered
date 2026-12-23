@@ -16,11 +16,21 @@ page when this folder is not that place:
   keeps the whole of it in step on its main branch, and whoever can
   read it can read their records.
 
-Never set up or try it here. If they came for something else, help
-with that and say nothing about setting up. Otherwise say so in two or
-three calm sentences: Centered keeps their records in a private
-repository of their own; nothing has been kept yet; and you can set
-that up with them now. Then:
+Never set up here. If they came for something else, help with that
+and say nothing about setting up. Otherwise say so in two or three
+calm sentences: Centered keeps their records in a private repository
+of their own; nothing has been kept yet; and you can set that up with
+them now.
+
+Trying it first is another matter. A folder that is only in no
+repository yet, or in one kept nowhere else, is a fine place to look
+round, since nothing of theirs is written: say in the same reply that
+they can look round first with made-up sample data, by saying "just
+let me try it", and follow "Trying it first" in `SKILL.md` if they do.
+Never try it in a folder that holds Centered itself, or in a
+repository other people work in.
+
+To set up:
 
 1. **The repository.** If you can make one on their GitHub, through your
    platform's GitHub connection or the `gh` command, offer to, once:
@@ -32,8 +42,9 @@ that up with them now. Then:
    else. Then ask for its address. A private repository somewhere other
    than GitHub can do as well, but say what "Away from GitHub" in
    `SKILL.md` says, and give `hand-over` `--away-said` in step 5.
-2. **The folder.** An empty folder can be the one: run `git init -b main`
-   and `git remote add origin ADDRESS` there. Otherwise clone the
+2. **The folder.** An empty folder can be the one, and so can one that
+   holds only what trying put there: run `git init -b main` and
+   `git remote add origin ADDRESS` there. Otherwise clone the
    repository into a new folder named after it, beside the person's other
    folders, and work in that folder from now on: run every script from
    it, and in step 5 tell `hand-over` where it is, with `--folder-in`.

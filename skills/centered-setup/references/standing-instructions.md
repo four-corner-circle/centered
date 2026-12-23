@@ -12,8 +12,8 @@ at the moment it applies.
 | How you work with them in general: tone, language, how you greet them, how you write dates, what to leave out | A preference beside `plain-text-records`: `plain-text-records-user-pref`. That skill is read at the start of every conversation, so its preference is too. |
 
 Never write an instruction into a published skill or one of Centered's
-own pages: they come with the plugin, and the app replaces them when it
-updates.
+own pages: they are Centered's, and are replaced whenever it is
+updated.
 
 A preference is made as `skill-maker` describes under "A preference: a
 small skill that adds to it", one line for each instruction, in their

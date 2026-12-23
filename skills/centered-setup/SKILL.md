@@ -1,9 +1,9 @@
 ---
 name: centered-setup
-description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
+description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's copy, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.35.1"
+  version: "0.35.2"
   centered-type: core
 ---
 
@@ -18,14 +18,15 @@ A person's copy holds only their own files: their records, their
 settings, `manifest.json` and any skills of their own. All of it is in
 one hidden folder, `.centered`, at the top of a private repository of
 theirs, and every file this page names in a copy is in that folder.
-Centered's skills stay in the plugin. Whatever else the repository
-holds is the person's own, and is left as it is.
+Centered's skills stay where Centered is, in the plugin or in a clone
+of its repository. Whatever else the repository holds is the person's
+own, and is left as it is.
 
 Until setup is finished, write no records: nothing private goes into a
 place that has not been checked. The invented sample records, in
-`records-sample/` at the top of the plugin, can be explored before
-then, as "Trying it first" says. Setup keeps anything already in
-`records/` as the person's.
+`records-sample/` at the top of Centered's folder, can be explored
+before then, as "Trying it first" says. Setup keeps anything already
+in `records/` as the person's.
 
 You need to read and change files in the folder the person opened. If
 you cannot, change nothing and tell the person that Centered needs an
@@ -57,7 +58,7 @@ the person's, and step 2 says once that they stay theirs. Act on `kind`:
 
 | `kind` | What it means | What to do |
 |---|---|---|
-| `local-only` | The folder is in no repository, or in one that is kept nowhere else. | Stop. Records start in a private repository: [a repository of their own](references/a-repository-of-their-own.md) says how to make one with them. |
+| `local-only` | The folder is in no repository, or in one that is kept nowhere else. | Stop. Records start in a private repository: [a repository of their own](references/a-repository-of-their-own.md) says how to make one with them, and that they can look round first. |
 | `private` | A private repository on GitHub. | Go on. |
 | `reference` | This is Centered itself, not a copy. | Stop. Explain how to make a copy (below). |
 | `fork` | A fork of Centered. A fork of a public repository is public and cannot be made private. | Stop. Explain how to make a copy instead. |
@@ -68,9 +69,10 @@ the person's, and step 2 says once that they stay theirs. Act on `kind`:
 that nothing has been saved, and the one thing to do next. No alarm and no
 blame. Forking is what most people would try first.
 
-**Making a copy.** Their assistant's app installs Centered as a plugin,
-as `README.md` describes, and their records go in a private repository
-of their own, which you can make with them:
+**Making a copy.** Centered stays where it is, as the tool: a plugin
+their assistant's app installs, or a clone of its repository on their
+computer, as `README.md` describes. Their records go in a private
+repository of their own, which you can make with them:
 [a repository of their own](references/a-repository-of-their-own.md)
 says how. They can give it whatever name they would like their system
 to have. Records are never kept in Centered's own repository, in a
@@ -222,9 +224,10 @@ hurry, and not to save a question. "I agree" answers none of them.
 - **Ask nothing else.** No goals, no tour, no file names, no git, no
   "manifest". Everything else is learned as they use it, and each extra
   question is a reason to put this off.
-- **Updates are not a question.** The app brings Centered's updates
-  with the plugin, and its settings for the plugin say when: nothing in
-  the copy can hold them back or let them in. If they say anything
+- **Updates are not a question.** They come with Centered itself: the
+  app brings them with the plugin, when its settings for the plugin
+  say, and a clone is brought up to date by the person. Nothing in the
+  copy can hold them back or let them in. If they say anything
   about updates during setup, a choice or a question, step 5 tells
   them where that is set.
 - **Where the repository holds other things**, the first message says
@@ -277,7 +280,8 @@ and writes in it:
 - `settings.md`: the four names, their time zone when it was plain,
   and the person's choices, each under the question it answers, in
   plain words they can read and change. It says where updates come
-  from, in place of a choice about them.
+  from, in place of a choice about them, in words written for the
+  plugin.
 - Their own record in people (`to_me: [myself]`), if they gave a name.
 
 Where git was told to leave that folder out, by a rule of theirs such
@@ -316,7 +320,7 @@ every commit in the copy from now on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.35.1
+Skill: centered-setup 0.35.2
 
 <their full name>, assisted by <your name>
 ```
@@ -370,7 +374,7 @@ Two things, straight after the setup commit and before you hand over.
 Work from the copy's folder from here on, as `then` said: `copy` names
 it, and every script and every git command is run there. Neither is a
 question. Nothing else comes before the hand-over: what
-the plugin's `AGENTS.md` has a set-up copy do once in a conversation
+Centered's `AGENTS.md` has a set-up copy do once in a conversation
 waits for a quiet moment after it.
 
 **Look at where you are running.** Follow the `native-skill-discovery`
@@ -408,16 +412,20 @@ may follow it.
 > This folder, "my-harbor", is where your records are kept, and it's
 > the one to open me in from now on.
 
-The plugin gives an assistant what it needs at the start of a
-conversation, so nothing goes in the copy for that: the person only
-needs to know which folder to open. The script reads the copy for
-nearly all of it. Tell it only what it cannot know:
+An assistant is led to Centered at the start of a conversation, by the
+plugin or by the `AGENTS.md` that step 3 put at the top of their
+repository: the person only needs to know which folder to open. The
+script reads the copy for nearly all of it. Tell it only what it cannot
+know:
 
 - `--folder-in "your Documents folder"`: you made the folder in this
   conversation, somewhere other than where the conversation began. Say
   where it is in a few words from your side that fit after "in".
 - `--about-updates`: they said something about updates during setup, a
-  choice or a question. It then tells them where that is set.
+  choice or a question. It then tells them where that is set, in
+  words written for the plugin. With a clone in the plugin's place,
+  leave it out, and after what the script printed say what
+  `skill-updates` has for a clone under "Turning updates on or off".
 - `--kept "Maya's birthday"`: something the person has already told you
   to keep. Keep it first, as `everyday-capture` says, then name it in a
   few words from your side that fit after "I've got": their "my mum's
@@ -446,7 +454,9 @@ anything. They explore with the sample records, nothing of theirs is
 kept, and you say what you would have kept. Read
 [references/trying-it-first.md](references/trying-it-first.md) when they
 ask to try it first, and in every conversation where `trying.md` is at
-the top of the copy and `manifest.json` is not.
+the top of the copy and `manifest.json` is not. It takes no agreement
+and no repository, so it does not wait for step 1 to find a safe
+place.
 
 ## A copy set up before this was asked
 
