@@ -19,8 +19,8 @@ What it looks for in a title and a body, with the same patterns a copy
 uses before it sends anything (skills/privacy-guard/scripts/private_check.py):
 
     email      an email address, other than Four-Corner Circle's own. The
-               SSH address of a git remote is not one: the word git, an at
-               sign and a host, with a path after it.
+               SSH address of a git remote is not one: the word git in
+               small letters, an at sign and a host, with a path after it.
     number     a run of seven or more digits: a phone, account or identity
                number. A date written 2026-12-15 is not one.
     address    a house number and a street
@@ -75,10 +75,11 @@ _spec.loader.exec_module(private_check)
 
 OURS = re.compile(r"@fourcornercircle\.com$", re.IGNORECASE)
 # The SSH address of a git remote begins like an email address and is not one: the word git, an at sign and a
-# host, then a colon and a path, as a host gives it for a clone, or the same after "ssh://". Only that much of
-# it is set aside before the search for email addresses. A mailbox called git with no path after it, and a
-# longer name that ends in git, are still read as addresses.
-SSH_REMOTE = re.compile(r"(?<![\w.%+-])git@[A-Za-z0-9.-]+(?=:[\w~./-])|(?<=ssh://)git@[A-Za-z0-9.-]+")
+# host, then a colon and a path, as a host gives it for a clone; or, after "ssh://", the same with a colon or a
+# slash after the host. Only that much of it is set aside before the search for email addresses, and only in
+# small letters. Whatever follows the host has to be there: so a mailbox called git with no path after it, a
+# longer name that ends in git, and an address written where the host should be are still read as addresses.
+SSH_REMOTE = re.compile(r"(?<![\w.%+-])git@[A-Za-z0-9.-]+(?=:[\w~./-])|(?<=ssh://)git@[A-Za-z0-9.-]+(?=[:/])")
 ISO_DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 STREET = re.compile(
     r"\b\d{1,5}[A-Za-z]?,? (?:[A-Z][A-Za-z'.-]+ ){1,3}"

@@ -19,10 +19,12 @@ What is tried:
   long number and a street address;
 - what only looks like one is passed: Four-Corner Circle's own address, a
   date, and the id of an offered skill;
-- the SSH address of a git remote is not taken for an email address,
-  however it is written; while a mailbox called git with no path after
-  it, a longer name that ends in git, and a real address beside a remote
-  are all still found;
+- the SSH address of a git remote is not taken for an email address, as
+  a host gives it for a clone or written after ssh://; while a mailbox
+  called git with no path after it, a longer name that ends in git, and
+  a real address beside a remote, in its path, or where its host should
+  be, are all still found. So is a remote with no path after its host,
+  and one begun with a capital letter: the check holds back when unsure;
 - a new issue or a comment with a private detail in it is held back, and
   one with only the SSH address of a git remote is not.
 
@@ -79,6 +81,11 @@ TEXTS = (
     ("a word that ends in git", "legit@example.org:notes/first.md", {"email": 1}),
     ("an address beside an SSH address", "git@github.com:notes/first.git, from sam.rivera@example.org", {"email": 1}),
     ("an address in the path of an SSH address", "git@example.org:sam.rivera@example.net/first.git", {"email": 1}),
+    ("an address in the path, after ssh://", "ssh://git@example.org/sam.rivera@example.net/first.git", {"email": 1}),
+    ("an address where the host should be, after ssh://", "It is ssh://git@sam.rivera@example.org here.", {"email": 1}),
+    ("an address where the host should be, before a path", "git@sam.rivera@example.org:notes/first.git", {"email": 1}),
+    ("ssh:// and git with no path after the host", "It is ssh://git@example.org and it fails.", {"email": 1}),
+    ("an SSH address begun with a capital letter", "Git@github.com:four-corner-circle/centered.git fails.", {"email": 1}),
 )
 
 
