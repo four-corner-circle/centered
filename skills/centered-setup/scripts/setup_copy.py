@@ -1063,9 +1063,10 @@ def write_setting(root: Path, key: str, value: str) -> bool:
                                              names=names_part({}), time_zone=""), encoding="utf-8")
     text = page.read_text(encoding="utf-8")
     line = f"{key}: {value}".rstrip()
-    found = re.search(rf"^{re.escape(key)}:[ \t]*.*$", text, re.MULTILINE)
-    if found:
-        changed = text[:found.start()] + line + text[found.end():]
+    written = re.compile(rf"^{re.escape(key)}:[ \t]*.*$", re.MULTILINE)
+    if written.search(text):
+        # Every line there is for it: a page changed by hand may have two, and the last is the one that is read.
+        changed = written.sub(lambda _: line, text)
     elif key in LATER_PARTS:
         changed = text.rstrip("\n") + "\n" + re.sub(rf"^{key}:.*$", line, LATER_PARTS[key], flags=re.MULTILINE)
     else:
@@ -1145,7 +1146,10 @@ def check_settings(root: Path) -> dict:
     """Read settings.md the way a person may have left it. Mend what is
     plainly meant, put back what cannot be understood, and say which."""
     page = root / "settings.md"
-    before = settings_lines(run(["git", "show", "HEAD:settings.md"], root)[1])
+    # Asked for from the folder the copy's own folder is in, by its name, as last_committed asks. Git reads a
+    # bare name from the top of the repository. Before a commit it may also be told which repository it is in,
+    # as in a second working folder of one, and it then takes the folder it is run in for that top.
+    before = settings_lines(run(["git", "show", f"HEAD:./{root.name}/settings.md"], root.parent)[1])
     text = page.read_text(encoding="utf-8")
     now = settings_lines(text)
     mended, put_back = [], []
