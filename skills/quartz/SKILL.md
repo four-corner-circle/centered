@@ -3,7 +3,7 @@ name: quartz
 description: "Connects the pieces a person publishes to Quartz, the tool that makes their site: the two settings that keep everything else off it, how a piece reaches it and comes back, and how its page is found. Use whenever they mention Quartz or a site made with it, ask to put a piece on that site or take it down, want a site for their writing and name Quartz, or ask why a piece is not there yet. How the site is set up, where it is hosted and how it looks are left to the people who make Quartz."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: shared
   centered-enhances: writing-publishing
 ---
@@ -11,9 +11,11 @@ metadata:
 # Quartz
 
 Quartz makes a site from a folder of plain text files. Here that folder is
-the repository their writing is in, and the site holds only the pieces
-they have published. Read `writing-publishing` first: a yes for each
-piece, the one look, and the line `publish: true` all stand.
+a repository of its own, where `writing-repository` keeps the pieces that
+are to go out, and the site holds only the ones they have published. It
+is never the repository their records are in. Read `writing-publishing`
+first: a yes for each piece, the one look, and the line `publish: true`
+all stand.
 
 It begins when they say that they use Quartz, or want to, or when the
 repository has its settings in it, `quartz.config.yaml`, and never before.
@@ -52,9 +54,9 @@ plugins:
 Set one up only when they ask for one, as Quartz's own pages say, and add
 nothing of your own. Four things to keep to:
 
-- **Their folders stay as they are.** The repository holds their writing,
-  and no copy of Quartz. Quartz's page on its GitHub Action makes a site
-  from one like that.
+- **Their folders stay as they are.** The repository holds the writing
+  they keep there, and no copy of Quartz. Quartz's page on its GitHub
+  Action makes a site from one like that.
 - **Their repository stays private.** GitHub makes a site from a private
   repository only on a paid plan. Without one, use another of the places on
   Quartz's page about hosting, and let the action hand it the finished pages
