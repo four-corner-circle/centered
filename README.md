@@ -256,6 +256,15 @@ You do not have to be a developer to improve Centered.
 [How to help](docs/how-to-help.md) shows how: you learn a few words, and
 your assistant does most of the work.
 
+A fault, or an idea that is ready, goes in an
+[issue](https://github.com/four-corner-circle/centered/issues).
+A question, or an idea to talk over first, goes in
+[Discussions](https://github.com/four-corner-circle/centered/discussions).
+[`CONTRIBUTING.md`](CONTRIBUTING.md) says where each thing goes, and
+[`SECURITY.md`](SECURITY.md) how to report a security fault privately.
+[`ACCESSIBILITY.md`](ACCESSIBILITY.md) says what has been tried with
+assistive tools, and how to tell us about a barrier.
+
 You can also support the work on
 [Patreon](https://patreon.com/four_corner_circle), or through GitHub
 Sponsors, with the Sponsor button on
