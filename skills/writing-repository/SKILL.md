@@ -1,29 +1,55 @@
 ---
 name: writing-repository
-description: "Adds one thing to the writing skill: the words of a person's pieces can live in a git repository of their own, private and apart from their records, so that they can open and edit them with any tool they like. Use whenever they say they keep or want their writing in a repository, a vault or a folder of its own, name one they have already, ask to move writing out of their records or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository."
+description: "Adds one thing to the writing skill: some of a person's writing can be kept in a git repository of its own, private and apart from the repository their records are in, so that they can let people they choose into it, such as a band into the song lyrics, or publish from it. Use whenever they say they want a kind of writing, or one piece, kept in another repository, a vault or a folder of its own, name one they have already, ask to move writing there or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: interest
   centered-enhances: writing
 ---
 
 # Writing in a repository of its own
 
-This adds one thing to `writing`: where the words are. Read `writing`
-first. Everything there stands, above all whose words are whose.
+This adds one thing to `writing`: some of what they write can be kept
+somewhere other than the top of the repository their records are in.
+Read `writing` first. Everything there stands, above all whose words are
+whose.
 
-It begins when they ask for it, or say yes to the one question that
-`obsidian` asks, and never before. Do not offer it otherwise.
+That repository holds their records too, so letting someone into it lets
+them into everything, and nothing is published from it. A repository of
+its own is for writing that other people are to open: song lyrics that a
+band works on, or the pieces a site is made from.
+
+It begins when they ask for it, or say yes when `writing-publishing`
+asks to move a piece that is to go out, and never before. Do not offer
+it otherwise.
+
+## What is kept there
+
+- **A kind of writing, all of it**, when they say so: "my lyrics go in
+  the band's repository". That is their preference. Keep it in
+  `writing-user-pref`, in their words, as `centered-setup` describes, so
+  that every piece of that kind is kept there from then on, the next new
+  one included.
+- **One piece**, when it is to go out and its kind is kept with the rest
+  of their writing. The others stay where they are, and so does the next
+  new one.
+
+The page of a piece says which, in `words`:
+
+| `words` | Where the file is |
+|---|---|
+| `../Writing/Poems/The Kiln.md` | Beside the copy, with the rest of their writing, as `writing` keeps it. |
+| `poems/the-kiln.md` | In the repository that the folder's `about.md` names, from its top. |
 
 ## What goes where
 
 | In the writing repository | In the records, as before |
 |---|---|
-| The words of each piece, one file each | The page of the piece: its `name`, `state` and `for`, its notes, and `words`, the file its words are in |
+| The words of each piece kept there, one file each | The page of the piece: its `name`, `state` and `for`, its notes, and `words`, the file its words are in |
 | What their own tools want at the top of a page, such as a title or a date | What happened to it, the plans about it, the people in it |
 
-A piece kept there has this page in the records, and no words on it:
+A piece kept there has this page in the records:
 
 ```markdown
 ---
@@ -47,11 +73,12 @@ it should end with the rain
 - **How it is laid out is theirs.** A repository they have already keeps
   its folders, its names and its settings: read how it is arranged, and
   put a new piece where one like it is. Where there is none like it, a
-  folder for that kind of writing is enough.
+  folder for that kind of writing is enough, named as `writing` names
+  one, and the file as well.
 
 ## Which repository
 
-The `about.md` of each folder kept there names it, once:
+The `about.md` of each folder with a piece kept there names it, once:
 
 ```yaml
 repository: https://github.com/rowan-hale/writing
@@ -129,20 +156,26 @@ Two more things it may say, and a look as well:
   here. Try again before the conversation ends, and say so in a sentence
   only when it still waits.
 
-Where the repository cannot be reached, keep what they give you on the
-piece's page in the records, as `writing` does, and move it when it can.
+Where the repository cannot be reached, keep what they give you in the
+notes on the piece's page, in the records, and put it in its file when
+it can.
 
 ## Moving in, and out
 
 - **In**: put `repository` on the folder's `about.md` first, with their
   word that it is private when they gave it, and then look. For each piece
-  they mean, put its words in a file there and save. Then take the words
-  off its page in the records and add `words`. Notes stay where they are.
-- **Out** is the same, the other way, with `repository` and `words` taken
-  off. Nothing is deleted from their repository unless they ask.
+  that is to move, put its file there, as it is, and save. Then take the
+  file out of the repository their records are in with `git rm`, and put
+  `words` right on its page, in one commit. Notes stay where they are.
+- **Out** is the same, the other way: the file comes back to where
+  `writing` keeps that kind, and `words` says so. When no piece of the
+  folder is left there, `repository` comes off its `about.md`, and when
+  they no longer want that kind kept apart, the line comes out of their
+  preference. Nothing is deleted from the other repository unless they
+  ask.
 
-"What did it say before?" is the history of its file there, and before it
-was moved, the history of its page here: `git log -p -- FILE`.
+"What did it say before?" is the history of its file where it is now, and
+before it was moved, of the file it was in then: `git log -p -- FILE`.
 
 ## Gotchas
 
@@ -151,8 +184,10 @@ was moved, the history of its page here: `git log -p -- FILE`.
   there is something to keep.
 - **Other things in it**, such as a site or an app's settings, are not
   writing. Leave them, unless they ask.
-- **Someone else can open it.** When they say that others can, such as an
-  editor or a group, what `writing` says about a gift still holds.
+- **Someone else can open it.** Who is let in is theirs to choose, in the
+  repository's own settings, and nobody is let in that they did not name.
+  When they say that others can open it, such as an editor or a band,
+  what `writing` says about a gift still holds.
 - **On a phone** the way in is talking to you. A conversation in the cloud
   opens the same repository, and what you save there is on their computer
   the next time it is brought up to date.
