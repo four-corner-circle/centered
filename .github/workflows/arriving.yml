@@ -9,7 +9,9 @@
 # arrives. Labels a new issue, marks a new issue or pull request from
 # someone else as not yet read, and holds back any text that looks like it
 # has a phone number, an email address or a street address in it, until a
-# person has read it. See scripts/check_issue.py and docs/issues.md.
+# person has read it. The edit by which one of the people the owners
+# file names puts a held text back is not read. See
+# scripts/check_issue.py and docs/issues.md.
 #
 # This runs as it stands on main and fetches main only. What arrived is
 # somebody else's writing: it is read as text from the event file, never

@@ -38,6 +38,13 @@ When it finds one, with --act:
       or comment is deleted.
     - one comment says so, without repeating what was found
 
+A held text that was a mistake is put back by one of the people the
+owners file names (.github/CODEOWNERS). Their edit of a text that was the
+notice, or of a title that was the held one, says that they have read
+what they saved and that it is fine: the check does not read that edit,
+neither its title nor its text, whatever they hold. Put back by anyone
+else, the text is held again. Every other edit is read as it arrives.
+
 A new issue or pull request gets "not yet read" when it arrives from
 someone else, or from anyone's copy. One that a person the owners file
 names (.github/CODEOWNERS) opened here themselves does not. A new issue
@@ -47,7 +54,8 @@ neither.
 
 Prints one JSON object: "kinds" (which kinds were found and how many,
 never the text itself, because this output is public), and "would" or
-"did" (the labels, and whether the text is held back).
+"did" (the labels, whether the text is held back, and "put_back" when it
+was left alone because one of those people put it back).
 
 Exit codes:
     0  looked, and did or listed what was needed
@@ -129,6 +137,24 @@ def keepers() -> set[str]:
     return {name.lower() for line in lines for name in NAMED.findall(line.split("#", 1)[0])}
 
 
+def put_back(event: dict) -> bool:
+    """Whether one of the people who look after Centered is putting a held text back: an edit of theirs to
+    a text that was the notice until then, or to a title that was the one a held text is given. That edit
+    is their word that they have read what they saved and that it is fine, so nothing in it is searched.
+    GitHub says who made the edit, and what the text was before it."""
+    if event.get("action") != "edited":
+        return False
+    sender, changes = event.get("sender"), event.get("changes")
+    who = sender.get("login") if isinstance(sender, dict) else None
+    if not isinstance(who, str) or who.lower() not in keepers() or not isinstance(changes, dict):
+        return False
+    before = {part: change.get("from") for part, change in changes.items() if isinstance(change, dict)}
+    body, title = before.get("body"), before.get("title")
+    if isinstance(body, str) and body.strip() == NOTICE:
+        return True
+    return event.get("comment") is None and isinstance(title, str) and title.strip() == HELD_TITLE
+
+
 def call(path: str, token: str, body: dict | None = None, method: str | None = None):
     request = urllib.request.Request(
         f"{API}{path}", method=method,
@@ -149,6 +175,8 @@ def plan(event: dict) -> dict:
     add, found = [], {}
     if (event.get("sender") or {}).get("type") == "Bot":
         return {"number": thing.get("number"), "kinds": {}, "labels": [], "hold": None}
+    if put_back(event):
+        return {"number": thing.get("number"), "kinds": {}, "labels": [], "hold": None, "put_back": True}
     if comment is not None:
         if comment.get("body") != NOTICE:
             found = kinds(comment.get("body"))
@@ -204,8 +232,10 @@ def main() -> int:
     except (OSError, TypeError, KeyError, ValueError, urllib.error.URLError) as error:
         print(json.dumps({"error": f"could not look at what arrived: {error}"}))
         return 3
-    print(json.dumps({"number": number, "kinds": todo["kinds"],
-                      "did" if args.act else "would": {"labels": todo["labels"], "held_back": todo["hold"]}}, indent=2))
+    said = {"labels": todo["labels"], "held_back": todo["hold"]}
+    if todo.get("put_back"):
+        said["put_back"] = True
+    print(json.dumps({"number": number, "kinds": todo["kinds"], "did" if args.act else "would": said}, indent=2))
     return 0
 
 

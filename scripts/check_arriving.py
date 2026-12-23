@@ -25,15 +25,22 @@ What is tried:
   a real address beside a remote, in its path, or where its host should
   be, are all still found. So is a remote with no path after its host,
   and one begun with a capital letter: the check holds back when unsure;
-- a new issue or a comment with a private detail in it is held back, and
-  one with only the SSH address of a git remote is not.
+- a new issue or a comment with a private detail in it is held back,
+  whoever wrote it, and one with only the SSH address of a git remote is
+  not;
+- the edit by which one of the people the owners file names puts a held
+  text back is not read: the text of an issue, of a pull request or of a
+  comment, or a title. Put back by anyone else, it is held again, and so
+  is every other edit, theirs included.
 
     check_arriving.py            try them
     check_arriving.py --github   also print GitHub's error lines
 
 Prints one JSON object with a "found" list: what was tried, what the check
 made of it, and what it should have made of it. The made-up addresses are
-at example.org, a name kept for examples, which belongs to nobody.
+at example.org, a name kept for examples, which belongs to nobody. The
+people are made up too: for the trial the check is given an owners file
+of its own, so it does not matter who looks after Centered.
 
 Exit codes:
     0  every text and event was read as it should be
@@ -47,6 +54,7 @@ import argparse
 import importlib.util
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -89,9 +97,15 @@ TEXTS = (
 )
 
 
-def arrives(body: str, comment: bool = False) -> dict:
-    """A made-up event: an issue, or a comment on one, from someone who does not look after Centered."""
-    who = {"login": "sam-rivera", "type": "User"}
+# The made-up people: one whom the made-up owners file names, and one whom it does not.
+KEEPER, SOMEONE = "rowan-hale", "sam-rivera"
+OWNERS = "# Who looks after this made-up place.\n*    @Rowan-Hale\n"
+PRIVATE = "Write to sam.rivera@example.org about it."
+
+
+def arrives(body: str, comment: bool = False, by: str = SOMEONE) -> dict:
+    """A made-up event: a new issue, or a new comment on one."""
+    who = {"login": by, "type": "User"}
     issue = {"number": 7, "title": "The list sorts wrong", "body": "It sorts wrong." if comment else body,
              "labels": [], "user": who}
     if comment:
@@ -99,16 +113,74 @@ def arrives(body: str, comment: bool = False) -> dict:
     return {"action": "opened", "issue": issue, "sender": who}
 
 
-# What plan() should make of an event: (what is tried, the event, whether its text is held back and how).
-EVENTS = (
-    ("a new issue with an email address in it", arrives("Write to sam.rivera@example.org about it."), "text"),
-    ("a new issue with nothing private in it", arrives("In summer the list sorts wrong."), None),
-    ("a new issue with the SSH address of a git remote in it",
-     arrives("Cloning git@github.com:four-corner-circle/centered.git fails."), None),
-    ("a comment with a long number in it", arrives("Call 020 7946 0958 after six.", comment=True), "comment"),
-    ("a comment with the SSH address of a git remote in it",
-     arrives("It is ssh://git@github.com/four-corner-circle/centered.git here.", comment=True), None),
-)
+def edited(by: str, before, what: str = "issue", title: str = "The list sorts wrong", kind: str = "User") -> dict:
+    """A made-up event: someone changes a text that was held back and now has a private detail in it again.
+    It is the text of an issue or of a pull request that Sam opened, or of a comment Sam made. "before" is
+    what GitHub says the title and the text were until then."""
+    author = {"login": SOMEONE, "type": "User"}
+    thing = {"number": 7, "title": title, "body": "It sorts wrong." if what == "comment" else PRIVATE,
+             "labels": [{"name": "may hold private details"}], "user": author}
+    event = {"action": "edited", "pull_request" if what == "pull request" else "issue": thing,
+             "sender": {"login": by, "type": kind}}
+    if before is not None:
+        event["changes"] = before
+    if what == "comment":
+        event["comment"] = {"id": 70, "body": PRIVATE, "user": author}
+    return event
+
+
+def events(notice: str, held_title: str) -> tuple:
+    """What plan() should make of an event: (what is tried, the event, whether its text is held back and
+    how, whether it is left alone as put back)."""
+    was_held, title_was_held = {"body": {"from": notice}}, {"title": {"from": held_title}}
+    named = "About sam.rivera@example.org"
+    return (
+        # What arrives is held back when it has a private detail in it, whoever wrote it.
+        ("a new issue with an email address in it", arrives(PRIVATE), "text", False),
+        ("a new issue with nothing private in it", arrives("In summer the list sorts wrong."), None, False),
+        ("a new issue with the SSH address of a git remote in it",
+         arrives("Cloning git@github.com:four-corner-circle/centered.git fails."), None, False),
+        ("a comment with a long number in it", arrives("Call 020 7946 0958 after six.", comment=True), "comment", False),
+        ("a comment with the SSH address of a git remote in it",
+         arrives("It is ssh://git@github.com/four-corner-circle/centered.git here.", comment=True), None, False),
+        ("a new issue with an email address in it, from one of the people who look after Centered",
+         arrives(PRIVATE, by=KEEPER), "text", False),
+        # A held text that one of the people who look after Centered puts back is left alone.
+        ("a held text, put back by one of the people who look after Centered", edited(KEEPER, was_held), None, True),
+        ("a held text, put back by one of them whose name is written in capitals",
+         edited(KEEPER.upper(), was_held), None, True),
+        ("a held title, put back by one of them", edited(KEEPER, title_was_held, title=named), None, True),
+        ("a held title and text, put back by one of them at once",
+         edited(KEEPER, {**was_held, **title_was_held}, title=named), None, True),
+        ("a held text, put back by one of them, where the earlier text has a line end after the notice",
+         edited(KEEPER, {"body": {"from": notice + "\r\n"}}), None, True),
+        ("a held title, put back by one of them, where the earlier title has a space after it",
+         edited(KEEPER, {"title": {"from": held_title + " "}}, title=named), None, True),
+        ("the held text of a pull request, put back by one of them",
+         edited(KEEPER, was_held, what="pull request"), None, True),
+        ("a held comment, put back by one of them", edited(KEEPER, was_held, what="comment"), None, True),
+        # Put back by anyone else, it is held again.
+        ("a held text, put back by the one who wrote it", edited(SOMEONE, was_held), "text", False),
+        ("a held title, put back by the one who wrote it", edited(SOMEONE, title_was_held, title=named), "text", False),
+        ("a held comment, put back by the one who wrote it", edited(SOMEONE, was_held, what="comment"), "comment", False),
+        # Only putting a held text back says it was read. Every other edit is read like any other.
+        ("a text that was not held, changed by one of them",
+         edited(KEEPER, {"body": {"from": "It sorted wrong."}}), "text", False),
+        ("a title that was not held, changed by one of them",
+         edited(KEEPER, {"title": {"from": "The list"}}, title=named), "text", False),
+        ("a comment changed by one of them, on an issue whose title was held",
+         edited(KEEPER, title_was_held, what="comment"), "comment", False),
+        ("an edit by one of them that does not say what the text was before", edited(KEEPER, None), "text", False),
+        ("an edit by one of them with something else where the earlier text should be",
+         edited(KEEPER, {"body": notice, "title": [held_title]}), "text", False),
+        ("an edit by one of them with a word where the changes should be", edited(KEEPER, notice), "text", False),
+        ("an edit that does not say who made it", edited(None, was_held), "text", False),
+        ("a text that only began with the notice, changed by one of them",
+         edited(KEEPER, {"body": {"from": notice + " And more."}}), "text", False),
+        # What a program writes is left alone, as the check's own notice is: it is no one putting a text back.
+        ("a text changed by a program", edited("a-program[bot]", {"body": {"from": "It sorted wrong."}}, kind="Bot"),
+         None, False),
+    )
 
 
 def main() -> int:
@@ -129,14 +201,27 @@ def main() -> int:
         made = check_issue.kinds(text)
         if made != should:
             found.append({"tried": tried, "made": made, "should": should})
-    for tried, event, should in EVENTS:
-        made = check_issue.plan(event)
-        held = should is not None
-        if made.get("hold") != should or (check_issue.HELD in made.get("labels", [])) != held or bool(made.get("kinds")) != held:
-            found.append({"tried": tried, "made": {"held_back": made.get("hold"), "labels": made.get("labels")},
-                          "should": {"held_back": should}})
+    tried_events = events(check_issue.NOTICE, check_issue.HELD_TITLE)
+    with tempfile.TemporaryDirectory() as folder:
+        check_issue.OWNERS = Path(folder) / "CODEOWNERS"  # a made-up owners file, for as long as the trial lasts
+        check_issue.OWNERS.write_text(OWNERS, encoding="utf-8")
+        if check_issue.keepers() != {KEEPER}:
+            found.append({"tried": "the made-up owners file", "made": sorted(check_issue.keepers()), "should": [KEEPER]})
+        for tried, event, should, back in tried_events:
+            made = check_issue.plan(event)
+            held = should is not None
+            # The label goes on when a text is held, unless it is on already; and never otherwise.
+            on_already = any(label["name"] == check_issue.HELD
+                             for label in (event.get("issue") or event.get("pull_request"))["labels"])
+            labelled = check_issue.HELD in made.get("labels", [])
+            if (made.get("hold") != should or labelled != (held and not on_already)
+                    or bool(made.get("kinds")) != held or bool(made.get("put_back")) != back):
+                found.append({"tried": tried,
+                              "made": {"held_back": made.get("hold"), "labels": made.get("labels"),
+                                       "put_back": bool(made.get("put_back"))},
+                              "should": {"held_back": should, "put_back": back}})
 
-    print(json.dumps({"tried": len(TEXTS) + len(EVENTS), "found": found}, indent=2, ensure_ascii=False))
+    print(json.dumps({"tried": len(TEXTS) + len(tried_events), "found": found}, indent=2, ensure_ascii=False))
     if args.github:
         for item in found:
             print(f"::error file=scripts/check_issue.py::The check on what arrives read {item['tried']} wrongly.")

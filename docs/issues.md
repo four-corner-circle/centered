@@ -257,8 +257,17 @@ group.
    reporter, without repeating what was found. The text is still in the
    edit history. A maintainer reads it there and then does one of two
    things: if it was a mistake, puts the text back and takes the label
-   off; if it was private, follows step 2. The check cannot read
-   meaning, so step 1 is still done by a person, every time.
+   off; if it was private, follows step 2. When one of the people the
+   owners file names puts a held text back, the check does not read
+   that edit: their change to a text that was the notice, or to a title
+   that was the held one, says that they have read what they saved and
+   that it is fine. That holds for whatever they saved, so a text
+   written again in general words is read once more before it is saved.
+   Put back by anyone else, the text is held again. Every other change
+   is read as it arrives, so a text that still has what set the check
+   off is held again when it is changed later, and is put back the same
+   way. The check cannot read meaning, so step 1 is still done by a
+   person, every time.
    [`arriving.yml`](../.github/workflows/arriving.yml) runs it, and
    [`check_issue.py`](../scripts/check_issue.py) is the check.
 1. **Check every new issue and pull request for leaks first.** Before
