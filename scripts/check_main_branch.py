@@ -1914,6 +1914,90 @@ def hidden_by_a_rule(world: World) -> None:
            f"rules: {code} {said.get('commit_problem', '')} {said.get('wrote')} {sorted(held)[:8]} {err[:120]}")
 
 
+def pages_at_the_top(world: World, plain: Path) -> None:
+    """The two pages that go at the top of a person's repository, beside the
+    copy's folder. One is for the person: written once, and theirs from
+    then on. One leads an assistant to Centered, and is kept as Centered
+    has it. A page the person already has is left as it is."""
+    commands = TOP / "skills" / "skill-updates" / "scripts" / "skill_sync.py"
+    assets = TOP / "skills" / "centered-setup" / "assets"
+    welcome = (assets / "top-README.md").read_text(encoding="utf-8")
+    leads = (assets / "top-AGENTS.md").read_text(encoding="utf-8")
+    both = {"../AGENTS.md", "../README.md"}
+
+    def at_top(top: Path) -> dict[str, str]:
+        return {path.name: path.read_text(encoding="utf-8") for path in top.iterdir() if path.is_file()}
+
+    kept = world.kept("github", "pages")
+    place = world.place("pages", kept)
+    top = place.parent
+    code, said, err = world.run(SETUP, place, "start", *BESIDE)
+    expect(code == 0 and said.get("committed") is True and both <= set(said.get("wrote", []))
+           and at_top(top) == {"README.md": welcome, "AGENTS.md": leads} and both <= world.files(kept)
+           and world.git(top, "status", "--porcelain") == "",
+           f"the pages at the top of a new repository: setup did not write, commit and send both: {code} "
+           f"{said.get('wrote')} {sorted(at_top(top))} {err[:120]}")
+    # Where Centered is on this machine is noted in the clone's own git settings, as the page for an assistant says.
+    expect(world.git(top, "config", "--local", "--get", "centered.home", ok=False) == str(TOP)
+           and "git config --get centered.home" in leads,
+           "the pages at the top: keeping in step did not note where Centered is on this machine, for the page "
+           f"that leads an assistant there: {world.git(top, 'config', '--local', '--get', 'centered.home', ok=False)!r}")
+
+    # The person's page is theirs: changed, it stays as they have it. The assistant's is written again.
+    (top / "README.md").write_text("# Mine now\n", encoding="utf-8")
+    (top / "AGENTS.md").unlink()
+    _, said, _ = world.run(commands, place, "commands")
+    expect(said.get("commands") == {"written": ["../AGENTS.md"]}
+           and at_top(top) == {"README.md": "# Mine now\n", "AGENTS.md": leads},
+           f"the pages at the top: the person's own changes did not stand, or the page for an assistant was not "
+           f"written again: {said}")
+    # Removed, the person's page stays away: git's history says that the repository had one.
+    world.git(top, "rm", "-q", "-f", "README.md")
+    world.git(top, "commit", "-q", "-m", "No page here", "--", "README.md")
+    _, said, _ = world.run(commands, place, "commands")
+    expect(said == {"commands": {}} and sorted(at_top(top)) == ["AGENTS.md"],
+           f"the pages at the top: the page a person removed was written again: {said}")
+    # Where only a part of that history is here, git cannot say, and the page is not written.
+    world.sync(place, "push")
+    part = world.base / "pages-part-of-the-history"
+    world.git(world.base, "clone", "-q", "--depth", "1", kept.as_uri(), str(part))
+    _, said, _ = world.run(commands, part / C, "commands")
+    expect(world.git(part, "rev-parse", "--is-shallow-repository") == "true" and said == {"commands": {}}
+           and sorted(at_top(part)) == ["AGENTS.md"],
+           f"the pages at the top, with only a part of the history here: the page a person removed was written "
+           f"again: {said}")
+
+    # A copy from before these pages gets both, the next time its commands are written.
+    kept = world.kept("github", "pages-from-before")
+    place = world.place("pages-from-before", kept)
+    top = place.parent
+    before = world.base / "centered-before-the-pages"
+    shutil.copytree(plain, before)
+    for page in ("top-README.md", "top-AGENTS.md"):
+        (before / "skills" / "centered-setup" / "assets" / page).unlink()
+    code, said, err = world.run(before / INSIDE["setup"], place, "start", *BESIDE)
+    expect(code == 0 and said.get("committed") is True and not at_top(top),
+           f"the pages at the top: a made-up Centered from before them could not set a copy up without them: "
+           f"{code} {sorted(at_top(top))} {err[:120]}")
+    _, said, _ = world.run(commands, place, "commands")
+    expect(said.get("commands") == {"written": ["../AGENTS.md", "../README.md"]}
+           and at_top(top) == {"README.md": welcome, "AGENTS.md": leads},
+           f"the pages at the top: a copy from before them did not get both: {said}")
+
+    # Pages the person already has are theirs, however a name is spelled: nothing goes over one, or beside it.
+    kept = world.kept("github", "pages-of-their-own")
+    place = world.place("pages-of-their-own", kept)
+    top = place.parent
+    theirs = {"Readme.txt": "Mine.\n", "AGENTS.md": "# How we work here\n"}
+    for name, text in theirs.items():
+        (top / name).write_text(text, encoding="utf-8")
+    code, said, err = world.run(SETUP, place, "start", *BESIDE)
+    expect(code == 0 and said.get("committed") is True and at_top(top) == theirs and not both & set(said.get("wrote", []))
+           and not {"../Readme.txt", "../AGENTS.md", "../README.md"} & world.files(kept),
+           f"pages of the person's own at the top: setup wrote over one or beside one, or committed theirs: {code} "
+           f"{said.get('wrote')} {sorted(at_top(top))} {err[:120]}")
+
+
 def only_its_own(world: World) -> None:
     """Setup's commit holds what setup wrote, and nothing else that was staged."""
     kept = world.kept("github", "staged-before")
@@ -2339,6 +2423,7 @@ def main() -> int:
             only_its_own(world)
             left_out(world)
             hidden_by_a_rule(world)
+            pages_at_the_top(world, plain)
             not_sent(world, plain)
             begun_apart(world)
             not_a_copy(world)
