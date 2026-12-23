@@ -1145,7 +1145,8 @@ def check_settings(root: Path) -> dict:
     """Read settings.md the way a person may have left it. Mend what is
     plainly meant, put back what cannot be understood, and say which."""
     page = root / "settings.md"
-    before = settings_lines(run(["git", "show", "HEAD:settings.md"], root)[1])
+    # Named with "./", from the copy's own folder: git reads a bare name from the top of the repository.
+    before = settings_lines(run(["git", "show", "HEAD:./settings.md"], root)[1])
     text = page.read_text(encoding="utf-8")
     now = settings_lines(text)
     mended, put_back = [], []
