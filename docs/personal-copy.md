@@ -239,7 +239,8 @@ between its parts.
 Updates are not a choice on this page, which only says where they come
 from. Centered is kept apart from the copy: it arrives with the plugin,
 when the app's own settings for plugins say, or with the clone, when
-the person brings it up to date.
+the person brings it up to date. The page's own words about this are
+written for the plugin, whichever way Centered is kept.
 
 The file records no dates. The git history shows when each choice was made
 and changed.
