@@ -1,37 +1,47 @@
 ---
 name: obsidian
-description: "Connects the repository a person's writing is in to Obsidian, the app they write in: what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a repository they open in it. How Obsidian itself works is left to the people who make it."
+description: "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.4"
+  version: "0.2.0"
   centered-type: shared
-  centered-enhances: writing-repository
+  centered-enhances: writing
 ---
 
 # Obsidian
 
 Obsidian opens a folder of plain text files, which it calls a vault. Here
-that folder is the repository their writing is in. Read
-`writing-repository` first: what may go there, the look, and how a change
-is saved all stand. What you share is the files, never the app: they can
-type in Obsidian on their computer and talk to you anywhere else, and it
-is the same piece.
+that folder is the top of their repository, where `writing` keeps what
+they write. Read `writing` first: where a piece is, how it is read, and
+how a change is saved all stand. What you share is the files, never the
+app: they can type in Obsidian on their computer and talk to you anywhere
+else, and it is the same piece.
 
-It begins when they say that they use Obsidian, or when the repository has
-its folder in it, `.obsidian/`, and never before.
+It begins when they say that they use Obsidian, or when that folder has
+the app's own in it, `.obsidian/`, and never before.
 
-## Where their writing is
+## Which folder it opens
 
-- **In a repository of its own**: that is the vault. Go on. When it has
-  only just become one, say once how Obsidian opens it on their computer:
-  with "Open folder as vault".
-- **In a vault that is no repository, or still in their records**: ask
-  once whether to keep it in a private repository, one they have or a new
-  one, which you and Obsidian can both open. A yes is what
-  `writing-repository` waits for. With a no, everything stays where it is.
+- **The top of their repository**, unless they chose another. What they
+  write is there, in `Writing/`, with whatever else of theirs they keep
+  beside it. Their records are not in the way: Obsidian shows no folder
+  whose name begins with a dot, so `.centered` is out of sight. The first
+  time, say how Obsidian opens it on their computer: with "Open folder as
+  vault", on the folder their repository is in.
+- **Only their writing folder**, when they would rather have nothing else
+  in the vault. That works on a computer. On an iPhone or iPad, Obsidian
+  opens the whole repository.
+- **A repository of its own**, for writing that `writing-repository`
+  keeps in one. That is a vault of its own, opened the same way, and what
+  that skill says goes for it: the look, and how a change is saved.
 
-That they use Obsidian, and that you have asked, with a no if they gave
-one, is a line on the interest's `about.md`, so that nothing is asked twice.
+Which one they open is theirs to choose, and nothing is moved to suit
+Obsidian. When it is not the first, keep it as their preference, below,
+so that it is not asked about.
+
+A vault they had before, in a folder that is no repository, stays where
+it is. When they want a piece from it kept with the rest of their
+writing, bring that file in as it is.
 
 ## What each side sees
 
@@ -40,12 +50,11 @@ one, is a line on the interest's `about.md`, so that nothing is asked twice.
 | On the computer Obsidian is on | You both have the same folder. What you change is on their screen at once, and what they type is in the file before it is saved to the repository. |
 | In the cloud, where they may be talking to you from a phone | You have a folder of your own. What you save reaches Obsidian when their computer next brings it in, and what they type reaches you once their computer has sent it. |
 
-- **Look before each change**, as `writing-repository` says, and read the
-  page again. They may be typing in it now.
+- **Read the file again before each change**, and save what they wrote
+  there first, as `writing` says. They may be typing in it now.
 - **When what they wrote is not here yet**, say so in a sentence: it has
-  not been sent from their computer, or, when the look says that something
-  `waits`, you could not fetch it. Never answer from what the page said
-  before as if it were the new words.
+  not been sent from their computer, or you could not fetch it. Never
+  answer from what the file said before as if it were the new words.
 - **On a phone, the simplest way in is you.** They give you the words, and
   find them in Obsidian on their computer. Obsidian on a phone can hold the
   same repository as well, with an app for git beside it. When they ask,
@@ -63,8 +72,9 @@ one, is a line on the interest's `about.md`, so that nothing is asked twice.
   `obsidian-markdown` says, when it is here. Without it, go by their
   pages, or write plain Markdown, which always reads right.
 - **A page is renamed or moved only when they ask**, and every link to it
-  is put right in the same change. On their computer Obsidian does that by
-  itself, by its makers' skill `obsidian-cli`.
+  is put right in the same change, with `words` on its page in the
+  records. On their computer Obsidian puts the links right by itself, by
+  its makers' skill `obsidian-cli`.
 - **`.obsidian/` is the app's own folder.** Leave it as it is, and never
   name it when you save, unless they ask for something in it.
 
@@ -72,7 +82,8 @@ one, is a line on the interest's `about.md`, so that nothing is asked twice.
 
 What they type has to be sent from their computer, and what you save has
 to be brought in there. How that is done is theirs: by hand, by a plugin,
-or by you, in a conversation on that computer.
+or by you, in a conversation on that computer, where `writing` saves what
+they wrote before anything else.
 
 When their words keep not arriving, or they ask which plugins to use, look
 at the page of
@@ -80,14 +91,17 @@ at the page of
 which lists the ones we recommend and what to set in each. When it lists
 none for that, say so, and recommend none of your own. Say once, before
 their first plugin, what Obsidian's own help says: a plugin can read the
-files on that computer, and can reach the internet.
+files on that computer, not only the ones in the vault, and can reach the
+internet. That goes for their records too: out of sight in Obsidian is
+not locked away.
 
 ## Their own way
 
-How they want something done there every time, such as where a new piece
-goes, what is at its top or how pages are linked, is their preference,
-`obsidian-user-pref`, kept as `centered-setup` describes. Read it each
-time, before you write.
+How they want something done there every time, such as which folder they
+open, what is at the top of a page or how pages are linked, is their
+preference, `obsidian-user-pref`, kept as `centered-setup` describes.
+Read it each time, before you write. Where a new piece goes, and what its
+folder is called, is `writing`'s to say, and their preference for that.
 
 ## What it leaves out
 
