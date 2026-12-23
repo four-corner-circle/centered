@@ -27,14 +27,11 @@ holds them: then it is the one of them that is a set-up copy.
         says to run centered-setup's restore before anything else
     a folder where the person is trying Centered (trying.md, no manifest)
         says to read AGENTS.md first, and where Centered's skills are
-    a copy that holds Centered's skills itself (AGENTS.md, and a manifest
-    that names no plugin and lists skills of Centered's that are there)
-        a few lines: its own skills are the ones in use, and where to read
-        how it moves to the plugin, should the person ask for that
     a folder with nothing in it yet that a copy may not hold
         a few lines: setup is there if the person wants it
-    anywhere else, a folder with an AGENTS.md of its own included, or a
-    manifest.json that lists skills with no settings page of a copy
+    anywhere else, a folder that holds Centered itself included, or a
+    manifest.json that lists skills with no settings page of a copy or
+    names no plugin
         nothing
 
     session_start.py --format claude     Claude Code and Cowork
@@ -73,8 +70,6 @@ PRINTED = 1500  # the most of what the pull printed that is handed over
 WHEN_WANTED = ("interest", "shared")  # kinds the app does not list: they join the list when wanted
 NAMED = 4000  # the most that is handed over about the skills in use that the app does not list
 UNNAMED = 500  # the most that is handed over of the names of those that do not fit
-PUBLISHED = ("core", "method", "interest", "shared")  # the kinds of Centered's own skills
-MOVE = SKILLS / "skill-updates" / "references" / "moving-to-the-plugin.md"
 # Skills that keep a copy private and in step: only ever used as published, whatever another skill says.
 AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
 # The line setup writes on the settings page of every copy, and nothing else would.
@@ -123,35 +118,6 @@ def signs(folder: Path) -> tuple[bool, bool]:
     except OSError:
         page = b""
     return found is not None and isinstance(found.get("skills"), list), bool(PRIVACY_LINE.search(page))
-
-
-def plugin_name() -> str:
-    """The plugin's name, as its own manifest gives it."""
-    for page in (ROOT / ".claude-plugin" / "plugin.json", ROOT / "plugin.json"):
-        try:
-            given = json.loads(page.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        if isinstance(given, dict) and isinstance(given.get("name"), str) and given["name"]:
-            return given["name"]
-    return "centered"
-
-
-def holds_its_own(folder: Path, found: dict | None) -> str | None:
-    """In a copy that holds Centered's skills itself, which skills are in use,
-    and where to read how it moves to the plugin; elsewhere None."""
-    if found is None or isinstance(found.get("plugin"), dict):
-        return None
-    if not any(isinstance(entry, dict) and entry.get("type") in PUBLISHED and isinstance(entry.get("name"), str)
-               and (folder / "skills" / entry["name"] / "SKILL.md").is_file() for entry in found.get("skills", [])):
-        return None
-    return (
-        f"This folder ({folder}) is a person's own copy of Centered that holds Centered's skills itself, and "
-        "Centered is installed as a plugin as well. Follow this folder's AGENTS.md. The skills in use are the "
-        "ones in its own skills folder, at the versions its manifest.json notes, even where your app offers one "
-        f"of them itself, as {plugin_name()}:NAME. Only if the person asks for the plugin to carry Centered's "
-        f"skills here, or asks about the plugin, read {MOVE} and follow it."
-    )
 
 
 def could_become_a_copy(folder: Path) -> bool:
@@ -334,8 +300,6 @@ def context(cwd: Path) -> str | None:
         folder = side_by_side(folder) or folder
     listed, page = signs(folder)
     found = manifest(folder)
-    if (folder / "AGENTS.md").is_file():
-        return holds_its_own(folder, found if listed and page else None)
     if page and not listed:
         return (
             f"This folder ({folder}) is a person's own copy of Centered, and its list of skills, manifest.json, is "

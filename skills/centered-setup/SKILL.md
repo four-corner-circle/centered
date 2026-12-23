@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.32.7"
+  version: "0.33.0"
   centered-type: core
 ---
 
@@ -14,17 +14,23 @@ is a safe place for private records, ask the few things only the person can
 decide, one at a time, and write the files that mark the copy as theirs. It
 should take a minute and feel like nothing.
 
-Until setup is finished, write no records. Nothing private goes into a
-place that has not been checked, and until then git leaves `records/`
-alone. The invented sample records, in `records-sample/`, can be
-explored before then. Setup removes them, and keeps anything already in
+A person's copy holds only their own files: their records, their
+settings, `manifest.json` and any skills of their own. Centered's
+skills stay where Centered is installed, in the plugin, and the copy is
+kept in a private repository of the person's own, in a folder that
+holds nothing else.
+
+Until setup is finished, write no records: nothing private goes into a
+place that has not been checked. The invented sample records, in
+`records-sample/` at the top of the plugin, can be explored before
+then, as "Trying it first" says. Setup keeps anything already in
 `records/` as the person's.
 
-You need to read and change files in this repository. If you cannot,
-change nothing and tell the person that Centered needs an assistant that
-can open their copy. If you can change files but cannot run commands, go
-on: each step says what to do without a shell. The hand-over then
-says, once, that updates and the regular checkup are left out here.
+You need to read and change files in the folder the person opened. If
+you cannot, change nothing and tell the person that Centered needs an
+assistant that can open their copy. If you can change files but cannot
+run commands, go on: each step says what to do without a shell. The
+hand-over then says, once, that the regular checkup is left out here.
 
 ## 1. Look at where the copy lives
 
@@ -33,27 +39,23 @@ python3 scripts/setup_copy.py look
 ```
 
 Like every skill, this one names its files from its own folder: the
-script is in the `scripts` folder beside this page. Run it from the top
-of the copy.
+script is in the `scripts` folder beside this page. Run it from the
+folder the person opened.
 
 It prints what kind of place this is, the `name` of the repository the
 copy is kept in, if it has one, and in `github` whether that is on
 GitHub. `renamed` says only that the name is not Centered's own, so it
 may be one the person chose: it is no sign that anything has moved.
-Where it says `"plugin": true`, Centered is installed as a plugin
-and the copy holds only the person's own files: read
-[references/when-a-plugin-carries-the-skills.md](references/when-a-plugin-carries-the-skills.md)
-now, since there records start in a private repository, in a folder of
-their own. `"inside": true` means this folder is inside a larger
-repository, a project's or one the person keeps many things in. Never
-set up or try it there: that repository is not the copy's, and whoever
-shares it could read the records. Say so as "When you stop" says, and
-offer to set it up in a folder of its own, outside that one. Otherwise
-act on `kind`:
+
+Where `others` is above 0, the folder holds other things, and where it
+says `"holds_centered": true`, it holds Centered itself. Never set up
+or try it in either, whatever `kind` is: read
+[references/a-repository-of-their-own.md](references/a-repository-of-their-own.md)
+now. Otherwise act on `kind`:
 
 | `kind` | What it means | What to do |
 |---|---|---|
-| `local-only` | The copy is only on this machine. | Go on. The hand-over says what "Away from GitHub" says. |
+| `local-only` | The folder is in no repository, or in one that is kept nowhere else. | Stop. Records start in a private repository: [a repository of their own](references/a-repository-of-their-own.md) says how to make one with them. |
 | `private` | A private repository on GitHub. | Go on. |
 | `reference` | This is Centered itself, not a copy. | Stop. Explain how to make a copy (below). |
 | `fork` | A fork of Centered. A fork of a public repository is public and cannot be made private. | Stop. Explain how to make a copy instead. |
@@ -64,14 +66,13 @@ act on `kind`:
 that nothing has been saved, and the one thing to do next. No alarm and no
 blame. Forking is what most people would try first.
 
-**Making a copy.** The way Centered recommends is the plugin: their
-assistant's app installs Centered as a plugin, and setup keeps their
-records in a private repository on GitHub, as `README.md` describes. A
-copy of the template is the other way, for someone with a clear reason
-to have Centered's skills in their own repository: on GitHub, open
-`four-corner-circle/centered`, choose "Use this template", then "Create
-a new repository", and set it to Private. They can give the new
-repository whatever name they would like their system to have.
+**Making a copy.** Their assistant's app installs Centered as a plugin,
+as `README.md` describes, and their records go in a private repository
+of their own, which you can make with them:
+[a repository of their own](references/a-repository-of-their-own.md)
+says how. They can give it whatever name they would like their system
+to have. Records are never kept in Centered's own repository, in a
+fork of it or in a copy of it.
 
 **When the kind is `unknown`.** Tell the person plainly that you cannot
 tell whether this repository is private, and that their private
@@ -109,7 +110,7 @@ is kept stays their choice.
 > GitHub whenever you like.
 
 On a yes, make the repository as
-[when a plugin carries the skills](references/when-a-plugin-carries-the-skills.md)
+[a repository of their own](references/a-repository-of-their-own.md)
 says, or have them make it, then `git remote add origin ADDRESS` here,
 or `git remote set-url origin ADDRESS` for one kept elsewhere, and
 follow "Looking again". It is said once for each place, and never
@@ -184,13 +185,13 @@ the start, and do not recite it.
 
 **Then the questions**, one in each message (`"step": "question"`):
 what to call them, their full name, what to call the system, what to
-call you, whether skills keep themselves up to date, and whether a short
-summary may go back to the people who make Centered. A question is
-settled in one of three ways, and in no other:
+call you, and whether a short summary may go back to the people who
+make Centered. A question is settled in one of three ways, and in no
+other:
 
 | The person | Add |
 |---|---|
-| answered it | the question's own option, with what they said: `--called "Rowan"`, `--full-name`, `--system-name`, `--assistant-name`, `--updates on` or `off`, `--telemetry on` or `off` |
+| answered it | the question's own option, with what they said: `--called "Rowan"`, `--full-name`, `--system-name`, `--assistant-name`, `--telemetry on` or `off` |
 | took the usual answer | `--usual` and the question's name: `--usual assistant_name` |
 | said to leave it out | `--skipped` and its name: `--skipped full_name` |
 
@@ -219,6 +220,11 @@ hurry, and not to save a question. "I agree" answers none of them.
 - **Ask nothing else.** No goals, no tour, no file names, no git, no
   "manifest". Everything else is learned as they use it, and each extra
   question is a reason to put this off.
+- **Updates are not a question.** The app brings Centered's updates
+  with the plugin, and its settings for the plugin say when: nothing in
+  the copy can hold them back or let them in. If they say anything
+  about updates during setup, a choice or a question, step 5 tells
+  them where that is set.
 - **`"step": "stop"`** means setup cannot begin here. Read `kind` and
   `why_not`: stop as step 1 says, or run `join` where it says to.
 
@@ -236,7 +242,7 @@ add nothing but their time zone:
 
 ```bash
 python3 scripts/setup_copy.py start --accepted --called Rowan --system-name 'My Harbor' \
-  --usual assistant_name updates telemetry --skipped full_name --time-zone "Europe/London"
+  --usual assistant_name telemetry --skipped full_name --time-zone "Europe/London"
 ```
 
 It writes nothing without `--accepted`, and notes the day in
@@ -253,37 +259,31 @@ as UTC-05:00, names no zone. When you cannot tell, leave it out:
 and the hand-over does not mention it. Add `--attested` only when the
 kind was `unknown` and the person has said it is private and secure. The
 script looks again before writing and refuses, with exit code 4, anywhere
-that is not safe.
+that is not safe or is in no repository yet, and with exit code 5 in a
+folder that holds other things or Centered itself.
 
 It writes:
 
-- `manifest.json`: the skills installed in this copy, with versions,
-  and the two pages that come with it (`AGENTS.md` and `CLAUDE.md`).
+- `manifest.json`: the plugin's name and version, and its core and
+  method skills, with versions. An interest skill joins the list when
+  it is wanted, as `skill-finder` says.
 - `settings.md`: the four names, their time zone when it was plain,
   and the person's choices, each under the question it answers, in
-  plain words they can read and change.
+  plain words they can read and change. It says where updates come
+  from, in place of a choice about them.
 - Their own record in people (`to_me: [myself]`), if they gave a name.
 
-It removes `records-sample/`, and any samples placed in `records/` for
-trying, every file and line marked as one, and keeps everything else
-there. Records the person brought from an older copy or from somewhere
-else stay as they are: `own_records` says how many files of theirs it
-found, and their own record in people is used rather than made again.
-With nothing there, it makes `records/`. And it takes out the lines of
-`.gitignore` that have git leave `records/` alone, so that from now on
-the copy keeps its records in git.
-
-In a copy of the template, it moves `skills/catalog.json` to
-`catalogs/centered.json`, where a personal copy keeps its lists of
-available skills. And it makes the files of every skill, and those two
-pages, read-only: what a copy starts with changes only by update, never by
-hand. Where a plugin carries the skills, nothing of Centered's goes in the
-copy. The `plain-text-records` skill
+Nothing of Centered's goes in the copy: no skills, no catalog and no
+pages. It clears any samples placed in `records/` for trying, every
+file and line marked as one, and keeps everything else there. Records
+the person brought from an older copy or from somewhere else stay as
+they are: `own_records` says how many files of theirs it found, and
+their own record in people is used rather than made again. With
+nothing there, it makes `records/`. The `plain-text-records` skill
 says how the names are used from here on.
 
 | Setting | Values |
 |---|---|
-| `updates` | `on` or `off`. Not written where a plugin carries the skills: the app brings their updates. |
 | `telemetry` | `on` or `off` |
 | `privacy` | How privacy was established: `local`, `checked` (GitHub says private) or `attested` (the person said so). |
 | `time_zone` | The person's time zone by its name, such as `Europe/London`, or empty. |
@@ -292,15 +292,14 @@ Two more settings, `checkup` and `checkup_on`, are written in step 4 if a
 checkup is set to run by itself. `system-checkup` describes them.
 
 `start` then commits what it did, and sends it on. Make no commit for
-setup yourself, and send nothing. A folder that was in no git repository
-becomes one first. The commit holds what is listed under `wrote`,
-`removed` and `cleared`, and `message` shows it whole. Like every commit
-in the copy from now on, it ends with the names line:
+setup yourself, and send nothing. The commit holds what is listed under
+`wrote`, `removed` and `cleared`, and `message` shows it whole. Like
+every commit in the copy from now on, it ends with the names line:
 
 ```
 copy: set up
 
-Skill: centered-setup 0.32.7
+Skill: centered-setup 0.33.0
 
 <their full name>, assisted by <your name>
 ```
@@ -314,13 +313,14 @@ lists the commits made, `branch` is the branch this place is on, and
 `then` says what to do next. `left_out` lists what git would not take,
 by a rule of the copy's own or for a reason it gives: leave it as it is.
 
-If the copy has a remote, `look` has just found it private, so the
-commits are sent there, by the script that sends every commit from here
-on, and `sent` is what that script printed: read it as
+`look` has just found the repository private, so the commits are sent
+there, by the script that sends every commit from here on, and `sent`
+is what that script printed: read it as
 `plain-text-records` says under "Keeping in step". Where it could not
 be sent, there is no `sent`, and `send_problem` is what was said: run
 that script with `push` yourself after step 4. The history goes to
-the copy's main branch whatever branch this conversation began on, so
+the copy's main branch whatever branch this conversation began on, and
+the first send makes that branch in a repository with nothing in it, so
 leave the branch as it is: never rename it, switch to another, or merge
 by hand. The person is never asked whether to commit or to push. That
 the place is private was settled here, and is looked at again only as
@@ -349,26 +349,15 @@ together, with that message, the way your platform saves a change.
 
 ## 4. Bootstrap yourself
 
-Three things, straight after the setup commit and before you hand over.
-None of them is a question. Nothing else comes before the hand-over:
-what `AGENTS.md` has a set-up copy do once in a conversation waits for
-a quiet moment after it.
+Two things, straight after the setup commit and before you hand over.
+Neither is a question. Nothing else comes before the hand-over: what
+the plugin's `AGENTS.md` has a set-up copy do once in a conversation
+waits for a quiet moment after it.
 
 **Look at where you are running.** Follow the `native-skill-discovery`
 skill and take its first look at what your platform offers. The note
 goes in the copy, in a commit of its own. From then on Centered uses
 what the platform already does well instead of building it again.
-
-**Make sure you will be found next time.** `AGENTS.md` at the top of
-the copy tells any assistant what to do at the start of a conversation,
-and `CLAUDE.md` points to it. You know your own platform better than
-this skill does:
-
-| Your platform | What to do |
-|---|---|
-| Reads one of those files by itself | Nothing. In step 5, `--next-time reads`. |
-| Keeps standing instructions somewhere else | The line to put there is "Read AGENTS.md first." That place is outside the copy, so write nothing there yet. In step 5, `--next-time line` has the hand-over tell the person the line and where it goes, and `--next-time offer` has it offer to put the line there, where you could on a yes. Either takes `--place`, the place in a few words that fit after "in", such as "this project's instructions". |
-| Has no such place | In step 5, `--next-time say`: the hand-over tells the person to begin a conversation with "read AGENTS.md". |
 
 **Set up the daily checkup.** If your platform can run a prompt on a
 schedule, follow "A checkup every day" in the `system-checkup` skill:
@@ -386,20 +375,30 @@ skills anywhere else: a second copy goes stale.
 The script words this as well. When step 4 is done, run:
 
 ```bash
-python3 scripts/setup_copy.py hand-over --next-time reads
+python3 scripts/setup_copy.py hand-over
 ```
 
 Say what it prints under `say`, as it is written, in the language they
 write in: that is all you say about setup being ready. `then` says what
 may follow it.
 
-> You're set up, Rowan: updates on, nothing sent back. From here you just
-> talk. Say something like "had lunch with Sam, she's moving in March"
-> and it's kept.
+> You're set up, Rowan: nothing sent back. From here you just talk. Say
+> something like "had lunch with Sam, she's moving in March" and it's
+> kept.
+>
+> This folder, "my-harbor", is where your records are kept, and it's
+> the one to open me in from now on.
 
-It reads the copy for nearly all of it. Tell it only what it cannot know:
+The plugin gives an assistant what it needs at the start of a
+conversation, so nothing goes in the copy for that: the person only
+needs to know which folder to open. The script reads the copy for
+nearly all of it. Tell it only what it cannot know:
 
-- `--next-time`: what step 4's table came to.
+- `--folder-in "your Documents folder"`: you made the folder in this
+  conversation, somewhere other than where the conversation began. Say
+  where it is in a few words from your side that fit after "in".
+- `--about-updates`: they said something about updates during setup, a
+  choice or a question. It then tells them where that is set.
 - `--kept "Maya's birthday"`: something the person has already told you
   to keep. Keep it first, as `everyday-capture` says, then name it in a
   few words from your side that fit after "I've got": their "my mum's
@@ -490,7 +489,8 @@ refuses when the place is not safe.
   they answered it or took the usual for it in so many words.
 - **A private fork is still a fork.** Updates to Centered would arrive as
   pull requests from a public project into private records, and a slip
-  could send records the other way. A copy has no such link.
+  could send records the other way. A repository of their own has no
+  such link.
 - **Someone setting up for another person.** The choices and the names
   belong to the person whose records these will be. If it is not clear
   that they are the one answering, ask.

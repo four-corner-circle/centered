@@ -1,17 +1,17 @@
 # Changing a choice later
 
-"Stop updating things", "you can send usage info after all": change the
-value in `settings.md`, commit it (`copy: turn updates off`), and confirm
-in a line. Where a plugin carries the skills, updates are not a choice
-here: `skill-updates` says what to tell them.
+"You can send usage info after all", "fewer nudges, please": change the
+value in `settings.md`, commit it (`copy: send a short summary back`),
+and confirm in a line. Updates are not a choice here, since the app
+brings them with the plugin: `skill-updates` says what to tell them.
 
 `settings.md` is a page the person can open and change by hand: each
-choice is a line such as `updates: on`, under a few words that say what
-it is. Change one with the script, which leaves every other word of the
-page alone, or by editing that one line:
+choice is a line such as `telemetry: off`, under a few words that say
+what it is. Change one with the script, which leaves every other word
+of the page alone, or by editing that one line:
 
 ```bash
-python3 scripts/setup_copy.py set updates off
+python3 scripts/setup_copy.py set telemetry on
 ```
 
 **What the page says is always honoured**, whoever wrote it. A person

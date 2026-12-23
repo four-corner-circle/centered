@@ -12,10 +12,10 @@
 # ///
 """Look at where a Centered copy lives, and set it up as someone's own.
 
-Run from anywhere inside the copy. Where a plugin carries Centered's skills,
-the copy holds only the person's own files: run it from the folder their
-copy is in, or is to be set up in. That folder is the top of the git
-repository it is in, or the folder itself.
+A copy holds only the person's own files. Centered's skills are kept apart
+from it, where this script is: in the plugin an app installed. Run it by
+its path, from anywhere inside their copy, or from the folder one is to be
+set up in: the top of the git repository it is in, or the folder itself.
 
     setup_copy.py look
         Report what kind of place this is, and, in a copy that is set up,
@@ -24,31 +24,33 @@ repository it is in, or the folder itself.
         when it names a place: a cloud machine set to UTC says nothing about
         where the person is. In a copy that is not set up, "set_up_before"
         says whether it was a copy once, for restore to put right (signs),
-        and "own_records" how many files in records/ are not invented
-        samples: records of the person's own, which setup keeps. Where a
-        plugin carries Centered, "plugin" is true, and in a copy that is
-        not set up "others" says how many things at the top of the folder
+        "own_records" how many files in records/ are not invented
+        samples: records of the person's own, which setup keeps, and
+        "others" how many things at the top of the folder
         are neither the person's own files, nor what a new repository may
         start with (a README, a LICENSE, a .gitignore), nor a folder that
         an app or an editor keeps for the folder it has opened (.claude,
-        .vscode, .idea and the like). "inside" is true where the folder is
-        inside a larger git repository, and not at the top of one of its
-        own: nothing is set up or tried there, since that repository is
-        not the copy's, and may be shared. Changes nothing.
+        .vscode, .idea and the like). "holds_centered" is true where the
+        folder holds Centered itself, its skills and their list: a
+        person's records are never kept there, so nothing is set up or
+        tried. "inside" is true for a copy from before that is inside a
+        larger git repository, and not at the top of one of its own: that
+        repository is not the copy's, and may be shared. Changes nothing.
 
     setup_copy.py try
         The person has not agreed to the terms and wants to look round with
         the sample records first. Write trying.md at the top of the copy, a
         short page that says so, and copy the samples from records-sample/
-        into records/, where the skills read them and git leaves them
-        alone. A file already in records/ is the person's: a .jsonl file
+        into records/, where the skills read them. Git does not leave them
+        alone there: only trying.md is to be committed. A file already in
+        records/ is the person's: a .jsonl file
         gets the sample lines it does not have yet at its end, and any other
         is left as it is. "samples_placed" says how many files the samples
         went into. Nothing else is written: no manifest.json, no settings,
         no names and no records of theirs. "look" then prints "trying":
         true. "start" removes the page. Refuses in a copy that was set up
-        before. Where a plugin carries Centered, the samples come from the
-        plugin, and a folder that holds other things is refused.
+        before. The samples come from where Centered is kept, and a
+        folder that holds other things, or Centered itself, is refused.
 
     setup_copy.py join
         Where "look" printed "set_up_there": the place this folder is kept
@@ -63,14 +65,13 @@ repository it is in, or the folder itself.
         In a copy set up before acceptance was asked for: note in
         manifest.json that the person has now accepted it.
 
-    setup_copy.py hand-over [--kept WHAT ...] [--next-time reads|say|line|offer]
-                            [--place PLACE] [--away-said] [--folder-in WHERE]
+    setup_copy.py hand-over [--kept WHAT ...] [--away-said] [--folder-in WHERE]
                             [--about-updates] [--told-while-trying]
         Print what to tell the person when setup is done, word for word,
         under "say": every sentence is on assets/interview.json, under
         hand_over, with the fact it is said under, and this action holds
         no words of its own. Most facts are read from the copy: the names
-        and choices in settings.md, whether a plugin carries the skills,
+        and choices in settings.md,
         where the copy is kept by its address alone, and whether setup is
         committed. Two are what "start" found and kept for this action in
         the repository's own git settings, which are never committed or
@@ -78,14 +79,11 @@ repository it is in, or the folder itself.
         of their own were already here. The rest only the assistant knows.
         --kept names something they have already told it to keep, once it
         is kept, in a few words from the assistant's side that fit after
-        "I've got", and may be given more than once. --next-time is what
-        step 4's table came to, and has to be given where the copy holds
-        Centered's skills: reads, say, or line or offer with --place, the
-        place for standing instructions in a few words. --away-said leaves
+        "I've got", and may be given more than once. --away-said leaves
         out what "Away from GitHub" says, where it has been said already.
-        Beside a plugin, --folder-in says where a folder made in this
+        --folder-in says where a folder made in this
         conversation is, and --about-updates that they said something
-        about updates, which are not theirs to choose in the copy there:
+        about updates, which are not theirs to choose in the copy:
         they are told where that is set. --told-while-trying, wherever
         they were looking round, adds the one question about
         what they said while looking round. "lines" names the lines said,
@@ -96,7 +94,7 @@ repository it is in, or the folder itself.
 
     setup_copy.py ask [--accepted] [--attested] [--called NAME]
                       [--full-name NAME] [--system-name NAME]
-                      [--assistant-name NAME] [--updates on|off]
+                      [--assistant-name NAME]
                       [--telemetry on|off] [--usual QUESTION ...]
                       [--skipped QUESTION ...] [--unclear]
         Lead the person through setup, one step at a time. Print the next
@@ -135,40 +133,31 @@ repository it is in, or the folder itself.
         same options as for "ask": while one is open, nothing is written,
         and the questions still open are named. No name and no choice is
         taken as the usual unless --usual says the person took it.
-        Write manifest.json and settings.md, and move skills/catalog.json to
-        catalogs/, where a personal copy keeps its lists of available skills.
+        Write manifest.json and settings.md.
         Keep the names the person gave on settings.md: the usual is
         "Centered" for the system and "EF" for the assistant, and a name
         they left out stays empty. --time-zone is the person's time zone by
         its name, such as Europe/London; left out, the line stays empty. A
         name this machine does not know as a time zone is refused, and
         nothing is written.
-        Remove records-sample/, where Centered keeps its invented samples,
-        and clear any samples from records/: every file and every line
+        Clear any samples from records/: every file and every line
         marked as a sample, and the samples' own README. Anything else
         there is the person's, and stays as it is. "cleared" lists the
         files the samples were in, and "own_records" says how many files of
         the person's own were kept. "records" says whether records/ was
-        "kept" or "made". Take out the lines of .gitignore that have git
-        leave records/ alone, so that the copy keeps its records in git.
-        Make the files of every skill read-only, since the skills a copy
-        starts with change only by update. Refuses unless "look" finds the
+        "kept" or "made". Refuses unless "look" finds the
         place safe for private records, and in a copy that was set up
         before.
         Then commit it, as "copy: set up", with this skill's "Skill:" line
         and the names line that every commit in the copy ends with: what
         was written, removed and cleared. Any records of the person's own
-        that were already there go in a commit of their own after it. A
-        folder that is in no git repository becomes one. A history that has
-        not begun, in a copy kept nowhere else, begins on main, where git
-        by itself would begin on master; a copy with a remote stays on the
-        branch it is on, since plain-text-records sends what is here to the
-        copy's main branch whatever this one is called. Where nothing was
-        committed before and the folder holds Centered itself, that first
-        commit holds all of it, as it arrived. On a machine where git has
+        that were already there go in a commit of their own after it. The
+        place stays on the branch it is on, since plain-text-records sends
+        what is here to the copy's main branch whatever this one is
+        called. On a machine where git has
         been told no name to put on a commit, this repository is given the
         person's, or the system's, and no address: "identity" lists what
-        was set. Where the copy has a remote, the commits are sent on with
+        was set. The commits are sent on with
         the plain-text-records script, and "sent" is what that printed.
         Where that script could not be run or did not finish, there is no
         "sent", and "send_problem" is what was said. "branch" is the
@@ -181,13 +170,14 @@ repository it is in, or the folder itself.
         do. With --no-commit nothing is
         committed or sent: the tests that build a made-up copy with a
         history of its own use it.
-        Where a plugin carries Centered, its skills stay in the plugin.
+        Centered's skills stay where they are kept, in the plugin.
         manifest.json names the plugin and lists its skills, from its own
-        catalog, and nothing else of Centered's is put in the copy: no
+        catalog, and nothing of Centered's is put in the copy: no
         skills, no catalog and no pages. The records start in a private
         repository, in a folder of their own: "start" refuses a folder with
-        no remote, and one that holds other things. The app brings the
-        plugin's updates, so --updates is left out there: settings.md says
+        no remote, one that holds other things, and one that holds
+        Centered itself. The app brings the
+        plugin's updates, so nothing is asked about them: settings.md says
         where they are set instead, and --updates off is refused.
 
     setup_copy.py moved [--attested]
@@ -200,9 +190,7 @@ repository it is in, or the folder itself.
     setup_copy.py restore [--attested]
         For a copy that was set up before: put back a lost or damaged
         manifest.json as last committed with its list of skills, and a lost
-        settings.md, and take out any lines of .gitignore that have git
-        leave records/ alone. The files of published skills in the copy
-        are made read-only again; the person's own are left as they are.
+        settings.md.
         Nothing is asked again. Looks again first, and refuses, writing
         nothing, where "start" would. Makes no commit.
 
@@ -211,8 +199,8 @@ repository it is in, or the folder itself.
         word of the page as it is: "set nudges light", "set checkup_on
         example-desktop-app, example-phone-app". No VALUE empties it.
         "set time_zone Europe/London" refuses a name that is not a time zone,
-        and changes nothing. Where a plugin carries Centered, "set updates"
-        is refused: the app brings its updates. Makes no commit.
+        and changes nothing. "set updates"
+        is refused: the app brings the plugin's updates. Makes no commit.
 
     setup_copy.py settings
         Check settings.md after the person may have changed it by hand,
@@ -251,10 +239,10 @@ place Centered is made and tested for. It is false for a copy with no remote,
 and for one kept anywhere else: those can work, but Centered does not take
 them into account as it changes, so they may stop working at any point.
 
-"start", "moved" and "restore" go ahead for local-only and private. For unknown they go
-ahead only with --attested, which records that the person has said, in so many words,
-that the repository is private and secure. Where a plugin carries Centered, "start"
-does not go ahead for local-only: records start in a private repository.
+"start", "moved" and "restore" go ahead for private, and "moved" and "restore" for
+local-only as well. For unknown they go ahead only with --attested, which records that
+the person has said, in so many words, that the repository is private and secure.
+"start" does not go ahead for local-only: records start in a private repository.
 
 Exit codes:
   0  done
@@ -263,12 +251,13 @@ Exit codes:
      changed
   2  bad usage, "moved" or "hand-over" in a copy that is not set up, or
      "restore" in a copy that was never set up
-  3  skills/catalog.json was not found; this does not look like Centered
-  4  this place is not safe for private records, or, where a plugin carries
-     Centered, it is not in a private repository yet; nothing was written
-  5  this folder is inside a larger repository, or, where a plugin carries
-     Centered, holds other things: records are kept in a folder and a
-     repository of their own; nothing was written
+  3  skills/catalog.json was not found beside this script; this does not
+     look like Centered
+  4  this place is not safe for private records, or it is not in a private
+     repository yet; nothing was written
+  5  this folder is inside a larger repository, holds other things, or holds
+     Centered itself: records are kept in a folder and a repository of their
+     own; nothing was written
 """
 
 from __future__ import annotations
@@ -435,30 +424,22 @@ def signs(folder: Path) -> tuple[bool, bool]:
 
 
 def find_root(start: Path) -> Path | None:
+    """The copy a folder is in, if it is in one: set up, or set up once and
+    known by its settings page, with its list of skills lost or damaged."""
     for folder in [start, *start.parents]:
-        if all(signs(folder)) or (folder / "skills" / "catalog.json").is_file():
+        if signs(folder)[1]:
             return folder
-        if (folder / "catalogs").is_dir() and (folder / "skills").is_dir():
-            return folder  # set up once: setup moved the catalog here
     return None
 
 
 def plugin_folder(start: Path) -> Path | None:
-    """Where a plugin carries Centered's skills, and the folder holds none of
-    them: the folder the person's own copy is set up in. That is the top of
-    the git repository the folder is in, or the folder itself."""
+    """The folder a person's own copy is set up in, beside the plugin that
+    carries Centered's skills: the top of the git repository the folder is
+    in, or the folder itself. None where this script is not among them."""
     if not (SKILLS / "catalog.json").is_file():
         return None
     code, out = run(["git", "rev-parse", "--show-toplevel"], start)
     return Path(out).resolve() if code == 0 and out else start
-
-
-def names_plugin(root: Path) -> bool:
-    """Whether manifest.json says a plugin carries this copy's published skills."""
-    try:
-        return isinstance(json.loads((root / "manifest.json").read_text(encoding="utf-8")).get("plugin"), dict)
-    except (OSError, ValueError, AttributeError):
-        return False
 
 
 def others(root: Path) -> int:
@@ -562,16 +543,6 @@ def remote_name(remote: str | None) -> str | None:
         return None
     last = re.split(r"[/:\\]", remote.rstrip("/\\"))[-1]
     return re.sub(r"\.git$", "", last, flags=re.IGNORECASE) or None
-
-
-def read_only(folder: Path) -> None:
-    """Take away write permission from every file under a skill's folder."""
-    for path in folder.rglob("*"):
-        if path.is_file() and not path.is_symlink():
-            try:
-                path.chmod(path.stat().st_mode & ~0o222)
-            except OSError:
-                pass
 
 
 def one_line(value: str | None) -> str | None:
@@ -702,8 +673,8 @@ def place_samples(root: Path, source: Path) -> int:
     the skills read them and git leaves them alone. A file already in
     records/ is the person's: a .jsonl file gets the sample lines it does
     not have yet at its end, and any other is left as it is. Returns how
-    many files the samples went into. Centered keeps them beside its skills:
-    in the copy, or in the plugin that carries them."""
+    many files the samples went into. Centered keeps them beside its
+    skills."""
     if not source.is_dir():
         return 0
     placed = 0
@@ -730,37 +701,7 @@ def place_samples(root: Path, source: Path) -> int:
     return placed
 
 
-def remove_samples(root: Path) -> bool:
-    """At setup: remove records-sample/, the samples as Centered keeps them.
-    Returns whether it was there."""
-    source = root / SAMPLES
-    if not source.is_dir():
-        return False
-    for path in sorted(source.rglob("*"), key=lambda p: len(p.parts), reverse=True):
-        if path.is_dir() and not path.is_symlink():
-            path.rmdir()
-        else:
-            path.unlink()
-    source.rmdir()
-    return True
-
-
-def track_records(root: Path) -> bool:
-    """Take out the lines of .gitignore that have git leave records/ alone.
-    Centered keeps them so that nothing private is committed there, to a
-    fork, or while someone tries it out; a copy that is set up keeps its
-    records in git. Returns whether .gitignore changed."""
-    page = root / ".gitignore"
-    if not page.is_file():
-        return False
-    text = page.read_text(encoding="utf-8")
-    kept = IGNORE_RULE.sub("", IGNORED.sub("", text))
-    if kept == text:
-        return False
-    page.write_text(kept, encoding="utf-8")
-    return True
-
-def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
+def look(root: Path, here_only: bool = False) -> dict:
     """What kind of place this is. With here_only, nothing outside this
     machine is asked: the kind is then only what the folder itself shows."""
     code, _ = run(["git", "rev-parse", "--git-dir"], root)
@@ -821,13 +762,13 @@ def look(root: Path, plugin: bool = False, here_only: bool = False) -> dict:
         "set_up_before": was,
         "own_records": sort_records(root)[1],
         **({"other_manifest": True} if other else {}),
-        **({"others": others(root)} if plugin else {}),
+        "others": others(root),
+        **({"holds_centered": True} if (root / "skills" / "catalog.json").is_file() else {}),
         **({"inside": True} if inside else {}),
     }
     return {
         "trying": (root / TRYING).is_file() and not set_up,
         "set_up": set_up,
-        **({"plugin": True} if plugin else {}),
         **before,
         **({"git_refuses": True} if refused else {}),
         **({"set_up_there": there} if there else {}),
@@ -847,8 +788,6 @@ ACCEPTED_PAGE = "docs/at-your-own-risk.md"
 TRYING = "trying.md"
 SAMPLES = "records-sample"  # where Centered keeps its invented samples
 SAMPLES_PAGE = "records/README.md"  # the samples' page, in records/ before they moved
-IGNORED = re.compile(r"(?m)^# --- A person's own records ---\n(?:#.*\n)*/records/\n\n?")
-IGNORE_RULE = re.compile(r"(?m)^/?records/?[ \t]*\n")
 SAMPLES_TITLE = "# Sample records"
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILINE)
 SAMPLE_MARK = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
@@ -869,15 +808,14 @@ To use Centered for real, say "set me up". This page then goes.
 Trying since {day}.
 """
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
-# The folder this skill sits in, beside every other published skill. Where a
-# plugin carries Centered, that folder is the plugin's, and the copy holds none.
+# The folder this skill sits in, beside every other published skill. That
+# folder is the plugin's, and the copy holds none of them.
 SKILLS = Path(__file__).resolve().parents[2]
-PUBLISHED = ("core", "method", "interest", "shared")
-# Where a plugin carries Centered, the kinds of its skills that the app does not
-# list, and that join the person's list only when they are wanted. Every other
-# kind is listed from the start.
+# The kinds of the plugin's skills that the app does not list, and that join
+# the person's list only when they are wanted. Every other kind is listed
+# from the start.
 WHEN_WANTED = ("interest", "shared")
-# A copy whose skills a plugin carries holds only these of the person's own,
+# A copy holds only these of the person's own,
 # and a new repository may start with these besides: a page or two its host
 # offers to begin with.
 OWN_FILES = {"records", "settings.md", "manifest.json", "outbox", "reports", "set-aside", "skills", "catalogs",
@@ -896,6 +834,8 @@ OWN_FOLDER = ("This folder holds other things. Centered keeps a person's records
 OTHER_MANIFEST = ("The manifest.json here is not a Centered copy's list of skills, and setup writes "
                   "nothing over it. If this is the person's copy, that file is damaged: put back the one last "
                   "committed that lists skills. If it is something else's, this is not a folder for Centered.")
+HOLDS_CENTERED = ("This folder holds Centered itself, its skills and their list. Centered keeps a person's records "
+                  "apart from it, in a private repository of their own. Nothing was written.")
 INSIDE = ("This folder is inside a larger repository. Centered keeps a person's records in a repository of their "
           "own, so nothing of theirs is mixed with anything else, or goes wherever that repository goes and to "
           "whoever shares it. Nothing was written.")
@@ -1025,20 +965,9 @@ own clock is used.
 
 time_zone: {time_zone}
 """
+# The app brings the plugin's updates: there is nothing here to choose, so the
+# page says where that is set instead.
 UPDATES_PART = """
-## Shall skills keep themselves up to date?
-
-Skills are the small sets of instructions Centered works from. They get
-better over time, and new ones are published.
-
-- on: improvements and new skills arrive by themselves, quietly
-- off: this copy stays exactly as it is until you say otherwise
-
-updates: {updates}
-"""
-# Where a plugin carries the skills, the app brings their updates: there is
-# nothing here to choose, so the page says where that is set instead.
-PLUGIN_UPDATES_PART = """
 ## Where do updates come from?
 
 Skills are the small sets of instructions Centered works from. Here they
@@ -1046,7 +975,7 @@ come with the plugin your assistant's app installed, and they improve
 when the app updates it. Whether that happens by itself is set in the
 app's settings for plugins, not here.
 """
-FROM_THE_APP = ("Where a plugin carries Centered, the app brings its updates, and its settings for the plugin "
+FROM_THE_APP = ("A plugin carries Centered, so the app brings its updates, and its settings for the plugin "
                 "say when.")
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<contributing>>\n", CONTRIBUTING_PART + "\n")
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<time_zone>>", TIME_ZONE_PART)
@@ -1083,7 +1012,7 @@ name you like.
 assistant_name: {assistant_name}
 """
 NAMES = ("system_name", "full_name", "called", "assistant_name")
-USUAL = {"updates": "on", "telemetry": "off", "contributing": "off", "nudges": "auto", "system_name": SYSTEM_NAME, "assistant_name": AGENT_NAME}
+USUAL = {"telemetry": "off", "contributing": "off", "nudges": "auto", "system_name": SYSTEM_NAME, "assistant_name": AGENT_NAME}
 
 
 def names_part(names: dict) -> str:
@@ -1095,8 +1024,7 @@ def write_setting(root: Path, key: str, value: str) -> bool:
     """Set one line of settings.md, leaving every other word as it is."""
     page = root / "settings.md"
     if not page.is_file():
-        part = PLUGIN_UPDATES_PART if names_plugin(root) else UPDATES_PART.format(updates="on")
-        page.write_text(SETTINGS_PAGE.format(updates_part=part, telemetry="off", privacy="local",
+        page.write_text(SETTINGS_PAGE.format(updates_part=UPDATES_PART, telemetry="off", privacy="local",
                                              names=names_part({}), time_zone=""), encoding="utf-8")
     text = page.read_text(encoding="utf-8")
     line = f"{key}: {value}".rstrip()
@@ -1264,26 +1192,15 @@ def git(root: Path, *words: str) -> tuple[int, str, str]:
     return done.returncode, done.stdout.strip(), done.stderr.strip()
 
 
-def start_history(root: Path, is_git: bool, remote: str | None) -> tuple[str, bool]:
-    """See that the copy is a git repository. Where its history has not
-    begun and it is kept nowhere else, see that it begins on main: git by
-    itself still begins on master, on a machine not told otherwise. A copy
-    with a remote is left on the branch it is on. Some places start every
-    conversation on a branch of their own and may send from no other, and
-    plain-text-records sends what is here to the copy's main branch whatever
-    this one is called. Returns the branch, and whether nothing is committed
-    yet."""
-    if not is_git and git(root, "init", "-q", "-b", "main")[0] != 0:
-        git(root, "init", "-q")  # a git from before it took -b
-    unborn = git(root, "rev-parse", "--verify", "--quiet", "HEAD")[0] != 0
-    # By its whole name: git's short one is "heads/NAME" beside a tag called
-    # NAME. Empty where the place is on no branch at all.
+def branch_here(root: Path) -> str:
+    """The branch this place is on, which is left as it is: some places start
+    every conversation on a branch of their own and may send from no other,
+    and plain-text-records sends what is here to the copy's main branch
+    whatever this one is called. Empty where the place is on no branch at
+    all."""
+    # By its whole name: git's short one is "heads/NAME" beside a tag called NAME.
     head = git(root, "symbolic-ref", "--quiet", "HEAD")[1]
-    branch = head[len("refs/heads/"):] if head.startswith("refs/heads/") else ""
-    if unborn and not remote and branch == "master":
-        git(root, "symbolic-ref", "HEAD", "refs/heads/main")
-        branch = "main"
-    return branch, unborn
+    return head[len("refs/heads/"):] if head.startswith("refs/heads/") else ""
 
 
 def give_identity(root: Path, name: str) -> list[str]:
@@ -1307,12 +1224,9 @@ def names_line(names: dict) -> str:
     return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
 
 
-def commit_setup(root: Path, message: str, kept: str, paths: list[str], whole: bool) -> dict:
+def commit_setup(root: Path, message: str, kept: str, paths: list[str]) -> dict:
     """Commit what setup wrote, and then, by themselves, any records of the
-    person's own that were already here. Where nothing was committed before
-    and the folder holds Centered itself, the first commit holds all of it
-    as it arrived, since the rest of the copy would otherwise never be in
-    git. Returns the first line of each commit made, and what git said if
+    person's own that were already here. Returns the first line of each commit made, and what git said if
     one could not be made."""
     made: list[str] = []
     said: list[str] = []
@@ -1342,26 +1256,6 @@ def commit_setup(root: Path, message: str, kept: str, paths: list[str], whole: b
         made.append(text.partition("\n")[0])
         return None
 
-    if whole and git(root, "add", "-A", "--", ".", ":(exclude)records")[0] != 0:
-        # Git would not take the folder as a whole. Each thing at its top is
-        # tried by itself, so that the one it will not take does not keep
-        # the rest of the copy out of the first commit, and is named.
-        for entry in sorted(path.name for path in root.iterdir() if path.name not in {".git", "records"}):
-            if git(root, "--literal-pathspecs", "check-ignore", "-q", "--", entry)[0] == 0:
-                continue
-            code, _, err = git(root, "--literal-pathspecs", "add", "-A", "--", entry)
-            if code != 0:
-                said.append(err or "git could not take in a file")
-                left.append(entry)
-    if whole:
-        # Named from here on by what is at the top of the folder: an
-        # exclusion among a commit's paths would leave out everything it
-        # matches, and the person's own record with it.
-        # Read as git printed it, with nothing taken off either end: a name may begin with a space.
-        listed = subprocess.run(["git", "diff", "--cached", "--name-only", "--relative", "-z", "--", ".",
-                                 ":(exclude)records"], cwd=root, capture_output=True, stdin=subprocess.DEVNULL,
-                                check=False).stdout
-        taken[:] = sorted({os.fsdecode(shown).split("/")[0] for shown in listed.split(b"\0") if shown})
     for shown in paths:
         if (root / shown).exists() or git(root, "ls-files", "--error-unmatch", "--", shown)[0] == 0:
             add(shown)
@@ -1398,15 +1292,14 @@ def send_on(root: Path) -> tuple[dict | None, str]:
 INTERVIEW = Path(__file__).resolve().parents[1] / "assets" / "interview.json"
 # Where each question's own answer is held among this script's options.
 ANSWERS = {"called": "called", "full_name": "full_name", "system_name": "system_name",
-           "assistant_name": "agent_name", "updates": "updates", "telemetry": "telemetry"}
+           "assistant_name": "agent_name", "telemetry": "telemetry"}
 SET_UP_BEFORE = "This copy was set up before, and has lost manifest.json or its settings page: restore puts it back."
 SET_UP_THERE = ("The person's copy is set up already, from another place, and is kept where this folder is kept. "
                 "Run this script with join, which brings it here, and ask nothing again.")
 NOT_FROM_HERE = ("The person's copy is set up already, and is kept where this folder is kept, but this folder "
                  "holds work of its own that the copy did not begin from, so the copy cannot be brought here. "
                  "Open the copy in a folder of its own, such as a new clone of where it is kept.")
-NO_REPOSITORY = ("Where a plugin carries Centered, records start in a private repository, and this folder is "
-                 "in none yet.")
+NO_REPOSITORY = "Records start in a private repository, and this folder is in none yet."
 NOT_SAFE = "This place is not safe for private records."
 GIT_REFUSES = ("Git will not answer for this folder: it belongs to another account on this machine, or its .git "
                "is damaged. So where it is kept could not be looked at, and nobody's word can stand in for that. "
@@ -1440,8 +1333,7 @@ def rest_settles(question: dict, renamed: bool) -> bool:
     return "usual" in question and not (renamed and question.get("asked_when_named"))
 
 
-def settle(args: argparse.Namespace, plugin: bool, page: dict,
-           renamed: bool = False) -> tuple[dict, list[str], list[str]]:
+def settle(args: argparse.Namespace, page: dict, renamed: bool = False) -> tuple[dict, list[str], list[str]]:
     """How each question stands, by the options given: what each settled one
     came to, which are still open, and what was given that cannot be gone
     by. A question is settled by its own answer, by the usual where it has
@@ -1457,8 +1349,6 @@ def settle(args: argparse.Namespace, plugin: bool, page: dict,
     still_open: list[str] = []
     for question in page["questions"]:
         name = question["name"]
-        if plugin and question.get("without_plugin"):
-            continue  # the app brings the plugin's updates: there is nothing to choose
         given = answer(args, name)
         if (given is not None) + (name in usual) + (name in skipped) > 1:
             problems.append(f"{name} was answered more than one way")
@@ -1477,12 +1367,12 @@ def settle(args: argparse.Namespace, plugin: bool, page: dict,
     return settled, still_open, problems
 
 
-def options_so_far(args: argparse.Namespace, plugin: bool, page: dict) -> list[str]:
+def options_so_far(args: argparse.Namespace, page: dict) -> list[str]:
     """The options that hold everything settled so far, in the order of the
     questions, for the next run of "ask" and then for "start"."""
     words = [*(["--accepted"] if args.accepted else []), *(["--attested"] if args.attested else [])]
     usual, skipped = args.usual or [], args.skipped or []
-    asked = [question for question in page["questions"] if not (plugin and question.get("without_plugin"))]
+    asked = page["questions"]
     for question in asked:
         given = answer(args, question["name"])
         if given is not None:
@@ -1503,7 +1393,7 @@ def privacy_of(found: dict, attested: bool) -> str | None:
     return privacy
 
 
-def cannot_begin(found: dict, plugin: bool, attested: bool, here_only: bool) -> tuple[int, str] | None:
+def cannot_begin(found: dict, attested: bool, here_only: bool) -> tuple[int, str] | None:
     """Why setup cannot be asked about here, with the exit code "start" gives
     for it, or None. Before the terms are said the place is looked at in
     full; after that, only at what the folder itself shows."""
@@ -1517,11 +1407,13 @@ def cannot_begin(found: dict, plugin: bool, attested: bool, here_only: bool) -> 
         return 4, GIT_REFUSES
     if found.get("set_up_there"):
         return 1, SET_UP_THERE
+    if found.get("holds_centered"):
+        return 5, HOLDS_CENTERED
     if found.get("inside"):
         return 5, INSIDE
     if found.get("others"):
         return 5, OWN_FOLDER
-    if plugin and found["kind"] == "local-only":
+    if found["kind"] == "local-only":
         return 4, NO_REPOSITORY
     if found["kind"] == "reference" or (not here_only and privacy_of(found, attested) is None):
         return 4, NOT_SAFE
@@ -1542,13 +1434,12 @@ def show(step: dict) -> None:
 # The facts hand-over goes by, each with what it may be. The page's lines are
 # said under these, and under nothing else.
 FACTS = {
-    "has_name": (True, False), "updates": ("on", "off", "none"), "about_updates": (True, False),
+    "has_name": (True, False), "about_updates": (True, False),
     "telemetry": ("on", "off"),
     "system_named": (True, False), "assistant_named": (True, False), "tried": (True, False),
     "own_records": (True, False), "kept": (True, False), "sam_here": (True, False),
     "checkup": ("daily", "weekly", "monthly", "none"), "commands": (True, False), "saved": (True, False),
-    "where": ("github", "here", "elsewhere"), "away_said": (True, False), "plugin": (True, False),
-    "next_time": ("reads", "say", "line", "offer", "none"), "new_folder": (True, False),
+    "where": ("github", "here", "elsewhere"), "away_said": (True, False), "new_folder": (True, False),
     "told_while_trying": (True, False),
 }
 # What the other actions take, as argparse names each. hand-over refuses these, and never passes one over.
@@ -1637,7 +1528,7 @@ def say_hand_over(part: dict, facts: dict, fills: dict) -> tuple[str, list[str]]
     return "\n\n".join(" ".join(paragraphs[number]) for number in sorted(paragraphs)), said
 
 
-def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
+def hand_over(root: Path, args: argparse.Namespace) -> int:
     """Print what to tell the person when setup is done, word for word, from
     the page. Writes nothing."""
     def refuse(why: str, code: int = 2) -> int:
@@ -1658,21 +1549,8 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
     if not all(signs(root)):
         return refuse("This copy is not set up yet.")
     settings = read_settings(root)
-    plugin = names_plugin(root)
-    if plugin and (args.next_time or args.place):
-        return refuse("A plugin carries the skills here, and gives an assistant what it needs at the start of a "
-                      "conversation: leave --next-time and --place out.")
-    if not plugin and not args.next_time:
-        return refuse("Say how you will be found next time, as step 4's table came to: --next-time reads, say, "
-                      "line or offer.")
-    if (args.next_time in ("line", "offer")) != bool(args.place):
-        return refuse("--place goes with --next-time line or offer, and with nothing else.")
-    if args.folder_in and not plugin:
-        return refuse("--folder-in is for a copy beside a plugin.")
-    if args.about_updates and not plugin:
-        return refuse("--about-updates is for a copy beside a plugin: here the first line says what they chose.")
     fills, problems = {}, []
-    for option, given, place in (("--place", args.place, "{place}"), ("--folder-in", args.folder_in, "{folder_in}")):
+    for option, given, place in (("--folder-in", args.folder_in, "{folder_in}"),):
         if given is not None:
             words, problem = few_words(given, option, from_your_side=True)
             problems += [problem] if problem else []
@@ -1689,7 +1567,7 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
                       "everyday-capture says, and then run hand-over again.")
     tried = git(root, "config", "--local", "--get", "centered.setup.tried")[1] == "true"
     own = git(root, "config", "--local", "--get", "centered.setup.ownrecords")[1]
-    found = look(root, plugin, here_only=True)
+    found = look(root, here_only=True)
     names = {key: one_line(settings.get(key)) or "" for key in NAMES}
     system, assistant = names.get("system_name", ""), names.get("assistant_name", "")
     checkup = settings.get("checkup")
@@ -1700,7 +1578,6 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
         and not git(root, "status", "--porcelain", "--", "manifest.json", "settings.md")[1]
     facts = {
         "has_name": bool(names.get("called")),
-        "updates": "none" if plugin else settings.get("updates") if settings.get("updates") in ("on", "off") else "none",
         "about_updates": bool(args.about_updates),
         "telemetry": "on" if settings.get("telemetry") == "on" else "off",
         "system_named": bool(system) and system.casefold() != SYSTEM_NAME.casefold(),
@@ -1714,8 +1591,6 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
         "saved": committed,
         "where": "github" if found["github"] else "elsewhere" if found["remote"] else "here",
         "away_said": bool(args.away_said),
-        "plugin": plugin,
-        "next_time": args.next_time or "none",
         "new_folder": bool(args.folder_in),
         "told_while_trying": bool(args.told_while_trying),
     }
@@ -1727,29 +1602,29 @@ def hand_over(root: Path, plugin: bool, args: argparse.Namespace) -> int:
     return 0
 
 
-def ask(root: Path, plugin: bool, args: argparse.Namespace) -> int:
+def ask(root: Path, args: argparse.Namespace) -> int:
     """Print the next step of the setup interview: what to say to the person
     now, and what each reply settles. Writes nothing."""
     page = read_interview()
     if page is None:
         print(f"assets/{INTERVIEW.name} could not be read beside this script. Nothing was written.", file=sys.stderr)
         return 3
-    if plugin and args.updates == "off":
+    if args.updates == "off":
         print(f"{FROM_THE_APP} Leave --updates out. Nothing was written.", file=sys.stderr)
         return 2
-    found = look(root, plugin, here_only=args.accepted)
+    found = look(root, here_only=args.accepted)
     renamed = bool(found["renamed"])
-    settled, still_open, problems = settle(args, plugin, page, renamed)
+    settled, still_open, problems = settle(args, page, renamed)
     if problems:
         print("; ".join(problems) + ". Nothing was written.", file=sys.stderr)
         return 2
-    stop = cannot_begin(found, plugin, args.attested, here_only=args.accepted)
+    stop = cannot_begin(found, args.attested, here_only=args.accepted)
     if stop:
         code, why = stop
-        show({"step": "stop", "why_not": why, **(look(root, plugin) if args.accepted else found)})
+        show({"step": "stop", "why_not": why, **(look(root) if args.accepted else found)})
         print(why if why.endswith("written.") else f"{why} Nothing was written.", file=sys.stderr)
         return code
-    so_far = shlex.join(options_so_far(args, plugin, page))
+    so_far = shlex.join(options_so_far(args, page))
     if not args.accepted:
         terms = page["terms"]
         if args.unclear:
@@ -1834,7 +1709,8 @@ def main() -> int:
                         choices=["look", "ask", "start", "try", "join", "moved", "restore", "accept", "set", "settings",
                                  "hand-over"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
-    parser.add_argument("--updates", choices=["on", "off"])
+    parser.add_argument("--updates", choices=["on", "off"],
+                        help="not a choice kept in the copy: the app brings the plugin's updates, and off is refused")
     parser.add_argument("--telemetry", choices=["on", "off"])
     parser.add_argument(
         "--attested",
@@ -1863,29 +1739,21 @@ def main() -> int:
     parser.add_argument("--kept", action="append", metavar="WHAT",
                         help="with hand-over: something they have already told you to keep, once it is kept, in a "
                              "few words from your side that fit after \"I've got\"; may be given more than once")
-    parser.add_argument("--next-time", choices=["reads", "say", "line", "offer"],
-                        help="with hand-over, where the copy holds the skills: what step 4's table came to")
-    parser.add_argument("--place", help="with --next-time line or offer: where your platform keeps standing "
-                                        "instructions, in a few words that fit after \"in\"")
     parser.add_argument("--away-said", action="store_true",
                         help="with hand-over: what \"Away from GitHub\" says has been said in this conversation")
     parser.add_argument("--folder-in", metavar="WHERE",
-                        help="with hand-over, beside a plugin: where the folder you made for the copy is, in a few "
+                        help="with hand-over: where the folder you made for the copy is, in a few "
                              "words that fit after \"in\"")
     parser.add_argument("--about-updates", action="store_true",
-                        help="with hand-over, beside a plugin: they said something about updates during setup")
+                        help="with hand-over: they said something about updates during setup")
     parser.add_argument("--told-while-trying", action="store_true",
                         help="with hand-over: they told you things while looking round that could be kept now")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
     args = parser.parse_args()
 
-    root = find_root(args.copy.resolve())
-    plugin = root is not None and names_plugin(root)
+    root = find_root(args.copy.resolve()) or plugin_folder(args.copy.resolve())
     if root is None:
-        root = plugin_folder(args.copy.resolve())
-        plugin = root is not None
-    if root is None:
-        print("skills/catalog.json was not found here.", file=sys.stderr)
+        print("skills/catalog.json was not found beside this script.", file=sys.stderr)
         return 3
     if args.action == "settings":
         listed, page = signs(root)  # a privacy line changed by hand is put back here, from the page last committed
@@ -1903,7 +1771,7 @@ def main() -> int:
         if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not all(signs(root)):
             print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
             return 2
-        if args.setting[0] == "updates" and plugin:
+        if args.setting[0] == "updates":
             print(f"{FROM_THE_APP} Nothing was changed.", file=sys.stderr)
             return 2
         value = " ".join(args.setting[1:])
@@ -1922,16 +1790,16 @@ def main() -> int:
                           "removed": []}, indent=2))
         return 0
     if args.action == "ask":
-        return ask(root, plugin, args)
+        return ask(root, args)
     if args.action == "hand-over":
         try:
-            return hand_over(root, plugin, args)
+            return hand_over(root, args)
         except Exception as error:  # noqa: BLE001
             # Never a traceback where an assistant is waiting for words to say: one plain line.
             print(f"The hand-over could not be worded here ({type(error).__name__}: {error}). "
                   "Nothing was printed to say.", file=sys.stderr)
             return 2
-    found = look(root, plugin)
+    found = look(root)
     if args.action == "look":
         print(json.dumps(found, indent=2))
         return 0
@@ -1963,7 +1831,7 @@ def main() -> int:
         if code != 0 or not all(signs(root)):
             print(f"{NOT_FROM_HERE} Nothing was changed.", file=sys.stderr)
             return 5
-        print(json.dumps({**look(root, plugin, here_only=True), "joined": found["set_up_there"],
+        print(json.dumps({**look(root, here_only=True), "joined": found["set_up_there"],
                           "then": "The copy is here as the other place left it: ask nothing, and say nothing about "
                                   "setup. Go on as AGENTS.md says for a copy that is set up, from its first "
                                   "step."}, indent=2))
@@ -1975,12 +1843,13 @@ def main() -> int:
         if found["kind"] == "reference":
             print("This is Centered itself, not a copy. Nothing was written.", file=sys.stderr)
             return 4
-        if found.get("inside") or found.get("others"):
-            print(INSIDE if found.get("inside") else OWN_FOLDER, file=sys.stderr)
+        if found.get("holds_centered") or found.get("inside") or found.get("others"):
+            print(HOLDS_CENTERED if found.get("holds_centered") else INSIDE if found.get("inside") else OWN_FOLDER,
+                  file=sys.stderr)
             return 5
         if not (root / TRYING).is_file():
             (root / TRYING).write_text(TRYING_PAGE.format(day=today()), encoding="utf-8")
-        placed = place_samples(root, (SKILLS.parent if plugin else root) / SAMPLES)
+        placed = place_samples(root, SKILLS.parent / SAMPLES)
         print(json.dumps({**found, "trying": True, "wrote": [TRYING], "samples_placed": placed}, indent=2))
         return 0
     if args.action == "accept":
@@ -2001,7 +1870,7 @@ def main() -> int:
         print(f"start needs --accepted: the person has not accepted {ACCEPTED_PAGE}. Nothing was written.",
               file=sys.stderr)
         return 2
-    if args.action == "start" and plugin and args.updates == "off":
+    if args.action == "start" and args.updates == "off":
         print(f"{FROM_THE_APP} Leave --updates out. Nothing was written.", file=sys.stderr)
         return 2
     settled: dict = {}
@@ -2011,7 +1880,7 @@ def main() -> int:
             print(f"assets/{INTERVIEW.name} could not be read beside this script. Nothing was written.",
                   file=sys.stderr)
             return 3
-        settled, still_open, problems = settle(args, plugin, page, bool(found["renamed"]))
+        settled, still_open, problems = settle(args, page, bool(found["renamed"]))
         if problems:
             print("; ".join(problems) + ". Nothing was written.", file=sys.stderr)
             return 2
@@ -2039,13 +1908,11 @@ def main() -> int:
         print("This copy has never been set up, so there is nothing to put back. Nothing was changed.",
               file=sys.stderr)
         return 2
-    if args.action == "start" and not plugin and not (root / "skills" / "catalog.json").is_file():
-        print("skills/catalog.json was not found here.", file=sys.stderr)
-        return 3
-    if args.action == "start" and (found.get("inside") or found.get("others")):
-        print(INSIDE if found.get("inside") else OWN_FOLDER, file=sys.stderr)
+    if args.action == "start" and (found.get("holds_centered") or found.get("inside") or found.get("others")):
+        print(HOLDS_CENTERED if found.get("holds_centered") else INSIDE if found.get("inside") else OWN_FOLDER,
+              file=sys.stderr)
         return 5
-    if args.action == "start" and plugin and found["kind"] == "local-only":
+    if args.action == "start" and found["kind"] == "local-only":
         print(json.dumps(found, indent=2))
         print(f"{NO_REPOSITORY} Nothing was written.", file=sys.stderr)
         return 4
@@ -2071,18 +1938,8 @@ def main() -> int:
         if read_settings(root).get("privacy") != privacy:
             write_setting(root, "privacy", privacy)
             wrote.append("settings.md")
-        if track_records(root):
-            wrote.append(".gitignore")
         commands = write_commands(root)
         wrote += commands["written"] + commands["removed"]
-        manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-        for entry in manifest.get("skills", []):
-            if (isinstance(entry, dict) and entry.get("type") in PUBLISHED
-                    and (root / "skills" / str(entry.get("name"))).is_dir()):
-                read_only(root / "skills" / str(entry["name"]))
-        for page in manifest.get("pages", []):
-            if isinstance(page, dict) and (root / str(page.get("path"))).is_file():
-                (root / page["path"]).chmod((root / page["path"]).stat().st_mode & ~0o222)
         print(json.dumps({**found, "set_up": True, "privacy": privacy, "restored": restored,
                           "wrote": [name for name in wrote if name not in restored]}, indent=2))
         return 0
@@ -2093,13 +1950,13 @@ def main() -> int:
         print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.md"] if changed else []}, indent=2))
         return 0
 
-    branch, unborn = start_history(root, found["git"], found["remote"])
-    catalog = json.loads(((SKILLS if plugin else root / "skills") / "catalog.json").read_text(encoding="utf-8"))
+    branch = branch_here(root)
+    catalog = json.loads((SKILLS / "catalog.json").read_text(encoding="utf-8"))
     source = catalog.get("repository", f"{ORGANIZATION}/centered")
     manifest = {
         "manifest_version": "1",
         "accepted": {"page": ACCEPTED_PAGE, "on": today(zone)},
-        **({"plugin": plugin_entry(source)} if plugin else {}),
+        "plugin": plugin_entry(source),
         "skills": [
             {
                 "name": entry["name"],
@@ -2109,56 +1966,33 @@ def main() -> int:
                 "digest": entry["digest"],
             }
             for entry in sorted(catalog.get("skills", []), key=lambda e: e["name"])
-            if not plugin or entry.get("type") not in WHEN_WANTED
+            if entry.get("type") not in WHEN_WANTED
         ],
     }
-    pages = [
-        {"path": page["path"], "source": source, "digest": page["digest"]}
-        for page in catalog.get("pages", [])
-        if not plugin and isinstance(page, dict) and (root / str(page.get("path"))).is_file()
-    ]
-    if pages:
-        manifest["pages"] = pages
     (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (root / "settings.md").write_text(
         SETTINGS_PAGE.format(
-            updates_part=PLUGIN_UPDATES_PART if plugin else UPDATES_PART.format(updates=settled["updates"]),
+            updates_part=UPDATES_PART,
             telemetry=settled["telemetry"], privacy=privacy,
             names=names_part({name: settled.get(name) for name in NAMES}), time_zone=zone), encoding="utf-8")
     wrote = ["manifest.json", "settings.md"]
-    if not plugin:
-        # The copy's own catalog becomes the first of its lists of available
-        # skills. Where a plugin carries them, the plugin's catalog serves.
-        kept = root / "catalogs" / (source.split("/")[-1] + ".json")
-        kept.parent.mkdir(exist_ok=True)
-        (root / "skills" / "catalog.json").replace(kept)
-        wrote.append(kept.relative_to(root).as_posix())
     tried = (root / TRYING).is_file()
     if tried:
         (root / TRYING).unlink()
-    # The invented samples go now: the folder Centered keeps them in, and any
-    # placed in records/ for trying. Anything else in records/ is the
-    # person's: brought from before, it stays as it is.
-    had_samples = remove_samples(root)
+    # The invented samples placed in records/ for trying go now. Anything
+    # else in records/ is the person's: brought from before, it stays as it is.
     cleared, own = sort_records(root, clear=True)
     # Two things only this run knows, kept for hand-over in the repository's
     # own git settings: they are never committed, and never sent anywhere.
     git(root, "config", "--local", "centered.setup.tried", "true" if tried else "false")
     git(root, "config", "--local", "centered.setup.ownrecords", str(own))
     (root / "records").mkdir(exist_ok=True)
-    if track_records(root):
-        wrote.append(".gitignore")
     record = own_record(root)
     if record:
         wrote.append(record)
     commands = write_commands(root)
     wrote += commands["written"]
-    for entry in manifest["skills"] if not plugin else []:
-        read_only(root / "skills" / entry["name"])
-    for page in pages:
-        (root / page["path"]).chmod((root / page["path"]).stat().st_mode & ~0o222)
-    removed = [*([] if plugin else ["skills/catalog.json"]), *([TRYING] if tried else []),
-               *([SAMPLES] if had_samples else []), *commands["removed"]]
+    removed = [*([TRYING] if tried else []), *commands["removed"]]
     version = next((entry["version"] for entry in manifest["skills"] if entry["name"] == "centered-setup"), "unknown")
     ends = f"Skill: centered-setup {version}\n\n{names_line(settled)}"
     saved: dict = {"committed": False, "commits": [], "then": THEN["left"]}
@@ -2166,7 +2000,7 @@ def main() -> int:
         person = one_line(settled.get("full_name")) or one_line(settled.get("called"))
         given = give_identity(root, person or one_line(settled.get("system_name")) or SYSTEM_NAME)
         saved = commit_setup(root, f"{SET_UP}\n\n{ends}", f"{KEPT_RECORDS}\n\n{ends}",
-                             [*wrote, *removed, *cleared], whole=unborn and not plugin)
+                             [*wrote, *removed, *cleared])
         saved["committed"] = bool(saved["commits"]) and "commit_problem" not in saved
         if saved["commits"]:
             # Kept for the hand-over, which says a thing is kept only where something changed after this.
@@ -2174,7 +2008,7 @@ def main() -> int:
         if given:
             saved["identity"] = given
         saved["then"] = THEN["committed" if saved["committed"] else "not_committed"]
-        if saved["committed"] and found["remote"]:
+        if saved["committed"]:
             sent, problem = send_on(root)
             if sent is None:
                 saved["send_problem"] = problem
@@ -2184,7 +2018,6 @@ def main() -> int:
     show(
         {
             **found,
-            "git": found["git"] or git(root, "rev-parse", "--git-dir")[0] == 0,
             "set_up": True,
             "wrote": wrote,
             "removed": removed,
@@ -2193,8 +2026,6 @@ def main() -> int:
             "own_records": own,
             "records": "kept" if own else "made",
             "settings": read_settings(root),
-            "skills_read_only": 0 if plugin else len(manifest["skills"]),
-            "pages_read_only": len(pages),
             **({"branch": branch} if branch else {}),
             "message": f"{SET_UP}\n\n{ends}",
             **saved,

@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.32.7",
+      "version": "0.33.0",
       "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:c065c59f092836138df87eb067baa752bca262d421dcf41c9656e46c5dfcfeb0"
+      "digest": "sha256:b95eabf4a171f1f6ea9f3dbab00eaf588e6538f4f25ca12a2eacc5368620992a"
     },
     {
       "name": "circle",

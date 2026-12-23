@@ -13,8 +13,8 @@
 Both hook configurations name scripts that are there, in the shape each
 format asks for. The session-start hook speaks only in a copy of Centered,
 or in a folder that could become one, names the skills on the person's list
-that the app does not list, leaves a copy that holds Centered's skills itself
-to its own, and never fails a conversation. The
+that the app does not list, says nothing in a folder that holds Centered's
+skills itself, and never fails a conversation. The
 privacy guard refuses what it is meant to and lets the rest through, in a
 copy and nowhere else, from its git folder and its other work trees as
 well, in both formats and in PowerShell, and lets through every shell block
@@ -125,7 +125,7 @@ def folders(base: Path) -> dict[str, Path]:
     (made["template"] / "AGENTS.md").write_text("# For the assistant\n", encoding="utf-8")
     (made["template"] / "manifest.json").write_text(json.dumps({"version": 1, "skills": manifest["skills"]}),
                                                     encoding="utf-8")
-    # A copy that holds Centered's skills itself, with the plugin installed as well.
+    # A folder that holds Centered's skills itself, with the plugin installed as well.
     (made["held"] / "AGENTS.md").write_text("# For the assistant\n", encoding="utf-8")
     (made["held"] / "manifest.json").write_text(json.dumps({"version": 1, "skills": manifest["skills"]}),
                                                 encoding="utf-8")
@@ -218,7 +218,7 @@ def crowded(base: Path) -> None:
 
 def session_start(made: dict[str, Path]) -> None:
     says = {"copy": "read", "trying": "read", "empty": "nothing of anyone's yet",
-            "held": "moving-to-the-plugin.md", "template": None, "other": None, "project": None,
+            "held": None, "template": None, "other": None, "project": None,
             "lost": "restore before anything else", "damaged": "restore before anything else", "listed": None}
     for name, expected in says.items():
         for fmt in ("claude", "portable"):
@@ -242,8 +242,6 @@ def session_start(made: dict[str, Path]) -> None:
                 fault(f"session start in {name} (portable) printed fields the format does not have")
             if expected not in text or len(text) > 9500:
                 fault(f"session start in {name} ({fmt}) said the wrong thing, or too much")
-            if name == "held" and ("this folder's AGENTS.md" not in text or "has been done" in text):
-                fault("session start in a copy that holds Centered's skills did not leave it to its own AGENTS.md")
             if name == "copy" and "has been done" not in text:
                 fault("session start in a copy did not bring it up to date")
             if name == "copy" and f"birdwatching, in {TOP / 'skills' / 'birdwatching' / 'SKILL.md'}:" not in text:

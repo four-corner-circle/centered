@@ -11,8 +11,9 @@ at the moment it applies.
 | A way of handling one kind of thing, such as how people or tasks are kept, or what the checkup does | A preference beside that skill (`people-user-pref`, `system-checkup-user-pref`), through `skill-maker`. A change to how the skill itself works is a copy of it, as `skill-maker` says. |
 | How you work with them in general: tone, language, how you greet them, how you write dates, what to leave out | A preference beside `plain-text-records`: `plain-text-records-user-pref`. That skill is read at the start of every conversation, so its preference is too. |
 
-Never write an instruction into `AGENTS.md`, `CLAUDE.md` or a published
-skill: they come from Centered and are put back as published.
+Never write an instruction into a published skill or one of Centered's
+own pages: they come with the plugin, and the app replaces them when it
+updates.
 
 A preference is made as `skill-maker` describes under "A preference: a
 small skill that adds to it", one line for each instruction, in their

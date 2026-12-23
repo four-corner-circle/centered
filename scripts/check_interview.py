@@ -25,8 +25,8 @@ usual says what the usual is. What is said for the terms asks nothing, and
 what is said for a question asks that question and no other. Every option a
 reply adds is one the script takes.
 
-The walk, in a copy that holds Centered's skills and in a folder beside the
-plugin, where the question about updates is left out:
+The walk, in a folder beside the plugin, in a repository the person named
+and in one that has Centered's own name:
 
 - what the person is accepting comes first, by itself, and the place is
   looked at before it is said;
@@ -61,10 +61,10 @@ its own.
 - whatever the facts are, the words begin with the one line that says it
   is set up, say either how to talk to it or what is already kept, never
   both, and never hold two lines for one thing;
-- in copies made up for the purpose, in both shapes, the script prints the
-  page's lines for what is true there, and nothing else: the names, the
-  choices, a checkup, what was already kept, where the copy is kept, how
-  the assistant is found next time, and what "start" found;
+- in copies made up for the purpose, the script prints the page's lines
+  for what is true there, and nothing else: the names, the choices, a
+  checkup, what was already kept, where the copy is kept, the folder to
+  open, and what "start" found;
 - a few words given by the assistant are held to a few plain words, from
   its own side, and something is said to be kept only once it is;
 - it writes nothing, refuses a copy that is not set up, and prints the
@@ -97,7 +97,6 @@ from pathlib import Path
 TOP = Path(__file__).resolve().parent.parent
 SETUP = TOP / "skills" / "centered-setup"
 PAGE = SETUP / "assets" / "interview.json"
-SCRIPT = Path("skills") / "centered-setup" / "scripts" / "setup_copy.py"
 # What a made-up person answers to each question.
 GIVEN = {"called": "Rowan", "full_name": "Rowan E. Hale", "system_name": "Harbor", "assistant_name": "Sol",
          "updates": "off", "telemetry": "on"}
@@ -135,34 +134,13 @@ def holds(folder: Path) -> dict[str, str]:
             if path.is_file() and ".git" not in path.relative_to(folder).parts}
 
 
-def template(base: Path) -> Path:
-    """A copy that holds Centered's skills, as someone has it just after
-    copying it: the skills without their tests, the pages that come with
-    them, and the samples. A git repository with no remote."""
-    copy = base / "template"
-    try:
-        listed = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=TOP, check=True,
-                                capture_output=True).stdout.decode("utf-8").split("\0")
-    except (OSError, subprocess.CalledProcessError):
-        listed = [path.relative_to(TOP).as_posix() for path in TOP.rglob("*") if path.is_file()]
-    for shown in filter(None, listed):
-        parts = Path(shown).parts
-        wanted = (parts[0] == "skills" and not (len(parts) > 2 and parts[2] == "evals")) \
-            or parts[0] == "records-sample" or shown in ("AGENTS.md", "CLAUDE.md", ".gitignore")
-        if wanted and "__pycache__" not in parts and (TOP / shown).is_file():
-            (copy / shown).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(TOP / shown, copy / shown)
-    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=copy, check=True, capture_output=True)
-    return copy
-
-
-def beside(base: Path, name: str = "beside") -> Path:
+def beside(base: Path, name: str = "beside", kept: str = "my-harbor") -> Path:
     """A folder beside the plugin: empty, in a repository of its own whose
     remote cannot be checked from here, named my-harbor by the person."""
     copy = base / name
     copy.mkdir()
     subprocess.run(["git", "init", "-q", "-b", "main"], cwd=copy, check=True, capture_output=True)
-    subprocess.run(["git", "remote", "add", "origin", str(base / "my-harbor.git")], cwd=copy, check=True,
+    subprocess.run(["git", "remote", "add", "origin", str(base / f"{kept}.git")], cwd=copy, check=True,
                    capture_output=True)
     return copy
 
@@ -223,11 +201,10 @@ CHOSEN = {
     "away_here": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your "
                  "copy only on this computer works, but it isn't something Centered allows for as it changes, so it "
                  "could stop working at any point. I can put it in a private repository on GitHub whenever you like.",
-    "next_time_say": "One thing for next time: start by saying \"read AGENTS.md\", and I'll pick up from here.",
     "updates_with_the_plugin": "Centered's updates come with the plugin, so whether they arrive by themselves is "
                                "set in your app's settings for plugins.",
 }
-CHOSEN_CHOICES = ["updates on", "nothing sent back"]
+CHOSEN_CHOICES = ["nothing sent back"]
 # Lines that say one thing in more than one way: how many of each may be said at once, at least and at most.
 FAMILIES = {
     ("set_up", "set_up_no_name"): (1, 1),
@@ -237,16 +214,16 @@ FAMILIES = {
     ("just_talk", "just_talk_other_name", "kept"): (1, 1),
     ("checkup_daily", "checkup_weekly", "checkup_monthly"): (0, 1),
     ("updates_with_the_plugin",): (0, 1),
-    ("no_commands_updates", "no_commands", "no_commands_updates_only"): (0, 1),
+    ("no_commands",): (0, 1),
     ("not_saved",): (0, 1),
     ("away_here", "away_elsewhere"): (0, 1),
-    ("next_time_say", "next_time_line", "next_time_offer", "folder", "folder_new"): (0, 1),
+    ("folder", "folder_new"): (1, 1),
     ("keep_what_was_said",): (0, 1),
 }
 GITS_WORDS = ("git", "commit", "commits", "committed", "push", "pushed", "pull", "pulled", "branch", "branches",
               "merge", "merged", "clone", "fetch", "rebase", "remote")
 FILLED = {"{called}": "Rowan", "{system_name}": "Harbor", "{assistant_name}": "Sol", "{kept}": "Maya's birthday",
-          "{place}": "this project's instructions", "{folder}": "my-harbor", "{folder_in}": "your Documents folder"}
+          "{folder}": "my-harbor", "{folder_in}": "your Documents folder"}
 
 
 def by_the_page(part: dict, facts: dict, fills: dict) -> tuple[str, list[str]]:
@@ -270,21 +247,11 @@ def by_the_page(part: dict, facts: dict, fills: dict) -> tuple[str, list[str]]:
 
 
 def states(setup):
-    """Every way the facts can stand together that can happen: beside a
-    plugin there is no choice about updates and nothing about next time,
-    elsewhere there is both and no new folder, and only someone who was
-    trying can have told things while trying."""
+    """Every way the facts can stand together."""
     names = sorted(setup.FACTS)
     import itertools
     for values in itertools.product(*(setup.FACTS[name] for name in names)):
-        facts = dict(zip(names, values))
-        if facts["plugin"] != (facts["updates"] == "none") or facts["plugin"] != (facts["next_time"] == "none"):
-            continue
-        if facts["new_folder"] and not facts["plugin"]:
-            continue
-        if facts["about_updates"] and not facts["plugin"]:
-            continue
-        yield facts
+        yield dict(zip(names, values))
 
 
 def check_hand_over(page: dict, setup) -> None:
@@ -341,7 +308,7 @@ def check_hand_over(page: dict, setup) -> None:
     if CHOSEN["updates_with_the_plugin"] not in updates:
         fault("hand_over: what is said of updates beside a plugin is not the sentence skill-updates has for it")
     if [each["say"] for each in part["choices"] if each["say"] in CHOSEN_CHOICES] != CHOSEN_CHOICES:
-        fault("hand_over: the choices do not hold \"updates on\" and \"nothing sent back\", in that order")
+        fault("hand_over: the choices do not hold \"nothing sent back\"")
     last = [line for line in lines if line["say"].endswith("?")]
     if [line["name"] for line in last] != ["keep_what_was_said"] or lines[-1] is not last[0]:
         fault("hand_over: one line asks something, and it is the last one said")
@@ -376,20 +343,20 @@ def adds(page: dict) -> list[str]:
     return sorted({reply["add"] for reply in replies if reply.get("add")})
 
 
-def walk(shape: str, script: Path, copy: Path, page: dict, plugin: bool, setup=None) -> None:
-    """Walk the interview in one made-up copy, leaving it as it was."""
-    vouched = ["--attested"] if plugin else []
-    asked = [question for question in page["questions"] if not (plugin and question.get("without_plugin"))]
+def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=None) -> None:
+    """Walk the interview in one made-up copy, leaving it as it was. With
+    named, the folder is in a repository the person named."""
+    vouched = ["--attested"]
+    asked = page["questions"]
     names = [question["name"] for question in asked]
     by_name = {question["name"]: question for question in asked}
-    # The folder beside the plugin is in a repository the person named.
     by_rest = [question["name"] for question in asked
-               if "usual" in question and not (plugin and question.get("asked_when_named"))]
+               if "usual" in question and not (named and question.get("asked_when_named"))]
     not_by_rest = [name for name in names if name not in by_rest]
     before = holds(copy)
 
     def first_words(name: str) -> str:
-        words = by_name[name].get("say_when_named") if plugin else None
+        words = by_name[name].get("say_when_named") if named else None
         return (words or by_name[name]["say"]).replace("{name}", "my-harbor").replace("{offered}", "My Harbor")
 
     def own(name: str) -> list[str]:
@@ -405,10 +372,9 @@ def walk(shape: str, script: Path, copy: Path, page: dict, plugin: bool, setup=N
         fault(f"{shape}: the first step is not what the person is accepting, as the page words it")
     if step.get("left") != len(names):
         fault(f"{shape}: before anything is settled, {step.get('left')} questions are open, not {len(names)}")
-    if plugin:
-        code, step, _ = run(script, copy, "ask")
-        if code != 4 or step.get("step") != "stop":
-            fault(f"{shape}: the terms were said before it was known that the place is private")
+    code, step, _ = run(script, copy, "ask")
+    if code != 4 or step.get("step") != "stop":
+        fault(f"{shape}: the terms were said before it was known that the place is private")
     code, step, _ = ask("--unclear")
     if step.get("say") != terms["again"] or [reply.get("add") for reply in step.get("replies", [])][:1] != ["--accepted"]:
         fault(f"{shape}: a reply that is not agreeing does not get the second wording of the terms")
@@ -422,10 +388,10 @@ def walk(shape: str, script: Path, copy: Path, page: dict, plugin: bool, setup=N
         fault(f"{shape}: the first question does not open with the page's opening")
     if shlex.split(step.get("so_far", "")) != ["--accepted", *vouched]:
         fault(f"{shape}: after \"I agree\" alone, so_far holds more than the agreement: {step.get('so_far')}")
-    old = ["--accepted", *vouched, "--telemetry", "off", *([] if plugin else ["--updates", "on"])]
+    old = ["--accepted", *vouched, "--telemetry", "off"]
     code, _, said = run(script, copy, "start", *old)
     if code != 2 or not all(name in said for name in ("called", "full_name", "system_name", "assistant_name")):
-        fault(f"{shape}: start with nothing but agreement and the two choices did not refuse, naming what is open")
+        fault(f"{shape}: start with nothing but agreement and the one choice did not refuse, naming what is open")
 
     # One at a time, in the page's order, each asked once.
     so_far: list[str] = ["--accepted"]
@@ -468,7 +434,7 @@ def walk(shape: str, script: Path, copy: Path, page: dict, plugin: bool, setup=N
     if code != 2 or not all(name in said for name in not_by_rest) or any(name in said for name in by_rest):
         fault(f"{shape}: start with only the usual for the rest did not refuse, naming just what is still open")
     code, step, _ = ask("--accepted", "--usual", "rest", "--skipped", *no_usual)
-    if plugin:
+    if named:
         if step.get("question") != "system_name" or step.get("left") != 1 \
                 or step.get("say") != first_words("system_name"):
             fault(f"{shape}: the usual for the rest settled what to call a copy the person named")
@@ -513,13 +479,13 @@ def walk(shape: str, script: Path, copy: Path, page: dict, plugin: bool, setup=N
     # A copy the person named is offered that name, and told what it is
     # called otherwise. Saying "the usual for the rest" there brings the
     # second wording, since it cannot say which of the two they mean.
-    named = ["--accepted", *own("called"), *own("full_name")]
-    code, step, _ = ask(*named)
+    at_name = ["--accepted", *own("called"), *own("full_name")]
+    code, step, _ = ask(*at_name)
     offered = [reply.get("add") for reply in step.get("replies", [])]
-    if not plugin and ("Harbor" in str(step.get("say")) or "--usual system_name" not in offered
-                       or "--usual rest" not in offered):
+    if not named and ("Harbor" in str(step.get("say")) or "--usual system_name" not in offered
+                      or "--usual rest" not in offered):
         fault(f"{shape}: a copy with no name of its own is offered one, or is not offered the usual")
-    if plugin:
+    if named:
         if "My Harbor" not in str(step.get("say")) or '--system-name "My Harbor"' not in offered:
             fault(f"{shape}: a copy named my-harbor is not offered My Harbor as its name")
         if by_name["system_name"]["usual"] not in str(step.get("say")) or "--usual system_name" not in offered:
@@ -527,14 +493,14 @@ def walk(shape: str, script: Path, copy: Path, page: dict, plugin: bool, setup=N
         if "--usual rest" in offered or "--usual rest --unclear" not in offered:
             fault(f"{shape}: at the name of a copy the person named, the usual for the rest settles it unasked")
         again = by_name["system_name"]["again_when_named"].replace("{offered}", "My Harbor")
-        code, step, _ = ask(*named, "--usual", "rest", "--unclear")
+        code, step, _ = ask(*at_name, "--usual", "rest", "--unclear")
         if step.get("question") != "system_name" or step.get("say") != again or step.get("left") != 1:
             fault(f"{shape}: the usual for the rest, said at the name of a copy the person named, is not asked about")
 
     # Every option a reply adds is one the script takes.
     for words in adds(page):
         code, _, said = ask("--accepted", *shlex.split(words))
-        if code != 0 and not (plugin and "--updates off" in words):
+        if code != 0:
             fault(f"{shape}: the page has a reply add {words}, which ask does not take ({said[:120]})")
 
     # Start writes nothing while a question is open.
@@ -550,7 +516,7 @@ def walk(shape: str, script: Path, copy: Path, page: dict, plugin: bool, setup=N
     for label, words, expected in (("answered", ready, {name: GIVEN[name] for name in names}), ("usual", plain, usual)):
         made = copy.with_name(f"{copy.name}-{label}")
         shutil.copytree(copy, made, symlinks=True)
-        code, _, said = run(made / SCRIPT if not plugin else script, made, "start", *words)
+        code, _, said = run(script, made, "start", *words)
         if code != 0:
             fault(f"{shape}: start refused the options ask gave when it was ready ({said[:160]})")
             continue
@@ -558,14 +524,14 @@ def walk(shape: str, script: Path, copy: Path, page: dict, plugin: bool, setup=N
         for name, value in expected.items():
             if f"\n{name}: {value}".rstrip() + "\n" not in settings:
                 fault(f"{shape}: settings.md does not hold {name} as it was settled ({value!r})")
-        if plugin and "\nupdates:" in settings:
+        if "\nupdates:" in settings:
             fault(f"{shape}: settings.md holds a choice about updates, which the app brings")
         if not json.loads((made / "manifest.json").read_text(encoding="utf-8")).get("accepted"):
             fault(f"{shape}: manifest.json does not note that the terms were accepted")
-        code, _, _ = run(made / SCRIPT if not plugin else script, made, "ask", *vouched)
+        code, _, _ = run(script, made, "ask", *vouched)
         if code != 1:
             fault(f"{shape}: ask began again in a copy that is set up")
-        closing(f"{shape}, {label}", made / SCRIPT if not plugin else script, made, page, setup, plugin, expected)
+        closing(f"{shape}, {label}", script, made, page, setup, expected)
 
 
 def git(folder: Path, *words: str) -> str:
@@ -573,13 +539,12 @@ def git(folder: Path, *words: str) -> str:
     return done.stdout.strip()
 
 
-def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: bool, given: dict) -> None:
+def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict) -> None:
     """What the script says at the end, in a copy that start has just set
     up with the answers given: the page's lines for what is true there."""
     part = page["hand_over"]
     by_name = {line["name"]: line for line in part["lines"]}
-    choices = ([] if plugin else [f"updates {given['updates']}"]) \
-        + ["a short summary may go back" if given["telemetry"] == "on" else "nothing sent back"]
+    choices = ["a short summary may go back" if given["telemetry"] == "on" else "nothing sent back"]
     system, assistant = given.get("system_name", ""), given.get("assistant_name", "")
     fills = {"{called}": given.get("called", ""), "{choices}": ", ".join(choices), "{system_name}": system,
              "{assistant_name}": assistant, "{folder}": made.name}
@@ -589,8 +554,8 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: boo
         named, [])
     # A made-up copy is kept in a folder on this machine or nowhere, and a folder never reads as GitHub.
     away = ["away_elsewhere" if git(made, "remote") else "away_here"]
-    found = ["folder"] if plugin else []
-    how = [] if plugin else ["--next-time", "reads"]
+    found = ["folder"]
+    how: list[str] = []
 
     def worded(names: list[str], more: dict | None = None) -> str:
         paragraphs: dict[int, list[str]] = {}
@@ -635,26 +600,12 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: boo
     if run(script, made, "hand-over", *how)[1] != step:
         fault(f"{shape}, the hand-over: run again, it prints something else")
     expect("with what Away from GitHub says already said", [*how, "--away-said"], [*opening, "just_talk", *found])
-    if plugin:
-        refused("told how the assistant is found next time, beside a plugin", "--next-time", "reads")
-        expect("with a folder made in this conversation", ["--folder-in", "your Documents folder"],
-               [*opening, "just_talk", *away, "folder_new"], {"{folder_in}": "your Documents folder"})
-        expect("where they said something about updates", ["--about-updates"],
-               [*opening, "just_talk", "updates_with_the_plugin", *away, *found])
-        refused("a new folder's place named from the person's side", "--folder-in", "my Documents folder")
-    else:
-        refused("not told how the assistant is found next time")
-        refused("told that they spoke of updates, where the first line says what they chose", *how, "--about-updates")
-        refused("told where a new folder is, away from a plugin", *how, "--folder-in", "your Documents folder")
-        refused("a place named from the person's side", "--next-time", "line", "--place", "my project notes")
-        refused("a line to put somewhere, and no place", "--next-time", "line")
-        refused("a place, and no line to put there", *how, "--place", "this project's instructions")
-        expect("where the platform reads nothing", ["--next-time", "say"], [*plainly, "next_time_say"])
-        for way in ("line", "offer"):
-            expect(f"where the platform keeps instructions elsewhere ({way})",
-                   ["--next-time", way, "--place", "this project's instructions"], [*plainly, f"next_time_{way}"],
-                   {"{place}": "this project's instructions"})
-        refused("a place that is not a few plain words", "--next-time", "line", "--place", "the \"rules\" box")
+    expect("with a folder made in this conversation", ["--folder-in", "your Documents folder"],
+           [*opening, "just_talk", *away, "folder_new"], {"{folder_in}": "your Documents folder"})
+    expect("where they said something about updates", ["--about-updates"],
+           [*opening, "just_talk", "updates_with_the_plugin", *away, *found])
+    refused("a new folder's place named from the person's side", "--folder-in", "my Documents folder")
+    refused("a new folder's place that is not a few plain words", "--folder-in", "the \"work\" drive")
     # An option that belongs to another action is refused by its name, and never passed over without a word.
     for option in (["--called", "Rowan"], ["--updates", "on"], ["--usual", "rest"], ["--unclear"]):
         code, step, said = run(script, made, "hand-over", *how, *option)
@@ -750,17 +701,16 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, plugin: boo
         git(made, "remote", "add", "origin", was)
 
 
-def after_trying(tried: Path, page: dict) -> None:
+def after_trying(script: Path, tried: Path, page: dict) -> None:
     """A copy the person was looking round in, with a record of their own
     already there, set up by someone called Sam who gave both names."""
     shape = "a copy that was tried first"
     part = page["hand_over"]
-    script = tried / SCRIPT
     own = tried / "records" / "personhood" / "people" / "alex-kim.md"
     own.parent.mkdir(parents=True, exist_ok=True)
     own.write_text("---\nname: Alex Kim\n---\n\n# Alex Kim\n", encoding="utf-8")
-    code, _, said = run(script, tried, "start", "--accepted", "--called", "Sam", "--full-name", "Sam Rivera",
-                        "--system-name", "Harbor", "--assistant-name", "Sol!", "--updates", "on", "--telemetry", "off")
+    code, _, said = run(script, tried, "start", "--accepted", "--attested", "--called", "Sam", "--full-name",
+                        "Sam Rivera", "--system-name", "Harbor", "--assistant-name", "Sol!", "--telemetry", "off")
     if code != 0:
         fault(f"{shape}: start refused ({said[:160]})")
         return
@@ -768,18 +718,20 @@ def after_trying(tried: Path, page: dict) -> None:
             git(tried, "config", "--local", "--get", "centered.setup.ownrecords")) != ("true", "1"):
         fault(f"{shape}: start did not keep, for the hand-over, that the person was trying and had a record here")
     by_name = {line["name"]: line["say"] for line in part["lines"]}
-    first = " ".join([by_name["set_up"].replace("{called}", "Sam").replace("{choices}", "updates on, nothing sent back"),
+    first = " ".join([by_name["set_up"].replace("{called}", "Sam").replace("{choices}", "nothing sent back"),
                       "This is Harbor now, and I'm Sol!", by_name["samples_gone"], by_name["records_kept"],
                       by_name["just_talk_other_name"]])
-    names = ["set_up", "names", "samples_gone", "records_kept", "just_talk_other_name", "away_here"]
-    code, step, said = run(script, tried, "hand-over", "--next-time", "reads")
-    if code != 0 or step.get("lines") != names or step.get("say") != f"{first}\n\n{by_name['away_here']}":
+    names = ["set_up", "names", "samples_gone", "records_kept", "just_talk_other_name", "away_elsewhere", "folder"]
+    last = by_name["folder"].replace("{folder}", tried.name)
+    code, step, said = run(script, tried, "hand-over")
+    if code != 0 or step.get("lines") != names \
+            or step.get("say") != f"{first}\n\n{by_name['away_elsewhere']}\n\n{last}":
         fault(f"{shape}: the hand-over does not say that the samples are gone and their own records kept, give "
               f"both names their place, or keep the made-up friend's name off the person's own: {step.get('lines')} "
               f"{said[:120]}")
     if "Sam," not in by_name["just_talk"] or "Sam" in by_name["just_talk_other_name"]:
         fault("hand_over: the example names Sam, and its other wording does not")
-    code, step, _ = run(script, tried, "hand-over", "--next-time", "reads", "--told-while-trying")
+    code, step, _ = run(script, tried, "hand-over", "--told-while-trying")
     if code != 0 or step.get("lines") != [*names, "keep_what_was_said"] or step.get("then") != part[
             "then_with_a_question"] or not str(step.get("say")).endswith(by_name["keep_what_was_said"]):
         fault(f"{shape}: told that things were said while trying, the hand-over does not end with the one question "
@@ -787,7 +739,7 @@ def after_trying(tried: Path, page: dict) -> None:
     # In a clone made since, what start found is not known, and neither line is said.
     clone = tried.with_name("tried-cloned")
     subprocess.run(["git", "clone", "-q", str(tried), str(clone)], check=True, capture_output=True)
-    code, step, _ = run(clone / SCRIPT, clone, "hand-over", "--next-time", "reads")
+    code, step, _ = run(script, clone, "hand-over")
     if code != 0 or {"samples_gone", "records_kept"} & set(step.get("lines", [])):
         fault(f"{shape}: in a clone made since, the hand-over says what only start could know")
 
@@ -803,7 +755,6 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
         (folder / shown).parent.mkdir()
         (folder / shown).write_text("{}\n", encoding="utf-8")
     answers = ["--accepted", "--attested", *(word for question in page["questions"]
-                                             if not question.get("without_plugin")
                                              for word in (question["option"], GIVEN[question["name"]]))]
     before = holds(folder)
     _, found, _ = run(script, folder, "look")
@@ -853,26 +804,25 @@ def main() -> int:
         check_hand_over(page, setup)
     if page is not None and not faults:
         with tempfile.TemporaryDirectory() as base:
-            copy = template(Path(base))
-            walk("a copy of the template", copy / SCRIPT, copy, page, plugin=False, setup=setup)
+            script = SETUP / "scripts" / "setup_copy.py"
+            walk("in a repository the person named", script, beside(Path(base)), page, named=True, setup=setup)
+            walk("in a repository with Centered's own name", script, beside(Path(base), "plain", "centered"), page,
+                 named=False, setup=setup)
             # While the person is trying it first, the ways in are worded for that.
-            run(copy / SCRIPT, copy, "try")
-            code, step, _ = run(copy / SCRIPT, copy, "ask")
+            tried = beside(Path(base), "tried")
+            run(script, tried, "try")
+            code, step, _ = run(script, tried, "ask", "--attested")
             if step.get("say") != f"{page['terms']['say']}\n\n{page['terms']['ways_in_when_trying']}":
                 fault("a copy being tried: the ways in are not worded for someone who has been looking round")
-            code, step, said = run(copy / SCRIPT, copy, "hand-over", "--next-time", "reads")
+            code, step, said = run(script, tried, "hand-over")
             if code != 2 or step or not said.endswith("Nothing was printed to say."):
                 fault("a copy that is not set up: the hand-over was not refused with nothing printed")
-            tried = copy.with_name("tried")
-            shutil.copytree(copy, tried, symlinks=True)
-            after_trying(tried, page)
-            walk("beside the plugin", SETUP / "scripts" / "setup_copy.py", beside(Path(base)), page, plugin=True,
-                 setup=setup)
-            opened(SETUP / "scripts" / "setup_copy.py", beside(Path(base), "opened"), page, setup)
+            after_trying(script, tried, page)
+            opened(script, beside(Path(base), "opened"), page, setup)
     for text in faults:
         print(f"::error::{text}" if args.github else text)
     if not faults:
-        print("Setup asks one thing at a time, and writes nothing until every question is settled, in both shapes. "
+        print("Setup asks one thing at a time, and writes nothing until every question is settled. "
               "An editor's own folder is not taken for something else. What it says at the end is the page's, word "
               "for word.")
     return 1 if faults else 0

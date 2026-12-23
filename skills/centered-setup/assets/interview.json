@@ -6,7 +6,7 @@
   ],
   "by_hand": [
     "Say the terms first, by themselves: say, then ways_in, or ways_in_when_trying while trying.md is at the top of the copy. Until the person agrees in so many words, ask nothing and write nothing.",
-    "Then ask the questions that are still open, in the order they have here, one in each message. Say what the question holds under say, as it is written, and wait for the reply. Leave out a question marked without_plugin where a plugin carries the skills.",
+    "Then ask the questions that are still open, in the order they have here, one in each message. Say what the question holds under say, as it is written, and wait for the reply.",
     "Before the first question, when nothing is settled yet, say opening. Before the first question that \"the usual for the rest\" would settle, when none of those is settled yet, say usual_hint. Each message ends with its question.",
     "A question is settled in one of three ways: the person answered it, they took the usual where the question has one, or they said to leave it out where may_skip is true. Nothing else settles a question, and none is settled for them.",
     "\"The usual for the rest\" settles every open question that has a usual. A question with none is still asked, with no_usual said first.",
@@ -166,27 +166,6 @@
       "if_asked": "EF is short for executive function, which is what you are there to support. Any name they like, and it can be changed later, just by saying so."
     },
     {
-      "name": "updates",
-      "option": "--updates",
-      "without_plugin": true,
-      "note": "Asked only in a copy that holds Centered's skills. Where a plugin carries them, the app brings their updates, so there is nothing to choose.",
-      "asks": "Shall skills keep themselves up to date?",
-      "say": "Shall skills keep themselves up to date? Skills are the small sets of instructions I work from. They improve quietly, and a new one arrives when something needs it. Usually yes.",
-      "again": "Shall I keep the skills up to date by themselves? Yes or no is enough.",
-      "usual": "on",
-      "replies": [
-        {
-          "they": "They say yes, ok, or that the usual is fine.",
-          "add": "--updates on"
-        },
-        {
-          "they": "They say no: this copy is to stay exactly as it is.",
-          "add": "--updates off"
-        }
-      ],
-      "if_asked": "On: improvements and new skills arrive by themselves, quietly. Off: this copy stays exactly as it is, and nothing arrives until they say otherwise. It can be changed later, just by saying so."
-    },
-    {
       "name": "telemetry",
       "option": "--telemetry",
       "asks": "May a short summary go back to the people who make Centered?",
@@ -247,12 +226,8 @@
         "is": "Whether the person gave something to call them.",
         "from": "settings.md, called"
       },
-      "updates": {
-        "is": "on or off, as they chose; none where a plugin carries the skills, since the app brings the updates there.",
-        "from": "settings.md, updates, and manifest.json, plugin"
-      },
       "about_updates": {
-        "is": "Beside a plugin: whether they said anything about updates during setup, a choice or a question. Nothing in the copy can hold a choice about them there, so they are told where it is set.",
+        "is": "Whether they said anything about updates during setup, a choice or a question. Nothing in the copy can hold a choice about them, so they are told where it is set.",
         "from": "you: --about-updates"
       },
       "telemetry": {
@@ -308,16 +283,8 @@
         "is": "Whether you have already said, in this conversation, what \"Away from GitHub\" in the skill says about this place.",
         "from": "you: --away-said"
       },
-      "plugin": {
-        "is": "Whether a plugin carries Centered's skills, so that the copy holds only the person's own files.",
-        "from": "manifest.json, plugin"
-      },
-      "next_time": {
-        "is": "What step 4's table came to. reads: your platform reads AGENTS.md or CLAUDE.md by itself. say: it has no place for standing instructions. line: it keeps them somewhere outside the copy, and the person puts the line there. offer: the same, and you can write the line there yourself on a yes. none: a plugin carries the skills.",
-        "from": "you: --next-time, with --place for line and offer"
-      },
       "new_folder": {
-        "is": "Beside a plugin: whether you made the copy's folder in this conversation, somewhere other than the folder the conversation began in.",
+        "is": "Whether you made the copy's folder in this conversation, somewhere other than the folder the conversation began in.",
         "from": "you: --folder-in"
       },
       "told_while_trying": {
@@ -331,23 +298,10 @@
       "{system_name}": "Their name for the system.",
       "{assistant_name}": "Their name for you. Where a name ends in a full stop, a question mark or an exclamation mark, leave out the full stop that would follow it.",
       "{kept}": "What they told you to keep, in a few words from your side that fit after \"I've got\": their \"my mum's birthday\" is \"your mum's birthday\". With two things, join them with \"and\"; with more, put a comma after each but the last two. At most 60 letters each, on one line, with no quotation mark, no exclamation mark and nothing at the end such as a full stop.",
-      "{place}": "Where your platform keeps standing instructions, in a few words that fit after \"in\", such as: this project's instructions. Held to the same shape as {kept}.",
       "{folder}": "The name of the folder the copy is in.",
       "{folder_in}": "Where that folder is, in a few words that fit after \"in\", such as: your Documents folder. Held to the same shape as {kept}."
     },
     "choices": [
-      {
-        "when": {
-          "updates": "on"
-        },
-        "say": "updates on"
-      },
-      {
-        "when": {
-          "updates": "off"
-        },
-        "say": "updates off"
-      },
       {
         "when": {
           "telemetry": "off"
@@ -475,47 +429,18 @@
         "name": "updates_with_the_plugin",
         "paragraph": 2,
         "when": {
-          "plugin": true,
           "about_updates": true
         },
         "say": "Centered's updates come with the plugin, so whether they arrive by themselves is set in your app's settings for plugins."
-      },
-      {
-        "name": "no_commands_updates",
-        "paragraph": 2,
-        "when": {
-          "commands": false,
-          "updates": "on",
-          "checkup": "none"
-        },
-        "say": "In this app I can't run commands, so updates and the regular checkup are left out here."
       },
       {
         "name": "no_commands",
         "paragraph": 2,
         "when": {
           "commands": false,
-          "updates": [
-            "off",
-            "none"
-          ],
           "checkup": "none"
         },
         "say": "In this app I can't run commands, so the regular checkup is left out here."
-      },
-      {
-        "name": "no_commands_updates_only",
-        "paragraph": 2,
-        "when": {
-          "commands": false,
-          "updates": "on",
-          "checkup": [
-            "daily",
-            "weekly",
-            "monthly"
-          ]
-        },
-        "say": "In this app I can't run commands, so updates are left out here."
       },
       {
         "name": "not_saved",
@@ -544,34 +469,9 @@
         "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your copy somewhere else works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
       },
       {
-        "name": "next_time_say",
-        "paragraph": 5,
-        "when": {
-          "next_time": "say"
-        },
-        "say": "One thing for next time: start by saying \"read AGENTS.md\", and I'll pick up from here."
-      },
-      {
-        "name": "next_time_line",
-        "paragraph": 5,
-        "when": {
-          "next_time": "line"
-        },
-        "say": "One thing for next time: if you put the line \"Read AGENTS.md first.\" in {place}, I'll pick up from here by myself."
-      },
-      {
-        "name": "next_time_offer",
-        "paragraph": 5,
-        "when": {
-          "next_time": "offer"
-        },
-        "say": "One thing for next time: I can put the line \"Read AGENTS.md first.\" in {place} whenever you like, and then I'll pick up from here by myself."
-      },
-      {
         "name": "folder",
         "paragraph": 5,
         "when": {
-          "plugin": true,
           "new_folder": false
         },
         "say": "This folder, \"{folder}\", is where your records are kept, and it's the one to open me in from now on."
@@ -580,7 +480,6 @@
         "name": "folder_new",
         "paragraph": 5,
         "when": {
-          "plugin": true,
           "new_folder": true
         },
         "say": "Your records are kept in a new folder, \"{folder}\", in {folder_in}, and that's the one to open me in from now on."
