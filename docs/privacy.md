@@ -179,6 +179,9 @@ under its
 - **If you support the work on
   [Patreon](https://patreon.com/four_corner_circle),** what Patreon
   shares with the people it pays, under Patreon's own privacy policy.
+- **If you support it through GitHub Sponsors,** what GitHub shares
+  with the accounts you sponsor, under GitHub's
+  [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 Nothing else. If something of yours, or about you, is in Centered's
 repository and should not be, tell us privately, as
