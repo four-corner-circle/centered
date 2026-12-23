@@ -113,9 +113,12 @@ every `SKILL.md` stays under 500 lines.
 
 ## A personal copy
 
-A person's own Centered is their copy: one hidden folder, `.centered`,
-at the top of a private repository of their own on GitHub, which is
-where they work. Centered itself is never in that repository. The way
+Everything a person's own Centered keeps is stored in a private
+repository of their own on GitHub, which is where they work. Some of it
+is hidden: their copy is one folder, `.centered`, at the top of that
+repository, with their records in it. Some of it can be seen: what they
+will want to open themself, such as their writing, is beside that
+folder. Centered itself is never in that repository. The way
 we recommend is the plugin: the assistant's app installs Centered,
 which carries the skills. Someone who would rather not use the plugin
 clones this repository to their computer, and that clone is the tool.

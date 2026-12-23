@@ -1,10 +1,13 @@
 # What a personal copy holds
 
-A person's copy of Centered is what Centered keeps for them: one hidden
-folder, `.centered`, at the top of a private git repository of their
-own, kept on GitHub. It becomes theirs when the `centered-setup` skill
-has run. Centered itself is never in that repository. It reaches the
-person's assistant in one of two ways:
+Everything Centered keeps for a person is stored in a private git
+repository of their own, kept on GitHub. Some of it is hidden: their
+copy of Centered is one folder, `.centered`, at the top of that
+repository, with their records in it. Some of it can be seen: what they
+will want to open themself, such as their writing, is beside that
+folder, in plain sight. The copy becomes theirs when the
+`centered-setup` skill has run. Centered itself is never in that
+repository. It reaches the person's assistant in one of two ways:
 
 - **As a plugin**, the way we recommend. The assistant's app installs
   Centered, which carries its skills, and brings their updates.
@@ -47,7 +50,7 @@ At the top of the repository, in plain sight:
 | `README.md` | A welcome page for the person: how to use what is here, in a few lines. Centered writes it once, where the repository has never had a README. From then on it is theirs: Centered never writes it again, and never puts it back if they remove it. | Setup, once. Then the person. |
 | `AGENTS.md` | A short page for an assistant that was handed nothing: it says that this repository holds a person's copy, and how to find Centered on this machine. It is not Centered's own `AGENTS.md`, which stays in the plugin or the clone. Centered keeps it current, and puts it back if it goes. A page of that name the person already had is theirs, and stays as it is. | Setup and `skill-updates`. |
 | `.claude/commands/centered/`, `.agents/skills/` | The commands that call a skill by its name: `/centered:birdwatching` and the like in Claude Code, and in most other apps `/birdwatching`, `$birdwatching` or `@birdwatching`, as the app has it. See [Calling a skill by its name](skills.md#calling-a-skill-by-its-name). Each only says which skill to read and follow. The interest and shared skills on the person's list have one, and their own skills. | Written from `manifest.json` by the scripts that change it, and put right by the checkup. Never by hand. |
-| `.centered/` | The copy: everything Centered keeps for the person, in the next table. Its name begins with a dot, so most file listings leave it out. It is the person's, and they can look inside whenever they like. | See the next table. |
+| `.centered/` | The copy: the person's records and the rest of what makes Centered work for them, in the next table. Its name begins with a dot, so most file listings leave it out. It is the person's, and they can look inside whenever they like. | See the next table. |
 | `Writing/` | Present once the person writes with Centered: what they write, in plain sight, where any tool of theirs can open it. A folder for each kind, such as `Writing/Poems`, and one plain file for each piece, named by its title. The `writing` skill makes the folders and saves what is in them, the person's own changes included. What Centered keeps about a piece, such as how far along it is and the notes on it, stays in the records. | The person, in any tool they like, and the `writing` skill. |
 | Anything else | The person's own: notes, a journal, another project. Centered leaves it as it is, and commits none of it unless the person says so. | The person. |
 

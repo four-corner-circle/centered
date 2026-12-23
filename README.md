@@ -74,10 +74,12 @@ There are two ways to have Centered:
   plugin, whatever your reason. You clone Centered to your own computer,
   and that clone is the tool. Nothing of yours is ever kept in it.
 
-Either way, what is yours is the same: a private repository with a
-welcome page for you, a page for your assistant, and one hidden folder,
-`.centered`, which holds your records and everything else Centered
-keeps for you. Anything else you keep in that repository is your own,
+Either way, what is yours is the same: a private repository of your
+own, where everything is stored. Some of it is hidden: one folder,
+`.centered`, holds your records and the rest of what makes Centered
+work for you. Some of it can be seen: a welcome page for you, a page
+for your assistant, and what you will want to open yourself, such as
+your writing. Anything else you keep in that repository is your own,
 and Centered leaves it alone.
 [The two ways](docs/personal-copy.md#the-two-ways) sets them side by
 side.
@@ -231,8 +233,8 @@ say what this means for you.
   use, or keep a clone on each computer. You are never asked to save,
   commit or push.
 - **Keep other things beside it.** Notes, a journal, anything you like
-  can live in the same repository. Centered keeps to its own folder,
-  and what is yours is saved when you say so.
+  can live in the same repository. Centered leaves them as they are,
+  and saves them when you say so.
 - **Open what you write with any app.** Your records are in Centered's
   hidden folder, out of your way. What you write is in plain sight
   beside it, in a folder named `Writing`: one plain file for each
