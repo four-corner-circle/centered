@@ -151,11 +151,10 @@ changes files, and runs commands, on the computer the clone is on.
 From then on your own repository says where Centered is. To update
 Centered, run `git pull` in the clone, or ask your assistant to.
 
-A clone goes without two things that only a plugin brings: your app
-does not update Centered for you, and no guard checks each command
-before your assistant runs it. The skills keep your records private
-either way. [With a clone](docs/personal-copy.md#with-a-clone) has the
-rest.
+A clone goes without what only a plugin brings. Your app does not
+update Centered for you, and no guard checks each command before your
+assistant runs it. The skills keep your records private either way.
+[With a clone](docs/personal-copy.md#with-a-clone) has the rest.
 
 ### What happens then
 
@@ -235,8 +234,10 @@ say what this means for you.
   can live in the same repository. Centered keeps to its own folder,
   and what is yours is saved when you say so.
 - **Leave.** What Centered kept for you is in your own repository.
-  Delete it, and remove the plugin from your app or delete the clone,
-  and it is gone. If the daily checkup was set up, that is one
+  Delete the repository, and remove the plugin from your app or delete
+  the clone, and it is gone. To keep the repository for other things,
+  delete its `.centered` folder instead: the repository's history still
+  holds your records then. If the daily checkup was set up, that is one
   scheduled task in your assistant app: say "stop checking by
   yourself", or remove it there.
 
