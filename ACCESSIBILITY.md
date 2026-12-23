@@ -1,0 +1,75 @@
+# Accessibility
+
+Centered is developed with ADHD specifically in mind, by a person with
+AuDHD. ADHD is recognized as a disability under the Americans with
+Disabilities Act in the United States. Using Centered should never be
+work, and it should never bring shame or guilt.
+
+This page says what Centered is made of, what has been tried, what is
+known to get in the way, and how to tell us about a barrier. It does
+not claim that there are no barriers.
+
+## What Centered is made of
+
+Centered has no screen of its own.
+
+- **You talk with an AI assistant,** in an app you already use. What
+  you can see, hear and reach there depends on that app and on your
+  device. A screen reader, voice typing, a switch or large text works
+  with Centered as far as it works with them.
+- **What is kept is plain text,** in files of your own. Any app that
+  opens plain text can open them.
+- **These pages are plain text too.** They are read on GitHub, and on
+  [centered.fourcornercircle.com](https://centered.fourcornercircle.com).
+
+## What has been tried
+
+Nothing has been tested formally with assistive tools yet. That holds
+for the skills, for the pages in this repository, and for the website
+made from them.
+
+What Centered is designed around is in the
+[README](README.md#what-to-expect): you talk the way you would jot a
+note, nothing is ever late or behind, and nothing has to be exact.
+
+## What is known to get in the way
+
+- **Getting started takes some setting up.** It needs an AI assistant
+  app that can run commands in a folder, which may need a paid plan,
+  with git and Python on the computer, and a free GitHub account.
+  Adding the plugin means typing or pasting a line or two in that app.
+  [What you need](README.md#what-you-need) has the list, and your
+  assistant does as much of it as it can.
+- **An assistant that can only chat cannot keep anything.**
+  [What works where](README.md#what-works-where) says what works with
+  which kind of assistant.
+- **There is a lot to read.** These pages are long, and an answer from
+  a skill can be too. You can always ask your assistant for the short
+  version.
+
+If something else gets in your way, please tell us.
+
+## Telling us about a barrier
+
+A barrier is a fault, and it is reported like one:
+[`CONTRIBUTING.md`](CONTRIBUTING.md) says where it goes. Say what got
+in the way and what you were using: the assistant, the device, and any
+assistive tool. Part of the story is still useful. You never have to
+say anything about yourself, and please leave out anything from your
+records.
+
+A person at Four-Corner Circle reads it and gives it the label
+`accessibility`. We cannot promise a time.
+
+## If you change Centered
+
+A change to what a person reads, hears or says should work as well as
+before with a screen reader, voice typing or large text. That means
+headings in order, links that say where they go, words for every
+picture, and plain language.
+
+---
+
+© 2026 Four-Corner Circle. This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](LICENSE.md).

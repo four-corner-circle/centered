@@ -5,7 +5,8 @@ Thank you for wanting to help. You do not have to be a developer:
 most of the work. This page says where each thing goes.
 
 Centered is in pre-release, and this repository is public. Anyone can
-read what is posted here.
+read what is posted here. Everyone who takes part follows Four-Corner
+Circle's [code of conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Where it goes
 
@@ -16,7 +17,9 @@ read what is posted here.
 | An idea you would like to talk over first | [Discussions](https://github.com/four-corner-circle/centered/discussions). When it is ready, you open the issue |
 | A question, or anything else to talk about | Discussions |
 | A change to a published skill, or a skill of your own to offer | From your copy, or as a pull request. [Offering something back](docs/how-to-help.md#offering-something-back) says how |
+| Something that gets in your way, with or without an assistive tool | An issue, like any fault. [`ACCESSIBILITY.md`](ACCESSIBILITY.md) says what helps us to know |
 | A security fault, or something private that became public | Privately, as [`SECURITY.md`](SECURITY.md) says. Never in public |
+| A problem with how someone behaves here | Privately, as the [code of conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT.md) says |
 
 **An issue is a contribution.** Posting an issue or a pull request, or
 a comment on either, says you agree to the
