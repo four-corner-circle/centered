@@ -3,7 +3,7 @@ name: groceries-at-home
 description: Adds a rough picture of what is probably in the house to the groceries skill, worked out from what was bought and what has been eaten since. Use this skill when the person asks what they have in, whether they still have something, what should be left from the last shop, what is probably running low or what they could make from what is there, or tells you what is or is not in the fridge, freezer or cupboards. It is a likely picture and never a stock count, and it says so.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   centered-type: interest
   centered-enhances: groceries
 ---

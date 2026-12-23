@@ -1,0 +1,46 @@
+# Looking again
+
+Where a copy is kept can change after setup: a repository is made
+public, a copy is pushed somewhere new, or one that lived on a single
+machine is given a remote. When there is any sign of that, or
+`sync_copy.py` prints `look_again`, run `look` again and read its `kind`
+as the table in step 1 of `SKILL.md` does.
+
+- **`private` or `local-only`.** Record it, commit, and carry on:
+
+  ```bash
+  python3 scripts/setup_copy.py moved
+  ```
+
+  Say nothing on `private`. On `local-only`, the copy was taken off its
+  remote and is only on this machine now: say what "Away from GitHub"
+  says.
+
+- **`unknown`.** Nothing can show whether the new place is private. Go
+  on recording what the person says, here, and send nothing there. Tell
+  them that you cannot tell whether the place their copy is now kept is
+  private, that their records would be open to anyone who can read it,
+  and that nothing goes there until they say it is private and secure.
+  That is two sentences, counting everything you say about it, after
+  your reply to whatever else they said: "I can't tell whether your
+  server is private, and your records would be open to anyone who can
+  read it. So nothing goes there until you tell me it's private and
+  secure."
+- **`unknown`, and they have said it.** Only when the person says, in so
+  many words, that the place is private and secure, run
+  `moved --attested`, commit, and send what has been waiting with
+  `sync_copy.py push`. Confirm in one short sentence: "Done, your copy
+  is kept there as well now." Do not repeat the caution, do not thank
+  them for saying so, and do not ask them to tell you if things change.
+  Their saying where they put it is not them saying it is private. Where
+  `github` is false, add only what "Away from GitHub" says, once, in a
+  short paragraph of its own.
+- **`public`, `fork` or `reference`.** Stop writing records and send
+  nothing. Tell the person plainly what you found and what would fix it.
+
+The commit is `copy: kept somewhere new`, with this skill's `Skill:`
+line and the names line that every commit in the copy ends with, as
+`plain-text-records` describes: look the names up, never assume them.
+
+`moved` writes what it found to `privacy` in `settings.md`, and
+refuses when the place is not safe.

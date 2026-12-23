@@ -70,11 +70,13 @@ its own.
 - it writes nothing, refuses a copy that is not set up, and prints the
   same words when run again.
 
-The folder, beside the plugin. What an app or an editor keeps for a folder
-it has opened (.claude, .vscode, .idea and the like) is not something else
-of the person's: setup goes on in a folder that holds only that, leaves it
-as it was and commits none of it. Anything else in the folder still stops
-setup, with nothing written.
+The folder, beside the plugin. The copy is made in one hidden folder,
+.centered, at the top of the repository the folder is in. What an app or an
+editor keeps for a folder it has opened (.claude, .vscode, .idea and the
+like) is not counted as something else of the person's. Where the folder
+holds something else, the first step says once that it stays theirs, and
+setup goes on. Either way, what was there is left as it was, and none of it
+is committed.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -97,6 +99,8 @@ from pathlib import Path
 TOP = Path(__file__).resolve().parent.parent
 SETUP = TOP / "skills" / "centered-setup"
 PAGE = SETUP / "assets" / "interview.json"
+# The one folder, at the top of a person's repository, that holds their copy.
+C = ".centered"
 # What a made-up person answers to each question.
 GIVEN = {"called": "Rowan", "full_name": "Rowan E. Hale", "system_name": "Harbor", "assistant_name": "Sol",
          "updates": "off", "telemetry": "on"}
@@ -182,13 +186,15 @@ def check_page(page: dict, setup) -> None:
                 question.get(key) for key in ("say_when_named", "again_when_named", "replies_when_named"))):
             fault(f"{name}: a question always asked in a copy the person named has a usual, and words for that copy")
     terms = page.get("terms") or {}
-    told = " ".join(str(terms.get(key, "")) for key in ("say", "ways_in", "ways_in_when_trying"))
+    told = " ".join(str(terms.get(key, "")) for key in ("say", "beside_other_things", "ways_in", "ways_in_when_trying"))
     if "?" in told or any(ask in told for ask in asks):
         fault("what is said for the terms asks something: it is said by itself")
     if '"I agree"' not in str(terms.get("ways_in")) or '"I agree"' not in str(terms.get("ways_in_when_trying")):
         fault("the ways in do not say that \"I agree\" is how to agree")
     if "docs/at-your-own-risk.md" not in str(terms.get("say")):
         fault("what is said for the terms does not name docs/at-your-own-risk.md, the whole of them")
+    if C not in str(terms.get("beside_other_things")):
+        fault("what is said in a folder that holds other things does not name the folder the copy goes in")
 
 
 # The sentences the skill chose, which the page holds word for word.
@@ -520,13 +526,13 @@ def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=No
         if code != 0:
             fault(f"{shape}: start refused the options ask gave when it was ready ({said[:160]})")
             continue
-        settings = (made / "settings.md").read_text(encoding="utf-8")
+        settings = (made / C / "settings.md").read_text(encoding="utf-8")
         for name, value in expected.items():
             if f"\n{name}: {value}".rstrip() + "\n" not in settings:
                 fault(f"{shape}: settings.md does not hold {name} as it was settled ({value!r})")
         if "\nupdates:" in settings:
             fault(f"{shape}: settings.md holds a choice about updates, which the app brings")
-        if not json.loads((made / "manifest.json").read_text(encoding="utf-8")).get("accepted"):
+        if not json.loads((made / C / "manifest.json").read_text(encoding="utf-8")).get("accepted"):
             fault(f"{shape}: manifest.json does not note that the terms were accepted")
         code, _, _ = run(script, made, "ask", *vouched)
         if code != 1:
@@ -614,7 +620,7 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
                   f"in one line that names it, with nothing printed ({code} {said[:120]})")
     # Something is said to be kept only once it is, and in a few words from the assistant's side.
     refused("something named as kept before anything is", *how, "--kept", "Maya's birthday")
-    record = made / "records" / "personhood" / "people" / "maya-okafor.md"
+    record = made / C / "records" / "personhood" / "people" / "maya-okafor.md"
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text("---\nname: Maya Okafor\nbirthday: \"07-22\"\n---\n\n# Maya Okafor\n", encoding="utf-8")
     kept = [name for name in plainly if name != "just_talk"]
@@ -652,7 +658,7 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
     if step.get("then") != part["then_with_a_question"]:
         fault(f"{shape}, the hand-over: it ends with a question, and does not say to wait for the reply")
     # A settings page the script cannot read ends in one plain line, never in a traceback.
-    page_of_theirs = made / "settings.md"
+    page_of_theirs = made / C / "settings.md"
     as_it_was = page_of_theirs.read_bytes()
     page_of_theirs.write_bytes(as_it_was + "\n<!-- caf\u00e9 -->\n".encode("latin-1"))
     code, step, said = run(script, made, "hand-over", *how)
@@ -678,14 +684,14 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
     rules_were = rules.read_text(encoding="utf-8") if rules.is_file() else ""
     rules.parent.mkdir(exist_ok=True)
     rules.write_text(rules_were + "settings.md\n", encoding="utf-8")
-    git(made, "rm", "-q", "--cached", "settings.md")
+    git(made, "rm", "-q", "--cached", f"{C}/settings.md")
     git(made, "commit", "-q", "--no-verify", "-m", "copy: a rule of their own")
-    if git(made, "status", "--porcelain") or not (made / "settings.md").is_file():
+    if git(made, "status", "--porcelain") or not (made / C / "settings.md").is_file():
         fault(f"{shape}, the hand-over: the made-up copy whose settings page git leaves out was not made")
     expect("with a settings page that a rule of the person's own keeps out of git", how,
            [*opening, "just_talk", "not_saved", *away, *found])
     rules.write_text(rules_were, encoding="utf-8")
-    git(made, "add", "settings.md")
+    git(made, "add", f"{C}/settings.md")
     git(made, "commit", "-q", "--no-verify", "-m", "copy: the settings page again")
     expect("once the page is in git again", how, plainly)
     # Where the copy is kept is told from its address alone, and nothing outside this machine is asked.
@@ -706,7 +712,7 @@ def after_trying(script: Path, tried: Path, page: dict) -> None:
     already there, set up by someone called Sam who gave both names."""
     shape = "a copy that was tried first"
     part = page["hand_over"]
-    own = tried / "records" / "personhood" / "people" / "alex-kim.md"
+    own = tried / C / "records" / "personhood" / "people" / "alex-kim.md"
     own.parent.mkdir(parents=True, exist_ok=True)
     own.write_text("---\nname: Alex Kim\n---\n\n# Alex Kim\n", encoding="utf-8")
     code, _, said = run(script, tried, "start", "--accepted", "--attested", "--called", "Sam", "--full-name",
@@ -746,7 +752,8 @@ def after_trying(script: Path, tried: Path, page: dict) -> None:
 
 def opened(script: Path, folder: Path, page: dict, setup) -> None:
     """A folder beside the plugin that apps and editors have had open: each
-    has left its own folder there, with a page of its settings."""
+    has left its own folder there, with a page of its settings. Then the
+    person's own notes are there as well."""
     shape = "a folder an editor has opened"
     # Two editors' folders are named here, so that neither can drop out of the script's list unseen.
     names = sorted(setup.APP_FOLDERS | setup.EDITOR_FOLDERS | {".vscode", ".idea"})
@@ -756,35 +763,40 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
         (folder / shown).write_text("{}\n", encoding="utf-8")
     answers = ["--accepted", "--attested", *(word for question in page["questions"]
                                              for word in (question["option"], GIVEN[question["name"]]))]
+    terms = page["terms"]
+    _, found, _ = run(script, folder, "look")
+    code, step, _ = run(script, folder, "ask", "--attested")
+    if found.get("others") != 0 or code != 0 or step.get("say") != f"{terms['say']}\n\n{terms['ways_in']}":
+        fault(f"{shape}: what apps and editors keep there is taken for something else of the person's")
+
+    # Something else in the folder does not stop setup. The first step says once that it stays theirs, and
+    # where the copy goes, before anything is agreed to.
+    left.append("notes.txt")
+    (folder / "notes.txt").write_text("Something of the person's own.\n", encoding="utf-8")
     before = holds(folder)
     _, found, _ = run(script, folder, "look")
     code, step, _ = run(script, folder, "ask", "--attested")
-    if found.get("others") != 0 or code != 0 or step.get("step") != "terms":
-        fault(f"{shape}: what apps and editors keep there is taken for something else, and setup does not go on")
+    if found.get("others") != 1 or code != 0 or step.get("step") != "terms" \
+            or step.get("say") != "\n\n".join([terms["say"], terms["beside_other_things"], terms["ways_in"]]):
+        fault(f"{shape}: with something else there as well, the first step does not say so once and go on")
+    if holds(folder) != before:
+        fault(f"{shape}: with something else there as well, asking wrote something")
 
-    # Anything else in the folder still stops setup, and nothing is written.
-    (folder / "notes.txt").write_text("Something of the person's own.\n", encoding="utf-8")
-    _, found, _ = run(script, folder, "look")
-    code, step, _ = run(script, folder, "ask", "--attested")
-    if found.get("others") != 1 or code != 5 or step.get("step") != "stop":
-        fault(f"{shape}: with something else there as well, ask does not stop")
-    code, _, _ = run(script, folder, "start", *answers)
-    (folder / "notes.txt").unlink()
-    if code != 5 or holds(folder) != before:
-        fault(f"{shape}: with something else there as well, start did not refuse, or wrote something")
-
-    # Setup leaves what was there as it was, and commits none of it.
+    # Setup makes the copy in its own folder, leaves what was there as it was, and commits none of it.
     code, _, said = run(script, folder, "start", *answers)
-    if code != 0 or not (folder / "manifest.json").is_file():
-        fault(f"{shape}: start refused a folder that holds nothing else ({said[:160]})")
+    if code != 0 or not (folder / C / "manifest.json").is_file():
+        fault(f"{shape}: start refused a folder that holds other things ({said[:160]})")
         return
     after = holds(folder)
     if any(after.get(shown) != before[shown] for shown in left):
-        fault(f"{shape}: setup changed or removed what an app or an editor kept there")
+        fault(f"{shape}: setup changed or removed what was there before it")
+    made = sorted({shown.split("/")[0] for shown in after} - {shown.split("/")[0] for shown in before})
+    if made != [C]:
+        fault(f"{shape}: setup made {made} at the top of the folder, not the copy's own folder alone")
     kept = subprocess.run(["git", "ls-files", "-z"], cwd=folder, capture_output=True).stdout.decode("utf-8")
     kept = kept.split("\0")
-    if "manifest.json" not in kept or any(shown in kept for shown in left):
-        fault(f"{shape}: setup did not commit what it wrote, or committed what an app or an editor kept there")
+    if f"{C}/manifest.json" not in kept or any(shown in kept for shown in left):
+        fault(f"{shape}: setup did not commit what it wrote, or committed what was there before it")
 
 
 def main() -> int:

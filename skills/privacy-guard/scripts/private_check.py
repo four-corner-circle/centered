@@ -93,7 +93,8 @@ someone away without naming them. Read the file as well.
 
 Exit codes:
   0  nothing found
-  1  this is not a set-up Centered copy (no manifest.json above here)
+  1  this is not a set-up Centered copy (no .centered folder with a
+     manifest.json here or above)
   2  bad usage, or a file could not be read
   3  something was found
   4  with --public: nothing certain was found, and "look" has things to read
@@ -139,10 +140,16 @@ QUOTED = re.compile(r"[\"\u201c]([^\"\u201c\u201d]{12,})[\"\u201d]")
 REMOTE = re.compile(r"[:/]([^/:\s]+)/([^/\s]+?)(?:\.git)?/?$")
 
 
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+
+
 def find_copy(start: Path) -> Path | None:
+    """The copy a folder is in or holds: looked for from inside the copy's
+    own folder, and from the folders above it."""
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file():
-            return folder
+        copy = folder if folder.name == HIDDEN else folder / HIDDEN
+        if (copy / "manifest.json").is_file():
+            return copy
     return None
 
 
@@ -417,7 +424,7 @@ def main() -> int:
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+        print(f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
         return 1
 
     terms = private_terms(copy)

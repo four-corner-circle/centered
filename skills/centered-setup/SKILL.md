@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a copy of Centered has no manifest.json at the top, when the person says they have just copied, downloaded or installed Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choices about updates or about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.33.0"
+  version: "0.34.0"
   centered-type: core
 ---
 
@@ -15,10 +15,11 @@ decide, one at a time, and write the files that mark the copy as theirs. It
 should take a minute and feel like nothing.
 
 A person's copy holds only their own files: their records, their
-settings, `manifest.json` and any skills of their own. Centered's
-skills stay where Centered is installed, in the plugin, and the copy is
-kept in a private repository of the person's own, in a folder that
-holds nothing else.
+settings, `manifest.json` and any skills of their own. All of it is in
+one hidden folder, `.centered`, at the top of a private repository of
+theirs, and every file this page names in a copy is in that folder.
+Centered's skills stay in the plugin. Whatever else the repository
+holds is the person's own, and is left as it is.
 
 Until setup is finished, write no records: nothing private goes into a
 place that has not been checked. The invented sample records, in
@@ -43,15 +44,16 @@ script is in the `scripts` folder beside this page. Run it from the
 folder the person opened.
 
 It prints what kind of place this is, the `name` of the repository the
-copy is kept in, if it has one, and in `github` whether that is on
-GitHub. `renamed` says only that the name is not Centered's own, so it
-may be one the person chose: it is no sign that anything has moved.
+copy is kept in, if it has one, in `github` whether that is on GitHub,
+and in `copy` the copy's folder, there or still to be made. `renamed`
+says only that the name is not Centered's own, so it may be one the
+person chose: it is no sign that anything has moved.
 
-Where `others` is above 0, the folder holds other things, and where it
-says `"holds_centered": true`, it holds Centered itself. Never set up
-or try it in either, whatever `kind` is: read
+Where it says `"holds_centered": true`, the folder holds Centered
+itself: never set up or try it there, whatever `kind` is, and read
 [references/a-repository-of-their-own.md](references/a-repository-of-their-own.md)
-now. Otherwise act on `kind`:
+now. Where `others` is above 0, the repository holds other things of
+the person's, and step 2 says once that they stay theirs. Act on `kind`:
 
 | `kind` | What it means | What to do |
 |---|---|---|
@@ -225,6 +227,10 @@ hurry, and not to save a question. "I agree" answers none of them.
   the copy can hold them back or let them in. If they say anything
   about updates during setup, a choice or a question, step 5 tells
   them where that is set.
+- **Where the repository holds other things**, the first message says
+  so. If they then say that other people work in it, or that it is a
+  project's, stop, and read
+  [a repository of their own](references/a-repository-of-their-own.md).
 - **`"step": "stop"`** means setup cannot begin here. Read `kind` and
   `why_not`: stop as step 1 says, or run `join` where it says to.
 
@@ -260,9 +266,10 @@ and the hand-over does not mention it. Add `--attested` only when the
 kind was `unknown` and the person has said it is private and secure. The
 script looks again before writing and refuses, with exit code 4, anywhere
 that is not safe or is in no repository yet, and with exit code 5 in a
-folder that holds other things or Centered itself.
+folder that holds Centered itself.
 
-It writes:
+It makes the copy's folder, `.centered`, at the top of the repository,
+and writes in it:
 
 - `manifest.json`: the plugin's name and version, and its core and
   method skills, with versions. An interest skill joins the list when
@@ -272,6 +279,10 @@ It writes:
   plain words they can read and change. It says where updates come
   from, in place of a choice about them.
 - Their own record in people (`to_me: [myself]`), if they gave a name.
+
+Where git was told to leave that folder out, by a rule of theirs such
+as `.*`, it adds two lines that let it through at the end of the
+`.gitignore` at the top of the repository, listed as `../.gitignore`.
 
 Nothing of Centered's goes in the copy: no skills, no catalog and no
 pages. It clears any samples placed in `records/` for trying, every
@@ -299,7 +310,7 @@ every commit in the copy from now on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.33.0
+Skill: centered-setup 0.34.0
 
 <their full name>, assisted by <your name>
 ```
@@ -350,7 +361,9 @@ together, with that message, the way your platform saves a change.
 ## 4. Bootstrap yourself
 
 Two things, straight after the setup commit and before you hand over.
-Neither is a question. Nothing else comes before the hand-over: what
+Work from the copy's folder from here on, as `then` said: `copy` names
+it, and every script and every git command is run there. Neither is a
+question. Nothing else comes before the hand-over: what
 the plugin's `AGENTS.md` has a set-up copy do once in a conversation
 waits for a quiet moment after it.
 
@@ -438,47 +451,9 @@ Read [references/set-up-before-this-was-asked.md](references/set-up-before-this-
 Where a copy is kept can change after setup: a repository is made
 public, a copy is pushed somewhere new, or one that lived on a single
 machine is given a remote. When there is any sign of that, or
-`sync_copy.py` prints `look_again`, run `look` again and read its `kind`
-as the table at the top of this skill does.
-
-- **`private` or `local-only`.** Record it, commit, and carry on:
-
-  ```bash
-  python3 scripts/setup_copy.py moved
-  ```
-
-  Say nothing on `private`. On `local-only`, the copy was taken off its
-  remote and is only on this machine now: say what "Away from GitHub"
-  says.
-
-- **`unknown`.** Nothing can show whether the new place is private. Go
-  on recording what the person says, here, and send nothing there. Tell
-  them that you cannot tell whether the place their copy is now kept is
-  private, that their records would be open to anyone who can read it,
-  and that nothing goes there until they say it is private and secure.
-  That is two sentences, counting everything you say about it, after
-  your reply to whatever else they said: "I can't tell whether your
-  server is private, and your records would be open to anyone who can
-  read it. So nothing goes there until you tell me it's private and
-  secure."
-- **`unknown`, and they have said it.** Only when the person says, in so
-  many words, that the place is private and secure, run
-  `moved --attested`, commit, and send what has been waiting with
-  `sync_copy.py push`. Confirm in one short sentence: "Done, your copy
-  is kept there as well now." Do not repeat the caution, do not thank
-  them for saying so, and do not ask them to tell you if things change.
-  Their saying where they put it is not them saying it is private. Where
-  `github` is false, add only what "Away from GitHub" says, once, in a
-  short paragraph of its own.
-- **`public`, `fork` or `reference`.** Stop writing records and send
-  nothing. Tell the person plainly what you found and what would fix it.
-
-The commit is `copy: kept somewhere new`, with this skill's `Skill:`
-line and the names line that every commit in the copy ends with, as
-`plain-text-records` describes: look the names up, never assume them.
-
-`moved` writes what it found to `privacy` in `settings.md`, and
-refuses when the place is not safe.
+`sync_copy.py` prints `look_again`, read
+[references/looking-again.md](references/looking-again.md) and do as it
+says.
 
 ## Gotchas
 

@@ -48,7 +48,8 @@ days or times, and nothing that says whose copy this is.
 
 Exit codes:
   0  written, or shown
-  1  this is not a set-up Centered copy (no manifest.json above here)
+  1  this is not a set-up Centered copy (no .centered folder with a
+     manifest.json here or above)
   4  the person has not agreed to send reports (settings.md); nothing written
   5  nothing has happened since the last report; nothing written
 """
@@ -74,10 +75,16 @@ SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$")
 FOLDER = "reports/improvement"
 
 
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+
+
 def find_copy(start: Path) -> Path | None:
+    """The copy a folder is in or holds: looked for from inside the copy's
+    own folder, and from the folders above it."""
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file():
-            return folder
+        copy = folder if folder.name == HIDDEN else folder / HIDDEN
+        if (copy / "manifest.json").is_file():
+            return copy
     return None
 
 
@@ -155,7 +162,7 @@ def main() -> int:
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+        print(f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
         return 1
     settings = read_settings(copy)
     if settings.get("telemetry") != "on" and not args.show:
@@ -181,7 +188,9 @@ def main() -> int:
 
     base = git(copy, "log", "-1", "--format=%H", "--", FOLDER).strip()
     span = [f"{base}..HEAD"] if base else ["HEAD"]
-    log = git(copy, "log", "--format=%H%x1f%cs%x1f%B%x1e", *span)
+    # Only the commits that changed something in the copy: the repository holds the person's own files
+    # too, and what was saved of those is no part of how Centered was used.
+    log = git(copy, "log", "--full-history", "--format=%H%x1f%cs%x1f%B%x1e", *span, "--", ".")
     commits = [entry.strip("\n").split("\x1f", 2) for entry in log.split("\x1e") if entry.strip()]
     if not commits:
         print("Nothing has happened since the last report. Nothing was written.", file=sys.stderr)
@@ -205,7 +214,7 @@ def main() -> int:
                 if kind in KINDS:
                     faults[(skill if skill in published else "user skill", kind)] += int(count)
 
-    before = platform_entries(read_json(git(copy, "show", f"{base}:catalogs/native.json"), {}) if base else {})
+    before = platform_entries(read_json(git(copy, "show", f"{base}:./catalogs/native.json"), {}) if base else {})
     note = copy / "catalogs" / "native.json"
     after = platform_entries(read_json(note.read_text(encoding="utf-8"), {}) if note.is_file() else {})
 

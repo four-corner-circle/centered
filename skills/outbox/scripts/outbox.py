@@ -121,10 +121,16 @@ POSTED = re.compile(r"^https://github\.com/four-corner-circle/centered/(?:issues
 LONGEST_LINK = 6000
 
 
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+
+
 def find_copy(start: Path) -> Path | None:
+    """The copy a folder is in or holds: looked for from inside the copy's
+    own folder, and from the folders above it."""
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file():
-            return folder
+        copy = folder if folder.name == HIDDEN else folder / HIDDEN
+        if (copy / "manifest.json").is_file():
+            return copy
     return None
 
 
@@ -275,7 +281,7 @@ def main() -> int:
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        print("No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+        print(f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
         return 1
     day = args.today or their_today(copy).isoformat()
 

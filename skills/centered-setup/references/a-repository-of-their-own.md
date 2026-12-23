@@ -1,28 +1,26 @@
 # A repository of their own
 
-Records start in a private repository of the person's own, in a folder
-that holds nothing else. Read this page when what `look` printed says
-this folder is not that place:
+Records start in a private repository of the person's own. Read this
+page when this folder is not that place:
 
-- **`others` is above 0.** It counts what is at the top of the folder,
-  or of the repository the folder is in, besides the person's own
-  Centered files, what a new repository may start with, such as a
-  README, and what an app or an editor keeps for a folder it has
-  opened, such as `.claude`, `.agents`, `.vscode` or `.idea`. What
-  those hold is left as it is: setup commits only what it wrote. Above
-  0, this is something else, perhaps their home folder or a project of
-  their own, and what was kept here would go wherever that goes.
 - **`"holds_centered": true`.** The folder holds Centered itself: its
   repository, a fork of it or a copy of it. Records are never kept in
   one, whoever can read it.
 - **`kind` is `local-only`.** The folder is in no repository, or in one
   that is kept nowhere else.
+- **They say other people work in the repository, or that it is a
+  project's.** `others` above 0 only says that it holds other things,
+  and things of their own are welcome there, such as notes they keep:
+  setup leaves them as they are and commits only what it wrote. A
+  repository that other people work in is another matter. Centered
+  keeps the whole of it in step on its main branch, and whoever can
+  read it can read their records.
 
 Never set up or try it here. If they came for something else, help
 with that and say nothing about setting up. Otherwise say so in two or
 three calm sentences: Centered keeps their records in a private
-repository of their own, in a folder that holds nothing else; nothing
-has been kept yet; and you can set that up with them now. Then:
+repository of their own; nothing has been kept yet; and you can set
+that up with them now. Then:
 
 1. **The repository.** If you can make one on their GitHub, through your
    platform's GitHub connection or the `gh` command, offer to, once:

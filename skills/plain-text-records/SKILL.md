@@ -3,22 +3,24 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.11.0"
+  version: "1.12.0"
   centered-type: core
 ---
 
 # Plain-text records
 
-A person's Centered copy is a private git repository. Everything it knows
-about them is plain text under `records/`, and the git history is part of
-the record: it is how Centered later answers "when did I…?" and "what
+A person's Centered copy is one hidden folder, `.centered`, at the top of
+a private git repository of their own. Everything it knows about them is
+plain text under `records/` there, and the git history is part of the
+record: it is how Centered later answers "when did I…?" and "what
 changed?". So there are two jobs here: shape each record well, and commit
-every change.
+every change. Every file named here is named from the top of the copy,
+and every command is run there. The rest of the repository is theirs.
 
 ## Before writing anything
 
-Check that `manifest.json` is at the top of the repository and lists the
-copy's skills. That marks a set-up personal copy.
+Check that `manifest.json` is at the top of the copy and lists the copy's
+skills. That marks a set-up personal copy.
 
 If it is missing, or is another kind of file by that name, this is not a
 personal copy: it may be the public reference, a fork, or some other
@@ -366,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.11.0
+Skill: plain-text-records 1.12.0
 
 Rowan E. Hale, assisted by EF
 ```
@@ -394,7 +396,9 @@ Rowan E. Hale, assisted by EF
   their place. An older commit that lacks ours stays as it is: its skill
   is simply not known.
 - Stage only the files you changed, by path. `git add -A` sweeps in
-  whatever else happens to be lying around.
+  whatever else happens to be lying around. Beside the copy, that is the
+  person's own: where something of theirs is staged already, leave it
+  out by naming your files in the commit, `git commit -m "..." -- PATHS`.
 - After committing, send it on as "Keeping in step" says below. Never
   ask the person whether to commit or to push. Both are part of saving.
 - Never rewrite history: no amending, rebasing or force-pushing. Fix a
@@ -417,8 +421,9 @@ not.
 
 A person may use their copy from more than one place: a phone, a
 computer, a task that runs by itself. Each place has the files to itself
-and they meet at the repository's remote. So that no place reads old
-records or writes over newer ones:
+and they meet at the repository's remote, with whatever the person keeps
+beside the copy. So that no place reads old records or writes over newer
+ones:
 
 - **Before the first read or write of a conversation**, and again when a
   conversation is picked up after hours away:

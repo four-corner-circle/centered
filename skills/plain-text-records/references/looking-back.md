@@ -51,7 +51,7 @@ git log --date=short --format='%ad %s' -S'bathroom' -- records/
 **What a record said on a given day**
 
 ```bash
-git show "$(git rev-list -1 --before='2026-10-31 23:59' HEAD)":records/interests/houseplants/plants/boston-fern.md
+git show "$(git rev-list -1 --before='2026-10-31 23:59' HEAD)":./records/interests/houseplants/plants/boston-fern.md
 ```
 
 **What was recorded during a period**

@@ -14,7 +14,8 @@
 
 A person may use their copy from more than one place: a phone, a computer,
 a task that runs on a schedule. Each works on a copy of its own and they
-meet at the repository's remote. Run from anywhere inside a set-up copy.
+meet at the repository's remote. Run from anywhere in the repository a
+set-up copy is in.
 
     sync_copy.py pull   before the first read or write of a conversation
     sync_copy.py push   after committing
@@ -43,12 +44,19 @@ since. It is removed only as this place last saw it, so one that has been
 sent more since stays, and the branch the remote itself starts from is
 never removed.
 
-All of that is for a copy that is the whole of its repository. Setup
-refuses a folder inside a larger one, but a copy may have been kept that
-way from before. That repository's branches, hooks and settings are not
-the copy's, and it may be shared with other people. This script stands
-aside there: it fetches, brings together and sends nothing, changes
-nothing of the repository's, and prints only "inside".
+A copy is one hidden folder, .centered, at the top of a repository of the
+person's own, which may hold other files of theirs beside it. Git keeps a
+repository as one thing, so all of it is fetched, brought together and
+sent. Every file here is named from the top of the copy, and one of the
+person's own, outside the copy, by a path that begins with "../". Nothing
+of theirs out there is committed by this script, and where two places
+changed one, both versions are kept as for any page of theirs.
+
+A copy's folder may also have been put somewhere else in a repository by
+hand: deeper in a project's, or in one that is shared. That repository's
+branches, hooks and settings are not the copy's. This script stands aside
+there: it fetches, brings together and sends nothing, changes nothing of
+the repository's, and prints only "inside".
 
 The first send to a remote with nothing in it makes its main branch,
 whatever branch this place is on. The remote is asked which branch it
@@ -103,9 +111,9 @@ One JSON object is printed to standard output. Keys that have nothing to
 say are left out.
 
     remote           false when the copy has no remote: nothing to do
-    inside           true when the copy is a folder inside a larger repository:
-                     nothing was done, and nothing is, until it has one of
-                     its own
+    inside           true when the copy's folder is not at the top of the
+                     repository it is in: nothing was done, and nothing is,
+                     until it is at the top of one of the person's own
     look_again       true when the copy has gained a remote since setup
     reached          false when the remote could not be reached
     branch           the branch this place is on, left out where it is on none
@@ -117,7 +125,8 @@ say are left out.
     tidied           branches removed from the remote, once its main branch
                      held all of each
     uncommitted      files changed here and not committed, when that
-                     stopped the two from being brought together
+                     stopped the two from being brought together: one that
+                     begins with "../" is the person's own, outside the copy
     pulled           how many commits were brought in
     merged           true when a merge commit was made
     joined           .jsonl files whose lines were joined
@@ -130,8 +139,9 @@ say are left out.
                      folder the other place renamed, in its new place
     took_remote      files that took the remote's version
     skills_changed   skills whose files changed in what was brought in
-    pages_changed    AGENTS.md, AGENTS-user.md or CLAUDE.md,
-                     when what was brought in changed them
+    pages_changed    AGENTS.md or CLAUDE.md at the top of the repository,
+                     or AGENTS-user.md in the copy, when what was brought
+                     in changed them
     records_changed  how many files under records/ what was brought in changed
     pushed           true when commits were sent, false when they could not be
     waiting_for_main how many commits the remote would not take on its main
@@ -143,8 +153,9 @@ say are left out.
 Exit codes:
   0  done, including when there was nothing to do or the remote could
      not be reached
-  1  this is not a set-up personal copy (no manifest.json that lists
-     skills, beside the settings page of one, here or above)
+  1  this is not a set-up personal copy (no .centered folder, here or
+     above, with a manifest.json that lists skills beside the settings
+     page of one)
   2  git failed in a way this script does not handle; the copy was put
      back as it was
 """
@@ -168,6 +179,8 @@ from pathlib import Path
 GITHUB = re.compile(r"(?:^|[/@.])github\.com[:/]", re.IGNORECASE)
 # What a new repository may start with, before a copy is kept in it.
 NEW_REPOSITORY = {".gitignore", ".gitattributes", "README", "README.md", "LICENSE", "LICENSE.md", "LICENSE.txt"}
+# The one folder, at the top of a person's repository, that holds their copy.
+HIDDEN = ".centered"
 NOT_A_COPYS = ("The manifest.json here does not read as a Centered copy's list of skills, so nothing was done. "
                "If this is the person's copy, that file is damaged: put back the one last committed that lists "
                "skills, and run this again.")
@@ -216,23 +229,35 @@ def signs(folder: Path) -> tuple[bool, bool]:
     return lists_skills(held("manifest.json")), bool(PRIVACY_LINE.search(held("settings.md")))
 
 
+def places(start: Path) -> list[Path]:
+    """Where a copy may be, looking from a folder: the hidden folder each
+    folder on the way up holds, or that folder itself where it is one."""
+    return [folder if folder.name == HIDDEN else folder / HIDDEN for folder in [start, *start.parents]]
+
+
 def find_copy(start: Path) -> Path | None:
-    for folder in [start, *start.parents]:
-        if all(signs(folder)):
-            return folder
-    return None
+    return next((copy for copy in places(start) if all(signs(copy))), None)
 
 
 def alone(copy: Path) -> bool:
-    """Whether the copy is the whole of its git repository. It may also be a
-    folder inside a larger one, a project's or one the person keeps many
-    things in, from before setup refused such a folder. That repository's
-    branches, hooks and settings are not the copy's to bring together, to
-    send or to change. Git is asked where the folder is inside its
-    repository, and says nothing at the top of one: two paths are not
-    compared, which a link or an odd name can make differ."""
+    """Whether the copy is where setup keeps one: the hidden folder at the
+    top of its git repository, which is then the copy's own to bring
+    together and to send, with whatever else of the person's it holds. A
+    copy's folder may also have been put deeper in a repository by hand, a
+    project's or one that is shared. That repository's branches, hooks and
+    settings are not the copy's to bring together, to send or to change.
+    Git is asked where the folder is inside its repository: two paths are
+    not compared, which a link or an odd name can make differ."""
     asked = git(copy, "rev-parse", "--show-prefix", check=False)
-    return asked.returncode != 0 or not asked.stdout.strip()
+    return asked.returncode != 0 or text(asked) == f"{copy.name}/"
+
+
+def shown(copy: Path, path: str) -> str:
+    """A file by its path from the top of the copy, given as git names it,
+    from the top of the repository. One outside the copy, a file of the
+    person's own, begins with "../"."""
+    own = f"{copy.name}/"
+    return path[len(own):] if path.startswith(own) else f"../{path}"
 
 
 def git(copy: Path, *args: str, check: bool = True, timeout: int | None = None,
@@ -465,20 +490,25 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
     already here, since what is being brought in is then another place's
     own branch, and this place already holds the main line."""
     result: dict = {"joined": [], "both_kept": [], "stayed_removed": [], "kept_renamed": [], "took_remote": []}
+    # Git names every file from the top of the repository, which holds the
+    # person's own files beside the copy: it is asked from there, and each
+    # file is told apart, and listed, by its path from the top of the copy.
+    top = copy.parent
     # A name is taken as the system holds it, so that one that is not UTF-8 comes back to git as it was.
-    listed = git(copy, "diff", "--name-only", "--diff-filter=U", "-z").stdout
+    listed = git(top, "diff", "--name-only", "--diff-filter=U", "-z").stdout
     unmerged = [os.fsdecode(name) for name in listed.split(b"\0") if name]
     for path in unmerged:
+        name = shown(copy, path)
         # "there" is the version that stands, and "here" the other one.
-        base, here, there = (stage(copy, number, path) for number in ((1, 3, 2) if keep_here else (1, 2, 3)))
-        target = copy / path
+        base, here, there = (stage(top, number, path) for number in ((1, 3, 2) if keep_here else (1, 2, 3)))
+        target = top / path
         if here is None or there is None:
             only = here if there is None else there
-            if from_centered(path) and there is not None:
+            if from_centered(name) and there is not None:
                 put(target, there)
-                git(copy, "add", "--", path)
-                result["took_remote"].append(path)
-            elif only is not None and base is None and not from_centered(path):
+                git(top, "add", "--", path)
+                result["took_remote"].append(name)
+            elif only is not None and base is None and not from_centered(name):
                 # Not a removal: neither place had this before under this
                 # name. One of them renamed a file or a folder, and git could
                 # put it in one place only: under the name that place gave it,
@@ -487,32 +517,32 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
                 # name: for a file renamed two ways, what git holds instead is
                 # its own try at joining the two, markers and all. Where it
                 # did not, its own commit is asked for it by another name.
-                side, other = ("HEAD", "MERGE_HEAD") if stage(copy, 2, path) is not None else ("MERGE_HEAD", "HEAD")
-                own = committed(copy, side, path)
-                put(target, as_that_place_had_it(copy, side, other, path, only) if own is None else own)
-                git(copy, "add", "--", path)
-                result["kept_renamed"].append(path)
+                side, other = ("HEAD", "MERGE_HEAD") if stage(top, 2, path) is not None else ("MERGE_HEAD", "HEAD")
+                own = committed(top, side, path)
+                put(target, as_that_place_had_it(top, side, other, path, only) if own is None else own)
+                git(top, "add", "--", path)
+                result["kept_renamed"].append(name)
             else:
                 if target.exists():
                     if not os.access(target, os.W_OK):
                         target.chmod(target.stat().st_mode | stat.S_IWUSR)
                     target.unlink()
-                git(copy, "rm", "-q", "--cached", "--ignore-unmatch", "--", path)
+                git(top, "rm", "-q", "--cached", "--ignore-unmatch", "--", path)
                 if only is not None:
                     # One place removed it and the other changed it. Where
                     # neither has it, it is the name both moved it from.
-                    result["stayed_removed"].append(path)
+                    result["stayed_removed"].append(name)
             continue
-        if path == "manifest.json" and (joined := join_manifest(here, there)) is not None:
+        if name == "manifest.json" and (joined := join_manifest(here, there)) is not None:
             put(target, joined)
-            result["took_remote"].append(path)
-        elif from_centered(path):
+            result["took_remote"].append(name)
+        elif from_centered(name):
             put(target, there)
-            result["took_remote"].append(path)
-        elif path.endswith(".jsonl"):
+            result["took_remote"].append(name)
+        elif name.endswith(".jsonl") and not name.startswith("../"):  # one of the copy's: a line for each record
             put(target, join_lines(base, here, there))
-            result["joined"].append(path)
-        elif path.endswith(".md") and Path(path).parts[0] == "records":
+            result["joined"].append(name)
+        elif name.endswith(".md") and Path(name).parts[0] == "records":
             kept = there.decode("utf-8", errors="replace").rstrip("\n")
             put(target, "\n".join([
                 kept,
@@ -523,38 +553,38 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
                 "What is above is one version. The other differed as shown here: a line",
                 "starting `-` is above, and a line starting `+` is what the other had.",
                 "",
-                difference(path, there, here),
+                difference(name, there, here),
                 "",
             ]))
-            result["both_kept"].append({"path": path, "kept": path})
+            result["both_kept"].append({"path": name, "kept": name})
         else:
             put(target, there)
             folder = copy / "set-aside"
             folder.mkdir(exist_ok=True)
-            stem = "two-versions-" + re.sub(r"[^a-z0-9]+", "-", Path(path).with_suffix("").as_posix().lower()).strip("-")
+            stem = "two-versions-" + re.sub(r"[^a-z0-9]+", "-", Path(name).with_suffix("").as_posix().lower()).strip("-")
             aside, count = folder / f"{stem}.md", 1
             while aside.exists():
                 count += 1
                 aside = folder / f"{stem}-{count}.md"
             aside.write_text("\n".join([
                 "---",
-                f"name: Two versions of {path}",
-                f"file: {path}",
+                f"name: Two versions of {name}",
+                f"file: {name}",
                 "---",
                 "",
-                f"# Two versions of `{path}`",
+                f"# Two versions of `{name}`",
                 "",
-                f"`{path}` was changed in two places before they were brought together on",
+                f"`{name}` was changed in two places before they were brought together on",
                 f"{today}. The file holds one version. The other differed as shown here: a",
                 "line starting `-` is in the file, and a line starting `+` is what the other",
                 "had.",
                 "",
-                difference(path, there, here),
+                difference(name.removeprefix("../"), there, here),
                 "",
             ]), encoding="utf-8")
             git(copy, "add", "--", aside.relative_to(copy).as_posix())
-            result["both_kept"].append({"path": path, "kept": aside.relative_to(copy).as_posix()})
-        git(copy, "add", "--", path)
+            result["both_kept"].append({"path": name, "kept": aside.relative_to(copy).as_posix()})
+        git(top, "add", "--", path)
     left = git(copy, "diff", "--name-only", "--diff-filter=U").stdout.strip()
     if left:
         raise GitFailed("some files could not be settled")
@@ -614,7 +644,7 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
                       check=False, timeout=120).returncode == 0
         shallow = text(git(copy, "rev-parse", "--is-shallow-repository", check=False)) == "true"
     if strangers():
-        there = text(git(copy, "ls-tree", "--name-only", upstream)).splitlines()
+        there = text(git(copy.parent, "ls-tree", "--name-only", upstream)).splitlines()  # at the repository's top
         if not there or any(name not in NEW_REPOSITORY for name in there):
             if shallow and not fetched:
                 # Where the rest was fetched and the two still never met, the
@@ -684,9 +714,11 @@ def left_under_way(copy: Path) -> None:
 def brought_in(copy: Path, before: str, after: str) -> dict:
     """What changed between two commits, by kind."""
     paths = [p for p in text(git(copy, "diff", "--name-only", before, after)).splitlines() if p]
-    skills = sorted({Path(p).parts[1] for p in paths if p.startswith("skills/") and len(Path(p).parts) > 2})
-    pages = [p for p in SHOWN_PAGES if p in paths]
-    records = sum(1 for p in paths if p.startswith("records/"))
+    # Git names each file from the top of the repository: what is the copy's is told by its path from the copy.
+    inner = [p[len(copy.name) + 1:] for p in paths if p.startswith(f"{copy.name}/")]
+    skills = sorted({Path(p).parts[1] for p in inner if p.startswith("skills/") and len(Path(p).parts) > 2})
+    pages = [p for p in SHOWN_PAGES if p in paths or p in inner]
+    records = sum(1 for p in inner if p.startswith("records/"))
     found = {"skills_changed": skills, "pages_changed": pages, "records_changed": records}
     return {key: value for key, value in found.items() if value}
 
@@ -736,8 +768,9 @@ def read_settings(copy: Path) -> dict:
 HOOK = """#!/bin/sh
 # Centered: check settings.md before every commit that changes it.
 setup={setup}
-if [ -f settings.md ] && [ -f "$setup" ] && ! git diff --quiet HEAD -- settings.md 2>/dev/null; then
-  python3 "$setup" settings --at-commit && git add settings.md
+page={page}
+if [ -f "$page" ] && [ -f "$setup" ] && ! git diff --quiet HEAD -- "$page" 2>/dev/null; then
+  python3 "$setup" settings --at-commit && git add "$page"
 fi
 {after}exit 0
 """
@@ -751,21 +784,16 @@ fi
 
 
 def hook_for(copy: Path, theirs: Path | None = None) -> str:
-    """The hook, naming setup's script where it is kept: from the top of the
-    copy when it is in the copy, so that the hook goes on working when the
-    copy is moved, and in full when it is kept somewhere else, such as in a
-    plugin whose folder is named for its version. Every pull and push writes
-    the hook again if that place has changed, and until then a hook that
-    names a script no longer there lets the commit go on unchecked. When
-    the person keeps hooks of their own for every repository, the hook runs
-    theirs after its check."""
+    """The hook, naming setup's script where it is kept, in full: in a
+    plugin, whose folder is named for its version. Every pull and push
+    writes the hook again if that place has changed, and until then a hook
+    that names a script no longer there lets the commit go on unchecked.
+    Git runs a hook at the top of the repository, so the settings page is
+    named from there. When the person keeps hooks of their own for every
+    repository, the hook runs theirs after its check."""
     setup = Path(__file__).resolve().parents[2] / "centered-setup" / "scripts" / "setup_copy.py"
-    try:
-        named = setup.relative_to(copy.resolve()).as_posix()
-    except ValueError:
-        named = setup.as_posix()
     after = AFTER.format(theirs=shlex.quote(theirs.as_posix())) if theirs else ""
-    return HOOK.format(setup=shlex.quote(named), after=after)
+    return HOOK.format(setup=shlex.quote(setup.as_posix()), page=shlex.quote(f"{copy.name}/settings.md"), after=after)
 
 
 def keep_hook(copy: Path) -> None:
@@ -778,16 +806,17 @@ def keep_hook(copy: Path) -> None:
     away. A hook of the person's own in the copy's folder is left alone, and
     so is a place for hooks set for this copy alone."""
     try:
+        top = copy.parent  # git reads a place for hooks that is not given in full from the top of the repository
         common = Path(text(git(copy, "rev-parse", "--git-common-dir")))
         folder = (common if common.is_absolute() else copy / common).resolve() / "hooks"
         local = text(git(copy, "config", "--local", "--type=path", "--get", "core.hooksPath", check=False))
-        if local and (Path(local) if Path(local).is_absolute() else copy / local).resolve() != folder:
+        if local and (Path(local) if Path(local).is_absolute() else top / local).resolve() != folder:
             return
         theirs = None
         for scope in ("--global", "--system"):
             everywhere = text(git(copy, "config", scope, "--type=path", "--get", "core.hooksPath", check=False))
             if everywhere:
-                kept_at = (Path(everywhere) if Path(everywhere).is_absolute() else copy / everywhere).resolve()
+                kept_at = (Path(everywhere) if Path(everywhere).is_absolute() else top / everywhere).resolve()
                 theirs = None if kept_at == folder else kept_at / "pre-commit"
                 break
         if theirs is not None and theirs.is_file() and theirs.read_text(
@@ -819,15 +848,17 @@ def main() -> int:
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        here = args.copy.resolve()
-        found = next((each for each in map(signs, [here, *here.parents]) if any(each)), None)
+        looked = places(args.copy.resolve())
+        found = next((each for each in map(signs, looked) if any(each)), None)
         print(NO_PAGE if found == (True, False) else NO_LIST if found
-              else NOT_A_COPYS if any((folder / "manifest.json").is_file() for folder in [here, *here.parents])
-              else "No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+              else NOT_A_COPYS if any((folder / "manifest.json").is_file() for folder in looked)
+              else f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered copy.",
+              file=sys.stderr)
         return 1
 
-    # Inside a larger repository this script stands aside: nothing is fetched,
-    # brought together or sent, and nothing of that repository's is changed.
+    # Where the copy's folder is not at the top of its repository this script
+    # stands aside: nothing is fetched, brought together or sent, and nothing
+    # of that repository's is changed.
     if not alone(copy):
         print(json.dumps({"inside": True}, indent=2))
         return 0
@@ -917,8 +948,11 @@ def main() -> int:
             return True
 
         def changed_here(untracked: bool) -> list[str]:
+            """What is not committed, anywhere in the repository: git puts back
+            a merge it cannot finish over the whole of it, so a file of the
+            person's own, outside the copy, stands in the way like any other."""
             listed = git(copy, "status", "--porcelain", "--untracked-files=" + ("normal" if untracked else "no"))
-            return [line[3:] for line in listed.stdout.decode(errors="replace").splitlines() if line]
+            return [shown(copy, line[3:]) for line in listed.stdout.decode(errors="replace").splitlines() if line]
 
         def take_in(ref: str, keep_here: bool = False) -> bool:
             """Bring in what a remote branch has. False when files not

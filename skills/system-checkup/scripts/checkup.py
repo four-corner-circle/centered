@@ -46,8 +46,9 @@ The checks:
     not-plain-text  a file under records/ that is not .md, .json or .jsonl
     ignored-records git leaves records/ out of the copy, so a new record is
                     never committed. "path" and "line" say where the rule is,
-                    and "waiting" how many files under records/ are not in
-                    git because of it.
+                    named from the top of the copy like every other path: a
+                    file beside the copy begins with "../". "waiting" is how
+                    many files under records/ are not in git because of it.
     off-main        commits here are where the copy is kept, on a branch of
                     their own, and its main branch does not have them: it
                     would not take them from the place that saved them.
@@ -82,8 +83,9 @@ program can check. The skill describes that part.
 
 Exit codes:
   0  no faults
-  1  this is not a set-up Centered copy (no manifest.json that lists
-     skills, beside the settings page of one, here or above)
+  1  this is not a set-up Centered copy (no .centered folder, here or
+     above, with a manifest.json that lists skills beside the settings
+     page of one)
   3  faults were found
 """
 
@@ -92,6 +94,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import re
 import stat
 import subprocess
@@ -154,11 +157,17 @@ def signs(folder: Path) -> tuple[bool, bool]:
     return lists_skills(held("manifest.json")), bool(PRIVACY_LINE.search(held("settings.md")))
 
 
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+
+
+def places(start: Path) -> list[Path]:
+    """Where a copy may be, looking from a folder: the hidden folder each
+    folder on the way up holds, or that folder itself where it is one."""
+    return [folder if folder.name == HIDDEN else folder / HIDDEN for folder in [start, *start.parents]]
+
+
 def find_copy(start: Path) -> Path | None:
-    for folder in [start, *start.parents]:
-        if all(signs(folder)):
-            return folder
-    return None
+    return next((copy for copy in places(start) if all(signs(copy))), None)
 
 
 def git(copy: Path, *args: str) -> str:
@@ -212,8 +221,8 @@ def main() -> int:
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        here = args.copy.resolve()
-        found = next((each for each in map(signs, [here, *here.parents]) if any(each)), None)
+        looked = places(args.copy.resolve())
+        found = next((each for each in map(signs, looked) if any(each)), None)
         print("This folder has a list of skills in manifest.json but no settings page of a Centered copy, so nothing "
               "was looked over. If this is the person's copy, centered-setup's restore puts the page back."
               if found == (True, False) else
@@ -222,8 +231,9 @@ def main() -> int:
               "The manifest.json here does not read as a Centered copy's list of skills, so nothing was looked "
               "over. If this is the person's copy, that file is damaged: put back the one last committed that "
               "lists skills, and run this again."
-              if any((folder / "manifest.json").is_file() for folder in [here, *here.parents])
-              else "No manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+              if any((folder / "manifest.json").is_file() for folder in looked)
+              else f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered copy.",
+              file=sys.stderr)
         return 1
 
     faults: list[dict] = []
@@ -235,10 +245,10 @@ def main() -> int:
         entry["problem"] = problem
         faults.append(entry)
 
-    # Only what is under the copy's own folder is the copy's unsaved work. A
-    # copy may be a folder inside a larger repository, from before setup
-    # refused one: git says where, and names every file from that
-    # repository's top.
+    # Only what is under the copy's own folder is the copy's unsaved work: the
+    # repository holds the person's own files beside it, and those are theirs
+    # to save. Git says where the copy's folder is, and names every file from
+    # the repository's top.
     prefix = git(copy, "rev-parse", "--show-prefix").strip()
     for line in git(copy, "status", "--porcelain", "--untracked-files=all", "--", ".").splitlines():
         name = line[3:].strip().strip('"')
@@ -250,9 +260,15 @@ def main() -> int:
     # A copy keeps its records in git. A rule that leaves records/ out, such
     # as the one Centered itself has, means a new record is never committed.
     rule = re.match(r"(.*):(\d+):([^\t]*)\t", git(copy, "check-ignore", "-v", "--no-index", "records/a-new-record.md"))
-    if rule:
+    if rule and not rule.group(3).startswith("!"):  # a rule that begins with "!" lets the path through
         waiting = git(copy, "ls-files", "--others", "--ignored", "--exclude-standard", "--", "records").splitlines()
-        fault("ignored-records", rule.group(1), f"git leaves records/ out here ({rule.group(3)}), "
+        where = rule.group(1)
+        if prefix and not os.path.isabs(where):
+            # Git names a file in the repository from its top: here it is named from the top of the copy, like
+            # every other, so one beside the copy begins with "../".
+            top = copy.parents[len(Path(prefix).parts) - 1]
+            where = Path(os.path.relpath(top / where, copy)).as_posix()
+        fault("ignored-records", where, f"git leaves records/ out here ({rule.group(3)}), "
               "so a new record is never committed", int(rule.group(2)))
         faults[-1]["waiting"] = len(waiting)
 
@@ -260,12 +276,12 @@ def main() -> int:
     # send only to a branch of its own is safe there, and every place brings
     # it in, but it is not on the main branch until a place that may send
     # there does.
-    # That is so where the copy is the whole of its repository. A folder
-    # inside a larger one shares that repository's branches, which are not the
-    # copy's history, and plain-text-records stands aside there.
+    # That is so where the copy's folder is at the top of its repository. One
+    # put deeper in a repository shares that repository's branches, which are
+    # not the copy's history, and plain-text-records stands aside there.
     remotes = git(copy, "remote").split()
     remote = "origin" if "origin" in remotes else next(iter(remotes), None)
-    if remote and not prefix:
+    if remote and prefix == f"{copy.name}/":
         prefix = f"refs/remotes/{remote}/"
         main = "main" if git(copy, "rev-parse", "--verify", "--quiet", prefix + "main").strip() \
             else git(copy, "symbolic-ref", "--quiet", prefix + "HEAD").strip()[len(prefix):]
@@ -438,12 +454,14 @@ def main() -> int:
     if added:
         has_parent = len(git(copy, "rev-list", "--parents", "-n", "1", added[-1]).split()) > 1
         own = set(git(copy, "rev-list", f"{added[-1]}^..HEAD" if has_parent else f"{added[-1]}..HEAD").split())
-    log = git(copy, "log", "--format=%H%x1f%B%x1e", *(span or ["HEAD"]))
+    # Only the commits that changed something in the copy: the repository holds the person's own files
+    # too, and a commit of those is theirs, with no skill to name.
+    log = git(copy, "log", "--full-history", "--format=%H%x1f%B%x1e", *(span or ["HEAD"]), "--", ".")
     unsigned, wrong, seen = 0, [], {}
 
     def versions_at(ref: str) -> dict:
         """Each installed skill's version as manifest.json had it at a commit."""
-        blob = git(copy, "rev-parse", "--verify", "--quiet", f"{ref}:manifest.json").strip()
+        blob = git(copy, "rev-parse", "--verify", "--quiet", f"{ref}:./manifest.json").strip()
         if blob not in seen:
             try:
                 listed = json.loads(git(copy, "cat-file", "-p", blob)).get("skills", []) if blob else []
