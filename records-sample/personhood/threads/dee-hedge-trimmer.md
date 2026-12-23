@@ -9,4 +9,4 @@ sample: true
 
 # Dee's hedge trimmer
 
-- 2026-10-03: borrowed her hedge trimmer for the back hedge.
+- 2026-10-17: borrowed her hedge trimmer for the back hedge.
