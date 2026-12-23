@@ -3,7 +3,7 @@ name: writing-repository
 description: "Adds one thing to the writing skill: the words of a person's pieces can live in a git repository of their own, private and apart from their records, so that they can open and edit them with any tool they like. Use whenever they say they keep or want their writing in a repository, a vault or a folder of its own, name one they have already, ask to move writing out of their records or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   centered-type: interest
   centered-enhances: writing
 ---
@@ -58,9 +58,9 @@ repository: https://github.com/rowan-hale/writing
 ```
 
 When it is only on one computer, that is its folder instead, as seen from
-the top of the copy: `../writing`. In each place the copy is used, the
-repository is a folder beside the copy, never inside it. Where it is not
-there yet, `git clone` it there. When their own folder of it is somewhere
+the top of the copy: `../../writing`. In each place the copy is used, the
+repository is a folder beside the repository the copy is in, never inside
+it. Where it is not there yet, `git clone` it there. When their own folder of it is somewhere
 else on this computer, use that one.
 
 - **One they have**: take its address from them, or from the folder, where
@@ -74,11 +74,11 @@ Look every time, before the first piece of a conversation is read or
 written there, and again when you come back to it after hours away:
 
 ```bash
-python3 scripts/keep_apart.py look ../writing
+python3 scripts/keep_apart.py look ../../writing
 ```
 
-The script is this skill's own. `../writing` is their folder, as seen from
-the top of the copy. Once an `about.md` names the repository, a look also
+The script is this skill's own. `../../writing` is their folder, as seen
+from the top of the copy. Once an `about.md` names the repository, a look also
 brings in what they saved there from another place.
 
 | It says | What to do |
@@ -106,7 +106,7 @@ then be read, earlier drafts and the names on each change included. Note
 3. Save it, naming only the files you changed:
 
    ```bash
-   python3 scripts/keep_apart.py save ../writing -m "poems: the second verse" poems/the-kiln.md
+   python3 scripts/keep_apart.py save ../../writing -m "poems: the second verse" poems/the-kiln.md
    ```
 
    It commits those files and no others, under their name with the names

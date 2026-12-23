@@ -93,10 +93,16 @@ def write_commands(copy: Path, manifest: dict) -> dict[str, list[str]]:
         return {}
 
 
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+
+
 def find_copy(start: Path) -> Path | None:
-    for folder in (start, *start.parents):
-        if (folder / "manifest.json").is_file():
-            return folder
+    """The copy a folder is in or holds: looked for from inside the copy's
+    own folder, and from the folders above it."""
+    for folder in [start, *start.parents]:
+        copy = folder if folder.name == HIDDEN else folder / HIDDEN
+        if (copy / "manifest.json").is_file():
+            return copy
     return None
 
 
@@ -303,7 +309,7 @@ def main() -> int:
 
     copy = find_copy(Path.cwd().resolve())
     if copy is None:
-        print("No manifest.json here or above: this copy has not been set up.", file=sys.stderr)
+        print(f"No {HIDDEN} folder with a manifest.json here or above: this copy has not been set up.", file=sys.stderr)
         return 1
     manifest_path = copy / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

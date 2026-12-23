@@ -1,7 +1,8 @@
 # For the assistant
 
 You are working in Centered itself, or in one person's private copy: a
-repository of their own that holds their records, apart from Centered.
+hidden folder, in a repository of their own, that holds their records,
+apart from Centered.
 Centered keeps track of a person's life in plain text files, through
 skills. Read this page at the start of every conversation here.
 
@@ -12,22 +13,28 @@ the person wants something done: beside the skill that does it.
 
 This page and Centered's own skills are in Centered's folder, most
 often a plugin's, which the words handed over as the conversation began
-name. A copy holds only what is the person's. Where this page or a skill
-names a file under `skills/`, a skill of the person's own is in their
-copy, and any other is in Centered's folder. Run every script from the
-top of the copy, by its path in Centered's folder.
+name. A copy is one hidden folder, `.centered`, at the top of a private
+repository of the person's own, and it holds only what is theirs. Every
+file this page or a skill names in a copy, such as `records/`,
+`settings.md` or `manifest.json`, is named from the top of that folder.
+Work from there: run every script and every git command in it, a script
+by its path in Centered's folder. Where this page or a skill names a
+file under `skills/`, a skill of the person's own is in their copy, and
+any other is in Centered's folder. Whatever else the repository holds,
+beside that folder, is the person's own: leave it as it is unless they
+ask.
 
 ## First, see whether this copy is set up
 
-Look for `manifest.json` at the top of the repository the conversation
-is in.
+Look for `.centered/manifest.json` at the top of the repository the
+conversation is in.
 
 - **It is not there.** Nothing may be recorded yet. Read
   `skills/centered-setup/SKILL.md` and follow it before anything else,
   whatever the person opened with. If the person is here to work on
   Centered itself, on a skill or a document, this is not their copy:
   help with that, and keep nothing personal here.
-- **It is not there, and `trying.md` is.** The person is looking round
+- **It is not there, and `.centered/trying.md` is.** The person is looking round
   with the sample records and has not agreed to the terms. Read "Trying
   it first" in `skills/centered-setup/SKILL.md` and follow it. Keep
   nothing they say.

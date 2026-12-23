@@ -347,6 +347,25 @@ def spent(records: Path, link: str, start: str, end: str) -> dict:
     return found
 
 
+def the_copy(given: Path) -> Path:
+    """The copy to read. A person's copy is one hidden folder, .centered, at
+    the top of a repository of theirs: it is found from anywhere in that
+    repository. A folder given that holds records itself is read as it is."""
+    here = given.resolve()
+    if here.name == ".centered":
+        return here
+    if (here / ".centered").is_dir():
+        return here / ".centered"
+    if (here / "records").is_dir():
+        return given
+    for folder in here.parents:
+        if folder.name == ".centered":
+            return folder
+        if (folder / ".centered").is_dir():
+            return folder / ".centered"
+    return given
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Gather a day, or time spent, from the records.",
                                      epilog="Exit codes: 0 printed; 1 no records; 2 a date or a time could not be read.")
@@ -366,6 +385,7 @@ def main() -> int:
     two.add_argument("--to")
     two.add_argument("--copy", type=Path, default=Path.cwd())
     args = parser.parse_args()
+    args.copy = the_copy(args.copy)
 
     records = args.copy / "records"
     if not records.is_dir():

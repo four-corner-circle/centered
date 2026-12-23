@@ -34,7 +34,8 @@
         What the person wrote there themself, as part of the piece, is let
         through with --theirs, when it was held back as a field or a line.
 
-COPY is a folder inside the person's copy; without it, the one you are in.
+COPY is a folder in the repository the person's copy is in, or in the copy
+itself; without it, the one you are in.
 In records/interests/, the about.md of a folder of theirs names the repository
 its writing is in as "repository:", with "privacy: attested" beside it when
 they gave their word that it is private, or "privacy: public" when they asked
@@ -124,11 +125,11 @@ def look(setup, copy: Path, where: Path) -> tuple[dict, Path]:
     if said is None or said.returncode != 0:
         return {"ok": False, "kind": "none", "why": "There is no git repository there."}, where
     top = Path(said.stdout.strip()).resolve()
-    judged = setup.look(top)
+    judged = setup.look(top / setup.HIDDEN)  # that repository, and any copy it holds
     if (top == copy or top in copy.parents or copy in top.parents or judged["kind"] in ("reference", "fork")
             or any(judged.get(sign) for sign in ("set_up", "set_up_there", "set_up_before", "trying"))):
-        return {"ok": False, "kind": "copy", "why": "This is Centered or a copy of it, or is inside one. Writing kept "
-                "apart goes in a repository of its own, beside the copy."}, top
+        return {"ok": False, "kind": "copy", "why": "This is Centered, or the repository a copy of it is in. Writing "
+                "kept apart goes in a repository of its own, beside that one."}, top
     noted = folders_kept_in(copy, top)
     word = next((page["privacy"] for page in noted.values() if page.get("privacy")), None)
     ok = judged["kind"] in ("private", "local-only") or (judged["kind"], word) in (("unknown", "attested"),
@@ -325,7 +326,7 @@ def main() -> int:
 
     setup = setup_script()
     start = args.copy.expanduser().resolve()
-    copy = next((folder for folder in [start, *start.parents] if all(setup.signs(folder))), None)
+    copy = next((folder for folder in setup.places(start) if all(setup.signs(folder))), None)
     if copy is None:
         print("No set-up copy of Centered was found here. Name one with --copy.", file=sys.stderr)
         return 2

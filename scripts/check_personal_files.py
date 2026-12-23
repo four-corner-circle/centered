@@ -11,14 +11,16 @@ A personal copy of Centered holds private records. This repository is
 public and must never receive them. This script looks through every file
 git tracks and reports anything that belongs only in a personal copy:
 
-  - anything under records/, where only a personal copy keeps records:
-    Centered's .gitignore leaves that folder out, so it is there only if
-    something was added on purpose;
+  - anything under .centered/, the hidden folder that holds a person's
+    copy, or under records/, where copies kept their records before:
+    Centered's .gitignore leaves both folders out, so one is there only
+    if something was added on purpose;
   - a file under records-sample/ that is not one of the invented samples
     (a sample is marked: "sample: true" in a Markdown file's frontmatter,
     or "sample": true on every line of a .jsonl file);
-  - the pages a set-up or tried copy has at its top: manifest.json,
-    settings.md, AGENTS-user.md, trying.md;
+  - the pages a set-up or tried copy has: manifest.json, settings.md,
+    AGENTS-user.md, trying.md, at the top of the repository as copies
+    kept them before;
   - anything under reports/, outbox/ or set-aside/;
   - a person's own skill: one marked "centered-type: user", or in a folder
     whose name ends in -user or -user-pref;
@@ -48,6 +50,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+COPY = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
 TOP_PAGES = {"manifest.json", "settings.md", "AGENTS-user.md", "trying.md"}
 TOP_FOLDERS = {"reports", "outbox", "set-aside"}
 COMMAND_FOLDERS = (".claude/commands/centered/", ".agents/skills/")
@@ -58,6 +61,7 @@ MARKED = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
 USER_TYPE = re.compile(r"^\s+centered-type:\s*[\"']?user[\"']?\s*$", re.MULTILINE)
 
 WHY = {
+    "copy": "a file in the folder that holds a person's own copy",
     "own-record": "a record, kept where only a personal copy keeps records",
     "record": "a record that is not one of the invented samples",
     "record-kind": "a file under records-sample/ that is not Markdown or JSON Lines",
@@ -109,7 +113,9 @@ def check(root: Path) -> list[dict]:
 
     for path in tracked(root):
         parts = path.split("/")
-        if len(parts) == 1 and path in TOP_PAGES:
+        if parts[0] == COPY:
+            add(path, "copy")
+        elif len(parts) == 1 and path in TOP_PAGES:
             add(path, "top-page")
         elif parts[0] in TOP_FOLDERS:
             add(path, "top-folder")

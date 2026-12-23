@@ -19,19 +19,22 @@ nothing was saved.
 python3 scripts/setup_copy.py try
 ```
 
-The script writes one page, `trying.md`, and copies the sample records
-from `records-sample/`, at the top of the plugin, into `records/`,
-where the skills read them. Nothing else is written: no manifest, no
-settings, no names, no records of theirs. Commit `trying.md` by itself
-(`copy: trying with the sample records`) if the folder is a git
-repository, and nothing under `records/`: git does not leave the
-samples alone by itself. It works before there is a repository, and
-before the place is known to be private, because nothing of theirs is
-written, but not in a folder that holds other things or Centered
-itself. Without a shell, write the page yourself, two or three lines
-that say the copy is being tried and the terms have not been agreed to,
-and copy each file in `records-sample/` but its README to the same
-place under `records/`.
+The script makes the copy's folder, `.centered`, which `copy` names,
+writes one page in it, `trying.md`, and copies the sample records from
+`records-sample/`, at the top of the plugin, into its `records/`, where
+the skills read them. Work from that folder from here on. Nothing else
+is written: no manifest, no settings, no names, no records of theirs.
+Commit `trying.md` by itself (`copy: trying with the sample records`)
+if the folder is a git repository, naming it in the commit
+(`git commit -m "..." -- trying.md`), and nothing under `records/`: git
+does not leave the samples alone by itself. It works before there is a
+repository, and before the place is known to be private, because
+nothing of theirs is written, but not in a folder that holds Centered
+itself. Without a shell, write the page yourself, as
+`.centered/trying.md`, two or three lines that say the copy is being
+tried and the terms have not been agreed to, and copy each file in
+`records-sample/` but its README to the same place under
+`.centered/records/`.
 
 Then tell them, in three sentences or fewer: they can ask about the
 sample people and things, or just talk as they would; nothing they say

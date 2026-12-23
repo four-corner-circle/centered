@@ -11,9 +11,12 @@ carries Centered's skills.
 
 Run as a session-start hook. The platform sends one JSON object on standard
 input, with the conversation's working folder as "cwd". What this hands the
-platform depends on the folder, taken from the top of its repository. Where
-a conversation is given several repositories it may begin in the folder that
-holds them: then it is the one of them that is a set-up copy.
+platform depends on the folder, taken from the top of its repository. A
+person's copy is one hidden folder there, .centered, which holds everything
+Centered keeps for them: whatever else the repository holds is theirs, and
+is not looked at. Where a conversation is given several repositories it may
+begin in the folder that holds them: then it is the one of them that holds
+a set-up copy.
 
     a copy (signs) whose manifest.json names a plugin
         brings the copy up to date with sync_copy.py pull, then says to
@@ -25,10 +28,15 @@ holds them: then it is the one of them that is a set-up copy.
     a copy whose list of skills is lost or damaged (settings.md has the
     line setup writes, and manifest.json is gone or lists no skills)
         says to run centered-setup's restore before anything else
-    a folder where the person is trying Centered (trying.md, no manifest)
+    a folder where the person is trying Centered (trying.md in .centered,
+    no manifest)
         says to read AGENTS.md first, and where Centered's skills are
-    a folder with nothing in it yet that a copy may not hold
-        a few lines: setup is there if the person wants it
+    a folder with nothing in it yet: at most what a new repository starts
+    with, and what an app or an editor keeps for a folder it has opened
+        a few lines: setup is there if the person wants it. Setup goes
+        ahead in a repository that holds other things too, when the person
+        asks for it there: this only keeps Centered from being offered in
+        every folder a conversation begins in
     anywhere else, a folder that holds Centered itself included, or a
     manifest.json that lists skills with no settings page of a copy or
     names no plugin
@@ -72,14 +80,17 @@ NAMED = 4000  # the most that is handed over about the skills in use that the ap
 UNNAMED = 500  # the most that is handed over of the names of those that do not fit
 # Skills that keep a copy private and in step: only ever used as published, whatever another skill says.
 AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
+# The one folder, at the top of a person's repository, that holds their copy.
+HIDDEN = ".centered"
 # The line setup writes on the settings page of every copy, and nothing else would.
 PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*\r?$")
 TOP_FIELD = re.compile(r"(name|description|  centered-(?:type|overrides|enhances)):[ \t]*(.*)$")
 
 
 def top(cwd: Path) -> Path:
-    """The top of the repository the conversation is in, or the folder
-    itself outside one."""
+    """The top of the repository the conversation is in. Outside one, the
+    folder itself, or the folder that holds the copy's own folder when the
+    conversation is in that one or under it."""
     try:
         done = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=cwd, capture_output=True,
                               text=True, timeout=10)
@@ -87,15 +98,17 @@ def top(cwd: Path) -> Path:
             return Path(done.stdout.strip())
     except (OSError, subprocess.SubprocessError):
         pass
-    return cwd
+    return next((folder.parent for folder in (cwd, *cwd.parents) if folder.name == HIDDEN), cwd)
 
 
 def side_by_side(folder: Path) -> Path | None:
-    """The one set-up copy among repositories that stand side by side in a
-    folder which holds nothing else; None in any other folder."""
+    """The one repository that holds a set-up copy among those that stand
+    side by side in a folder which holds nothing else; None in any other
+    folder."""
     try:
         each = [child for child in folder.iterdir() if child.is_dir() and not child.name.startswith(".")]
-        copies = [child for child in each if signs(child)[1]] if all((child / ".git").exists() for child in each) else []
+        copies = ([child for child in each if signs(child / HIDDEN)[1]]
+                  if all((child / ".git").exists() for child in each) else [])
     except OSError:
         return None
     return copies[0] if len(copies) == 1 else None
@@ -121,7 +134,7 @@ def signs(folder: Path) -> tuple[bool, bool]:
 
 
 def could_become_a_copy(folder: Path) -> bool:
-    """Whether the folder holds nothing a copy may not: setup's own test."""
+    """Whether the folder holds nothing yet, by setup's own count."""
     try:
         spec = importlib.util.spec_from_file_location("centered_setup_copy", SETUP)
         setup = importlib.util.module_from_spec(spec)
@@ -266,9 +279,9 @@ def in_use(folder: Path, found: dict) -> str:
         if adding:
             how.append("A skill of theirs that adds to another is read in full each time that one is used, or a "
                        "copy in its place, whatever its description says.")
-        parts.append(" ".join(["These skills are the person's own, in this folder, and your app does not list them.",
+        parts.append(" ".join(["These skills are the person's own, in their copy, and your app does not list them.",
                                *how, "Know when each applies, and read the whole of one when it does:"])
-                     + "\n\n" + "\n".join(kept) + more(over, "in this folder", "SKILL.md"))
+                     + "\n\n" + "\n".join(kept) + more(over, "in their copy", "SKILL.md"))
     if theirs:
         lines = [(name, f"- {name}, in {plugins_page(name)}: {top_of(plugins_page(name)).get('description', '')}")
                  for name in theirs]
@@ -281,15 +294,19 @@ def in_use(folder: Path, found: dict) -> str:
     return "\n\n".join(parts)
 
 
-def beside(folder: Path, trying: bool) -> str:
-    where = ("this folder is where the person is trying Centered with its sample records" if trying else
-             "this folder is the person's own copy of it: their records and settings, and any skills of their own")
+def beside(copy: Path, trying: bool) -> str:
+    what = ("where the person is trying Centered with its sample records" if trying else
+            "the person's own copy of it: their records and settings, and any skills of their own")
     return (
-        f"Centered is installed as a plugin, and {where} ({folder}). Before anything else, read "
-        f"{ROOT / 'AGENTS.md'} and follow it. Centered's own skills are in the plugin, in {SKILLS}: where "
-        "AGENTS.md or a skill names a file under `skills/`, a skill of the person's own is in this folder and "
-        "any other is in the plugin. Run every script from the top of this folder, by the plugin's path, as "
-        f"in `python3 \"{SYNC}\" push`."
+        f"Centered is installed as a plugin, and the hidden folder {copy}, at the top of the repository this "
+        f"conversation is in, is {what}. Before anything else, read {ROOT / 'AGENTS.md'} and follow it. That "
+        "folder is \"the copy\" wherever AGENTS.md or a skill says so, and every file they name, such as "
+        "`records/`, `settings.md` or `manifest.json`, is named from the top of it. Work from there: run every "
+        "script and every git command in that folder, a script by the plugin's path, as in "
+        f"`cd \"{copy}\" && python3 \"{SYNC}\" push`. Centered's own skills are in the plugin, in {SKILLS}: "
+        "where AGENTS.md or a skill names a file under `skills/`, a skill of the person's own is in the copy and "
+        "any other is in the plugin. Whatever else the repository holds, beside that folder, is the person's "
+        "own: leave it as it is unless they ask."
     )
 
 
@@ -298,22 +315,23 @@ def context(cwd: Path) -> str | None:
     folder = top(cwd)
     if not (folder / ".git").exists():
         folder = side_by_side(folder) or folder
-    listed, page = signs(folder)
-    found = manifest(folder)
+    copy = folder / HIDDEN
+    listed, page = signs(copy)
+    found = manifest(copy)
     if page and not listed:
         return (
-            f"This folder ({folder}) is a person's own copy of Centered, and its list of skills, manifest.json, is "
-            "lost or damaged. Run centered-setup's restore before anything else, as \"A copy that was set up "
+            f"The hidden folder {copy} is a person's own copy of Centered, and its list of skills, manifest.json, "
+            "is lost or damaged. Run centered-setup's restore before anything else, as \"A copy that was set up "
             f"before\" says in {SKILLS / 'centered-setup' / 'SKILL.md'}."
         )
     if found is not None:
         if not page or not isinstance(found.get("plugin"), dict):
             return None
-        pulled = pull(folder)
-        found = manifest(folder) or found  # the pull may have brought a newer list
-        return "\n\n".join(part for part in (beside(folder, False), pulled, in_use(folder, found)) if part)
-    if (folder / "trying.md").is_file():
-        return beside(folder, True)
+        pulled = pull(copy)
+        found = manifest(copy) or found  # the pull may have brought a newer list
+        return "\n\n".join(part for part in (beside(copy, False), pulled, in_use(copy, found)) if part)
+    if (copy / "trying.md").is_file():
+        return beside(copy, True)
     if could_become_a_copy(folder):
         return (
             f"Centered is installed as a plugin, and this folder ({folder}) holds nothing of anyone's yet. If "

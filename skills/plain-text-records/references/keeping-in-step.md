@@ -98,6 +98,16 @@ guesswork. If the two do not plainly add up, tell the person in one
 sentence and follow the version in the file until they say. When it is
 settled, delete the `set-aside/` file in the same commit.
 
+**A file beside the copy**, whose `path` begins `../`, is something the
+person keeps in the same repository: a note, a page, anything of their
+own. It holds the version from the copy's main branch, whatever kind of
+file it is, and the diff is in a file under `set-aside/` in the same
+way. Never blend the two or choose between them. Tell the person in one
+sentence, at the end of your reply, that it was changed in two places,
+that the file holds one version and that you have kept what the other
+had, and change it only as they say. Then delete the `set-aside/` file,
+in a commit of its own.
+
 ## `joined`
 
 Both places added lines to the same `.jsonl` log. Every line from both
@@ -163,6 +173,14 @@ the skill that would have made it would (one commit per topic, with its
 to mend: follow `system-checkup` for an `uncommitted` fault. Never
 throw a change away to get past this. Then run the script again.
 
+A path that begins `../` is beside the copy: something of the person's
+own, changed by them or by a tool of theirs and not saved yet. It is
+not yours to commit, mend or put away. If they are here, tell them
+once, in a sentence and plain words, that something of theirs in this
+folder is not saved yet, and that what they changed in another place
+waits until it is, and offer to save it. On a yes, commit it by itself,
+naming it in the commit, and run the script again.
+
 If nothing can be committed and the script still stops here, work from
 what is here and treat it as `"reached": false`.
 
@@ -175,12 +193,12 @@ once the new place is recorded as safe.
 
 ## `inside`
 
-The copy is a folder inside a larger repository: a project's, or one
-the person keeps many things in. Setup refuses such a folder now, and
-this copy is from before it did. That repository's branches, hooks and
-settings are not the copy's, and it may be shared with other people, so
-the script did nothing, and does nothing there: nothing was brought in,
-and nothing is sent.
+The copy's folder is not at the top of the repository it is in: it was
+put in a folder further down, by hand. Setup always makes it at the
+top. That repository's branches, hooks and settings may not be the
+copy's to keep in step, and it may be shared with other people, so the
+script did nothing, and does nothing there: nothing was brought in, and
+nothing is sent.
 
 Go on working from what is here. Commit as always, and name the files
 in the commit itself, so that nothing else that is staged in that
@@ -195,9 +213,9 @@ plain words: their records are kept inside something larger, so they
 are saved here and no longer sent on, and whoever shares that larger
 thing can read them. Offer to move them to a private place of their
 own. On a yes, follow `centered-setup` from the start in a new folder,
-in a repository of its own, and copy `records/` across before running
-it: setup keeps records that are already there, and asks its few
-questions again.
+in a repository of its own, and copy `records/` across, into
+`.centered/records/` there, before running it: setup keeps records that
+are already there, and asks its few questions again.
 
 ## `waiting_for_main`
 

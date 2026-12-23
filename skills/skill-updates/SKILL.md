@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps a person's Centered copy in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.32.0"
+  version: "0.33.0"
   centered-type: core
 ---
 
@@ -23,9 +23,11 @@ python3 scripts/skill_sync.py --help
 
 It fetches no skill and writes none of Centered's into the copy. It
 changes only `manifest.json`, the person's own skills under `skills/`,
-`reports/drafts/`, and the commands that call each skill by its name, in
-`.claude/commands/centered/` and `.agents/skills/`. It never touches
-`records/` or any other page of the person's own. The only user skills
+`reports/drafts/`, and the commands that call each skill by its name.
+Those are kept beside the copy, at the top of the repository, where an
+app looks for them, in `.claude/commands/centered/` and
+`.agents/skills/`, so the script lists each with `../` first. It never
+touches `records/` or any other page of the person's own. The only user skills
 it changes or removes are the person's copies of published skills, as
 "A copy of the person's own" below describes.
 
@@ -78,7 +80,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.32.0
+Skill: skill-updates 0.33.0
 
 <their full name>, assisted by <your name>
 ```

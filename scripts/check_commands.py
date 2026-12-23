@@ -11,6 +11,11 @@ name, in copies made up for the purpose.
 
     check_commands.py [--validator PATH] [--github]
 
+A copy is the hidden folder .centered at the top of a person's repository,
+and its commands are kept beside it, at the top of that repository, where
+an app looks for them: each is listed by its path from the top of the copy,
+so each begins with "../". Something of the person's own beside the copy,
+whatever it is named, is left as it is.
 Only the interest and shared skills on a copy's list have a command, and
 the person's own skills: the app lists the plugin's core and method skills
 itself. A copy of the person's own answers to the name of the
@@ -48,6 +53,7 @@ from pathlib import Path
 TOP = Path(__file__).resolve().parent.parent
 SKILLS = TOP / "skills"
 SHOWN = 25_000  # characters, with room to grow under what a tool shows
+C = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
 faults: list[str] = []
 
 # The person's own skills in the made-up copies, by what each says at its top.
@@ -103,7 +109,7 @@ def make(base: Path, catalog: dict, plugin: bool = True) -> Path:
     plugin's core and method skills and the tasks skill, and it holds the
     person's own skills above. Without plugin, its list names none, as one
     from a copy that held Centered's skills itself."""
-    copy = base / ("beside" if plugin else "names-no-plugin")
+    copy = base / ("beside" if plugin else "names-no-plugin") / C
     published = [entry for entry in catalog["skills"]
                  if entry["type"] in ("core", "method") or entry["name"] == "tasks"]
     for name, top in OWN.items():
@@ -117,16 +123,27 @@ def make(base: Path, catalog: dict, plugin: bool = True) -> Path:
                          key=lambda entry: entry["name"]),
     }
     (copy / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    # Beside the copy, a folder of the person's own that only shares a name with one of the copy's.
+    (copy.parent / "skills" / "tasks").mkdir(parents=True)
+    (copy.parent / "skills" / "tasks" / "SKILL.md").write_text(THEIRS, encoding="utf-8")
     return copy
 
 
+THEIRS = "# How I learnt to juggle\n"  # a page of the person's own, beside the copy
+
+
 def files_in(copy: Path) -> set[str]:
-    return {path.relative_to(copy).as_posix() for path in copy.rglob("*")
-            if path.is_file() and not path.relative_to(copy).as_posix().startswith(("skills/", "manifest.json"))}
+    """Every file in the repository a copy is in, by its path from the top of
+    the copy, but for the copy's skills and its list of them, and the
+    person's own page beside it."""
+    top = copy.parent
+    found = {path.relative_to(top).as_posix() for path in top.rglob("*") if path.is_file()}
+    return {name[len(C) + 1:] if name.startswith(f"{C}/") else f"../{name}" for name in found
+            if not name.startswith((f"{C}/skills/", f"{C}/manifest.json")) and name != "skills/tasks/SKILL.md"}
 
 
 def check_copy(sync, copy: Path, expected: dict[str, str], validator: str | None) -> None:
-    shape = copy.name
+    shape, top = copy.parent.name, copy.parent
     manifest = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
     wanted = {name: command["skill"] for name, command in sync.commands_wanted(copy, manifest).items()}
     if wanted != expected:
@@ -136,22 +153,25 @@ def check_copy(sync, copy: Path, expected: dict[str, str], validator: str | None
         fault(f"{shape}: the commands are not the skills they should be (missing {missing}, more than wanted "
               f"{extra}, leading elsewhere {wrong})")
     done = sync.write_commands(copy, manifest)
-    files = {f"{sync.COMMANDS}/{name}.md" for name in wanted} | {f"{sync.POINTERS}/{name}/SKILL.md" for name in wanted}
+    files = ({f"../{sync.COMMANDS}/{name}.md" for name in wanted}
+             | {f"../{sync.POINTERS}/{name}/SKILL.md" for name in wanted})
     if set(done["written"]) != files or done["removed"] or done["left"]:
         fault(f"{shape}: writing the commands did not write exactly one command and one skill for each")
     if files_in(copy) != files:
         fault(f"{shape}: writing the commands wrote something else as well: "
               f"{sorted(files_in(copy) - files)[:5]}")
     for name, skill in wanted.items():
-        command = (copy / sync.COMMANDS / f"{name}.md").read_text(encoding="utf-8")
+        command = (top / sync.COMMANDS / f"{name}.md").read_text(encoding="utf-8")
         said = top_of(command)
         if not isinstance(said.get("description"), str) or not said["description"].strip():
             fault(f"{shape}: the command {name} has no description that reads as YAML ({said.get('error', '')})")
         if (said.get("metadata") or {}).get(sync.COMMAND_MARK) != skill:
             fault(f"{shape}: the command {name} does not say that Centered wrote it, leading to {skill}")
-        if f"`skills/{skill}/SKILL.md`" not in command:
-            fault(f"{shape}: the command {name} does not lead to skills/{skill}/SKILL.md")
-        folder = copy / sync.POINTERS / name
+        # A skill of the person's own is in the copy, named from the top of the repository; any other, in the plugin.
+        page = f"{C}/skills/{skill}/SKILL.md" if skill in OWN else f"skills/{skill}/SKILL.md"
+        if f"`{page}`" not in command or (skill in OWN) != ("from the top of this repository" in command):
+            fault(f"{shape}: the command {name} does not lead to {page}")
+        folder = top / sync.POINTERS / name
         said = top_of((folder / "SKILL.md").read_text(encoding="utf-8"))
         if said.get("name") != name or not isinstance(said.get("description"), str) \
                 or not 0 < len(said["description"]) <= 1024:
@@ -168,27 +188,30 @@ def check_copy(sync, copy: Path, expected: dict[str, str], validator: str | None
     # A file by a wanted name that Centered did not write stays as it is, and
     # so do files of other apps' that no skill here is named for.
     name = sorted(wanted)[0]
-    theirs = copy / sync.POINTERS / name / "SKILL.md"
+    theirs = top / sync.POINTERS / name / "SKILL.md"
     theirs.write_text(f"---\nname: {name}\ndescription: A skill from another app.\n---\n\nTheirs.\n", encoding="utf-8")
-    others = [copy / sync.POINTERS / "knitting" / "SKILL.md", copy / sync.COMMANDS / "knitting.md"]
+    others = [top / sync.POINTERS / "knitting" / "SKILL.md", top / sync.COMMANDS / "knitting.md"]
     for path in others:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("---\nname: knitting\ndescription: A skill from another app.\n---\n\nTheirs.\n",
                         encoding="utf-8")
     left = sync.write_commands(copy, manifest)
-    if left["left"] != [theirs.relative_to(copy).as_posix()] or left["removed"] \
+    if left["left"] != [f"../{theirs.relative_to(top).as_posix()}"] or left["removed"] \
             or any("Theirs." not in path.read_text(encoding="utf-8") for path in [theirs, *others]):
         fault(f"{shape}: a file of another app's in the folders Centered writes to was not left as it was")
     for path in others:
         path.unlink(missing_ok=True)
-    if (copy / sync.POINTERS / "knitting").is_dir():
-        (copy / sync.POINTERS / "knitting").rmdir()
+    if (top / sync.POINTERS / "knitting").is_dir():
+        (top / sync.POINTERS / "knitting").rmdir()
     # A skill that goes takes its command with it, and leaves no empty folder.
     manifest["skills"] = [entry for entry in manifest["skills"] if entry["name"] != "sourdough-bakes-user"]
     gone = sync.write_commands(copy, manifest)
-    expected_gone = sorted([f"{sync.COMMANDS}/sourdough-bakes-user.md", f"{sync.POINTERS}/sourdough-bakes-user/SKILL.md"])
-    if sorted(gone["removed"]) != expected_gone or (copy / sync.POINTERS / "sourdough-bakes-user").exists():
+    expected_gone = sorted([f"../{sync.COMMANDS}/sourdough-bakes-user.md",
+                            f"../{sync.POINTERS}/sourdough-bakes-user/SKILL.md"])
+    if sorted(gone["removed"]) != expected_gone or (top / sync.POINTERS / "sourdough-bakes-user").exists():
         fault(f"{shape}: the command for a skill that went was not taken away whole")
+    if (top / "skills" / "tasks" / "SKILL.md").read_text(encoding="utf-8") != THEIRS:
+        fault(f"{shape}: a page of the person's own, beside the copy, was changed")
 
 
 def run(script: Path, copy: Path, *args: str) -> subprocess.CompletedProcess:
@@ -200,11 +223,12 @@ def check_names_no_plugin(base: Path, catalog: dict) -> None:
     Centered's skills itself. Every action refuses it in one line, and
     writes nothing."""
     copy = make(base, catalog, plugin=False)
-    before = {path.relative_to(copy).as_posix(): path.read_bytes() for path in copy.rglob("*") if path.is_file()}
+    top = copy.parent
+    before = {path.relative_to(top).as_posix(): path.read_bytes() for path in top.rglob("*") if path.is_file()}
     for action in (["list"], ["check"], ["update"], ["commands"], ["add", "tasks"], ["remove", "tasks"]):
         done = run(SKILLS / "skill-updates" / "scripts" / "skill_sync.py", copy, *action)
         said = done.stderr.strip()
-        after = {path.relative_to(copy).as_posix(): path.read_bytes() for path in copy.rglob("*") if path.is_file()}
+        after = {path.relative_to(top).as_posix(): path.read_bytes() for path in top.rglob("*") if path.is_file()}
         if done.returncode != 1 or done.stdout.strip() or after != before:
             fault(f"names no plugin: {' '.join(action)} was not refused with nothing written "
                   f"(exit code {done.returncode})")
@@ -225,15 +249,16 @@ def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
     for part in ("catalog.json", "skill-updates/scripts/skill_sync.py", "skill-maker/scripts/new_skill.py"):
         (plugin / part).parent.mkdir(parents=True, exist_ok=True)
         (plugin / part).write_bytes((SKILLS / part).read_bytes())
-    copy = base / "page-not-carried"
-    copy.mkdir()
+    copy = base / "page-not-carried" / C
+    copy.mkdir(parents=True)
+    top = copy.parent
     manifest = {"manifest_version": "1", "plugin": {"name": "centered", "source": catalog.get("repository")},
                 "skills": [{key: entries[listed][key] for key in ("name", "type", "version", "digest")}]}
     # The command as it was written when the page could be read: here, from Centered's own folder.
     sync.write_commands(copy, manifest)
     manifest["skills"].insert(0, {key: entries[new][key] for key in ("name", "type", "version", "digest")})
     (copy / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    held = [copy / sync.COMMANDS / f"{listed}.md", copy / sync.POINTERS / listed / "SKILL.md"]
+    held = [top / sync.COMMANDS / f"{listed}.md", top / sync.POINTERS / listed / "SKILL.md"]
     before = [path.read_bytes() for path in held]
     if any(f"Centered's {listed} skill." in data.decode("utf-8") for data in before):
         fault(f"page not carried: the made-up command for {listed} does not hold the skill's own description")
@@ -246,7 +271,7 @@ def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
     done = run(plugin / "skill-updates" / "scripts" / "skill_sync.py", copy, "commands")
     unchanged("writing the commands again")
     written = json.loads(done.stdout or "{}").get("commands", {}) if done.returncode == 0 else None
-    if written != {"written": sorted([f"{sync.COMMANDS}/{new}.md", f"{sync.POINTERS}/{new}/SKILL.md"])}:
+    if written != {"written": sorted([f"../{sync.COMMANDS}/{new}.md", f"../{sync.POINTERS}/{new}/SKILL.md"])}:
         fault(f"page not carried: writing the commands again did not write only the command {new} lacked: {written}")
     own = "dog-walks-user"
     (copy / "skills" / own).mkdir(parents=True)
@@ -258,7 +283,7 @@ def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
         done = run(plugin / "skill-maker" / "scripts" / "new_skill.py", copy, "register", own)
         unchanged("registering a skill of the person's own")
         written = json.loads(done.stdout or "{}").get("commands", {}) if done.returncode == 0 else None
-        if written != {"written": sorted([f"{sync.COMMANDS}/{own}.md", f"{sync.POINTERS}/{own}/SKILL.md"])}:
+        if written != {"written": sorted([f"../{sync.COMMANDS}/{own}.md", f"../{sync.POINTERS}/{own}/SKILL.md"])}:
             fault("page not carried: registering a skill of the person's own did not write only its own command: "
                   f"{written}")
 
@@ -278,7 +303,7 @@ def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
         fault(f"page not carried: adding {lacking} did not say in one line that it cannot be added here yet: {said!r}")
     done = run(plugin / "skill-updates" / "scripts" / "skill_sync.py", copy, "add", carried)
     names = [entry.get("name") for entry in json.loads((copy / "manifest.json").read_text(encoding="utf-8"))["skills"]]
-    command = copy / sync.COMMANDS / f"{carried}.md"
+    command = top / sync.COMMANDS / f"{carried}.md"
     if done.returncode != 0 or done.stderr.strip() or carried not in names or lacking in names \
             or not command.is_file() or f"`skills/{carried}/SKILL.md`" not in command.read_text(encoding="utf-8"):
         fault(f"page not carried: adding {carried}, whose page the plugin carries, did not add it with its command")
@@ -293,7 +318,7 @@ def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
         fault(f"page carried twice: adding {carried} did not say that its SKILL.md is the page to read: {said}")
     done = run(plugin / "skill-updates" / "scripts" / "skill_sync.py", copy, "add", lacking)
     added = json.loads(done.stdout or "{}").get("added", [{}])
-    pages = [copy / sync.COMMANDS / f"{lacking}.md", copy / sync.POINTERS / lacking / "SKILL.md"]
+    pages = [top / sync.COMMANDS / f"{lacking}.md", top / sync.POINTERS / lacking / "SKILL.md"]
     texts = [page.read_text(encoding="utf-8") if page.is_file() else "" for page in pages]
     about = sync.first_sentence(sync.said_at_top(SKILLS / lacking / "SKILL.md")["description"])
     if done.returncode != 0 or done.stderr.strip() or added[0].get("read") != str(again):

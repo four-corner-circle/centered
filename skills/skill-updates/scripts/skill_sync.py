@@ -162,8 +162,9 @@ One JSON object is printed to standard output. Messages go to standard error.
 
 Exit codes:
   0  done
-  1  this is not a set-up personal copy: there is no manifest.json, or it
-     names no plugin
+  1  this is not a set-up personal copy: there is no .centered folder
+     with a manifest.json, here or above, or the manifest.json names no
+     plugin
   2  bad usage
   3  the plugin's catalog could not be read
   5  add, remove, copy, drop, offer: the skill was refused (see "refused" in
@@ -209,10 +210,16 @@ def say(message: str) -> None:
     print(message, file=sys.stderr)
 
 
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+
+
 def find_copy(start: Path) -> Path | None:
+    """The copy a folder is in or holds: looked for from inside the copy's
+    own folder, and from the folders above it."""
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file():
-            return folder
+        copy = folder if folder.name == HIDDEN else folder / HIDDEN
+        if (copy / "manifest.json").is_file():
+            return copy
     return None
 
 
@@ -281,7 +288,7 @@ def published_before(copy: Path, name: str, wanted: str) -> dict[str, bytes] | N
         listed = git("ls-tree", "-r", "-z", "--name-only", commit, "--", folder)
         files: dict[str, bytes] = {}
         for path in (listed or b"").decode("utf-8").split("\0"):
-            blob = git("show", f"{commit}:{path}") if path else None
+            blob = git("show", f"{commit}:./{path}") if path else None  # as listed: from this folder
             if blob is not None:
                 files[path[len(folder) + 1 :]] = blob
         if files and fingerprint(files) == wanted:
@@ -668,7 +675,7 @@ def noted_after(copy: Path, folder: str, name: str, now: str | None) -> bool:
         return done.stdout if done.returncode == 0 else ""
     last = git("log", "-1", "--format=%H", "--", folder).strip()
     try:
-        then = {e.get("name"): e.get("digest") for e in json.loads(git("show", f"{last}:manifest.json")).get("skills", [])
+        then = {e.get("name"): e.get("digest") for e in json.loads(git("show", f"{last}:./manifest.json")).get("skills", [])
                 if isinstance(e, dict)} if last else {}
     except (ValueError, AttributeError):
         return False
@@ -1046,9 +1053,9 @@ def leads_to(name: str, command: dict) -> str:
                 "carries Centered's skills, and follow it")
     if skill != name:
         return (f"Use Centered's `{name}` skill now: the person's own `{skill}` is used in its place. "
-                f"Read `skills/{skill}/SKILL.md` from the top of this copy, and follow it")
-    return (f"Use `{name}`, a skill of the person's own, now. Read `skills/{name}/SKILL.md` from the top of "
-            "this copy, and follow it")
+                f"Read `{HIDDEN}/skills/{skill}/SKILL.md` from the top of this repository, and follow it")
+    return (f"Use `{name}`, a skill of the person's own, now. Read `{HIDDEN}/skills/{name}/SKILL.md` from the "
+            "top of this repository, and follow it")
 
 
 def or_else(command: dict) -> str:
@@ -1063,9 +1070,10 @@ def or_else(command: dict) -> str:
 
 
 def command_files(copy: Path, manifest: dict) -> dict[str, str]:
-    """Each file of the commands this copy should hold, by its path in the
-    copy: a command for Claude Code, with the first sentence of what the skill
-    is for, and a skill for the apps that read .agents/skills, with the whole
+    """Each file of the commands this copy should have, by its path from the
+    top of the repository the copy is in, where an app looks for them: a
+    command for Claude Code, with the first sentence of what the skill is
+    for, and a skill for the apps that read .agents/skills, with the whole
     of it, since they decide from it when a skill applies."""
     files = {}
     for name, command in commands_wanted(copy, manifest).items():
@@ -1080,9 +1088,9 @@ def command_files(copy: Path, manifest: dict) -> dict[str, str]:
     return files
 
 
-def within(copy: Path, path: Path) -> bool:
-    """Whether a path is in the copy, wherever a link on the way leads."""
-    inside, folder = copy.resolve(), path.parent.resolve()
+def within(top: Path, path: Path) -> bool:
+    """Whether a path is in the repository, wherever a link on the way leads."""
+    inside, folder = top.resolve(), path.parent.resolve()
     return folder == inside or inside in folder.parents
 
 
@@ -1098,44 +1106,49 @@ def written_by_centered(path: Path) -> bool:
 
 
 def write_commands(copy: Path, manifest: dict, change: bool = True) -> dict[str, list[str]]:
-    """Make the commands in the copy what manifest.json says: write those that
-    are missing or out of date, and take away those Centered wrote that are
-    not wanted now. A file by the same name that Centered did not write is
-    left as it is, and listed under "left". The command of a skill whose
-    page cannot be found is left as it is too, and listed nowhere: what it
-    would be written from is not there to read. One is written for it only
-    where there is none. With change False, only say what would change."""
+    """Make the commands what manifest.json says: write those that are
+    missing or out of date, and take away those Centered wrote that are
+    not wanted now. They are kept where an app looks for them, at the top
+    of the repository the copy is in, beside the copy's own folder, and
+    each is listed by its path from the top of the copy, like every other
+    file: so each begins with "../". A file by the same name that Centered
+    did not write is left as it is, and listed under "left". The command of
+    a skill whose page cannot be found is left as it is too, and listed
+    nowhere: what it would be written from is not there to read. One is
+    written for it only where there is none. With change False, only say
+    what would change."""
+    top = copy.parent
     wanted = command_files(copy, manifest)
     unread = {shown for name, command in commands_wanted(copy, manifest).items() if not command["found"]
               for shown in (f"{COMMANDS}/{name}.md", f"{POINTERS}/{name}/SKILL.md")}
     done: dict[str, list[str]] = {"written": [], "removed": [], "left": []}
-    found = sorted((copy / COMMANDS).glob("*.md")) + sorted((copy / POINTERS).glob("*/SKILL.md"))
+    found = sorted((top / COMMANDS).glob("*.md")) + sorted((top / POINTERS).glob("*/SKILL.md"))
     for path in found:
-        shown = path.relative_to(copy).as_posix()
-        if shown in wanted or not within(copy, path) or not written_by_centered(path):
+        shown = path.relative_to(top).as_posix()
+        if shown in wanted or not within(top, path) or not written_by_centered(path):
             continue
-        done["removed"].append(shown)
+        done["removed"].append(f"../{shown}")
         if change:
             path.unlink()
-            if path.parent.parent == copy / POINTERS:
+            if path.parent.parent == top / POINTERS:
                 try:
                     path.parent.rmdir()
                 except OSError:
                     pass  # something else is in it, and stays
     for shown, text in sorted(wanted.items()):
-        path = copy / shown
-        if path.is_symlink() or (path.exists() and not written_by_centered(path)) or not within(copy, path):
-            done["left"].append(shown)
+        path = top / shown
+        if path.is_symlink() or (path.exists() and not written_by_centered(path)) or not within(top, path):
+            done["left"].append(f"../{shown}")
             continue
         if path.is_file() and (shown in unread or path.read_text(encoding="utf-8") == text):
             continue
-        done["written"].append(shown)
+        done["written"].append(f"../{shown}")
         if change:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
     if change:
         for folder in COMMAND_FOLDERS:
-            where = copy / folder
+            where = top / folder
             if where.is_dir() and not where.is_symlink() and not any(where.iterdir()):
                 where.rmdir()
     return done
@@ -1176,7 +1189,7 @@ def main() -> int:
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        say("No manifest.json found: this is not a set-up personal copy.")
+        say(f"No {HIDDEN} folder with a manifest.json found: this is not a set-up personal copy.")
         return 1
     manifest = read_json(copy / "manifest.json", {})
     if not isinstance(manifest.get("plugin"), dict):

@@ -11,11 +11,12 @@ private, where a plugin carries Centered.
 
 Run as a hook before each tool call. The platform sends one JSON object on
 standard input: the conversation's working folder as "cwd", and the call.
-Only in a copy of Centered (a manifest.json, or trying.md, at the top of the
-repository the conversation is in, even from inside its git folder) does it
-look at the call. A conversation that began in a copy, or in a folder that
-holds only repositories, one of them a copy, counts as in it wherever its
-shell has gone since. There it refuses, whoever asked for it:
+Only in a repository that holds a copy of Centered (a manifest.json, or
+trying.md, in the hidden folder .centered at the top of the repository the
+conversation is in, even from inside its git folder) does it look at the
+call. A conversation that began there, or in a folder that holds only
+repositories, one of them with a copy, counts as in it wherever its shell
+has gone since. There it refuses, whoever asked for it:
 
     public      making a repository public: changing its visibility to
                 public, creating one without saying it is private, or
@@ -26,8 +27,9 @@ shell has gone since. There it refuses, whoever asked for it:
     protection  switching off the copy's protections: a commit without its
                 settings check, another place for its git hooks, changing
                 or removing its commit check or its git settings, and
-                changing AGENTS.md, CLAUDE.md, a published skill or the
-                plugin's own files
+                changing AGENTS.md or CLAUDE.md at the top of the
+                repository, a published skill in the copy, or the plugin's
+                own files
     apart       a plain commit in the repository the person keeps their
                 writing in, which their records name: what goes in there
                 goes through keep_apart.py, which keeps their records out
@@ -99,6 +101,8 @@ REASONS = {
     "protection": "it would switch off one of the things that keep this copy private",
 }
 KEEP_APART = ROOT / "skills" / "writing-repository" / "scripts" / "keep_apart.py"
+# The one folder, at the top of a person's repository, that holds their copy.
+HIDDEN = ".centered"
 APART = ("Centered's privacy guard held this back. The person keeps their writing in that repository, and what goes "
          "in there goes through one check, so that nothing from their records goes with it. From the top of their "
          f"copy, run: python3 \"{KEEP_APART}\" save FOLDER -m \"WHAT CHANGED\" FILE... It commits those files and "
@@ -552,10 +556,11 @@ def located(folder: Path, word: str) -> Path:
 
 
 def is_copy(top: Path) -> bool:
-    if (top / "trying.md").is_file():
+    """Whether a repository holds a copy, in the hidden folder at its top."""
+    if (top / HIDDEN / "trying.md").is_file():
         return True
     try:
-        page = json.loads((top / "manifest.json").read_text(encoding="utf-8"))
+        page = json.loads((top / HIDDEN / "manifest.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return False
     return isinstance(page, dict) and isinstance(page.get("skills"), list)
@@ -564,7 +569,7 @@ def is_copy(top: Path) -> bool:
 def published(top: Path) -> set[str]:
     """The skills manifest.json lists as published: never changed in a copy."""
     try:
-        page = json.loads((top / "manifest.json").read_text(encoding="utf-8"))
+        page = json.loads((top / HIDDEN / "manifest.json").read_text(encoding="utf-8"))
         return {entry["name"] for entry in page["skills"]
                 if isinstance(entry, dict) and entry.get("type") in PUBLISHED and isinstance(entry.get("name"), str)}
     except (OSError, ValueError, KeyError, TypeError):
@@ -573,8 +578,9 @@ def published(top: Path) -> set[str]:
 
 @functools.lru_cache(maxsize=32)
 def copy_at(folder: str) -> Copy | None:
-    """The copy of Centered a folder is in, from anywhere in its work tree,
-    in another work tree of it, or in its git folder; or None."""
+    """The copy of Centered in the repository a folder is in, from anywhere
+    in its work tree, in another work tree of it, or in its git folder; or
+    None."""
     where = Path(folder)
     said = git(where, "rev-parse", "--git-common-dir", "--is-inside-git-dir").splitlines()
     shared = None
@@ -583,7 +589,8 @@ def copy_at(folder: str) -> Copy | None:
         top = (shared.parent if shared.name == ".git" else None) if said[1] == "true" else (
             Path(git(where, "rev-parse", "--show-toplevel") or where))
     else:
-        top = where
+        # Outside a repository: the folder itself, or the one that holds the copy's own folder it is in or under.
+        top = next((each.parent for each in (where, *where.parents) if each.name == HIDDEN), where)
     if top is None or not is_copy(top):
         return None
     tops = [resolved(top)]
@@ -612,7 +619,9 @@ def kept(copy: Copy) -> list[Path]:
     if copy.kept is None:
         items = []
         for top in copy.tops:
-            items += [top / "AGENTS.md", top / "CLAUDE.md", *(top / "skills" / name for name in sorted(copy.published))]
+            # The pages an assistant reads first are at the top of the repository, and the copy's skills in the copy.
+            items += [top / "AGENTS.md", top / "CLAUDE.md",
+                      *(top / HIDDEN / "skills" / name for name in sorted(copy.published))]
         if copy.git_folder is not None:
             items += [copy.git_folder / "config", copy.git_folder / "hooks" / "pre-commit"]
         if ROOT not in copy.tops:
@@ -798,7 +807,7 @@ def holds_writing(copy: Copy, folder: Path) -> bool:
         spec = importlib.util.spec_from_file_location("centered_keep_apart", KEEP_APART)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        return bool(module.folders_kept_in(copy.top, resolved(Path(where))))
+        return bool(module.folders_kept_in(copy.top / HIDDEN, resolved(Path(where))))
     except Exception:  # what cannot be read says nothing about the folder
         return False
 

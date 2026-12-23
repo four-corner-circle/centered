@@ -58,6 +58,25 @@ def tidy(value: float) -> float | int:
     return int(value) if value == int(value) else value
 
 
+def the_copy(given: Path) -> Path:
+    """The copy to read. A person's copy is one hidden folder, .centered, at
+    the top of a repository of theirs: it is found from anywhere in that
+    repository. A folder given that holds records itself is read as it is."""
+    here = given.resolve()
+    if here.name == ".centered":
+        return here
+    if (here / ".centered").is_dir():
+        return here / ".centered"
+    if (here / "records").is_dir():
+        return given
+    for folder in here.parents:
+        if folder.name == ".centered":
+            return folder
+        if (folder / ".centered").is_dir():
+            return folder / ".centered"
+    return given
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Work out a person's own usual range for a body reading.")
     parser.add_argument("--reading", required=True, help="the reading's name, such as hrv")
@@ -66,6 +85,7 @@ def main() -> int:
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="the personal copy (default: here)")
     parser.add_argument("--json", action="store_true", help="print JSON")
     args = parser.parse_args()
+    args.copy = the_copy(args.copy)
 
     try:
         today = date.fromisoformat(args.on)

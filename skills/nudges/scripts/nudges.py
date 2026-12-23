@@ -169,10 +169,16 @@ NEGLECT_TIMES = 3
 POINT_AT = 3
 
 
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+
+
 def find_copy(start: Path) -> Path | None:
+    """The copy a folder is in or holds: looked for from inside the copy's
+    own folder, and from the folders above it."""
     for folder in [start, *start.parents]:
-        if (folder / "manifest.json").is_file():
-            return folder
+        copy = folder if folder.name == HIDDEN else folder / HIDDEN
+        if (copy / "manifest.json").is_file():
+            return copy
     return None
 
 
@@ -268,8 +274,9 @@ def a_lot(copy: Path, today: datetime.date) -> dict | None:
     started = sum(1 for fields in mine.values() if fields.get("state") == "started")
     since = (today - datetime.timedelta(days=LATELY)).isoformat()
     begun = set()
-    for line in git(copy, "log", f"--since={since}T00:00:00", "--diff-filter=A", "--name-only", "--format=",
-                    "--", "records/interests").splitlines():
+    # Each file by its path from the top of the copy, which is not the top of the repository it is in.
+    for line in git(copy, "log", f"--since={since}T00:00:00", "--diff-filter=A", "--name-only", "--relative",
+                    "--format=", "--", "records/interests").splitlines():
         parts = line.split("/")
         if line in mine and mine[line].get("state") not in ("done", "cancelled"):
             begun.add(line)

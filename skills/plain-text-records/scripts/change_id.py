@@ -72,9 +72,12 @@ def once(match: re.Match, link: str) -> str:
 
 
 def find_records(start: Path) -> Path | None:
+    """The records of the copy a folder is in or holds. A person's copy is
+    one hidden folder, .centered, at the top of a repository of theirs."""
     for folder in [start, *start.parents]:
-        if (folder / "records").is_dir():
-            return folder / "records"
+        for records in (folder / ".centered" / "records", folder / "records"):
+            if records.is_dir():
+                return records
     return None
 
 

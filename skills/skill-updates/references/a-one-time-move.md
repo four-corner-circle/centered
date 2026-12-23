@@ -29,7 +29,7 @@ before anything else is written in the skill's records.
    this copy made the offer. The skill as offered is its folder there:
 
    ```bash
-   git show OFFERED_AT:skills/FROM/SKILL.md
+   git show OFFERED_AT:./skills/FROM/SKILL.md
    ```
 
    Anything the person changed in their skill after that commit is not
@@ -59,7 +59,7 @@ before anything else is written in the skill's records.
    ```
    skills: move FROM records into SKILL's shape
 
-   Skill: skill-updates 0.32.0
+   Skill: skill-updates 0.33.0
 
    <their full name>, assisted by <your name>
    ```

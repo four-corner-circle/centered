@@ -5,7 +5,7 @@
     "An assistant that cannot run the script reads this page and does the same by hand, as by_hand says."
   ],
   "by_hand": [
-    "Say the terms first, by themselves: say, then ways_in, or ways_in_when_trying while trying.md is at the top of the copy. Until the person agrees in so many words, ask nothing and write nothing.",
+    "Say the terms first, by themselves: say, then ways_in, or ways_in_when_trying while trying.md is at the top of the copy. Where the repository already holds other things, and nothing is being tried, say beside_other_things between the two. Until the person agrees in so many words, ask nothing and write nothing.",
     "Then ask the questions that are still open, in the order they have here, one in each message. Say what the question holds under say, as it is written, and wait for the reply.",
     "Before the first question, when nothing is settled yet, say opening. Before the first question that \"the usual for the rest\" would settle, when none of those is settled yet, say usual_hint. Each message ends with its question.",
     "A question is settled in one of three ways: the person answered it, they took the usual where the question has one, or they said to leave it out where may_skip is true. Nothing else settles a question, and none is settled for them.",
@@ -19,6 +19,7 @@
   ],
   "terms": {
     "say": "Before we start, one thing to know. I'm an AI, not a doctor, lawyer, therapist or financial adviser, and I can get things wrong. Nothing I say is professional advice, and this isn't an emergency service. Keeping your copy private and secure is yours to do, and what you tell me is handled by whoever provides me. You use this at your own risk; docs/at-your-own-risk.md has all of it.",
+    "beside_other_things": "This folder already holds other things. They stay yours, exactly as they are: what I keep for you goes in one hidden folder beside them, called .centered. I keep the whole folder in step between the places you use it from, so it wants to be a private repository of your own, not one you share with other people.",
     "ways_in": "There are two ways in, and it's just a matter of how you like to meet something new. To dive in and find out as you go, say \"I agree\". To look round first with made-up sample data, say \"just let me try it\"; nothing of yours is kept, and you can start for real any time.",
     "ways_in_when_trying": "You've been looking round with the made-up sample data, and you can carry on for as long as you like. To start for real, say \"I agree\".",
     "again": "You've started setting up, but haven't agreed to the terms yet. Would you like to say \"I agree\", or just keep checking it out with the sample records?",
@@ -284,7 +285,7 @@
         "from": "you: --away-said"
       },
       "new_folder": {
-        "is": "Whether you made the copy's folder in this conversation, somewhere other than the folder the conversation began in.",
+        "is": "Whether you made the folder the person opens in this conversation, somewhere other than the folder the conversation began in.",
         "from": "you: --folder-in"
       },
       "told_while_trying": {
@@ -298,7 +299,7 @@
       "{system_name}": "Their name for the system.",
       "{assistant_name}": "Their name for you. Where a name ends in a full stop, a question mark or an exclamation mark, leave out the full stop that would follow it.",
       "{kept}": "What they told you to keep, in a few words from your side that fit after \"I've got\": their \"my mum's birthday\" is \"your mum's birthday\". With two things, join them with \"and\"; with more, put a comma after each but the last two. At most 60 letters each, on one line, with no quotation mark, no exclamation mark and nothing at the end such as a full stop.",
-      "{folder}": "The name of the folder the copy is in.",
+      "{folder}": "The name of the folder the person opens: the one that has the copy's own folder, .centered, at its top.",
       "{folder_in}": "Where that folder is, in a few words that fit after \"in\", such as: your Documents folder. Held to the same shape as {kept}."
     },
     "choices": [
