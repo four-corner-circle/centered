@@ -21,7 +21,8 @@ that company's own privacy policy.
 
 - **What is worth keeping from what you tell your assistant:** your
   tasks, plans and projects, the people in your life, your interests,
-  how your days go, and how you like Centered to work for you.
+  what you write, how your days go, and how you like Centered to work
+  for you.
 - **Your answers when your copy was set up,** such as what to call you
   and your assistant, in `settings.md` and `manifest.json`.
 - **A note with each change,** saved in your copy's history, saying what
@@ -34,15 +35,24 @@ transcript of your conversations, only what is worth keeping from them.
 
 ## Where it is kept
 
-In your copy of Centered: one hidden folder, `.centered`, in a private
-repository of your own. Your assistant works in that folder wherever
-you use it, and keeps the repository in step with its home on GitHub,
-which is where Centered is made and tested to be kept. Centered itself
-is kept apart from your repository, and nothing of yours is kept with
-it. When your copy is set up, your assistant checks that the place is
-private, and Centered tries to stop your records going anywhere public.
-It cannot guarantee that, and keeping your accounts and devices secure
-is up to you, as
+Everything is stored in a private repository of your own.
+
+- **Some of it is hidden.** Your records, and the rest of what makes
+  Centered work for you, are in one folder there, `.centered`, which
+  most lists of files leave out.
+- **Some of it can be seen.** What you will want to open yourself, such
+  as your writing, is kept beside that folder, in plain sight.
+
+Hidden means out of your way, and no more than that: whoever can open
+the repository can open all of it.
+
+Your assistant works in that repository wherever you use it, and keeps
+it in step with its home on GitHub, which is where Centered is made and
+tested to be kept. Centered itself is kept apart from your repository,
+and nothing of yours is kept with it. When your copy is set up, your
+assistant checks that the place is private, and Centered tries to stop
+your records going anywhere public. It cannot guarantee that, and
+keeping your accounts and devices secure is up to you, as
 [the terms](at-your-own-risk.md#privacy-and-security) say.
 
 GitHub keeps your repository under its own terms and its
@@ -87,9 +97,11 @@ goes to GitHub, but for the last, which goes to wherever you keep it:
 1. **To your own repository.** When your copy is kept on GitHub, each
    change is saved to your private repository as it is made, and your
    copy is brought up to date from it, so that it is the same wherever
-   you use it. A repository is sent as one thing, so anything else of
-   yours that you have saved in it goes there with your copy. Centered
-   saves none of that unless you say so.
+   you use it. That goes for everything Centered keeps for you, hidden
+   or in plain sight, and for what you change there yourself, such as a
+   piece you are writing. A repository is sent as one thing, so anything
+   else of yours that you have saved in it goes there with your copy.
+   Centered saves none of that unless you say so.
 2. **Updates coming in.** Your assistant's app updates the plugin, or
    you bring a clone of Centered up to date yourself. To keep a skill
    you changed for yourself in step, Centered may also fetch its own
