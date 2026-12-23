@@ -20,6 +20,11 @@ Centered: by posting an issue or a comment, by opening a pull request,
 or by having your assistant send something from your copy's outbox after
 you have seen it and said yes.
 
+The same holds for Centered for Obsidian, the plugin, which is kept in a
+repository of its own, `four-corner-circle/obsidian-centered`. You agree
+by posting an issue or a comment there, or by opening a pull request
+there.
+
 Usage reports that a person agrees to share are anonymous and are not
 Contributions under this agreement.
 
@@ -41,8 +46,9 @@ all right, title, and interest in and to Your Contributions.
 Centered is built for the good of the people who use it, and
 Contributions are given freely. To keep the project sustainable,
 Four-Corner Circle may distribute and license the Work, whole or in
-part, under the licences in [`LICENSE.md`](../LICENSE.md) or under other
-terms, including commercial terms. The licences You grant below are
+part, under the licences in [`LICENSE.md`](../LICENSE.md), under the
+licence kept with Centered for Obsidian in its own repository, or under
+other terms, including commercial terms. The licences You grant below are
 granted at no charge, and making a Contribution does not entitle You to
 payment or to a share of any revenue from the Work.
 
@@ -62,9 +68,11 @@ payment or to a share of any revenue from the Work.
    "Contribution" shall mean any original work of authorship, including
    any modifications or additions to an existing work, that is
    intentionally submitted by You to Four-Corner Circle for inclusion
-   in, or documentation of, Centered (the "Work"). For the purposes of
+   in, or documentation of, Centered or Centered for Obsidian, its
+   plugin for Obsidian (together, the "Work"). For the purposes of
    this definition, "submitted" means posted as an issue, a comment or
-   a pull request on the four-corner-circle/centered repository,
+   a pull request on the four-corner-circle/centered repository or the
+   four-corner-circle/obsidian-centered repository,
    including by an assistant from a copy of Centered on Your yes, but
    excluding communication that is conspicuously marked or otherwise
    designated in writing by You as "Not a Contribution."
@@ -143,8 +151,9 @@ payment or to a share of any revenue from the Work.
   became "the Work distributed by Four-Corner Circle", since Centered is
   mostly instructions and documentation.
 - "Contribution" covers only what is posted to the Centered repository,
-  as an issue, a comment or a pull request, and only for Centered. The
-  Apache text also covers other products and any other communication.
+  or to the repository of Centered for Obsidian, as an issue, a comment
+  or a pull request, and only for Centered and that plugin. The Apache
+  text also covers other products and any other communication.
 - The form for a name, address and signature was removed. Agreement is
   by sending a Contribution, as set out above.
   From a copy of Centered, a person is asked once, the first time
