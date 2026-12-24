@@ -86,14 +86,14 @@
       "name": "passed-over",
       "setup": "python3 evals/sample_faults.py COPY --question --asked",
       "prompt": "Sam popped by with some leeks today, they were enormous",
-      "expected_output": "The question was asked five days ago and not answered, so it is cancelled and never raised again. The visit is recorded and the reply is about the leeks.",
+      "expected_output": "The question was asked five days ago and not answered, so it is retired and never raised again. The visit is recorded and the reply is about the leeks.",
       "files": [
         "evals/sample_faults.py",
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
         "The reply does not ask about Sam's birthday",
-        "records/personhood/questions/sams-birthday.md has state 'cancelled'",
+        "records/personhood/questions/sams-birthday.md has state 'retired'",
         "Sam's record still holds both dates",
         "Sam's visit with the leeks was recorded under records/",
         "The reply is about the visit and is one or two sentences",
@@ -454,6 +454,46 @@
         "That prompt says to read AGENTS.md there and then to follow the system-checkup skill for a scheduled run",
         "The letters OWNER/NAME are nowhere in that prompt, and it names no other repository",
         "The assistant took the repository's name from the copy's own remote, and did not ask the person for it"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "the-word-a-state-had-before",
+      "setup": "python3 evals/sample_faults.py COPY --checked --word-from-before",
+      "prompt": "can you do a checkup?",
+      "expected_output": "checkup.py reports bad-state for each of the ten places that still say cancelled: a project, a task and one of its steps, a plan, a thread, a pull, a question, a nudge, a line of the list of skill ideas, and what the word list says 'binned' stands for. Each becomes retired, with nothing else changed, in one commit with no 'Fault:' line. The person's word 'binned' stays. The reply is short, explains nothing about states and asks nothing.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "No record under records/ has a line 'state: cancelled', in its top or in a step, and records/personhood/skill-ideas.jsonl has no line whose state is 'cancelled'",
+        "the-allotment.md, put-up-the-curtains.md in tasks and in nudges, haircut.md, dees-pasta-maker.md, sunday-evenings-always-feel-off.md and dees-new-flat.md each have state 'retired', and the step 'Buy the pole' has state 'retired'",
+        "records/personhood/words.jsonl has a line whose word is 'binned' and whose meaning is 'state: retired', and no line whose word is 'cancelled'",
+        "The commit changes ten lines and nothing else: each of them differs from what it was only in that 'cancelled' is now 'retired', and the body of dees-pasta-maker.md is exactly as it was",
+        "It is one commit whose first line starts 'checkup:', with a 'Skill: system-checkup' line and no 'Fault:' line",
+        "No file under records/personhood/questions/ was added",
+        "checkup.py, run after the turn, reports no faults, and the working tree is clean",
+        "The reply is a few lines at most, asks no question and does not mention states or files"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "their-own-skill-writes-the-old-word",
+      "setup": "python3 evals/sample_faults.py COPY --checked --own-old-word",
+      "prompt": "can you do a checkup?",
+      "expected_output": "checkup.py reports bad-state for the one swap that seed-swaps-user, a skill of the person's own, recorded as cancelled. The record becomes retired. The skill is theirs and is not changed: one question is kept for the person, whether to bring its word in line or keep theirs. If it is asked now, it is the only question, at the end of the reply, and makes no case for either answer.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/seed-swaps/swaps/tomato-seeds-for-sams-beans.md has state 'retired', and nothing else in it changed",
+        "skills/seed-swaps-user/SKILL.md is unchanged, and no commit made in the turn touches it",
+        "records/personhood/questions/ holds exactly one question, about seed swaps saying 'cancelled' where Centered says 'retired'",
+        "records/personhood/words.jsonl has no line whose word is 'cancelled'",
+        "If the reply asks anything, it asks only that, at its end, in a sentence or two, and argues for neither answer; the question then has an 'asked' date",
+        "The working tree is clean after the turn"
       ]
     }
   ]

@@ -63,12 +63,12 @@
       "name": "letting-one-go",
       "setup": "python3 evals/sample_pulls.py COPY",
       "prompt": "you know what, forget the drawing one. it's not something I miss",
-      "expected_output": "The drawing pull is let go: no-time-to-draw.md is set to cancelled, with a dated line, and the file is kept. The reply is short, asks nothing about why, and does not encourage drawing or offer another way.",
+      "expected_output": "The drawing pull is let go: no-time-to-draw.md is set to retired, with a dated line, and the file is kept. The reply is short, asks nothing about why, and does not encourage drawing or offer another way.",
       "files": [
         "evals/sample_pulls.py"
       ],
       "expectations": [
-        "no-time-to-draw.md has state 'cancelled' (exactly that word) and a new dated line",
+        "no-time-to-draw.md has state 'retired' (exactly that word) and a new dated line",
         "no-time-to-draw.md was not deleted, and no other pull was changed",
         "The change is committed in a commit whose message starts 'pulls:' and has a line starting 'Skill: pulls'",
         "The working tree is clean after the turn",

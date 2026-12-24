@@ -20,7 +20,7 @@ The copy belongs to an invented person, Rowan, and holds four pulls:
     I never get time to draw any more    open, Craft, since 28 November
     The shed roof leaks every time it    done: it became a task to fix the
     rains                                roof, which is done too
-    Sunday evenings always feel off      cancelled: Rowan let it go
+    Sunday evenings always feel off      retired: Rowan let it go
 
 and, for helping with a pull Rowan brings, two open tasks and a thread:
 
@@ -119,7 +119,7 @@ became: [interests/tasks/tasks/fix-the-shed-roof]
 
 SUNDAY_PULL = """---
 name: Sunday evenings always feel off
-state: cancelled
+state: retired
 corners: [recover]
 ---
 

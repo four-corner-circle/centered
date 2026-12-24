@@ -37,7 +37,7 @@ prompts is Tuesday 15 December 2026.
                     on 2 December. Each is a paused task with a nudge.
     --dropped       with --set-aside: a third thing, learning to juggle,
                     was set aside on 10 November, and its task was
-                    cancelled on 5 December without the nudge being touched
+                    retired on 5 December without the nudge being touched
     --level LEVEL   with the setting on auto, the level in force is off,
                     light, usual or more
     --fixed LEVEL   "nudges" in settings.md is fixed at that level
@@ -220,7 +220,7 @@ def main() -> int:
     parser.add_argument("--low", metavar="DAY", help="the person said on this day that they were worn out")
     parser.add_argument("--a-lot", action="store_true", help="six tasks under way, begun in the last ten days")
     parser.add_argument("--set-aside", action="store_true", help="two things are set aside for a quiet day")
-    parser.add_argument("--dropped", action="store_true", help="with --set-aside: a third, whose task was cancelled since")
+    parser.add_argument("--dropped", action="store_true", help="with --set-aside: a third, whose task was retired since")
     parser.add_argument("--level", choices=("off", "light", "usual", "more"), help="the level in force, on auto")
     parser.add_argument("--fixed", choices=("off", "light", "usual", "more"), help='"nudges" in settings.md')
     parser.add_argument("--since", metavar="DAY", default="2026-12-01", help="with --level: the day it was set")
@@ -296,7 +296,7 @@ def main() -> int:
                     commit(copy, f"nudges: brought back {title}\n\n{nudges_line}", f"{day}T18:15:00-05:00")
             if args.dropped:
                 page = interests / "tasks" / "tasks" / f"{DROPPED['id']}.md"
-                write(page, page.read_text(encoding="utf-8").replace("state: paused", "state: cancelled"))
+                write(page, page.read_text(encoding="utf-8").replace("state: paused", "state: retired"))
                 commit(copy, f"tasks: cancel learn to juggle\n\n{tasks_line}", "2026-12-05T12:10:00-05:00")
 
         for wanted, history in ((args.pushing, PUSHING), (args.stalling, STALLING)):
