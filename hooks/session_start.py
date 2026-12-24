@@ -6,26 +6,26 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-"""Start a conversation in a person's copy of Centered, where a plugin
+"""Start a conversation in a person's instance of Centered, where a plugin
 carries Centered's skills.
 
 Run as a session-start hook. The platform sends one JSON object on standard
 input, with the conversation's working folder as "cwd". What this hands the
 platform depends on the folder, taken from the top of its repository. A
-person's copy is one hidden folder there, .centered, which holds everything
+person's instance is one hidden folder there, .centered, which holds everything
 Centered keeps for them: whatever else the repository holds is theirs, and
 is not looked at. Where a conversation is given several repositories it may
 begin in the folder that holds them: then it is the one of them that holds
-a set-up copy.
+a set-up instance.
 
-    a copy (signs) whose manifest.json names a plugin
-        brings the copy up to date with sync_copy.py pull, then says to
+    an instance (signs) whose manifest.json names a plugin
+        brings the instance up to date with sync_copy.py pull, then says to
         read the plugin's AGENTS.md first, where Centered's skills are, what
         the pull printed, and which skills in use here the app does not
         list, with what each is for: the person's own, with the skill each
         stands in for or adds to, then the interest and shared skills on
         the person's list that no copy of theirs stands in for
-    a copy whose list of skills is lost or damaged (settings.md has the
+    an instance whose list of skills is lost or damaged (settings.md has the
     line setup writes, and manifest.json is gone or lists no skills)
         says to run centered-setup's restore before anything else
     a folder where the person is trying Centered (trying.md in .centered,
@@ -38,7 +38,7 @@ a set-up copy.
         asks for it there: this only keeps Centered from being offered in
         every folder a conversation begins in
     anywhere else, a folder that holds Centered itself included, or a
-    manifest.json that lists skills with no settings page of a copy or
+    manifest.json that lists skills with no settings page of an instance or
     names no plugin
         nothing
 
@@ -78,18 +78,18 @@ PRINTED = 1500  # the most of what the pull printed that is handed over
 WHEN_WANTED = ("interest", "shared")  # kinds the app does not list: they join the list when wanted
 NAMED = 4000  # the most that is handed over about the skills in use that the app does not list
 UNNAMED = 500  # the most that is handed over of the names of those that do not fit
-# Skills that keep a copy private and in step: only ever used as published, whatever another skill says.
+# Skills that keep an instance private and in step: only ever used as published, whatever another skill says.
 AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
-# The one folder, at the top of a person's repository, that holds their copy.
+# The one folder, at the top of a person's repository, that holds their instance.
 HIDDEN = ".centered"
-# The line setup writes on the settings page of every copy, and nothing else would.
+# The line setup writes on the settings page of every instance, and nothing else would.
 PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*\r?$")
 TOP_FIELD = re.compile(r"(name|description|  centered-(?:type|overrides|enhances)):[ \t]*(.*)$")
 
 
 def top(cwd: Path) -> Path:
     """The top of the repository the conversation is in. Outside one, the
-    folder itself, or the folder that holds the copy's own folder when the
+    folder itself, or the folder that holds the instance's own folder when the
     conversation is in that one or under it."""
     try:
         done = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=cwd, capture_output=True,
@@ -102,7 +102,7 @@ def top(cwd: Path) -> Path:
 
 
 def side_by_side(folder: Path) -> Path | None:
-    """The one repository that holds a set-up copy among those that stand
+    """The one repository that holds a set-up instance among those that stand
     side by side in a folder which holds nothing else; None in any other
     folder."""
     try:
@@ -123,7 +123,7 @@ def manifest(folder: Path) -> dict | None:
 
 
 def signs(folder: Path) -> tuple[bool, bool]:
-    """The two signs of a set-up copy, as the scripts read them: a
+    """The two signs of a set-up instance, as the scripts read them: a
     manifest.json that lists skills, and the settings page's privacy line."""
     found = manifest(folder)
     try:
@@ -145,7 +145,7 @@ def could_become_a_copy(folder: Path) -> bool:
 
 
 def pull(folder: Path) -> str:
-    """Bring the copy up to date, and say how that went."""
+    """Bring the instance up to date, and say how that went."""
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
     try:
         done = subprocess.run([sys.executable, str(SYNC), "pull"], cwd=folder, capture_output=True, text=True,
@@ -162,7 +162,7 @@ def pull(folder: Path) -> str:
         return ("Step 1 of AGENTS.md has been done as the conversation began, and printed more than fits "
                 "here. Run it again yourself, to see what it printed, and go by \"Keeping in step\" in "
                 "plain-text-records.")
-    return ("Step 1 of AGENTS.md has been done: this copy was brought up to date as the conversation "
+    return ("Step 1 of AGENTS.md has been done: this instance was brought up to date as the conversation "
             "began. Do not run it again now. It printed this, and \"Keeping in step\" in plain-text-records "
             f"says what to do with it:\n\n{printed}")
 
@@ -195,7 +195,7 @@ def names(text: str) -> list[str]:
 
 
 def own(folder: Path, found: dict) -> tuple[list[tuple[str, str]], list[str], bool]:
-    """The person's own skills, in the copy: for each, its name with how it
+    """The person's own skills, in the instance: for each, its name with how it
     stands to another skill, and a line about it; then the published skills a
     copy of theirs stands in for, and whether any of theirs adds to another."""
     listed = {entry.get("name") for entry in found.get("skills", []) if isinstance(entry, dict)
@@ -279,9 +279,9 @@ def in_use(folder: Path, found: dict) -> str:
         if adding:
             how.append("A skill of theirs that adds to another is read in full each time that one is used, or a "
                        "copy in its place, whatever its description says.")
-        parts.append(" ".join(["These skills are the person's own, in their copy, and your app does not list them.",
+        parts.append(" ".join(["These skills are the person's own, in their instance, and your app does not list them.",
                                *how, "Know when each applies, and read the whole of one when it does:"])
-                     + "\n\n" + "\n".join(kept) + more(over, "in their copy", "SKILL.md"))
+                     + "\n\n" + "\n".join(kept) + more(over, "in their instance", "SKILL.md"))
     if theirs:
         lines = [(name, f"- {name}, in {plugins_page(name)}: {top_of(plugins_page(name)).get('description', '')}")
                  for name in theirs]
@@ -296,17 +296,17 @@ def in_use(folder: Path, found: dict) -> str:
 
 def beside(copy: Path, trying: bool) -> str:
     what = ("where the person is trying Centered with its sample records" if trying else
-            "the person's own copy of it: their records and settings, and any skills of their own")
+            "the person's own instance of it: their records and settings, and any skills of their own")
     # A try needs no repository, so the folder it is in may be none.
     place = "repository" if (copy.parent / ".git").exists() else "folder"
     return (
         f"Centered is installed as a plugin, and the hidden folder {copy}, at the top of the {place} this "
         f"conversation is in, is {what}. Before anything else, read {ROOT / 'AGENTS.md'} and follow it. That "
-        "folder is \"the copy\" wherever AGENTS.md or a skill says so, and every file they name, such as "
+        "folder is \"the instance\" wherever AGENTS.md or a skill says so, and every file they name, such as "
         "`records/`, `settings.md` or `manifest.json`, is named from the top of it. Work from there: run every "
         "script and every git command in that folder, a script by the plugin's path, as in "
         f"`cd \"{copy}\" && python3 \"{SYNC}\" push`. Centered's own skills are in the plugin, in {SKILLS}: "
-        "where AGENTS.md or a skill names a file under `skills/`, a skill of the person's own is in the copy and "
+        "where AGENTS.md or a skill names a file under `skills/`, a skill of the person's own is in the instance and "
         f"any other is in the plugin. Whatever else the {place} holds, beside that folder, is the person's "
         "own: leave it as it is unless they ask."
     )
@@ -322,8 +322,8 @@ def context(cwd: Path) -> str | None:
     found = manifest(copy)
     if page and not listed:
         return (
-            f"The hidden folder {copy} is a person's own copy of Centered, and its list of skills, manifest.json, "
-            "is lost or damaged. Run centered-setup's restore before anything else, as \"A copy that was set up "
+            f"The hidden folder {copy} is a person's own instance of Centered, and its list of skills, manifest.json, "
+            "is lost or damaged. Run centered-setup's restore before anything else, as \"An instance that was set up "
             f"before\" says in {SKILLS / 'centered-setup' / 'SKILL.md'}."
         )
     if found is not None:
@@ -346,7 +346,7 @@ def context(cwd: Path) -> str | None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Start a conversation in a copy of Centered.")
+    parser = argparse.ArgumentParser(description="Start a conversation in an instance of Centered.")
     parser.add_argument("--format", choices=("claude", "portable"), required=True)
     args = parser.parse_args()
     try:

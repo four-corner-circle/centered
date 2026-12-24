@@ -228,7 +228,7 @@ def crowded(base: Path) -> None:
         return
     if code != 0 or len(text) > 9500:
         fault(f"session start in a copy with many skills in use handed over {len(text)} characters")
-    if "more, in their copy" not in text or "-user (their own copy of" not in text or "more, in the plugin" not in text:
+    if "more, in their instance" not in text or "-user (their own copy of" not in text or "more, in the plugin" not in text:
         fault("session start in a copy with many skills in use did not name those that did not fit")
 
 

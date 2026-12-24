@@ -5,9 +5,9 @@ expose them, please tell us privately first.
 
 ## What to report here
 
-- A way that anything from a person's copy could leave it without their
+- A way that anything from a person's instance could leave it without their
   say-so.
-- A way round the checks that keep a copy private, or that keep private
+- A way round the checks that keep an instance private, or that keep private
   things out of this repository.
 - A skill, script or workflow that could be made to run something it
   should not.
@@ -30,7 +30,7 @@ Please do not open a public issue for any of these.
 
 A person at Four-Corner Circle reads it and writes back. Centered is in
 pre-release and looked after by a very small group, so we cannot promise
-a time. A fault in one of the skills that keep a copy private is fixed
+a time. A fault in one of the skills that keep an instance private is fixed
 before anything else.
 
 There is no payment for reports. We are glad to credit you when the fix

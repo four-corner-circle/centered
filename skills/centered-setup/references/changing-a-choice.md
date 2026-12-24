@@ -37,8 +37,8 @@ python3 scripts/setup_copy.py settings
 Then commit the page (`copy: their own change to the settings`). Say
 nothing else about it: they changed it themselves and know what they
 did. The one line that is not a choice is `privacy`. It records how
-it was established that the copy is private, and changing the word
-changes nothing about where the copy is kept: "moved", below, looks
+it was established that the instance is private, and changing the word
+changes nothing about where the instance is kept: "moved", below, looks
 again and writes what is true. How often a checkup runs by itself is changed as
 `system-checkup` describes. Do not ask whether they are sure, and do not argue for the other
 choice.

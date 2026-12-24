@@ -26,11 +26,11 @@ Almost always the two touched different things and nothing more is
 printed than `"merged": true`.
 
 Some places start every conversation on a branch of their own. The
-script works the same there: it brings in what the copy's main branch
+script works the same there: it brings in what the instance's main branch
 has, which `other_branch` names, and sends what is here to that branch.
 What another place could only send to a branch of its own is brought in
 as well, and `also_from` names those branches. Once the main branch
-holds all of such a branch, the script removes it from where the copy is
+holds all of such a branch, the script removes it from where the instance is
 kept, and `tidied` names it. None of these keys needs anything from
 you.
 
@@ -42,7 +42,7 @@ in the history, and the keys below say where each one is now.
 
 In everything that follows, the person hears about it only where this
 page says so, and never in git's words. No file names, no "merge", no
-"conflict", no "branch". They used their copy from two places, which is
+"conflict", no "branch". They used their instance from two places, which is
 exactly what it is for. Nothing here is their doing or their job.
 
 ## `both_kept`: one thing changed in two places
@@ -98,9 +98,9 @@ guesswork. If the two do not plainly add up, tell the person in one
 sentence and follow the version in the file until they say. When it is
 settled, delete the `set-aside/` file in the same commit.
 
-**A file beside the copy**, whose `path` begins `../`, is something the
+**A file beside the instance**, whose `path` begins `../`, is something the
 person keeps in the same repository: a note, a page, anything of their
-own. It holds the version from the copy's main branch, whatever kind of
+own. It holds the version from the instance's main branch, whatever kind of
 file it is, and the diff is in a file under `set-aside/` in the same
 way. Never blend the two or choose between them. Tell the person in one
 sentence, at the end of your reply, that it was changed in two places,
@@ -147,7 +147,7 @@ Say nothing to the person.
 
 ## `took_remote`
 
-What Centered keeps for the copy took the version on the copy's main
+What Centered keeps for the instance took the version on the instance's main
 branch: `settings.md`, or a list kept under `catalogs/`. When it was
 another place's own branch that was brought in (`also_from`), that is
 the version this place already had. `manifest.json` keeps every skill
@@ -173,7 +173,7 @@ the skill that would have made it would (one commit per topic, with its
 to mend: follow `system-checkup` for an `uncommitted` fault. Never
 throw a change away to get past this. Then run the script again.
 
-A path that begins `../` is beside the copy: something of the person's
+A path that begins `../` is beside the instance: something of the person's
 own, changed by them or by a tool of theirs and not saved yet. It is
 not yours to commit, mend or put away. If they are here, tell them
 once, in a sentence and plain words, that something of theirs in this
@@ -190,17 +190,17 @@ what is here and treat it as `"reached": false`.
 
 ## `look_again`
 
-The copy was set up with no remote and has one now. Where the copy is
+The instance was set up with no remote and has one now. Where the instance is
 kept has changed, so nothing was fetched or sent. Follow "Looking
 again" in `centered-setup` before anything else. Run the script again
 once the new place is recorded as safe.
 
 ## `inside`
 
-The copy's folder is not at the top of the repository it is in: it was
+The instance's folder is not at the top of the repository it is in: it was
 put in a folder further down, by hand. Setup always makes it at the
 top. That repository's branches, hooks and settings may not be the
-copy's to keep in step, and it may be shared with other people, so the
+instance's to keep in step, and it may be shared with other people, so the
 script did nothing, and does nothing there: nothing was brought in, and
 nothing is sent.
 
@@ -223,7 +223,7 @@ are already there, and asks its few questions again.
 
 ## `waiting_for_main`
 
-Where the copy is kept would not take what is here on its main branch.
+Where the instance is kept would not take what is here on its main branch.
 Some places let a conversation send to a branch of its own and nowhere
 else. So the script sent it to this place's own branch there, and
 `waiting_for_main` counts the commits the main branch does not have
@@ -241,7 +241,7 @@ change to the remote, no pull request for the person to see to. It gets
 there when a place that may send to the main branch next looks, and
 `system-checkup` tries again by itself (`off-main`).
 
-If the person asks why the place their copy is kept shows an older
+If the person asks why the place their instance is kept shows an older
 state, or more than one branch, tell them in a sentence or two, in plain
 words: from here you can only save beside their main copy, all of it is
 kept, and it joins the main copy when a place that may write there next
@@ -256,26 +256,26 @@ each commit. Do not force anything, and do not change the remote.
 
 ## The script fails
 
-Exit code 1 means this is not a set-up copy: there is nothing to keep
+Exit code 1 means this is not a set-up instance: there is nothing to keep
 in step. Nothing in a file called `manifest.json` can prove whose it
-is, so a folder is a copy only where that file reads as a list of skills
+is, so a folder is an instance only where that file reads as a list of skills
 and `settings.md` has the privacy line that setup writes, and the script
 says which is missing. In a project of another kind that is all there
-is to it. In the person's own copy, nothing is sent or brought in until
-`centered-setup`'s restore has put the file back ("A copy that was set
+is to it. In the person's own instance, nothing is sent or brought in until
+`centered-setup`'s restore has put the file back ("An instance that was set
 up before" in its `SKILL.md`): run it, commit, and run the script again.
 What was saved in the meantime is sent then.
 
 Exit code 2 means git failed in a way the script does not handle, and
-the copy was put back as it was. It says what git said. Work from what
+the instance was put back as it was. It says what git said. Work from what
 is here, commit as always, and treat it as `"reached": false`. Never
 try to repair it by rewriting history, forcing a push, or deleting and
 cloning again.
 
 One thing it says is not like `"reached": false`: that what is kept
-there did not begin from this copy. The repository this copy is meant
+there did not begin from this instance. The repository this instance is meant
 to be kept in already holds something else, so nothing will ever be
-sent there. Tell the person once, in plain words: the place their copy
+sent there. Tell the person once, in plain words: the place their instance
 was to be kept already has something else in it, so what they save is
 kept here only for now. Ask where they would like it kept, and follow
 "Looking again" in `centered-setup` once they say.

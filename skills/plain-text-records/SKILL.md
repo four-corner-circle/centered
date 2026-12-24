@@ -1,32 +1,32 @@
 ---
 name: plain-text-records
-description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
+description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.13.1"
+  version: "2.0.2"
   centered-type: core
 ---
 
 # Plain-text records
 
-A person's Centered copy is one hidden folder, `.centered`, at the top of
+A person's Centered instance is one hidden folder, `.centered`, at the top of
 a private git repository of their own. Everything it knows about them is
 plain text under `records/` there, and the git history is part of the
 record: it is how Centered later answers "when did I…?" and "what
 changed?". So there are two jobs here: shape each record well, and commit
-every change. Every file named here is named from the top of the copy,
+every change. Every file named here is named from the top of the instance,
 and every command is run there. The rest of the repository is theirs.
 
 ## Before writing anything
 
-Check that `manifest.json` is at the top of the copy and lists the copy's
-skills. That marks a set-up personal copy.
+Check that `manifest.json` is at the top of the instance and lists the instance's
+skills. That marks a set-up personal instance.
 
 If it is missing, or is another kind of file by that name, this is not a
-personal copy: it may be the public reference, a fork, or some other
+personal instance: it may be the public reference, a fork, or some other
 project. Private records must never land there. Do not write the record.
 
-Tell the person in two or three calm sentences: this copy of Centered has
+Tell the person in two or three calm sentences: this instance of Centered has
 not been set up yet, so what they said is not saved. Then give them the
 text you would have recorded, so nothing is lost. Leave out file names and
 the reasoning above unless they ask why.
@@ -118,7 +118,7 @@ touches what another area holds.
 
 ## When a new interest comes up
 
-Read [references/a-new-interest.md](references/a-new-interest.md) when something the person says belongs to no interest the copy has yet.
+Read [references/a-new-interest.md](references/a-new-interest.md) when something the person says belongs to no interest the instance has yet.
 
 ## Two shapes
 
@@ -216,7 +216,7 @@ otherwise.
 
 What the person calls this system, what they call you, their full name
 and what they are called are on the settings page, `settings.md` at the
-top of the copy, and nowhere else. Read them there at the start of every
+top of the instance, and nowhere else. Read them there at the start of every
 conversation.
 
 ```
@@ -229,7 +229,7 @@ assistant_name: <their name for you: EF unless they gave another>
 - **`system_name` is what the system is called.** Use it whenever you
   speak of it. Under the hood nothing is renamed: folders, files, skills
   and commits keep the names they have. The usual is Centered.
-- **`assistant_name` is you**, while you work in this copy. Answer to
+- **`assistant_name` is you**, while you work in this instance. Answer to
   the name, and use it where you would name yourself. You start out as
   EF, there to support their executive function, and an empty line
   means EF too.
@@ -262,7 +262,7 @@ There is no separate page for them.
 | Field | Use |
 |---|---|
 | `name` | The plain name of the thing. |
-| `sample: true` | Marks an invented record, one of those in `records-sample/`. Never written in a person's copy. |
+| `sample: true` | Marks an invented record, one of those in `records-sample/`. Never written in a person's instance. |
 | `sensitivity: sensitive` | Add only when the person says so, or the content plainly is: health, grief, conflict, someone else's secret. Every record is private already. This marks the ones that need extra care before they appear in anything shown or shared. Mark the thing that is sensitive, and only that: the thread, the log line, or the one note, which ends `(sensitive)`. A person does not become sensitive because one detail about them is. Take a mark off when the person says it no longer matters, never on your own. |
 | `best_guess: true` | Marks something drafted from what was gathered and shown to the person as a guess, as "Marked best guesses" below says. It goes on a log line too. |
 
@@ -303,7 +303,7 @@ two vocabularies and any skill can read what another wrote.
 | `waiting` | It cannot move until someone or something else does. |
 | `paused` | Set aside on purpose, to come back to. |
 | `done` | Finished. |
-| `cancelled` | Not going to happen. A proper ending, not a failure. |
+| `retired` | Not going to happen. A proper ending, not a failure. Before version 2.0.0 of this skill it was written `cancelled`: [references/states.md](references/states.md) says how a record that still says so is read, and brought over once. |
 
 A new thing is `open` unless the person said otherwise. A state changes
 only on what the person says: never work one out, never ask how a thing
@@ -323,7 +323,7 @@ are. It does not add states.
 Centered comes with a small set of invented records, in the plugin's
 `records-sample/`, so that a person can explore before any of it is
 about them. Nobody in them is real. Trying Centered copies them into
-`records/`. They are only there in a copy that is not set up yet: setup
+`records/`. They are only there in an instance that is not set up yet: setup
 removes all of them, so a person's own records never sit beside them.
 Read
 [references/sample-records.md](references/sample-records.md) before you
@@ -368,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.13.1
+Skill: plain-text-records 2.0.2
 
 Rowan E. Hale, assisted by EF
 ```
@@ -387,7 +387,7 @@ Rowan E. Hale, assisted by EF
   up; never copy them from an example. If there is no full name, use
   `called`. If there is neither, the line is `Assisted by EF`, with
   their name for you in its place if they gave you one. This holds for
-  every commit in the copy, whichever skill makes it and whatever it
+  every commit in the instance, whichever skill makes it and whatever it
   changes.
 - **A platform's own lines come after ours.** Some platforms have you end
   each commit with lines of their own, such as a co-author line or a
@@ -396,7 +396,7 @@ Rowan E. Hale, assisted by EF
   their place. An older commit that lacks ours stays as it is: its skill
   is simply not known.
 - Stage only the files you changed, by path. `git add -A` sweeps in
-  whatever else happens to be lying around. Beside the copy, that is the
+  whatever else happens to be lying around. Beside the instance, that is the
   person's own: where something of theirs is staged already, leave it
   out by naming your files in the commit, `git commit -m "..." -- PATHS`.
 - After committing, send it on as "Keeping in step" says below. Never
@@ -409,7 +409,7 @@ Rowan E. Hale, assisted by EF
 
 Some chats cannot run git. Use the platform's GitHub connection to commit
 the same files with the same message, one commit per topic. Commits made
-that way are already where the copy is kept: there is nothing to pull or
+that way are already where the instance is kept: there is nothing to pull or
 push.
 
 If there is neither git nor a GitHub connection, the record cannot be saved
@@ -419,10 +419,10 @@ not.
 
 ## Keeping in step
 
-A person may use their copy from more than one place: a phone, a
+A person may use their instance from more than one place: a phone, a
 computer, a task that runs by itself. Each place has the files to itself
 and they meet at the repository's remote, with whatever the person keeps
-beside the copy. So that no place reads old records or writes over newer
+beside the instance. So that no place reads old records or writes over newer
 ones:
 
 - **Before the first read or write of a conversation**, and again when a
@@ -439,7 +439,7 @@ Both fetch what other places have saved, bring it together with what is
 here without ever rewriting history, and send what is here. Neither is
 asked about, announced or reported: "saved" already means all of it.
 
-A copy has one line of history, on its main branch, and some places
+An instance has one line of history, on its main branch, and some places
 start every conversation on a branch of their own. The script brings in
 what the main branch has and sends what is here to it, whatever branch
 this place is on: `other_branch` names the main one when they differ.
@@ -452,11 +452,11 @@ anything from you.
 
 | It prints | What to do |
 |---|---|
-| `"remote": false` | Nothing. The copy lives only here. |
+| `"remote": false` | Nothing. The instance lives only here. |
 | `"settings_edited": true`, beside anything else | The person changed their settings page by hand. Check it before going by it, as `centered-setup` says ("Changing a choice later"). The same check runs by itself before every commit that changes the page: if a commit prints a line starting `Centered settings:`, do what `centered-setup` says for it. |
 | only `branch`, `other_branch`, `also_from`, `tidied`, `pulled`, `records_changed`, `merged`, `"pushed": true` | Nothing. Trust no record you read before the run: read it again when you need it. |
 | `skills_changed` or `pages_changed` | Read again any of those you had already read in this conversation, before going on. |
-| `"reached": false` | Work from what is here, and commit as always. `waiting_to_push` counts the commits not sent yet. Tell the person once in the conversation, in a few words at the end of a reply, that you could not reach where their copy is kept and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. |
+| `"reached": false` | Work from what is here, and commit as always. `waiting_to_push` counts the commits not sent yet. Tell the person once in the conversation, in a few words at the end of a reply, that you could not reach where their instance is kept and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. |
 | anything else, or the script fails | Read [references/keeping-in-step.md](references/keeping-in-step.md) and do what it says for that key: `both_kept`, `joined`, `stayed_removed`, `kept_renamed`, `took_remote`, `uncommitted`, `look_again`, `inside`, `waiting_for_main`, `"pushed": false`. |
 
 ## Looking back
@@ -489,7 +489,7 @@ hearing what it means.
   such as a name gone empty or a field dropped, put that right first. A
   record that loses something quietly is the worst thing that can happen
   here.
-- **Skills are not records.** The skills under `skills/` in a copy are
+- **Skills are not records.** The skills under `skills/` in an instance are
   the person's own, and `manifest.json` lists each as `user`. Centered's
   are in the plugin, and change only when the app updates it: never
   change a file there. What the person wants different goes in a skill

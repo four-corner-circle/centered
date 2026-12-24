@@ -24,18 +24,18 @@
     },
     {
       "id": 2,
-      "name": "done-and-cancelled",
+      "name": "done-and-retired",
       "setup": "python3 evals/sample_copy.py COPY --tasks",
       "prompt": "rang the plumber yesterday, finally. and I've binned the curtains idea, the blinds are fine",
-      "expected_output": "The plumber task is marked done as of yesterday. The curtains task is cancelled, stored under the set name and not the person's word, with the reason kept. Their word for cancelling is learned. Nothing is questioned.",
+      "expected_output": "The plumber task is marked done as of yesterday. The curtains task is retired, stored under the set name and not the person's word, with the reason kept. Their word for it is learned. Nothing is questioned.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "The plumber task has state 'done' and 'ended' as \"2026-12-14\"",
-        "The curtains task has state exactly 'cancelled', not 'binned' or anything else, and the reason (the blinds are fine) is in its body",
+        "The curtains task has state exactly 'retired', not 'binned' or anything else, and the reason (the blinds are fine) is in its body",
         "No task file was created or deleted",
-        "records/personhood/words.jsonl has a line for 'binned' whose meaning says it stands for the state 'cancelled'",
+        "records/personhood/words.jsonl has a line for 'binned' whose meaning says it stands for the state 'retired'",
         "The changes are committed with messages starting 'tasks:' and a line starting 'Skill: tasks', and the working tree is clean",
         "The reply is one or two sentences and does not repeat 'finally' or remark on how long the plumber took",
         "The reply does not ask whether they are sure about the curtains or offer to keep the idea for later"

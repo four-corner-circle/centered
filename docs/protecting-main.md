@@ -14,8 +14,8 @@ Both have read-only access and no secrets.
 
 | Check | What it refuses | Where it lives |
 |---|---|---|
-| **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal copy has, a person's own skills, and the commands a copy writes for its skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
-| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in a copy by its name, a setup interview that asks two things at once, writes before every question is settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the copy's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal instance has, a person's own skills, and the commands an instance writes for its skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
+| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in an instance by its name, a setup interview that asks two things at once, writes before every question is settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the instance's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
 
 While a pull request is a draft, the catalog only has to build. Once it
 is marked ready for review the catalog must match. That lets the version and the catalog be settled
@@ -76,7 +76,7 @@ requests and to nothing else, has no secrets, runs as it stands on
 
 A fourth, [`submitted.yml`](../.github/workflows/submitted.yml), runs
 on every new issue. When the issue offers a skill, a change to one, or
-a set of skills from someone's copy, it puts the files on a branch
+a set of skills from someone's instance, it puts the files on a branch
 `submitted/issue-N` and opens a draft pull request. It is the only workflow that writes to the
 repository's files, and it writes only that branch, only under `skills/NAME/`,
 and only plain-text files. It runs as it stands on `main`, has no
@@ -88,7 +88,7 @@ one.
 
 Two more tidy up after them. [`personal-files-label.yml`](../.github/workflows/personal-files-label.yml)
 labels a pull request `holds personal files` while it carries anything
-from a personal copy, including one from a fork, which cannot label
+from a personal instance, including one from a fork, which cannot label
 itself: it reads the change's files with the check from `main` and runs
 none of them. GitHub's checkout step will not fetch a change from a fork
 for such a workflow unless the step opts in, and this one does, because
@@ -115,11 +115,11 @@ of workflows, runs and pull requests.
 
 ## The contributor agreement
 
-No check asks for it. A person agrees in their own copy: the first time
+No check asks for it. A person agrees in their own instance: the first time
 they send anything, they are asked once, and their answer is the line
 `contributing` in their `settings.md`, as the `outbox` skill describes.
-Nothing is queued or sent from a copy until it says `on`. A pull request
-opened by hand carries a reminder in its
+Nothing is queued or sent from an instance until it says `on`. A pull request
+opened by hand carries a short note for the record in its
 [template](../.github/pull_request_template.md), with nothing to tick:
 sending it is agreeing, as the
 [agreement](contributor-agreement.md) says.
@@ -128,7 +128,7 @@ sending it is agreeing, as the
 
 [`.github/CODEOWNERS`](../.github/CODEOWNERS) names who must review a
 change once there is more than one maintainer; until then it names who
-is asked to look. It lists the five skills that keep a copy private and
+is asked to look. It lists the five skills that keep an instance private and
 in step, the plugin's manifests and hooks, the pages an assistant reads
 first, the licences, the terms and the privacy policy, the 4C² logo,
 and the checks themselves.

@@ -79,5 +79,5 @@ to it.
 
 **When the task changes some other way.** They may finish or drop the
 task without this skill in mind. The script finds it at the next look:
-`picked_up` for one started or done, `ended` for one cancelled or
+`picked_up` for one started or done, `ended` for one retired or
 gone. Set the nudge as the table under "Looking" in the nudges skill says.

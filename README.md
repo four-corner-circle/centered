@@ -12,7 +12,7 @@ don't have to hold it all in your head.
 
 It is the reference implementation of the Four-Corner Circle System, the
 support a person builds for their practice of the Four-Corner Circle
-Method, 4C². Your own copy, with your assistant in it, is a cognitive
+Method, 4C². Your own instance, with your assistant in it, is a cognitive
 prosthetic for executive function, which you design, fit and refit for
 yourself. Centered was built by a person with AuDHD, developed through
 that lens, and shared so anyone can use it.
@@ -37,7 +37,7 @@ are a first draft, and it is meant for adults deciding for themselves.
   that you can read without Centered. Nothing is shared unless you ask.
   What you say to your assistant is still handled by the company that
   provides it, under its own terms. [The privacy policy](docs/privacy.md)
-  says what is kept, where, and every way anything can leave your copy.
+  says what is kept, where, and every way anything can leave your instance.
 - **It works with the assistant you choose.** Centered is built from
   skills in the open [Agent Skills](https://agentskills.io/) format, so
   the same skills can work on many assistants. Your records are plain
@@ -160,10 +160,10 @@ assistant runs it. The skills keep your records private either way.
 
 ### What happens then
 
-Your assistant checks that your copy will be somewhere private. Then it
+Your assistant checks that your instance will be somewhere private. Then it
 tells you, once and briefly, what you are accepting: it is an AI and not
 a doctor, a lawyer or any other professional, it can be wrong, and you
-use Centered and keep your copy private at your own risk.
+use Centered and keep your instance private at your own risk.
 [The terms](docs/at-your-own-risk.md) have all of it, and nothing is set
 up unless you say "I agree".
 

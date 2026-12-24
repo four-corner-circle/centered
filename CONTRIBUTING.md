@@ -16,7 +16,7 @@ Circle's [code of conduct](https://github.com/four-corner-circle/.github/blob/ma
 | An idea that is ready | An issue |
 | An idea you would like to talk over first | [Discussions](https://github.com/four-corner-circle/centered/discussions). When it is ready, you open the issue |
 | A question, or anything else to talk about | Discussions |
-| A change to a published skill, or a skill of your own to offer | From your copy, or as a pull request. [Offering something back](docs/how-to-help.md#offering-something-back) says how |
+| A change to a published skill, or a skill of your own to offer | From your instance, or as a pull request. [Offering something back](docs/how-to-help.md#offering-something-back) says how |
 | Something that gets in your way, with or without an assistive tool | An issue, like any fault. [`ACCESSIBILITY.md`](ACCESSIBILITY.md) says what helps us to know |
 | A security fault, or something private that became public | Privately, as [`SECURITY.md`](SECURITY.md) says. Never in public |
 | A problem with how someone behaves here | Privately, as the [code of conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT.md) says |
@@ -34,14 +34,14 @@ from your records, and describe what happened in general words.
 ## Nothing from your records
 
 Whatever you send, and wherever you send it: nothing from your own
-life, and nothing from your copy's files. No names, contact details,
+life, and nothing from your instance's files. No names, contact details,
 dates or numbers. Your assistant writes an issue in general words, with
 an invented example, and shows you the exact text first. If you write
 by hand, do the same.
 
 ## Writing an issue on the website
 
-Most issues are written in a person's copy, by their assistant, and
+Most issues are written in a person's instance, by their assistant, and
 arrive already in shape. [`docs/issues.md`](docs/issues.md) has the
 whole path. You can also write one yourself, in the empty box on the
 website. Two headings get it sorted by itself:
@@ -56,7 +56,7 @@ One issue for one fault or one idea.
 
 Read [`docs/skills.md`](docs/skills.md) first: every skill has to meet
 it. A fork must never hold anything from your records, or a skill of
-your own as it is in your copy.
+your own as it is in your instance.
 [Offering something back](docs/how-to-help.md#offering-something-back)
 says how a change is offered, with or without GitHub.
 

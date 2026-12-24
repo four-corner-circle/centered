@@ -3,7 +3,7 @@ name: open-threads
 description: Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   centered-type: core
 ---
 
@@ -115,8 +115,11 @@ answer plainly, grouped by person, with the same care over wording. Give
 how long a thread has been open only if they ask for that.
 
 ```bash
-grep -rL -E "^state: (done|cancelled)" records/personhood/threads/
+grep -rL -E "^state: (done|retired|cancelled)" records/personhood/threads/
 ```
+
+`cancelled` is in the search for a thread from when that was the word
+for `retired`.
 
 ## In between
 
@@ -135,10 +138,10 @@ person says they are waiting.
 - **Someone else's part of a project.** When a task with an `owner`
   links the thread in its `about`, the two are one piece of work. When
   it is done, both are done, in one commit.
-- **Cancelled.** The person can cancel any thread at any time, for any
-  reason or none. Set `state: cancelled` and add a dated line. It is a
-  good ending, not a failure: do not ask why, and do not offer another
-  way to get it done.
+- **Retired.** The person can cancel any thread at any time, for any
+  reason or none. Whatever word they use for it, set `state: retired`
+  and add a dated line. It is a good ending, not a failure: do not ask
+  why, and do not offer another way to get it done.
 - If the person sounds weighed down by a thread ("ugh, I still haven't…"),
   you may say once that it can be cancelled, or left exactly as it is.
   Then follow their lead.

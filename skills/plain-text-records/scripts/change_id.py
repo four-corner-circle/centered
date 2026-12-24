@@ -27,13 +27,13 @@ A link is rewritten wherever it stands as a whole: in frontmatter, in the
 lines of a .jsonl or .json file, and as a relative Markdown link in the
 body of another record. sam-garden is never mistaken for sam-garden-club.
 
-Run from anywhere inside the copy. Makes no commit. Prints one JSON object:
+Run from anywhere inside the instance. Makes no commit. Prints one JSON object:
 "changed" lists the files rewritten or moved, and "left" lists anything
 that still names the old id, which should be empty.
 
 Exit codes:
   0  done, or nothing links to it
-  1  this is not a Centered copy with records/
+  1  this is not a Centered instance with records/
   2  refused: see the message on standard error. Nothing was changed
   3  done, but "left" is not empty
 """
@@ -72,7 +72,7 @@ def once(match: re.Match, link: str) -> str:
 
 
 def find_records(start: Path) -> Path | None:
-    """The records of the copy a folder is in or holds. A person's copy is
+    """The records of the instance a folder is in or holds. A person's instance is
     one hidden folder, .centered, at the top of a repository of theirs."""
     for folder in [start, *start.parents]:
         for records in (folder / ".centered" / "records", folder / "records"):
@@ -128,7 +128,7 @@ def main() -> int:
 
     records = find_records(args.copy.resolve())
     if records is None:
-        print("No Centered copy with records/ here.", file=sys.stderr)
+        print("No Centered instance with records/ here.", file=sys.stderr)
         return 1
     if len(args.ids) != (1 if args.action == "find" else 2):
         print(f"{args.action} takes {'one id' if args.action == 'find' else 'two ids'}.", file=sys.stderr)

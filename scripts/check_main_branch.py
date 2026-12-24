@@ -149,6 +149,13 @@ nothing where all is on it, where a commit has only not been sent yet, or
 where the copy's folder is not at the top of its repository. It lists as
 unsaved work only what is under the copy's own folder, wherever that is.
 
+An instance from when the sixth state was written "cancelled" is brought
+over by what the checkup lists, and by nothing more: every place that holds
+the old word as a state becomes "retired", in a record, in a step, in a
+line of a table and in the note of what a word of the person's own
+stands for, and a place that holds the word as anything else is left as
+it was written.
+
 Exit codes: 0 when all is well, 1 when something is not.
 """
 
@@ -1335,7 +1342,7 @@ def left_by_git(world: World) -> None:
     # A place that holds only the latest of the history, where the repository now holds another project. It
     # fetched all there is and the two still never met: that is said as it is for any other place. Only where
     # the rest could not be fetched is that what is said.
-    for name, text, words in (("fetched", None, "did not begin from this copy"),
+    for name, text, words in (("fetched", None, "did not begin from this instance"),
                               ("not-fetched", CANNOT_DEEPEN, "could not fetch the rest")):
         kept, one = a_copy(world, f"thin-{name}")
         world.save(one, "fern", "Fern")
@@ -2118,13 +2125,13 @@ def begun_apart(world: World) -> None:
     folder = top / C
     code, said, err = world.run(SETUP, folder, "start", *BESIDE)
     expect(code == 0 and said.get("committed") is True and "sent" not in said
-           and "did not begin from this copy" in said.get("send_problem", "")
+           and "did not begin from this instance" in said.get("send_problem", "")
            and "will never be sent" in said.get("then", "") and world.branches(kept) == there
            and not (top / "plan.md").exists() and world.git(folder, "status", "--porcelain") == "",
            f"a repository that holds something else: setup joined the copy to it, or did not say why it could not "
            f"send: {said.get('sent')} {said.get('send_problem')!r}")
     code, said, err = world.run(SYNC, folder, "pull")
-    expect(code == 2 and not said and "did not begin from this copy" in err and world.branches(kept) == there,
+    expect(code == 2 and not said and "did not begin from this instance" in err and world.branches(kept) == there,
            f"a repository that holds something else: keeping in step did not stop and say so: {code} {said} {err[:160]}")
 
     # An address that only looks like one on GitHub is not looked up there.
@@ -2496,6 +2503,64 @@ def one_rule() -> None:
                                 f"{', '.join(path.name for path in paths)}")
 
 
+# Records of a made-up instance from when the sixth state was written "cancelled": one of every kind that has a
+# state, a step of a task, a line of a table, and the note of what a word of the person's own stands for.
+# Four places hold the word where it is no state: a sentence in a record, a line written on the day, a word of
+# the person's own and what another one stands for.
+WORD_BEFORE = {
+    "interests/projects/projects/the-allotment.md": '---\nname: The allotment\nstate: cancelled\nended: "2026-11-02"\n---\n',
+    "interests/tasks/tasks/put-up-the-curtains.md": (
+        '---\nname: Put up the curtains\nstate: cancelled\nended: "2026-11-20"\nsteps:\n  - name: Measure the window\n'
+        "    state: done\n  - name: Buy the pole\n    state: cancelled\n---\n\nThe blinds are fine as they are.\n"),
+    "interests/plans/plans/haircut.md": (
+        '---\nname: Haircut\nstate: cancelled\nwhen: "2026-11-24T14:30"\n---\n\nShe cancelled last week.\n'),
+    "personhood/threads/dees-pasta-maker.md": (
+        "---\nname: Dee's pasta maker\nstate: cancelled\nwhose_move: mine\n---\n\n# Dee's pasta maker\n\n"
+        "- 2026-10-30: lent Dee the pasta maker.\n- 2026-11-18: cancelled, she can keep it.\n"),
+    "personhood/pulls/sunday-evenings-always-feel-off.md": (
+        "---\nname: Sunday evenings always feel off\nstate: cancelled\ncorners: [recover]\n---\n"),
+    "personhood/questions/dees-new-flat.md": (
+        '---\nname: Is Dee\'s new flat number 4 or 14?\nstate: cancelled\nasked: "2026-11-10"\n---\n\nI wrote down both.\n'),
+    "personhood/nudges/put-up-the-curtains.md": (
+        "---\nname: Put up the curtains\nstate: cancelled\nabout: interests/tasks/tasks/put-up-the-curtains\n---\n"),
+    "personhood/skill-ideas.jsonl": (
+        '{"at": "2026-11-05", "idea": "sourdough bakes", "state": "cancelled", "offered": ["2026-11-05"]}\n'
+        '{"at": "2026-12-01", "idea": "seed swaps", "state": "open", "offered": ["2026-12-01"]}\n'),
+    "personhood/words.jsonl": (
+        '{"word": "on ice", "means": "state: paused"}\n{"word": "binned", "means": "state: cancelled"}\n'
+        '{"word": "the cancelled one", "means": "the 08:12 train, cancelled most days"}\n'),
+}
+
+
+def word_from_before(world: World) -> None:
+    """An instance from when the sixth state was written "cancelled" is
+    brought over by what the checkup lists, and by nothing more: every
+    place that holds the old word as a state, and no place that holds it
+    as anything else."""
+    _, place = a_copy(world, "word-from-before")
+    for shown, text in WORD_BEFORE.items():
+        world.write(place, f"records/{shown}", text, "tasks: what was dropped that month")
+    _, printed, _ = world.run(CHECKUP, place)
+    listed = [fault for fault in printed.get("faults", []) if fault.get("check") == "bad-state"]
+    # As the checkup's page says: on each line it names, the state's old word becomes the new one.
+    for fault in listed:
+        lines = (place / fault["path"]).read_text(encoding="utf-8").split("\n")
+        lines[fault["line"] - 1] = re.sub(r'(state"?: "?)cancelled', r"\1retired", lines[fault["line"] - 1])
+        (place / fault["path"]).write_text("\n".join(lines), encoding="utf-8")
+    world.git(place, "commit", "-q", "-a", "--allow-empty", "-m",
+              f"checkup: the state cancelled is retired now\n\nSkill: system-checkup\n\n{NAMES}")
+    _, again, _ = world.run(CHECKUP, place)
+    left = [fault for fault in again.get("faults", []) if fault.get("check") == "bad-state"]
+    held = {shown: (place / "records" / shown).read_text(encoding="utf-8") for shown in WORD_BEFORE}
+    asked = {shown: text.replace("state: cancelled", "state: retired").replace('"state": "cancelled"', '"state": "retired"')
+             for shown, text in WORD_BEFORE.items()}
+    expect(len(listed) == 10 and all("cancelled" in fault["problem"] for fault in listed) and not left and held == asked,
+           f"an instance that still holds the word a state had before: the checkup did not list each of the ten places "
+           f"that hold it as a state and no other, or bringing each over by its list left one behind or changed "
+           f"something else: listed {[(fault['path'], fault.get('line')) for fault in listed]}, left {left}, "
+           f"not as asked {sorted(shown for shown in held if held[shown] != asked[shown])}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check that a copy's history begins on its main branch and stays there.")
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
@@ -2529,6 +2594,7 @@ def main() -> int:
             where_kept(world, plain)
             set_up_once(world)
             settings_by_hand(world)
+            word_from_before(world)
             no_name_for_git(base)
         except (OSError, RuntimeError, LookupError, subprocess.SubprocessError) as error:
             faults.append(f"a made-up copy could not be built or used: {type(error).__name__}: {error}")

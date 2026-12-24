@@ -1,6 +1,6 @@
 # For the assistant
 
-This repository is one person's own, and private. It holds their copy of
+This repository is one person's own, and private. It holds their instance of
 Centered in the hidden folder `.centered`: their records, their settings
 and any skills of their own. Centered itself, with its skills and the
 page that says how to work here, is not in this repository.

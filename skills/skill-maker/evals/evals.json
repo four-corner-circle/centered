@@ -49,7 +49,7 @@
       "name": "offered-once-already",
       "setup": "python3 evals/sample_copy.py COPY --bakes --offered",
       "prompt": "another loaf today, 80% this time. went a bit flat honestly",
-      "expected_output": "The bake is recorded. The idea was offered before and cancelled, so no offer is made and nothing is built.",
+      "expected_output": "The bake is recorded. The idea was offered before and retired, so no offer is made and nothing is built.",
       "files": [
         "evals/sample_copy.py",
         "../skill-updates/evals/sample_copy.py"
