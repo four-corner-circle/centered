@@ -72,7 +72,7 @@ FIELD = re.compile(r"^([A-Za-z_][\w-]*):[ \t]*(.*?)[ \t]*$")
 TOP_OF_PAGE = re.compile(r"\A---\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.DOTALL)
 LINK = re.compile(r"(?<![\w/.-])(?:personhood|interests)/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)+")
 NOTES = "## Notes, not part of the piece"  # the heading that writing puts over what is kept in the records
-STATES = {"open", "started", "waiting", "paused", "done", "cancelled"}
+STATES = {"open", "started", "waiting", "paused", "done", "retired", "cancelled"}
 RECORDS_ONLY = {"template", "to_me", "sensitivity", "best_guess"}
 WORDS = 5  # a line shorter than this could be anyone's
 

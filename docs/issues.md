@@ -175,7 +175,11 @@ answer.
    on beside the published one. In a set, each skill is decided on its
    own: one that adds to another can only be taken in
    with it, or after it. Drop from the branch what is not taken in, and
-   say why in the answer. Leave the version and the catalog alone for
+   say why in the answer. Where an offered skill gives its things a
+   state under words of its own, bring them to the six set ones on the
+   branch, as [`skills.md`](skills.md) says under "States": in a
+   person's own instance a skill may keep their words, and a published
+   one uses the set ones. Leave the version and the catalog alone for
    now. While the pull request is a draft,
    the check only asks that the catalog can be built.
 7. **Finish one pull request at a time.** Several people may offer

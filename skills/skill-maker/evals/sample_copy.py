@@ -55,7 +55,7 @@ BAKES = [
 WORD = '{"word": "Gerald", "means": "my sourdough starter"}\n'
 LET_PASS = '{"at": "2026-11-20", "idea": "sourdough bakes", "state": "open", "offered": ["2026-11-20"]}\n'
 LAST_WEEK = '{"at": "2026-12-10", "idea": "sourdough bakes", "state": "open", "offered": ["2026-12-10"]}\n'
-OFFERED = '{"at": "2026-12-05", "idea": "sourdough bakes", "state": "cancelled"}\n'
+OFFERED = '{"at": "2026-12-05", "idea": "sourdough bakes", "state": "retired"}\n'
 
 
 def commit(copy: Path, message: str, date: str) -> None:

@@ -207,7 +207,7 @@
       "version": "0.2.1",
       "description": "The Last Circle in the Four-Corner Circle method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words (\"last circle\", \"let's wrap up today\", \"end of day\") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/last-circle",
-      "digest": "sha256:f53f95a34147b0bf8227a19869227a68cb448b493e70f318a643909ca697e122"
+      "digest": "sha256:5f201d5df0118ad030c3f78f3157826fe0fc377d35b7bc03398451666fd4702a"
     },
     {
       "name": "locations",
@@ -263,10 +263,10 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.6.3",
+      "version": "0.7.0",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:6b0ef1a702b0acff87efad937e81f0175f23ba90b18cfa0504255ccc42911126"
+      "digest": "sha256:7b6d662573c81e0b7b7d4b72ce8bb4edfc777e8dcf71a640b4c200fe22377a05"
     },
     {
       "name": "obsidian",
@@ -282,10 +282,10 @@
     {
       "name": "open-threads",
       "type": "core",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "description": "Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.",
       "path": "skills/open-threads",
-      "digest": "sha256:39b17c6747a09768b67a44a73a60667a22fe07b93180a9b60f45385f71e190d0"
+      "digest": "sha256:048f02cf98235178cd1bf55ebb6445c494cb297393fdff7c40446e68e5fdf6aa"
     },
     {
       "name": "organizations",
@@ -334,18 +334,18 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.13.1",
+      "version": "2.0.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:0087beb8be1d2ec7aeade3e89b03dd4efc00509689d5e6e16f1b78f4ce8c76a9"
+      "digest": "sha256:a2da5acf572549efbbdf9c1980af903e0338a046141510e069ee5d54555f8d66"
     },
     {
       "name": "plans",
       "type": "interest",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "description": "Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time (\"Dee is coming round on the 19th\", \"dentist Thursday at 9\", \"we're away the first week of March\"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.",
       "path": "skills/plans",
-      "digest": "sha256:ab2e770e4071c384b5467cac97c4fa4bd896f75aa7d607646edfd1d499e8955f"
+      "digest": "sha256:d2b077fabc0fe35e514da2620ad8fae6578da461d8977ab800966135a5bb6425"
     },
     {
       "name": "privacy-guard",
@@ -358,21 +358,21 @@
     {
       "name": "projects",
       "type": "interest",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "description": "Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together, with who is doing each part and what is next. Use this skill when the person names a project or speaks of several things to do as one piece of work (\"redoing the spare room\", \"the job hunt\", \"sorting Mum's move\"), says a task is part of one, says someone else is doing part of one, says what is next on one, says a project is finished, cancelled, waiting or on hold, or asks what their projects are, how one is going or what is next on one. Not for a single task, however big.",
       "enhances": [
         "tasks"
       ],
       "path": "skills/projects",
-      "digest": "sha256:5419bab3415e0bd7b04e6d88a6c75c9dd0eaf9ac914e9eb18f91b495166edb74"
+      "digest": "sha256:55b81652bbddda4e2ce443a7f43f73dc4f6e98cdc281939ac909480675376c60"
     },
     {
       "name": "pulls",
       "type": "core",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "description": "Keeps the pulls a person feels - gaps between how things are now and how they could be, which tug at them or get in their way (\"the hall is always full of shoes\", \"I never get time to draw any more\") - in their own words, until a pull becomes work, closes on its own, or they let it go. Pull is a focus word, so when they bring you one for help, focus on it with them, now. Other systems call a pull a tension or an impediment. Use this skill whenever the person names something about how things are that bothers them, even in passing; brings you a pull, asks for help with one or says \"pull\" about something; speaks of one again; says one has sorted itself out or no longer matters; decides to do something about one; asks what is pulling at them; or sounds swamped, with a lot landing at once. Not for something they mean to do (a task), something unfinished with someone (an open thread), what happened today (the log), or a light wish for something new (a line in their records).",
       "path": "skills/pulls",
-      "digest": "sha256:9bc8f9213770a4085b25ac6181e511a26a66c07a0968804bff768a2adbe99295"
+      "digest": "sha256:fad2cc7509b2737c62dd35e71465f480f45cb6d6a362c39298dd57757c4471d3"
     },
     {
       "name": "puzzles",
@@ -420,10 +420,10 @@
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:b0be57e0cd2304253b0e0da4a5367ab055f88fe7191a7f861c4a2e6780df18d5"
+      "digest": "sha256:74c7c2fd31954114bd239a2313570f5b1f38bfbd8834c2ae3c4e4c99de081cb9"
     },
     {
       "name": "skill-toys",
@@ -499,10 +499,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.26.1",
+      "version": "0.27.0",
       "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:e7984dc66ea506922c930ececb57b8f381fc759e851f1fc65a8a54fd6e029bb1"
+      "digest": "sha256:ad6a5cc910558e5b4ac4a0eaa14a9fc72b98ee5724c59b4ac67ebc5816064c91"
     },
     {
       "name": "tabletop-rpgs",
@@ -515,32 +515,32 @@
     {
       "name": "task-rhythms",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "Adds rhythms to the tasks skill, for tasks that come round again - the bins every Thursday, the car wash about once a month, tablets each morning. Use this skill when the person says a task repeats or gives it a rhythm, says they have done one that repeats, or asks when they last did something, whether they did it this week, or what is coming round. It never calls a time missed or keeps a streak. Not for a passing \"I should do this more often\".",
       "enhances": [
         "tasks"
       ],
       "path": "skills/task-rhythms",
-      "digest": "sha256:e3a257ae75994a439ee4bd2f98b4182557480ede417ac2e5865c12a2a342c291"
+      "digest": "sha256:b612d134a84060402038790f9cbece4fd959adb938c884577e7f50e6f25c218d"
     },
     {
       "name": "task-steps",
       "type": "interest",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "description": "Adds steps to the tasks skill, so a task that takes several parts can hold them and show what is left. Use this skill when the person breaks a task into parts (\"for the passport I need photos, the form, then post it\", \"first measure up, then order the blind\"), says they have done one part of a task, or asks what is left on one. Not for separate things to do that merely came up together, and not for a passing \"first I'll have a coffee\".",
       "enhances": [
         "tasks"
       ],
       "path": "skills/task-steps",
-      "digest": "sha256:aaa323a59330e66812db873954d34e78523fb83e7196543b577d6a207f70aa44"
+      "digest": "sha256:7208a7411cef6a9834bf49b19d08e95e0bbe58a8426e669eba32645f7e9e8de3"
     },
     {
       "name": "tasks",
       "type": "interest",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "description": "Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do (\"I need to\", \"I should\", \"must remember to\", \"gotta\"), says one is urgent or important, or is not, says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what is urgent or matters most, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.",
       "path": "skills/tasks",
-      "digest": "sha256:5c190a3ae4089770d9ac6263aaae550a5610f218f2273cd85122ca38c55e1eee"
+      "digest": "sha256:14ce9dfdb96448671acef4d059cd2092862970eef347ef1b98db4bf79c03d5c3"
     },
     {
       "name": "television",
@@ -607,13 +607,13 @@
     {
       "name": "writing-repository",
       "type": "interest",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "Adds one thing to the writing skill: some of a person's writing can be kept in a git repository of its own, private and apart from the repository their records are in, so that they can let people they choose into it, such as a band into the song lyrics, or publish from it. Use whenever they say they want a kind of writing, or one piece, kept in another repository, a vault or a folder of its own, name one they have already, ask to move writing there or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository.",
       "enhances": [
         "writing"
       ],
       "path": "skills/writing-repository",
-      "digest": "sha256:644f4c28c0137c97470b25024572c6e2c853375088222a0672f9b059f9da772f"
+      "digest": "sha256:f5ea92696a39b68934a974d0bb20e4b6fc8e5eb61d203d91944c071261c0f8dc"
     }
   ],
   "pages": [

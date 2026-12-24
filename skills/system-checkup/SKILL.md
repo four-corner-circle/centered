@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.26.1"
+  version: "0.27.0"
   centered-type: core
 ---
 
@@ -93,7 +93,7 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 | `uncommitted` | Something was written and never committed, usually a conversation cut short. | Read the diff. Commit what is whole, under its own area, as `plain-text-records` describes. Finish a half-written record only from what is in the file. |
 | `unreadable` | A file or a line does not parse. | Mend the syntax and keep every word. |
 | `no-name` | A record has lost its name. | `git log -p -- <path>` shows what it was called. Put it back. |
-| `bad-state` | A state that is not one of the six set words. | Set the word it plainly stands for. If the person's own word was stored, move it to the word list. |
+| `bad-state` | A state that is not one of the six set words, in a record or in what the word list says a word of theirs stands for. | Set the word it plainly stands for. If the person's own word was stored, move it to the word list. For `cancelled`, follow [The word a state had before](#the-word-a-state-had-before). |
 | `bad-mark` | An `urgent` or `important` that is not `true` or `false`, or a `next_step` that is not `true`. | Set the value it plainly stands for: `yes` is `true`. Take out a `next_step` that is `false`. If what it stands for cannot be told, hold a question. Its `Fault:` kind is `wrong fields`. |
 | `two-next-steps` | Two tasks still to do in one project, with the same owner, both marked as the next step. | `git log -S next_step -- <both paths>` shows which was marked last. Keep that one and take the mark off the other. Its `Fault:` kind is `wrong fields`. Tell the person nothing. |
 | `broken-link` | A link to a record that is not there. | `git log --diff-filter=R --name-status --relative` shows a rename: point the link at the new place. If the target never existed, hold a question. |
@@ -108,6 +108,43 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 | `not-plain-text` | A file in the records that is not text. | Leave it where it is. Hold a question. |
 | `ignored-records` | Git leaves `records/` out of the copy, by the rule at `path` and `line`, so a new record is never committed or sent on. `waiting` says how many records are not in git yet. | If the rule is in the copy's own `.gitignore`, take the rule out. If it is in the one beside the copy, `../.gitignore`, which is the person's own, leave their rule and add two lines at the end of that file, which let the copy through: `!/.centered/` and `!/.centered/**`. Either way, commit it by itself: `copy: keep records in git`, with this skill's `Skill:` line and no `Fault:` line, since no skill broke a rule. In `../.git/info/exclude`, take the rule out; there is nothing to commit. Then run the script again: the records that were waiting show as `uncommitted`. Tell the person nothing. If the rule is anywhere else on the computer, tell them in a sentence where it is and that it keeps their records out, and change it only if they say so. |
 | `off-main` | Commits here were sent to where the copy is kept, on a branch of this place's own, and the copy's main branch, which `main` names, does not have them: it would not take them from here. `commits` says how many. Nothing is lost: every place brings in what the others could only send that way. Not looked for where the copy's folder is not at the top of its repository, which `plain-text-records` leaves alone. | Send again, which tries the main branch first: `python3 ../plain-text-records/scripts/sync_copy.py push`. If it prints `waiting_for_main`, this place still may not send there, and no more can be done from here: leave it, as `plain-text-records` says for that key under "Keeping in step". Tell the person nothing. There is nothing to commit, and no `Fault:` line, since no skill broke a rule: a checkup that found only this leaves its mark as one that found nothing does. |
+
+### The word a state had before
+
+Until `plain-text-records` 2.0.0 the sixth state was written
+`cancelled`. An instance set up before then still holds it, and the
+script lists each place as `bad-state`, with `state is 'cancelled'` or
+`means is 'state: cancelled'` as its `problem`. Bring them all over in
+one pass:
+
+- On each `line` it names, change `cancelled` to `retired`. Change
+  nothing else in the record.
+- In the word list, that changes only what a word of theirs stands for.
+  The word itself is theirs and stays. Add no line for `cancelled`.
+- One commit, `checkup: the state cancelled is retired now`. No skill
+  was at fault, so it has no `Fault:` line. Run the script again: none
+  should be left.
+- The person is not asked.
+
+**A skill of their own that writes the old word.** In the same pass,
+look at the person's own skills, the ones `manifest.json` lists with
+`"type": "user"`. A copy of a whole published skill needs nothing: the
+update keeps it in step. Any other that says to write `cancelled` as a
+state is theirs, and is never changed unasked. Keep one question for
+it, as [Questions only the person can answer](#questions-only-the-person-can-answer)
+says: "Your seed swaps still say cancelled where Centered says retired
+now. Shall I change yours to match, or do you like your word?" Make no
+case for either.
+
+- **No strong feeling either way:** change the word in their skill, as
+  `skill-maker` says under "Changing one later".
+- **They like theirs:** the skill stays as it is. Add their word to the
+  word list, `{"word": "cancelled", "means": "state: retired"}`, and
+  use it when speaking to them. What the skill writes is brought to
+  `retired` at each checkup, quietly.
+- **Either way, once.** Before keeping a question about a skill, look
+  for one already kept about it, answered or passed over. If there is
+  one, keep none.
 
 ## 3. Records against the skills that wrote them
 
@@ -208,7 +245,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.26.1
+Skill: system-checkup 0.27.0
 
 <their full name>, assisted by <your name>
 ```
@@ -266,7 +303,7 @@ about: personhood/people/sam-pereira
 I wrote down both: the 3rd in November and the 30th in December.
 ```
 
-`state` is `open`, `done` once answered, or `cancelled`.
+`state` is `open`, `done` once answered, or `retired`.
 
 - **Only what only they can answer**, in a few words. Word it as the
   system's slip: "I wrote down both", never "you told me two things".
@@ -277,7 +314,7 @@ I wrote down both: the 3rd in November and the 30th in December.
   or in the middle of something.
 - **Asked once.** When you ask, add `asked: "2026-12-15"` to the
   question, with the day's date, and commit. A question that has `asked`
-  and no answer was passed over: set it to `cancelled`, leave the records
+  and no answer was passed over: set it to `retired`, leave the records
   as they are, and never raise it again. A fault that stays is better
   than a person asked twice.
 - **Few at a time.** If three are open, a new one waits for the next

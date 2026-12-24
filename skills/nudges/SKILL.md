@@ -3,7 +3,7 @@ name: nudges
 description: How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all ("quit bugging me", "you can push me a bit more"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.3"
+  version: "0.7.0"
   centered-type: core
 ---
 
@@ -208,7 +208,7 @@ python3 scripts/nudges.py
 | `keep` | Interests kept steadily that have gone quiet. Keep a nudge for each that fits "Back to what was helping", as below. Say none of them in this conversation. |
 | `set_aside` | Things they set aside that could come back now, if there is room. `say` never names one: room is judged from what they say. |
 | `picked_up` | Kept nudges whose thing they have started again by themselves. Set each to `done`. |
-| `ended` | Nudges for things set aside whose task or project has since been cancelled, or is gone. Set each to `cancelled`, and say nothing about it. |
+| `ended` | Nudges for things set aside whose task or project has since been retired, or is gone. Set each to `retired`, and say nothing about it. |
 | `drift` | A level to move to now, quietly, as "It is never lost for good" says below. |
 | `balance` | Where they stand, for sizing every nudge and for "Back to center". Never said, never written down. |
 | `level`, `without`, `energy`, `a_lot` | What the answer was worked out from. |
@@ -253,7 +253,7 @@ be there next time.
 ```
 nudges: said the nudge back to the morning walks
 
-Skill: nudges 0.6.3
+Skill: nudges 0.7.0
 
 <their full name>, assisted by <your name>
 ```
@@ -270,7 +270,7 @@ Read [references/setting-aside.md](references/setting-aside.md) when the person 
 | They say | Do |
 |---|---|
 | They pick it up, or already have | Set the nudge to `done`. An encouragement fits here, in the same reply. For something set aside, set the task to `open`, or `started` if they begin, and give them what is in its body so they start where they left off. |
-| "Not any more", "I dropped that" | Set it to `cancelled`. "Fine." and nothing else. Never nudge about that thing again. Dropping something is theirs to do, and needs no reason. For something set aside, "stop reminding me" cancels the nudge and leaves the task, and "forget the whole thing" cancels both. |
+| "Not any more", "I dropped that" | Set it to `retired`. "Fine." and nothing else. Never nudge about that thing again. Dropping something is theirs to do, and needs no reason. For something set aside, "stop reminding me" retires the nudge and leaves the task, and "forget the whole thing" retires both. |
 | "Not now", "maybe", or nothing | It stays `open` and comes back later, further apart each time. Nothing to write beyond the line already added. |
 | "Quit bugging me", "enough", any sign it grated | Turn the level down one step, as below. That nudge stays `open`. |
 | "Stop telling me to slow down", "no pep talks" | That kind goes into `nudges_without`. |
@@ -409,7 +409,7 @@ Commit either line under `nudges:` (`nudges: they are worn out`,
 ## On a scheduled run
 
 Run the script. Keep a nudge for each thing in `keep` that fits, set
-each in `picked_up` to `done` and each in `ended` to `cancelled`, and
+each in `picked_up` to `done` and each in `ended` to `retired`, and
 commit
 (`nudges: keep a nudge back to the morning walks`). Say none.
 

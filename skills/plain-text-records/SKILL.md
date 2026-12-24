@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.13.1"
+  version: "2.0.0"
   centered-type: core
 ---
 
@@ -303,7 +303,7 @@ two vocabularies and any skill can read what another wrote.
 | `waiting` | It cannot move until someone or something else does. |
 | `paused` | Set aside on purpose, to come back to. |
 | `done` | Finished. |
-| `cancelled` | Not going to happen. A proper ending, not a failure. |
+| `retired` | Not going to happen. A proper ending, not a failure. Before version 2.0.0 of this skill it was written `cancelled`: [references/states.md](references/states.md) says how a record that still says so is read, and brought over once. |
 
 A new thing is `open` unless the person said otherwise. A state changes
 only on what the person says: never work one out, never ask how a thing
@@ -368,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 1.13.1
+Skill: plain-text-records 2.0.0
 
 Rowan E. Hale, assisted by EF
 ```

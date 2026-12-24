@@ -3,7 +3,7 @@ name: task-steps
 description: Adds steps to the tasks skill, so a task that takes several parts can hold them and show what is left. Use this skill when the person breaks a task into parts ("for the passport I need photos, the form, then post it", "first measure up, then order the blind"), says they have done one part of a task, or asks what is left on one. Not for separate things to do that merely came up together, and not for a passing "first I'll have a coffee".
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
   centered-type: interest
   centered-enhances: tasks
 ---
@@ -72,10 +72,10 @@ own, keep them in the task's body in their words.
   kept as plain words before this skill arrived, move them into `steps`
   and take them out of the body, in the same commit.
 
-## Doing a step, or cancelling one
+## Doing a step, or retiring one
 
 "Got the photos done." Set that step to `done`. "Don't need the
-countersignature after all." Set it to `cancelled`. Never delete a step.
+countersignature after all." Set it to `retired`. Never delete a step.
 
 **The last step does not finish the task.** When every step is done, the
 task stays as it is until the person says it is done. Posting the form is

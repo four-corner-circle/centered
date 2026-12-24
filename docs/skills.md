@@ -354,7 +354,7 @@ a person has grows with how they use it.
 
 A skill whose records can be finished gives them a `state`, and uses the
 six states defined in the `plain-text-records` skill: `open`, `started`,
-`waiting`, `paused`, `done`, `cancelled`. A skill does not add states of
+`waiting`, `paused`, `done`, `retired`. A skill does not add states of
 its own or rename these. What a person calls a state is kept in their
 word list, never in the records.
 

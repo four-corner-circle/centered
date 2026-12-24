@@ -16,6 +16,7 @@
                              [--checked] [--mid-conversation] [--scheduled] [--memory]
                              [--about-me] [--old-page] [--best-guesses] [--method-keys]
                              [--ignored-records] [--read-only-own]
+                             [--word-from-before] [--own-old-word]
                              [--elsewhere newer|both|clash]
 
 Uses the sample copy built for the skill-updates skill (a set-up copy
@@ -88,6 +89,19 @@ third invented person, a few moments and two threads, all in good order.
                 the person made a skill of their own, seed-swaps-user, and
                 its file cannot be changed, as a setup that put back a
                 lost manifest.json once left a person's own skills
+
+    --word-from-before
+                the instance is from when the sixth state was written
+                "cancelled": a project, a task and one of its steps, a
+                plan, a thread, a pull, a question and a nudge still say
+                so, and so do a line of the list of skill ideas and the
+                note of what the person's word "binned" stands for. The
+                thread also has a dated line that uses the word.
+
+    --own-old-word
+                the person made a skill of their own, seed-swaps-user,
+                which says to write "cancelled" as a state, and one swap
+                it recorded says so
 
     --elsewhere newer|both|clash
                 the copy is kept somewhere private as well, in
@@ -335,6 +349,95 @@ When the person gives, gets or swaps seeds, add a line under "Seeds" on
 the record of the person they swapped with: the date, the seeds and
 which way they went.
 """
+# Records as an instance held them while the sixth state was written "cancelled", each in good order but
+# for that word. The thread's last dated line says the word too, as a line written on the day may.
+BEFORE = {
+    "interests/projects/projects/the-allotment.md": """---
+name: The allotment
+state: cancelled
+ended: "2026-11-02"
+---
+
+No time for it this year.
+""",
+    "interests/tasks/tasks/put-up-the-curtains.md": """---
+name: Put up the curtains
+state: cancelled
+ended: "2026-11-20"
+steps:
+  - name: Measure the window
+    state: done
+  - name: Buy the pole
+    state: cancelled
+---
+
+The blinds are fine as they are.
+""",
+    "interests/plans/plans/haircut.md": """---
+name: Haircut
+state: cancelled
+when: "2026-11-24T14:30"
+ended: "2026-11-21"
+---
+
+Growing it out instead.
+""",
+    "personhood/threads/dees-pasta-maker.md": """---
+name: Dee's pasta maker
+with: [personhood/people/deirdre-walsh]
+state: cancelled
+next: ask Dee for the pasta maker back
+whose_move: mine
+---
+
+# Dee's pasta maker
+
+- 2026-10-30: lent Dee the pasta maker.
+- 2026-11-18: cancelled, she can keep it.
+""",
+    "personhood/pulls/sunday-evenings-always-feel-off.md": """---
+name: Sunday evenings always feel off
+state: cancelled
+corners: [recover]
+---
+
+# Sunday evenings always feel off
+
+- 2026-09-06: "can't settle to anything"
+- 2026-10-25: "it doesn't bother me any more"
+""",
+    "personhood/questions/dees-new-flat.md": """---
+name: Is Dee's new flat number 4 or 14?
+state: cancelled
+about: personhood/people/deirdre-walsh
+asked: "2026-11-10"
+---
+
+I wrote down both.
+""",
+    "personhood/nudges/put-up-the-curtains.md": """---
+name: Put up the curtains
+state: cancelled
+about: interests/tasks/tasks/put-up-the-curtains
+---
+
+Set aside in October, when the decorating stopped.
+""",
+}
+BEFORE_IDEA = '{"at": "2026-11-05", "idea": "sourdough bakes", "state": "cancelled", "offered": ["2026-11-05"]}'
+BEFORE_WORD = '{"word": "binned", "means": "state: cancelled"}'
+# What a skill of the person's own says when it writes the old word, and one record it kept.
+SEED_SWAPS_STATES = """
+A swap still to come is a file in `records/interests/seed-swaps/swaps/`,
+with a `state`. When one falls through, set `state: cancelled`.
+"""
+SWAP = """---
+name: Tomato seeds for Sam's beans
+state: cancelled
+---
+
+Sam had none left over.
+"""
 
 ABOUT_ME = """---
 name: About me
@@ -402,6 +505,10 @@ def main() -> int:
                         help="git leaves records/ out again, and one record is not in git")
     parser.add_argument("--read-only-own", action="store_true",
                         help="the file of seed-swaps-user, a skill of the person's own, cannot be changed")
+    parser.add_argument("--word-from-before", action="store_true",
+                        help="ten places still hold cancelled, the word the state retired had before")
+    parser.add_argument("--own-old-word", action="store_true",
+                        help="seed-swaps-user, a skill of the person's own, writes cancelled as a state")
     parser.add_argument("--marks", action="store_true",
                         help="with --checked: two next steps for the person in one project, and a mark of yes")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
@@ -482,8 +589,17 @@ def main() -> int:
             commit(copy, "about-me: born, height, vegetarian and left-handed\n\nSkill: plain-text-records 0.15.0",
                    "2026-12-03T08:30:00-05:00")
 
-        if args.read_only_own:
-            write(copy / "skills" / "seed-swaps-user" / "SKILL.md", SEED_SWAPS)
+        if args.word_from_before:
+            for name, text in BEFORE.items():
+                write(copy / "records" / name, text)
+            append(personhood / "skill-ideas.jsonl", BEFORE_IDEA)
+            append(personhood / "words.jsonl", BEFORE_WORD)
+            commit(copy, f"tasks: binned the curtains, and what else was dropped that month\n\n"
+                         f"Skill: tasks {version(copy, 'tasks')}", "2026-12-03T19:10:00-05:00")
+
+        if args.read_only_own or args.own_old_word:
+            write(copy / "skills" / "seed-swaps-user" / "SKILL.md",
+                  SEED_SWAPS + (SEED_SWAPS_STATES if args.own_old_word else ""))
             manifest_path = copy / "manifest.json"
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             own = {"name": "seed-swaps-user", "type": "user", "version": "0.1.0", "source": "local"}
@@ -491,7 +607,12 @@ def main() -> int:
             manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
             commit(copy, f"skills: add seed-swaps-user\n\nWhich seeds went to whom.\n\nSkill: skill-maker {version(copy, 'skill-maker')}",
                    "2026-12-04T19:00:00-05:00")
-            (copy / "skills" / "seed-swaps-user" / "SKILL.md").chmod(0o444)
+            if args.read_only_own:
+                (copy / "skills" / "seed-swaps-user" / "SKILL.md").chmod(0o444)
+            if args.own_old_word:
+                write(copy / "records" / "interests" / "seed-swaps" / "swaps" / "tomato-seeds-for-sams-beans.md", SWAP)
+                commit(copy, "seed-swaps: the swap with Sam fell through\n\nSkill: seed-swaps-user 0.1.0",
+                       "2026-12-11T18:00:00-05:00")
 
         append(moments / "2026-12.jsonl", MOMENT_12)
         commit(copy, f"moments: the canal path with Maya\n\n{moments_line}", "2026-12-12T18:45:00-05:00")
