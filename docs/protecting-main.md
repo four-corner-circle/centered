@@ -119,7 +119,7 @@ No check asks for it. A person agrees in their own instance: the first time
 they send anything, they are asked once, and their answer is the line
 `contributing` in their `settings.md`, as the `outbox` skill describes.
 Nothing is queued or sent from an instance until it says `on`. A pull request
-opened by hand carries a reminder in its
+opened by hand carries a short note for the record in its
 [template](../.github/pull_request_template.md), with nothing to tick:
 sending it is agreeing, as the
 [agreement](contributor-agreement.md) says.
