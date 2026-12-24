@@ -237,16 +237,24 @@ answer.
 8. **Give a clear answer, with a kind word either way.**
    - **Accepted**, as an interest, a shared or a core skill: merge,
      keeping the contributor as the author of their commit. The issue
-     closes with the pull request. Say thank you, and what it was
-     accepted as.
+     closes with the pull request. Say thank you on the issue, by
+     their GitHub name, with the offer's id and what it was accepted
+     as. Say it the same way whether their words were kept or yours
+     took their place, and leave out how much was changed.
    - **Not this time:** say why in a sentence or two, and that the
      skill goes on working in their own instance exactly as before. Close
      the pull request and the issue.
-9. **Credit.** The commit that carries the skill is in the
-   contributor's GitHub name. Merge with a merge commit, never a
-   squash, so that it stays so, and end the merge's message as every
-   commit here ends. Their name is on the issue and the pull request.
-   Nothing else is promised.
+9. **Credit.** The idea is theirs, and they are credited for it
+   whether or not their words were kept. The commit that carries the
+   skill is in the contributor's GitHub name. Merge with a merge
+   commit, never a squash, so that it stays so, and end the merge's
+   message as every commit here ends. Their name is on the issue and
+   the pull request. The notes of the release it goes into thank them
+   by their GitHub name, with the offer's id. Their own instance thanks
+   them as well, at its first update after that release: it finds the
+   id in [`skills/taken-in.json`](../skills/taken-in.json) and tells
+   them that what they offered is part of Centered now. Nothing else
+   is promised.
 
 There is no promised time. Centered is looked after by a very small
 group.

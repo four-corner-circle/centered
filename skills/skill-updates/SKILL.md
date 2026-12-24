@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.34.2"
+  version: "0.34.3"
   centered-type: core
 ---
 
@@ -96,7 +96,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.34.2
+Skill: skill-updates 0.34.3
 
 <their full name>, assisted by <your name>
 ```
@@ -140,11 +140,15 @@ offer is written under `reports/drafts/`. Seeing how an offer was used is
 what makes the next one worth making. After a run that changed anything,
 tell them, in a short list of plain words:
 
-- **What became of what they offered**, first. Taken in: say what it does
-  now, and whether it went in as they wrote it or was reworded (compare
-  their draft in the history with Centered's skill now). Still waiting:
-  say so in a few words when it is new to them. Centered went another way
-  on the same thing: say how.
+- **What became of what they offered**, first. Taken in: thank them for
+  it, naming it by what it does, and say that it is part of Centered
+  now, there for everyone: "Thank you for offering your skill for
+  keeping bakes. It is part of Centered now, for everyone who uses it."
+  That is the whole of it. Say nothing, unasked, about how much of it
+  was changed or what else it led to. If they ask, compare their draft
+  in the history with Centered's skill now and answer plainly. Still
+  waiting: say so in a few words when it is new to them. Centered went
+  another way on the same thing: say how.
 - **Their own skills**: one put away because Centered now does the same,
   one cut down to what is still theirs, and why.
 - **What each updated skill is for.** The instance keeps no earlier version

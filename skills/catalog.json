@@ -436,10 +436,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.34.2",
+      "version": "0.34.3",
       "description": "Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.",
       "path": "skills/skill-updates",
-      "digest": "sha256:2b16a5fae42deed73722c45b23c3269303a181057ef79ca02afc9f1df2d3457d"
+      "digest": "sha256:0340ab1b0ed7f16225198f6e74178d3d46c352d11debf646d36b460b77efcc2f"
     },
     {
       "name": "social-energy",
