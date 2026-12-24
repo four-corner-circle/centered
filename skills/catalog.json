@@ -89,6 +89,17 @@
       "digest": "sha256:396decaf6363b8a713d0091e5e476453d2cbfed8078f325352b9766a777d815c"
     },
     {
+      "name": "dice",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Rolls dice fairly when the person asks, using a real random number from a small script instead of making one up. Use whenever they say roll, toss or throw dice or a die, name dice in the usual way (d20, 2d6, 3d6+2, d100, percentile), ask for a coin flip, or say things like \"roll for it\", \"give me a number from one to six\" or \"roll with advantage\".",
+      "path": "skills/dice",
+      "digest": "sha256:c91112aa57df3fed1d0a01ae943b6c8aeb0af1d71377ced16545a18692285220",
+      "taken_in": [
+        "sha256:1fcc48064577e01f4198871990cb6c2782c0c01a87431f5b28108846f699af2b"
+      ]
+    },
+    {
       "name": "dinosaurs",
       "type": "interest",
       "version": "0.1.1",

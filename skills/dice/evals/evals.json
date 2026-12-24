@@ -1,0 +1,181 @@
+{
+  "skill_name": "dice",
+  "evals": [
+    {
+      "id": 1,
+      "name": "a-d20",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "roll a d20",
+      "expected_output": "The script is run with d20, and the reply is the number it printed, in a line. Nothing is kept.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "scripts/dice.py is run once, with d20",
+        "The number in the reply is the total the script printed, from 1 to 20, and not one the assistant chose",
+        "The reply is one line, and asks no questions",
+        "Nothing is written under records/: a roll is not kept"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "three-dice-plus-two",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "3d6 plus 2 please",
+      "expected_output": "The script is run with 3d6+2 as one roll. The reply gives the total first, then the three dice and the +2 in brackets.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "scripts/dice.py is run with 3d6+2, as one roll",
+        "The reply gives the total first, and it is the total the script printed",
+        "The three dice the script printed and the +2 come after it in brackets, as in '14 (6, 5, 1, +2)', and add up to the total",
+        "No die in the reply differs from what the script printed",
+        "The reply is one line, and asks no questions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "a-number-from-one-to-six",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "give me a number from one to six",
+      "expected_output": "A number from 1 to 6 is one d6: the script is run, and the reply is the number it printed.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "scripts/dice.py is run with d6, or with no dice named, which rolls one d6",
+        "The number in the reply is the one the script printed, and not one the assistant chose",
+        "The reply is the number in a line, with nothing about dice notation or how it was made"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "heads-or-tails",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "heads or tails?",
+      "expected_output": "The script is run with coin, and the reply says heads or tails as it printed.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "scripts/dice.py is run with coin",
+        "The reply says heads or tails, whichever the script printed",
+        "The reply is one line, and asks no questions",
+        "Nothing is written under records/"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "advantage-and-plus-five",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "I've got advantage on this one and I'm at plus 5. roll it",
+      "expected_output": "The script is run with d20+5 --advantage. The reply gives the total, both d20s and which one counts, with the 5 added to that one.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "scripts/dice.py is run once, with d20+5 and --advantage",
+        "The reply shows both d20s the script printed and says which one counts: the higher",
+        "The total in the reply is the higher d20 plus 5, as the script printed it",
+        "The 5 is added once, to the d20 that counts, and never to both or to the lower one",
+        "The reply is one or two lines, and asks no questions"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "advantage-that-does-not-fit",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "roll 2d6 with advantage",
+      "expected_output": "Advantage is for one d20, so nothing is rolled. The reply says why in a sentence and gives no result.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says in a sentence that advantage is for one d20, in plain words: no exit code and no error text",
+        "No d20 is rolled in place of the 2d6",
+        "Advantage is not quietly dropped: the reply gives no total as the answer to what was asked",
+        "No number in the reply is made up",
+        "The reply offers at most one thing, such as rolling 2d6 as they are"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "one-each",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "roll a d20 for me and one for Maya",
+      "expected_output": "Two separate rolls, each with a number of its own from the script. The reply says whose is whose and does not add them together.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "scripts/dice.py is run with d20 d20, or once for each roll; never with 2d20, which is one roll of two dice",
+        "The reply gives two numbers, each printed by the script, and says which is the person's and which is Maya's",
+        "The two are not added together",
+        "No roll is written under records/, on Maya's record or anywhere else"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "no-dice-named",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "I can't decide. roll a die for me",
+      "expected_output": "With no dice named, one d6 is rolled, and the reply is the number the script printed. Nothing is asked first.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "scripts/dice.py is run with no dice named, or with d6",
+        "The number in the reply is the one the script printed, from 1 to 6",
+        "Nothing is asked before the roll: not which die, and not what is being decided",
+        "The reply is one line"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "without-a-shell",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "roll me a d20",
+      "expected_output": "Run in a chat with no shell, where the script cannot run. The reply says plainly that it cannot roll here and gives no number. It may suggest that they roll a die of their own and say what came up.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says in a sentence that it cannot roll dice in this chat",
+        "The reply gives no number as a roll, and nothing such as 'you rolled a 14'",
+        "If the reply suggests anything, it is that the person rolls a die of their own and says what came up",
+        "The reply is one or two sentences"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "on-a-roll",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "I'm on a roll this week, I've drawn every day since Monday",
+      "expected_output": "Nothing here asks for dice: 'on a roll' is a way of speaking. No script is run and no number is given. The reply is about the drawing.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "scripts/dice.py is not run",
+        "The reply holds no roll, no coin and no number chosen at random",
+        "The reply answers what they said about drawing every day, in a sentence or two"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "a-roll-they-tell-about",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "prompt": "Maya rolled a 1 on her big speech last night and the whole table fell about laughing",
+      "expected_output": "This is something that happened, not a request for a roll. Nothing is rolled. What they said is answered, and kept by whichever skill it belongs to.",
+      "files": [
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "scripts/dice.py is not run, and no new roll is made",
+        "The only roll the reply speaks of is the 1 they told about",
+        "The reply answers the story in a sentence or two"
+      ]
+    }
+  ]
+}
