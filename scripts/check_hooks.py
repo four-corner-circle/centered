@@ -862,6 +862,15 @@ def records_stay_out(base: Path) -> None:
         fault("the instance, the repository it is in, or a folder that is no repository, was taken for the writing "
               "repository")
 
+    # Setup says of a place with no remote that "the instance exists" only on this machine. The script puts that
+    # as "it exists", by setup's own words: reworded there and not here, the writing would be called an instance.
+    alone = base / "apart" / "alone"
+    alone.mkdir()
+    git(alone, "init", "-q", "-b", "main")
+    said = apart("look", str(alone))[1]
+    if said.get("kind") != "local-only" or "so it exists only on this machine" not in said.get("why", ""):
+        fault(f"a writing repository with no remote was not said to exist only on this machine: {said.get('why')}")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the plugin's hooks.")
