@@ -5,7 +5,7 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-# There are no forms. An issue is written in a person's copy, by the
+# There are no forms. An issue is written in a person's instance, by the
 # outbox skill, and arrives as plain text. This only adds three links:
 # to the contributor agreement, which posting here agrees to; to
 # Discussions, for a question or an idea to talk over first; and for

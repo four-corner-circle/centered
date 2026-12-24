@@ -71,7 +71,7 @@ records/interests/
 
 Using it a second time needs nothing set up. The first time a coin comes
 up, `coins/` is started, with `template: collecting` on its `about.md`,
-and kept the same way as `stamps/`. So any assistant reading the copy
+and kept the same way as `stamps/`. So any assistant reading the instance
 knows which skill keeps which folder: the skill named for the folder,
 if there is one, and otherwise the template its `about.md` names.
 
@@ -108,7 +108,7 @@ changes is that skills start to gather round it: a small skill of their
 own for how a stamp is described, another for what they are looking
 for, another for what a set is worth. Each is made only when the way
 they use the interest shows the need, as `skill-maker` describes, and
-each stays in their copy.
+each stays in their instance.
 
 **From one person's interest to everyone's.** When a set of skills round
 a special interest has settled, the person can offer the whole set to
