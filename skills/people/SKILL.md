@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
   centered-type: core
 ---
 
@@ -224,7 +224,7 @@ height: 5 ft 10 in
   is not a fact about them.
 - **Anyone else's tie to them is in that other person's `to_me`**, as
   above, not on this record.
-- **It is never a sample.** No copy comes with one.
+- **It is never a sample.** No instance comes with one.
 
 ### Ids
 
@@ -319,8 +319,8 @@ for them.
 ## Other people's information
 
 These records hold private things about people who have not agreed to be
-written about. Show them freely to the person whose copy this is. Never put
-a record, or details from one, into anything that leaves the copy, such as
+written about. Show them freely to the person whose instance this is. Never put
+a record, or details from one, into anything that leaves the instance, such as
 a drafted message, a shared document or an export, unless the person asks
 for that.
 
@@ -400,7 +400,7 @@ touch, not the address to use.
 ## Gotchas
 
 - **Two people, one first name.** Do not merge them. Check the setting.
-- **A name someone has left behind**, for instance after a transition, is
+- **A name someone has left behind**, for example after a transition, is
   not an `also_called`. Leave it out unless the person asks to keep it for
   finding old mentions; then it is an other name in `people-details`.
 - **Someone who has died** keeps their record. Add `died` with the date if

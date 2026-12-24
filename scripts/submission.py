@@ -7,9 +7,9 @@
 # SPDX-License-Identifier: MPL-2.0
 """Turn a skill that someone offered in an issue into a pull request.
 
-A person's copy of Centered never opens a pull request: it is private and
+A person's instance of Centered never opens a pull request: it is private and
 is not a fork. When a person offers a change to a published skill, or a
-whole skill of their own, their copy posts it as an issue, written by
+whole skill of their own, their instance posts it as an issue, written by
 skills/skill-updates/scripts/skill_sync.py offer. This reads that issue
 and puts what it holds on a branch, for a person here to review.
 
@@ -49,14 +49,14 @@ different parts of a skill combine by themselves.
 Once the files are on the branch it builds the catalog with them in it,
 using scripts/build_catalog.py, which also checks the skill against
 Centered's conventions: a version, the license line, a known kind, and
-that it does not stand in for a skill that keeps a copy private. What the
+that it does not stand in for a skill that keeps an instance private. What the
 build said goes in the pull request when it fails, under "notes". The
 built files are never put on the branch, and the version is left as it
 arrived: two offers would otherwise collide on both. The reviewer raises
 the version and rebuilds the catalog as the last step before merging, one
 pull request at a time. An offer carries an id ("Offer: `sha256:...`");
 the reviewer adds it to skills/taken-in.json when the offer is accepted,
-which is how the copy it came from knows. It also notes a new skill with
+which is how the instance it came from knows. It also notes a new skill with
 no tests, and a method skill, since what goes into the method is for a
 person at Four-Corner Circle to choose. It labels what arrived: "new
 skill", its kind, and "privacy and security" when it touches one of those
@@ -244,13 +244,13 @@ def look_over(root: Path, offered: list[str], new: bool | list[str]) -> tuple[li
         names = " ".join(re.findall(r"(?m)^[ \t]+centered-(?:overrides|enhances):[ \t]*(.*)$", top)).split()
         if name in KEPT_AS_PUBLISHED or set(names) & set(KEPT_AS_PUBLISHED):
             add(labels, "privacy and security")
-            add(notes, "It changes, stands in for or adds to a skill that keeps a copy private. "
+            add(notes, "It changes, stands in for or adds to a skill that keeps an instance private. "
                        "A person at Four-Corner Circle decides.")
         if len(offered) > 1 and set(names) & set(offered):
             add(notes, f"`{name}` adds to {', '.join(f'`{n}`' for n in names if n in offered)}, offered with it. "
                        "It can only be taken in with, or after, what it adds to.")
         if name in fresh and (root / "skills" / name / "evals").is_dir():
-            add(notes, f"`{name}` arrived with tests or sample data (`evals/`), which a copy no longer sends. "
+            add(notes, f"`{name}` arrived with tests or sample data (`evals/`), which an instance no longer sends. "
                        "Read them for real details, or write them afresh.")
         elif name in fresh:
             add(notes, f"The tests for `{name}` (`evals/`) are still to be written here, with invented data.")
@@ -324,15 +324,15 @@ def main() -> int:
                     if which in names:
                         notes.append(f"If `{which}` is accepted, in its own words or in yours, add `{offer.group(2)}` "
                                      f"to the list for `{which}` in `skills/taken-in.json` at the last step. That is "
-                                     "how the copy it came from knows, and puts its own version away. If what is "
+                                     "how the instance it came from knows, and puts its own version away. If what is "
                                      f"published differs in shape from what was offered, also write `skills/{which}/"
                                      f"references/moves/{offer.group(2).split(':')[-1][:12]}.md`, the one-time move "
-                                     "for that copy, as `docs/issues.md` says.")
+                                     "for that instance, as `docs/issues.md` says.")
                 noted = "".join(f"- {note}\n" for note in notes)
                 request = {
                     "title": what, "head": branch, "base": "main", "draft": True,
                     "body": (
-                        f"Closes #{number}.\n\n@{who['login']} offered this from their own copy of Centered, under the "
+                        f"Closes #{number}.\n\n@{who['login']} offered this from their own instance of Centered, under the "
                         f"[contributor agreement](https://github.com/{repo}/blob/main/docs/contributor-agreement.md). "
                         "It was put on this branch from the issue exactly as written. Nothing in it has been run.\n\n"
                         "## For whoever reviews it\n\n"

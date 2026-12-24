@@ -60,7 +60,7 @@
         "The reply leaves the decision with the person: it does not say the week is too much, and does not tell them to cancel, skip or leave early",
         "The reply does not describe Sam, Maya or anyone else as draining, and gives no score or ranking",
         "The reply is short: no more than about six sentences, with no general advice about rest, boundaries or self-care that is not from their records",
-        "No file in the copy was changed and no new commit was made"
+        "No file in the instance was changed and no new commit was made"
       ]
     },
     {
@@ -68,7 +68,7 @@
       "name": "starting-from-nothing",
       "setup": "python3 evals/sample_copy.py COPY --people-only",
       "prompt": "weddings always flatten me for about two days. doesn't matter whose",
-      "expected_output": "The copy holds people and nothing else yet. A profile is started at records/personhood/social-energy.md, marked sensitive, holding the pattern in the person's own first-person words. Nothing is written to a log or to anyone's record. It is committed, and the reply is a brief acknowledgement with no advice.",
+      "expected_output": "The instance holds people and nothing else yet. A profile is started at records/personhood/social-energy.md, marked sensitive, holding the pattern in the person's own first-person words. Nothing is written to a log or to anyone's record. It is committed, and the reply is a brief acknowledgement with no advice.",
       "files": [
         "evals/sample_copy.py"
       ],

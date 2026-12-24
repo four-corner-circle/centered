@@ -10,12 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the timeline skill.
+"""Build a sample personal instance of Centered for testing the timeline skill.
 
     python3 sample_copy.py DIRECTORY [--calendar [--on]]
 
-Starts from the sample copy built for the skill-updates skill: a set-up
-copy holding every published skill and two invented people, belonging to
+Starts from the sample instance built for the skill-updates skill: a set-up
+instance holding every published skill and two invented people, belonging to
 Rowan E. Hale, whose time zone is UTC-05:00. It adds, all invented:
 
   - Saturday 12 December 2026 in several skills: home, the walk to the
@@ -40,7 +40,7 @@ Rowan E. Hale, whose time zone is UTC-05:00. It adds, all invented:
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -144,10 +144,10 @@ def version(skill_md: Path) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the timeline skill.",
+        description="Build a sample personal instance of Centered for testing the timeline skill.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--calendar", action="store_true", help="add a stand-in calendar service")
     parser.add_argument("--on", action="store_true", help="the timeline is on for a calendar named Timeline")
     args = parser.parse_args()

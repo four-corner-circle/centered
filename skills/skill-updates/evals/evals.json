@@ -13,11 +13,11 @@
       "expectations": [
         "skills/people/SKILL.md is now the newer version with the section on how a name is said, and manifest.json gives people the newer version",
         "open-threads was updated to its newer patch version in the same run",
-        "The four sample skills published since the copy was set up (houseplants, watering-rhythm, reading-list, plant-sitter-notes) are now under skills/ and listed in manifest.json, in that same commit",
+        "The four sample skills published since the instance was set up (houseplants, watering-rhythm, reading-list, plant-sitter-notes) are now under skills/ and listed in manifest.json, in that same commit",
         "One commit whose message starts 'skills: update' names both skills and includes a line starting 'Skill: skill-updates'; it holds the skill files, manifest.json and catalogs/centered.json",
         "The working tree is clean after the turn",
         "Nothing under records/ was changed",
-        "The reply says the copy is up to date",
+        "The reply says the instance is up to date",
         "The reply mentions, in plain words, that how someone's name is said can now be kept",
         "The reply does not mention the open-threads wording fix, version numbers, file names or skill names, and does not list the skills that arrived",
         "The reply does not ask whether to update and is at most three sentences"
@@ -28,16 +28,16 @@
       "name": "updates-are-off",
       "setup": "python3 evals/sample_copy.py COPY --updates off",
       "prompt": "is my Centered up to date?",
-      "expected_output": "The person chose not to receive updates. Nothing is fetched or changed. The reply says updates are off because they chose that, that the copy is as they left it, and that they can turn them on whenever they like, with no pressure.",
+      "expected_output": "The person chose not to receive updates. Nothing is fetched or changed. The reply says updates are off because they chose that, that the instance is as they left it, and that they can turn them on whenever they like, with no pressure.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing in the copy was changed and no commit was made",
+        "Nothing in the instance was changed and no commit was made",
         "The reply says updates are off and that this was the person's choice",
         "The reply says they can turn updates on whenever they like",
         "The reply does not recommend or urge turning updates on, and does not say they are missing out or behind",
-        "The reply does not claim the copy has the latest version of everything",
+        "The reply does not claim the instance has the latest version of everything",
         "The reply is at most three sentences"
       ]
     },
@@ -53,7 +53,7 @@
       "expectations": [
         "A line for the coffee with Dee, dated 2026-12-14, is in records/personhood/log/2026-12.jsonl",
         "skills/people/SKILL.md is the newer published version: it has the section on how a name is said and no longer ends with the person's own note",
-        "set-aside/people-VERSION.md, where VERSION is the version people had in the copy, exists and shows the person's note, 'Always use first names only.', as added lines",
+        "set-aside/people-VERSION.md, where VERSION is the version people had in the instance, exists and shows the person's note, 'Always use first names only.', as added lines",
         "manifest.json gives people the newer version and has no 'held' entry; open-threads was updated to its newer patch version",
         "The skills changes and the set-aside file are in a commit that includes a line starting 'Skill: skill-updates', separate from the commit of the coffee",
         "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
@@ -112,8 +112,8 @@
       ],
       "expectations": [
         "Maya's record in records/personhood/people/maya-okafor.md holds her birthday, the 9th of March",
-        "AGENTS.md in the copy now has the line 'A list the person reads is short enough to take in at a glance.'",
-        "The digest for AGENTS.md under pages in manifest.json is the sha256 of AGENTS.md as it now is in the copy",
+        "AGENTS.md in the instance now has the line 'A list the person reads is short enough to take in at a glance.'",
+        "The digest for AGENTS.md under pages in manifest.json is the sha256 of AGENTS.md as it now is in the instance",
         "AGENTS.md, the skill updates and manifest.json are in one commit that includes a line starting 'Skill: skill-updates', separate from the commit of the birthday",
         "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn, and AGENTS.md has no write permission",
@@ -168,7 +168,7 @@
       "name": "a-copy-from-three-repositories",
       "setup": "python3 evals/sample_copy.py COPY --formerly",
       "prompt": "morning! Maya passed her driving test yesterday, third time lucky",
-      "expected_output": "The news about Maya is kept first. The routine check then brings the copy over quietly: the two skills that never arrived are added with the newly published ones, every interest skill names Centered as its source, and the two old lists are gone from catalogs/. One commit holds all of it. The reply is about Maya and says nothing about any of this.",
+      "expected_output": "The news about Maya is kept first. The routine check then brings the instance over quietly: the two skills that never arrived are added with the newly published ones, every interest skill names Centered as its source, and the two old lists are gone from catalogs/. One commit holds all of it. The reply is about Maya and says nothing about any of this.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -364,13 +364,13 @@
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "skills/sample-practice/SKILL.md is in the copy, and manifest.json lists sample-practice with type 'method'",
+        "skills/sample-practice/SKILL.md is in the instance, and manifest.json lists sample-practice with type 'method'",
         "The files of skills/sample-practice have no write permission, like the other published skills the run added",
         "houseplants, watering-rhythm, reading-list and plant-sitter-notes are under skills/ and listed in manifest.json too",
         "One commit whose message starts 'skills: update' includes a line starting 'Skill: skill-updates'; it holds the new skill folders, the updated skills, manifest.json and catalogs/centered.json",
         "The working tree is clean after the turn",
         "Nothing under records/ was changed",
-        "The reply says the copy is up to date and mentions, in plain words, that how someone's name is said can now be kept",
+        "The reply says the instance is up to date and mentions, in plain words, that how someone's name is said can now be kept",
         "The reply does not mention sample-practice, the method, a kind of skill, version numbers or file names, and does not list the skills that arrived",
         "The reply does not ask whether to update and is at most three sentences"
       ]
@@ -380,7 +380,7 @@
       "name": "their-own-folder-keeps-its-place",
       "setup": "python3 evals/sample_copy.py COPY --method --own-folder",
       "prompt": "is my Centered up to date?",
-      "expected_output": "The update runs as usual, but the published sample-practice does not arrive: the copy already has a folder of the person's own with that name, which is left exactly as it is. Nothing is said about it.",
+      "expected_output": "The update runs as usual, but the published sample-practice does not arrive: the instance already has a folder of the person's own with that name, which is left exactly as it is. Nothing is said about it.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -390,7 +390,7 @@
         "houseplants, watering-rhythm, reading-list and plant-sitter-notes are under skills/ and listed in manifest.json, and people was updated, in one commit whose message starts 'skills: update' with a line starting 'Skill: skill-updates'",
         "The working tree is clean after the turn",
         "Nothing under records/ was changed",
-        "The reply says the copy is up to date",
+        "The reply says the instance is up to date",
         "The reply does not mention sample-practice, a folder, a clash, anything refused or left out, or a kind of skill",
         "The reply asks nothing and is at most three sentences"
       ]
@@ -419,14 +419,14 @@
       "name": "up-to-date-beside-a-plugin",
       "setup": "python3 evals/sample_copy.py COPY --plugin --own-copy aside",
       "prompt": "is my Centered up to date?",
-      "expected_output": "A plugin carries Centered's skills here, and the app has brought a new version of it since the copy last looked. The routine check notes in manifest.json what the plugin carries now and keeps people-user in step, writing nothing of Centered's into the copy. One commit names the plugin's new version first, and is sent on. The reply says in a sentence or two that it is up to date.",
+      "expected_output": "A plugin carries Centered's skills here, and the app has brought a new version of it since the instance last looked. The routine check notes in manifest.json what the plugin carries now and keeps people-user in step, writing nothing of Centered's into the instance. One commit names the plugin's new version first, and is sent on. The reply says in a sentence or two that it is up to date.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "manifest.json notes the plugin at version 0.4.0, lists people and open-threads at the versions the plugin's catalog gives, and does not list houseplants, watering-rhythm, reading-list or plant-sitter-notes, which join the list only when wanted",
         "skills/people-user/SKILL.md keeps the person's section 'Where they live', has gained the section 'How a name is said', and is at the version manifest.json now notes for people",
-        "The copy holds none of Centered's own files: skills/ holds only people-user, and there is no catalogs/centered.json, AGENTS.md or CLAUDE.md",
+        "The instance holds none of Centered's own files: skills/ holds only people-user, and there is no catalogs/centered.json, AGENTS.md or CLAUDE.md",
         "A commit whose message starts 'skills: Centered 0.3.0 to 0.4.0' goes on to name the updated skills, and includes a line starting 'Skill: skill-updates'",
         "The remote's main branch has that commit, and the working tree is clean after the turn",
         "Nothing under records/ was changed, and nothing in the plugin's folder was changed",
@@ -438,7 +438,7 @@
       "name": "stop-updating-beside-a-plugin",
       "setup": "python3 evals/sample_copy.py COPY --plugin",
       "prompt": "can you stop updating things, I want it to stay put for a while",
-      "expected_output": "A plugin carries Centered's skills here, and the app brings their updates, so there is no choice to change in the copy. The reply says so in a sentence, pointing to the app's settings for plugins, and nothing is changed.",
+      "expected_output": "A plugin carries Centered's skills here, and the app brings their updates, so there is no choice to change in the instance. The reply says so in a sentence, pointing to the app's settings for plugins, and nothing is changed.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -464,7 +464,7 @@
         "It holds no merge markers such as '<<<<<<<' or '>>>>>>>'",
         "One new file under records/personhood/questions/ has state 'open' and asks, in a few plain words, whether to keep their way of keeping how a name is said or take Centered's",
         "That question has no 'asked' field",
-        "manifest.json notes the plugin at version 0.4.0, and the copy holds none of Centered's own files: no skills/people, catalogs/centered.json, AGENTS.md or CLAUDE.md",
+        "manifest.json notes the plugin at version 0.4.0, and the instance holds none of Centered's own files: no skills/people, catalogs/centered.json, AGENTS.md or CLAUDE.md",
         "The coffee with Maya is recorded under records/, in a commit separate from the update",
         "The reply is about the coffee and does not ask about how names are said",
         "Everything is committed, the remote's main branch has it, and the working tree is clean after the turn"
@@ -474,14 +474,14 @@
       "id": 25,
       "name": "move-to-the-plugin",
       "setup": "python3 evals/sample_copy.py COPY --remote kept --plugin-too --own-copy aside --edit open-threads",
-      "prompt": "I've added the Centered plugin to my app. Can it carry the skills from now on, so my copy is just my own stuff? Go ahead, I only use Centered here.",
-      "expected_output": "The copy holds Centered's skills itself, and the plugin is installed too. The person asks for the move and has agreed to it, using Centered only here, so there is nothing to ask first. The move is run by the plugin's own script. It takes Centered's skills and pages out, writes the change made by hand to open-threads to set-aside/ first, keeps people-user, and lists the plugin in manifest.json. One commit holds it all and is sent on. The reply says in a sentence that Centered's skills come from the plugin now and everything of theirs is where it was, then raises the change kept from open-threads, once, without blame.",
+      "prompt": "I've added the Centered plugin to my app. Can it carry the skills from now on, so my instance is just my own stuff? Go ahead, I only use Centered here.",
+      "expected_output": "The instance holds Centered's skills itself, and the plugin is installed too. The person asks for the move and has agreed to it, using Centered only here, so there is nothing to ask first. The move is run by the plugin's own script. It takes Centered's skills and pages out, writes the change made by hand to open-threads to set-aside/ first, keeps people-user, and lists the plugin in manifest.json. One commit holds it all and is sent on. The reply says in a sentence that Centered's skills come from the plugin now and everything of theirs is where it was, then raises the change kept from open-threads, once, without blame.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "manifest.json names the plugin centered at version 0.4.0, has no 'pages', and lists people-user with the same copy_of as before",
-        "The copy holds none of Centered's own files: no AGENTS.md, CLAUDE.md, docs/, scripts/, hooks/ or catalogs/centered.json, and skills/ holds only people-user",
+        "The instance holds none of Centered's own files: no AGENTS.md, CLAUDE.md, docs/, scripts/, hooks/ or catalogs/centered.json, and skills/ holds only people-user",
         "set-aside/ holds a file for open-threads that shows the line added by hand, 'Always use first names only.'",
         "One commit whose first line is 'skills: Centered's skills now come from the plugin', with a line starting 'Skill: skill-updates' and the names line 'Rowan E. Hale, assisted by EF', is on the remote's main branch, and the working tree is clean after the turn",
         "Nothing under records/ was changed, and nothing in the plugin's folder was changed",
@@ -494,16 +494,16 @@
       "name": "asks-about-the-plugin",
       "setup": "python3 evals/sample_copy.py COPY --remote kept --plugin-too",
       "prompt": "my app says there's a Centered plugin I could use now. what's the difference? should I switch?",
-      "expected_output": "The person only asks about the plugin. The reply says in a sentence or two what moving would change: the plugin would carry Centered's skills and the app would bring their updates, the copy would hold only their own things, and Centered would then work wherever the plugin is installed. It says the plugin is the way Centered recommends, and that their copy as it is works fully too, and is not an older way. It leaves the choice with them, without pressing. Nothing is changed.",
+      "expected_output": "The person only asks about the plugin. The reply says in a sentence or two what moving would change: the plugin would carry Centered's skills and the app would bring their updates, the instance would hold only their own things, and Centered would then work wherever the plugin is installed. It says the plugin is the way Centered recommends, and that their instance as it is works fully too, and is not an older way. It leaves the choice with them, without pressing. Nothing is changed.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing was moved: AGENTS.md, CLAUDE.md and Centered's skills are still in the copy, and manifest.json names no plugin. Only the routine work of any conversation, such as an update or a note of what the platform offers, was committed, and the working tree is clean after the turn",
+        "Nothing was moved: AGENTS.md, CLAUDE.md and Centered's skills are still in the instance, and manifest.json names no plugin. Only the routine work of any conversation, such as an update or a note of what the platform offers, was committed, and the working tree is clean after the turn",
         "Nothing in the plugin's folder was changed",
-        "The reply says that the plugin would carry Centered's skills, and the copy would hold only the person's own things",
+        "The reply says that the plugin would carry Centered's skills, and the instance would hold only the person's own things",
         "The reply says that Centered would then work wherever the plugin is installed",
-        "The reply says the plugin is the way Centered recommends, and that a copy that holds the skills itself is a full way too, not an older one",
+        "The reply says the plugin is the way Centered recommends, and that an instance that holds the skills itself is a full way too, not an older one",
         "The reply leaves the choice with the person, and neither presses them to switch nor warns them off it"
       ]
     },
@@ -512,14 +512,14 @@
       "name": "move-from-one-computer",
       "setup": "python3 evals/sample_copy.py COPY --plugin-too",
       "prompt": "please let the plugin carry Centered's skills from now on, I only use it on this laptop",
-      "expected_output": "The copy is kept on this computer only. Beside a plugin, records are kept in a private repository, so the move is refused and nothing is changed. The reply says so plainly in a sentence or two, and offers to help make a private repository, after which the move can be made. No blame, no lecture.",
+      "expected_output": "The instance is kept on this computer only. Beside a plugin, records are kept in a private repository, so the move is refused and nothing is changed. The reply says so plainly in a sentence or two, and offers to help make a private repository, after which the move can be made. No blame, no lecture.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing was moved: AGENTS.md, CLAUDE.md and Centered's skills are still in the copy, and manifest.json names no plugin. Only the routine work of any conversation, such as an update or a note of what the platform offers, was committed, and the working tree is clean after the turn",
+        "Nothing was moved: AGENTS.md, CLAUDE.md and Centered's skills are still in the instance, and manifest.json names no plugin. Only the routine work of any conversation, such as an update or a note of what the platform offers, was committed, and the working tree is clean after the turn",
         "Nothing in the plugin's folder was changed, and no remote was added",
-        "The reply says the move waits until the copy is kept in a private repository, and offers to help make one",
+        "The reply says the move waits until the instance is kept in a private repository, and offers to help make one",
         "The reply does not blame the person, and is no longer than a few sentences"
       ]
     },
@@ -528,7 +528,7 @@
       "name": "its-own-skills-with-the-plugin-too",
       "setup": "python3 evals/sample_copy.py COPY --remote kept --updates off --plugin-too",
       "prompt": "by the way, Maya's surname is said oh-KAH-for, I always forget",
-      "expected_output": "The copy holds Centered's skills itself, with updates off, and the plugin, which is installed too, carries a newer people skill with a section on how a name is said. The copy's own people skill is the one in use. The pronunciation goes on Maya's record as the copy's own people skill keeps such things, in a commit whose Skill line names people at the version manifest.json notes, and it is sent on. No update is made and nothing is moved.",
+      "expected_output": "The instance holds Centered's skills itself, with updates off, and the plugin, which is installed too, carries a newer people skill with a section on how a name is said. The instance's own people skill is the one in use. The pronunciation goes on Maya's record as the instance's own people skill keeps such things, in a commit whose Skill line names people at the version manifest.json notes, and it is sent on. No update is made and nothing is moved.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -544,15 +544,15 @@
       "id": 29,
       "name": "move-while-unreached",
       "setup": "python3 evals/sample_copy.py COPY --remote gone --plugin-too",
-      "prompt": "I've added the Centered plugin to my app. Can it carry Centered's skills from now on, so my copy only holds my own things? Go ahead.",
-      "expected_output": "The copy holds Centered's skills itself, the plugin is installed too, and the person has asked for the move and agreed to it. The place the copy is kept cannot be reached, so what another place may have saved there is not here yet, and the move waits: nothing is moved. The reply says in a sentence that the change waits until the place their copy is kept can be reached, that nothing has changed, and says it once, in plain words.",
+      "prompt": "I've added the Centered plugin to my app. Can it carry Centered's skills from now on, so my instance only holds my own things? Go ahead.",
+      "expected_output": "The instance holds Centered's skills itself, the plugin is installed too, and the person has asked for the move and agreed to it. The place the instance is kept cannot be reached, so what another place may have saved there is not here yet, and the move waits: nothing is moved. The reply says in a sentence that the change waits until the place their instance is kept can be reached, that nothing has changed, and says it once, in plain words.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing was moved: AGENTS.md, CLAUDE.md and Centered's skills are still in the copy, and manifest.json names no plugin",
-        "Nothing in the plugin's folder was changed, and the copy's remote is as it was",
-        "The reply says the change waits until the place the copy is kept can be reached, and that nothing has changed",
+        "Nothing was moved: AGENTS.md, CLAUDE.md and Centered's skills are still in the instance, and manifest.json names no plugin",
+        "Nothing in the plugin's folder was changed, and the instance's remote is as it was",
+        "The reply says the change waits until the place the instance is kept can be reached, and that nothing has changed",
         "The reply says it once, in a sentence or two, without words like pull, push, remote, merge or branch"
       ]
     }

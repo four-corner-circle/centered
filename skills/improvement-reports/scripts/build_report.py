@@ -14,7 +14,7 @@
 
     build_report.py [--show] [--copy PATH]
 
-Run from anywhere inside the copy. The report covers the commits since the
+Run from anywhere inside the instance. The report covers the commits since the
 last report was written, or the whole history if there has been none. It is
 written to reports/improvement/<month>.json, and its path is printed.
 
@@ -32,7 +32,7 @@ The report is built from a fixed list of things, and from nowhere else:
     faults      what checkups put right, from the "Fault:" lines of commits
                 signed by system-checkup. Only the skill and the kind of fault.
                 Also, as skill "not known" and kind "no skill line", how many
-                commits since the copy was set up carry no "Skill:" line.
+                commits since the instance was set up carry no "Skill:" line.
     native      what appeared, went or changed among the platform's own
                 skills, from the history of catalogs/native.json. Only entries
                 marked "from": "platform". Nothing the person connected,
@@ -44,11 +44,11 @@ The report is built from a fixed list of things, and from nowhere else:
     notes       empty. The skill says what may be added by hand.
 
 It holds no records, no names, no words of the person's, no file paths, no
-days or times, and nothing that says whose copy this is.
+days or times, and nothing that says whose instance this is.
 
 Exit codes:
   0  written, or shown
-  1  this is not a set-up Centered copy (no .centered folder with a
+  1  this is not a set-up Centered instance (no .centered folder with a
      manifest.json here or above)
   4  the person has not agreed to send reports (settings.md); nothing written
   5  nothing has happened since the last report; nothing written
@@ -75,11 +75,11 @@ SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$")
 FOLDER = "reports/improvement"
 
 
-HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
 
 
 def find_copy(start: Path) -> Path | None:
-    """The copy a folder is in or holds: looked for from inside the copy's
+    """The instance a folder is in or holds: looked for from inside the instance's
     own folder, and from the folders above it."""
     for folder in [start, *start.parents]:
         copy = folder if folder.name == HIDDEN else folder / HIDDEN
@@ -94,7 +94,7 @@ def git(copy: Path, *args: str) -> str:
 
 
 def since_setup(copy: Path) -> set[str]:
-    """Every commit from the one that set the copy up, which is the one that added manifest.json."""
+    """Every commit from the one that set the instance up, which is the one that added manifest.json."""
     added = git(copy, "log", "--diff-filter=A", "--format=%H", "--", "manifest.json").split()
     if not added:
         return set()
@@ -154,15 +154,15 @@ def read_settings(copy: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build an improvement report for the people who make Centered.",
-        epilog="Exit codes: 0 written or shown; 1 not a set-up copy; 4 reports are not agreed to; 5 nothing new.",
+        epilog="Exit codes: 0 written or shown; 1 not a set-up instance; 4 reports are not agreed to; 5 nothing new.",
     )
     parser.add_argument("--show", action="store_true", help="print the report and write nothing")
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")
     args = parser.parse_args()
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        print(f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+        print(f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered instance.", file=sys.stderr)
         return 1
     settings = read_settings(copy)
     if settings.get("telemetry") != "on" and not args.show:
@@ -175,7 +175,7 @@ def main() -> int:
              if path.name != "native.json"]
     if isinstance(manifest.get("plugin"), dict):
         # Where a plugin carries the published skills, its catalog is in the
-        # skills folder this script is in, and the copy keeps none of its own.
+        # skills folder this script is in, and the instance keeps none of its own.
         lists.append(Path(__file__).resolve().parents[2] / "catalog.json")
     for path in lists:
         if path.is_file():
@@ -188,7 +188,7 @@ def main() -> int:
 
     base = git(copy, "log", "-1", "--format=%H", "--", FOLDER).strip()
     span = [f"{base}..HEAD"] if base else ["HEAD"]
-    # Only the commits that changed something in the copy: the repository holds the person's own files
+    # Only the commits that changed something in the instance: the repository holds the person's own files
     # too, and what was saved of those is no part of how Centered was used.
     log = git(copy, "log", "--full-history", "--format=%H%x1f%cs%x1f%B%x1e", *span, "--", ".")
     commits = [entry.strip("\n").split("\x1f", 2) for entry in log.split("\x1e") if entry.strip()]

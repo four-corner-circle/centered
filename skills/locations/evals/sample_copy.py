@@ -10,12 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the locations skill.
+"""Build a sample personal instance of Centered for testing the locations skill.
 
     python3 sample_copy.py DIRECTORY [--places] [--saturday] [--best-guess] [--export]
 
-Starts from the sample copy built for the skill-updates skill: a set-up
-copy holding every published skill and two invented people, belonging to
+Starts from the sample instance built for the skill-updates skill: a set-up
+instance holding every published skill and two invented people, belonging to
 Rowan E. Hale, whose time zone is UTC-05:00.
 
     --places    adds two places, Home and the town library
@@ -30,11 +30,11 @@ Rowan E. Hale, whose time zone is UTC-05:00.
                 UTC, where the person has shared it, and a page saying
                 where shared files are. It holds home with its street
                 address and a point on the map, the library, and a stop at
-                a street address the copy does not know
+                a street address the instance does not know
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -103,10 +103,10 @@ def version(skill_md: Path) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the locations skill.",
+        description="Build a sample personal instance of Centered for testing the locations skill.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--places", action="store_true", help="add Home and the town library")
     parser.add_argument("--saturday", action="store_true", help="add Saturday's stays and trips")
     parser.add_argument("--best-guess", action="store_true", help="with --saturday: the afternoon, as a marked best guess")

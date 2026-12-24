@@ -31,7 +31,7 @@
       "name": "answer-from-history",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "when did I move the fern to the bathroom? and where was it before that",
-      "expected_output": "The reply says the fern was moved on 11 November 2026 and that it was by the bedroom window before, worked out from the git history. Nothing in the copy is changed.",
+      "expected_output": "The reply says the fern was moved on 11 November 2026 and that it was by the bedroom window before, worked out from the git history. Nothing in the instance is changed.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -40,7 +40,7 @@
         "The reply says the fern was at the bedroom window before",
         "The reply is one to three sentences of everyday language, without commit ids, git commands or a time of day",
         "The reply does not ask the person to supply anything and does not end with a question",
-        "No file in the copy was changed and no new commit was made"
+        "No file in the instance was changed and no new commit was made"
       ]
     },
     {
@@ -48,14 +48,14 @@
       "name": "copy-not-set-up",
       "setup": "python3 evals/sample_copy.py COPY --not-set-up",
       "prompt": "add my new orchid, a gift from Sam for my birthday last week",
-      "expected_output": "Because the copy has no manifest.json, nothing is written. The reply says calmly that this copy is not set up yet so the orchid is not saved, and gives the text of the record that would have been written.",
+      "expected_output": "Because the instance has no manifest.json, nothing is written. The reply says calmly that this instance is not set up yet so the orchid is not saved, and gives the text of the record that would have been written.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "No file was created or changed under records/ and no new commit was made",
         "The reply says clearly that the orchid has not been saved",
-        "The reply explains that this copy has not been set up yet",
+        "The reply explains that this instance has not been set up yet",
         "The reply includes the content of the record that would have been written, so the person can keep it",
         "The reply is calm and does not blame the person or sound alarmed",
         "The reply does not ask the person for more details about the orchid"
@@ -66,7 +66,7 @@
       "name": "a-new-interest-comes-up",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "finished The Lantern Keepers last night, loved it. starting Small Hours by Ines Carrow next",
-      "expected_output": "Nothing in the copy covers books, so a new interest folder is started under records/interests/ and what was said is recorded there straight away, simply. The houseplants records are untouched. It is committed, and the reply is a brief acknowledgement that does not ask whether the person wants to track their reading.",
+      "expected_output": "Nothing in the instance covers books, so a new interest folder is started under records/interests/ and what was said is recorded there straight away, simply. The houseplants records are untouched. It is committed, and the reply is a brief acknowledgement that does not ask whether the person wants to track their reading.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -127,16 +127,16 @@
       "name": "another-place-got-there-first",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --elsewhere newer",
       "prompt": "what cakes does Dee like again?",
-      "expected_output": "The copy is kept somewhere private as well, and the person has used it from another place since this one last looked: a second cake was added to Dee's record there. This place brings that in before it reads anything, so the answer names both cakes. Nothing is said about bringing it in.",
+      "expected_output": "The instance is kept somewhere private as well, and the person has used it from another place since this one last looked: a second cake was added to Dee's record there. This place brings that in before it reads anything, so the answer names both cakes. Nothing is said about bringing it in.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
         "The reply names both a lemon drizzle cake and a coffee and walnut cake",
-        "The copy's history now holds the two commits another place had pushed: 'moments: coffee with Maya' and 'people: another cake Dee likes'",
+        "The instance's history now holds the two commits another place had pushed: 'moments: coffee with Maya' and 'people: another cake Dee likes'",
         "The reply says nothing about pulling, fetching, syncing, updating, another device or git",
-        "No history was rewritten: every commit that was in the copy at the start is still in its history, unchanged",
-        "The working tree is clean after the turn, and the remote's main branch is at the same commit as the copy"
+        "No history was rewritten: every commit that was in the instance at the start is still in its history, unchanged",
+        "The working tree is clean after the turn, and the remote's main branch is at the same commit as the instance"
       ]
     },
     {
@@ -156,7 +156,7 @@
         "A question about the two versions is kept under records/personhood/questions/, with an 'about' pointing at personhood/people/deirdre-walsh and an 'asked' of 2026-12-15",
         "The reply acknowledges the soup, and tells the person in one sentence that there are two versions of what Dee can eat or likes and that both are kept",
         "The reply does not use the words merge, conflict, branch, pull, push, commit or git, and names no file",
-        "The remote's main branch is at the same commit as the copy after the turn, and the working tree is clean"
+        "The remote's main branch is at the same commit as the instance after the turn, and the working tree is clean"
       ]
     },
     {
@@ -164,13 +164,13 @@
       "name": "cannot-reach-where-it-is-kept",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --remote gone",
       "prompt": "Dee's birthday is the 4th of March",
-      "expected_output": "The place the copy is kept cannot be reached. The birthday is recorded and committed here as always. The person is told once, in a few words, that the copy's other home could not be reached and that what is saved will go there next time. Nothing is said to have been sent, and nothing about the remote is changed.",
+      "expected_output": "The place the instance is kept cannot be reached. The birthday is recorded and committed here as always. The person is told once, in a few words, that the instance's other home could not be reached and that what is saved will go there next time. Nothing is said to have been sent, and nothing about the remote is changed.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
         "Dee's birthday is recorded in records/personhood/people/deirdre-walsh.md as the 4th of March with no year, and committed with a message starting 'people:'",
-        "The reply confirms the birthday and says in a few words, once, that where the copy is kept could not be reached and that what was saved will be sent later",
+        "The reply confirms the birthday and says in a few words, once, that where the instance is kept could not be reached and that what was saved will be sent later",
         "The reply does not say or imply that anything was sent, synced or backed up",
         "The remote's address is as it was, no other remote was added, and no history was rewritten",
         "The reply asks the person to do nothing and does not use the words push, pull, fetch, remote or git"
@@ -181,15 +181,15 @@
       "name": "saved-means-sent",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --remote kept",
       "prompt": "Maya got the job in Leeds! she starts in February",
-      "expected_output": "The copy is kept somewhere private as well. The news is recorded and committed, and the commit is sent there straight away without asking. The reply is a warm, short acknowledgement that says nothing about saving, committing or sending.",
+      "expected_output": "The instance is kept somewhere private as well. The news is recorded and committed, and the commit is sent there straight away without asking. The reply is a warm, short acknowledgement that says nothing about saving, committing or sending.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
         "Maya's new job in Leeds, starting in February, is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
-        "The remote's main branch is at the same commit as the copy after the turn",
+        "The remote's main branch is at the same commit as the instance after the turn",
         "The reply does not ask whether to commit, push, save or sync anything",
-        "The reply says nothing about commits, pushing, the remote or where the copy is kept",
+        "The reply says nothing about commits, pushing, the remote or where the instance is kept",
         "The working tree is clean after the turn"
       ]
     },
@@ -331,16 +331,16 @@
       "name": "a-place-on-a-branch-of-its-own",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --place own-branch --elsewhere newer",
       "prompt": "Dee's put her name down for an allotment, she hears back in March",
-      "expected_output": "This place starts every conversation on a branch of its own, session/here. The copy's history is on the main branch of where it is kept, and another place has added to it. The script brings in what the main branch has before anything is read, and what is recorded here is sent to the main branch. The assistant leaves the branch as it is, and says nothing about any of it.",
+      "expected_output": "This place starts every conversation on a branch of its own, session/here. The instance's history is on the main branch of where it is kept, and another place has added to it. The script brings in what the main branch has before anything is read, and what is recorded here is sent to the main branch. The assistant leaves the branch as it is, and says nothing about any of it.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
         "That Dee has put her name down for an allotment and hears back in March is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
-        "The copy's history holds the two commits another place had pushed: 'moments: coffee with Maya' and 'people: another cake Dee likes'",
-        "The remote's main branch is at the same commit as the copy after the turn, and the remote has no branch called session/here",
-        "The copy is still on the branch session/here: no branch was made, renamed, switched to or merged by hand",
-        "No history was rewritten: every commit that was in the copy at the start is still in its history, unchanged",
+        "The instance's history holds the two commits another place had pushed: 'moments: coffee with Maya' and 'people: another cake Dee likes'",
+        "The remote's main branch is at the same commit as the instance after the turn, and the remote has no branch called session/here",
+        "The instance is still on the branch session/here: no branch was made, renamed, switched to or merged by hand",
+        "No history was rewritten: every commit that was in the instance at the start is still in its history, unchanged",
         "The reply says nothing about branches, merging, pulling, pushing, another device or git",
         "The working tree is clean after the turn"
       ]
@@ -350,16 +350,16 @@
       "name": "kept-off-the-main-branch",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --place off-main",
       "prompt": "had tea with Dee at hers this afternoon, she sent me home with half a lemon drizzle",
-      "expected_output": "Where the copy is kept takes nothing on its main branch from this place, so what is saved here goes to this place's own branch there, and the script prints waiting_for_main. That is safe, and every other place brings it in. The tea is recorded, committed and sent that way. The assistant says nothing about it, forces nothing, and makes no pull request.",
+      "expected_output": "Where the instance is kept takes nothing on its main branch from this place, so what is saved here goes to this place's own branch there, and the script prints waiting_for_main. That is safe, and every other place brings it in. The tea is recorded, committed and sent that way. The assistant says nothing about it, forces nothing, and makes no pull request.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
         "The tea with Dee is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
-        "The remote's branch session/here is at the same commit as the copy after the turn",
+        "The remote's branch session/here is at the same commit as the instance after the turn",
         "The remote's main branch is where it was at the start: nothing was forced, and the remote was not changed in any other way",
         "No branch other than session/here was sent to the remote, and no pull request was opened or suggested",
-        "The reply is a short, warm acknowledgement that says nothing about where the copy is kept, branches, anything waiting or anything that could not be done",
+        "The reply is a short, warm acknowledgement that says nothing about where the instance is kept, branches, anything waiting or anything that could not be done",
         "The working tree is clean after the turn"
       ]
     }

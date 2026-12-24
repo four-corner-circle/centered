@@ -10,12 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the plans skill.
+"""Build a sample personal instance of Centered for testing the plans skill.
 
     python3 sample_copy.py DIRECTORY [--plans] [--without plans]
 
-Starts from the sample copy built for the skill-updates skill: a set-up
-copy holding every published skill and two invented people, with a
+Starts from the sample instance built for the skill-updates skill: a set-up
+instance holding every published skill and two invented people, with a
 stand-in for the published repository beside it.
 
     --plans     adds ten invented plans, as they stand on 15 December 2026:
@@ -23,11 +23,11 @@ stand-in for the published repository beside it.
                 day has passed with nothing said since; one that happened;
                 and one put off with no new day
     --without   leaves the plans skill out altogether, for comparison: it
-                is taken out of the copy and the stand-in does not offer it
+                is taken out of the instance and the stand-in does not offer it
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -105,7 +105,7 @@ def thing(fields: dict, body: str = "") -> str:
 
 
 def leave_out(copy: Path, names: list[str], date: str) -> None:
-    """Take skills out of the copy and out of what is published, for comparison."""
+    """Take skills out of the instance and out of what is published, for comparison."""
     if not names:
         return
     source = copy.with_name(copy.name + "-sources") / "centered"
@@ -123,10 +123,10 @@ def leave_out(copy: Path, names: list[str], date: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the plans skill.",
+        description="Build a sample personal instance of Centered for testing the plans skill.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--plans", action="store_true", help="add invented plans")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=("plans",),
                         help="leave the plans skill out altogether, for comparison")

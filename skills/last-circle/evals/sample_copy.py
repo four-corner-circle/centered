@@ -10,12 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the last-circle skill.
+"""Build a sample personal instance of Centered for testing the last-circle skill.
 
     python3 sample_copy.py DIRECTORY [--asked | --habit] [--now HH:MM]
 
-Starts from the sample copy built for the skill-updates skill: a set-up
-copy holding every published skill and two invented people, belonging to
+Starts from the sample instance built for the skill-updates skill: a set-up
+instance holding every published skill and two invented people, belonging to
 Rowan E. Hale, with America/Panama (UTC-05:00 all year) kept as their time
 zone. It adds today, counted back from the clock in that zone to the
 quarter hour, so that a Last Circle can be tried whenever it runs late
@@ -48,11 +48,11 @@ an afternoon on the budget summary, a task of the grant under way.
            time: there is no budget summary, and no afternoon on it
 
     --now HH:MM  build as if it were that time today, to try the builder.
-                 Anyone using the copy still sees the machine's clock.
+                 Anyone using the instance still sees the machine's clock.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 it is
 before 15:00 in that zone, when the day would have started before five.
@@ -209,10 +209,10 @@ def asked(copy: Path, now: datetime.datetime, base: datetime.datetime) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the last-circle skill.",
+        description="Build a sample personal instance of Centered for testing the last-circle skill.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 too early in the day.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--asked", action="store_true", help="a Last Circle's first reply was just given")
     group.add_argument("--habit", action="store_true", help="only the walk filled that time on the days before")

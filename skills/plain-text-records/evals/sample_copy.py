@@ -10,12 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a small sample Centered copy for testing the plain-text-records skill.
+"""Build a small sample Centered instance for testing the plain-text-records skill.
 
-The copy is a git repository with a few weeks of history about an invented
+The instance is a git repository with a few weeks of history about an invented
 person's houseplants. Everything in it is made up.
 
-    python3 sample_copy.py DIRECTORY              a set-up personal copy
+    python3 sample_copy.py DIRECTORY              a set-up personal instance
     python3 sample_copy.py DIRECTORY --not-set-up the same, without manifest.json
     python3 sample_copy.py DIRECTORY --platform-lines
                                                   also write DIRECTORY-platform.md,
@@ -166,14 +166,14 @@ def git(root: Path, *args: str, date: str | None = None) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample Centered copy, with invented data, for testing.",
+        description="Build a sample Centered instance, with invented data, for testing.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 git failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument(
         "--not-set-up",
         action="store_true",
-        help="leave out manifest.json, as in a copy that has not been set up",
+        help="leave out manifest.json, as in an instance that has not been set up",
     )
     parser.add_argument(
         "--shipped-samples",
@@ -183,7 +183,7 @@ def main() -> int:
     parser.add_argument(
         "--platform-lines",
         action="store_true",
-        help="write an invented platform beside the copy, one that adds lines to commits",
+        help="write an invented platform beside the instance, one that adds lines to commits",
     )
     args = parser.parse_args()
 

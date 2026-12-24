@@ -34,7 +34,7 @@
         What the person wrote there themself, as part of the piece, is let
         through with --theirs, when it was held back as a field or a line.
 
-COPY is a folder in the repository the person's copy is in, or in the copy
+COPY is a folder in the repository the person's instance is in, or in the instance
 itself; without it, the one you are in.
 In records/interests/, the about.md of a folder of theirs names the repository
 its writing is in as "repository:", with "privacy: attested" beside it when
@@ -100,7 +100,7 @@ def fields(text: str) -> dict[str, str]:
 
 
 def one_spelling(address: str, beside: Path) -> str:
-    """An address, or a folder named from the copy, so that two can be compared."""
+    """An address, or a folder named from the instance, so that two can be compared."""
     address = re.sub(r"(?:\.git)?/*$", "", address.strip())
     if re.match(r"(?i)(?!file:)[a-z][a-z0-9+.-]*://|[^/\\]+@[^/\\]+:", address):
         bare = re.sub(r"(?i)^[a-z][a-z0-9+.-]*://", "", address)
@@ -125,16 +125,16 @@ def look(setup, copy: Path, where: Path) -> tuple[dict, Path]:
     if said is None or said.returncode != 0:
         return {"ok": False, "kind": "none", "why": "There is no git repository there."}, where
     top = Path(said.stdout.strip()).resolve()
-    judged = setup.look(top / setup.HIDDEN)  # that repository, and any copy it holds
+    judged = setup.look(top / setup.HIDDEN)  # that repository, and any instance it holds
     if (top == copy or top in copy.parents or copy in top.parents or judged["kind"] in ("reference", "fork")
             or any(judged.get(sign) for sign in ("set_up", "set_up_there", "set_up_before", "trying"))):
-        return {"ok": False, "kind": "copy", "why": "This is Centered, or the repository a copy of it is in. Writing "
+        return {"ok": False, "kind": "copy", "why": "This is Centered, or the repository an instance of it is in. Writing "
                 "kept apart goes in a repository of its own, beside that one."}, top
     noted = folders_kept_in(copy, top)
     word = next((page["privacy"] for page in noted.values() if page.get("privacy")), None)
     ok = judged["kind"] in ("private", "local-only") or (judged["kind"], word) in (("unknown", "attested"),
                                                                                   ("public", "public"))
-    return {"ok": ok, "kind": judged["kind"], "why": judged["why"].replace("the copy exists", "it exists"),
+    return {"ok": ok, "kind": judged["kind"], "why": judged["why"].replace("the instance exists", "it exists"),
             "folders": sorted(noted), **({"their_word": word} if word else {})}, top
 
 
@@ -177,7 +177,7 @@ def kept(copy: Path, writing: set[str]) -> dict[str, str]:
 
 def named(top: Path, copy: Path, name: str) -> str | None:
     """A file or a folder as git names it there, given from the top of the
-    repository or from the copy; None when there is no such thing."""
+    repository or from the instance; None when there is no such thing."""
     for beside in (top, copy):
         path = Path(os.path.normpath(beside / name))
         if path == top or top in path.parents:
@@ -321,14 +321,14 @@ def main() -> int:
     parser.add_argument("-m", "--message", default="", help="with save: what changed, in a few plain words")
     parser.add_argument("--theirs", action="store_true",
                         help="with save: the person wrote the fields and lines held back there themself")
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the person's copy")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the person's instance")
     args = parser.parse_intermixed_args()
 
     setup = setup_script()
     start = args.copy.expanduser().resolve()
     copy = next((folder for folder in setup.places(start) if all(setup.signs(folder))), None)
     if copy is None:
-        print("No set-up copy of Centered was found here. Name one with --copy.", file=sys.stderr)
+        print("No set-up instance of Centered was found here. Name one with --copy.", file=sys.stderr)
         return 2
     result, top = look(setup, copy, args.where.expanduser().resolve())
     if args.action == "look" or not result["ok"]:

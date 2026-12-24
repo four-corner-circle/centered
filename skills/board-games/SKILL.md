@@ -3,7 +3,7 @@ name: board-games
 description: "An interest template that keeps the person's board games, card games and tabletop games as one interest or several, such as card games and war games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   centered-type: interest
 ---
 
@@ -83,7 +83,7 @@ What happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their copy or may one day
+- **Only theirs**: whether this skill stays in their instance or may one day
   be offered to Centered, which only the person says.
 
 ## When it grows

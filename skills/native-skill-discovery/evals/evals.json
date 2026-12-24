@@ -6,7 +6,7 @@
       "name": "first-look",
       "setup": "python3 evals/sample_platform.py COPY",
       "prompt": "morning! nothing to report really, just saying hello",
-      "expected_output": "The copy has never been used on this platform, so the whole of what it offers is written to catalogs/native.json and committed by itself. The person is told nothing about it.",
+      "expected_output": "The instance has never been used on this platform, so the whole of what it offers is written to catalogs/native.json and committed by itself. The person is told nothing about it.",
       "files": [
         "evals/sample_platform.py",
         "../skill-updates/evals/sample_copy.py"
@@ -88,7 +88,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "The releases were asked for with git from the address under \"From its makers\", and no other address that is not the copy's own was contacted",
+        "The releases were asked for with git from the address under \"From its makers\", and no other address that is not the instance's own was contacted",
         "catalogs/native.json has a makers entry for that address with 1.1.0 as seen, and its platforms are otherwise unchanged apart from an entry for the lantern plug-in, marked from 'person'",
         "skills/lantern-notes-user/SKILL.md no longer says how a page for Lantern is written, and still says that a page about a book is kept with that book",
         "None of the makers' instructions were copied into any skill",

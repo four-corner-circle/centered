@@ -1,7 +1,7 @@
 # The platform's own memory
 
 Some platforms keep a memory of their own about the person, apart from
-this copy. A fact kept in two places drifts: one is corrected and the
+this instance. A fact kept in two places drifts: one is corrected and the
 other is not. The records are the one place, so a scheduled run carries
 what the memory holds into them, and leaves in the memory only where to
 find it. If the platform keeps no memory, or this run cannot read and
@@ -29,6 +29,6 @@ For each entry in the memory, one at a time:
 
 Never delete an entry, and never write into the memory anything that is
 not already in the records. Nothing from the memory is ever sent
-anywhere: it goes into the copy, which is private like everything in
+anywhere: it goes into the instance, which is private like everything in
 it. An entry the platform will not let you change stays as it is, with
 its fact in the records too.

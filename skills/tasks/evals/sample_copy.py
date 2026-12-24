@@ -10,15 +10,15 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the tasks skills.
+"""Build a sample personal instance of Centered for testing the tasks skills.
 
     python3 sample_copy.py DIRECTORY [--tasks] [--states] [--marks]
                            [--with SKILL] [--without SKILL] [--own-copy] [--own]
     python3 sample_copy.py DIRECTORY --plugin [--tasks] [--states] [--marks]
                            [--own-copy] [--own]
 
-Starts from the sample copy built for the skill-updates skill: a set-up
-copy holding every published skill and two invented people, with a
+Starts from the sample instance built for the skill-updates skill: a set-up
+instance holding every published skill and two invented people, with a
 stand-in for the published repository beside it.
 
     --tasks     adds ten invented tasks still open and one that is done
@@ -34,7 +34,7 @@ stand-in for the published repository beside it.
                 (projects, task-steps, task-rhythms): adds a few invented
                 records in its shape. May be given more than once.
     --without   leaves a skill out altogether, for comparison: it is taken
-                out of the copy and the stand-in does not offer it. What
+                out of the instance and the stand-in does not offer it. What
                 its invented records say is kept in plain words instead,
                 the way it would be without that skill. Without tasks, the
                 other three go too. May be given more than once.
@@ -45,17 +45,17 @@ stand-in for the published repository beside it.
                 that adds to tasks and to projects, and has something to
                 do after a change. Its description does not say so; only
                 its instructions do.
-    --plugin    Centered is installed as a plugin, and the copy holds only
+    --plugin    Centered is installed as a plugin, and the instance holds only
                 the person's own files: the sample built for skill-updates
                 with --plugin --unchanged, with tasks added to the person's
                 list as it is first wanted. Its skills of the person's own
                 are made by the plugin's scripts, and everything is pushed
-                to the copy's remote. Beside a plugin, task-diary-user adds
+                to the instance's remote. Beside a plugin, task-diary-user adds
                 to tasks alone, as projects is not on the list.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -167,7 +167,7 @@ def thing(fields: dict, body: str = "") -> str:
 
 
 def published(name: str) -> Path:
-    """Where a published skill's SKILL.md is: in the copy, or in the plugin."""
+    """Where a published skill's SKILL.md is: in the instance, or in the plugin."""
     return PUBLISHED / name / "SKILL.md"
 
 
@@ -288,11 +288,11 @@ def add_extras(copy: Path, here: set[str], skill_lines) -> None:
 
 
 ARGS = argparse.Namespace(extra=[], without=[], states=False, marks=False)
-PUBLISHED = Path("skills")  # where the published skills are: the copy's skills folder, or the plugin's
+PUBLISHED = Path("skills")  # where the published skills are: the instance's skills folder, or the plugin's
 
 
 def leave_out(copy: Path, names: list[str], date: str) -> None:
-    """Take skills out of the copy and out of what is published, for comparison."""
+    """Take skills out of the instance and out of what is published, for comparison."""
     if not names:
         return
     source = copy.with_name(copy.name + "-sources") / "centered"
@@ -311,10 +311,10 @@ def leave_out(copy: Path, names: list[str], date: str) -> None:
 def main() -> int:
     global ARGS, PUBLISHED
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the tasks skills.",
+        description="Build a sample personal instance of Centered for testing the tasks skills.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--tasks", action="store_true", help="add invented tasks")
     parser.add_argument("--states", action="store_true", help="one task started, one waiting, one paused")
     parser.add_argument("--marks", action="store_true",
@@ -328,7 +328,7 @@ def main() -> int:
     parser.add_argument("--own", action="store_true",
                         help="add an invented skill of the person's own that acts after a change")
     parser.add_argument("--plugin", action="store_true",
-                        help="Centered is installed as a plugin, and the copy holds only the person's own files")
+                        help="Centered is installed as a plugin, and the instance holds only the person's own files")
     args = ARGS = parser.parse_args()
     if args.plugin and (args.extra or args.without):
         parser.error("--plugin goes with --tasks, --states, --marks, --own-copy and --own alone")

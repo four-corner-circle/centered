@@ -10,11 +10,11 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the nudges skill.
+"""Build a sample personal instance of Centered for testing the nudges skill.
 
     sample_nudges.py DIRECTORY [options]
 
-The copy belongs to an invented person, Rowan, and "today" in the test
+The instance belongs to an invented person, Rowan, and "today" in the test
 prompts is Tuesday 15 December 2026.
 
     --quiet         Rowan kept morning walks on most days for four weeks,
@@ -56,7 +56,7 @@ prompts is Tuesday 15 December 2026.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -208,10 +208,10 @@ def append(path: Path, row: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the nudges skill.",
+        description="Build a sample personal instance of Centered for testing the nudges skill.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--quiet", action="store_true", help="morning walks were kept for four weeks, then stopped")
     parser.add_argument("--kept", action="store_true", help="with --quiet: a nudge back to the walks is being kept")
     parser.add_argument("--said", metavar="DAY", action="append", default=[], help="with --kept: the nudge was said on this day")

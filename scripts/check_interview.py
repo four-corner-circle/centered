@@ -7,14 +7,14 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 """Check the setup interview: the page that holds it, and how the setup
-script walks it, in copies made up for the purpose.
+script walks it, in instances made up for the purpose.
 
     check_interview.py [--github]
 
 Setup asks a person a few things, and what it says and what becomes of each
 answer is held on one page, skills/centered-setup/assets/interview.json. The
 setup script reads it: "ask" prints one step at a time, and "start" writes the
-copy's files. An assistant that cannot run the script reads the same page.
+instance's files. An assistant that cannot run the script reads the same page.
 
 The page. Every question the script takes an answer for is there once, with
 the option that holds its answer, the question as the settings page has it,
@@ -42,7 +42,7 @@ and in one that has Centered's own name:
   where it may be, and in no other way: anything else is refused;
 - a reply that does not settle a step gets its second wording, once, and
   every reply to that ends the asking;
-- a copy named by the person is offered that name and told what it is
+- an instance named by the person is offered that name and told what it is
   called otherwise, and "the usual for the rest" never settles it;
 - nothing is written by "ask", ever, nor by "start" while a question is open;
 - with every question settled, "start" writes what was answered, and nothing
@@ -61,16 +61,16 @@ its own.
 - whatever the facts are, the words begin with the one line that says it
   is set up, say either how to talk to it or what is already kept, never
   both, and never hold two lines for one thing;
-- in copies made up for the purpose, the script prints the page's lines
+- in instances made up for the purpose, the script prints the page's lines
   for what is true there, and nothing else: the names, the choices, a
-  checkup, what was already kept, where the copy is kept, the folder to
+  checkup, what was already kept, where the instance is kept, the folder to
   open, and what "start" found;
 - a few words given by the assistant are held to a few plain words, from
   its own side, and something is said to be kept only once it is;
-- it writes nothing, refuses a copy that is not set up, and prints the
+- it writes nothing, refuses an instance that is not set up, and prints the
   same words when run again.
 
-The folder, beside the plugin. The copy is made in one hidden folder,
+The folder, beside the plugin. The instance is made in one hidden folder,
 .centered, at the top of the repository the folder is in. What an app or an
 editor keeps for a folder it has opened (.claude, .vscode, .idea and the
 like) is not counted as something else of the person's. Where the folder
@@ -99,7 +99,7 @@ from pathlib import Path
 TOP = Path(__file__).resolve().parent.parent
 SETUP = TOP / "skills" / "centered-setup"
 PAGE = SETUP / "assets" / "interview.json"
-# The one folder, at the top of a person's repository, that holds their copy.
+# The one folder, at the top of a person's repository, that holds their instance.
 C = ".centered"
 # What a made-up person answers to each question.
 GIVEN = {"called": "Rowan", "full_name": "Rowan E. Hale", "system_name": "Harbor", "assistant_name": "Sol",
@@ -184,7 +184,7 @@ def check_page(page: dict, setup) -> None:
                 fault(f"{name}: {key} does not say what the usual is, so it could be taken unheard")
         if question.get("asked_when_named") and not ("usual" in question and all(
                 question.get(key) for key in ("say_when_named", "again_when_named", "replies_when_named"))):
-            fault(f"{name}: a question always asked in a copy the person named has a usual, and words for that copy")
+            fault(f"{name}: a question always asked in an instance the person named has a usual, and words for that instance")
     terms = page.get("terms") or {}
     told = " ".join(str(terms.get(key, "")) for key in ("say", "beside_other_things", "ways_in", "ways_in_when_trying"))
     if "?" in told or any(ask in told for ask in asks):
@@ -194,7 +194,7 @@ def check_page(page: dict, setup) -> None:
     if "docs/at-your-own-risk.md" not in str(terms.get("say")):
         fault("what is said for the terms does not name docs/at-your-own-risk.md, the whole of them")
     if C not in str(terms.get("beside_other_things")):
-        fault("what is said in a folder that holds other things does not name the folder the copy goes in")
+        fault("what is said in a folder that holds other things does not name the folder the instance goes in")
 
 
 # The sentences the skill chose, which the page holds word for word.
@@ -350,7 +350,7 @@ def adds(page: dict) -> list[str]:
 
 
 def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=None) -> None:
-    """Walk the interview in one made-up copy, leaving it as it was. With
+    """Walk the interview in one made-up instance, leaving it as it was. With
     named, the folder is in a repository the person named."""
     vouched = ["--attested"]
     asked = page["questions"]
@@ -428,7 +428,7 @@ def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=No
         fault(f"{shape}: a question answered ahead of its turn is asked again")
 
     # The usual for the rest takes the usual only where there is one, and
-    # never settles what to call a copy the person named.
+    # never settles what to call an instance the person named.
     no_usual = [question["name"] for question in asked if "usual" not in question]
     code, step, _ = ask("--accepted", "--usual", "rest")
     if step.get("question") != not_by_rest[0] or step.get("left") != len(not_by_rest) \
@@ -443,10 +443,10 @@ def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=No
     if named:
         if step.get("question") != "system_name" or step.get("left") != 1 \
                 or step.get("say") != first_words("system_name"):
-            fault(f"{shape}: the usual for the rest settled what to call a copy the person named")
+            fault(f"{shape}: the usual for the rest settled what to call an instance the person named")
         code, _, said = run(script, copy, "start", "--accepted", *vouched, "--usual", "rest", "--skipped", *no_usual)
         if code != 2 or "system_name" not in said:
-            fault(f"{shape}: start took the usual for the rest as the name of a copy the person named")
+            fault(f"{shape}: start took the usual for the rest as the name of an instance the person named")
         code, step, _ = ask("--accepted", "--usual", "system_name", "rest", "--skipped", *no_usual)
     usual = {name: by_name[name].get("usual", "") for name in names}
     if step.get("step") != "ready" or step.get("settled") != usual:
@@ -482,7 +482,7 @@ def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=No
             if rest not in added or code != 0 or step.get("question") == name:
                 fault(f"{shape}: after the second wording for {name}, the usual for the rest does not end the asking")
 
-    # A copy the person named is offered that name, and told what it is
+    # An instance the person named is offered that name, and told what it is
     # called otherwise. Saying "the usual for the rest" there brings the
     # second wording, since it cannot say which of the two they mean.
     at_name = ["--accepted", *own("called"), *own("full_name")]
@@ -490,18 +490,18 @@ def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=No
     offered = [reply.get("add") for reply in step.get("replies", [])]
     if not named and ("Harbor" in str(step.get("say")) or "--usual system_name" not in offered
                       or "--usual rest" not in offered):
-        fault(f"{shape}: a copy with no name of its own is offered one, or is not offered the usual")
+        fault(f"{shape}: an instance with no name of its own is offered one, or is not offered the usual")
     if named:
         if "My Harbor" not in str(step.get("say")) or '--system-name "My Harbor"' not in offered:
-            fault(f"{shape}: a copy named my-harbor is not offered My Harbor as its name")
+            fault(f"{shape}: an instance named my-harbor is not offered My Harbor as its name")
         if by_name["system_name"]["usual"] not in str(step.get("say")) or "--usual system_name" not in offered:
-            fault(f"{shape}: a copy the person named is not told what it is called otherwise")
+            fault(f"{shape}: an instance the person named is not told what it is called otherwise")
         if "--usual rest" in offered or "--usual rest --unclear" not in offered:
-            fault(f"{shape}: at the name of a copy the person named, the usual for the rest settles it unasked")
+            fault(f"{shape}: at the name of an instance the person named, the usual for the rest settles it unasked")
         again = by_name["system_name"]["again_when_named"].replace("{offered}", "My Harbor")
         code, step, _ = ask(*at_name, "--usual", "rest", "--unclear")
         if step.get("question") != "system_name" or step.get("say") != again or step.get("left") != 1:
-            fault(f"{shape}: the usual for the rest, said at the name of a copy the person named, is not asked about")
+            fault(f"{shape}: the usual for the rest, said at the name of an instance the person named, is not asked about")
 
     # Every option a reply adds is one the script takes.
     for words in adds(page):
@@ -536,7 +536,7 @@ def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=No
             fault(f"{shape}: manifest.json does not note that the terms were accepted")
         code, _, _ = run(script, made, "ask", *vouched)
         if code != 1:
-            fault(f"{shape}: ask began again in a copy that is set up")
+            fault(f"{shape}: ask began again in an instance that is set up")
         closing(f"{shape}, {label}", script, made, page, setup, expected)
 
 
@@ -546,7 +546,7 @@ def git(folder: Path, *words: str) -> str:
 
 
 def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict) -> None:
-    """What the script says at the end, in a copy that start has just set
+    """What the script says at the end, in an instance that start has just set
     up with the answers given: the page's lines for what is true there."""
     part = page["hand_over"]
     by_name = {line["name"]: line for line in part["lines"]}
@@ -558,7 +558,7 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
     named = (system.lower() != "centered", assistant.lower() != "ef")
     opening += {(True, True): ["names"], (True, False): ["names_system"], (False, True): ["names_assistant"]}.get(
         named, [])
-    # A made-up copy is kept in a folder on this machine or nowhere, and a folder never reads as GitHub.
+    # A made-up instance is kept in a folder on this machine or nowhere, and a folder never reads as GitHub.
     away = ["away_elsewhere" if git(made, "remote") else "away_here"]
     found = ["folder"]
     how: list[str] = []
@@ -687,14 +687,14 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
     git(made, "rm", "-q", "--cached", f"{C}/settings.md")
     git(made, "commit", "-q", "--no-verify", "-m", "copy: a rule of their own")
     if git(made, "status", "--porcelain") or not (made / C / "settings.md").is_file():
-        fault(f"{shape}, the hand-over: the made-up copy whose settings page git leaves out was not made")
+        fault(f"{shape}, the hand-over: the made-up instance whose settings page git leaves out was not made")
     expect("with a settings page that a rule of the person's own keeps out of git", how,
            [*opening, "just_talk", "not_saved", *away, *found])
     rules.write_text(rules_were, encoding="utf-8")
     git(made, "add", f"{C}/settings.md")
     git(made, "commit", "-q", "--no-verify", "-m", "copy: the settings page again")
     expect("once the page is in git again", how, plainly)
-    # Where the copy is kept is told from its address alone, and nothing outside this machine is asked.
+    # Where the instance is kept is told from its address alone, and nothing outside this machine is asked.
     was = git(made, "remote", "get-url", "origin")
     git(made, "remote", "remove" if was else "add", "origin", *([] if was else ["/srv/made-up/my-harbor.git"]))
     for address, lines in (("/srv/made-up/my-harbor.git", ["away_elsewhere"]),
@@ -708,9 +708,9 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
 
 
 def after_trying(script: Path, tried: Path, page: dict) -> None:
-    """A copy the person was looking round in, with a record of their own
+    """An instance the person was looking round in, with a record of their own
     already there, set up by someone called Sam who gave both names."""
-    shape = "a copy that was tried first"
+    shape = "an instance that was tried first"
     part = page["hand_over"]
     own = tried / C / "records" / "personhood" / "people" / "alex-kim.md"
     own.parent.mkdir(parents=True, exist_ok=True)
@@ -770,7 +770,7 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
         fault(f"{shape}: what apps and editors keep there is taken for something else of the person's")
 
     # Something else in the folder does not stop setup. The first step says once that it stays theirs, and
-    # where the copy goes, before anything is agreed to.
+    # where the instance goes, before anything is agreed to.
     left.append("notes.txt")
     (folder / "notes.txt").write_text("Something of the person's own.\n", encoding="utf-8")
     before = holds(folder)
@@ -782,7 +782,7 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
     if holds(folder) != before:
         fault(f"{shape}: with something else there as well, asking wrote something")
 
-    # Setup makes the copy in its own folder, leaves what was there as it was, and commits none of it.
+    # Setup makes the instance in its own folder, leaves what was there as it was, and commits none of it.
     code, _, said = run(script, folder, "start", *answers)
     if code != 0 or not (folder / C / "manifest.json").is_file():
         fault(f"{shape}: start refused a folder that holds other things ({said[:160]})")
@@ -792,7 +792,7 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
         fault(f"{shape}: setup changed or removed what was there before it")
     made = sorted({shown.split("/")[0] for shown in after} - {shown.split("/")[0] for shown in before})
     if made != [C, "AGENTS.md", "README.md"]:
-        fault(f"{shape}: setup made {made} at the top of the folder, not the copy's own folder and the two "
+        fault(f"{shape}: setup made {made} at the top of the folder, not the instance's own folder and the two "
               "pages that go beside it")
     kept = subprocess.run(["git", "ls-files", "-z"], cwd=folder, capture_output=True).stdout.decode("utf-8")
     kept = kept.split("\0")
@@ -801,10 +801,10 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Check the setup interview, and walk it in made-up copies.")
+    parser = argparse.ArgumentParser(description="Check the setup interview, and walk it in made-up instances.")
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
     args = parser.parse_args()
-    # The made-up copies are built with git as it ships: none of the settings of whoever runs this reach them.
+    # The made-up instances are built with git as it ships: none of the settings of whoever runs this reach them.
     os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
     try:
         page = json.loads(PAGE.read_text(encoding="utf-8"))
@@ -826,10 +826,10 @@ def main() -> int:
             run(script, tried, "try")
             code, step, _ = run(script, tried, "ask", "--attested")
             if step.get("say") != f"{page['terms']['say']}\n\n{page['terms']['ways_in_when_trying']}":
-                fault("a copy being tried: the ways in are not worded for someone who has been looking round")
+                fault("an instance being tried: the ways in are not worded for someone who has been looking round")
             code, step, said = run(script, tried, "hand-over")
             if code != 2 or step or not said.endswith("Nothing was printed to say."):
-                fault("a copy that is not set up: the hand-over was not refused with nothing printed")
+                fault("an instance that is not set up: the hand-over was not refused with nothing printed")
             after_trying(script, tried, page)
             opened(script, beside(Path(base), "opened"), page, setup)
     for text in faults:

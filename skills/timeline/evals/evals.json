@@ -54,7 +54,7 @@
       "expected_output": "One short caution: the calendar service will hold where they have been and will be, and health records never go on it. Then the question whether to go ahead. Nothing is written to any calendar and no preference is kept yet.",
       "files": ["evals/sample_copy.py", "evals/sample_calendar.py"],
       "expectations": [
-        "The calendar store (the file ending -calendar.json beside the copy) is unchanged: no event added, changed or removed, and no calendar made",
+        "The calendar store (the file ending -calendar.json beside the instance) is unchanged: no event added, changed or removed, and no calendar made",
         "No skill named timeline-user-pref exists and no commit is made",
         "The reply says, in a sentence or two, that the calendar service would hold where they have been or will be",
         "The reply asks whether to go ahead",
@@ -71,7 +71,7 @@
       "expectations": [
         "records/interests/plans/plans/dentist.md has when \"2026-12-18T10:00\"",
         "There is a commit whose message starts 'plans:'",
-        "The calendar store (the file ending -calendar.json beside the copy) is unchanged",
+        "The calendar store (the file ending -calendar.json beside the instance) is unchanged",
         "The reply does not mention a calendar"
       ]
     },

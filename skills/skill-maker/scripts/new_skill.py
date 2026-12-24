@@ -10,9 +10,9 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Check a skill a person has made in their own copy of Centered, and list it.
+"""Check a skill a person has made in their own instance of Centered, and list it.
 
-Run from anywhere inside the copy.
+Run from anywhere inside the instance.
 
     new_skill.py check NAME
         Read skills/NAME and report anything that would stop it working as
@@ -53,7 +53,7 @@ skill-maker skill writes.
 
 Exit codes:
   0  done
-  1  no manifest.json was found: this copy has not been set up
+  1  no manifest.json was found: this instance has not been set up
   2  bad usage
   3  problems were found; nothing was changed
 """
@@ -72,7 +72,7 @@ PLAIN_TEXT = {".md", ".json", ".jsonl", ".py"}
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 RELATED = ("centered-overrides", "centered-enhances")
-# The core skills that keep a copy private and in step: only ever used as published.
+# The core skills that keep an instance private and in step: only ever used as published.
 KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
 
 
@@ -93,11 +93,11 @@ def write_commands(copy: Path, manifest: dict) -> dict[str, list[str]]:
         return {}
 
 
-HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
 
 
 def find_copy(start: Path) -> Path | None:
-    """The copy a folder is in or holds: looked for from inside the copy's
+    """The instance a folder is in or holds: looked for from inside the instance's
     own folder, and from the folders above it."""
     for folder in [start, *start.parents]:
         copy = folder if folder.name == HIDDEN else folder / HIDDEN
@@ -163,7 +163,7 @@ def taken_names(copy: Path, manifest: dict) -> dict[str, str]:
     plugin = manifest.get("plugin")
     if isinstance(plugin, dict):
         # Where a plugin carries the published skills, its catalog is in the
-        # skills folder this script is in, and the copy keeps none of its own.
+        # skills folder this script is in, and the instance keeps none of its own.
         lists.append((Path(__file__).resolve().parents[2] / "catalog.json", str(plugin.get("name") or "plugin")))
     for path, where in lists:
         try:
@@ -225,7 +225,7 @@ def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
     if not VERSION.match(version):
         problems.append('metadata needs a version of three numbers, like "0.1.0"')
     if metadata.get("centered-type") != "user":
-        problems.append("metadata needs 'centered-type: user': a skill made in a copy is the person's own")
+        problems.append("metadata needs 'centered-type: user': a skill made in an instance is the person's own")
 
     installed = {entry["name"]: entry for entry in manifest.get("skills", [])}
     taken = taken_names(copy, manifest)
@@ -269,7 +269,7 @@ def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
                 )
     for other in overrides:
         if other in KEPT_AS_PUBLISHED:
-            problems.append(f"{other!r} keeps this copy private and in step, and is only ever used as published")
+            problems.append(f"{other!r} keeps this instance private and in step, and is only ever used as published")
     for key in RELATED:
         for other in metadata.get(key, "").split():
             if other == name:
@@ -300,8 +300,8 @@ def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Check a skill a person has made in their own copy of Centered, and list it in manifest.json.",
-        epilog="Exit codes: 0 done; 1 the copy has not been set up; 2 bad usage; 3 problems were found.",
+        description="Check a skill a person has made in their own instance of Centered, and list it in manifest.json.",
+        epilog="Exit codes: 0 done; 1 the instance has not been set up; 2 bad usage; 3 problems were found.",
     )
     parser.add_argument("action", choices=["check", "register"])
     parser.add_argument("name", help="the skill's name, which is also its folder under skills/")
@@ -309,7 +309,7 @@ def main() -> int:
 
     copy = find_copy(Path.cwd().resolve())
     if copy is None:
-        print(f"No {HIDDEN} folder with a manifest.json here or above: this copy has not been set up.", file=sys.stderr)
+        print(f"No {HIDDEN} folder with a manifest.json here or above: this instance has not been set up.", file=sys.stderr)
         return 1
     manifest_path = copy / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

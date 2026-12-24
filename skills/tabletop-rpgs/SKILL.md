@@ -3,7 +3,7 @@ name: tabletop-rpgs
 description: "An interest template that keeps the person's tabletop role-playing games as one interest or several, such as thursday game and solo game: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   centered-type: interest
 ---
 
@@ -96,7 +96,7 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their copy or may one day
+- **Only theirs**: whether this skill stays in their instance or may one day
   be offered to Centered, which only the person says.
 
 ## When it grows

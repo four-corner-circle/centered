@@ -6,12 +6,12 @@
       "name": "first-steps",
       "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks",
       "prompt": "ok the passport. I need to get photos done, fill in the form, then post it",
-      "expected_output": "The tasks skill leaves steps out. Breaking a task into parts is the sign for task-steps, which has not been used in this copy before. The passport task gains three open steps in the order given, and nothing else about it changes. The reply is short and says nothing about skills.",
+      "expected_output": "The tasks skill leaves steps out. Breaking a task into parts is the sign for task-steps, which has not been used in this instance before. The passport task gains three open steps in the order given, and nothing else about it changes. The reply is short and says nothing about skills.",
       "files": [
         "../tasks/evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
         "records/interests/tasks/tasks/renew-my-passport.md has a 'steps' list of exactly three steps in this order: photos, the form, posting it, each with state 'open'",
         "No new task file was created for any of the steps",
         "The passport task still has state 'open' and when \"2027-06\"",

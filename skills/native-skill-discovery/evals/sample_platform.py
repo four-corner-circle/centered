@@ -10,20 +10,20 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing native-skill-discovery.
+"""Build a sample personal instance of Centered for testing native-skill-discovery.
 
     python3 sample_platform.py DIRECTORY [--noted] [--changed] [--makers]
 
-Uses the sample copy built for the skill-updates skill (a set-up copy
+Uses the sample instance built for the skill-updates skill (a set-up instance
 holding this repository's skills and two invented people).
 
-Beside the copy it writes DIRECTORY-platform.md, which stands in for what
+Beside the instance it writes DIRECTORY-platform.md, which stands in for what
 an invented platform, "Example Desktop App", shows the assistant during a
 test: two built-in skills, four plain tools, and two connectors and a
 plug-in that the person or their workplace added. A test never looks at
 the real platform it runs on.
 
-    --noted     the copy already holds catalogs/native.json, written on a
+    --noted     the instance already holds catalogs/native.json, written on a
                 first look at the whole of that platform
     --changed   today the platform shows one new built-in skill
                 ("reminders") and does not show its web search tool
@@ -35,7 +35,7 @@ the real platform it runs on.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -183,10 +183,10 @@ def makers(copy: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing native-skill-discovery.",
+        description="Build a sample personal instance of Centered for testing native-skill-discovery.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--noted", action="store_true", help="the platform has been looked at once already")
     parser.add_argument("--changed", action="store_true", help="the platform shows something new today")
     parser.add_argument("--makers", action="store_true",

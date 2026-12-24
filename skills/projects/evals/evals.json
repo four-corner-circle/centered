@@ -6,12 +6,12 @@
       "name": "a-project-starts",
       "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks",
       "prompt": "right, finally doing the spare room so mum can stay over. need to paint the walls and buy a bed frame, and the curtains are part of it too",
-      "expected_output": "Several tasks spoken of as one piece of work is the sign for projects, which has not been used in this copy before. A project for the spare room is created, two new tasks belong to it, and the curtains task that already existed joins it. No other task is gathered in. The reply does not repeat 'finally' and says nothing about skills.",
+      "expected_output": "Several tasks spoken of as one piece of work is the sign for projects, which has not been used in this instance before. A project for the spare room is created, two new tasks belong to it, and the curtains task that already existed joins it. No other task is gathered in. The reply does not repeat 'finally' and says nothing about skills.",
       "files": [
         "../tasks/evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
         "A project for the spare room exists under records/interests/projects/projects/ with state 'open'",
         "New tasks for painting the walls and buying a bed frame exist, each with state 'open' and 'project' linking to that project",
         "put-up-curtains-in-the-spare-room.md now has 'project' linking to that project, and no second curtains task was created",
@@ -84,7 +84,7 @@
       "name": "a-skill-that-adds-to-projects",
       "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects --own",
       "prompt": "spare room's done!",
-      "expected_output": "The spare room project is set to done, and its unfinished tasks stay as they are. The copy also holds task-diary-user, a skill of the person's own that adds to tasks and projects and says, in its instructions only, to add a diary line after a project is finished. After the project is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply says in a few words that some tasks are still there, and nothing about the diary or about skills.",
+      "expected_output": "The spare room project is set to done, and its unfinished tasks stay as they are. The instance also holds task-diary-user, a skill of the person's own that adds to tasks and projects and says, in its instructions only, to add a diary line after a project is finished. After the project is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply says in a few words that some tasks are still there, and nothing about the diary or about skills.",
       "files": [
         "../tasks/evals/sample_copy.py"
       ],

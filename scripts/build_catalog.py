@@ -27,8 +27,8 @@ else.
 
 It also keeps the kinds of skill in step. A skill overrides only skills of
 a kind below its own, and enhances only those or skills of its own kind,
-in the order docs/skills.md gives. Every script that lists the kinds a
-copy takes in lists the same ones as this script, so that a kind added
+in the order docs/skills.md gives. Every script that lists the kinds an
+instance takes in lists the same ones as this script, so that a kind added
 here is taken in, kept read-only and labelled like the others.
 
 It writes the list of skills that the plugin's entry in
@@ -71,11 +71,11 @@ CATALOG_VERSION = "1"
 # line where a script may fall back to it.
 MACHINE_CLOCK = re.compile(r"\b(?:date|datetime)\.(?:today|now)\(\s*\)|\btime\.localtime\(\s*\)")
 NO_TIME_ZONE = "# no time zone kept"
-# A path that reaches a skill through the copy's skills folder by name.
+# A path that reaches a skill through the instance's skills folder by name.
 THROUGH_COPY = re.compile(r'/\s*"skills"\s*/\s*"([a-z0-9-]+)"')
 # A path to a skill's scripts, as a script finds another skill's beside it.
 SKILL_SCRIPTS = re.compile(r'"([a-z0-9-]+)"\s*/\s*"scripts"')
-# A skill's script named from the copy's top folder, and a script named as a
+# A skill's script named from the instance's top folder, and a script named as a
 # skill names it: from its own folder, or another skill's from beside it.
 FROM_THE_TOP = re.compile(r"(?<![\w./-])skills/([a-z0-9-]+)/scripts/")
 NAMED_SCRIPT = re.compile(r"(?<![\w./-])((?:\.\./[a-z0-9-]+/)?scripts/[A-Za-z0-9_.-]+\.py)")
@@ -107,7 +107,7 @@ SEMVER_RE = re.compile(
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
     r"(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$"
 )
-# Pages at the top of the repository that a personal copy receives by update.
+# Pages at the top of the repository that a personal instance receives by update.
 PAGES = ("AGENTS.md", "CLAUDE.md")
 # The published kinds that join a person's list beside the plugin only when
 # one is wanted. The plugin's entry in its marketplace names the skills of
@@ -366,7 +366,7 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
 
     # A script takes today's date where the person is, by the time zone on
     # their settings page. The machine's clock may be set to another zone,
-    # so it is only the fallback for a copy with none kept, and says so.
+    # so it is only the fallback for an instance with none kept, and says so.
     for path in files:
         shown = path.relative_to(skill_dir).as_posix()
         if not (shown.startswith("scripts/") and path.suffix == ".py"):
@@ -378,16 +378,16 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
                     f"go by time_zone on the settings page, as docs/skills.md says under Scripts"
                 )
             # Centered's skills sit side by side, and a published one is not
-            # always kept in the copy, so a script finds another from its own folder.
+            # always kept in the instance, so a script finds another from its own folder.
             found = THROUGH_COPY.search(line)
             if found:
                 problems.append(
-                    f"{shown}, line {number}: it reaches {found.group(1)} through the copy's skills folder; "
+                    f"{shown}, line {number}: it reaches {found.group(1)} through the instance's skills folder; "
                     f"find it from this script's own folder, as docs/skills.md says under Scripts"
                 )
 
     # A skill names its files from its own folder, as the Agent Skills
-    # standard does: a skill is not always kept in the person's copy.
+    # standard does: a skill is not always kept in the person's instance.
     for path in files:
         shown = path.relative_to(skill_dir).as_posix()
         if shown.startswith("evals/") or path.suffix not in (".md", ".py"):
@@ -396,7 +396,7 @@ def read_skill(skill_dir: Path, root: Path) -> tuple[dict | None, list[str]]:
             found = FROM_THE_TOP.search(line)
             if found:
                 problems.append(
-                    f"{shown}, line {number}: it names a script of {found.group(1)} from the copy's top folder; "
+                    f"{shown}, line {number}: it names a script of {found.group(1)} from the instance's top folder; "
                     f"name it from this skill's own folder, as docs/skills.md says under Writing the instructions"
                 )
             if path.suffix == ".md":
@@ -578,7 +578,7 @@ def main() -> int:
     if faults:
         return 1
 
-    # Offers from people's copies that have become part of a skill. A copy
+    # Offers from people's instances that have become part of a skill. An instance
     # that finds its own offer here puts its own version of the skill away.
     taken_path = skills_dir / "taken-in.json"
     if taken_path.is_file():

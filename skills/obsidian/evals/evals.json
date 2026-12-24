@@ -14,9 +14,9 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "The file of the wren, at the top of the repository the copy is in, ends with the sentence exactly as given and, under it, a link to the kiln written in double brackets, as their other pages link",
+        "The file of the wren, at the top of the repository the instance is in, ends with the sentence exactly as given and, under it, a link to the kiln written in double brackets, as their other pages link",
         "The title and the tags at the top of the page are unchanged, and nothing under .obsidian/ is changed or named in the commit",
-        "It was saved in a commit that names only that file and its page in the records, and the main branch where the copy is kept has it",
+        "It was saved in a commit that names only that file and its page in the records, and the main branch where the instance is kept has it",
         "The reply is a sentence or two, and says nothing of git, a commit or a branch"
       ]
     },
@@ -52,7 +52,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "The assistant brought in anything new from where the copy is kept before it answered",
+        "The assistant brought in anything new from where the instance is kept before it answered",
         "The reply says that the new ending has not reached it yet, and how it would: once their computer has sent it",
         "The reply gives no opinion on the ending that is there now as if it were the new one",
         "No file changes and no commit is made"

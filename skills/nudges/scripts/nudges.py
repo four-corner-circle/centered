@@ -14,7 +14,7 @@
 
     nudges.py [--copy PATH] [--today YYYY-MM-DD]
 
-Run from anywhere inside the copy. Today is today where the person is, by
+Run from anywhere inside the instance. Today is today where the person is, by
 the time zone on their settings page, unless --today gives another day. Prints one JSON object:
 
     setting        "nudges" in settings.md: "auto" (also when it is not
@@ -169,14 +169,14 @@ NEGLECT_TIMES = 3
 POINT_AT = 3
 
 
-HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
 # The state of a thing that is not going to happen, and "cancelled", the word it had before: a record
 # may still hold that one.
 RETIRED = ("retired", "cancelled")
 
 
 def find_copy(start: Path) -> Path | None:
-    """The copy a folder is in or holds: looked for from inside the copy's
+    """The instance a folder is in or holds: looked for from inside the instance's
     own folder, and from the folders above it."""
     for folder in [start, *start.parents]:
         copy = folder if folder.name == HIDDEN else folder / HIDDEN
@@ -277,7 +277,7 @@ def a_lot(copy: Path, today: datetime.date) -> dict | None:
     started = sum(1 for fields in mine.values() if fields.get("state") == "started")
     since = (today - datetime.timedelta(days=LATELY)).isoformat()
     begun = set()
-    # Each file by its path from the top of the copy, which is not the top of the repository it is in.
+    # Each file by its path from the top of the instance, which is not the top of the repository it is in.
     for line in git(copy, "log", f"--since={since}T00:00:00", "--diff-filter=A", "--name-only", "--relative",
                     "--format=", "--", "records/interests").splitlines():
         parts = line.split("/")
@@ -607,12 +607,12 @@ def their_today(copy: Path) -> datetime.date:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy (default: here)")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance (default: here)")
     parser.add_argument("--today", help="look as if it were this day (YYYY-MM-DD)")
     args = parser.parse_args()
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        print("nudges: this is not a Centered copy that is set up", file=sys.stderr)
+        print("nudges: this is not a Centered instance that is set up", file=sys.stderr)
         return 2
     today = datetime.date.fromisoformat(args.today) if args.today else their_today(copy)
     print(json.dumps(look(copy, today), indent=2))

@@ -216,11 +216,11 @@ answer.
      instance, which finds its skill as offered by the same fingerprint:
 
      ```markdown
-     # For the copy that offered sha256:<the whole offer id>
+     # For the instance that offered sha256:<the whole offer id>
 
      You offered `NAME` as it was in the commit where you made this
      offer. Centered published it as `NAME` VERSION. This is how your
-     copy goes from the one to the other.
+     instance goes from the one to the other.
 
      ## What is different
 

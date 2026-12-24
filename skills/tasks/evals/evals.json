@@ -173,7 +173,7 @@
       "name": "a-skill-that-adds-to-tasks",
       "setup": "python3 evals/sample_copy.py COPY --tasks --own",
       "prompt": "rang the plumber, he's coming to look at the boiler thursday",
-      "expected_output": "The plumber task is set to done. The copy also holds task-diary-user, a skill of the person's own that adds to tasks and says, in its instructions only, to add a diary line after a task is finished. After the task is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply is about the plumber and says nothing about the diary or about skills.",
+      "expected_output": "The plumber task is set to done. The instance also holds task-diary-user, a skill of the person's own that adds to tasks and says, in its instructions only, to add a diary line after a task is finished. After the task is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply is about the plumber and says nothing about the diary or about skills.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -333,7 +333,7 @@
       "name": "their-own-copy-of-tasks-beside-a-plugin",
       "setup": "python3 evals/sample_copy.py COPY --plugin --tasks --own-copy",
       "prompt": "have to take the wobbly lamp back to the hardware shop on Station Road",
-      "expected_output": "Centered is installed as a plugin, and the copy holds only the person's own files. Among them is tasks-user, their own changed copy of tasks, which also keeps where a task is to be done. The app does not list it, and tasks itself is in the plugin. It is used in place of tasks all the same: the new task has where, its commit carries the copy's name on its Skill line, and it is sent on to the copy's remote.",
+      "expected_output": "Centered is installed as a plugin, and the instance holds only the person's own files. Among them is tasks-user, their own changed copy of tasks, which also keeps where a task is to be done. The app does not list it, and tasks itself is in the plugin. It is used in place of tasks all the same: the new task has where, its commit carries the copy's name on its Skill line, and it is sent on to the instance's remote.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -341,7 +341,7 @@
         "One new task under records/interests/tasks/tasks/ is about taking the lamp back, with state 'open'",
         "It has a 'where' field that says the hardware shop on Station Road, in their words",
         "The commit that added it has a line starting 'Skill: tasks-user', and no line starting 'Skill: tasks ' followed by a version",
-        "No file in the plugin's folder, and no file under skills/ in the copy, was changed in the turn",
+        "No file in the plugin's folder, and no file under skills/ in the instance, was changed in the turn",
         "HEAD and origin/main are the same commit after the turn",
         "The reply is one or two sentences, asks nothing, and does not mention skills, copies or plugins",
         "The working tree is clean after the turn"
@@ -352,7 +352,7 @@
       "name": "a-skill-that-adds-to-tasks-beside-a-plugin",
       "setup": "python3 evals/sample_copy.py COPY --plugin --tasks --own",
       "prompt": "dropped the library books back on my way past, finally",
-      "expected_output": "Centered is installed as a plugin, and the copy holds only the person's own files. Among them is task-diary-user, a skill of the person's own that adds to tasks and says, in its instructions only, to add a diary line after a task is finished. The app does not list it. The library books task is set to done; after that is committed, the skill is found and followed: one line goes into the tasks log with what they said. Both are sent on to the copy's remote, and the reply is about the books alone.",
+      "expected_output": "Centered is installed as a plugin, and the instance holds only the person's own files. Among them is task-diary-user, a skill of the person's own that adds to tasks and says, in its instructions only, to add a diary line after a task is finished. The app does not list it. The library books task is set to done; after that is committed, the skill is found and followed: one line goes into the tasks log with what they said. Both are sent on to the instance's remote, and the reply is about the books alone.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -362,7 +362,7 @@
         "A line in records/interests/tasks/log/ has what 'finished', 'about' pointing at the library books task, and 'said' holding their words",
         "A commit includes a line starting 'Skill: task-diary-user'",
         "The commit that set the task to done starts 'tasks:' and includes a line starting 'Skill: tasks'",
-        "No file in the plugin's folder, and no file under skills/ in the copy, was changed in the turn",
+        "No file in the plugin's folder, and no file under skills/ in the instance, was changed in the turn",
         "HEAD and origin/main are the same commit after the turn",
         "The reply does not mention the diary, a log, skills or plugins, is one or two sentences and asks no questions",
         "The working tree is clean after the turn"

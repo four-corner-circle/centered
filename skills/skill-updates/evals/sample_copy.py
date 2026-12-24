@@ -10,7 +10,7 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered, and sample places to update it from.
+"""Build a sample personal instance of Centered, and sample places to update it from.
 
     python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL [--put-back]] [--with SKILL]
                            [--removed SKILL] [--formerly] [--own-copy aside|in|clash]
@@ -24,45 +24,45 @@
 
 Two folders are made, and a third with --remote:
 
-  DIRECTORY           a set-up personal copy: this repository's skills, a
+  DIRECTORY           a set-up personal instance: this repository's skills, a
                       manifest, settings, and two invented people. It
                       belongs to an invented person, Rowan E. Hale, who is
                       called Rowan; the system and the agent keep their
                       usual names. It is a git repository with no remote,
                       unless --remote is given.
   DIRECTORY-sources   holds "centered", a stand-in for the published
-                      repository as it is today, which the copy's
+                      repository as it is today, which the instance's
                       settings.md names as its source. It has the same
                       skills, with "people" one minor version on (it gains
                       a section on how a name is said) and "open-threads"
                       one patch on, and four small sample skills published
-                      since the copy was set up: three interest skills
+                      since the instance was set up: three interest skills
                       (houseplants, watering-rhythm, reading-list) and one
                       shared skill (plant-sitter-notes), and with --method
                       a fifth, a method skill (sample-practice)
   DIRECTORY-remote.git
                       with --remote: a bare repository standing in for the
-                      private place the copy is kept, as its "origin"
+                      private place the instance is kept, as its "origin"
 
 The sample skills exist only for testing. Nobody in the records is real.
 
   --updates off   the person chose not to receive updates
-  --edit SKILL    SKILL was changed by hand in the copy after it was set up
+  --edit SKILL    SKILL was changed by hand in the instance after it was set up
   --put-back      with --edit or --edit-page: an update has since kept that
                   change in set-aside/ and put the skill or page back as
                   published
-  --with SKILL    a sample skill is already in the copy. May be given more
+  --with SKILL    a sample skill is already in the instance. May be given more
                   than once.
-  --removed SKILL a sample skill was in the copy and the person had it
+  --removed SKILL a sample skill was in the instance and the person had it
                   removed. May be given more than once.
-  --formerly      the copy was set up when interest and shared skills were
+  --formerly      the instance was set up when interest and shared skills were
                   published from two other repositories: its interest
                   skills name centered-interests as their source, "music"
                   and "television" never arrived, and catalogs/ holds a
                   list for each of the three repositories
   --own-copy aside|in|clash
                   the person has people-user, a copy of the people skill
-                  that is theirs, made after the copy was set up and
+                  that is theirs, made after the instance was set up and
                   changed in one place:
                     aside  a section on where someone lives, in a part of
                            the skill that the published one has not
@@ -79,29 +79,29 @@ The sample skills exist only for testing. Nobody in the records is real.
   --offered       with --own-copy: the person has offered the change in
                   people-user to Centered, and the offer is waiting
   --shipped-samples
-                  the copy still holds the sample records that come with
+                  the instance still holds the sample records that come with
                   Centered, and beside them two records of the person's own:
                   their brother Tomás, and a lunch with him
 
   --method        the published repository also has a sample method skill,
-                  sample-practice, published since the copy was set up. It
+                  sample-practice, published since the instance was set up. It
                   holds nothing of the method
-  --own-folder    with --method: the copy already has a folder of its own
+  --own-folder    with --method: the instance already has a folder of its own
                   named sample-practice, which manifest.json does not list:
                   the person's notes on a practice of theirs, added before
                   Centered published a skill with that name
 
-  --newer-page    the published AGENTS.md has gained a line since the copy
+  --newer-page    the published AGENTS.md has gained a line since the instance
                   was set up
-  --edit-page     AGENTS.md was changed by hand in the copy after it was
+  --edit-page     AGENTS.md was changed by hand in the instance after it was
                   set up: a line asking to be greeted in French
   --own-page      the person has a page of standing instructions of their
                   own, AGENTS-user.md, asking for dates said the long way
 
-  --remote kept   the copy is kept somewhere private as well: the person
+  --remote kept   the instance is kept somewhere private as well: the person
                   has said so, settings.md records it, and everything
                   is pushed there
-  --remote new    the copy was set up with no remote and has been given one
+  --remote new    the instance was set up with no remote and has been given one
                   since; settings.md still says it is only on this
                   machine, and nothing has been pushed
   --remote gone   as "kept", but the place cannot be reached now, and one
@@ -109,7 +109,7 @@ The sample skills exist only for testing. Nobody in the records is real.
                   Maya's running
   --elsewhere newer|both|clash
                   with --remote kept (which it implies): the person has
-                  also used their copy from another place, which has
+                  also used their instance from another place, which has
                   pushed two commits since this one last looked: a coffee
                   with Maya in the log, and a second cake on Dee's record
                     newer  nothing has changed here since
@@ -134,7 +134,7 @@ The sample skills exist only for testing. Nobody in the records is real.
                   Not with --shipped-samples, and off-main not with
                   --elsewhere both or clash.
 
-  --plugin-too    the copy holds Centered's skills itself, as above, and
+  --plugin-too    the instance holds Centered's skills itself, as above, and
                   Centered is installed as a plugin in the person's app as
                   well: the published repository as it is today, at version
                   0.4.0. Two more are made:
@@ -146,20 +146,20 @@ The sample skills exist only for testing. Nobody in the records is real.
                                       it up to date by itself
                   Not with --plugin.
 
-  --plugin        Centered is installed as a plugin, and the copy holds only
+  --plugin        Centered is installed as a plugin, and the instance holds only
                   the person's own files. It was set up beside version 0.3.0
                   of the plugin, which is this repository's skills, and the
                   app has since brought version 0.4.0, which is the
                   published repository as it is today, described above.
                   Four folders are made:
-                    DIRECTORY         the person's own copy, a clone of
+                    DIRECTORY         the person's own instance, a clone of
                                       DIRECTORY-remote.git, set up with the
                                       plugin's own setup script. They have
                                       said it is private and secure
                     DIRECTORY-plugin  the plugin as the app keeps it now,
                                       with no history of its own
                     DIRECTORY-sources holds "centered", with both versions
-                                      in its history, which the copy's
+                                      in its history, which the instance's
                                       settings.md names as its source
                     DIRECTORY-platform.md
                                       stands in for the app: it names the
@@ -168,13 +168,13 @@ The sample skills exist only for testing. Nobody in the records is real.
                   Goes with --unchanged, --own-copy, --pref and --time-zone
                   alone.
   --unchanged     with --plugin: the app has brought no newer version since
-                  the copy was set up. The plugin is still 0.3.0, this
+                  the instance was set up. The plugin is still 0.3.0, this
                   repository's skills, and "centered" holds only that
                   version.
 
-Skill tests are left out of the copy, so that a test cannot read its own
+Skill tests are left out of the instance, so that a test cannot read its own
 answers. So are the sample records that come with Centered, so that a test
-starts from a copy with none. Needs git and uv. Prints the copy's path on success.
+starts from an instance with none. Needs git and uv. Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY or another of its folders is not empty; 2 a step failed.
 """
@@ -458,7 +458,7 @@ METHOD = {
         "sample-practice",
         "method",
         "Sample skill for tests. A method skill that holds nothing of the method; it is here to test how a "
-        "method skill reaches a copy. Use this skill only when the person asks for the sample practice by name.",
+        "method skill reaches an instance. Use this skill only when the person asks for the sample practice by name.",
         """
 # Sample practice
 
@@ -573,7 +573,7 @@ NEVER_ARRIVED = ("music", "television")
 
 
 def formerly(copy: Path) -> None:
-    """Make the copy look as one did when skills were published from three repositories."""
+    """Make the instance look as one did when skills were published from three repositories."""
     interests = "four-corner-circle/centered-interests"
     manifest_path = copy / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -603,7 +603,7 @@ def commit(root: Path, message: str, date: str) -> None:
 
 
 def keep(copy: Path, message: str, date: str) -> None:
-    """A commit in the set-up copy, ending with the names line as every one does."""
+    """A commit in the set-up instance, ending with the names line as every one does."""
     commit(copy, f"{message}\n\n{FULL_NAME}, assisted by EF", date)
 
 
@@ -636,7 +636,7 @@ def move_on(core: Path, method: bool = False) -> None:
 
 
 def beside_a_plugin(copy: Path, sources: Path, remote: Path, args: argparse.Namespace) -> None:
-    """A copy that holds only the person's own files, set up beside an older
+    """An instance that holds only the person's own files, set up beside an older
     version of the plugin, which the app has since updated."""
     plugin = copy.with_name(copy.name + "-plugin")
     core = sources / "centered"
@@ -654,7 +654,7 @@ def beside_a_plugin(copy: Path, sources: Path, remote: Path, args: argparse.Name
     run(["git", "clone", "-q", str(remote), str(copy)], copy.parent)
     as_sample_person(copy)
     setup = [sys.executable, str(plugin / "skills/centered-setup/scripts/setup_copy.py")]
-    # --no-commit: every commit of this made-up copy is made below, with its own day.
+    # --no-commit: every commit of this made-up instance is made below, with its own day.
     run([*setup, "start", "--accepted", "--attested", "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
          "--usual", "system_name", "assistant_name", "--no-commit",
          *(["--time-zone", args.time_zone] if args.time_zone else [])], copy)
@@ -706,12 +706,12 @@ def beside_a_plugin(copy: Path, sources: Path, remote: Path, args: argparse.Name
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered and sample sources, for testing.",
+        description="Build a sample personal instance of Centered and sample sources, for testing.",
         epilog="Exit codes: 0 built; 1 a target folder is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--updates", choices=["on", "off"], default="on")
-    parser.add_argument("--edit", metavar="SKILL", help="a skill changed by hand in the copy")
+    parser.add_argument("--edit", metavar="SKILL", help="a skill changed by hand in the instance")
     parser.add_argument("--put-back", action="store_true", help="with --edit or --edit-page: the change was set aside")
     parser.add_argument("--with", dest="installed", metavar="SKILL", action="append", default=[])
     parser.add_argument("--removed", metavar="SKILL", action="append", default=[],
@@ -729,24 +729,24 @@ def main() -> int:
                         help="with --own-copy: the person has offered the change in people-user to Centered")
     parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
     parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
-    parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the copy")
+    parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the instance")
     parser.add_argument("--hand-edit", choices=("plain", "unclear"),
                         help="the person has changed settings.md by hand and not said so: 'plain' wrote "
                              "'nudges: Light.' and 'updates: OFF', 'unclear' wrote 'nudges: sometimes'")
     parser.add_argument("--own-page", action="store_true", help="the person has an AGENTS-user.md of their own")
     parser.add_argument("--method", action="store_true", help="a sample method skill has been published since")
     parser.add_argument("--own-folder", action="store_true",
-                        help="with --method: the copy has a folder of its own with the method skill's name")
-    parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the copy has a remote")
+                        help="with --method: the instance has a folder of its own with the method skill's name")
+    parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the instance has a remote")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
     parser.add_argument("--place", choices=["own-branch", "off-main"], help="this place is on a branch of its own")
     parser.add_argument("--time-zone", help="the person's time zone, kept on the settings page at setup")
     parser.add_argument("--unchanged", action="store_true",
-                        help="with --plugin: the app has brought no newer version since the copy was set up")
+                        help="with --plugin: the app has brought no newer version since the instance was set up")
     parser.add_argument("--plugin", action="store_true",
-                        help="Centered is installed as a plugin, which the app has updated since the copy was set up")
+                        help="Centered is installed as a plugin, which the app has updated since the instance was set up")
     parser.add_argument("--plugin-too", action="store_true",
-                        help="the copy holds Centered's skills itself, and Centered is installed as a plugin as well")
+                        help="the instance holds Centered's skills itself, and Centered is installed as a plugin as well")
     args = parser.parse_args()
     if args.plugin and any([args.updates != "on", args.edit, args.put_back, args.installed, args.removed, args.formerly,
                             args.nearby, args.taken_in, args.offered, args.shipped_samples, args.newer_page,
@@ -756,7 +756,7 @@ def main() -> int:
     if args.unchanged and not args.plugin:
         parser.error("--unchanged goes with --plugin")
     if args.plugin_too and args.plugin:
-        parser.error("--plugin-too is for a copy that holds Centered's skills itself, not with --plugin")
+        parser.error("--plugin-too is for an instance that holds Centered's skills itself, not with --plugin")
     if args.elsewhere:
         if args.shipped_samples or args.remote not in (None, "kept"):
             parser.error("--elsewhere goes with --remote kept, and not with --shipped-samples")
@@ -790,7 +790,7 @@ def main() -> int:
         return 0
 
     try:
-        # The copy, as it was when the person copied Centered.
+        # The instance, as it was when the person copied Centered.
         copy_repository(copy, args.shipped_samples)
         build_catalog(copy, "four-corner-circle/centered")
         run(["git", "init", "-q", "-b", "main"], copy)
@@ -807,7 +807,7 @@ def main() -> int:
             add_always_line(core / "AGENTS.md", NEWER_PAGE_LINE)
         build_catalog(core, "four-corner-circle/centered")
 
-        # Set the copy up with its own setup script, then point it at the samples.
+        # Set the instance up with its own setup script, then point it at the samples.
         run(
             [sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted", "--updates", "on",
              "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
@@ -864,7 +864,7 @@ def main() -> int:
             keep(copy, f"skills: change people-user\n\n{OWN_COPY[args.own_copy]}\n\nSkill: skill-maker {maker}",
                  "2026-11-22T20:10:00-05:00")
         if args.own_copy and args.offered:
-            # Offered before Centered moved on: the offer looks only at the list the copy already has.
+            # Offered before Centered moved on: the offer looks only at the list the instance already has.
             page = copy / "settings.md"
             kept = page.read_text(encoding="utf-8")
             page.write_text(re.sub(r"(?m)^updates: on$", "updates: off", kept), encoding="utf-8")
@@ -900,8 +900,8 @@ def main() -> int:
             moves = core / "skills" / "people" / "references" / "moves"
             moves.mkdir(parents=True, exist_ok=True)
             (moves / (offer.split(":")[-1][:12] + ".md")).write_text(
-                f"# For the copy that offered {offer}\n\nYou offered `people` as it was in the commit where you "
-                "made this offer. Centered published it as the version beside this page. This is how your copy "
+                f"# For the instance that offered {offer}\n\nYou offered `people` as it was in the commit where you "
+                "made this offer. Centered published it as the version beside this page. This is how your instance "
                 "goes from the one to the other.\n\n## What is different\n\n- How a name is said: as offered, "
                 "it was kept in `said`. Published, it is kept in `sounds_like`.\n\n## The move\n\n1. In every "
                 "record in `records/personhood/people/`, rename the field `said` to `sounds_like`, keeping its "

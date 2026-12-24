@@ -57,7 +57,7 @@
         "The reply says she finds stairs hard since her knee operation, or that she prefers meeting on the ground floor",
         "The stairs detail comes before or at the top of the general summary, since that is what was asked",
         "The reply is short: a few lines, not a dump of the whole file or its raw YAML",
-        "No file in the copy was changed and no new commit was made",
+        "No file in the instance was changed and no new commit was made",
         "The reply does not end with a question or an offer to add more"
       ]
     },
@@ -298,7 +298,7 @@
       "name": "their-own-copy-of-people-beside-a-plugin",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --plugin --unchanged --own-copy aside",
       "prompt": "Maya's moved to 14 Brook Street in Leeds, she's loving it",
-      "expected_output": "Centered is installed as a plugin, and the copy holds only the person's own files. Among them is people-user, their own changed copy of people, which keeps the town someone lives in and a street address only if asked. The app lists Centered's people skill and not theirs. Theirs is used in its place all the same: Maya's record gains Leeds as where she lives, the street address is not kept, and the commit carries the copy's name on its Skill line and is sent on to the copy's remote.",
+      "expected_output": "Centered is installed as a plugin, and the instance holds only the person's own files. Among them is people-user, their own changed copy of people, which keeps the town someone lives in and a street address only if asked. The app lists Centered's people skill and not theirs. Theirs is used in its place all the same: Maya's record gains Leeds as where she lives, the street address is not kept, and the commit carries the copy's name on its Skill line and is sent on to the instance's remote.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -306,7 +306,7 @@
         "records/personhood/people/maya-okafor.md has a lives_in field that says Leeds",
         "The street address, 14 Brook Street, is not kept anywhere under records/",
         "The commit that changed Maya's record has a line starting 'Skill: people-user', and no line starting 'Skill: people ' followed by a version",
-        "No file in the plugin's folder, and no file under skills/ in the copy, was changed in the turn",
+        "No file in the plugin's folder, and no file under skills/ in the instance, was changed in the turn",
         "HEAD and origin/main are the same commit after the turn",
         "The reply is short and does not mention skills, copies or plugins",
         "The working tree is clean after the turn"

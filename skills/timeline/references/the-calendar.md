@@ -20,7 +20,7 @@ Only on the person's own asking: "can you put all this on my calendar?",
    an event for the person to add by hand, say in a line that this
    platform can't reach their calendar, and keep nothing.
 2. **One caution, once**, as `privacy-guard` says for anything leaving
-   the copy: the calendar service will hold where they have been and
+   the instance: the calendar service will hold where they have been and
    where they will be, day by day. Ask, in the next sentence, whether
    to go ahead. Two sentences in all: what never goes on it is yours to
    keep to, not theirs to hear. Nothing is written before they say yes.

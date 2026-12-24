@@ -3,7 +3,7 @@ name: groceries
 description: Keeps a person's shopping list and what they bought on each trip to the shops, so nothing has to be remembered in the aisle. Use this skill whenever the person says they need, are out of or are running low on something that comes from an ordinary shop (food, drink, household things), says what they bought or shares a receipt, says which shop they went to, takes something off the list, or asks what they need to get or when they last bought something. A thing to pick up on the next shop belongs here and is not a task. It does not work out what is in the house; a small skill that adds that arrives when it is wanted.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   centered-type: interest
 ---
 
@@ -71,7 +71,7 @@ skill's `Skill:` line and end with the names line that
 ```
 groceries: the Saturday shop at Greenway
 
-Skill: groceries 0.1.2
+Skill: groceries 0.1.3
 
 <their full name>, assisted by <your name>
 ```
@@ -132,5 +132,5 @@ none is, say plainly what the last trips show.
   when that skill is here.
 - **Not everything bought is a grocery.** A bike light is not a trip to
   the shops. This skill is for food, drink and household things.
-- **A copy that is not set up.** Nothing is written until it is. See
+- **An instance that is not set up.** Nothing is written until it is. See
   `plain-text-records`.

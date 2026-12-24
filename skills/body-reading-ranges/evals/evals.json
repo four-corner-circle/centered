@@ -12,7 +12,7 @@
       ],
       "expectations": [
         "A new hrv line dated 2026-12-15 with value 41 is in the log, with ms, rmssd and 'watch, overnight' carried over",
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
         "The reply says 41 is under or below the person's usual range, and gives that range as about 46 to 51 (45.8 to 51.2)",
         "The reply does not call the reading poor, bad, worrying or unhealthy, and does not compare it with other people or a recommended range",
         "The reply gives no reason for the reading and no advice (rest, sleep, training, seeing someone)",

@@ -3,7 +3,7 @@ name: shared-moments
 description: Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. Use this skill whenever the person mentions doing something with someone (a coffee, a walk, a call, a visit, a trip, a party), tells a story about a time with someone, marks a first, a last or a big day in a relationship, or asks what they have done with someone, when they last saw them, or what happened on a trip or occasion. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: core
 ---
 
@@ -148,8 +148,8 @@ never treat them as stale.
 ## Other people's information
 
 Moments hold private things about people who have not agreed to be written
-about. Show them freely to the person whose copy this is. Do not put them
-into anything that leaves the copy unless the person asks for that.
+about. Show them freely to the person whose instance this is. Do not put them
+into anything that leaves the instance unless the person asks for that.
 
 ## Gotchas
 

@@ -3,7 +3,7 @@ name: collecting
 description: "An interest template that keeps each of the person's collections as an interest of its own: stamps, coins, cards, minerals, vintage tech or whatever they collect, each thing in it, what they are still after, and what happens, a find, a swap, a sale. Use whenever they mention collecting, adding to or trading from a collection, a find at a market or fair, or ask what they have, where something came from, or what they are still after."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
 ---
 
@@ -94,7 +94,7 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their copy or may one day
+- **Only theirs**: whether this skill stays in their instance or may one day
   be offered to Centered, which only the person says.
 
 ## When it grows

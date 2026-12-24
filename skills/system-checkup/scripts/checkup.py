@@ -10,26 +10,26 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Look over a Centered copy for faults a program can see. Changes nothing.
+"""Look over a Centered instance for faults a program can see. Changes nothing.
 
     checkup.py [--copy PATH]
 
-Run from anywhere inside the copy. Prints one JSON object:
+Run from anywhere inside the instance. Prints one JSON object:
 
     last_checkup   the newest commit whose message starts "checkup:", or null
     since          how many commits have touched records/ since then
-    no_skill_line  how many commits since then, in the copy's own history,
+    no_skill_line  how many commits since then, in the instance's own history,
                    carry no "Skill:" line. They are not faults to mend.
     wrong_skill_line  commits since then whose "Skill:" line names a version
-                   the copy did not have at that commit: each with commit,
+                   the instance did not have at that commit: each with commit,
                    skill, wrote and was. They are not faults to mend.
     faults         a list, each with check, path, line (when known) and problem
 
 The checks:
 
-    uncommitted     a file under the copy was changed or added and never committed.
-                    Where the copy is a folder inside a larger repository,
-                    only files under the copy's own folder are listed.
+    uncommitted     a file under the instance was changed or added and never committed.
+                    Where the instance is a folder inside a larger repository,
+                    only files under the instance's own folder are listed.
                     "minutes" says how long ago the file was last changed, when
                     that can be told: a run with no person present leaves alone
                     what may still be being written.
@@ -45,19 +45,19 @@ The checks:
     broken-link     a link to a record that is not there
     same-name       two records in one table have the same name
     not-plain-text  a file under records/ that is not .md, .json or .jsonl
-    ignored-records git leaves records/ out of the copy, so a new record is
+    ignored-records git leaves records/ out of the instance, so a new record is
                     never committed. "path" and "line" say where the rule is,
-                    named from the top of the copy like every other path: a
-                    file beside the copy begins with "../". "waiting" is how
+                    named from the top of the instance like every other path: a
+                    file beside the instance begins with "../". "waiting" is how
                     many files under records/ are not in git because of it.
-    off-main        commits here are where the copy is kept, on a branch of
+    off-main        commits here are where the instance is kept, on a branch of
                     their own, and its main branch does not have them: it
                     would not take them from the place that saved them.
                     "main" names the main branch, and "commits" says how
                     many. Goes by what this place last saw of the remote,
-                    and asks it nothing. Not looked for where the copy is
+                    and asks it nothing. Not looked for where the instance is
                     a folder inside a larger repository, whose branches
-                    are not the copy's.
+                    are not the instance's.
     own-page        AGENTS-user.md, a page of standing instructions from before
                     they were kept beside the skills they are about
     frontmatter     a line at the top of one of the person's own skills holds
@@ -84,7 +84,7 @@ program can check. The skill describes that part.
 
 Exit codes:
   0  no faults
-  1  this is not a set-up Centered copy (no .centered folder, here or
+  1  this is not a set-up Centered instance (no .centered folder, here or
      above, with a manifest.json that lists skills beside the settings
      page of one)
   3  faults were found
@@ -129,15 +129,15 @@ def commands_out_of_step(copy: Path, manifest: dict) -> list[str]:
     return sorted(out["written"] + out["removed"])
 
 
-# The line setup writes on the settings page of every copy, and nothing else would.
+# The line setup writes on the settings page of every instance, and nothing else would.
 PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*\r?$")
 
 
 def lists_skills(held: str | bytes) -> bool:
-    """Whether what a manifest.json holds is a copy's list of skills. Other
+    """Whether what a manifest.json holds is an instance's list of skills. Other
     things go by that name, a browser extension's among them, and nothing
     in a file of that name can prove whose it is. So only one that reads as
-    a list of skills is taken for a copy's, and only beside the settings
+    a list of skills is taken for an instance's, and only beside the settings
     page of one: see signs."""
     try:
         found = json.loads(held)
@@ -147,10 +147,10 @@ def lists_skills(held: str | bytes) -> bool:
 
 
 def signs(folder: Path) -> tuple[bool, bool]:
-    """The two signs of a set-up copy at the top of a folder: a manifest.json
+    """The two signs of a set-up instance at the top of a folder: a manifest.json
     that reads as a list of skills, and the privacy line that setup writes
-    in settings.md. A copy has both. The list alone is something else's.
-    The line alone is a copy whose manifest.json is lost or damaged."""
+    in settings.md. An instance has both. The list alone is something else's.
+    The line alone is an instance whose manifest.json is lost or damaged."""
     def held(name: str) -> bytes:
         try:
             return (folder / name).read_bytes()
@@ -159,11 +159,11 @@ def signs(folder: Path) -> tuple[bool, bool]:
     return lists_skills(held("manifest.json")), bool(PRIVACY_LINE.search(held("settings.md")))
 
 
-HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
 
 
 def places(start: Path) -> list[Path]:
-    """Where a copy may be, looking from a folder: the hidden folder each
+    """Where an instance may be, looking from a folder: the hidden folder each
     folder on the way up holds, or that folder itself where it is one."""
     return [folder if folder.name == HIDDEN else folder / HIDDEN for folder in [start, *start.parents]]
 
@@ -215,26 +215,26 @@ def links_in(value) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Look over a Centered copy for faults a program can see. Changes nothing.",
-        epilog="Exit codes: 0 no faults; 1 not a set-up copy; 3 faults were found.",
+        description="Look over a Centered instance for faults a program can see. Changes nothing.",
+        epilog="Exit codes: 0 no faults; 1 not a set-up instance; 3 faults were found.",
     )
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")
     args = parser.parse_args()
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
         looked = places(args.copy.resolve())
         found = next((each for each in map(signs, looked) if any(each)), None)
-        print("This folder has a list of skills in manifest.json but no settings page of a Centered copy, so nothing "
-              "was looked over. If this is the person's copy, centered-setup's restore puts the page back."
+        print("This folder has a list of skills in manifest.json but no settings page of a Centered instance, so nothing "
+              "was looked over. If this is the person's instance, centered-setup's restore puts the page back."
               if found == (True, False) else
-              "This copy's manifest.json is lost or does not read as its list of skills, so nothing was looked "
+              "This instance's manifest.json is lost or does not read as its list of skills, so nothing was looked "
               "over. Run centered-setup's restore, which puts it back, and then run this again." if found else
-              "The manifest.json here does not read as a Centered copy's list of skills, so nothing was looked "
-              "over. If this is the person's copy, that file is damaged: put back the one last committed that "
+              "The manifest.json here does not read as a Centered instance's list of skills, so nothing was looked "
+              "over. If this is the person's instance, that file is damaged: put back the one last committed that "
               "lists skills, and run this again."
               if any((folder / "manifest.json").is_file() for folder in looked)
-              else f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered copy.",
+              else f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered instance.",
               file=sys.stderr)
         return 1
 
@@ -247,9 +247,9 @@ def main() -> int:
         entry["problem"] = problem
         faults.append(entry)
 
-    # Only what is under the copy's own folder is the copy's unsaved work: the
+    # Only what is under the instance's own folder is the instance's unsaved work: the
     # repository holds the person's own files beside it, and those are theirs
-    # to save. Git says where the copy's folder is, and names every file from
+    # to save. Git says where the instance's folder is, and names every file from
     # the repository's top.
     prefix = git(copy, "rev-parse", "--show-prefix").strip()
     for line in git(copy, "status", "--porcelain", "--untracked-files=all", "--", ".").splitlines():
@@ -259,28 +259,28 @@ def main() -> int:
         if (copy / name).is_file():
             faults[-1]["minutes"] = max(0, int((time.time() - (copy / name).stat().st_mtime) // 60))
 
-    # A copy keeps its records in git. A rule that leaves records/ out, such
+    # An instance keeps its records in git. A rule that leaves records/ out, such
     # as the one Centered itself has, means a new record is never committed.
     rule = re.match(r"(.*):(\d+):([^\t]*)\t", git(copy, "check-ignore", "-v", "--no-index", "records/a-new-record.md"))
     if rule and not rule.group(3).startswith("!"):  # a rule that begins with "!" lets the path through
         waiting = git(copy, "ls-files", "--others", "--ignored", "--exclude-standard", "--", "records").splitlines()
         where = rule.group(1)
         if prefix and not os.path.isabs(where):
-            # Git names a file in the repository from its top: here it is named from the top of the copy, like
-            # every other, so one beside the copy begins with "../".
+            # Git names a file in the repository from its top: here it is named from the top of the instance, like
+            # every other, so one beside the instance begins with "../".
             top = copy.parents[len(Path(prefix).parts) - 1]
             where = Path(os.path.relpath(top / where, copy)).as_posix()
         fault("ignored-records", where, f"git leaves records/ out here ({rule.group(3)}), "
               "so a new record is never committed", int(rule.group(2)))
         faults[-1]["waiting"] = len(waiting)
 
-    # A copy has one line of history, on its main branch. What a place could
+    # An instance has one line of history, on its main branch. What a place could
     # send only to a branch of its own is safe there, and every place brings
     # it in, but it is not on the main branch until a place that may send
     # there does.
-    # That is so where the copy's folder is at the top of its repository. One
+    # That is so where the instance's folder is at the top of its repository. One
     # put deeper in a repository shares that repository's branches, which are
-    # not the copy's history, and plain-text-records stands aside there.
+    # not the instance's history, and plain-text-records stands aside there.
     remotes = git(copy, "remote").split()
     remote = "origin" if "origin" in remotes else next(iter(remotes), None)
     if remote and prefix == f"{copy.name}/":
@@ -292,7 +292,7 @@ def main() -> int:
             apart = [commit for commit in git(copy, "rev-list", f"{prefix}{main}..HEAD").split()
                      if commit not in not_sent]
             if apart:
-                fault("off-main", ".", "what was saved here is on a branch of its own where the copy is kept, "
+                fault("off-main", ".", "what was saved here is on a branch of its own where the instance is kept, "
                       f"and its main branch, {main}, does not have it")
                 faults[-1].update(main=main, commits=len(apart))
 
@@ -450,7 +450,7 @@ def main() -> int:
     span = [f"{last}..HEAD"] if last else []
     since = len(git(copy, "log", "--format=%h", *span, "--", "records").split())
 
-    # The copy's own history starts at the oldest commit that added a manifest.json that lists skills: a
+    # The instance's own history starts at the oldest commit that added a manifest.json that lists skills: a
     # repository may have held something else with a file of that name before.
     added = git(copy, "-c", "log.showRoot=true", "log", "--diff-filter=A", "--format=%H", "--", "manifest.json").split()
     while added and not lists_skills(git(copy, "show", f"{added[-1]}:./manifest.json")):
@@ -459,7 +459,7 @@ def main() -> int:
     if added:
         has_parent = len(git(copy, "rev-list", "--parents", "-n", "1", added[-1]).split()) > 1
         own = set(git(copy, "rev-list", f"{added[-1]}^..HEAD" if has_parent else f"{added[-1]}..HEAD").split())
-    # Only the commits that changed something in the copy: the repository holds the person's own files
+    # Only the commits that changed something in the instance: the repository holds the person's own files
     # too, and a commit of those is theirs, with no skill to name.
     log = git(copy, "log", "--full-history", "--format=%H%x1f%B%x1e", *(span or ["HEAD"]), "--", ".")
     unsigned, wrong, seen = 0, [], {}

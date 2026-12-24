@@ -15,7 +15,7 @@
     python3 food_totals.py --from DATE [--to DATE] [--targets]
                            [--copy PATH] [--json]
 
-Reads records/interests/food/log/*.jsonl in a personal copy of Centered.
+Reads records/interests/food/log/*.jsonl in a personal instance of Centered.
 Each line's numbers come from its "parts": a part either points at a food
 in records/interests/food/foods/ with a number of servings, or carries its
 own numbers. Nothing is written. Totals are worked out fresh every time.
@@ -27,13 +27,13 @@ own numbers. Nothing is written. Totals are worked out fresh every time.
     --targets     also print the daily targets in
                   records/interests/food/targets.md, if there are any, and
                   what is left of each for every day covered.
-    --copy        the personal copy. Defaults to the current directory.
+    --copy        the personal instance. Defaults to the current directory.
     --json        print one JSON object instead of text.
 
 For each day it prints the totals, how many lines were counted, how many
 had no numbers, and whether any of the numbers are estimates.
 
-Exit codes: 0 printed; 1 there is no food log in the copy; 2 a date could
+Exit codes: 0 printed; 1 there is no food log in the instance; 2 a date could
 not be read.
 """
 
@@ -100,7 +100,7 @@ def count_line(line: dict, records: Path, foods: dict) -> tuple[dict | None, boo
 
 
 def the_copy(given: Path) -> Path:
-    """The copy to read. A person's copy is one hidden folder, .centered, at
+    """The instance to read. A person's instance is one hidden folder, .centered, at
     the top of a repository of theirs: it is found from anywhere in that
     repository. A folder given that holds records itself is read as it is."""
     here = given.resolve()
@@ -123,7 +123,7 @@ def main() -> int:
     parser.add_argument("--from", dest="start", required=True, help="first day, YYYY-MM-DD")
     parser.add_argument("--to", dest="end", help="last day, YYYY-MM-DD (default: the same day)")
     parser.add_argument("--targets", action="store_true", help="also show targets and what is left")
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="the personal copy (default: here)")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="the personal instance (default: here)")
     parser.add_argument("--json", action="store_true", help="print JSON")
     args = parser.parse_args()
     args.copy = the_copy(args.copy)
@@ -137,7 +137,7 @@ def main() -> int:
     records = args.copy / "records"
     log = records / "interests" / "food" / "log"
     if not log.is_dir():
-        print("There is no food log in this copy.", file=sys.stderr)
+        print("There is no food log in this instance.", file=sys.stderr)
         return 1
 
     days: dict[str, dict] = {}

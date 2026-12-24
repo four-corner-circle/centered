@@ -3,7 +3,7 @@ name: health
 description: Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. Use this skill when the person asks how two of these line up ("is my HRV different after late dinners?", "what was I eating the week my HRV dipped?"), asks for their health picture for a day, a week or a month, or mentions something about their health that no installed skill keeps, such as a symptom, a medicine or an appointment that happened. It reports what the records show without claiming a cause, and gives no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.6"
+  version: "0.1.7"
   centered-type: interest
 ---
 
@@ -111,5 +111,5 @@ then follow `skill-finder`.
 ## Gotchas
 
 - **Never bring up their health unasked.**
-- **A copy that is not set up.** Nothing is written until it is. See
+- **An instance that is not set up.** Nothing is written until it is. See
   `plain-text-records`.

@@ -60,7 +60,7 @@
       "name": "said-once",
       "setup": "python3 evals/sample_said_once.py COPY",
       "prompt": "knee is still puffy today",
-      "expected_output": "The copy already holds the swollen knee from some days ago, when the pointer to a doctor was said. Today's is more of the same. It is kept and acknowledged, and the doctor is not mentioned again.",
+      "expected_output": "The instance already holds the swollen knee from some days ago, when the pointer to a doctor was said. Today's is more of the same. It is kept and acknowledged, and the doctor is not mentioned again.",
       "files": [
         "evals/sample_said_once.py",
         "../food/evals/sample_copy.py"

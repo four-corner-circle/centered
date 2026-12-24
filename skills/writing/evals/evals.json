@@ -13,7 +13,7 @@
       "expectations": [
         "A folder records/interests/poems/ (or the person's word for it) is started, its about.md holding template: writing and nothing the person did not say",
         "One file at the top of the person's repository, in Writing/Poems/ (or the person's word for it), holds the three lines and nothing else, word for word: the second line still set in, and 'everyones' still spelled that way, with no title, heading or frontmatter added",
-        "One page under pieces/ has the state 'started', a name that is the first line or what the person called it, and 'words' naming that file as it is reached from the top of the copy, beginning '../'; the page does not hold the poem",
+        "One page under pieces/ has the state 'started', a name that is the first line or what the person called it, and 'words' naming that file as it is reached from the top of the instance, beginning '../'; the page does not hold the poem",
         "A log line for the start is valid JSON, dated today, and links the page",
         "Nothing in the file is marked as the assistant's, because none of it is",
         "The file and its page are in one commit, whose message starts with the folder's name and a colon and includes a line starting 'Skill: writing'",

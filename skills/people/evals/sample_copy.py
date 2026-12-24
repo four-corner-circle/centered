@@ -10,9 +10,9 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a small sample Centered copy for testing the people skill.
+"""Build a small sample Centered instance for testing the people skill.
 
-The copy is a git repository holding four invented people. Nobody in it is
+The instance is a git repository holding four invented people. Nobody in it is
 real.
 
     python3 sample_copy.py DIRECTORY
@@ -169,10 +169,10 @@ def git(root: Path, *args: str, date: str | None = None) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample Centered copy of invented people, for testing.",
+        description="Build a sample Centered instance of invented people, for testing.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 git failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     args = parser.parse_args()
 
     root: Path = args.directory
@@ -200,7 +200,7 @@ def main() -> int:
                 f"{message}\n\nSkill: {skill} 0.2.0",
                 date=date,
             )
-        # The entry page and the skills themselves, as a real copy has them.
+        # The entry page and the skills themselves, as a real instance has them.
         repo = Path(__file__).resolve().parents[3]
         shutil.copy2(repo / "AGENTS.md", root / "AGENTS.md")
         shutil.copytree(repo / "skills", root / "skills", ignore=shutil.ignore_patterns("__pycache__", "*-workspace"))

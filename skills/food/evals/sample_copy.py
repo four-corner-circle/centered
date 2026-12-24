@@ -10,13 +10,13 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the health skills.
+"""Build a sample personal instance of Centered for testing the health skills.
 
     python3 sample_copy.py DIRECTORY [--with SKILL] [--without SKILL]
                            [--history] [--few-readings] [--targets]
 
-Starts from the sample copy built for the skill-updates skill: a set-up
-copy holding every published skill and two invented people, with a
+Starts from the sample instance built for the skill-updates skill: a set-up
+instance holding every published skill and two invented people, with a
 stand-in for the published repository beside it.
 
     --with          the person has used this skill: food, food-numbers,
@@ -24,7 +24,7 @@ stand-in for the published repository beside it.
                     body-readings, body-reading-ranges, bowel-movements,
                     health or tasks. May be given more than once.
     --without       leaves a skill out altogether, for comparison: it is
-                    taken out of the copy, even if --with names it, and
+                    taken out of the instance, even if --with names it, and
                     the stand-in does not offer it. May be given more than
                     once.
     --history       adds a few invented weeks: the person's own record, what
@@ -39,7 +39,7 @@ stand-in for the published repository beside it.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -243,7 +243,7 @@ def add_history(copy: Path, here: set[str], asked: set[str], args, skill_lines) 
 
 
 def leave_out(copy: Path, names: list[str], date: str) -> None:
-    """Take skills out of the copy and out of what is published, for comparison."""
+    """Take skills out of the instance and out of what is published, for comparison."""
     if not names:
         return
     source = copy.with_name(copy.name + "-sources") / "centered"
@@ -261,10 +261,10 @@ def leave_out(copy: Path, names: list[str], date: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the health skills.",
+        description="Build a sample personal instance of Centered for testing the health skills.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--with", dest="extra", metavar="SKILL", action="append", default=[], choices=SKILLS,
                         help="the person has used this skill")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=SKILLS,

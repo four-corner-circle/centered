@@ -3,7 +3,7 @@ name: music
 description: An interest template that keeps the music a person listens to, as one interest or several such as jazz or film scores, one line for each time they mention it, so they can look back and answer "what was that album I had on all of last month?". Use this skill whenever the person mentions music they heard or put on ("had Kind of Blue on all week", "been listening to a lot of Nina Simone", "saw a band at the Old Fire Station on Saturday"), says what they thought of a song, an album, an artist or a concert, or asks what they have been listening to, when they heard something, or what concerts they have been to. It writes down what they said, asks nothing and looks nothing up. It does not keep playlists, a list of what to hear next, facts about artists, ratings or recommendations.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   centered-type: interest
 ---
 
@@ -63,7 +63,7 @@ skill's `Skill:` line and end with the names line that
 ```
 music: Kind of Blue most evenings
 
-Skill: music 0.2.1
+Skill: music 0.2.2
 
 <their full name>, assisted by <your name>
 ```
@@ -173,5 +173,5 @@ none is, `everyday-capture` places it like anything else they mention.
   `skill-finder`.
 - **What someone else was listening to** is news about them, not a line
   here.
-- **A copy that is not set up.** Nothing is written until it is. See
+- **An instance that is not set up.** Nothing is written until it is. See
   `plain-text-records`.

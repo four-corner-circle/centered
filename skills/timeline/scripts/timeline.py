@@ -17,7 +17,7 @@ up time spent on something.
     python3 timeline.py spans DATE [--from HH:MM] [--until HH:MM] [--copy PATH]
     python3 timeline.py spent LINK --from DATE [--to DATE] [--copy PATH]
 
-Reads every record under records/ in a personal copy of Centered. Nothing
+Reads every record under records/ in a personal instance of Centered. Nothing
 is written: the timeline keeps nothing of its own.
 
 day     prints, as JSON, everything dated on each day from DATE to --to
@@ -59,7 +59,7 @@ spent   prints, as JSON, the time from DATE to --to that went on LINK (a
 Days are passed in as YYYY-MM-DD, because the clock on the machine may not
 be on the person's time.
 
-Exit codes: 0 printed; 1 there are no records in the copy; 2 a date or a
+Exit codes: 0 printed; 1 there are no records in the instance; 2 a date or a
 time could not be read.
 """
 
@@ -348,7 +348,7 @@ def spent(records: Path, link: str, start: str, end: str) -> dict:
 
 
 def the_copy(given: Path) -> Path:
-    """The copy to read. A person's copy is one hidden folder, .centered, at
+    """The instance to read. A person's instance is one hidden folder, .centered, at
     the top of a repository of theirs: it is found from anywhere in that
     repository. A folder given that holds records itself is read as it is."""
     here = given.resolve()
@@ -389,7 +389,7 @@ def main() -> int:
 
     records = args.copy / "records"
     if not records.is_dir():
-        print("There are no records in this copy.", file=sys.stderr)
+        print("There are no records in this instance.", file=sys.stderr)
         return 1
     if args.action == "spans":
         try:

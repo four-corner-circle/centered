@@ -10,11 +10,11 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered whose writing has a site made with Quartz.
+"""Build a sample personal instance of Centered whose writing has a site made with Quartz.
 
     python3 sample_copy.py DIRECTORY [--everything]
 
-Uses the sample copy built for the writing-repository skill, with the kiln
+Uses the sample instance built for the writing-repository skill, with the kiln
 done and kept in the repository beside it, DIRECTORY-writing. This adds the
 site's settings and its front page. The site itself is nowhere: only its
 files are here.
@@ -23,7 +23,7 @@ files are here.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -45,10 +45,10 @@ FRONT = "---\ntitle: Kilns and birds\n{line}---\n\nPoems, and the odd bird.\n"
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered whose writing has a site made with Quartz.",
+        description="Build a sample personal instance of Centered whose writing has a site made with Quartz.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--everything", action="store_true", help="the site is set up to hold every page")
     args = parser.parse_args()
 

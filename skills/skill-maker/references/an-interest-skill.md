@@ -80,7 +80,7 @@ Two separate things:
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about. A
   whole interest can be marked on `about.md`.
-- **Only theirs**: whether this skill stays in their copy or may one day
+- **Only theirs**: whether this skill stays in their instance or may one day
   be offered to Centered, which only the person says. A skill of their
   own is never offered unless they ask.
 

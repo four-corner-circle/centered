@@ -3,7 +3,7 @@ name: space
 description: "An interest template that keeps the person's stargazing and space watching as one interest or several, such as stargazing and rocket launches: what they have seen, the kit they use, and what happens, a night out with a telescope, a launch watched, a meteor shower. Use whenever they mention stargazing, a planet, the moon, a comet, a meteor, a telescope, a rocket launch or space news they care about, or ask what they have seen or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
 ---
 
@@ -93,7 +93,7 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their copy or may one day
+- **Only theirs**: whether this skill stays in their instance or may one day
   be offered to Centered, which only the person says.
 
 ## When it grows

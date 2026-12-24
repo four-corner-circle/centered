@@ -3,7 +3,7 @@ name: locations
 description: Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going ("parking now", "heading home", "at the school"), or ask where they were, when, or how long they spent somewhere.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   centered-type: interest
 ---
 
@@ -14,7 +14,7 @@ look back on. Every stay and every trip is kept as it came in, with
 where it came from, so nothing has to be remembered.
 
 Where someone is, and where they will be, is among the most private
-things kept. It is shown only to the person, and it leaves the copy only
+things kept. It is shown only to the person, and it leaves the instance only
 as `privacy-guard` says.
 
 ## The records
@@ -106,7 +106,7 @@ nothing is kept for that time, say so in a line, with no fuss.
 
 Ids, dates, links and commits follow the `plain-text-records` skill.
 Commit messages start with `locations:`, carry this skill's `Skill:`
-line (`Skill: locations 0.3.0`) and end with the names line.
+line (`Skill: locations 0.3.1`) and end with the names line.
 
 ## Gotchas
 

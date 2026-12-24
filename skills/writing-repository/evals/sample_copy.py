@@ -10,11 +10,11 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered with a writing repository beside it.
+"""Build a sample personal instance of Centered with a writing repository beside it.
 
     python3 sample_copy.py DIRECTORY [--moved] [--done] [--site] [--published]
 
-Uses the sample copy built for the writing skill: a set-up copy with two
+Uses the sample instance built for the writing skill: a set-up instance with two
 invented people, and the interests "poems" and "essays" with a piece each.
 Beside it is the person's writing repository, DIRECTORY-writing, kept in
 DIRECTORY-writing.git, which stands in for the private place it is sent to.
@@ -30,7 +30,7 @@ It has one page of theirs that the records know nothing of.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -64,10 +64,10 @@ def commit(folder: Path, said: str, date: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered with a writing repository beside it.",
+        description="Build a sample personal instance of Centered with a writing repository beside it.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--moved", action="store_true", help="their poems are kept in the repository already")
     parser.add_argument("--done", action="store_true", help="with that, the kiln is done")
     parser.add_argument("--site", action="store_true", help="their poems have a site")

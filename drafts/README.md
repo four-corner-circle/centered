@@ -5,7 +5,7 @@ shared skills: [`docs/shared-skills.md`](../docs/shared-skills.md) says
 what those are.
 
 Drafts are kept here, outside [`skills/`](../skills/), so they are not in
-the catalog and Centered never brings one into a person's copy. A draft is
+the catalog and Centered never brings one into a person's instance. A draft is
 not tested and should not be installed by hand.
 
 Each draft says what is settled and what is still open. When a draft is

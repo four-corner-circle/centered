@@ -5,26 +5,26 @@
 #
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
-"""Check that nothing from a person's own copy is in this repository.
+"""Check that nothing from a person's own instance is in this repository.
 
-A personal copy of Centered holds private records. This repository is
+A personal instance of Centered holds private records. This repository is
 public and must never receive them. This script looks through every file
-git tracks and reports anything that belongs only in a personal copy:
+git tracks and reports anything that belongs only in a personal instance:
 
   - anything under .centered/, the hidden folder that holds a person's
-    copy, or under records/, where copies kept their records before:
+    instance, or under records/, where instances kept their records before:
     Centered's .gitignore leaves both folders out, so one is there only
     if something was added on purpose;
   - a file under records-sample/ that is not one of the invented samples
     (a sample is marked: "sample: true" in a Markdown file's frontmatter,
     or "sample": true on every line of a .jsonl file);
-  - the pages a set-up or tried copy has: manifest.json, settings.md,
-    AGENTS-user.md, trying.md, at the top of the repository as copies
+  - the pages a set-up or tried instance has: manifest.json, settings.md,
+    AGENTS-user.md, trying.md, at the top of the repository as instances
     kept them before;
   - anything under reports/, outbox/ or set-aside/;
   - a person's own skill: one marked "centered-type: user", or in a folder
     whose name ends in -user or -user-pref;
-  - the commands a copy writes from its list of skills, so that each can be
+  - the commands an instance writes from its list of skills, so that each can be
     called by its name: anything under .claude/commands/centered/ or
     .agents/skills/.
 
@@ -50,7 +50,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-COPY = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+COPY = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
 TOP_PAGES = {"manifest.json", "settings.md", "AGENTS-user.md", "trying.md"}
 TOP_FOLDERS = {"reports", "outbox", "set-aside"}
 COMMAND_FOLDERS = (".claude/commands/centered/", ".agents/skills/")
@@ -61,14 +61,14 @@ MARKED = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
 USER_TYPE = re.compile(r"^\s+centered-type:\s*[\"']?user[\"']?\s*$", re.MULTILINE)
 
 WHY = {
-    "copy": "a file in the folder that holds a person's own copy",
-    "own-record": "a record, kept where only a personal copy keeps records",
+    "copy": "a file in the folder that holds a person's own instance",
+    "own-record": "a record, kept where only a personal instance keeps records",
     "record": "a record that is not one of the invented samples",
     "record-kind": "a file under records-sample/ that is not Markdown or JSON Lines",
-    "top-page": "a page that only a personal copy has",
-    "top-folder": "a file in a folder that only a personal copy has",
+    "top-page": "a page that only a personal instance has",
+    "top-folder": "a file in a folder that only a personal instance has",
     "own-skill": "a person's own skill",
-    "command": "a command a personal copy writes from its own list of skills",
+    "command": "a command a personal instance writes from its own list of skills",
 }
 
 
@@ -143,7 +143,7 @@ def check(root: Path) -> list[dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Check that nothing from a person's own copy is in this repository.",
+        description="Check that nothing from a person's own instance is in this repository.",
     )
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--github", action="store_true")
@@ -159,7 +159,7 @@ def main() -> int:
     if args.github:
         for item in found:
             print(f"::error file={item['path']}::This looks like {item['why']}. "
-                  "It belongs only in a private copy and cannot be accepted here.")
+                  "It belongs only in a private instance and cannot be accepted here.")
     return 1 if found else 0
 
 

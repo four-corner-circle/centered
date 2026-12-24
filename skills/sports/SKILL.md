@@ -3,7 +3,7 @@ name: sports
 description: Keeps the sport a person follows - a page for each team, player or competition they care about, and one line for each game they mention watching or going to - so they can look back and answer "when did I last see them play?" or "who was I with for the final?". Use this skill whenever the person mentions a team or a player as theirs or one they follow ("the Kestrels are my team", "I've started following the cycling"), mentions a game, a match, a race or a fight they watched or went to ("watched the Kestrels lose again", "we were at the ground on Saturday", "had the darts on"), says what they made of one, or asks what they have watched, when, or who with. It writes down what they said, asks nothing, looks nothing up, and never says a score or a result they have not said themself.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
 ---
 
@@ -189,5 +189,5 @@ anything else they mention.
   here, with that person in `with` and a few words in `note`.
 - **"We" is the team.** "We lost" from someone on the sofa is about
   their team, not a game they played in.
-- **A copy that is not set up.** Nothing is written until it is. See
+- **An instance that is not set up.** Nothing is written until it is. See
   `plain-text-records`.

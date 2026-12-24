@@ -5,18 +5,18 @@
     {
       "name": "birdwatching",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's birdwatching as one interest or several, such as garden birds and seabirds: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it.",
       "path": "skills/birdwatching",
-      "digest": "sha256:0ae6ab3d1f3d632c1ef4dee17eec756a4415943ada855f2e390fbc67fa03671b"
+      "digest": "sha256:7d6e91c2bcdc4a21ec2db1befe5af5b3662c9617b5f581e52ed22466a7d8151d"
     },
     {
       "name": "board-games",
       "type": "interest",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "An interest template that keeps the person's board games, card games and tabletop games as one interest or several, such as card games and war games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up.",
       "path": "skills/board-games",
-      "digest": "sha256:882a860fe171a87edde8f256903be10b90615a8580d985ab5def7865162acda4",
+      "digest": "sha256:9023d374cc57b50b67e83888134a6c67b74f32b7bf2f705017356f10060bb110",
       "taken_in": [
         "sha256:b35db9e07add181f6f7f0dfee942e0a1270502fb66f8e86c9f9883027c1ac6a8"
       ]
@@ -24,45 +24,45 @@
     {
       "name": "body-reading-ranges",
       "type": "interest",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Adds a person's own usual range to the body-readings skill, worked out from their history, so that a reading can be placed against what is normal for them. Use this skill when the person asks whether a reading is high or low for them, what their usual or baseline is, how a reading has been trending or how this week compares, and, once it is installed, to say in a few words where a new HRV reading sits whenever they give one. It compares like with like, uses neutral words and gives no medical opinion.",
       "enhances": [
         "body-readings"
       ],
       "path": "skills/body-reading-ranges",
-      "digest": "sha256:6cd472342a57d532ef0e45c780ac4f37d7b85c285d17841fef7b886cde071f6c"
+      "digest": "sha256:cec1701fe2be6d37173b4e071f8e4f010d08df566cac8ef00d50c12ade8d72ae"
     },
     {
       "name": "body-readings",
       "type": "interest",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. Use this skill whenever the person gives a reading (\"hrv was 48 this morning\", \"82.4 kg today\"), shares a screenshot or photo that shows one, corrects one, or asks what a reading was or has been lately. It keeps the number as given, never judges it and gives no medical opinion. It does not work out what is usual for them; a small skill that adds that arrives when it is wanted.",
       "path": "skills/body-readings",
-      "digest": "sha256:446e7ee25688838c1e83d943a9e914a80ba778efae11971b681e79ed922ee9f3"
+      "digest": "sha256:53d651d3781c5527588b3fcb9fafdd1472a7362becc34b3003ba15b4738385f3"
     },
     {
       "name": "bowel-movements",
       "type": "interest",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "description": "Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use (\"went this morning, type 4\", \"pooped\", \"BM\"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.",
       "path": "skills/bowel-movements",
-      "digest": "sha256:e6b41a13d68336c0edd7ab65b40f0cbfffcffcdd4933249d2042844103101fb4"
+      "digest": "sha256:f5ece5bd2fa6a7f4ac39415fc202408ff065225ae361607932e237d7dd959765"
     },
     {
       "name": "building-sets",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "An interest template that keeps the person's building sets and models as one interest or several, such as brick sets and model kits: the brick sets, kits and builds they have, want or have in progress, and what happens with them, a build started or finished, a missing piece, a set taken apart. Use whenever they mention a building set, construction bricks, a model kit or a build, or ask what they have, what is half built or what is missing.",
       "path": "skills/building-sets",
-      "digest": "sha256:52ccfddb3f5fe11c17eaaa89a8345112e76b2df3ecf8f58db62899f978386176"
+      "digest": "sha256:4bc4c6ceb1d607a1f38cda48a6461118c97c20a4678885b533be7b1305d02073"
     },
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.35.7",
+      "version": "0.35.8",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:919401457ae69865402cb073b4ec56f2ddeaa18d7ed9cb089758c1b35f400dfa"
+      "digest": "sha256:9c4069e3bd6bc773fc86dd080a934071d2ad6d101fad285447d13f3d6076fe98"
     },
     {
       "name": "circle",
@@ -70,23 +70,23 @@
       "version": "0.1.1",
       "description": "A circle in the Four-Corner Circle method - a calm stop at any time of day, where the person and their assistant catch up on what has happened since the last one and come back to center. Use this skill when the person calls a circle, in any words (\"can we circle up?\", \"quick circle\", \"circle?\") or with a word of their own for one, and when they say yes to \"do we need to circle up to talk about that now?\". It reads the moment, sets out the day so far in a line or two with the time made visible, offers one move back to center, keeps today's records current, and asks at most one thing at a time. A circle is never due, late or missed. A First Circle, which closes out yesterday, and a Last Circle, which closes out today, each have a skill of their own.",
       "path": "skills/circle",
-      "digest": "sha256:4b945f118cadb7b3bf20c4245c36cc9bfd4cd856ed7f91adb8973efa19bb9d4a"
+      "digest": "sha256:8a7d2bf524c2273adce8f97e841b6fa9a1683a059dff022db4016e15876cdf89"
     },
     {
       "name": "collecting",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps each of the person's collections as an interest of its own: stamps, coins, cards, minerals, vintage tech or whatever they collect, each thing in it, what they are still after, and what happens, a find, a swap, a sale. Use whenever they mention collecting, adding to or trading from a collection, a find at a market or fair, or ask what they have, where something came from, or what they are still after.",
       "path": "skills/collecting",
-      "digest": "sha256:91163cb8d006907526d8b41c47ed59befa40af366131f2095965c43d31b090f6"
+      "digest": "sha256:ef77114e4173697181bc8c0f86642646a25680e9248b9b9a015078ff2b4dfcdd"
     },
     {
       "name": "crafts",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps each of the person's crafts as an interest of its own, knitting, crochet, sewing, woodworking, pottery, painting or whatever they make: the projects, the materials and tools they have, and what happens, a start, a finished piece, a gift given. Use whenever they mention making something by hand, a project, a pattern or plan, materials or tools for a craft, or ask what they are making, what they have to make it with, or who a piece is for.",
       "path": "skills/crafts",
-      "digest": "sha256:396decaf6363b8a713d0091e5e476453d2cbfed8078f325352b9766a777d815c"
+      "digest": "sha256:3aeae8b3d01f620f095d467d77bfd41157e60f2f1e04263b50dd9e050d76bea0"
     },
     {
       "name": "dice",
@@ -102,42 +102,42 @@
     {
       "name": "dinosaurs",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's dinosaurs and fossils as one interest or several, such as dinosaur models and fossil hunting: the creatures they love, the fossils, models and books they have, and what happens with them, a museum visit, a find on the beach, a new favourite. Use whenever they mention a dinosaur, a fossil, a prehistoric creature, fossil hunting or a natural history museum, or ask what they have found, seen or have.",
       "path": "skills/dinosaurs",
-      "digest": "sha256:b350326c0a15e77b2bc29082692d254007a9eccaabd18096257ab9d7b25a5907"
+      "digest": "sha256:1fb677b001446934af8e77f68a5a705a227c59e52579dfb5511ba2590aae57b1"
     },
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:b27a9f4ef1578465e974d5bd4a644e57b60b03467a158ccde88df1e4112ea591"
+      "digest": "sha256:7ffededf4aac9aa0602889d1a80e6c3df87238e04090cbe7d6bda371bd12f25e"
     },
     {
       "name": "fandoms",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps each of the person's fandoms as an interest of its own: the stories, worlds and series they love, the characters and lore they care about, fan works they read or make, and what happens, a convention, a theory, a new chapter of their own. Use whenever they mention a fandom, a world or series they are into, a favourite character, fan fiction or fan art, cosplay, or a convention, or ask what they were working on or what is coming up.",
       "path": "skills/fandoms",
-      "digest": "sha256:2b152c30a3eb03fe50c64088151353c40799805ad08d91c2f4df05f3a269fab1"
+      "digest": "sha256:4566e7043a5a40b830a9049d783781bfcbf32ede70d731063e78af9ea80b38f7"
     },
     {
       "name": "first-circle",
       "type": "method",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "The First Circle in the Four-Corner Circle method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words (\"first circle\", \"morning circle\", \"let's close out yesterday\") or with a word of their own for one. It gathers yesterday from the records quietly. When there was no Last Circle, it sets yesterday out in a line or two with the gaps it can fill drafted as marked guesses, and asks at most one or two quick choices about real gaps. Then it asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/first-circle",
-      "digest": "sha256:73608e4daeabd6007454f311188c36717328c9e3305e023edd7c4031a927f4f7"
+      "digest": "sha256:98072bc6f6d7ce7271a1b853f87f5cd7ec453ee5d29dcae31bf35bc0facc1e3d"
     },
     {
       "name": "food",
       "type": "interest",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Keeps what a person eats and drinks, one line for each time they mention it, so they can look back without having kept a diary. Use this skill whenever the person mentions something they ate or drank (\"had eggs on toast\", \"just a coffee so far\", \"skipped lunch\"), shares a photo of a meal, corrects what they said they ate, or asks what they ate today, yesterday or over a stretch of time. It writes down what they said, asks nothing, and never judges a food or a day. It does not count calories or suggest what to eat; small skills that add those arrive when they are wanted.",
       "path": "skills/food",
-      "digest": "sha256:92a95ecde2ddfce0707fd0a22c12cee5c738ef0599b24c9d98e7038131a180b7"
+      "digest": "sha256:60ac2527a767a3538065e635dcb7971fa7fd74b4ee974efada8d0aaa3ab89132"
     },
     {
       "name": "food-ideas",
@@ -148,18 +148,18 @@
         "food"
       ],
       "path": "skills/food-ideas",
-      "digest": "sha256:341f543878e44bfc993432b730dfb6064996a8302a0e3925d3aa1b8987e60c4a"
+      "digest": "sha256:c55f11eafd564d34f90ab72f977f71cf0c0ec91f5bdf70764cb6390facfffa6d"
     },
     {
       "name": "food-numbers",
       "type": "interest",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Adds numbers to the food skill - calories, protein, carbohydrate and fat for what the person eats, and a small table of the foods they eat often so that the same food counts the same every time. Use this skill when the person asks to count or track calories or macros, asks how many calories or how much protein something had or what a day or a week adds up to, gives numbers from a label or packet, or corrects a number. Estimates are marked as estimates and are replaced when better numbers arrive. It never calls a total over, under, good or bad.",
       "enhances": [
         "food"
       ],
       "path": "skills/food-numbers",
-      "digest": "sha256:6f984f7938cd6fa78f2b6739e58f84b29a0ed13856cc175d16ade2231daea6b6"
+      "digest": "sha256:b5bdfd3663232fb93a57ccb5b87d68355dabe41a70279e673764c69a2e1a4f5a"
     },
     {
       "name": "gentle-pointers",
@@ -167,66 +167,66 @@
       "version": "0.4.0",
       "description": "How Centered speaks when something touches the person's health, the law, their money or their state of mind - no \"I am not a doctor\" or \"I am not a lawyer\", no \"this is not medical advice\", no list of what it might be, and at most one calm sentence, once, such as \"if that gets worse, it's worth asking a doctor about it\". When something may be urgent, it steps aside. Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.",
       "path": "skills/gentle-pointers",
-      "digest": "sha256:9dfeba51e7ada140faf262f3e4d0aa168504a501f918ea42edf492c8f5aa2039"
+      "digest": "sha256:3c7e7e0070661f975a4a1fc025f1a3990ec9718e8ad9f781c53e005a8d470485"
     },
     {
       "name": "groceries",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Keeps a person's shopping list and what they bought on each trip to the shops, so nothing has to be remembered in the aisle. Use this skill whenever the person says they need, are out of or are running low on something that comes from an ordinary shop (food, drink, household things), says what they bought or shares a receipt, says which shop they went to, takes something off the list, or asks what they need to get or when they last bought something. A thing to pick up on the next shop belongs here and is not a task. It does not work out what is in the house; a small skill that adds that arrives when it is wanted.",
       "path": "skills/groceries",
-      "digest": "sha256:eae0fdfc1a249df4174bd56346aaf899cda01323e2b2ef712fb83487e5da79c3"
+      "digest": "sha256:eec71d80f4ae08020a09550d9b5e0506755c90fa1ae399cd715c7bbee2bacfcc"
     },
     {
       "name": "groceries-at-home",
       "type": "interest",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Adds a rough picture of what is probably in the house to the groceries skill, worked out from what was bought and what has been eaten since. Use this skill when the person asks what they have in, whether they still have something, what should be left from the last shop, what is probably running low or what they could make from what is there, or tells you what is or is not in the fridge, freezer or cupboards. It is a likely picture and never a stock count, and it says so.",
       "enhances": [
         "groceries"
       ],
       "path": "skills/groceries-at-home",
-      "digest": "sha256:a605c0a2f123efedc9a468815ec64bd870b347edcc480491cf8b1c380eea46da"
+      "digest": "sha256:3c9ce0809f693bc247537a33733809047f0245518e40353c82ee40d38fb63ccb"
     },
     {
       "name": "health",
       "type": "interest",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "description": "Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. Use this skill when the person asks how two of these line up (\"is my HRV different after late dinners?\", \"what was I eating the week my HRV dipped?\"), asks for their health picture for a day, a week or a month, or mentions something about their health that no installed skill keeps, such as a symptom, a medicine or an appointment that happened. It reports what the records show without claiming a cause, and gives no medical opinion.",
       "path": "skills/health",
-      "digest": "sha256:64fc1c66b3d826c6e1c8ece663b818f7b705bd313a290bcf3780dff19d135511"
+      "digest": "sha256:10c7c96f59e65629bf101ff74f9b5bd7b85cd046245f6ec76901dae5d16b3f56"
     },
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.3.8",
+      "version": "0.3.9",
       "description": "Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:beeb15d6adf1a122bf6bfa5f95c390d9d4e80605286b19a3b4f4f8e36ad21b77"
+      "digest": "sha256:5f8dd3fad58c974da89eba2ee9cba51998710728dae191520021ca6b40c0d18d"
     },
     {
       "name": "languages",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's languages as one interest or several, such as portuguese and my conlang: the ones they are learning, speak or are inventing, and what happens with them, a practice, a word they love, a conversation, a rule of a language of their own. Use whenever they mention learning or practising a language, a word or phrase they picked up, a conversation in another language, or a constructed language they are making, or ask what they have learned or how a language of theirs works.",
       "path": "skills/languages",
-      "digest": "sha256:07449fb1f6081d90f304b7815010fc50eea74bbb59ad4bd355e64ccab34bb5ea"
+      "digest": "sha256:8518414bcedcc047d9d392696ad48ef975624e688667ef157d687bf40ddaeee9"
     },
     {
       "name": "last-circle",
       "type": "method",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "The Last Circle in the Four-Corner Circle method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words (\"last circle\", \"let's wrap up today\", \"end of day\") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/last-circle",
-      "digest": "sha256:5f201d5df0118ad030c3f78f3157826fe0fc377d35b7bc03398451666fd4702a"
+      "digest": "sha256:2b28d00640233094088b2f419da588c843593ac193cf2ea473f0054a0a41689f"
     },
     {
       "name": "locations",
       "type": "interest",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going (\"parking now\", \"heading home\", \"at the school\"), or ask where they were, when, or how long they spent somewhere.",
       "path": "skills/locations",
-      "digest": "sha256:b567b852427222e55bbfa5c89613fed21a6660717dcd060cec849f8976f49fbf",
+      "digest": "sha256:25fcc4b665befc497456d612e07988f493361982384dc9285fa3fc690801c6d1",
       "taken_in": [
         "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
       ]
@@ -234,50 +234,50 @@
     {
       "name": "making-music",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps each kind of music the person makes as an interest of its own, an instrument, singing, a band or choir they are in, writing songs, producing tracks or whatever they play: the instruments they have or want, the pieces and songs they are learning or writing, and what happens, a practice, a lesson, a rehearsal, a gig, a song finished. Use whenever they mention playing, singing, practising, a lesson, a rehearsal, a gig or performance, an instrument they got or want, or a piece or song they are learning or writing, or ask what they are learning, what they can play, or what is coming up. Music they listen to is kept by `music`.",
       "path": "skills/making-music",
-      "digest": "sha256:7c8c9e0e7e83ab1e41d635294558b1f866c6826dc1d6d8b82c51823d4408f6c9"
+      "digest": "sha256:ce3a2faa69fba378adb8e9ca0c0a0c9901fa86ee882b744e4a9d16ac82d6c5cf"
     },
     {
       "name": "maps",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's maps and geography as one interest or several, such as old maps and flags: the maps, atlases and flags they have or love, maps they draw, places they want to know about, and what happens, a new map, a route traced, a country learned. Use whenever they mention a map, an atlas, a globe, flags, drawing a map or learning about a place, or ask what maps they have or which places they wanted to read about.",
       "path": "skills/maps",
-      "digest": "sha256:583a725cf4e8f9f43a136fcbf8815a91100749e9db925daa7b00e5e66efc3fed"
+      "digest": "sha256:be71acb9fb74a0d0373f189424700c787c96ade8359c9fe5bceb29867b8771b4"
     },
     {
       "name": "movies",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "An interest template that keeps the films a person watches, as one interest or several such as horror or old musicals, one line for each time they mention watching one, so they can look back and answer \"have I seen that?\". Use this skill whenever the person mentions a film they watched (\"watched Casablanca last night\", \"we saw the new one at the cinema\", \"fell asleep halfway through\"), says what they thought of a film they saw, or asks what they have watched, when they saw something, or whether they have seen it before. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, cast or crew, ratings or recommendations.",
       "path": "skills/movies",
-      "digest": "sha256:ace6392673ddf4519a9ca59cc20e104e14ede71f4c5ffdf96719fd5c6d96eb73"
+      "digest": "sha256:daac8a367daa67149699a54aa9cc102bf49af2c40432b8929893994fd15dcb86"
     },
     {
       "name": "music",
       "type": "interest",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "An interest template that keeps the music a person listens to, as one interest or several such as jazz or film scores, one line for each time they mention it, so they can look back and answer \"what was that album I had on all of last month?\". Use this skill whenever the person mentions music they heard or put on (\"had Kind of Blue on all week\", \"been listening to a lot of Nina Simone\", \"saw a band at the Old Fire Station on Saturday\"), says what they thought of a song, an album, an artist or a concert, or asks what they have been listening to, when they heard something, or what concerts they have been to. It writes down what they said, asks nothing and looks nothing up. It does not keep playlists, a list of what to hear next, facts about artists, ratings or recommendations.",
       "path": "skills/music",
-      "digest": "sha256:e90d98285e2b02b0ea447e8099be856009c92f160637b9980a375938375821d4"
+      "digest": "sha256:d74f6cda904c48652d07176107ec5d805a7e3fc17528e5317130ee878f09ee38"
     },
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.2.2",
-      "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
+      "version": "0.2.3",
+      "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:c450141185a3297bcd12e7f4b451cce7375a6f8f5055c19d66c080970ce7113c"
+      "digest": "sha256:fc23e1d6ae1bcabb3e47584941d4ac40d9d0daf6ae297b29fadc635f6f7e5bb1"
     },
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:7b6d662573c81e0b7b7d4b72ce8bb4edfc777e8dcf71a640b4c200fe22377a05"
+      "digest": "sha256:72d1751a3928014686b8928874cd04e1b4ce18d8142b94b4b123e58b164ae281"
     },
     {
       "name": "obsidian",
@@ -288,26 +288,26 @@
         "writing"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:79268da5a2a9b362f8e66a6520401efdc6ea028f5887aa0944f5c8e8c71ad2e1"
+      "digest": "sha256:380d7a987bef776752af93f013b13f6d10e2a3afc510a7d7425df70318fc7f35"
     },
     {
       "name": "open-threads",
       "type": "core",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.",
       "path": "skills/open-threads",
-      "digest": "sha256:048f02cf98235178cd1bf55ebb6445c494cb297393fdff7c40446e68e5fdf6aa"
+      "digest": "sha256:d88f86157dd51881a29a0e4089b3d446aaab0b585ec7a648da9cc0ea26f6cd3e"
     },
     {
       "name": "organizations",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Keeps one page for each organization in a person's life - an employer, a school, a club, a choir, a team - and one line for each person who is or was part of one, so that \"where does Maya work?\" and \"who do I know at the library?\" have one place to look. Use this skill whenever the person mentions an organization as somewhere someone works, studies or belongs (\"Maya started at Northwind\", \"we were at the same school\", \"he's left the choir\"), says something lasting about an organization itself, or asks where someone works or who they know somewhere. It writes down what they said, asks nothing and looks nothing up. It does not keep contact details, meetings or who reports to whom.",
       "enhances": [
         "people"
       ],
       "path": "skills/organizations",
-      "digest": "sha256:0deedd02d7eb3c1f494b70e4a0115a29ff65dac2ce0c50fca0e5584259e18536"
+      "digest": "sha256:49a8c6bf557914b2183b0f665a78c0370f45b90dc5e61bca6832822acad60d4f"
     },
     {
       "name": "outbox",
@@ -315,15 +315,15 @@
       "version": "0.6.2",
       "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:85ce784750d25ad1089a5d3029ff911e367c4884230ba0b174232cecbe9208a5"
+      "digest": "sha256:e122613b519b755ed26a92ec5eada3d7289d05454b3f748f124009db4395b67a"
     },
     {
       "name": "people",
       "type": "core",
-      "version": "1.6.0",
+      "version": "1.6.1",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:e3c20ae5308d5430054b72d9b96db966a9e315a5075b49789513cd24bae6128f",
+      "digest": "sha256:aa89c2fb222eb51024f1b80bbde0717dc113e2bf93b1b0a88d53f7366dd0e263",
       "taken_in": [
         "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
       ]
@@ -345,18 +345,18 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:d846d2519eed65fedb8b48e46b39117e9fcfe5044dc3eda30b56abd36f981c19"
+      "digest": "sha256:9d9dbf8dee774388130567a25f348c9b06e7365a1143ead77d9fb2b9a9171b50"
     },
     {
       "name": "plans",
       "type": "interest",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time (\"Dee is coming round on the 19th\", \"dentist Thursday at 9\", \"we're away the first week of March\"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.",
       "path": "skills/plans",
-      "digest": "sha256:d2b077fabc0fe35e514da2620ad8fae6578da461d8977ab800966135a5bb6425"
+      "digest": "sha256:df1b266cf9b267baad891c2ecb61382b43fed9712111c14217b9871d7927b310"
     },
     {
       "name": "privacy-guard",
@@ -364,7 +364,7 @@
       "version": "0.4.7",
       "description": "Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the instance for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.",
       "path": "skills/privacy-guard",
-      "digest": "sha256:0a8551ee910b02d8677bdcf7312dd666b1d9ac1e6fa680ae80b785cb38fdb553"
+      "digest": "sha256:ad64bbff75a1461dab8608251e1acf9c15a377f3f70d998f32053215253ac206"
     },
     {
       "name": "projects",
@@ -375,7 +375,7 @@
         "tasks"
       ],
       "path": "skills/projects",
-      "digest": "sha256:55b81652bbddda4e2ce443a7f43f73dc4f6e98cdc281939ac909480675376c60"
+      "digest": "sha256:3cedf340eaaa5f22b8ddb5a00a094ca7f5cf73240d98c0eac210a870d0b258f6"
     },
     {
       "name": "pulls",
@@ -383,15 +383,15 @@
       "version": "0.2.0",
       "description": "Keeps the pulls a person feels - gaps between how things are now and how they could be, which tug at them or get in their way (\"the hall is always full of shoes\", \"I never get time to draw any more\") - in their own words, until a pull becomes work, closes on its own, or they let it go. Pull is a focus word, so when they bring you one for help, focus on it with them, now. Other systems call a pull a tension or an impediment. Use this skill whenever the person names something about how things are that bothers them, even in passing; brings you a pull, asks for help with one or says \"pull\" about something; speaks of one again; says one has sorted itself out or no longer matters; decides to do something about one; asks what is pulling at them; or sounds swamped, with a lot landing at once. Not for something they mean to do (a task), something unfinished with someone (an open thread), what happened today (the log), or a light wish for something new (a line in their records).",
       "path": "skills/pulls",
-      "digest": "sha256:fad2cc7509b2737c62dd35e71465f480f45cb6d6a362c39298dd57757c4471d3"
+      "digest": "sha256:5664c69f1c8d36cfc8e04f4805ea5de1766453ee09acc138ecd57dacb40ccc5e"
     },
     {
       "name": "puzzles",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's puzzles as one interest or several, such as crosswords and cubing: crosswords, jigsaws, twisty cubes, ciphers and logic puzzles, the ones they have or are working on, and what happens, a solve, a time when they want one kept, a jigsaw finished. Use whenever they mention a puzzle they did or are doing, a crossword, a jigsaw, a cube, a cipher or a puzzle book, or ask what they are working on or a time they kept.",
       "path": "skills/puzzles",
-      "digest": "sha256:1d279e955340a2f408c8f9c397ce83d08979b43c0c7b4b2df6347a6e32796660"
+      "digest": "sha256:f59444ae589e0249786b7424bc3ab30f2324a5358e870afd63d3318d5155eaa3"
     },
     {
       "name": "quartz",
@@ -402,47 +402,47 @@
         "writing-publishing"
       ],
       "path": "skills/quartz",
-      "digest": "sha256:49a7ec6a98f21c4c9520573e85c653d6b9ede28247e22f9257a6573a65cec608"
+      "digest": "sha256:218c62bde3e4f326aba452531456da7898e3a6163e1ca3ac5628065e07fa5bfa"
     },
     {
       "name": "retro-computing",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "An interest template that keeps the person's retro computing as one interest or several, such as home computers and old consoles: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing.",
       "path": "skills/retro-computing",
-      "digest": "sha256:8d5b027e5ff0241f60a23d98ea9862f8aa4c0b093b72bf991be1b27471b84ff4"
+      "digest": "sha256:7b2fd985b6100b10205ca3e4e95c0048cefe406eeaa1d64a800e95def93932e7"
     },
     {
       "name": "shared-moments",
       "type": "core",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. Use this skill whenever the person mentions doing something with someone (a coffee, a walk, a call, a visit, a trip, a party), tells a story about a time with someone, marks a first, a last or a big day in a relationship, or asks what they have done with someone, when they last saw them, or what happened on a trip or occasion. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/shared-moments",
-      "digest": "sha256:09f7b54887eb81f7419be4ec5a48f386c75cad2cb8cac7acbe69d62337a0c073"
+      "digest": "sha256:92dcb0c306b1bc83a6182d36e8fc18c725f4825db3a8c7b0330dc8365b7321f0"
     },
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.6.4",
+      "version": "0.6.5",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:37246fdb6738de648ed8fc02f01214e2e62b0717c9114c350df4f21240018ca1"
+      "digest": "sha256:a5b248300e8f9f5f2c428dfe0eeaba9c04ae1530bd7449472e57dcf9d9cbf380"
     },
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:74c7c2fd31954114bd239a2313570f5b1f38bfbd8834c2ae3c4e4c99de081cb9"
+      "digest": "sha256:a5d9fbeb811202b71316721b0281e969d5d4ceff60b2e32c01a2599fb551c002"
     },
     {
       "name": "skill-toys",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps each of the person's skill toys as an interest of its own, yo-yo, kendama, juggling, poi, diabolo, spinning tops or whatever they practise with: the toys they have or want, the tricks they are learning or have landed, and what happens, a practice, a first landing, a meetup. Use whenever they mention a skill toy, a trick they are working on or landed, practising, or a meetup or contest, or ask what they are learning, what they have landed, or what toys they have.",
       "path": "skills/skill-toys",
-      "digest": "sha256:d3b0971ef2436b2e5df6d7bb4b38f4a69c1ad93ac7f93556bdeba4078f15e4d3"
+      "digest": "sha256:c9f14575710afa9774e4d44a216f3cd2910e321534f848978d55cec2f1356633"
     },
     {
       "name": "skill-updates",
@@ -450,7 +450,7 @@
       "version": "0.34.3",
       "description": "Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.",
       "path": "skills/skill-updates",
-      "digest": "sha256:0340ab1b0ed7f16225198f6e74178d3d46c352d11debf646d36b460b77efcc2f"
+      "digest": "sha256:6ef32e526d935edfb75ec499d694a8f562753d5beae41d167980f0db54d2c504"
     },
     {
       "name": "social-energy",
@@ -458,23 +458,23 @@
       "version": "0.1.0",
       "description": "Keeps track of what time with people costs the person and what it gives back - which people, groups and settings leave them drained or restored, how much masking an occasion took, and what recovery they needed - in their own words, so they can plan around their real limits. Use this skill whenever the person says how they felt during or after being with people (wiped, buzzing, peopled out, had to perform, easy company), describes a pattern in who or what drains or restores them, mentions masking or needing recovery time, or asks whether a plan is too much, why they are so tired after seeing people, or who is easy to be around. Use it even when the remark is in passing and they have not asked for anything to be saved.",
       "path": "skills/social-energy",
-      "digest": "sha256:462ea0c91577d950ee16a669540d426579df7f4fee70c028ed59f9617b4d0c98"
+      "digest": "sha256:a090c60bca858f074bbffe6871e80740e4e59bb6dee808b00a03b2233c23e57b"
     },
     {
       "name": "space",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's stargazing and space watching as one interest or several, such as stargazing and rocket launches: what they have seen, the kit they use, and what happens, a night out with a telescope, a launch watched, a meteor shower. Use whenever they mention stargazing, a planet, the moon, a comet, a meteor, a telescope, a rocket launch or space news they care about, or ask what they have seen or what is coming up.",
       "path": "skills/space",
-      "digest": "sha256:2d1511969145dbe1a383ba472943869fc88796f8c253416400a7ef5ec6e3e53b"
+      "digest": "sha256:c29973722d6aeb2bd3fe798dbb4dbeb8aa579eed801d3a6e8bc2a1718588168b"
     },
     {
       "name": "sports",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Keeps the sport a person follows - a page for each team, player or competition they care about, and one line for each game they mention watching or going to - so they can look back and answer \"when did I last see them play?\" or \"who was I with for the final?\". Use this skill whenever the person mentions a team or a player as theirs or one they follow (\"the Kestrels are my team\", \"I've started following the cycling\"), mentions a game, a match, a race or a fight they watched or went to (\"watched the Kestrels lose again\", \"we were at the ground on Saturday\", \"had the darts on\"), says what they made of one, or asks what they have watched, when, or who with. It writes down what they said, asks nothing, looks nothing up, and never says a score or a result they have not said themself.",
       "path": "skills/sports",
-      "digest": "sha256:7db0844ee4774e55417a55ee9e8140793d77b8b31095ff71df93a231d1e1a780",
+      "digest": "sha256:d5d9ddd8de77e8d84be202806390f8cd0ebffa297f8d18394cb6f61085be530f",
       "taken_in": [
         "sha256:ab172523847468d3331a8aaade1a952333a7f3d68aeaf91683934ff73e9ec68d"
       ]
@@ -510,18 +510,18 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.27.0",
-      "description": "Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
+      "version": "0.27.1",
+      "description": "Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:ad6a5cc910558e5b4ac4a0eaa14a9fc72b98ee5724c59b4ac67ebc5816064c91"
+      "digest": "sha256:743007bacc5129b3ff03bcf7f0406fa1acb80f9766f23c999eb9782c2a450ad3"
     },
     {
       "name": "tabletop-rpgs",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "An interest template that keeps the person's tabletop role-playing games as one interest or several, such as thursday game and solo game: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up.",
       "path": "skills/tabletop-rpgs",
-      "digest": "sha256:cd12e6f1f7305d3692faac58b02af5683705bd722a358ee82ecf50c16690d072"
+      "digest": "sha256:7a3d9e30afa2831e6f5bbf7fb887ddb1ddfef2fec8df171271dbc1761740bee9"
     },
     {
       "name": "task-rhythms",
@@ -532,7 +532,7 @@
         "tasks"
       ],
       "path": "skills/task-rhythms",
-      "digest": "sha256:b612d134a84060402038790f9cbece4fd959adb938c884577e7f50e6f25c218d"
+      "digest": "sha256:8b10ab0342ccf82f93b2a36f03badf891e58b764b7812d5e363494a306606fe9"
     },
     {
       "name": "task-steps",
@@ -543,31 +543,31 @@
         "tasks"
       ],
       "path": "skills/task-steps",
-      "digest": "sha256:7208a7411cef6a9834bf49b19d08e95e0bbe58a8426e669eba32645f7e9e8de3"
+      "digest": "sha256:baa900224cc16e6308cce988d15aa76c2394d762d034d1fbbc4045461cb46526"
     },
     {
       "name": "tasks",
       "type": "interest",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do (\"I need to\", \"I should\", \"must remember to\", \"gotta\"), says one is urgent or important, or is not, says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what is urgent or matters most, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.",
       "path": "skills/tasks",
-      "digest": "sha256:14ce9dfdb96448671acef4d059cd2092862970eef347ef1b98db4bf79c03d5c3"
+      "digest": "sha256:3f4fd141c7a06da3c11259685b9e8cfcffda44b4ee98a42e6e25b357c5e17f73"
     },
     {
       "name": "television",
       "type": "interest",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "An interest template that keeps the television a person watches, as one interest or several such as baking shows or detective dramas, one line for each time they mention watching a show, so they can look back and answer \"what was I watching?\" or \"where had I got to?\". Use this skill whenever the person mentions a series, show or programme they watched (\"two more episodes of Happy Valley\", \"finished the series last night\", \"had the cooking show on all afternoon\"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.",
       "path": "skills/television",
-      "digest": "sha256:d9651296a10209e79af3fd630d6b1bc64f2ff39b9b6a1bc18ed2ce0a18998312"
+      "digest": "sha256:00b48ab399331acb69c2503a53e14785a7b1886996efce584edbe4ae20789976"
     },
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:d897a82b29dbae631331cdab720806b5d395a6c3cda0ba3905a86e099572ccfe",
+      "digest": "sha256:74e5e2ef52df9e92da5fb0eab79df4d92463deeb8909ad393a3deb0aadfd3859",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]
@@ -575,34 +575,34 @@
     {
       "name": "trains",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's trains and railways as one interest or several, such as model railway and trainspotting: the lines, trains and models they care about, and what happens with them, a ride, a sighting, a model built or run. Use whenever they mention a train, a railway line, a station, trainspotting or a model railway, or ask what they have ridden, seen or built lately, or what is coming up.",
       "path": "skills/trains",
-      "digest": "sha256:1c570301b8d04667f54090acd610725059e8bc689d2d691242631e640b85e9a5"
+      "digest": "sha256:3a7a5dc8ce2305999b15ab01508e7ab51c22ed1e3e4a3762ff6c4c2ab3e85445"
     },
     {
       "name": "video-games",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "An interest template that keeps the person's video games as one interest or several, such as speedrunning and farming games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next.",
       "path": "skills/video-games",
-      "digest": "sha256:9772ac3ef203914069c68c6f823d57f69a0932ade0a0ad7142f298139a52ad40"
+      "digest": "sha256:49d340d6da7f85b0005635c13e9f2b2ddb4c94bb41af7c987abeb4284dea8d14"
     },
     {
       "name": "weather",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's weather watching as one interest or several, such as weather station and cloud spotting: what they observe, the gauges and instruments they keep, and what happens, a frost, a storm, a reading from the rain gauge. Use whenever they mention weather they watched or measured, a rain gauge, a thermometer, a weather station, clouds or a storm they want kept, or ask what the weather was on a day, or how much rain fell.",
       "path": "skills/weather",
-      "digest": "sha256:9c01e2f0ce99701dc0934c44fb6c5eb2c29948e4bed38f0ae8627068ea90313c"
+      "digest": "sha256:b82c135a9462bd6e4619b3f60b8c24466977f7964e0431f2e13194e67a0540f0"
     },
     {
       "name": "writing",
       "type": "interest",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before.",
       "path": "skills/writing",
-      "digest": "sha256:7481658f25920f68907c3d09593b39763628ad1c93b21b2b49245060e7ecc57f"
+      "digest": "sha256:c804eda36203f17aeb4dcdeaf8173258cb25de35bd37f8df005ea0bc47b1036b"
     },
     {
       "name": "writing-publishing",
@@ -613,18 +613,18 @@
         "writing"
       ],
       "path": "skills/writing-publishing",
-      "digest": "sha256:2dfd58a180ea95c01ad557c9abf8ca6edc82e0e92506703732a54b13ce7202e3"
+      "digest": "sha256:3c24b1cdda30ec069f09eccb762e8d0399046cc161b71a5e8a2b5e6125435482"
     },
     {
       "name": "writing-repository",
       "type": "interest",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "Adds one thing to the writing skill: some of a person's writing can be kept in a git repository of its own, private and apart from the repository their records are in, so that they can let people they choose into it, such as a band into the song lyrics, or publish from it. Use whenever they say they want a kind of writing, or one piece, kept in another repository, a vault or a folder of its own, name one they have already, ask to move writing there or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository.",
       "enhances": [
         "writing"
       ],
       "path": "skills/writing-repository",
-      "digest": "sha256:f5ea92696a39b68934a974d0bb20e4b6fc8e5eb61d203d91944c071261c0f8dc"
+      "digest": "sha256:0a363e69d761b645f8d6e2b12e1d40ec7571bb7ec0a45b78485cf29b56944031"
     }
   ],
   "pages": [

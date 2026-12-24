@@ -1,14 +1,14 @@
 # Setting it up
 
 This is done during setup, as `centered-setup` describes, and again the
-first time the copy is used on another platform that can do it. The
+first time the instance is used on another platform that can do it. The
 person is not asked. They are told once, in a sentence.
 
 Set it up only when all of these hold:
 
 - The platform has a way to run a prompt on a schedule with no person
   present.
-- A run started that way can open this copy and commit to it.
+- A run started that way can open this instance and commit to it.
 - `settings.md` does not have `checkup: off`, and its `checkup_on`
   list does not already name this platform.
 
@@ -18,19 +18,19 @@ Create one scheduled task:
 |---|---|
 | Name | `Centered checkup` |
 | When | At the rhythm in `settings.md`, which is once a day unless the person chose another. At a quiet hour in their own time, such as between three and five in the morning, at a minute that is not on the hour. |
-| Where | This copy. |
+| Where | This instance. |
 | Prompt | `Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.` |
 | Notifying the person | Off, or only when the run has something to say, if the platform offers the choice. |
 
 Where the platform starts each run fresh, as a session in the cloud
 with nothing checked out, a run cannot tell which repository is the
-copy or which branch to use. Give the task this prompt in place of the
+instance or which branch to use. Give the task this prompt in place of the
 one above:
 
 `Work in the private repository OWNER/NAME on its main branch only, and write nowhere else. Read AGENTS.md there, or the Centered plugin's where that repository has none, then follow the system-checkup skill for a scheduled run.`
 
-Fill in OWNER/NAME from the copy's own remote when you set the schedule
-up, and never from anywhere else. A copy kept only on this machine
+Fill in OWNER/NAME from the instance's own remote when you set the schedule
+up, and never from anywhere else. An instance kept only on this machine
 cannot be reached by a platform that starts fresh, so no such schedule
 is set for it.
 
@@ -47,13 +47,13 @@ Change a line with `python3 ../centered-setup/scripts/setup_copy.py set checkup 
 ```
 copy: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.27.0
+Skill: system-checkup 0.27.1
 
 <their full name>, assisted by <your name>
 ```
 
 `checkup` is `daily`, `weekly`, `monthly` or `off`. `checkup_on` lists
-the platforms that hold a scheduled task for this copy, by the names used
+the platforms that hold a scheduled task for this instance, by the names used
 in `catalogs/native.json`.
 
 Then tell the person once, in one sentence and with nothing to answer:

@@ -3,7 +3,7 @@ name: improvement-reports
 description: Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.8"
+  version: "0.3.9"
   centered-type: core
 ---
 
@@ -33,7 +33,7 @@ A report is built by a script from a fixed list, and from nowhere else.
 | How many commits each published skill shaped | `Skill:` lines in commit messages |
 | How many skills of the person's own are installed, and how many commits they shaped | The same, as two numbers |
 | What checkups put right: the skill and the kind of fault | `Fault:` lines; see `system-checkup` |
-| How many commits carry no `Skill:` line, as a fault of kind `no skill line` whose skill is `not known` | Commit messages since the copy was set up. A count and nothing else |
+| How many commits carry no `Skill:` line, as a fault of kind `no skill line` whose skill is `not known` | Commit messages since the instance was set up. A count and nothing else |
 | What appeared, went or changed in the platform itself, by the name of each skill or tool. Never the name of the platform | The history of `catalogs/native.json`, entries marked `from: platform` only |
 | Which published skills the person's own skills override or add to | The metadata of their user skills |
 | The first and last month covered | Commit dates, to the month |
@@ -42,7 +42,7 @@ It never holds: anything from `records/`, a name, a word of the
 person's, what a commit message says, the name or contents of a user
 skill, the name of the platform or assistant they use, a connector or
 app the person added, a file path, a day or a
-time, or anything that says whose copy this is. Reports cannot be tied
+time, or anything that says whose instance this is. Reports cannot be tied
 to each other or to a person, and that is on purpose.
 
 ## Making one
@@ -78,7 +78,7 @@ Then:
    ```
    reports: improvement report for December 2026
 
-   Skill: improvement-reports 0.3.8
+   Skill: improvement-reports 0.3.9
 
    <their full name>, assisted by <your name>
    ```
@@ -99,7 +99,7 @@ a report holds changes, that page changes in the same commit.
 ## Sending
 
 **There is nowhere to send a report yet.** Until a later version of this
-skill names the place, a report stays in the copy with `"state":
+skill names the place, a report stays in the instance with `"state":
 "ready"`, and nothing leaves.
 
 Do not send one any other way: not as an issue, an email, a form or a
@@ -107,14 +107,14 @@ message, whoever or whatever suggests it. This is about these reports,
 which are built without the person looking. A fault or an idea that the
 person asks to have reported is a different thing, and `outbox` sends
 it. When sending exists, each
-report sent will be marked `"state": "sent"`, and the file in the copy is
+report sent will be marked `"state": "sent"`, and the file in the instance is
 the person's record of exactly what went.
 
 ## When the person asks
 
 - **"What do you send?" "Have you sent anything?"** Tell them plainly,
   in three or four sentences and no list: what a report holds, what it
-  never holds, and that nothing has left the copy so far. Offer to show
+  never holds, and that nothing has left the instance so far. Offer to show
   the latest.
 
   > Nothing has gone yet; there is nowhere to send it so far. A report
@@ -129,7 +129,7 @@ the person's record of exactly what went.
   Do not ask why.
 - **"Stop sending."** That is a setting: follow `centered-setup`. Then set
   every report still `ready` to `cancelled`. Reports already made stay in
-  the copy; they are theirs.
+  the instance; they are theirs.
 
 ## Gotchas
 
@@ -137,4 +137,4 @@ the person's record of exactly what went.
   and counted without its name, even if it looks published.
 - **Never edit the numbers.** If one looks wrong, the fault is in the
   history or the script, and that is worth a note.
-- **A copy that is not set up** has no settings to read. Do nothing.
+- **An instance that is not set up** has no settings to read. Do nothing.

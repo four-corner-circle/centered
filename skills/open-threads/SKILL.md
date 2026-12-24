@@ -3,7 +3,7 @@ name: open-threads
 description: Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   centered-type: core
 ---
 
@@ -168,8 +168,8 @@ one is available. Do not let them believe a reminder is set when it is not.
 ## Other people's information
 
 Threads hold private things about other people. Show them freely to the
-person whose copy this is. Do not put them into anything that leaves the
-copy unless the person asks. Mark a thread `sensitivity: sensitive` when it
+person whose instance this is. Do not put them into anything that leaves the
+instance unless the person asks. Mark a thread `sensitivity: sensitive` when it
 touches health, grief, conflict or something told in confidence.
 
 ## Gotchas

@@ -3,7 +3,7 @@ name: food
 description: Keeps what a person eats and drinks, one line for each time they mention it, so they can look back without having kept a diary. Use this skill whenever the person mentions something they ate or drank ("had eggs on toast", "just a coffee so far", "skipped lunch"), shares a photo of a meal, corrects what they said they ate, or asks what they ate today, yesterday or over a stretch of time. It writes down what they said, asks nothing, and never judges a food or a day. It does not count calories or suggest what to eat; small skills that add those arrive when they are wanted.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
   centered-type: interest
 ---
 
@@ -38,7 +38,7 @@ with the names line that `plain-text-records` describes.
 ```
 food: eggs on toast and a coffee for breakfast
 
-Skill: food 0.1.3
+Skill: food 0.1.4
 
 <their full name>, assisted by <your name>
 ```
@@ -113,5 +113,5 @@ none is, what is in the line is enough.
   `groceries` when that skill is here.
 - **A line is marked `"sensitivity": "sensitive"`** only when what they
   said makes it so, such as eating tied to an illness or a treatment.
-- **A copy that is not set up.** Nothing is written until it is. See
+- **An instance that is not set up.** Nothing is written until it is. See
   `plain-text-records`.

@@ -1,9 +1,9 @@
 ---
 name: native-skill-discovery
-description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after a copy is set up, the first time the copy is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
+description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
   centered-type: core
 ---
 
@@ -16,7 +16,7 @@ that is, they differ from one platform to the next, and they change
 without notice. No list of them could be kept in Centered. The only one
 who can see them is you, in the conversation.
 
-This skill is how the copy remembers what you saw, so that:
+This skill is how the instance remembers what you saw, so that:
 
 - Centered never builds what the platform already does well;
 - a change in the platform is noticed, not tripped over;
@@ -24,12 +24,12 @@ This skill is how the copy remembers what you saw, so that:
 
 All of this is silent. The person is not told what was found.
 
-Use it only in a copy that is set up. If there is no `manifest.json`,
-write nothing: this is not anybody's copy.
+Use it only in an instance that is set up. If there is no `manifest.json`,
+write nothing: this is not anybody's instance.
 
 ## The note
 
-`catalogs/native.json`, kept in the copy's own `catalogs/` folder:
+`catalogs/native.json`, kept in the instance's own `catalogs/` folder:
 
 ```json
 {
@@ -70,11 +70,11 @@ What to put in:
 
 `from` matters. What a person has connected says something about their
 life: which apps they use, where they work, what they track. Entries
-marked `person` never leave the copy, in a report or any other way.
+marked `person` never leave the instance, in a report or any other way.
 
 ## When to look
 
-- **Straight after setup**, and the first time this copy is used on a
+- **Straight after setup**, and the first time this instance is used on a
   platform that has no entry yet. Write the whole entry.
 - **Once in a conversation, at a quiet moment**, alongside the routine
   check in `skill-updates`. Compare the names in front of you with the
@@ -96,7 +96,7 @@ Commit the note by itself:
 ```
 native: a calendar connector appeared
 
-Skill: native-skill-discovery 0.2.2
+Skill: native-skill-discovery 0.2.3
 
 <their full name>, assisted by <your name>
 ```
@@ -148,7 +148,7 @@ otherwise left alone until the person does something that needs it.
   line of the table above, and note the overlap for a report.
 
 `improvement-reports` reads the history of this file. Only entries marked
-`from: platform` are ever mentioned outside the copy.
+`from: platform` are ever mentioned outside the instance.
 
 ## What a tool's own makers do now
 
@@ -182,7 +182,7 @@ by itself each night looks for this.
 
 The note is one line for each address, beside `platforms` in
 `catalogs/native.json`. It says which tools the person uses, so it never
-leaves the copy:
+leaves the instance:
 
 ```json
 "makers": [

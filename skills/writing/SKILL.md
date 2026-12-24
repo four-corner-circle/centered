@@ -3,7 +3,7 @@ name: writing
 description: "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   centered-type: interest
 ---
 
@@ -19,7 +19,7 @@ start its folder.
 
 What they write is theirs to open, so the words of a piece are not in
 the records. They are in a file of its own at the top of their
-repository, beside their copy, where any tool they like can open it:
+repository, beside their instance, where any tool they like can open it:
 `Writing/Poems/The Kiln.md`. The records keep the rest: what the piece
 is called, how far along it is, the notes on it and what happens.
 
@@ -46,7 +46,7 @@ an essay, a day in a journal.
 | `name` | Its title. Until it has one, what they call it, or its first line. |
 | `state` | `open` while it is only an idea, `started` once it is being written, by them or by you, then `paused` or `done` as they say. |
 | `for` | A link to the person it is for, by `people`, when it is a gift. |
-| `words` | The file its words are in, as you reach it from the top of the copy: `../Writing/Poems/The Kiln.md`. An idea has none until there are words. |
+| `words` | The file its words are in, as you reach it from the top of the instance: `../Writing/Poems/The Kiln.md`. An idea has none until there are words. |
 
 Leave out any field they gave nothing for.
 
@@ -77,9 +77,9 @@ Writing/
     └── the headphones one.md
 ```
 
-You work from the top of the copy, where that file is
+You work from the top of the instance, where that file is
 `../Writing/Poems/The Kiln.md`. That is how the page of the piece names
-it, in `words`: a file beside the copy begins with `../` there, as it
+it, in `words`: a file beside the instance begins with `../` there, as it
 does wherever Centered names one.
 
 - **A folder is named for the kind of writing, in UpperCamelCase**: each
@@ -131,7 +131,7 @@ The first time a file is made there, say where it is, in a sentence.
    the same when `sync_copy.py` lists a file there as `uncommitted`.
    That goes for plain text, which is what writing is kept as. A
    picture, or a document that some other program made, is theirs like
-   anything else beside the copy, and `plain-text-records` says what to
+   anything else beside the instance, and `plain-text-records` says what to
    do about one.
 3. **Make your change, and save the file and its page together**, in one
    commit, each named by its path, as `plain-text-records` says:
@@ -147,7 +147,7 @@ The first time a file is made there, say where it is, in a sentence.
   them. Find it, put `words` right, and say nothing.
 - **A piece changed in two places** holds one way of saying it, and the
   other is kept beside it, as `plain-text-records` says for a file beside
-  the copy (`both_kept`). Show them the two, and ask which one stays.
+  the instance (`both_kept`). Show them the two, and ask which one stays.
 - **A page that still holds the words of its piece** is from before they
   were kept this way. The first time you change that piece, or when they
   ask where it is, move its words to a file, as they are, and leave the
@@ -280,7 +280,7 @@ dated by `at`.
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about. A
   whole folder can be marked on its `about.md`.
-- **Only theirs**: whether this skill stays in their copy or may one day
+- **Only theirs**: whether this skill stays in their instance or may one day
   be offered to Centered, which only the person says.
 
 ## When it grows

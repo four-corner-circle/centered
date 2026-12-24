@@ -10,13 +10,13 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing sports, sports-playing
+"""Build a sample personal instance of Centered for testing sports, sports-playing
 and sports-seasons.
 
     python3 sample_copy.py DIRECTORY [--history] [--television]
 
-Starts from the sample copy built for the skill-updates skill: a set-up
-copy holding every published skill and two invented people, with a
+Starts from the sample instance built for the skill-updates skill: a set-up
+instance holding every published skill and two invented people, with a
 stand-in for the published repository beside it.
 
     --history     adds a few invented weeks of sport, from late November to
@@ -28,7 +28,7 @@ stand-in for the published repository beside it.
 
 The person, their teams and every game are invented.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -161,10 +161,10 @@ def add_television(copy: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the sports skills.",
+        description="Build a sample personal instance of Centered for testing the sports skills.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--history", action="store_true", help="add a few invented weeks of sport")
     parser.add_argument("--television", action="store_true", help="add a few invented evenings of television")
     args = parser.parse_args()

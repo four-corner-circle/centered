@@ -6,12 +6,12 @@
       "name": "numbers-start",
       "setup": "python3 ../food/evals/sample_copy.py COPY --with food --history",
       "prompt": "can you start keeping count of calories and protein, carbs and fat for me? dinner was a baked potato with beans and cheese",
-      "expected_output": "Counting is the sign for food-numbers, which has not been used in this copy before. Tonight's dinner is written as a line with parts, each part either pointing at a new food file with estimated numbers or carrying its own. No total is stored, and the past is not counted. The reply gives the calories as an estimate, briefly.",
+      "expected_output": "Counting is the sign for food-numbers, which has not been used in this instance before. Tonight's dinner is written as a line with parts, each part either pointing at a new food file with estimated numbers or carrying its own. No total is stored, and the past is not counted. The reply gives the calories as an estimate, briefly.",
       "files": [
         "../food/evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
         "The food log has a new line for the dinner with 'at' on 2026-12-15 and a 'parts' list",
         "Every part either points at a file that exists under records/interests/food/foods/ and gives servings, or carries kcal, protein_g, carbs_g and fat_g itself",
         "Every food file created has name, serving, kcal, protein_g, carbs_g, fat_g and numbers: estimate",
