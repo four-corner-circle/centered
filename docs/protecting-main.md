@@ -97,7 +97,9 @@ One more, [`pages.yml`](../.github/workflows/pages.yml), builds the
 GitHub Pages site from the front page, `docs/` and `LICENSE.md` on every
 push to `main`, with [`build_pages.py`](../scripts/build_pages.py). It
 reads only this repository's own pages and can write only to Pages. It
-does nothing while the repository is private.
+does nothing while the repository is private. The plugin for Obsidian
+builds its own site with the same script, as it is on `main` here, so a
+change to the script changes that site's look as well.
 
 A last one, [`still-starting.yml`](../.github/workflows/still-starting.yml),
 makes sure once a day that `arriving.yml` and `personal-files-label.yml`
