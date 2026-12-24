@@ -64,6 +64,12 @@ Before version 2.0.0 of this skill, the sixth state was written
   Treat it so wherever a state is read.
 - **Writing.** Write `retired`, whatever word the person uses for it.
   "Cancel that" and "forget that one" both end as `state: retired`.
+- **Only a state changes.** The word is `retired` where it is a state:
+  the `state:` of a record or of a step, the `state` of a line in a
+  table, and what a word of theirs stands for. Anywhere else it is an
+  ordinary word, and it stays as it was said or written, in a line
+  from before and in one written today. "She cancelled last week" does
+  not mean "she retired last week".
 - **Bringing records over, once.** An instance set up before then holds
   the old word. When an update lists this skill with `"major": true`, run
   the checkup's script and follow "The word a state had before" in

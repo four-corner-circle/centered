@@ -2505,14 +2505,15 @@ def one_rule() -> None:
 
 # Records of a made-up instance from when the sixth state was written "cancelled": one of every kind that has a
 # state, a step of a task, a line of a table, and the note of what a word of the person's own stands for.
-# Three places hold the word where it is no state: a line written on the day, a word of the person's own and
-# what another one stands for.
+# Four places hold the word where it is no state: a sentence in a record, a line written on the day, a word of
+# the person's own and what another one stands for.
 WORD_BEFORE = {
     "interests/projects/projects/the-allotment.md": '---\nname: The allotment\nstate: cancelled\nended: "2026-11-02"\n---\n',
     "interests/tasks/tasks/put-up-the-curtains.md": (
         '---\nname: Put up the curtains\nstate: cancelled\nended: "2026-11-20"\nsteps:\n  - name: Measure the window\n'
         "    state: done\n  - name: Buy the pole\n    state: cancelled\n---\n\nThe blinds are fine as they are.\n"),
-    "interests/plans/plans/haircut.md": '---\nname: Haircut\nstate: cancelled\nwhen: "2026-11-24T14:30"\n---\n',
+    "interests/plans/plans/haircut.md": (
+        '---\nname: Haircut\nstate: cancelled\nwhen: "2026-11-24T14:30"\n---\n\nShe cancelled last week.\n'),
     "personhood/threads/dees-pasta-maker.md": (
         "---\nname: Dee's pasta maker\nstate: cancelled\nwhose_move: mine\n---\n\n# Dee's pasta maker\n\n"
         "- 2026-10-30: lent Dee the pasta maker.\n- 2026-11-18: cancelled, she can keep it.\n"),
