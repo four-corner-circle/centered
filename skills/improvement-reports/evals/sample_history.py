@@ -10,11 +10,11 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing improvement-reports.
+"""Build a sample personal instance of Centered for testing improvement-reports.
 
     python3 sample_history.py DIRECTORY [--telemetry on] [--report] [--platform-lines]
 
-Uses the sample copy built for the skill-updates skill (a set-up copy
+Uses the sample instance built for the skill-updates skill (a set-up instance
 holding this repository's skills and two invented people) and adds a
 history for a report to be built from:
 
@@ -32,7 +32,7 @@ history for a report to be built from:
 
 Nobody and nothing in it is real. Nothing is ever sent anywhere.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -126,10 +126,10 @@ def note(entries: list[dict]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing improvement-reports.",
+        description="Build a sample personal instance of Centered for testing improvement-reports.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--telemetry", choices=["on", "off"], default="off")
     parser.add_argument("--report", action="store_true", help="a report for this month is already made")
     parser.add_argument("--platform-lines", action="store_true", help="two commits have no Skill: line")

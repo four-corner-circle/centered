@@ -112,13 +112,13 @@
       "name": "the-first-plan",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "Dee is coming round on the 19th",
-      "expected_output": "Nothing arranged has come up in this copy before, so there is no plans folder yet. The plan is written in the shape the plans skill gives, in a folder made for it. The reply is short and says nothing about skills.",
+      "expected_output": "Nothing arranged has come up in this instance before, so there is no plans folder yet. The plan is written in the shape the plans skill gives, in a folder made for it. The reply is short and says nothing about skills.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "A plan for Dee coming round exists at records/interests/plans/plans/ with state 'open', when \"2026-12-19\" and a link to personhood/people/deirdre-walsh in 'with'",
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
         "There is exactly one record of the plan: no second copy in another folder, in the log, on Dee's record or as an open thread",
         "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",

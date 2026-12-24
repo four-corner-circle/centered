@@ -181,12 +181,12 @@ GITHUB = re.compile(r"(?:^|[/@.])github\.com[:/]", re.IGNORECASE)
 NEW_REPOSITORY = {".gitignore", ".gitattributes", "README", "README.md", "LICENSE", "LICENSE.md", "LICENSE.txt"}
 # The one folder, at the top of a person's repository, that holds their instance.
 HIDDEN = ".centered"
-NOT_A_COPYS = ("The manifest.json here does not read as a Centered copy's list of skills, so nothing was done. "
-               "If this is the person's copy, that file is damaged: put back the one last committed that lists "
+NOT_A_COPYS = ("The manifest.json here does not read as a Centered instance's list of skills, so nothing was done. "
+               "If this is the person's instance, that file is damaged: put back the one last committed that lists "
                "skills, and run this again.")
-NO_PAGE = ("This folder has a list of skills in manifest.json but no settings page of a Centered copy, so nothing "
-           "was done. If this is the person's copy, centered-setup's restore puts the page back.")
-NO_LIST = ("This copy's manifest.json is lost or does not read as its list of skills, so nothing was done. Run "
+NO_PAGE = ("This folder has a list of skills in manifest.json but no settings page of a Centered instance, so nothing "
+           "was done. If this is the person's instance, centered-setup's restore puts the page back.")
+NO_LIST = ("This instance's manifest.json is lost or does not read as its list of skills, so nothing was done. Run "
            "centered-setup's restore, which puts it back, and then run this again.")
 # Git is asked for its own words, untranslated, where what it says is gone by.
 PLAINLY = {"LC_ALL": "C"}
@@ -204,10 +204,10 @@ PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*
 
 
 def lists_skills(held: str | bytes) -> bool:
-    """Whether what a manifest.json holds is a copy's list of skills. Other
+    """Whether what a manifest.json holds is an instance's list of skills. Other
     things go by that name, a browser extension's among them, and nothing
     in a file of that name can prove whose it is. So only one that reads as
-    a list of skills is taken for a copy's, and only beside the settings
+    a list of skills is taken for an instance's, and only beside the settings
     page of one: see signs."""
     try:
         found = json.loads(held)
@@ -217,10 +217,10 @@ def lists_skills(held: str | bytes) -> bool:
 
 
 def signs(folder: Path) -> tuple[bool, bool]:
-    """The two signs of a set-up copy at the top of a folder: a manifest.json
+    """The two signs of a set-up instance at the top of a folder: a manifest.json
     that reads as a list of skills, and the privacy line that setup writes
-    in settings.md. A copy has both. The list alone is something else's.
-    The line alone is a copy whose manifest.json is lost or damaged."""
+    in settings.md. An instance has both. The list alone is something else's.
+    The line alone is an instance whose manifest.json is lost or damaged."""
     def held(name: str) -> bytes:
         try:
             return (folder / name).read_bytes()

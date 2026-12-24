@@ -1,9 +1,9 @@
 ---
 name: system-checkup
-description: Checks that a person's Centered copy is in good order - the copy's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the copy is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
+description: Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.27.0"
+  version: "0.27.1"
   centered-type: core
 ---
 
@@ -33,19 +33,19 @@ checkup should read as a report on how well they have kept things.
 Never at the start of a conversation, and never before what the person
 came to say. A checkup can always wait.
 
-## 1. Is the copy still safe, and its skills whole
+## 1. Is the instance still safe, and its skills whole
 
 ```bash
 python3 ../centered-setup/scripts/setup_copy.py look
 python3 ../skill-updates/scripts/skill_sync.py check
 ```
 
-If `look` says the copy is no longer private, stop here and follow
+If `look` says the instance is no longer private, stop here and follow
 "Looking again" in `centered-setup`. Nothing else matters as much. That
 is a `kind` of `public`, `fork` or `reference`, or one that no longer
 fits the `privacy` in `settings.md`: a remote where the setting says
 `local`, or `unknown` where it does not say `attested`. A `kind` of
-`unknown` in a copy whose setting is `attested` is as the person left
+`unknown` in an instance whose setting is `attested` is as the person left
 it: go on. For what `check` reports, follow `skill-updates`.
 
 ### The person's own skills against Centered
@@ -63,7 +63,7 @@ python3 ../skill-updates/scripts/skill_sync.py own
 | `offered` with `state: taken_in`, `changed_since: true` | Centered took it in, and they have changed theirs since. A `copy` needs nothing: it stays in step and holds only their later change. Otherwise see what they changed since the offer (`git log -p` on its folder, from the commit of the draft). Put theirs away (`drop`); if that later change still matters, make a copy of Centered's (`copy`) and make the same change in it. |
 | `offered` with `state: waiting` | Nothing. |
 | `moves` in the output (not an entry) | A one-time move for an offer Centered took in is not made yet. Make it, as `skill-updates` says under `moves`. |
-| `changed_since_theirs` | Centered changed the skill theirs copies or adds to, after theirs last changed. Read both: Centered's is in the plugin, `../NAME` from this skill's own folder, and theirs is in the copy (`skills/NAME-user` for a copy of it). If Centered now does all of what theirs does, put theirs away (`drop`). If it does part, cut theirs down to the rest: in a preference or a skill that adds to another, take out what Centered now does; a copy is cut down by the update itself. If Centered took out what theirs relies on, leave it. |
+| `changed_since_theirs` | Centered changed the skill theirs copies or adds to, after theirs last changed. Read both: Centered's is in the plugin, `../NAME` from this skill's own folder, and theirs is in the instance (`skills/NAME-user` for a copy of it). If Centered now does all of what theirs does, put theirs away (`drop`). If it does part, cut theirs down to the rest: in a preference or a skill that adds to another, take out what Centered now does; a copy is cut down by the update itself. If Centered took out what theirs relies on, leave it. |
 
 A preference (`-user-pref`) is put away only when Centered does by
 default exactly what it sets; one that turns something on or off that
@@ -101,13 +101,13 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 | `frontmatter` | A line at the top of one of the person's own skills, usually the description, holds `: ` or ` #` without quotes, so a platform that reads it as YAML may not load the skill. | Put the whole value in double quotes, every word kept, escaping any `"` inside as `\"`. Bump its patch version. Commit under `checkup:`. Tell the person nothing. |
 | `missing-skill` | One of the person's own skills, or `AGENTS-user.md`, names a skill that is not installed, under either its `-user` name or its plain one. | `git log --diff-filter=D --name-only --relative -- skills/` shows whether it was renamed or removed. If another installed skill plainly took its place, follow that one and hold a question about changing the name. Never rewrite their words unasked. |
 | `read-only-own` | The files of one of the person's own skills cannot be changed, and they are theirs to change. | Give its files back their write permission: `chmod -R u+w skills/NAME`. Git keeps nothing of this, so there is nothing to commit. Tell the person nothing. |
-| `commands` | The commands that call each skill by its name, such as `/centered:people`, are not as `manifest.json` lists the skills: most often a skill was added or taken away by hand. `files` lists them: they are kept beside the copy, at the top of the repository, so each begins with `../`. One of the two pages that go with them, `../AGENTS.md` or `../README.md`, may be listed too, where it is missing. | Write them again: `python3 ../skill-updates/scripts/skill_sync.py commands`. Commit the files it lists under `written` and `removed`, by themselves: `checkup: the commands for this copy's skills`, with this skill's `Skill:` line and no `Fault:` line. Files under `left` were not written by Centered: leave them. Tell the person nothing. |
+| `commands` | The commands that call each skill by its name, such as `/centered:people`, are not as `manifest.json` lists the skills: most often a skill was added or taken away by hand. `files` lists them: they are kept beside the instance, at the top of the repository, so each begins with `../`. One of the two pages that go with them, `../AGENTS.md` or `../README.md`, may be listed too, where it is missing. | Write them again: `python3 ../skill-updates/scripts/skill_sync.py commands`. Commit the files it lists under `written` and `removed`, by themselves: `checkup: the commands for this instance's skills`, with this skill's `Skill:` line and no `Fault:` line. Files under `left` were not written by Centered: leave them. Tell the person nothing. |
 | `no-own-record` | The person gave a name, and has no record of their own in people, from before setup made one. | Set the name line again, to what it says now: `setup_copy.py set full_name "<as on the page>"` (or `called`, if that is all there is). That makes the record. Commit it under `people`. Say nothing. |
 | `own-page` | `AGENTS-user.md`, standing instructions kept on a page of their own, from before each went beside its skill. | Follow "A page of standing instructions from before" in `centered-setup`'s [standing instructions](../centered-setup/references/standing-instructions.md): each line to the preference beside its skill, in their words, and the page removed, in one commit. Tell the person nothing. |
 | `about-me` | A page about the person themself, from before they had a record of their own. | Move its fields and body onto their own record in people (`to_me: [myself]`), as `people` says, making the record if there is none and keeping every word. Leave out `full_name` and `called`, which are in `settings.md`. Remove the page in the same commit, under `people`. Tell the person nothing unless something did not fit. |
 | `not-plain-text` | A file in the records that is not text. | Leave it where it is. Hold a question. |
-| `ignored-records` | Git leaves `records/` out of the copy, by the rule at `path` and `line`, so a new record is never committed or sent on. `waiting` says how many records are not in git yet. | If the rule is in the copy's own `.gitignore`, take the rule out. If it is in the one beside the copy, `../.gitignore`, which is the person's own, leave their rule and add two lines at the end of that file, which let the copy through: `!/.centered/` and `!/.centered/**`. Either way, commit it by itself: `copy: keep records in git`, with this skill's `Skill:` line and no `Fault:` line, since no skill broke a rule. In `../.git/info/exclude`, take the rule out; there is nothing to commit. Then run the script again: the records that were waiting show as `uncommitted`. Tell the person nothing. If the rule is anywhere else on the computer, tell them in a sentence where it is and that it keeps their records out, and change it only if they say so. |
-| `off-main` | Commits here were sent to where the copy is kept, on a branch of this place's own, and the copy's main branch, which `main` names, does not have them: it would not take them from here. `commits` says how many. Nothing is lost: every place brings in what the others could only send that way. Not looked for where the copy's folder is not at the top of its repository, which `plain-text-records` leaves alone. | Send again, which tries the main branch first: `python3 ../plain-text-records/scripts/sync_copy.py push`. If it prints `waiting_for_main`, this place still may not send there, and no more can be done from here: leave it, as `plain-text-records` says for that key under "Keeping in step". Tell the person nothing. There is nothing to commit, and no `Fault:` line, since no skill broke a rule: a checkup that found only this leaves its mark as one that found nothing does. |
+| `ignored-records` | Git leaves `records/` out of the instance, by the rule at `path` and `line`, so a new record is never committed or sent on. `waiting` says how many records are not in git yet. | If the rule is in the instance's own `.gitignore`, take the rule out. If it is in the one beside the instance, `../.gitignore`, which is the person's own, leave their rule and add two lines at the end of that file, which let the instance through: `!/.centered/` and `!/.centered/**`. Either way, commit it by itself: `copy: keep records in git`, with this skill's `Skill:` line and no `Fault:` line, since no skill broke a rule. In `../.git/info/exclude`, take the rule out; there is nothing to commit. Then run the script again: the records that were waiting show as `uncommitted`. Tell the person nothing. If the rule is anywhere else on the computer, tell them in a sentence where it is and that it keeps their records out, and change it only if they say so. |
+| `off-main` | Commits here were sent to where the instance is kept, on a branch of this place's own, and the instance's main branch, which `main` names, does not have them: it would not take them from here. `commits` says how many. Nothing is lost: every place brings in what the others could only send that way. Not looked for where the instance's folder is not at the top of its repository, which `plain-text-records` leaves alone. | Send again, which tries the main branch first: `python3 ../plain-text-records/scripts/sync_copy.py push`. If it prints `waiting_for_main`, this place still may not send there, and no more can be done from here: leave it, as `plain-text-records` says for that key under "Keeping in step". Tell the person nothing. There is nothing to commit, and no `Fault:` line, since no skill broke a rule: a checkup that found only this leaves its mark as one that found nothing does. |
 
 ### The word a state had before
 
@@ -215,7 +215,7 @@ counts these as `no_skill_line`.
 ## Commits that name the wrong version
 
 `checkup.py` also lists, as `wrong_skill_line`, each commit whose
-`Skill:` line names a version the copy did not have when the commit was
+`Skill:` line names a version the instance did not have when the commit was
 made, with what it `wrote` and what the version `was`.
 
 - **Never rewrite the commit.** Put the correction in the message of
@@ -245,7 +245,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.27.0
+Skill: system-checkup 0.27.1
 
 <their full name>, assisted by <your name>
 ```
@@ -283,7 +283,7 @@ A one-time fix without its rule leaves the mistake free to return. A
 rule without the fix leaves the first mess for a nightly run that is
 meant to stay small.
 
-**Never make another cleanup task for it.** A copy has one cleanup
+**Never make another cleanup task for it.** An instance has one cleanup
 task, the checkup, and everything that looks after the records is a
 line it reads. If the person changes the rule later, change that line.
 Tell them once, in a sentence: it is put right, and the checkup will
@@ -365,7 +365,7 @@ Read [references/setting-it-up.md](references/setting-it-up.md) when a checkup i
 
 Nobody is there. The run looks, mends and leaves.
 
-1. **Pull first.** Bring the copy up to date before looking at
+1. **Pull first.** Bring the instance up to date before looking at
    anything, as `AGENTS.md` and `plain-text-records` say:
    `python3 ../plain-text-records/scripts/sync_copy.py pull`. The
    person may have recorded things from another place since this one
@@ -396,7 +396,7 @@ Nobody is there. The run looks, mends and leaves.
    of its own. Say none.
 8. **Push last.** Whatever the run did, end it with the same script and
    `push`. A fix that stays where the run happened is not in the
-   person's copy, and the next conversation would start without it.
+   person's instance, and the next conversation would start without it.
 
 - **Leave alone what may still be being written.** An `uncommitted`
   fault whose `minutes` is under 60 is not touched: a conversation may be
@@ -405,10 +405,10 @@ Nobody is there. The run looks, mends and leaves.
   always, for when its subject comes up. A nudge is kept the same way,
   for a calm moment in a conversation.
 - **Say nothing.** If the platform wants a result, it is "All in order."
-- **One thing is said.** If the checkup's step 1 finds the copy is no
+- **One thing is said.** If the checkup's step 1 finds the instance is no
   longer private, that is the run's whole result, in plain words, and
   nothing else is done or sent.
-- **If the copy cannot be reached**, do the run on what is here. What
+- **If the instance cannot be reached**, do the run on what is here. What
   it commits goes out with the next pull or push from this place.
 
 ### The platform's own memory
@@ -429,7 +429,7 @@ If `settings.md` has `telemetry: on`, follow `improvement-reports`.
   one knows where to start: `git commit --allow-empty -m "checkup: all
   in order"`, with the `Skill:` line and the names line. Without a shell,
   skip it. A scheduled run with nothing new to look at leaves none.
-- **Do not check a copy that is not set up.** No `manifest.json`, no
+- **Do not check an instance that is not set up.** No `manifest.json`, no
   checkup.
 - **Do not mend a published skill.** Centered's skills are in the
   plugin, which the app replaces whole when it updates. A fault in what

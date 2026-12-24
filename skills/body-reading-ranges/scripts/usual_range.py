@@ -15,14 +15,14 @@
     python3 usual_range.py --reading NAME --on DATE [--days N]
                            [--copy PATH] [--json]
 
-Reads records/interests/body-readings/log/*.jsonl in a personal copy of
+Reads records/interests/body-readings/log/*.jsonl in a personal instance of
 Centered. Nothing is written: the range is worked out fresh every time.
 
     --reading  the reading's name as the log has it, such as hrv or weight
     --on       today's date for the person, YYYY-MM-DD. Always passed in,
                because the clock on the machine may not be on their time.
     --days     how far back the usual range looks. Defaults to 60.
-    --copy     the personal copy. Defaults to the current directory.
+    --copy     the personal instance. Defaults to the current directory.
     --json     print JSON instead of text.
 
 Readings are only compared like with like, so they are grouped by their
@@ -59,7 +59,7 @@ def tidy(value: float) -> float | int:
 
 
 def the_copy(given: Path) -> Path:
-    """The copy to read. A person's copy is one hidden folder, .centered, at
+    """The instance to read. A person's instance is one hidden folder, .centered, at
     the top of a repository of theirs: it is found from anywhere in that
     repository. A folder given that holds records itself is read as it is."""
     here = given.resolve()
@@ -82,7 +82,7 @@ def main() -> int:
     parser.add_argument("--reading", required=True, help="the reading's name, such as hrv")
     parser.add_argument("--on", required=True, help="today's date for the person, YYYY-MM-DD")
     parser.add_argument("--days", type=int, default=60, help="how far back to look (default 60)")
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="the personal copy (default: here)")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="the personal instance (default: here)")
     parser.add_argument("--json", action="store_true", help="print JSON")
     args = parser.parse_args()
     args.copy = the_copy(args.copy)

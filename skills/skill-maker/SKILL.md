@@ -3,7 +3,7 @@ name: skill-maker
 description: Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on ("always put how I met them first", "can you keep my bakes the same way each time", "make me something for tracking X"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.9.0"
+  version: "0.9.1"
   centered-type: core
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Centered keeps pace with a person by growing small skills of their own:
 a few lines that say how *they* like something kept or done. A skill made
-here is a `user` skill. It lives in their copy, belongs to them, and comes
+here is a `user` skill. It lives in their instance, belongs to them, and comes
 before every other kind of skill.
 
 A first version only has to be good enough to build on. It can be ten
@@ -55,9 +55,9 @@ and stop at the first that fits:
    above, and make nothing. If the join itself needs remembering ("when
    I say I owe someone a call, make it a task about them"), that one
    sentence is a preference, not a new skill.
-4. **A skill has been published since this copy last looked, or was
+4. **A skill has been published since this instance last looked, or was
    removed.** Do not decide that nothing covers it from the skills in
-   the copy alone. Follow `skill-finder` first: it runs the routine
+   the instance alone. Follow `skill-finder` first: it runs the routine
    update, which brings in anything newly published, and offers back a
    removed skill that fits. A published skill is tested and kept up to
    date, so it is the better choice whenever it fits what they asked.
@@ -161,7 +161,7 @@ one is added.
    Asked for bakes to be kept the same way each time. Nothing installed
    or available covers baking.
 
-   Skill: skill-maker 0.9.0
+   Skill: skill-maker 0.9.1
 
    <their full name>, assisted by <your name>
    ```
@@ -189,7 +189,7 @@ lose nothing.
 
 ## Their own way with an existing skill
 
-Published skills are never edited in a copy: an edit would be lost, or
+Published skills are never edited in an instance: an edit would be lost, or
 would block the next update. What the person wants changed goes in a
 skill of their own beside it. There are two ways, and what they are
 asking for decides which.
@@ -233,11 +233,11 @@ they say they mean to offer the change back to Centered.
 
    That writes `skills/tasks-user`: the whole skill, theirs to change,
    used in place of `tasks` from now on. Exit code 5 means it was
-   refused, and `refused` says why. Five skills keep the copy private
+   refused, and `refused` says why. Five skills keep the instance private
    and in step and are only ever used as published: `centered-setup`,
    `outbox`, `plain-text-records`, `privacy-guard` and `skill-updates`. For one
    of those, a preference that adds to it is the only way, and no
-   preference switches off what keeps the copy private. If that is
+   preference switches off what keeps the instance private. If that is
    what was asked, say so in one or two sentences and leave it there:
    this is the one kind of thing that stays as it is. Do not explain
    how the check works or list what it covers unless they ask.
@@ -256,7 +256,7 @@ they say they mean to offer the change back to Centered.
 
    A task with no day now sorts after the ones that have one.
 
-   Skill: skill-maker 0.9.0
+   Skill: skill-maker 0.9.1
 
    <their full name>, assisted by <your name>
    ```
@@ -323,13 +323,13 @@ to `manifest.json` (`name`, `type: user`, `version`, `source: local`, no
 
 ## Gotchas
 
-- **Only in a copy that is set up.** No `manifest.json` means this is not
-  someone's own copy yet, or it is Centered itself. Nothing personal is
+- **Only in an instance that is set up.** No `manifest.json` means this is not
+  someone's own instance yet, or it is Centered itself. Nothing personal is
   written there, and a skill of their own is personal.
 - **A skill is not a record.** Facts about the person's life go in
   `records/`. A skill holds how to keep them. "My starter is called
   Gerald" is a word for the word list, not a line in a skill.
-- **Sharing is a separate step.** A user skill stays in the copy. Nothing
+- **Sharing is a separate step.** A user skill stays in the instance. Nothing
   here sends it anywhere.
 - **Keep it theirs.** Do not add fields, steps or checks they did not ask
   for because they seem thorough. More to fill in is more to fall behind

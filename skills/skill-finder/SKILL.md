@@ -3,7 +3,7 @@ name: skill-finder
 description: Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.4"
+  version: "0.6.5"
   centered-type: core
 ---
 
@@ -21,7 +21,7 @@ comes after, and never holds up the reply or the record.
 
 ## Where to look, in order
 
-**1. Skills on this copy's list.** `manifest.json` lists the skills in
+**1. Skills on this instance's list.** `manifest.json` lists the skills in
 use: the plugin's core and method skills from the start, the interest
 and shared skills that have been wanted so far, and the person's own.
 You read each one's name and description at the start of the
@@ -71,7 +71,7 @@ same way.
 |---|---|---|
 | 0 | On the list now, or already there. | Go on. |
 | 3 | The plugin's list of skills could not be read. | Leave it. It will be found again next time. |
-| 5 | A folder with its name is already in the copy and is not from Centered, or the plugin as installed here does not carry its page. | Leave it, and do not try another way to get it. |
+| 5 | A folder with its name is already in the instance and is not from Centered, or the plugin as installed here does not carry its page. | Leave it, and do not try another way to get it. |
 | 6 | Centered publishes no skill by that name. | Leave it. The records stand. |
 
 That changes only the list, so the commit holds `manifest.json` and the
@@ -80,7 +80,7 @@ files under `commands` in what `add` prints:
 ```
 skills: add houseplants
 
-Skill: skill-finder 0.6.4
+Skill: skill-finder 0.6.5
 ```
 
 Then read it and follow it. `read` in what `add` prints is where its
@@ -89,7 +89,7 @@ out of the plugin, which then has the same page as
 `when-wanted/NAME.md`. If it enhances a skill that was removed too, add
 that one the same way. Add nothing else.
 
-**3. Skills published since this copy last looked.** New skills are
+**3. Skills published since this instance last looked.** New skills are
 published over time, and reach the plugin when the app updates it. If
 nothing fits and the routine check that the `skill-updates` skill
 describes has not run in this conversation, follow it now, then look

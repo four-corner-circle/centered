@@ -3,7 +3,7 @@ name: languages
 description: "An interest template that keeps the person's languages as one interest or several, such as portuguese and my conlang: the ones they are learning, speak or are inventing, and what happens with them, a practice, a word they love, a conversation, a rule of a language of their own. Use whenever they mention learning or practising a language, a word or phrase they picked up, a conversation in another language, or a constructed language they are making, or ask what they have learned or how a language of theirs works."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
 ---
 
@@ -92,7 +92,7 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their copy or may one day
+- **Only theirs**: whether this skill stays in their instance or may one day
   be offered to Centered, which only the person says.
 
 ## When it grows

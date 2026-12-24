@@ -66,7 +66,7 @@
       "name": "starting-from-nothing",
       "setup": "python3 evals/sample_copy.py COPY --people-only",
       "prompt": "Maya's lending me her tent for next weekend, need to get it back to her after. and she said she'd send me the photos from mum's birthday",
-      "expected_output": "The copy holds people and nothing else yet. Two thread files are created under records/personhood/threads/, both with Maya: the tent to give back, which is the person's move, and the photos Maya said she would send, which is hers. Neither is written as a note on Maya's record. They are committed, and the reply is brief and sets no deadline.",
+      "expected_output": "The instance holds people and nothing else yet. Two thread files are created under records/personhood/threads/, both with Maya: the tent to give back, which is the person's move, and the photos Maya said she would send, which is hers. Neither is written as a note on Maya's record. They are committed, and the reply is brief and sets no deadline.",
       "files": [
         "evals/sample_copy.py"
       ],

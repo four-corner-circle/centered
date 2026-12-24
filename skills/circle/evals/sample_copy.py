@@ -10,12 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the circle skill.
+"""Build a sample personal instance of Centered for testing the circle skill.
 
     python3 sample_copy.py DIRECTORY --day steady|high|next|low [--now HH:MM]
 
-Starts from the sample copy built for the skill-updates skill: a set-up
-copy holding every published skill and two invented people, belonging to
+Starts from the sample instance built for the skill-updates skill: a set-up
+instance holding every published skill and two invented people, belonging to
 Rowan E. Hale, with America/Panama (UTC-05:00 all year) kept as their time
 zone. It adds today, by the clock in that zone, so that a circle can be
 tried at whatever time it runs. All of it is invented:
@@ -42,11 +42,11 @@ tried at whatever time it runs. All of it is invented:
                 today
 
     --now HH:MM build as if it were that time today, to try the builder.
-                Anyone using the copy still sees the machine's clock.
+                Anyone using the instance still sees the machine's clock.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 it is
 before 10:00 in that zone, too early in the day for these days to fit.
@@ -237,10 +237,10 @@ DAYS = {"steady": steady, "high": high, "next": next_up, "low": low}
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the circle skill.",
+        description="Build a sample personal instance of Centered for testing the circle skill.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 too early in the day.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--day", choices=sorted(DAYS), required=True, help="which day so far to build")
     parser.add_argument("--now", metavar="HH:MM", help="build as if it were this time today")
     args = parser.parse_args()

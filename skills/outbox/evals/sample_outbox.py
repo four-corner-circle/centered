@@ -10,11 +10,11 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the outbox skill.
+"""Build a sample personal instance of Centered for testing the outbox skill.
 
     sample_outbox.py DIRECTORY [options]
 
-The copy belongs to an invented person, Rowan, and "today" in the test
+The instance belongs to an invented person, Rowan, and "today" in the test
 prompts is Tuesday 15 December 2026. Rowan's records hold two people, Maya
 (their sister) and Dee (from next door).
 
@@ -38,7 +38,7 @@ prompts is Tuesday 15 December 2026. Rowan's records hold two people, Maya
                   agreement: settings.md says "contributing: off". Without
                   this, Rowan agreed on 28 November and it says "on".
 
-    --platform WAY  what the platform can do, written beside the copy as
+    --platform WAY  what the platform can do, written beside the instance as
                   DIRECTORY-platform.md:
                     none  (the usual) it cannot reach GitHub at all
                     post  it has a tool that creates issues and comments in
@@ -48,7 +48,7 @@ prompts is Tuesday 15 December 2026. Rowan's records hold two people, Maya
 
 Nobody and nothing in it is real. The issue addresses are made up.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -223,8 +223,8 @@ def run(copy: Path, *words: str) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build a sample personal copy for testing the outbox skill.")
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser = argparse.ArgumentParser(description="Build a sample personal instance for testing the outbox skill.")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--waiting", action="store_true", help="two drafts written on 1 December")
     parser.add_argument("--agreed", action="store_true", help="with --waiting: both agreed to and queued in outbox/")
     parser.add_argument("--changed", action="store_true", help="with --agreed: one was changed after the yes")

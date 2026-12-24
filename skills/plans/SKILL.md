@@ -3,7 +3,7 @@ name: plans
 description: Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time ("Dee is coming round on the 19th", "dentist Thursday at 9", "we're away the first week of March"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   centered-type: interest
 ---
 
@@ -74,7 +74,7 @@ Write it down at once: one file, one commit.
 ```
 plans: Dee coming round on the 19th
 
-Skill: plans 0.4.0
+Skill: plans 0.4.1
 
 <their full name>, assisted by <your name>
 ```
@@ -254,7 +254,7 @@ plan, no good wishes for it, and no remark on how full a week looks.
   every id and everything that was said.
 - **Never write a time that was not said.** "In the morning" goes in the
   body. `when` holds only a day, or a day and a clock time.
-- **A copy that is not set up.** Nothing is written until it is. See
+- **An instance that is not set up.** Nothing is written until it is. See
   `plain-text-records`.
 - **One plan, one file, even when it is long.** A week away is one plan
   with `when` and `until`.

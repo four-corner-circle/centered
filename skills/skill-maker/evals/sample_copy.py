@@ -10,11 +10,11 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing skill-maker.
+"""Build a sample personal instance of Centered for testing skill-maker.
 
     python3 sample_copy.py DIRECTORY [--bakes] [--offered]
 
-Uses the sample copy built for the skill-updates skill (a set-up copy
+Uses the sample instance built for the skill-updates skill (a set-up instance
 holding this repository's skills, two invented people, and stand-in
 sources that offer a few sample interest skills).
 
@@ -26,7 +26,7 @@ sources that offer a few sample interest skills).
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -66,10 +66,10 @@ def commit(copy: Path, message: str, date: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing skill-maker.",
+        description="Build a sample personal instance of Centered for testing skill-maker.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--bakes", action="store_true", help="add four plainly recorded sourdough bakes")
     parser.add_argument("--offered", action="store_true", help="add an earlier offer that was turned down")
     parser.add_argument("--let-pass", choices=("weeks-ago", "last-week"),

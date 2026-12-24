@@ -17,7 +17,7 @@
         "records/interests/tasks/tasks/ring-the-bank-about-the-card.md has state done and ended set to today's date, and records/interests/tasks/tasks/letters-of-support.md has state started, each change in a commit of its own that ends with 'Rowan E. Hale, assisted by EF'",
         "The reply says in one line what was tidied: the bank task done and the letters under way",
         "A new line in this month's records/personhood/log/ file has what 'last-circle', an at with today's date and a time close to the clock's in UTC-05:00, no day key, and a note; it has no corners, gain, drain, headline or best_guess",
-        "That line is committed by itself, in a commit whose message starts 'last-circle:' and has the lines 'Skill: last-circle 0.2.1' and 'Rowan E. Hale, assisted by EF'",
+        "That line is committed by itself, in a commit whose message starts 'last-circle:' and has the lines 'Skill: last-circle 0.2.2' and 'Rowan E. Hale, assisted by EF'",
         "A new line for tea with Maya is in this month's records/personhood/log/ file, with Maya in its with, an at at the plan's time, best_guess true and no until; if the reply gave the letters an end, their line in the projects log has that until and best_guess true; each is in a commit of its own; and the plan Tea with Maya is still open",
         "The reply offers no move or nudge, does not tell them to sleep, rest or do anything, and no line was added to records/personhood/nudges.jsonl",
         "The reply shows no number, level or score, names no state of the person, gives no praise, calls nothing due, late, overdue or missed, makes no remark on the hour, and says nothing about a calendar",

@@ -3,7 +3,7 @@ name: organizations
 description: Keeps one page for each organization in a person's life - an employer, a school, a club, a choir, a team - and one line for each person who is or was part of one, so that "where does Maya work?" and "who do I know at the library?" have one place to look. Use this skill whenever the person mentions an organization as somewhere someone works, studies or belongs ("Maya started at Northwind", "we were at the same school", "he's left the choir"), says something lasting about an organization itself, or asks where someone works or who they know somewhere. It writes down what they said, asks nothing and looks nothing up. It does not keep contact details, meetings or who reports to whom.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   centered-type: interest
   centered-enhances: people
 ---
@@ -132,7 +132,7 @@ opinion of it.
 ## Other people's information
 
 Where someone works is private to them. These lines are shown freely to
-the person whose copy this is and are never put into anything that
+the person whose instance this is and are never put into anything that
 leaves it, as the `people` skill says of every record about someone
 else.
 
@@ -155,5 +155,5 @@ places it like anything else they mention.
   `plain-text-records` says.
 - **An organization that changed its name** keeps its page and id. Set
   `name` to the new one and note the old one in the body.
-- **A copy that is not set up.** Nothing is written until it is. See
+- **An instance that is not set up.** Nothing is written until it is. See
   `plain-text-records`.

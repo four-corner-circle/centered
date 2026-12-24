@@ -3,7 +3,7 @@ name: body-readings
 description: Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. Use this skill whenever the person gives a reading ("hrv was 48 this morning", "82.4 kg today"), shares a screenshot or photo that shows one, corrects one, or asks what a reading was or has been lately. It keeps the number as given, never judges it and gives no medical opinion. It does not work out what is usual for them; a small skill that adds that arrives when it is wanted.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.5"
+  version: "0.1.6"
   centered-type: interest
 ---
 
@@ -42,7 +42,7 @@ with the names line that `plain-text-records` describes.
 ```
 body-readings: hrv 48 this morning
 
-Skill: body-readings 0.1.5
+Skill: body-readings 0.1.6
 
 <their full name>, assisted by <your name>
 ```
@@ -128,5 +128,5 @@ and it arrives without a word.
   that way without a mark on each line.
 - **Height is not a reading.** It is a lasting fact and lives on
   their own record in people, as `people` says.
-- **A copy that is not set up.** Nothing is written until it is. See
+- **An instance that is not set up.** Nothing is written until it is. See
   `plain-text-records`.

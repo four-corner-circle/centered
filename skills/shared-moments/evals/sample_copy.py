@@ -10,12 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a small sample Centered copy for testing the shared-moments skill.
+"""Build a small sample Centered instance for testing the shared-moments skill.
 
-The copy is a git repository holding four invented people and a year of
+The instance is a git repository holding four invented people and a year of
 invented moments with them. Nobody in it is real.
 
-    python3 sample_copy.py DIRECTORY                the full sample copy
+    python3 sample_copy.py DIRECTORY                the full sample instance
     python3 sample_copy.py DIRECTORY --people-only  the people and nothing else
 
 DIRECTORY must not exist yet, or must be empty. Prints the path on success.
@@ -223,14 +223,14 @@ def git(root: Path, *args: str, date: str | None = None) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample Centered copy, with invented data, for testing.",
+        description="Build a sample Centered instance, with invented data, for testing.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 git failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument(
         "--people-only",
         action="store_true",
-        help="leave out everything except the people, as in a copy just starting out",
+        help="leave out everything except the people, as in an instance just starting out",
     )
     args = parser.parse_args()
 

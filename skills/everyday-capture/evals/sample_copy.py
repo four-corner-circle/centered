@@ -10,16 +10,16 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing everyday-capture.
+"""Build a sample personal instance of Centered for testing everyday-capture.
 
     python3 sample_copy.py DIRECTORY
 
-Uses the sample copy built for the skill-updates skill (a set-up copy
+Uses the sample instance built for the skill-updates skill (a set-up instance
 holding this repository's skills and two invented people), then adds one
 occasion to the log: coffee with Dee on Monday 14 December 2026. Nobody in
 it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -40,10 +40,10 @@ WISH = '{"at": "2025-12-09", "what": "heard a cello on the radio; would love to 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing everyday-capture.",
+        description="Build a sample personal instance of Centered for testing everyday-capture.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--earlier-wish", action="store_true",
                         help="a year ago the person said they would love to learn the cello one day")
     args = parser.parse_args()

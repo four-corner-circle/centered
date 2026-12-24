@@ -3,7 +3,7 @@ name: nudges
 description: How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all ("quit bugging me", "you can push me a bit more"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
   centered-type: core
 ---
 
@@ -253,7 +253,7 @@ be there next time.
 ```
 nudges: said the nudge back to the morning walks
 
-Skill: nudges 0.7.0
+Skill: nudges 0.7.1
 
 <their full name>, assisted by <your name>
 ```

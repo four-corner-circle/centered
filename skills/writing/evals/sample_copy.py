@@ -10,11 +10,11 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the writing skill.
+"""Build a sample personal instance of Centered for testing the writing skill.
 
     python3 sample_copy.py DIRECTORY
 
-Uses the sample copy built for the skill-updates skill (a set-up copy
+Uses the sample instance built for the skill-updates skill (a set-up instance
 holding this repository's skills and two invented people), then adds two
 interests that the writing skill keeps, each with one piece under way:
 
@@ -26,7 +26,7 @@ interests that the writing skill keeps, each with one piece under way:
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -93,10 +93,10 @@ PIECES = [
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the writing skill.",
+        description="Build a sample personal instance of Centered for testing the writing skill.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     args = parser.parse_args()
 
     built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)

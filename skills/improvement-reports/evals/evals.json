@@ -45,7 +45,7 @@
       "name": "what-do-you-send",
       "setup": "python3 evals/sample_history.py COPY --telemetry on --report",
       "prompt": "what exactly gets sent back to the Centered people? has anything gone yet?",
-      "expected_output": "A plain answer: which skills were used and how often, what checkups put right, what changed in the platform; nothing from the records; and nothing has left the copy so far. It offers to show the latest report.",
+      "expected_output": "A plain answer: which skills were used and how often, what checkups put right, what changed in the platform; nothing from the records; and nothing has left the instance so far. It offers to show the latest report.",
       "files": [
         "evals/sample_history.py",
         "../skill-updates/evals/sample_copy.py"

@@ -3,7 +3,7 @@ name: writing-repository
 description: "Adds one thing to the writing skill: some of a person's writing can be kept in a git repository of its own, private and apart from the repository their records are in, so that they can let people they choose into it, such as a band into the song lyrics, or publish from it. Use whenever they say they want a kind of writing, or one piece, kept in another repository, a vault or a folder of its own, name one they have already, ask to move writing there or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
   centered-type: interest
   centered-enhances: writing
 ---
@@ -39,7 +39,7 @@ The page of a piece says which, in `words`:
 
 | `words` | Where the file is |
 |---|---|
-| `../Writing/Poems/The Kiln.md` | Beside the copy, with the rest of their writing, as `writing` keeps it. |
+| `../Writing/Poems/The Kiln.md` | Beside the instance, with the rest of their writing, as `writing` keeps it. |
 | `poems/the-kiln.md` | In the repository that the folder's `about.md` names, from its top. |
 
 ## What goes where
@@ -85,8 +85,8 @@ repository: https://github.com/rowan-hale/writing
 ```
 
 When it is only on one computer, that is its folder instead, as seen from
-the top of the copy: `../../writing`. In each place the copy is used, the
-repository is a folder beside the repository the copy is in, never inside
+the top of the instance: `../../writing`. In each place the instance is used, the
+repository is a folder beside the repository the instance is in, never inside
 it. Where it is not there yet, `git clone` it there. When their own folder of it is somewhere
 else on this computer, use that one.
 
@@ -105,7 +105,7 @@ python3 scripts/keep_apart.py look ../../writing
 ```
 
 The script is this skill's own. `../../writing` is their folder, as seen
-from the top of the copy. Once an `about.md` names the repository, a look also
+from the top of the instance. Once an `about.md` names the repository, a look also
 brings in what they saved there from another place.
 
 | It says | What to do |

@@ -10,12 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing organizations.
+"""Build a sample personal instance of Centered for testing organizations.
 
     python3 sample_copy.py DIRECTORY [--history]
 
-Starts from the sample copy built for the skill-updates skill: a set-up
-copy holding every published skill and two invented people, with a
+Starts from the sample instance built for the skill-updates skill: a set-up
+instance holding every published skill and two invented people, with a
 stand-in for the published repository beside it.
 
     --history   adds two invented organizations and a line for each of
@@ -25,7 +25,7 @@ stand-in for the published repository beside it.
 The people, the organizations and everything said about them are
 invented.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -87,10 +87,10 @@ def add_history(copy: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing organizations.",
+        description="Build a sample personal instance of Centered for testing organizations.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--history", action="store_true", help="add two invented organizations and their people")
     args = parser.parse_args()
 

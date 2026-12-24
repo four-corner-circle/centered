@@ -11,7 +11,7 @@
         "../food/evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the copy",
+        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
         "records/interests/food/targets.md exists with kcal 2000, protein_g 100, carbs_g 250 and fat_g 65",
         "targets.md has set_by: worked out and sensitivity: sensitive, and its body says in plain words what the numbers rest on",
         "The person's own record in records/personhood/people/ (to_me: [myself]) now records their sex as they gave it, and its born and height are unchanged, and there is no records/personhood/about-me.md",

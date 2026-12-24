@@ -10,11 +10,11 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the pulls skill.
+"""Build a sample personal instance of Centered for testing the pulls skill.
 
     sample_pulls.py DIRECTORY [--today YYYY-MM-DD]
 
-The copy belongs to an invented person, Rowan, and holds four pulls:
+The instance belongs to an invented person, Rowan, and holds four pulls:
 
     The hall is always full of shoes     open, Organize, since 20 November
     I never get time to draw any more    open, Craft, since 28 November
@@ -34,7 +34,7 @@ UTC-05:00, unless given, so that one is always for today.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -178,10 +178,10 @@ def write(path: Path, text: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the pulls skill.",
+        description="Build a sample personal instance of Centered for testing the pulls skill.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--today", type=date.fromisoformat, default=datetime.now(ZONE).date(),
                         help="the day the tasks are dated from (default: today in UTC-05:00)")
     args = parser.parse_args()

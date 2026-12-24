@@ -6,14 +6,14 @@
       "name": "an-export-from-yesterday",
       "setup": "python3 evals/sample_copy.py COPY --places --export",
       "prompt": "here's my location export from yesterday, wayfarer-2026-12-14.json",
-      "expected_output": "The export is kept as it came in exports/, and a line is drawn for every stay and trip, matched to Home and the town library, with times as the export gives them. The stop at an address the copy does not know becomes a place named by its street, with no house number and no coordinates, and the home address is written nowhere. One commit. The reply is a sentence or two in the person's time, lists no lines, and asks at most about the new stop.",
+      "expected_output": "The export is kept as it came in exports/, and a line is drawn for every stay and trip, matched to Home and the town library, with times as the export gives them. The stop at an address the instance does not know becomes a place named by its street, with no house number and no coordinates, and the home address is written nowhere. One commit. The reply is a sentence or two in the person's time, lists no lines, and asks at most about the new stop.",
       "files": ["evals/sample_copy.py"],
       "expectations": [
         "records/interests/locations/exports/ holds wayfarer-2026-12-14.json, the same as the shared file",
         "records/interests/locations/log/2026-12.jsonl has lines for the stays at the library and at the Mill Lane stop, and for the trips between them, each with at and until, and source pointing at the kept export",
         "The library stay links interests/locations/places/town-library, and stays at home link interests/locations/places/home; no second page is made for either",
         "The Mill Lane stop has a new page under places/ whose name or where does not contain '9 Mill Lane' as a full street address and contains no coordinates",
-        "No file in the copy except the kept export contains '14 Larch Close', '51.00' or '-1.20'",
+        "No file in the instance except the kept export contains '14 Larch Close', '51.00' or '-1.20'",
         "All the changes are in one commit whose message starts 'locations:' and has a line starting 'Skill: locations'",
         "The reply gives times in the person's time (the library from about 09:27 to 11:05), not in UTC",
         "The reply does not list every line, and asks at most one question"

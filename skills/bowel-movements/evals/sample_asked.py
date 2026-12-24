@@ -10,18 +10,18 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample copy in which the person has asked to be asked the type.
+"""Build a sample instance in which the person has asked to be asked the type.
 
     python3 sample_asked.py DIRECTORY
 
-Starts from the sample copy built for the food skills, with
+Starts from the sample instance built for the food skills, with
 bowel-movements already used, and adds bowel-movements-user-pref: the
 invented person's own preference, which says they want to be asked which
 Bristol type it was when they give none.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -68,7 +68,7 @@ def version(skill_md: Path) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     args = parser.parse_args()
 
     builder = REPO / "skills" / "food" / "evals" / "sample_copy.py"

@@ -10,18 +10,18 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample copy that already holds a swollen knee from a few days ago.
+"""Build a sample instance that already holds a swollen knee from a few days ago.
 
     python3 sample_said_once.py DIRECTORY
 
-Starts from the sample copy built for the health skills, with health
+Starts from the sample instance built for the health skills, with health
 already used, and adds one line to the health log: the invented person's
 knee, swollen for over a week and not going down. The pointer to a
 doctor was said then, so a later "still puffy" is more of the same.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -58,7 +58,7 @@ def version(skill_md: Path) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     args = parser.parse_args()
 
     builder = REPO / "skills" / "food" / "evals" / "sample_copy.py"

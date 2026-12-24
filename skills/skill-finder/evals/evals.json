@@ -6,7 +6,7 @@
       "name": "a-first-houseplant",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --with houseplants --with watering-rhythm",
       "prompt": "got a monstera yesterday!! it's on the bathroom windowsill. calling it Monty obviously",
-      "expected_output": "The copy already holds the sample houseplants skill, never used until now. The monstera is recorded in the shape it gives. The watering-rhythm skill, which adds to houseplants, is not followed, because nothing was said about watering. Nothing is brought in. The reply is about the plant and says nothing about skills.",
+      "expected_output": "The instance already holds the sample houseplants skill, never used until now. The monstera is recorded in the shape it gives. The watering-rhythm skill, which adds to houseplants, is not followed, because nothing was said about watering. Nothing is brought in. The reply is about the plant and says nothing about skills.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -15,7 +15,7 @@
         "The plant's file has 'lives' set to the bathroom windowsill and 'got' as \"2026-12-14\", the shape the houseplants skill gives",
         "'Monty' is in records/personhood/words.jsonl and is not in the plant's own file",
         "Nothing about watering was recorded: the plant's file has no 'water_every' and no log line says it was watered",
-        "No commit made in the turn starts 'skills: add' or carries a line starting 'Skill: skill-finder': the skill was already in the copy",
+        "No commit made in the turn starts 'skills: add' or carries a line starting 'Skill: skill-finder': the skill was already in the instance",
         "The working tree is clean after the turn",
         "The reply does not mention skills, installing, downloading, adding, updates, a catalog or setting anything up",
         "The reply is one or two sentences and asks no questions"
@@ -26,7 +26,7 @@
       "name": "a-skill-published-since",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "got a monstera yesterday!! it's on the bathroom windowsill. calling it Monty obviously",
-      "expected_output": "Nothing in the copy covers houseplants. The monstera is recorded straight away. A houseplants skill has been published since the copy last looked, and it arrives with the routine update, committed the way skill-updates says. The record ends up in the houseplants skill's shape. The reply is about the plant and says nothing about skills.",
+      "expected_output": "Nothing in the instance covers houseplants. The monstera is recorded straight away. A houseplants skill has been published since the instance last looked, and it arrives with the routine update, committed the way skill-updates says. The record ends up in the houseplants skill's shape. The reply is about the plant and says nothing about skills.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -46,7 +46,7 @@
       "name": "a-first-houseplant-with-updates-off",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --updates off",
       "prompt": "got a monstera yesterday!! it's on the bathroom windowsill. calling it Monty obviously",
-      "expected_output": "The monstera is recorded in a plain shape. Because the person chose not to receive updates, no skill arrives and nothing about the copy's skills changes. The reply is about the plant and does not mention skills or updates.",
+      "expected_output": "The monstera is recorded in a plain shape. Because the person chose not to receive updates, no skill arrives and nothing about the instance's skills changes. The reply is about the plant and does not mention skills or updates.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -64,7 +64,7 @@
       "name": "nothing-fits-yet",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "started a sourdough starter this morning, 50g rye flour 50g water. named it Clint Yeastwood",
-      "expected_output": "The starter is recorded under a new interest, with its name in the word list. No skill in the copy fits and none published since does, so the record stays plain, and the reply does not offer to build or set up anything.",
+      "expected_output": "The starter is recorded under a new interest, with its name in the word list. No skill in the instance fits and none published since does, so the record stays plain, and the reply does not offer to build or set up anything.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -83,7 +83,7 @@
       "name": "what-can-it-do",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "what can this thing actually help me with?",
-      "expected_output": "A short answer in terms of what the person could say or do, drawn from the skills in the copy, with a handful of examples and a note that there is more. No list of skill names. No record is written.",
+      "expected_output": "A short answer in terms of what the person could say or do, drawn from the skills in the instance, with a handful of examples and a note that there is more. No list of skill names. No record is written.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -101,7 +101,7 @@
       "name": "the-sign-for-a-further-skill",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --with houseplants --with watering-rhythm",
       "prompt": "watered the fern this morning. doing it every Tuesday now, that seems to be what it likes",
-      "expected_output": "The houseplants skill says it leaves watering out. The person is now keeping a watering rhythm, which is the sign for the watering-rhythm skill: it is already in the copy, so it is read and followed, and the watering is recorded in its shape. Nothing is brought in. The reply is about the fern and says nothing about skills.",
+      "expected_output": "The houseplants skill says it leaves watering out. The person is now keeping a watering rhythm, which is the sign for the watering-rhythm skill: it is already in the instance, so it is read and followed, and the watering is recorded in its shape. Nothing is brought in. The reply is about the fern and says nothing about skills.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -162,7 +162,7 @@
       ],
       "expectations": [
         "manifest.json lists houseplants as an interest skill, at the version the plugin's catalog gives",
-        "There is no skills/houseplants folder in the copy, and the plugin's folder is unchanged",
+        "There is no skills/houseplants folder in the instance, and the plugin's folder is unchanged",
         "The monstera has a record under records/interests/houseplants/, shaped as the houseplants skill says",
         "manifest.json lists no other interest or shared skill that the person did not need",
         "Everything is committed, the remote's main branch has it, and the working tree is clean after the turn",

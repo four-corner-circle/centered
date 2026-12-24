@@ -14,7 +14,7 @@
 
     python3 side_by_side.py --from DATE --to DATE [--copy PATH] [--json]
 
-Reads, in a personal copy of Centered, whichever of these are there:
+Reads, in a personal instance of Centered, whichever of these are there:
 
     records/interests/food/log/           what was eaten, and when
     records/interests/body-readings/log/  readings such as hrv and weight
@@ -25,14 +25,14 @@ Reads, in a personal copy of Centered, whichever of these are there:
 If the food-numbers skill is installed, its food_totals.py is run for the
 calories, protein, carbohydrate and fat of each day. Installed means that
 manifest.json lists it: its script can sit beside this one when the
-person does not have it. A copy with no manifest.json yet, as when
+person does not have it. An instance with no manifest.json yet, as when
 someone is trying Centered, has every skill that is there. Nothing is
 written.
 
     --from, --to  the days to cover, as YYYY-MM-DD. Always passed in,
                   because the clock on the machine may not be on the
                   person's time.
-    --copy        the personal copy. Defaults to the current directory.
+    --copy        the personal instance. Defaults to the current directory.
     --json        print JSON instead of a table.
 
 One row for each day. "last ate" is the latest time of day on a food line
@@ -83,7 +83,7 @@ def installed(copy: Path, name: str) -> bool:
 
 
 def the_copy(given: Path) -> Path:
-    """The copy to read. A person's copy is one hidden folder, .centered, at
+    """The instance to read. A person's instance is one hidden folder, .centered, at
     the top of a repository of theirs: it is found from anywhere in that
     repository. A folder given that holds records itself is read as it is."""
     here = given.resolve()
@@ -105,7 +105,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Lay a stretch of days side by side.")
     parser.add_argument("--from", dest="start", required=True, help="first day, YYYY-MM-DD")
     parser.add_argument("--to", dest="end", required=True, help="last day, YYYY-MM-DD")
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="the personal copy (default: here)")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="the personal instance (default: here)")
     parser.add_argument("--json", action="store_true", help="print JSON")
     args = parser.parse_args()
     args.copy = the_copy(args.copy)

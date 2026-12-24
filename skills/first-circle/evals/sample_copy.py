@@ -10,12 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing the first-circle skill.
+"""Build a sample personal instance of Centered for testing the first-circle skill.
 
     python3 sample_copy.py DIRECTORY --yesterday last|none|gaps|before [--asked] [--now HH:MM]
 
-Starts from the sample copy built for the skill-updates skill: a set-up
-copy holding every published skill and two invented people, belonging to
+Starts from the sample instance built for the skill-updates skill: a set-up
+instance holding every published skill and two invented people, belonging to
 Rowan E. Hale, with America/Panama (UTC-05:00 all year) kept as their time
 zone. It adds yesterday and today, by the clock in that zone, so that a
 First Circle can be tried whenever it runs. All of it is invented.
@@ -55,11 +55,11 @@ open and unmarked, for today.
                  marked, in a commit of its own, and asked about the time
                  between the bank and the walk. Nothing else was kept.
     --now HH:MM  build as if it were that time today, to try the builder.
-                 Anyone using the copy still sees the machine's clock.
+                 Anyone using the instance still sees the machine's clock.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 it is
 before 05:00 or after 20:59 in that zone, when today's plans would not fit.
@@ -241,10 +241,10 @@ def asked(copy: Path, now: datetime.datetime) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing the first-circle skill.",
+        description="Build a sample personal instance of Centered for testing the first-circle skill.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed; 3 the wrong time of day.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--yesterday", choices=CASES, required=True, help="how yesterday was left")
     parser.add_argument("--asked", action="store_true",
                         help="with --yesterday gaps: a First Circle's first reply was just given")

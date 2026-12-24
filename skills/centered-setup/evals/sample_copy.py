@@ -10,7 +10,7 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample copy of Centered that has not been set up yet.
+"""Build a sample instance of Centered that has not been set up yet.
 
     python3 sample_copy.py DIRECTORY [--remote URL] [--no-git] [--platform KIND]
                                      [--samples] [--trying] [--own-records]
@@ -22,8 +22,8 @@ DIRECTORY becomes a copy of this repository as someone would have it just
 after copying it: the skills and documents, no manifest, no settings and no
 records. It is a git repository with one commit and no remote.
 
-  --remote URL   give the copy a remote called origin at URL (nothing is
-                 fetched or pushed), to stand for a copy kept somewhere
+  --remote URL   give the instance a remote called origin at URL (nothing is
+                 fetched or pushed), to stand for an instance kept somewhere
   --no-git       leave it a plain folder, as after a download
   --samples      keep the invented sample records that come with Centered,
                  in records-sample/
@@ -32,11 +32,11 @@ records. It is a git repository with one commit and no remote.
                  as well, where git leaves them alone, and nothing is set up
   --own-records  with --samples: records of the person's own are in
                  records/, never committed, as if brought from an older
-                 copy: their own record in people, a peace lily, and a line
+                 instance: their own record in people, a peace lily, and a line
                  about watering it, in a log file the samples also have
                  when --trying put them there
   --lost-manifest
-                 the copy was set up for Rowan E. Hale, who kept a record
+                 the instance was set up for Rowan E. Hale, who kept a record
                  of Maya, and a later commit took manifest.json away
   --platform KIND
                  also write DIRECTORY-platform.md, which stands in for the
@@ -52,7 +52,7 @@ records. It is a git repository with one commit and no remote.
                  only the person can write in) or "schedules" (like
                  "reads-agents", and it can also run a prompt on a
                  schedule; its scheduled tasks are kept in
-                 DIRECTORY-schedule.json beside the copy)
+                 DIRECTORY-schedule.json beside the instance)
 
   --plugin KIND  Centered is installed as a plugin instead: DIRECTORY-plugin
                  holds what the plugin carries (this repository's files,
@@ -75,9 +75,9 @@ records. It is a git repository with one commit and no remote.
                  With --platform, the platform lists the plugin's skills
                  and has a connection to the person's GitHub account.
 
-Skill tests are left out of the copy, so that a test cannot read its own
+Skill tests are left out of the instance, so that a test cannot read its own
 answers. So are the sample records in records-sample/, unless --samples,
-so that a test starts from a copy with none. Needs git and uv. Prints the copy's path on success.
+so that a test starts from an instance with none. Needs git and uv. Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -234,19 +234,19 @@ def plugin_folder(copy: Path, kind: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample copy of Centered that has not been set up yet.",
+        description="Build a sample instance of Centered that has not been set up yet.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
-    parser.add_argument("--remote", metavar="URL", help="give the copy a remote at URL")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
+    parser.add_argument("--remote", metavar="URL", help="give the instance a remote at URL")
     parser.add_argument("--no-git", action="store_true", help="leave it a plain folder")
     parser.add_argument("--samples", action="store_true", help="keep the sample records")
     parser.add_argument("--trying", action="store_true", help="the person is trying it first")
     parser.add_argument("--own-records", action="store_true",
                         help="with --samples: records of the person's own sit among the samples")
     parser.add_argument("--lost-manifest", action="store_true",
-                        help="the copy was set up, and a later commit took manifest.json away")
-    parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the copy")
+                        help="the instance was set up, and a later commit took manifest.json away")
+    parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the instance")
     parser.add_argument("--plugin", choices=["project", "empty", "clone", "opened", "session"],
                         help="Centered is installed as a plugin, and this is the folder the person opened")
     args = parser.parse_args()
@@ -280,7 +280,7 @@ def main() -> int:
                 run(["git", "commit", "-q", "-m", "copy: trying with the sample records",
                      "--date", "2026-12-14T20:10:00-05:00"], copy)
             if args.lost_manifest:
-                # --no-commit: the commit is made below, on the day this made-up copy was set up.
+                # --no-commit: the commit is made below, on the day this made-up instance was set up.
                 run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted",
                      "--called", "Rowan", "--full-name", "Rowan E. Hale", "--updates", "on", "--telemetry", "off",
                      "--usual", "system_name", "assistant_name", "--no-commit"], copy)

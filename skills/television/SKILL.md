@@ -3,7 +3,7 @@ name: television
 description: An interest template that keeps the television a person watches, as one interest or several such as baking shows or detective dramas, one line for each time they mention watching a show, so they can look back and answer "what was I watching?" or "where had I got to?". Use this skill whenever the person mentions a series, show or programme they watched ("two more episodes of Happy Valley", "finished the series last night", "had the cooking show on all afternoon"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   centered-type: interest
 ---
 
@@ -62,7 +62,7 @@ skill's `Skill:` line and end with the names line that
 ```
 television: the last two of Happy Valley
 
-Skill: television 0.3.0
+Skill: television 0.3.1
 
 <their full name>, assisted by <your name>
 ```
@@ -183,5 +183,5 @@ is, `everyday-capture` places it like anything else they mention.
   documentary series, stays here. If `sports` is not here, follow
   `skill-finder`.
 - **What someone else watched** is news about them, not a line here.
-- **A copy that is not set up.** Nothing is written until it is. See
+- **An instance that is not set up.** Nothing is written until it is. See
   `plain-text-records`.

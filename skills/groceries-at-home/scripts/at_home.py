@@ -16,13 +16,13 @@
 
 Reads the groceries log (records/interests/groceries/log/*.jsonl) and, if
 there is one, the food log (records/interests/food/log/*.jsonl) in a
-personal copy of Centered. Nothing is written, and nothing here is a stock
+personal instance of Centered. Nothing is written, and nothing here is a stock
 count: it is the evidence for a likely picture.
 
     --on    today's date for the person, YYYY-MM-DD. Always passed in,
             because the clock on the machine may not be on their time.
     --days  how far back to look. Defaults to 60.
-    --copy  the personal copy. Defaults to the current directory.
+    --copy  the personal instance. Defaults to the current directory.
     --json  print JSON instead of text.
 
 For each item bought or mentioned in that time it prints:
@@ -38,7 +38,7 @@ For each item bought or mentioned in that time it prints:
 The call uses only the dates. Whether something keeps (rice does, spinach
 does not) is left to whoever reads this.
 
-Exit codes: 0 printed; 1 there is no groceries log in the copy; 2 the
+Exit codes: 0 printed; 1 there is no groceries log in the instance; 2 the
 date could not be read.
 """
 
@@ -80,7 +80,7 @@ def mentions(item: str, text: str) -> bool:
 
 
 def the_copy(given: Path) -> Path:
-    """The copy to read. A person's copy is one hidden folder, .centered, at
+    """The instance to read. A person's instance is one hidden folder, .centered, at
     the top of a repository of theirs: it is found from anywhere in that
     repository. A folder given that holds records itself is read as it is."""
     here = given.resolve()
@@ -102,7 +102,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Lay out what was bought and what has happened to it since.")
     parser.add_argument("--on", required=True, help="today's date for the person, YYYY-MM-DD")
     parser.add_argument("--days", type=int, default=60, help="how far back to look (default 60)")
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="the personal copy (default: here)")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="the personal instance (default: here)")
     parser.add_argument("--json", action="store_true", help="print JSON")
     args = parser.parse_args()
     args.copy = the_copy(args.copy)
@@ -115,7 +115,7 @@ def main() -> int:
     interests = args.copy / "records" / "interests"
     log = interests / "groceries" / "log"
     if not log.is_dir():
-        print("There is no groceries log in this copy.", file=sys.stderr)
+        print("There is no groceries log in this instance.", file=sys.stderr)
         return 1
     since = today - timedelta(days=args.days)
 

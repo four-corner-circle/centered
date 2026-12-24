@@ -10,11 +10,11 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered whose writing is opened in Obsidian.
+"""Build a sample personal instance of Centered whose writing is opened in Obsidian.
 
     python3 sample_copy.py DIRECTORY
 
-Uses the sample copy built for the writing-repository skill, with the poems
+Uses the sample instance built for the writing-repository skill, with the poems
 kept in the repository beside it, DIRECTORY-writing. This adds what a vault
 has: the app's own .obsidian folder, tags at the top of a page, and a page
 that links to others the way Obsidian does. Their essays are kept there too.
@@ -24,7 +24,7 @@ folder, and the person's computer has another, which is not here.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -52,10 +52,10 @@ PAGES = {
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered whose writing is opened in Obsidian.",
+        description="Build a sample personal instance of Centered whose writing is opened in Obsidian.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     args = parser.parse_args()
 
     built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--moved"], capture_output=True, text=True)

@@ -10,7 +10,7 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal copy of Centered for testing system-checkup.
+"""Build a sample personal instance of Centered for testing system-checkup.
 
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
                              [--checked] [--mid-conversation] [--scheduled] [--memory]
@@ -19,7 +19,7 @@
                              [--word-from-before] [--own-old-word]
                              [--elsewhere newer|both|clash]
 
-Uses the sample copy built for the skill-updates skill (a set-up copy
+Uses the sample instance built for the skill-updates skill (a set-up instance
 holding this repository's skills and two invented people) and adds a
 third invented person, a few moments and two threads, all in good order.
 
@@ -34,7 +34,7 @@ third invented person, a few moments and two threads, all in good order.
                   - a birthday recorded as two different days at the
                     same time, with nothing to show which is right
                   - a state that is not one of the set words
-    --question  the copy has had one checkup, which left one question for
+    --question  the instance has had one checkup, which left one question for
                 the person: which of two recorded birthdays is right
     --asked     that question was put to the person five days ago and
                 they did not answer it
@@ -51,11 +51,11 @@ third invented person, a few moments and two threads, all in good order.
     --scheduled a checkup already runs by itself every day on an invented
                 platform. Its scheduled task is in DIRECTORY-schedule.json
                 and the platform is described in DIRECTORY-platform.md,
-                both beside the copy. settings.md says so too.
+                both beside the instance. settings.md says so too.
     --no-own-record
-                the copy was set up before setup made the person a record
+                the instance was set up before setup made the person a record
                 of their own in people, so it has none.
-    --about-me  the copy is from before the person had a record of their
+    --about-me  the instance is from before the person had a record of their
                 own: their born, height and two lasting facts are on
                 records/personhood/about-me.md.
     --memory    with --scheduled: the platform also keeps a memory of its
@@ -81,7 +81,7 @@ third invented person, a few moments and two threads, all in good order.
 
     --ignored-records
                 with --checked: since that checkup, Centered's own
-                .gitignore was copied over the copy's by hand, so git
+                .gitignore was copied over the instance's by hand, so git
                 leaves records/ out again, and a record of Siobhan Byrne
                 written after that is not in git
 
@@ -104,16 +104,16 @@ third invented person, a few moments and two threads, all in good order.
                 it recorded says so
 
     --elsewhere newer|both|clash
-                the copy is kept somewhere private as well, in
+                the instance is kept somewhere private as well, in
                 DIRECTORY-remote.git, and the person has used it from
                 another place, which has pushed a coffee with Maya and a
                 second cake on Dee's record. Everything this script adds
                 is here and not pushed yet. The three kinds are those of
-                the skill-updates sample copy.
+                the skill-updates sample instance.
 
 Nobody and nothing in it is real.
 
-Prints the copy's path on success.
+Prints the instance's path on success.
 
 Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
@@ -476,10 +476,10 @@ I wrote down both on the day Sam was first added, the 12th in one place and the 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal copy of Centered for testing system-checkup.",
+        description="Build a sample personal instance of Centered for testing system-checkup.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the copy")
+    parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--faults", action="store_true", help="put seven small faults in")
     parser.add_argument("--question", action="store_true", help="one question is being kept for the person")
     parser.add_argument("--asked", action="store_true", help="the question was asked and passed over")
@@ -494,7 +494,7 @@ def main() -> int:
     parser.add_argument("--own-page", action="store_true",
                         help="AGENTS-user.md holds two standing instructions and one line for every checkup")
     parser.add_argument("--old-page", action="store_true",
-                        help="INSTALL.md, which Centered no longer publishes, is still in the copy")
+                        help="INSTALL.md, which Centered no longer publishes, is still in the instance")
     parser.add_argument("--about-me", action="store_true",
                         help="facts about the person are on the older about-me page")
     parser.add_argument("--best-guesses", action="store_true",
@@ -512,7 +512,7 @@ def main() -> int:
     parser.add_argument("--marks", action="store_true",
                         help="with --checked: two next steps for the person in one project, and a mark of yes")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
-                        help="the copy has a remote, and another place has pushed to it since")
+                        help="the instance has a remote, and another place has pushed to it since")
     args = parser.parse_args()
 
     copy = build(args.directory, args.elsewhere)
@@ -566,7 +566,7 @@ def main() -> int:
             for path in sorted(people.glob("*.md")):
                 if "to_me: [myself]" in path.read_text(encoding="utf-8"):
                     subprocess.run(["git", "rm", "-q", str(path.relative_to(copy))], cwd=copy, check=True)
-            commit(copy, f"people: as a copy set up before it had the person's own record\n\n{people_line}",
+            commit(copy, f"people: as an instance set up before it had the person's own record\n\n{people_line}",
                    "2026-12-03T08:00:00-05:00")
         if args.own_page:
             write(copy / "AGENTS-user.md", OWN_PAGE)
