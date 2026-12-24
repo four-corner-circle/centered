@@ -4,8 +4,6 @@
 
 ## A reminder
 
-Sending this says you agree to the contributor agreement, docs/contributor-agreement.md: it is your own work, or work you have the right to send, it is given freely, and Four-Corner Circle may license it commercially as well as openly. There is nothing to tick.
+Sending this says you agree to the contributor agreement, docs/contributor-agreement.md: it is your own work, or work you have the right to send, it is given freely, and Four-Corner Circle may license it commercially as well as openly.
 
-Please send nothing from anyone's own instance of Centered: no records, no skill of someone's own, nothing private.
-
-If this changes what a person reads, hears or says, please keep it easy to follow with a screen reader, voice typing or large text. ACCESSIBILITY.md says what that means.
+CONTRIBUTING.md, LICENSE.md, ACCESSIBILITY.md and the pages they link to say how we work together here. They can change, so please read them again now and then, and follow them.
