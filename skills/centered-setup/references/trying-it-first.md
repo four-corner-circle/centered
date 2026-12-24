@@ -19,7 +19,7 @@ nothing was saved.
 python3 scripts/setup_copy.py try
 ```
 
-The script makes the copy's folder, `.centered`, which `copy` names,
+The script makes the instance's folder, `.centered`, which `copy` names,
 writes one page in it, `trying.md`, and copies the sample records from
 `records-sample/`, at the top of Centered's folder, into its `records/`,
 where the skills read them. Work from that folder from here on. Nothing
@@ -32,13 +32,13 @@ repository, and before the place is known to be private, because nothing
 of theirs is written, but not in a folder that holds Centered itself,
 and never in a repository other people work in. Without a shell, write
 the page yourself, as `.centered/trying.md`, two or three lines that say
-the copy is being tried and the terms have not been agreed to, and copy
+the instance is being tried and the terms have not been agreed to, and copy
 each file in `records-sample/` but its README to the same place under
 `.centered/records/`.
 
 Then tell them, in three sentences or fewer: they can ask about the
 sample people and things, or just talk as they would; nothing they say
-is kept in the copy; and "set me up" starts it for real. Give one thing
+is kept in the instance; and "set me up" starts it for real. Give one thing
 to try, such as "who is Dee?".
 
 **In every conversation while `trying.md` is there:**
@@ -49,7 +49,7 @@ to try, such as "who is Dee?".
   you would once it is set up.
 - **Answer from the samples** as the skills describe, with the few words
   that say it is sample data. Read a skill when what they say calls for
-  it, exactly as in a copy that is set up.
+  it, exactly as in an instance that is set up.
 - **Show what would have happened.** When they tell you something a
   skill would keep, answer as you would, and then say in one or two
   plain sentences what you would have done: what would be kept, in what
@@ -66,7 +66,7 @@ to try, such as "who is Dee?".
 - **Change the samples if they want to play.** "Mark that as done" on a
   sample thing is theirs to try: do it, and leave it uncommitted.
   Nothing real goes into a sample's file. Every sample goes when the
-  copy is set up, with whatever was tried on it.
+  instance is set up, with whatever was tried on it.
 - **Nothing runs by itself and nothing is sent.** No updates, no
   checkup, no nudges, no usage reports, nothing through `outbox`.
 - **You are still an AI and can be wrong**, and `gentle-pointers` still
@@ -81,7 +81,7 @@ to try, such as "who is Dee?".
 
 **When they say "set me up", "I'm ready to use it for real" or "I
 agree"**, go back to step 1 and set up as usual: the check of where the
-copy lives, their agreement in so many words, and the questions, one at
+instance lives, their agreement in so many words, and the questions, one at
 a time. While `trying.md` is there, `ask` words the two ways in for
 someone who has been looking round. "Set me up" is not agreeing: "I
 agree" is. `start` removes `trying.md` and every sample record, so their

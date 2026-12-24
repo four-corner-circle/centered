@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.35.6",
-      "description": "Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's copy, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
+      "version": "0.35.7",
+      "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:10918e031390e4f851322aded37cc0102aaefb35c6e4f45c757547f322106143"
+      "digest": "sha256:919401457ae69865402cb073b4ec56f2ddeaa18d7ed9cb089758c1b35f400dfa"
     },
     {
       "name": "circle",
@@ -301,10 +301,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.6.0",
-      "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own copy first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
+      "version": "0.6.1",
+      "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:4cd4990ceb46b6d1b77a6f69661bb63decc70844f6f196e8b832901093b4a87c"
+      "digest": "sha256:3e81a6c0bd98b71b673f97a24730154a7663262c61000b0ec504944183fea2ce"
     },
     {
       "name": "people",
@@ -334,10 +334,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "1.13.1",
-      "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how a copy used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered copy, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
+      "version": "1.13.2",
+      "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:0087beb8be1d2ec7aeade3e89b03dd4efc00509689d5e6e16f1b78f4ce8c76a9"
+      "digest": "sha256:e36812f0565332e1dce454884de697d7c83486d6a3f96c5bc5ba7897843fee0a"
     },
     {
       "name": "plans",
@@ -350,10 +350,10 @@
     {
       "name": "privacy-guard",
       "type": "core",
-      "version": "0.4.6",
-      "description": "Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the copy for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.",
+      "version": "0.4.7",
+      "description": "Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the instance for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.",
       "path": "skills/privacy-guard",
-      "digest": "sha256:36437b51c23a3c985e1cf5dc976ed7bf0e7a6779bbd196a15324b8b8ac84b9f4"
+      "digest": "sha256:0a8551ee910b02d8677bdcf7312dd666b1d9ac1e6fa680ae80b785cb38fdb553"
     },
     {
       "name": "projects",
@@ -436,10 +436,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.34.1",
-      "description": "Keeps a person's Centered copy in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.",
+      "version": "0.34.2",
+      "description": "Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.",
       "path": "skills/skill-updates",
-      "digest": "sha256:de2bbebf3101153af2dfb2c9e14743baede0a178b876e08ff4860810bad15e6b"
+      "digest": "sha256:2b16a5fae42deed73722c45b23c3269303a181057ef79ca02afc9f1df2d3457d"
     },
     {
       "name": "social-energy",

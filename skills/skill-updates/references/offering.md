@@ -7,7 +7,7 @@ or a set of their own to Centered, as "A copy of the person's own" in
 Only what Centered has not yet addressed is offered. Before every offer,
 a change or a whole skill:
 
-1. **Bring the copy up to date.** Run the routine check's update and
+1. **Bring the instance up to date.** Run the routine check's update and
    commit what it did, as "The routine check" in `SKILL.md` says. If it put their copy
    away (`copies_dropped`), Centered says the same now: tell them their
    change is in already, gladly, in a line, and offer nothing. If it
@@ -62,7 +62,7 @@ changed it since. An offer never taken in changes nothing: their
 version stays, with each update folded into it.
 Tests and their sample data (`evals/`) are left out of anything
 offered, a change or a whole skill: they are written where a skill is
-published, and sample data made in a copy is where a real detail slips
+published, and sample data made in an instance is where a real detail slips
 in most easily. Their own
 skill stays as it is and goes on being used. A preference
 (`-user-pref`) is their own way and is refused. So is a skill too long

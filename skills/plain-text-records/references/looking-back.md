@@ -4,7 +4,7 @@ The records say how things are now. The git history says how they got
 there. Between them, most questions about the past can be answered without
 anything extra having been stored.
 
-Run these from the top of the person's copy.
+Run these from the top of the person's instance.
 
 ## Which source answers which question
 

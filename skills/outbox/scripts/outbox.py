@@ -10,7 +10,7 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Look after what a personal Centered copy has for the people who make
+"""Look after what a personal Centered instance has for the people who make
 Centered: what is written, what is queued to go, and what has gone.
 
 Three folders, and a file is only ever in one:
@@ -43,8 +43,8 @@ Three folders, and a file is only ever in one:
     outbox.py cancel ID             the person does not want it sent. It moves
                                     to reports/not-sent/
 
-Run from anywhere inside a set-up copy. This script posts nothing and
-reaches nothing outside the copy. It reads, marks and moves these files.
+Run from anywhere inside a set-up instance. This script posts nothing and
+reaches nothing outside the instance. It reads, marks and moves these files.
 
 An item is one Markdown file, ID.md, with frontmatter:
 
@@ -96,7 +96,7 @@ person's yes to the text as it is.
 
 Exit codes:
   0  done
-  1  this is not a set-up Centered copy
+  1  this is not a set-up Centered instance
   2  bad usage, or no such item
   3  refused: the reason is printed
 """
@@ -114,18 +114,18 @@ import urllib.parse
 import zoneinfo
 from pathlib import Path
 
-# Centered's skills sit side by side, in a copy or wherever else they are kept.
+# Centered's skills sit side by side, in an instance or wherever else they are kept.
 SKILLS = Path(__file__).resolve().parents[2]
 TO = "four-corner-circle/centered"
 POSTED = re.compile(r"^https://github\.com/four-corner-circle/centered/(?:issues|pull)/\d+(?:#issuecomment-\d+)?$")
 LONGEST_LINK = 6000
 
 
-HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
 
 
 def find_copy(start: Path) -> Path | None:
-    """The copy a folder is in or holds: looked for from inside the copy's
+    """The instance a folder is in or holds: looked for from inside the instance's
     own folder, and from the folders above it."""
     for folder in [start, *start.parents]:
         copy = folder if folder.name == HIDDEN else folder / HIDDEN
@@ -268,20 +268,20 @@ def their_today(copy: Path) -> datetime.date:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Look after what a personal Centered copy has for the people who make Centered. Posts nothing.",
-        epilog="Exit codes: 0 done; 1 not a set-up copy; 2 bad usage or no such item; 3 refused.",
+        description="Look after what a personal Centered instance has for the people who make Centered. Posts nothing.",
+        epilog="Exit codes: 0 done; 1 not a set-up instance; 2 bad usage or no such item; 3 refused.",
     )
     parser.add_argument("action", choices=["drafts", "ready", "list", "text", "agree", "back", "link", "mentioned",
                                            "sent", "cancel"])
     parser.add_argument("rest", nargs="*", help="an item's id; for sent, then the address it was posted at")
     parser.add_argument("--body", action="store_true", help="with text: print the body alone")
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")
     parser.add_argument("--today", help="today's date as YYYY-MM-DD, for testing")
     args = parser.parse_args()
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        print(f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered copy.", file=sys.stderr)
+        print(f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered instance.", file=sys.stderr)
         return 1
     day = args.today or their_today(copy).isoformat()
 

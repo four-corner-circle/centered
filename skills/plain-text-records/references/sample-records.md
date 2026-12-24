@@ -7,9 +7,9 @@ that a person can explore before they set up. Trying Centered copies
 them into `records/`, where the skills read them and nothing commits
 them, and setup removes every one of them.
 
-## Before the copy is set up
+## Before the instance is set up
 
-Nothing is recorded in a copy that is not set up, so the samples are all
+Nothing is recorded in an instance that is not set up, so the samples are all
 there is, unless the person brought records of their own from before.
 Only a record marked as a sample is invented; anything else is theirs.
 `centered-setup` says how a person explores with the samples.
@@ -22,9 +22,9 @@ Only a record marked as a sample is invented; anything else is theirs.
 - **Nothing real goes into them.** What the person says about their own
   life is not written anywhere until they set up.
 
-## When the copy is set up
+## When the instance is set up
 
 `setup_copy.py start` removes every sample in `records/` in the same
-step that makes the copy theirs, and keeps anything else in `records/`
+step that makes the instance theirs, and keeps anything else in `records/`
 as theirs. Nothing needs saying about it unless the person was
 exploring first, and then a clause is enough.

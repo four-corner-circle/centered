@@ -10,12 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Keep a personal Centered copy in step with the place it is kept.
+"""Keep a personal Centered instance in step with the place it is kept.
 
-A person may use their copy from more than one place: a phone, a computer,
+A person may use their instance from more than one place: a phone, a computer,
 a task that runs on a schedule. Each works on a copy of its own and they
 meet at the repository's remote. Run from anywhere in the repository a
-set-up copy is in.
+set-up instance is in.
 
     sync_copy.py pull   before the first read or write of a conversation
     sync_copy.py push   after committing
@@ -24,7 +24,7 @@ Both do the same three things, in order: fetch what other places have
 saved, bring it together with what is here, and send what is here. "push"
 only skips the fetch when the remote takes the push at once.
 
-A copy has one line of history, on its main branch: main, or, where the
+An instance has one line of history, on its main branch: main, or, where the
 remote has branches and none of that name, the branch the remote itself
 starts from. Some places start every conversation on a branch of their
 own. Whatever branch this place is on, what the main branch has is brought
@@ -33,8 +33,8 @@ will not take it there, as where a place may send to its own branch alone,
 does it go to this place's own branch, to wait. What another place could
 only send to a branch of its own is brought in here as well, so that no
 place is left without what the others saved: every branch of the remote
-that began from this copy's setup and holds something this place does not
-have. A branch with any other history is not this copy's, and is left
+that began from this instance's setup and holds something this place does not
+have. A branch with any other history is not this instance's, and is left
 alone.
 
 A branch that waited is removed from the remote once the main branch
@@ -44,17 +44,17 @@ since. It is removed only as this place last saw it, so one that has been
 sent more since stays, and the branch the remote itself starts from is
 never removed.
 
-A copy is one hidden folder, .centered, at the top of a repository of the
+An instance is one hidden folder, .centered, at the top of a repository of the
 person's own, which may hold other files of theirs beside it. Git keeps a
 repository as one thing, so all of it is fetched, brought together and
-sent. Every file here is named from the top of the copy, and one of the
-person's own, outside the copy, by a path that begins with "../". Nothing
+sent. Every file here is named from the top of the instance, and one of the
+person's own, outside the instance, by a path that begins with "../". Nothing
 of theirs out there is committed by this script, and where two places
 changed one, both versions are kept as for any page of theirs.
 
-A copy's folder may also have been put somewhere else in a repository by
+An instance's folder may also have been put somewhere else in a repository by
 hand: deeper in a project's, or in one that is shared. That repository's
-branches, hooks and settings are not the copy's. This script stands aside
+branches, hooks and settings are not the instance's. This script stands aside
 there: it fetches, brings together and sends nothing, changes nothing of
 the repository's, and prints only "inside".
 
@@ -72,9 +72,9 @@ has git do either by itself.
 
 Bringing together never rewrites history, and nothing is ever forced.
 
-  - If only the remote has moved, this copy moves up to it.
+  - If only the remote has moved, this instance moves up to it.
   - If both have moved, they are merged in one commit, which ends with the
-    Skill line and the names line like every other commit in the copy.
+    Skill line and the names line like every other commit in the instance.
   - If both changed the same lines of a file:
       * a .jsonl log keeps every line from both;
       * a record or page of the person's own keeps the remote's version,
@@ -91,12 +91,12 @@ Bringing together never rewrites history, and nothing is ever forced.
         version.
     No file is ever left holding conflict markers. When what is brought in
     is another place's own branch, "the remote's version" above is the one
-    already here instead: this place holds the copy's main line by then,
+    already here instead: this place holds the instance's main line by then,
     and a branch that waited beside it does not put that line's lists
     or choices back to what they were.
 
-Nothing is fetched or sent when the copy was set up with no remote and
-has one now ("look_again"): where the copy lives has changed, and that
+Nothing is fetched or sent when the instance was set up with no remote and
+has one now ("look_again"): where the instance lives has changed, and that
 is looked at before anything else. Nothing is merged while files here are
 changed and not committed; they are listed and left alone, and what is
 committed here goes to this place's own branch meanwhile, where the remote
@@ -110,14 +110,14 @@ branch of its own to fall back on is missing.
 One JSON object is printed to standard output. Keys that have nothing to
 say are left out.
 
-    remote           false when the copy has no remote: nothing to do
-    inside           true when the copy's folder is not at the top of the
+    remote           false when the instance has no remote: nothing to do
+    inside           true when the instance's folder is not at the top of the
                      repository it is in: nothing was done, and nothing is,
                      until it is at the top of one of the person's own
-    look_again       true when the copy has gained a remote since setup
+    look_again       true when the instance has gained a remote since setup
     reached          false when the remote could not be reached
     branch           the branch this place is on, left out where it is on none
-    other_branch     the copy's main branch, when this place is on another:
+    other_branch     the instance's main branch, when this place is on another:
                      what that branch has is brought in here, and what is
                      here is sent to it
     also_from        other branches of the remote whose changes were brought
@@ -126,7 +126,7 @@ say are left out.
                      held all of each
     uncommitted      files changed here and not committed, when that
                      stopped the two from being brought together: one that
-                     begins with "../" is the person's own, outside the copy
+                     begins with "../" is the person's own, outside the instance
     pulled           how many commits were brought in
     merged           true when a merge commit was made
     joined           .jsonl files whose lines were joined
@@ -140,7 +140,7 @@ say are left out.
     took_remote      files that took the remote's version
     skills_changed   skills whose files changed in what was brought in
     pages_changed    AGENTS.md or CLAUDE.md at the top of the repository,
-                     or AGENTS-user.md in the copy, when what was brought
+                     or AGENTS-user.md in the instance, when what was brought
                      in changed them
     records_changed  how many files under records/ what was brought in changed
     pushed           true when commits were sent, false when they could not be
@@ -153,10 +153,10 @@ say are left out.
 Exit codes:
   0  done, including when there was nothing to do or the remote could
      not be reached
-  1  this is not a set-up personal copy (no .centered folder, here or
+  1  this is not a set-up personal instance (no .centered folder, here or
      above, with a manifest.json that lists skills beside the settings
      page of one)
-  2  git failed in a way this script does not handle; the copy was put
+  2  git failed in a way this script does not handle; the instance was put
      back as it was
 """
 
@@ -177,9 +177,9 @@ from pathlib import Path
 
 # An address on GitHub: github.com as the host, not the tail of another host's name.
 GITHUB = re.compile(r"(?:^|[/@.])github\.com[:/]", re.IGNORECASE)
-# What a new repository may start with, before a copy is kept in it.
+# What a new repository may start with, before an instance is kept in it.
 NEW_REPOSITORY = {".gitignore", ".gitattributes", "README", "README.md", "LICENSE", "LICENSE.md", "LICENSE.txt"}
-# The one folder, at the top of a person's repository, that holds their copy.
+# The one folder, at the top of a person's repository, that holds their instance.
 HIDDEN = ".centered"
 NOT_A_COPYS = ("The manifest.json here does not read as a Centered copy's list of skills, so nothing was done. "
                "If this is the person's copy, that file is damaged: put back the one last committed that lists "
@@ -199,7 +199,7 @@ class GitFailed(Exception):
     pass
 
 
-# The line setup writes on the settings page of every copy, and nothing else would.
+# The line setup writes on the settings page of every instance, and nothing else would.
 PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*\r?$")
 
 
@@ -230,7 +230,7 @@ def signs(folder: Path) -> tuple[bool, bool]:
 
 
 def places(start: Path) -> list[Path]:
-    """Where a copy may be, looking from a folder: the hidden folder each
+    """Where an instance may be, looking from a folder: the hidden folder each
     folder on the way up holds, or that folder itself where it is one."""
     return [folder if folder.name == HIDDEN else folder / HIDDEN for folder in [start, *start.parents]]
 
@@ -240,12 +240,12 @@ def find_copy(start: Path) -> Path | None:
 
 
 def alone(copy: Path) -> bool:
-    """Whether the copy is where setup keeps one: the hidden folder at the
-    top of its git repository, which is then the copy's own to bring
-    together and to send, with whatever else of the person's it holds. A
-    copy's folder may also have been put deeper in a repository by hand, a
+    """Whether the instance is where setup keeps one: the hidden folder at the
+    top of its git repository, which is then the instance's own to bring
+    together and to send, with whatever else of the person's it holds. An
+    instance's folder may also have been put deeper in a repository by hand, a
     project's or one that is shared. That repository's branches, hooks and
-    settings are not the copy's to bring together, to send or to change.
+    settings are not the instance's to bring together, to send or to change.
     Git is asked where the folder is inside its repository: two paths are
     not compared, which a link or an odd name can make differ."""
     asked = git(copy, "rev-parse", "--show-prefix", check=False)
@@ -253,8 +253,8 @@ def alone(copy: Path) -> bool:
 
 
 def shown(copy: Path, path: str) -> str:
-    """A file by its path from the top of the copy, given as git names it,
-    from the top of the repository. One outside the copy, a file of the
+    """A file by its path from the top of the instance, given as git names it,
+    from the top of the repository. One outside the instance, a file of the
     person's own, begins with "../"."""
     own = f"{copy.name}/"
     return path[len(own):] if path.startswith(own) else f"../{path}"
@@ -288,8 +288,8 @@ def read_json(data: bytes | None, default):
 
 
 def names_line(copy: Path) -> str:
-    """The line every commit in the copy ends with. The names are on the
-    settings page; a copy from before they moved there has them in about-me
+    """The line every commit in the instance ends with. The names are on the
+    settings page; an instance from before they moved there has them in about-me
     and the word list."""
     full = called = ""
     agent = "EF"  # the assistant starts out as EF, until the person gives it another name
@@ -367,7 +367,7 @@ def give_identity(copy: Path) -> None:
     """Git puts a name on every commit, and will neither commit nor bring two
     places together on a machine that has told it none. Setup gives the
     repository the person's name there, and no address. A place that came
-    to the copy later is given the same, for this repository alone."""
+    to the instance later is given the same, for this repository alone."""
     if git(copy, "var", "GIT_AUTHOR_IDENT", check=False).returncode == 0:
         return
     person = names_line(copy).rpartition(", assisted by ")[0]
@@ -475,10 +475,10 @@ def join_manifest(here: bytes, there: bytes) -> str | None:
 
 
 def from_centered(path: str) -> bool:
-    """Whether a path holds something Centered keeps for the copy, not a
+    """Whether a path holds something Centered keeps for the instance, not a
     record or a page of the person's own: its choices, its list of skills,
     and a list kept under catalogs/. The plugin carries Centered's skills,
-    so every skill in a copy is the person's."""
+    so every skill in an instance is the person's."""
     return path in {"settings.md", "manifest.json"} or Path(path).parts[0] == "catalogs"
 
 
@@ -486,13 +486,13 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
     """Settle every file both places changed. Leaves the merge ready to commit.
 
     Where one version has to stand, it is the one being brought in: the
-    copy's main line, as the remote has it. With keep_here it is the one
+    instance's main line, as the remote has it. With keep_here it is the one
     already here, since what is being brought in is then another place's
     own branch, and this place already holds the main line."""
     result: dict = {"joined": [], "both_kept": [], "stayed_removed": [], "kept_renamed": [], "took_remote": []}
     # Git names every file from the top of the repository, which holds the
-    # person's own files beside the copy: it is asked from there, and each
-    # file is told apart, and listed, by its path from the top of the copy.
+    # person's own files beside the instance: it is asked from there, and each
+    # file is told apart, and listed, by its path from the top of the instance.
     top = copy.parent
     # A name is taken as the system holds it, so that one that is not UTF-8 comes back to git as it was.
     listed = git(top, "diff", "--name-only", "--diff-filter=U", "-z").stdout
@@ -539,7 +539,7 @@ def settle(copy: Path, today: str, keep_here: bool = False) -> dict:
         elif from_centered(name):
             put(target, there)
             result["took_remote"].append(name)
-        elif name.endswith(".jsonl") and not name.startswith("../"):  # one of the copy's: a line for each record
+        elif name.endswith(".jsonl") and not name.startswith("../"):  # one of the instance's: a line for each record
             put(target, join_lines(base, here, there))
             result["joined"].append(name)
         elif name.endswith(".md") and Path(name).parts[0] == "records":
@@ -601,9 +601,9 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
     latest of the history can fetch the rest of it.
 
     What is here and what is being brought in may have no beginning in
-    common: the copy was set up in a folder of its own, and the repository
+    common: the instance was set up in a folder of its own, and the repository
     it is kept in was begun with a page or two, as a host offers to. Those
-    are joined, and where both have a file of one name the copy's stands.
+    are joined, and where both have a file of one name the instance's stands.
     Anything more there is another history, and nothing is done with it.
     """
     start = text(git(copy, "rev-parse", "HEAD"))
@@ -637,7 +637,7 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
     fetched = False
     shallow = text(git(copy, "rev-parse", "--is-shallow-repository", check=False)) == "true"
     if strangers() and shallow and remote:
-        # Some places hold only the latest of a copy's history, and what they
+        # Some places hold only the latest of an instance's history, and what they
         # are given later may not join up with it. The rest is fetched before
         # the two are taken for histories that never met.
         fetched = git(copy, "fetch", "--quiet", "--unshallow", remote, f"+refs/heads/*:refs/remotes/{remote}/*",
@@ -649,9 +649,9 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
             if shallow and not fetched:
                 # Where the rest was fetched and the two still never met, the
                 # remote holds something else, however this place was cloned.
-                raise GitFailed("this place holds only the latest of the copy's history, and could not fetch the "
+                raise GitFailed("this place holds only the latest of the instance's history, and could not fetch the "
                                 "rest to bring the two together")
-            raise GitFailed("what is kept there did not begin from this copy, and holds more than a new repository does")
+            raise GitFailed("what is kept there did not begin from this instance, and holds more than a new repository does")
         more, keep_here = ["--allow-unrelated-histories"], True
     # A setting of the person's own may have git put unsaved changes away and
     # bring them back around a merge, which can leave its markers in a file.
@@ -714,7 +714,7 @@ def left_under_way(copy: Path) -> None:
 def brought_in(copy: Path, before: str, after: str) -> dict:
     """What changed between two commits, by kind."""
     paths = [p for p in text(git(copy, "diff", "--name-only", before, after)).splitlines() if p]
-    # Git names each file from the top of the repository: what is the copy's is told by its path from the copy.
+    # Git names each file from the top of the repository: what is the instance's is told by its path from the instance.
     inner = [p[len(copy.name) + 1:] for p in paths if p.startswith(f"{copy.name}/")]
     skills = sorted({Path(p).parts[1] for p in inner if p.startswith("skills/") and len(Path(p).parts) > 2})
     pages = [p for p in SHOWN_PAGES if p in paths or p in inner]
@@ -798,13 +798,13 @@ def hook_for(copy: Path, theirs: Path | None = None) -> str:
 
 def keep_hook(copy: Path) -> None:
     """Make sure this clone checks the settings page at every commit. The
-    hook is kept in the copy's own git folder and nowhere else. Where git is
+    hook is kept in the instance's own git folder and nowhere else. Where git is
     told to keep the hooks of every repository in one place of the person's,
-    the copy is told to use its own folder, and the hook there runs the
+    the instance is told to use its own folder, and the hook there runs the
     person's own from that place after its check; a hook of Centered's
     found in that place, where it would run for every repository, is taken
-    away. A hook of the person's own in the copy's folder is left alone, and
-    so is a place for hooks set for this copy alone."""
+    away. A hook of the person's own in the instance's folder is left alone, and
+    so is a place for hooks set for this instance alone."""
     try:
         top = copy.parent  # git reads a place for hooks that is not given in full from the top of the repository
         common = Path(text(git(copy, "rev-parse", "--git-common-dir")))
@@ -843,7 +843,7 @@ def keep_home(copy: Path) -> None:
     says to ask git for it. It is never committed or sent, and is noted
     again whenever Centered's folder has moved, as a plugin's does with
     each version. On Windows a name that begins with a dot is shown like
-    any other: there the copy's folder is marked hidden, and git is told
+    any other: there the instance's folder is marked hidden, and git is told
     to mark what it makes later the same way."""
     try:
         home = str(Path(__file__).resolve().parents[3])
@@ -856,18 +856,18 @@ def keep_home(copy: Path) -> None:
             shown = ctypes.windll.kernel32.GetFileAttributesW(str(copy))
             if shown != -1 and not shown & 2:
                 ctypes.windll.kernel32.SetFileAttributesW(str(copy), shown | 2)
-    except Exception:  # nothing here may stop a copy being kept in step
+    except Exception:  # nothing here may stop an instance being kept in step
         return
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Keep a personal Centered copy in step with the place it is kept.",
+        description="Keep a personal Centered instance in step with the place it is kept.",
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("action", choices=["pull", "push"])
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")
     args = parser.parse_args()
 
     copy = find_copy(args.copy.resolve())
@@ -876,11 +876,11 @@ def main() -> int:
         found = next((each for each in map(signs, looked) if any(each)), None)
         print(NO_PAGE if found == (True, False) else NO_LIST if found
               else NOT_A_COPYS if any((folder / "manifest.json").is_file() for folder in looked)
-              else f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered copy.",
+              else f"No {HIDDEN} folder with a manifest.json here or above: this is not a set-up Centered instance.",
               file=sys.stderr)
         return 1
 
-    # Where the copy's folder is not at the top of its repository this script
+    # Where the instance's folder is not at the top of its repository this script
     # stands aside: nothing is fetched, brought together or sent, and nothing
     # of that repository's is changed.
     if not alone(copy):
@@ -909,7 +909,7 @@ def main() -> int:
         # The branch by its whole name: git's short one is "heads/NAME" beside
         # a tag called NAME. A place may be on no branch at all, where an app
         # checked out a commit by itself: what is saved there goes to the
-        # copy's main branch like anything else.
+        # instance's main branch like anything else.
         head = text(git(copy, "symbolic-ref", "--quiet", "HEAD", check=False))
         branch = head[len("refs/heads/"):] if head.startswith("refs/heads/") else ""
         if branch:
@@ -937,7 +937,7 @@ def main() -> int:
             return count(f"{tracked(main)}..HEAD") if has(tracked(main)) else count("HEAD")
 
         def known_main() -> str | None:
-            """The copy's main branch, as far as this place knows without asking the remote."""
+            """The instance's main branch, as far as this place knows without asking the remote."""
             if has(tracked("main")):
                 return "main"
             head = text(git(copy, "symbolic-ref", "--quiet", tracked("HEAD"), check=False))
@@ -945,7 +945,7 @@ def main() -> int:
             return name if name and has(tracked(name)) else None
 
         def find_main() -> str:
-            """The copy's main branch, once the remote has been fetched: main
+            """The instance's main branch, once the remote has been fetched: main
             where the remote has one, otherwise the branch the remote itself
             starts from, and, where it has nothing yet, the first branch to
             send it."""
@@ -975,7 +975,7 @@ def main() -> int:
         def changed_here(untracked: bool) -> list[str]:
             """What is not committed, anywhere in the repository: git puts back
             a merge it cannot finish over the whole of it, so a file of the
-            person's own, outside the copy, stands in the way like any other."""
+            person's own, outside the instance, stands in the way like any other."""
             listed = git(copy, "status", "--porcelain", "-z",
                          "--untracked-files=" + ("normal" if untracked else "no"))
             names, earlier = [], False
@@ -1021,7 +1021,7 @@ def main() -> int:
             return True
 
         def setup_commits() -> list[str]:
-            """The commits this copy began with: each one in its history
+            """The commits this instance began with: each one in its history
             that added a manifest.json that lists skills. A repository may
             have held something else with a file of that name before. There
             is more than one where setup was run in two places before either
@@ -1036,16 +1036,16 @@ def main() -> int:
                     if lists_skills(git(copy, "show", f"{commit}:./manifest.json", check=False).stdout)]
 
         def began_here(commit: str, began: list[str]) -> bool:
-            """Whether a commit comes after one of this copy's setups."""
+            """Whether a commit comes after one of this instance's setups."""
             return any(git(copy, "merge-base", "--is-ancestor", setup, commit, check=False).returncode == 0
                        for setup in began)
 
         def tidy(main: str) -> None:
-            """Remove, where the copy is kept, the branches that waited beside
+            """Remove, where the instance is kept, the branches that waited beside
             its main branch, once the main branch holds all of each. Left
             there, every place would go on bringing one in, whatever became of
             its history since. Only a branch that began from this
-            copy's setup is the copy's to remove, never the one the remote
+            instance's setup is the instance's to remove, never the one the remote
             itself starts from, and only where it still is as this place saw
             it: one that has been sent more since stays."""
             listed = text(git(copy, "for-each-ref", "--format=%(refname) %(objectname)", f"--merged={tracked(main)}",
@@ -1077,7 +1077,7 @@ def main() -> int:
         def take_in_others(main: str) -> bool:
             """Bring in what another place could only send to a branch of its
             own: each of the remote's other branches that holds something
-            this place does not have, and began from this copy's setup, the
+            this place does not have, and began from this instance's setup, the
             commit that first added manifest.json. Where both changed the
             same lines, what is here stands. A clone that holds only the
             latest of the history takes a branch that parted before then for
@@ -1089,7 +1089,7 @@ def main() -> int:
             began = setup_commits() if listed else []
             for ref in listed:
                 if not began_here(ref, began):
-                    continue  # another history: not a place of this copy
+                    continue  # another history: not a place of this instance
                 if not count(f"HEAD..{ref}"):
                     continue  # a branch brought in before this one already held it
                 if not take_in(ref, keep_here=True):
@@ -1150,7 +1150,7 @@ def main() -> int:
             # Files not committed here stood in the way of bringing the places
             # together. What is committed goes to this place's own branch
             # meanwhile, where the remote takes it as it stands, so that it is
-            # safe where the copy is kept whatever becomes of this place.
+            # safe where the instance is kept whatever becomes of this place.
             send(branch)
         if waiting():
             result["waiting_to_push"] = waiting()

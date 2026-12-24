@@ -1,23 +1,23 @@
 ---
 name: centered-setup
-description: Sets up a person's own private copy of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's copy, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the copy is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the copy is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
+description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.35.6"
+  version: "0.35.7"
   centered-type: core
 ---
 
 # Centered setup
 
-A fresh copy of Centered becomes someone's own in three steps: make sure it
+A fresh instance of Centered becomes someone's own in three steps: make sure it
 is a safe place for private records, ask the few things only the person can
-decide, one at a time, and write the files that mark the copy as theirs. It
+decide, one at a time, and write the files that mark the instance as theirs. It
 should take a minute and feel like nothing.
 
-A person's copy holds only their own files: their records, their
+A person's instance holds only their own files: their records, their
 settings, `manifest.json` and any skills of their own. All of it is in
 one hidden folder, `.centered`, at the top of a private repository of
-theirs, and every file this page names in a copy is in that folder.
+theirs, and every file this page names in an instance is in that folder.
 Centered's skills stay where Centered is, in the plugin or in a clone
 of its repository. Whatever else the repository holds is the person's
 own, and is left as it is.
@@ -30,11 +30,11 @@ in `records/` as the person's.
 
 You need to read and change files in the folder the person opened. If
 you cannot, change nothing and tell the person that Centered needs an
-assistant that can open their copy. If you can change files but cannot
+assistant that can open their instance. If you can change files but cannot
 run commands, go on: each step says what to do without a shell. The
 hand-over then says, once, that the regular checkup is left out here.
 
-## 1. Look at where the copy lives
+## 1. Look at where the instance lives
 
 ```bash
 python3 scripts/setup_copy.py look
@@ -45,8 +45,8 @@ script is in the `scripts` folder beside this page. Run it from the
 folder the person opened.
 
 It prints what kind of place this is, the `name` of the repository the
-copy is kept in, if it has one, in `github` whether that is on GitHub,
-and in `copy` the copy's folder, there or still to be made. `renamed`
+instance is kept in, if it has one, in `github` whether that is on GitHub,
+and in `copy` the instance's folder, there or still to be made. `renamed`
 says only that the name is not Centered's own, so it may be one the
 person chose: it is no sign that anything has moved.
 
@@ -60,16 +60,16 @@ the person's, and step 2 says once that they stay theirs. Act on `kind`:
 |---|---|---|
 | `local-only` | The folder is in no repository, or in one that is kept nowhere else. | Stop. Records start in a private repository: [a repository of their own](references/a-repository-of-their-own.md) says how to make one with them, and that they can look round first. |
 | `private` | A private repository on GitHub. | Go on. |
-| `reference` | This is Centered itself, not a copy. | Stop. Explain how to make a copy (below). |
-| `fork` | A fork of Centered. A fork of a public repository is public and cannot be made private. | Stop. Explain how to make a copy instead. |
-| `public` | A public repository. Records written here could be read by anyone. | Stop. Ask them to make it private, or to make a private copy, then look again. |
+| `reference` | This is Centered itself, not an instance. | Stop. Explain how to make an instance (below). |
+| `fork` | A fork of Centered. A fork of a public repository is public and cannot be made private. | Stop. Explain how to make an instance instead. |
+| `public` | A public repository. Records written here could be read by anyone. | Stop. Ask them to make it private, or to make a private instance, then look again. |
 | `unknown` | It is kept somewhere whose privacy could not be checked. | Stop and ask them to check. See below. |
 
 **When you stop**, say so calmly in two or three sentences: what you found,
 that nothing has been saved, and the one thing to do next. No alarm and no
 blame. Forking is what most people would try first.
 
-**Making a copy.** Centered stays where it is, as the tool: a plugin
+**Making an instance.** Centered stays where it is, as the tool: a plugin
 their assistant's app installs, or a clone of its repository on their
 computer, as `README.md` describes. Their records go in a private
 repository of their own, which you can make with them:
@@ -97,7 +97,7 @@ python3 scripts/setup_copy.py ask --attested
 ```
 
 **Away from GitHub.** Centered is made and tested with a copy kept in a
-private repository on GitHub. Where `github` is false, the copy is only
+private repository on GitHub. Where `github` is false, the instance is only
 on this machine, or kept somewhere else, such as a drive, a server of
 their own or another host. That can work, but it is not something
 Centered takes into account as it changes, so it may stop working at any
@@ -118,14 +118,14 @@ On a yes, make the repository as
 says, or have them make it, then `git remote add origin ADDRESS` here,
 or `git remote set-url origin ADDRESS` for one kept elsewhere, and
 follow "Looking again". It is said once for each place, and never
-again: not in a checkup, and not when they use their copy.
+again: not in a checkup, and not when they use their instance.
 
 **Without a shell**, read the repository's details through the platform's
 GitHub connection: whether it is a fork, and whether it is private. If
 there is no way to find out, the kind is `unknown`.
 
-**A copy that was set up before.** If `look` says `set_up_before` is
-true, the copy was set up once, and `manifest.json` or `settings.md`
+**An instance that was set up before.** If `look` says `set_up_before` is
+true, the instance was set up once, and `manifest.json` or `settings.md`
 is lost or damaged. Do not set it up again, and ask nothing.
 Where the kind says stop, stop as above. Otherwise put back what it lost,
 adding `--attested` when the kind was `unknown` and they have said it is
@@ -140,7 +140,7 @@ lists skills, and `settings.md` if that went. If anything changed, commit
 what it lists under `restored` and `wrote` as `copy: put back
 manifest.json`, ending with the names line from the settings page, and
 send it on as in step 3. Tell the person in one plain sentence that their
-copy had lost the file that marks it as theirs, and that it is back. Then
+instance had lost the file that marks it as theirs, and that it is back. Then
 go on with what they came for. Without a shell, read the last committed
 `manifest.json` through the platform's GitHub connection, and write it
 back as it was.
@@ -207,7 +207,7 @@ hurry, and not to save a question. "I agree" answers none of them.
   the usual for every open question that has one. Their full name and
   what to call them have no usual, so those are still asked, and each
   can be left out by saying so.
-- **A copy they named themselves** is offered that name, written the way
+- **An instance they named themselves** is offered that name, written the way
   a person would write it (`my-harbor` is "My Harbor"), and told that it
   is Centered otherwise. That one is always asked: `--usual rest` leaves
   it open, since only they can say whether the name they gave is the one.
@@ -227,7 +227,7 @@ hurry, and not to save a question. "I agree" answers none of them.
 - **Updates are not a question.** They come with Centered itself: the
   app brings them with the plugin, when its settings for the plugin
   say, and a clone is brought up to date by the person. Nothing in the
-  copy can hold them back or let them in. If they say anything
+  instance can hold them back or let them in. If they say anything
   about updates during setup, a choice or a question, step 5 tells
   them where that is set.
 - **Where the repository holds other things**, the first message says
@@ -243,7 +243,7 @@ Their time zone is never a question: step 3 says how it is kept.
 the page the script works from, and do as its `by_hand` says: the same
 words, in the same order, one step in each message.
 
-## 3. Write the copy's files
+## 3. Write the instance's files
 
 Run `start` with the options `ask` printed under `start` when it was
 ready, exactly as they are. Do not build them again from `settled`, and
@@ -271,7 +271,7 @@ script looks again before writing and refuses, with exit code 4, anywhere
 that is not safe or is in no repository yet, and with exit code 5 in a
 folder that holds Centered itself.
 
-It makes the copy's folder, `.centered`, at the top of the repository,
+It makes the instance's folder, `.centered`, at the top of the repository,
 and writes in it:
 
 - `manifest.json`: the plugin's name and version, and its core and
@@ -294,10 +294,10 @@ Beside that folder, at the top of the repository, it writes two pages:
 One they already have is theirs, and stays as it is. `skill-updates`
 says how both are kept from here on.
 
-Nothing of Centered's goes in the copy: no skills, no catalog and no
+Nothing of Centered's goes in the instance: no skills, no catalog and no
 pages. It clears any samples placed in `records/` for trying, every
 file and line marked as one, and keeps everything else there. Records
-the person brought from an older copy or from somewhere else stay as
+the person brought from an older instance or from somewhere else stay as
 they are: `own_records` says how many files of theirs it found, and
 their own record in people is used rather than made again. With
 nothing there, it makes `records/`. The `plain-text-records` skill
@@ -315,12 +315,12 @@ checkup is set to run by itself. `system-checkup` describes them.
 `start` then commits what it did, and sends it on. Make no commit for
 setup yourself, and send nothing. The commit holds what is listed under
 `wrote`, `removed` and `cleared`, and `message` shows it whole. Like
-every commit in the copy from now on, it ends with the names line:
+every commit in the instance from now on, it ends with the names line:
 
 ```
 copy: set up
 
-Skill: centered-setup 0.35.6
+Skill: centered-setup 0.35.7
 
 <their full name>, assisted by <your name>
 ```
@@ -332,7 +332,7 @@ committed yet go in a commit of their own straight after: `copy: keep
 the records that were already here`, ending the same way. `commits`
 lists the commits made, `branch` is the branch this place is on, and
 `then` says what to do next. `left_out` lists what git would not take,
-by a rule of the copy's own or for a reason it gives: leave it as it is.
+by a rule of the instance's own or for a reason it gives: leave it as it is.
 
 `look` has just found the repository private, so the commits are sent
 there, by the script that sends every commit from here on, and `sent`
@@ -340,7 +340,7 @@ is what that script printed: read it as
 `plain-text-records` says under "Keeping in step". Where it could not
 be sent, there is no `sent`, and `send_problem` is what was said: run
 that script with `push` yourself after step 4. The history goes to
-the copy's main branch whatever branch this conversation began on, and
+the instance's main branch whatever branch this conversation began on, and
 the first send makes that branch in a repository with nothing in it, so
 leave the branch as it is: never rename it, switch to another, or merge
 by hand. The person is never asked whether to commit or to push. That
@@ -371,15 +371,15 @@ together, with that message, the way your platform saves a change.
 ## 4. Bootstrap yourself
 
 Two things, straight after the setup commit and before you hand over.
-Work from the copy's folder from here on, as `then` said: `copy` names
+Work from the instance's folder from here on, as `then` said: `copy` names
 it, and every script and every git command is run there. Neither is a
 question. Nothing else comes before the hand-over: what
-Centered's `AGENTS.md` has a set-up copy do once in a conversation
+Centered's `AGENTS.md` has a set-up instance do once in a conversation
 waits for a quiet moment after it.
 
 **Look at where you are running.** Follow the `native-skill-discovery`
 skill and take its first look at what your platform offers. The note
-goes in the copy, in a commit of its own. From then on Centered uses
+goes in the instance, in a commit of its own. From then on Centered uses
 what the platform already does well instead of building it again.
 
 **Set up the daily checkup.** If your platform can run a prompt on a
@@ -388,8 +388,8 @@ one scheduled task, noted in `settings.md`, in a commit of its own.
 The person is not asked. The hand-over tells them in one sentence. If
 your platform cannot, do nothing and say nothing.
 
-That scheduled task is the one thing setup creates outside the copy
-without asking first. Change nothing else outside the copy without a
+That scheduled task is the one thing setup creates outside the instance
+without asking first. Change nothing else outside the instance without a
 yes, and write nothing your platform will not read. Do not copy the
 skills anywhere else: a second copy goes stale.
 
@@ -415,7 +415,7 @@ may follow it.
 An assistant is led to Centered at the start of a conversation, by the
 plugin or by the `AGENTS.md` that step 3 put at the top of their
 repository: the person only needs to know which folder to open. The
-script reads the copy for nearly all of it. Tell it only what it cannot
+script reads the instance for nearly all of it. Tell it only what it cannot
 know:
 
 - `--folder-in "your Documents folder"`: you made the folder in this
@@ -435,7 +435,7 @@ know:
 - `--told-while-trying`: they told you things while looking round that
   could be kept now. The words then end with the one question about it.
 
-Run it once, in the conversation that set the copy up, and never in a
+Run it once, in the conversation that set the instance up, and never in a
 later one. **Without a shell**, say the same lines by hand, as `by_hand`
 in `assets/interview.json` says.
 
@@ -454,18 +454,18 @@ anything. They explore with the sample records, nothing of theirs is
 kept, and you say what you would have kept. Read
 [references/trying-it-first.md](references/trying-it-first.md) when they
 ask to try it first, and in every conversation where `trying.md` is at
-the top of the copy and `manifest.json` is not. It takes no agreement
+the top of the instance and `manifest.json` is not. It takes no agreement
 and no repository, so it does not wait for step 1 to find a safe
 place.
 
-## A copy set up before this was asked
+## An instance set up before this was asked
 
 Read [references/set-up-before-this-was-asked.md](references/set-up-before-this-was-asked.md) when `skill-updates` reports `not_accepted`.
 
 ## Looking again
 
-Where a copy is kept can change after setup: a repository is made
-public, a copy is pushed somewhere new, or one that lived on a single
+Where an instance is kept can change after setup: a repository is made
+public, an instance is pushed somewhere new, or one that lived on a single
 machine is given a remote. When there is any sign of that, or
 `sync_copy.py` prints `look_again`, read
 [references/looking-again.md](references/looking-again.md) and do as it
@@ -473,7 +473,7 @@ says.
 
 ## Gotchas
 
-- **A copy that is already set up.** If `manifest.json` exists, do not run
+- **An instance that is already set up.** If `manifest.json` exists, do not run
   `ask` or `start`. Go straight to what the person asked for.
 - **"I agree" answers no question.** It settles what they are accepting
   and nothing else. Each question is still asked, one at a time, unless
