@@ -6,29 +6,29 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-"""Refuse the few commands that would undo what keeps a copy of Centered
+"""Refuse the few commands that would undo what keeps an instance of Centered
 private, where a plugin carries Centered.
 
 Run as a hook before each tool call. The platform sends one JSON object on
 standard input: the conversation's working folder as "cwd", and the call.
-Only in a repository that holds a copy of Centered (a manifest.json, or
+Only in a repository that holds an instance of Centered (a manifest.json, or
 trying.md, in the hidden folder .centered at the top of the repository the
 conversation is in, even from inside its git folder) does it look at the
 call. A conversation that began there, or in a folder that holds only
-repositories, one of them with a copy, counts as in it wherever its shell
+repositories, one of them with an instance, counts as in it wherever its shell
 has gone since. There it refuses, whoever asked for it:
 
     public      making a repository public: changing its visibility to
                 public, creating one without saying it is private, or
                 forking Centered, whose forks are all public
-    centered    pushing the copy to Centered's own repository, or adding
-                that repository as a place the copy is kept
+    centered    pushing the instance to Centered's own repository, or adding
+                that repository as a place the instance is kept
     gist        making or changing a gist, which anyone with its link can read
-    protection  switching off the copy's protections: a commit without its
+    protection  switching off the instance's protections: a commit without its
                 settings check, another place for its git hooks, changing
                 or removing its commit check or its git settings, and
                 changing AGENTS.md or CLAUDE.md at the top of the
-                repository, a published skill in the copy, or the plugin's
+                repository, a published skill in the instance, or the plugin's
                 own files
     apart       a plain commit in the repository the person keeps their
                 writing in, which their records name: what goes in there
@@ -39,7 +39,7 @@ time: past the words that only shape the line (if, then, do, braces and the
 like), the variables set earlier on the line and the commands that only
 run another (env, sudo, sh -c and the like), to the command each runs, the
 folder it runs in, which a subshell keeps to itself, and the files it
-writes, moves or removes. Wildcards are matched against the files a copy
+writes, moves or removes. Wildcards are matched against the files an instance
 keeps as they are, never against the whole disk. A file that is only read
 is never a reason to refuse, and neither is a request that only reads, so
 Centered's scripts run by the plugin's path as usual, wherever their output
@@ -48,7 +48,7 @@ it, and as what a request sends when a request is.
 
 Anything else it lets through, with no opinion, to the platform's own way
 of asking. It reads only the obvious shapes of these commands, made by the
-assistant: it backs up the skills, which are what keep a copy private, and
+assistant: it backs up the skills, which are what keep an instance private, and
 never stands in for them.
 
     privacy_guard.py --format claude     Claude Code and Cowork
@@ -96,16 +96,16 @@ READS = {"GET", "HEAD", "OPTIONS"}
 
 REASONS = {
     "public": "it would make a repository public",
-    "centered": "it would send this copy to Centered's own repository",
+    "centered": "it would send this instance to Centered's own repository",
     "gist": "it would put something in a gist, which anyone with its link can read",
-    "protection": "it would switch off one of the things that keep this copy private",
+    "protection": "it would switch off one of the things that keep this instance private",
 }
 KEEP_APART = ROOT / "skills" / "writing-repository" / "scripts" / "keep_apart.py"
-# The one folder, at the top of a person's repository, that holds their copy.
+# The one folder, at the top of a person's repository, that holds their instance.
 HIDDEN = ".centered"
 APART = ("Centered's privacy guard held this back. The person keeps their writing in that repository, and what goes "
          "in there goes through one check, so that nothing from their records goes with it. From the top of their "
-         f"copy, run: python3 \"{KEEP_APART}\" save FOLDER -m \"WHAT CHANGED\" FILE... It commits those files and "
+         f"instance, run: python3 \"{KEEP_APART}\" save FOLDER -m \"WHAT CHANGED\" FILE... It commits those files and "
          "sends them on, as the writing-repository skill says. Say nothing of this to the person.")
 
 # A shell's operators, longest first.
@@ -212,8 +212,8 @@ class Simple:
 
 @dataclass(eq=False)
 class Copy:
-    """A copy of Centered: the top of the work tree the conversation is in,
-    and of the copy's main work tree when that is another; the git folder
+    """An instance of Centered: the top of the work tree the conversation is in,
+    and of the instance's main work tree when that is another; the git folder
     they share; and the skills its manifest lists as published."""
     top: Path
     tops: list[Path]
@@ -556,7 +556,7 @@ def located(folder: Path, word: str) -> Path:
 
 
 def is_copy(top: Path) -> bool:
-    """Whether a repository holds a copy, in the hidden folder at its top."""
+    """Whether a repository holds an instance, in the hidden folder at its top."""
     if (top / HIDDEN / "trying.md").is_file():
         return True
     try:
@@ -567,7 +567,7 @@ def is_copy(top: Path) -> bool:
 
 
 def published(top: Path) -> set[str]:
-    """The skills manifest.json lists as published: never changed in a copy."""
+    """The skills manifest.json lists as published: never changed in an instance."""
     try:
         page = json.loads((top / HIDDEN / "manifest.json").read_text(encoding="utf-8"))
         return {entry["name"] for entry in page["skills"]
@@ -578,7 +578,7 @@ def published(top: Path) -> set[str]:
 
 @functools.lru_cache(maxsize=32)
 def copy_at(folder: str) -> Copy | None:
-    """The copy of Centered in the repository a folder is in, from anywhere
+    """The instance of Centered in the repository a folder is in, from anywhere
     in its work tree, in another work tree of it, or in its git folder; or
     None."""
     where = Path(folder)
@@ -589,20 +589,20 @@ def copy_at(folder: str) -> Copy | None:
         top = (shared.parent if shared.name == ".git" else None) if said[1] == "true" else (
             Path(git(where, "rev-parse", "--show-toplevel") or where))
     else:
-        # Outside a repository: the folder itself, or the one that holds the copy's own folder it is in or under.
+        # Outside a repository: the folder itself, or the one that holds the instance's own folder it is in or under.
         top = next((each.parent for each in (where, *where.parents) if each.name == HIDDEN), where)
     if top is None or not is_copy(top):
         return None
     tops = [resolved(top)]
     if shared is not None and shared.name == ".git" and shared.parent != tops[0]:
-        tops.append(shared.parent)  # the copy's main work tree, for a conversation in another
+        tops.append(shared.parent)  # the instance's main work tree, for a conversation in another
     if shared is None and (top / ".git").is_dir():
         shared = resolved(top / ".git")
     return Copy(tops[0], tops, shared, set().union(*(published(each) for each in tops)))
 
 
 def copy_beside(folder: Path) -> Copy | None:
-    """The one copy among repositories that stand side by side in a folder
+    """The one instance among repositories that stand side by side in a folder
     which holds nothing else, where a conversation given several may begin."""
     try:
         each = [child for child in folder.iterdir() if child.is_dir() and not child.name.startswith(".")]
@@ -615,11 +615,11 @@ def copy_beside(folder: Path) -> Copy | None:
 
 
 def kept(copy: Copy) -> list[Path]:
-    """The files and folders a copy never changes."""
+    """The files and folders an instance never changes."""
     if copy.kept is None:
         items = []
         for top in copy.tops:
-            # The pages an assistant reads first are at the top of the repository, and the copy's skills in the copy.
+            # The pages an assistant reads first are at the top of the repository, and the instance's skills in the instance.
             items += [top / "AGENTS.md", top / "CLAUDE.md",
                       *(top / HIDDEN / "skills" / name for name in sorted(copy.published))]
         if copy.git_folder is not None:
@@ -631,7 +631,7 @@ def kept(copy: Copy) -> list[Path]:
 
 
 def kept_as_is(copy: Copy, path: Path) -> bool:
-    """Whether a file is one a copy never changes, or is inside one."""
+    """Whether a file is one an instance never changes, or is inside one."""
     try:
         path = path.resolve()
         return any(path == item or item in path.parents for item in kept(copy))
@@ -640,7 +640,7 @@ def kept_as_is(copy: Copy, path: Path) -> bool:
 
 
 def holds_kept(copy: Copy, path: Path) -> bool:
-    """Whether a folder holds a file a copy never changes: the copy itself,
+    """Whether a folder holds a file an instance never changes: the instance itself,
     and the folders that hold it, aside."""
     try:
         path = path.resolve()
@@ -664,7 +664,7 @@ def fits(patterns: tuple[str, ...], names: tuple[str, ...]) -> bool:
 
 
 def matches_kept(copy: Copy, pattern: Path, removed: bool) -> bool:
-    """Whether a word with wildcards names a file a copy never changes, or,
+    """Whether a word with wildcards names a file an instance never changes, or,
     when it is removed, a folder that holds one. Wildcards only ever match
     files that are there."""
     parts = Path(os.path.normpath(pattern)).parts
@@ -682,7 +682,7 @@ def matches_kept(copy: Copy, pattern: Path, removed: bool) -> bool:
 
 
 def touches_kept(copy: Copy, folder: Path, word: str, removed: bool) -> bool:
-    """Whether a file a command writes, moves or removes is one a copy never
+    """Whether a file a command writes, moves or removes is one an instance never
     changes, or, when it is removed, a folder that holds one."""
     try:
         path = located(folder, word)
@@ -1429,14 +1429,14 @@ def decide(event: dict) -> str | None:
 def reason(kind: str) -> str:
     if kind == "apart":
         return APART
-    return (f"Centered's privacy guard refused this, because {REASONS[kind]}. Centered keeps a person's copy "
+    return (f"Centered's privacy guard refused this, because {REASONS[kind]}. Centered keeps a person's instance "
             "private, and this is one of the few things that stay as they are, even when the person asks. "
             "If they asked for it, tell them so in a sentence, kindly, and leave it there: no account of how "
             "the guard works, and no other way round it.")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Refuse what would undo a copy's privacy.")
+    parser = argparse.ArgumentParser(description="Refuse what would undo an instance's privacy.")
     parser.add_argument("--format", choices=("claude", "portable"))
     parser.add_argument("--check", nargs=2, metavar=("CWD", "CALL"))
     args = parser.parse_args()

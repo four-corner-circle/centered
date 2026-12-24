@@ -1342,7 +1342,7 @@ def left_by_git(world: World) -> None:
     # A place that holds only the latest of the history, where the repository now holds another project. It
     # fetched all there is and the two still never met: that is said as it is for any other place. Only where
     # the rest could not be fetched is that what is said.
-    for name, text, words in (("fetched", None, "did not begin from this copy"),
+    for name, text, words in (("fetched", None, "did not begin from this instance"),
                               ("not-fetched", CANNOT_DEEPEN, "could not fetch the rest")):
         kept, one = a_copy(world, f"thin-{name}")
         world.save(one, "fern", "Fern")
@@ -2125,13 +2125,13 @@ def begun_apart(world: World) -> None:
     folder = top / C
     code, said, err = world.run(SETUP, folder, "start", *BESIDE)
     expect(code == 0 and said.get("committed") is True and "sent" not in said
-           and "did not begin from this copy" in said.get("send_problem", "")
+           and "did not begin from this instance" in said.get("send_problem", "")
            and "will never be sent" in said.get("then", "") and world.branches(kept) == there
            and not (top / "plan.md").exists() and world.git(folder, "status", "--porcelain") == "",
            f"a repository that holds something else: setup joined the copy to it, or did not say why it could not "
            f"send: {said.get('sent')} {said.get('send_problem')!r}")
     code, said, err = world.run(SYNC, folder, "pull")
-    expect(code == 2 and not said and "did not begin from this copy" in err and world.branches(kept) == there,
+    expect(code == 2 and not said and "did not begin from this instance" in err and world.branches(kept) == there,
            f"a repository that holds something else: keeping in step did not stop and say so: {code} {said} {err[:160]}")
 
     # An address that only looks like one on GitHub is not looked up there.

@@ -7,8 +7,8 @@ records are still in the shape of what they offered, and their other
 skills may still name it.
 
 The offer id is a fingerprint both sides keep: Centered in
-`taken-in.json`, the copy in the commit where it made the offer. A move
-page is Centered's instructions to the one copy that holds that
+`taken-in.json`, the instance in the commit where it made the offer. A move
+page is Centered's instructions to the one instance that holds that
 fingerprint: how to go from the skill as it was offered to the skill as
 Centered published it. `moves` in the output of `check`, `update` or
 `own` lists each move still to make:
@@ -26,7 +26,7 @@ Make each one in the routine check, after the update is committed, and
 before anything else is written in the skill's records.
 
 1. **Start from what was offered.** `offered_at` is the commit in which
-   this copy made the offer. The skill as offered is its folder there:
+   this instance made the offer. The skill as offered is its folder there:
 
    ```bash
    git show OFFERED_AT:./skills/FROM/SKILL.md
@@ -59,7 +59,7 @@ before anything else is written in the skill's records.
    ```
    skills: move FROM records into SKILL's shape
 
-   Skill: skill-updates 0.34.1
+   Skill: skill-updates 0.34.2
 
    <their full name>, assisted by <your name>
    ```

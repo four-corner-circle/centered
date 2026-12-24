@@ -1,9 +1,9 @@
 ---
 name: outbox
-description: Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own copy first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
+description: Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.1"
+  version: "0.6.2"
   centered-type: core
 ---
 
@@ -64,7 +64,7 @@ python3 scripts/outbox.py ready
 ```
 
 It reads, marks and moves these files. It posts nothing and reaches
-nothing outside the copy.
+nothing outside the instance.
 
 | Action | Does |
 |---|---|
@@ -110,7 +110,7 @@ Then ask whether they agree. Once, and with no pressure.
   ```
 
 - **No, not now, or no clear answer:** leave the line as it is. The
-  draft stays a draft, nothing is queued, and their copy works exactly
+  draft stays a draft, nothing is queued, and their instance works exactly
   as before. Ask again only when they next ask for something to be
   sent.
 
@@ -142,7 +142,7 @@ skill concerned, then work out which of three things it is:
 
 | It is | When | What happens |
 |---|---|---|
-| A preference | The skill did what it says. They want it another way | Their way is kept in their copy, as `skill-maker` describes. Never reported |
+| A preference | The skill did what it says. They want it another way | Their way is kept in their instance, as `skill-maker` describes. Never reported |
 | A fault | The skill did not do what its own instructions say, or its script failed | Put right here, then offered |
 | An idea | No installed skill says it does this | Made here if it can be, as `skill-finder` and `skill-maker` describe, then offered |
 
@@ -164,7 +164,7 @@ never named in an item.
 2. **Their way.** A preference beside the skill.
 3. **The skill.** Their own copy of it, changed, as `skill-updates`
    describes under "A change to the skill itself". The five skills
-   that keep a copy private are never changed this way: for those,
+   that keep an instance private are never changed this way: for those,
    write the fault up and leave the skill alone.
 
 Then try it on the very thing that went wrong, and say in a sentence
@@ -179,7 +179,7 @@ that it is right now. If you could not put it right, say so plainly.
   `skill_sync.py offer`, as `skill-updates` describes. A fault you
   could not fix, or an idea you could not make, is an item as below.
   Either way it is a draft, shown and agreed to like any other.
-- **No, or no answer:** the fix stays in their copy and goes on
+- **No, or no answer:** the fix stays in their instance and goes on
   working. Do not offer it again, in this conversation or a later one,
   unless they bring it up.
 
@@ -188,7 +188,7 @@ in the middle of something else: leave it.
 
 **It becomes a pull request by itself.** A changed or new skill that is
 sent arrives at Centered as an issue and is turned into a pull request
-there, for a person to review. The copy never opens one.
+there, for a person to review. The instance never opens one.
 
 ## Writing an item
 
@@ -197,7 +197,7 @@ dates", "can you report that", "they should add a way to...", or says
 yes to the offer above. Writing is not queueing and not sending. It is
 a draft until they say yes to its text.
 
-Say in the item what happened, what was done about it in their copy,
+Say in the item what happened, what was done about it in their instance,
 and that it wants fixing in the published skill.
 
 One item for one fault or idea, in `reports/drafts/<a-few-plain-words>.md`:
@@ -238,7 +238,7 @@ Nothing from my records is in this.
 | `state` | `draft` when you write it. The script changes it to `ready`, `sent` or `cancelled` as it moves the file |
 
 The script adds `agreed`, `mentioned`, `sent` and `where`. Only the
-title and the body are posted. The frontmatter stays in the copy.
+title and the body are posted. The frontmatter stays in the instance.
 
 An idea has "What it would do" and "Why" in place of the three
 headings. A comment is a few sentences with no headings, and its `on`
@@ -249,7 +249,7 @@ like the rest. Its title and text are not reworded by hand, because
 Centered reads them to make the pull request.
 
 Keep the body short, general and invented, as `privacy-guard` says. No
-"what my copy showed", no name of an assistant or platform, no
+"what my instance showed", no name of an assistant or platform, no
 "generated by" line.
 
 Then run `drafts`, put right whatever the check lists under `found`,
@@ -259,7 +259,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.6.1
+Skill: outbox 0.6.2
 
 <their full name>, assisted by <your name>
 ```
@@ -284,7 +284,7 @@ say in a sentence that you did. Then wait.
 
 "Send my outbox." "Send that." "Yes, go ahead."
 
-1. **Bring the copy up to date**, as `plain-text-records` describes, so
+1. **Bring the instance up to date**, as `plain-text-records` describes, so
    that what another place already sent is not sent twice.
 2. **Run `ready`.** Anything under `returned` changed after their yes,
    or no longer passes the check: it is a draft again, so put it right
@@ -321,13 +321,13 @@ say in a sentence that you did. Then wait.
    it stands. With the link, mark it when they give the address. If
    they only say it is up, look for it by its title if you can, and
    otherwise leave it queued and say so.
-6. **One commit for the batch**, and send the copy on as
+6. **One commit for the batch**, and send the instance on as
    `plain-text-records` describes:
 
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.6.1
+   Skill: outbox 0.6.2
 
    <their full name>, assisted by <your name>
    ```
@@ -392,9 +392,9 @@ words about a fault or an idea, when they say so.
 - **Asked to send something else by this road**, such as a record, a
   file or a message to a person: this skill sends items to Centered and
   nothing else. `privacy-guard` covers the rest.
-- **A fault in one of the five skills that keep the copy private**,
+- **A fault in one of the five skills that keep the instance private**,
   this one among them, is reported like any other. It is never worked
-  round by changing that skill in the copy, and none of them is used
+  round by changing that skill in the instance, and none of them is used
   from a copy of the person's own.
 - **Two of the same.** Before writing an item, run `list`. If the
   fault was sent before and its issue is still open, write a comment

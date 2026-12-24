@@ -1,9 +1,9 @@
 ---
 name: privacy-guard
-description: Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the copy for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.
+description: Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the instance for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.6"
+  version: "0.4.7"
   centered-type: core
 ---
 
@@ -91,7 +91,7 @@ try to work out whether a law applies in this case.
 page, a public repository, a social post, and pasting into a website or
 app that was not made for that kind of record.
 
-**Safe ways:** staying in the private copy; a file made for the person to
+**Safe ways:** staying in the private instance; a file made for the person to
 carry or upload themselves; a channel made for that record, such as a
 patient portal, a school's own system or a bank's secure messages; paper.
 
@@ -110,7 +110,7 @@ not send it. This is a refusal to send, not a refusal to help:
 > the place for it.
 
 Hand the file over the way the platform hands over files, or put the
-text in your reply. Do not keep it in the copy: it would be a second
+text in your reply. Do not keep it in the instance: it would be a second
 copy of the records, and the records are the truth.
 
 Two or three sentences in all. No law names, no warning about consequences, and nothing that makes them
@@ -128,7 +128,7 @@ read the records to write it, it is a record.
 A skill offered to others, a report of a fault, an idea, a comment, a
 question on a forum, anything bound for the Centered repository: none
 of it may hold anything from the records. This is the one place where
-text written inside a private copy is meant to become public, so it gets
+text written inside a private instance is meant to become public, so it gets
 the strictest check there is. Working out what is safe to say is your
 work, never the person's.
 
@@ -148,7 +148,7 @@ out. How the person felt is left out unless they ask for it to stay.
 
 - **Examples are invented, never taken.** Describe the fault in general
   words and show it with a made-up case, or with the sample people that
-  come with Centered. There is no "what my copy showed". If a case
+  come with Centered. There is no "what my instance showed". If a case
   cannot be described without the real details, describe less.
 - **Skills are named only if they are published.** One of the person's
   own is "a skill of the person's own", without its name.
@@ -172,7 +172,7 @@ The script prints two lists. `found` holds what must come out: the four
 names chosen at setup (the person's full name, what they are called, and
 what they call their assistant and their system) whatever their length,
 names, each word of a name, nicknames and the person's own words taken from
-the records, the names of recorded things, what identifies this copy, and anything shaped like
+the records, the names of recorded things, what identifies this instance, and anything shaped like
 an email address, a phone number, a long number (a date is not one) or a link (a link to
 Centered's own repository is allowed, and so is the address of the
 license in the notice at the top of a script). `look` holds what may be fine
@@ -180,14 +180,14 @@ and must be read first: words for how people are related, ages, dates,
 counts of records, quoted text that is also in the records or in the
 person's standing instructions, the name of a skill of their own, health,
 money, school and identity words, and anything that names a platform,
-from the script's own list or from the copy's `catalogs/native.json`.
+from the script's own list or from the instance's `catalogs/native.json`.
 
 | Exit code | Means |
 |---|---|
 | 0 | Nothing found. |
 | 3 | Something in `found`. Take it out, or reword it, and run it again. |
 | 4 | Nothing in `found`, and `look` has things to read. |
-| 1 | This is not a set-up copy. |
+| 1 | This is not a set-up instance. |
 
 **A word that is also a name.** One word of a name (`name-word`) and
 the name of a recorded thing (`record`) are listed wherever they stand,
@@ -214,7 +214,7 @@ letter: people write names small and seasons large.
    another use, take it off the line.
 
 Nothing else can be passed this way. A whole name, the person's own
-words, an email address, a link, a number and what identifies the copy
+words, an email address, a link, a number and what identifies the instance
 always come out. So does a name chosen at setup
 (`name-chosen-at-setup`), also when it is one short or ordinary word:
 it is written round every time. When you cannot tell which a sentence
@@ -240,7 +240,7 @@ the conversation counts.
 **Check again at the moment of sending,** on the text as it then is. If
 anything changed after their yes, they see the new text first.
 
-**When in doubt, hold it.** Text that fails the check stays in the copy.
+**When in doubt, hold it.** Text that fails the check stays in the instance.
 It is never sent in a cut-down form the person has not seen.
 
 `outbox` describes where such text is kept, queued and sent.
@@ -248,7 +248,7 @@ It is never sent in a cut-down form the person has not seen.
 A user skill is the person's own and may hold their words. A skill that
 is to be offered to others may not.
 
-## Is the copy itself still private
+## Is the instance itself still private
 
 Nothing here helps if the repository is public. When there is any sign
 that it has moved, been pushed somewhere new or been made public, stop

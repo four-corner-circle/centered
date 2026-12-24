@@ -51,8 +51,8 @@ To set up:
 3. **Look again** from that folder, and go on as `SKILL.md` says: on
    `private`, or on `unknown` once they have said in so many words that
    it is private and secure. Where the repository already holds their
-   copy, set up from another place, `look` prints `set_up_there` and
-   `ask` stops: run `setup_copy.py join`, which brings the copy into
+   instance, set up from another place, `look` prints `set_up_there` and
+   `ask` stops: run `setup_copy.py join`, which brings the instance into
    this folder as it is, and ask nothing.
 
 Never make the repository public, and never put it under an

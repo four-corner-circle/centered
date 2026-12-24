@@ -10,29 +10,29 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Look at where a Centered copy lives, and set it up as someone's own.
+"""Look at where a Centered instance lives, and set it up as someone's own.
 
-A copy holds only the person's own files, and all of it is in one hidden
+An instance holds only the person's own files, and all of it is in one hidden
 folder, .centered, at the top of a repository of theirs. Whatever else that
 repository holds is the person's own: nothing here reads it or changes it.
-Centered's skills are kept apart from the copy, where this
+Centered's skills are kept apart from the instance, where this
 script is: in the plugin an app installed. Run it by its path, from anywhere
-in the repository their copy is in, or from the folder one is to be set up
+in the repository their instance is in, or from the folder one is to be set up
 in: .centered is made at the top of the git repository that folder is in,
 or in the folder itself.
 
     setup_copy.py look
-        Report what kind of place this is, and, in a copy that is set up,
+        Report what kind of place this is, and, in an instance that is set up,
         whether the person has accepted docs/at-your-own-risk.md. "copy"
-        is the folder the copy is in, or would be made in. Its
+        is the folder the instance is in, or would be made in. Its
         "time_zone" is the zone this computer's clock is set to, given only
         when it names a place: a cloud machine set to UTC says nothing about
-        where the person is. In a copy that is not set up, "set_up_before"
-        says whether it was a copy once, for restore to put right (signs),
+        where the person is. In an instance that is not set up, "set_up_before"
+        says whether it was an instance once, for restore to put right (signs),
         and "own_records" how many files in records/ are not invented
         samples: records of the person's own, which setup keeps.
         "others" is how many things are at the top of the repository
-        besides the copy's own folder, what a new repository may start
+        besides the instance's own folder, what a new repository may start
         with (a README, a LICENSE, a .gitignore), and a folder that an
         app or an editor keeps for the folder it has opened (.claude,
         .vscode, .idea and the like). They are the person's own, and
@@ -44,7 +44,7 @@ or in the folder itself.
 
     setup_copy.py try
         The person has not agreed to the terms and wants to look round with
-        the sample records first. Write trying.md at the top of the copy, a
+        the sample records first. Write trying.md at the top of the instance, a
         short page that says so, and copy the samples from records-sample/
         into records/, where the skills read them. Git does not leave them
         alone there: only trying.md is to be committed. A file already in
@@ -53,21 +53,21 @@ or in the folder itself.
         is left as it is. "samples_placed" says how many files the samples
         went into. Nothing else is written: no manifest.json, no settings,
         no names and no records of theirs. "look" then prints "trying":
-        true. "start" removes the page. Refuses in a copy that was set up
+        true. "start" removes the page. Refuses in an instance that was set up
         before. The samples come from where Centered is kept, and a
         folder that holds Centered itself is refused.
 
     setup_copy.py join
         Where "look" printed "set_up_there": the place this folder is kept
-        in already holds the person's copy, set up from another place. Bring
+        in already holds the person's instance, set up from another place. Bring
         it here as it is, and ask nothing: the folder moves up to the branch
         named, where it can without leaving anything of its own behind.
         Prints "joined" and "set_up": true. Refuses, with exit code 5, a
-        folder that holds work of its own which that copy did not begin
+        folder that holds work of its own which that instance did not begin
         from, and changes nothing there.
 
     setup_copy.py accept
-        In a copy set up before acceptance was asked for: note in
+        In an instance set up before acceptance was asked for: note in
         manifest.json that the person has now accepted it.
 
     setup_copy.py hand-over [--kept WHAT ...] [--away-said] [--folder-in WHERE]
@@ -75,9 +75,9 @@ or in the folder itself.
         Print what to tell the person when setup is done, word for word,
         under "say": every sentence is on assets/interview.json, under
         hand_over, with the fact it is said under, and this action holds
-        no words of its own. Most facts are read from the copy: the names
+        no words of its own. Most facts are read from the instance: the names
         and choices in settings.md,
-        where the copy is kept by its address alone, and whether setup is
+        where the instance is kept by its address alone, and whether setup is
         committed. Two are what "start" found and kept for this action in
         the repository's own git settings, which are never committed or
         sent: whether the person was trying it first, and whether records
@@ -88,7 +88,7 @@ or in the folder itself.
         out what "Away from GitHub" says, where it has been said already.
         --folder-in says where a folder made in this
         conversation is, and --about-updates that they said something
-        about updates, which are not theirs to choose in the copy:
+        about updates, which are not theirs to choose in the instance:
         they are told where that is set. --told-while-trying, wherever
         they were looking round, adds the one question about
         what they said while looking round. "lines" names the lines said,
@@ -118,14 +118,14 @@ or in the folder itself.
         they said to leave it out, which only their full name and what to
         call them allow. "--usual rest" takes the usual for every open
         question that has one. Nothing else settles a question, and none
-        is settled for the person. Where they gave their copy a name of
+        is settled for the person. Where they gave their instance a name of
         their own, what to call the system is always asked, with that name
         offered: "--usual rest" leaves it open there.
         --unclear says that their last reply did not settle the step, and
         prints its second wording. When nothing is open it prints "step":
         "ready", the options for "start" under "start", to be given as
         they are, and what each question came to under "settled". Refuses
-        where "start" would: it looks at where the copy is kept before the
+        where "start" would: it looks at where the instance is kept before the
         terms are said, and prints "step": "stop". Writes nothing, ever.
 
     setup_copy.py start --accepted [--attested] [--time-zone NAME]
@@ -151,14 +151,14 @@ or in the folder itself.
         files the samples were in, and "own_records" says how many files of
         the person's own were kept. "records" says whether records/ was
         "kept" or "made". Refuses unless "look" finds the
-        place safe for private records, and in a copy that was set up
+        place safe for private records, and in an instance that was set up
         before.
         Then commit it, as "copy: set up", with this skill's "Skill:" line
-        and the names line that every commit in the copy ends with: what
+        and the names line that every commit in the instance ends with: what
         was written, removed and cleared. Any records of the person's own
         that were already there go in a commit of their own after it. The
         place stays on the branch it is on, since plain-text-records sends
-        what is here to the copy's main branch whatever this one is
+        what is here to the instance's main branch whatever this one is
         called. On a machine where git has
         been told no name to put on a commit, this repository is given the
         person's, or the system's, and no address: "identity" lists what
@@ -170,12 +170,12 @@ or in the folder itself.
         "commits" lists the commits made, "committed" says whether they
         were, "message" is the first one's, and "commit_problem" is what
         git said when one could not be made: the files are written all the
-        same. Where git was told to leave the copy's folder out, by a
+        same. Where git was told to leave the instance's folder out, by a
         rule such as ".*", two lines that let it through are added at the
         end of the .gitignore at the top of the repository, and "wrote"
         lists that file as "../.gitignore": nothing else in it is changed.
         Two pages are written at the top of the repository, beside the
-        copy's folder, and listed the same way: "../README.md", which the
+        instance's folder, and listed the same way: "../README.md", which the
         person sees first and which says how to use what is here, and
         "../AGENTS.md", which leads an assistant that was handed nothing
         to Centered. The skill-updates script writes both, with the
@@ -184,11 +184,11 @@ or in the folder itself.
         "left_out" lists what setup wrote and git would not take
         into the commit, with "left_out_why". "then" says what is left to
         do. With --no-commit nothing is
-        committed or sent: the tests that build a made-up copy with a
+        committed or sent: the tests that build a made-up instance with a
         history of its own use it.
         Centered's skills stay where they are kept, in the plugin.
         manifest.json names the plugin and lists its skills, from its own
-        catalog, and nothing of Centered's is put in the copy: no
+        catalog, and nothing of Centered's is put in the instance: no
         skills, no catalog and no pages. The records start in a private
         repository, in .centered at its top: "start" refuses a folder with
         no remote and one that holds Centered itself, and leaves whatever
@@ -198,14 +198,14 @@ or in the folder itself.
         come from instead, and --updates off is refused.
 
     setup_copy.py moved [--attested]
-        For a copy that is already set up and is now kept somewhere else:
+        For an instance that is already set up and is now kept somewhere else:
         it has gained a remote, lost one, or been pushed somewhere new.
         Look again, and if the place is safe for private records, write
         what was found to "privacy" in settings.md. Refuses, and writes
         nothing, when it is not safe. Makes no commit.
 
     setup_copy.py restore [--attested]
-        For a copy that was set up before: put back a lost or damaged
+        For an instance that was set up before: put back a lost or damaged
         manifest.json as last committed with its list of skills, and a lost
         settings.md.
         Nothing is asked again. Looks again first, and refuses, writing
@@ -227,19 +227,19 @@ or in the folder itself.
         is put back to what it was and listed under "put_back", with the
         choices there are. "privacy" is not a choice and is always put
         back. "changed" lists what is now different from the committed
-        page. Makes no commit. Every clone of a copy also runs this by
+        page. Makes no commit. Every clone of an instance also runs this by
         itself before each commit that changes the page (--at-commit), so a
         change made by hand never goes into the history unchecked; it then
         prints a line starting "Centered settings:" only when something
         was mended or put back.
 
 "look" prints one JSON object. Its "name" is the name of the repository the
-copy is kept in, when it has a remote, and "renamed" says whether that
-differs from "centered": a person may name their copy what they want the
-system called. A copy with no remote has no name here; a folder's name is
+instance is kept in, when it has a remote, and "renamed" says whether that
+differs from "centered": a person may name their instance what they want the
+system called. An instance with no remote has no name here; a folder's name is
 not taken as one. Its "kind" is one of:
 
-    local-only  no remote: the copy exists only on this machine
+    local-only  no remote: the instance exists only on this machine
     private     a private repository on GitHub that is not a fork of Centered
     reference   one of the Four-Corner Circle repositories themselves
     fork        a fork of a Four-Corner Circle repository
@@ -251,8 +251,8 @@ GitHub is asked through the gh command when it is there. When it cannot
 answer, the script tries to read the remote without signing in; a repository
 that anyone can read is public wherever it is kept.
 
-Its "github" says whether the copy is kept in a repository on GitHub, the one
-place Centered is made and tested for. It is false for a copy with no remote,
+Its "github" says whether the instance is kept in a repository on GitHub, the one
+place Centered is made and tested for. It is false for an instance with no remote,
 and for one kept anywhere else: those can work, but Centered does not take
 them into account as it changes, so they may stop working at any point.
 
@@ -263,11 +263,11 @@ the person has said, in so many words, that the repository is private and secure
 
 Exit codes:
   0  done
-  1  already set up (manifest.json exists), or "start" or "try" in a copy
+  1  already set up (manifest.json exists), or "start" or "try" in an instance
      that was set up before, where "restore" is what it needs; nothing was
      changed
-  2  bad usage, "moved" or "hand-over" in a copy that is not set up, or
-     "restore" in a copy that was never set up
+  2  bad usage, "moved" or "hand-over" in an instance that is not set up, or
+     "restore" in an instance that was never set up
   3  skills/catalog.json was not found beside this script; this does not
      look like Centered
   4  this place is not safe for private records, or it is not in a private
@@ -369,18 +369,18 @@ def git_refuses(root: Path) -> bool:
 
 
 def kept_there(root: Path, remote: str) -> str | None:
-    """The branch of a remote that already holds the person's set-up copy,
+    """The branch of a remote that already holds the person's set-up instance,
     or None. Every branch there is looked at, and not only the one this
     place is on: a first setup may have been sent to a branch of its own,
     where the remote would not take its main one. Where more than one
-    branch holds a copy, the remote's main one is taken, then the one that
+    branch holds an instance, the remote's main one is taken, then the one that
     holds all the others, and then the one that was set up first: the rest
-    come in when the copy is next kept in step, or by the places they wait
+    come in when the instance is next kept in step, or by the places they wait
     for. Nothing is said where the remote cannot be reached."""
     fetched = git(root, "fetch", "--quiet", remote, f"+refs/heads/*:refs/remotes/{remote}/*")
     if fetched[0] != 0:
         return None
-    # Asked from the folder the copy's own folder is in, by its name: that one may not be here yet.
+    # Asked from the folder the instance's own folder is in, by its name: that one may not be here yet.
     top, own = root.parent, root.name
     listed = git(top, "for-each-ref", "--format=%(refname)", f"refs/remotes/{remote}")[1].splitlines()
     holds = [ref for ref in listed if not ref.endswith("/HEAD")
@@ -412,7 +412,7 @@ def run(args: list[str], cwd: Path) -> tuple[int, str]:
     return done.returncode, done.stdout.strip()
 
 
-# The line setup writes on the settings page of every copy, and nothing else would.
+# The line setup writes on the settings page of every instance, and nothing else would.
 PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*\r?$")
 
 
@@ -442,7 +442,7 @@ def signs(folder: Path) -> tuple[bool, bool]:
     return lists_skills(held("manifest.json")), bool(PRIVACY_LINE.search(held("settings.md")))
 
 
-# The one folder, at the top of a person's repository, that holds their copy:
+# The one folder, at the top of a person's repository, that holds their instance:
 # their records, their settings, their list of skills and everything else
 # Centered keeps for them. It is hidden, so that the rest of what is at the
 # top of that repository is theirs to see and to use.
@@ -450,21 +450,21 @@ HIDDEN = ".centered"
 
 
 def places(start: Path) -> list[Path]:
-    """Where a copy may be, looking from a folder: the hidden folder each
+    """Where an instance may be, looking from a folder: the hidden folder each
     folder on the way up holds, or that folder itself where it is one."""
     return [folder if folder.name == HIDDEN else folder / HIDDEN for folder in [start, *start.parents]]
 
 
 def find_root(start: Path) -> Path | None:
-    """The copy a folder is in or holds, if there is one: set up, or set up
+    """The instance a folder is in or holds, if there is one: set up, or set up
     once and known by its settings page, with its list of skills lost or
     damaged. It is looked for from anywhere in the repository it is in:
-    from inside the copy's own folder, and from the folders above that."""
+    from inside the instance's own folder, and from the folders above that."""
     return next((copy for copy in places(start) if signs(copy)[1]), None)
 
 
 def plugin_folder(start: Path) -> Path | None:
-    """The folder a person's own copy is set up in, beside the plugin that
+    """The folder a person's own instance is set up in, beside the plugin that
     carries Centered's skills: the hidden folder at the top of the git
     repository the folder is in, or in the folder itself. None where this
     script is not among Centered's skills."""
@@ -477,7 +477,7 @@ def plugin_folder(start: Path) -> Path | None:
 
 
 def others(folder: Path) -> int:
-    """How many things at the top of a folder are neither a copy's own
+    """How many things at the top of a folder are neither an instance's own
     folder, nor what a new repository may start with, nor what an app or an
     editor keeps for a folder it has opened. They are the person's own:
     setup goes ahead whatever a repository holds besides, and says once
@@ -589,12 +589,12 @@ def classify(remote: str | None, facts: dict | None, readable: bool = False) -> 
     """Decide the kind of place from the remote's address, what GitHub says,
     and whether the remote could be read without signing in."""
     if not remote:
-        return "local-only", "There is no remote, so the copy exists only on this machine."
+        return "local-only", "There is no remote, so the instance exists only on this machine."
     match = on_github(remote)
     if match:
         owner, name = match[0].lower(), match[1].lower()
         if owner == ORGANIZATION and name in REFERENCE_NAMES:
-            return "reference", "This is a Four-Corner Circle repository itself, not a personal copy."
+            return "reference", "This is a Four-Corner Circle repository itself, not a personal instance."
     if facts is None:
         if readable:
             return "public", "This repository could be read without signing in, so anyone can read it."
@@ -614,11 +614,11 @@ def classify(remote: str | None, facts: dict | None, readable: bool = False) -> 
 
 
 def last_committed(root: Path, name: str, wanted=None) -> bytes | None:
-    """A file at the top of the copy as it was when last committed, if the history has
+    """A file at the top of the instance as it was when last committed, if the history has
     it: from HEAD, or else from just before the commit that took it away.
     With wanted, the last one committed that passes it, looking back
     through the history as far as it must."""
-    # Asked from the folder the copy's own folder is in, by its name: that one may be gone.
+    # Asked from the folder the instance's own folder is in, by its name: that one may be gone.
     top, name = root.parent, f"{root.name}/{name}"
 
     def show(spec: str) -> bytes | None:
@@ -640,9 +640,9 @@ def last_committed(root: Path, name: str, wanted=None) -> bytes | None:
 
 
 def had_the_line(root: Path) -> bool:
-    """Whether the copy's history holds a settings.md with the privacy line
+    """Whether the instance's history holds a settings.md with the privacy line
     that setup writes, however far back: a line that a later commit changed
-    or took out does not make the copy something else's."""
+    or took out does not make the instance something else's."""
     return last_committed(root, "settings.md", PRIVACY_LINE.search) is not None
 
 
@@ -739,7 +739,7 @@ def place_samples(root: Path, source: Path) -> int:
 
 
 def look(root: Path, here_only: bool = False) -> dict:
-    """What kind of place this is: root is the copy's own folder, which may
+    """What kind of place this is: root is the instance's own folder, which may
     not be there yet, and the place is the repository that folder is at the
     top of. With here_only, nothing outside this machine is asked: the
     kind is then only what the folder itself shows."""
@@ -780,12 +780,12 @@ def look(root: Path, here_only: bool = False) -> dict:
             accepted = bool(json.loads((root / "manifest.json").read_text(encoding="utf-8")).get("accepted"))
         except (ValueError, AttributeError):
             accepted = False
-    # The person may have set their copy up from another place already, and it may not have reached this one:
+    # The person may have set their instance up from another place already, and it may not have reached this one:
     # every branch where it is kept is looked at, before anything is asked. Not in a place setup stops at anyway.
     there = None
     if remote and not set_up and not here_only and kind in ("private", "unknown"):
         there = kept_there(root, called)
-    # Whether this was a copy once, for restore to put right: the settings line is here, and manifest.json is
+    # Whether this was an instance once, for restore to put right: the settings line is here, and manifest.json is
     # gone or is a file of its own that is damaged; or a list of skills is here, and a page in the history
     # has the line; or neither is here, and the manifest.json last committed lists skills.
     manifest = root / "manifest.json"
@@ -794,7 +794,7 @@ def look(root: Path, here_only: bool = False) -> dict:
         (not here or manifest.is_file() and not manifest.is_symlink()) if page
         else had_the_line(root) if listed
         else not here and lists_skills(last_committed(root, "manifest.json") or b""))
-    # A manifest.json that is here and is not a copy's, nor one that was: a file of something else's.
+    # A manifest.json that is here and is not an instance's, nor one that was: a file of something else's.
     other = not set_up and not was and here
     before = {} if set_up else {
         "set_up_before": was,
@@ -831,12 +831,12 @@ FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILIN
 SAMPLE_MARK = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
 TRYING_PAGE = """# Trying Centered
 
-This copy is being tried with the sample records that come with Centered.
+This instance is being tried with the sample records that come with Centered.
 Its terms, in docs/at-your-own-risk.md, have not been agreed to.
 
 While this page is here:
 
-- nothing you say is kept in this copy, and no record is added or changed;
+- nothing you say is kept in this instance, and no record is added or changed;
 - the people and things in `records/` are invented samples;
 - your assistant says what it would have kept, so that you can see how
   Centered works.
@@ -847,7 +847,7 @@ Trying since {day}.
 """
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 # The folder this skill sits in, beside every other published skill. That
-# folder is the plugin's, and the copy holds none of them.
+# folder is the plugin's, and the instance holds none of them.
 SKILLS = Path(__file__).resolve().parents[2]
 # The kinds of the plugin's skills that the app does not list, and that join
 # the person's list only when they are wanted. Every other kind is listed
@@ -864,8 +864,8 @@ APP_FOLDERS = {".claude", ".agents"}
 # folder, which say nothing of what the folder is for. A new folder opened
 # in one before setup is still a folder of the person's own.
 EDITOR_FOLDERS = {".vscode", ".idea", ".zed", ".obsidian"}
-OTHER_MANIFEST = ("The manifest.json here is not a Centered copy's list of skills, and setup writes "
-                  "nothing over it. If this is the person's copy, that file is damaged: put back the one last "
+OTHER_MANIFEST = ("The manifest.json here is not a Centered instance's list of skills, and setup writes "
+                  "nothing over it. If this is the person's instance, that file is damaged: put back the one last "
                   "committed that lists skills. If it is something else's, this is not a folder for Centered.")
 HOLDS_CENTERED = ("This folder holds Centered itself, its skills and their list. Centered keeps a person's records "
                   "apart from it, in a private repository of their own. Nothing was written.")
@@ -888,7 +888,7 @@ def read_settings(copy: Path) -> dict:
 
 SETTINGS_PAGE = """# Your settings
 
-This page holds your choices for this copy of Centered. Nothing here can
+This page holds your choices for this instance of Centered. Nothing here can
 break anything, and nothing here is urgent.
 
 **To change something**, do either of these:
@@ -898,7 +898,7 @@ break anything, and nothing here is urgent.
   `name: value`, change the word after the colon, and save.
 
 Each choice below starts with the question you were asked when this
-copy was set up, then the answers you can give, then your answer.
+instance was set up, then the answers you can give, then your answer.
 Whatever this page says is what happens.
 {names}<<time_zone>>{updates_part}
 ## May a short summary go back to the people who make Centered?
@@ -907,7 +907,7 @@ It says which skills were used and where one fell short, so they can be
 improved. It never holds your records, names or words, and you keep a
 copy of anything sent. docs/usage-report.md shows an example.
 
-- on: a summary may be made now and then, kept in your copy until it can be sent
+- on: a summary may be made now and then, kept in your instance until it can be sent
 - off: nothing leaves
 
 telemetry: {telemetry}
@@ -952,9 +952,9 @@ lives.
 
 checkup_on:
 
-## Where this copy is kept
+## Where this instance is kept
 
-This one is not a choice. Centered writes down how it knows this copy
+This one is not a choice. Centered writes down how it knows this instance
 is private:
 
 - local: it is only on this machine
@@ -962,7 +962,7 @@ is private:
 - attested: you said it is private and secure
 
 Changing the word here does not move anything or make anything public
-or private. Centered looks again whenever where the copy is kept
+or private. Centered looks again whenever where the instance is kept
 changes.
 
 privacy: {privacy}
@@ -1014,7 +1014,7 @@ WITH_CENTERED = ("Updates come with Centered itself: the app brings them with th
                  "kept here.")
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<contributing>>\n", CONTRIBUTING_PART + "\n")
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<time_zone>>", TIME_ZONE_PART)
-# A choice added after a copy was set up arrives with its whole explanation.
+# A choice added after an instance was set up arrives with its whole explanation.
 LATER_PARTS = {"contributing": CONTRIBUTING_PART, "time_zone": TIME_ZONE_PART}
 
 
@@ -1146,7 +1146,7 @@ def check_settings(root: Path) -> dict:
     """Read settings.md the way a person may have left it. Mend what is
     plainly meant, put back what cannot be understood, and say which."""
     page = root / "settings.md"
-    # Asked for from the folder the copy's own folder is in, by its name, as last_committed asks. Git reads a
+    # Asked for from the folder the instance's own folder is in, by its name, as last_committed asks. Git reads a
     # bare name from the top of the repository. Before a commit it may also be told which repository it is in,
     # as in a second working folder of one, and it then takes the folder it is run in for that top.
     before = settings_lines(run(["git", "show", f"HEAD:./{root.name}/settings.md"], root.parent)[1])
@@ -1207,26 +1207,26 @@ HAND_OVER_NEXT = ("Tell the person nothing about setup being ready yet: when ste
                   "that, as step 5 says.")
 THEN = {
     "committed": "Setup is committed: make no commit for it, and send nothing for it. Go on to step 4 of the "
-                 "skill. Where the copy has a remote, sent is what sending it printed: read it as "
+                 "skill. Where the instance has a remote, sent is what sending it printed: read it as "
                  "plain-text-records says under \"Keeping in step\". " + HAND_OVER_NEXT,
     "not_sent": "Setup is committed, and could not be sent on: send_problem is what was said. Make no commit for "
                 "it. Go on to step 4 of the skill, and run the plain-text-records script with push yourself after "
                 "it, as step 3 says. " + HAND_OVER_NEXT,
     "another_there": "Setup is committed here, and it will never be sent: what is kept there did not begin from "
-                     "this copy. Make no commit for it. Go on to step 4 of the skill, and tell the person once, as "
+                     "this instance. Make no commit for it. Go on to step 4 of the skill, and tell the person once, as "
                      "plain-text-records says under \"The script fails\". " + HAND_OVER_NEXT,
     "not_committed": "The files are written, and git could not make the commit: commit_problem is what it said. "
                      "Do as step 3 of the skill says for a commit that could not be made. " + HAND_OVER_NEXT,
     "left": "Nothing was committed or sent: --no-commit leaves both to whoever ran this.",
 }
-# Where an assistant works once the copy is written: said first, whatever came of the commit.
-WORK_THERE = "The copy is the folder under copy: from here on, run every script and every git command in it. "
+# Where an assistant works once the instance is written: said first, whatever came of the commit.
+WORK_THERE = "The instance is the folder under copy: from here on, run every script and every git command in it. "
 THEN = {key: WORK_THERE + text for key, text in THEN.items()}
 
 
 def git(root: Path, *words: str) -> tuple[int, str, str]:
-    """Run git in the copy: its exit code, what it printed, and what it said
-    besides. Where the copy's own folder is not there yet, git is run in the
+    """Run git in the instance: its exit code, what it printed, and what it said
+    besides. Where the instance's own folder is not there yet, git is run in the
     folder it will be in: only what does not name a file is asked then."""
     try:
         done = subprocess.run(["git", *words], cwd=root if root.is_dir() else root.parent,
@@ -1240,7 +1240,7 @@ def git(root: Path, *words: str) -> tuple[int, str, str]:
 def branch_here(root: Path) -> str:
     """The branch this place is on, which is left as it is: some places start
     every conversation on a branch of their own and may send from no other,
-    and plain-text-records sends what is here to the copy's main branch
+    and plain-text-records sends what is here to the instance's main branch
     whatever this one is called. Empty where the place is on no branch at
     all."""
     # By its whole name: git's short one is "heads/NAME" beside a tag called NAME.
@@ -1263,7 +1263,7 @@ def give_identity(root: Path, name: str) -> list[str]:
 
 
 def names_line(names: dict) -> str:
-    """The line every commit in the copy ends with."""
+    """The line every commit in the instance ends with."""
     person = one_line(names.get("full_name")) or one_line(names.get("called"))
     agent = one_line(names.get("assistant_name")) or AGENT_NAME
     return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
@@ -1274,16 +1274,16 @@ LET_THROUGH = ("# Centered keeps what is yours in the folder .centered. These tw
 
 
 def let_through(root: Path) -> str | None:
-    """Git may be told to leave the copy's folder out, or its records, most
+    """Git may be told to leave the instance's folder out, or its records, most
     often by a rule of the person's own that hides every name beginning
-    with a dot. Nothing in the copy would then be committed or sent. Where that is so, say at the
-    end of the .gitignore at the top of the repository that the copy's folder
+    with a dot. Nothing in the instance would then be committed or sent. Where that is so, say at the
+    end of the .gitignore at the top of the repository that the instance's folder
     is kept: what that file says last comes before every other rule. Nothing
     else in it is changed. Returns the file, by its path from the top of the
-    copy, where it was written."""
+    instance, where it was written."""
     if not any(git(root, "check-ignore", "-q", "--no-index", "--", name)[0] == 0
                for name in ("manifest.json", "records/a-new-record.md")):
-        return None  # git takes the copy's list of skills and a new record, or this is no repository
+        return None  # git takes the instance's list of skills and a new record, or this is no repository
     page = root.parent / ".gitignore"
     try:
         if page.is_symlink() or (page.exists() and not page.is_file()):
@@ -1341,7 +1341,7 @@ def commit_setup(root: Path, message: str, kept: str, paths: list[str]) -> dict:
 
 
 def send_on(root: Path) -> tuple[dict | None, str]:
-    """Send what was committed to where the copy is kept, with the script
+    """Send what was committed to where the instance is kept, with the script
     plain-text-records sends every commit with: what it printed. Where it
     could not be run, or did not finish, None and what it said."""
     script = SKILLS / "plain-text-records" / "scripts" / "sync_copy.py"
@@ -1364,12 +1364,12 @@ INTERVIEW = Path(__file__).resolve().parents[1] / "assets" / "interview.json"
 # Where each question's own answer is held among this script's options.
 ANSWERS = {"called": "called", "full_name": "full_name", "system_name": "system_name",
            "assistant_name": "agent_name", "telemetry": "telemetry"}
-SET_UP_BEFORE = "This copy was set up before, and has lost manifest.json or its settings page: restore puts it back."
-SET_UP_THERE = ("The person's copy is set up already, from another place, and is kept where this folder is kept. "
+SET_UP_BEFORE = "This instance was set up before, and has lost manifest.json or its settings page: restore puts it back."
+SET_UP_THERE = ("The person's instance is set up already, from another place, and is kept where this folder is kept. "
                 "Run this script with join, which brings it here, and ask nothing again.")
-NOT_FROM_HERE = ("The person's copy is set up already, and is kept where this folder is kept, but this folder "
-                 "holds work of its own that the copy did not begin from, so the copy cannot be brought here. "
-                 "Open the copy in a folder of its own, such as a new clone of where it is kept.")
+NOT_FROM_HERE = ("The person's instance is set up already, and is kept where this folder is kept, but this folder "
+                 "holds work of its own that the instance did not begin from, so the instance cannot be brought here. "
+                 "Open the instance in a folder of its own, such as a new clone of where it is kept.")
 NO_REPOSITORY = "Records start in a private repository, and this folder is in none yet."
 NOT_SAFE = "This place is not safe for private records."
 GIT_REFUSES = ("Git will not answer for this folder: it belongs to another account on this machine, or its .git "
@@ -1399,7 +1399,7 @@ def answer(args: argparse.Namespace, name: str) -> str | None:
 
 def rest_settles(question: dict, renamed: bool) -> bool:
     """Whether "the usual for the rest" settles this question. It does where
-    the question has a usual, but for one that is always asked in a copy the
+    the question has a usual, but for one that is always asked in an instance the
     person named themselves."""
     return "usual" in question and not (renamed and question.get("asked_when_named"))
 
@@ -1409,7 +1409,7 @@ def settle(args: argparse.Namespace, page: dict, renamed: bool = False) -> tuple
     came to, which are still open, and what was given that cannot be gone
     by. A question is settled by its own answer, by the usual where it has
     one and the person took it, or by being left out where it may be and
-    they said so. Nothing else settles one. In a copy the person named,
+    they said so. Nothing else settles one. In an instance the person named,
     renamed is true, and the usual for the rest leaves open what to call
     the system."""
     usual, skipped = set(args.usual or []), set(args.skipped or [])
@@ -1471,7 +1471,7 @@ def cannot_begin(found: dict, attested: bool, here_only: bool) -> tuple[int, str
     if found.get("set_up_before"):
         return 1, SET_UP_BEFORE
     if found["set_up"]:
-        return 1, "This copy is already set up."
+        return 1, "This instance is already set up."
     if found.get("other_manifest"):
         return 5, OTHER_MANIFEST
     if found.get("git_refuses"):
@@ -1560,7 +1560,7 @@ def changed_since_setup(root: Path) -> bool:
     nothing can then be told."""
     last = git(root, "config", "--local", "--get", "centered.setup.commit")[1]
     if not last or git(root, "cat-file", "-e", f"{last}^{{commit}}")[0] != 0:
-        # A copy whose setup commit was made by hand: found by what it says, with git's own way of reading it.
+        # An instance whose setup commit was made by hand: found by what it says, with git's own way of reading it.
         code, last, _ = git(root, "-c", "grep.patternType=basic", "-c", "log.showSignature=false", "log", "-1",
                             "--format=%H", "--grep=^copy: set up$",
                             "--grep=^copy: keep the records that were already here$")
@@ -1614,7 +1614,7 @@ def hand_over(root: Path, args: argparse.Namespace) -> int:
         return refuse(f"hand-over was given {listed(not_its_own)}, which another action takes and this one does "
                       "not: run it again without.")
     if not all(signs(root)):
-        return refuse("This copy is not set up yet.")
+        return refuse("This instance is not set up yet.")
     settings = read_settings(root)
     fills, problems = {}, []
     for option, given, place in (("--folder-in", args.folder_in, "{folder_in}"),):
@@ -1771,7 +1771,7 @@ def ask(root: Path, args: argparse.Namespace) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Look at where a Centered copy lives, and set it up as someone's own.",
+        description="Look at where a Centered instance lives, and set it up as someone's own.",
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -1780,7 +1780,7 @@ def main() -> int:
                                  "hand-over"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"],
-                        help="not a choice kept in the copy: updates come with Centered itself, and off is refused")
+                        help="not a choice kept in the instance: updates come with Centered itself, and off is refused")
     parser.add_argument("--telemetry", choices=["on", "off"])
     parser.add_argument(
         "--attested",
@@ -1812,13 +1812,13 @@ def main() -> int:
     parser.add_argument("--away-said", action="store_true",
                         help="with hand-over: what \"Away from GitHub\" says has been said in this conversation")
     parser.add_argument("--folder-in", metavar="WHERE",
-                        help="with hand-over: where the folder you made for the copy is, in a few "
+                        help="with hand-over: where the folder you made for the instance is, in a few "
                              "words that fit after \"in\"")
     parser.add_argument("--about-updates", action="store_true",
                         help="with hand-over: they said something about updates during setup")
     parser.add_argument("--told-while-trying", action="store_true",
                         help="with hand-over: they told you things while looking round that could be kept now")
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")
     args = parser.parse_args()
 
     root = find_root(args.copy.resolve()) or plugin_folder(args.copy.resolve())
@@ -1828,7 +1828,7 @@ def main() -> int:
     if args.action == "settings":
         listed, page = signs(root)  # a privacy line changed by hand is put back here, from the page last committed
         if not (root / "settings.md").is_file() or not listed or not (page or had_the_line(root)):
-            print("There is no settings.md of a set-up copy here. Nothing was changed.", file=sys.stderr)
+            print("There is no settings.md of a set-up instance here. Nothing was changed.", file=sys.stderr)
             return 2
         checked = check_settings(root)
         if args.at_commit:
@@ -1839,7 +1839,7 @@ def main() -> int:
         return 0
     if args.action == "set":
         if not args.setting or not re.fullmatch(r"[a-z_]+", args.setting[0]) or not all(signs(root)):
-            print("set needs a setting's name and a copy that is set up. Nothing was changed.", file=sys.stderr)
+            print("set needs a setting's name and an instance that is set up. Nothing was changed.", file=sys.stderr)
             return 2
         if args.setting[0] == "updates":
             print(f"{WITH_CENTERED} Nothing was changed.", file=sys.stderr)
@@ -1888,30 +1888,30 @@ def main() -> int:
         return 1
     if args.action == "join":
         if found["set_up"]:
-            print("This copy is already set up. Nothing was changed.", file=sys.stderr)
+            print("This instance is already set up. Nothing was changed.", file=sys.stderr)
             return 1
         if not found.get("set_up_there") or found.get("other_manifest"):
-            print("No set-up copy was found where this folder is kept, so there is nothing to bring here. "
+            print("No set-up instance was found where this folder is kept, so there is nothing to bring here. "
                   "Nothing was changed.", file=sys.stderr)
             return 2
         names = git(root, "remote")[1].split()
         ref = f"{'origin' if 'origin' in names else names[0]}/{found['set_up_there']}"
-        # Only ever forwards: a folder that holds anything the copy did not begin from is left as it is.
+        # Only ever forwards: a folder that holds anything the instance did not begin from is left as it is.
         code, _, err = git(root, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", ref)
         if code != 0 or not all(signs(root)):
             print(f"{NOT_FROM_HERE} Nothing was changed.", file=sys.stderr)
             return 5
         print(json.dumps({**look(root, here_only=True), "joined": found["set_up_there"],
-                          "then": "The copy is here as the other place left it: ask nothing, and say nothing about "
-                                  "setup. Go on as AGENTS.md says for a copy that is set up, from its first "
+                          "then": "The instance is here as the other place left it: ask nothing, and say nothing about "
+                                  "setup. Go on as AGENTS.md says for an instance that is set up, from its first "
                                   "step."}, indent=2))
         return 0
     if args.action == "try":
         if found["set_up"]:
-            print("This copy is already set up. Nothing was changed.", file=sys.stderr)
+            print("This instance is already set up. Nothing was changed.", file=sys.stderr)
             return 1
         if found["kind"] == "reference":
-            print("This is Centered itself, not a copy. Nothing was written.", file=sys.stderr)
+            print("This is Centered itself, not an instance. Nothing was written.", file=sys.stderr)
             return 4
         if found.get("holds_centered"):
             print(HOLDS_CENTERED, file=sys.stderr)
@@ -1924,7 +1924,7 @@ def main() -> int:
         return 0
     if args.action == "accept":
         if not found["set_up"]:
-            print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
+            print("This instance is not set up yet. Nothing was changed.", file=sys.stderr)
             return 2
         try:
             kept = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
@@ -1969,13 +1969,13 @@ def main() -> int:
               "Nothing was written.", file=sys.stderr)
         return 2
     if args.action == "moved" and not (found["set_up"] and read_settings(root)):
-        print("This copy is not set up yet. Nothing was changed.", file=sys.stderr)
+        print("This instance is not set up yet. Nothing was changed.", file=sys.stderr)
         return 2
     if args.action == "restore" and found["set_up"]:
-        print("manifest.json is there: this copy is set up. Nothing was changed.", file=sys.stderr)
+        print("manifest.json is there: this instance is set up. Nothing was changed.", file=sys.stderr)
         return 1
     if args.action == "restore" and not found.get("set_up_before"):
-        print("This copy has never been set up, so there is nothing to put back. Nothing was changed.",
+        print("This instance has never been set up, so there is nothing to put back. Nothing was changed.",
               file=sys.stderr)
         return 2
     if args.action == "start" and found.get("holds_centered"):
@@ -2000,7 +2000,7 @@ def main() -> int:
                 (root / name).write_bytes(kept)
                 restored.append(name)
             elif lost and good:
-                print("No manifest.json that lists skills is in this copy's history, so restore has nothing to "
+                print("No manifest.json that lists skills is in this instance's history, so restore has nothing to "
                       "put back. Nothing was changed.", file=sys.stderr)
                 return 2
         wrote = []
@@ -2085,7 +2085,7 @@ def main() -> int:
             sent, problem = send_on(root)
             if sent is None:
                 saved["send_problem"] = problem
-                saved["then"] = THEN["another_there" if "did not begin from this copy" in problem else "not_sent"]
+                saved["then"] = THEN["another_there" if "did not begin from this instance" in problem else "not_sent"]
             else:
                 saved["sent"] = sent
     show(

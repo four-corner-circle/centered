@@ -22,7 +22,7 @@ Four-Corner Circle, with the hyphen. The short form is 4C², said
   cognitive prosthetic for executive function. They design it, fit it and
   refit it for themself.
 - **Centered** is the reference implementation of that system. Each
-  person's own copy, with you in it, is their prosthetic.
+  person's own instance, with you in it, is their prosthetic.
 
 ## You, EF
 

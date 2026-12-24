@@ -1,7 +1,7 @@
 # Looking again
 
-Where a copy is kept can change after setup: a repository is made
-public, a copy is pushed somewhere new, or one that lived on a single
+Where an instance is kept can change after setup: a repository is made
+public, an instance is pushed somewhere new, or one that lived on a single
 machine is given a remote. When there is any sign of that, or
 `sync_copy.py` prints `look_again`, run `look` again and read its `kind`
 as the table in step 1 of `SKILL.md` does.
@@ -12,13 +12,13 @@ as the table in step 1 of `SKILL.md` does.
   python3 scripts/setup_copy.py moved
   ```
 
-  Say nothing on `private`. On `local-only`, the copy was taken off its
+  Say nothing on `private`. On `local-only`, the instance was taken off its
   remote and is only on this machine now: say what "Away from GitHub"
   says.
 
 - **`unknown`.** Nothing can show whether the new place is private. Go
   on recording what the person says, here, and send nothing there. Tell
-  them that you cannot tell whether the place their copy is now kept is
+  them that you cannot tell whether the place their instance is now kept is
   private, that their records would be open to anyone who can read it,
   and that nothing goes there until they say it is private and secure.
   That is two sentences, counting everything you say about it, after
@@ -29,7 +29,7 @@ as the table in step 1 of `SKILL.md` does.
 - **`unknown`, and they have said it.** Only when the person says, in so
   many words, that the place is private and secure, run
   `moved --attested`, commit, and send what has been waiting with
-  `sync_copy.py push`. Confirm in one short sentence: "Done, your copy
+  `sync_copy.py push`. Confirm in one short sentence: "Done, your instance
   is kept there as well now." Do not repeat the caution, do not thank
   them for saying so, and do not ask them to tell you if things change.
   Their saying where they put it is not them saying it is private. Where
@@ -39,7 +39,7 @@ as the table in step 1 of `SKILL.md` does.
   nothing. Tell the person plainly what you found and what would fix it.
 
 The commit is `copy: kept somewhere new`, with this skill's `Skill:`
-line and the names line that every commit in the copy ends with, as
+line and the names line that every commit in the instance ends with, as
 `plain-text-records` describes: look the names up, never assume them.
 
 `moved` writes what it found to `privacy` in `settings.md`, and

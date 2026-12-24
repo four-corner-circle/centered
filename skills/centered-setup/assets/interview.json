@@ -5,16 +5,16 @@
     "An assistant that cannot run the script reads this page and does the same by hand, as by_hand says."
   ],
   "by_hand": [
-    "Say the terms first, by themselves: say, then ways_in, or ways_in_when_trying while trying.md is at the top of the copy. Where the repository already holds other things, and nothing is being tried, say beside_other_things between the two. Until the person agrees in so many words, ask nothing and write nothing.",
+    "Say the terms first, by themselves: say, then ways_in, or ways_in_when_trying while trying.md is at the top of the instance. Where the repository already holds other things, and nothing is being tried, say beside_other_things between the two. Until the person agrees in so many words, ask nothing and write nothing.",
     "Then ask the questions that are still open, in the order they have here, one in each message. Say what the question holds under say, as it is written, and wait for the reply.",
     "Before the first question, when nothing is settled yet, say opening. Before the first question that \"the usual for the rest\" would settle, when none of those is settled yet, say usual_hint. Each message ends with its question.",
     "A question is settled in one of three ways: the person answered it, they took the usual where the question has one, or they said to leave it out where may_skip is true. Nothing else settles a question, and none is settled for them.",
     "\"The usual for the rest\" settles every open question that has a usual. A question with none is still asked, with no_usual said first.",
-    "Where the person gave their copy a name of their own, which is when its repository is called anything but centered, what to call the system is always asked, in the words under say_when_named: \"the usual for the rest\" does not settle it. There {name} is the repository's name, and {offered} is that name the way a person would write it: my-harbor is My Harbor. When \"the usual for the rest\" was their reply to that very question, say again_when_named next.",
+    "Where the person gave their instance a name of their own, which is when its repository is called anything but centered, what to call the system is always asked, in the words under say_when_named: \"the usual for the rest\" does not settle it. There {name} is the repository's name, and {offered} is that name the way a person would write it: my-harbor is My Harbor. When \"the usual for the rest\" was their reply to that very question, say again_when_named next.",
     "When a reply does not settle the question, say what it holds under again, once. When the reply to that does not settle it either, do as after_again says.",
     "A reply may settle more than one question. Never ask what is already settled.",
-    "Write the copy's files only when every question is settled.",
-    "When the copy's files are written and step 4 of the skill is done, say what hand_over holds, and nothing else about setup being ready. Settle each fact under facts first: from the copy where from names a file, and as by_hand says under that fact where you cannot run the script. A fact that comes from you is whatever is true in this conversation: the option named there is only how the script is told. commands is false for you.",
+    "Write the instance's files only when every question is settled.",
+    "When the instance's files are written and step 4 of the skill is done, say what hand_over holds, and nothing else about setup being ready. Settle each fact under facts first: from the instance where from names a file, and as by_hand says under that fact where you cannot run the script. A fact that comes from you is whatever is true in this conversation: the option named there is only how the script is told. commands is false for you.",
     "Then say each line under lines whose when holds, in the order they have there, filling each place in braces as fill says. A line whose when does not hold is left out, never bent to fit. Join the lines of one paragraph with a space, and leave an empty line between paragraphs. Afterwards do as then says, or as then_with_a_question says where the last line said is a question."
   ],
   "terms": {
@@ -115,12 +115,12 @@
       "option": "--system-name",
       "asks": "What would you like to call this?",
       "say": "What would you like to call this? It's Centered unless you'd like another name.",
-      "say_when_named": "What would you like to call this? You named your copy {name}: shall I call it {offered}? Otherwise it's Centered.",
+      "say_when_named": "What would you like to call this? You named your instance {name}: shall I call it {offered}? Otherwise it's Centered.",
       "again": "Shall I call this Centered, or would you like another name?",
       "again_when_named": "Shall I call this {offered}, or Centered, or something else?",
       "usual": "Centered",
       "asked_when_named": true,
-      "note": "Where the person gave their copy a name of their own, this is always asked, since only they can say whether that name is the one. \"The usual for the rest\" does not settle it there.",
+      "note": "Where the person gave their instance a name of their own, this is always asked, since only they can say whether that name is the one. \"The usual for the rest\" does not settle it there.",
       "replies": [
         {
           "they": "They give a name.",
@@ -183,7 +183,7 @@
           "add": "--telemetry off"
         }
       ],
-      "if_asked": "It says which skills were used and where one fell short, and never holds records, names or the person's words. There is nowhere to send one yet, so each stays in their copy, where they can read it, until there is, and a copy of anything sent is kept there too. docs/usage-report.md has an example: say what it holds in two or three plain sentences. It can be changed later, just by saying so."
+      "if_asked": "It says which skills were used and where one fell short, and never holds records, names or the person's words. There is nowhere to send one yet, so each stays in their instance, where they can read it, until there is, and a copy of anything sent is kept there too. docs/usage-report.md has an example: say what it holds in two or three plain sentences. It can be changed later, just by saying so."
     }
   ],
   "any_question": [
@@ -218,7 +218,7 @@
   "ready": "Every question is settled. Ask nothing more. Run start with the options under start, exactly as they are printed: add only a time zone, where step 3 says to. settled is what each question came to.",
   "hand_over": {
     "about": [
-      "What setup says at the end, when the copy is written and step 4 of the skill is done.",
+      "What setup says at the end, when the instance is written and step 4 of the skill is done.",
       "The hand-over action of scripts/setup_copy.py reads this part and prints the words under say: it holds no words of its own. An assistant that cannot run the script says the same words by hand, as by_hand says.",
       "A line is said when everything under its when holds: each name there is one of the facts, and the value is what the fact has to be, or a list of what it may be. Lines are said in the order they have here. Lines with the same paragraph are joined with one space, and paragraphs with an empty line between them."
     ],
@@ -228,7 +228,7 @@
         "from": "settings.md, called"
       },
       "about_updates": {
-        "is": "Whether they said anything about updates during setup, a choice or a question. Nothing in the copy can hold a choice about them, so they are told where it is set.",
+        "is": "Whether they said anything about updates during setup, a choice or a question. Nothing in the instance can hold a choice about them, so they are told where it is set.",
         "from": "you: --about-updates"
       },
       "telemetry": {
@@ -246,10 +246,10 @@
       "tried": {
         "is": "Whether they were looking round with the sample records before this setup.",
         "from": "start, which found trying.md, and keeps what it found for this action",
-        "by_hand": "trying.md was at the top of the copy when you began."
+        "by_hand": "trying.md was at the top of the instance when you began."
       },
       "own_records": {
-        "is": "Whether records of their own were already in the copy before setup.",
+        "is": "Whether records of their own were already in the instance before setup.",
         "from": "start, which counted them, and keeps what it found for this action",
         "by_hand": "records/ held files that were not samples when you began."
       },
@@ -276,9 +276,9 @@
         "by_hand": "You committed setup's files together, through git or through your platform's GitHub connection. Where you could do neither, it is false."
       },
       "where": {
-        "is": "github when the copy is kept in a repository on GitHub; here when it is only on this computer; elsewhere when it is kept anywhere else.",
-        "from": "the copy's remote and its address",
-        "by_hand": "What step 1 found: github is true, there is no remote, or there is another. Where you reach the copy through your platform's GitHub connection, it is github. Where you could not find out, it is none of the three, and no line that goes by it is said."
+        "is": "github when the instance is kept in a repository on GitHub; here when it is only on this computer; elsewhere when it is kept anywhere else.",
+        "from": "the instance's remote and its address",
+        "by_hand": "What step 1 found: github is true, there is no remote, or there is another. Where you reach the instance through your platform's GitHub connection, it is github. Where you could not find out, it is none of the three, and no line that goes by it is said."
       },
       "away_said": {
         "is": "Whether you have already said, in this conversation, what \"Away from GitHub\" in the skill says about this place.",
@@ -299,7 +299,7 @@
       "{system_name}": "Their name for the system.",
       "{assistant_name}": "Their name for you. Where a name ends in a full stop, a question mark or an exclamation mark, leave out the full stop that would follow it.",
       "{kept}": "What they told you to keep, in a few words from your side that fit after \"I've got\": their \"my mum's birthday\" is \"your mum's birthday\". With two things, join them with \"and\"; with more, put a comma after each but the last two. At most 60 letters each, on one line, with no quotation mark, no exclamation mark and nothing at the end such as a full stop.",
-      "{folder}": "The name of the folder the person opens: the one that has the copy's own folder, .centered, at its top.",
+      "{folder}": "The name of the folder the person opens: the one that has the instance's own folder, .centered, at its top.",
       "{folder_in}": "Where that folder is, in a few words that fit after \"in\", such as: your Documents folder. Held to the same shape as {kept}."
     },
     "choices": [
@@ -494,7 +494,7 @@
         "say": "You told me a few things while you were looking round. Would you like me to keep them now?"
       }
     ],
-    "then": "Say what is under say to the person, as it is written, in the language they are writing in: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It asks nothing, so wait for no answer. If plain-text-records has you tell them something about what sent printed, say that after it, once. Run this once, in the conversation that set the copy up, and never in a later one.",
-    "then_with_a_question": "Say what is under say to the person, as it is written, in the language they are writing in: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It ends with one question: wait for the reply. On a yes, keep what they told you in this conversation, as everyday-capture says; on a no, keep none of it and say no more about it. Run this once, in the conversation that set the copy up, and never in a later one."
+    "then": "Say what is under say to the person, as it is written, in the language they are writing in: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It asks nothing, so wait for no answer. If plain-text-records has you tell them something about what sent printed, say that after it, once. Run this once, in the conversation that set the instance up, and never in a later one.",
+    "then_with_a_question": "Say what is under say to the person, as it is written, in the language they are writing in: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It ends with one question: wait for the reply. On a yes, keep what they told you in this conversation, as everyday-capture says; on a no, keep none of it and say no more about it. Run this once, in the conversation that set the instance up, and never in a later one."
   }
 }

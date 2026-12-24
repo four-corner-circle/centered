@@ -10,9 +10,9 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Keep a personal Centered copy's list of skills, and the person's own skills, in step with the plugin.
+"""Keep a personal Centered instance's list of skills, and the person's own skills, in step with the plugin.
 
-Run by its path, from anywhere inside a set-up personal copy.
+Run by its path, from anywhere inside a set-up personal instance.
 
     skill_sync.py list             the skills on the list, and published ones that are not
     skill_sync.py check            what would change; changes nothing
@@ -37,11 +37,11 @@ Run by its path, from anywhere inside a set-up personal copy.
     skill_sync.py commands         write the commands that call each skill by its
                                    name again, from the list in manifest.json
 
-A plugin carries Centered's skills, manifest.json names it, and the copy
+A plugin carries Centered's skills, manifest.json names it, and the instance
 holds only the person's own skills. The plugin's own catalog, in the skills
 folder this script is in, is Centered's list of skills, and the app that
 installed the plugin brings its updates: this script fetches no published
-skill and writes none into the copy, and leaves the plugin exactly as it is.
+skill and writes none into the instance, and leaves the plugin exactly as it is.
 "update" notes in manifest.json what the plugin carries now: each published
 skill's version and fingerprint, a core or method skill it has newly published
 ("added"; an interest or shared skill joins the list only by "add", when it is
@@ -52,7 +52,7 @@ when it gives one ("plugin_updated"). Nothing is fetched for that, so it does
 so whatever settings.md says of updates. "remove" and "add" change only the
 list. A skill the person had removed stays off it: "remove" notes its name
 under "removed" in manifest.json, and it stays away until "add" brings it
-back. A published skill whose name a folder under skills/ in the copy already
+back. A published skill whose name a folder under skills/ in the instance already
 has, most often a skill of the person's own, is not put on the list: that
 folder is left exactly as it is, and the skill is listed under "refused".
 Some apps leave the SKILL.md of an interest or shared skill out of the plugin
@@ -60,7 +60,7 @@ they install; the plugin carries the same page in when-wanted/ for them, and
 "add" says under "read" which of the two is there. Where neither is, it
 refuses, and says so in one line.
 
-A manifest.json that names no plugin is from a copy that held Centered's
+A manifest.json that names no plugin is from an instance that held Centered's
 skills itself, which is no longer kept current: every action refuses it, and
 changes nothing.
 
@@ -70,7 +70,7 @@ named NAME-user, marked as a user skill that is used in place of the
 original, and writable. manifest.json notes what it is a copy of, and the
 version and fingerprint of the published skill it was last in step with. Its
 version is never raised by hand: it says which published version the copy is
-in step with. Five core skills keep a copy private and in step, and are only
+in step with. Five core skills keep an instance private and in step, and are only
 ever used as published; "copy" refuses them.
 
 A skill of the person's own that was written apart from the published skill
@@ -89,12 +89,12 @@ exactly as it is.
     copy is listed under "copies_clashed" with the files concerned.
   - If the published skill as it was when the copy was last in step cannot
     be found, the copy is left as it is and listed under "copies_left". It
-    is looked for in the copy's history, then in the plugin's, then, unless
+    is looked for in the instance's history, then in the plugin's, then, unless
     a line in settings.md turns updates off, in the history of
     four-corner-circle/centered, which is fetched for it. A "sources" line
     in settings.md names another place in its stead, and is there for
     testing: "owner/name" on GitHub, or a path to a local checkout (a
-    relative path starts at the top of the copy).
+    relative path starts at the top of the instance).
 
 "offer" writes every difference between the published skill and the copy,
 put back under the published name, to reports/drafts/skill-change-NAME.md.
@@ -153,7 +153,7 @@ and removed, and any such file in the way ("left"), is listed under
 change.
 
 Two pages go with the commands, at the top of the repository, beside the
-copy's folder. Both are written from centered-setup's assets. AGENTS.md
+instance's folder. Both are written from centered-setup's assets. AGENTS.md
 leads an assistant that was handed nothing as the conversation began to
 Centered, whatever app it is in. It says in its last line that Centered
 wrote it, and is written again when Centered carries another. An AGENTS.md
@@ -175,7 +175,7 @@ One JSON object is printed to standard output. Messages go to standard error.
 
 Exit codes:
   0  done
-  1  this is not a set-up personal copy: there is no .centered folder
+  1  this is not a set-up personal instance: there is no .centered folder
      with a manifest.json, here or above, or the manifest.json names no
      plugin
   2  bad usage
@@ -204,7 +204,7 @@ PUBLISHED_TYPES = {"core", "method", "interest", "shared"}
 # The kinds of the plugin's skills that the app does not list, and that join
 # the person's list only when they are wanted ("add").
 WHEN_WANTED = {"interest", "shared"}
-# The core skills that keep a copy private and in step. They are only ever used
+# The core skills that keep an instance private and in step. They are only ever used
 # as published: no copy of the person's own stands in for one.
 KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
 # What is added to a published skill's name to name the person's copy of it.
@@ -212,7 +212,7 @@ COPY_ENDING = "-user"
 # A skill's name, as docs/skills.md gives it: never a path.
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 # The folder this skill sits in, beside every other published skill: the
-# plugin's. The copy holds none of them.
+# plugin's. The instance holds none of them.
 SKILLS = Path(__file__).resolve().parents[2]
 # The pages of the interest and shared skills once more, beside the plugin's skills folder: some apps leave the
 # SKILL.md of a skill the plugin does not list out of the plugin they install, and keep every other file.
@@ -223,11 +223,11 @@ def say(message: str) -> None:
     print(message, file=sys.stderr)
 
 
-HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
 
 
 def find_copy(start: Path) -> Path | None:
-    """The copy a folder is in or holds: looked for from inside the copy's
+    """The instance a folder is in or holds: looked for from inside the instance's
     own folder, and from the folders above it."""
     for folder in [start, *start.parents]:
         copy = folder if folder.name == HIDDEN else folder / HIDDEN
@@ -273,7 +273,7 @@ def contents(skill_dir: Path) -> dict[str, bytes]:
 
 def without_tests(files: dict[str, bytes]) -> dict[str, bytes]:
     """A skill's files without its tests and their sample data, which are
-    written where a skill is published and never sent from a copy."""
+    written where a skill is published and never sent from an instance."""
     return {path: data for path, data in files.items() if not path.startswith("evals/")}
 
 
@@ -288,7 +288,7 @@ def digest(skill_dir: Path) -> str:
 
 
 def published_before(copy: Path, name: str, wanted: str) -> dict[str, bytes] | None:
-    """The files of a skill as they were published, found in the copy's own history,
+    """The files of a skill as they were published, found in the instance's own history,
     or in that of any other folder git keeps one for, such as a plugin's."""
 
     def git(*args: str) -> bytes | None:
@@ -503,7 +503,7 @@ LONGEST = 60000  # an issue's text may be 65,536 characters
 
 def offer_id(parts: list[str]) -> str:
     """A name for one offer, made from what it holds and nothing else. Centered
-    lists the ids of the offers it has taken in; a copy that finds its own
+    lists the ids of the offers it has taken in; an instance that finds its own
     there knows its change is part of the published skill, reworded or not."""
     return "sha256:" + hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
 
@@ -647,7 +647,7 @@ def move_page(name: str, offer: str) -> str:
 
 
 def offered_at(copy: Path, offer: str) -> str | None:
-    """The commit in which the copy offered it: the first to write the offer id into
+    """The commit in which the instance offered it: the first to write the offer id into
     manifest.json. The skill as offered is the skill's folder in that commit."""
     done = subprocess.run(["git", "log", "--reverse", "--format=%H", "-S", offer, "--", "manifest.json"],
                           cwd=copy, capture_output=True, text=True)
@@ -658,7 +658,7 @@ def offered_at(copy: Path, offer: str) -> str | None:
 def note_move(copy: Path, manifest: dict, own: str, name: str, offer: str, top: Path | None = None) -> None:
     """An offer was taken in and the person's own skill is put away: note the one-time
     move their records and their other skills may need, if there is one. `top` is
-    where the published skills' folder is: the copy, or the plugin that carries them."""
+    where the published skills' folder is: the instance, or the plugin that carries them."""
     page = move_page(name, offer)
     has_page = ((top or copy) / page).is_file()
     if not has_page and own.removesuffix(COPY_ENDING) == name:
@@ -729,7 +729,7 @@ def own_skills(copy: Path, installed: dict, available: dict) -> list[dict]:
     return found
 
 
-SIGNED = "Nothing from my records is in this."  # the line Centered labels an arrival from a copy by
+SIGNED = "Nothing from my records is in this."  # the line Centered labels an arrival from an instance by
 
 
 def offered_set(members: list[tuple[str, str]], kind: str, why: str, parts: list[str],
@@ -950,7 +950,7 @@ def read_settings(copy: Path) -> dict:
     return found
 
 
-# The commands a copy holds, so that a person or an assistant can call a skill
+# The commands an instance holds, so that a person or an assistant can call a skill
 # by its name. Claude Code reads commands from .claude/commands/, and those in
 # Centered's folder there are /centered:NAME, as the plugin's own skills are.
 # Most other apps read skills from .agents/skills/, where each is /NAME, $NAME
@@ -961,7 +961,7 @@ POINTERS = ".agents/skills"
 COMMAND_MARK = "centered-command"
 COMMAND_FOLDERS = (COMMANDS, ".claude/commands", ".claude", POINTERS, ".agents")
 # The two pages at the top of a person's repository, written with the
-# commands, beside the copy's folder, from the pages setup keeps for them.
+# commands, beside the instance's folder, from the pages setup keeps for them.
 # One leads an assistant to Centered, whatever app it is in, and says in a
 # line of its own that Centered wrote it. The other is the page the person
 # sees first, written once and theirs from then on.
@@ -1024,7 +1024,7 @@ def plugins_page(name: str) -> Path:
 
 
 def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
-    """The skills that can be called by name in this copy: for each name, the
+    """The skills that can be called by name in this instance: for each name, the
     skill whose SKILL.md is followed, whether it is one of the person's own,
     and what it is for.
 
@@ -1083,7 +1083,7 @@ def leads_to(name: str, command: dict) -> str:
 
 def or_else(command: dict) -> str:
     """Where the same page is when the app has left it out of the plugin. Said
-    in every command of such a skill, whether or not this app has: a copy can
+    in every command of such a skill, whether or not this app has: an instance can
     be used from two apps, and its commands are the same in both."""
     if command["own"]:
         return ""
@@ -1093,8 +1093,8 @@ def or_else(command: dict) -> str:
 
 
 def command_files(copy: Path, manifest: dict) -> dict[str, str]:
-    """Each file of the commands this copy should have, by its path from the
-    top of the repository the copy is in, where an app looks for them: a
+    """Each file of the commands this instance should have, by its path from the
+    top of the repository the instance is in, where an app looks for them: a
     command for Claude Code, with the first sentence of what the skill is
     for, and a skill for the apps that read .agents/skills, with the whole
     of it, since they decide from it when a skill applies. With them goes
@@ -1124,7 +1124,7 @@ def within(top: Path, path: Path) -> bool:
 
 
 def written_by_centered(path: Path) -> bool:
-    """Whether a file is one Centered writes beside a copy. A command says
+    """Whether a file is one Centered writes beside an instance. A command says
     so at its top, and the page that leads an assistant to Centered in a
     line of its own."""
     if path.is_symlink() or not path.is_file():
@@ -1184,8 +1184,8 @@ def write_commands(copy: Path, manifest: dict, change: bool = True) -> dict[str,
     go with them what Centered's folder carries: write those that are
     missing or out of date, and take away those Centered wrote that are
     not wanted now. They are kept where an app looks for them, at the top
-    of the repository the copy is in, beside the copy's own folder, and
-    each is listed by its path from the top of the copy, like every other
+    of the repository the instance is in, beside the instance's own folder, and
+    each is listed by its path from the top of the instance, like every other
     file: so each begins with "../". A file by the same name that Centered
     did not write is left as it is, and listed under "left". The command of
     a skill whose page cannot be found is left as it is too, and listed
@@ -1241,14 +1241,14 @@ def what_changed(done: dict[str, list[str]]) -> dict[str, list[str]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Keep a personal Centered copy's list of skills in step with the plugin.",
+        description="Keep a personal Centered instance's list of skills in step with the plugin.",
         epilog=__doc__.split("Exit codes:")[1].join(["Exit codes:", ""]),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer", "own", "moved",
                                            "commands"])
     parser.add_argument("names", nargs="*", help="skill names, where the action takes them")
-    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the copy")
+    parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")
     parser.add_argument("--again", action="store_true",
                         help="offer: write it again, though it was offered as it is now")
     parser.add_argument("--why", default="", help="offer: a sentence or two on what the change is for")
@@ -1270,11 +1270,11 @@ def main() -> int:
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
-        say(f"No {HIDDEN} folder with a manifest.json found: this is not a set-up personal copy.")
+        say(f"No {HIDDEN} folder with a manifest.json found: this is not a set-up personal instance.")
         return 1
     manifest = read_json(copy / "manifest.json", {})
     if not isinstance(manifest.get("plugin"), dict):
-        say("manifest.json here names no plugin: it is from a copy that held Centered's skills itself, which is "
+        say("manifest.json here names no plugin: it is from an instance that held Centered's skills itself, which is "
             "no longer kept current. Nothing was changed.")
         return 1
     settings = read_settings(copy)
@@ -1285,7 +1285,7 @@ def main() -> int:
     installed = {entry["name"]: entry for entry in manifest.get("skills", [])}
     # Published skills the person asked to have removed. An update does not bring one back.
     removed = {name for name in manifest.get("removed", []) if isinstance(name, str)}
-    # The plugin carries the published skills: the copy holds none of them.
+    # The plugin carries the published skills: the instance holds none of them.
     sources = Plugin(copy, settings, str(manifest["plugin"].get("source") or DEFAULT_SOURCES[0]))
     result: dict = {"updates": "on" if updates_on else "off"}
     code = 0
@@ -1358,7 +1358,7 @@ def main() -> int:
             elif copy_entry(name)[2] is not None:
                 result["refused"] = {name: f"{name}{COPY_ENDING}, the person's own copy of it, is used in its place; drop that first"}
                 code = 5
-            else:  # only the list changes: a folder by this name in the copy is not Centered's
+            else:  # only the list changes: a folder by this name in the instance is not Centered's
                 del installed[name]
                 removed.add(name)
                 save_manifest()
@@ -1373,9 +1373,9 @@ def main() -> int:
             if existing is not None:
                 result["already_copied"] = [own]
             elif entry is None or entry["type"] not in PUBLISHED_TYPES:
-                reason = "it is not a published skill in this copy"
+                reason = "it is not a published skill in this instance"
             elif name in KEPT_AS_PUBLISHED:
-                reason = ("it keeps this copy private and in step, so it is only ever used as published; "
+                reason = ("it keeps this instance private and in step, so it is only ever used as published; "
                           "a change to it can be described and offered, never run from a copy")
             elif own in installed or (copy / "skills" / own).exists():
                 reason = f"a skill named {own} is already here, and it is not a copy of {name}"
@@ -1585,7 +1585,7 @@ def main() -> int:
                     if reason is None and not plugins_page(name).is_file():
                         reason = "the plugin as installed here does not carry its instructions"
                         say(f"The plugin as installed here does not carry the instructions for {name}, so "
-                            f"{name} cannot be added in this copy yet. Nothing was changed.")
+                            f"{name} cannot be added in this instance yet. Nothing was changed.")
                     if reason:
                         result["refused"] = {name: reason}
                         code = 5
@@ -1616,8 +1616,8 @@ def main() -> int:
                     manifest["plugin"]["version"] = given["version"]
                     settled = True
 
-            # A skill listed both as installed and as removed, which can happen when a
-            # copy is used from two places: it stays on the list where the plugin carries it.
+            # A skill listed both as installed and as removed, which can happen when an
+            # instance is used from two places: it stays on the list where the plugin carries it.
             for name in sorted(removed & set(installed)):
                 if not apply:
                     continue
@@ -1647,7 +1647,7 @@ def main() -> int:
                         updated.append(change)
             dropped = [e.pop("held") for e in installed.values() if "held" in e]
 
-            # Skills published since this copy last looked, when no particular skill
+            # Skills published since this instance last looked, when no particular skill
             # was asked for. One the person had removed stays away.
             if not args.names:
                 for name, offered in sorted(available.items()):
@@ -1705,7 +1705,7 @@ def main() -> int:
                     continue
                 folder = copy / "skills" / own
                 if not folder.is_dir():
-                    if apply:  # removed in another place the copy is used from
+                    if apply:  # removed in another place the instance is used from
                         del installed[own]
                         settled = True
                     continue
@@ -1789,7 +1789,7 @@ def main() -> int:
             if apply and refused:
                 result["refused"] = refused
         if args.action == "update" and code in (0, 3):
-            keep_commands()  # also where nothing else changed: a copy made before commands were written
+            keep_commands()  # also where nothing else changed: an instance made before commands were written
         elif args.action == "check" and code in (0, 3):
             out_of_step = what_changed(write_commands(copy, manifest, change=False))
             if out_of_step.get("written") or out_of_step.get("removed"):

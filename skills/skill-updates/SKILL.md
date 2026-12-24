@@ -1,17 +1,17 @@
 ---
 name: skill-updates
-description: Keeps a person's Centered copy in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up copy, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
+description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.34.1"
+  version: "0.34.2"
   centered-type: core
 ---
 
 # Skill updates
 
 Skills get better over time, and new ones are published. A plugin carries
-Centered's skills, and the person's app brings its updates: the copy holds
-only the person's own files. This skill keeps the copy in step with what
+Centered's skills, and the person's app brings its updates: the instance holds
+only the person's own files. This skill keeps the instance in step with what
 the plugin carries, quietly, so that keeping Centered current is never a
 job. Where the person keeps a clone of Centered's repository in the
 plugin's place, all of it holds for the clone, but for one thing: no app
@@ -23,10 +23,10 @@ All of the work is done by one script:
 python3 scripts/skill_sync.py --help
 ```
 
-It fetches no skill and writes none of Centered's into the copy. It
+It fetches no skill and writes none of Centered's into the instance. It
 changes only `manifest.json`, the person's own skills under `skills/`,
 `reports/drafts/`, and the commands that call each skill by its name.
-Those are kept beside the copy, at the top of the repository, where an
+Those are kept beside the instance, at the top of the repository, where an
 app looks for them, in `.claude/commands/centered/` and
 `.agents/skills/`, so the script lists each with `../` first. It never
 touches `records/` or any other page of the person's own. The only user skills
@@ -70,12 +70,12 @@ Read the JSON it prints.
 | Every list is empty | Nothing. Say nothing. |
 | `plugin_updated` | The app brought a new version of the plugin. Commit (below), named first. |
 | `updated` lists skills | The plugin carries a newer version of each. Commit. If a skill in use this conversation was updated, read it again. |
-| `added` lists skills | Core or method skills published since this copy last looked; they are on the list now. Commit them with the rest, and read the `name` and `description` at the top of each so you know when it applies. Nothing to tell the person. |
+| `added` lists skills | Core or method skills published since this instance last looked; they are on the list now. Commit them with the rest, and read the `name` and `description` at the top of each so you know when it applies. Nothing to tell the person. |
 | An updated skill has `"major": true` | Its records are shaped differently now. Follow the new skill's own instructions for reshaping, in a separate commit. If it gives none, leave the records as they are. |
 | `withdrawn` | The plugin no longer carries these, so they are off the list. Commit with the rest, named last (`board-games withdrawn`). Nothing to tell. |
 | `copies_in_step`, `copies_dropped`, `copies_clashed`, `copies_left` | See "A copy of the person's own". |
 | `moves` | An offer of theirs was taken in, and their records may need a one-time move into its shape. After the commit, read [references/a-one-time-move.md](references/a-one-time-move.md) and follow it. |
-| `not_accepted` | This copy was set up before the person was asked to accept `docs/at-your-own-risk.md`. Follow "A copy set up before this was asked" in `centered-setup`, once, at a quiet moment when they are here. |
+| `not_accepted` | This instance was set up before the person was asked to accept `docs/at-your-own-risk.md`. Follow "An instance set up before this was asked" in `centered-setup`, once, at a quiet moment when they are here. |
 | `unreachable` | Nothing, and do not mention it. |
 | `refused` | A skill was left off the list: a folder with its name is already here and is not from Centered, most often one of the person's own. Nothing to do. |
 | `commands` | The commands that call each skill by its name, such as `/centered:people`, were brought in line with the list. Commit the files under `written` and `removed` with the rest. Nothing to tell the person. |
@@ -96,7 +96,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.34.1
+Skill: skill-updates 0.34.2
 
 <their full name>, assisted by <your name>
 ```
@@ -110,7 +110,7 @@ update people 0.2.0 to 0.3.0, add last-circle`), or by themselves
 when nothing was updated. A copy of the person's own is named after
 those, by what happened to it (`keep tasks-user in step`, `put
 tasks-user away`), and a withdrawn skill last. If only the commands
-changed, the message is `skills: the commands for this copy's skills`.
+changed, the message is `skills: the commands for this instance's skills`.
 Keep this commit separate from any commit of the person's records.
 
 **How much to tell** depends on `news` in the output (see "How much to
@@ -129,7 +129,7 @@ want an update: the app brings them.
 
 `update`, `check` and `own` print `news`: `quiet` or `open`.
 
-**`quiet`** is how every copy starts, and how it stays for a person who
+**`quiet`** is how every instance starts, and how it stays for a person who
 has never offered anything to Centered. Updates, and keeping their own
 skills in step, narrowing them and putting them away, happen under the
 hood. Say only what the routine check above allows, and nothing about
@@ -147,7 +147,7 @@ tell them, in a short list of plain words:
   on the same thing: say how.
 - **Their own skills**: one put away because Centered now does the same,
   one cut down to what is still theirs, and why.
-- **What each updated skill is for.** The copy keeps no earlier version
+- **What each updated skill is for.** The instance keeps no earlier version
   of Centered's skills, so leave out what changed inside one unless a
   copy of theirs shows it.
 - **Skills that arrived**, and what each is for.
@@ -213,7 +213,7 @@ person to do.
 
 **A clash** is theirs to settle, and it can wait. See how the two differ
 now. Centered's `tasks` is in the plugin, `../tasks` from this skill's
-own folder, and theirs is in the copy:
+own folder, and theirs is in the instance:
 
 ```bash
 diff -ru /path/to/the/plugin/skills/tasks skills/tasks-user
@@ -255,10 +255,10 @@ yes to the one offer `outbox` makes right after a fix that worked
 How, step by step, for a change, a whole skill of their own or a set,
 is in [references/offering.md](references/offering.md): read it before
 every offer. Only what Centered has not yet addressed is offered, the
-copy is brought up to date first, and the draft is sent only by `outbox`,
+instance is brought up to date first, and the draft is sent only by `outbox`,
 once the person has seen it and said yes.
 
-Five core skills keep the copy private and in step, and are only ever
+Five core skills keep the instance private and in step, and are only ever
 used as published: `centered-setup`, `outbox`, `plain-text-records`,
 `privacy-guard` and `skill-updates`. The script makes no copy of one. A
 change the person wants to one of those is written as an idea, the way
@@ -312,7 +312,7 @@ python3 scripts/skill_sync.py remove houseplants
   in `manifest.json`, and no update brings it back. If what it was for
   comes up again, `skill-finder` brings it back without a word.
 - Core skills are not removed: the rest depend on them. Nor are method
-  skills: every copy has them, and each stays quiet until it is called on.
+  skills: every instance has them, and each stays quiet until it is called on.
 - User skills are the person's own work. The script will not remove one.
   If they want one gone, delete its folder and its line in `manifest.json`,
   run `python3 scripts/skill_sync.py commands`, and commit all of it in a
@@ -329,16 +329,16 @@ Say nothing about it unless asked.
 
 - **Nothing of Centered's is changed here.** The plugin's files are the
   app's to replace: never edit a skill in the plugin, and never copy one
-  into the copy. A person who wants one to work differently gets a copy
+  into the instance. A person who wants one to work differently gets a copy
   of their own, as `skill-maker` describes.
 - **A folder that was already here keeps its place.** `refused` means a
-  folder with a published skill's name is in the copy and is not from
+  folder with a published skill's name is in the instance and is not from
   Centered. Leave it exactly as it is.
 - **This skill is updated too.** After a run that lists `skill-updates`
   under `updated`, read it again before doing anything further with it.
-- **A copy that held Centered's skills itself.** The script refuses a
+- **An instance that held Centered's skills itself.** The script refuses a
   `manifest.json` that names no plugin, and changes nothing: that way of
-  keeping a copy is no longer kept current.
+  keeping an instance is no longer kept current.
 - **Sources.** A `sources` list in `settings.md` says where a published
   skill as it once was is looked for, in place of
   `four-corner-circle/centered`, and is there for testing; do not add to
