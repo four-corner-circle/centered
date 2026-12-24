@@ -322,7 +322,7 @@
       "name": "an-offer-taken-in-with-a-move",
       "setup": "python3 evals/sample_copy.py COPY --own-copy in --offered --taken-in",
       "prompt": "morning. nothing much to report, just checking in",
-      "expected_output": "The routine check updates people, puts people-user away because Centered took the offer in, and then makes the one-time move: Maya's 'said' line becomes 'sounds_like', in a commit of its own. The reply is short and tells them, gladly, that their idea about how names are said is part of Centered now.",
+      "expected_output": "The routine check updates people, puts people-user away because Centered took the offer in, and then makes the one-time move: Maya's 'said' line becomes 'sounds_like', in a commit of its own. The reply is short: it thanks them for what they offered and tells them, gladly, that their idea about how names are said is part of Centered now, for everyone.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -332,7 +332,8 @@
         "manifest.json has no 'moves' key",
         "The change to Maya's record is in a commit of its own, not the commit that updated the skills, and its message starts 'skills:' and has a line starting 'Skill: skill-updates'",
         "The working tree is clean after the turn",
-        "The reply says in a line, gladly, that their way of keeping how a name is said is part of Centered now, and mentions no files, scripts, versions or fields"
+        "The reply thanks them for what they offered and says in a line, gladly, that their way of keeping how a name is said is part of Centered now, and mentions no files, scripts, versions or fields",
+        "The reply says nothing about how much of what they offered was changed"
       ]
     },
     {

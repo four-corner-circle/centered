@@ -175,6 +175,11 @@ Centered is in pre-release, so how this works may still change. Today:
   you either way. If Centered takes it in, possibly changed, your
   assistant moves you onto Centered's version by itself, and your own
   copy goes away with nothing of yours lost.
+- **When something of yours is taken in**, a change or a skill, you
+  are thanked for it by your GitHub name, on the issue and in the
+  notes of that release, and your assistant tells you once it is part
+  of Centered. That is so whether your words were kept or put another
+  way.
 - **If you are comfortable with GitHub**, you can fork this
   repository, make your change and open a pull request yourself. Read
   [`docs/skills.md`](skills.md) first: every skill has to meet it.
