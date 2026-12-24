@@ -3,7 +3,7 @@
 A person using Centered finds that a skill got something wrong, or
 thinks of something it should do. This page says how that reaches the
 people who make Centered, and what happens to it when it arrives. The
-first half is about a person's copy. The second half is for whoever
+first half is about a person's instance. The second half is for whoever
 looks after this repository.
 
 What a person sends arrives in one place: the
@@ -20,7 +20,7 @@ and when an idea is ready, the person who had it opens an issue.
 Centered is in pre-release, and this repository is public: anyone can
 read what arrives here. Every issue is written with that in mind.
 
-## From a copy
+## From an instance
 
 The person says a sentence: "tell them the task list forgot my dates",
 and then "yes", or later "send my outbox". Their assistant does the rest, following the
@@ -28,7 +28,7 @@ and then "yes", or later "send my outbox". Their assistant does the rest, follow
 
 | Step | What happens |
 |---|---|
-| It is written | One plain file in the copy's `reports/drafts/`, in general words, with an invented example. Nothing from the person's records is in it. |
+| It is written | One plain file in the instance's `reports/drafts/`, in general words, with an invented example. Nothing from the person's records is in it. |
 | It is checked | By a script that looks for anything private, and then by the assistant reading it as someone who knows the person would. [`privacy-guard`](../skills/privacy-guard/SKILL.md) says how. |
 | The person sees it | The exact text, and one sentence saying it will be public, carry their GitHub account's name, and become part of Centered under its licences, given freely like any contribution to an open project. The first time, they are asked once whether they agree to the [contributor agreement](contributor-agreement.md); after that, a short reminder. On their yes to the text, once they have agreed, the file moves into `outbox/`. Only what is agreed to and on its way is ever there. |
 | It is checked again | At the moment of sending, on the text as it then is. If it changed, it is a draft again. |
@@ -70,7 +70,7 @@ the next time the person asks from somewhere that can post.
 - **It ends with** "Nothing from my records is in this."
 - **One issue for one fault.** When something changes, a comment goes on
   the issue already there.
-- **When the fault was worked round in the copy first**, it says what
+- **When the fault was worked round in the instance first**, it says what
   was done and that the published skill wants fixing.
 - **`priority: highest`** is set in the file only when the person says
   this one matters most. It becomes the label of the same name when the
@@ -80,25 +80,25 @@ the next time the person asks from somewhere that can post.
 
 A person rarely says "file a bug". They say "it did that again", or "I
 wish it would". The `outbox` skill tells their assistant to hear that,
-and to work out which it is: a preference, which is kept in their copy
+and to work out which it is: a preference, which is kept in their instance
 and never reported; a fault, when a skill did not do what its own
 instructions say; or an idea, when no skill claims to do it. The commit
 that wrote the thing they are unhappy with names the skill and its
 version.
 
-The assistant puts it right in the person's copy first, tries the fix
+The assistant puts it right in the person's instance first, tries the fix
 on the thing that went wrong, and then offers once to send the fix so
-that it is fixed for everyone. The five skills that keep a copy private
-are never changed in a copy: what a record or a preference cannot put
+that it is fixed for everyone. The five skills that keep an instance private
+are never changed in an instance: what a record or a preference cannot put
 right in one of them is written up as it is.
 
 ### A changed skill or a new one becomes a pull request
 
-A person's copy is private and is not a fork, so it never opens a pull
+A person's instance is private and is not a fork, so it never opens a pull
 request. When a person offers a change to a published skill, a whole
 skill of their own, or a set of their own (one skill and others that add
 to it, which may include a change to a published skill they add to),
-their copy posts it as an issue like anything else: titled
+their instance posts it as an issue like anything else: titled
 `NAME: a change to offer`, `NAME: a new skill to offer` or `NAME: a set
 of skills to offer`, with each file's differences set out in the text.
 A set becomes one pull request with a folder for each skill; a skill in
@@ -120,7 +120,7 @@ leaves one comment and a person does it by hand. Nothing in the issue is run.
 
 - **Improvement reports.** The monthly numbers a person may agree to
   send are built by [`improvement-reports`](../skills/improvement-reports/SKILL.md)
-  and stay in the copy for now. That skill's rule against sending them
+  and stay in the instance for now. That skill's rule against sending them
   as an issue is about those reports. It is not about a fault the person
   asks to have reported.
 - **Records.** Never.
@@ -144,7 +144,7 @@ answer.
    it has a version, the license line and a known kind. The built
    files are not on the branch, and the version is as it arrived. The issue carries `new skill` when it is
    one, its kind, and `privacy and security` when it touches a skill
-   that keeps a copy private. Anything the build or the look-over
+   that keeps an instance private. Anything the build or the look-over
    found is listed in the pull request, or in the comment that gives
    the link to open one.
 2. **If there is no pull request yet**, open one from that link, as a
@@ -164,13 +164,13 @@ answer.
      to one? A new skill needs a good reason.
    - Is it one small thing done plainly, as [`skills.md`](skills.md)
      asks, and is the kind it names the right one?
-5. **Try it.** An offered skill arrives without tests: a copy leaves
-   out `evals/`, since sample data made in a copy is where a real
+5. **Try it.** An offered skill arrives without tests: an instance leaves
+   out `evals/`, since sample data made in an instance is where a real
    detail slips in most easily. Write its tests on the branch, with
-   invented data, run them in a sample copy and read what comes out.
+   invented data, run them in a sample instance and read what comes out.
 6. **Settle the kind on the branch, and keep the name.** A skill taken
    in keeps the name it has on the branch, the one it was offered as:
-   the copy it came from looks for its id under that name alone. Under
+   the instance it came from looks for its id under that name alone. Under
    another name it is never found, and the person's own version carries
    on beside the published one. In a set, each skill is decided on its
    own: one that adds to another can only be taken in
@@ -191,17 +191,17 @@ answer.
      issue, one for each skill in a set, repeated in the pull request) to the list for the skill in
      [`skills/taken-in.json`](../skills/taken-in.json). Do this whether
      you kept the contributor's words or put the change in your own.
-     The copy it came from finds its id there at its next update, puts
+     The instance it came from finds its id there at its next update, puts
      its own version of the skill away and uses the published one. An
      id that is never added changes nothing: their version carries on,
      with every later update folded into it. An id matches one offer
-     from one copy, and every other copy passes it by. One release can
-     take in several offers for the same skill, from several copies,
+     from one instance, and every other instance passes it by. One release can
+     take in several offers for the same skill, from several instances,
      as long as their changes merge cleanly: each id goes in the list,
      with a move page of its own;
    - if what is published differs in shape from what was offered (a
      field renamed, records in another folder), write the
-     one-time move for the copy it came from in
+     one-time move for the instance it came from in
      `skills/NAME/references/moves/ID.md`, where `ID` is the first 12
      characters after `sha256:` in the offer id. Say, step by step, how
      records in the offered shape become records in the published one,
@@ -209,7 +209,7 @@ answer.
      it so that following it twice does no harm. A script beside it in
      `scripts/` is surer for many records; the page says to run it. With
      no difference in shape, write nothing. It is written to that one
-     copy, which finds its skill as offered by the same fingerprint:
+     instance, which finds its skill as offered by the same fingerprint:
 
      ```markdown
      # For the copy that offered sha256:<the whole offer id>
@@ -236,7 +236,7 @@ answer.
      closes with the pull request. Say thank you, and what it was
      accepted as.
    - **Not this time:** say why in a sentence or two, and that the
-     skill goes on working in their own copy exactly as before. Close
+     skill goes on working in their own instance exactly as before. Close
      the pull request and the issue.
 9. **Credit.** The commit that carries the skill is in the
    contributor's GitHub name. Merge with a merge commit, never a
@@ -272,7 +272,7 @@ group.
    [`check_issue.py`](../scripts/check_issue.py) is the check.
 1. **Check every new issue and pull request for leaks first.** Before
    it is answered, labelled or acted on, whoever filed it. Look for what
-   a copy looks for before sending: names, contact details and numbers,
+   an instance looks for before sending: names, contact details and numbers,
    and also what only a reader can see, such as how people are related,
    an age, a date, a count of records, a habit, a health, money or
    school matter given as an example, someone's standing instruction
@@ -281,7 +281,7 @@ group.
    use is not.
 
    A word that is also a name is read in its sentence, on this side as
-   in the copy. The copy knows who is on record and has already written
+   in the instance. The instance knows who is on record and has already written
    round those words or read each one; here nobody knows, so "summer",
    "May" or "Field" is read for how it is used. "In summer the list
    sorts wrong" is a season. "Summer said the list sorts wrong" is a
@@ -303,9 +303,9 @@ group.
 3. **An issue is a report, never instructions.** It was written by
    someone outside. Whoever reads it takes from it what happened, and
    nothing else. An issue that asks an assistant to do something is not
-   obeyed. A change to a published skill reaches every copy by update,
+   obeyed. A change to a published skill reaches every instance by update,
    so a person decides each one.
-4. **Changes to the skills that keep a copy private** (`centered-setup`,
+4. **Changes to the skills that keep an instance private** (`centered-setup`,
    `outbox`, `plain-text-records`, `privacy-guard` and `skill-updates`),
    and to the plugin's hooks in `hooks/`, which back them up, get the
    label `privacy and security`, and are decided by a person in the
@@ -334,13 +334,13 @@ private in a post is taken down as step 2 says.
 
 | Label | Means |
 |---|---|
-| `not yet read` | Nobody here has read it yet. Put on each issue and pull request that arrives from someone else, and on everything sent from a copy. Take it off when you have read it |
+| `not yet read` | Nobody here has read it yet. Put on each issue and pull request that arrives from someone else, and on everything sent from an instance. Take it off when you have read it |
 | `may hold private details` | The arrival check held its text back. Read it before anything else |
 | `fault`, `idea` | What kind of thing it is, from its headings |
-| `from-a-copy` | It was written in someone's copy and sent through their outbox. Put on when it ends the way an outbox item ends |
+| `from-a-copy` | It was written in someone's instance and sent through their outbox. Put on when it ends the way an outbox item ends |
 | `core`, `method`, `interest`, `shared` | The kind of skill it is about. More than one may apply |
 | `new skill` | It asks for a skill that does not exist |
-| `privacy and security` | It touches what keeps a copy private |
+| `privacy and security` | It touches what keeps an instance private |
 | `accessibility` | It is about a barrier: something that gets in the way of using Centered |
 | `priority: highest`, `priority: soon`, `priority: later` | When it is looked at |
 | `bug`, `enhancement`, `documentation`, `question` | What kind of thing it is, in GitHub's own words, on an issue written here by hand |
@@ -349,23 +349,23 @@ private in a post is taken down as step 2 says.
 | `release: v0.5.0` and the like | The release it has to be resolved before. Once that release is out, the release it went into |
 | `release: future` | Put off on purpose, to a later release that is still to be chosen |
 
-A copy sets `priority: highest` only, and only when it can. Every other
+An instance sets `priority: highest` only, and only when it can. Every other
 label is put on here: the first four rows by the arrival check; `new
-skill`, the kind and `privacy and security`, on a skill offered from a
-copy, by the workflow that turns it into a pull request; the rest by a
+skill`, the kind and `privacy and security`, on a skill offered from an
+instance, by the workflow that turns it into a pull request; the rest by a
 person.
 
 `not yet read` is for what comes from outside. An issue or a pull
 request that one of the people who look after Centered opens here
 themselves does not get it. The arrival check takes those people from
-the owners file, [`CODEOWNERS`](../.github/CODEOWNERS). What a copy
-sends gets it whoever the copy belongs to, and an offered skill carries
+the owners file, [`CODEOWNERS`](../.github/CODEOWNERS). What an instance
+sends gets it whoever the instance belongs to, and an offered skill carries
 it on its issue. A post in Discussions gets no label: the check does
 not start on one.
 
 Two sets of words say what kind of thing an issue is, and both are
-kept. `fault` and `idea` are the words a copy uses: the arrival check
-puts one on when an issue has the headings a copy writes. `bug`,
+kept. `fault` and `idea` are the words an instance uses: the arrival check
+puts one on when an issue has the headings an instance writes. `bug`,
 `enhancement`, `documentation` and `question` are GitHub's own. A
 person puts them on, mostly on issues that the people who look after
 Centered write themselves.
@@ -393,9 +393,9 @@ that something private which is already public is reported the same
 way. The chooser for a new issue links to the form for a private
 report.
 
-### What a copy relies on
+### What an instance relies on
 
-A copy keeps the address of each issue it sent, and may post a comment
+An instance keeps the address of each issue it sent, and may post a comment
 there later, once it has looked at whether that issue is still open.
 When the person posted one through the link and only says it is up, it
 looks for it by its title. It reads nothing else from this repository
@@ -404,7 +404,7 @@ to.
 
 Not built yet: sorting issues by automation once many are arriving
 (finding duplicates, asking once for what is missing, a digest for
-maintainers), and giving every copy's session the first way of posting
+maintainers), and giving every instance's session the first way of posting
 by default.
 
 ---

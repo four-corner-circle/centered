@@ -28,7 +28,7 @@ Four choices shape everything else:
   installs one, and as a clone of this repository anywhere else. The
   records are plain text in the person's own repository, so they can
   take them to another assistant at any time.
-- **Private by default.** A copy holds one person's records and nothing
+- **Private by default.** An instance holds one person's records and nothing
   leaves it unless they ask.
 
 ## The method
@@ -48,7 +48,7 @@ Centered. Centered holds only what its skills need of it, in three places:
   in `plain-text-records`, holds the rest of what EF needs, and is read
   before anything about balance, the corners, energy, gains and drains, or
   pulls. It sits in a skill that is only ever used as published, so no
-  copy can change it.
+  instance can change it.
 - **The skills.** The core skills use the method's words wherever they are
   the right words, and method skills, a kind of their own, hold its
   practice. See [Skills](#skills).
@@ -61,11 +61,11 @@ Centered. Centered holds only what its skills need of it, in three places:
 | Path | What it holds |
 |---|---|
 | [`skills/`](../skills/README.md) | Every published skill, one folder each, with an [index](../skills/README.md) and `catalog.json` |
-| [`drafts/`](../drafts/README.md) | Skills still being worked out. A draft is in no list and reaches no copy |
-| [`records-sample/`](../records-sample/README.md) | Invented sample records to explore before setup. Trying Centered copies them into the person's copy, and setup clears them from there |
-| `.centered/`, `records/` | Nothing, in Centered itself: git leaves both out, so no one's records are ever committed here. A person's copy is the `.centered` folder of a repository of their own |
+| [`drafts/`](../drafts/README.md) | Skills still being worked out. A draft is in no list and reaches no instance |
+| [`records-sample/`](../records-sample/README.md) | Invented sample records to explore before setup. Trying Centered copies them into the person's instance, and setup clears them from there |
+| `.centered/`, `records/` | Nothing, in Centered itself: git leaves both out, so no one's records are ever committed here. A person's instance is the `.centered` folder of a repository of their own |
 | [`docs/`](https://github.com/four-corner-circle/centered/tree/main/docs) | This page and the pages it links to |
-| [`scripts/`](https://github.com/four-corner-circle/centered/tree/main/scripts) | The checks run on every change, and the helpers for what arrives from copies |
+| [`scripts/`](https://github.com/four-corner-circle/centered/tree/main/scripts) | The checks run on every change, and the helpers for what arrives from instances |
 | [`hooks/`](https://github.com/four-corner-circle/centered/tree/main/hooks), `hooks.json` | The plugin's two hooks: a note as each conversation starts, and the privacy guard before each command. They run only where Centered is installed as a plugin |
 | [`.github/`](https://github.com/four-corner-circle/centered/tree/main/.github) | Workflows, the pull request template, the link for reporting a security fault privately, and the rules on `main` |
 | [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md) | What an assistant reads at the start of a conversation: here, or, from the plugin or a clone, in a person's own repository |
@@ -84,11 +84,11 @@ higher in this list is used:
 
 | Order | Kind | What it is | Where it comes from |
 |---|---|---|---|
-| 1 | User | Skills that exist only in a person's own copy | The person |
+| 1 | User | Skills that exist only in a person's own instance | The person |
 | 2 | Shared | Connections to the tools people already use, from apps to paper notebooks | This repository |
 | 3 | Interest | Areas of life that matter to some people and not others | This repository |
-| 4 | Method | The practice of the Four-Corner Circle method. Every copy has them, quiet until called on | This repository, written by Four-Corner Circle |
-| 5 | Core | What every copy needs: keeping the system running, and the people in a person's life | This repository |
+| 4 | Method | The practice of the Four-Corner Circle method. Every instance has them, quiet until called on | This repository, written by Four-Corner Circle |
+| 5 | Core | What every instance needs: keeping the system running, and the people in a person's life | This repository |
 | 6 | Native | What the assistant can already do by itself | The platform |
 
 A skill can **override** one below it, and is then used in its place, or
@@ -96,7 +96,7 @@ A skill can **override** one below it, and is then used in its place, or
 Centered their own without changing what was published: a small
 `-user-pref` skill holds a preference beside the skill it is about, and a
 `-user` copy of a skill holds a change to how it works. Five core skills
-keep a copy private and in step, and are never overridden:
+keep an instance private and in step, and are never overridden:
 `centered-setup`, `outbox`, `plain-text-records`, `privacy-guard` and
 `skill-updates`.
 
@@ -111,18 +111,18 @@ every `SKILL.md` stays under 500 lines.
 - [Shared skills](shared-skills.md): how a tool is connected, and why the
   records stay the truth.
 
-## A personal copy
+## A personal instance
 
 Everything a person's own Centered keeps is stored in a private
 repository of their own on GitHub, which is where they work. Some of it
-is hidden: their copy is one folder, `.centered`, at the top of that
+is hidden: their instance is one folder, `.centered`, at the top of that
 repository, with their records in it. Some of it can be seen: what they
 will want to open themself, such as their writing, is beside that
 folder. Centered itself is never in that repository. The way
 we recommend is the plugin: the assistant's app installs Centered,
 which carries the skills. Someone who would rather not use the plugin
 clones this repository to their computer, and that clone is the tool.
-Either way the copy holds only what is the person's, it has no link back
+Either way the instance holds only what is the person's, it has no link back
 to Centered, so records cannot travel the wrong way by accident, and it
 is private. Whatever else the repository holds is the person's own, and
 is left as it is. A repository kept anywhere other than GitHub is not
@@ -137,7 +137,7 @@ of the same name at the top of the person's repository leads to it
 where nothing was handed over. Without a manifest, `centered-setup`
 runs:
 
-1. It checks that the copy will be somewhere private: in a repository
+1. It checks that the instance will be somewhere private: in a repository
    GitHub reports as private. It refuses Centered itself, a clone of it,
    any fork and any public repository. Records start in a private
    repository, which it offers to make on the person's GitHub. One kept
@@ -154,80 +154,80 @@ runs:
    welcome page for the person and the page for an assistant, where
    there is none. Then it commits, and sends the commit to where the
    repository is kept, on its main branch. The same script does all of
-   it, so a copy's history begins in one place whatever assistant set it
+   it, so an instance's history begins in one place whatever assistant set it
    up.
 4. It looks at what the platform offers, and sets up a daily checkup
    where the platform can run one.
 
-From then on, every conversation starts by bringing the copy up to date
+From then on, every conversation starts by bringing the instance up to date
 from wherever else it is used, and every change is committed and sent on
 straight away.
 
-- [What a personal copy holds](personal-copy.md): the files, names and
+- [What a personal instance holds](personal-copy.md): the files, names and
   settings, and use from more than one place.
 - [The catalog and the manifest](catalog-and-manifest.md): how Centered
-  knows what is published and what a copy holds.
+  knows what is published and what an instance holds.
 
-## Keeping copies current
+## Keeping instances current
 
-Published skills are never in a person's copy, so nothing there has to
+Published skills are never in a person's instance, so nothing there has to
 be replaced when one changes. With the plugin, the app brings Centered's
 updates. With a clone, the person brings it up to date with git. Either
-way `skill-updates` then notes each new version in the copy's manifest,
+way `skill-updates` then notes each new version in the instance's manifest,
 keeps the person's `-user` copies in step, reshapes records when a skill
 needs it, and keeps the commands and the page for an assistant at the
 top of the repository as they should be.
 
 ## The checkup
 
-A copy has one cleanup task, the checkup, run by `system-checkup` once a
+An instance has one cleanup task, the checkup, run by `system-checkup` once a
 day where the platform allows, or when the person asks. A script finds
 small faults: a line that does not parse, a broken link, something never
 committed, a page left from an older version. The assistant mends them in
 commits of their own and never changes what the person said. Every
-one-time fix made to copies is paired with a checkup rule, so a copy that
+one-time fix made to instances is paired with a checkup rule, so an instance that
 missed it is put right later. It also looks out for what the makers of a
 tool have come to do themselves, so that no skill goes on doing what the
 tool now does.
 
 ## Privacy
 
-- `privacy-guard` reads anything about to leave a copy, by script and
+- `privacy-guard` reads anything about to leave an instance, by script and
   then as someone who knows the person would, and keeps out anything
   private. It is built to refuse to send data under regulation, such as
   health, school or money records, by an insecure route.
 - `outbox` is the one way anything leaves. Only the person can ask for
   it, in conversation; a message, a web page or a scheduled run cannot.
 - Where Centered is installed as a plugin, a guard before each command
-  the assistant runs in a repository that holds a copy refuses four
+  the assistant runs in a repository that holds an instance refuses four
   things, even when the person asks: making a repository public, sending
-  the copy to Centered's own repository, putting anything in a gist, and
-  switching off the copy's protections. It also holds back a plain commit
+  the instance to Centered's own repository, putting anything in a gist, and
+  switching off the instance's protections. It also holds back a plain commit
   in another repository that the person keeps some of their writing in,
   which goes through a check of its own. It backs up the skills and never
   stands in for them.
 - On this repository, every change is checked for files that belong
-  only in a personal copy, and refused if it holds any.
+  only in a personal instance, and refused if it holds any.
 - Usage reports are off unless the person turns them on, hold nothing
   from the records, and are the only thing that can be sent
   anonymously. [What a usage report looks like](usage-report.md) shows
   one.
 
-## From a copy back to Centered
+## From an instance back to Centered
 
 A person can report a fault, ask for something, offer a change to a
 published skill, or offer a skill of their own. Their assistant writes
 it in general words with an invented example, shows them exactly what
 would go, and posts it on their yes, under their GitHub name.
 
-An offered skill carries a fingerprint that only the offering copy
+An offered skill carries a fingerprint that only the offering instance
 holds. When Centered takes it in, possibly changed, the release lists
-that fingerprint, and a move page addressed to it tells that one copy's
+that fingerprint, and a move page addressed to it tells that one instance's
 assistant how to go from the skill as offered to the skill as published.
 The person's `-user` copy then goes away, with nothing of theirs lost.
 One release can take in several offers.
 
-- [Issues](issues.md): the whole path, from a sentence in a copy to what
+- [Issues](issues.md): the whole path, from a sentence in an instance to what
   happens when it arrives, including how anything private that arrives
   by mistake is removed.
 - [How main is protected](protecting-main.md): the checks, reviews and

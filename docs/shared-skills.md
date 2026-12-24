@@ -64,7 +64,7 @@ one has not asked for all of it.
 - Each further part is settled when the person first uses or needs it,
   with one light question and a suggested answer.
 - Only the skills for what they actually use are followed.
-- What leaves their copy for the tool is part of what is settled, never
+- What leaves their instance for the tool is part of what is settled, never
   assumed.
 
 ## Inside what is agreed, exactly in step

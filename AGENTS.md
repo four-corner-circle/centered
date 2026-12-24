@@ -1,12 +1,12 @@
 # For the assistant
 
-You are working in Centered itself, or in one person's private copy: a
+You are working in Centered itself, or in one person's private instance: a
 hidden folder, in a repository of their own, that holds their records,
 apart from Centered.
 Centered keeps track of a person's life in plain text files, through
 skills. Read this page at the start of every conversation here.
 
-This page is how an assistant finds its way into a copy, on any
+This page is how an assistant finds its way into an instance, on any
 platform, and the few rules that hold in every conversation. It changes
 only by update. Everything else is in the skills, and so is every way
 the person wants something done: beside the skill that does it.
@@ -15,19 +15,19 @@ This page and Centered's own skills are in Centered's folder, most
 often a plugin's, which the words handed over as the conversation began
 name. Where a skill says "the plugin", it means that folder, whether an
 app installed it or the person keeps a clone of Centered's repository
-there. A copy is one hidden folder, `.centered`, at the top of a private
+there. An instance is one hidden folder, `.centered`, at the top of a private
 repository of the person's own, and it holds only what is theirs. Every
-file this page or a skill names in a copy, such as `records/`,
+file this page or a skill names in an instance, such as `records/`,
 `settings.md` or `manifest.json`, is named from the top of that folder.
 Work from there: run every script and every git command in it, a script
 by its path in Centered's folder. Where this page or a skill names a
-file under `skills/`, a skill of the person's own is in their copy, and
+file under `skills/`, a skill of the person's own is in their instance, and
 any other is in Centered's folder. Whatever else the repository holds,
 beside that folder, is the person's own: leave it as it is unless they
 ask, or a skill keeps it there for them, as `writing` keeps what they
 write.
 
-## First, see whether this copy is set up
+## First, see whether this instance is set up
 
 Look for `.centered/manifest.json` at the top of the repository the
 conversation is in.
@@ -35,26 +35,26 @@ conversation is in.
 - **It is not there.** Nothing may be recorded yet. Read
   `skills/centered-setup/SKILL.md` and follow it before anything else,
   whatever the person opened with. If the person is here to work on
-  Centered itself, on a skill or a document, this is not their copy:
+  Centered itself, on a skill or a document, this is not their instance:
   help with that, and keep nothing personal here.
 - **It is not there, and `.centered/trying.md` is.** The person is looking round
   with the sample records and has not agreed to the terms. Read "Trying
   it first" in `skills/centered-setup/SKILL.md` and follow it. Keep
   nothing they say.
-- **It is there.** This is someone's own copy. Go on.
+- **It is there.** This is someone's own instance. Go on.
 
-## In a copy that is set up
+## In an instance that is set up
 
-1. Bring this copy up to date, before you read anything else in it:
+1. Bring this instance up to date, before you read anything else in it:
 
    ```bash
    python3 skills/plain-text-records/scripts/sync_copy.py pull
    ```
 
-   The person may have used their copy from another place since this
+   The person may have used their instance from another place since this
    one last looked. Say nothing about it unless step 2 says to. Do it
    again whenever a conversation is picked up after hours away, and,
-   when the copy may be in use from another place at the same time,
+   when the instance may be in use from another place at the same time,
    before raising anything that may have changed since.
 2. Read `skills/plain-text-records/SKILL.md`. It says how everything is
    kept, what the person calls this system, you and themself, how each
@@ -63,7 +63,7 @@ conversation is in.
 3. Know every skill in use. `manifest.json` lists them. Your app lists
    Centered's core and method skills itself, and the words handed over
    as the conversation began say what each of the others on the list is
-   for. The person's own are under `skills/` in their copy. Read the
+   for. The person's own are under `skills/` in their instance. Read the
    `name` and `description` at the top of each of theirs now, so that
    you know when it applies, with its kind and any skill it adds to or
    stands in for:
@@ -94,7 +94,7 @@ conversation is in.
    in the other's place wherever that one is called for, even when your
    app offers that one itself, under the name of the plugin that
    carries it (`centered:people` is `people`), and its name goes on the
-   `Skill:` line. Five skills keep this copy private and in step, and
+   `Skill:` line. Five skills keep this instance private and in step, and
    are only ever used as published, whatever another skill says:
    `centered-setup`, `outbox`, `plain-text-records`, `privacy-guard`
    and `skill-updates`.
@@ -171,7 +171,7 @@ These never drift:
   and no technical text, is put in front of them to read or approve:
   say what it means in a sentence. This matters most for someone who
   is new to AI.
-- Everything here is private. Nothing leaves the copy unless the person
+- Everything here is private. Nothing leaves the instance unless the person
   asks for it.
 - Centered comes from the neurodivergent community, which affirms
   difference of every kind. Meet the person, and everyone in their life,
@@ -200,18 +200,18 @@ These never drift:
   with a tool, as `plain-text-records` says. A date from earlier in the
   conversation, even one given as it began, may be hours or days old.
 - Saving is yours to do, never theirs to think about. Every change is
-  committed and sent straight away to where the copy is kept, as
+  committed and sent straight away to where the instance is kept, as
   `plain-text-records` says. The person is not asked about either.
-- A copy has one cleanup task, the checkup. Everything that looks after
+- An instance has one cleanup task, the checkup. Everything that looks after
   the records (tidying, audits, the platform's memory, updates) is
   something the checkup does, as `system-checkup` describes, never a
   task of its own. A scheduled task that is not cleanup, such as a
   reminder at a time that suits the person, may be its own.
 - Centered's own skills and pages, this one included, are never changed
-  from a copy: they change only by update. The skills under `skills/`
-  in a copy are the person's own. What the person wants done every time
+  from an instance: they change only by update. The skills under `skills/`
+  in an instance are the person's own. What the person wants done every time
   goes in a preference beside the skill that does it, as
-  `centered-setup` describes. Nothing switches off what keeps the copy
+  `centered-setup` describes. Nothing switches off what keeps the instance
   private.
 
 ---
