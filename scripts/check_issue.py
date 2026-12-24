@@ -18,7 +18,9 @@ searched, and never run or obeyed.
 What it looks for in a title and a body, with the same patterns a copy
 uses before it sends anything (skills/privacy-guard/scripts/private_check.py):
 
-    email      an email address, other than Four-Corner Circle's own
+    email      an email address, other than Four-Corner Circle's own. The
+               SSH address of a git remote is not one: the word git in
+               small letters, an at sign and a host, with a path after it.
     number     a run of seven or more digits: a phone, account or identity
                number. A date written 2026-12-15 is not one.
     address    a house number and a street
@@ -36,6 +38,14 @@ When it finds one, with --act:
       or comment is deleted.
     - one comment says so, without repeating what was found
 
+A held text that was a mistake is put back by one of the people the
+owners file names (.github/CODEOWNERS). Their edit of a text that was the
+notice, or of a title that was the held one, says that they have read
+what they saved and that it is fine: the check does not read that edit,
+neither its title nor its text, whatever they hold. Put back by anyone
+else, the text is held again. Every other edit is read as it arrives,
+a new title for a text that is held back included.
+
 A new issue or pull request gets "not yet read" when it arrives from
 someone else, or from anyone's copy. One that a person the owners file
 names (.github/CODEOWNERS) opened here themselves does not. A new issue
@@ -45,7 +55,8 @@ neither.
 
 Prints one JSON object: "kinds" (which kinds were found and how many,
 never the text itself, because this output is public), and "would" or
-"did" (the labels, and whether the text is held back).
+"did" (the labels, whether the text is held back, and "put_back" when it
+was left alone because one of those people put it back).
 
 Exit codes:
     0  looked, and did or listed what was needed
@@ -72,6 +83,12 @@ private_check = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(private_check)
 
 OURS = re.compile(r"@fourcornercircle\.com$", re.IGNORECASE)
+# The SSH address of a git remote begins like an email address and is not one: the word git, an at sign and a
+# host, then a colon and a path, as a host gives it for a clone; or, after "ssh://", the same with a colon or a
+# slash after the host. Only that much of it is set aside before the search for email addresses, and only in
+# small letters. Whatever follows the host has to be there: so a mailbox called git with no path after it, a
+# longer name that ends in git, and an address written where the host should be are still read as addresses.
+SSH_REMOTE = re.compile(r"(?<![\w.%+-])git@[A-Za-z0-9.-]+(?=:[\w~./-])|(?<=ssh://)git@[A-Za-z0-9.-]+(?=[:/])")
 ISO_DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 STREET = re.compile(
     r"\b\d{1,5}[A-Za-z]?,? (?:[A-Z][A-Za-z'.-]+ ){1,3}"
@@ -105,7 +122,7 @@ def kinds(text: str | None) -> dict[str, int]:
     """Which kinds of private detail a text seems to hold, and how many of each."""
     text = OFFER_ID.sub(" ", text or "")
     found = {
-        "email": len([m for m in private_check.EMAIL.findall(text) if not OURS.search(m)]),
+        "email": len([m for m in private_check.EMAIL.findall(SSH_REMOTE.sub(" ", text)) if not OURS.search(m)]),
         "number": len(private_check.NUMBER.findall(ISO_DATE.sub(" ", text))),
         "address": len(STREET.findall(text)),
     }
@@ -119,6 +136,24 @@ def keepers() -> set[str]:
     except (OSError, ValueError):  # not there, or not text: then nobody is named
         return set()
     return {name.lower() for line in lines for name in NAMED.findall(line.split("#", 1)[0])}
+
+
+def put_back(event: dict) -> bool:
+    """Whether one of the people who look after Centered is putting a held text back: an edit of theirs to
+    a text that was the notice until then, or to a title that was the one a held text is given. That edit
+    is their word that they have read what they saved and that it is fine, so nothing in it is searched.
+    GitHub says who made the edit, and what the text was before it."""
+    if event.get("action") != "edited":
+        return False
+    sender, changes = event.get("sender"), event.get("changes")
+    who = sender.get("login") if isinstance(sender, dict) else None
+    if not isinstance(who, str) or who.lower() not in keepers() or not isinstance(changes, dict):
+        return False
+    before = {part: change.get("from") for part, change in changes.items() if isinstance(change, dict)}
+    body, title = before.get("body"), before.get("title")
+    if isinstance(body, str) and body.strip() == NOTICE:
+        return True
+    return event.get("comment") is None and isinstance(title, str) and title.strip() == HELD_TITLE
 
 
 def call(path: str, token: str, body: dict | None = None, method: str | None = None):
@@ -141,14 +176,16 @@ def plan(event: dict) -> dict:
     add, found = [], {}
     if (event.get("sender") or {}).get("type") == "Bot":
         return {"number": thing.get("number"), "kinds": {}, "labels": [], "hold": None}
+    if put_back(event):
+        return {"number": thing.get("number"), "kinds": {}, "labels": [], "hold": None, "put_back": True}
     if comment is not None:
         if comment.get("body") != NOTICE:
             found = kinds(comment.get("body"))
     else:
         body = thing.get("body") or ""
-        if body != NOTICE:
-            in_title, in_body = kinds(thing.get("title")), kinds(body)
-            found = {kind: in_title.get(kind, 0) + in_body.get(kind, 0) for kind in {**in_title, **in_body}}
+        # Read while the text is held back as well: the notice has nothing in it, and the title can still be changed.
+        in_title, in_body = kinds(thing.get("title")), kinds(body)
+        found = {kind: in_title.get(kind, 0) + in_body.get(kind, 0) for kind in {**in_title, **in_body}}
         if opened:
             author = ((thing.get("user") or {}).get("login") or "").lower()
             if SIGNED.search(body) or author not in keepers():
@@ -196,8 +233,10 @@ def main() -> int:
     except (OSError, TypeError, KeyError, ValueError, urllib.error.URLError) as error:
         print(json.dumps({"error": f"could not look at what arrived: {error}"}))
         return 3
-    print(json.dumps({"number": number, "kinds": todo["kinds"],
-                      "did" if args.act else "would": {"labels": todo["labels"], "held_back": todo["hold"]}}, indent=2))
+    said = {"labels": todo["labels"], "held_back": todo["hold"]}
+    if todo.get("put_back"):
+        said["put_back"] = True
+    print(json.dumps({"number": number, "kinds": todo["kinds"], "did" if args.act else "would": said}, indent=2))
     return 0
 
 

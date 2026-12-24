@@ -10,7 +10,8 @@
 # stays under 500 lines, every file is plain text but for the 4C² logo,
 # the plugin's hooks do what they should, a copy's commands call each of
 # its skills by name, setup asks one thing at a time and settles nothing
-# for the person, the plugin's manifests are valid and Claude Code loads
+# for the person, the check on what arrives holds back what looks private
+# and nothing else, the plugin's manifests are valid and Claude Code loads
 # the skills they name, and the Python has no errors.
 #
 # While a pull request is a draft, the catalog only has to build: the
@@ -81,6 +82,8 @@ jobs:
         run: python3 scripts/check_interview.py --github
       - name: A copy's history begins on its main branch, and every place sends there
         run: python3 scripts/check_main_branch.py --github
+      - name: The check on what arrives holds back what looks private, and nothing else
+        run: python3 scripts/check_arriving.py --github
       - name: The plugin's manifests agree, and are valid Agent Plugins
         env:
           SPEC: https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/3d00b03add3144cf21697ece5b233cb2af41d886/schemas/1.1.0

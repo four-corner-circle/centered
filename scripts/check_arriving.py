@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+"""Try the check on what arrives, scripts/check_issue.py, on made-up texts.
+
+That check reads every issue, comment and pull request description as it
+arrives here, and holds back a text that looks like it has a private
+detail in it. It guards what people send, so it is tried here on every
+change, on texts and events made up for the purpose. Nothing is sent
+anywhere, and GitHub is asked nothing.
+
+What is tried:
+
+- each kind of private detail is found and counted: an email address, a
+  long number and a street address;
+- what only looks like one is passed: Four-Corner Circle's own address, a
+  date, and the id of an offered skill;
+- the SSH address of a git remote is not taken for an email address, as
+  a host gives it for a clone or written after ssh://; while a mailbox
+  called git with no path after it, a longer name that ends in git, and
+  a real address beside a remote, in its path, or where its host should
+  be, are all still found. So is a remote with no path after its host,
+  and one begun with a capital letter: the check holds back when unsure;
+- a new issue or a comment with a private detail in it is held back,
+  whoever wrote it, and one with only the SSH address of a git remote is
+  not;
+- the edit by which one of the people the owners file names puts a held
+  text back is not read: the text of an issue, of a pull request or of a
+  comment, or a title. Put back by anyone else, it is held again, and so
+  is every other edit, theirs included;
+- a title is read while its text is held back as well: given a private
+  detail then, it is held back too.
+
+    check_arriving.py            try them
+    check_arriving.py --github   also print GitHub's error lines
+
+Prints one JSON object with a "found" list: what was tried, what the check
+made of it, and what it should have made of it. The made-up addresses are
+at example.org, a name kept for examples, which belongs to nobody. The
+people are made up too: for the trial the check is given an owners file
+of its own, so it does not matter who looks after Centered.
+
+Exit codes:
+    0  every text and event was read as it should be
+    1  one was not; "found" lists which
+    3  the check could not be loaded
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+# What kinds() should make of a text: (what is tried, the text, the kinds and how many of each).
+TEXTS = (
+    # Each kind is found, and counted.
+    ("an email address", "Write to sam.rivera@example.org about it.", {"email": 1}),
+    ("two email addresses", "From sam.rivera@example.org to maya.okafor@example.org.", {"email": 2}),
+    ("a long number", "Call 020 7946 0958 after six.", {"number": 1}),
+    ("a street address", "It was sent to 12 Harbour Lane by mistake.", {"address": 1}),
+    ("one of each", "sam.rivera@example.org, 020 7946 0958, 12 Harbour Lane.", {"email": 1, "number": 1, "address": 1}),
+    # What only looks like one is passed.
+    ("ordinary words", "In summer the list sorts wrong.", {}),
+    ("no text at all", None, {}),
+    ("Four-Corner Circle's own address", "Ask at hello@fourcornercircle.com.", {}),
+    ("a date", "On 2026-12-15 it stopped.", {}),
+    ("the id of an offered skill", "The offer is sha256:" + "ab12" * 16 + ".", {}),
+    # The SSH address of a git remote is not an email address.
+    ("an SSH address, as a host gives it for a clone", "git@github.com:four-corner-circle/centered.git", {}),
+    ("an SSH address in a command", "Then `git clone git@github.com:four-corner-circle/centered.git` fails.", {}),
+    ("an SSH address written as a link", "ssh://git@github.com/four-corner-circle/centered.git", {}),
+    ("an SSH address with a port", "ssh://git@example.org:2222/notes/first.git", {}),
+    ("an SSH address in a list of remotes", "origin\tgit@gitlab.com:group/project.git (fetch)", {}),
+    ("an SSH address with a path from a home folder", "git@git.example.org:~notes/first", {}),
+    ("two SSH addresses", "From git@example.org:a/b.git to git@example.net:a/b.git.", {}),
+    # What only begins like one is still found.
+    ("a mailbox called git, with no path after it", "Write to git@example.org and ask.", {"email": 1}),
+    ("a mailbox called git before a colon and a space", "Write to git@example.org: they answer.", {"email": 1}),
+    ("a mailbox called git at the end of a sentence", "Write to git@example.org.", {"email": 1}),
+    ("a longer name that ends in git", "sam.git@example.org:notes/first.md", {"email": 1}),
+    ("a word that ends in git", "legit@example.org:notes/first.md", {"email": 1}),
+    ("an address beside an SSH address", "git@github.com:notes/first.git, from sam.rivera@example.org", {"email": 1}),
+    ("an address in the path of an SSH address", "git@example.org:sam.rivera@example.net/first.git", {"email": 1}),
+    ("an address in the path, after ssh://", "ssh://git@example.org/sam.rivera@example.net/first.git", {"email": 1}),
+    ("an address where the host should be, after ssh://", "It is ssh://git@sam.rivera@example.org here.", {"email": 1}),
+    ("an address where the host should be, before a path", "git@sam.rivera@example.org:notes/first.git", {"email": 1}),
+    ("ssh:// and git with no path after the host", "It is ssh://git@example.org and it fails.", {"email": 1}),
+    ("an SSH address begun with a capital letter", "Git@github.com:four-corner-circle/centered.git fails.", {"email": 1}),
+)
+
+
+# The made-up people: one whom the made-up owners file names, and one whom it does not.
+KEEPER, SOMEONE = "rowan-hale", "sam-rivera"
+OWNERS = "# Who looks after this made-up place.\n*    @Rowan-Hale\n"
+PRIVATE = "Write to sam.rivera@example.org about it."
+
+
+def arrives(body: str, comment: bool = False, by: str = SOMEONE) -> dict:
+    """A made-up event: a new issue, or a new comment on one."""
+    who = {"login": by, "type": "User"}
+    issue = {"number": 7, "title": "The list sorts wrong", "body": "It sorts wrong." if comment else body,
+             "labels": [], "user": who}
+    if comment:
+        return {"action": "created", "issue": issue, "comment": {"id": 70, "body": body, "user": who}, "sender": who}
+    return {"action": "opened", "issue": issue, "sender": who}
+
+
+def edited(by: str, before, what: str = "issue", title: str = "The list sorts wrong", kind: str = "User",
+           body: str = PRIVATE) -> dict:
+    """A made-up event: someone changes a text that was held back and now has a private detail in it again,
+    unless another body is given. It is the text of an issue or of a pull request that Sam opened, or of a
+    comment Sam made. "before" is what GitHub says the title and the text were until then."""
+    author = {"login": SOMEONE, "type": "User"}
+    thing = {"number": 7, "title": title, "body": "It sorts wrong." if what == "comment" else body,
+             "labels": [{"name": "may hold private details"}], "user": author}
+    event = {"action": "edited", "pull_request" if what == "pull request" else "issue": thing,
+             "sender": {"login": by, "type": kind}}
+    if before is not None:
+        event["changes"] = before
+    if what == "comment":
+        event["comment"] = {"id": 70, "body": PRIVATE, "user": author}
+    return event
+
+
+def events(notice: str, held_title: str) -> tuple:
+    """What plan() should make of an event: (what is tried, the event, whether its text is held back and
+    how, whether it is left alone as put back)."""
+    was_held, title_was_held = {"body": {"from": notice}}, {"title": {"from": held_title}}
+    named = "About sam.rivera@example.org"
+    return (
+        # What arrives is held back when it has a private detail in it, whoever wrote it.
+        ("a new issue with an email address in it", arrives(PRIVATE), "text", False),
+        ("a new issue with nothing private in it", arrives("In summer the list sorts wrong."), None, False),
+        ("a new issue with the SSH address of a git remote in it",
+         arrives("Cloning git@github.com:four-corner-circle/centered.git fails."), None, False),
+        ("a comment with a long number in it", arrives("Call 020 7946 0958 after six.", comment=True), "comment", False),
+        ("a comment with the SSH address of a git remote in it",
+         arrives("It is ssh://git@github.com/four-corner-circle/centered.git here.", comment=True), None, False),
+        ("a new issue with an email address in it, from one of the people who look after Centered",
+         arrives(PRIVATE, by=KEEPER), "text", False),
+        # A held text that one of the people who look after Centered puts back is left alone.
+        ("a held text, put back by one of the people who look after Centered", edited(KEEPER, was_held), None, True),
+        ("a held text, put back by one of them whose name is written in capitals",
+         edited(KEEPER.upper(), was_held), None, True),
+        ("a held title, put back by one of them", edited(KEEPER, title_was_held, title=named), None, True),
+        ("a held title and text, put back by one of them at once",
+         edited(KEEPER, {**was_held, **title_was_held}, title=named), None, True),
+        ("a held text, put back by one of them, where the earlier text has a line end after the notice",
+         edited(KEEPER, {"body": {"from": notice + "\r\n"}}), None, True),
+        ("a held title, put back by one of them, where the earlier title has a space after it",
+         edited(KEEPER, {"title": {"from": held_title + " "}}, title=named), None, True),
+        ("the held text of a pull request, put back by one of them",
+         edited(KEEPER, was_held, what="pull request"), None, True),
+        ("a held comment, put back by one of them", edited(KEEPER, was_held, what="comment"), None, True),
+        # Put back by anyone else, it is held again.
+        ("a held text, put back by the one who wrote it", edited(SOMEONE, was_held), "text", False),
+        ("a held title, put back by the one who wrote it", edited(SOMEONE, title_was_held, title=named), "text", False),
+        ("a held comment, put back by the one who wrote it", edited(SOMEONE, was_held, what="comment"), "comment", False),
+        # Only putting a held text back says it was read. Every other edit is read like any other.
+        ("a text that was not held, changed by one of them",
+         edited(KEEPER, {"body": {"from": "It sorted wrong."}}), "text", False),
+        ("a title that was not held, changed by one of them",
+         edited(KEEPER, {"title": {"from": "The list"}}, title=named), "text", False),
+        ("a comment changed by one of them, on an issue whose title was held",
+         edited(KEEPER, title_was_held, what="comment"), "comment", False),
+        ("an edit by one of them that does not say what the text was before", edited(KEEPER, None), "text", False),
+        ("an edit by one of them with something else where the earlier text should be",
+         edited(KEEPER, {"body": notice, "title": [held_title]}), "text", False),
+        ("an edit by one of them with a word where the changes should be", edited(KEEPER, notice), "text", False),
+        ("an edit that does not say who made it", edited(None, was_held), "text", False),
+        ("a text that only began with the notice, changed by one of them",
+         edited(KEEPER, {"body": {"from": notice + " And more."}}), "text", False),
+        # A title is read while its text is held back as well. The notice and the held title have nothing in them.
+        ("a new title with an email address in it, while the text is held back",
+         edited(SOMEONE, {"title": {"from": "The list sorts wrong"}}, title=named, body=notice), "text", False),
+        ("a new pull request title with an email address in it, while its text is held back",
+         edited(SOMEONE, {"title": {"from": "The list sorts wrong"}}, what="pull request", title=named, body=notice),
+         "text", False),
+        ("a new title with nothing private in it, while the text is held back",
+         edited(SOMEONE, {"title": {"from": "The list"}}, title="The list sorts wrong in summer", body=notice), None, False),
+        ("a held text and its held title, as the check left them",
+         edited(SOMEONE, {"title": {"from": "The list"}}, title=held_title, body=notice), None, False),
+        # What a program writes is left alone, as the check's own notice is: it is no one putting a text back.
+        ("a text changed by a program", edited("a-program[bot]", {"body": {"from": "It sorted wrong."}}, kind="Bot"),
+         None, False),
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Try the check on what arrives on made-up texts and events.")
+    parser.add_argument("--check", type=Path, default=HERE / "check_issue.py", help="the check to try")
+    parser.add_argument("--github", action="store_true")
+    args = parser.parse_args()
+    try:
+        spec = importlib.util.spec_from_file_location("check_issue", args.check)
+        check_issue = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(check_issue)
+    except (OSError, AttributeError, ImportError, SyntaxError) as err:
+        print(json.dumps({"error": f"the check could not be loaded: {err}"}))
+        return 3
+
+    found = []
+    for tried, text, should in TEXTS:
+        made = check_issue.kinds(text)
+        if made != should:
+            found.append({"tried": tried, "made": made, "should": should})
+    tried_events = events(check_issue.NOTICE, check_issue.HELD_TITLE)
+    with tempfile.TemporaryDirectory() as folder:
+        check_issue.OWNERS = Path(folder) / "CODEOWNERS"  # a made-up owners file, for as long as the trial lasts
+        check_issue.OWNERS.write_text(OWNERS, encoding="utf-8")
+        if check_issue.keepers() != {KEEPER}:
+            found.append({"tried": "the made-up owners file", "made": sorted(check_issue.keepers()), "should": [KEEPER]})
+        for tried, event, should, back in tried_events:
+            made = check_issue.plan(event)
+            held = should is not None
+            # The label goes on when a text is held, unless it is on already; and never otherwise.
+            on_already = any(label["name"] == check_issue.HELD
+                             for label in (event.get("issue") or event.get("pull_request"))["labels"])
+            labelled = check_issue.HELD in made.get("labels", [])
+            if (made.get("hold") != should or labelled != (held and not on_already)
+                    or bool(made.get("kinds")) != held or bool(made.get("put_back")) != back):
+                found.append({"tried": tried,
+                              "made": {"held_back": made.get("hold"), "labels": made.get("labels"),
+                                       "put_back": bool(made.get("put_back"))},
+                              "should": {"held_back": should, "put_back": back}})
+
+    print(json.dumps({"tried": len(TEXTS) + len(tried_events), "found": found}, indent=2, ensure_ascii=False))
+    if args.github:
+        for item in found:
+            print(f"::error file=scripts/check_issue.py::The check on what arrives read {item['tried']} wrongly.")
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
