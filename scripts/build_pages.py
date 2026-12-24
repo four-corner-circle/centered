@@ -12,6 +12,7 @@
 """Build the GitHub Pages site for Centered from its Markdown pages.
 
     uv run scripts/build_pages.py [--out _site] [--fonts]
+    uv run scripts/build_pages.py --source ../another --repo ADDRESS --name NAME --description SENTENCE
 
 The site is the front page (README.md), the pages in docs/ and
 LICENSE.md, each turned into one HTML page with the same plain look,
@@ -34,7 +35,17 @@ seen as they are kept.
 from the site, so a reader's browser asks no one else for them. Without
 it, or if fetching fails, the page uses the reader's own system fonts.
 
-Exit codes: 0 built, 2 a page could not be read.
+--source builds the site of another repository with the same look, as
+the plugin for Obsidian builds its own. That repository's README.md is
+the front page, with its LICENSE.md and the pages in its docs/ where it
+has them. --repo, --name and --description say whose site it is, and
+have to be given with it. Each --nav NAME=TARGET adds an entry to its
+menu: a page of the site, or a full address. The logo is still the one
+kept here, and Centered's own menu is left out. A page with no title of
+its own is headed by the site's name.
+
+Exit codes: 0 built, 2 a page could not be read or an option could not
+be understood.
 """
 
 from __future__ import annotations
@@ -45,6 +56,7 @@ import re
 import shutil
 import sys
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 from markdown_it import MarkdownIt
@@ -53,11 +65,14 @@ from mdit_py_plugins.anchors import anchors_plugin
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/four-corner-circle/centered"
 SITE_NAME = "Centered"
+DESCRIPTION = ("Executive-function support for neurodivergent people: your AI assistant remembers the tasks, people, "
+               "plans and interests, privately, in files that stay yours.")
 IMAGES = "docs/images"
 MARK = {"light": f"{IMAGES}/4cc-logo-black-512.png", "dark": f"{IMAGES}/4cc-logo-white-512.png"}
 ICON_SIZES = (16, 32, 48, 192)
 TOUCH_ICON = f"{IMAGES}/4cc-favicon-light-180.png"
 PICTURE = re.compile(r"^<picture>\n.*?^</picture>[ \t]*\n", re.MULTILINE | re.DOTALL)
+ELSEWHERE = re.compile(r"[a-z][a-z0-9+.-]*:", re.IGNORECASE)  # how a full address begins
 
 FONTS = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap"
 FONT_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
@@ -122,10 +137,22 @@ document.addEventListener("DOMContentLoaded",label)})();
 """
 
 
-def published() -> dict[str, str]:
+@dataclass(frozen=True)
+class Site:
+    """Whose site is built: Centered's own, or another repository's with the same look."""
+    source: Path
+    repo: str
+    name: str
+    description: str
+    nav: tuple
+
+
+def published(site: Site) -> dict[str, str]:
     """Each Markdown page that becomes a page of the site, and where it goes."""
-    pages = {"README.md": "index.html", "LICENSE.md": "LICENSE.html"}
-    for page in sorted((ROOT / "docs").glob("*.md")):
+    pages = {"README.md": "index.html"}
+    if (site.source / "LICENSE.md").is_file():
+        pages["LICENSE.md"] = "LICENSE.html"
+    for page in sorted((site.source / "docs").glob("*.md")):
         pages[f"docs/{page.name}"] = f"docs/{page.stem}.html"
     return pages
 
@@ -136,9 +163,9 @@ def relative(from_page: str, to_page: str) -> str:
     return "../" * depth + to_page
 
 
-def rewrite(href: str, source: str, pages: dict[str, str]) -> str:
+def rewrite(href: str, source: str, pages: dict[str, str], site: Site) -> str:
     """Where a link in a page should point once it is on the site."""
-    if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I) or href.startswith(("#", "//")):
+    if ELSEWHERE.match(href) or href.startswith(("#", "//")):
         return href
     path, _, anchor = href.partition("#")
     anchor = f"#{anchor}" if anchor else ""
@@ -155,14 +182,14 @@ def rewrite(href: str, source: str, pages: dict[str, str]) -> str:
         return relative(pages[source], pages[target_path]) + anchor
     if target_path.startswith(f"{IMAGES}/") and (ROOT / target_path).is_file():
         return relative(pages[source], target_path)
-    kind = "tree" if (ROOT / target_path).is_dir() or not target_path else "blob"
-    return f"{REPO}/{kind}/main/{target_path}{anchor}".replace("/main/#", "/main#")
+    kind = "tree" if (site.source / target_path).is_dir() or not target_path else "blob"
+    return f"{site.repo}/{kind}/main/{target_path}{anchor}".replace("/main/#", "/main#")
 
 
-def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool) -> str:
-    text = PICTURE.sub("", (ROOT / source).read_text(encoding="utf-8"))
+def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool, site: Site) -> str:
+    text = PICTURE.sub("", (site.source / source).read_text(encoding="utf-8"))
     tokens = md.parse(text)
-    title = SITE_NAME
+    title = None
     for index, token in enumerate(tokens):
         if token.type == "heading_open" and token.tag == "h1":
             title = tokens[index + 1].content
@@ -171,14 +198,18 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool) -> s
         for child in token.children or []:
             key = {"link_open": "href", "image": "src"}.get(child.type)
             if key and child.attrGet(key):
-                child.attrSet(key, rewrite(str(child.attrGet(key)), source, pages))
+                child.attrSet(key, rewrite(str(child.attrGet(key)), source, pages, site))
     body = md.renderer.render(tokens, md.options, {})
+    name = html.escape(site.name)
+    if title is None:  # a page with no title of its own is headed by the site's name
+        title, body = site.name, f"<h1>{name}</h1>\n{body}"
     here = pages[source]
     nav = "".join(
-        f'<a href="{relative(here, target)}"{" aria-current=page" if target.split("#")[0] == here and "#" not in target else ""}>{name}</a>'
-        for name, target in NAV
-    ) + f'<a href="{REPO}">GitHub</a>'
-    page_title = SITE_NAME if source == "README.md" else f"{title} · {SITE_NAME}"
+        f'<a href="{html.escape(target if ELSEWHERE.match(target) else relative(here, target))}"'
+        f'{" aria-current=page" if target.split("#")[0] == here and "#" not in target else ""}>{html.escape(entry)}</a>'
+        for entry, target in site.nav
+    ) + f'<a href="{html.escape(site.repo)}">GitHub</a>'
+    page_title = site.name if source == "README.md" else f"{title} · {site.name}"
     font_link = f'<link rel="stylesheet" href="{relative(here, "fonts/fonts.css")}">' if fonts else ""
     icons = "\n".join(
         f'<link rel="icon" type="image/png" sizes="{size}x{size}" '
@@ -195,7 +226,7 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool) -> s
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(page_title)}</title>
-<meta name="description" content="Executive-function support for neurodivergent people: your AI assistant remembers the tasks, people, plans and interests, privately, in files that stay yours.">
+<meta name="description" content="{html.escape(site.description)}">
 {icons}
 <script>{THEME}</script>
 {font_link}
@@ -204,13 +235,13 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool) -> s
 <body>
 <div class="wrap">
 <header>
-<a class="name" href="{relative(here, "index.html")}">{marks}{SITE_NAME}</a>
+<a class="name" href="{relative(here, "index.html")}">{marks}{name}</a>
 <nav aria-label="Pages">{nav}</nav>
 <button class="theme" type="button" onclick="toggleTheme()">Dark</button>
 </header>
 <main>
 {body}</main>
-<footer><a href="{REPO}/blob/main/{source}">This page on GitHub</a></footer>
+<footer><a href="{html.escape(site.repo)}/blob/main/{source}">This page on GitHub</a></footer>
 </div>
 </body>
 </html>
@@ -240,7 +271,23 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, default=ROOT / "_site")
     parser.add_argument("--fonts", action="store_true", help="fetch the typefaces into the site")
+    parser.add_argument("--source", type=Path, default=ROOT,
+                        help="another repository, whose site is built with this look in place of Centered's own")
+    parser.add_argument("--repo", help="that repository's address on GitHub")
+    parser.add_argument("--name", help="that site's name")
+    parser.add_argument("--description", help="one sentence about it, for search engines")
+    parser.add_argument("--nav", action="append", default=[], metavar="NAME=TARGET",
+                        help="an entry of its menu, a page of the site or a full address; it may be given again")
     args = parser.parse_args()
+
+    source = args.source.resolve()
+    menu = tuple(tuple(part.strip() for part in entry.partition("=")[::2]) for entry in args.nav)
+    if not all(entry and target for entry, target in menu):
+        parser.error("--nav takes NAME=TARGET")
+    if source != ROOT and not (args.repo and args.name and args.description):
+        parser.error("--source needs --repo, --name and --description, which say whose site it is")
+    site = Site(source, (args.repo or REPO).rstrip("/"), args.name or SITE_NAME, args.description or DESCRIPTION,
+                menu or (NAV if source == ROOT else ()))
 
     md = MarkdownIt("commonmark", {"html": False, "typographer": False}).enable(["table", "strikethrough"])
     md.use(anchors_plugin, min_level=1, max_level=4)
@@ -251,17 +298,17 @@ def main() -> int:
     out.mkdir(parents=True)
     fonts = fetch_fonts(out) if args.fonts else False
     shutil.copytree(ROOT / IMAGES, out / IMAGES)
-    pages = published()
+    pages = published(site)
     for source, target in pages.items():
         try:
-            page = render(source, pages, md, fonts)
+            page = render(source, pages, md, fonts, site)
         except (OSError, UnicodeDecodeError) as error:
             print(f"{source}: {error}", file=sys.stderr)
             return 2
         (out / target).parent.mkdir(parents=True, exist_ok=True)
         (out / target).write_text(page, encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Built {len(pages)} pages in {out}{' with fonts' if fonts else ''}.")
+    print(f"Built {len(pages)} page{'' if len(pages) == 1 else 's'} in {out}{' with fonts' if fonts else ''}.")
     return 0
 
 
