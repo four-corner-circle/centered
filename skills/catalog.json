@@ -301,10 +301,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:3e81a6c0bd98b71b673f97a24730154a7663262c61000b0ec504944183fea2ce"
+      "digest": "sha256:85ce784750d25ad1089a5d3029ff911e367c4884230ba0b174232cecbe9208a5"
     },
     {
       "name": "people",

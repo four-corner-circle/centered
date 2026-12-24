@@ -3,7 +3,7 @@ name: outbox
 description: Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.1"
+  version: "0.6.2"
   centered-type: core
 ---
 
@@ -117,8 +117,15 @@ Then ask whether they agree. Once, and with no pressure.
 A yes to the agreement and a yes to a text are two things. A person
 may give both in one sentence. Only the person can give either.
 
-**Every time after, a reminder.** When you show a text, one sentence
-says it goes under the agreement they gave. They are not asked again.
+**Every time after, one sentence.** When you show a text, say this with
+it, as it is written, in the language they are writing in:
+
+> By sending this, you agree that you are following the contributor
+> agreement and giving it freely, with no payment or other compensation
+> expected.
+
+That sentence and no more. They are not asked again, and nothing else
+is said about money.
 
 **Taking it back.** "I don't want to give them anything else", or they
 change the line to `off` themselves. Set it `off`, commit, and run
@@ -252,7 +259,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.6.1
+Skill: outbox 0.6.2
 
 <their full name>, assisted by <your name>
 ```
@@ -262,7 +269,7 @@ A commit message is private, and still says nothing the item does not.
 **Then show it, there and then.** A draft is not left sitting. In the
 same reply, show the title and the body from `text ID`, as they will be
 posted, and say in one sentence that it will be public and carry their
-GitHub account's name. Add the reminder, or the first time the
+GitHub account's name. Add the sentence, or the first time the
 question, from "The agreement, asked once". When you wrote it unasked,
 say in a sentence that you did. Then wait.
 
@@ -320,7 +327,7 @@ say in a sentence that you did. Then wait.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.6.1
+   Skill: outbox 0.6.2
 
    <their full name>, assisted by <your name>
    ```
