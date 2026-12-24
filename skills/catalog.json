@@ -13,10 +13,10 @@
     {
       "name": "board-games",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "An interest template that keeps the person's board games, card games and tabletop games as one interest or several, such as card games and war games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up.",
       "path": "skills/board-games",
-      "digest": "sha256:062949157960330c411083a2befd8614d128933a7f5dced00b1e28013f7d5245",
+      "digest": "sha256:882a860fe171a87edde8f256903be10b90615a8580d985ab5def7865162acda4",
       "taken_in": [
         "sha256:b35db9e07add181f6f7f0dfee942e0a1270502fb66f8e86c9f9883027c1ac6a8"
       ]
@@ -518,10 +518,10 @@
     {
       "name": "tabletop-rpgs",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "An interest template that keeps the person's tabletop role-playing games as one interest or several, such as thursday game and solo game: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up.",
       "path": "skills/tabletop-rpgs",
-      "digest": "sha256:3fc99a9fd859003346de8a1828ee8f3dddea65535a46c3bc8beb7146bed70f20"
+      "digest": "sha256:cd12e6f1f7305d3692faac58b02af5683705bd722a358ee82ecf50c16690d072"
     },
     {
       "name": "task-rhythms",
