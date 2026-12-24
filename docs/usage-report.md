@@ -1,6 +1,6 @@
 # What a usage report looks like
 
-When you set up your copy, Centered asks whether a short summary may go
+When you set up your instance, Centered asks whether a short summary may go
 back to the people who make it. The answer is "off" unless you say
 otherwise, and you can change it whenever you like by saying so.
 
@@ -60,8 +60,8 @@ yes, so that you can decide. The one below is invented.
 | Part | In plain words |
 |---|---|
 | `period` | The first and last month it covers. Never a day or a time. |
-| `installed` | The skills that come with Centered that your copy uses, with their versions. |
-| `used` | How many times each of those skills shaped a change to your copy. A number, and nothing about what the change was. |
+| `installed` | The skills that come with Centered that your instance uses, with their versions. |
+| `used` | How many times each of those skills shaped a change to your instance. A number, and nothing about what the change was. |
 | `user_skills` | How many skills of your own you have, and how many changes they shaped. Two numbers. Never their names or what they do. |
 | `faults` | What the routine checkup had to put right: which skill, and what kind of slip. A fault in a skill of your own is listed only as "user skill". It also counts the changes that do not say which skill shaped them, as "no skill line": a number and nothing else. |
 | `native` | Skills, tools, connectors and plug-ins that came with your assistant's app, never ones you added, that appeared, went or changed, by name. The name of the assistant or app you use is left out. |
@@ -72,20 +72,20 @@ yes, so that you can decide. The one below is invented.
 
 - Anything from your records.
 - Your name, anyone else's name, or any of your own words.
-- What any change to your copy said.
+- What any change to your instance said.
 - The name or contents of a skill of your own.
 - The name of the assistant or app you use, or anything you connected to
   it.
 - A file path, a day or a time.
-- Anything that says whose copy it is. Reports cannot be tied to you or
+- Anything that says whose instance it is. Reports cannot be tied to you or
   to each other, and that is on purpose.
 
 ## Where it goes
 
 Nowhere yet. Centered is in pre-release, and there is no place to send a
 report so far. If you say yes, a report is made about once a month and
-kept in your copy, in `reports/improvement/`, where you can read it. When
-there is a place to send them, each one sent stays in your copy as your
+kept in your instance, in `reports/improvement/`, where you can read it. When
+there is a place to send them, each one sent stays in your instance as your
 record of exactly what went.
 
 To see what yours would hold right now, ask your assistant: "show me what

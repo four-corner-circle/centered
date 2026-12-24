@@ -16,7 +16,7 @@ explored in full at [fourcornercircle.com](https://fourcornercircle.com).
   cognitive prosthetic for executive function, which you design, fit and
   refit for yourself, a little at a time.
 - **Centered is the reference implementation of that system.** Your own
-  copy, with your assistant in it, is yours.
+  instance, with your assistant in it, is yours.
 
 ## EF, your assistant
 

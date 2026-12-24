@@ -1,22 +1,22 @@
 # The catalog and the manifest
 
 Centered needs to know two things at all times: which skills are published,
-and which skills a particular copy uses. Two small JSON files answer those
+and which skills a particular instance uses. Two small JSON files answer those
 questions.
 
 | File | Where it lives | What it answers |
 |---|---|---|
 | `skills/catalog.json` | The published repository, `centered`, and so the plugin and every clone of it | Which skills does Centered publish, and at what version? |
-| `manifest.json` | A person's copy: the `.centered` folder of their own repository | Which skills are in use here, at what version, and where did each come from? |
+| `manifest.json` | A person's instance: the `.centered` folder of their own repository | Which skills are in use here, at what version, and where did each come from? |
 
 Every published skill, of every kind, is in the one catalog.
 
-A published skill is never in a person's copy. It is in Centered's
+A published skill is never in a person's instance. It is in Centered's
 folder: the plugin the assistant's app installed, the way we recommend,
 or a clone of Centered's repository. `manifest.json` lists the skills
 in use the same way for both. The list starts with the core and method
 skills, and others join it as they are wanted.
-[What a personal copy holds](personal-copy.md) says more about both
+[What a personal instance holds](personal-copy.md) says more about both
 ways.
 
 Both files are built from the skills themselves. Each skill describes itself
@@ -59,12 +59,12 @@ already holds that.
 | `name`, `description` | Copied from the skill's `SKILL.md`. |
 | `type`, `version` | Copied from the skill's metadata (`centered-type`, `version`). |
 | `overrides`, `enhances` | Lists of skill names, copied from the skill's metadata. Left out when empty. |
-| `taken_in` | The ids of offers from people's copies that have become part of this skill, copied from [`skills/taken-in.json`](../skills/taken-in.json), the one list a reviewer adds to by hand. A copy that finds the id of its own offer here puts its own version of the skill away. Left out when empty. |
+| `taken_in` | The ids of offers from people's instances that have become part of this skill, copied from [`skills/taken-in.json`](../skills/taken-in.json), the one list a reviewer adds to by hand. An instance that finds the id of its own offer here puts its own version of the skill away. Left out when empty. |
 | `path` | The skill's folder, from the top of the repository. |
 | `digest` | A fingerprint of the skill's files. See [Digests](#digests). |
-| `pages` | The pages an assistant reads first, `AGENTS.md` and `CLAUDE.md`. Each has its `path` and a `digest` of that one file, so a change to either changes the catalog. No copy holds them: they are read from Centered's folder. |
+| `pages` | The pages an assistant reads first, `AGENTS.md` and `CLAUDE.md`. Each has its `path` and a `digest` of that one file, so a change to either changes the catalog. No instance holds them: they are read from Centered's folder. |
 
-The catalog is how a copy learns of a newer version of a skill it uses,
+The catalog is how an instance learns of a newer version of a skill it uses,
 and of a skill published since it last looked.
 
 ## The manifest
@@ -111,30 +111,30 @@ and of a skill published since it last looked.
 | Field | Meaning |
 |---|---|
 | `manifest_version` | The version of this file format. |
-| `accepted` | The page of terms the person accepted, `page`, and the day they accepted it, `on`. A copy set up before acceptance was asked for has none until they accept. |
+| `accepted` | The page of terms the person accepted, `page`, and the day they accepted it, `on`. An instance set up before acceptance was asked for has none until they accept. |
 | `plugin` | What carries the published skills: its `name`, its `version` when it gives one, and `source`, the repository it is published from. A clone of Centered's repository is named the same way, with no version. Where it is kept on a computer is not recorded: that differs from one computer to the next, and each script finds the others from its own folder. |
 | `skills` | One entry per skill in use, sorted by name. |
 | `name`, `type`, `version` | As in the catalog. |
 | `source` | The repository the skill comes from, or `local` for a user skill. |
 | `digest` | The fingerprint the catalog gave the skill when it joined the list or was last updated. User skills have none: they are yours to change. |
 | `copy_of` | Only in a user skill that is the person's own copy of a published skill: that skill's name, and its version and fingerprint when the copy was last in step with it. The copy's own `version` is the same version. |
-| `apart_from` | Only in a user skill that was written apart from a published skill and is used in its place, as an earlier update noted in some copies: that published skill's name. It is never kept in step with that skill, and never dropped by itself. |
+| `apart_from` | Only in a user skill that was written apart from a published skill and is used in its place, as an earlier update noted in some instances: that published skill's name. It is never kept in step with that skill, and never dropped by itself. |
 | `offered` | Only in a user skill that was offered to Centered: the id of the offer, the fingerprint of the skill as it was then, and for a whole skill the name it was offered under. Dropped when the person changes the skill afterwards. |
-| `moves` | One-time moves still to make, each for an offer Centered took in whose skill of the person's own was put away: the offer id, the published skill, the person's skill it came from, and `read`, the page in the published skill that says how (`references/moves/ID.md`), when it has one, and `offered_at`, the commit in which the copy made the offer: its skill as offered is its folder there. Taken off by `skill_sync.py moved` once the move is made. |
+| `moves` | One-time moves still to make, each for an offer Centered took in whose skill of the person's own was put away: the offer id, the published skill, the person's skill it came from, and `read`, the page in the published skill that says how (`references/moves/ID.md`), when it has one, and `offered_at`, the commit in which the instance made the offer: its skill as offered is its folder there. Taken off by `skill_sync.py moved` once the move is made. |
 | `removed` | Names of published skills the person asked to have removed. An update does not bring one back. Left out when empty. |
 
 The published repository has no manifest. One is created when a personal
-copy is set up.
+instance is set up.
 
 ### How the list is kept
 
 - Each published skill in use is listed with the version and fingerprint
   that the catalog in Centered's folder gives it. Its folder is there,
-  not in the copy. The person's own skills are in the copy's `skills/`
+  not in the instance. The person's own skills are in the instance's `skills/`
   folder.
 - The versions listed are the ones in use, so `Skill:` lines and the
   checkup go by them. When Centered is updated, its entry and its
-  skills' entries change together, in one commit, and the copy's history
+  skills' entries change together, in one commit, and the instance's history
   shows when the software changed.
 - The list starts with the core and method skills, the ones an app lists
   itself where Centered is a plugin. The interest and shared skills join
@@ -147,15 +147,15 @@ copy is set up.
   those skills in `when-wanted/` as well.
 - A published skill that is named under `removed` is not used. One that
   Centered no longer carries is taken off the list.
-- A copy keeps no catalog of its own. It goes by the one in Centered's
+- An instance keeps no catalog of its own. It goes by the one in Centered's
   folder, `skills/catalog.json`.
-- No page of Centered's is kept in a copy. The assistant reads the
+- No page of Centered's is kept in an instance. The assistant reads the
   `AGENTS.md` in Centered's folder. The page of that name at the top of
   a person's repository is a short one of another kind, which only
   leads there.
-- A manifest with no `plugin` is from a copy that held Centered's
-  skills itself, as a copy made from Centered's repository once did.
-  That way of keeping a copy is no longer kept current, and
+- A manifest with no `plugin` is from an instance that held Centered's
+  skills itself, as an instance made from Centered's repository once did.
+  That way of keeping an instance is no longer kept current, and
   `skill-updates` changes nothing there.
 
 ## What the two files make possible
@@ -163,7 +163,7 @@ copy is set up.
 - **Finding a newer version.** A skill has an update when its `version` in
   the catalog is higher than in the manifest.
 - **Finding a new skill.** A core or method skill in the catalog that
-  the manifest does not list has been published since the copy last
+  the manifest does not list has been published since the instance last
   looked, and joins the list with the next update. A new interest or
   shared skill waits until it is wanted, and one the person had removed
   stays away.
@@ -180,7 +180,7 @@ copy is set up.
 The catalog these go by is the one in Centered's folder, never one
 fetched for the purpose. A newer version or a new skill arrives with
 the plugin or the clone, and the manifest is brought in step with what
-it carries. Nothing of Centered's is in the copy, so no skill or page
+it carries. Nothing of Centered's is in the instance, so no skill or page
 is ever put back there.
 
 A person's own standing instructions live in preferences beside the
