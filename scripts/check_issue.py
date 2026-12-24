@@ -15,7 +15,7 @@ and hold back anything that looks like a private detail.
 Everything in the event is somebody else's writing. It is read as text,
 searched, and never run or obeyed.
 
-What it looks for in a title and a body, with the same patterns a copy
+What it looks for in a title and a body, with the same patterns an instance
 uses before it sends anything (skills/privacy-guard/scripts/private_check.py):
 
     email      an email address, other than Four-Corner Circle's own. The
@@ -47,9 +47,9 @@ else, the text is held again. Every other edit is read as it arrives,
 a new title for a text that is held back included.
 
 A new issue or pull request gets "not yet read" when it arrives from
-someone else, or from anyone's copy. One that a person the owners file
+someone else, or from anyone's instance. One that a person the owners file
 names (.github/CODEOWNERS) opened here themselves does not. A new issue
-also gets "from-a-copy" when it has the line a copy's outbox ends one
+also gets "from-a-copy" when it has the line an instance's outbox ends one
 with; and "fault" or "idea" when its headings say which and it has
 neither.
 
@@ -94,7 +94,7 @@ STREET = re.compile(
     r"\b\d{1,5}[A-Za-z]?,? (?:[A-Z][A-Za-z'.-]+ ){1,3}"
     r"(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Drive|Dr|Close|Court|Ct|Way|Boulevard|Blvd|Place|Pl|Terrace|"
     r"Crescent|Square|Gardens|Grove|Parkway|Highway)\b\.?")
-# The line a copy's outbox ends an item with. Whatever posts it may add a line after.
+# The line an instance's outbox ends an item with. Whatever posts it may add a line after.
 SIGNED = re.compile(r"^Nothing from my records is in this\.[ \t]*$", re.MULTILINE)
 FAULT = re.compile(r"^#{2,3} What happens\s*$", re.MULTILINE)
 IDEA = re.compile(r"^#{2,3} What it would do\s*$", re.MULTILINE)
@@ -115,7 +115,7 @@ COMMENT = (
 )
 
 
-OFFER_ID = re.compile(r"sha256:[0-9a-f]{64}")  # the id of an offered skill, written by a copy
+OFFER_ID = re.compile(r"sha256:[0-9a-f]{64}")  # the id of an offered skill, written by an instance
 
 
 def kinds(text: str | None) -> dict[str, int]:

@@ -3,7 +3,7 @@
 # secrets, and binary files.
 
 # --- A person's own records ---
-# Records are kept only in a person's own copy: the hidden folder
+# Records are kept only in a person's own instance: the hidden folder
 # .centered, at the top of a private repository of their own. Git leaves
 # that folder alone here, and records/ too, so nothing of a person's can
 # be committed to Centered or to a fork of it. The invented sample

@@ -11,20 +11,20 @@
     check_hooks.py [--github]
 
 Both hook configurations name scripts that are there, in the shape each
-format asks for. A copy is the hidden folder .centered at the top of a
+format asks for. An instance is the hidden folder .centered at the top of a
 repository, and what is beside it there is the person's own. The
-session-start hook speaks only in a repository that holds a copy, from
+session-start hook speaks only in a repository that holds an instance, from
 anywhere in it, or in a folder that could become one, names the skills on
 the person's list that the app does not list, says nothing in a folder that
-holds Centered's skills itself or one laid out as copies were before, and
+holds Centered's skills itself or one laid out as instances were before, and
 never fails a conversation. The privacy guard refuses what it is meant to
-and lets the rest through, in a repository that holds a copy and nowhere
-else, from the copy's own folder, its git folder and its other work trees
+and lets the rest through, in a repository that holds an instance and nowhere
+else, from the instance's own folder, its git folder and its other work trees
 as well, in both formats and in PowerShell, and lets through every shell
-block Centered's own pages show. The commit check Centered keeps in a copy stays
-in the copy, wherever git keeps the person's other hooks. The check a copy
+block Centered's own pages show. The commit check Centered keeps in an instance stays
+in the instance, wherever git keeps the person's other hooks. The check an instance
 runs before it sends anything finds the names chosen at setup, and a
-platform that only the copy's own note names.
+platform that only the instance's own note names.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -49,7 +49,7 @@ GUARD = HOOKS / "privacy_guard.py"
 PRIVATE = TOP / "skills" / "privacy-guard" / "scripts" / "private_check.py"
 APART = TOP / "skills" / "writing-repository" / "scripts" / "keep_apart.py"
 PORTABLE = "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json"
-# The one folder, at the top of a person's repository, that holds their copy.
+# The one folder, at the top of a person's repository, that holds their instance.
 C = ".centered"
 faults: list[str] = []
 
@@ -106,11 +106,11 @@ def folders(base: Path) -> dict[str, Path]:
                                            "lost", "damaged", "listed")}
     for folder in made.values():
         folder.mkdir()
-    # Each of these is a repository, or a folder, with a copy's own folder at its top.
+    # Each of these is a repository, or a folder, with an instance's own folder at its top.
     inner = {name: made[name] / C for name in ("copy", "trying", "lost", "damaged", "listed")}
     for folder in inner.values():
         folder.mkdir()
-    # The line setup writes on a copy's settings page.
+    # The line setup writes on an instance's settings page.
     for folder in (inner["copy"], made["before"], made["held"], inner["lost"], inner["damaged"]):
         (folder / "settings.md").write_text("# Settings\n\nprivacy: checked\n", encoding="utf-8")
     manifest = {"version": 1, "plugin": {"name": "centered", "source": "four-corner-circle/centered"},
@@ -120,8 +120,8 @@ def folders(base: Path) -> dict[str, Path]:
                            {"name": "trains", "type": "interest", "version": "0.1.0"},
                            *({"name": name, "type": "user", "version": "0.1.0"} for name in OWN if name != "tasks-user")]}
     (inner["copy"] / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
-    # A copy whose list of skills is gone, one whose list is damaged, and a list of skills that is something
-    # else's: no settings page of a copy is beside it.
+    # An instance whose list of skills is gone, one whose list is damaged, and a list of skills that is something
+    # else's: no settings page of an instance is beside it.
     (inner["damaged"] / "manifest.json").write_text("{}\n", encoding="utf-8")
     (inner["listed"] / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     for name, top in {**OWN, "weather": STRAY}.items():
@@ -129,14 +129,14 @@ def folders(base: Path) -> dict[str, Path]:
         (inner["copy"] / "skills" / name / "SKILL.md").write_text(f"---\nname: {name}\n{top}---\n\n# {name}\n",
                                                                  encoding="utf-8")
     (inner["copy"] / "records").mkdir()
-    # Beside the copy, things of the person's own: a page, and a folder that only shares a name with the copy's.
+    # Beside the instance, things of the person's own: a page, and a folder that only shares a name with the instance's.
     (made["copy"] / "notes.md").write_text("# Notes of my own\n", encoding="utf-8")
     (made["copy"] / "skills" / "tasks").mkdir(parents=True)
     (made["copy"] / "skills" / "tasks" / "SKILL.md").write_text("# How I learnt to juggle\n", encoding="utf-8")
     git(made["copy"], "init", "-q", "-b", "main")
     git(made["copy"], "add", ".")
     git(made["copy"], "commit", "-q", "-m", "copy: set up")
-    # A repository laid out as copies were before, with a copy's files at its top: it is not read as one.
+    # A repository laid out as instances were before, with an instance's files at its top: it is not read as one.
     (made["before"] / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     (made["before"] / "records").mkdir()
     # A folder that holds Centered's skills itself, with the plugin installed as well.
@@ -153,7 +153,7 @@ def folders(base: Path) -> dict[str, Path]:
     return made
 
 
-# The person's own skills in the made-up copy, by what each says at its top.
+# The person's own skills in the made-up instance, by what each says at its top.
 OWN = {
     "tasks-user": "description: Their own way of keeping tasks.\nmetadata:\n  centered-type: user\n"
                   "  centered-overrides: tasks\n",
@@ -168,7 +168,7 @@ OWN = {
 }
 
 
-# A skill of Centered's left in the copy's skills folder, which is not the person's own.
+# A skill of Centered's left in the instance's skills folder, which is not the person's own.
 STRAY = "description: Keeps the weather.\nmetadata:\n  centered-type: interest\n"
 
 
@@ -186,16 +186,16 @@ def own_skills(text: str, copy: Path, fmt: str) -> None:
     for name, words in wanted.items():
         at = text.find(said[name])
         if at < 0 or words not in text[at:text.find("\n", at) if "\n" in text[at:] else len(text)]:
-            fault(f"session start in a copy ({fmt}) did not name {name}, the person's own, as it should")
+            fault(f"session start in an instance ({fmt}) did not name {name}, the person's own, as it should")
     if "as centered:tasks" not in text:
-        fault(f"session start in a copy ({fmt}) did not say how the app may offer the skill a copy stands in for")
+        fault(f"session start in an instance ({fmt}) did not say how the app may offer the skill a copy stands in for")
     if f"- trains, in {TOP / 'skills' / 'trains'}" in text:
-        fault(f"session start in a copy ({fmt}) named a skill that a copy of the person's own stands in for")
+        fault(f"session start in an instance ({fmt}) named a skill that a copy of the person's own stands in for")
     if f"- weather, in {copy / 'skills' / 'weather'}" in text:
-        fault(f"session start in a copy ({fmt}) named a skill of Centered's as the person's own")
+        fault(f"session start in an instance ({fmt}) named a skill of Centered's as the person's own")
     order = [text.find(said[name]) for name in ("tasks-user", "tasks-user-pref", "sourdough-bakes-user")]
     if min(order) < 0 or order != sorted(order) or order[-1] > text.find(f"- birdwatching, in {TOP / 'skills'}"):
-        fault(f"session start in a copy ({fmt}) did not name the person's copies first, then what adds to a skill, "
+        fault(f"session start in an instance ({fmt}) did not name the person's copies first, then what adds to a skill, "
               "then the rest, then Centered's")
 
 
@@ -224,12 +224,12 @@ def crowded(base: Path) -> None:
     try:
         text = json.loads(out)["hookSpecificOutput"]["additionalContext"]
     except (ValueError, KeyError, TypeError):
-        fault("session start in a copy with many skills in use printed no context of the right shape")
+        fault("session start in an instance with many skills in use printed no context of the right shape")
         return
     if code != 0 or len(text) > 9500:
-        fault(f"session start in a copy with many skills in use handed over {len(text)} characters")
+        fault(f"session start in an instance with many skills in use handed over {len(text)} characters")
     if "more, in their instance" not in text or "-user (their own copy of" not in text or "more, in the plugin" not in text:
-        fault("session start in a copy with many skills in use did not name those that did not fit")
+        fault("session start in an instance with many skills in use did not name those that did not fit")
 
 
 def session_start(made: dict[str, Path]) -> None:
@@ -259,22 +259,22 @@ def session_start(made: dict[str, Path]) -> None:
             if expected not in text or len(text) > 9500:
                 fault(f"session start in {name} ({fmt}) said the wrong thing, or too much")
             if name == "copy" and "has been done" not in text:
-                fault("session start in a copy did not bring it up to date")
+                fault("session start in an instance did not bring it up to date")
             if name == "copy" and f"birdwatching, in {TOP / 'skills' / 'birdwatching' / 'SKILL.md'}:" not in text:
-                fault("session start in a copy did not name an interest skill on the list")
+                fault("session start in an instance did not name an interest skill on the list")
             if name == "copy" and "- tasks," in text:
-                fault("session start in a copy named a skill the app lists itself")
+                fault("session start in an instance named a skill the app lists itself")
             if name in ("copy", "trying") and str(made[name] / C) not in text:
-                fault(f"session start in {name} ({fmt}) did not say where the copy is")
-            # The copy is in a repository. The try is in a folder that is none, and is not called one.
+                fault(f"session start in {name} ({fmt}) did not say where the instance is")
+            # The instance is in a repository. The try is in a folder that is none, and is not called one.
             place = {"copy": "repository", "trying": "folder"}.get(name)
             if place and (f"at the top of the {place} this conversation is in" not in text
                           or f"Whatever else the {place} holds" not in text):
-                fault(f"session start in {name} ({fmt}) did not call where the copy is a {place}")
+                fault(f"session start in {name} ({fmt}) did not call where the instance is a {place}")
             if name == "copy":
                 own_skills(text, made["copy"] / C, fmt)
             if name in ("copy", "trying"):
-                # It says the same from the copy's own folder, and from a folder inside that, in a repository
+                # It says the same from the instance's own folder, and from a folder inside that, in a repository
                 # and in a folder that is none.
                 for inside in (made[name] / C, made[name] / C / "records"):
                     again = run(START, fmt, {"hook_event_name": "SessionStart", "session_id": "s",
@@ -536,13 +536,13 @@ def guard(made: dict[str, Path]) -> None:
             for command in commands:
                 said = guard_says(fmt, shell_event(fmt, copy, command))
                 if not said or SAID[kind] not in said:
-                    fault(f"the guard {'refused for another reason' if said else 'let through'}, in a copy "
+                    fault(f"the guard {'refused for another reason' if said else 'let through'}, in an instance "
                           f"({fmt}): {command}")
                 if guard_says(fmt, shell_event(fmt, made["other"], command)):
-                    fault(f"the guard refused outside a copy ({fmt}): {command}")
+                    fault(f"the guard refused outside an instance ({fmt}): {command}")
         for command in ALLOWED:
             if guard_says(fmt, shell_event(fmt, copy, command)):
-                fault(f"the guard refused, in a copy ({fmt}): {command}")
+                fault(f"the guard refused, in an instance ({fmt}): {command}")
         for path in FILES_REFUSED:
             if not guard_says(fmt, file_event(fmt, copy, path)):
                 fault(f"the guard let a change to {path} through ({fmt})")
@@ -580,7 +580,7 @@ def guard(made: dict[str, Path]) -> None:
             fault(f"the guard {'let through' if refused else 'refused'} {name} with {arguments}")
     git(copy, "remote", "add", "origin", "https://github.com/four-corner-circle/centered.git")
     if not guard_says("claude", shell_event("claude", copy, "git push")):
-        fault("the guard let a push through to a copy kept in Centered's own repository")
+        fault("the guard let a push through to an instance kept in Centered's own repository")
     for event in ({"cwd": str(copy)}, {"cwd": str(copy), "tool_name": "Bash", "tool_input": "x"}, {},
                   {"cwd": 5, "tool_name": "Bash", "tool_input": {"command": "rm AGENTS.md"}},
                   {"cwd": str(copy), "tool_profile": {"name": "file.modify", "input": {"operations": 5}}}):
@@ -589,7 +589,7 @@ def guard(made: dict[str, Path]) -> None:
 
 
 def elsewhere(made: dict[str, Path]) -> None:
-    """The guard keeps a copy as it is from the copy's own folder, from its
+    """The guard keeps an instance as it is from the instance's own folder, from its
     git folder and from another work tree of it, and leaves another
     repository's settings alone."""
     copy = made["copy"]
@@ -615,7 +615,7 @@ def elsewhere(made: dict[str, Path]) -> None:
         # What the page at the top of the repository says to ask git: where Centered is on this machine.
         ("git config --get centered.home", copy): False,
         ("git config --get centered.home", inner): False,
-        # A folder that is no repository, where Centered is being tried: from its top, and from the copy's folder.
+        # A folder that is no repository, where Centered is being tried: from its top, and from the instance's folder.
         ("gh repo create my-harbor --public", made["trying"]): True,
         ("gh repo create my-harbor --public", made["trying"] / C): True,
         ("gh repo create my-harbor --public", made["trying"] / C / "records"): True,
@@ -628,12 +628,12 @@ def elsewhere(made: dict[str, Path]) -> None:
         if bool(guard_says("claude", shell_event("claude", folder, command))) != refused:
             fault(f"the guard {'let through' if refused else 'refused'}, in {folder.name}: {command}")
     if not guard_says("claude", file_event("claude", side, str(copy / ".git" / "config"))):
-        fault("the guard let a change to the copy's git settings through from another work tree")
+        fault("the guard let a change to the instance's git settings through from another work tree")
 
 
 def side_by_side(made: dict[str, Path]) -> None:
     """A conversation given several repositories begins in the folder that
-    holds them: the one that is a copy is found there, and stays kept as it
+    holds them: the one that is an instance is found there, and stays kept as it
     is wherever the shell goes. A folder that holds anything else is left alone."""
     shelf = made["copy"].parent / "shelf"
     copy, other = shelf / "my-copy", shelf / "recipes"
@@ -642,7 +642,7 @@ def side_by_side(made: dict[str, Path]) -> None:
     subprocess.run(["git", "clone", "-q", str(made["copy"]), str(copy)], check=True, capture_output=True)
     event = {"hook_event_name": "SessionStart", "session_id": "s", "cwd": str(shelf), "source": "startup"}
     if str(copy / C) not in run(START, "claude", event)[1]:
-        fault("session start beside several repositories did not find the copy among them")
+        fault("session start beside several repositories did not find the instance among them")
     cases = {  # a command, the folder it is run in, where the conversation began, and whether the guard refuses it
         ("rm my-copy/AGENTS.md", shelf, None): True,
         ("gh repo create recipes-site --public", shelf, None): True,
@@ -657,7 +657,7 @@ def side_by_side(made: dict[str, Path]) -> None:
             fault(f"the guard {'let through' if refused else 'refused'}, beside several repositories: {command}")
     (shelf / "Pictures").mkdir()
     if run(START, "claude", event)[1].strip() or guard_says("claude", shell_event("claude", shelf, "rm my-copy/AGENTS.md")):
-        fault("a hook took a folder that holds other things for a conversation in a copy")
+        fault("a hook took a folder that holds other things for a conversation in an instance")
 
 
 def writing_apart(made: dict[str, Path]) -> None:
@@ -694,7 +694,7 @@ def writing_apart(made: dict[str, Path]) -> None:
 
 def documented(made: dict[str, Path]) -> None:
     """Every shell block on Centered's own pages, as written and run by the
-    plugin's path, is let through in a copy."""
+    plugin's path, is let through in an instance."""
     spec = importlib.util.spec_from_file_location("centered_privacy_guard", GUARD)
     guard_module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = guard_module
@@ -705,12 +705,12 @@ def documented(made: dict[str, Path]) -> None:
             for command in (block, by_plugin):
                 event = {"cwd": str(made["copy"] / C), "tool_name": "Bash", "tool_input": {"command": command}}
                 if guard_module.decide(event):
-                    fault(f"the guard refused, in a copy, a command {page.relative_to(TOP)} shows: "
+                    fault(f"the guard refused, in an instance, a command {page.relative_to(TOP)} shows: "
                           f"{command.strip()[:120]}")
 
 
 def commit_check(base: Path) -> None:
-    """The commit check Centered keeps in a copy stays in the copy's own git
+    """The commit check Centered keeps in an instance stays in the instance's own git
     folder where git keeps a person's hooks for every repository somewhere
     else, and their own hook there still runs after it."""
     top, everywhere, home = base / "kept-elsewhere", base / "everywhere", base / "home"
@@ -742,11 +742,11 @@ def commit_check(base: Path) -> None:
     if theirs.read_text(encoding="utf-8") != own:
         fault("the commit check changed a hook the person keeps for every repository")
     if not hook.is_file() or "Centered:" not in hook.read_text(encoding="utf-8"):
-        fault("the commit check is not in the copy's own git folder where hooks are kept elsewhere")
+        fault("the commit check is not in the instance's own git folder where hooks are kept elsewhere")
     elif str(theirs) not in hook.read_text(encoding="utf-8"):
         fault("the commit check does not go on to the person's own hook")
     if Path(in_copy("git", "rev-parse", "--git-path", "hooks").stdout.strip()).resolve() != hook.parent.resolve():
-        fault("the copy does not use its own hooks where hooks are kept elsewhere")
+        fault("the instance does not use its own hooks where hooks are kept elsewhere")
     in_copy("git", "add", "manifest.json")
     in_copy("git", "commit", "-q", "-m", "copy: set up")
     if not ran.is_file():
@@ -761,7 +761,7 @@ def commit_check(base: Path) -> None:
 def names_stay_in(base: Path) -> None:
     """Before anything is sent, a name chosen at setup is found however short
     or ordinary a word it is, and however its words are parted, and cannot
-    be passed. So is a platform that only the copy's own note names, by its
+    be passed. So is a platform that only the instance's own note names, by its
     whole name or its first word."""
     copy = base / "named" / C
     (copy / "catalogs").mkdir(parents=True)
@@ -859,7 +859,7 @@ def records_stay_out(base: Path) -> None:
         if module.look(judge, copy.resolve(), writing.resolve())[0]["ok"] != may:
             fault(f"a place that is {kind}, with their word {word or 'not given'}, was {'refused' if may else 'used'}")
     if any(apart("look", str(where))[0] != 4 for where in (copy, copy.parent, base / "apart")):
-        fault("the copy, the repository it is in, or a folder that is no repository, was taken for the writing "
+        fault("the instance, the repository it is in, or a folder that is no repository, was taken for the writing "
               "repository")
 
 

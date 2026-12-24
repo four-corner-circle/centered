@@ -6,17 +6,17 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-"""Check the commands a copy holds so that each skill can be called by its
-name, in copies made up for the purpose.
+"""Check the commands an instance holds so that each skill can be called by its
+name, in instances made up for the purpose.
 
     check_commands.py [--validator PATH] [--github]
 
-A copy is the hidden folder .centered at the top of a person's repository,
+An instance is the hidden folder .centered at the top of a person's repository,
 and its commands are kept beside it, at the top of that repository, where
-an app looks for them: each is listed by its path from the top of the copy,
-so each begins with "../". Something of the person's own beside the copy,
+an app looks for them: each is listed by its path from the top of the instance,
+so each begins with "../". Something of the person's own beside the instance,
 whatever it is named, is left as it is.
-Only the interest and shared skills on a copy's list have a command, and
+Only the interest and shared skills on an instance's list have a command, and
 the person's own skills: the app lists the plugin's core and method skills
 itself. A copy of the person's own answers to the name of the
 skill it stands in for, when that one has a command. A preference has none,
@@ -33,7 +33,7 @@ registered. An interest skill whose page the plugin lacks cannot be added
 there, and nothing is written; one whose page it carries is added.
 The list of what else is published stays short enough to be shown whole: an
 assistant's tool may show it 30,000 characters and no more. A list of skills
-that names no plugin, from a copy that held Centered's skills itself, is
+that names no plugin, from an instance that held Centered's skills itself, is
 refused in one line, and nothing is written.
 
 Exit codes: 0 when all is well, 1 when something is not.
@@ -53,10 +53,10 @@ from pathlib import Path
 TOP = Path(__file__).resolve().parent.parent
 SKILLS = TOP / "skills"
 SHOWN = 25_000  # characters, with room to grow under what a tool shows
-C = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+C = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
 faults: list[str] = []
 
-# The person's own skills in the made-up copies, by what each says at its top.
+# The person's own skills in the made-up instances, by what each says at its top.
 OWN = {
     "tasks-user": "description: Their own way of keeping tasks.\nmetadata:\n  centered-type: user\n"
                   "  centered-overrides: tasks\n",
@@ -105,10 +105,10 @@ def top_of(text: str) -> dict:
 
 
 def make(base: Path, catalog: dict, plugin: bool = True) -> Path:
-    """A copy made up for the purpose, beside the plugin: its list holds the
+    """An instance made up for the purpose, beside the plugin: its list holds the
     plugin's core and method skills and the tasks skill, and it holds the
     person's own skills above. Without plugin, its list names none, as one
-    from a copy that held Centered's skills itself."""
+    from an instance that held Centered's skills itself."""
     copy = base / ("beside" if plugin else "names-no-plugin") / C
     published = [entry for entry in catalog["skills"]
                  if entry["type"] in ("core", "method") or entry["name"] == "tasks"]
@@ -123,18 +123,18 @@ def make(base: Path, catalog: dict, plugin: bool = True) -> Path:
                          key=lambda entry: entry["name"]),
     }
     (copy / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    # Beside the copy, a folder of the person's own that only shares a name with one of the copy's.
+    # Beside the instance, a folder of the person's own that only shares a name with one of the instance's.
     (copy.parent / "skills" / "tasks").mkdir(parents=True)
     (copy.parent / "skills" / "tasks" / "SKILL.md").write_text(THEIRS, encoding="utf-8")
     return copy
 
 
-THEIRS = "# How I learnt to juggle\n"  # a page of the person's own, beside the copy
+THEIRS = "# How I learnt to juggle\n"  # a page of the person's own, beside the instance
 
 
 def files_in(copy: Path) -> set[str]:
-    """Every file in the repository a copy is in, by its path from the top of
-    the copy, but for the copy's skills and its list of them, and the
+    """Every file in the repository an instance is in, by its path from the top of
+    the instance, but for the instance's skills and its list of them, and the
     person's own page beside it."""
     top = copy.parent
     found = {path.relative_to(top).as_posix() for path in top.rglob("*") if path.is_file()}
@@ -168,7 +168,7 @@ def check_copy(sync, copy: Path, expected: dict[str, str], validator: str | None
             fault(f"{shape}: the command {name} has no description that reads as YAML ({said.get('error', '')})")
         if (said.get("metadata") or {}).get(sync.COMMAND_MARK) != skill:
             fault(f"{shape}: the command {name} does not say that Centered wrote it, leading to {skill}")
-        # A skill of the person's own is in the copy, named from the top of the repository; any other, in the plugin.
+        # A skill of the person's own is in the instance, named from the top of the repository; any other, in the plugin.
         page = f"{C}/skills/{skill}/SKILL.md" if skill in OWN else f"skills/{skill}/SKILL.md"
         if f"`{page}`" not in command or (skill in OWN) != ("from the top of this repository" in command):
             fault(f"{shape}: the command {name} does not lead to {page}")
@@ -239,7 +239,7 @@ def check_copy(sync, copy: Path, expected: dict[str, str], validator: str | None
     if sorted(gone["removed"]) != expected_gone or (top / sync.POINTERS / "sourdough-bakes-user").exists():
         fault(f"{shape}: the command for a skill that went was not taken away whole")
     if (top / "skills" / "tasks" / "SKILL.md").read_text(encoding="utf-8") != THEIRS:
-        fault(f"{shape}: a page of the person's own, beside the copy, was changed")
+        fault(f"{shape}: a page of the person's own, beside the instance, was changed")
 
 
 def run(script: Path, copy: Path, *args: str) -> subprocess.CompletedProcess:
@@ -247,7 +247,7 @@ def run(script: Path, copy: Path, *args: str) -> subprocess.CompletedProcess:
 
 
 def check_names_no_plugin(base: Path, catalog: dict) -> None:
-    """A list of skills that names no plugin is from a copy that held
+    """A list of skills that names no plugin is from an instance that held
     Centered's skills itself. Every action refuses it in one line, and
     writes nothing."""
     copy = make(base, catalog, plugin=False)
@@ -265,8 +265,8 @@ def check_names_no_plugin(base: Path, catalog: dict) -> None:
 
 
 def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
-    """A copy beside a plugin that, as it is installed, lacks the page of an
-    interest skill on the copy's list: the command that skill already has is
+    """An instance beside a plugin that, as it is installed, lacks the page of an
+    interest skill on the instance's list: the command that skill already has is
     left exactly as it is. A skill whose page it lacks is not added. One whose
     page the app left out, and the plugin carries a second time, is added and
     read like any other."""
@@ -303,7 +303,7 @@ def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
         fault(f"page not carried: writing the commands again did not write only the command {new} lacked: {written}")
     own = "dog-walks-user"
     (copy / "skills" / own).mkdir(parents=True)
-    # Their own skill's page is in the copy, so its command follows what the page says, each time.
+    # Their own skill's page is in the instance, so its command follows what the page says, each time.
     for about in ("Keeps each walk with Wren. Use it for walks.", "Keeps each walk with Wren and Sol."):
         (copy / "skills" / own / "SKILL.md").write_text(
             f"---\nname: {own}\ndescription: {about}\nmetadata:\n"
@@ -358,7 +358,7 @@ def check_page_not_carried(sync, base: Path, catalog: dict) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Check the commands a copy holds for its skills.")
+    parser = argparse.ArgumentParser(description="Check the commands an instance holds for its skills.")
     parser.add_argument("--validator", help="the agentskills command, to check each skill written for other apps")
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
     args = parser.parse_args()
@@ -367,7 +367,7 @@ def main() -> int:
     names = {entry["name"]: entry["type"] for entry in catalog["skills"]}
     if not {"tasks", "people", "outbox"} <= set(names) or names["tasks"] not in sync.WHEN_WANTED \
             or names["people"] not in ("core", "method"):
-        fault("the made-up copies need tasks as an interest or shared skill, and people and outbox in the core")
+        fault("the made-up instances need tasks as an interest or shared skill, and people and outbox in the core")
     else:
         # The plugin's core and method skills are the app's to list: tasks, and theirs.
         beside = {"tasks": "tasks-user", "people-user": "people-user", "sourdough-bakes-user": "sourdough-bakes-user"}

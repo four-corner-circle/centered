@@ -6,7 +6,7 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 # Labels a pull request "holds personal files" when it carries anything
-# from a person's own copy of Centered, and takes the label off once it
+# from a person's own instance of Centered, and takes the label off once it
 # no longer does. The check itself, and what it refuses, is in
 # personal-files.yml; this only makes it visible in the list of pull
 # requests, including those from a fork, which cannot label themselves.

@@ -18,7 +18,7 @@ without the hyphen. A page may name those forms only to say they are never
 used: "never 4C2 or 4C^2".
 
 The assistant starts out as EF. Until the person gives it another name,
-the line that ends every commit in their copy says "assisted by EF",
+the line that ends every commit in their instance says "assisted by EF",
 never "assisted by the assistant". A page may name that form, in quotes,
 only to say it is never used.
 

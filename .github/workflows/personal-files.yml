@@ -5,8 +5,8 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-# Refuses a change that carries anything from a person's own copy of
-# Centered: their records, the pages and folders only a personal copy has,
+# Refuses a change that carries anything from a person's own instance of
+# Centered: their records, the pages and folders only a personal instance has,
 # or a skill of their own. See scripts/check_personal_files.py.
 #
 # The check that runs is always the one on main, never the one in the
@@ -47,13 +47,13 @@ jobs:
         if: failure()
         run: |
           cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
-          ### This change holds something from a personal copy
+          ### This change holds something from a personal instance
 
           Thank you for sending this. It cannot be accepted as it is,
           because it includes files that belong only in someone's own
-          private copy of Centered. They are listed above by name.
+          private instance of Centered. They are listed above by name.
 
-          Nothing is wrong with your copy. To put this right:
+          Nothing is wrong with your instance. To put this right:
 
           1. Remove those files from your branch, and send the change again.
           2. If the files hold anything private, delete the branch as well,
