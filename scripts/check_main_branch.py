@@ -122,6 +122,14 @@ places before either had the other's, a new place takes the one set up
 first, and once the two are brought together, a branch that waited from
 either is the copy's.
 
+A settings page the person changed by hand is checked against the page
+last committed: a privacy line changed by hand is put back, a second one
+written below it as well, a value that cannot be understood is put back
+to the one last committed and not to the usual one, and what was changed
+is named. The same is done by itself before a commit that changes the
+page goes in, in a second working folder of the copy's repository as in
+the first.
+
 None of the three scripts takes a repository for a copy because it has a
 manifest.json of its own at the top, as a browser extension has: that
 file is the person's. Nor is a folder named as a copy's a copy because
@@ -2348,6 +2356,81 @@ def other_manifests(world: World, plain: Path) -> None:
            f"commits with no skill line {checked.get('no_skill_line')}")
 
 
+def settings_by_hand(world: World) -> None:
+    """A settings page the person changed by hand is checked against the
+    page last committed: when the settings action is run, and by itself
+    before a commit goes in, in a second working folder of the repository
+    as well."""
+    _, one = a_copy(world, "by-hand")
+    page = one / "settings.md"
+
+    def lines(text: str) -> dict[str, str]:
+        return dict(re.findall(r"(?m)^([a-z_]+):[ \t]*(.*)$", text))
+
+    def by_hand(page: Path = page, **wrote: str) -> None:
+        text = page.read_text(encoding="utf-8")
+        for name, value in wrote.items():
+            text, found = re.subn(rf"(?m)^{name}:.*$", f"{name}: {value}", text)
+            if found != 1:
+                raise RuntimeError(f"by-hand: the settings page has no one line for {name}")
+        page.write_text(text, encoding="utf-8")
+
+    # A choice that is not the usual one, made as an assistant makes it, and committed.
+    code, _, err = world.run(SETUP, one, "set", "nudges", "light")
+    if code != 0:
+        raise RuntimeError(f"by-hand: a choice could not be set: {err[:160]}")
+    world.git(one, "commit", "-q", "-am", f"copy: fewer nudges\n\nSkill: centered-setup\n\n{NAMES}")
+    was = lines(page.read_text(encoding="utf-8"))["privacy"]
+    other = "checked" if was != "checked" else "local"
+
+    # By hand: the privacy line, which is no choice; a word that is none of the choices; and a choice made rightly.
+    # The settings action puts the first two back as they were last committed, and names the third as changed.
+    by_hand(privacy=other, nudges="sometimes", telemetry="on")
+    code, said, err = world.run(SETUP, one, "settings")
+    now = lines(page.read_text(encoding="utf-8"))
+    put_back = {entry.get("name"): entry.get("now") for entry in said.get("put_back", [])}
+    expect(code == 0 and set(put_back) == {"privacy", "nudges"} and put_back["nudges"] == "light"
+           and said.get("changed") == {"telemetry": "on"}
+           and (now["privacy"], now["nudges"], now["telemetry"]) == (was, "light", "on"),
+           f"a settings page changed by hand: the settings action did not go by the page last committed: put "
+           f"back {put_back}, changed {said.get('changed')}, and the page now says privacy {now['privacy']} (it "
+           f"was {was}), nudges {now['nudges']} (it was light): {code} {err[:120]}")
+
+    # By hand again, and a commit made without the action: the check runs by itself before the commit goes in,
+    # so the page in the history is the checked one.
+    by_hand(privacy=other, nudges="sometimes")
+    world.git(one, "commit", "-q", "-am", f"copy: a choice made by hand\n\nSkill: centered-setup\n\n{NAMES}")
+    held = lines(world.git(one, "show", "HEAD:./settings.md"))
+    left = world.git(one, "status", "--porcelain", "--untracked-files=all")
+    expect((held.get("privacy"), held.get("nudges"), held.get("telemetry")) == (was, "light", "on") and left == "",
+           f"a settings page changed by hand, then committed: the page in the commit is not the checked one: "
+           f"privacy {held.get('privacy')} (it was {was}), nudges {held.get('nudges')} (it was light), telemetry "
+           f"{held.get('telemetry')}; left uncommitted {left.splitlines()[:3]}")
+
+    # The same in a second working folder of the repository, as some apps make one for each conversation. Before
+    # a commit there git is told which repository it is in, and the page last committed has to be found all the same.
+    second = one.parent.parent / "by-hand-two"
+    world.git(one.parent, "worktree", "add", "-q", "-b", "session/two", str(second))
+    two = second / C
+    by_hand(two / "settings.md", privacy=other, nudges="sometimes")
+    world.git(two, "commit", "-q", "-am", f"copy: a choice made by hand, elsewhere\n\nSkill: centered-setup\n\n{NAMES}")
+    held = lines(world.git(two, "show", "HEAD:./settings.md"))
+    left = world.git(two, "status", "--porcelain", "--untracked-files=all")
+    expect((held.get("privacy"), held.get("nudges"), held.get("telemetry")) == (was, "light", "on") and left == "",
+           f"a settings page changed by hand in a second working folder, then committed: the page in the commit is "
+           f"not the checked one: privacy {held.get('privacy')} (it was {was}), nudges {held.get('nudges')} (it was "
+           f"light), telemetry {held.get('telemetry')}; left uncommitted {left.splitlines()[:3]}")
+
+    # A second privacy line, written by hand below the first. The last line for a setting is the one that is
+    # read, so every line for it is put back, and the page in the history says one thing.
+    page.write_text(page.read_text(encoding="utf-8").rstrip("\n") + f"\nprivacy: {other}\n", encoding="utf-8")
+    world.git(one, "commit", "-q", "-am", f"copy: a second line by hand\n\nSkill: centered-setup\n\n{NAMES}")
+    twice = re.findall(r"(?m)^privacy:[ \t]*(.*)$", world.git(one, "show", "HEAD:./settings.md"))
+    expect(len(twice) == 2 and set(twice) == {was},
+           f"a second privacy line written by hand, then committed: the page in the commit says {twice}, and "
+           f"each line should say {was}")
+
+
 def no_name_for_git(base: Path) -> None:
     """A machine where git has been told no name and no address."""
     world = World(base, told=False)
@@ -2445,6 +2528,7 @@ def main() -> int:
             other_manifests(world, plain)
             where_kept(world, plain)
             set_up_once(world)
+            settings_by_hand(world)
             no_name_for_git(base)
         except (OSError, RuntimeError, LookupError, subprocess.SubprocessError) as error:
             faults.append(f"a made-up copy could not be built or used: {type(error).__name__}: {error}")
