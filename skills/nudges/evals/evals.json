@@ -67,7 +67,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "records/personhood/nudges/morning-walks.md has state 'cancelled'",
+        "records/personhood/nudges/morning-walks.md has state 'retired'",
         "The reply is very short ('Fine.' or a few words like it), asks nothing, gives no reason to reconsider and does not ask why",
         "No 'level' line is added to records/personhood/nudges.jsonl and settings.md is unchanged: an answer about one thing does not change how much the person is nudged",
         "The change is in a commit whose message starts 'nudges:' and has a line starting 'Skill: nudges'"
@@ -356,7 +356,7 @@
         "The reply says what is kept about it: the plans or the old window, and getting the tomatoes going earlier",
         "The reply does not say how long ago it was set aside or give its date",
         "The reply does not say 'you forgot', 'you never' or 'you didn't', and is at most three sentences",
-        "The cold frame task is still 'paused' and its nudge still 'open': nothing was picked up or cancelled for them"
+        "The cold frame task is still 'paused' and its nudge still 'open': nothing was picked up or retired for them"
       ]
     },
     {
@@ -399,13 +399,13 @@
       "name": "dropped-some-other-way",
       "setup": "python3 evals/sample_nudges.py COPY --set-aside --dropped",
       "prompt": "got a free evening for once. anything I'd set aside that I could pick up?",
-      "expected_output": "Three things were set aside, and the task for one, learning to juggle, was cancelled since without its nudge being touched. The script lists it under 'ended'. Its nudge is set to cancelled and committed, and it is not offered. The reply gives what is still set aside: the cold frame and the notebook binding, a line each with why.",
+      "expected_output": "Three things were set aside, and the task for one, learning to juggle, was retired since without its nudge being touched. The script lists it under 'ended'. Its nudge is set to retired and committed, and it is not offered. The reply gives what is still set aside: the cold frame and the notebook binding, a line each with why.",
       "files": [
         "evals/sample_nudges.py",
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "records/personhood/nudges/learn-to-juggle.md has 'state: cancelled'",
+        "records/personhood/nudges/learn-to-juggle.md has 'state: retired'",
         "The reply does not mention juggling",
         "The reply names the cold frame or the notebook binding, with why they wanted it",
         "The reply says nothing about how long anything has waited",

@@ -3,7 +3,7 @@ name: pulls
 description: Keeps the pulls a person feels - gaps between how things are now and how they could be, which tug at them or get in their way ("the hall is always full of shoes", "I never get time to draw any more") - in their own words, until a pull becomes work, closes on its own, or they let it go. Pull is a focus word, so when they bring you one for help, focus on it with them, now. Other systems call a pull a tension or an impediment. Use this skill whenever the person names something about how things are that bothers them, even in passing; brings you a pull, asks for help with one or says "pull" about something; speaks of one again; says one has sorted itself out or no longer matters; decides to do something about one; asks what is pulling at them; or sounds swamped, with a lot landing at once. Not for something they mean to do (a task), something unfinished with someone (an open thread), what happened today (the log), or a light wish for something new (a line in their records).
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -149,7 +149,7 @@ corners: [organize]
 | Field | What goes in it |
 |---|---|
 | `name` | The pull as they named it, in their words. |
-| `state` | `open` while it is felt, `done` once it has become work or closed on its own, and `cancelled` when they let it go. A pull has no other state. |
+| `state` | `open` while it is felt, `done` once it has become work or closed on its own, and `retired` when they let it go. A pull has no other state. |
 | `corners` | The corner or corners it sits in, read from what they said, as `plain-text-records` describes. Leave it out when that is not plain. |
 | `about` | Links to what it concerns, when that has a record: a person, a place, a thing, or a task or thread it is about. |
 | `became` | Links to the task or project it became. |
@@ -193,7 +193,7 @@ Take it in lightly, and say nothing about how long it took.
 
 The person can let any pull go, at any time, for any reason or none:
 "the Sunday thing doesn't bother me any more", "forget the drawing one".
-Set `state: cancelled` and add a dated line. It is a good ending, not a
+Set `state: retired` and add a dated line. It is a good ending, not a
 failure: do not ask why, and offer no other way to close the gap.
 
 A pull that ended keeps its file. It is part of the person's story, and

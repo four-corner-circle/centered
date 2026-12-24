@@ -53,7 +53,7 @@ the time zone on their settings page, unless --today gives another day. Prints o
                    For one that was set aside: its task or project is now
                    "started" or "done".
     ended          kept nudges for things set aside whose task or project
-                   has since been cancelled, or is no longer there
+                   has since been retired, or is no longer there
     a_lot          null, or how much is on the go now ("started") and how
                    much was begun in the last two weeks ("begun_lately"),
                    when that is a lot
@@ -170,6 +170,9 @@ POINT_AT = 3
 
 
 HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their copy
+# The state of a thing that is not going to happen, and "cancelled", the word it had before: a record
+# may still hold that one.
+RETIRED = ("retired", "cancelled")
 
 
 def find_copy(start: Path) -> Path | None:
@@ -278,7 +281,7 @@ def a_lot(copy: Path, today: datetime.date) -> dict | None:
     for line in git(copy, "log", f"--since={since}T00:00:00", "--diff-filter=A", "--name-only", "--relative",
                     "--format=", "--", "records/interests").splitlines():
         parts = line.split("/")
-        if line in mine and mine[line].get("state") not in ("done", "cancelled"):
+        if line in mine and mine[line].get("state") not in ("done", *RETIRED):
             begun.add(line)
         elif len(parts) > 3 and parts[2] not in ("tasks", "projects") and (interests / parts[2]).is_dir():
             first = git(copy, "log", "--diff-filter=A", "--format=%as", "--", f"records/interests/{parts[2]}").split()
@@ -494,7 +497,7 @@ def look(copy: Path, today: datetime.date) -> dict:
         if nudge["asked"]:
             record = copy / "records" / f"{nudge['about']}.md"
             page = front(record)
-            if not record.is_file() or page.get("state") == "cancelled":
+            if not record.is_file() or page.get("state") in RETIRED:
                 result["ended"].append(nudge["id"])
             elif page.get("state") in ("started", "done"):
                 result["picked_up"].append(nudge["id"])
@@ -546,7 +549,7 @@ def look(copy: Path, today: datetime.date) -> dict:
     if energy == "low":
         if "low-energy" not in without:
             helped = [{"nudge": nudge["id"], "name": nudge["name"]} for nudge in kept
-                      if nudge["state"] != "cancelled" and not nudge["asked"]]
+                      if nudge["state"] not in RETIRED and not nudge["asked"]]
             result["say"] = {"kind": "low-energy", "from": helped}
         return result
 

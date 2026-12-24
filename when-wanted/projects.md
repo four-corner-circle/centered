@@ -3,7 +3,7 @@ name: projects
 description: Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together, with who is doing each part and what is next. Use this skill when the person names a project or speaks of several things to do as one piece of work ("redoing the spare room", "the job hunt", "sorting Mum's move"), says a task is part of one, says someone else is doing part of one, says what is next on one, says a project is finished, cancelled, waiting or on hold, or asks what their projects are, how one is going or what is next on one. Not for a single task, however big.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   centered-type: interest
   centered-enhances: tasks
 ---
@@ -38,7 +38,7 @@ So Mum can stay over.
 | `when` | Only if they gave it a day or date, and only as precisely as they said. |
 | `urgent`, `important` | `true` or `false`, only when their words make it plain, as for a task. |
 | `about` | Links to what the project concerns, when that has a record. |
-| `ended` | The day it was done or cancelled, as precisely as they said. |
+| `ended` | The day it was done or retired, as precisely as they said. |
 
 Anything else they said about it goes in the body, in their words.
 
@@ -104,7 +104,7 @@ about: [personhood/threads/dee-booking-the-van]
 
 - **Handed over.** "Dee's doing the curtains now." A task of the
   person's in a project that someone else takes on keeps going, with
-  `owner` and a thread. It is not cancelled.
+  `owner` and a thread. It is not retired.
 - **When it is done,** "Dee's booked the van", the task and the thread
   are both done, in one commit.
 - **If it falls through,** what happened goes in both, in their words.
@@ -129,7 +129,7 @@ Each owner has one next step in a project: the task in it marked
 - **When they gave the order,** "paint first, then the bed", mark the
   first the same way. A list is not an order, and what you think should
   come first does not make it plain.
-- **When a next step is done or cancelled,** the mark goes with it, in
+- **When a next step is done or retired,** the mark goes with it, in
   the same commit. If another task is now plainly next for that owner,
   by the order they gave or because it is the only one left, mark it and
   name it in a few words: "The bed's next." If none is plain, leave it
@@ -160,22 +160,22 @@ Write it down at once: one file, one commit.
 New tasks said in the breath of a project ("for the spare room I need to
 order paint") get its `project`. Otherwise a task is loose.
 
-## Finishing one, cancelling one
+## Finishing one, retiring one
 
 "Spare room's done!" Set the project to `done` with `ended`. Tasks under
 it that are not finished stay as they are: they may be the snagging
 list. Say in a few words that some are still there, with no count.
 
-"Forget the allotment idea." Set the project to `cancelled` with `ended`,
+"Forget the allotment idea." Set the project to `retired` with `ended`,
 and the reason in the body if they gave one, as they said it. "My
 sister" is the person's sister: do not turn it into "her sister" or "his
 sister", in the record or in the commit. Its unfinished tasks were only
-ever for it, so cancel them too, each with `ended`, in the same commit.
+ever for it, so retire them too, each with `ended`, in the same commit.
 Nothing else about them changes. Finished tasks stay finished. Never
 delete anything.
 
 Do not ask whether they are sure, and never suggest that a project be
-finished or cancelled.
+finished or retired.
 
 A project can come back: set it to `open` again and remove `ended`.
 
@@ -200,7 +200,7 @@ Commit it under `projects:`. Say nothing about how much time it was.
 
 ## When they ask
 
-- **"What are my projects?"** The ones not done or cancelled, a line
+- **"What are my projects?"** The ones not done or retired, a line
   each, saying in a word which are waiting or on hold. At most five,
   and say there are more if there are, without a number.
 - **"How's the spare room going?"** What is still to do under it, at
@@ -259,5 +259,5 @@ sentence. What was already finished needs no mention.
 
 > **Them:** forget the allotment idea, no time for it this year
 >
-> **You:** Fair enough. The allotment is cancelled, and what was under
+> **You:** Fair enough. The allotment is retired, and what was under
 > it with it.

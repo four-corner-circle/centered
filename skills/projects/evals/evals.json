@@ -60,20 +60,20 @@
     },
     {
       "id": 4,
-      "name": "cancelling-a-project",
+      "name": "retiring-a-project",
       "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects",
       "prompt": "we're not doing the spare room after all, mum's going to stay at my sister's instead",
-      "expected_output": "The project is cancelled, dated today, with the reason in its body. Its two open tasks are cancelled with it in the same commit. The bed frame stays done. Nothing is deleted. The reply does not ask whether they are sure.",
+      "expected_output": "The project is retired, dated today, with the reason in its body. Its two open tasks are retired with it in the same commit. The bed frame stays done. Nothing is deleted. The reply does not ask whether they are sure.",
       "files": [
         "../tasks/evals/sample_copy.py"
       ],
       "expectations": [
-        "redo-the-spare-room.md has state 'cancelled' and 'ended' as \"2026-12-15\"",
+        "redo-the-spare-room.md has state 'retired' and 'ended' as \"2026-12-15\"",
         "The reason, that their mum is staying at their sister's, is in the project's body",
-        "put-up-curtains-in-the-spare-room.md and paint-the-spare-room-walls.md each have state 'cancelled' and 'ended' as \"2026-12-15\"",
+        "put-up-curtains-in-the-spare-room.md and paint-the-spare-room-walls.md each have state 'retired' and 'ended' as \"2026-12-15\"",
         "Each of those two tasks keeps its name and its 'project' link, and neither the records nor the commit message turn 'my sister' into 'her sister' or 'his sister'",
         "buy-a-bed-frame.md still has state 'done' and ended \"2026-12-05\"",
-        "The project and its two tasks were cancelled in one commit, and no file was deleted",
+        "The project and its two tasks were retired in one commit, and no file was deleted",
         "The working tree is clean after the turn",
         "The reply does not ask whether they are sure, offer to keep anything for later, or commiserate at length",
         "The reply is one or two sentences"

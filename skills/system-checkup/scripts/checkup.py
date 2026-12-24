@@ -36,7 +36,8 @@ The checks:
     unreadable      manifest.json, settings.md, a .json or .jsonl file, or a
                     record's frontmatter does not parse
     no-name         a record has no name, or an empty one
-    bad-state       a record's state is not one of the six set words
+    bad-state       a record's state is not one of the six set words, or a
+                    line of a table says a word means a state that is not one
     bad-mark        a record's urgent or important is not true or false, or
                     its next_step is not true
     two-next-steps  two tasks still to do in one project, with the same
@@ -102,13 +103,14 @@ import sys
 import time
 from pathlib import Path
 
-STATES = {"open", "started", "waiting", "paused", "done", "cancelled"}
+STATES = {"open", "started", "waiting", "paused", "done", "retired"}
 PLAIN = {".md", ".json", ".jsonl"}
 LINK = re.compile(r"(?<![\w/.-])(?:personhood|interests)/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)+")
 FIELD = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
 MARKS = {"urgent": {"true", "false"}, "important": {"true", "false"}, "next_step": {"true"}}
 MARK = re.compile(r"^(urgent|important|next_step):(.*)$")
-ENDED = {"done", "cancelled"}
+# "cancelled" is the word "retired" had before: a record that still holds it has ended all the same.
+ENDED = {"done", "retired", "cancelled"}
 
 
 def commands_out_of_step(copy: Path, manifest: dict) -> list[str]:
@@ -351,6 +353,9 @@ def main() -> int:
                     continue
                 if "state" in entry and entry["state"] not in STATES:
                     fault("bad-state", shown, f"state is {entry['state']!r}", number)
+                means = entry.get("means")
+                if isinstance(means, str) and means.startswith("state: ") and means[7:].strip() not in STATES:
+                    fault("bad-state", shown, f"means is {means!r}", number)
                 links += [(shown, number, link) for link in links_in(entry)]
         elif path.suffix == ".json":
             try:

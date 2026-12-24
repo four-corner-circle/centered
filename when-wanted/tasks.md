@@ -3,7 +3,7 @@ name: tasks
 description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says one is urgent or important, or is not, says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what is urgent or matters most, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   centered-type: interest
 ---
 
@@ -30,13 +30,13 @@ state: open
 | Field | Use |
 |---|---|
 | `name` | The task in their words, starting with what is to be done. |
-| `state` | One of the six states in `plain-text-records`: `open`, `started`, `waiting`, `paused`, `done`, `cancelled`. A new task is `open`. |
+| `state` | One of the six states in `plain-text-records`: `open`, `started`, `waiting`, `paused`, `done`, `retired`. A new task is `open`. |
 | `waiting_on` | Only while the state is `waiting`: what it is waiting on, as they said it. |
 | `when` | Only if they attached a day, date or time to it, and only as precisely as they said: "before June" is `"2027-06"`. |
 | `urgent` | `true` or `false`, only when their words make it plain. See "Urgent and important". |
 | `important` | The same, for whether it matters. |
 | `about` | Links to what the task concerns, when that has a record: a person, a plant, an open thread. |
-| `ended` | The day it was done or cancelled, as precisely as they said. |
+| `ended` | The day it was done or retired, as precisely as they said. |
 
 Anything else they said about it goes in the body, in their words.
 
@@ -55,7 +55,7 @@ Write it down at once: one file, one commit.
 ```
 tasks: ring the plumber about the boiler
 
-Skill: tasks 0.3.0
+Skill: tasks 0.4.0
 
 <their full name>, assisted by <your name>
 ```
@@ -85,16 +85,18 @@ what remains, or remark on how long it took.
 If they tell you about something done that was never a task, it is simply
 news. Do not create a task in order to finish it.
 
-## Cancelling one
+## Retiring one
 
-"Forget the curtains." "Not doing that now." "The landlord's sorting it."
+"Forget the curtains." "Cancel that one." "Not doing that now." "The
+landlord's sorting it."
 
-Set `state: cancelled` and `ended`, and put the reason in the body if
-they gave one. Cancelling a task is a proper ending, not a failure, and
-it is often the kindest thing a person can do with a list. Do not ask
-whether they are sure, and do not offer to keep it for later.
+Whatever their word for it, set `state: retired` and `ended`, and put
+the reason in the body if they gave one. Retiring a task is a proper
+ending, not a failure, and it is often the kindest thing a person can
+do with a list. Do not ask whether they are sure, and do not offer to
+keep it for later.
 
-Do not suggest cancelling something yourself. Never delete a task's file.
+Do not suggest retiring something yourself. Never delete a task's file.
 
 A task can come back: set it to `open` again and remove `ended`.
 
@@ -165,7 +167,7 @@ word list and used back to them, as for the states below.
   nothing about the task, and they already know.
 - **Do not rank or advise.** No "start with", no "the most important".
 - **"What's urgent?"** names their tasks marked `urgent: true` that are
-  not done or cancelled, by the same rules: at most five, `started` ones
+  not done or retired, by the same rules: at most five, `started` ones
   first, then nearest `when`. Say there is more only when more carry the
   mark. "What matters most?" or "what's important?" does the same with
   `important`. Projects and plans with the mark are named too. When
@@ -187,19 +189,19 @@ what to bring up.
 The records always hold the six set words, whatever the person calls
 them. Other skills read those words.
 
-People have their own: "binned", "sorted", "parked", "knocked on the
-head". When they use one:
+People have their own: "binned", "cancelled", "sorted", "parked",
+"knocked on the head". When they use one:
 
 1. Record the state under its set name.
 2. Keep their word in `records/personhood/words.jsonl`, saying which
    state it stands for:
 
    ```json
-   {"word": "binned", "means": "state: cancelled"}
+   {"word": "binned", "means": "state: retired"}
    ```
 
 3. Use their word when you speak to them: "Binned." not "Marked as
-   cancelled."
+   retired."
 
 When they have no word of their own for a state, use plain words.
 
