@@ -13,10 +13,10 @@
     {
       "name": "board-games",
       "type": "interest",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "An interest template that keeps the person's board games, card games and tabletop games as one interest or several, such as card games and war games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up.",
       "path": "skills/board-games",
-      "digest": "sha256:5d5f9babc83d8ebe06959c0080756a9469a7079441cccb22d85446c9b86be4a3",
+      "digest": "sha256:9023d374cc57b50b67e83888134a6c67b74f32b7bf2f705017356f10060bb110",
       "taken_in": [
         "sha256:b35db9e07add181f6f7f0dfee942e0a1270502fb66f8e86c9f9883027c1ac6a8"
       ]
@@ -87,6 +87,17 @@
       "description": "An interest template that keeps each of the person's crafts as an interest of its own, knitting, crochet, sewing, woodworking, pottery, painting or whatever they make: the projects, the materials and tools they have, and what happens, a start, a finished piece, a gift given. Use whenever they mention making something by hand, a project, a pattern or plan, materials or tools for a craft, or ask what they are making, what they have to make it with, or who a piece is for.",
       "path": "skills/crafts",
       "digest": "sha256:3aeae8b3d01f620f095d467d77bfd41157e60f2f1e04263b50dd9e050d76bea0"
+    },
+    {
+      "name": "dice",
+      "type": "interest",
+      "version": "0.1.0",
+      "description": "Rolls dice fairly when the person asks, using a real random number from a small script instead of making one up. Use whenever they say roll, toss or throw dice or a die, name dice in the usual way (d20, 2d6, 3d6+2, d100, percentile), ask for a coin flip, or say things like \"roll for it\", \"give me a number from one to six\" or \"roll with advantage\".",
+      "path": "skills/dice",
+      "digest": "sha256:c91112aa57df3fed1d0a01ae943b6c8aeb0af1d71377ced16545a18692285220",
+      "taken_in": [
+        "sha256:1fcc48064577e01f4198871990cb6c2782c0c01a87431f5b28108846f699af2b"
+      ]
     },
     {
       "name": "dinosaurs",
@@ -436,10 +447,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.34.2",
+      "version": "0.34.3",
       "description": "Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.",
       "path": "skills/skill-updates",
-      "digest": "sha256:69a4940415d9c747294acba31e53fecf0e0cac9ed58f056c76989ac8d83577bb"
+      "digest": "sha256:6ef32e526d935edfb75ec499d694a8f562753d5beae41d167980f0db54d2c504"
     },
     {
       "name": "social-energy",
@@ -507,10 +518,10 @@
     {
       "name": "tabletop-rpgs",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "An interest template that keeps the person's tabletop role-playing games as one interest or several, such as thursday game and solo game: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up.",
       "path": "skills/tabletop-rpgs",
-      "digest": "sha256:517d326e2b11a0c484a88584d37ed1bd00942ad4d0f8f038df9c7300dfe0d504"
+      "digest": "sha256:7a3d9e30afa2831e6f5bbf7fb887ddb1ddfef2fec8df171271dbc1761740bee9"
     },
     {
       "name": "task-rhythms",

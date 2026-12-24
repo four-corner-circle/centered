@@ -2,6 +2,9 @@
   "board-games": [
     "sha256:b35db9e07add181f6f7f0dfee942e0a1270502fb66f8e86c9f9883027c1ac6a8"
   ],
+  "dice": [
+    "sha256:1fcc48064577e01f4198871990cb6c2782c0c01a87431f5b28108846f699af2b"
+  ],
   "locations": [
     "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
   ],
