@@ -3,7 +3,7 @@ name: board-games
 description: "An interest template that keeps the person's board games, card games and tabletop games as one interest or several, such as card games and war games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   centered-type: interest
 ---
 
@@ -134,6 +134,7 @@ Answer in a sentence or a short list, in their words.
   game; a video game is kept by `video-games`.
 - **Cards kept to have**, a collection rather than a deck they play,
   can be kept by `collecting`; their word for it decides.
+- **A roll of the dice**, or the flip of a coin, is made by `dice`.
 
 If the skill named is not here, follow `skill-finder`.
 
