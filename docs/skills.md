@@ -83,7 +83,7 @@ in its metadata, not in its path.
 A skill that is still being worked out may be kept in a `drafts/` folder
 beside `skills/`, laid out the same way. A draft:
 
-- is not in the catalog, so it is never brought into a person's copy;
+- is not in the catalog, so it is never brought into a person's instance;
 - has a version below `0.1.0` and says in its first lines that it is a
   draft;
 - says what is settled and what is still open;
@@ -120,7 +120,7 @@ other use.
 
 The assistant starts out as EF, there to support the person's executive
 function, and keeps that name until the person gives it another. So a
-commit in a personal copy ends `<their full name>, assisted by EF` until
+commit in a personal instance ends `<their full name>, assisted by EF` until
 then, never "assisted by the assistant", and every example and eval says
 the same. `scripts/check_words.py` checks every change for it.
 
@@ -153,7 +153,7 @@ also says which of three things it is:
 
 ### Folders a skill makes for the person
 
-Records are in the copy, out of the way. What a person will want to open
+Records are in the instance, out of the way. What a person will want to open
 themself, such as their writing, a skill keeps at the top of their
 repository instead, in plain sight.
 
@@ -167,7 +167,7 @@ repository instead, in plain sight.
 - What the skill writes there is plain text, like everything Centered
   writes, and it puts nothing of Centered's own beside it. A file of
   another kind that the person keeps there is theirs, like anything
-  else beside the copy.
+  else beside the instance.
 
 ## Frontmatter
 
@@ -209,7 +209,7 @@ Every value is a string.
 
 | Order | `centered-type` | Published in |
 |---|---|---|
-| 1 | `user` | A person's own copy only |
+| 1 | `user` | A person's own instance only |
 | 2 | `shared` | `four-corner-circle/centered` |
 | 3 | `interest` | `four-corner-circle/centered` |
 | 4 | `method` | `four-corner-circle/centered` |
@@ -229,19 +229,19 @@ It says so with `centered-overrides` or `centered-enhances`.
 `scripts/build_catalog.py` checks both rules for every published skill.
 
 A **method** skill holds part of the practice of the Four-Corner Circle
-method, 4C², which every copy applies (see
+method, 4C², which every instance applies (see
 [How Centered works](how-centered-works.md#the-method)). Method skills rest
 on the core: a method skill may add to a core skill, and the core takes on
-whatever the method skills need. Every copy has them, each stays quiet
+whatever the method skills need. Every instance has them, each stays quiet
 until the person calls on it, and, like core skills, they are not removed.
 What goes into the method is for Four-Corner Circle to choose: a skill of
 a person's own is never offered as a new method skill, and a change
 offered to one is taken in only when a person at Four-Corner Circle
 chooses to include it. A person can still have their own copy of one, as
-of any published skill but the five that keep a copy private (below).
+of any published skill but the five that keep an instance private (below).
 
 Published skills, of every kind but `user`, never change in a person's
-copy, because they are not in it. The plugin carries them, or a clone
+instance, because they are not in it. The plugin carries them, or a clone
 of Centered's repository does, and they change only by update. With the
 plugin, its privacy guard also refuses a change to its files. Only user
 skills are the person's to change. To change how a published skill
@@ -264,7 +264,7 @@ theirs to change.
 - **It is used in place of the original** for as long as it is there.
   With the plugin, the app lists the plugin's core and method skills
   under its name, such as `centered:people`, and not the person's own,
-  which are in their copy. The hook that starts each conversation names
+  which are in their instance. The hook that starts each conversation names
   the person's own skills, with the skill each stands in for or adds to,
   and `AGENTS.md` says that the copy is used even when the app offers
   the original.
@@ -285,10 +285,10 @@ theirs to change.
   `outbox` describes. When they want to offer it, what the copy changes
   is written to `reports/drafts/` and checked for anything private. It is
   queued and sent on their yes. Until then nothing about it leaves the
-  copy.
+  instance.
 - **Five skills are never copied**: `centered-setup`, `outbox`,
-  `plain-text-records`, `privacy-guard` and `skill-updates`. They keep a
-  copy private and in step, so they are only ever used as published. A
+  `plain-text-records`, `privacy-guard` and `skill-updates`. They keep an
+  instance private and in step, so they are only ever used as published. A
   change to one of them can be described and offered, and a preference
   can add to one, but no skill of a person's own is used in its place.
 
@@ -296,7 +296,7 @@ theirs to change.
 
 A person, or an assistant, can call a skill in use by its name, in any
 app that offers commands. They are kept at the top of the person's
-repository, where an app looks for them, and written from the copy's
+repository, where an app looks for them, and written from the instance's
 `manifest.json`:
 
 - **In Claude Code**, `/centered:NAME`, from
@@ -324,7 +324,7 @@ and `new_skill.py` in `skill-maker`. Each file says at its top that
 Centered wrote it, and a file by the same name that something else wrote
 is left as it is. The checkup finds any that are out of step, and puts
 them right. Centered itself holds none: `scripts/check_personal_files.py`
-refuses them, and `scripts/check_commands.py` makes up a copy and checks
+refuses them, and `scripts/check_commands.py` makes up an instance and checks
 that each of its skills can be called by its name.
 
 ## Skills that start light and grow
@@ -384,11 +384,11 @@ the same commit.
   their own words where known.
 - Name a file from the skill's own folder, as the Agent Skills standard
   does, such as `scripts/timeline.py`, and a script of another skill from
-  beside it, such as `../nudges/scripts/nudges.py`. A path from the copy's
+  beside it, such as `../nudges/scripts/nudges.py`. A path from the instance's
   top folder, such as `skills/timeline/scripts/timeline.py`, can lead
-  nowhere: a published skill is never kept in the person's copy. Every
-  script runs from the top of the copy. `scripts/build_catalog.py`
-  checks for a script named from the copy's top folder, and that every
+  nowhere: a published skill is never kept in the person's instance. Every
+  script runs from the top of the instance. `scripts/build_catalog.py`
+  checks for a script named from the instance's top folder, and that every
   script a skill names is there.
 
 ## Scripts
@@ -400,14 +400,14 @@ Scripts are Python. A script:
 - states its own dependencies at the top of the file
   ([PEP 723](https://peps.python.org/pep-0723/));
 - prints results to standard output and messages to standard error;
-- takes today's date where the person is, by `time_zone` on the copy's
+- takes today's date where the person is, by `time_zone` on the instance's
   settings page, and never straight from the machine's clock, which may
-  be set to another zone. The one fallback, for a copy with no time zone
+  be set to another zone. The one fallback, for an instance with no time zone
   kept, is a line ending `# no time zone kept`. `scripts/build_catalog.py`
   checks for any other use;
 - finds another skill's script, or its own `SKILL.md`, from its own
-  folder, never through the copy's `skills/` folder. Centered's skills sit
-  side by side, and a published skill is never kept in the copy.
+  folder, never through the instance's `skills/` folder. Centered's skills sit
+  side by side, and a published skill is never kept in the instance.
   A skill beside it is not always one the person has, either, so before
   it runs a script of a skill that is not core, it looks for that skill
   in `manifest.json`. `scripts/build_catalog.py` checks for both;
