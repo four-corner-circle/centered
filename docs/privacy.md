@@ -1,18 +1,18 @@
 # Privacy policy
 
-Centered keeps track of your life for you, in plain-text files, in a
-copy that is yours. This page says what it keeps, where it keeps it, who
-can see it, and every way anything can leave your copy. It covers
+Centered keeps track of your life for you, in plain-text files, in an
+instance that is yours. This page says what it keeps, where it keeps it, who
+can see it, and every way anything can leave your instance. It covers
 Centered, whether you have it as a plugin or as a clone of its
 repository: its skills and scripts, and this website.
 
 "We" and "us" mean Four-Corner Circle, who make Centered. "You" means
-the person using a copy of it. This version is dated 23 December 2026.
+the person using an instance of it. This version is dated 24 December 2026.
 Centered is in pre-release, and so is this page: like
 [the terms](at-your-own-risk.md), it has not yet been reviewed by a
 lawyer.
 
-The short version: **what you tell Centered stays in your own copy. We
+The short version: **what you tell Centered stays in your own instance. We
 cannot see it, and nothing is sent to us unless you ask.** What you say
 to your assistant is also handled by the company that provides it, under
 that company's own privacy policy.
@@ -23,9 +23,9 @@ that company's own privacy policy.
   tasks, plans and projects, the people in your life, your interests,
   what you write, how your days go, and how you like Centered to work
   for you.
-- **Your answers when your copy was set up,** such as what to call you
+- **Your answers when your instance was set up,** such as what to call you
   and your assistant, in `settings.md` and `manifest.json`.
-- **A note with each change,** saved in your copy's history, saying what
+- **A note with each change,** saved in your instance's history, saying what
   changed and which skill changed it, under the name you gave.
 
 Each is a plain-text file you can read, change or delete, yourself or by
@@ -49,7 +49,7 @@ the repository can open all of it.
 Your assistant works in that repository wherever you use it, and keeps
 it in step with its home on GitHub, which is where Centered is made and
 tested to be kept. Centered itself is kept apart from your repository,
-and nothing of yours is kept with it. When your copy is set up, your
+and nothing of yours is kept with it. When your instance is set up, your
 assistant checks that the place is private, and Centered tries to stop
 your records going anywhere public. It cannot guarantee that, and
 keeping your accounts and devices secure is up to you, as
@@ -60,47 +60,47 @@ GitHub keeps your repository under its own terms and its
 
 ## How long it is kept
 
-For as long as you keep your copy. Its history keeps earlier versions of
+For as long as you keep your instance. Its history keeps earlier versions of
 each file, so something you change or delete can still be found there.
-Deleting your copy, and its repository, removes all of it. We hold none
+Deleting your instance, and its repository, removes all of it. We hold none
 of it, so there is nothing for us to delete.
 
 ## Who can see it
 
 - **You,** and anyone you let into your repository or your devices.
-- **Your assistant, while you use it.** It reads and writes your copy to
-  do what you ask. What you say to it, and what it reads from your copy,
+- **Your assistant, while you use it.** It reads and writes your instance to
+  do what you ask. What you say to it, and what it reads from your instance,
   is handled by the company that provides it, under that company's
   terms and privacy policy, not ours. If you use Claude, that is
   [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
   Read the one that applies to you.
-- **Not us.** We cannot see your copy. Centered has no account with us,
+- **Not us.** We cannot see your instance. Centered has no account with us,
   no analytics, no advertising and no tracking. We have nothing from your
-  copy unless you send it, and we never sell anything of yours.
+  instance unless you send it, and we never sell anything of yours.
 
 ## Your assistant's own memory
 
 Some assistants keep a memory of their own about you, apart from your
-copy. A fact kept in two places drifts, so Centered keeps your records
+instance. A fact kept in two places drifts, so Centered keeps your records
 as the one place. If your assistant keeps such a memory and Centered's
 daily checkup can reach it, the checkup copies what that memory holds
-into your copy, and leaves in the memory only a note of where to find
+into your instance, and leaves in the memory only a note of where to find
 it. It never deletes anything from that memory, and nothing from it is
 sent anywhere.
 
 ## Every way Centered sends anything
 
-Your assistant reads your copy as it works, as said above. Apart from
+Your assistant reads your instance as it works, as said above. Apart from
 that, these are the only ways anything goes anywhere. All that is sent
 goes to GitHub, but for the last, which goes to wherever you keep it:
 
-1. **To your own repository.** When your copy is kept on GitHub, each
+1. **To your own repository.** When your instance is kept on GitHub, each
    change is saved to your private repository as it is made, and your
-   copy is brought up to date from it, so that it is the same wherever
+   instance is brought up to date from it, so that it is the same wherever
    you use it. That goes for everything Centered keeps for you, hidden
    or in plain sight, and for what you change there yourself, such as a
    piece you are writing. A repository is sent as one thing, so anything
-   else of yours that you have saved in it goes there with your copy.
+   else of yours that you have saved in it goes there with your instance.
    Centered saves none of that unless you say so.
 2. **Updates coming in.** Your assistant's app updates the plugin, or
    you bring a clone of Centered up to date yourself. To keep a skill
@@ -119,13 +119,13 @@ goes to GitHub, but for the last, which goes to wherever you keep it:
    [Centered's public repository](https://github.com/four-corner-circle/centered/issues),
    under your GitHub account's name, where anyone can read it, as
    [the terms](at-your-own-risk.md#what-you-send-to-us) say.
-4. **Usage reports, if you agree.** When your copy is set up, Centered
+4. **Usage reports, if you agree.** When your instance is set up, Centered
    asks whether a short, anonymous summary of how it is used may go back
    to us. The answer is "off" unless you say otherwise.
    [What a usage report looks like](usage-report.md) shows all that one
    may hold, and what it never holds: nothing from your records, no
    names, and nothing that says whose it is. There is no place to send
-   them yet, so a report is only kept in your copy, where you can read
+   them yet, so a report is only kept in your instance, where you can read
    it.
 5. **To a repository for your writing, if you ask for one.** The words of
    your pieces can be kept apart from your records, in a repository of
@@ -141,10 +141,10 @@ The plugin names the places it reaches: `github.com` and
 
 - **Make your records public.** Where the plugin carries Centered, its
   privacy guard refuses, whoever asks, to make a repository public, to
-  send your copy to Centered's own repository, to put anything in a
-  gist, or to switch off what keeps your copy private. With a clone
+  send your instance to Centered's own repository, to put anything in a
+  gist, or to switch off what keeps your instance private. With a clone
   there is no such guard: the skills, which the guard only backs up,
-  are what keep your copy private.
+  are what keep your instance private.
 - **Send health, school, money or identity records an unsafe way,** such
   as ordinary email, a chat message or anything public. These are
   protected by laws such as HIPAA, FERPA and GLBA in many places. It
@@ -153,7 +153,7 @@ The plugin names the places it reaches: `github.com` and
   organisations that hold such records, and is not for records you keep
   for others in a professional role.
 - **Collect anything for us.** It keeps only what serves you, in your
-  copy. A usage report is made only if you agree, as above.
+  instance. A usage report is made only if you agree, as above.
 
 ## Who Centered is for
 
@@ -202,7 +202,7 @@ GitHub lets us.
 
 It changes in the open. This page's history in Centered's repository
 shows every change. When a change alters what Centered keeps, or what
-can leave a copy, the notes for that release say so.
+can leave an instance, the notes for that release say so.
 
 ---
 

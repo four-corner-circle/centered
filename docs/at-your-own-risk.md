@@ -2,25 +2,25 @@
 
 These are the terms for using Centered. Please read them once. Your
 assistant goes over the short version with you when you set up your
-copy, and setup does not go ahead until you say "I agree".
+instance, and setup does not go ahead until you say "I agree".
 
 Centered is in pre-release, and so are these terms. They are a first
 draft, written to say plainly what you are taking on. They have not yet
 been reviewed by a lawyer and will be before Centered is released.
 
-"We" and "us" mean Four-Corner Circle. "You" means the person using a
-copy of Centered.
+"We" and "us" mean Four-Corner Circle. "You" means the person using an
+instance of Centered.
 
 The short version: **Centered is a tool for keeping track of your own
 life. It is not a doctor, a lawyer, a therapist or a financial adviser,
 and neither is the assistant that runs it. You use it, and you keep your
-copy private and secure, at your own risk.**
+instance private and secure, at your own risk.**
 
 ## What Centered is
 
 Centered is a set of plain-text instructions, called skills, and some
 small programs. An AI assistant that you choose follows them to keep
-records about your life in a private copy that belongs to you. It was
+records about your life in a private instance that belongs to you. It was
 built by a person, with the help of AI, to support their own executive
 function, and it is shared so that others can try it.
 
@@ -72,21 +72,21 @@ anything that matters with someone qualified before you act on it.
 
 ## Privacy and security
 
-- **Your copy is yours to keep private and secure.** Centered checks
-  where your copy lives when you set it up, and tries to stop private
+- **Your instance is yours to keep private and secure.** Centered checks
+  where your instance lives when you set it up, and tries to stop private
   records being kept somewhere public. It cannot guarantee that. Where
   it cannot tell, it takes your word.
 - You are responsible for the accounts, devices, passwords, backups and
-  sharing settings that hold your copy. If your copy is made public,
+  sharing settings that hold your instance. If your instance is made public,
   lost, stolen or shared, the people who make Centered cannot get it
   back or undo it.
 - **What you tell the assistant is handled by the company that provides
   it**, under its terms and privacy policy, not ours. Read them. The
-  same goes for anywhere you host your copy and anything you connect to
+  same goes for anywhere you host your instance and anything you connect to
   your assistant.
 - Your records may hold details about other people. Looking after those
   is your responsibility too.
-- The people who make Centered cannot see your copy. Nothing is sent to
+- The people who make Centered cannot see your instance. Nothing is sent to
   them unless you agree, and [`usage-report.md`](usage-report.md) and
   [`issues.md`](issues.md) show exactly what could be.
 - The privacy checks in Centered find a great deal and can still miss
@@ -127,7 +127,7 @@ apply as far as the law there permits.
 
 ## What you send to us
 
-Nothing is sent from your copy unless you agree to it. If you do choose
+Nothing is sent from your instance unless you agree to it. If you do choose
 to send something to Centered, such as a report of a fault, an idea, a
 comment, a change to a skill, a new skill or a pull request:
 
@@ -147,7 +147,7 @@ comment, a change to a skill, a new skill or a pull request:
   anything that comes from it, under these licences or any other terms.
   Contributing does not give you a share in anything Centered earns.
 - **Only send what you are glad to give on those terms.** Anything you
-  keep to yourself goes on working in your own copy.
+  keep to yourself goes on working in your own instance.
 - **You keep your own rights in what you wrote.** Sending it to us does
   not stop you using it yourself.
 - **You are credited through the GitHub repository:** your account's
@@ -170,9 +170,9 @@ The formal text of this is the
 the Apache Software Foundation's contributor agreement, a widely used
 one.
 
-## Your copy, and what you build
+## Your instance, and what you build
 
-- Your copy and your records are yours. We claim nothing in them.
+- Your instance and your records are yours. We claim nothing in them.
 - Skills you write for yourself are yours. If you share Centered's own
   skills or documentation, or versions you adapted from them, the
   licences apply: with credit, under the same licence, and not for
@@ -193,7 +193,7 @@ follows open formats for that reason.
 We cannot promise that all of it works everywhere. Assistants differ in
 what they can do, and they change. On some, parts of Centered will be
 done by hand, done less well, or left out: for example where an
-assistant cannot run a program, cannot reach your copy from a phone,
+assistant cannot run a program, cannot reach your instance from a phone,
 cannot run anything on a schedule, or cannot post on your behalf.
 Centered has not been tried on every assistant or device, and what works
 today may stop working when an assistant changes.
@@ -202,26 +202,26 @@ Where a part cannot be done, your assistant should say so. You should
 not assume a check, an update or a reminder happened unless it tells
 you.
 
-## Where your copy is kept
+## Where your instance is kept
 
-Centered is made and tested with your copy kept in a private repository
+Centered is made and tested with your instance kept in a private repository
 of your own on GitHub. Anywhere else, such as on a drive or a server of
 your own, with another host, or in a folder that a service keeps in
 step, is not something we take into account as Centered changes. It may
 work for a while, and it may stop working at any point. Your assistant
 says this once if you choose such a place, and the choice stays yours.
-Setup does not begin where your copy would be on one computer and
+Setup does not begin where your instance would be on one computer and
 nowhere else.
 
 ## Other people's services
 
 Centered runs on things we do not provide: an AI assistant and its app,
-GitHub or wherever else you keep your copy, and anything you connect. Each has its own terms, prices
+GitHub or wherever else you keep your instance, and anything you connect. Each has its own terms, prices
 and limits, and may change or stop. Those are between you and them.
 
 ## If you stop
 
-You can stop at any time by deleting your copy, and removing the plugin
+You can stop at any time by deleting your instance, and removing the plugin
 from your assistant's app, or deleting your clone of Centered, whichever
 you have. Nothing of yours is held by us. Anything you sent to the
 project while using Centered stays part of it.
@@ -233,7 +233,7 @@ asks whether you agree, say "just let me try it", or simply carry on
 without agreeing, and it will let you explore with the invented sample
 records that come with Centered. You do not have to give your name.
 When you are ready to use it for real, say so, and setup starts then. While you are trying it, nothing you
-say is kept in your copy, and your assistant tells you what it would
+say is kept in your instance, and your assistant tells you what it would
 have kept, so that you can see how Centered works. What you say is still
 handled by the company that provides your assistant, under its terms.
 The sections above about who is speaking, health and advice describe
@@ -241,11 +241,11 @@ what the assistant is, whether you have agreed or not.
 
 ## Accepting this
 
-When your copy is set up, your assistant tells you the short version at
+When your instance is set up, your assistant tells you the short version at
 the top of this page and points you here. Setup goes ahead only if you
 say "I agree", or that you accept, in so many words. A plain "ok" is
 not enough, because it could be about something else. The day you agreed
-is noted in your copy. If you do not
+is noted in your instance. If you do not
 accept, nothing is set up and nothing is kept.
 
 These terms may change as Centered does. When they change in a way that

@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.35.8"
+  version: "0.35.9"
   centered-type: core
 ---
 
@@ -96,7 +96,7 @@ whether just now or before you asked, do not ask again: `ask` takes
 python3 scripts/setup_copy.py ask --attested
 ```
 
-**Away from GitHub.** Centered is made and tested with a copy kept in a
+**Away from GitHub.** Centered is made and tested with an instance kept in a
 private repository on GitHub. Where `github` is false, the instance is only
 on this machine, or kept somewhere else, such as a drive, a server of
 their own or another host. That can work, but it is not something
@@ -108,7 +108,7 @@ private repository on GitHub instead. No alarm and no pressing: where it
 is kept stays their choice.
 
 > One thing to know: Centered is made and tested with a private
-> repository on GitHub. Keeping your copy only on this computer works,
+> repository on GitHub. Keeping your instance only on this computer works,
 > but it isn't something Centered allows for as it changes, so it could
 > stop working at any point. I can put it in a private repository on
 > GitHub whenever you like.
@@ -320,7 +320,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.35.8
+Skill: centered-setup 0.35.9
 
 <their full name>, assisted by <your name>
 ```

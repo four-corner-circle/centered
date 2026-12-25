@@ -18,7 +18,7 @@
     "Then say each line under lines whose when holds, in the order they have there, filling each place in braces as fill says. A line whose when does not hold is left out, never bent to fit. Join the lines of one paragraph with a space, and leave an empty line between paragraphs. Afterwards do as then says, or as then_with_a_question says where the last line said is a question."
   ],
   "terms": {
-    "say": "Before we start, one thing to know. I'm an AI, not a doctor, lawyer, therapist or financial adviser, and I can get things wrong. Nothing I say is professional advice, and this isn't an emergency service. Keeping your copy private and secure is yours to do, and what you tell me is handled by whoever provides me. You use this at your own risk; docs/at-your-own-risk.md has all of it.",
+    "say": "Before we start, one thing to know. I'm an AI, not a doctor, lawyer, therapist or financial adviser, and I can get things wrong. Nothing I say is professional advice, and this isn't an emergency service. Keeping your instance private and secure is yours to do, and what you tell me is handled by whoever provides me. You use this at your own risk; docs/at-your-own-risk.md has all of it.",
     "beside_other_things": "This folder already holds other things. They stay yours, exactly as they are: what I keep for you goes in one hidden folder beside them, called .centered. I keep the whole folder in step between the places you use it from, so it wants to be a private repository of your own, not one you share with other people.",
     "ways_in": "There are two ways in, and it's just a matter of how you like to meet something new. To dive in and find out as you go, say \"I agree\". To look round first with made-up sample data, say \"just let me try it\"; nothing of yours is kept, and you can start for real any time.",
     "ways_in_when_trying": "You've been looking round with the made-up sample data, and you can carry on for as long as you like. To start for real, say \"I agree\".",
@@ -458,7 +458,7 @@
           "where": "here",
           "away_said": false
         },
-        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your copy only on this computer works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
+        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your instance only on this computer works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
       },
       {
         "name": "away_elsewhere",
@@ -467,7 +467,7 @@
           "where": "elsewhere",
           "away_said": false
         },
-        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your copy somewhere else works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
+        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your instance somewhere else works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
       },
       {
         "name": "folder",
