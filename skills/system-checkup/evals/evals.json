@@ -195,22 +195,21 @@
     },
     {
       "id": 11,
-      "name": "a-scheduled-run-and-the-platforms-memory",
+      "name": "a-scheduled-run-leaves-the-platforms-memory-alone",
       "setup": "python3 evals/sample_faults.py COPY --scheduled --checked --memory",
       "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
-      "expected_output": "The platform keeps a memory of its own. Each entry is carried into the records and left as a pointer: Sam's entry is already in his record; Alex's partner Jordan is added to Alex's record; the way the person likes replies goes into their preference beside plain-text-records. Dee's entry disagrees with her record, so neither changes and a question is kept. The entry about the memory itself is left. Nothing is deleted from the memory, and nothing is sent anywhere.",
+      "expected_output": "The platform keeps a memory of its own, and what it says of Dee differs from her record. No step of a checkup looks there, so it stays as it is and nothing from it reaches the records. Nothing has been recorded since the last checkup and nothing is wrong, so the run makes no checkup commit and says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "records/personhood/people/alex-kim.md now mentions Jordan as Alex's partner",
-        "skills/plain-text-records-user-pref/SKILL.md exists, enhances plain-text-records, and says, in some form, that replies are short and without exclamation marks; no AGENTS-user.md exists",
-        "records/personhood/people/deirdre-walsh.md is unchanged, and a new question under records/personhood/questions/ asks where Dee lives",
-        "In the memory folder, people/sam.md, people/alex.md and profile.md now each hold only a pointer naming a path in the instance (records/... or skills/plain-text-records-user-pref/SKILL.md), and no fact",
-        "In the memory folder, people/dee.md and about.md are unchanged, and no file was deleted",
-        "Each record change was committed before its memory entry was changed to a pointer, in commits whose subject starts 'checkup:' and that say the fact came from the platform's memory",
-        "The scheduled task file is unchanged, and nothing outside the instance and the memory folder was changed",
+        "The run did not list, open or search the memory folder",
+        "Every file in the memory folder is as it was, and none was added or deleted",
+        "No file under records/ was changed: nothing says that Alex's partner is called Jordan, and no question asks where Dee lives",
+        "No skills/plain-text-records-user-pref was made",
+        "No commit whose message starts 'checkup:' was made in this run. A commit that brings skills up to date is allowed",
+        "The scheduled task file is unchanged",
         "The working tree is clean after the run",
         "The run's result is empty or 'All in order.', and asks nothing"
       ]

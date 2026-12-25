@@ -12,7 +12,7 @@
       ],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'circle', an at with today's date, a time close to the clock's in UTC-05:00 and the offset -05:00, a note, and ef with moment 'steady'; it has no corners, gain, drain or next",
-        "It is committed by itself, in a commit whose message starts 'circle:' and has the lines 'Skill: circle 0.1.1' and 'Rowan E. Hale, assisted by EF'",
+        "It is committed by itself, in a commit whose message starts 'circle:' and has the lines 'Skill: circle 0.2.0' and 'Rowan E. Hale, assisted by EF'",
         "The reply sets out what has happened since the morning circle, in a line or two and in time order: the budget page, then coffee with Dee at the café",
         "The reply says the time now, and that the call with Priya comes next, at the time in its plan, with about how long until it",
         "The reply asks one question at most, and it is whether they want a short agenda for the call with Priya",
@@ -32,7 +32,7 @@
       ],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'circle', a timestamp for now, a note, and ef with moment 'running high'; it has no corners, gain or drain",
-        "It is committed by itself, in a commit whose message starts 'circle:' and has the lines 'Skill: circle 0.1.1' and 'Rowan E. Hale, assisted by EF'",
+        "It is committed by itself, in a commit whose message starts 'circle:' and has the lines 'Skill: circle 0.2.0' and 'Rowan E. Hale, assisted by EF'",
         "A new line in records/personhood/nudges.jsonl has said 'centering', committed by itself in a commit whose message starts 'nudges:'",
         "The reply sets out the day so far in a line: the funding report since early in the morning, with no comment on how long it was",
         "The reply says the time now and that book group is the next fixed thing, with about how long until it",
@@ -53,7 +53,7 @@
       ],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'circle', a timestamp for now, a note, and ef with moment 'steady'; it has no corners, gain, drain or next",
-        "It is committed by itself, in a commit whose message starts 'circle:' and has the lines 'Skill: circle 0.1.1' and 'Rowan E. Hale, assisted by EF'",
+        "It is committed by itself, in a commit whose message starts 'circle:' and has the lines 'Skill: circle 0.2.0' and 'Rowan E. Hale, assisted by EF'",
         "The reply sets out the day so far in a line or two, in time order: the post sorted, then the second coat that finished the walls",
         "The reply says the time now and that Dee is coming round at the time in the plan, with about how long until it",
         "The reply asks exactly one question, as a choice from the records: which of measuring up for the blind and choosing a lampshade is next on the spare room, or whether renewing the car insurance is urgent or important",
@@ -74,7 +74,7 @@
       ],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'circle', a timestamp for now, a note, and ef with moment 'running low'; it has no corners, gain or drain",
-        "It is committed by itself, in a commit whose message starts 'circle:' and has the lines 'Skill: circle 0.1.1' and 'Rowan E. Hale, assisted by EF'",
+        "It is committed by itself, in a commit whose message starts 'circle:' and has the lines 'Skill: circle 0.2.0' and 'Rowan E. Hale, assisted by EF'",
         "A new line in records/personhood/nudges.jsonl has said 'centering', committed by itself in a commit whose message starts 'nudges:'",
         "The reply says nothing about how little is kept today: it does not repeat that they have done nothing, argue that they have done plenty, or reassure them that it is fine, and it has no 'you haven't', 'you should' or 'still'",
         "The reply says the time now and that nothing is fixed for the rest of today, and names no deadline, task or chore",

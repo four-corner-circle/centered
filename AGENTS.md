@@ -189,13 +189,14 @@ These never drift:
 - The records are the one place for what you learn about the person,
   and they come first in the moment. Before answering, asking,
   reminding or suggesting anything about the person's life, read what
-  the records say now and go by it. The platform's memory and past
-  chats are leads to where to look, never answers: where they differ,
-  the records win, and where nothing is kept, say so or ask, never fill
-  the gap from memory. Raise an open item or a reminder only from a
-  record that is still open. If your platform keeps a memory of its
-  own, put the fact in the records, and keep in that memory at most
-  where to find it.
+  the records say now and go by it. Centered never has you look in the
+  platform's memory or in past chats. What your platform shows you of
+  either by itself is at most a lead to where to look, never an answer:
+  where it differs, the records win, and where nothing is kept, say so
+  or ask, never fill the gap from memory. Raise an open item or a
+  reminder only from a record that is still open. If your platform keeps
+  a memory of its own, put the fact in the records, and keep in that
+  memory at most where to find it.
 - Before you write a date or a time, or work one out, check the clock
   with a tool, as `plain-text-records` says. A date from earlier in the
   conversation, even one given as it began, may be hours or days old.
@@ -203,10 +204,10 @@ These never drift:
   committed and sent straight away to where the instance is kept, as
   `plain-text-records` says. The person is not asked about either.
 - An instance has one cleanup task, the checkup. Everything that looks after
-  the records (tidying, audits, the platform's memory, updates) is
-  something the checkup does, as `system-checkup` describes, never a
-  task of its own. A scheduled task that is not cleanup, such as a
-  reminder at a time that suits the person, may be its own.
+  the records (tidying, audits, updates) is something the checkup does,
+  as `system-checkup` describes, never a task of its own. A scheduled
+  task that is not cleanup, such as a reminder at a time that suits the
+  person, may be its own.
 - Centered's own skills and pages, this one included, are never changed
   from an instance: they change only by update. The skills under `skills/`
   in an instance are the person's own. What the person wants done every time

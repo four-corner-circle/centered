@@ -3,7 +3,7 @@ name: circle
 description: A circle in the Four-Corner Circle method - a calm stop at any time of day, where the person and their assistant catch up on what has happened since the last one and come back to center. Use this skill when the person calls a circle, in any words ("can we circle up?", "quick circle", "circle?") or with a word of their own for one, and when they say yes to "do we need to circle up to talk about that now?". It reads the moment, sets out the day so far in a line or two with the time made visible, offers one move back to center, keeps today's records current, and asks at most one thing at a time. A circle is never due, late or missed. A First Circle, which closes out yesterday, and a Last Circle, which closes out today, each have a skill of their own.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   centered-type: method
 ---
 
@@ -45,9 +45,8 @@ Gathering is your work, never theirs. Do it before the first reply,
 without saying so:
 
 1. **The clock.** Check it with a tool, as `plain-text-records` says.
-2. **The day so far.** The records come first. Memory and past chats are
-   only leads to where to look. With `timeline` installed, set today out
-   up to now:
+2. **The day so far,** from the records and never from memory. With
+   `timeline` installed, set today out up to now:
 
    ```bash
    python3 ../timeline/scripts/timeline.py spans <today> --until <now>
@@ -192,7 +191,7 @@ Commit the line by itself, under `circle:`:
 ```
 circle: a stop before the call with Priya
 
-Skill: circle 0.1.1
+Skill: circle 0.2.0
 
 <their full name>, assisted by <your name>
 ```
