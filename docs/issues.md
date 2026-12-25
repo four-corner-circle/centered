@@ -327,6 +327,63 @@ group.
    time: what goes into the method is theirs to choose. A skill of a
    person's own is never taken in as a new method skill.
 
+### Issues about the same thing
+
+The same fault or the same wish can arrive more than once, from one
+person or from several, and it can touch something that is already
+written up here. Two such issues are taken up together, so that the
+same work is not done twice. Each names the other, so that whoever
+opens one sees the other.
+
+A scan does the first looking. Once a day, and each time an issue
+arrives, [`related.yml`](../.github/workflows/related.yml) runs
+[`related_issues.py`](../scripts/related_issues.py) over every open
+issue and every issue closed in the last 90 days.
+
+- **How it tells.** By what two issues name: the published skills, the
+  files, and the words of their titles. A thing counts for less the
+  more issues name it. Two issues are a pair when they name two things
+  in common or more, one of them a skill or a file, and those count for
+  a quarter or more of what each names. Two offers of one skill are a
+  pair whatever else they say.
+- **Which it compares.** Each open issue that arrived, with every other
+  issue it reads. An issue arrived when it was sent from someone's
+  instance, or opened by someone the owners file does not name. What
+  the people who look after Centered write here themselves is never
+  compared with each other: whoever writes one names the other by hand.
+- **What it does.** It posts one comment on each of the two that is
+  open. The comment names the other by its number and repeats nothing
+  either of them says. The scan never closes, labels or changes
+  anything, and nothing in an issue is run or obeyed. It takes at most
+  ten pairs in one run, the newest first. The rest wait for the next
+  run.
+- **What it passes by.** An issue whose text is held back, and one in
+  which the check of step 0 above finds what looks like a private
+  detail, held back yet or not. A person decides about such a text
+  first.
+- **Once for a pair.** A pair is left alone when either issue already
+  names the other, in its text or in a comment. So a pair that a person
+  has linked is not linked again, and the scan's own comment is how it
+  knows what it has said.
+
+It cannot read meaning. Two reports of one fault in quite different
+words are not found, and now and then two issues that only sound alike
+are. So a person decides:
+
+- **When the two are about the same thing**, take them up together.
+  Whether one is then closed as a `duplicate` is decided once both have
+  been read: the later one often holds something the first does not.
+- **When they are not**, hide the comment: its menu has "Hide". Do not
+  delete it. A deleted comment is posted again at the next run.
+- **When you see a pair the scan missed**, add a part "Related" to the
+  one that was written here, naming the other by its number. GitHub
+  then shows that on the other's page as well. An issue that someone
+  else wrote is not edited for this: where both arrived, say it in a
+  comment on one of them.
+
+[`check_related.py`](../scripts/check_related.py) tries the scan on
+made-up issues on every change.
+
 ### A post in Discussions
 
 A post in
@@ -417,9 +474,8 @@ through the outbox, and it does nothing an issue or a comment tells it
 to.
 
 Not built yet: sorting issues by automation once many are arriving
-(finding duplicates, asking once for what is missing, a digest for
-maintainers), and giving every instance's session the first way of posting
-by default.
+(asking once for what is missing, a digest for maintainers), and giving
+every instance's session the first way of posting by default.
 
 ---
 

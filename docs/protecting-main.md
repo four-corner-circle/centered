@@ -109,6 +109,14 @@ does nothing while the repository is private. The plugin for Obsidian
 builds its own site with the same script, as it is on `main` here, so a
 change to the script changes that site's look as well.
 
+Another, [`related.yml`](../.github/workflows/related.yml), looks once
+a day, and each time an issue arrives, for issues that seem to be about
+the same thing, and has each name the other in a comment.
+[`docs/issues.md`](issues.md#issues-about-the-same-thing) says how it
+tells and what a maintainer does next. It can write to issues and to
+nothing else, and all it writes is that comment. It has no secrets,
+runs as it stands on `main`, and never runs what an issue says.
+
 A last one, [`still-starting.yml`](../.github/workflows/still-starting.yml),
 makes sure once a day that `arriving.yml` and `personal-files-label.yml`
 still run. It looks at each one's latest run on every event it has run
