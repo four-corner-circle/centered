@@ -361,6 +361,7 @@ private in a post is taken down as step 2 says.
 | `release: v0.5.0` and the like | The release it has to be resolved before. Once that release is out, the release it went into |
 | `release: future` | Put off on purpose, to a later release that is still to be chosen |
 | `timeline: open`, `timeline: started`, `timeline: done` | It is one of the big things shown on [the public timeline](https://github.com/orgs/four-corner-circle/projects/1), in the column of that name. It carries one of the three at a time |
+| `ready to merge` | It is the next pull request to be merged, and GitHub shows that it can be. Only one pull request carries it at a time |
 
 An instance sets `priority: highest` only, and only when it can. Every other
 label is put on here: the first four rows by the arrival check; `new
