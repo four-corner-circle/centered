@@ -16,6 +16,7 @@ Both have read-only access and no secrets.
 |---|---|---|
 | **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal instance has, a person's own skills, and the commands an instance writes for its skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
 | **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, a skill that has an assistant look in its platform's memory or in past chats, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in an instance by its name, a setup interview that asks two things at once, writes before every question is settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the instance's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, a scan for issues about the same thing that pairs the wrong ones or repeats what one says, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **The skills' tests can begin** | A skill's test that has nothing to begin with, because the made-up instance it names can no longer be made. | [`checks.yml`](../.github/workflows/checks.yml), [`check_test_prompts.py`](../scripts/check_test_prompts.py) |
 
 While a pull request is a draft, the catalog only has to build. Once it
 is marked ready for review the catalog must match. That lets the version and the catalog be settled
@@ -61,6 +62,10 @@ python3 scripts/check_related.py
 
 ```bash
 python3 scripts/check_plugin.py
+```
+
+```bash
+python3 scripts/check_test_prompts.py
 ```
 
 ```bash
@@ -160,7 +165,9 @@ holds the rules:
   read by someone other than its author;
 - a pull request is merged with a merge commit, never squashed or
   rebased, so every commit keeps its own message and names line;
-- both checks above must pass, on a branch that is up to date with `main`;
+- the first two checks above must pass, on a branch that is up to date
+  with `main`. The third bears on Centered's own tests and on nothing a
+  person uses, so a red one there does not hold a change back by itself;
 - owners of the organization may bypass the rules.
 
 GitHub does not read that file by itself. A maintainer switches it on

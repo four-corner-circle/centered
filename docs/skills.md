@@ -453,6 +453,17 @@ Scripts are Python. A script:
 
 A skill's test prompts live in `evals/evals.json` inside the skill.
 
+Each test says what it begins with in `setup`: a command, run from the
+skill's own folder, where `COPY` stands for a path with nothing there
+yet. The command makes a person's repository at that path, with a
+made-up instance in it, and beside it the plugin as their app keeps it.
+The conversation in the test begins in that repository. Most of these
+instances are made by one builder,
+`skills/skill-updates/evals/sample_copy.py`, which sets one up with the
+plugin's own scripts, so its shape is the shape a real one has now. A
+skill whose tests need more in the records adds that on top, with a
+builder of its own.
+
 Test prompts and their sample files use **invented people and invented data
 only**. Nothing from a real person's records ever goes into a test, in this
 repository or in a pull request.
@@ -462,6 +473,8 @@ repository or in a pull request.
 - It passes the Agent Skills reference validator
   ([skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref))
   and skill-creator's `quick_validate.py`.
+- Everything its test prompts begin with can be made:
+  `python3 scripts/check_test_prompts.py NAME`.
 - Its test prompts have been run with and without the skill, and the results
   reviewed.
 - Its version is raised if its files changed, and every `Skill:` line in
