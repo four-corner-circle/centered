@@ -72,7 +72,7 @@ jobs:
           exit "$failed"
       - name: Every file is plain text, but for the 4C² logo
         run: python3 scripts/check_files.py --github
-      - name: Nobody is called a user, and the method and EF are named right
+      - name: Nobody is called a user, the method and EF are named right, and no skill reads the platform's memory
         run: python3 scripts/check_words.py --github
       - name: The Python has no errors
         run: '"$RUNNER_TEMP/tools/bin/ruff" check --select E9,F skills scripts hooks'

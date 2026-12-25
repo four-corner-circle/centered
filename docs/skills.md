@@ -124,6 +124,15 @@ commit in a personal instance ends `<their full name>, assisted by EF` until
 then, never "assisted by the assistant", and every example and eval says
 the same. `scripts/check_words.py` checks every change for it.
 
+## What is known is in the records
+
+A skill goes by the person's records. It never has the assistant look in
+the platform's own memory of the person, or in past chats: those are
+between the person and the platform, and a directory of plugins can
+refuse a plugin that reads them. What the platform shows the assistant by
+itself is at most a lead, as [`AGENTS.md`](../AGENTS.md) says.
+`scripts/check_words.py` checks every change for it.
+
 ## Names
 
 A skill's name:

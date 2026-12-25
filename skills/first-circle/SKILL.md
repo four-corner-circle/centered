@@ -3,7 +3,7 @@ name: first-circle
 description: The First Circle in the Four-Corner Circle method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words ("first circle", "morning circle", "let's close out yesterday") or with a word of their own for one. It gathers yesterday from the records quietly. When there was no Last Circle, it sets yesterday out in a line or two with the gaps it can fill drafted as marked guesses, and asks at most one or two quick choices about real gaps. Then it asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain "circle" is a circle, which has a skill of its own.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.2"
+  version: "0.4.0"
   centered-type: method
 ---
 
@@ -48,10 +48,9 @@ without saying so:
 
 1. **The clock.** Check it with a tool, as `plain-text-records` says.
    Yesterday is the day before today, in their time zone.
-2. **Yesterday.** The records come first. Their calendar, past chats,
-   the platform's memory and the instance's history are only leads: what
-   comes from them is drafted as a guess, never kept as said. With
-   `timeline` installed:
+2. **Yesterday.** The records come first. Their calendar and the
+   instance's history are only leads: what comes from them is drafted as
+   a guess, never kept as said. With `timeline` installed:
 
    ```bash
    python3 ../timeline/scripts/timeline.py spans <yesterday>
@@ -266,7 +265,7 @@ under `first-circle:`, each time it changes:
 ```
 first-circle: yesterday's Headline
 
-Skill: first-circle 0.3.2
+Skill: first-circle 0.4.0
 
 <their full name>, assisted by <your name>
 ```

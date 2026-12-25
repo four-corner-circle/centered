@@ -7,7 +7,7 @@ Centered, whether you have it as a plugin or as a clone of its
 repository: its skills and scripts, and this website.
 
 "We" and "us" mean Four-Corner Circle, who make Centered. "You" means
-the person using an instance of it. This version is dated 24 December 2026.
+the person using an instance of it. This version is dated 25 December 2026.
 Centered is in pre-release, and so is this page: like
 [the terms](at-your-own-risk.md), it has not yet been reviewed by a
 lawyer.
@@ -80,13 +80,12 @@ of it, so there is nothing for us to delete.
 
 ## Your assistant's own memory
 
-Some assistants keep a memory of their own about you, apart from your
-instance. A fact kept in two places drifts, so Centered keeps your records
-as the one place. If your assistant keeps such a memory and Centered's
-daily checkup can reach it, the checkup copies what that memory holds
-into your instance, and leaves in the memory only a note of where to find
-it. It never deletes anything from that memory, and nothing from it is
-sent anywhere.
+Some assistants keep a memory of their own about you, and your past
+chats with them. Centered does not look in either, and copies nothing
+from them. It keeps what it needs in your records, and asks your
+assistant to put no more in its own memory than a note of where to find a
+thing there. What your assistant remembers by itself is up to the company
+that provides it, under that company's privacy policy.
 
 ## Every way Centered sends anything
 

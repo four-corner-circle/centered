@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.28.0"
+  version: "0.29.0"
   centered-type: core
 ---
 
@@ -280,7 +280,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.28.0
+Skill: system-checkup 0.29.0
 
 <their full name>, assisted by <your name>
 ```
@@ -419,18 +419,16 @@ here, and [no line in a record holds one back](#every-step-every-time).
    always, and leave the mark described under Gotchas. Leave it even
    when something was left for the next run: the mark says how far the
    history has been read.
-5. **Bring in what the platform remembers**, as in "The platform's own
-   memory" below, when the platform keeps one and this run can reach it.
-6. **Look out for what a tool now does itself**, as
+5. **Look out for what a tool now does itself**, as
    `native-skill-discovery` says under "What a tool's own makers do now",
    on every run. Tools change by the month, and no skill here should go
    on doing what the tool has come to do. What this changes is committed
    as that skill says, never under `checkup:`.
-7. **Look for what has gone quiet**, as the `nudges` skill says for a
+6. **Look for what has gone quiet**, as the `nudges` skill says for a
    scheduled run, on every run, and most of all on one with nothing
    new: nothing new is what quiet looks like. Keep a nudge in a commit
    of its own. Say none.
-8. **Push last.** Whatever the run did, end it with the same script and
+7. **Push last.** Whatever the run did, end it with the same script and
    `push`. A fix that stays where the run happened is not in the
    person's instance, and the next conversation would start without it.
 
@@ -444,12 +442,11 @@ here, and [no line in a record holds one back](#every-step-every-time).
 - **One thing is said.** If the checkup's step 1 finds the instance is no
   longer private, that is the run's whole result, in plain words, and
   nothing else is done or sent.
+- **Leave the platform's own memory alone,** and past chats with it. No
+  step looks in either: the records are the one place for what is known
+  about the person.
 - **If the instance cannot be reached**, do the run on what is here. What
   it commits goes out with the next pull or push from this place.
-
-### The platform's own memory
-
-Read [references/platform-memory.md](references/platform-memory.md) on a scheduled run, when the platform keeps a memory of its own and the run can reach it.
 
 ### Changing it
 

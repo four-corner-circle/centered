@@ -67,10 +67,10 @@
     {
       "name": "circle",
       "type": "method",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "description": "A circle in the Four-Corner Circle method - a calm stop at any time of day, where the person and their assistant catch up on what has happened since the last one and come back to center. Use this skill when the person calls a circle, in any words (\"can we circle up?\", \"quick circle\", \"circle?\") or with a word of their own for one, and when they say yes to \"do we need to circle up to talk about that now?\". It reads the moment, sets out the day so far in a line or two with the time made visible, offers one move back to center, keeps today's records current, and asks at most one thing at a time. A circle is never due, late or missed. A First Circle, which closes out yesterday, and a Last Circle, which closes out today, each have a skill of their own.",
       "path": "skills/circle",
-      "digest": "sha256:8a7d2bf524c2273adce8f97e841b6fa9a1683a059dff022db4016e15876cdf89"
+      "digest": "sha256:a2f4f719a672b123ac56a8e46f80c037dda3ba6d613a130261dafec623d299e2"
     },
     {
       "name": "collecting",
@@ -126,10 +126,10 @@
     {
       "name": "first-circle",
       "type": "method",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "description": "The First Circle in the Four-Corner Circle method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words (\"first circle\", \"morning circle\", \"let's close out yesterday\") or with a word of their own for one. It gathers yesterday from the records quietly. When there was no Last Circle, it sets yesterday out in a line or two with the gaps it can fill drafted as marked guesses, and asks at most one or two quick choices about real gaps. Then it asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/first-circle",
-      "digest": "sha256:98072bc6f6d7ce7271a1b853f87f5cd7ec453ee5d29dcae31bf35bc0facc1e3d"
+      "digest": "sha256:36db272d7c0eda957a5dca481a524ddecd073e6970ee680be415d3ff5a5af5ab"
     },
     {
       "name": "food",
@@ -215,10 +215,10 @@
     {
       "name": "last-circle",
       "type": "method",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "description": "The Last Circle in the Four-Corner Circle method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words (\"last circle\", \"let's wrap up today\", \"end of day\") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/last-circle",
-      "digest": "sha256:2b28d00640233094088b2f419da588c843593ac193cf2ea473f0054a0a41689f"
+      "digest": "sha256:da13d5c05656680af61ba8ab6e2eeab40c85a7ac0c8cbb088dbfbb9d0a0fb47a"
     },
     {
       "name": "locations",
@@ -510,10 +510,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.28.0",
+      "version": "0.29.0",
       "description": "Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:5fd71ad78965d29f9c4161007d1ef7b89c99e2335fb16c54dd8d5e3fb0543e8b"
+      "digest": "sha256:ae007c6a14408708c13f0d7ed0aa23e39490e22e70f1f9f2021687c0e2d9cc26"
     },
     {
       "name": "tabletop-rpgs",
@@ -630,7 +630,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:3b83b90a1dc4713a0fdabe11514f5234104c0defc689a2bac2d639f2800accdc"
+      "digest": "sha256:1ed26b9a282d431f1213eeb31896981219a80a59b38ec99eed12f9b8a86dca29"
     },
     {
       "path": "CLAUDE.md",
