@@ -6,11 +6,11 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 # Looks at every issue, comment and pull request description as it
-# arrives. Labels a new issue, marks a new issue or pull request from
-# someone else as not yet read, and holds back any text that looks like it
-# has a phone number, an email address or a street address in it, until a
-# person has read it. The edit by which one of the people the owners
-# file names puts a held text back is not read. See
+# arrives. Labels a new issue, puts the label "new" on an issue or pull
+# request that someone else opened, and holds back any text that looks
+# like it has a phone number, an email address or a street address in
+# it, until a person has read it. The edit by which one of the people
+# the owners file names puts a held text back is not read. See
 # scripts/check_issue.py and docs/issues.md.
 #
 # This runs as it stands on main and fetches main only. What arrived is
