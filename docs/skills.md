@@ -358,6 +358,14 @@ six states defined in the `plain-text-records` skill: `open`, `started`,
 its own or rename these. What a person calls a state is kept in their
 word list, never in the records.
 
+The steps of a skill's own work are a different thing, and may have
+words of their own. What the `outbox` holds is a `draft`, then `ready`,
+then `sent` or `cancelled`. Those words say where a text is on its way
+out. They are not the state of something in the person's life, and they
+stay as they are. Whatever a skill tells a person about where something
+of theirs stands, it tells in the six all the same: a skill they
+offered, a fault they reported or an idea they sent as well.
+
 ## Versions
 
 Each skill has its own version, following [Semantic Versioning](https://semver.org/):
