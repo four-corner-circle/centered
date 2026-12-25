@@ -1,0 +1,55 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# Finds issues that seem to be about the same thing, and has each name
+# the other in a comment, so that whoever takes one up sees the other
+# and the same work is not done twice. It looks once a day, each time
+# an issue arrives, and when someone starts it by hand. See
+# scripts/related_issues.py and docs/issues.md.
+#
+# This runs as it stands on main and fetches main only. An issue is
+# somebody else's writing: it is read as text from GitHub's list of
+# issues, never put into a command, and never run. A comment names
+# another issue by its number and repeats nothing either of them says.
+# The log gives numbers and counts and never the text.
+#
+# It can write to issues and to nothing else, and all it writes is a
+# comment: it never closes, labels or changes anything. One run
+# finishes before the next begins, so that no pair is named twice.
+
+name: Related
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "37 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: related-issues
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    name: Find issues about the same thing
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the scan from main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Have each of a pair name the other
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/related_issues.py --act

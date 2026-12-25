@@ -11,8 +11,10 @@
 # the plugin's hooks do what they should, an instance's commands call each of
 # its skills by name, setup asks one thing at a time and settles nothing
 # for the person, the check on what arrives holds back what looks private
-# and nothing else, the plugin's manifests are valid and Claude Code loads
-# the skills they name, and the Python has no errors.
+# and nothing else, the scan for issues about the same thing pairs the
+# right ones and repeats nothing they say, the plugin's manifests are
+# valid and Claude Code loads the skills they name, and the Python has no
+# errors.
 #
 # While a pull request is a draft, the catalog only has to build: the
 # version and the catalog are settled last, so that two pull requests do
@@ -84,6 +86,8 @@ jobs:
         run: python3 scripts/check_main_branch.py --github
       - name: The check on what arrives holds back what looks private, and nothing else
         run: python3 scripts/check_arriving.py --github
+      - name: The scan for issues about the same thing pairs the right ones, and repeats nothing they say
+        run: python3 scripts/check_related.py --github
       - name: The plugin's manifests agree, and are valid Agent Plugins
         env:
           SPEC: https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/3d00b03add3144cf21697ece5b233cb2af41d886/schemas/1.1.0

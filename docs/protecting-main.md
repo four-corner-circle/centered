@@ -15,7 +15,7 @@ Both have read-only access and no secrets.
 | Check | What it refuses | Where it lives |
 |---|---|---|
 | **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal instance has, a person's own skills, and the commands an instance writes for its skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
-| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in an instance by its name, a setup interview that asks two things at once, writes before every question is settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the instance's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in an instance by its name, a setup interview that asks two things at once, writes before every question is settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the instance's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, a scan for issues about the same thing that pairs the wrong ones or repeats what one says, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
 
 While a pull request is a draft, the catalog only has to build. Once it
 is marked ready for review the catalog must match. That lets the version and the catalog be settled
@@ -53,6 +53,10 @@ python3 scripts/check_main_branch.py
 
 ```bash
 python3 scripts/check_arriving.py
+```
+
+```bash
+python3 scripts/check_related.py
 ```
 
 ```bash
@@ -104,6 +108,14 @@ reads only this repository's own pages and can write only to Pages. It
 does nothing while the repository is private. The plugin for Obsidian
 builds its own site with the same script, as it is on `main` here, so a
 change to the script changes that site's look as well.
+
+Another, [`related.yml`](../.github/workflows/related.yml), looks once
+a day, and each time an issue arrives, for issues that seem to be about
+the same thing, and has each name the other in a comment.
+[`docs/issues.md`](issues.md#issues-about-the-same-thing) says how it
+tells and what a maintainer does next. It can write to issues and to
+nothing else, and all it writes is that comment. It has no secrets,
+runs as it stands on `main`, and never runs what an issue says.
 
 A last one, [`still-starting.yml`](../.github/workflows/still-starting.yml),
 makes sure once a day that `arriving.yml` and `personal-files-label.yml`
