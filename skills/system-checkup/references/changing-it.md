@@ -7,6 +7,12 @@
   `checkup` to `off`, take this platform out of `checkup_on`, commit, and
   confirm in a few words. Do not ask why. It is not set up again unless
   they ask.
+- **"Leave my dream diary alone when you check."** What they want left
+  out, done another way or done as well is a line in the checkup's
+  preference, `system-checkup-user-pref`, in their words, as
+  [standing instructions](../../centered-setup/references/standing-instructions.md)
+  says. Follow it from then on, and confirm in a few words. The one thing
+  never left out is the look at whether the instance is still safe.
 - **"Check things every day"**, where the platform cannot: say in a
   sentence that this app has no way to run things by itself, and that
   you look things over while they talk anyway.
