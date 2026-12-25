@@ -46,7 +46,7 @@ neither its title nor its text, whatever they hold. Put back by anyone
 else, the text is held again. Every other edit is read as it arrives,
 a new title for a text that is held back included.
 
-A new issue or pull request gets "not yet read" when it arrives from
+A new issue or pull request gets the label "new" when it arrives from
 someone else, or from anyone's instance. One that a person the owners file
 names (.github/CODEOWNERS) opened here themselves does not. A new issue
 also gets "from-a-copy" when it has the line an instance's outbox ends one
@@ -99,7 +99,8 @@ SIGNED = re.compile(r"^Nothing from my records is in this\.[ \t]*$", re.MULTILIN
 FAULT = re.compile(r"^#{2,3} What happens\s*$", re.MULTILINE)
 IDEA = re.compile(r"^#{2,3} What it would do\s*$", re.MULTILINE)
 HELD = "may hold private details"
-UNREAD = "not yet read"
+# On what arrived and nobody here has considered yet. docs/issues.md names it in its table of labels.
+NEW = "new"
 # The people who look after Centered are the ones the owners file names.
 OWNERS = HERE.parent / ".github" / "CODEOWNERS"
 NAMED = re.compile(r"(?<![\w.@/-])@([A-Za-z0-9][A-Za-z0-9-]*)(?![\w/-])")
@@ -189,7 +190,7 @@ def plan(event: dict) -> dict:
         if opened:
             author = ((thing.get("user") or {}).get("login") or "").lower()
             if SIGNED.search(body) or author not in keepers():
-                add.append(UNREAD)
+                add.append(NEW)
             if "issue" in event:
                 if SIGNED.search(body):
                     add.append("from-a-copy")

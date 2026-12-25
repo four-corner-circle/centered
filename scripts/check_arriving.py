@@ -33,7 +33,11 @@ What is tried:
   comment, or a title. Put back by anyone else, it is held again, and so
   is every other edit, theirs included;
 - a title is read while its text is held back as well: given a private
-  detail then, it is held back too.
+  detail then, it is held back too;
+- what arrives from someone else, or from anyone's instance, gets the
+  label that says it is new, and what one of the people the owners file
+  names opens here does not. The table of labels in docs/issues.md has
+  a row for that label, so the page and the check name it alike.
 
     check_arriving.py            try them
     check_arriving.py --github   also print GitHub's error lines
@@ -196,6 +200,24 @@ def events(notice: str, held_title: str) -> tuple:
     )
 
 
+def new_ones() -> tuple:
+    """Whether plan() should put the label for what is new on an event: (what is tried, the event, whether
+    it should)."""
+    sam = {"login": SOMEONE, "type": "User"}
+    request = {"action": "opened", "sender": sam,
+               "pull_request": {"number": 8, "title": "The list sorts by date", "body": "It sorts by date now.",
+                                "labels": [], "user": sam}}
+    signed = "It sorts wrong.\n\nNothing from my records is in this."
+    return (
+        ("a new issue from someone else", arrives("It sorts wrong."), True),
+        ("a new pull request from someone else", request, True),
+        ("a new issue that one of the people who look after Centered opened here",
+         arrives("It sorts wrong.", by=KEEPER), False),
+        ("a new issue sent from the instance of one of them", arrives(signed, by=KEEPER), True),
+        ("a comment from someone else", arrives("It sorts wrong.", comment=True), False),
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Try the check on what arrives on made-up texts and events.")
     parser.add_argument("--check", type=Path, default=HERE / "check_issue.py", help="the check to try")
@@ -233,11 +255,28 @@ def main() -> int:
                               "made": {"held_back": made.get("hold"), "labels": made.get("labels"),
                                        "put_back": bool(made.get("put_back"))},
                               "should": {"held_back": should, "put_back": back}})
+        # What is new is marked so, unless one of the people who look after Centered opened it here.
+        for tried, event, should in new_ones():
+            made = check_issue.plan(event)
+            if (check_issue.NEW in made.get("labels", [])) != should:
+                found.append({"tried": tried, "made": {"labels": made.get("labels")}, "should": {"new": should}})
+    # The page names the label the check puts on, so that neither is renamed without the other.
+    row = f"| `{check_issue.NEW}` |"
+    try:
+        listed = row in (HERE.parent / "docs" / "issues.md").read_text(encoding="utf-8")
+    except OSError:
+        listed = False
+    if not listed:
+        found.append({"tried": "the table of labels in docs/issues.md", "made": "no row for the label",
+                      "should": row, "said": "docs/issues.md has no row for the label that the check on what "
+                                             f"arrives puts on what is new: {row}"})
 
-    print(json.dumps({"tried": len(TEXTS) + len(tried_events), "found": found}, indent=2, ensure_ascii=False))
+    print(json.dumps({"tried": len(TEXTS) + len(tried_events) + len(new_ones()) + 1, "found": found},
+                     indent=2, ensure_ascii=False))
     if args.github:
         for item in found:
-            print(f"::error file=scripts/check_issue.py::The check on what arrives read {item['tried']} wrongly.")
+            said = item.get("said") or f"The check on what arrives read {item['tried']} wrongly."
+            print(f"::error file=scripts/check_issue.py::{said}")
     return 1 if found else 0
 
 

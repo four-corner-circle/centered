@@ -346,7 +346,7 @@ private in a post is taken down as step 2 says.
 
 | Label | Means |
 |---|---|
-| `not yet read` | Nobody here has read it yet. Put on each issue and pull request that arrives from someone else, and on everything sent from an instance. Take it off when you have read it |
+| `new` | Nobody here has considered it yet. Put on each issue and pull request that arrives from someone else, and on everything sent from an instance. Take it off when the thinking about that one thing begins, not when it is first read, and usually one at a time |
 | `may hold private details` | The arrival check held its text back. Read it before anything else |
 | `fault`, `idea` | What kind of thing it is, from its headings |
 | `from-a-copy` | It was written in someone's instance and sent through their outbox. Put on when it ends the way an outbox item ends |
@@ -367,7 +367,7 @@ skill`, the kind and `privacy and security`, on a skill offered from an
 instance, by the workflow that turns it into a pull request; the rest by a
 person.
 
-`not yet read` is for what comes from outside. An issue or a pull
+`new` is for what comes from outside. An issue or a pull
 request that one of the people who look after Centered opens here
 themselves does not get it. The arrival check takes those people from
 the owners file, [`CODEOWNERS`](../.github/CODEOWNERS). What an instance
