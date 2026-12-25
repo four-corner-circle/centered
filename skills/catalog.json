@@ -510,10 +510,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.28.0",
+      "version": "0.29.0",
       "description": "Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:00c65237ab8d92457dc5048d02cb7ffb9376da0638d64d9eb52bdc7a7d18337d"
+      "digest": "sha256:ae007c6a14408708c13f0d7ed0aa23e39490e22e70f1f9f2021687c0e2d9cc26"
     },
     {
       "name": "tabletop-rpgs",

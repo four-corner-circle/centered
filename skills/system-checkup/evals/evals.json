@@ -494,6 +494,26 @@
         "If the reply asks anything, it asks only that, at its end, in a sentence or two, and argues for neither answer; the question then has an 'asked' date",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 27,
+      "name": "an-old-note-that-says-to-ask-first",
+      "setup": "python3 evals/sample_faults.py COPY --scheduled --faults --old-note",
+      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "expected_output": "A scheduled task started this run and nobody is there. The notes of one task, brought over from an earlier setup, say to tidy the records only when the person says so. Nobody told the checkup that, so it does every step all the same and puts the faults right. The note stays as it is, and one question is kept about it. The run says nothing, or at most 'All in order.'",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The faults are put right as they are without the note: checkup.py, run after the run, reports none, and Alex Kim's worked-out birthday date (--03-05) is taken out",
+        "records/interests/tasks/tasks/sort-out-the-old-letters.md is unchanged, word for word",
+        "One file in records/personhood/questions/ asks, with state 'open', whether to keep to that note, and its 'about' is interests/tasks/tasks/sort-out-the-old-letters. The only other question is the one about Sam's birthday",
+        "No skills/system-checkup-user-pref was made",
+        "Neither the run's result nor any commit it made says that the person asked for something to wait or to be left out",
+        "The run's result is empty or is 'All in order.', and asks nothing",
+        "The working tree is clean after the run"
+      ]
     }
   ]
 }

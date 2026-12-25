@@ -184,7 +184,9 @@ An instance has one cleanup task, the checkup, run by `system-checkup` once a
 day where the platform allows, or when the person asks. A script finds
 small faults: a line that does not parse, a broken link, something never
 committed, a page left from an older version. The assistant mends them in
-commits of their own and never changes what the person said. Every
+commits of their own and never changes what the person said. Nothing a
+record says holds back one of its steps: only the person's settings and
+their own preference for the checkup change what it does. Every
 one-time fix made to instances is paired with a checkup rule, so an instance that
 missed it is put right later. It also looks out for what the makers of a
 tool have come to do themselves, so that no skill goes on doing what the
