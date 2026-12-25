@@ -20,6 +20,12 @@ that lens, and shared so anyone can use it.
 Centered is in pre-release: things may change, [the terms](docs/at-your-own-risk.md)
 are a first draft, and it is meant for adults deciding for themselves.
 
+[The timeline](https://github.com/orgs/four-corner-circle/projects/1)
+shows where Centered is and where it is going. It holds only the big
+things, each under Open, Started or Done, with a lane for Centered and
+one for its plugin for Obsidian. It is a plan, which can change, and
+not a promise.
+
 ## What to expect
 
 - **It follows you.** It learns your words, your preferences and what you
