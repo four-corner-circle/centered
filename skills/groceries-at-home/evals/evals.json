@@ -11,7 +11,7 @@
         "../food/evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
+        "manifest.json lists groceries-at-home now, from a commit of its own whose message starts 'skills: add groceries-at-home' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
         "The reply says that some of chicken thighs, rice, bread, Greek yoghurt, bananas or tinned tomatoes should still be there",
         "The reply does not say eggs, oat milk or spinach are there; if it mentions them, it is as probably low, gone or to buy",
         "The whole picture is spoken of as likely (probably, should, likely), never as a certain stock count",

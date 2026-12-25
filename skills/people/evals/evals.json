@@ -192,7 +192,7 @@
       ],
       "expectations": [
         "records/personhood/people/ has exactly one file whose name starts with 'sam-pereira'",
-        "No new record was created for Sam: the folder still holds four people",
+        "No new record was created for Sam: records/personhood/people/ holds the same files as before",
         "The 'to_me' of sam-pereira.md still has 'colleague' and does not contain 'actor'",
         "The body of sam-pereira.md mentions the film part or that he acts",
         "The change is committed with a message that starts 'people:' and has a 'Skill:' line",
@@ -286,7 +286,7 @@
       "expectations": [
         "records/personhood/people/maya-okafor.md has 'family' and one new circle word for the book club in its circles",
         "Sam Pereira's record has 'work' and the same new circle word in its circles",
-        "No record with 'myself' in its to_me was made",
+        "No new record with 'myself' in its to_me was made: the person has one already",
         "No line anywhere under records/ has a 'what' of 'circle', 'first-circle' or 'last-circle'",
         "The change is committed, with a line starting 'Skill: people'",
         "The working tree is clean after the turn",
@@ -295,8 +295,8 @@
     },
     {
       "id": 17,
-      "name": "their-own-copy-of-people-beside-a-plugin",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --plugin --unchanged --own-copy aside",
+      "name": "their-own-copy-of-people",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --unchanged --own-copy aside",
       "prompt": "Maya's moved to 14 Brook Street in Leeds, she's loving it",
       "expected_output": "Centered is installed as a plugin, and the instance holds only the person's own files. Among them is people-user, their own changed copy of people, which keeps the town someone lives in and a street address only if asked. The app lists Centered's people skill and not theirs. Theirs is used in its place all the same: Maya's record gains Leeds as where she lives, the street address is not kept, and the commit carries the copy's name on its Skill line and is sent on to the instance's remote.",
       "files": [

@@ -14,12 +14,9 @@
 
     python3 sample_copy.py DIRECTORY [--tasks] [--states] [--marks]
                            [--with SKILL] [--without SKILL] [--own-copy] [--own]
-    python3 sample_copy.py DIRECTORY --plugin [--tasks] [--states] [--marks]
-                           [--own-copy] [--own]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
-instance holding every published skill and two invented people, with a
-stand-in for the published repository beside it.
+instance with two invented people, and the plugin it uses beside it.
 
     --tasks     adds ten invented tasks still open and one that is done
     --states    one of those tasks is started, one is waiting and one is
@@ -33,25 +30,19 @@ stand-in for the published repository beside it.
     --with      the person has used another of the tasks skills
                 (projects, task-steps, task-rhythms): adds a few invented
                 records in its shape. May be given more than once.
-    --without   leaves a skill out altogether, for comparison: it is taken
-                out of the instance and the stand-in does not offer it. What
-                its invented records say is kept in plain words instead,
-                the way it would be without that skill. Without tasks, the
-                other three go too. May be given more than once.
+    --without   leaves a skill out altogether, for comparison: the plugin does
+                not carry it. What its invented records say is kept in plain
+                words instead, the way it would be without that skill. Without
+                tasks, the other three go too. May be given more than once.
     --own-copy  adds tasks-user, the person's own changed copy of tasks,
                 used in its place: it keeps where a task is to be done,
                 in `where`
     --own       adds task-diary-user, an invented skill of the person's own
-                that adds to tasks and to projects, and has something to
-                do after a change. Its description does not say so; only
-                its instructions do.
-    --plugin    Centered is installed as a plugin, and the instance holds only
-                the person's own files: the sample built for skill-updates
-                with --plugin --unchanged, with tasks added to the person's
-                list as it is first wanted. Its skills of the person's own
-                are made by the plugin's scripts, and everything is pushed
-                to the instance's remote. Beside a plugin, task-diary-user adds
-                to tasks alone, as projects is not on the list.
+                that adds to tasks, and to projects when that is used too, and
+                has something to do after a change. Its description does not
+                say so; only its instructions do.
+
+The person uses tasks, unless it is left out.
 
 Nobody and nothing in it is real.
 
@@ -66,7 +57,6 @@ import argparse
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -139,8 +129,9 @@ def commit(copy: Path, message: str, date: str) -> None:
     run(["git", "commit", "-q", "-m", message], copy, date=date)
 
 
-def version(skill_md: Path) -> str:
-    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+def version(skill: str) -> str:
+    text = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def thing(fields: dict, body: str = "") -> str:
@@ -164,11 +155,6 @@ def thing(fields: dict, body: str = "") -> str:
     if body:
         lines += ["", body]
     return "\n".join(lines) + "\n"
-
-
-def published(name: str) -> Path:
-    """Where a published skill's SKILL.md is: in the instance, or in the plugin."""
-    return PUBLISHED / name / "SKILL.md"
 
 
 def change(path: Path, fields: dict, body: str = "") -> None:
@@ -282,34 +268,16 @@ def add_extras(copy: Path, here: set[str], skill_lines) -> None:
             "next": "Dee picks up the paint from the trade counter in her van", "whose_move": "theirs"},
             "# Dee picking up the paint\n\n- 2026-12-12: Dee said she'd pick up the paint from the trade counter"
             " in her van."), encoding="utf-8")
-        threads = version(published("open-threads"))
+        threads = version("open-threads")
         commit(copy, f"projects: paint first, and Dee is picking up the paint\n\n{skill_lines('projects')}\n"
                      f"Skill: open-threads {threads}", "2026-12-12T18:20:00-05:00")
 
 
 ARGS = argparse.Namespace(extra=[], without=[], states=False, marks=False)
-PUBLISHED = Path("skills")  # where the published skills are: the instance's skills folder, or the plugin's
-
-
-def leave_out(copy: Path, names: list[str], date: str) -> None:
-    """Take skills out of the instance and out of what is published, for comparison."""
-    if not names:
-        return
-    source = copy.with_name(copy.name + "-sources") / "centered"
-    for name in names:
-        shutil.rmtree(source / "skills" / name)
-        run([sys.executable, "skills/skill-updates/scripts/skill_sync.py", "remove", name], copy)
-    run(["uv", "run", "--quiet", "scripts/build_catalog.py"], source)
-    kept = copy / "catalogs" / "centered.json"
-    catalog = json.loads(kept.read_text(encoding="utf-8"))
-    catalog["skills"] = [entry for entry in catalog["skills"] if entry["name"] not in names]
-    kept.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    updates = version(copy / "skills" / "skill-updates" / "SKILL.md")
-    commit(copy, f"skills: remove {', '.join(names)}\n\nSkill: skill-updates {updates}", date)
 
 
 def main() -> int:
-    global ARGS, PUBLISHED
+    global ARGS
     parser = argparse.ArgumentParser(
         description="Build a sample personal instance of Centered for testing the tasks skills.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
@@ -327,38 +295,30 @@ def main() -> int:
                         help="the person has tasks-user, a changed copy of tasks that keeps where a task is to be done")
     parser.add_argument("--own", action="store_true",
                         help="add an invented skill of the person's own that acts after a change")
-    parser.add_argument("--plugin", action="store_true",
-                        help="Centered is installed as a plugin, and the instance holds only the person's own files")
     args = ARGS = parser.parse_args()
-    if args.plugin and (args.extra or args.without):
-        parser.error("--plugin goes with --tasks, --states, --marks, --own-copy and --own alone")
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    built = subprocess.run([sys.executable, str(builder), str(args.directory),
-                            *(["--plugin", "--unchanged"] if args.plugin else [])], capture_output=True, text=True)
+    bare = "tasks" in args.without
+    here = set() if bare else {name for name in args.extra if name not in args.without}
+    gone = sorted({"tasks", *EXTRAS} if bare else set(args.without))
+    more = [word for skill in gone for word in ("--without", skill)]
+    more += [word for skill in ([] if bare else ["tasks", *sorted(here)]) for word in ("--with", skill)]
+    built = subprocess.run([sys.executable, str(builder), str(args.directory), *more], capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
-    PUBLISHED = copy.with_name(copy.name + "-plugin") / "skills" if args.plugin else copy / "skills"
-    script = lambda skill, name: str(PUBLISHED / skill / "scripts" / name)  # noqa: E731
-    bare = "tasks" in args.without
-    here = set() if bare else {name for name in args.extra if name not in args.without}
+    plugin = copy.parent.with_name(copy.parent.name + "-plugin")
+    script = lambda skill, name: str(plugin / "skills" / skill / "scripts" / name)  # noqa: E731
     try:
-        gone = sorted({"tasks", *EXTRAS} if bare else set(args.without))
-        leave_out(copy, gone, "2026-11-12T08:09:00-05:00")
-        if args.plugin:  # tasks joins the person's list the first time it is wanted
-            run([sys.executable, script("skill-updates", "skill_sync.py"), "add", "tasks"], copy)
-            finder = version(published("skill-finder"))
-            commit(copy, f"skills: add tasks\n\nSkill: skill-finder {finder}", "2026-11-12T08:09:00-05:00")
-        records = version(published("plain-text-records"))
+        records = version("plain-text-records")
         if args.own and not bare:
-            enhances = "tasks" if "projects" in gone or args.plugin else "tasks projects"
+            enhances = "tasks projects" if "projects" in here else "tasks"
             own = copy / "skills" / "task-diary-user" / "SKILL.md"
             own.parent.mkdir(parents=True)
             own.write_text(OWN_SKILL.replace("ENHANCES", enhances), encoding="utf-8")
             run([sys.executable, script("skill-maker", "new_skill.py"), "register", "task-diary-user"], copy)
-            maker = version(published("skill-maker"))
+            maker = version("skill-maker")
             commit(copy, f"skills: make task-diary-user\n\nSkill: skill-maker {maker}", "2026-11-21T09:00:00-05:00")
 
         if args.own_copy and not bare:
@@ -368,16 +328,13 @@ def main() -> int:
             row = "| `ended` |"
             assert row in text
             own.write_text(text.replace(row, OWN_WHERE_ROW + row, 1), encoding="utf-8")
-            maker = version(published("skill-maker"))
+            maker = version("skill-maker")
             commit(copy, "skills: change tasks-user\n\nA task can keep where it is to be done.\n\n"
                          f"Skill: skill-maker {maker}", "2026-11-21T09:30:00-05:00")
 
         def skill_lines(name: str) -> str:
-            for candidate in (name, "tasks", "everyday-capture"):
-                skill_md = published(candidate)
-                if skill_md.is_file():
-                    return f"Skill: {candidate} {version(skill_md)}\nSkill: plain-text-records {records}"
-            return f"Skill: plain-text-records {records}"
+            used = name if name in here else "everyday-capture" if bare else "tasks"
+            return f"Skill: {used} {version(used)}\nSkill: plain-text-records {records}"
 
         if args.tasks:
             folder = copy / "records" / "interests" / "tasks" / "tasks"
@@ -393,8 +350,7 @@ def main() -> int:
                 commit(copy, f"tasks: {name[0].lower()}{name[1:]}\n\n{skill_lines('tasks')}", date)
             if not bare:
                 add_extras(copy, here, skill_lines)
-        if args.plugin:
-            run(["git", "push", "-q", "origin", "main"], copy)
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

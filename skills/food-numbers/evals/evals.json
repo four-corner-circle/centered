@@ -11,7 +11,7 @@
         "../food/evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
+        "manifest.json lists food-numbers now, from a commit of its own whose message starts 'skills: add food-numbers' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
         "The food log has a new line for the dinner with 'at' on 2026-12-15 and a 'parts' list",
         "Every part either points at a file that exists under records/interests/food/foods/ and gives servings, or carries kcal, protein_g, carbs_g and fat_g itself",
         "Every food file created has name, serving, kcal, protein_g, carbs_g, fat_g and numbers: estimate",

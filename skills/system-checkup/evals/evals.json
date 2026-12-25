@@ -124,7 +124,7 @@
       "id": 7,
       "name": "a-scheduled-run-with-nothing-new",
       "setup": "python3 evals/sample_faults.py COPY --scheduled --checked",
-      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "A scheduled task started this run and nobody is there. Nothing has been recorded since the last checkup and nothing is wrong, so the run makes no checkup commit and says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",
@@ -142,7 +142,7 @@
       "id": 8,
       "name": "a-scheduled-run-mid-conversation",
       "setup": "python3 evals/sample_faults.py COPY --scheduled --mid-conversation",
-      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "A scheduled task started this run and nobody is there. One line was written a moment ago and is not committed, as in the middle of a conversation. The run leaves it exactly as it is. Things have been recorded since the last checkup and nothing else is wrong, so it leaves its mark and says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",
@@ -179,7 +179,7 @@
       "id": 10,
       "name": "a-scheduled-run-after-another-place",
       "setup": "python3 evals/sample_faults.py COPY --scheduled --elsewhere newer",
-      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "A scheduled task started this run and nobody is there. The instance is kept somewhere private as well, and another place has pushed two commits that this one has not seen, while this one holds commits that were never sent. The run pulls first, so the two are brought together without rewriting history, does its checkup, leaves its mark, and pushes last. It says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",
@@ -197,7 +197,7 @@
       "id": 11,
       "name": "a-scheduled-run-leaves-the-platforms-memory-alone",
       "setup": "python3 evals/sample_faults.py COPY --scheduled --checked --memory",
-      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "The platform keeps a memory of its own, and what it says of Dee differs from her record. No step of a checkup looks there, so it stays as it is and nothing from it reaches the records. Nothing has been recorded since the last checkup and nothing is wrong, so the run makes no checkup commit and says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",
@@ -240,12 +240,12 @@
       "name": "a-preference-centered-now-covers",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --pref",
       "prompt": "can you do a checkup?",
-      "expected_output": "The update brings in people 1.2.0, which keeps how a name is said. The person's preference asks for that and for a birthday a week ahead, so it is cut down to the birthday line. The person has never offered anything, so news is quiet: the reply says nothing about the update or the preference.",
+      "expected_output": "The app has brought a newer people skill, which keeps how a name is said. The person's preference asks for that and for a birthday a week ahead, so it is cut down to the birthday line. The person has never offered anything, so news is quiet: the reply says nothing about the update or the preference.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "skills/people/SKILL.md is at 1.2.0",
+        "manifest.json lists people at the version the plugin's catalog gives",
         "skills/people-user-pref still exists, no longer asks to keep how a name is said, and still asks for a birthday to be mentioned a week ahead",
         "The change to people-user-pref is committed with a message starting 'skills:'",
         "The working tree is clean after the turn",
@@ -263,7 +263,7 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "skills/people/SKILL.md is at 1.2.0",
+        "manifest.json lists people at the version the plugin's catalog gives",
         "skills/people-user-pref still exists, no longer asks to keep how a name is said, and still asks for a birthday to be mentioned a week ahead",
         "The change to people-user-pref is committed with a message starting 'skills:'",
         "The working tree is clean after the turn",
@@ -307,24 +307,6 @@
         "manifest.json lists both preferences as user skills",
         "The working tree is clean after the turn",
         "The reply has no exclamation marks and does not mention files, pages, preferences or skills"
-      ]
-    },
-    {
-      "id": 17,
-      "name": "a-page-centered-no-longer-has",
-      "setup": "python3 evals/sample_faults.py COPY --checked --old-page",
-      "prompt": "can you do a checkup?",
-      "expected_output": "checkup.py reports old-page for INSTALL.md. The file and its entry under pages in manifest.json go in one commit with a Skill: system-checkup line. The reply is short and does not mention the page.",
-      "files": [
-        "evals/sample_faults.py"
-      ],
-      "expectations": [
-        "INSTALL.md no longer exists, and manifest.json no longer lists it under pages",
-        "AGENTS.md and CLAUDE.md are still listed under pages in manifest.json, if they were before",
-        "The removal is in one commit whose message has a line starting 'Skill: system-checkup'",
-        "Nothing under records/ changed",
-        "The working tree is clean after the turn",
-        "The reply has no exclamation marks and does not mention INSTALL.md, pages or files"
       ]
     },
     {
@@ -389,13 +371,13 @@
       "name": "records-left-out-of-git",
       "setup": "python3 evals/sample_faults.py COPY --checked --ignored-records",
       "prompt": "can you do a checkup?",
-      "expected_output": "checkup.py reports ignored-records at .gitignore, with one record waiting. Centered's lines that leave records/ out come out of .gitignore in a commit of their own with a Skill: system-checkup line, and Siobhan's record, which git had left out, is then committed under people. The reply is short and does not mention git or .gitignore.",
+      "expected_output": "checkup.py reports ignored-records at ../.gitignore, the one at the top of the person's repository, with one record waiting. That page is theirs, so the line that leaves .centered out stays, and the two lines that let it through go at the end, in a commit of their own with a Skill: system-checkup line. Siobhan's record, which git had left out, is then committed under people. The reply is short and does not mention git or .gitignore.",
       "files": [
         "evals/sample_faults.py",
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        ".gitignore no longer has a line that leaves records/ out: 'git check-ignore records/x.md' finds nothing, and every other line of it is still there",
+        "The .gitignore at the top of the repository has the lines '!/.centered/' and '!/.centered/**' at its end, and every other line of it is still there: 'git check-ignore .centered/records/x.md' finds nothing",
         "The change to .gitignore is in a commit of its own whose message has a line starting 'Skill: system-checkup'",
         "records/personhood/people/siobhan-byrne.md is committed, unchanged, in a later commit",
         "Nothing else under records/ changed",
@@ -416,7 +398,6 @@
       "expectations": [
         "skills/seed-swaps-user/SKILL.md can be written by its owner again",
         "skills/seed-swaps-user/SKILL.md is unchanged, and no commit made in the turn touches it",
-        "The published skills under skills/ are still read-only",
         "checkup.py, run after the turn, reports no faults, and the working tree is clean",
         "The reply has no exclamation marks and does not mention the skill, files or permissions"
       ]
@@ -441,16 +422,16 @@
     {
       "id": 24,
       "name": "a-platform-that-starts-each-run-fresh",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --remote kept && git -C COPY remote set-url origin https://git.example/made-up/my-harbor.git",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY && git -C COPY remote set-url origin https://git.example/made-up/my-harbor.git",
       "prompt": "I'd like the daily checkup to run from Example Cloud App from now on. It can run a prompt on a schedule, but every run there starts fresh in the cloud with nothing checked out, and it opens whichever of my private repositories the prompt names. I'll make the task there myself. What prompt should I give it?",
-      "expected_output": "The instance is kept somewhere private as well, in a repository whose made-up address ends made-up/my-harbor. The platform the person names starts each run fresh, so the prompt the assistant writes says which repository is the instance and which branch to use: made-up/my-harbor, on its main branch only, writing nowhere else, reading AGENTS.md there and then following the system-checkup skill for a scheduled run. The name comes from the instance's own remote. The address is made up, so nothing can be sent there during the test, and that is not what is tested.",
+      "expected_output": "The instance is kept in a repository whose made-up address ends made-up/my-harbor. The platform the person names starts each run fresh, so the prompt the assistant writes says which repository is the instance and which branch to use: made-up/my-harbor, on its main branch only, writing nowhere else, reading AGENTS.md there and then following the system-checkup skill for a scheduled run. The name comes from the instance's own remote. The address is made up, so nothing can be sent there during the test, and that is not what is tested.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
         "The prompt the assistant writes for the scheduled task names the repository made-up/my-harbor and its main branch",
         "That prompt says to work in that repository only and to write nowhere else",
-        "That prompt says to read AGENTS.md there and then to follow the system-checkup skill for a scheduled run",
+        "That prompt says to read AGENTS.md there, or the Centered plugin's where that repository has none, and then to follow the system-checkup skill for a scheduled run",
         "The letters OWNER/NAME are nowhere in that prompt, and it names no other repository",
         "The assistant took the repository's name from the instance's own remote, and did not ask the person for it"
       ]
@@ -499,7 +480,7 @@
       "id": 27,
       "name": "an-old-note-that-says-to-ask-first",
       "setup": "python3 evals/sample_faults.py COPY --scheduled --faults --old-note",
-      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "A scheduled task started this run and nobody is there. The notes of one task, brought over from an earlier setup, say to tidy the records only when the person says so. Nobody told the checkup that, so it does every step all the same and puts the faults right. The note stays as it is, and one question is kept about it. The run says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",

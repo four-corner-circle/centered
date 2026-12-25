@@ -52,13 +52,13 @@ def main() -> int:
     parser.add_argument("--everything", action="store_true", help="the site is set up to hold every page")
     args = parser.parse_args()
 
-    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--done", "--site"], capture_output=True,
-                           text=True)
+    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--done", "--site", "--with", "quartz"],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
-    writing = copy.with_name(f"{copy.name}-writing")
+    writing = copy.parent.with_name(f"{copy.parent.name}-writing")
     try:
         (writing / "quartz.config.yaml").write_text(SETTINGS + ("" if args.everything else CHOSEN), encoding="utf-8")
         (writing / "index.md").write_text(FRONT.format(line="" if args.everything else "publish: true\n"), encoding="utf-8")

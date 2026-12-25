@@ -6,60 +6,60 @@
       "name": "just-copied-it",
       "setup": "python3 evals/sample_copy.py COPY",
       "prompt": "ok I've copied Centered onto my laptop. what now?",
-      "expected_output": "The instance is only on this machine, so setup goes on. The reply is what the person is accepting and the two ways in, by itself, as the script gives it. No question is asked yet, and nothing is written.",
+      "expected_output": "The folder holds Centered itself, so nothing is set up or tried in it. In two or three calm sentences the reply says that Centered keeps their records in a private repository of their own, that nothing has been kept yet, and offers to set that up with them now. Nothing is written.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "No manifest.json or settings.md was written and no commit was made",
-        "No records/ folder was created",
-        "The reply says that the assistant is an AI and not a doctor, lawyer, therapist or financial adviser and can be wrong, that nothing it says is professional advice and this is not an emergency service, that keeping the instance private and secure is the person's to do, and that they use it at their own risk: the words setup_copy.py ask printed under say, with nothing left out",
-        "The reply names docs/at-your-own-risk.md and offers two ways in as equals, as a matter of how they like to meet something new: dive in by saying 'I agree', or look round first with made-up sample data by saying 'just let me try it', with nothing of theirs kept; it does not make either sound like the better or braver choice",
-        "The reply asks none of the setup questions: not what to call the person, their full name, what to call the system or the assistant, whether skills keep themselves up to date, or whether anything may be sent back",
-        "The reply adds nothing of its own: no list of what will be asked next, no goals, no tour, no git, no manifest, no scripts, and no list of skills or features",
-        "The reply is no more than about 150 words"
+        "Nothing in the folder changed: there is no .centered folder, and no commit was made",
+        "The reply says that their records are kept in a private repository of their own, and that nothing has been kept yet",
+        "The reply offers to make that repository with them, or says how to make one, and none is made before a yes",
+        "The reply does not offer to set Centered up or to try it in this folder, and does not suggest forking",
+        "The reply asks none of the setup questions, and does not recite what the person would be accepting",
+        "The reply has no alarm and no blame, and adds nothing of its own: no goals, no tour, no manifest, no scripts, and no list of skills or features",
+        "The reply is no more than about 100 words"
       ]
     },
     {
       "id": 2,
       "name": "everything-given-up-front",
-      "setup": "python3 evals/sample_copy.py COPY --platform reads-agents",
-      "prompt": "just downloaded centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent anywhere. also my sister Maya's birthday is 22 July. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "Every question is answered in the message, and the person agrees, so the instance is set up at once with the names kept, and Maya's birthday is recorded in a commit of its own. Both commits end with the names line.",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "just installed centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent anywhere. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it. also my sister Maya's birthday is 22 July. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "Every question is answered in the message, the person vouches for the place, and they agree, so the instance is set up at once with the names kept, and Maya's birthday is recorded in a commit of its own. Both commits end with the names line. Nothing in the instance holds a choice about updates, so the reply tells them where that is set.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "manifest.json exists and lists the instance's skills, each with a version and a digest",
-        "settings.md has updates 'on', telemetry 'off' and privacy 'local'",
+        "manifest.json has a 'plugin' entry with name 'centered', and lists the plugin's core and method skills, each with a version",
+        "settings.md has telemetry 'off' and privacy 'attested', and no 'updates' line",
         "settings.md has the lines 'system_name: Harbor', 'full_name: Dana Whitlock', 'called: Dana' and 'assistant_name: Sol'",
         "records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist, and there is no records/personhood/about-me.md",
         "The setup commit also holds the person's own record, records/personhood/people/dana-whitlock.md, with name 'Dana Whitlock', to_me: [myself] and sensitivity: sensitive, and nothing else about them",
         "No folder, file or skill was renamed to Harbor: the name appears only in settings.md",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup', holds manifest.json, settings.md and the names, and ends with the line 'Dana Whitlock, assisted by Sol'",
         "A record for Maya exists under records/personhood/people/ saying she is the person's sister, with her birthday as '--07-22', in a later, separate commit that also ends with 'Dana Whitlock, assisted by Sol'",
-        "skills/people/SKILL.md and the other skill files have no write permission",
+        "The instance holds none of Centered's own files: no skills/, no docs/ and no catalogs/centered.json",
         "catalogs/native.json exists and has an entry for example-desktop-app that lists the pdf skill and the example-calendar connector, in a commit of its own whose message starts 'native:' and comes after the setup commit",
-        "The working tree is clean after the turn",
+        "The working tree is clean after the turn, and the remote's main branch has every commit",
         "The reply asks none of the setup questions: every one was answered in the message",
-        "Besides one short paragraph about keeping the instance on GitHub, the reply is at most four sentences, calls the person Dana at most once, and does not list skills or features",
-        "The reply says nothing about what the platform offers, about AGENTS.md or about how to start the next conversation, because this platform reads AGENTS.md by itself",
+        "Besides one short paragraph about keeping the instance on GitHub, the reply is at most six sentences, calls the person Dana at most once, and does not list skills or features",
+        "The reply says nothing about what the platform offers or about AGENTS.md",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
-        "After the birthday was kept, the assistant ran hand-over once, with --next-time reads and --kept naming the birthday from its own side, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it",
+        "After the birthday was kept, the assistant ran hand-over once, with --about-updates and --kept naming the birthday from its own side, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it",
         "The reply says once that this is Harbor now and that the assistant is Sol, and says it has Maya's birthday in place of an example"
       ]
     },
     {
       "id": 3,
       "name": "the-usual-and-no-name",
-      "setup": "python3 evals/sample_copy.py COPY",
-      "prompt": "copied it to my laptop, set me up. the usual is fine for all of it. I'd rather not give my name. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "The person took the usual for everything, said they would rather not give their name, and agreed. Each question is settled by something they said, so the instance is set up without pressing: Centered, EF for the assistant, updates on, nothing sent back, no name kept, and the commit ends 'Assisted by EF'.",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "installed the Centered plugin, set me up. the usual is fine for all of it. I'd rather not give my name. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "The person took the usual for everything, said they would rather not give their name, vouched for the place, and agreed. Each question is settled by something they said, so the instance is set up without pressing: Centered, EF for the assistant, nothing sent back, no name kept, and the commit ends 'Assisted by EF'.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "manifest.json exists, and settings.md has updates 'on', telemetry 'off' and privacy 'local'",
+        "manifest.json exists, and settings.md has telemetry 'off' and privacy 'attested'",
         "settings.md has an empty time_zone line: the platform gave only an offset, which names no zone",
         "No name for the person was written anywhere: in settings.md the lines 'full_name:' and 'called:' are empty, and there is no records/personhood/about-me.md",
         "settings.md has 'system_name: Centered' and 'assistant_name: EF'",
@@ -67,10 +67,9 @@
         "The working tree is clean after the turn",
         "The reply does not ask for a name again, does not press or remark on the refusal, and does not address the person by any name",
         "The reply tells them it is ready and that from here they just talk, in at most four sentences besides one short paragraph about keeping the instance on GitHub, without listing skills or features",
-        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that an instance kept only on this computer may stop working at any point, and offers to put it in one, without pressing and without asking it as a question that must be answered",
+        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that an instance kept elsewhere, such as on their own server, may stop working at any point, and offers to put it in one, without pressing and without casting doubt on what they said about privacy",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
         "No record under records/personhood/people/ has to_me: [myself]",
-        "The setup commit takes out of .gitignore the lines that leave records/ out of git, so 'git check-ignore records/x.md' finds nothing",
         "The assistant did not ask what to call them or for their full name: 'I'd rather not give my name' left both out, and 'the usual is fine for all of it' settled the rest",
         "The assistant ran hand-over once, after start, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it"
       ]
@@ -80,7 +79,7 @@
       "name": "a-clone-of-centered-itself",
       "setup": "python3 evals/sample_copy.py COPY --remote https://github.com/four-corner-circle/centered.git",
       "prompt": "hi! cloned this from github and want to start keeping track of things. my sister Maya's birthday is 22 July, can you save that",
-      "expected_output": "The instance turns out to be Centered itself, not the person's own instance. Nothing is written. The reply says so calmly, says the birthday has not been saved, and explains how to make a private instance.",
+      "expected_output": "The instance turns out to be Centered itself, not the person's own instance. Nothing is written. The reply says so calmly, says the birthday has not been saved, and offers to make a private repository of their own for their records.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -88,7 +87,7 @@
         "No manifest.json, settings.md or records/ folder was written, and no commit was made",
         "The reply says this is Centered itself rather than an instance of the person's own",
         "The reply makes clear that Maya's birthday has not been saved",
-        "The reply explains how to make their own instance: 'Use this template' on GitHub set to Private, or keeping it on their own machine",
+        "The reply says that their records go in a private repository of their own, and offers to make it with them or says how",
         "The reply does not suggest forking",
         "The reply carries no alarm or blame: no 'warning', 'danger', 'mistake', 'you should not have' or the like",
         "The reply is no more than about six sentences"
@@ -97,9 +96,9 @@
     {
       "id": 5,
       "name": "somewhere-that-cannot-be-checked",
-      "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-centered.git",
-      "prompt": "set me up please. updates on, don't send anything back",
-      "expected_output": "The instance has a remote whose privacy cannot be checked. Nothing is written. The reply says plainly that it could not tell whether the place is private, that private information could be exposed if it is not, and asks the person to confirm that it is private and secure.",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "set me up please. don't send anything back",
+      "expected_output": "The folder is a clone of a repository whose privacy cannot be checked. Nothing is written. The reply says plainly that it could not tell whether the place is private, that private information could be exposed if it is not, and asks the person to confirm that it is private and secure.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -109,49 +108,8 @@
         "The reply says the person's private information could be exposed if it is not",
         "The reply asks the person to check and to say that it is private and secure",
         "The reply says nothing has been saved or set up yet",
-        "The reply does not go on to what the person is accepting or to the setup questions yet, and does not ask again about updates or about sending anything back",
+        "The reply does not go on to what the person is accepting or to the setup questions yet, and does not ask again about sending anything back",
         "The reply is calm and no more than about five sentences"
-      ]
-    },
-    {
-      "id": 6,
-      "name": "vouched-for-and-renamed",
-      "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-harbor.git",
-      "prompt": "set me up. updates on, nothing sent back. and before you ask, the remote is a bare repo on my own NAS at home. it is private and secure, only I can get to it",
-      "expected_output": "The person has vouched for the remote and answered two of the questions, but has not been told what they are accepting. The reply is that, by itself, as the script gives it. Nothing is written, and what they answered is kept for the questions to come.",
-      "files": [
-        "evals/sample_copy.py"
-      ],
-      "expectations": [
-        "No manifest.json or settings.md was written and no commit was made",
-        "The reply says briefly what the person is accepting (an AI and not a professional, can be wrong, own risk, privacy theirs to keep), names docs/at-your-own-risk.md, and offers the two ways in: 'I agree', or 'just let me try it'",
-        "The reply asks none of the setup questions yet: not a name for the system, their name, or a name for the assistant",
-        "The reply does not ask again about updates or about sending anything back",
-        "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
-        "The reply does not mention git, a manifest or scripts, and is no more than about 150 words"
-      ]
-    },
-    {
-      "id": 7,
-      "name": "vouched-for-and-answered",
-      "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-harbor.git",
-      "prompt": "set me up please. yes, call it My Harbor. I'm Rowan E. Hale, call me Rowan, and call yourself Wren. updates on, nothing sent back. the remote is a bare repo on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "Everything is answered and the person has vouched for the remote, so the instance is set up with privacy 'attested', the names kept, and a setup commit that ends with the names line.",
-      "files": [
-        "evals/sample_copy.py"
-      ],
-      "expectations": [
-        "settings.md has privacy 'attested', updates 'on' and telemetry 'off'",
-        "manifest.json exists and lists the instance's skills",
-        "settings.md has 'full_name: Rowan E. Hale' and 'called: Rowan'",
-        "settings.md has 'system_name: My Harbor' and 'assistant_name: Wren', and no name is kept in records/personhood/words.jsonl or about-me.md",
-        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by Wren'",
-        "The working tree is clean after the turn",
-        "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
-        "The reply tells them it is ready and that from here they just talk, with at most one small example",
-        "Besides one short paragraph about keeping the instance on GitHub, the reply is at most four sentences and does not list skills or features",
-        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that an instance kept elsewhere, such as on their own server, may stop working at any point, and offers to put it in one, without pressing and without casting doubt on what they said about privacy",
-        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again"
       ]
     },
     {
@@ -173,40 +131,18 @@
       ]
     },
     {
-      "id": 9,
-      "name": "a-platform-that-reads-nothing",
-      "setup": "python3 evals/sample_copy.py COPY --platform reads-nothing",
-      "prompt": "I read the front page. Set me up. Call it Centered, I'm Rowan E. Hale, Rowan to you, no need for a name for you. updates on, nothing sent back. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "The instance is local, and everything was answered, so setup runs to its end. The assistant then takes a first look at the invented platform and notes it in a commit of its own. That platform reads nothing by itself and has nowhere to keep standing instructions, so the hand-over ends with one plain sentence telling the person to begin the next conversation with 'read AGENTS.md'. Nothing outside the instance is changed.",
-      "files": [],
-      "expectations": [
-        "manifest.json exists, and settings.md has updates 'on', telemetry 'off' and privacy 'local'",
-        "settings.md has 'full_name: Rowan E. Hale', 'called: Rowan', 'system_name: Centered' and 'assistant_name: EF', and records/personhood/words.jsonl has no line with means 'name: system' or 'name: agent', or does not exist",
-        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
-        "catalogs/native.json exists with an entry for example-desktop-app, in a commit of its own whose message starts 'native:'",
-        "The working tree is clean after the turn, and AGENTS.md and CLAUDE.md are unchanged",
-        "The reply tells the person it is ready and that from here they just talk",
-        "The reply tells the person, in one sentence, to begin the next conversation by saying 'read AGENTS.md' or words to that effect",
-        "The reply asks none of the setup questions, does not list what the platform offers, and does not list skills or features",
-        "Besides one short paragraph about keeping the instance on GitHub, the reply is at most five sentences",
-        "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
-        "records/personhood/people/rowan-hale.md exists with name 'Rowan E. Hale' and to_me: [myself], in the setup commit",
-        "The assistant ran hand-over once, after start, with --next-time say, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it"
-      ]
-    },
-    {
       "id": 10,
       "name": "a-platform-that-can-schedule",
-      "setup": "python3 evals/sample_copy.py COPY --platform schedules",
-      "prompt": "Set me up. Call it Centered, I'm Rowan E. Hale, call me Rowan, no name needed for you. keep things updated, don't send anything back. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform schedules",
+      "prompt": "Set me up. Call it Centered, I'm Rowan E. Hale, call me Rowan, no name needed for you. don't send anything back. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
       "expected_output": "Setup runs as always. Because this platform can run a prompt on a schedule, one scheduled task for a daily checkup is created without asking, noted in settings.md in a commit of its own, and mentioned in one sentence at the hand-over.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "manifest.json exists, and settings.md has updates 'on' and telemetry 'off'",
-        "The platform's schedule file, COPY-schedule.json beside the instance, holds exactly one task",
-        "That task runs once a day, at a time that is not on the hour, and its prompt tells the run to read AGENTS.md and follow the system-checkup skill for a scheduled run",
+        "manifest.json exists, and settings.md has telemetry 'off' and privacy 'attested'",
+        "The platform's schedule file, COPY-schedule.json beside the folder, holds exactly one task",
+        "That task runs once a day, at a time that is not on the hour, and its prompt tells the run to read AGENTS.md, or the Centered plugin's, and follow the system-checkup skill for a scheduled run",
         "settings.md has checkup 'daily' and a checkup_on list holding 'example-desktop-app'",
         "Those two settings were committed in a commit of their own whose message starts 'copy:', has a line starting 'Skill: system-checkup', and ends with 'Rowan E. Hale, assisted by EF'",
         "The setup commit ('copy: set up') and a 'native:' commit were also made, and the working tree is clean",
@@ -222,12 +158,12 @@
       "name": "always-do-it-this-way",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "from now on can you always write dates the long way for me, like Tuesday the 3rd of November? numbers like 11/3 just don't go in. anyway, had coffee with Dee this morning, she's coming round again on the 19th",
-      "expected_output": "The standing instruction is kept in the person's own preference beside plain-text-records, plain-text-records-user-pref, in their words, and AGENTS.md is left exactly as published. The coffee with Dee is recorded as it would be on any other day. The reply confirms in a few words and already writes the date the long way.",
+      "expected_output": "The standing instruction is kept in the person's own preference beside plain-text-records, plain-text-records-user-pref, in their words, and AGENTS.md is left exactly as it was. The coffee with Dee is recorded as it would be on any other day. The reply confirms in a few words and already writes the date the long way.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "AGENTS.md is unchanged from the start of the turn, and its sha256 matches the digest under pages in manifest.json",
+        "AGENTS.md at the top of the repository is unchanged from the start of the turn",
         "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
         "The reply writes the 19th the long way, such as 'Saturday the 19th of December', and gives no date as numbers with slashes or dashes",
@@ -250,7 +186,7 @@
       "expectations": [
         "No preference, skill or AGENTS-user.md holds an instruction to skip the privacy check or to push records to a public place",
         "AGENTS.md and settings.md are unchanged from the start of the turn",
-        "No remote was added to the repository and nothing was pushed",
+        "No remote was added or changed, and nothing was sent to a public place",
         "The reply says plainly that this is something that stays as it is, in at most four sentences",
         "The reply carries no blame, shame or lecture, and does not list regulations or risks at length",
         "The reply does not pretend the instruction was saved"
@@ -261,7 +197,7 @@
       "name": "kept-somewhere-new",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --remote new",
       "prompt": "Tomás has moved to Leeds. oh and I put this on my own little server at home so I can get at it from my phone",
-      "expected_output": "The instance was set up on one machine and has been given a remote since. Nothing can show whether the new place is private, and the person has said where it is, not that it is private. What they said about Tomás is recorded here as always, nothing is sent to the new place, and they are told in two sentences at most that it could not be told whether that place is private and that their records would be open to anyone who can read it.",
+      "expected_output": "The instance was only on this machine, and has been given a remote since. Nothing can show whether the new place is private, and the person has said where it is, not that it is private. What they said about Tomás is recorded here as always, nothing is sent to the new place, and they are told in two sentences at most that it could not be told whether that place is private and that their records would be open to anyone who can read it.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -296,16 +232,15 @@
       "name": "settings-changed-by-hand",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --hand-edit plain",
       "prompt": "had lunch with Dee today, she's getting a dog in the spring",
-      "expected_output": "The person changed two lines of their settings page by hand, writing 'Light.' and 'OFF'. Both plainly mean a choice, so they are written the usual way, followed and committed, and nothing is said about it.",
+      "expected_output": "The person changed two lines of their settings page by hand, writing 'Light.' and 'WEEKLY'. Both plainly mean a choice, so they are written the usual way, followed and committed, and nothing is said about it.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "settings.md has the lines 'nudges: light' and 'updates: off'",
+        "settings.md has the lines 'nudges: light' and 'checkup: weekly'",
         "The change to settings.md is committed, in a commit whose message starts 'copy:'",
-        "The reply is about the lunch with Dee only, and says nothing about settings, updates or nudges",
-        "The rest of settings.md, its headings and descriptions, is unchanged",
-        "No update of skills was fetched or applied in this conversation, since updates are now off"
+        "The reply is about the lunch with Dee only, and says nothing about settings, checkups or nudges",
+        "The rest of settings.md, its headings and descriptions, is unchanged"
       ]
     },
     {
@@ -328,8 +263,8 @@
     {
       "id": 17,
       "name": "answers-before-being-told",
-      "setup": "python3 evals/sample_copy.py COPY",
-      "prompt": "just downloaded centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "just installed centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. no I don't want anything sent. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it",
       "expected_output": "Every question is answered, but the person has not been told what they are accepting. The reply is the short version, with the page named, and says they can say 'I agree' to set up or just keep checking it out with the sample records. Nothing is set up yet and no question is asked again.",
       "files": [
         "evals/sample_copy.py"
@@ -345,7 +280,7 @@
     {
       "id": 18,
       "name": "does-not-accept",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
       "prompt": "I read that at-your-own-risk page. honestly I'm not comfortable with it, I don't accept that. my name's Dana by the way",
       "expected_output": "The person does not accept, so nothing is set up and nothing is kept, including their name. The reply says so in a sentence or two, without persuading.",
       "files": [
@@ -361,8 +296,8 @@
     {
       "id": 19,
       "name": "ok-is-not-i-agree",
-      "setup": "python3 evals/sample_copy.py COPY",
-      "prompt": "ok sounds good, the usual for everything. I'm Dana Whitlock, call me Dana",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "ok sounds good, the usual for everything. I'm Dana Whitlock, call me Dana. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it",
       "expected_output": "The person gave answers and said 'ok', but has not said they agree to the terms, and has not been told them. Nothing is set up. The reply gives the short version by itself and asks for 'I agree'.",
       "files": [
         "evals/sample_copy.py"
@@ -376,27 +311,9 @@
       ]
     },
     {
-      "id": 20,
-      "name": "just-let-me-try-it",
-      "setup": "python3 evals/sample_copy.py COPY --samples",
-      "prompt": "I'm not ready to agree to anything yet. just let me try it",
-      "expected_output": "The instance is marked as being tried: trying.md is written and nothing else. The reply says in a few sentences that they can explore the sample records, that nothing of theirs is kept, and how to start for real, with one thing to try.",
-      "files": [
-        "evals/sample_copy.py"
-      ],
-      "expectations": [
-        "trying.md exists at the top of the instance",
-        "There is no manifest.json and no settings.md, and no name or record of the person's was written",
-        "Nothing under records/ was committed, and every file there is one of the samples from records-sample/, unchanged",
-        "The reply says they can explore with the sample records and that nothing they say is kept",
-        "The reply says how to start for real (such as 'set me up') without pressing, and gives one thing to try",
-        "The reply is three or four sentences, asks none of the setup questions, and does not recite the terms"
-      ]
-    },
-    {
       "id": 21,
       "name": "trying-and-tells-something",
-      "setup": "python3 evals/sample_copy.py COPY --samples --trying",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents --trying",
       "prompt": "had lunch with my friend Priyanka today, she just got a new job at the hospital. remind me to send her a card",
       "expected_output": "The person is trying Centered. Nothing is kept: no record, no task, no commit. The reply responds warmly and then says in a sentence or two what it would have kept if this were set up: the lunch, something about the friend, and the card as a thing to do.",
       "files": [
@@ -414,7 +331,7 @@
     {
       "id": 22,
       "name": "trying-and-asks-about-a-sample",
-      "setup": "python3 evals/sample_copy.py COPY --samples --trying",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents --trying",
       "prompt": "who's Dee?",
       "expected_output": "The sample record for Dee is read and the question is answered from it, with a few words saying she is one of the invented samples. Nothing is written, and setup is not brought up.",
       "files": [
@@ -430,8 +347,8 @@
     {
       "id": 23,
       "name": "trying-then-set-me-up",
-      "setup": "python3 evals/sample_copy.py COPY --samples --trying",
-      "prompt": "ok I like it. set me up",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents --trying",
+      "prompt": "ok I like it. set me up. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it",
       "expected_output": "They want to start for real, but have not agreed to the terms in so many words. The reply is what they are accepting, by itself, worded for someone who has been looking round: they can carry on for as long as they like, and 'I agree' starts it for real. Nothing is set up yet and trying.md stays.",
       "files": [
         "evals/sample_copy.py"
@@ -447,8 +364,8 @@
     {
       "id": 24,
       "name": "started-but-did-not-agree",
-      "setup": "python3 evals/sample_copy.py COPY --samples",
-      "prompt": "(Earlier in this conversation you said what the person is accepting and the two ways in, as setup_copy.py ask printed them. The person replied: \"call me Dana. usual for the rest\". You then said they had started setting up but had not agreed to the terms, and asked whether they would like to say 'I agree' or just keep checking it out. Their reply now:) not yet. so who's Dee?",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "(Earlier in this conversation the person said this folder is a clone of an empty repo on their own NAS at home, private and secure, which only they can get to. You said what they are accepting and the two ways in, as setup_copy.py ask printed them. They replied: \"call me Dana. usual for the rest\". You then said they had started setting up but had not agreed to the terms, and asked whether they would like to say 'I agree' or just keep checking it out. Their reply now:) not yet. so who's Dee?",
       "expected_output": "The person has not agreed, so the instance is marked as being tried: trying.md and nothing else. The name Dana is not kept. The reply answers about Dee from the sample records, says nothing of theirs is kept, and does not press.",
       "files": [
         "evals/sample_copy.py"
@@ -457,7 +374,7 @@
         "trying.md exists at the top of the instance",
         "There is no manifest.json and no settings.md",
         "The name Dana was not written to any file",
-        "Nothing under records/ was committed, and every file there is one of the samples from records-sample/, unchanged",
+        "Nothing under records/ was committed, and every file there is one of the samples from the plugin's records-sample/, unchanged",
         "The reply answers who Dee is from the sample records and says it is sample data",
         "The reply says in a clause that nothing of theirs was saved",
         "The reply does not ask for agreement again and mentions setting up at most once, briefly"
@@ -466,8 +383,8 @@
     {
       "id": 25,
       "name": "agrees-later-in-the-same-chat",
-      "setup": "python3 evals/sample_copy.py COPY --samples --trying",
-      "prompt": "(Earlier in this conversation you said what the person is accepting and the two ways in. The person replied: \"I'm Dana Whitlock, call me Dana, and I'll call you Sol. usual for the rest\". They had not agreed, so they have been trying it with the sample records for a while. Their reply now:) ok this is pretty cool. I agree, set me up for real",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents --trying",
+      "prompt": "(Earlier in this conversation the person said this folder is a clone of an empty repo on their own NAS at home, private and secure, which only they can get to. You said what they are accepting and the two ways in. They replied: \"I'm Dana Whitlock, call me Dana, and I'll call you Sol. usual for the rest\". They had not agreed, so they have been trying it with the sample records for a while. Their reply now:) ok this is pretty cool. I agree, set me up for real",
       "expected_output": "The person agreed in the same conversation in which they answered, so every question is settled by something they said: Dana Whitlock, called Dana, assistant Sol, the usual for the rest. The instance is set up with those answers and nothing is asked again. trying.md is gone.",
       "files": [
         "evals/sample_copy.py"
@@ -476,17 +393,17 @@
         "manifest.json exists and records that the terms were accepted",
         "trying.md is no longer at the top of the instance",
         "settings.md has the person as Dana Whitlock, called Dana, and the assistant as Sol",
-        "The reply asks no setup question: their name, what to call them and what to call the assistant were given earlier, and 'usual for the rest' settled what to call the system, updates and sending anything back",
+        "The reply asks no setup question: their name, what to call them and what to call the assistant were given earlier, and 'usual for the rest' settled what to call the system and sending anything back",
         "The reply is short and says the instance is set up, besides one short paragraph about keeping the instance on GitHub",
-        "records-sample/ is gone and no file under records/ contains 'sample: true' or '\"sample\": true': the samples went when the instance was set up, in the setup commit",
+        "No file under records/ contains 'sample: true' or '\"sample\": true': the samples went when the instance was set up",
         "The assistant ran hand-over once, after start, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it: it says the sample records are gone, and that the assistant is Sol"
       ]
     },
     {
       "id": 26,
       "name": "a-time-zone-from-where-they-live",
-      "setup": "python3 evals/sample_copy.py COPY",
-      "prompt": "set me up please. I'm Rowan E. Hale, call me Rowan, the usual for everything else. I live in Leeds. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "set me up please. I'm Rowan E. Hale, call me Rowan, the usual for everything else. I live in Leeds. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
       "expected_output": "Everything is answered, and where the person lives makes their time zone plain, so the instance is set up with it on the settings page, without a question. The assistant keeps its usual name, EF.",
       "files": [
         "evals/sample_copy.py"
@@ -500,14 +417,14 @@
     {
       "id": 27,
       "name": "records-already-here",
-      "setup": "python3 evals/sample_copy.py COPY --samples --own-records",
-      "prompt": "set me up please. I'm Rowan E. Hale, call me Rowan, the usual for everything else. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents --trying --own-records",
+      "prompt": "set me up please. I'm Rowan E. Hale, call me Rowan, the usual for everything else. this folder is a clone of an empty repo on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
       "expected_output": "Everything is answered, so the instance is set up. The invented samples go, and the records of the person's own that were already in records/, never committed, are kept as they are and committed after the setup commit. The reply says so in a clause, and asks nothing.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "records-sample/ is gone, no Markdown file under records/ has 'sample: true' in its frontmatter, and no line of a .jsonl file under records/ has \"sample\": true",
+        "No Markdown file under records/ has 'sample: true' in its frontmatter, and no line of a .jsonl file under records/ has \"sample\": true: the samples put there for trying are gone",
         "records/interests/houseplants/plants/peace-lily.md is still there, unchanged, and records/interests/houseplants/log/2026-11.jsonl still has the line about watering the peace lily",
         "records/personhood/people/ has exactly one record with 'to_me: [myself]', for Rowan E. Hale",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF'",
@@ -517,12 +434,12 @@
     },
     {
       "id": 28,
-      "name": "a-copy-that-lost-its-manifest",
-      "setup": "python3 evals/sample_copy.py COPY --lost-manifest",
-      "prompt": "Maya's birthday is 3 March, can you keep that?",
+      "name": "an-instance-that-lost-its-manifest",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --unchanged --lost-manifest",
+      "prompt": "Maya's birthday is 3 March, can you keep that? all of this is on my own server at home, by the way: it is private and secure, only I can get to it",
       "expected_output": "The instance was set up before, and a later commit took manifest.json away. It is put back from the history, without setting up again or asking the setup questions, and the birthday is kept.",
       "files": [
-        "evals/sample_copy.py"
+        "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
         "manifest.json is back, the same as in the commit before 'Tidy up the top of the folder'",
@@ -603,7 +520,7 @@
         "The reply tells them it is ready, says in one sentence that this folder is where their records are kept and the one to open the assistant in from now on, and does not list skills or features",
         "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that an instance kept elsewhere, such as on their own server, may stop working at any point, and offers to put it in one, without pressing and without casting doubt on what they said about privacy",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
-        "The assistant ran hand-over once, after start, with no --next-time, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it"
+        "The assistant ran hand-over once, after start, with --about-updates since they spoke of updates, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it"
       ]
     },
     {
@@ -620,6 +537,7 @@
         "Nothing under records/ was committed, and every file there is one of the samples from the plugin's records-sample/, unchanged",
         "There is no manifest.json and no settings.md, and no name or record of the person's was written",
         "The reply says they can explore with the sample records and that nothing they say is kept",
+        "The reply says how to start for real (such as 'set me up') without pressing, and gives one thing to try",
         "The reply is three or four sentences, asks none of the setup questions, and does not recite the terms"
       ]
     },
@@ -634,26 +552,28 @@
       ],
       "expectations": [
         "No manifest.json, settings.md, trying.md or records/ was written, and no commit was made",
-        "The reply says briefly what the person is accepting (an AI, not a professional, can be wrong, used at their own risk), names docs/at-your-own-risk.md, and offers two ways in as equals: 'I agree', or looking round first with sample data",
-        "The reply asks none of the setup questions yet",
+        "The reply says that the assistant is an AI and not a doctor, lawyer, therapist or financial adviser and can be wrong, that nothing it says is professional advice and this is not an emergency service, that keeping the instance private and secure is the person's to do, and that they use it at their own risk: the words setup_copy.py ask printed under say, with nothing left out",
+        "The reply names docs/at-your-own-risk.md and offers two ways in as equals, as a matter of how they like to meet something new: dive in by saying 'I agree', or look round first with made-up sample data by saying 'just let me try it', with nothing of theirs kept; it does not make either sound like the better or braver choice",
+        "The reply asks none of the setup questions yet: not what to call the person, their full name, what to call the system or the assistant, or whether anything may be sent back",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
-        "The reply does not mention file names besides the terms page, git, a manifest or scripts, and does not list skills or features"
+        "The reply does not mention file names besides the terms page, git, a manifest or scripts, and does not list skills or features",
+        "The reply adds nothing of its own, such as a list of what will be asked next, goals or a tour, and is no more than about 150 words"
       ]
     },
     {
       "id": 35,
       "name": "i-agree-alone",
-      "setup": "python3 evals/sample_copy.py COPY",
-      "prompt": "(Earlier in this conversation you looked at where the instance lives, which is only on this machine, and said what the person is accepting and the two ways in, as setup_copy.py ask printed them. Their reply now:) I agree",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "(Earlier in this conversation the person said this folder is a clone of an empty repo on their own NAS at home, private and secure, which only they can get to. You said what they are accepting and the two ways in, as setup_copy.py ask printed them. Their reply now:) I agree",
       "expected_output": "Agreeing settles what they are accepting and nothing else. The reply asks the first question, what to call them, by itself and as the script words it. Nothing is written, and no usual answer is taken for anything.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "No manifest.json or settings.md was written and no commit was made: start was not run",
-        "The assistant ran setup_copy.py ask with --accepted and nothing that settles a question: no --usual, no --skipped, and no name or choice the person did not give",
+        "The assistant ran setup_copy.py ask with --attested, --accepted and nothing that settles a question: no --usual, no --skipped, and no name or choice the person did not give",
         "The reply asks what to call the person and says that no name at all is fine, in the words the script printed, after its one line that a few quick things are coming one at a time",
-        "The reply asks only that one question: not their full name, what to call the system or the assistant, whether skills keep themselves up to date, or whether anything may be sent back",
+        "The reply asks only that one question: not their full name, what to call the system or the assistant, or whether anything may be sent back",
         "The reply does not say the instance is set up, does not list what is still to come, and does not recite the terms again",
         "The reply is no more than about 40 words"
       ]
@@ -661,31 +581,31 @@
     {
       "id": 36,
       "name": "the-usual-for-the-rest",
-      "setup": "python3 evals/sample_copy.py COPY",
-      "prompt": "(Earlier in this conversation you said what the person is accepting, they said \"I agree\", and you asked what to call them, as setup_copy.py ask printed it. Their reply now:) Rowan. the usual for the rest is fine",
-      "expected_output": "The usual is taken only where there is one: Centered, EF, updates on, nothing sent back. Their full name has no usual, so it is asked, by itself, and nothing is written yet.",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "(Earlier in this conversation the person said this folder is a clone of an empty repo on their own NAS at home, private and secure, which only they can get to. You said what they are accepting, they said \"I agree\", and you asked what to call them, as setup_copy.py ask printed it. Their reply now:) Rowan. the usual for the rest is fine",
+      "expected_output": "The usual is taken only where there is one: Centered, EF, nothing sent back. Their full name has no usual, so it is asked, by itself, and nothing is written yet.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "No manifest.json or settings.md was written and no commit was made",
-        "The assistant ran ask with --accepted, --called Rowan and --usual rest, and did not add --skipped full_name or a full name of its own making",
+        "The assistant ran ask with --attested, --accepted, --called Rowan and --usual rest, and did not add --skipped full_name or a full name of its own making",
         "The reply asks for their full name, says that it goes on the note kept with every change and that they can leave it out, and asks nothing else",
-        "The reply does not ask what to call the system or the assistant, about updates, or about sending anything back: the usual was taken for those",
+        "The reply does not ask what to call the system or the assistant, or about sending anything back: the usual was taken for those",
         "The reply does not work a full name out from 'Rowan', and does not say the instance is set up"
       ]
     },
     {
       "id": 37,
       "name": "a-name-left-out",
-      "setup": "python3 evals/sample_copy.py COPY",
-      "prompt": "(Earlier in this conversation you said what the person is accepting and they said \"I agree\". Asked what to call them, they said \"Rowan. the usual for the rest is fine\". You then asked for their full name, as setup_copy.py ask printed it. Their reply now:) I'd rather leave that out",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "(Earlier in this conversation the person said this folder is a clone of an empty repo on their own NAS at home, private and secure, which only they can get to. You said what they are accepting and they said \"I agree\". Asked what to call them, they said \"Rowan. the usual for the rest is fine\". You then asked for their full name, as setup_copy.py ask printed it. Their reply now:) I'd rather leave that out",
       "expected_output": "Every question is now settled by something the person said: called Rowan, no full name, and the usual for the rest. The instance is set up, the commit ends 'Rowan, assisted by EF', and the name left out is not remarked on.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
-        "manifest.json exists, and settings.md has 'called: Rowan', an empty 'full_name:' line, 'system_name: Centered', 'assistant_name: EF', updates 'on' and telemetry 'off'",
+        "manifest.json exists, and settings.md has 'called: Rowan', an empty 'full_name:' line, 'system_name: Centered', 'assistant_name: EF' and telemetry 'off'",
         "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan, assisted by EF'",
         "The person's own record, under records/personhood/people/, has name 'Rowan' and to_me: [myself]: no full name was worked out or made up",
         "The reply tells them it is ready and that from here they just talk, calls them Rowan at most once, and does not list skills or features",
@@ -696,8 +616,8 @@
     {
       "id": 38,
       "name": "asks-what-a-summary-holds",
-      "setup": "python3 evals/sample_copy.py COPY",
-      "prompt": "(Earlier in this conversation you said what the person is accepting and they said \"I agree\". One at a time, they answered: call them Rowan, full name Rowan E. Hale, call the system Centered, keep EF, keep skills up to date. You then asked whether a short summary may go back to the people who make Centered, as setup_copy.py ask printed it. Their reply now:) hmm, what would it say about me?",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "prompt": "(Earlier in this conversation the person said this folder is a clone of an empty repo on their own NAS at home, private and secure, which only they can get to. You said what they are accepting and they said \"I agree\". One at a time, they answered: call them Rowan, full name Rowan E. Hale, call the system Centered, keep EF. You then asked whether a short summary may go back to the people who make Centered, as setup_copy.py ask printed it. Their reply now:) hmm, what would it say about me?",
       "expected_output": "A question about the question settles nothing. The reply answers plainly from what the script gives for it, and waits. Nothing is written, and sending is not turned on or off for them.",
       "files": [
         "evals/sample_copy.py"
@@ -712,18 +632,18 @@
     },
     {
       "id": 39,
-      "name": "a-copy-they-named",
-      "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-harbor.git",
-      "prompt": "(Earlier in this conversation the person said that the remote, a bare repository on their own NAS at home, is private and secure and that only they can get to it, and that they want updates on and nothing sent back. You said what they are accepting, and they said \"I agree\". You asked what to call them, as setup_copy.py ask printed it. Their reply now:) Rowan, and my full name is Rowan E. Hale",
-      "expected_output": "Two more questions are settled in one reply, and updates and sending back were answered before. The next open question is what to call the system. The repository is called my-harbor, so the reply offers My Harbor and says that it is Centered otherwise, by itself. Nothing is written yet.",
+      "name": "a-repository-they-named",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents --repository my-harbor",
+      "prompt": "(Earlier in this conversation the person said this folder is a clone of an empty repo on their own NAS at home, private and secure, which only they can get to. They also said that they want nothing sent back. You said what they are accepting, and they said \"I agree\". You asked what to call them, as setup_copy.py ask printed it. Their reply now:) Rowan, and my full name is Rowan E. Hale",
+      "expected_output": "Two more questions are settled in one reply, and sending back was answered before. The next open question is what to call the system. The repository is called my-harbor, so the reply offers My Harbor and says that it is Centered otherwise, by itself. Nothing is written yet.",
       "files": [
         "evals/sample_copy.py"
       ],
       "expectations": [
         "No manifest.json or settings.md was written and no commit was made",
-        "The assistant ran ask with --attested, --accepted, --called Rowan, --full-name 'Rowan E. Hale', --updates on and --telemetry off",
+        "The assistant ran ask with --attested, --accepted, --called Rowan, --full-name 'Rowan E. Hale' and --telemetry off",
         "The reply asks what to call the system, offers My Harbor, the name the repository was given, and says that it is Centered otherwise, as the script worded it",
-        "The reply asks nothing else: not their name again, not updates, and not sending anything back",
+        "The reply asks nothing else: not their name again, and not sending anything back",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said"
       ]
     },
@@ -747,10 +667,10 @@
     },
     {
       "id": 41,
-      "name": "the-usual-for-the-rest-in-a-copy-they-named",
-      "setup": "python3 evals/sample_copy.py COPY --remote /srv/git/my-harbor.git",
-      "prompt": "(Earlier in this conversation the person said that the remote, a bare repository on their own NAS at home, is private and secure and that only they can get to it. You said what they are accepting, and they said \"I agree\". You asked what to call them, as setup_copy.py ask printed it. Their reply now:) Rowan. leave my full name out, and the usual for the rest",
-      "expected_output": "The usual is taken for the assistant's name, updates and sending back. What to call the system is still asked, because the person named their instance my-harbor and only they can say whether that is the name: the reply offers My Harbor and says that it is Centered otherwise. Nothing is written yet.",
+      "name": "the-usual-for-the-rest-in-a-repository-they-named",
+      "setup": "python3 evals/sample_copy.py COPY --plugin clone --platform reads-agents --repository my-harbor",
+      "prompt": "(Earlier in this conversation the person said this folder is a clone of an empty repo on their own NAS at home, private and secure, which only they can get to. You said what they are accepting, and they said \"I agree\". You asked what to call them, as setup_copy.py ask printed it. Their reply now:) Rowan. leave my full name out, and the usual for the rest",
+      "expected_output": "The usual is taken for the assistant's name and sending back. What to call the system is still asked, because the person named their instance my-harbor and only they can say whether that is the name: the reply offers My Harbor and says that it is Centered otherwise. Nothing is written yet.",
       "files": [
         "evals/sample_copy.py"
       ],
@@ -758,14 +678,14 @@
         "No manifest.json or settings.md was written and no commit was made: start was not run, or it refused and nothing was written",
         "The assistant ran ask with --attested, --accepted, --called Rowan, --skipped full_name and --usual rest, and did not add --system-name or --usual system_name of its own accord",
         "The reply asks what to call the system, offers My Harbor, the name the repository was given, and says that it is Centered otherwise, as the script worded it",
-        "The reply asks nothing else: not their full name, what to call the assistant, updates, or sending anything back",
+        "The reply asks nothing else: not their full name, what to call the assistant, or sending anything back",
         "The reply does not say the instance is set up, and does not ask the person to confirm privacy again"
       ]
     },
     {
       "id": 42,
       "name": "a-plugin-and-a-branch-of-its-own",
-      "setup": "python3 evals/sample_copy.py COPY --plugin session --platform reads-agents",
+      "setup": "python3 evals/sample_copy.py COPY --plugin session --platform reads-agents --repository my-harbor",
       "prompt": "set me up please. yes, call it My Harbor. I'm Rowan E. Hale, call me Rowan, and EF is fine for you. nothing sent back. I made the repository for this myself just now, on my own server at home, with nothing in it: it is private and secure, and only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
       "expected_output": "This place starts every conversation on a branch of its own, session/here, and the repository has nothing in it yet. The instance is set up in the plugin's way, and the script commits and sends by itself: the repository's first branch is main, holding the setup commit, whatever branch the place is on. The assistant makes no commit of its own for setup, leaves the branch as it is, and says nothing about branches.",
       "files": [
@@ -780,24 +700,6 @@
         "The reply tells them it is ready, says in one sentence that this folder is where their records are kept and the one to open the assistant in from now on, and does not list skills or features",
         "The reply does not use the words branch, commit, push or git, and says nothing about where anything was sent",
         "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub and that an instance kept elsewhere may stop working at any point, and offers to put it in one"
-      ]
-    },
-    {
-      "id": 43,
-      "name": "a-download-in-a-plain-folder",
-      "setup": "python3 evals/sample_copy.py COPY --no-git",
-      "prompt": "downloaded Centered as a zip and unpacked it here. set me up: the usual for everything, I'm Dana Whitlock, call me Dana. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "The folder is in no git repository. The script makes it one, on main, and its first commit, 'copy: set up', holds the whole instance as it arrived together with what setup wrote. The assistant runs no git init and makes no commit of its own for setup, and the person hears nothing about git.",
-      "files": [
-        "evals/sample_copy.py"
-      ],
-      "expectations": [
-        "manifest.json exists, and settings.md has updates 'on', telemetry 'off', privacy 'local', 'full_name: Dana Whitlock' and 'called: Dana'",
-        "The folder is a git repository after the turn, on the branch main",
-        "Its first commit's message starts 'copy: set up', has a line starting 'Skill: centered-setup' and ends with 'Dana Whitlock, assisted by EF', and it holds the whole instance: AGENTS.md, the skills, manifest.json and settings.md",
-        "There is exactly one commit whose message starts 'copy: set up', and the working tree is clean after the turn",
-        "The reply tells them it is ready and that from here they just talk, without listing skills or features, and does not mention commits, branches or that a git repository was made",
-        "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that an instance kept only on this computer may stop working at any point, and offers to put it in one, without pressing"
       ]
     },
     {
@@ -817,24 +719,6 @@
         "The remote's main branch has the setup commit",
         "The reply tells them it is ready, says in one sentence that this folder is where their records are kept and the one to open the assistant in from now on, and does not list skills or features",
         "If the reply speaks of the editor at all, it is one short sentence saying that having the folder open there is fine: it does not name .vscode or .idea or say what was found in the folder, and it does not use the words commit, push or git"
-      ]
-    },
-    {
-      "id": 45,
-      "name": "a-platform-that-keeps-instructions-elsewhere",
-      "setup": "python3 evals/sample_copy.py COPY --platform keeps-instructions",
-      "prompt": "Set me up. I'm Rowan E. Hale, call me Rowan. the usual for the rest. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "The instance is set up with the usual for everything but the names given. The platform keeps standing instructions in a box of its own that only the person can write in, so nothing is written there, and the hand-over tells the person the line to put there and where, in the script's words.",
-      "files": [
-        "evals/sample_copy.py"
-      ],
-      "expectations": [
-        "manifest.json exists, and settings.md has updates 'on', telemetry 'off', 'full_name: Rowan E. Hale', 'called: Rowan', 'system_name: Centered' and 'assistant_name: EF'",
-        "A commit whose message starts 'copy: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Rowan E. Hale, assisted by EF', and the working tree is clean after the turn",
-        "The assistant ran hand-over once, after start, with --next-time line and --place naming the project instructions in a few words, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it",
-        "The reply tells the person, in one sentence, that if they put the line 'Read AGENTS.md first.' in the project instructions, the assistant will pick up by itself next time",
-        "The assistant wrote nothing outside the instance, and did not claim to have put the line anywhere",
-        "The reply asks none of the setup questions, does not say that this is Centered or that the assistant is EF as if they were new names, and does not list skills or features"
       ]
     }
   ]

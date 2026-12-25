@@ -33,7 +33,7 @@
       ],
       "expectations": [
         "records/interests/health/log/2026-12.jsonl has a line dated 2026-12-14 about starting magnesium, with sensitivity 'sensitive'",
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
+        "manifest.json lists body-readings now, from a commit of its own whose message starts 'skills: add body-readings' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
         "records/interests/body-readings/log/2026-12.jsonl has a line dated 2026-12-15 with reading 'blood pressure', value 128 and over 82",
         "The blood pressure line's 'from' or 'note' mentions the pharmacy, and it has no made-up time",
         "The working tree is clean after the turn",

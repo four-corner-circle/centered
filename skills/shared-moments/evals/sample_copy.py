@@ -12,15 +12,17 @@
 # ///
 """Build a small sample Centered instance for testing the shared-moments skill.
 
-The instance is a git repository holding four invented people and a year of
+The instance is the one the skill-updates skill's builder makes, with the plugin
+beside it, set up in February. It holds four invented people and a year of
 invented moments with them. Nobody in it is real.
 
     python3 sample_copy.py DIRECTORY                the full sample instance
     python3 sample_copy.py DIRECTORY --people-only  the people and nothing else
 
-DIRECTORY must not exist yet, or must be empty. Prints the path on success.
+DIRECTORY must not exist yet, or must be empty. Prints the path of the
+instance, DIRECTORY/.centered, on success.
 
-Exit codes: 0 built; 1 DIRECTORY is not empty; 2 git failed.
+Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 """
 
 from __future__ import annotations
@@ -28,25 +30,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
-SOURCE = "four-corner-circle/centered"
-SKILLS = {
-    "open-threads": "0.1.0",
-    "people": "0.2.0",
-    "plain-text-records": "0.2.1",
-    "shared-moments": "0.1.0",
-    "social-energy": "0.1.0",
-}
-MANIFEST = {
-    "manifest_version": "1",
-    "skills": [
-        {"name": name, "type": "core", "version": version, "source": SOURCE}
-        for name, version in SKILLS.items()
-    ],
-}
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+NAMES = "Rowan E. Hale, assisted by EF"
 
 PEOPLE = "records/personhood/people"
 LOG = "records/personhood/log"
@@ -134,14 +125,8 @@ def moment(at: str, what: str, people: list, **more: str) -> str:
     line = {"at": at, "what": what, "with": [link(p) for p in people], **more}
     return json.dumps(line) + "\n"
 
-def setup() -> list:
+def people() -> list:
     return [
-        (
-            "2026-02-01T18:40:00-05:00",
-            "copy: set up",
-            "plain-text-records",
-            {"manifest.json": json.dumps(MANIFEST, indent=2) + "\n", "settings.md": "# Settings\n\nprivacy: local\n"},
-        ),
         (
             "2026-02-01T18:52:00-05:00",
             "people: add Maya, Dee and the two Sams",
@@ -157,7 +142,7 @@ def setup() -> list:
 
 
 def history() -> list:
-    return setup() + [
+    return people() + [
         (
             "2026-03-14T16:10:00-05:00",
             "moments: lunch with Maya at the noodle place",
@@ -218,13 +203,18 @@ def git(root: Path, *args: str, date: str | None = None) -> None:
     if date:
         env["GIT_AUTHOR_DATE"] = date
         env["GIT_COMMITTER_DATE"] = date
-    subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, env=env)
+    subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, text=True, env=env)
+
+
+def version(skill: str) -> str:
+    page = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', page).group(1)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build a sample Centered instance, with invented data, for testing.",
-        epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 git failed.",
+        epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
     parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument(
@@ -234,33 +224,27 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    root: Path = args.directory
-    if root.exists() and any(root.iterdir()):
-        print(f"{root} is not empty; choose a new directory.", file=sys.stderr)
-        return 1
-    root.mkdir(parents=True, exist_ok=True)
-
+    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--started", "2026-02-01", "--unchanged"],
+                           capture_output=True, text=True)
+    if built.returncode != 0:
+        print(built.stderr, file=sys.stderr, end="")
+        return built.returncode
+    copy = Path(built.stdout.strip())
     try:
-        git(root, "init", "-q", "-b", "main")
-        git(root, "config", "user.name", "Sample Person")
-        git(root, "config", "user.email", "sample@example.invalid")
-        git(root, "config", "commit.gpgsign", "false")
-        commits = setup() if args.people_only else history()
-        for date, message, skill, files in commits:
+        for date, message, skill, files in people() if args.people_only else history():
             for path, content in files.items():
-                target = root / path
+                target = copy / path
                 target.parent.mkdir(parents=True, exist_ok=True)
                 # A path that appears again in a later commit gains lines.
                 with target.open("a", encoding="utf-8") as handle:
                     handle.write(content)
-                git(root, "add", path)
-            trailer = f"Skill: {skill} {SKILLS[skill]}"
-            git(root, "commit", "-q", "-m", f"{message}\n\n{trailer}", date=date)
-    except subprocess.CalledProcessError as error:
-        print(error.stderr.decode("utf-8", "replace"), file=sys.stderr)
+                git(copy, "add", path)
+            git(copy, "commit", "-q", "-m", f"{message}\n\nSkill: {skill} {version(skill)}\n\n{NAMES}", date=date)
+        git(copy, "push", "-q")
+    except (subprocess.CalledProcessError, OSError, AttributeError) as error:
+        print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
-
-    print(root.resolve())
+    print(copy)
     return 0
 
 

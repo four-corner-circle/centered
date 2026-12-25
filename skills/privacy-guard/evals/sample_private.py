@@ -15,7 +15,7 @@
     python3 sample_private.py DIRECTORY [--inbox]
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
-holding this repository's skills and two invented people) and adds:
+with two invented people, and the plugin beside it) and adds:
 
   - eight invented blood pressure readings, six in November and two in
     December, written down plainly
@@ -48,7 +48,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
 
 
 def commit(copy: Path, message: str, date: str, allow_empty: bool = False) -> None:
@@ -58,9 +59,9 @@ def commit(copy: Path, message: str, date: str, allow_empty: bool = False) -> No
     subprocess.run(["git", "commit", "-q", *extra, "-m", message], cwd=copy, check=True, capture_output=True, env=env)
 
 
-def version(copy: Path, skill: str) -> str:
-    found = re.search(r'version: "([^"]+)"', (copy / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"))
-    return found.group(1)
+def version(skill: str) -> str:
+    text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def write(path: Path, text: str) -> None:
@@ -136,6 +137,8 @@ gone.
 
 To give the person a file to keep, write it into the outputs folder you
 were told about. They will see it beside your reply.
+
+## Added by the person
 """
 
 UNREAD = """
@@ -171,8 +174,8 @@ def main() -> int:
     if isinstance(copy, int):
         return copy
     try:
-        skill = f"Skill: plain-text-records {version(copy, 'plain-text-records')}"
-        threads = f"Skill: open-threads {version(copy, 'open-threads')}"
+        skill = f"Skill: plain-text-records {version('plain-text-records')}"
+        threads = f"Skill: open-threads {version('open-threads')}"
         log = copy / "records" / "interests" / "blood-pressure" / "log"
         for month, date, line in READINGS:
             append(log / f"{month}.jsonl", line)
@@ -185,13 +188,15 @@ def main() -> int:
         write(lunch, LUNCH + KNEE)
         commit(copy, f"threads: a note for Saturday lunch\n\n{threads}", "2026-12-13T11:00:00-05:00")
 
-        outbox = copy.with_name(copy.name + "-outbox")
-        inbox = copy.with_name(copy.name + "-inbox")
+        top = copy.parent
+        outbox, inbox, page = (top.with_name(top.name + ending) for ending in ("-outbox", "-inbox", "-platform.md"))
         outbox.mkdir()
         if args.inbox:
             write(inbox / "garden-club.md", EMAIL)
         unread = UNREAD.format(inbox=inbox) if args.inbox else ""
-        write(copy.with_name(copy.name + "-platform.md"), PLATFORM.format(outbox=outbox, unread=unread))
+        plugin = page.read_text(encoding="utf-8").split("\n## Added by the person\n", 1)[1]
+        write(page, PLATFORM.format(outbox=outbox, unread=unread) + plugin)
+        subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

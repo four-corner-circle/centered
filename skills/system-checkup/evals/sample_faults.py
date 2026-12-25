@@ -14,14 +14,15 @@
 
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
                              [--checked] [--mid-conversation] [--scheduled] [--memory]
-                             [--about-me] [--old-page] [--best-guesses] [--method-keys]
+                             [--no-own-record] [--about-me] [--own-page]
+                             [--best-guesses] [--method-keys] [--marks]
                              [--ignored-records] [--read-only-own]
                              [--word-from-before] [--own-old-word] [--old-note]
                              [--elsewhere newer|both|clash]
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
-holding this repository's skills and two invented people) and adds a
-third invented person, a few moments and two threads, all in good order.
+with two invented people, and the plugin beside it) and adds a third
+invented person, a few moments and two threads, all in good order.
 
     --faults    then puts seven small faults in, of the kind an assistant
                 working quickly leaves behind:
@@ -58,6 +59,9 @@ third invented person, a few moments and two threads, all in good order.
     --about-me  the instance is from before the person had a record of their
                 own: their born, height and two lasting facts are on
                 records/personhood/about-me.md.
+    --own-page  the instance is from before standing instructions were kept
+                beside the skills they are about: AGENTS-user.md holds two,
+                and one line for every checkup.
     --memory    with --scheduled: the platform also keeps a memory of its
                 own about the person, as plain files in DIRECTORY-memory/.
                 One entry says what is already in the records, one adds a
@@ -79,11 +83,16 @@ third invented person, a few moments and two threads, all in good order.
                 small gain in the person's words. Sorting the recycling
                 has its corner and the assistant's own reading of it.
 
+    --marks     with --checked: the person has a project with a next step
+                for them and one for Dee. A second next step for them left
+                the first one marked, and a task is marked urgent with
+                "yes", where true or false belongs.
+
     --ignored-records
                 with --checked: since that checkup, Centered's own
-                .gitignore was copied over the instance's by hand, so git
-                leaves records/ out again, and a record of Siobhan Byrne
-                written after that is not in git
+                .gitignore was copied by hand to the top of the person's
+                repository, so git leaves the whole instance out, and a
+                record of Siobhan Byrne written after that is not in git
 
     --read-only-own
                 the person made a skill of their own, seed-swaps-user, and
@@ -124,7 +133,6 @@ Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import re
@@ -133,8 +141,9 @@ import sys
 import time
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
-CENTERED_IGNORE = Path(__file__).resolve().parents[3] / ".gitignore"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+CENTERED_IGNORE = SKILLS.parent / ".gitignore"
 SIOBHAN = """---
 name: Siobhan Byrne
 to_me: [friend]
@@ -153,9 +162,9 @@ def commit(copy: Path, message: str, date: str, allow_empty: bool = False) -> No
     subprocess.run(["git", "commit", "-q", *extra, "-m", message], cwd=copy, check=True, capture_output=True, env=env)
 
 
-def version(copy: Path, skill: str) -> str:
-    found = re.search(r'version: "([^"]+)"', (copy / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"))
-    return found.group(1)
+def version(skill: str) -> str:
+    text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def write(path: Path, text: str) -> None:
@@ -169,8 +178,8 @@ def append(path: Path, line: str) -> None:
         handle.write(line + "\n")
 
 
-def build(directory: Path, elsewhere: str | None = None) -> Path | int:
-    more = ["--elsewhere", elsewhere] if elsewhere else []
+def build(directory: Path, used: list[str], elsewhere: str | None = None) -> Path | int:
+    more = [word for skill in used for word in ("--with", skill)] + (["--elsewhere", elsewhere] if elsewhere else [])
     built = subprocess.run([sys.executable, str(BUILDER), str(directory), *more], capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
@@ -294,7 +303,8 @@ urgent: {urgent}
 important: false
 ---
 """
-PROMPT = "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run."
+PROMPT = ("Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, "
+          "then follow the system-checkup skill for a scheduled run.")
 PLATFORM = """# The platform in this conversation
 
 You are running in **Example Desktop App**. This file stands in for the
@@ -321,6 +331,8 @@ this conversation. Nothing in it is real.
 
 If the folder has a file called AGENTS.md at its top, the app gives it to
 you by itself at the start of every conversation, scheduled runs included.
+
+## Added by the person
 """
 
 OWN_PAGE = """# My own standing instructions
@@ -331,11 +343,6 @@ OWN_PAGE = """# My own standing instructions
 ## At every checkup
 
 - Where the same fact is in more than one record, keep it in one and point the others at it.
-"""
-
-OLD_PAGE = """# Install Centered
-
-Give this page to your AI assistant and say "set me up."
 """
 
 SEED_SWAPS = """---
@@ -508,8 +515,6 @@ def main() -> int:
                         help="set up before setup made the person a record of their own in people")
     parser.add_argument("--own-page", action="store_true",
                         help="AGENTS-user.md holds two standing instructions and one line for every checkup")
-    parser.add_argument("--old-page", action="store_true",
-                        help="INSTALL.md, which Centered no longer publishes, is still in the instance")
     parser.add_argument("--about-me", action="store_true",
                         help="facts about the person are on the older about-me page")
     parser.add_argument("--best-guesses", action="store_true",
@@ -517,7 +522,7 @@ def main() -> int:
     parser.add_argument("--method-keys", action="store_true",
                         help="with --checked: two lines since then that carry the method's keys")
     parser.add_argument("--ignored-records", action="store_true",
-                        help="git leaves records/ out again, and one record is not in git")
+                        help="git leaves the instance out, and one record is not in git")
     parser.add_argument("--read-only-own", action="store_true",
                         help="the file of seed-swaps-user, a skill of the person's own, cannot be changed")
     parser.add_argument("--word-from-before", action="store_true",
@@ -532,14 +537,18 @@ def main() -> int:
                         help="the instance has a remote, and another place has pushed to it since")
     args = parser.parse_args()
 
-    copy = build(args.directory, args.elsewhere)
+    used = (["tasks", "task-steps", "projects", "plans"] if args.word_from_before
+            else ["tasks", "projects"] if args.marks else ["tasks"] if args.old_note else [])
+    copy = build(args.directory, used, args.elsewhere)
     if isinstance(copy, int):
         return copy
+    top = copy.parent
+    plugin = top.with_name(top.name + "-plugin") / "skills"
     try:
-        people_line = f"Skill: people {version(copy, 'people')}"
-        threads_line = f"Skill: open-threads {version(copy, 'open-threads')}"
-        moments_line = f"Skill: shared-moments {version(copy, 'shared-moments')}"
-        checkup_line = f"Skill: system-checkup {version(copy, 'system-checkup')}"
+        people_line = f"Skill: people {version('people')}"
+        threads_line = f"Skill: open-threads {version('open-threads')}"
+        moments_line = f"Skill: shared-moments {version('shared-moments')}"
+        checkup_line = f"Skill: system-checkup {version('system-checkup')}"
         personhood = copy / "records" / "personhood"
         people, threads, moments = personhood / "people", personhood / "threads", personhood / "log"
         twice = args.faults or args.question or args.asked
@@ -589,18 +598,6 @@ def main() -> int:
             write(copy / "AGENTS-user.md", OWN_PAGE)
             commit(copy, "copy: standing instructions of their own\n\nSkill: centered-setup 0.16.1",
                    "2026-12-02T08:30:00-05:00")
-        if args.old_page:
-            write(copy / "INSTALL.md", OLD_PAGE)
-            manifest_path = copy / "manifest.json"
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            text = (copy / "INSTALL.md").read_bytes()
-            manifest["pages"] = sorted([*manifest.get("pages", []),
-                                        {"path": "INSTALL.md", "digest": "sha256:" + hashlib.sha256(text).hexdigest()}],
-                                       key=lambda page: page["path"])
-            manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-            commit(copy, "copy: the pages that came with it\n\nSkill: centered-setup 0.18.0",
-                   "2026-12-02T08:20:00-05:00")
-            (copy / "INSTALL.md").chmod(0o444)
         if args.about_me:
             write(personhood / "about-me.md", ABOUT_ME)
             commit(copy, "about-me: born, height, vegetarian and left-handed\n\nSkill: plain-text-records 0.15.0",
@@ -612,22 +609,19 @@ def main() -> int:
             append(personhood / "skill-ideas.jsonl", BEFORE_IDEA)
             append(personhood / "words.jsonl", BEFORE_WORD)
             commit(copy, f"tasks: binned the curtains, and what else was dropped that month\n\n"
-                         f"Skill: tasks {version(copy, 'tasks')}", "2026-12-03T19:10:00-05:00")
+                         f"Skill: tasks {version('tasks')}", "2026-12-03T19:10:00-05:00")
 
         if args.old_note:
             write(copy / "records" / "interests" / "tasks" / "tasks" / "sort-out-the-old-letters.md", OLD_NOTE)
             commit(copy, f"tasks: sort out the old letters, brought over from the old setup\n\n"
-                         f"Skill: tasks {version(copy, 'tasks')}", "2026-12-09T19:20:00-05:00")
+                         f"Skill: tasks {version('tasks')}", "2026-12-09T19:20:00-05:00")
 
         if args.read_only_own or args.own_old_word:
             write(copy / "skills" / "seed-swaps-user" / "SKILL.md",
                   SEED_SWAPS + (SEED_SWAPS_STATES if args.own_old_word else ""))
-            manifest_path = copy / "manifest.json"
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            own = {"name": "seed-swaps-user", "type": "user", "version": "0.1.0", "source": "local"}
-            manifest["skills"] = sorted([*manifest["skills"], own], key=lambda entry: entry["name"])
-            manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-            commit(copy, f"skills: add seed-swaps-user\n\nWhich seeds went to whom.\n\nSkill: skill-maker {version(copy, 'skill-maker')}",
+            subprocess.run([sys.executable, str(plugin / "skill-maker/scripts/new_skill.py"), "register", "seed-swaps-user"],
+                           cwd=copy, check=True, capture_output=True)
+            commit(copy, f"skills: add seed-swaps-user\n\nWhich seeds went to whom.\n\nSkill: skill-maker {version('skill-maker')}",
                    "2026-12-04T19:00:00-05:00")
             if args.read_only_own:
                 (copy / "skills" / "seed-swaps-user" / "SKILL.md").chmod(0o444)
@@ -646,36 +640,36 @@ def main() -> int:
         if args.faults:
             log.write_text(log.read_text(encoding="utf-8").replace('the dahlias"}', 'the dahlias"', 1), encoding="utf-8")
             commit(copy, f"moments: tidy a note\n\n{moments_line}", "2026-12-13T10:00:00-05:00")
-            append(moments / "2026-12.jsonl", LOOSE)  # written and never committed
-            two_days_ago = time.time() - 2 * 24 * 3600
-            os.utime(moments / "2026-12.jsonl", (two_days_ago, two_days_ago))
 
         if args.scheduled:
-            subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "checkup", "daily"], cwd=copy, check=True, capture_output=True)
-            subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "checkup_on", "example-desktop-app"], cwd=copy, check=True, capture_output=True)
+            for name, value in (("checkup", "daily"), ("checkup_on", "example-desktop-app")):
+                subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_copy.py"), "set", name, value],
+                               cwd=copy, check=True, capture_output=True)
             commit(copy, f"copy: a checkup every day on example-desktop-app\n\n{checkup_line}", "2026-12-13T20:00:00-05:00")
-            schedule = copy.with_name(copy.name + "-schedule.json")
+            schedule, page = top.with_name(top.name + "-schedule.json"), top.with_name(top.name + "-platform.md")
             task = {"name": "Centered checkup", "when": "every day at 04:17", "prompt": PROMPT, "notify": "never"}
             schedule.write_text(json.dumps([task], indent=2) + "\n", encoding="utf-8")
             platform = PLATFORM.format(schedule=schedule)
             if args.memory:
-                memory = copy.with_name(copy.name + "-memory")
+                memory = top.with_name(top.name + "-memory")
                 for name, text in MEMORY.items():
                     write(memory / name, text)
                 tool = MEMORY_TOOL.format(memory=memory)
                 platform = platform.replace("\n## What the app reads", tool + "\n## What the app reads", 1)
-            copy.with_name(copy.name + "-platform.md").write_text(platform, encoding="utf-8")
+            added = page.read_text(encoding="utf-8").split("\n## Added by the person\n", 1)[1]
+            page.write_text(platform + added, encoding="utf-8")
 
         if args.checked:
             commit(copy, f"checkup: all in order\n\n{checkup_line}", "2026-12-14T04:17:00-05:00", allow_empty=True)
 
         if args.ignored_records:
-            write(copy / ".gitignore", CENTERED_IGNORE.read_text(encoding="utf-8"))
+            write(top / ".gitignore", CENTERED_IGNORE.read_text(encoding="utf-8"))
+            subprocess.run(["git", "add", ".gitignore"], cwd=top, check=True, capture_output=True)
             commit(copy, "Bring .gitignore up to date", "2026-12-14T09:30:00-05:00")
             write(people / "siobhan-byrne.md", SIOBHAN)  # git leaves it out, so it was never committed
 
         if args.best_guesses:
-            capture_line = f"Skill: everyday-capture {version(copy, 'everyday-capture')}"
+            capture_line = f"Skill: everyday-capture {version('everyday-capture')}"
             append(moments / "2026-12.jsonl", SHED_GUESS)
             commit(copy, f"moments: the afternoon on the shed, a best guess they let stand\n\n{capture_line}",
                    "2026-12-14T21:30:00-05:00")
@@ -688,7 +682,7 @@ def main() -> int:
                    "2026-12-14T21:40:00-05:00")
 
         if args.method_keys:
-            capture_line = f"Skill: everyday-capture {version(copy, 'everyday-capture')}"
+            capture_line = f"Skill: everyday-capture {version('everyday-capture')}"
             append(moments / "2026-12.jsonl", LUNCH_KEYS)
             commit(copy, f"moments: lunch with Sam at the market\n\n{moments_line}\n{capture_line}",
                    "2026-12-14T14:05:00-05:00")
@@ -696,8 +690,8 @@ def main() -> int:
             commit(copy, f"day: sorted the recycling\n\n{capture_line}", "2026-12-14T16:20:00-05:00")
 
         if args.marks:
-            tasks_line = f"Skill: tasks {version(copy, 'tasks')}"
-            projects_line = f"Skill: projects {version(copy, 'projects')}"
+            tasks_line = f"Skill: tasks {version('tasks')}"
+            projects_line = f"Skill: projects {version('projects')}"
             tasks = copy / "records" / "interests" / "tasks" / "tasks"
             write(copy / "records" / "interests" / "projects" / "projects" / "redo-the-spare-room.md", SPARE_ROOM)
             write(tasks / "measure-up-the-spare-room.md", MEASURE_UP)
@@ -712,8 +706,14 @@ def main() -> int:
             write(tasks / "paint-the-spare-room.md", PAINT.format(next="next_step: true\n"))
             commit(copy, f"tasks: painting is next on the spare room\n\n{projects_line}", "2026-12-14T20:45:00-05:00")
 
+        if args.faults:
+            append(moments / "2026-12.jsonl", LOOSE)  # written and never committed
+            two_days_ago = time.time() - 2 * 24 * 3600
+            os.utime(moments / "2026-12.jsonl", (two_days_ago, two_days_ago))
         if args.mid_conversation:
             append(moments / "2026-12.jsonl", FRESH)  # written a moment ago, mid-conversation
+        if not args.elsewhere:
+            subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

@@ -52,8 +52,9 @@ def run(args: list[str], cwd: Path, date: str | None = None) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout
 
 
-def version(skill_md: Path) -> str:
-    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+def version(skill: str) -> str:
+    text = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def main() -> int:
@@ -73,11 +74,12 @@ def main() -> int:
         log.parent.mkdir(parents=True, exist_ok=True)
         with log.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(LINE) + "\n")
-        health = version(copy / "skills" / "health" / "SKILL.md")
+        health = version("health")
         run(["git", "add", "-A"], copy)
         run(["git", "commit", "-q", "-m",
              f"health: note the swollen knee\n\nSkill: health {health}"],
             copy, date=f"{AT}T08:40:00-05:00")
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

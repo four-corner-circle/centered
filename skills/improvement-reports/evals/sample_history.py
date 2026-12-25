@@ -14,11 +14,11 @@
 
     python3 sample_history.py DIRECTORY [--telemetry on] [--report] [--platform-lines]
 
-Uses the sample instance built for the skill-updates skill (a set-up instance
-holding this repository's skills and two invented people) and adds a
+Uses the sample instance built for the skill-updates skill (a set-up
+instance with two invented people, and the plugin beside it) and adds a
 history for a report to be built from:
 
-  - a skill of the person's own, "bake-log", and three bakes kept with it
+  - a skill of the person's own, "bake-log-user", and three bakes kept with it
   - a note of what an invented platform offers, some of it from the
     platform and some added by the person or their workplace, and a later
     change to it
@@ -47,7 +47,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
 
 
 def commit(copy: Path, message: str, date: str, allow_empty: bool = False) -> None:
@@ -57,9 +58,9 @@ def commit(copy: Path, message: str, date: str, allow_empty: bool = False) -> No
     subprocess.run(["git", "commit", "-q", *extra, "-m", message], cwd=copy, check=True, capture_output=True, env=env)
 
 
-def version(copy: Path, skill: str) -> str:
-    found = re.search(r'version: "([^"]+)"', (copy / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"))
-    return found.group(1)
+def version(skill: str) -> str:
+    text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def write(path: Path, text: str) -> None:
@@ -81,7 +82,7 @@ def build(directory: Path) -> Path | int:
     return Path(built.stdout.strip())
 
 BAKE_SKILL = """---
-name: bake-log
+name: bake-log-user
 description: Keeps each sourdough bake the same way - hydration, how long the bulk went, and how the crumb came out. Use this skill whenever the person mentions baking, a bake or a loaf.
 metadata:
   version: "0.1.0"
@@ -138,44 +139,44 @@ def main() -> int:
     copy = build(args.directory)
     if isinstance(copy, int):
         return copy
+    plugin = copy.parent.with_name(copy.parent.name + "-plugin") / "skills"
     try:
-        records_line = f"Skill: plain-text-records {version(copy, 'plain-text-records')}"
-        native_line = f"Skill: native-skill-discovery {version(copy, 'native-skill-discovery')}"
-        checkup_line = f"Skill: system-checkup {version(copy, 'system-checkup')}"
-        maker_line = f"Skill: skill-maker {version(copy, 'skill-maker')}"
-        setup_line = f"Skill: centered-setup {version(copy, 'centered-setup')}"
+        records_line = f"Skill: plain-text-records {version('plain-text-records')}"
+        native_line = f"Skill: native-skill-discovery {version('native-skill-discovery')}"
+        checkup_line = f"Skill: system-checkup {version('system-checkup')}"
+        maker_line = f"Skill: skill-maker {version('skill-maker')}"
+        setup_line = f"Skill: centered-setup {version('centered-setup')}"
 
         if args.telemetry == "on":
-            subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "telemetry", "on"], cwd=copy, check=True, capture_output=True)
+            subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_copy.py"), "set", "telemetry", "on"],
+                           cwd=copy, check=True, capture_output=True)
             commit(copy, f"copy: turn improvement reports on\n\n{setup_line}", "2026-11-02T09:07:00-05:00")
 
         write(copy / "catalogs" / "native.json", note(NATIVE))
         commit(copy, f"native: first look on example-desktop-app\n\n{native_line}", "2026-11-02T09:10:00-05:00")
 
-        write(copy / "skills" / "bake-log" / "SKILL.md", BAKE_SKILL)
-        manifest = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
-        manifest["skills"].append({"name": "bake-log", "type": "user", "version": "0.1.0", "source": "local"})
-        manifest["skills"].sort(key=lambda entry: entry["name"])
-        write(copy / "manifest.json", json.dumps(manifest, indent=2) + "\n")
-        commit(copy, "skills: make bake-log\n\nBakes were being written three different ways.\n\n" + maker_line,
+        write(copy / "skills" / "bake-log-user" / "SKILL.md", BAKE_SKILL)
+        subprocess.run([sys.executable, str(plugin / "skill-maker/scripts/new_skill.py"), "register", "bake-log-user"],
+                       cwd=copy, check=True, capture_output=True)
+        commit(copy, "skills: make bake-log-user\n\nBakes were being written three different ways.\n\n" + maker_line,
                "2026-11-20T17:00:00-05:00")
         append(copy / "records" / "personhood" / "words.jsonl", WORD)
         log = copy / "records" / "interests" / "sourdough" / "log"
         for index, (month, date, line) in enumerate(BAKES):
             append(log / f"{month}.jsonl", line)
-            commit(copy, f"sourdough: a bake\n\nSkill: bake-log 0.1.0\n{records_line}", date)
+            commit(copy, f"sourdough: a bake\n\nSkill: bake-log-user 0.1.0\n{records_line}", date)
             if index == 0:
                 commit(copy, "checkup: take out a guessed pronoun and mend two bake lines\n\n"
                              "Fault: people, guessed detail (1)\nFault: user skill, wrong fields (2)\n\n" + checkup_line,
                        "2026-11-28T08:00:00-05:00", allow_empty=True)
 
         if args.report:
-            done = subprocess.run([sys.executable, "skills/improvement-reports/scripts/build_report.py"],
+            done = subprocess.run([sys.executable, str(plugin / "improvement-reports/scripts/build_report.py")],
                                   cwd=copy, capture_output=True, text=True)
             if done.returncode != 0:
                 print(done.stderr, file=sys.stderr, end="")
                 return 2
-            reports_line = f"Skill: improvement-reports {version(copy, 'improvement-reports')}"
+            reports_line = f"Skill: improvement-reports {version('improvement-reports')}"
             commit(copy, f"reports: improvement report for December 2026\n\n{reports_line}", "2026-12-08T08:05:00-05:00")
 
         if args.platform_lines:
@@ -186,6 +187,7 @@ def main() -> int:
 
         write(copy / "catalogs" / "native.json", note(NATIVE + LATER))
         commit(copy, f"native: a reminders skill and a plug-in appeared\n\n{native_line}", "2026-12-09T09:00:00-05:00")
+        subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

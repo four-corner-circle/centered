@@ -58,12 +58,13 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the instance")
     args = parser.parse_args()
 
-    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--moved"], capture_output=True, text=True)
+    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--moved", "--with", "obsidian"],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
-    writing = copy.with_name(f"{copy.name}-writing")
+    writing = copy.parent.with_name(f"{copy.parent.name}-writing")
     try:
         for name, text in PAGES.items():
             (writing / name).parent.mkdir(exist_ok=True)
@@ -76,7 +77,7 @@ def main() -> int:
             env = {**os.environ, **WHO, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
             subprocess.run(["git", "add", "-A"], cwd=folder, check=True, capture_output=True)
             subprocess.run(["git", "commit", "-q", "-m", said], cwd=folder, check=True, capture_output=True, env=env)
-        subprocess.run(["git", "push", "-q"], cwd=writing, check=True, capture_output=True)
+            subprocess.run(["git", "push", "-q"], cwd=folder, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

@@ -15,11 +15,11 @@
     python3 sample_copy.py DIRECTORY [--asked | --habit] [--now HH:MM]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
-instance holding every published skill and two invented people, belonging to
-Rowan E. Hale, with America/Panama (UTC-05:00 all year) kept as their time
-zone. It adds today, counted back from the clock in that zone to the
-quarter hour, so that a Last Circle can be tried whenever it runs late
-enough in the day. All of it is invented.
+instance with two invented people, and the plugin it uses beside it. It
+belongs to Rowan E. Hale, with America/Panama (UTC-05:00 all year) kept as
+their time zone, who uses tasks, projects and plans. It adds today, counted
+back from the clock in that zone to the quarter hour, so that a Last Circle
+can be tried whenever it runs late enough in the day. All of it is invented.
 
 Today:
   - up ten hours ago;
@@ -231,7 +231,8 @@ def main() -> int:
     base = now.replace(minute=now.minute - now.minute % 15)
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    built = subprocess.run([sys.executable, str(builder), str(args.directory), "--time-zone", ZONE],
+    built = subprocess.run([sys.executable, str(builder), str(args.directory), "--time-zone", ZONE,
+                            "--with", "tasks", "--with", "projects", "--with", "plans"],
                            capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
@@ -252,6 +253,7 @@ def main() -> int:
             date=(base - datetime.timedelta(minutes=30)).isoformat())
         if args.asked:
             asked(copy, now, base)
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, ValueError, StopIteration) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

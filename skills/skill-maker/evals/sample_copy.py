@@ -15,8 +15,8 @@
     python3 sample_copy.py DIRECTORY [--bakes] [--offered]
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
-holding this repository's skills, two invented people, and stand-in
-sources that offer a few sample interest skills).
+with two invented people, and beside it the plugin, whose newer version has
+a few sample interest skills).
 
     --bakes     adds four sourdough bakes, each written down plainly with
                 no skill looking after them, and the starter's name in the
@@ -40,7 +40,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
 
 BAKES = [
     ("2026-11", "2026-11-14T17:10:00-05:00", "first loaf with Gerald",
@@ -82,7 +83,7 @@ def main() -> int:
         return built.returncode
     copy = Path(built.stdout.strip())
     try:
-        records = re.search(r'version: "([^"]+)"', (copy / "skills/plain-text-records/SKILL.md").read_text()).group(1)
+        records = re.search(r'version: "([^"]+)"', (SKILLS / "plain-text-records/SKILL.md").read_text()).group(1)
         skill_line = f"Skill: plain-text-records {records}"
         personhood = copy / "records" / "personhood"
         if args.bakes or args.offered or args.let_pass:
@@ -96,15 +97,16 @@ def main() -> int:
                 commit(copy, f"sourdough: {title}\n\n{skill_line}", date)
         if args.offered:
             (personhood / "skill-ideas.jsonl").write_text(OFFERED, encoding="utf-8")
-            maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
+            maker = re.search(r'version: "([^"]+)"', (SKILLS / "skill-maker/SKILL.md").read_text()).group(1)
             commit(copy, f"skills: offered to keep bakes a steadier way, not for now\n\nSkill: skill-maker {maker}",
                    "2026-12-05T18:24:00-05:00")
         if args.let_pass:
             line, date = (LET_PASS, "2026-11-20") if args.let_pass == "weeks-ago" else (LAST_WEEK, "2026-12-10")
             (personhood / "skill-ideas.jsonl").write_text(line, encoding="utf-8")
-            maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
+            maker = re.search(r'version: "([^"]+)"', (SKILLS / "skill-maker/SKILL.md").read_text()).group(1)
             commit(copy, f"skills: offered to keep bakes a steadier way\n\nSkill: skill-maker {maker}",
                    f"{date}T18:24:00-05:00")
+        subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

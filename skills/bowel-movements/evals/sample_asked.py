@@ -62,8 +62,9 @@ def run(args: list[str], cwd: Path, date: str | None = None) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout
 
 
-def version(skill_md: Path) -> str:
-    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+def version(skill: str) -> str:
+    text = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def main() -> int:
@@ -82,14 +83,16 @@ def main() -> int:
         own = copy / "skills" / NAME / "SKILL.md"
         own.parent.mkdir(parents=True)
         own.write_text(PREFERENCE, encoding="utf-8")
-        run([sys.executable, "skills/skill-maker/scripts/new_skill.py", "register", NAME], copy)
-        maker = version(copy / "skills" / "skill-maker" / "SKILL.md")
+        plugin = copy.parent.with_name(copy.parent.name + "-plugin")
+        run([sys.executable, str(plugin / "skills/skill-maker/scripts/new_skill.py"), "register", NAME], copy)
+        maker = version("skill-maker")
         names = run(["git", "log", "-1", "--format=%B"], copy).strip().splitlines()[-1]
         run(["git", "add", "-A"], copy)
         run(["git", "commit", "-q", "-m",
              f"skills: make {NAME}\n\nAsked to be asked the type when they give none.\n\n"
              f"Skill: skill-maker {maker}\n\n{names}"],
             copy, date="2026-12-01T08:10:00-05:00")
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

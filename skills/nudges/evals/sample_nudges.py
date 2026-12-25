@@ -71,7 +71,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 
 NUDGE = """---
@@ -190,9 +191,9 @@ def commit(copy: Path, message: str, date: str) -> None:
     subprocess.run(["git", "commit", "-q", "-m", f"{message}\n\n{NAMES}"], cwd=copy, check=True, capture_output=True, env=env)
 
 
-def version(copy: Path, skill: str) -> str:
-    found = re.search(r'version: "([^"]+)"', (copy / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"))
-    return found.group(1)
+def version(skill: str) -> str:
+    text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def write(path: Path, text: str) -> None:
@@ -230,14 +231,16 @@ def main() -> int:
     parser.add_argument("--stalling", action="store_true", help="three weeks of the day log, stalling out")
     args = parser.parse_args()
 
-    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)
+    used = ["food"] * args.food + ["tasks"] * (args.a_lot or args.set_aside)
+    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), *(word for skill in used for word in ("--with", skill))],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
     try:
-        records_line = f"Skill: plain-text-records {version(copy, 'plain-text-records')}"
-        nudges_line = f"Skill: nudges {version(copy, 'nudges')}"
+        records_line = f"Skill: plain-text-records {version('plain-text-records')}"
+        nudges_line = f"Skill: nudges {version('nudges')}"
         interests = copy / "records" / "interests"
         personhood = copy / "records" / "personhood"
 
@@ -254,7 +257,7 @@ def main() -> int:
                     commit(copy, f"walking: morning walks to {day}\n\n{records_line}", f"{day}T08:30:00-05:00")
 
         if args.food:
-            food_line = f"Skill: food {version(copy, 'food')}"
+            food_line = f"Skill: food {version('food')}"
             for day in QUIET_DAYS:
                 append(interests / "food" / "log" / "2026-11.jsonl", {"at": day, "ate": "porridge", "meal": "breakfast"})
                 if day in ("2026-11-08", "2026-11-15", "2026-11-22", "2026-11-27"):
@@ -272,13 +275,13 @@ def main() -> int:
             commit(copy, f"nudges: they are worn out\n\n{nudges_line}", f"{args.low}T21:00:00-05:00")
 
         if args.a_lot:
-            tasks_line = f"Skill: tasks {version(copy, 'tasks')}"
+            tasks_line = f"Skill: tasks {version('tasks')}"
             for day, task, name in UNDER_WAY:
                 write(interests / "tasks" / "tasks" / f"{task}.md", TASK.format(name=name))
                 commit(copy, f"tasks: {name[0].lower()}{name[1:]}, started\n\n{tasks_line}", f"{day}T18:00:00-05:00")
 
         if args.set_aside:
-            tasks_line = f"Skill: tasks {version(copy, 'tasks')}"
+            tasks_line = f"Skill: tasks {version('tasks')}"
             for thing in ASIDE + ([DROPPED] if args.dropped else []):
                 title = f"{thing['name'][0].lower()}{thing['name'][1:]}"
                 write(interests / "tasks" / "tasks" / f"{thing['id']}.md",
@@ -302,7 +305,7 @@ def main() -> int:
         for wanted, history in ((args.pushing, PUSHING), (args.stalling, STALLING)):
             if not wanted:
                 continue
-            capture_line = f"Skill: everyday-capture {version(copy, 'everyday-capture')}"
+            capture_line = f"Skill: everyday-capture {version('everyday-capture')}"
             for row in history:
                 append(personhood / "log" / f"{row['at'][:7]}.jsonl", row)
                 commit(copy, f"day: {row['what']}\n\n{capture_line}\n{records_line}", f"{row['at']}T21:00:00-05:00")
@@ -316,11 +319,12 @@ def main() -> int:
             commit(copy, f"nudges: ease off\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
 
         if args.fixed or args.without:
-            if args.fixed:
-                subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "nudges", args.fixed], cwd=copy, check=True, capture_output=True)
-            if args.without:
-                subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "nudges_without", ", ".join(args.without)], cwd=copy, check=True, capture_output=True)
+            page = copy.parent.with_name(copy.parent.name + "-plugin") / "skills/centered-setup/scripts/setup_copy.py"
+            for name, value in (("nudges", args.fixed), ("nudges_without", ", ".join(args.without))):
+                if value:
+                    subprocess.run([sys.executable, str(page), "set", name, value], cwd=copy, check=True, capture_output=True)
             commit(copy, f"copy: nudges set to {args.fixed or 'auto'}\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
+        subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

@@ -118,7 +118,7 @@
       ],
       "expectations": [
         "A plan for Dee coming round exists at records/interests/plans/plans/ with state 'open', when \"2026-12-19\" and a link to personhood/people/deirdre-walsh in 'with'",
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
+        "manifest.json lists the same skills as before, plans among them, and there is no new folder under skills/",
         "There is exactly one record of the plan: no second copy in another folder, in the log, on Dee's record or as an open thread",
         "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",

@@ -15,7 +15,7 @@
     python3 sample_copy.py DIRECTORY
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
-holding this repository's skills and two invented people), then adds one
+with two invented people, and the plugin beside it), then adds one
 occasion to the log: coffee with Dee on Monday 14 December 2026. Nobody in
 it is real.
 
@@ -33,7 +33,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
 COFFEE = '{"at": "2026-12-14", "what": "coffee", "with": ["personhood/people/deirdre-walsh"]}\n'
 WISH = '{"at": "2025-12-09", "what": "heard a cello on the radio; would love to learn the cello one day"}\n'
 
@@ -57,7 +58,7 @@ def main() -> int:
         log = copy / "records" / "personhood" / "log" / "2026-12.jsonl"
         log.parent.mkdir(parents=True, exist_ok=True)
         log.write_text(COFFEE, encoding="utf-8")
-        version = re.search(r'version: "([^"]+)"', (copy / "skills/shared-moments/SKILL.md").read_text()).group(1)
+        version = re.search(r'version: "([^"]+)"', (SKILLS / "shared-moments/SKILL.md").read_text()).group(1)
         date = "2026-12-14T18:40:00-05:00"
         env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
         subprocess.run(["git", "add", "records"], cwd=copy, check=True, capture_output=True)
@@ -71,13 +72,14 @@ def main() -> int:
             wish.write_text(WISH, encoding="utf-8")
             date = "2025-12-09T08:15:00-05:00"
             env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
-            own = re.search(r'version: "([^"]+)"', (copy / "skills/everyday-capture/SKILL.md").read_text()).group(1)
+            own = re.search(r'version: "([^"]+)"', (SKILLS / "everyday-capture/SKILL.md").read_text()).group(1)
             subprocess.run(["git", "add", "records"], cwd=copy, check=True, capture_output=True)
             subprocess.run(
                 ["git", "commit", "-q", "-m",
                  f"cello: would love to learn it one day\n\nSkill: everyday-capture {own}\n\nRowan E. Hale, assisted by EF"],
                 cwd=copy, check=True, capture_output=True, env=env,
             )
+        subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

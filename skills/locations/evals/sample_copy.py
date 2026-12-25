@@ -15,8 +15,9 @@
     python3 sample_copy.py DIRECTORY [--places] [--saturday] [--best-guess] [--export]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
-instance holding every published skill and two invented people, belonging to
-Rowan E. Hale, whose time zone is UTC-05:00.
+instance with two invented people, and the plugin it uses beside it. It belongs
+to Rowan E. Hale, whose time zone is UTC-05:00. With --places or --saturday
+they have used locations before.
 
     --places    adds two places, Home and the town library
     --saturday  adds Saturday 12 December 2026 as an export drew it: home,
@@ -27,10 +28,10 @@ Rowan E. Hale, whose time zone is UTC-05:00.
                 drafted to fill the gap the export left, shown to the
                 person and left to stand, marked best_guess
     --export    puts a location export for Monday 14 December 2026, in
-                UTC, where the person has shared it, and a page saying
-                where shared files are. It holds home with its street
-                address and a point on the map, the library, and a stop at
-                a street address the instance does not know
+                UTC, where the person has shared it, and says in
+                DIRECTORY-platform.md where shared files are. It holds home
+                with its street address and a point on the map, the library,
+                and a stop at a street address the instance does not know
 
 Nobody and nothing in it is real.
 
@@ -97,8 +98,9 @@ def commit(copy: Path, message: str, date: str) -> None:
     run(["git", "commit", "-q", "-m", f"{message}\n\n{NAMES_LINE}"], copy, date=date)
 
 
-def version(skill_md: Path) -> str:
-    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+def version(skill: str) -> str:
+    text = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def main() -> int:
@@ -114,13 +116,15 @@ def main() -> int:
     args = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
+    more = ["--with", "locations"] if args.places or args.saturday else []
+    built = subprocess.run([sys.executable, str(builder), str(args.directory), *more],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
     try:
-        line = f"Skill: locations {version(copy / 'skills' / 'locations' / 'SKILL.md')}"
+        line = f"Skill: locations {version('locations')}"
         area = copy / "records" / "interests" / "locations"
         if args.places or args.saturday:
             (area / "places").mkdir(parents=True, exist_ok=True)
@@ -141,12 +145,14 @@ def main() -> int:
                 commit(copy, f"locations: Saturday afternoon at home, a best guess they let stand\n\n{line}",
                        "2026-12-13T08:45:00-05:00")
         if args.export:
-            shared = copy.with_name(copy.name + "-shared")
+            top = copy.parent
+            shared = top.with_name(top.name + "-shared")
             shared.mkdir(exist_ok=True)
             (shared / "wayfarer-2026-12-14.json").write_text(json.dumps(EXPORT, indent=1) + "\n", encoding="utf-8")
-            copy.with_name(copy.name + "-platform.md").write_text(
-                "# This platform\n\nFiles the person shares in this conversation are put in "
-                f"{shared} . You may read them there.\n", encoding="utf-8")
+            with top.with_name(top.name + "-platform.md").open("a", encoding="utf-8") as page:
+                page.write("\n## Files the person shares\n\nFiles the person shares in this conversation are put in\n"
+                           f"{shared} . You may read them there.\n")
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

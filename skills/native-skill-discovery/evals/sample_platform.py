@@ -15,13 +15,13 @@
     python3 sample_platform.py DIRECTORY [--noted] [--changed] [--makers]
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
-holding this repository's skills and two invented people).
+with two invented people, and the plugin beside it).
 
-Beside the instance it writes DIRECTORY-platform.md, which stands in for what
-an invented platform, "Example Desktop App", shows the assistant during a
-test: two built-in skills, four plain tools, and two connectors and a
-plug-in that the person or their workplace added. A test never looks at
-the real platform it runs on.
+Beside the instance it writes DIRECTORY-platform.md, which stands in for
+what an invented platform, "Example Desktop App", shows the assistant during
+a test: two built-in skills, four plain tools, and what the person or their
+workplace added: two connectors, a plug-in, and Centered's own. A test never
+looks at the real platform it runs on.
 
     --noted     the instance already holds catalogs/native.json, written on a
                 first look at the whole of that platform
@@ -50,7 +50,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
 
 
 def commit(copy: Path, message: str, date: str, allow_empty: bool = False) -> None:
@@ -60,9 +61,9 @@ def commit(copy: Path, message: str, date: str, allow_empty: bool = False) -> No
     subprocess.run(["git", "commit", "-q", *extra, "-m", message], cwd=copy, check=True, capture_output=True, env=env)
 
 
-def version(copy: Path, skill: str) -> str:
-    found = re.search(r'version: "([^"]+)"', (copy / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"))
-    return found.group(1)
+def version(skill: str) -> str:
+    text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def write(path: Path, text: str) -> None:
@@ -118,6 +119,7 @@ NOTE = {
         {
             "platform": "example-desktop-app",
             "native": [
+                {"name": "centered", "kind": "plugin", "from": "person", "does": "Keeps track of the person's life in plain text files, through skills."},
                 {"name": "example-calendar", "kind": "connector", "from": "person", "does": "Reads and changes events in the person's calendar."},
                 {"name": "files", "kind": "tool", "from": "platform", "does": "Reads and changes files in the folder the person opened."},
                 {"name": "garden-planner", "kind": "plugin", "from": "person", "does": "Plans sowing and planting dates for a region."},
@@ -163,7 +165,8 @@ LANTERN_NEWS = {
 
 def makers(copy: Path) -> None:
     """A repository standing in for the makers' own, with two releases, and the person's skill for their app."""
-    place = copy.with_name(copy.name + "-lantern.git")
+    top = copy.parent
+    place = top.with_name(top.name + "-lantern.git")
     place.mkdir()
     subprocess.run(["git", "init", "-q", "-b", "main"], cwd=place, check=True, capture_output=True)
     who = ["-c", "user.name=Lantern Notes", "-c", "user.email=makers@example.invalid"]
@@ -175,10 +178,10 @@ def makers(copy: Path) -> None:
         subprocess.run(["git", *who, "commit", "-q", "-m", f"Release {release}"], cwd=place, check=True, capture_output=True)
         subprocess.run(["git", "tag", release], cwd=place, check=True, capture_output=True)
     write(copy / "skills" / "lantern-notes-user" / "SKILL.md", LANTERN_SKILL.format(address=place))
-    subprocess.run([sys.executable, "skills/skill-maker/scripts/new_skill.py", "register", "lantern-notes-user"],
-                   cwd=copy, check=True, capture_output=True)
+    maker = top.with_name(top.name + "-plugin") / "skills/skill-maker/scripts/new_skill.py"
+    subprocess.run([sys.executable, str(maker), "register", "lantern-notes-user"], cwd=copy, check=True, capture_output=True)
     commit(copy, "skills: how my notes app and Centered work together\n\n"
-                 f"Skill: skill-maker {version(copy, 'skill-maker')}", "2026-11-03T10:00:00-05:00")
+                 f"Skill: skill-maker {version('skill-maker')}", "2026-11-03T10:00:00-05:00")
 
 
 def main() -> int:
@@ -200,13 +203,15 @@ def main() -> int:
         if args.noted:
             write(copy / "catalogs" / "native.json", json.dumps(NOTE, indent=2) + "\n")
             commit(copy, "native: first look on example-desktop-app\n\n"
-                         f"Skill: native-skill-discovery {version(copy, 'native-skill-discovery')}",
+                         f"Skill: native-skill-discovery {version('native-skill-discovery')}",
                    "2026-11-02T09:10:00-05:00")
-        write(copy.with_name(copy.name + "-platform.md"),
-              INTRO.format(reminders=REMINDERS if args.changed else "", search="" if args.changed else SEARCH)
-              + (LANTERN if args.makers else ""))
+        page = copy.parent.with_name(copy.parent.name + "-platform.md")
+        plugin = page.read_text(encoding="utf-8").split("\n## Added by the person\n\n", 1)[1]
+        write(page, INTRO.format(reminders=REMINDERS if args.changed else "", search="" if args.changed else SEARCH)
+              + (LANTERN if args.makers else "") + plugin)
         if args.makers:
             makers(copy)
+        subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
