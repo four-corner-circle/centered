@@ -14,7 +14,8 @@
 # and nothing else, the scan for issues about the same thing pairs the
 # right ones and repeats nothing they say, the plugin's manifests are
 # valid and Claude Code loads the skills they name, and the Python has no
-# errors.
+# errors. Beside them, every made-up instance the skills' tests begin with
+# is built, to see that it still can be.
 #
 # While a pull request is a draft, the catalog only has to build: the
 # version and the catalog are settled last, so that two pull requests do
@@ -109,3 +110,19 @@ jobs:
           claude plugin install centered@four-corner-circle
           claude plugin details centered@four-corner-circle | tee "$RUNNER_TEMP/details.txt"
           python3 scripts/check_plugin.py --loaded "$RUNNER_TEMP/details.txt" --github
+
+  tests:
+    name: The skills' tests can begin
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install --quiet uv==0.11.32
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+      - name: Every made-up instance a test begins with can be made
+        run: python3 scripts/check_test_prompts.py --github

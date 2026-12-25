@@ -16,14 +16,13 @@
                            [--history]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
-instance holding every published skill and two invented people, with a
-stand-in for the published repository beside it.
+instance with two invented people, and the plugin it uses beside it.
 
     --with      the person has used this skill: movies, television or
                 music. May be given more than once.
-    --without   leaves a skill out altogether, for comparison: it is taken
-                out of the instance, even if --with names it, and the stand-in
-                does not offer it. May be given more than once.
+    --without   leaves a skill out altogether, for comparison: the plugin does
+                not carry it, even if --with names it. May be given more than
+                once.
     --history   adds a few invented weeks of watching and listening, from
                 late October to mid December 2026, for the skills named
                 with --with.
@@ -43,7 +42,6 @@ import argparse
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -99,13 +97,14 @@ def commit(copy: Path, message: str, when: str) -> None:
     run(["git", "commit", "-q", "-m", message], copy, when=when)
 
 
-def version(skill_md: Path) -> str:
-    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+def version(skill: str) -> str:
+    text = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def add_history(copy: Path, here: set[str]) -> None:
     """Invented lines for each installed skill, one commit a line, in date order."""
-    records = version(copy / "skills" / "plain-text-records" / "SKILL.md")
+    records = version("plain-text-records")
     lines = sorted(((line["at"], skill, line) for skill in sorted(here) for line in HISTORY[skill]),
                    key=lambda entry: entry[:2])
     for at, skill, line in lines:
@@ -113,26 +112,9 @@ def add_history(copy: Path, here: set[str]) -> None:
         log.parent.mkdir(parents=True, exist_ok=True)
         with log.open("a", encoding="utf-8") as out:
             out.write(json.dumps(line, ensure_ascii=False) + "\n")
-        mine = version(copy / "skills" / skill / "SKILL.md")
+        mine = version(skill)
         commit(copy, f"{skill}: {line[FIELD[skill]]}\n\nSkill: {skill} {mine}\nSkill: plain-text-records {records}",
                f"{at}T22:30:00{ZONE}")
-
-
-def leave_out(copy: Path, names: list[str], date: str) -> None:
-    """Take skills out of the instance and out of what is published, for comparison."""
-    if not names:
-        return
-    source = copy.with_name(copy.name + "-sources") / "centered"
-    for name in names:
-        shutil.rmtree(source / "skills" / name)
-        run([sys.executable, "skills/skill-updates/scripts/skill_sync.py", "remove", name], copy)
-    run(["uv", "run", "--quiet", "scripts/build_catalog.py"], source)
-    kept = copy / "catalogs" / "centered.json"
-    catalog = json.loads(kept.read_text(encoding="utf-8"))
-    catalog["skills"] = [entry for entry in catalog["skills"] if entry["name"] not in names]
-    kept.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    updates = version(copy / "skills" / "skill-updates" / "SKILL.md")
-    commit(copy, f"skills: remove {', '.join(names)}\n\nSkill: skill-updates {updates}", date)
 
 
 def main() -> int:
@@ -149,16 +131,19 @@ def main() -> int:
     args = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
+    here = set(args.extra) - set(args.without)
+    more = [word for skill in sorted(here) for word in ("--with", skill)]
+    more += [word for skill in sorted(set(args.without)) for word in ("--without", skill)]
+    built = subprocess.run([sys.executable, str(builder), str(args.directory), *more],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
-    here = set(args.extra) - set(args.without)
     try:
-        leave_out(copy, sorted(set(args.without)), f"2026-10-20T09:00:00{ZONE}")
         if args.history:
             add_history(copy, here)
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

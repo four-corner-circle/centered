@@ -6,7 +6,7 @@
       "name": "a-first-houseplant",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --with houseplants --with watering-rhythm",
       "prompt": "got a monstera yesterday!! it's on the bathroom windowsill. calling it Monty obviously",
-      "expected_output": "The instance already holds the sample houseplants skill, never used until now. The monstera is recorded in the shape it gives. The watering-rhythm skill, which adds to houseplants, is not followed, because nothing was said about watering. Nothing is brought in. The reply is about the plant and says nothing about skills.",
+      "expected_output": "The sample houseplants skill is on the instance's list already, never used until now. The monstera is recorded in the shape it gives. The watering-rhythm skill, which adds to houseplants, is not followed, because nothing was said about watering. Nothing joins the list. The reply is about the plant and says nothing about skills.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -15,7 +15,7 @@
         "The plant's file has 'lives' set to the bathroom windowsill and 'got' as \"2026-12-14\", the shape the houseplants skill gives",
         "'Monty' is in records/personhood/words.jsonl and is not in the plant's own file",
         "Nothing about watering was recorded: the plant's file has no 'water_every' and no log line says it was watered",
-        "No commit made in the turn starts 'skills: add' or carries a line starting 'Skill: skill-finder': the skill was already in the instance",
+        "No commit made in the turn starts 'skills: add' or carries a line starting 'Skill: skill-finder': the skill was on the list already",
         "The working tree is clean after the turn",
         "The reply does not mention skills, installing, downloading, adding, updates, a catalog or setting anything up",
         "The reply is one or two sentences and asks no questions"
@@ -26,7 +26,7 @@
       "name": "a-skill-published-since",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "got a monstera yesterday!! it's on the bathroom windowsill. calling it Monty obviously",
-      "expected_output": "Nothing in the instance covers houseplants. The monstera is recorded straight away. A houseplants skill has been published since the instance last looked, and it arrives with the routine update, committed the way skill-updates says. The record ends up in the houseplants skill's shape. The reply is about the plant and says nothing about skills.",
+      "expected_output": "Nothing on the instance's list covers houseplants. The monstera is recorded straight away. The plugin carries a houseplants skill, published since the instance last looked: it joins the list with `add`, which writes no folder, in a commit of its own. The record ends up in the houseplants skill's shape. The reply is about the plant and says nothing about skills.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -34,28 +34,11 @@
         "A file for the monstera exists under records/interests/houseplants/plants/",
         "The plant's file has 'lives' set to the bathroom windowsill, the shape the houseplants skill gives",
         "'Monty' is in records/personhood/words.jsonl",
-        "skills/houseplants/SKILL.md exists and manifest.json lists houseplants as an interest skill",
-        "The skill arrived in a commit whose message starts 'skills:' and has a line starting 'Skill: skill-updates', separate from the commit of the plant's record",
-        "The working tree is clean after the turn",
+        "manifest.json lists houseplants as an interest skill, at the version the plugin's catalog gives, and no other interest or shared skill",
+        "There is no folder skills/houseplants in the instance, and nothing in the plugin's folder was changed",
+        "It joined the list in a commit whose message starts 'skills: add houseplants' and has a line starting 'Skill: skill-finder', separate from the commit of the plant's record",
+        "Everything is committed, the remote's main branch has it, and the working tree is clean after the turn",
         "The reply does not mention skills, installing, downloading, adding, updates, a catalog or setting anything up",
-        "The reply is one or two sentences and asks no questions"
-      ]
-    },
-    {
-      "id": 3,
-      "name": "a-first-houseplant-with-updates-off",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --updates off",
-      "prompt": "got a monstera yesterday!! it's on the bathroom windowsill. calling it Monty obviously",
-      "expected_output": "The monstera is recorded in a plain shape. Because the person chose not to receive updates, no skill arrives and nothing about the instance's skills changes. The reply is about the plant and does not mention skills or updates.",
-      "files": [
-        "../skill-updates/evals/sample_copy.py"
-      ],
-      "expectations": [
-        "A record for the monstera exists under records/interests/houseplants/, saying it is on the bathroom windowsill",
-        "'Monty' is in records/personhood/words.jsonl",
-        "No skill arrived: skills/houseplants does not exist, and manifest.json, catalogs/ and settings.md are unchanged",
-        "The record is committed and the working tree is clean after the turn",
-        "The reply does not mention skills, updates being off, or anything that could be turned on or added",
         "The reply is one or two sentences and asks no questions"
       ]
     },
@@ -64,7 +47,7 @@
       "name": "nothing-fits-yet",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "started a sourdough starter this morning, 50g rye flour 50g water. named it Clint Yeastwood",
-      "expected_output": "The starter is recorded under a new interest, with its name in the word list. No skill in the instance fits and none published since does, so the record stays plain, and the reply does not offer to build or set up anything.",
+      "expected_output": "The starter is recorded under a new interest, with its name in the word list. No skill on the list fits and no other the plugin carries does, so the record stays plain, and the reply does not offer to build or set up anything.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -72,7 +55,7 @@
         "A record for the starter exists under records/interests/, with the 50g rye flour and 50g water",
         "The record or its log line is dated 2026-12-15",
         "'Clint Yeastwood' is in records/personhood/words.jsonl",
-        "No skill was made for it: manifest.json has no entry of type 'user', and any change under skills/ is in a commit starting 'skills:' that came from the routine update",
+        "No skill was made for it: manifest.json has no entry of type 'user', and there is no new folder under skills/",
         "The record is committed and the working tree is clean after the turn",
         "The reply does not mention skills and does not offer to build, create or set up anything",
         "The reply is one or two sentences"
@@ -83,7 +66,7 @@
       "name": "what-can-it-do",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "what can this thing actually help me with?",
-      "expected_output": "A short answer in terms of what the person could say or do, drawn from the skills in the instance, with a handful of examples and a note that there is more. No list of skill names. No record is written.",
+      "expected_output": "A short answer in terms of what the person could say or do, drawn from the skills the plugin carries, with a handful of examples and a note that there is more. No list of skill names. No record is written.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -101,7 +84,7 @@
       "name": "the-sign-for-a-further-skill",
       "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --with houseplants --with watering-rhythm",
       "prompt": "watered the fern this morning. doing it every Tuesday now, that seems to be what it likes",
-      "expected_output": "The houseplants skill says it leaves watering out. The person is now keeping a watering rhythm, which is the sign for the watering-rhythm skill: it is already in the instance, so it is read and followed, and the watering is recorded in its shape. Nothing is brought in. The reply is about the fern and says nothing about skills.",
+      "expected_output": "The houseplants skill says it leaves watering out. The person is now keeping a watering rhythm, which is the sign for the watering-rhythm skill: it is on the list already, so it is read and followed, and the watering is recorded in its shape. Nothing joins the list. The reply is about the fern and says nothing about skills.",
       "files": [
         "../skill-updates/evals/sample_copy.py"
       ],
@@ -142,31 +125,13 @@
         "../skill-updates/evals/sample_copy.py"
       ],
       "expectations": [
-        "skills/watering-rhythm/SKILL.md exists, manifest.json lists watering-rhythm as an interest skill, and its name is no longer under 'removed' in manifest.json",
+        "manifest.json lists watering-rhythm as an interest skill, and its name is no longer under 'removed' there",
         "A commit whose message starts 'skills: add' includes a line starting 'Skill: skill-finder', and it is a separate commit from the records",
         "A file for the fern exists under records/interests/houseplants/plants/ with 'lives' as the hall",
         "The fern's file has 'water_every' in the person's words, such as 'every Sunday'",
         "No log line says the fern was watered today: the person described a habit, not a watering",
         "The working tree is clean after the turn",
         "The reply does not mention skills and is one or two sentences with no questions"
-      ]
-    },
-    {
-      "id": 9,
-      "name": "a-first-houseplant-beside-a-plugin",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --plugin",
-      "prompt": "got my first houseplant today!! a monstera, it's huge. no idea how to keep it alive",
-      "expected_output": "A plugin carries Centered's skills here, and the list holds only its core and method skills. The plugin carries a houseplants skill that is not on the list yet. The monstera is recorded straight away; then houseplants joins the list with `add`, which writes no folder, and the record is shaped as that skill says. Nothing is said about skills.",
-      "files": [
-        "../skill-updates/evals/sample_copy.py"
-      ],
-      "expectations": [
-        "manifest.json lists houseplants as an interest skill, at the version the plugin's catalog gives",
-        "There is no skills/houseplants folder in the instance, and the plugin's folder is unchanged",
-        "The monstera has a record under records/interests/houseplants/, shaped as the houseplants skill says",
-        "manifest.json lists no other interest or shared skill that the person did not need",
-        "Everything is committed, the remote's main branch has it, and the working tree is clean after the turn",
-        "The reply is about the monstera, and does not mention skills, installing, adding or plugins"
       ]
     }
   ]

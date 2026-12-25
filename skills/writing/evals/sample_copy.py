@@ -12,17 +12,20 @@
 # ///
 """Build a sample personal instance of Centered for testing the writing skill.
 
-    python3 sample_copy.py DIRECTORY
+    python3 sample_copy.py DIRECTORY [--with SKILL]
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
-holding this repository's skills and two invented people), then adds two
-interests that the writing skill keeps, each with one piece under way:
+with two invented people, and the plugin beside it), in which the person
+uses writing, then adds two interests that the writing skill keeps, each
+with one piece under way:
 
     poems     the kiln: two short verses of the person's own, with a word
               spelled their way, and a note of how it is to end
     essays    the headphones one: a first line of the person's own and two
               paragraphs marked as the assistant's, then notes: a thought
               of the person's own, and an order marked as the assistant's
+
+    --with    another skill the person uses. May be given more than once
 
 Nobody and nothing in it is real.
 
@@ -40,7 +43,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 
 ABOUT = "---\nname: {name}\ntemplate: writing\n---\n"
@@ -97,15 +101,19 @@ def main() -> int:
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
     parser.add_argument("directory", type=Path, help="where to build the instance")
+    parser.add_argument("--with", dest="more", metavar="SKILL", action="append", default=[],
+                        help="another skill the person uses, as in the skill-updates builder")
     args = parser.parse_args()
 
-    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)
+    used = [word for skill in ("writing", *args.more) for word in ("--with", skill)]
+    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), *used],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
     try:
-        version = re.search(r'version: "([^"]+)"', (copy / "skills/writing/SKILL.md").read_text(encoding="utf-8")).group(1)
+        version = re.search(r'version: "([^"]+)"', (SKILLS / "writing/SKILL.md").read_text(encoding="utf-8")).group(1)
         for folder, name, piece, page, line, date, said in PIECES:
             area = copy / "records" / "interests" / folder
             (area / "pieces").mkdir(parents=True, exist_ok=True)
@@ -117,6 +125,7 @@ def main() -> int:
             subprocess.run(["git", "add", "records"], cwd=copy, check=True, capture_output=True)
             subprocess.run(["git", "commit", "-q", "-m", f"{said}\n\nSkill: writing {version}\n\n{NAMES}"],
                            cwd=copy, check=True, capture_output=True, env=env)
+        subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

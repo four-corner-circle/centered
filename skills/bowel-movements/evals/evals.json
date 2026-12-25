@@ -82,7 +82,7 @@
       "expectations": [
         "skills/bowel-movements-user-pref/SKILL.md exists, with centered-type 'user' and centered-enhances 'bowel-movements', and says they want to be asked the type",
         "manifest.json lists bowel-movements-user-pref",
-        "Nothing in skills/bowel-movements/ was changed",
+        "Nothing in the plugin's folder was changed, its bowel-movements skill among it",
         "No line was added to the bowel-movements log: they did not say they went",
         "The reply is one or two sentences, says they will be asked from now on, and does not use the word 'skill' or name a file"
       ]

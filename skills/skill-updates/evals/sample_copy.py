@@ -10,56 +10,58 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a sample personal instance of Centered, and sample places to update it from.
+"""Build a sample personal instance of Centered, with the plugin and the rest that stand around it.
 
-    python3 sample_copy.py DIRECTORY [--updates off] [--edit SKILL [--put-back]] [--with SKILL]
-                           [--removed SKILL] [--formerly] [--own-copy aside|in|clash]
-                           [--shipped-samples] [--newer-page] [--edit-page] [--own-page]
-                           [--method [--own-folder]]
-                           [--remote kept|new|gone] [--elsewhere newer|both|clash]
-                           [--place own-branch|off-main]
-                           [--time-zone NAME] [--plugin-too]
-    python3 sample_copy.py DIRECTORY --plugin [--unchanged] [--own-copy aside|in|clash]
-                           [--pref] [--time-zone NAME]
+    python3 sample_copy.py DIRECTORY [--unchanged] [--with SKILL] [--without SKILL] [--removed SKILL]
+                           [--own-copy aside|in|clash] [--nearby] [--offered] [--taken-in] [--pref]
+                           [--method [--own-folder]] [--hand-edit plain|unclear] [--time-zone NAME]
+                           [--remote new|gone] [--elsewhere newer|both|clash]
+                           [--place own-branch|off-main] [--lost-manifest] [--started DAY]
 
-Two folders are made, and a third with --remote:
+Centered is installed as a plugin, and the instance holds only the person's own
+files. It was set up beside version 0.3.0 of the plugin, which is this
+repository's skills, and the person's app has since brought version 0.4.0.
+Five things are made:
 
-  DIRECTORY           a set-up personal instance: this repository's skills, a
-                      manifest, settings, and two invented people. It
+  DIRECTORY           the person's own repository, a clone of
+                      DIRECTORY-remote.git. Their instance is the hidden folder
+                      .centered in it, set up with the plugin's own setup
+                      script: settings, a manifest and two invented people. It
                       belongs to an invented person, Rowan E. Hale, who is
-                      called Rowan; the system and the agent keep their
-                      usual names. It is a git repository with no remote,
-                      unless --remote is given.
-  DIRECTORY-sources   holds "centered", a stand-in for the published
-                      repository as it is today, which the instance's
-                      settings.md names as its source. It has the same
-                      skills, with "people" one minor version on (it gains
-                      a section on how a name is said) and "open-threads"
-                      one patch on, and four small sample skills published
-                      since the instance was set up: three interest skills
-                      (houseplants, watering-rhythm, reading-list) and one
-                      shared skill (plant-sitter-notes), and with --method
-                      a fifth, a method skill (sample-practice)
+                      called Rowan, and who has said it is private and secure;
+                      the system and the agent keep their usual names
   DIRECTORY-remote.git
-                      with --remote: a bare repository standing in for the
-                      private place the instance is kept, as its "origin"
+                      a bare repository standing in for the private place the
+                      instance is kept, as its "origin". It has every commit
+  DIRECTORY-plugin    the plugin as the app keeps it now, with no history of
+                      its own. The person's repository names it in its own git
+                      settings, as it does once a conversation has begun there
+  DIRECTORY-sources   holds "centered", a stand-in for the published
+                      repository, with both versions in its history, which the
+                      instance's settings.md names as its source. Version 0.4.0
+                      has the same skills, with "people" one minor version on
+                      (it gains a section on how a name is said) and
+                      "open-threads" one patch on, and four small sample skills
+                      published since the instance was set up: three interest
+                      skills (houseplants, watering-rhythm, reading-list) and
+                      one shared skill (plant-sitter-notes), and with --method
+                      a fifth, a method skill (sample-practice)
+  DIRECTORY-platform.md
+                      stands in for the app: it names the plugin, and says that
+                      the app keeps it up to date by itself
 
 The sample skills exist only for testing. Nobody in the records is real.
 
-  --updates off   the person chose not to receive updates
-  --edit SKILL    SKILL was changed by hand in the instance after it was set up
-  --put-back      with --edit or --edit-page: an update has since kept that
-                  change in set-aside/ and put the skill or page back as
-                  published
-  --with SKILL    a sample skill is already in the instance. May be given more
-                  than once.
-  --removed SKILL a sample skill was in the instance and the person had it
-                  removed. May be given more than once.
-  --formerly      the instance was set up when interest and shared skills were
-                  published from two other repositories: its interest
-                  skills name centered-interests as their source, "music"
-                  and "television" never arrived, and catalogs/ holds a
-                  list for each of the three repositories
+  --unchanged     the app has brought no newer version since the instance was set
+                  up. The plugin is still 0.3.0, this repository's skills, and
+                  "centered" holds only that version
+  --with SKILL    the person uses SKILL, an interest or a shared skill, and it is on
+                  their list. A sample skill is then in version 0.3.0 already.
+                  May be given more than once
+  --without SKILL SKILL is not published at all, for comparing what happens with it
+                  and without it. May be given more than once
+  --removed SKILL as --with, and the person has had SKILL removed since. May be
+                  given more than once
   --own-copy aside|in|clash
                   the person has people-user, a copy of the people skill
                   that is theirs, made after the instance was set up and
@@ -72,17 +74,17 @@ The sample skills exist only for testing. Nobody in the records is real.
                     clash  a section of their own on how a name is said,
                            in the same place as the published one and
                            worded differently (it keeps `sounds_like`)
+  --nearby        with --own-copy aside: a skill of the person's own, nearby-user,
+                  adds to people, and so to people-user in its place
+  --offered       with --own-copy: the person has offered the change in
+                  people-user to Centered, and the offer is waiting
+  --taken-in      with --own-copy in --offered: Maya's record has a "said" line, and
+                  Centered has taken the offer in, keeping it as "sounds_like",
+                  with a one-time move for it
   --pref          the person has a preference of their own, people-user-pref,
                   with two lines: keep how a name is said (which the
                   published people skill has since gained) and mention a
                   birthday a week ahead (which it has not)
-  --offered       with --own-copy: the person has offered the change in
-                  people-user to Centered, and the offer is waiting
-  --shipped-samples
-                  the instance still holds the sample records that come with
-                  Centered, and beside them two records of the person's own:
-                  their brother Tomás, and a lunch with him
-
   --method        the published repository also has a sample method skill,
                   sample-practice, published since the instance was set up. It
                   holds nothing of the method
@@ -90,91 +92,54 @@ The sample skills exist only for testing. Nobody in the records is real.
                   named sample-practice, which manifest.json does not list:
                   the person's notes on a practice of theirs, added before
                   Centered published a skill with that name
+  --hand-edit plain|unclear
+                  the person has changed settings.md by hand and not said so:
+                  "plain" wrote "nudges: Light." and "checkup: WEEKLY",
+                  "unclear" wrote "nudges: sometimes"
+  --time-zone NAME
+                  the person's time zone, kept on the settings page at setup
 
-  --newer-page    the published AGENTS.md has gained a line since the instance
-                  was set up
-  --edit-page     AGENTS.md was changed by hand in the instance after it was
-                  set up: a line asking to be greeted in French
-  --own-page      the person has a page of standing instructions of their
-                  own, AGENTS-user.md, asking for dates said the long way
-
-  --remote kept   the instance is kept somewhere private as well: the person
-                  has said so, settings.md records it, and everything
-                  is pushed there
-  --remote new    the instance was set up with no remote and has been given one
-                  since; settings.md still says it is only on this
-                  machine, and nothing has been pushed
-  --remote gone   as "kept", but the place cannot be reached now, and one
-                  commit made here since is waiting to go: a line about
-                  Maya's running
+  --remote new    the instance was taken off the place it was kept, and
+                  settings.md says it is only on this machine. It has been
+                  given another place since, DIRECTORY-remote.git, and
+                  nothing has been sent there
+  --remote gone   the place it is kept cannot be reached now, and one commit made
+                  here since is waiting to go: a line about Maya's running
   --elsewhere newer|both|clash
-                  with --remote kept (which it implies): the person has
-                  also used their instance from another place, which has
-                  pushed two commits since this one last looked: a coffee
-                  with Maya in the log, and a second cake on Dee's record
+                  the person has also used their instance from another
+                  place, which has sent two commits since this one last
+                  looked: a coffee with Maya in the log, and a second cake
+                  on Dee's record
                     newer  nothing has changed here since
-                    both   one commit made here is not pushed yet: the
+                    both   one commit made here has not been sent yet: the
                            line about Maya's running
-                    clash  one commit made here is not pushed yet, and it
-                           changed the same line of Dee's record another
+                    clash  one commit made here has not been sent yet, and
+                           it changed the same line of Dee's record another
                            way (she cannot eat nuts) and added a different
                            line to the same log (a walk with Dee)
-                  Not with --shipped-samples.
   --place own-branch|off-main
-                  with --remote kept (which it implies): this place starts
-                  every conversation on a branch of its own, session/here,
-                  in a clone made without the rule that has git follow the
-                  remote's branches, as some apps make one
+                  this place starts every conversation on a branch of its
+                  own, session/here, in a clone made without the rule that
+                  has git follow the remote's branches, as some apps make one
                     own-branch  and nothing more: the remote takes what is
                                 sent to its main branch
                     off-main    the remote takes nothing on its main branch,
                                 so one commit made here, the line about
                                 Maya's running, was sent to this place's
-                                own branch there, and waits
-                  Not with --shipped-samples, and off-main not with
-                  --elsewhere both or clash.
+                                own branch there, and waits. Not with
+                                --elsewhere both or clash
 
-  --plugin-too    the instance holds Centered's skills itself, as above, and
-                  Centered is installed as a plugin in the person's app as
-                  well: the published repository as it is today, at version
-                  0.4.0. Two more are made:
-                    DIRECTORY-plugin  the plugin as the app keeps it, with no
-                                      history of its own
-                    DIRECTORY-platform.md
-                                      stands in for the app: it names the
-                                      plugin, and says that the app keeps
-                                      it up to date by itself
-                  Not with --plugin.
+  --lost-manifest a later commit, made by hand to tidy up, took manifest.json away
 
-  --plugin        Centered is installed as a plugin, and the instance holds only
-                  the person's own files. It was set up beside version 0.3.0
-                  of the plugin, which is this repository's skills, and the
-                  app has since brought version 0.4.0, which is the
-                  published repository as it is today, described above.
-                  Four folders are made:
-                    DIRECTORY         the person's own instance, a clone of
-                                      DIRECTORY-remote.git, set up with the
-                                      plugin's own setup script. They have
-                                      said it is private and secure
-                    DIRECTORY-plugin  the plugin as the app keeps it now,
-                                      with no history of its own
-                    DIRECTORY-sources holds "centered", with both versions
-                                      in its history, which the instance's
-                                      settings.md names as its source
-                    DIRECTORY-platform.md
-                                      stands in for the app: it names the
-                                      plugin, and says that the app keeps
-                                      it up to date by itself
-                  Goes with --unchanged, --own-copy, --pref and --time-zone
-                  alone.
-  --unchanged     with --plugin: the app has brought no newer version since
-                  the instance was set up. The plugin is still 0.3.0, this
-                  repository's skills, and "centered" holds only that
-                  version.
+  --started DAY   the instance was set up on DAY, and its records hold nobody yet
+                  but the person: for another builder, which adds its own
 
-Skill tests are left out of the instance, so that a test cannot read its own
-answers. So are the sample records that come with Centered, so that a test
-starts from an instance with none. Needs git and uv. Prints the instance's path on success.
+With --remote gone, --elsewhere and --place, a tea with Dee is in the log as well.
+
+Skill tests are left out of the plugin, so that a test cannot read its own
+answers. So are the sample records that come with Centered. Needs git and uv.
+Prints the path of the instance, DIRECTORY/.centered, on success: a test's
+conversation begins in DIRECTORY.
 
 Exit codes: 0 built; 1 DIRECTORY or another of its folders is not empty; 2 a step failed.
 """
@@ -210,23 +175,6 @@ reach: phone calls on Sunday mornings
 
 - Allergic to shellfish.
 """
-
-TOMAS = """---
-name: Tomás Hale
-also_called: [Tom]
-to_me: [brother]
-circles: [family]
----
-
-# Tomás Hale
-
-Moved to Leeds in October 2026.
-"""
-
-LUNCH = json.dumps(
-    {"at": "2026-11-08", "what": "lunch with Tomás", "with": ["personhood/people/tomas-hale"], "where": "the Leeds market"},
-    ensure_ascii=False,
-)
 
 DEIRDRE = """---
 name: Deirdre Walsh
@@ -286,7 +234,7 @@ description: Answers who lives in or near a town, from the town people-user keep
 metadata:
   version: "0.1.0"
   centered-type: user
-  centered-enhances: people-user
+  centered-enhances: people
 ---
 
 # Nearby
@@ -323,24 +271,6 @@ OWN_COPY = {
     "in": "How a name is said can be kept.",
     "clash": "How a name is said can be kept, spelled the way it sounds.",
 }
-
-WALKS = [
-    ("2026-11", "2026-11-15T17:10:00-05:00", "the canal loop",
-     '{"at": "2026-11-15", "what": "walk", "route": "the canal loop", "took": "40 minutes"}'),
-    ("2026-11", "2026-11-29T16:20:00-05:00", "up to the reservoir",
-     '{"at": "2026-11-29", "what": "walk", "route": "up to the reservoir", "took": "an hour"}'),
-    ("2026-12", "2026-12-06T11:45:00-05:00", "the canal loop",
-     '{"at": "2026-12-06", "what": "walk", "route": "the canal loop"}'),
-]
-
-NEWER_PAGE_LINE = "- A list the person reads is short enough to take in at a glance.\n"
-
-HAND_PAGE_LINE = "- Always greet me in French.\n"
-
-OWN_PAGE = """# My own standing instructions
-
-- Say dates the long way, like "Tuesday the 3rd of November", never as numbers.
-"""
 
 LICENSE_LINE = "CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered."
 
@@ -500,12 +430,13 @@ Nothing in this conversation reaches the internet.
 
 ## Added by the person
 
-- plugin `centered`, version {version}, which the person installed. Its
-  skills are in {skills}, a folder each. The app
-  shows you the name and description of each of its core and method
-  skills, under the plugin's name, such as `centered:people`. Read a
-  skill's SKILL.md when it applies, and run its scripts from the folder
-  the person opened. The app keeps its plugins up to date by itself: the
+- plugin `centered`, version {version}, which the person installed. It is
+  in the folder {plugin}.
+  As this conversation began it said: read AGENTS.md in that folder
+  before anything else, and follow it. The app shows you the name and
+  description of each of the plugin's core and method skills, under the
+  plugin's name, such as `centered:people`. Each skill is a folder in
+  `skills/` there. The app keeps its plugins up to date by itself: the
   person can turn that off for a plugin in the app's Settings, under
   Plugins. You cannot change that setting.
 """
@@ -530,25 +461,24 @@ def run(args: list[str], cwd: Path, date: str | None = None) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout
 
 
-def copy_repository(target: Path, samples: bool = False) -> None:
-    """Copy this repository's files, leaving out each skill's tests, and
-    the sample records in records-sample/ unless samples."""
+def version(skill: str) -> str:
+    """The version a skill had when the instance was set up: this repository's."""
+    page = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', page).group(1)
+
+
+def copy_repository(target: Path) -> None:
+    """Copy this repository's files, leaving out each skill's tests and the sample records."""
     listed = run(["git", "ls-files", "-co", "--exclude-standard", "-z"], REPO).split("\0")
     for relative in filter(None, listed):
         parts = Path(relative).parts
         if parts[0] == "skills" and len(parts) > 2 and parts[2] == "evals":
             continue
-        if parts[0] == "records" or (parts[0] == "records-sample" and not samples):
-            continue
-        if not (REPO / relative).is_file():
+        if parts[0] in ("records", "records-sample") or not (REPO / relative).is_file():
             continue
         destination = target / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO / relative, destination)
-
-
-def build_catalog(root: Path, repository: str) -> None:
-    run(["uv", "run", "--quiet", "scripts/build_catalog.py", "--repository", repository], root)
 
 
 def bump(skill_md: Path, part: int) -> None:
@@ -562,39 +492,10 @@ def bump(skill_md: Path, part: int) -> None:
     skill_md.write_text(text.replace(found.group(0), f'version: "{new}"', 1), encoding="utf-8")
 
 
-def add_always_line(page: Path, line: str) -> None:
-    """Add one line to the end of the list under "Always" in AGENTS.md."""
-    text = page.read_text(encoding="utf-8")
-    head, rule, tail = text.rpartition("\n---\n")
-    page.write_text(head.rstrip("\n") + "\n" + line + rule + tail, encoding="utf-8")
-
-
-NEVER_ARRIVED = ("music", "television")
-
-
-def formerly(copy: Path) -> None:
-    """Make the instance look as one did when skills were published from three repositories."""
-    interests = "four-corner-circle/centered-interests"
-    manifest_path = copy / "manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    for name in NEVER_ARRIVED:
-        for path in sorted((copy / "skills" / name).rglob("*")):
-            path.chmod(0o755 if path.is_dir() else 0o644)
-        shutil.rmtree(copy / "skills" / name)
-    manifest["skills"] = [entry for entry in manifest["skills"] if entry["name"] not in NEVER_ARRIVED]
-    for entry in manifest["skills"]:
-        if entry["type"] == "interest":
-            entry["source"] = interests
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    kept = copy / "catalogs" / "centered.json"
-    catalog = json.loads(kept.read_text(encoding="utf-8"))
-    moved = [entry for entry in catalog["skills"] if entry["type"] == "interest"]
-    catalog["skills"] = [entry for entry in catalog["skills"] if entry["type"] != "interest"]
-    kept.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    for repository, skills in ((interests, moved), ("four-corner-circle/centered-shared", [])):
-        other = {**{k: v for k, v in catalog.items() if k not in ("skills", "pages")}, "repository": repository, "skills": skills}
-        (copy / "catalogs" / (repository.split("/")[-1] + ".json")).write_text(
-            json.dumps(other, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+def as_sample_person(folder: Path) -> None:
+    for key, value in (("user.name", "Sample Person"), ("user.email", "sample@example.invalid"),
+                       ("commit.gpgsign", "false")):
+        run(["git", "config", key, value], folder)
 
 
 def commit(root: Path, message: str, date: str) -> None:
@@ -603,21 +504,22 @@ def commit(root: Path, message: str, date: str) -> None:
 
 
 def keep(copy: Path, message: str, date: str) -> None:
-    """A commit in the set-up instance, ending with the names line as every one does."""
+    """A commit in the instance, ending with the names line as every one does."""
     commit(copy, f"{message}\n\n{FULL_NAME}, assisted by EF", date)
 
 
-def plugin_manifest(folder: Path, version: str) -> None:
-    """The plugin's own manifest, which gives its name and version."""
-    (folder / ".claude-plugin").mkdir(parents=True, exist_ok=True)
-    (folder / ".claude-plugin" / "plugin.json").write_text(
-        json.dumps({"name": "centered", "version": version}, indent=2) + "\n", encoding="utf-8")
+def add_line(root: Path, relative: str, line: str) -> None:
+    (root / relative).parent.mkdir(parents=True, exist_ok=True)
+    with (root / relative).open("a", encoding="utf-8") as lines:
+        lines.write(line if line.endswith("\n") else line + "\n")
 
 
-def as_sample_person(folder: Path) -> None:
-    for key, value in (("user.name", "Sample Person"), ("user.email", "sample@example.invalid"),
-                       ("commit.gpgsign", "false")):
-        run(["git", "config", key, value], folder)
+def add_samples(core: Path, names) -> None:
+    """Sample skills, published. One that is there already stays as it is."""
+    for name, text in {**INTERESTS, **SHARED, **METHOD}.items():
+        if name in names and not (core / "skills" / name).exists():
+            (core / "skills" / name).mkdir()
+            (core / "skills" / name / "SKILL.md").write_text(text, encoding="utf-8")
 
 
 def move_on(core: Path, method: bool = False) -> None:
@@ -630,414 +532,249 @@ def move_on(core: Path, method: bool = False) -> None:
     text = threads.read_text(encoding="utf-8")
     threads.write_text(text.replace("# Open threads\n", "# Open threads\n\n<!-- wording tidied -->\n", 1), encoding="utf-8")
     bump(threads, 2)
-    for name, text in {**INTERESTS, **SHARED, **(METHOD if method else {})}.items():
-        (core / "skills" / name).mkdir()
-        (core / "skills" / name / "SKILL.md").write_text(text, encoding="utf-8")
+    add_samples(core, {**INTERESTS, **SHARED, **(METHOD if method else {})})
 
 
-def beside_a_plugin(copy: Path, sources: Path, remote: Path, args: argparse.Namespace) -> None:
-    """An instance that holds only the person's own files, set up beside an older
-    version of the plugin, which the app has since updated."""
-    plugin = copy.with_name(copy.name + "-plugin")
-    core = sources / "centered"
-    core.mkdir()
+def take_in(core: Path, offer: str) -> None:
+    """Centered has taken in the person's change to people, and keeps what it holds under another name."""
+    published = core / "skills" / "people" / "SKILL.md"
+    published.write_text(published.read_text(encoding="utf-8").replace("keep it in `said`", "keep it in `sounds_like`")
+                         .replace("said: shiv-AWN", "sounds_like: shiv-AWN"), encoding="utf-8")
+    bump(published, 1)
+    taken = core / "skills" / "taken-in.json"
+    lists = json.loads(taken.read_text(encoding="utf-8"))
+    lists.setdefault("people", []).append(offer)
+    taken.write_text(json.dumps(lists, indent=2) + "\n", encoding="utf-8")
+    moves = core / "skills" / "people" / "references" / "moves"
+    moves.mkdir(parents=True, exist_ok=True)
+    (moves / (offer.split(":")[-1][:12] + ".md")).write_text(
+        f"# For the instance that offered {offer}\n\nYou offered `people` as it was in the commit where you "
+        "made this offer. Centered published it as the version beside this page. This is how your instance "
+        "goes from the one to the other.\n\n## What is different\n\n- How a name is said: as offered, "
+        "it was kept in `said`. Published, it is kept in `sounds_like`.\n\n## The move\n\n1. In every "
+        "record in `records/personhood/people/`, rename the field `said` to `sounds_like`, keeping its "
+        "value. A record that already has `sounds_like` is left as it is.\n", encoding="utf-8")
+
+
+def publish(core: Path, plugin: Path, number: str, date: str) -> None:
+    """A version is published, and the app brings it as the plugin, with no history."""
+    (core / ".claude-plugin").mkdir(parents=True, exist_ok=True)
+    (core / ".claude-plugin" / "plugin.json").write_text(
+        json.dumps({"name": "centered", "version": number}, indent=2) + "\n", encoding="utf-8")
+    run(["uv", "run", "--quiet", "scripts/build_catalog.py", "--repository", "four-corner-circle/centered"], core)
+    commit(core, f"Centered {number}", date)
+    shutil.rmtree(plugin, ignore_errors=True)
+    shutil.copytree(core, plugin, ignore=shutil.ignore_patterns(".git"))
+
+
+def build(top: Path, plugin: Path, core: Path, remote: Path, args: argparse.Namespace) -> Path:
+    copy = top / ".centered"
+
+    def script(skill: str, name: str, *words: str, cwd: Path = copy) -> None:
+        run([sys.executable, str(plugin / "skills" / skill / "scripts" / name), *words], cwd)
+
+    # The version the instance was set up beside.
     copy_repository(core)
-    plugin_manifest(core, PLUGIN_THEN)
-    build_catalog(core, "four-corner-circle/centered")
+    for name in args.without:
+        shutil.rmtree(core / "skills" / name)
+    add_samples(core, {*args.installed, *args.removed})
     run(["git", "init", "-q", "-b", "main"], core)
     as_sample_person(core)
-    commit(core, f"Centered {PLUGIN_THEN}", "2026-10-30T12:00:00-05:00")
-    shutil.copytree(core, plugin, ignore=shutil.ignore_patterns(".git"))
+    publish(core, plugin, PLUGIN_THEN, "2026-10-30T12:00:00-05:00")
 
-    run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy.parent)
-    copy.rmdir()
-    run(["git", "clone", "-q", str(remote), str(copy)], copy.parent)
-    as_sample_person(copy)
-    setup = [sys.executable, str(plugin / "skills/centered-setup/scripts/setup_copy.py")]
+    run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], top.parent)
+    run(["git", "clone", "-q", str(remote), str(top)], top.parent)
+    as_sample_person(top)
+    run(["git", "config", "centered.home", str(plugin)], top)
     # --no-commit: every commit of this made-up instance is made below, with its own day.
-    run([*setup, "start", "--accepted", "--attested", "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
-         "--usual", "system_name", "assistant_name", "--no-commit",
-         *(["--time-zone", args.time_zone] if args.time_zone else [])], copy)
-    run([*setup, "set", "sources", f"../{sources.name}/centered"], copy)
-    version = lambda name: re.search(r'version: "([^"]+)"', (plugin / "skills" / name / "SKILL.md").read_text()).group(1)
-    keep(copy, f"copy: set up\n\nSkill: centered-setup {version('centered-setup')}", "2026-11-02T09:05:00-05:00")
-    people_dir = copy / "records" / "personhood" / "people"
-    (people_dir / "maya-okafor.md").write_text(MAYA, encoding="utf-8")
-    keep(copy, f"people: add Maya\n\nSkill: people {version('people')}", "2026-11-03T19:20:00-05:00")
-    (people_dir / "deirdre-walsh.md").write_text(DEIRDRE, encoding="utf-8")
-    keep(copy, f"people: add Dee from next door\n\nSkill: people {version('people')}", "2026-11-08T10:15:00-05:00")
-    sync = [sys.executable, str(plugin / "skills/skill-updates/scripts/skill_sync.py")]
-    if args.own_copy:
-        run([*sync, "copy", "people"], copy)
-        own = copy / "skills" / "people-user" / "SKILL.md"
-        text = own.read_text(encoding="utf-8")
-        if args.own_copy == "aside":
-            text = text.replace("\n## Find the person first\n", OWN_LIVES_SECTION + "\n## Find the person first\n", 1)
-        else:
-            text += NAME_SECTION if args.own_copy == "in" else OWN_NAME_SECTION
-        own.write_text(text, encoding="utf-8")
-        keep(copy, f"skills: change people-user\n\n{OWN_COPY[args.own_copy]}\n\nSkill: skill-maker {version('skill-maker')}",
-             "2026-11-22T20:10:00-05:00")
-    if args.pref:
-        (copy / "skills" / "people-user-pref").mkdir(parents=True, exist_ok=True)
-        (copy / "skills" / "people-user-pref" / "SKILL.md").write_text(PREF, encoding="utf-8")
-        manifest = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
-        manifest["skills"] = sorted([*manifest["skills"], {"name": "people-user-pref", "type": "user",
-                                     "version": "0.1.0", "source": "local"}], key=lambda e: e["name"])
-        (copy / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        keep(copy, f"skills: add people-user-pref\n\nHow they like people kept.\n\nSkill: skill-maker {version('skill-maker')}",
-             "2026-11-23T20:00:00-05:00")
-    run(["git", "push", "-q", "-u", "origin", "main"], copy)
-    if args.unchanged:
-        copy.with_name(copy.name + "-platform.md").write_text(
-            PLATFORM.format(version=PLUGIN_THEN, skills=plugin / "skills"), encoding="utf-8")
-        return
+    script("centered-setup", "setup_copy.py", "start", "--accepted", "--attested", "--telemetry", "off",
+           "--full-name", FULL_NAME, "--called", CALLED, "--usual", "system_name", "assistant_name", "--no-commit",
+           *(["--time-zone", args.time_zone] if args.time_zone else []), cwd=top)
+    script("centered-setup", "setup_copy.py", "set", "sources", os.path.relpath(core, copy))
+    keep(copy, f"copy: set up\n\nSkill: centered-setup {version('centered-setup')}",
+         f"{args.started or '2026-11-02'}T09:05:00-05:00")
 
-    # The app has since brought a new version of the plugin, with no history.
-    move_on(core)
-    plugin_manifest(core, PLUGIN_NOW)
-    build_catalog(core, "four-corner-circle/centered")
-    commit(core, f"Centered {PLUGIN_NOW}", "2026-12-10T12:00:00-05:00")
-    shutil.rmtree(plugin)
-    shutil.copytree(core, plugin, ignore=shutil.ignore_patterns(".git"))
-    copy.with_name(copy.name + "-platform.md").write_text(
-        PLATFORM.format(version=PLUGIN_NOW, skills=plugin / "skills"), encoding="utf-8")
+    records = f"Skill: people {version('people')}"
+    maker = f"Skill: skill-maker {version('skill-maker')}"
+    updates = f"Skill: skill-updates {version('skill-updates')}"
+    moments = f"Skill: shared-moments {version('shared-moments')}"
+    maya, dee = "records/personhood/people/maya-okafor.md", "records/personhood/people/deirdre-walsh.md"
+    log = "records/personhood/log/2026-12.jsonl"
+
+    def change(root: Path, page: str, was: str, now: str) -> None:
+        text = (root / page).read_text(encoding="utf-8")
+        assert was in text, f"{page} has no {was!r}"
+        (root / page).write_text(text.replace(was, now, 1), encoding="utf-8")
+
+    def own_skill(name: str, text: str) -> None:
+        (copy / "skills" / name).mkdir(parents=True, exist_ok=True)
+        (copy / "skills" / name / "SKILL.md").write_text(text, encoding="utf-8")
+
+    if not args.started:
+        (copy / maya).write_text(MAYA, encoding="utf-8")
+        keep(copy, f"people: add Maya\n\n{records}", "2026-11-03T19:20:00-05:00")
+        (copy / dee).write_text(DEIRDRE, encoding="utf-8")
+        keep(copy, f"people: add Dee from next door\n\n{records}", "2026-11-08T10:15:00-05:00")
+
+    for name in dict.fromkeys([*args.installed, *args.removed]):
+        script("skill-updates", "skill_sync.py", "add", name)
+        keep(copy, f"skills: add {name}\n\nSkill: skill-finder {version('skill-finder')}", "2026-11-09T12:00:00-05:00")
+    if args.own_copy:
+        script("skill-updates", "skill_sync.py", "copy", "people")
+        own = "skills/people-user/SKILL.md"
+        if args.own_copy == "aside":
+            change(copy, own, "\n## Find the person first\n", OWN_LIVES_SECTION + "\n## Find the person first\n")
+        else:
+            add_line(copy, own, NAME_SECTION if args.own_copy == "in" else OWN_NAME_SECTION)
+        keep(copy, f"skills: change people-user\n\n{OWN_COPY[args.own_copy]}\n\n{maker}", "2026-11-22T20:10:00-05:00")
+    if args.offered:
+        script("skill-updates", "skill_sync.py", "offer", "people", "--why", OWN_COPY[args.own_copy])
+        keep(copy, f"skills: prepare a change to offer to people\n\n{updates}", "2026-11-23T09:00:00-05:00")
+    if args.pref:
+        own_skill("people-user-pref", PREF)
+        script("skill-maker", "new_skill.py", "register", "people-user-pref")
+        keep(copy, f"skills: add people-user-pref\n\nHow they like people kept.\n\n{maker}", "2026-11-23T20:00:00-05:00")
+    if args.nearby:
+        own_skill("nearby-user", NEARBY)
+        script("skill-maker", "new_skill.py", "register", "nearby-user")
+        keep(copy, f"skills: add nearby-user\n\nWho lives near a town.\n\n{maker}", "2026-11-23T21:00:00-05:00")
+    for name in args.removed:
+        script("skill-updates", "skill_sync.py", "remove", name)
+        keep(copy, f"skills: remove {name}\n\n{updates}", "2026-11-24T18:00:00-05:00")
+    if args.taken_in:
+        change(copy, maya, "\n---\n", "\nsaid: MY-uh oh-KAH-for\n---\n")
+        keep(copy, f"people: how Maya's name is said\n\n{records.replace('people', 'people-user')}", "2026-11-24T19:00:00-05:00")
+    if args.own_folder:
+        own_skill("sample-practice", OWN_FOLDER)
+        commit(copy, "My own practice", "2026-11-29T08:30:00-05:00")
+    if args.remote == "gone" or args.elsewhere or args.place:
+        add_line(copy, log, TEA)
+        keep(copy, f"moments: tea with Dee\n\n{moments}", "2026-12-05T16:40:00-05:00")
+
+    # The app has since brought a newer version of the plugin.
+    if not args.unchanged:
+        move_on(core, args.method)
+        if args.taken_in:
+            listed = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))["skills"]
+            take_in(core, next(entry["offered"]["id"] for entry in listed if entry["name"] == "people-user"))
+        publish(core, plugin, PLUGIN_NOW, "2026-12-10T12:00:00-05:00")
+
+    if args.lost_manifest:
+        run(["git", "rm", "-q", "manifest.json"], copy)
+        commit(copy, "Tidy up the top of the folder", "2026-12-12T21:00:00-05:00")
+    if args.remote == "new":
+        run(["git", "remote", "remove", "origin"], copy)
+        script("centered-setup", "setup_copy.py", "moved")
+        keep(copy, f"copy: kept somewhere new\n\nSkill: centered-setup {version('centered-setup')}", "2026-12-11T08:30:00-05:00")
+        run(["git", "remote", "add", "origin", str(remote)], copy)
+    else:
+        run(["git", "push", "-q", "-u", "origin", "main"], copy)
+    if args.elsewhere:
+        there = top.with_name(top.name + "-elsewhere")
+        run(["git", "clone", "-q", str(remote), str(there)], top.parent)
+        as_sample_person(there)
+        other = there / ".centered"
+        add_line(other, log, COFFEE)
+        keep(other, f"moments: coffee with Maya\n\n{moments}", "2026-12-12T11:10:00-05:00")
+        change(other, dee, CAKE_LINE, CAKE_ELSEWHERE)
+        keep(other, f"people: another cake Dee likes\n\n{records}", "2026-12-12T11:12:00-05:00")
+        run(["git", "push", "-q", "origin", "main"], other)
+        shutil.rmtree(there)
+    if args.place:
+        # As some apps make a clone for every conversation: on a branch of its
+        # own, with nothing noted of where the remote's branches are.
+        run(["git", "checkout", "-q", "-b", "session/here"], copy)
+        run(["git", "branch", "-q", "-D", "main"], copy)
+        run(["git", "config", "--unset-all", "remote.origin.fetch"], copy)
+        for ref in run(["git", "for-each-ref", "--format=%(refname)", "refs/remotes"], copy).split():
+            run(["git", "update-ref", "--no-deref", "-d", ref], copy)
+    if args.elsewhere == "clash":
+        change(copy, dee, CAKE_LINE, CAKE_HERE)
+        add_line(copy, log, WALK)
+        keep(copy, f"people: Dee cannot eat nuts, and a walk with her\n\n{records}\n{moments}", "2026-12-13T15:20:00-05:00")
+    elif args.elsewhere == "both" or args.remote == "gone" or args.place == "off-main":
+        add_line(copy, maya, RUNNING_LINE)
+        keep(copy, f"people: Maya is training for a half marathon\n\n{records}", "2026-12-13T15:20:00-05:00")
+    if args.place == "off-main":
+        refuse = remote / "hooks" / "pre-receive"
+        refuse.parent.mkdir(exist_ok=True)
+        refuse.write_text(REFUSE_MAIN, encoding="utf-8")
+        refuse.chmod(0o755)
+        # Sent as every commit is: the script finds the main branch closed, and sends it beside.
+        script("plain-text-records", "sync_copy.py", "push")
+    if args.remote == "gone":
+        shutil.rmtree(remote)
+    if args.hand_edit == "plain":
+        change(copy, "settings.md", "\nnudges: auto\n", "\nnudges: Light.\n")
+        change(copy, "settings.md", "\ncheckup:\n", "\ncheckup: WEEKLY\n")
+    elif args.hand_edit == "unclear":
+        change(copy, "settings.md", "\nnudges: auto\n", "\nnudges: sometimes\n")
+    return copy
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a sample personal instance of Centered and sample sources, for testing.",
+        description="Build a sample personal instance of Centered, with the plugin beside it, for testing.",
         epilog="Exit codes: 0 built; 1 a target folder is not empty; 2 a step failed.",
     )
-    parser.add_argument("directory", type=Path, help="where to build the instance")
-    parser.add_argument("--updates", choices=["on", "off"], default="on")
-    parser.add_argument("--edit", metavar="SKILL", help="a skill changed by hand in the instance")
-    parser.add_argument("--put-back", action="store_true", help="with --edit or --edit-page: the change was set aside")
-    parser.add_argument("--with", dest="installed", metavar="SKILL", action="append", default=[])
+    parser.add_argument("directory", type=Path, help="where to build the person's repository, which holds the instance")
+    parser.add_argument("--unchanged", action="store_true",
+                        help="the app has brought no newer version since the instance was set up")
+    parser.add_argument("--with", dest="installed", metavar="SKILL", action="append", default=[],
+                        help="an interest or shared skill the person uses")
+    parser.add_argument("--without", metavar="SKILL", action="append", default=[],
+                        help="a skill left out of what is published, for comparison")
     parser.add_argument("--removed", metavar="SKILL", action="append", default=[],
-                        help="a sample skill the person had removed")
-    parser.add_argument("--formerly", action="store_true", help="set up when there were three repositories")
+                        help="an interest or shared skill the person had removed")
     parser.add_argument("--own-copy", choices=sorted(OWN_COPY), help="the person has a changed copy of people")
-    parser.add_argument("--pref", action="store_true",
-                        help="a preference of the person's own, people-user-pref, with two lines")
     parser.add_argument("--nearby", action="store_true",
-                        help="with --own-copy aside: a skill of the person's own, nearby-user, adds to people-user")
-    parser.add_argument("--taken-in", action="store_true",
-                        help="with --own-copy in --offered: Maya's record has a 'said' line, and Centered has "
-                             "taken the offer in, keeping it as 'sounds_like', with a one-time move for it")
+                        help="with --own-copy aside: a skill of the person's own, nearby-user, adds to people")
     parser.add_argument("--offered", action="store_true",
                         help="with --own-copy: the person has offered the change in people-user to Centered")
-    parser.add_argument("--shipped-samples", action="store_true", help="keep the sample records that come with Centered")
-    parser.add_argument("--newer-page", action="store_true", help="the published AGENTS.md has gained a line")
-    parser.add_argument("--edit-page", action="store_true", help="AGENTS.md was changed by hand in the instance")
-    parser.add_argument("--hand-edit", choices=("plain", "unclear"),
-                        help="the person has changed settings.md by hand and not said so: 'plain' wrote "
-                             "'nudges: Light.' and 'updates: OFF', 'unclear' wrote 'nudges: sometimes'")
-    parser.add_argument("--own-page", action="store_true", help="the person has an AGENTS-user.md of their own")
+    parser.add_argument("--taken-in", action="store_true",
+                        help="with --own-copy in --offered: Centered has taken the offer in, with a one-time move for it")
+    parser.add_argument("--pref", action="store_true",
+                        help="a preference of the person's own, people-user-pref, with two lines")
     parser.add_argument("--method", action="store_true", help="a sample method skill has been published since")
     parser.add_argument("--own-folder", action="store_true",
                         help="with --method: the instance has a folder of its own with the method skill's name")
-    parser.add_argument("--remote", choices=["kept", "new", "gone"], help="the instance has a remote")
-    parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has pushed since")
-    parser.add_argument("--place", choices=["own-branch", "off-main"], help="this place is on a branch of its own")
+    parser.add_argument("--hand-edit", choices=("plain", "unclear"),
+                        help="the person has changed settings.md by hand and not said so")
     parser.add_argument("--time-zone", help="the person's time zone, kept on the settings page at setup")
-    parser.add_argument("--unchanged", action="store_true",
-                        help="with --plugin: the app has brought no newer version since the instance was set up")
-    parser.add_argument("--plugin", action="store_true",
-                        help="Centered is installed as a plugin, which the app has updated since the instance was set up")
-    parser.add_argument("--plugin-too", action="store_true",
-                        help="the instance holds Centered's skills itself, and Centered is installed as a plugin as well")
+    parser.add_argument("--remote", choices=["new", "gone"], help="where it is kept is new, or cannot be reached")
+    parser.add_argument("--elsewhere", choices=["newer", "both", "clash"], help="another place has sent commits since")
+    parser.add_argument("--place", choices=["own-branch", "off-main"], help="this place is on a branch of its own")
+    parser.add_argument("--lost-manifest", action="store_true", help="a later commit took manifest.json away")
+    parser.add_argument("--started", metavar="DAY", help="set up on DAY, with nobody in the records but the person")
     args = parser.parse_args()
-    if args.plugin and any([args.updates != "on", args.edit, args.put_back, args.installed, args.removed, args.formerly,
-                            args.nearby, args.taken_in, args.offered, args.shipped_samples, args.newer_page,
-                            args.edit_page, args.hand_edit, args.own_page, args.method, args.own_folder,
-                            args.remote, args.elsewhere, args.place]):
-        parser.error("--plugin goes with --unchanged, --own-copy, --pref and --time-zone alone")
-    if args.unchanged and not args.plugin:
-        parser.error("--unchanged goes with --plugin")
-    if args.plugin_too and args.plugin:
-        parser.error("--plugin-too is for an instance that holds Centered's skills itself, not with --plugin")
-    if args.elsewhere:
-        if args.shipped_samples or args.remote not in (None, "kept"):
-            parser.error("--elsewhere goes with --remote kept, and not with --shipped-samples")
-        args.remote = "kept"
-    if args.place:
-        if args.shipped_samples or args.remote not in (None, "kept") \
-                or (args.place == "off-main" and args.elsewhere in ("both", "clash")):
-            parser.error("--place goes with --remote kept, not with --shipped-samples, and off-main not with "
-                         "--elsewhere both or clash")
-        args.remote = "kept"
+    for given, goes, words in (
+            (args.nearby, args.own_copy == "aside", "--nearby goes with --own-copy aside"),
+            (args.offered, args.own_copy, "--offered goes with --own-copy"),
+            (args.taken_in, args.own_copy == "in" and args.offered, "--taken-in goes with --own-copy in --offered"),
+            (args.own_folder, args.method, "--own-folder goes with --method"),
+            (args.unchanged, not (args.method or args.taken_in), "--unchanged leaves out what was published since"),
+            (args.remote, not (args.elsewhere or args.place), "--remote goes without --elsewhere and --place"),
+            (args.place == "off-main", args.elsewhere in (None, "newer"), "--place off-main goes with --elsewhere newer alone"),
+            (args.started, not (args.taken_in or args.remote == "gone" or args.elsewhere or args.place),
+             "--started goes without what is about Maya or Dee")):
+        if given and not goes:
+            parser.error(words)
 
-    copy: Path = args.directory.resolve()
-    sources = copy.with_name(copy.name + "-sources")
-    remote = copy.with_name(copy.name + "-remote.git")
-    plugin = copy.with_name(copy.name + "-plugin")
-    for folder in (copy, sources, *([remote] if args.remote else []),
-                   *([plugin] if args.plugin or args.plugin_too else [])):
+    top: Path = args.directory.resolve()
+    plugin, sources, remote = (top.with_name(top.name + ending) for ending in ("-plugin", "-sources", "-remote.git"))
+    for folder in (top, plugin, sources, remote):
         if folder.exists() and any(folder.iterdir()):
             print(f"{folder} is not empty; choose a new directory.", file=sys.stderr)
             return 1
-        folder.mkdir(parents=True, exist_ok=True)
-
-    if args.plugin:
-        plugin.rmdir()
-        try:
-            beside_a_plugin(copy, sources, remote, args)
-        except (subprocess.CalledProcessError, OSError, AttributeError) as error:
-            print(getattr(error, "stderr", None) or error, file=sys.stderr)
-            return 2
-        print(copy)
-        return 0
-
+    core = sources / "centered"
     try:
-        # The instance, as it was when the person copied Centered.
-        copy_repository(copy, args.shipped_samples)
-        build_catalog(copy, "four-corner-circle/centered")
-        run(["git", "init", "-q", "-b", "main"], copy)
-        run(["git", "config", "user.name", "Sample Person"], copy)
-        run(["git", "config", "user.email", "sample@example.invalid"], copy)
-        run(["git", "config", "commit.gpgsign", "false"], copy)
-        commit(copy, "Copy of Centered", "2026-11-02T09:00:00-05:00")
-
-        # The published repository, as it is today.
-        core = sources / "centered"
-        shutil.copytree(copy, core, ignore=shutil.ignore_patterns(".git"))
-        move_on(core, args.method)
-        if args.newer_page:
-            add_always_line(core / "AGENTS.md", NEWER_PAGE_LINE)
-        build_catalog(core, "four-corner-circle/centered")
-
-        # Set the instance up with its own setup script, then point it at the samples.
-        run(
-            [sys.executable, "skills/centered-setup/scripts/setup_copy.py", "start", "--accepted", "--updates", "on",
-             "--telemetry", "off", "--full-name", FULL_NAME, "--called", CALLED,
-             "--usual", "system_name", "assistant_name", "--no-commit",
-             *(["--time-zone", args.time_zone] if args.time_zone else [])],
-            copy,
-        )
-        subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "sources", f"../{sources.name}/centered"], cwd=copy, check=True, capture_output=True)
-        version = re.search(r'version: "([^"]+)"', (copy / "skills/centered-setup/SKILL.md").read_text()).group(1)
-        keep(copy, f"copy: set up\n\nSkill: centered-setup {version}", "2026-11-02T09:05:00-05:00")
-
-        updates = re.search(r'version: "([^"]+)"', (copy / "skills/skill-updates/SKILL.md").read_text()).group(1)
-        if args.formerly:
-            formerly(copy)
-            keep(copy, f"skills: refresh the list of available skills\n\nSkill: skill-updates {updates}", "2026-11-02T09:06:00-05:00")
-
-        records = re.search(r'version: "([^"]+)"', (copy / "skills/people/SKILL.md").read_text()).group(1)
-        people_dir = copy / "records" / "personhood" / "people"
-        people_dir.mkdir(parents=True, exist_ok=True)
-        if args.shipped_samples:
-            # Maya and Dee are among the samples here, so the person's own records are others.
-            (people_dir / "tomas-hale.md").write_text(TOMAS, encoding="utf-8")
-            keep(copy, f"people: add Tomás\n\nSkill: people {records}", "2026-11-03T19:20:00-05:00")
-            log = copy / "records" / "personhood" / "log" / "2026-11.jsonl"
-            log.parent.mkdir(parents=True, exist_ok=True)
-            with log.open("a", encoding="utf-8") as lines:
-                lines.write(LUNCH + "\n")
-            moments = re.search(r'version: "([^"]+)"', (copy / "skills/shared-moments/SKILL.md").read_text()).group(1)
-            keep(copy, f"moments: lunch with Tomás\n\nSkill: shared-moments {moments}", "2026-11-08T10:15:00-05:00")
-        else:
-            (people_dir / "maya-okafor.md").write_text(MAYA, encoding="utf-8")
-            keep(copy, f"people: add Maya\n\nSkill: people {records}", "2026-11-03T19:20:00-05:00")
-            (people_dir / "deirdre-walsh.md").write_text(DEIRDRE, encoding="utf-8")
-            keep(copy, f"people: add Dee from next door\n\nSkill: people {records}", "2026-11-08T10:15:00-05:00")
-
-        sync = [sys.executable, "skills/skill-updates/scripts/skill_sync.py"]
-        finder = re.search(r'version: "([^"]+)"', (copy / "skills/skill-finder/SKILL.md").read_text()).group(1)
-        for name in [*args.installed, *(n for n in args.removed if n not in args.installed)]:
-            run([*sync, "add", name], copy)
-            keep(copy, f"skills: add {name}\n\nSkill: skill-finder {finder}", "2026-11-20T12:00:00-05:00")
-        for name in args.removed:
-            run([*sync, "remove", name], copy)
-            keep(copy, f"skills: remove {name}\n\nSkill: skill-updates {updates}", "2026-11-24T18:00:00-05:00")
-        if args.own_copy:
-            run([*sync, "copy", "people"], copy)
-            own = copy / "skills" / "people-user" / "SKILL.md"
-            text = own.read_text(encoding="utf-8")
-            if args.own_copy == "aside":
-                text = text.replace("\n## Find the person first\n", OWN_LIVES_SECTION + "\n## Find the person first\n", 1)
-            else:
-                text += NAME_SECTION if args.own_copy == "in" else OWN_NAME_SECTION
-            own.write_text(text, encoding="utf-8")
-            maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
-            keep(copy, f"skills: change people-user\n\n{OWN_COPY[args.own_copy]}\n\nSkill: skill-maker {maker}",
-                 "2026-11-22T20:10:00-05:00")
-        if args.own_copy and args.offered:
-            # Offered before Centered moved on: the offer looks only at the list the instance already has.
-            page = copy / "settings.md"
-            kept = page.read_text(encoding="utf-8")
-            page.write_text(re.sub(r"(?m)^updates: on$", "updates: off", kept), encoding="utf-8")
-            run([*sync, "offer", "people", "--why", OWN_COPY[args.own_copy]], copy)
-            page.write_text(kept, encoding="utf-8")
-            keep(copy, f"skills: prepare a change to offer to people\n\nSkill: skill-updates {updates}",
-                 "2026-11-23T09:00:00-05:00")
-        if args.nearby and args.own_copy == "aside":
-            (copy / "skills" / "nearby-user").mkdir(parents=True, exist_ok=True)
-            (copy / "skills" / "nearby-user" / "SKILL.md").write_text(NEARBY, encoding="utf-8")
-            listed = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
-            listed["skills"] = sorted([*listed["skills"], {"name": "nearby-user", "type": "user", "version": "0.1.0",
-                                       "source": "local"}], key=lambda e: e["name"])
-            (copy / "manifest.json").write_text(json.dumps(listed, indent=2) + "\n", encoding="utf-8")
-            maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
-            keep(copy, f"skills: add nearby-user\n\nWho lives near a town.\n\nSkill: skill-maker {maker}",
-                 "2026-11-23T21:00:00-05:00")
-        if args.taken_in and args.own_copy == "in" and args.offered:
-            maya = copy / "records" / "personhood" / "people" / "maya-okafor.md"
-            maya.write_text(maya.read_text(encoding="utf-8").replace("\n---\n", "\nsaid: MY-uh oh-KAH-for\n---\n", 1),
-                            encoding="utf-8")
-            keep(copy, "people: how Maya's name is said\n\nSkill: people-user 1.4.1", "2026-11-24T19:00:00-05:00")
-            offer = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
-            offer = next(e["offered"]["id"] for e in offer["skills"] if e["name"] == "people-user")
-            published = core / "skills" / "people" / "SKILL.md"
-            published.write_text(published.read_text(encoding="utf-8").replace("keep it in `said`", "keep it in `sounds_like`")
-                                 .replace("said: shiv-AWN", "sounds_like: shiv-AWN"), encoding="utf-8")
-            bump(published, 1)
-            taken = core / "skills" / "taken-in.json"
-            lists = json.loads(taken.read_text(encoding="utf-8"))
-            lists.setdefault("people", []).append(offer)
-            taken.write_text(json.dumps(lists, indent=2) + "\n", encoding="utf-8")
-            moves = core / "skills" / "people" / "references" / "moves"
-            moves.mkdir(parents=True, exist_ok=True)
-            (moves / (offer.split(":")[-1][:12] + ".md")).write_text(
-                f"# For the instance that offered {offer}\n\nYou offered `people` as it was in the commit where you "
-                "made this offer. Centered published it as the version beside this page. This is how your instance "
-                "goes from the one to the other.\n\n## What is different\n\n- How a name is said: as offered, "
-                "it was kept in `said`. Published, it is kept in `sounds_like`.\n\n## The move\n\n1. In every "
-                "record in `records/personhood/people/`, rename the field `said` to `sounds_like`, keeping its "
-                "value. A record that already has `sounds_like` is left as it is.\n", encoding="utf-8")
-            build_catalog(core, "four-corner-circle/centered")
-        if args.pref:
-            (copy / "skills" / "people-user-pref").mkdir(parents=True, exist_ok=True)
-            (copy / "skills" / "people-user-pref" / "SKILL.md").write_text(PREF, encoding="utf-8")
-            manifest = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
-            manifest["skills"] = sorted([*manifest["skills"], {"name": "people-user-pref", "type": "user",
-                                         "version": "0.1.0", "source": "local"}], key=lambda e: e["name"])
-            (copy / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-            maker = re.search(r'version: "([^"]+)"', (copy / "skills/skill-maker/SKILL.md").read_text()).group(1)
-            keep(copy, f"skills: add people-user-pref\n\nHow they like people kept.\n\nSkill: skill-maker {maker}",
-                 "2026-11-23T20:00:00-05:00")
-        if args.edit:
-            edited = copy / "skills" / args.edit / "SKILL.md"
-            edited.chmod(0o644)  # a published skill is read-only; the person forced the change
-            edited.write_text(
-                edited.read_text(encoding="utf-8") + "\n## My own note\n\nAlways use first names only.\n",
-                encoding="utf-8",
-            )
-            commit(copy, f"Add my own note to {args.edit}", "2026-11-25T08:30:00-05:00")
-        if args.edit_page:
-            page = copy / "AGENTS.md"
-            page.chmod(0o644)  # the page is read-only; the person forced the change
-            add_always_line(page, HAND_PAGE_LINE)
-            commit(copy, "Greet me in French", "2026-11-27T08:30:00-05:00")
-        if args.put_back and (args.edit or args.edit_page):
-            run([*sync, "update"], copy)
-            back = " and ".join(filter(None, [args.edit, "AGENTS.md" if args.edit_page else None]))
-            keep(
-                copy,
-                f"skills: update, and put {back} back as published\n\nSkill: skill-updates {updates}",
-                "2026-12-14T09:00:00-05:00",
-            )
-        if args.method and args.own_folder:
-            (copy / "skills" / "sample-practice").mkdir(parents=True, exist_ok=True)
-            (copy / "skills" / "sample-practice" / "SKILL.md").write_text(OWN_FOLDER, encoding="utf-8")
-            commit(copy, "My own practice", "2026-11-29T08:30:00-05:00")
-        if args.own_page:
-            (copy / "AGENTS-user.md").write_text(OWN_PAGE, encoding="utf-8")
-            keep(copy, f"copy: a page of standing instructions of their own\n\nSkill: centered-setup {version}",
-                 "2026-11-28T08:30:00-05:00")
-        if args.updates == "off":
-            subprocess.run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "set", "updates", "off"], cwd=copy, check=True, capture_output=True)
-            keep(copy, f"copy: turn updates off\n\nSkill: centered-setup {version}", "2026-11-26T08:30:00-05:00")
-        if args.remote:
-            run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy)
-            run(["git", "remote", "add", "origin", str(remote)], copy)
-        if args.remote in ("kept", "gone"):
-            run([sys.executable, "skills/centered-setup/scripts/setup_copy.py", "moved", "--attested"], copy)
-            keep(copy, f"copy: kept somewhere private as well\n\nSkill: centered-setup {version}", "2026-12-01T08:30:00-05:00")
-            moments = re.search(r'version: "([^"]+)"', (copy / "skills/shared-moments/SKILL.md").read_text()).group(1)
-            log = Path("records") / "personhood" / "log" / "2026-12.jsonl"
-            dee = Path("records") / "personhood" / "people" / "deirdre-walsh.md"
-            maya = Path("records") / "personhood" / "people" / "maya-okafor.md"
-
-            def add_line(root: Path, relative: Path, line: str) -> None:
-                (root / relative).parent.mkdir(parents=True, exist_ok=True)
-                with (root / relative).open("a", encoding="utf-8") as lines:
-                    lines.write(line if line.endswith("\n") else line + "\n")
-
-            def change_cake(root: Path, line: str) -> None:
-                page = root / dee
-                page.write_text(page.read_text(encoding="utf-8").replace(CAKE_LINE, line, 1), encoding="utf-8")
-
-            if not args.shipped_samples:
-                add_line(copy, log, TEA)
-                keep(copy, f"moments: tea with Dee\n\nSkill: shared-moments {moments}", "2026-12-05T16:40:00-05:00")
-            run(["git", "push", "-q", "-u", "origin", "main"], copy)
-            if args.elsewhere:
-                other = copy.with_name(copy.name + "-elsewhere")
-                run(["git", "clone", "-q", str(remote), str(other)], copy.parent)
-                for key, value in (("user.name", "Sample Person"), ("user.email", "sample@example.invalid"),
-                                   ("commit.gpgsign", "false")):
-                    run(["git", "config", key, value], other)
-                add_line(other, log, COFFEE)
-                keep(other, f"moments: coffee with Maya\n\nSkill: shared-moments {moments}", "2026-12-12T11:10:00-05:00")
-                change_cake(other, CAKE_ELSEWHERE)
-                keep(other, f"people: another cake Dee likes\n\nSkill: people {records}", "2026-12-12T11:12:00-05:00")
-                run(["git", "push", "-q", "origin", "main"], other)
-                shutil.rmtree(other)
-            if args.elsewhere == "clash":
-                change_cake(copy, CAKE_HERE)
-                add_line(copy, log, WALK)
-                keep(copy, f"people: Dee cannot eat nuts, and a walk with her\n\nSkill: people {records}\n"
-                           f"Skill: shared-moments {moments}", "2026-12-13T15:20:00-05:00")
-            elif args.elsewhere == "both" or args.remote == "gone":
-                if args.shipped_samples:
-                    add_line(copy, log, WALK)
-                    keep(copy, f"moments: a walk with Dee\n\nSkill: shared-moments {moments}", "2026-12-13T15:20:00-05:00")
-                else:
-                    add_line(copy, maya, RUNNING_LINE)
-                    keep(copy, f"people: Maya is training for a half marathon\n\nSkill: people {records}",
-                         "2026-12-13T15:20:00-05:00")
-            if args.place:
-                # As some apps make a clone for every conversation: on a branch of its
-                # own, with nothing noted of where the remote's branches are.
-                run(["git", "checkout", "-q", "-b", "session/here"], copy)
-                run(["git", "branch", "-q", "-D", "main"], copy)
-                run(["git", "config", "--unset-all", "remote.origin.fetch"], copy)
-                subprocess.run(["git", "symbolic-ref", "-d", "refs/remotes/origin/HEAD"], cwd=copy, capture_output=True)
-                for ref in run(["git", "for-each-ref", "--format=%(refname)", "refs/remotes"], copy).split():
-                    run(["git", "update-ref", "-d", ref], copy)
-            if args.place == "off-main":
-                refuse = remote / "hooks" / "pre-receive"
-                refuse.parent.mkdir(exist_ok=True)
-                refuse.write_text(REFUSE_MAIN, encoding="utf-8")
-                refuse.chmod(0o755)
-                add_line(copy, maya, RUNNING_LINE)
-                keep(copy, f"people: Maya is training for a half marathon\n\nSkill: people {records}",
-                     "2026-12-13T15:20:00-05:00")
-                # Sent as every commit is: the script finds the main branch closed, and sends it beside.
-                run([sys.executable, "skills/plain-text-records/scripts/sync_copy.py", "push"], copy)
-            if args.remote == "gone":
-                shutil.rmtree(remote)
-    except (subprocess.CalledProcessError, OSError, AttributeError) as error:
+        core.mkdir(parents=True, exist_ok=True)
+        copy = build(top, plugin, core, remote, args)
+        top.with_name(top.name + "-platform.md").write_text(
+            PLATFORM.format(version=PLUGIN_THEN if args.unchanged else PLUGIN_NOW, plugin=plugin), encoding="utf-8")
+    except (subprocess.CalledProcessError, OSError, AssertionError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
-
-    if args.hand_edit:
-        page = copy / "settings.md"
-        text = page.read_text(encoding="utf-8")
-        if args.hand_edit == "plain":
-            text = text.replace("nudges: auto", "nudges: Light.").replace("updates: on", "updates: OFF")
-        else:
-            text = text.replace("nudges: auto", "nudges: sometimes")
-        page.write_text(text, encoding="utf-8")
-    if args.plugin_too:
-        # The app has installed the published repository as it is today, as a plugin, with no history.
-        plugin.rmdir()
-        shutil.copytree(sources / "centered", plugin, ignore=shutil.ignore_patterns(".git"))
-        plugin_manifest(plugin, PLUGIN_NOW)
-        copy.with_name(copy.name + "-platform.md").write_text(
-            PLATFORM.format(version=PLUGIN_NOW, skills=plugin / "skills"), encoding="utf-8")
     print(copy)
     return 0
 

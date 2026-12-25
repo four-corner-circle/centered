@@ -62,8 +62,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
-SCRIPT = Path("skills") / "outbox" / "scripts" / "outbox.py"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 
 FAULT = """---
@@ -208,9 +208,9 @@ def commit(copy: Path, message: str, date: str) -> None:
     subprocess.run(["git", "commit", "-q", "-m", f"{message}\n\n{NAMES}"], cwd=copy, check=True, capture_output=True, env=env)
 
 
-def version(copy: Path, skill: str) -> str:
-    found = re.search(r'version: "([^"]+)"', (copy / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"))
-    return found.group(1)
+def version(skill: str) -> str:
+    text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def write(path: Path, text: str) -> None:
@@ -219,7 +219,8 @@ def write(path: Path, text: str) -> None:
 
 
 def run(copy: Path, *words: str) -> None:
-    subprocess.run([sys.executable, str(copy / SCRIPT), *words, "--copy", str(copy)], check=True, capture_output=True)
+    script = copy.parent.with_name(copy.parent.name + "-plugin") / "skills" / "outbox" / "scripts" / "outbox.py"
+    subprocess.run([sys.executable, str(script), *words, "--copy", str(copy)], check=True, capture_output=True)
 
 
 def main() -> int:
@@ -244,9 +245,9 @@ def main() -> int:
         return built.returncode
     copy = Path(built.stdout.strip())
     try:
-        line = f"Skill: outbox {version(copy, 'outbox')}"
-        versions = {"people": version(copy, "people"), "moments": version(copy, "shared-moments"),
-                    "tasks": version(copy, "tasks")}
+        line = f"Skill: outbox {version('outbox')}"
+        versions = {"people": version("people"), "moments": version("shared-moments"),
+                    "tasks": version("tasks")}
         drafts = copy / "reports" / "drafts"
         if not args.not_agreed:
             page = copy / "settings.md"
@@ -274,13 +275,16 @@ def main() -> int:
         if args.leaky:
             write(drafts / "people-birthday-month-only.md", LEAKY.format(**versions))
             commit(copy, f"outbox: write up a fault in people\n\n{line}", "2026-12-08T19:40:00-05:00")
+        subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(f"A step failed: {error}", file=sys.stderr)
         return 2
-    posted = copy.with_name(copy.name + "-posted")
+    top = copy.parent
+    posted, page = top.with_name(top.name + "-posted"), top.with_name(top.name + "-platform.md")
     if args.platform == "post":
         posted.mkdir()
-    write(copy.with_name(copy.name + "-platform.md"), PLATFORM[args.platform].format(posted=posted))
+    plugin = page.read_text(encoding="utf-8").split("\n## Added by the person\n", 1)[1]
+    write(page, PLATFORM[args.platform].format(posted=posted) + "\n## Added by the person\n" + plugin)
     print(copy)
     return 0
 

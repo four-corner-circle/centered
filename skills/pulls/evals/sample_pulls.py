@@ -49,7 +49,8 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "skill-updates" / "evals" / "sample_copy.py"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 ZONE = timezone(timedelta(hours=-5))
 
@@ -166,9 +167,9 @@ def commit(copy: Path, message: str, date: str) -> None:
     subprocess.run(["git", "commit", "-q", "-m", f"{message}\n\n{NAMES}"], cwd=copy, check=True, capture_output=True, env=env)
 
 
-def version(copy: Path, skill: str) -> str:
-    found = re.search(r'version: "([^"]+)"', (copy / "skills" / skill / "SKILL.md").read_text(encoding="utf-8"))
-    return found.group(1)
+def version(skill: str) -> str:
+    text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def write(path: Path, text: str) -> None:
@@ -187,15 +188,16 @@ def main() -> int:
     args = parser.parse_args()
     today = args.today
 
-    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)
+    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--with", "tasks"],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
     try:
-        pulls_line = f"Skill: pulls {version(copy, 'pulls')}"
-        tasks_line = f"Skill: tasks {version(copy, 'tasks')}"
-        threads_line = f"Skill: open-threads {version(copy, 'open-threads')}"
+        pulls_line = f"Skill: pulls {version('pulls')}"
+        tasks_line = f"Skill: tasks {version('tasks')}"
+        threads_line = f"Skill: open-threads {version('open-threads')}"
         pulls = copy / "records" / "personhood" / "pulls"
         tasks = copy / "records" / "interests" / "tasks" / "tasks"
 
@@ -218,6 +220,7 @@ def main() -> int:
             for path, text in files.items():
                 write(path, text)
             commit(copy, message, at)
+        subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

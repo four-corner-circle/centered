@@ -16,13 +16,13 @@ and sports-seasons.
     python3 sample_copy.py DIRECTORY [--history] [--television]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
-instance holding every published skill and two invented people, with a
-stand-in for the published repository beside it.
+instance with two invented people, and the plugin it uses beside it.
 
-    --history     adds a few invented weeks of sport, from late November to
-                  mid December 2026: a team the person follows, games they
-                  watched, a five-a-side side they play for and their
-                  games, a parkrun, games ahead and a season page.
+    --history     the person uses the three sports skills: adds a few
+                  invented weeks of sport, from late November to mid
+                  December 2026: a team the person follows, games they
+                  watched, a five-a-side side they play for and their games,
+                  a parkrun, games ahead and a season page.
     --television  adds a few invented evenings of television, so a test can
                   see that a game is not written there.
 
@@ -112,13 +112,13 @@ def run(args: list[str], cwd: Path, when: str | None = None) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout
 
 
-def version(copy: Path, skill: str) -> str:
-    text = (copy / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+def version(skill: str) -> str:
+    text = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
     return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def commit(copy: Path, message: str, skills: list[str], when: str) -> None:
-    lines = "\n".join(f"Skill: {skill} {version(copy, skill)}" for skill in [*skills, "plain-text-records"])
+    lines = "\n".join(f"Skill: {skill} {version(skill)}" for skill in [*skills, "plain-text-records"])
     run(["git", "add", "-A"], copy)
     run(["git", "commit", "-q", "-m", f"{message}\n\n{lines}"], copy, when=f"{when}T21:30:00{ZONE}")
 
@@ -170,7 +170,9 @@ def main() -> int:
     args = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
+    used = ["television"] * args.television + ["sports", "sports-playing", "sports-seasons"] * args.history
+    built = subprocess.run([sys.executable, str(builder), str(args.directory), *(word for skill in used for word in ("--with", skill))],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
@@ -180,6 +182,7 @@ def main() -> int:
             add_television(copy)
         if args.history:
             add_history(copy)
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

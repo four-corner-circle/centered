@@ -15,15 +15,14 @@
     python3 sample_copy.py DIRECTORY [--plans] [--without plans]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
-instance holding every published skill and two invented people, with a
-stand-in for the published repository beside it.
+instance with two invented people, and the plugin it uses beside it.
 
     --plans     adds ten invented plans, as they stand on 15 December 2026:
                 six still to come, one of them not settled yet; two whose
                 day has passed with nothing said since; one that happened;
                 and one put off with no new day
-    --without   leaves the plans skill out altogether, for comparison: it
-                is taken out of the instance and the stand-in does not offer it
+    --without   leaves the plans skill out altogether, for comparison: the
+                plugin does not carry it. Without this, the person uses plans
 
 Nobody and nothing in it is real.
 
@@ -35,10 +34,8 @@ Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -84,8 +81,9 @@ def commit(copy: Path, message: str, date: str) -> None:
     run(["git", "commit", "-q", "-m", f"{message}\n\n{NAMES_LINE}"], copy, date=date)
 
 
-def version(skill_md: Path) -> str:
-    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+def version(skill: str) -> str:
+    text = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def thing(fields: dict, body: str = "") -> str:
@@ -104,23 +102,6 @@ def thing(fields: dict, body: str = "") -> str:
     return "\n".join(lines) + "\n"
 
 
-def leave_out(copy: Path, names: list[str], date: str) -> None:
-    """Take skills out of the instance and out of what is published, for comparison."""
-    if not names:
-        return
-    source = copy.with_name(copy.name + "-sources") / "centered"
-    for name in names:
-        shutil.rmtree(source / "skills" / name)
-        run([sys.executable, "skills/skill-updates/scripts/skill_sync.py", "remove", name], copy)
-    run(["uv", "run", "--quiet", "scripts/build_catalog.py"], source)
-    kept = copy / "catalogs" / "centered.json"
-    catalog = json.loads(kept.read_text(encoding="utf-8"))
-    catalog["skills"] = [entry for entry in catalog["skills"] if entry["name"] not in names]
-    kept.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    updates = version(copy / "skills" / "skill-updates" / "SKILL.md")
-    commit(copy, f"skills: remove {', '.join(names)}\n\nSkill: skill-updates {updates}", date)
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build a sample personal instance of Centered for testing the plans skill.",
@@ -133,19 +114,19 @@ def main() -> int:
     args = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
+    bare = "plans" in args.without
+    built = subprocess.run([sys.executable, str(builder), str(args.directory), "--without" if bare else "--with", "plans"],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
-    bare = "plans" in args.without
     try:
-        leave_out(copy, ["plans"] if bare else [], "2026-11-20T09:00:00-05:00")
         installed = not bare
         if args.plans:
-            records = version(copy / "skills" / "plain-text-records" / "SKILL.md")
+            records = version("plain-text-records")
             name = "plans" if installed else "everyday-capture"
-            skill_line = f"Skill: {name} {version(copy / 'skills' / name / 'SKILL.md')}"
+            skill_line = f"Skill: {name} {version(name)}"
             folder = copy / "records" / "interests" / "plans" / ("plans" if installed else "")
             folder.mkdir(parents=True, exist_ok=True)
             for plan_id, fields, body, date in sorted(PLANS, key=lambda plan: plan[3]):
@@ -155,6 +136,7 @@ def main() -> int:
                     fields = said
                 (folder / f"{plan_id}.md").write_text(thing(fields, body), encoding="utf-8")
                 commit(copy, f"plans: {fields['name']}\n\n{skill_line}\nSkill: plain-text-records {records}", date)
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

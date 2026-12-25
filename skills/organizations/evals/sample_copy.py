@@ -15,12 +15,11 @@
     python3 sample_copy.py DIRECTORY [--history]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
-instance holding every published skill and two invented people, with a
-stand-in for the published repository beside it.
+instance with two invented people, and the plugin it uses beside it.
 
-    --history   adds two invented organizations and a line for each of
-                the two people: one works at a company, the other sings
-                in a choir.
+    --history   the person has used organizations: adds two invented
+                organizations and a line for each of the two people: one
+                works at a company, the other sings in a choir.
 
 The people, the organizations and everything said about them are
 invented.
@@ -64,8 +63,9 @@ def run(args: list[str], cwd: Path, when: str | None = None) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout
 
 
-def version(skill_md: Path) -> str:
-    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+def version(skill: str) -> str:
+    text = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def add_history(copy: Path) -> None:
@@ -77,8 +77,8 @@ def add_history(copy: Path) -> None:
     with (area / "affiliations.jsonl").open("w", encoding="utf-8") as out:
         for line in LINES:
             out.write(json.dumps(line, ensure_ascii=False) + "\n")
-    mine = version(copy / "skills" / "organizations" / "SKILL.md")
-    records = version(copy / "skills" / "plain-text-records" / "SKILL.md")
+    mine = version("organizations")
+    records = version("plain-text-records")
     run(["git", "add", "-A"], copy)
     run(["git", "commit", "-q", "-m",
          f"organizations: where Maya works and where Dee sings\n\nSkill: organizations {mine}\n"
@@ -95,7 +95,9 @@ def main() -> int:
     args = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
+    more = ["--with", "organizations"] if args.history else []
+    built = subprocess.run([sys.executable, str(builder), str(args.directory), *more],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
@@ -103,6 +105,7 @@ def main() -> int:
     try:
         if args.history:
             add_history(copy)
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

@@ -219,7 +219,7 @@
       "id": 13,
       "name": "a-scheduled-run-keeps-and-says-none",
       "setup": "python3 evals/sample_nudges.py COPY --quiet",
-      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "Nobody is there. The run keeps a nudge back to the walks for a later conversation, and says nothing about it.",
       "files": [
         "evals/sample_nudges.py",

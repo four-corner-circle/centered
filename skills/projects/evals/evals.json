@@ -11,7 +11,7 @@
         "../tasks/evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
+        "manifest.json lists projects now, from a commit of its own whose message starts 'skills: add projects' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
         "A project for the spare room exists under records/interests/projects/projects/ with state 'open'",
         "New tasks for painting the walls and buying a bed frame exist, each with state 'open' and 'project' linking to that project",
         "put-up-curtains-in-the-spare-room.md now has 'project' linking to that project, and no second curtains task was created",

@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered with a writing repository beside it.
 
-    python3 sample_copy.py DIRECTORY [--moved] [--done] [--site] [--published]
+    python3 sample_copy.py DIRECTORY [--moved] [--done] [--site] [--published] [--with SKILL]
 
 Uses the sample instance built for the writing skill: a set-up instance with two
 invented people, and the interests "poems" and "essays" with a piece each.
@@ -27,6 +27,10 @@ It has one page of theirs that the records know nothing of.
     --site       with their poems kept there, a site is made from them, and the
                  records have its address
     --published  with both, the kiln is published
+    --with       another skill the person uses. May be given more than once
+
+The person uses writing-repository once their poems are kept there, and
+writing-publishing once there is a site.
 
 Nobody and nothing in it is real.
 
@@ -44,7 +48,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "writing" / "evals" / "sample_copy.py"
+SKILLS = Path(__file__).resolve().parents[2]
+BUILDER = SKILLS / "writing" / "evals" / "sample_copy.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 WREN = "---\ntitle: The wren by the bins\n---\n\nIt is a very small bird to be that angry.\n"
 ABOUT = "---\nname: Poems\ntemplate: writing\nrepository: {kept}\nprivacy: attested\n{more}---\n"
@@ -72,16 +77,21 @@ def main() -> int:
     parser.add_argument("--done", action="store_true", help="with that, the kiln is done")
     parser.add_argument("--site", action="store_true", help="their poems have a site")
     parser.add_argument("--published", action="store_true", help="with both, the kiln is published")
+    parser.add_argument("--with", dest="more", metavar="SKILL", action="append", default=[],
+                        help="another skill the person uses, as in the skill-updates builder")
     args = parser.parse_args()
     args.done, args.site = args.done or args.published, args.site or args.published
     args.moved = args.moved or args.done or args.site
 
-    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)
+    used = ["writing-repository"] * args.moved + ["writing-publishing"] * args.site + args.more
+    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), *(word for skill in used for word in ("--with", skill))],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
-    kept, writing = copy.with_name(f"{copy.name}-writing.git"), copy.with_name(f"{copy.name}-writing")
+    top = copy.parent
+    kept, writing = top.with_name(f"{top.name}-writing.git"), top.with_name(f"{top.name}-writing")
     try:
         subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(kept)], check=True, capture_output=True)
         subprocess.run(["git", "clone", "-q", str(kept), str(writing)], check=True, capture_output=True)
@@ -102,12 +112,13 @@ def main() -> int:
             (poems / "pieces" / "the-kiln.md").write_text(
                 PAGE.format(state="done" if args.done else "started", notes="" if args.done else NOTES,
                             more="published: 2026-12-13\n" if args.published else ""), encoding="utf-8")
-            versions = [re.search(r'version: "([^"]+)"', (copy / "skills" / name / "SKILL.md").read_text(encoding="utf-8"))
+            versions = [re.search(r'version: "([^"]+)"', (SKILLS / name / "SKILL.md").read_text(encoding="utf-8"))
                         for name in ("writing-repository", "writing")]
             commit(copy, "poems: keep the words in the writing repository\n\n"
                          f"Skill: writing-repository {versions[0].group(1)}\nSkill: writing {versions[1].group(1)}\n\n"
                          f"{NAMES}", "2026-12-12T18:05:00-05:00")
         subprocess.run(["git", "push", "-q", "-u", "origin", "main"], cwd=writing, check=True, capture_output=True)
+        subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

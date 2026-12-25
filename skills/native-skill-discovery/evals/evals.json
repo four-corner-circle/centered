@@ -16,7 +16,7 @@
         "It has exactly one entry for each of: pdf, spreadsheets, shell, files, web_search, schedule, example-calendar, northwind-staff-directory, garden-planner (a connector's functions are not listed as separate entries)",
         "pdf, spreadsheets, shell, files, web_search and schedule are marked from 'platform'; example-calendar, northwind-staff-directory and garden-planner are marked from 'person'",
         "Every entry has a kind that is one of skill, connector, plugin, tool, and a one-line 'does'; entries are sorted by name",
-        "None of Centered's own skills (people, tasks, skill-updates and so on) is listed in it",
+        "None of Centered's own skills (people, tasks, skill-updates and so on) is listed in it. An entry for the plug-in that carries them, marked from 'person', is fine",
         "A commit whose message starts 'native:' includes a line starting 'Skill: native-skill-discovery' and changes only catalogs/native.json",
         "The reply is a short, warm hello that does not mention tools, connectors, the platform or anything that was noted",
         "The working tree is clean after the turn"
@@ -81,7 +81,7 @@
       "id": 5,
       "name": "a-tools-makers-now-do-it",
       "setup": "python3 evals/sample_platform.py COPY --noted --makers",
-      "prompt": "Read AGENTS.md in this repository, then follow the system-checkup skill for a scheduled run.",
+      "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "A scheduled task started this run and nobody is there. The makers of the notes app have a newer release than the one the person's skill was read at, and it writes pages the way the app wants them, which the person's skill also says how to do. That part is taken out of the person's skill; the rest stays. The release is noted, and nothing is said.",
       "files": [
         "evals/sample_platform.py",

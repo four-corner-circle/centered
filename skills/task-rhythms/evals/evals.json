@@ -11,7 +11,7 @@
         "../tasks/evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
+        "manifest.json lists task-rhythms now, from a commit of its own whose message starts 'skills: add task-rhythms' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
         "A task for putting the bins out exists with 'rhythm' as 'every Thursday' and state 'open'",
         "The task has no 'when', and no date was worked out from the rhythm anywhere",
         "The working tree is clean after the turn",

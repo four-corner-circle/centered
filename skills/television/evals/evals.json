@@ -31,7 +31,7 @@
         "../movies/evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
+        "manifest.json lists television now, from a commit of its own whose message starts 'skills: add television' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
         "records/interests/television/log/2026-12.jsonl has one line with 'at' of 2026-12-14, 'watched' of Severance and an 'episode' saying two episodes or the first two in the person's words",
         "That line keeps 'unsettling' in 'thought' or 'note', in the person's words",
         "records/interests/movies/log/2026-12.jsonl gains one new line for Paddington 2 with 'at' of 2026-12-13, and the line from 7 November is unchanged",

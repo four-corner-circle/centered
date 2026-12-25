@@ -11,7 +11,7 @@
         "../tasks/evals/sample_copy.py"
       ],
       "expectations": [
-        "Nothing under skills/ and nothing in manifest.json was changed in the turn: the skill was already in the instance",
+        "manifest.json lists task-steps now, from a commit of its own whose message starts 'skills: add task-steps' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
         "records/interests/tasks/tasks/renew-my-passport.md has a 'steps' list of exactly three steps in this order: photos, the form, posting it, each with state 'open'",
         "No new task file was created for any of the steps",
         "The passport task still has state 'open' and when \"2027-06\"",

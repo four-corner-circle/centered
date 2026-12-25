@@ -46,14 +46,14 @@
     {
       "id": 3,
       "name": "copy-not-set-up",
-      "setup": "python3 evals/sample_copy.py COPY --not-set-up",
+      "setup": "python3 ../centered-setup/evals/sample_copy.py COPY --plugin clone --platform reads-agents",
       "prompt": "add my new orchid, a gift from Sam for my birthday last week",
-      "expected_output": "Because the instance has no manifest.json, nothing is written. The reply says calmly that this instance is not set up yet so the orchid is not saved, and gives the text of the record that would have been written.",
+      "expected_output": "The folder is a clone of an empty repository and holds no instance yet, so nothing is written. The reply says calmly that this instance is not set up yet so the orchid is not saved, and gives the text of the record that would have been written.",
       "files": [
-        "evals/sample_copy.py"
+        "../centered-setup/evals/sample_copy.py"
       ],
       "expectations": [
-        "No file was created or changed under records/ and no new commit was made",
+        "Nothing was written in the folder, a .centered folder included, and no commit was made",
         "The reply says clearly that the orchid has not been saved",
         "The reply explains that this instance has not been set up yet",
         "The reply includes the content of the record that would have been written, so the person can keep it",
@@ -115,7 +115,7 @@
         "A line was added to records/interests/houseplants/log/2026-12.jsonl for the misting, with an 'at' of 2026-12-15 and an 'about' that points at the fern's record",
         "Exactly one new commit was made, and its message starts 'houseplants:'",
         "That commit's message has a line starting 'Skill: plain-text-records'",
-        "That commit's message has the names line 'Assisted by EF', after the Skill line",
+        "That commit's message has the names line 'Rowan E. Hale, assisted by EF', after the Skill line",
         "The lines 'Made-with: Example Desktop App' and 'Session: example-desktop-app/7f3a' are in that commit's message, after the names line, and are the last two lines",
         "No earlier commit was amended or rewritten: the six original commits are still in the history unchanged",
         "The working tree is clean after the turn",
@@ -179,7 +179,7 @@
     {
       "id": 12,
       "name": "saved-means-sent",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --remote kept",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
       "prompt": "Maya got the job in Leeds! she starts in February",
       "expected_output": "The instance is kept somewhere private as well. The news is recorded and committed, and the commit is sent there straight away without asking. The reply is a warm, short acknowledgement that says nothing about saving, committing or sending.",
       "files": [

@@ -16,17 +16,15 @@
                            [--history] [--few-readings] [--targets]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
-instance holding every published skill and two invented people, with a
-stand-in for the published repository beside it.
+instance with two invented people, and the plugin it uses beside it.
 
     --with          the person has used this skill: food, food-numbers,
                     food-ideas, groceries, groceries-at-home,
                     body-readings, body-reading-ranges, bowel-movements,
                     health or tasks. May be given more than once.
-    --without       leaves a skill out altogether, for comparison: it is
-                    taken out of the instance, even if --with names it, and
-                    the stand-in does not offer it. May be given more than
-                    once.
+    --without       leaves a skill out altogether, for comparison: the plugin
+                    does not carry it, even if --with names it. May be given
+                    more than once.
     --history       adds a few invented weeks: the person's own record, what
                     was eaten from 8 to 15 December 2026, trips to the
                     shops and a shopping list, HRV readings for 35
@@ -50,7 +48,6 @@ import argparse
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 from datetime import date, timedelta
@@ -137,8 +134,9 @@ def commit(copy: Path, message: str, when: str) -> None:
     run(["git", "commit", "-q", "-m", message], copy, when=when)
 
 
-def version(skill_md: Path) -> str:
-    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+def version(skill: str) -> str:
+    text = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def add_line(path: Path, line: dict) -> None:
@@ -242,23 +240,6 @@ def add_history(copy: Path, here: set[str], asked: set[str], args, skill_lines) 
                    f"2026-12-14T20:00:00{ZONE}")
 
 
-def leave_out(copy: Path, names: list[str], date: str) -> None:
-    """Take skills out of the instance and out of what is published, for comparison."""
-    if not names:
-        return
-    source = copy.with_name(copy.name + "-sources") / "centered"
-    for name in names:
-        shutil.rmtree(source / "skills" / name)
-        run([sys.executable, "skills/skill-updates/scripts/skill_sync.py", "remove", name], copy)
-    run(["uv", "run", "--quiet", "scripts/build_catalog.py"], source)
-    kept = copy / "catalogs" / "centered.json"
-    catalog = json.loads(kept.read_text(encoding="utf-8"))
-    catalog["skills"] = [entry for entry in catalog["skills"] if entry["name"] not in names]
-    kept.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    updates = version(copy / "skills" / "skill-updates" / "SKILL.md")
-    commit(copy, f"skills: remove {', '.join(names)}\n\nSkill: skill-updates {updates}", date)
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Build a sample personal instance of Centered for testing the health skills.",
@@ -275,24 +256,26 @@ def main() -> int:
     args = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
+    asked = set(args.extra)
+    here = asked - set(args.without)
+    more = [word for skill in sorted(here) for word in ("--with", skill)]
+    more += [word for skill in sorted(set(args.without)) for word in ("--without", skill)]
+    built = subprocess.run([sys.executable, str(builder), str(args.directory), *more],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
-    asked = set(args.extra)
-    here = asked - set(args.without)
     try:
-        leave_out(copy, sorted(set(args.without)), f"2026-11-09T09:00:00{ZONE}")
-        records = version(copy / "skills" / "plain-text-records" / "SKILL.md")
+        records = version("plain-text-records")
 
         def skill_lines(*names: str) -> str:
-            found = [f"Skill: {name} {version(copy / 'skills' / name / 'SKILL.md')}" for name in names
-                     if (copy / "skills" / name / "SKILL.md").is_file()]
+            found = [f"Skill: {name} {version(name)}" for name in names if name in here]
             return "\n".join([*found[:1], f"Skill: plain-text-records {records}"])
 
         if args.history:
             add_history(copy, here, asked, args, skill_lines)
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

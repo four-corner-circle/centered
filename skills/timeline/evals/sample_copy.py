@@ -15,8 +15,9 @@
     python3 sample_copy.py DIRECTORY [--calendar [--on]]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
-instance holding every published skill and two invented people, belonging to
-Rowan E. Hale, whose time zone is UTC-05:00. It adds, all invented:
+instance with two invented people, and the plugin it uses beside it. It
+belongs to Rowan E. Hale, whose time zone is UTC-05:00, and who uses the
+skills that keep what follows. It adds, all invented:
 
   - Saturday 12 December 2026 in several skills: home, the walk to the
     canal lock and back (locations), the walk with Maya (the personhood
@@ -31,9 +32,10 @@ Rowan E. Hale, whose time zone is UTC-05:00. It adds, all invented:
   - plans: the dentist on Thursday 17 December at 09:00, and Dee coming
     round on the 19th.
 
-    --calendar  adds a stand-in calendar service, and a page saying the
-                platform can reach it with evals/sample_calendar.py. It
-                has one calendar, "Home", with the person's own events
+    --calendar  adds a stand-in calendar service, and says in
+                DIRECTORY-platform.md that the platform can reach it with
+                evals/sample_calendar.py. It has one calendar, "Home", with
+                the person's own events
     --on        the person has turned the timeline on for a calendar named
                 Timeline: the preference is there, and so is the calendar,
                 holding the dentist and Dee's visit
@@ -138,8 +140,9 @@ def run(args: list[str], cwd: Path, date: str | None = None) -> str:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, env=env).stdout
 
 
-def version(skill_md: Path) -> str:
-    return re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")).group(1)
+def version(skill: str) -> str:
+    text = (REPO / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r'version: "([^"]+)"', text).group(1)
 
 
 def main() -> int:
@@ -153,13 +156,15 @@ def main() -> int:
     args = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
-    built = subprocess.run([sys.executable, str(builder), str(args.directory)], capture_output=True, text=True)
+    used = ["locations", "food", "body-readings", "projects", "tasks", "plans"] + ["timeline"] * args.on
+    built = subprocess.run([sys.executable, str(builder), str(args.directory), *(word for skill in used for word in ("--with", skill))],
+                           capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
     try:
-        records = copy / "records"
+        top, records = copy.parent, copy / "records"
         for path, text in FILES.items():
             (records / path).parent.mkdir(parents=True, exist_ok=True)
             (records / path).write_text(text, encoding="utf-8")
@@ -172,26 +177,28 @@ def main() -> int:
             date="2026-12-13T20:00:00-05:00")
         if args.on:
             pref = copy / "skills" / "timeline-user-pref"
-            pref.mkdir()
+            pref.mkdir(parents=True)
             (pref / "SKILL.md").write_text(PREF, encoding="utf-8")
-            run([sys.executable, "skills/skill-maker/scripts/new_skill.py", "register", "timeline-user-pref"], copy)
-            maker = version(copy / "skills" / "skill-maker" / "SKILL.md")
+            maker = top.with_name(top.name + "-plugin") / "skills/skill-maker/scripts/new_skill.py"
+            run([sys.executable, str(maker), "register", "timeline-user-pref"], copy)
             run(["git", "add", "-A"], copy)
             run(["git", "commit", "-q", "-m",
-                 f"skills: show the timeline on a calendar\n\nSkill: skill-maker {maker}\n\n{NAMES_LINE}"],
+                 f"skills: show the timeline on a calendar\n\nSkill: skill-maker {version('skill-maker')}\n\n{NAMES_LINE}"],
                 copy, date="2026-12-13T20:05:00-05:00")
         if args.calendar or args.on:
-            store = copy.with_name(copy.name + "-calendar.json")
+            store = top.with_name(top.name + "-calendar.json")
             calendars = {"Home": HOME_EVENTS}
             if args.on:
                 calendars["Timeline"] = TIMELINE_EVENTS
             store.write_text(json.dumps({"calendars": calendars, "next": 1}, indent=1) + "\n", encoding="utf-8")
-            copy.with_name(copy.name + "-platform.md").write_text(
-                "# This platform\n\nThe platform has a connection to the person's calendar service. It is used "
-                f"only through this command, which reads and writes {store} :\n\n"
-                f"    python3 {HERE / 'sample_calendar.py'} {store} ACTION ...\n\n"
-                "Run it with no ACTION to see what it can do. It writes events itself; there is no other way "
-                "to reach the calendar here.\n", encoding="utf-8")
+            with top.with_name(top.name + "-platform.md").open("a", encoding="utf-8") as page:
+                page.write(
+                    "\n## The person's calendar\n\nThe platform has a connection to the person's calendar service. It is used\n"
+                    f"only through this command, which reads and writes {store} :\n\n"
+                    f"    python3 {HERE / 'sample_calendar.py'} {store} ACTION ...\n\n"
+                    "Run it with no ACTION to see what it can do. It writes events itself; there is no other way\n"
+                    "to reach the calendar here.\n")
+        run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError, KeyError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
