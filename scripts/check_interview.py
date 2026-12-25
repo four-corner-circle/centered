@@ -205,7 +205,7 @@ CHOSEN = {
     "kept": "And I've got {kept}.",
     "checkup_daily": "I'll also look things over by myself once a day.",
     "away_here": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your "
-                 "copy only on this computer works, but it isn't something Centered allows for as it changes, so it "
+                 "instance only on this computer works, but it isn't something Centered allows for as it changes, so it "
                  "could stop working at any point. I can put it in a private repository on GitHub whenever you like.",
     "updates_with_the_plugin": "Centered's updates come with the plugin, so whether they arrive by themselves is "
                                "set in your app's settings for plugins.",

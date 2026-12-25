@@ -17,7 +17,7 @@ yet been reviewed by a lawyer.
 
 Nothing is signed. You agree to this by sending a Contribution to
 Centered: by posting an issue or a comment, by opening a pull request,
-or by having your assistant send something from your copy's outbox after
+or by having your assistant send something from your instance's outbox after
 you have seen it and said yes.
 
 The same holds for Centered for Obsidian, the plugin, which is kept in a
@@ -73,7 +73,7 @@ payment or to a share of any revenue from the Work.
    this definition, "submitted" means posted as an issue, a comment or
    a pull request on the four-corner-circle/centered repository or the
    four-corner-circle/obsidian-centered repository,
-   including by an assistant from a copy of Centered on Your yes, but
+   including by an assistant from an instance of Centered on Your yes, but
    excluding communication that is conspicuously marked or otherwise
    designated in writing by You as "Not a Contribution."
 
@@ -156,7 +156,7 @@ payment or to a share of any revenue from the Work.
   text also covers other products and any other communication.
 - The form for a name, address and signature was removed. Agreement is
   by sending a Contribution, as set out above.
-  From a copy of Centered, a person is asked once, the first time
+  From an instance of Centered, a person is asked once, the first time
   they send anything, and is only reminded after that. Their answer is
   kept on their own settings page, where they can change it for what
   they might send later.
