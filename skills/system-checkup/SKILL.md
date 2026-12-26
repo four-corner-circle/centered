@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.29.1"
+  version: "0.29.2"
   centered-type: core
 ---
 
@@ -127,7 +127,7 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 |---|---|---|
 | `uncommitted` | Something was written and never committed, usually a conversation cut short. | Read the diff. Commit what is whole, under its own area, as `plain-text-records` describes. Finish a half-written record only from what is in the file. |
 | `unreadable` | A file or a line does not parse. | Mend the syntax and keep every word. |
-| `no-name` | A record has lost its name. | `git log -p -- <path>` shows what it was called. Put it back. |
+| `no-name` | A record has lost its name. The page about an interest, `about.md` at the top of its folder, needs none. | `git log -p -- <path>` shows what it was called. Put it back. |
 | `bad-state` | A state that is not one of the six set words, in a record or in what the word list says a word of theirs stands for. | Set the word it plainly stands for. If the person's own word was stored, move it to the word list. For `cancelled`, follow [The word a state had before](#the-word-a-state-had-before). |
 | `bad-mark` | An `urgent` or `important` that is not `true` or `false`, or a `next_step` that is not `true`. | Set the value it plainly stands for: `yes` is `true`. Take out a `next_step` that is `false`. If what it stands for cannot be told, hold a question. Its `Fault:` kind is `wrong fields`. |
 | `two-next-steps` | Two tasks still to do in one project, with the same owner, both marked as the next step. | `git log -S next_step -- <both paths>` shows which was marked last. Keep that one and take the mark off the other. Its `Fault:` kind is `wrong fields`. Tell the person nothing. |
@@ -280,7 +280,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.29.1
+Skill: system-checkup 0.29.2
 
 <their full name>, assisted by <your name>
 ```

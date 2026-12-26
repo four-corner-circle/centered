@@ -370,10 +370,12 @@ def main() -> int:
                 fault("unreadable", shown, "the frontmatter does not parse")
                 continue
             name = plain(fields.get("name", ""))
-            if not name:
-                fault("no-name", shown, "the record has no name")
-            else:
+            if name:
                 tables.setdefault(path.parent, {}).setdefault(name.lower(), []).append(shown)
+            elif not (path.name == "about.md" and path.parent.parent == records / "interests"):
+                # The page about an interest needs no name, since its folder has it: most interest skills start
+                # that page with nothing on it but which skill keeps the folder.
+                fault("no-name", shown, "the record has no name")
             for number, line in enumerate(head.splitlines(), start=2):
                 match = re.match(r"^\s*(?:-\s+)?state:\s*(.*)$", line)
                 if match and plain(match.group(1)) not in STATES:
