@@ -2471,15 +2471,127 @@ def beside_other_things(world: World) -> None:
 
 
 def left_out(world: World) -> None:
-    """What a rule of the person's own keeps out of git is said."""
-    place = world.place("a-rule-of-its-own", world.kept("github", "a-rule-of-its-own"))
-    (place.parent / ".gitignore").write_text("settings.md\n", encoding="utf-8")
+    """What a rule of the person's own keeps out of git is said, where it is
+    beside the instance. In the instance, every page it cannot do without is
+    saved all the same."""
+    kept = world.kept("github", "a-rule-of-its-own")
+    place = world.place("a-rule-of-its-own", kept)
+    (place.parent / ".gitignore").write_text("settings.md\n/AGENTS.md\n", encoding="utf-8")
     code, said, err = world.run(SETUP, place, "start", *BESIDE)
-    tracked = set(world.git(place, "ls-files", ok=False).splitlines())
-    expect(code == 0 and said.get("committed") is True and said.get("left_out") == ["settings.md"]
-           and said.get("left_out_why") and "manifest.json" in tracked and "settings.md" not in tracked,
+    held = world.files(kept)
+    expect(code == 0 and said.get("committed") is True and said.get("left_out") == ["../AGENTS.md"]
+           and said.get("left_out_why") and {"manifest.json", "settings.md"} <= held and "../AGENTS.md" not in held,
            f"what a rule of the person's own keeps out of git: setup does not say what it left out: {code} "
            f"{said.get('left_out')} {said.get('commit_problem', '')} {err[:120]}")
+
+
+def every_record_saved(world: World) -> None:
+    """A record is saved whatever it is called, and whatever rules git goes by:
+    the person's own, those of this clone and those of the whole computer.
+    One that git still leaves out is said, by setup and by the checkup."""
+    def faults(place: Path) -> dict[str, list[dict]]:
+        found: dict[str, list[dict]] = {}
+        for fault in world.run(CHECKUP, place)[1].get("faults", []):
+            found.setdefault(fault["check"], []).append(fault)
+        return found
+
+    def put(place: Path, *names: str) -> None:
+        for name in names:
+            (place / name).parent.mkdir(parents=True, exist_ok=True)
+            text = "---\nname: Kept\n---\n\nKept.\n" if name.endswith(".md") else '{"kept": true}\n'
+            (place / name).write_text(text, encoding="utf-8")
+
+    def rules(place: Path, name: str) -> str:
+        """Rules in the three places git reads them from."""
+        theirs = "# Mine\nbuild/\n*-workspace/\n.an-app/\n"
+        (place.parent / ".gitignore").write_text(theirs, encoding="utf-8")
+        (place.parent / ".git" / "info").mkdir(exist_ok=True)
+        (place.parent / ".git" / "info" / "exclude").write_text("tmp/\n", encoding="utf-8")
+        whole = world.base / f"rules-of-the-computer-{name}"
+        whole.write_text("feedback.json\nscratch/\n", encoding="utf-8")
+        world.git(place.parent, "config", "core.excludesFile", str(whole))
+        return theirs
+
+    interests = "records/interests"
+    under = [f"{interests}/shed/build/roof.md", f"{interests}/pottery/glaze-workspace/tests.jsonl",
+             f"{interests}/woodwork/tmp/shelf-plan.md", f"{interests}/pottery/feedback.json",
+             f"{interests}/scratch/projects/maze-game.md"]
+    app = f"{interests}/.an-app/state.json"
+
+    # Records that were there before setup, and one saved after it.
+    kept = world.kept("github", "names-in-the-rules")
+    place = world.place("names-in-the-rules", kept)
+    theirs = rules(place, "one")
+    put(place, *under, app)
+    code, said, err = world.run(SETUP, place, "start", *BESIDE)
+    held = world.files(kept)
+    expect(code == 0 and said.get("committed") is True and ".gitignore" in said.get("wrote", [])
+           and "records_left_out" not in said and "left_out" not in said and {*under, ".gitignore"} <= held,
+           f"records whose names a rule leaves out: not every one was saved and sent: {code} "
+           f"{sorted({*under, '.gitignore'} - held)} {said.get('records_left_out')} {said.get('commit_problem', '')} "
+           f"{err[:120]}")
+    expect("../.gitignore" not in said.get("wrote", []) and app not in held
+           and (place.parent / ".gitignore").read_text(encoding="utf-8") == theirs,
+           "records whose names a rule leaves out: the person's own rules were changed, or an app's file was let through")
+    expect(not faults(place), f"records whose names a rule leaves out: the checkup finds a fault: {faults(place)}")
+    put(place, f"{interests}/shed/build/door.md")
+    world.git(place, "add", "--", f"{interests}/shed/build/door.md", ok=False)
+    expect(world.git(place, "diff", "--cached", "--name-only", "--relative") == f"{interests}/shed/build/door.md",
+           "a record saved after setup, under a name a rule leaves out: git does not take it")
+
+    # An instance set up before its folder said so: the checkup lists each of them, by the rule that does it.
+    kept, place = a_copy(world, "no-rules-of-its-own", None)
+    world.git(place, "rm", "-q", "--ignore-unmatch", "--", ".gitignore")
+    world.git(place, "commit", "-q", "--allow-empty", "-m", "As an older release left it")
+    rules(place, "two")
+    put(place, *under, app)
+    listed = {(fault["path"], fault.get("line"), *fault.get("files", [])) for fault in
+              faults(place).get("ignored-records", [])}
+    whole = str(world.base / "rules-of-the-computer-two")
+    expect(listed == {("../.gitignore", 2, under[0]), ("../.gitignore", 3, under[1]),
+                      ("../.git/info/exclude", 1, under[2]), (whole, 1, under[3]), (whole, 2, under[4])},
+           f"records a rule leaves out: the checkup does not list each with its rule: {sorted(listed)}")
+    code, said, err = world.run(SETUP, place, "let-through")
+    code_again, again, _ = world.run(SETUP, place, "let-through")
+    found = faults(place)
+    expect(code == 0 and said == {"wrote": [".gitignore"]} and code_again == 0 and again == {"wrote": []}
+           and "ignored-records" not in found
+           and set(under) <= {fault["path"] for fault in found.get("uncommitted", [])},
+           f"records a rule leaves out: git does not take them once the instance says so: {code} {said} {again} "
+           f"{found.get('ignored-records')} {err[:120]}")
+
+    # What the instance's own rules cannot bring back in: a rule beside the records, and a repository among them,
+    # with something committed in it or nothing yet.
+    kept = world.kept("github", "a-rule-beside")
+    place = world.place("a-rule-beside", kept)
+    letters, songs = (f"{interests}/{name}" for name in ("letters", "songs"))
+    put(place, f"{interests}/notes/one.md", f"{interests}/pottery/bowl.md", f"{letters}/old.md", f"{songs}/first.md")
+    (place / interests / "notes" / ".gitignore").write_text("*.md\n", encoding="utf-8")
+    for folder in (letters, songs):
+        subprocess.run(["git", "init", "-q", str(place / folder)], env=world.env, check=True, capture_output=True)
+    for words in (["add", "-A"], ["commit", "-q", "-m", "Letters"]):
+        subprocess.run(["git", *words], cwd=place / letters, env=world.env, check=True, capture_output=True)
+    code, said, err = world.run(SETUP, place, "start", *BESIDE)
+    found, held = faults(place), world.files(kept)
+    missing = [fault for check in ("ignored-records", "own-repository") for fault in found.get(check, [])]
+    expect(code == 0 and said.get("committed") is True and f"{interests}/pottery/bowl.md" in held
+           and not {letters, songs} & held,
+           f"a git repository among the records: the others were not saved, or a link to it was: {code} "
+           f"{said.get('commit_problem', '')} {sorted(name for name in held if name.startswith(interests))} {err[:120]}")
+    expect(said.get("records_left_out") == missing and "uncommitted" not in found
+           and [(fault["path"], fault.get("files")) for fault in missing]
+           == [(f"{interests}/notes/.gitignore", [f"{interests}/notes/one.md"]), (letters, None), (songs, None)],
+           f"records that git still does not take: setup and the checkup do not say which: "
+           f"{said.get('records_left_out')} {missing} {found.get('uncommitted')}")
+
+    # An instance that has a link to such a folder already: that is what is said, and not that a file is to be saved.
+    world.git(place, "add", "--", letters)
+    world.git(place, "commit", "-q", "-m", "A link", "--", letters)
+    put(place, f"{letters}/new.md")
+    found = faults(place)
+    expect(letters in {fault["path"] for fault in found.get("own-repository", [])} and "uncommitted" not in found,
+           f"a link to a git repository among the records: the checkup asks for what is in it to be committed, which "
+           f"cannot be done: {found}")
 
 
 def hidden_by_a_rule(world: World) -> None:
@@ -3182,6 +3294,7 @@ def main() -> int:
             only_its_own(world)
             left_out(world)
             hidden_by_a_rule(world)
+            every_record_saved(world)
             pages_at_the_top(world, plain)
             not_sent(world, plain)
             begun_apart(world)
