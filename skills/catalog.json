@@ -282,13 +282,13 @@
     {
       "name": "obsidian",
       "type": "shared",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "description": "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it.",
       "enhances": [
         "writing"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:f1ea3ddaf390de6f5f8ae664ed080d7b0b94e6a71321ecc2d36576de6bde157c"
+      "digest": "sha256:44a262b3d577442a994da531ed99821094e6eaeaa6939339b365e37d61d06812"
     },
     {
       "name": "open-threads",
