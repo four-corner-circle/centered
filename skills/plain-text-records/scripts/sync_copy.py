@@ -95,12 +95,23 @@ Bringing together never rewrites history, and nothing is ever forced.
     and a branch that waited beside it does not put that line's lists
     or choices back to what they were.
 
-Nothing is fetched or sent when the instance was set up with no remote and
-has one now ("look_again"): where the instance lives has changed, and that
-is looked at before anything else. Nothing is merged while files here are
-changed and not committed; they are listed and left alone, and what is
-committed here goes to this place's own branch meanwhile, where the remote
-takes it as it stands.
+An instance is sent only to a place that was looked at. Setup looks before
+the first commit is sent, and "moved" looks whenever that place changes, and
+both have the place noted in this clone's own git folder, where nothing is
+ever committed or sent. Before anything else the remote is compared with
+that note: the address it is fetched from, and each one it sends to. Where
+one of them is not in the note, or the settings page says the instance is
+kept nowhere but this machine and it has a remote, nothing is brought in and
+nothing is sent ("look_again"). The settings page cannot stand in for the
+note: a line of it can be changed by hand. A clone that has no note yet, such
+as one just made, goes by what the place holds: one that has this instance
+already is where it is kept, and is noted, and any other is looked at first.
+Of several remotes, none called origin, the one that was looked at is the one
+it is kept at.
+
+Nothing is merged while files here are changed and not committed; they are
+listed and left alone, and what is committed here goes to this place's own
+branch meanwhile, where the remote takes it as it stands.
 
 A place may be on no branch at all, where an app checked out a commit by
 itself. It is kept in step like any other: what the main branch has is
@@ -114,7 +125,8 @@ say are left out.
     inside           true when the instance's folder is not at the top of the
                      repository it is in: nothing was done, and nothing is,
                      until it is at the top of one of the person's own
-    look_again       true when the instance has gained a remote since setup
+    look_again       true when the instance would be sent somewhere nobody
+                     looked at: nothing was brought in and nothing sent
     reached          false when the remote could not be reached
     branch           the branch this place is on, left out where it is on none
     other_branch     the instance's main branch, when this place is on another:
@@ -179,6 +191,13 @@ from pathlib import Path
 GITHUB = re.compile(r"(?:^|[/@.])github\.com[:/]", re.IGNORECASE)
 # What a new repository may start with, before an instance is kept in it.
 NEW_REPOSITORY = {".gitignore", ".gitattributes", "README", "README.md", "LICENSE", "LICENSE.md", "LICENSE.txt"}
+# GitHub's own hosts: the one its addresses name, and the one it takes ssh on, by another port.
+GITHUB_HOSTS = {"github.com", "www.github.com", "ssh.github.com"}
+# An address with its host said outright, and one as ssh takes it: who signs in, the host, its port, and the path.
+WITH_SCHEME = re.compile(r"(?i)^(?:https?|ssh|git|git\+ssh|ssh\+git)://(?:([^/@]*)@)?(\[[^\]/]*\]|[^/:@]+)(:\d*)?/+(.*)$")
+AS_SSH_TAKES_IT = re.compile(r"^(?:([^/@:]+)@)?([^/:@\\]{2,})():/*(.*)$")
+# Where a clone notes the places its instance may be sent to: a file in its own git folder.
+LOOKED_AT = "centered-looked-at.json"
 # The one folder, at the top of a person's repository, that holds their instance.
 HIDDEN = ".centered"
 NOT_A_COPYS = ("The manifest.json here does not read as a Centered instance's list of skills, so nothing was done. "
@@ -285,6 +304,93 @@ def read_json(data: bytes | None, default):
         return json.loads(data.decode("utf-8")) if data is not None else default
     except (ValueError, UnicodeDecodeError):
         return default
+
+
+def place_of(address: str) -> str:
+    """Where an address leads, so that two of them can be compared. Left out is
+    what can differ from one day to the next and lead to the same place: who
+    signs in there and with what, and the port of an app's own way out
+    through this machine. A name given to ssh stays, since it can lead to
+    another person's folder, unless it is the one every host shares. An
+    address on GitHub is read the same however it is written."""
+    address = address.strip()
+    found = WITH_SCHEME.match(address) or AS_SSH_TAKES_IT.match(address)
+    if not found:
+        return address  # a folder on this machine, or on a drive
+    who, host, port, path = (part or "" for part in found.groups())
+    who, host = who.partition(":")[0], host.lower().rstrip(".")
+    path = re.sub(r"(?i)(?:\.git)?/*$", "", path)
+    if host in GITHUB_HOSTS:
+        return f"github.com/{path.lower()}"
+    if who == "git" or address.lower().startswith("http"):
+        who = ""
+    if host in ("localhost", "127.0.0.1", "[::1]"):
+        port = ""
+    return f"{who}{'@' if who else ''}{host}{port}/{path}"
+
+
+def leads_to(folder: Path, remote: str) -> dict[str, str]:
+    """Every place a remote leads to, each with the address that leads there:
+    first the one it is fetched from, then any other it sends to."""
+    found: dict[str, str] = {}
+    for way in ((), ("--push",)):
+        for address in text(git(folder, "remote", "get-url", "--all", *way, remote, check=False)).splitlines():
+            found.setdefault(place_of(address), address)
+    return found
+
+
+def note_of(folder: Path) -> Path:
+    """The file this clone keeps that note in. Every working folder of the
+    clone shares it, as they share its remotes."""
+    common = Path(text(git(folder, "rev-parse", "--git-common-dir", check=False)) or ".git")
+    return (common if common.is_absolute() else folder / common) / LOOKED_AT
+
+
+def last_look(folder: Path) -> dict:
+    """What this clone has noted of the last look at where its instance is
+    kept: "places", the ones it may be sent to, and "privacy", what setup
+    wrote on the settings page then. Empty where it has no note yet."""
+    try:
+        noted = json.loads(note_of(folder).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return noted if isinstance(noted, dict) and isinstance(noted.get("places"), list) else {}
+
+
+def note_looked_at(folder: Path, places, privacy: str = "") -> None:
+    """Note the places somebody looked at, in place of any noted before. With
+    none, nothing is sent from this clone until one has been looked at."""
+    try:
+        put(note_of(folder), json.dumps({"places": sorted(places), "privacy": privacy}, indent=2) + "\n")
+    except OSError:
+        return  # a git folder that takes no file takes no commit either
+
+
+def looked_at(folder: Path) -> set | None:
+    """The places somebody looked at, or None where this clone has no note yet."""
+    noted = last_look(folder)
+    return {place for place in noted["places"] if isinstance(place, str)} if noted else None
+
+
+def kept_at(folder: Path) -> tuple[str | None, dict[str, str]]:
+    """The remote an instance is kept at, and every place it leads to: origin
+    where there is one, otherwise the one that leads where somebody looked,
+    and otherwise the first by name."""
+    remotes = text(git(folder, "remote", check=False)).split()
+    noted = looked_at(folder) or set()
+    remote = "origin" if "origin" in remotes else max(
+        remotes, key=lambda name: len(noted & set(leads_to(folder, name))), default=None)
+    return remote, leads_to(folder, remote) if remote else {}
+
+
+def to_look_at(copy: Path, places) -> bool:
+    """Whether where an instance leads has to be looked at before anything is
+    sent there: the settings page says it is kept nowhere but this machine,
+    or one of the places is not noted. A clone with no note yet goes by what
+    the place holds, once that is fetched, and can say so of one only."""
+    noted = looked_at(copy)
+    return bool(places) and (read_settings(copy).get("privacy") == "local"
+                             or (len(places) > 1 if noted is None else not set(places) <= noted))
 
 
 def names_line(copy: Path) -> str:
@@ -896,13 +1002,11 @@ def main() -> int:
                                                 capture_output=True, text=True).stdout.strip():
         edited = {"settings_edited": True}
     try:
-        remotes = text(git(copy, "remote")).split()
-        if not remotes:
+        remote, leads = kept_at(copy)
+        if remote is None:
             print(json.dumps({"remote": False, **edited}, indent=2))
             return 0
-        remote = "origin" if "origin" in remotes else remotes[0]
-        settings = read_settings(copy)
-        if settings.get("privacy") == "local":
+        if to_look_at(copy, leads):
             print(json.dumps({"look_again": True, **edited}, indent=2))
             return 0
 
@@ -1097,9 +1201,29 @@ def main() -> int:
                 result["also_from"] = [*result.get("also_from", []), ref[len(tracked("")):]]
             return True
 
+        def holds_it() -> bool:
+            """Whether the remote, once fetched, has this instance already: one of
+            its branches comes after one of this instance's setups. A clone
+            that holds only the latest of the history, which may not join up
+            with what was fetched, fetches the rest before it says no."""
+            def found() -> bool:
+                began = setup_commits()
+                listed = text(git(copy, "for-each-ref", "--format=%(refname)", tracked("").rstrip("/"))).splitlines()
+                return any(began_here(ref, began) for ref in listed if ref != tracked("HEAD"))
+
+            if found():
+                return True
+            if text(git(copy, "rev-parse", "--is-shallow-repository", check=False)) != "true":
+                return False
+            git(copy, "fetch", "--quiet", "--unshallow", remote, f"+refs/heads/*:{tracked('*')}",
+                check=False, timeout=120)
+            return found()
+
         # Whether the remote would not take what is here on its main branch, as it stands.
         refused = False
-        main = known_main() if args.action == "push" else None
+        # In a clone with no note yet, what the place holds is looked at before anything is sent.
+        noted = looked_at(copy) is not None
+        main = known_main() if args.action == "push" and noted else None
         if main and apart(main):
             if send(main):
                 print(json.dumps({**result, **({"other_branch": main} if main != branch else {}), "pushed": True},
@@ -1113,6 +1237,12 @@ def main() -> int:
                    check=False, timeout=60).returncode != 0:
                 result["reached"] = False
                 break
+            if not noted:
+                if not holds_it():
+                    print(json.dumps({"look_again": True, **edited}, indent=2))
+                    return 0
+                note_looked_at(copy, leads)
+                noted = True
             main = find_main()
             if main != branch:
                 result["other_branch"] = main

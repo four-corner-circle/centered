@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.29.3"
+  version: "0.30.0"
   centered-type: core
 ---
 
@@ -77,9 +77,10 @@ python3 ../skill-updates/scripts/skill_sync.py check
 
 If `look` says the instance is no longer private, stop here and follow
 "Looking again" in `centered-setup`. Nothing else matters as much. That
-is a `kind` of `public`, `fork` or `reference`, or one that no longer
-fits the `privacy` in `settings.md`: a remote where the setting says
-`local`, or `unknown` where it does not say `attested`. A `kind` of
+is a `kind` of `public`, `fork` or `reference`, `"looked_at": false`,
+which means that it leads somewhere nobody looked at, or a `kind` that no
+longer fits the `privacy` in `settings.md`: a remote where the setting
+says `local`, or `unknown` where it does not say `attested`. Any other
 `unknown` in an instance whose setting is `attested` is as the person left
 it: go on. For what `check` reports, follow `skill-updates`.
 
@@ -280,7 +281,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.29.3
+Skill: system-checkup 0.30.0
 
 <their full name>, assisted by <your name>
 ```

@@ -91,7 +91,14 @@ Keeping in step (skills/plain-text-records/scripts/sync_copy.py):
   not put down to files that are not committed;
 - never reads git's markers out of a record: each place's version of a
   file is taken from that place's own commit, so that a line of the
-  person's own that looks like a marker stays where it is.
+  person's own that looks like a marker stays where it is;
+- sends nothing to a place nobody looked at, and says so: not where the
+  remote's address was changed, not to a second address it was given to
+  send to, not to a remote added beside the one looked at, and not where
+  a line of the settings page was changed by hand to say that somebody
+  looked. Once somebody has, it sends there. A clone with no note of what
+  was looked at goes by whether the place has the instance already, and an
+  address that only signs in another way is the same address.
 
 Setup goes ahead in a repository that holds other things, from any folder
 in it: it says once that they stay the person's own, makes the instance in its
@@ -250,6 +257,11 @@ class World:
         code, printed, said = self.run(script, folder, action)
         expect(code == 0, f"{folder.parent.name}: keeping in step ({action}) ended with {code}: {said[:160]}")
         return printed
+
+    def looked_at(self, folder: Path) -> None:
+        """The place an instance is kept at was changed: it is looked at, and the person vouches for it."""
+        code, _, said = self.run(SETUP, folder, "moved", "--attested")
+        expect(code == 0, f"{folder.parent.name}: a new place could not be recorded: {code} {said[:160]}")
 
     def kept(self, kind: str, name: str, first: str = "main", says: bool = True) -> Path:
         """Somewhere for an instance to be kept: a repository with nothing in it,
@@ -1349,6 +1361,7 @@ def left_by_git(world: World) -> None:
         world.sync(one, "push")
         thin = world.base / f"thin-{name}-place" / C
         world.git(world.base, "clone", "-q", "--depth", "1", f"file://{kept}", str(thin.parent))
+        world.sync(thin, "pull")
         world.save(thin, "dill", "Dill")
         another_project(world, kept, f"thin-{name}-project")
         there = world.branches(kept)
@@ -1495,6 +1508,112 @@ def where_kept(world: World, plain: Path) -> None:
         world.env.clear()
         world.env.update(usual)
         wrapper.unlink()
+
+
+def looked_at_first(world: World) -> None:
+    """An instance is sent only to a place that was looked at: by setup, by
+    "moved", or, for a clone with no note of either, one that has it already."""
+    def saved(place: Path, name: str, action: str = "push") -> dict:
+        world.save(place, name.lower(), name)
+        return world.sync(place, action)
+
+    def sent(kept: Path, place: Path) -> bool:
+        return world.branches(kept).get("main") == world.git(place, "rev-parse", "HEAD")
+
+    kept, one = a_copy(world, "looked-at")
+    two = world.place("looked-at-two", kept)
+    said = world.sync(two, "pull")
+    note = two.parent / ".git" / "centered-looked-at.json"
+    expect(set(said) == {"branch"} and note.is_file(),
+           f"a new clone of where the instance is kept: it was not taken for that place, without a word: {said}")
+
+    # The address is changed. Nothing goes there until somebody has looked, and it is private or vouched for.
+    other = world.kept("elsewhere", "looked-at-other")
+    world.git(one, "remote", "set-url", "origin", str(other))
+    first, then = saved(one, "Fern"), world.sync(one, "pull")
+    _, found, _ = world.run(SETUP, one, "look")
+    code, _, _ = world.run(SETUP, one, "moved")
+    after = world.sync(one, "push")
+    expect(first == then == after == {"look_again": True} and found.get("looked_at") is False and code == 4
+           and not world.branches(other),
+           f"the address was changed after setup: something was sent there before anyone looked, or nothing said so: "
+           f"{first} {then} looked_at {found.get('looked_at')} moved {code} {after} {sorted(world.branches(other))}")
+    world.looked_at(one)
+    said = world.sync(one, "push")
+    _, found, _ = world.run(SETUP, one, "look")
+    expect(said.get("pushed") is True and sent(other, one) and "looked_at" not in found,
+           f"somebody looked at the new address, and the instance is not sent there: {said} {found.get('looked_at')}")
+
+    # No remote is called origin, and one is added whose name comes first: the one looked at is still the one.
+    world.git(one, "remote", "rename", "origin", "the-server")
+    added = world.kept("elsewhere", "looked-at-added")
+    world.git(one, "remote", "add", "a-backup", str(added))
+    said = saved(one, "Ivy")
+    expect(said.get("pushed") is True and sent(other, one) and not world.branches(added),
+           f"a remote was added beside the one looked at: the instance went there, or no longer goes where it is "
+           f"kept: {said} {sorted(world.branches(added))}")
+
+    # A second address to send to, beside the one looked at.
+    for address in (other, added):
+        world.git(one, "remote", "set-url", "--add", "--push", "the-server", str(address))
+    said = saved(one, "Moss")
+    _, found, _ = world.run(SETUP, one, "look")
+    expect(said == {"look_again": True} and not world.branches(added) and not sent(other, one)
+           and found.get("also_sent_to") == [str(added)] and found.get("looked_at") is False,
+           f"a second address to send to: something was sent before anyone looked at it, or the look does not name "
+           f"it: {said} {found.get('also_sent_to')} {found.get('looked_at')}")
+    world.looked_at(one)
+    said = world.sync(one, "push")
+    expect(said.get("pushed") is True and sent(other, one) and sent(added, one),
+           f"somebody looked at both addresses, and the instance is not sent to both: {said}")
+
+    # A clone with no note, whose address was changed before it was first kept in step: one place that does not
+    # have the instance, and a second address of a remote whose first one does.
+    for name, more in (("looked-at-three", ()), ("looked-at-four", ("--add", "--push"))):
+        place, empty = world.place(name, kept), world.kept("elsewhere", name)
+        world.git(place, "remote", "set-url", *more, "origin", str(empty))
+        if more:
+            world.git(place, "remote", "set-url", *more, "origin", str(kept))
+        said = saved(place, "Sage")
+        expect(said == {"look_again": True} and not world.branches(empty) and not sent(kept, place),
+               f"{name}, a clone with no note of what was looked at: it was sent to a place that did not have the "
+               f"instance: {said} {sorted(world.branches(empty))}")
+
+    # An instance kept nowhere but on this machine, whose privacy line is changed by hand, past the check, to say
+    # that somebody looked. A remote it gains is looked at all the same, in a clone with no note too.
+    for name in ("looked-at-by-hand", "looked-at-by-hand-before"):
+        _, alone = a_copy(world, name)
+        world.git(alone, "remote", "remove", "origin")
+        code, said, _ = world.run(SETUP, alone, "moved")
+        world.git(alone, "commit", "-q", "-am", f"copy: kept somewhere new\n\nSkill: centered-setup\n\n{NAMES}")
+        kept_line = "privacy: local" in world.git(alone, "show", "HEAD:./settings.md").splitlines()
+        page = alone / "settings.md"
+        page.write_text(re.sub(r"(?m)^privacy:.*$", "privacy: attested", page.read_text(encoding="utf-8")), encoding="utf-8")
+        world.git(alone, "commit", "-q", "--no-verify", "-am", f"copy: by hand\n\nSkill: centered-setup\n\n{NAMES}")
+        if name.endswith("-before"):
+            (alone.parent / ".git" / "centered-looked-at.json").unlink()
+        new = world.kept("elsewhere", f"{name}-new")
+        world.git(alone, "remote", "add", "origin", str(new))
+        sent_it = world.sync(alone, "push")
+        expect(code == 0 and said.get("privacy") == "local" and kept_line,
+               f"{name}: what was found when somebody looked did not stay on the settings page once it was committed: "
+               f"{code} {said.get('privacy')}")
+        expect(sent_it == {"look_again": True} and not world.branches(new),
+               f"{name}: a privacy line changed by hand let the instance be sent where nobody looked: {sent_it} "
+               f"{sorted(world.branches(new))}")
+
+    # A place that was looked at, and that anyone can read by now: "moved" refuses, and nothing is sent any more.
+    tool = world.base / "bin" / "gh"
+    as_it_was = tool.read_text(encoding="utf-8")
+    world.git(two, "remote", "set-url", "origin", "https://github.com/made_up/looked-at.git")
+    note.write_text('{"places": ["github.com/made_up/looked-at"], "privacy": "checked"}\n', encoding="utf-8")
+    tool.write_text("#!/bin/sh\necho '{\"private\": false, \"fork\": false}'\n", encoding="utf-8")
+    code, found, _ = world.run(SETUP, two, "moved")
+    tool.write_text(as_it_was, encoding="utf-8")
+    said = saved(two, "Dill")
+    expect(code == 4 and found.get("kind") == "public" and said == {"look_again": True},
+           f"a place that anyone can read by now: the instance would still be sent there: {code} "
+           f"{found.get('kind')} {said}")
 
 
 def set_up_once(world: World) -> None:
@@ -1708,11 +1827,13 @@ def odd_places(world: World) -> None:
     # A place on no branch, sending to a remote with nothing in it that does not say where it starts: main is made.
     bare = world.kept("elsewhere", "odd-nothing-yet", says=False)
     world.git(loose, "remote", "set-url", "origin", str(bare))
+    world.looked_at(loose)
     said = world.sync(loose, "push")
     expect(said.get("pushed") is True and world.branches(bare) == {"main": world.git(loose, "rev-parse", "HEAD")},
            f"a place on no branch, and a remote with nothing in it: main was not made there: {said} "
            f"{sorted(world.branches(bare))}")
     world.git(loose, "remote", "set-url", "origin", str(kept))
+    world.looked_at(loose)
     world.sync(loose, "pull")
 
     # All that the main branch lacks is on another place's own branch: nothing of this place's waits.
@@ -2046,10 +2167,12 @@ def not_sent(world: World, plain: Path) -> None:
     """Setup says so when what it committed could not be sent on."""
     plugin = world.base / "a-plugin-that-cannot-send"
     shutil.copytree(plain, plugin)
-    # It prints something that reads as sent, and ends as a script that failed does.
-    (plugin / INSIDE["sync"]).write_text("import sys\nprint('{\"pushed\": true}')\n"
-                                         "print('this made-up script cannot send', file=sys.stderr)\nsys.exit(2)\n",
-                                         encoding="utf-8")
+    # Run, it prints something that reads as sent, and ends as a script that failed does.
+    script = plugin / INSIDE["sync"]
+    text, runs, _ = script.read_text(encoding="utf-8").partition('if __name__ == "__main__":\n')
+    script.write_text(f"{text}{runs}    print('{{\"pushed\": true}}')\n"
+                      "    print('this made-up script cannot send', file=sys.stderr)\n    sys.exit(2)\n",
+                      encoding="utf-8")
     place = world.place("cannot-send", world.kept("github", "cannot-send"))
     code, said, err = world.run(plugin / INSIDE["setup"], place, "start", *BESIDE)
     expect(code == 0 and said.get("committed") is True and "sent" not in said
@@ -2477,12 +2600,18 @@ def no_name_for_git(base: Path) -> None:
            f"a commit that cannot be made: setup does not say so, or sent something: {said.get('commit_problem')}")
 
 
-def first_send() -> None:
-    """Which branch is sent first to a remote with nothing in it."""
+def sync_script():
+    """The script that keeps an instance in step, loaded for what its own functions answer."""
     spec = importlib.util.spec_from_file_location("centered_sync_copy", SYNC)
     sync = importlib.util.module_from_spec(spec)
     sys.modules["centered_sync_copy"] = sync
     spec.loader.exec_module(sync)
+    return sync
+
+
+def first_send() -> None:
+    """Which branch is sent first to a remote with nothing in it."""
+    sync = sync_script()
     for address in ("https://github.com/made_up/my-harbor.git", "git@github.com:made_up/my-harbor.git",
                     "ssh://git@github.com/made_up/my-harbor"):
         expect(sync.first_branch(address, "session/first") == "main", f"{address}: its first branch is not main")
@@ -2490,6 +2619,26 @@ def first_send() -> None:
                     "https://notgithub.com/made_up/my-harbor.git", "https://github.com.example.invalid/made_up/x.git"):
         expect(sync.first_branch(address, "session/first") == "session/first",
                f"{address}: its first branch is not the one this place is on")
+
+
+def one_place() -> None:
+    """Which addresses lead to the same place, and that nothing that signs in is kept of one."""
+    place_of = sync_script().place_of
+    same = (("https://github.com/made_up/my-harbor.git", "git@github.com:made_up/my-harbor.git",
+             "ssh://git@ssh.github.com:443/Made_Up/My-Harbor/", "https://x-access-token:made-up-key@github.com/made_up/my-harbor"),
+            ("http://way_out@127.0.0.1:41963/git/made_up/my-harbor", "http://way_out@127.0.0.1:50211/git/made_up/my-harbor"),
+            ("https://git.example.invalid/made_up/my-harbor", "git@git.example.invalid:made_up/my-harbor.git",
+             "https://rowan:made-up-key@git.example.invalid/made_up/my-harbor.git"),
+            ("sam@nas.example.invalid:my-harbor.git", "ssh://sam:made-up-key@nas.example.invalid/my-harbor.git"),
+            ("/mnt/a-drive/github.com/made_up/my-harbor.git",), ("rowan@nas.example.invalid:my-harbor.git",),
+            ("https://git.example.invalid:8443/made_up/my-harbor",), ("https://notgithub.com/made_up/my-harbor",),
+            ("https://github.com.example.invalid/made_up/my-harbor",), ("https://github.com/made_up/my-harbour",),
+            ("https://github.com@other.example.invalid/made_up/my-harbor",), ("C:\\backups\\my-harbor.git",))
+    led = [{place_of(address) for address in addresses} for addresses in same]
+    expect(all(len(places) == 1 for places in led) and len(set.union(*led)) == len(same),
+           f"which addresses lead to the same place: {led}")
+    expect(not any("made-up-key" in place for places in led for place in places),
+           f"what signs in is kept with an address: {led}")
 
 
 def one_rule() -> None:
@@ -2566,6 +2715,7 @@ def main() -> int:
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
     args = parser.parse_args()
     first_send()
+    one_place()
     one_rule()
     with tempfile.TemporaryDirectory() as folder:
         base = Path(folder).resolve()
@@ -2592,6 +2742,7 @@ def main() -> int:
             not_a_copy(world)
             other_manifests(world, plain)
             where_kept(world, plain)
+            looked_at_first(world)
             set_up_once(world)
             settings_by_hand(world)
             word_from_before(world)

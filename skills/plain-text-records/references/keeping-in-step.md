@@ -190,10 +190,15 @@ what is here and treat it as `"reached": false`.
 
 ## `look_again`
 
-The instance was set up with no remote and has one now. Where the instance is
-kept has changed, so nothing was fetched or sent. Follow "Looking
-again" in `centered-setup` before anything else. Run the script again
-once the new place is recorded as safe.
+The instance would be sent somewhere nobody looked at, so nothing was
+brought in and nothing sent. The address it is kept at was changed, it was
+given a second place to be sent to, it was set up with no remote and has
+one now, or this is a new clone and the place it leads to does not have
+the instance. Follow "Looking again" in `centered-setup` before anything
+else. Run the script again once the new place is recorded as safe.
+
+Never send it another way meanwhile, such as with a push of your own.
+What is committed here is safe here, and goes once somebody has looked.
 
 ## `inside`
 

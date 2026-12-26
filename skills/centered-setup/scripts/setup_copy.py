@@ -201,8 +201,13 @@ or in the folder itself.
         For an instance that is already set up and is now kept somewhere else:
         it has gained a remote, lost one, or been pushed somewhere new.
         Look again, and if the place is safe for private records, write
-        what was found to "privacy" in settings.md. Refuses, and writes
-        nothing, when it is not safe. Makes no commit.
+        what was found to "privacy" in settings.md, and note the place in
+        this clone's own git folder, for plain-text-records, which sends
+        nothing to a place that is not noted. "start" and "restore" note
+        it too. Refuses, and writes nothing, when it is not safe. Where
+        anyone can read it, or it is Centered's own or a fork of it, the
+        note is emptied, so that nothing is sent from this clone until a
+        look finds the place safe. Makes no commit.
 
     setup_copy.py restore [--attested]
         For an instance that was set up before: put back a lost or damaged
@@ -226,8 +231,8 @@ or in the folder itself.
         way and listed under "mended". A value that cannot be understood
         is put back to what it was and listed under "put_back", with the
         choices there are. "privacy" is not a choice and is always put
-        back. "changed" lists what is now different from the committed
-        page. Makes no commit. Every clone of an instance also runs this by
+        back, unless "moved" or "restore" wrote it. "changed" lists what is
+        now different from the committed page. Makes no commit. Every clone of an instance also runs this by
         itself before each commit that changes the page (--at-commit), so a
         change made by hand never goes into the history unchecked; it then
         prints a line starting "Centered settings:" only when something
@@ -251,10 +256,17 @@ GitHub is asked through the gh command when it is there. When it cannot
 answer, the script tries to read the remote without signing in; a repository
 that anyone can read is public wherever it is kept.
 
+A remote may send to more than one address. Each is looked at, "kind" is of
+the least safe one, "why" names it, and "also_sent_to" lists every one but
+the first, which is "remote".
+
 Its "github" says whether the instance is kept in a repository on GitHub, the one
 place Centered is made and tested for. It is false for an instance with no remote,
 and for one kept anywhere else: those can work, but Centered does not take
 them into account as it changes, so they may stop working at any point.
+
+Its "looked_at" is there only as false: this instance is set up, and would be
+sent somewhere nobody looked at. "Looking again" in the skill is what to do.
 
 "start", "moved" and "restore" go ahead for private, and "moved" and "restore" for
 local-only as well. For unknown they go ahead only with --attested, which records that
@@ -508,6 +520,27 @@ def write_commands(root: Path) -> dict[str, list[str]]:
         return {"written": [], "removed": []}
 
 
+def keeping():
+    """The script plain-text-records fetches and sends with. It is asked which
+    remote an instance is kept at and every place that leads to, so that what
+    is looked at here is what is sent to, and it is told what was looked at."""
+    name = "centered_sync_copy"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(
+            name, SKILLS / "plain-text-records" / "scripts" / "sync_copy.py")
+        sys.modules[name] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules[name])
+    return sys.modules[name]
+
+
+def note_place(root: Path, privacy: str) -> None:
+    """The place this instance is kept was looked at and is safe: note every
+    address it is sent to, and plain-text-records sends to no other. What
+    was found is noted too, for the check of a settings page changed by
+    hand, which puts back a privacy line this script did not write."""
+    keeping().note_looked_at(root.parent, keeping().kept_at(root.parent)[1], privacy)
+
+
 def plugin_entry(source: str) -> dict:
     """The plugin that carries the published skills, as its own manifest
     names it: its name, its version when it gives one, and where it is
@@ -533,6 +566,11 @@ SIGNS_IN = re.compile(r"(?i)^(GIT_|SSH_|GH_|GITHUB_|GCM_|.*(?:TOKEN|PASSWORD|CRE
 GOES_THROUGH = re.compile(r"(?i)^(?:https?|all|ftp|no)_proxy$")
 
 
+def without_sign_in(address: str) -> str:
+    """A web address without who signs in there and with what."""
+    return re.sub(r"(?i)^(https?://)[^/@]*@", r"\1", address)
+
+
 def open_to_all(remote: str) -> bool:
     """True when the remote can be read with no sign-in at all. The reading
     is made with nothing that could sign git in: none of the settings and
@@ -548,7 +586,7 @@ def open_to_all(remote: str) -> bool:
         url = f"https://{scp_like.group(1)}/{scp_like.group(2)}"
     if not url.lower().startswith(("https://", "http://")):
         return False
-    url = re.sub(r"//[^/@]*@", "//", url, count=1)
+    url = without_sign_in(url)
     with tempfile.TemporaryDirectory() as nobody:
         env = {
             **{name: value for name, value in os.environ.items() if not SIGNS_IN.match(name)},
@@ -611,6 +649,28 @@ def classify(remote: str | None, facts: dict | None, readable: bool = False) -> 
     if facts.get("private") is False:
         return "public", "GitHub reports this repository as public."
     return "unknown", "GitHub did not say whether this repository is private."
+
+
+# The kinds of place, the least safe first.
+KINDS = ("reference", "fork", "public", "unknown", "private", "local-only")
+
+
+def look_at(remote: str | None, top: Path, here_only: bool) -> tuple[str, str]:
+    """The kind of place one address leads to, and why: what GitHub says of a
+    repository there, and otherwise whether it can be read without signing in."""
+    facts = None
+    match = on_github(remote)
+    if match and not here_only:
+        code, out = run(["gh", "api", f"repos/{match[0]}/{match[1]}"], top)
+        if code == 0:
+            try:
+                facts = json.loads(out)
+            except json.JSONDecodeError:
+                facts = None
+    readable = False
+    if remote and facts is None and not here_only and not classify(remote, None)[0] == "reference":
+        readable = open_to_all(remote)
+    return classify(remote, facts, readable)
 
 
 def last_committed(root: Path, name: str, wanted=None) -> bytes | None:
@@ -747,28 +807,14 @@ def look(root: Path, here_only: bool = False) -> dict:
     code, _ = run(["git", "rev-parse", "--git-dir"], top)
     is_git = code == 0
     refused = not is_git and git_refuses(top)
-    remote, called = None, "origin"
-    if is_git:
-        code, out = run(["git", "remote", "get-url", "origin"], top)
-        if code != 0:
-            code, names = run(["git", "remote"], top)
-            first = names.splitlines()[0] if code == 0 and names else None
-            code, out = run(["git", "remote", "get-url", first], top) if first else (1, "")
-            called = first or called
-        remote = out if code == 0 and out else None
-    facts = None
-    match = on_github(remote)
-    if match and not here_only:
-        code, out = run(["gh", "api", f"repos/{match[0]}/{match[1]}"], top)
-        if code == 0:
-            try:
-                facts = json.loads(out)
-            except json.JSONDecodeError:
-                facts = None
-    readable = False
-    if remote and facts is None and not here_only and not classify(remote, None)[0] == "reference":
-        readable = open_to_all(remote)
-    kind, why = classify(remote, facts, readable)
+    # Every address the instance is sent to is looked at, and it is no safer than the least safe of them.
+    called, leads = keeping().kept_at(top) if is_git else (None, {})
+    remote, *more = leads.values() or [None]
+    found = {address: look_at(address, top, here_only) for address in (remote, *more)}
+    least = min(found, key=lambda address: KINDS.index(found[address][0]))
+    kind, why = found[least]
+    if more:
+        why = f"{why} That is {without_sign_in(least)}."
     if refused:
         kind, why = "unknown", GIT_REFUSES
     name = remote_name(remote)
@@ -812,12 +858,14 @@ def look(root: Path, here_only: bool = False) -> dict:
         **({"set_up_there": there} if there else {}),
         **({} if accepted is None else {"accepted": accepted}),
         "git": is_git,
-        "remote": remote,
+        "remote": remote and without_sign_in(remote),
+        **({"also_sent_to": [without_sign_in(address) for address in more]} if more else {}),
+        **({"looked_at": False} if set_up and keeping().to_look_at(root, leads) else {}),
         "name": name,
         "renamed": bool(name) and name.lower() != SYSTEM_NAME.lower(),
         "kind": kind,
         "why": why,
-        "github": bool(match),
+        "github": bool(on_github(remote)),
         "time_zone": machine_zone(),
     }
 
@@ -1146,6 +1194,7 @@ def check_settings(root: Path) -> dict:
     """Read settings.md the way a person may have left it. Mend what is
     plainly meant, put back what cannot be understood, and say which."""
     page = root / "settings.md"
+    found = keeping().last_look(root.parent).get("privacy") or None  # what this script last wrote as "privacy"
     # Asked for from the folder the instance's own folder is in, by its name, as last_committed asks. Git reads a
     # bare name from the top of the repository. Before a commit it may also be told which repository it is in,
     # as in a second working folder of one, and it then takes the folder it is run in for that top.
@@ -1161,7 +1210,7 @@ def check_settings(root: Path) -> dict:
                 write_setting(root, name, meant)
         elif name in CHOICES:
             meant = plain(value, CHOICES[name]) if value else ""
-            if name == "privacy" and value != before.get(name, value):
+            if name == "privacy" and value not in (before.get(name, value), found):
                 put_back.append({"name": name, "wrote": value, "why": "not a choice: run the moved action to look again"})
                 write_setting(root, name, before[name])
             elif meant is None or (value == "" and name in ("updates", "telemetry", "nudges")):
@@ -1894,8 +1943,7 @@ def main() -> int:
             print("No set-up instance was found where this folder is kept, so there is nothing to bring here. "
                   "Nothing was changed.", file=sys.stderr)
             return 2
-        names = git(root, "remote")[1].split()
-        ref = f"{'origin' if 'origin' in names else names[0]}/{found['set_up_there']}"
+        ref = f"{keeping().kept_at(root.parent)[0]}/{found['set_up_there']}"
         # Only ever forwards: a folder that holds anything the instance did not begin from is left as it is.
         code, _, err = git(root, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", ref)
         if code != 0 or not all(signs(root)):
@@ -1987,9 +2035,12 @@ def main() -> int:
         return 4
     privacy = privacy_of(found, args.attested)
     if privacy is None:
+        if args.action == "moved" and found["kind"] != "unknown":
+            keeping().note_looked_at(root.parent, ())  # nothing is sent from here until a look finds it safe
         print(json.dumps(found, indent=2))
         print(f"{NOT_SAFE} Nothing was written.", file=sys.stderr)
         return 4
+    found.pop("looked_at", None)  # it has been now
     if args.action == "restore":
         restored = []
         # A list of skills that is gone or damaged is put back as it last was in good order, however far back.
@@ -2007,6 +2058,7 @@ def main() -> int:
         if read_settings(root).get("privacy") != privacy:
             write_setting(root, "privacy", privacy)
             wrote.append("settings.md")
+        note_place(root, privacy)
         commands = write_commands(root)
         wrote += commands["written"] + commands["removed"]
         print(json.dumps({**found, "set_up": True, "privacy": privacy, "restored": restored,
@@ -2016,6 +2068,7 @@ def main() -> int:
         changed = read_settings(root).get("privacy") != privacy or not (root / "settings.md").is_file()
         if changed:
             write_setting(root, "privacy", privacy)
+        note_place(root, privacy)
         print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.md"] if changed else []}, indent=2))
         return 0
 
@@ -2056,6 +2109,7 @@ def main() -> int:
     # own git settings: they are never committed, and never sent anywhere.
     git(root, "config", "--local", "centered.setup.tried", "true" if tried else "false")
     git(root, "config", "--local", "centered.setup.ownrecords", str(own))
+    note_place(root, privacy)
     (root / "records").mkdir(exist_ok=True)
     record = own_record(root)
     if record:
