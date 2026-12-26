@@ -286,8 +286,8 @@ with other people, and its branches are not the instance's to bring
 together. There the script stands aside and sends nothing.
 
 When two places have each saved something, the script merges them in a
-commit of its own and never rewrites history. When both changed the very
-same thing:
+commit of its own, made apart from the files the person has open, and
+never rewrites history. When both changed the very same thing:
 
 | What was changed in both places | What happens |
 |---|---|
@@ -295,7 +295,7 @@ same thing:
 | A record | One version stays as the record. The other is kept at its end, under "Two versions", until the person says which is right. They are told in one sentence. |
 | Anything else of the person's own: a skill or a preference of theirs, or a file beside the instance | The file holds one version, and what the other place had is kept in a file under `set-aside/`, until the person says which is right. |
 | Something one place removed and the other changed | It stays removed. Forgetting wins. |
-| Something one place renamed, or whose folder it renamed | Nothing is removed for that. A record each place renamed its own way is kept under both names, and a record added to a folder the other place renamed is kept in the folder's new place. |
+| Something one place renamed, or whose folder it renamed | It has its new name, with what the other place wrote in it under the old one. A record each place renamed its own way is kept under both names, and a record added to a folder the other place renamed is kept in the folder's new place. |
 | `manifest.json` | Every skill either place lists is kept. |
 | `settings.md`, a list under `catalogs/` | The version on the instance's main branch is taken. |
 

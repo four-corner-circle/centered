@@ -34,6 +34,9 @@ holds all of such a branch, the script removes it from where the instance is
 kept, and `tidied` names it. None of these keys needs anything from
 you.
 
+What became of a record goes by what each place did, commit by commit. One
+that was renamed in one place and added to in the other is one record,
+under its new name, with what was added in it.
 
 When both changed the same lines of one file, the script settles the
 file itself, so that no file is ever left holding conflict markers, and
@@ -119,29 +122,47 @@ place, leave them. `system-checkup` sees to things recorded twice.
 
 ## `stayed_removed`
 
-One place removed a file and the other changed it. It stays removed: a
-person who asked for something to be forgotten must never find it back
-because another place had not heard yet.
+One place removed a file, and the other changed it or gave it another
+name. It stays removed: a person who asked for something to be forgotten
+must never find it back because another place had not heard yet.
 
-Say nothing by yourself. If the person asks after it, or speaks of it as
-something you should know, tell them in one sentence that it was removed
-from another place, and offer to put it back. The earlier version is in
-the history (see [looking-back.md](looking-back.md)).
+See why it went, and what the other place had done to it meanwhile. Where
+that place had renamed it, look by the name it had before as well:
+
+```bash
+git log --full-history --format='--- %s' -p -- records/personhood/people/sam.md
+```
+
+- **It was to go, or nothing says why it went.** Leave it so, and say
+  nothing by yourself. If the person asks after it, or speaks of it as
+  something you should know, tell them in one sentence that it was
+  removed from another place, and offer to put it back.
+- **It went because another record holds it now**: the two were brought
+  together, or it was written again under another name. Put what the
+  other place added into that record, in a commit of its own. Say
+  nothing.
+- **It held two records**, one of them under `## Two versions`, because
+  each place had given a new one the same name, and only one was to go.
+  Give the other a file of its own again. Say nothing.
 
 ## `kept_renamed`
 
 One place renamed a record, or the folder it is in, and the other place
 did something to the same record or folder in the meantime. Nothing was
-removed for that. Each file listed is kept, where the rename left it:
+removed for that. Each file listed is kept:
 
 - A record each place renamed its own way is there under both names.
   They are one record: bring them together under the name that fits
   what the person last said, in a commit of its own, as the skill that
   keeps that record would.
+- A record one place renamed, where the other has one of its own by the
+  new name, is there under its old name too, with what that other place
+  wrote in it. Put that into the renamed one, in the same way.
 - A record one place added to a folder the other renamed is in the
   folder under its new name. That is where it belongs: nothing to do.
-- A file whose name ends in `~` and a branch's name is one a folder took
-  the place of. Read it, and keep what it holds where it now belongs.
+- A file whose name ends in `~` and a word or two of git's is one a
+  folder took the place of. Read it, and keep what it holds where it now
+  belongs.
 
 Say nothing to the person.
 
@@ -169,9 +190,16 @@ sent to that branch meanwhile, and is safe there.
 
 Look at each one with `git diff`. Commit what is a finished change, as
 the skill that would have made it would (one commit per topic, with its
-`Skill:` line). What is plainly broken or half-written is the checkup's
-to mend: follow `system-checkup` for an `uncommitted` fault. Never
-throw a change away to get past this. Then run the script again.
+`Skill:` line). A file that was taken out of the folder by hand is such a
+change: commit that it is gone. What is plainly broken or half-written is
+the checkup's to mend: follow `system-checkup` for an `uncommitted`
+fault. Never throw a change away to get past this. Then run the script
+again.
+
+Where one of them holds git's markers (`<<<<<<<`), something was stopped
+half-way through bringing two places together, and nothing in that file
+is a change to keep. `git merge --abort` puts the instance back as it was
+before, and the script then brings the two together whole.
 
 A path that begins `../` is beside the instance: something of the person's
 own, changed by them or by a tool of theirs and not saved yet. It is
