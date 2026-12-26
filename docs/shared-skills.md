@@ -46,6 +46,12 @@ nightly checkup goes by the same list when it looks for what is new.
 Only the tool's own makers are on it: a skill does not rest on what
 somebody else has built around the tool.
 
+When the makers' skills are not there, a shared skill may offer them, as
+`obsidian` does: once, in one question. The assistant adds them only on
+the person's yes, since a skill is a set of instructions followed with
+their records open. They are never copied into Centered, and never
+come with it unasked.
+
 ## The records are the truth
 
 The person's records are the truth. The tool is a view of them that can

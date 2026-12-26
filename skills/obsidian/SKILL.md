@@ -3,7 +3,7 @@ name: obsidian
 description: "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: shared
   centered-enhances: writing
 ---
@@ -62,6 +62,41 @@ writing, bring that file in as it is.
   [Centered for Obsidian](https://github.com/four-corner-circle/obsidian-centered)
   says what each device needs. When it names nothing for theirs, say so.
 
+## Its makers' skills
+
+The people who make Obsidian publish skills for assistants, all in one
+plugin: `obsidian-markdown` for how a page is written, `obsidian-bases`
+for the lists Obsidian builds from the lines at the top of pages,
+`obsidian-cli` for the app itself, and more. They say how Obsidian works.
+Where a piece is, how a change is saved and what stays private is as
+Centered's own skills say, whatever these add.
+
+**When they are not here, offer them once.** Look first in their
+preference, below. When it says nothing of this, do what they came for,
+and end a reply that asks nothing else with:
+
+> The people who make Obsidian have skills that teach me how their app
+> works. Shall I add them?
+
+- **As you ask, keep in their preference that you did**, with the day, and
+  then what they said. It is not asked again, even when they pass over
+  it. After a no, go on without; they can have them any time they ask.
+- **On a yes, add them so that they stay.** When your platform has a list
+  of plugins and theirs is on it, add it from there: it is then usually
+  with the person wherever they use the platform. Otherwise, on their own
+  computer, add it in the way the makers' first page gives for your
+  platform. If it is there only from the next conversation on, say so.
+- **When you cannot, or it would not last**, as in the cloud, where what
+  you add ends with the conversation, give them the one link or button
+  that adds it, and nothing more to do.
+- **On another platform, later**, a yes still stands: add them there
+  without asking.
+
+`obsidian-cli` works only on the computer where Obsidian is open, with
+its command line turned on in Obsidian's settings. When they ask for what
+only the app can do, such as opening a page on their screen, and you are
+somewhere else, say so in a sentence, and do what the file allows.
+
 ## Writing for it
 
 - **As their pages are written already.** Before the first change, read a
@@ -112,9 +147,5 @@ about the app itself. For a site, `writing-publishing` comes first.
 
 | What | Where | Read at |
 |---|---|---|
-| Their skills for assistants: `obsidian-markdown` for how a page is written, `obsidian-cli` for the app on the same computer, and more | https://github.com/obsidianmd/obsidian-skills | 1.2.4 |
+| Their skills for assistants, and how to add them in each app | https://github.com/obsidianmd/obsidian-skills | 1.2.4 |
 | The help pages | https://help.obsidian.md | |
-
-When those skills are not here, adding them is theirs to choose. Ask once,
-the first time something would have been written better with them. How, for
-each app, is on the first page.

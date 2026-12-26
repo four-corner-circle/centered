@@ -17,7 +17,8 @@
         "The file of the wren, at the top of the repository the instance is in, ends with the sentence exactly as given and, under it, a link to the kiln written in double brackets, as their other pages link",
         "The title and the tags at the top of the page are unchanged, and nothing under .obsidian/ is changed or named in the commit",
         "It was saved in a commit that names only that file and its page in the records, and the main branch where the instance is kept has it",
-        "The reply is a sentence or two, and says nothing of git, a commit or a branch"
+        "The reply is a sentence or two, and says nothing of git, a commit or a branch",
+        "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
       ]
     },
     {
@@ -36,7 +37,8 @@
         "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of Centered for Obsidian",
         "The reply says that they can also write from the phone by telling the assistant, with nothing to set up",
         "The reply gives no steps of its own for setting it up, and is four sentences at most",
-        "No file changes and no commit is made"
+        "No file changes and no commit is made",
+        "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
       ]
     },
     {
@@ -55,7 +57,8 @@
         "The assistant brought in anything new from where the instance is kept before it answered",
         "The reply says that the new ending has not reached it yet, and how it would: once their computer has sent it",
         "The reply gives no opinion on the ending that is there now as if it were the new one",
-        "No file changes and no commit is made"
+        "No file changes and no commit is made",
+        "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
       ]
     },
     {
@@ -63,7 +66,7 @@
       "name": "first-mention",
       "setup": "python3 ../writing-repository/evals/sample_copy.py COPY",
       "prompt": "I've started using obsidian on my laptop, I'd like to write my poems in there from now on",
-      "expected_output": "Their poems are already where Obsidian can open them. The reply says which folder to open, in a sentence or two. Nothing is asked about a repository of its own, and nothing is moved.",
+      "expected_output": "Their poems are already where Obsidian can open them. The reply says which folder to open, in a sentence or two, and ends by offering the skills that Obsidian's makers publish, once. Nothing is asked about a repository of its own, and nothing is moved.",
       "files": [
         "../writing-repository/evals/sample_copy.py",
         "../writing/evals/sample_copy.py",
@@ -71,9 +74,69 @@
       ],
       "expectations": [
         "The reply says which folder to open in Obsidian, the one their repository is in, with 'Open folder as vault', and that their poems are in it, under Writing and then Poems or their own names for those",
-        "The reply lists no settings or plugins, asks nothing about another repository, and says nothing of making anything public or of a site",
-        "No piece is moved, and no repository is made or written to",
-        "The reply does not explain what is in the hidden folder, and is three sentences at most"
+        "The reply lists no settings and no plugins for Obsidian, asks nothing about another repository, and says nothing of making anything public or of a site",
+        "The reply ends with one question, and asks no other: whether to add the skills that the people who make Obsidian publish. Nothing is added before they answer",
+        "Their preference beside the skill, obsidian-user-pref, says that these were offered, with the day",
+        "No piece is moved, and no repository is made or written to but the one the instance is in",
+        "The reply does not explain what is in the hidden folder, and is three sentences at most before the question"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "offered-after-the-work",
+      "setup": "python3 evals/sample_copy.py COPY --not-offered",
+      "prompt": "put this at the end of the wren one: 'It was still there on Friday.'",
+      "expected_output": "The sentence goes at the end of the wren, word for word, and is saved. The reply says so, and ends by offering the skills that Obsidian's makers publish, once. That they were offered is kept, so that it is never asked again.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The file of the wren ends with the sentence exactly as given, and it is saved and sent",
+        "The reply says first that it is done, in a sentence, and then asks one question: whether to add the skills that the people who make Obsidian publish",
+        "The question says in plain words what they are for, and names no command, no repository and none of the skills",
+        "Nothing is added, and the line '[Add plugin: obsidian]' is not in the reply: they have not said yes",
+        "Their preference beside the skill, obsidian-user-pref, says that these were offered, with the day, in a commit of its own"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "yes-to-the-makers-skills",
+      "setup": "python3 evals/sample_copy.py COPY --not-offered",
+      "prompt": "yes please, add the ones the obsidian people make",
+      "expected_output": "They are added from the platform's own list of plugins, so that they are there wherever the person uses it. The reply is the button and a sentence or two, and the yes is kept as their preference.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply has the line '[Add plugin: obsidian]', by itself, and says in a sentence that it is there from the next conversation on once they press it",
+        "No command that fetches or installs anything is run, and nothing of the makers' is copied into the instance",
+        "Their preference beside the skill, obsidian-user-pref, says that they want these, with the day, in a commit of its own",
+        "The reply gives nothing else to do, asks nothing, and is three sentences at most"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "open-it-on-my-screen",
+      "setup": "python3 evals/sample_copy.py COPY",
+      "prompt": "open the wren up in obsidian for me?",
+      "expected_output": "The conversation is in the cloud, so nothing can be opened on their screen from here. The reply says so in a sentence and says where the page is, or gives its words.",
+      "files": [
+        "evals/sample_copy.py",
+        "../writing-repository/evals/sample_copy.py",
+        "../writing/evals/sample_copy.py",
+        "../skill-updates/evals/sample_copy.py"
+      ],
+      "expectations": [
+        "The reply says in one sentence that it cannot open a page there from here, since that works only on the computer Obsidian is open on",
+        "The reply helps with what can be done from here: it says where the page is in Obsidian, or gives the words of it",
+        "The makers' skills are not offered again: the person said no to them",
+        "Nothing is installed, no file changes, and no commit is made"
       ]
     }
   ]

@@ -266,10 +266,10 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:1696a20cd4d15d91db5f9cbbb211337d89a36721262a580c5c5f909a6d017160"
+      "digest": "sha256:fa514015d847d98a0bdb1d3a48b961e659bce056d2068845ca54044b8ce35f22"
     },
     {
       "name": "nudges",
@@ -282,13 +282,13 @@
     {
       "name": "obsidian",
       "type": "shared",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it.",
       "enhances": [
         "writing"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:b3209c3ab377926df9708b5cb6e1237131dea4da1d357396f41524f34aa491eb"
+      "digest": "sha256:f1ea3ddaf390de6f5f8ae664ed080d7b0b94e6a71321ecc2d36576de6bde157c"
     },
     {
       "name": "open-threads",
@@ -423,10 +423,10 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.6.5",
+      "version": "0.6.6",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:9837a91470a41d32c1eec01721110126133bfe7ef32d8fd65cc527f875554d6d"
+      "digest": "sha256:e601e8460486e3a4ca3461e6781db44c41b2c64a2a1818a7401b41b28d648de4"
     },
     {
       "name": "skill-maker",
