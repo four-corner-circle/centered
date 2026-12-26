@@ -464,6 +464,11 @@ plugin's own scripts, so its shape is the shape a real one has now. A
 skill whose tests need more in the records adds that on top, with a
 builder of its own.
 
+The checkup looks over each of these instances, and has to find nothing
+wrong in it. Where a builder puts a fault in on purpose, add the option
+that does so to `FAULTS` in `scripts/check_test_prompts.py`: the checkup
+then has to find one.
+
 Test prompts and their sample files use **invented people and invented data
 only**. Nothing from a real person's records ever goes into a test, in this
 repository or in a pull request.

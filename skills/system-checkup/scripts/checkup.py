@@ -42,7 +42,7 @@ The checks:
                     its next_step is not true
     two-next-steps  two tasks still to do in one project, with the same
                     owner, are both marked as the next step
-    broken-link     a link to a record that is not there
+    broken-link     a link to a record or a kept export that is not there
     same-name       two records in one table have the same name
     not-plain-text  a file under records/ that is not .md, .json or .jsonl
     ignored-records git leaves records/ out of the instance, so a new record is
@@ -106,6 +106,8 @@ from pathlib import Path
 STATES = {"open", "started", "waiting", "paused", "done", "retired"}
 PLAIN = {".md", ".json", ".jsonl"}
 LINK = re.compile(r"(?<![\w/.-])(?:personhood|interests)/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)+")
+# A link to a kept export holds its whole name, as it came: with its ending, and with any spaces or dots.
+KEPT = re.compile(r"(?:personhood|interests)/.+\.jsonl?")
 FIELD = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
 MARKS = {"urgent": {"true", "false"}, "important": {"true", "false"}, "next_step": {"true"}}
 MARK = re.compile(r"^(urgent|important|next_step):(.*)$")
@@ -205,7 +207,7 @@ def read_frontmatter(text: str) -> tuple[dict[str, str] | None, str]:
 
 def links_in(value) -> list[str]:
     if isinstance(value, str):
-        return LINK.findall(value)
+        return [value] if KEPT.fullmatch(value) else LINK.findall(value)
     if isinstance(value, list):
         return [link for item in value for link in links_in(item)]
     if isinstance(value, dict):
@@ -389,7 +391,7 @@ def main() -> int:
 
     for shown, number, link in links:
         target = records / link
-        if not (target.with_suffix(".md").is_file() or target.with_suffix(".jsonl").is_file() or target.is_dir()):
+        if not (target.exists() or any(target.with_suffix(kind).is_file() for kind in PLAIN)):
             fault("broken-link", shown, f"links to {link}, which is not there", number)
 
     for names in tables.values():

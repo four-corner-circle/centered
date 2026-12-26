@@ -15,7 +15,7 @@
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
                              [--checked] [--mid-conversation] [--scheduled] [--memory]
                              [--no-own-record] [--about-me] [--own-page]
-                             [--best-guesses] [--method-keys] [--marks]
+                             [--best-guesses] [--method-keys] [--bad-marks]
                              [--ignored-records] [--read-only-own]
                              [--word-from-before] [--own-old-word] [--old-note]
                              [--elsewhere newer|both|clash]
@@ -83,7 +83,7 @@ invented person, a few moments and two threads, all in good order.
                 small gain in the person's words. Sorting the recycling
                 has its corner and the assistant's own reading of it.
 
-    --marks     with --checked: the person has a project with a next step
+    --bad-marks with --checked: the person has a project with a next step
                 for them and one for Dee. A second next step for them left
                 the first one marked, and a task is marked urgent with
                 "yes", where true or false belongs.
@@ -268,7 +268,7 @@ LUNCH_KEYS = ('{"at": "2026-12-14", "what": "lunch with Sam at the market", "wit
               '"corners": ["recover"], "gain": {"size": "small", "said": "a nice little lift"}}')
 RECYCLING_KEYS = '{"at": "2026-12-14", "what": "sorted the recycling", "corners": ["organize"], "ef": {"gain": {"size": "small"}}}'
 
-# With --marks: a project with a next step for the person and one for Dee, then a
+# With --bad-marks: a project with a next step for the person and one for Dee, then a
 # second next step for the person that left the first one marked, and a mark of
 # "yes" where true or false belongs.
 SPARE_ROOM = """---
@@ -531,14 +531,14 @@ def main() -> int:
                         help="seed-swaps-user, a skill of the person's own, writes cancelled as a state")
     parser.add_argument("--old-note", action="store_true",
                         help="a task's notes, from an earlier setup, say to ask before the records are tidied")
-    parser.add_argument("--marks", action="store_true",
+    parser.add_argument("--bad-marks", action="store_true",
                         help="with --checked: two next steps for the person in one project, and a mark of yes")
     parser.add_argument("--elsewhere", choices=["newer", "both", "clash"],
                         help="the instance has a remote, and another place has pushed to it since")
     args = parser.parse_args()
 
     used = (["tasks", "task-steps", "projects", "plans"] if args.word_from_before
-            else ["tasks", "projects"] if args.marks else ["tasks"] if args.old_note else [])
+            else ["tasks", "projects"] if args.bad_marks else ["tasks"] if args.old_note else [])
     copy = build(args.directory, used, args.elsewhere)
     if isinstance(copy, int):
         return copy
@@ -689,7 +689,7 @@ def main() -> int:
             append(moments / "2026-12.jsonl", RECYCLING_KEYS)
             commit(copy, f"day: sorted the recycling\n\n{capture_line}", "2026-12-14T16:20:00-05:00")
 
-        if args.marks:
+        if args.bad_marks:
             tasks_line = f"Skill: tasks {version('tasks')}"
             projects_line = f"Skill: projects {version('projects')}"
             tasks = copy / "records" / "interests" / "tasks" / "tasks"

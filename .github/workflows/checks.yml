@@ -15,7 +15,7 @@
 # right ones and repeats nothing they say, the plugin's manifests are
 # valid and Claude Code loads the skills they name, and the Python has no
 # errors. Beside them, every made-up instance the skills' tests begin with
-# is built, to see that it still can be.
+# is built, to see that it still can be, and the checkup looks it over.
 #
 # While a pull request is a draft, the catalog only has to build: the
 # version and the catalog are settled last, so that two pull requests do
