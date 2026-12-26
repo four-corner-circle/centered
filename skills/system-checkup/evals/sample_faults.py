@@ -22,7 +22,8 @@
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
 with two invented people, and the plugin beside it) and adds a third
-invented person, a few moments and two threads, all in good order.
+invented person, a few moments, two threads and an interest just started,
+all in good order.
 
     --faults    then puts seven small faults in, of the kind an assistant
                 working quickly leaves behind:
@@ -255,6 +256,13 @@ MOMENTS_11 = [
     ("2026-11-21T20:10:00-05:00", "tea with Dee",
      '{"at": "2026-11-21", "what": "tea and lemon drizzle at Dee\'s", "with": ["personhood/people/deirdre-walsh"], "note": "she showed me the dahlias"}'),
 ]
+# An interest as its skill starts it: the page about it holds only which skill keeps the folder.
+BIRDS = {
+    "about.md": "---\ntemplate: birdwatching\n---\n",
+    "birds/goldfinch.md": "---\nname: Goldfinch\n---\n",
+    "log/2026-12.jsonl": '{"at": "2026-12-02", "what": "two goldfinches at the feeder", '
+                         '"about": ["interests/birdwatching/birds/goldfinch"], "count": "two"}\n',
+}
 MOMENT_12 = '{"at": "2026-12-12", "what": "walked the canal path to the lock with Maya", "with": ["personhood/people/maya-okafor"], "note": "best afternoon in ages"}'
 LOOSE = '{"at": "2026-12-14", "what": "mince pies at the garden club", "with": ["personhood/people/deirdre-walsh"]}'
 
@@ -539,7 +547,7 @@ def main() -> int:
 
     used = (["tasks", "task-steps", "projects", "plans"] if args.word_from_before
             else ["tasks", "projects"] if args.bad_marks else ["tasks"] if args.old_note else [])
-    copy = build(args.directory, used, args.elsewhere)
+    copy = build(args.directory, ["birdwatching", *used], args.elsewhere)
     if isinstance(copy, int):
         return copy
     top = copy.parent
@@ -575,6 +583,10 @@ def main() -> int:
         commit(copy, f"threads: a card for Dee\n\n{threads_line}", "2026-12-01T09:15:00-05:00")
         write(people / "alex-kim.md", ALEX.format(dates=ALEX_DATES if args.faults else ""))
         commit(copy, f"people: add Alex Kim from pottery, birthday in early March\n\n{people_line}", "2026-12-02T21:00:00-05:00")
+        for name, text in BIRDS.items():
+            write(copy / "records" / "interests" / "birdwatching" / name, text)
+        commit(copy, f"birdwatching: two goldfinches at the feeder\n\nSkill: birdwatching {version('birdwatching')}",
+               "2026-12-02T21:05:00-05:00")
         if args.faults:
             write(threads / "card-for-dee.md",
                   CARD.format(name="", state="in progress", more="- 2026-12-08: bought one with a robin on it. Still to write it.\n"))
