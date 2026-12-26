@@ -94,8 +94,9 @@ jobs:
           SPEC: https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/3d00b03add3144cf21697ece5b233cb2af41d886/schemas/1.1.0
         run: |
           mkdir -p "$RUNNER_TEMP/schemas"
+          # GitHub now and then refuses a download that is there, so each is tried up to six times, for about half a minute.
           for name in plugin hooks; do
-            curl --fail --silent --show-error --location --output "$RUNNER_TEMP/schemas/$name.schema.json" "$SPEC/$name.schema.json"
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --output "$RUNNER_TEMP/schemas/$name.schema.json" "$SPEC/$name.schema.json"
           done
           "$RUNNER_TEMP/tools/bin/python" scripts/check_plugin.py --schemas "$RUNNER_TEMP/schemas" --github
       - name: Claude Code installs the plugin and loads the skills it names
