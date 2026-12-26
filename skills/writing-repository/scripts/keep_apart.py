@@ -261,7 +261,7 @@ def bring_in(top: Path, names: str, told: dict[str, str]) -> tuple[str | None, s
                       f"Bring in what was saved from another place\n\n{names}", "FETCH_HEAD", told=told)
             if got.returncode == 0:
                 break
-            both = git(top, "diff", "--name-only", "--diff-filter=U").stdout.splitlines()
+            both = [name for name in git(top, "diff", "--name-only", "-z", "--diff-filter=U").stdout.split("\0") if name]
             git(top, "merge", "--abort")
     if got.returncode != 0:
         return remote, said.group(1), {"waits": (got.stderr or got.stdout).strip()}

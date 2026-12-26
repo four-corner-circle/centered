@@ -175,7 +175,7 @@ def find_copy(start: Path) -> Path | None:
 
 
 def git(copy: Path, *args: str) -> str:
-    done = subprocess.run(["git", *args], cwd=copy, capture_output=True, text=True)
+    done = subprocess.run(["git", *args], cwd=copy, capture_output=True, encoding="utf-8", errors="replace")
     return done.stdout if done.returncode == 0 else ""
 
 
@@ -254,9 +254,15 @@ def main() -> int:
     # to save. Git says where the instance's folder is, and names every file from
     # the repository's top.
     prefix = git(copy, "rev-parse", "--show-prefix").strip()
-    for line in git(copy, "status", "--porcelain", "--untracked-files=all", "--", ".").splitlines():
-        name = line[3:].strip().strip('"')
-        name = name[len(prefix):] if prefix and name.startswith(prefix) else name
+    earlier = False
+    for entry in git(copy, "status", "--porcelain", "-z", "--untracked-files=all", "--", ".").split("\0"):
+        # Asked this way, git gives each name as it is, spaces and accents included, and after a renamed file the
+        # name it had before, which is not one more file.
+        if earlier or len(entry) <= 3:
+            earlier = False
+            continue
+        earlier = bool(set(entry[:2]) & set("RC"))
+        name = entry[3:].removeprefix(prefix)
         fault("uncommitted", name, "changed or added, and never committed")
         if (copy / name).is_file():
             faults[-1]["minutes"] = max(0, int((time.time() - (copy / name).stat().st_mtime) // 60))
@@ -370,10 +376,12 @@ def main() -> int:
                 fault("unreadable", shown, "the frontmatter does not parse")
                 continue
             name = plain(fields.get("name", ""))
-            if not name:
-                fault("no-name", shown, "the record has no name")
-            else:
+            if name:
                 tables.setdefault(path.parent, {}).setdefault(name.lower(), []).append(shown)
+            elif not (path.name == "about.md" and path.parent.parent == records / "interests"):
+                # The page about an interest needs no name, since its folder has it: most interest skills start
+                # that page with nothing on it but which skill keeps the folder.
+                fault("no-name", shown, "the record has no name")
             for number, line in enumerate(head.splitlines(), start=2):
                 match = re.match(r"^\s*(?:-\s+)?state:\s*(.*)$", line)
                 if match and plain(match.group(1)) not in STATES:
