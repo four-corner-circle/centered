@@ -3,7 +3,7 @@ name: native-skill-discovery
 description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.3"
+  version: "0.2.4"
   centered-type: core
 ---
 
@@ -96,7 +96,7 @@ Commit the note by itself:
 ```
 native: a calendar connector appeared
 
-Skill: native-skill-discovery 0.2.3
+Skill: native-skill-discovery 0.2.4
 
 <their full name>, assisted by <your name>
 ```
@@ -176,7 +176,7 @@ by itself each night looks for this.
 
 | What you found | What to do |
 |---|---|
-| It would have to be added here first | Keep one question, as `system-checkup` describes, for when that tool next comes up: what it would do for them, in a few words. Adding it is theirs to choose, and until they do, nothing else changes. |
+| It would have to be added here first | Keep one question, as `system-checkup` describes, for when that tool next comes up: what it would do for them, in a few words. Adding it is theirs to choose, and until they do, nothing else changes. When the skill for that tool says to offer it, as `obsidian` does, keep none: that skill asks, once. |
 | It is here, and does what a skill of the person's own does, or part of it | Cut theirs down to the rest, or put it away when nothing is left, as `system-checkup` says under "The person's own skills against Centered". |
 | It is here, and does part of what a published skill does | Use it for that part. Centered cuts its own skill down, and that comes by update. |
 
