@@ -13,6 +13,7 @@ The everyday results are in the skill itself, under "Keeping in step".
 - [`took_remote`](#took_remote)
 - [`uncommitted`](#uncommitted)
 - [`look_again`](#look_again)
+- [`another_there`](#another_there)
 - [`inside`](#inside)
 - [`waiting_for_main`](#waiting_for_main)
 - [`"pushed": false`](#pushed-false)
@@ -34,6 +35,9 @@ holds all of such a branch, the script removes it from where the instance is
 kept, and `tidied` names it. None of these keys needs anything from
 you.
 
+What became of a record goes by what each place did, commit by commit. One
+that was renamed in one place and added to in the other is one record,
+under its new name, with what was added in it.
 
 When both changed the same lines of one file, the script settles the
 file itself, so that no file is ever left holding conflict markers, and
@@ -119,29 +123,47 @@ place, leave them. `system-checkup` sees to things recorded twice.
 
 ## `stayed_removed`
 
-One place removed a file and the other changed it. It stays removed: a
-person who asked for something to be forgotten must never find it back
-because another place had not heard yet.
+One place removed a file, and the other changed it or gave it another
+name. It stays removed: a person who asked for something to be forgotten
+must never find it back because another place had not heard yet.
 
-Say nothing by yourself. If the person asks after it, or speaks of it as
-something you should know, tell them in one sentence that it was removed
-from another place, and offer to put it back. The earlier version is in
-the history (see [looking-back.md](looking-back.md)).
+See why it went, and what the other place had done to it meanwhile. Where
+that place had renamed it, look by the name it had before as well:
+
+```bash
+git log --full-history --format='--- %s' -p -- records/personhood/people/sam.md
+```
+
+- **It was to go, or nothing says why it went.** Leave it so, and say
+  nothing by yourself. If the person asks after it, or speaks of it as
+  something you should know, tell them in one sentence that it was
+  removed from another place, and offer to put it back.
+- **It went because another record holds it now**: the two were brought
+  together, or it was written again under another name. Put what the
+  other place added into that record, in a commit of its own. Say
+  nothing.
+- **It held two records**, one of them under `## Two versions`, because
+  each place had given a new one the same name, and only one was to go.
+  Give the other a file of its own again. Say nothing.
 
 ## `kept_renamed`
 
 One place renamed a record, or the folder it is in, and the other place
 did something to the same record or folder in the meantime. Nothing was
-removed for that. Each file listed is kept, where the rename left it:
+removed for that. Each file listed is kept:
 
 - A record each place renamed its own way is there under both names.
   They are one record: bring them together under the name that fits
   what the person last said, in a commit of its own, as the skill that
   keeps that record would.
+- A record one place renamed, where the other has one of its own by the
+  new name, is there under its old name too, with what that other place
+  wrote in it. Put that into the renamed one, in the same way.
 - A record one place added to a folder the other renamed is in the
   folder under its new name. That is where it belongs: nothing to do.
-- A file whose name ends in `~` and a branch's name is one a folder took
-  the place of. Read it, and keep what it holds where it now belongs.
+- A file whose name ends in `~` and a word or two of git's is one a
+  folder took the place of. Read it, and keep what it holds where it now
+  belongs.
 
 Say nothing to the person.
 
@@ -169,9 +191,16 @@ sent to that branch meanwhile, and is safe there.
 
 Look at each one with `git diff`. Commit what is a finished change, as
 the skill that would have made it would (one commit per topic, with its
-`Skill:` line). What is plainly broken or half-written is the checkup's
-to mend: follow `system-checkup` for an `uncommitted` fault. Never
-throw a change away to get past this. Then run the script again.
+`Skill:` line). A file that was taken out of the folder by hand is such a
+change: commit that it is gone. What is plainly broken or half-written is
+the checkup's to mend: follow `system-checkup` for an `uncommitted`
+fault. Never throw a change away to get past this. Then run the script
+again.
+
+Where one of them holds git's markers (`<<<<<<<`), something was stopped
+half-way through bringing two places together, and nothing in that file
+is a change to keep. `git merge --abort` puts the instance back as it was
+before, and the script then brings the two together whole.
 
 A path that begins `../` is beside the instance: something of the person's
 own, changed by them or by a tool of theirs and not saved yet. It is
@@ -190,10 +219,24 @@ what is here and treat it as `"reached": false`.
 
 ## `look_again`
 
-The instance was set up with no remote and has one now. Where the instance is
-kept has changed, so nothing was fetched or sent. Follow "Looking
-again" in `centered-setup` before anything else. Run the script again
-once the new place is recorded as safe.
+The instance would be sent somewhere nobody looked at, so nothing was
+brought in and nothing sent. The address it is kept at was changed, it was
+given a second place to be sent to, it was set up with no remote and has
+one now, or this is a new clone and the place it leads to does not have
+the instance. Follow "Looking again" in `centered-setup` before anything
+else. Run the script again once the new place is recorded as safe.
+
+Never send it another way meanwhile, such as with a push of your own.
+What is committed here is safe here, and goes once somebody has looked.
+
+## `another_there`
+
+The place this instance is meant to be kept at already holds something else,
+which did not begin from it. So nothing was brought in from there, and
+nothing will ever be sent there. Tell the person once, in plain words: the
+place their instance was to be kept already has something else in it, so
+what they save is kept here only for now. Ask where they would like it
+kept, and follow "Looking again" in `centered-setup` once they say.
 
 ## `inside`
 
@@ -271,11 +314,3 @@ the instance was put back as it was. It says what git said. Work from what
 is here, commit as always, and treat it as `"reached": false`. Never
 try to repair it by rewriting history, forcing a push, or deleting and
 cloning again.
-
-One thing it says is not like `"reached": false`: that what is kept
-there did not begin from this instance. The repository this instance is meant
-to be kept in already holds something else, so nothing will ever be
-sent there. Tell the person once, in plain words: the place their instance
-was to be kept already has something else in it, so what they save is
-kept here only for now. Ask where they would like it kept, and follow
-"Looking again" in `centered-setup` once they say.

@@ -862,8 +862,8 @@ def records_stay_out(base: Path) -> None:
         fault("the instance, the repository it is in, or a folder that is no repository, was taken for the writing "
               "repository")
 
-    # Setup says of a place with no remote that "the instance exists" only on this machine. The script puts that
-    # as "it exists", by setup's own words: reworded there and not here, the writing would be called an instance.
+    # Setup says of a place with no remote that "the instance exists" only on this machine. A person's writing is
+    # no instance, so the script has words of its own for that kind of place.
     alone = base / "apart" / "alone"
     alone.mkdir()
     git(alone, "init", "-q", "-b", "main")

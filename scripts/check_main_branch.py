@@ -71,6 +71,21 @@ Keeping in step (skills/plain-text-records/scripts/sync_copy.py):
   to a folder the other place renamed is kept in the folder's new place,
   while a record one place removed and the other changed or renamed stays
   removed;
+- goes by what each place's history says it did, and never by how alike two
+  records are: what was changed in a record under its old name goes into
+  the renamed one, however much was written there since, a new record is
+  not taken for one that was removed beside it, nor for another that had
+  its name before it, and a removal stands;
+- writes nothing through a link, to a file it leads to: not among the
+  records, not in the folder for what is set aside, and not where git
+  keeps its hooks;
+- merges in a folder of its own, away from the records: a run that is ended
+  in the middle leaves this place as it was, and nothing half merged for
+  the next one, or for anybody else, to commit; and where git stops while
+  this place is being brought up to what was made of the two, what it had
+  written by then is put back;
+- brings back no record that was taken out of the folder and not
+  committed, and says that it is in the way;
 - goes by a branch's own name beside a tag of that name, and keeps a place
   that is on no branch in step like any other;
 - says nothing of this place's is unsent when all that the main branch
@@ -85,13 +100,20 @@ Keeping in step (skills/plain-text-records/scripts/sync_copy.py):
   nothing of that repository's;
 - reads rightly what git's own merge leaves behind, whatever language git
   speaks: a merge git made and found something odd in, with nothing left
-  to settle, is concluded; one it did not make is forgotten, with
+  to settle, is concluded; one it did not make is given up, with
   everything another program staged meanwhile left as it is; and one it
   gave up for a reason of its own ends the run with git's words, and is
   not put down to files that are not committed;
 - never reads git's markers out of a record: each place's version of a
   file is taken from that place's own commit, so that a line of the
-  person's own that looks like a marker stays where it is.
+  person's own that looks like a marker stays where it is;
+- sends nothing to a place nobody looked at, and says so: not where the
+  remote's address was changed, not to a second address it was given to
+  send to, not to a remote added beside the one looked at, and not where
+  a line of the settings page was changed by hand to say that somebody
+  looked. Once somebody has, it sends there. A clone with no note of what
+  was looked at goes by whether the place has the instance already, and an
+  address that only signs in another way is the same address.
 
 Setup goes ahead in a repository that holds other things, from any folder
 in it: it says once that they stay the person's own, makes the instance in its
@@ -184,6 +206,7 @@ C = ".centered"
 BESIDE = ["--accepted", "--attested", "--called", "Rowan", "--full-name", "Rowan E. Hale",
           "--usual", "system_name", "assistant_name", "telemetry"]
 NAMES = "Rowan E. Hale, assisted by EF"
+ANOTHER_THERE = {"branch": "main", "another_there": True}  # all that is printed where the remote holds something else
 REFUSE_MAIN = """#!/bin/sh
 # This made-up remote takes no change to its main branch.
 while read old new ref; do
@@ -250,6 +273,11 @@ class World:
         code, printed, said = self.run(script, folder, action)
         expect(code == 0, f"{folder.parent.name}: keeping in step ({action}) ended with {code}: {said[:160]}")
         return printed
+
+    def looked_at(self, folder: Path) -> None:
+        """The place an instance is kept at was changed: it is looked at, and the person vouches for it."""
+        code, _, said = self.run(SETUP, folder, "moved", "--attested")
+        expect(code == 0, f"{folder.parent.name}: a new place could not be recorded: {code} {said[:160]}")
 
     def kept(self, kind: str, name: str, first: str = "main", says: bool = True) -> Path:
         """Somewhere for an instance to be kept: a repository with nothing in it,
@@ -1163,10 +1191,11 @@ done
 exec REAL_GIT "$@"
 """
 HOLDS_WHILE_ANOTHER_SAVES = """#!/bin/sh
-# Stands for another program that holds git's index while two places are
-# merged, and has staged a record of its own by the time it lets go.
+# Stands for another program that holds git's index just as this place is
+# brought up to what was made of the two, and has staged a record of its own
+# by the time it lets go.
 for word in "$@"; do
-  if [ "$word" = "--no-commit" ]; then
+  if [ "$word" = "--ff-only" ]; then
     lock="$(REAL_GIT rev-parse --absolute-git-dir)/index.lock"
     : > "$lock"
     REAL_GIT "$@"
@@ -1179,13 +1208,52 @@ done
 exec REAL_GIT "$@"
 """
 STOPS_WHILE_ANOTHER_SAVES = """#!/bin/sh
-# Stands for a git that could not begin a merge at all, because another
-# program held its index, and that program has staged a record meanwhile.
+# Stands for a git that could not begin a merge at all, and for another
+# program that has staged a record in this place meanwhile.
 for word in "$@"; do
   if [ "$word" = "--no-commit" ]; then
-    REAL_GIT add -- records/personhood/people/alex-kim.md
+    (cd "$(REAL_GIT rev-parse --git-common-dir)/../.centered" && REAL_GIT add -- records/personhood/people/alex-kim.md)
     echo "fatal: Unable to create '.git/index.lock': File exists." >&2
     exit 128
+  fi
+done
+exec REAL_GIT "$@"
+"""
+ANOTHER_SAVES = """#!/bin/sh
+# Stands for another program that stages a record in this place while two
+# places are merged, and is done before the end of it.
+for word in "$@"; do
+  if [ "$word" = "--no-commit" ]; then
+    (cd "$(REAL_GIT rev-parse --git-common-dir)/../.centered" && REAL_GIT add -- records/personhood/people/alex-kim.md)
+  fi
+done
+exec REAL_GIT "$@"
+"""
+ENDED_WHILE_MERGING = """#!/bin/sh
+# Stands for the app, or a time limit, that ends a run just as git has
+# merged two places: the program that asked git for it is stopped at once.
+for word in "$@"; do
+  if [ "$word" = "--no-commit" ]; then
+    REAL_GIT "$@"
+    kill -9 "$PPID"
+    exit 1
+  fi
+done
+exec REAL_GIT "$@"
+"""
+STOPS_PART_WAY = """#!/bin/sh
+# Stands for a git that can write some files here and not the next one, as
+# where another program holds a file open: it writes two of them, one of them
+# new, and gives up.
+for word in "$@"; do
+  if [ "$word" = "--ff-only" ]; then
+    for goal in "$@"; do :; done
+    for name in fern rue; do
+      REAL_GIT show "$goal:./records/interests/houseplants/plants/$name.md" \
+        > "records/interests/houseplants/plants/$name.md"
+    done
+    echo "error: unable to create file records/interests/houseplants/plants/sage.md: Permission denied" >&2
+    exit 1
   fi
 done
 exec REAL_GIT "$@"
@@ -1266,8 +1334,8 @@ def left_by_git(world: World) -> None:
     expect(code == 0 and "merged" not in said and "pulled" not in said,
            f"a folder sorted into two: the next look found something to do again: {code} {said} {err[:160]}")
 
-    # Another program holds git's index while the two are merged, and has staged a record of its own by the time
-    # it lets go. Git merged nothing, so there is nothing to put back: what that program staged stays staged.
+    # Another program holds git's index just when this place is to change, or git could not merge at all, and that
+    # program has staged a record of its own meanwhile. What it staged stays staged, and nothing is made of the rest.
     world.sync(one, "pull")
     world.write(one, f"{garden}/rue.md", "# Rue\n", "garden: rue")
     world.sync(one, "push")
@@ -1275,8 +1343,8 @@ def left_by_git(world: World) -> None:
     new = two / people / "alex-kim.md"
     new.parent.mkdir(parents=True, exist_ok=True)
     new.write_text("---\nname: Alex Kim\n---\n\n# Alex Kim\n", encoding="utf-8")
-    for stands_for, text in (("holds git's index while two places are merged", HOLDS_WHILE_ANOTHER_SAVES),
-                             ("held git's index, so that the merge could not begin", STOPS_WHILE_ANOTHER_SAVES)):
+    for stands_for, text in (("holds git's index as this place is brought up", HOLDS_WHILE_ANOTHER_SAVES),
+                             ("was at work, and the merge could not begin", STOPS_WHILE_ANOTHER_SAVES)):
         wrapper = stand_in(world, text)
         code, said, err = world.run(SYNC, two, "pull")
         wrapper.unlink()
@@ -1286,12 +1354,20 @@ def left_by_git(world: World) -> None:
                f"away, or something was made of the merge: {code} {said} {err[:160]} "
                f"{world.git(two, 'status', '--porcelain')!r}")
         world.git(two, "rm", "-q", "--cached", "--", f"{people}/alex-kim.md", ok=False)
-    world.git(two, "add", "--", f"{people}/alex-kim.md")
-    world.git(two, "commit", "-q", "-m", f"people: Alex Kim\n\nSkill: people\n\n{NAMES}")
+    # Where it is done in time, the two are brought together, and what it staged is still its own to commit.
+    wrapper = stand_in(world, ANOTHER_SAVES)
     said = world.sync(two, "pull")
+    wrapper.unlink()
     expect(said.get("merged") is True and (two / garden / "rue.md").is_file()
-           and {f"{garden}/rue.md", f"{garden}/mint.md", f"{people}/alex-kim.md"} <= world.files(kept),
-           f"git's index held by a program that was saving: afterwards the two were not brought together: {said}")
+           and {f"{garden}/rue.md", f"{garden}/mint.md"} <= world.files(kept)
+           and f"{people}/alex-kim.md" not in world.files(kept)
+           and world.git(two, "status", "--porcelain") == f"A  {C}/{people}/alex-kim.md",
+           f"another program staged a record while two places were merged: they were not brought together, or what it "
+           f"staged went with them: {said} {world.git(two, 'status', '--porcelain')!r}")
+    world.git(two, "commit", "-q", "-m", f"people: Alex Kim\n\nSkill: people\n\n{NAMES}")
+    said = world.sync(two, "push")
+    expect(said.get("pushed") is True and f"{people}/alex-kim.md" in world.files(kept),
+           f"a record another program staged, and has committed since: it was not sent: {said}")
 
     # A record whose own lines look like the ones git puts between two versions, saved in a folder the other
     # place renamed. Git has put nothing of its own in it, and it is kept byte for byte. The place that wrote it
@@ -1342,13 +1418,13 @@ def left_by_git(world: World) -> None:
     # A place that holds only the latest of the history, where the repository now holds another project. It
     # fetched all there is and the two still never met: that is said as it is for any other place. Only where
     # the rest could not be fetched is that what is said.
-    for name, text, words in (("fetched", None, "did not begin from this instance"),
-                              ("not-fetched", CANNOT_DEEPEN, "could not fetch the rest")):
+    for name, text, words in (("fetched", None, None), ("not-fetched", CANNOT_DEEPEN, "could not fetch the rest")):
         kept, one = a_copy(world, f"thin-{name}")
         world.save(one, "fern", "Fern")
         world.sync(one, "push")
         thin = world.base / f"thin-{name}-place" / C
         world.git(world.base, "clone", "-q", "--depth", "1", f"file://{kept}", str(thin.parent))
+        world.sync(thin, "pull")
         world.save(thin, "dill", "Dill")
         another_project(world, kept, f"thin-{name}-project")
         there = world.branches(kept)
@@ -1356,9 +1432,389 @@ def left_by_git(world: World) -> None:
         code, said, err = world.run(SYNC, thin, "push")
         if wrapper:
             wrapper.unlink()
-        expect(code == 2 and not said and words in err and world.branches(kept) == there and world.has(thin, "dill"),
+        told = code == 2 and not said and words in err if words else (code, said) == (0, ANOTHER_THERE)
+        expect(told and world.branches(kept) == there and world.has(thin, "dill"),
                f"a place with only the latest of the history, and a repository that now holds another project "
-               f"({name}): it was not told {words!r}: {code} {said} {err[:200]}")
+               f"({name}): it was not told so: {code} {said} {err[:200]}")
+
+
+class TwoPlaces:
+    """Two places of one made-up instance that both have a short record of each of some people, and what can become of
+    one there, each in a commit of its own, as an assistant makes it."""
+
+    people = "records/personhood/people"
+
+    def __init__(self, world: World, name: str, known: dict[str, str]) -> None:
+        self.world = world
+        self.kept, self.one = a_copy(world, name)
+        for each, called in known.items():
+            self.keep(self.one, each, called)
+        world.sync(self.one, "push")
+        self.two = world.place(f"{name}-two", self.kept, "session/two")
+        world.sync(self.two, "pull")
+
+    def keep(self, place: Path, name: str, called: str, *notes: str) -> None:
+        """Write the whole of a record: a new one, or one that is there."""
+        self.world.write(place, f"{self.people}/{name}.md",
+                         f"---\nname: {called}\nto_me: colleague\n---\n\n# {called}\n\n"
+                         + "".join(f"- {note}\n" for note in notes), f"people: {called}")
+
+    def rename(self, place: Path, name: str, to: str) -> None:
+        self.world.git(place, "mv", f"{self.people}/{name}.md", f"{self.people}/{to}.md")
+        self.world.git(place, "commit", "-q", "-m", f"people: {name} is {to}\n\nSkill: people\n\n{NAMES}")
+
+    def forget(self, place: Path, name: str, word: str = "forgotten") -> None:
+        self.world.git(place, "rm", "-q", f"{self.people}/{name}.md")
+        self.world.git(place, "commit", "-q", "-m", f"people: {name} is {word}\n\nSkill: people\n\n{NAMES}")
+
+    def met(self) -> tuple[dict, dict[str, str]]:
+        """Both places send what they have. What the last one printed, and every person where the instance is kept."""
+        self.world.sync(self.one, "push")
+        said = self.world.sync(self.two, "push")
+        self.world.sync(self.one, "pull")
+        return said, {Path(shown).stem: self.world.held(self.kept, shown) for shown in self.world.files(self.kept)
+                      if shown.startswith(f"{self.people}/")}
+
+
+def learned(name: str) -> list[str]:
+    """So much about somebody that a short record it was added to is like itself no more."""
+    return [f"A thing learned about {name} over the summer, number {n}." for n in range(1, 10)]
+
+
+def by_their_history(world: World) -> None:
+    """Short records that one place renamed or removed while the other changed,
+    renamed or removed them too, with so much written since, or another
+    record so like them, that git would take one for another by how alike
+    they are. What each place's history says it did is what counts."""
+    both = TwoPlaces(world, "history", {
+        "alex": "Alex", "dee": "Dee", "sol": "Sol", "priya": "Priya", "tomas": "Tom\u00e1s", "dana": "Dana",
+        "maya": "Maya"})
+    people, one, two = both.people, both.one, both.two
+    keep, rename, forget, met = both.keep, both.rename, both.forget, both.met
+
+    # One place removes a record and makes a new one much like it. The other adds a line to the first, or removes it too.
+    forget(one, "sol")
+    keep(one, "wren", "Wren")
+    keep(two, "sol", "Sol", "Afraid of heights.")
+    said, held = met()
+    expect("wren" in held and "heights" not in held["wren"] and "sol" not in held
+           and said.get("stayed_removed") == [f"{people}/sol.md"],
+           f"a record removed beside a new one much like it, and changed in the other place: what was written about "
+           f"one is in the other, or nothing says that it stayed removed: {said}")
+    forget(one, "priya")
+    keep(one, "sam", "Sam")
+    forget(two, "priya", "gone")
+    said, held = met()
+    expect("sam" in held and "priya" not in held and "stayed_removed" not in said,
+           f"a record both places removed, and a new one much like it: the new one was removed too: {said}")
+
+    # One place gives a record its full name and then learns much more, and the other adds a line to it, or forgets it.
+    for name, full, called in (("alex", "alex-kim", "Alex Kim"), ("dee", "deirdre-walsh", "Deirdre Walsh"),
+                               ("dana", "dana-whitlock", "Dana Whitlock")):
+        rename(one, name, full)
+        keep(one, full, called, *learned(called))
+    keep(two, "alex", "Alex", "Allergic to peanuts.")
+    forget(two, "dee")
+    # The other place has a record of that name already, beside the one it adds a line to.
+    keep(two, "dana-whitlock", "Dana Whitlock", "Plays the cello.")
+    keep(two, "dana", "Dana", "Moves house in March.")
+    # Each place gives a record a name of its own, or the same one.
+    for place, full, called in ((one, "tomas-hale", "Tom\u00e1s Hale"), (two, "tomas-from-choir", "Tom\u00e1s from choir")):
+        rename(place, "tomas", full)
+        keep(place, full, called, *learned(called))
+    for place, note in ((one, "Has a dog."), (two, "Grows tomatoes.")):
+        rename(place, "maya", "maya-okafor")
+        keep(place, "maya-okafor", "Maya Okafor", *learned("Maya"), note)
+    said, held = met()
+
+    def listed(key: str) -> set[str]:
+        return {Path(shown if isinstance(shown, str) else shown["path"]).stem for shown in said.get(key, [])}
+
+    expect("number 9" in held.get("alex-kim", "") and "Allergic to peanuts" in held.get("alex-kim", "")
+           and "alex" not in held and "alex" not in listed("stayed_removed"),
+           f"a record renamed and added to, and changed under its old name elsewhere: the change is not in it: {said}")
+    expect("dee" not in held and "deirdre-walsh" not in held and "deirdre-walsh" in listed("stayed_removed"),
+           f"a record removed in one place, and renamed and added to in the other: it came back, or nothing says that "
+           f"it stayed removed: {said}")
+    expect({"tomas-hale", "tomas-from-choir"} <= held.keys() & listed("kept_renamed") and "tomas" not in held,
+           f"a record each place renamed its own way and added to: it is not kept under both names, and said so: {said}")
+    expect("Moves house" in held.get("dana", "") and "dana" in listed("kept_renamed")
+           and "number 9" in held.get("dana-whitlock", "") and "cello" in held.get("dana-whitlock", ""),
+           f"a record renamed to a name the other place has a record of its own by: something of the two is lost, or "
+           f"the one is not kept under its old name: {said}")
+    expect("Has a dog" in held.get("maya-okafor", "") and "Grows tomatoes" in held.get("maya-okafor", "")
+           and held["maya-okafor"].count("number 5") == 1 and "maya" not in held,
+           f"a record both places gave the same new name: it does not hold what each added, or holds the rest twice: "
+           f"{said}")
+    expect(said.get("pushed") is True and world.git(two, "status", "--porcelain") == ""
+           and len(world.git(two, "log", "-1", "--format=%P").split()) == 2
+           and "Made for merging" not in world.git(two, "log", "--format=%s"),
+           f"records brought together by what each place did: the instance's own history holds something else: {said}")
+
+
+def names_used_again(world: World) -> None:
+    """A name that one record had, and another has now. What a place did to the
+    one is never taken for something done to the other, and what was written
+    about one person is never in another's record."""
+    both = TwoPlaces(world, "again", {"al": "Al", "bo": "Bo", "kim": "Kim", "jo": "Jo"})
+    one, two = both.one, both.two
+    keep, rename, forget, met = both.keep, both.rename, both.forget, both.met
+
+    # One place gives a record its full name, and the short one to somebody new. The other adds a line to the first.
+    rename(one, "al", "alex-kim")
+    keep(one, "al", "Al", "Lives next door.")
+    keep(two, "al", "Al", "Allergic to peanuts.")
+    # One place renames a record and writes it anew in the same commit. The other adds a line to it.
+    world.git(one, "mv", f"{both.people}/bo.md", f"{both.people}/robert-hale.md")
+    (one / both.people / "robert-hale.md").write_text(
+        "---\nname: Robert Hale\nto_me: neighbour\ncity: Lisbon\n---\n\n# Robert Hale\n\n"
+        + "".join(f"{line}\n" for line in learned("Robert")), encoding="utf-8")
+    world.git(one, "commit", "-q", "-am", f"people: Bo is Robert Hale\n\nSkill: people\n\n{NAMES}")
+    keep(two, "bo", "Bo", "Sails on Sundays.")
+    # One place removes a record, and puts it back as it was. The other adds a line to it.
+    was = (one / both.people / "kim.md").read_text(encoding="utf-8")
+    forget(one, "kim")
+    world.write(one, f"{both.people}/kim-park.md", was, "people: Kim, put back")
+    keep(two, "kim", "Kim", "Sings in a choir.")
+    said, held = met()
+    expect("peanuts" in held.get("alex-kim", "") and "peanuts" not in held.get("al", "peanuts")
+           and "next door" in held["al"],
+           f"a name given to somebody new once the first had a fuller one: what the other place wrote about the first "
+           f"is not in the first one's record: {said}")
+    expect("Sundays" in held.get("robert-hale", "") and "number 9" in held["robert-hale"] and "bo" not in held,
+           f"a record renamed and written anew in one commit: what the other place added to it is not there: {said}")
+    expect("choir" in held.get("kim-park", "") and "kim" not in held and "stayed_removed" not in said,
+           f"a record that was removed and put back under another name: what the other place added is not in it: {said}")
+
+    # Two people of one name, one kept in each place before either has met the other's. One place then gives its own a
+    # fuller name, or forgets it. A line written about the other person stays with that one, whoever brings them in.
+    for name in ("gus", "hal"):
+        keep(one, name, name.capitalize(), "From work.")
+        keep(two, name, name.capitalize(), "From the choir.")
+    rename(two, "gus", "gus-from-the-choir")
+    forget(two, "hal")
+    # And one more: each place gives a record a name of its own, and one of them the first name to somebody new.
+    rename(one, "jo", "jo-walsh")
+    keep(one, "jo", "Jo", "Fixes bicycles.")
+    rename(two, "jo", "joanna")
+    world.sync(one, "push")
+    world.sync(two, "push")
+    for place, name, *notes in ((two, "gus", "Likes tea.", "From work."), (one, "gus", "From work.", "Leaves in May."),
+                                (two, "hal", "Likes jazz.", "From work."), (one, "hal", "From work.", "Back in June."),
+                                (two, "jo", "Likes rain.", "Fixes bicycles."),
+                                (one, "jo", "Fixes bicycles.", "Open on Mondays.")):
+        keep(place, name, name.capitalize(), *notes)
+    world.sync(two, "push")
+    said = world.sync(one, "push")
+    held = met()[1]
+    expect(all(line in held.get(name, "") for name, line in (("gus", "May"), ("hal", "June"), ("jo", "Mondays")))
+           and "From the choir" in held.get("gus-from-the-choir", "") and "May" not in held["gus-from-the-choir"]
+           and {"jo-walsh", "joanna"} <= held.keys() and "Mondays" not in held["jo-walsh"] + held["joanna"]
+           and "stayed_removed" not in said,
+           f"a name that another record had in one place, before that place had this one: what was done to that one was "
+           f"taken as done to this: {sorted(held)} {said}")
+
+    # Each place brings in what the other had, at the same moment, so that neither history begins where the other does.
+    keep(one, "ivy", "Ivy")
+    keep(two, "lou", "Lou")
+    for place, ref in ((one, "one"), (two, "two")):
+        world.git(place, "push", "-q", "origin", f"HEAD:refs/held/{ref}")
+    for place, ref in ((one, "two"), (two, "one")):
+        world.git(place, "fetch", "-q", "origin", f"refs/held/{ref}")
+        world.git(place, "merge", "-q", "--no-ff", "-m", "copy: bring together changes made in two places", "FETCH_HEAD")
+    for name, note in (("ivy", "Plays chess."), ("lou", "Bakes bread.")):
+        called = name.capitalize()
+        rename(one, name, f"{name}-marsh")
+        keep(one, f"{name}-marsh", f"{called} Marsh", *learned(called))
+        keep(two, name, called, note)
+    expect(len(world.git(two, "merge-base", "--all", "HEAD", world.git(one, "rev-parse", "HEAD"), ok=False).split()) != 1,
+           "two places that each brought in the other: the made-up histories begin in one place after all")
+    said, held = met()
+    expect("chess" in held.get("ivy-marsh", "") and "bread" in held.get("lou-marsh", "")
+           and not {"ivy", "lou"} & held.keys() and all("number 9" in held[f"{name}-marsh"] for name in ("ivy", "lou")),
+           f"two places that had each brought in the other before: a record one renamed, and the other added to, is not "
+           f"one record with both: {sorted(held)} {said}")
+
+    # One place removes a record, and then gives the name of its folder to another folder, where the other place has
+    # just put a record named like the removed one. What is written in the new one later is still to be found.
+    plants = "records/interests/houseplants"
+    for shown in ("cuttings/fern", "plants/moss"):
+        world.write(one, f"{plants}/{shown}.md", f"# {shown}\n", f"houseplants: {shown}")
+    met()
+    world.git(one, "rm", "-q", f"{plants}/cuttings/fern.md")
+    world.git(one, "commit", "-q", "-m", f"houseplants: no more of it\n\nSkill: plain-text-records\n\n{NAMES}")
+    world.git(one, "mv", f"{plants}/plants", f"{plants}/cuttings")
+    world.git(one, "commit", "-q", "-m", f"houseplants: all cuttings\n\nSkill: plain-text-records\n\n{NAMES}")
+    world.write(two, f"{plants}/plants/fern.md", "# Fern\n\nFrom the market.\n", "houseplants: a new fern")
+    world.sync(two, "push")
+    world.sync(one, "push")
+    world.write(two, f"{plants}/plants/fern.md", "# Fern\n\nFrom the market.\n\nPut by the window.\n", "houseplants: fern")
+    said = met()[0]
+    expect([shown for shown in world.files(both.kept) if shown.endswith("/fern.md")
+            and "by the window" in world.held(both.kept, shown)],
+           f"a record put in a folder that was then given the name of another, with a removed record of the same name: "
+           f"what was written in it later is lost: {said}")
+
+
+def through_no_link(world: World) -> None:
+    """Links among the records, in the folder for what is set aside and where
+    git keeps its hooks. What one leads to is never written, in the instance
+    or outside it."""
+    people = "records/personhood/people"
+    kept, one = a_copy(world, "links")
+    outside = {name: world.base / f"links-outside-{name}.md" for name in ("first", "second", "third")}
+    for name, page in outside.items():
+        page.write_text(f"Kept outside, and in no repository: the {name} page.\n", encoding="utf-8")
+    for name in ("sam", "dee"):
+        world.write(one, f"{people}/{name}.md", f"# {name}\n", f"people: {name}")
+
+    def link(place: Path, shown: str, to: str) -> None:
+        (place / shown).parent.mkdir(parents=True, exist_ok=True)
+        (place / shown).unlink(missing_ok=True)
+        (place / shown).symlink_to(to)
+        world.git(place, "add", "--", shown)
+        world.git(place, "commit", "-q", "-m", f"people: a link\n\nSkill: plain-text-records\n\n{NAMES}")
+
+    pages = {"friend.md": [str(outside[name]) for name in ("first", "second", "third")],
+             "neighbour.md": [str(outside["first"]), "sam.md", "dee.md"],
+             "calls.jsonl": [str(outside[name]) for name in ("first", "second", "third")]}
+    for shown, to in pages.items():
+        link(one, f"{people}/{shown}", to[0])
+    world.sync(one, "push")
+    two = world.place("links-two", kept, "session/two")
+    world.sync(two, "pull")
+
+    # The folder for what is set aside is a link of the person's own here, and no part of the instance. Something has
+    # to be set aside: the link is in the way, and nothing is put where it leads.
+    elsewhere = world.base / "links-elsewhere"
+    elsewhere.mkdir()
+    for place, line in ((one, "Say it plainly."), (two, "Say it warmly.")):
+        world.write(place, "skills/people-user-pref/SKILL.md", f"---\nname: people-user-pref\n---\n\n{line}\n",
+                    "people: how to say it")
+    (two / "set-aside").symlink_to(elsewhere)
+    world.sync(one, "push")
+    code, said, err = world.run(SYNC, two, "push")
+    expect(code == 0 and "set-aside" in said.get("uncommitted", []) and not any(elsewhere.iterdir())
+           and (two / "set-aside").is_symlink(),
+           f"the folder for what is set aside is a link: something was written where it leads, or it is not listed as "
+           f"in the way: {code} {said} {err[:160]}")
+    (two / "set-aside").unlink()
+    said = world.sync(two, "push")
+    expect(said.get("both_kept") and said.get("pushed") is True,
+           f"the folder for what is set aside was a link: once it is gone, the two are not brought together: {said}")
+
+    # Each place has the links lead somewhere else.
+    world.sync(one, "pull")
+    for shown, to in pages.items():
+        link(one, f"{people}/{shown}", to[1])
+        link(two, f"{people}/{shown}", to[2])
+    before = {page: page.read_bytes() for page in (*outside.values(), two / people / "sam.md", two / people / "dee.md")}
+    world.sync(one, "push")
+    code, said, err = world.run(SYNC, two, "push")
+    aside = {entry["path"]: entry["kept"] for entry in said.get("both_kept", [])}
+    expect(code == 0 and all(page.read_bytes() == was for page, was in before.items())
+           and world.git(two, "status", "--porcelain") == "",
+           f"links that each place had lead somewhere else: a file one of them leads to was written: {code} {said} "
+           f"{err[:160]}")
+    expect(all((two / people / shown).is_symlink() and os.readlink(two / people / shown) == to[1]
+               for shown, to in pages.items()),
+           f"links that each place had lead somewhere else: the main line's do not stand, as links: {said}")
+    expect(set(aside) == {f"{people}/{shown}" for shown in pages}
+           and all(page.startswith("set-aside/") and pages[Path(shown).name][2] in world.held(kept, page)
+                   for shown, page in aside.items()),
+           f"links that each place had lead somewhere else: where the other one led is not kept beside them: {said}")
+
+    # The hook that checks the settings page is not written through a link either: that is the person's own.
+    for name, hook in (("a hook", two.parent / ".git/hooks/pre-commit"), ("the folder for hooks", one.parent / ".git/hooks")):
+        place, target = (two, world.base / "links-no-hook.sh") if name == "a hook" else (one, world.base / "links-hooks")
+        shutil.rmtree(hook) if hook.is_dir() else hook.unlink()
+        if name != "a hook":
+            target.mkdir()
+        hook.symlink_to(target)
+        world.sync(place, "pull")
+        expect(hook.is_symlink() and not target.is_file() and not (target.is_dir() and any(target.iterdir())),
+               f"{name} in git's own folder is a link of the person's own: something was written where it leads")
+
+
+def ended_part_way(world: World) -> None:
+    """A run that is ended, or that git gives up in, while two places are being
+    brought together: this place is as it was, and the next run does it all."""
+    people, plants = "records/personhood/people", "records/interests/houseplants/plants"
+    kept, one = a_copy(world, "ended")
+    for name in ("fern", "moss"):
+        world.save(one, name, name.capitalize())
+    world.write(one, f"{people}/dee.md", "---\nname: Dee\n---\n\n# Dee\n\n- Likes tea.\n", "people: Dee")
+    world.sync(one, "push")
+    two = world.place("ended-two", kept, "session/two")
+    world.sync(two, "pull")
+    for place, likes in ((one, "coffee"), (two, "cocoa")):
+        world.write(place, f"{people}/dee.md", f"---\nname: Dee\n---\n\n# Dee\n\n- Likes {likes}.\n", "people: Dee")
+    world.sync(one, "push")
+    mine, wrote = world.git(two, "rev-parse", "HEAD"), (two / people / "dee.md").read_bytes()
+
+    def left() -> list[Path]:
+        return sorted((two.parent / ".git").glob("together-*"))
+
+    for _ in range(2):
+        wrapper = stand_in(world, ENDED_WHILE_MERGING)
+        code, said, _ = world.run(SYNC, two, "push")
+        wrapper.unlink()
+        expect(code != 0 and not said and world.git(two, "rev-parse", "HEAD") == mine
+               and (two / people / "dee.md").read_bytes() == wrote and world.git(two, "status", "--porcelain") == ""
+               and not (two.parent / ".git" / "MERGE_HEAD").exists(),
+               f"a run that was ended while it merged two places: something of it is left in this place: {code} "
+               f"{world.git(two, 'status', '--porcelain')!r}")
+    # What those runs left is inside git's own folder. One that may still be at work is left alone, and an older one goes.
+    young = left()[-1:]
+    for folder in left()[:-1]:
+        os.utime(folder, (0, 0))
+    said = world.sync(two, "push")
+    held = world.held(kept, f"{people}/dee.md")
+    expect(said.get("merged") is True and said.get("pushed") is True
+           and [entry["path"] for entry in said.get("both_kept", [])] == [f"{people}/dee.md"]
+           and "coffee" in held and "cocoa" in held and "<<<<<<<" not in held,
+           f"a run that was ended while it merged two places: the next one did not bring them together: {said}")
+    expect(len(young) == 1 and left() == young,
+           f"a run that was ended while it merged two places: what it left was not taken away, or one that may still be "
+           f"at work was: {[folder.name for folder in left()]}")
+
+    # A record taken out of the folder and not committed. The other place changed it, and this one has nothing of its
+    # own to bring together with that: the record does not come back with nothing said.
+    world.sync(one, "pull")
+    world.write(one, f"{plants}/moss.md", "---\nname: Moss\n---\n\n# Moss\n\nOn the north wall.\n", "houseplants: moss")
+    world.sync(one, "push")
+    (two / plants / "moss.md").unlink()
+    said = world.sync(two, "pull")
+    expect(said.get("uncommitted") == [f"{plants}/moss.md"] and "pulled" not in said and not world.has(two, "moss"),
+           f"a record taken out of the folder and not committed, and changed in the other place: it came back, or is not "
+           f"listed as in the way: {said}")
+    world.git(two, "commit", "-q", "-am", f"houseplants: no moss any more\n\nSkill: plain-text-records\n\n{NAMES}")
+    said = world.sync(two, "push")
+    expect(said.get("stayed_removed") == [f"{plants}/moss.md"] and f"{plants}/moss.md" not in world.files(kept),
+           f"a record taken out of the folder, once that is committed: it did not stay removed: {said}")
+
+    # Git can write some of the files and not the next one: those it wrote are put back, and nothing else is touched.
+    world.sync(one, "pull")
+    world.write(one, f"{plants}/fern.md", "---\nname: Fern\n---\n\n# Fern\n\nRepotted.\n", "houseplants: fern repotted")
+    for name in ("rue", "sage"):
+        world.save(one, name, name.capitalize())
+    world.sync(one, "push")
+    for how in ("move up", "bring the two together"):
+        if how != "move up":
+            world.save(two, "mint", "Mint")
+        (two / people / "dee.md").write_bytes(wrote)
+        world.git(two, "checkout", "-q", "--", f"{people}/dee.md") if how != "move up" else None
+        head, was = world.git(two, "rev-parse", "HEAD"), world.git(two, "status", "--porcelain")
+        wrapper = stand_in(world, STOPS_PART_WAY)
+        code, said, err = world.run(SYNC, two, "pull")
+        wrapper.unlink()
+        expect(code == 2 and not said and "Permission denied" in err and world.git(two, "rev-parse", "HEAD") == head
+               and world.git(two, "status", "--porcelain") == was and not world.has(two, "rue"),
+               f"git stopped part-way through writing files ({how}): what it had written is left in this place: {code} "
+               f"{world.git(two, 'status', '--porcelain')!r} {err[:160]}")
+    said = world.sync(two, "pull")
+    expect(said.get("merged") is True and "Repotted" in world.read(two, "fern") and world.has(two, "sage"),
+           f"git stopped part-way through writing files: the next run did not bring them: {said}")
 
 
 SAYS_PRIVATE = """#!/bin/sh
@@ -1495,6 +1951,112 @@ def where_kept(world: World, plain: Path) -> None:
         world.env.clear()
         world.env.update(usual)
         wrapper.unlink()
+
+
+def looked_at_first(world: World) -> None:
+    """An instance is sent only to a place that was looked at: by setup, by
+    "moved", or, for a clone with no note of either, one that has it already."""
+    def saved(place: Path, name: str, action: str = "push") -> dict:
+        world.save(place, name.lower(), name)
+        return world.sync(place, action)
+
+    def sent(kept: Path, place: Path) -> bool:
+        return world.branches(kept).get("main") == world.git(place, "rev-parse", "HEAD")
+
+    kept, one = a_copy(world, "looked-at")
+    two = world.place("looked-at-two", kept)
+    said = world.sync(two, "pull")
+    note = two.parent / ".git" / "centered-looked-at.json"
+    expect(set(said) == {"branch"} and note.is_file(),
+           f"a new clone of where the instance is kept: it was not taken for that place, without a word: {said}")
+
+    # The address is changed. Nothing goes there until somebody has looked, and it is private or vouched for.
+    other = world.kept("elsewhere", "looked-at-other")
+    world.git(one, "remote", "set-url", "origin", str(other))
+    first, then = saved(one, "Fern"), world.sync(one, "pull")
+    _, found, _ = world.run(SETUP, one, "look")
+    code, _, _ = world.run(SETUP, one, "moved")
+    after = world.sync(one, "push")
+    expect(first == then == after == {"look_again": True} and found.get("looked_at") is False and code == 4
+           and not world.branches(other),
+           f"the address was changed after setup: something was sent there before anyone looked, or nothing said so: "
+           f"{first} {then} looked_at {found.get('looked_at')} moved {code} {after} {sorted(world.branches(other))}")
+    world.looked_at(one)
+    said = world.sync(one, "push")
+    _, found, _ = world.run(SETUP, one, "look")
+    expect(said.get("pushed") is True and sent(other, one) and "looked_at" not in found,
+           f"somebody looked at the new address, and the instance is not sent there: {said} {found.get('looked_at')}")
+
+    # No remote is called origin, and one is added whose name comes first: the one looked at is still the one.
+    world.git(one, "remote", "rename", "origin", "the-server")
+    added = world.kept("elsewhere", "looked-at-added")
+    world.git(one, "remote", "add", "a-backup", str(added))
+    said = saved(one, "Ivy")
+    expect(said.get("pushed") is True and sent(other, one) and not world.branches(added),
+           f"a remote was added beside the one looked at: the instance went there, or no longer goes where it is "
+           f"kept: {said} {sorted(world.branches(added))}")
+
+    # A second address to send to, beside the one looked at.
+    for address in (other, added):
+        world.git(one, "remote", "set-url", "--add", "--push", "the-server", str(address))
+    said = saved(one, "Moss")
+    _, found, _ = world.run(SETUP, one, "look")
+    expect(said == {"look_again": True} and not world.branches(added) and not sent(other, one)
+           and found.get("also_sent_to") == [str(added)] and found.get("looked_at") is False,
+           f"a second address to send to: something was sent before anyone looked at it, or the look does not name "
+           f"it: {said} {found.get('also_sent_to')} {found.get('looked_at')}")
+    world.looked_at(one)
+    said = world.sync(one, "push")
+    expect(said.get("pushed") is True and sent(other, one) and sent(added, one),
+           f"somebody looked at both addresses, and the instance is not sent to both: {said}")
+
+    # A clone with no note, whose address was changed before it was first kept in step: one place that does not
+    # have the instance, and a second address of a remote whose first one does.
+    for name, more in (("looked-at-three", ()), ("looked-at-four", ("--add", "--push"))):
+        place, empty = world.place(name, kept), world.kept("elsewhere", name)
+        world.git(place, "remote", "set-url", *more, "origin", str(empty))
+        if more:
+            world.git(place, "remote", "set-url", *more, "origin", str(kept))
+        said = saved(place, "Sage")
+        expect(said == {"look_again": True} and not world.branches(empty) and not sent(kept, place),
+               f"{name}, a clone with no note of what was looked at: it was sent to a place that did not have the "
+               f"instance: {said} {sorted(world.branches(empty))}")
+
+    # An instance kept nowhere but on this machine, whose privacy line is changed by hand, past the check, to say
+    # that somebody looked. A remote it gains is looked at all the same, in a clone with no note too.
+    for name in ("looked-at-by-hand", "looked-at-by-hand-before"):
+        _, alone = a_copy(world, name)
+        world.git(alone, "remote", "remove", "origin")
+        code, said, _ = world.run(SETUP, alone, "moved")
+        world.git(alone, "commit", "-q", "-am", f"copy: kept somewhere new\n\nSkill: centered-setup\n\n{NAMES}")
+        kept_line = "privacy: local" in world.git(alone, "show", "HEAD:./settings.md").splitlines()
+        page = alone / "settings.md"
+        page.write_text(re.sub(r"(?m)^privacy:.*$", "privacy: attested", page.read_text(encoding="utf-8")), encoding="utf-8")
+        world.git(alone, "commit", "-q", "--no-verify", "-am", f"copy: by hand\n\nSkill: centered-setup\n\n{NAMES}")
+        if name.endswith("-before"):
+            (alone.parent / ".git" / "centered-looked-at.json").unlink()
+        new = world.kept("elsewhere", f"{name}-new")
+        world.git(alone, "remote", "add", "origin", str(new))
+        sent_it = world.sync(alone, "push")
+        expect(code == 0 and said.get("privacy") == "local" and kept_line,
+               f"{name}: what was found when somebody looked did not stay on the settings page once it was committed: "
+               f"{code} {said.get('privacy')}")
+        expect(sent_it == {"look_again": True} and not world.branches(new),
+               f"{name}: a privacy line changed by hand let the instance be sent where nobody looked: {sent_it} "
+               f"{sorted(world.branches(new))}")
+
+    # A place that was looked at, and that anyone can read by now: "moved" refuses, and nothing is sent any more.
+    tool = world.base / "bin" / "gh"
+    as_it_was = tool.read_text(encoding="utf-8")
+    world.git(two, "remote", "set-url", "origin", "https://github.com/made_up/looked-at.git")
+    note.write_text('{"places": ["github.com/made_up/looked-at"], "privacy": "checked"}\n', encoding="utf-8")
+    tool.write_text("#!/bin/sh\necho '{\"private\": false, \"fork\": false}'\n", encoding="utf-8")
+    code, found, _ = world.run(SETUP, two, "moved")
+    tool.write_text(as_it_was, encoding="utf-8")
+    said = saved(two, "Dill")
+    expect(code == 4 and found.get("kind") == "public" and said == {"look_again": True},
+           f"a place that anyone can read by now: the instance would still be sent there: {code} "
+           f"{found.get('kind')} {said}")
 
 
 def set_up_once(world: World) -> None:
@@ -1708,11 +2270,13 @@ def odd_places(world: World) -> None:
     # A place on no branch, sending to a remote with nothing in it that does not say where it starts: main is made.
     bare = world.kept("elsewhere", "odd-nothing-yet", says=False)
     world.git(loose, "remote", "set-url", "origin", str(bare))
+    world.looked_at(loose)
     said = world.sync(loose, "push")
     expect(said.get("pushed") is True and world.branches(bare) == {"main": world.git(loose, "rev-parse", "HEAD")},
            f"a place on no branch, and a remote with nothing in it: main was not made there: {said} "
            f"{sorted(world.branches(bare))}")
     world.git(loose, "remote", "set-url", "origin", str(kept))
+    world.looked_at(loose)
     world.sync(loose, "pull")
 
     # All that the main branch lacks is on another place's own branch: nothing of this place's waits.
@@ -1908,15 +2472,127 @@ def beside_other_things(world: World) -> None:
 
 
 def left_out(world: World) -> None:
-    """What a rule of the person's own keeps out of git is said."""
-    place = world.place("a-rule-of-its-own", world.kept("github", "a-rule-of-its-own"))
-    (place.parent / ".gitignore").write_text("settings.md\n", encoding="utf-8")
+    """What a rule of the person's own keeps out of git is said, where it is
+    beside the instance. In the instance, every page it cannot do without is
+    saved all the same."""
+    kept = world.kept("github", "a-rule-of-its-own")
+    place = world.place("a-rule-of-its-own", kept)
+    (place.parent / ".gitignore").write_text("settings.md\n/AGENTS.md\n", encoding="utf-8")
     code, said, err = world.run(SETUP, place, "start", *BESIDE)
-    tracked = set(world.git(place, "ls-files", ok=False).splitlines())
-    expect(code == 0 and said.get("committed") is True and said.get("left_out") == ["settings.md"]
-           and said.get("left_out_why") and "manifest.json" in tracked and "settings.md" not in tracked,
+    held = world.files(kept)
+    expect(code == 0 and said.get("committed") is True and said.get("left_out") == ["../AGENTS.md"]
+           and said.get("left_out_why") and {"manifest.json", "settings.md"} <= held and "../AGENTS.md" not in held,
            f"what a rule of the person's own keeps out of git: setup does not say what it left out: {code} "
            f"{said.get('left_out')} {said.get('commit_problem', '')} {err[:120]}")
+
+
+def every_record_saved(world: World) -> None:
+    """A record is saved whatever it is called, and whatever rules git goes by:
+    the person's own, those of this clone and those of the whole computer.
+    One that git still leaves out is said, by setup and by the checkup."""
+    def faults(place: Path) -> dict[str, list[dict]]:
+        found: dict[str, list[dict]] = {}
+        for fault in world.run(CHECKUP, place)[1].get("faults", []):
+            found.setdefault(fault["check"], []).append(fault)
+        return found
+
+    def put(place: Path, *names: str) -> None:
+        for name in names:
+            (place / name).parent.mkdir(parents=True, exist_ok=True)
+            text = "---\nname: Kept\n---\n\nKept.\n" if name.endswith(".md") else '{"kept": true}\n'
+            (place / name).write_text(text, encoding="utf-8")
+
+    def rules(place: Path, name: str) -> str:
+        """Rules in the three places git reads them from."""
+        theirs = "# Mine\nbuild/\n*-workspace/\n.an-app/\n"
+        (place.parent / ".gitignore").write_text(theirs, encoding="utf-8")
+        (place.parent / ".git" / "info").mkdir(exist_ok=True)
+        (place.parent / ".git" / "info" / "exclude").write_text("tmp/\n", encoding="utf-8")
+        whole = world.base / f"rules-of-the-computer-{name}"
+        whole.write_text("feedback.json\nscratch/\n", encoding="utf-8")
+        world.git(place.parent, "config", "core.excludesFile", str(whole))
+        return theirs
+
+    interests = "records/interests"
+    under = [f"{interests}/shed/build/roof.md", f"{interests}/pottery/glaze-workspace/tests.jsonl",
+             f"{interests}/woodwork/tmp/shelf-plan.md", f"{interests}/pottery/feedback.json",
+             f"{interests}/scratch/projects/maze-game.md"]
+    app = f"{interests}/.an-app/state.json"
+
+    # Records that were there before setup, and one saved after it.
+    kept = world.kept("github", "names-in-the-rules")
+    place = world.place("names-in-the-rules", kept)
+    theirs = rules(place, "one")
+    put(place, *under, app)
+    code, said, err = world.run(SETUP, place, "start", *BESIDE)
+    held = world.files(kept)
+    expect(code == 0 and said.get("committed") is True and ".gitignore" in said.get("wrote", [])
+           and "records_left_out" not in said and "left_out" not in said and {*under, ".gitignore"} <= held,
+           f"records whose names a rule leaves out: not every one was saved and sent: {code} "
+           f"{sorted({*under, '.gitignore'} - held)} {said.get('records_left_out')} {said.get('commit_problem', '')} "
+           f"{err[:120]}")
+    expect("../.gitignore" not in said.get("wrote", []) and app not in held
+           and (place.parent / ".gitignore").read_text(encoding="utf-8") == theirs,
+           "records whose names a rule leaves out: the person's own rules were changed, or an app's file was let through")
+    expect(not faults(place), f"records whose names a rule leaves out: the checkup finds a fault: {faults(place)}")
+    put(place, f"{interests}/shed/build/door.md")
+    world.git(place, "add", "--", f"{interests}/shed/build/door.md", ok=False)
+    expect(world.git(place, "diff", "--cached", "--name-only", "--relative") == f"{interests}/shed/build/door.md",
+           "a record saved after setup, under a name a rule leaves out: git does not take it")
+
+    # An instance set up before its folder said so: the checkup lists each of them, by the rule that does it.
+    kept, place = a_copy(world, "no-rules-of-its-own", None)
+    world.git(place, "rm", "-q", "--ignore-unmatch", "--", ".gitignore")
+    world.git(place, "commit", "-q", "--allow-empty", "-m", "As an older release left it")
+    rules(place, "two")
+    put(place, *under, app)
+    listed = {(fault["path"], fault.get("line"), *fault.get("files", [])) for fault in
+              faults(place).get("ignored-records", [])}
+    whole = str(world.base / "rules-of-the-computer-two")
+    expect(listed == {("../.gitignore", 2, under[0]), ("../.gitignore", 3, under[1]),
+                      ("../.git/info/exclude", 1, under[2]), (whole, 1, under[3]), (whole, 2, under[4])},
+           f"records a rule leaves out: the checkup does not list each with its rule: {sorted(listed)}")
+    code, said, err = world.run(SETUP, place, "let-through")
+    code_again, again, _ = world.run(SETUP, place, "let-through")
+    found = faults(place)
+    expect(code == 0 and said == {"wrote": [".gitignore"]} and code_again == 0 and again == {"wrote": []}
+           and "ignored-records" not in found
+           and set(under) <= {fault["path"] for fault in found.get("uncommitted", [])},
+           f"records a rule leaves out: git does not take them once the instance says so: {code} {said} {again} "
+           f"{found.get('ignored-records')} {err[:120]}")
+
+    # What the instance's own rules cannot bring back in: a rule beside the records, and a repository among them,
+    # with something committed in it or nothing yet.
+    kept = world.kept("github", "a-rule-beside")
+    place = world.place("a-rule-beside", kept)
+    letters, songs = (f"{interests}/{name}" for name in ("letters", "songs"))
+    put(place, f"{interests}/notes/one.md", f"{interests}/pottery/bowl.md", f"{letters}/old.md", f"{songs}/first.md")
+    (place / interests / "notes" / ".gitignore").write_text("*.md\n", encoding="utf-8")
+    for folder in (letters, songs):
+        subprocess.run(["git", "init", "-q", str(place / folder)], env=world.env, check=True, capture_output=True)
+    for words in (["add", "-A"], ["commit", "-q", "-m", "Letters"]):
+        subprocess.run(["git", *words], cwd=place / letters, env=world.env, check=True, capture_output=True)
+    code, said, err = world.run(SETUP, place, "start", *BESIDE)
+    found, held = faults(place), world.files(kept)
+    missing = [fault for check in ("ignored-records", "own-repository") for fault in found.get(check, [])]
+    expect(code == 0 and said.get("committed") is True and f"{interests}/pottery/bowl.md" in held
+           and not {letters, songs} & held,
+           f"a git repository among the records: the others were not saved, or a link to it was: {code} "
+           f"{said.get('commit_problem', '')} {sorted(name for name in held if name.startswith(interests))} {err[:120]}")
+    expect(said.get("records_left_out") == missing and "uncommitted" not in found
+           and [(fault["path"], fault.get("files")) for fault in missing]
+           == [(f"{interests}/notes/.gitignore", [f"{interests}/notes/one.md"]), (letters, None), (songs, None)],
+           f"records that git still does not take: setup and the checkup do not say which: "
+           f"{said.get('records_left_out')} {missing} {found.get('uncommitted')}")
+
+    # An instance that has a link to such a folder already: that is what is said, and not that a file is to be saved.
+    world.git(place, "add", "--", letters)
+    world.git(place, "commit", "-q", "-m", "A link", "--", letters)
+    put(place, f"{letters}/new.md")
+    found = faults(place)
+    expect(letters in {fault["path"] for fault in found.get("own-repository", [])} and "uncommitted" not in found,
+           f"a link to a git repository among the records: the checkup asks for what is in it to be committed, which "
+           f"cannot be done: {found}")
 
 
 def hidden_by_a_rule(world: World) -> None:
@@ -2046,10 +2722,12 @@ def not_sent(world: World, plain: Path) -> None:
     """Setup says so when what it committed could not be sent on."""
     plugin = world.base / "a-plugin-that-cannot-send"
     shutil.copytree(plain, plugin)
-    # It prints something that reads as sent, and ends as a script that failed does.
-    (plugin / INSIDE["sync"]).write_text("import sys\nprint('{\"pushed\": true}')\n"
-                                         "print('this made-up script cannot send', file=sys.stderr)\nsys.exit(2)\n",
-                                         encoding="utf-8")
+    # Run, it prints something that reads as sent, and ends as a script that failed does.
+    script = plugin / INSIDE["sync"]
+    text, runs, _ = script.read_text(encoding="utf-8").partition('if __name__ == "__main__":\n')
+    script.write_text(f"{text}{runs}    print('{{\"pushed\": true}}')\n"
+                      "    print('this made-up script cannot send', file=sys.stderr)\n    sys.exit(2)\n",
+                      encoding="utf-8")
     place = world.place("cannot-send", world.kept("github", "cannot-send"))
     code, said, err = world.run(plugin / INSIDE["setup"], place, "start", *BESIDE)
     expect(code == 0 and said.get("committed") is True and "sent" not in said
@@ -2124,14 +2802,14 @@ def begun_apart(world: World) -> None:
     world.git(top, "remote", "add", "origin", str(kept))
     folder = top / C
     code, said, err = world.run(SETUP, folder, "start", *BESIDE)
-    expect(code == 0 and said.get("committed") is True and "sent" not in said
-           and "did not begin from this instance" in said.get("send_problem", "")
+    expect(code == 0 and said.get("committed") is True and said.get("sent") == ANOTHER_THERE
+           and "send_problem" not in said
            and "will never be sent" in said.get("then", "") and world.branches(kept) == there
            and not (top / "plan.md").exists() and world.git(folder, "status", "--porcelain") == "",
            f"a repository that holds something else: setup joined the instance to it, or did not say why it could not "
            f"send: {said.get('sent')} {said.get('send_problem')!r}")
     code, said, err = world.run(SYNC, folder, "pull")
-    expect(code == 2 and not said and "did not begin from this instance" in err and world.branches(kept) == there,
+    expect(code == 0 and said == ANOTHER_THERE and world.branches(kept) == there,
            f"a repository that holds something else: keeping in step did not stop and say so: {code} {said} {err[:160]}")
 
     # An address that only looks like one on GitHub is not looked up there.
@@ -2477,12 +3155,18 @@ def no_name_for_git(base: Path) -> None:
            f"a commit that cannot be made: setup does not say so, or sent something: {said.get('commit_problem')}")
 
 
-def first_send() -> None:
-    """Which branch is sent first to a remote with nothing in it."""
+def sync_script():
+    """The script that keeps an instance in step, loaded for what its own functions answer."""
     spec = importlib.util.spec_from_file_location("centered_sync_copy", SYNC)
     sync = importlib.util.module_from_spec(spec)
     sys.modules["centered_sync_copy"] = sync
     spec.loader.exec_module(sync)
+    return sync
+
+
+def first_send() -> None:
+    """Which branch is sent first to a remote with nothing in it."""
+    sync = sync_script()
     for address in ("https://github.com/made_up/my-harbor.git", "git@github.com:made_up/my-harbor.git",
                     "ssh://git@github.com/made_up/my-harbor"):
         expect(sync.first_branch(address, "session/first") == "main", f"{address}: its first branch is not main")
@@ -2490,6 +3174,26 @@ def first_send() -> None:
                     "https://notgithub.com/made_up/my-harbor.git", "https://github.com.example.invalid/made_up/x.git"):
         expect(sync.first_branch(address, "session/first") == "session/first",
                f"{address}: its first branch is not the one this place is on")
+
+
+def one_place() -> None:
+    """Which addresses lead to the same place, and that nothing that signs in is kept of one."""
+    place_of = sync_script().place_of
+    same = (("https://github.com/made_up/my-harbor.git", "git@github.com:made_up/my-harbor.git",
+             "ssh://git@ssh.github.com:443/Made_Up/My-Harbor/", "https://x-access-token:made-up-key@github.com/made_up/my-harbor"),
+            ("http://way_out@127.0.0.1:41963/git/made_up/my-harbor", "http://way_out@127.0.0.1:50211/git/made_up/my-harbor"),
+            ("https://git.example.invalid/made_up/my-harbor", "git@git.example.invalid:made_up/my-harbor.git",
+             "https://rowan:made-up-key@git.example.invalid/made_up/my-harbor.git"),
+            ("sam@nas.example.invalid:my-harbor.git", "ssh://sam:made-up-key@nas.example.invalid/my-harbor.git"),
+            ("/mnt/a-drive/github.com/made_up/my-harbor.git",), ("rowan@nas.example.invalid:my-harbor.git",),
+            ("https://git.example.invalid:8443/made_up/my-harbor",), ("https://notgithub.com/made_up/my-harbor",),
+            ("https://github.com.example.invalid/made_up/my-harbor",), ("https://github.com/made_up/my-harbour",),
+            ("https://github.com@other.example.invalid/made_up/my-harbor",), ("C:\\backups\\my-harbor.git",))
+    led = [{place_of(address) for address in addresses} for addresses in same]
+    expect(all(len(places) == 1 for places in led) and len(set.union(*led)) == len(same),
+           f"which addresses lead to the same place: {led}")
+    expect(not any("made-up-key" in place for places in led for place in places),
+           f"what signs in is kept with an address: {led}")
 
 
 def one_rule() -> None:
@@ -2566,6 +3270,7 @@ def main() -> int:
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
     args = parser.parse_args()
     first_send()
+    one_place()
     one_rule()
     with tempfile.TemporaryDirectory() as folder:
         base = Path(folder).resolve()
@@ -2579,6 +3284,10 @@ def main() -> int:
             renamed(world)
             hard_to_join(world)
             left_by_git(world)
+            by_their_history(world)
+            names_used_again(world)
+            through_no_link(world)
+            ended_part_way(world)
             own_page(world)
             tidied(world)
             odd_places(world)
@@ -2586,12 +3295,14 @@ def main() -> int:
             only_its_own(world)
             left_out(world)
             hidden_by_a_rule(world)
+            every_record_saved(world)
             pages_at_the_top(world, plain)
             not_sent(world, plain)
             begun_apart(world)
             not_a_copy(world)
             other_manifests(world, plain)
             where_kept(world, plain)
+            looked_at_first(world)
             set_up_once(world)
             settings_by_hand(world)
             word_from_before(world)
