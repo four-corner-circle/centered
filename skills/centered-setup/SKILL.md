@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.35.9"
+  version: "0.37.0"
   centered-type: core
 ---
 
@@ -283,9 +283,11 @@ and writes in it:
   from, in place of a choice about them, with the plugin and with a
   clone.
 - Their own record in people (`to_me: [myself]`), if they gave a name.
+- `.gitignore`: a few lines for git, so that it saves every record,
+  whatever a rule of theirs, or one for their whole computer, leaves out.
 
-Where git was told to leave that folder out, by a rule of theirs such
-as `.*`, it adds two lines that let it through at the end of the
+Where git was told to leave that folder itself out, by a rule of theirs
+such as `.*`, it adds two lines that let it through at the end of the
 `.gitignore` at the top of the repository, listed as `../.gitignore`.
 
 Beside that folder, at the top of the repository, it writes two pages:
@@ -320,7 +322,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 copy: set up
 
-Skill: centered-setup 0.35.9
+Skill: centered-setup 0.37.0
 
 <their full name>, assisted by <your name>
 ```
@@ -331,8 +333,10 @@ Records of the person's own that were there before and were not
 committed yet go in a commit of their own straight after: `copy: keep
 the records that were already here`, ending the same way. `commits`
 lists the commits made, `branch` is the branch this place is on, and
-`then` says what to do next. `left_out` lists what git would not take,
-by a rule of the instance's own or for a reason it gives: leave it as it is.
+`then` says what to do next. `left_out` lists what setup wrote and git
+would not take, by a rule of the person's own or for a reason it gives:
+leave it as it is. `records_left_out` lists what of their records is
+still not saved: do what `system-checkup` says for each `check` in it.
 
 `look` has just found the repository private, so the commits are sent
 there, by the script that sends every commit from here on, and `sent`
@@ -465,9 +469,9 @@ Read [references/set-up-before-this-was-asked.md](references/set-up-before-this-
 ## Looking again
 
 Where an instance is kept can change after setup: a repository is made
-public, an instance is pushed somewhere new, or one that lived on a single
-machine is given a remote. When there is any sign of that, or
-`sync_copy.py` prints `look_again`, read
+public, its address is changed, a second place is added, or an instance
+that lived on a single machine is given a remote. When there is any sign
+of that, or `sync_copy.py` prints `look_again`, read
 [references/looking-again.md](references/looking-again.md) and do as it
 says.
 

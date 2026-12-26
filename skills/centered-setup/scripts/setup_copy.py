@@ -170,10 +170,15 @@ or in the folder itself.
         "commits" lists the commits made, "committed" says whether they
         were, "message" is the first one's, and "commit_problem" is what
         git said when one could not be made: the files are written all the
-        same. Where git was told to leave the instance's folder out, by a
-        rule such as ".*", two lines that let it through are added at the
-        end of the .gitignore at the top of the repository, and "wrote"
-        lists that file as "../.gitignore": nothing else in it is changed.
+        same. A .gitignore in the instance's folder says that git saves
+        every record, whatever a rule anywhere else leaves out. Where git
+        was told to leave that folder itself out, by a rule such as ".*",
+        two lines that let it through are added at the end of the
+        .gitignore at the top of the repository, and "wrote" lists that
+        file as "../.gitignore": nothing else in it is changed. What of the
+        person's own records git still does not take is listed under
+        "records_left_out", as the checkup lists it: by a rule beside the
+        records, or in a folder that is a git repository of its own.
         Two pages are written at the top of the repository, beside the
         instance's folder, and listed the same way: "../README.md", which the
         person sees first and which says how to use what is here, and
@@ -201,8 +206,18 @@ or in the folder itself.
         For an instance that is already set up and is now kept somewhere else:
         it has gained a remote, lost one, or been pushed somewhere new.
         Look again, and if the place is safe for private records, write
-        what was found to "privacy" in settings.md. Refuses, and writes
-        nothing, when it is not safe. Makes no commit.
+        what was found to "privacy" in settings.md, and note the place in
+        this clone's own git folder, for plain-text-records, which sends
+        nothing to a place that is not noted. "start" and "restore" note
+        it too. Refuses, and writes nothing, when it is not safe. Where
+        anyone can read it, or it is Centered's own or a fork of it, the
+        note is emptied, so that nothing is sent from this clone until a
+        look finds the place safe. Makes no commit.
+
+    setup_copy.py let-through
+        For an instance that is set up, where the checkup finds that git
+        leaves records out: write what "start" writes about that, where it
+        is not there yet. "wrote" lists the files. Makes no commit.
 
     setup_copy.py restore [--attested]
         For an instance that was set up before: put back a lost or damaged
@@ -226,8 +241,8 @@ or in the folder itself.
         way and listed under "mended". A value that cannot be understood
         is put back to what it was and listed under "put_back", with the
         choices there are. "privacy" is not a choice and is always put
-        back. "changed" lists what is now different from the committed
-        page. Makes no commit. Every clone of an instance also runs this by
+        back, unless "moved" or "restore" wrote it. "changed" lists what is
+        now different from the committed page. Makes no commit. Every clone of an instance also runs this by
         itself before each commit that changes the page (--at-commit), so a
         change made by hand never goes into the history unchecked; it then
         prints a line starting "Centered settings:" only when something
@@ -251,10 +266,17 @@ GitHub is asked through the gh command when it is there. When it cannot
 answer, the script tries to read the remote without signing in; a repository
 that anyone can read is public wherever it is kept.
 
+A remote may send to more than one address. Each is looked at, "kind" is of
+the least safe one, "why" names it, and "also_sent_to" lists every one but
+the first, which is "remote".
+
 Its "github" says whether the instance is kept in a repository on GitHub, the one
 place Centered is made and tested for. It is false for an instance with no remote,
 and for one kept anywhere else: those can work, but Centered does not take
 them into account as it changes, so they may stop working at any point.
+
+Its "looked_at" is there only as false: this instance is set up, and would be
+sent somewhere nobody looked at. "Looking again" in the skill is what to do.
 
 "start", "moved" and "restore" go ahead for private, and "moved" and "restore" for
 local-only as well. For unknown they go ahead only with --attested, which records that
@@ -266,8 +288,8 @@ Exit codes:
   1  already set up (manifest.json exists), or "start" or "try" in an instance
      that was set up before, where "restore" is what it needs; nothing was
      changed
-  2  bad usage, "moved" or "hand-over" in an instance that is not set up, or
-     "restore" in an instance that was never set up
+  2  bad usage, "moved", "let-through" or "hand-over" in an instance that is
+     not set up, or "restore" in an instance that was never set up
   3  skills/catalog.json was not found beside this script; this does not
      look like Centered
   4  this place is not safe for private records, or it is not in a private
@@ -508,6 +530,31 @@ def write_commands(root: Path) -> dict[str, list[str]]:
         return {"written": [], "removed": []}
 
 
+def borrowed(skill: str, script: str):
+    """Another skill's script, so that what it finds is found here the same way."""
+    name = f"centered_{script}"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, SKILLS / skill / "scripts" / f"{script}.py")
+        sys.modules[name] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules[name])
+    return sys.modules[name]
+
+
+def keeping():
+    """The script plain-text-records fetches and sends with. It is asked which
+    remote an instance is kept at and every place that leads to, so that what
+    is looked at here is what is sent to, and it is told what was looked at."""
+    return borrowed("plain-text-records", "sync_copy")
+
+
+def note_place(root: Path, privacy: str) -> None:
+    """The place this instance is kept was looked at and is safe: note every
+    address it is sent to, and plain-text-records sends to no other. What
+    was found is noted too, for the check of a settings page changed by
+    hand, which puts back a privacy line this script did not write."""
+    keeping().note_looked_at(root.parent, keeping().kept_at(root.parent)[1], privacy)
+
+
 def plugin_entry(source: str) -> dict:
     """The plugin that carries the published skills, as its own manifest
     names it: its name, its version when it gives one, and where it is
@@ -533,6 +580,11 @@ SIGNS_IN = re.compile(r"(?i)^(GIT_|SSH_|GH_|GITHUB_|GCM_|.*(?:TOKEN|PASSWORD|CRE
 GOES_THROUGH = re.compile(r"(?i)^(?:https?|all|ftp|no)_proxy$")
 
 
+def without_sign_in(address: str) -> str:
+    """A web address without who signs in there and with what."""
+    return re.sub(r"(?i)^(https?://)[^/@]*@", r"\1", address)
+
+
 def open_to_all(remote: str) -> bool:
     """True when the remote can be read with no sign-in at all. The reading
     is made with nothing that could sign git in: none of the settings and
@@ -548,7 +600,7 @@ def open_to_all(remote: str) -> bool:
         url = f"https://{scp_like.group(1)}/{scp_like.group(2)}"
     if not url.lower().startswith(("https://", "http://")):
         return False
-    url = re.sub(r"//[^/@]*@", "//", url, count=1)
+    url = without_sign_in(url)
     with tempfile.TemporaryDirectory() as nobody:
         env = {
             **{name: value for name, value in os.environ.items() if not SIGNS_IN.match(name)},
@@ -613,6 +665,28 @@ def classify(remote: str | None, facts: dict | None, readable: bool = False) -> 
     return "unknown", "GitHub did not say whether this repository is private."
 
 
+# The kinds of place, the least safe first.
+KINDS = ("reference", "fork", "public", "unknown", "private", "local-only")
+
+
+def look_at(remote: str | None, top: Path, here_only: bool) -> tuple[str, str]:
+    """The kind of place one address leads to, and why: what GitHub says of a
+    repository there, and otherwise whether it can be read without signing in."""
+    facts = None
+    match = on_github(remote)
+    if match and not here_only:
+        code, out = run(["gh", "api", f"repos/{match[0]}/{match[1]}"], top)
+        if code == 0:
+            try:
+                facts = json.loads(out)
+            except json.JSONDecodeError:
+                facts = None
+    readable = False
+    if remote and facts is None and not here_only and not classify(remote, None)[0] == "reference":
+        readable = open_to_all(remote)
+    return classify(remote, facts, readable)
+
+
 def last_committed(root: Path, name: str, wanted=None) -> bytes | None:
     """A file at the top of the instance as it was when last committed, if the history has
     it: from HEAD, or else from just before the commit that took it away.
@@ -658,8 +732,8 @@ def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
     person's own. A sample is marked: "sample: true" in a Markdown file's
     frontmatter, or "sample": true on a line of a .jsonl file; and
     records/README.md is the samples' own page. With clear, the samples go:
-    a file that holds only samples is removed, a file that also holds lines
-    of the person's own keeps those, and folders left empty are removed.
+    a file that holds only samples is removed, with a folder that leaves
+    empty, and a file that also holds lines of the person's own keeps those.
     Nothing of the person's is ever changed. Returns the files the samples
     were in, and how many files hold something of the person's own."""
     records = root / "records"
@@ -669,6 +743,8 @@ def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
     own = 0
     for path in sorted(p for p in records.rglob("*") if p.is_file() and not p.name.startswith(".")):
         shown = path.relative_to(root).as_posix()
+        if "/.git/" in shown:
+            continue  # what a git repository of the person's own holds
         try:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
@@ -695,12 +771,11 @@ def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
                 path.write_text(keep, encoding="utf-8")
             else:
                 path.unlink()
-    if clear:
-        for folder in sorted((p for p in records.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
-            if not any(folder.iterdir()):
-                folder.rmdir()
-        if not any(records.iterdir()):
-            records.rmdir()
+    for folder in (each for shown in samples if clear for each in (root / shown).parents):
+        if records in folder.parents and folder.is_dir() and not any(folder.iterdir()):
+            folder.rmdir()
+    if clear and not any(records.iterdir()):
+        records.rmdir()
     return samples, own
 
 
@@ -747,28 +822,14 @@ def look(root: Path, here_only: bool = False) -> dict:
     code, _ = run(["git", "rev-parse", "--git-dir"], top)
     is_git = code == 0
     refused = not is_git and git_refuses(top)
-    remote, called = None, "origin"
-    if is_git:
-        code, out = run(["git", "remote", "get-url", "origin"], top)
-        if code != 0:
-            code, names = run(["git", "remote"], top)
-            first = names.splitlines()[0] if code == 0 and names else None
-            code, out = run(["git", "remote", "get-url", first], top) if first else (1, "")
-            called = first or called
-        remote = out if code == 0 and out else None
-    facts = None
-    match = on_github(remote)
-    if match and not here_only:
-        code, out = run(["gh", "api", f"repos/{match[0]}/{match[1]}"], top)
-        if code == 0:
-            try:
-                facts = json.loads(out)
-            except json.JSONDecodeError:
-                facts = None
-    readable = False
-    if remote and facts is None and not here_only and not classify(remote, None)[0] == "reference":
-        readable = open_to_all(remote)
-    kind, why = classify(remote, facts, readable)
+    # Every address the instance is sent to is looked at, and it is no safer than the least safe of them.
+    called, leads = keeping().kept_at(top) if is_git else (None, {})
+    remote, *more = leads.values() or [None]
+    found = {address: look_at(address, top, here_only) for address in (remote, *more)}
+    least = min(found, key=lambda address: KINDS.index(found[address][0]))
+    kind, why = found[least]
+    if more:
+        why = f"{why} That is {without_sign_in(least)}."
     if refused:
         kind, why = "unknown", GIT_REFUSES
     name = remote_name(remote)
@@ -812,12 +873,14 @@ def look(root: Path, here_only: bool = False) -> dict:
         **({"set_up_there": there} if there else {}),
         **({} if accepted is None else {"accepted": accepted}),
         "git": is_git,
-        "remote": remote,
+        "remote": remote and without_sign_in(remote),
+        **({"also_sent_to": [without_sign_in(address) for address in more]} if more else {}),
+        **({"looked_at": False} if set_up and keeping().to_look_at(root, leads) else {}),
         "name": name,
         "renamed": bool(name) and name.lower() != SYSTEM_NAME.lower(),
         "kind": kind,
         "why": why,
-        "github": bool(match),
+        "github": bool(on_github(remote)),
         "time_zone": machine_zone(),
     }
 
@@ -1146,6 +1209,7 @@ def check_settings(root: Path) -> dict:
     """Read settings.md the way a person may have left it. Mend what is
     plainly meant, put back what cannot be understood, and say which."""
     page = root / "settings.md"
+    found = keeping().last_look(root.parent).get("privacy") or None  # what this script last wrote as "privacy"
     # Asked for from the folder the instance's own folder is in, by its name, as last_committed asks. Git reads a
     # bare name from the top of the repository. Before a commit it may also be told which repository it is in,
     # as in a second working folder of one, and it then takes the folder it is run in for that top.
@@ -1161,7 +1225,7 @@ def check_settings(root: Path) -> dict:
                 write_setting(root, name, meant)
         elif name in CHOICES:
             meant = plain(value, CHOICES[name]) if value else ""
-            if name == "privacy" and value != before.get(name, value):
+            if name == "privacy" and value not in (before.get(name, value), found):
                 put_back.append({"name": name, "wrote": value, "why": "not a choice: run the moved action to look again"})
                 write_setting(root, name, before[name])
             elif meant is None or (value == "" and name in ("updates", "telemetry", "nudges")):
@@ -1269,44 +1333,68 @@ def names_line(names: dict) -> str:
     return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
 
 
+# What an instance's own .gitignore says. It comes before a rule in any file further up, and before the computer's own.
+# A name that begins with a dot is an app's, and stays as those rules have it.
+SAVE_RECORDS = ("# Git saves every record, whatever a rule anywhere else leaves out.\n"
+                "!/records/\n!/records/**/[!.]*/\n"
+                "!/records/**/[!.]*.md\n!/records/**/[!.]*.json\n!/records/**/[!.]*.jsonl\n")
 LET_THROUGH = ("# Centered keeps what is yours in the folder .centered. These two lines let git save it.\n"
                "!/.centered/\n!/.centered/**\n")
 
 
-def let_through(root: Path) -> str | None:
-    """Git may be told to leave the instance's folder out, or its records, most
-    often by a rule of the person's own that hides every name beginning
-    with a dot. Nothing in the instance would then be committed or sent. Where that is so, say at the
-    end of the .gitignore at the top of the repository that the instance's folder
-    is kept: what that file says last comes before every other rule. Nothing
-    else in it is changed. Returns the file, by its path from the top of the
-    instance, where it was written."""
-    if not any(git(root, "check-ignore", "-q", "--no-index", "--", name)[0] == 0
-               for name in ("manifest.json", "records/a-new-record.md")):
-        return None  # git takes the instance's list of skills and a new record, or this is no repository
-    page = root.parent / ".gitignore"
+def let_through(root: Path) -> list[str]:
+    """Git may be told to leave files out, by a rule of the person's own, such
+    as one for every folder called build, or by one for the whole computer.
+    A record it leaves out is never committed or sent, and git does not say
+    so. So the instance's own .gitignore says that every record is saved.
+    Where a rule leaves out the instance's folder itself, or what makes it an
+    instance, git never reads that file: then the end of the .gitignore at
+    the top of the repository says that the folder is kept, since what that
+    file says last comes before every other rule. Nothing else in either is
+    changed. Returns the files written, each by its path from the top of the
+    instance."""
+    def add(page: Path, lines: str, again: bool) -> bool:
+        try:
+            if page.is_symlink() or (page.exists() and not page.is_file()):
+                return False
+            held = page.read_bytes() if page.exists() else b""
+            if lines.encode() in held and not again:
+                return False
+            page.write_bytes(held + (b"\n" if held and not held.endswith(b"\n") else b"") + lines.encode())
+        except OSError:
+            return False
+        return True
+
+    wrote = [".gitignore"] if add(root / ".gitignore", SAVE_RECORDS, again=False) else []
+    if any(git(root, "check-ignore", "-q", "--no-index", "--", name)[0] == 0
+           for name in (".gitignore", "manifest.json", "settings.md", "records/a-new-record.md")) \
+            and add(root.parent / ".gitignore", LET_THROUGH, again=True):
+        wrote.append("../.gitignore")
+    return wrote
+
+
+def records_left_out(root: Path) -> list[dict]:
+    """What is in the records and git still did not take, as the checkup finds it."""
     try:
-        if page.is_symlink() or (page.exists() and not page.is_file()):
-            return None
-        text = page.read_text(encoding="utf-8") if page.exists() else ""
-        page.write_text(text + ("" if not text or text.endswith("\n") else "\n") + LET_THROUGH, encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
-        return None
-    return "../.gitignore"
+        return borrowed("system-checkup", "checkup").left_out(root)
+    except Exception:  # noqa: BLE001 - setup is done and committed by now, and the checkup says it at its next run
+        return []
 
 
 def commit_setup(root: Path, message: str, kept: str, paths: list[str]) -> dict:
     """Commit what setup wrote, and then, by themselves, any records of the
     person's own that were already here. Returns the first line of each commit made, and what git said if
-    one could not be made."""
+    one could not be made. A folder of theirs that is a git repository of its
+    own is left as it is: git would take in a link to it, and nothing that
+    is in it."""
     made: list[str] = []
     said: list[str] = []
     taken: list[str] = []
 
     left: list[str] = []
 
-    def add(*what: str) -> None:
-        code, _, err = git(root, "add", "-A", "--", *what)
+    def add(*what: str, but: list[str] | None = None) -> None:
+        code, _, err = git(root, "add", "-A", "--", *what, *(but or []))
         if code != 0:
             said.append(err or "git could not take in a file")
             left.extend(what)
@@ -1331,8 +1419,10 @@ def commit_setup(root: Path, message: str, kept: str, paths: list[str]) -> dict:
         if (root / shown).exists() or git(root, "ls-files", "--error-unmatch", "--", shown)[0] == 0:
             add(shown)
     problem = commit(message)
-    if problem is None and git(root, "status", "--porcelain", "--untracked-files=all", "--", "records")[1]:
-        add("records")
+    apart = [f":(exclude,literal){fault['path']}" for fault in records_left_out(root)
+             if fault["check"] == "own-repository"]
+    if problem is None and git(root, "status", "--porcelain", "--untracked-files=all", "--", "records", *apart)[1]:
+        add("records", but=apart)
         problem = commit(kept)
     # What git would not take is said, and not passed over: a rule of the
     # person's own may leave a path out that setup wrote.
@@ -1776,8 +1866,8 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("action",
-                        choices=["look", "ask", "start", "try", "join", "moved", "restore", "accept", "set", "settings",
-                                 "hand-over"])
+                        choices=["look", "ask", "start", "try", "join", "moved", "let-through", "restore", "accept",
+                                 "set", "settings", "hand-over"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"],
                         help="not a choice kept in the instance: updates come with Centered itself, and off is refused")
@@ -1859,6 +1949,12 @@ def main() -> int:
         print(json.dumps({"wrote": (["settings.md"] if changed else []) + ([record] if record else []),
                           "removed": []}, indent=2))
         return 0
+    if args.action == "let-through":
+        if not all(signs(root)):
+            print("let-through needs an instance that is set up. Nothing was changed.", file=sys.stderr)
+            return 2
+        print(json.dumps({"wrote": let_through(root)}, indent=2))
+        return 0
     if args.action == "ask":
         return ask(root, args)
     if args.action == "hand-over":
@@ -1894,8 +1990,7 @@ def main() -> int:
             print("No set-up instance was found where this folder is kept, so there is nothing to bring here. "
                   "Nothing was changed.", file=sys.stderr)
             return 2
-        names = git(root, "remote")[1].split()
-        ref = f"{'origin' if 'origin' in names else names[0]}/{found['set_up_there']}"
+        ref = f"{keeping().kept_at(root.parent)[0]}/{found['set_up_there']}"
         # Only ever forwards: a folder that holds anything the instance did not begin from is left as it is.
         code, _, err = git(root, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", ref)
         if code != 0 or not all(signs(root)):
@@ -1987,9 +2082,12 @@ def main() -> int:
         return 4
     privacy = privacy_of(found, args.attested)
     if privacy is None:
+        if args.action == "moved" and found["kind"] != "unknown":
+            keeping().note_looked_at(root.parent, ())  # nothing is sent from here until a look finds it safe
         print(json.dumps(found, indent=2))
         print(f"{NOT_SAFE} Nothing was written.", file=sys.stderr)
         return 4
+    found.pop("looked_at", None)  # it has been now
     if args.action == "restore":
         restored = []
         # A list of skills that is gone or damaged is put back as it last was in good order, however far back.
@@ -2007,6 +2105,7 @@ def main() -> int:
         if read_settings(root).get("privacy") != privacy:
             write_setting(root, "privacy", privacy)
             wrote.append("settings.md")
+        note_place(root, privacy)
         commands = write_commands(root)
         wrote += commands["written"] + commands["removed"]
         print(json.dumps({**found, "set_up": True, "privacy": privacy, "restored": restored,
@@ -2016,6 +2115,7 @@ def main() -> int:
         changed = read_settings(root).get("privacy") != privacy or not (root / "settings.md").is_file()
         if changed:
             write_setting(root, "privacy", privacy)
+        note_place(root, privacy)
         print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.md"] if changed else []}, indent=2))
         return 0
 
@@ -2056,15 +2156,14 @@ def main() -> int:
     # own git settings: they are never committed, and never sent anywhere.
     git(root, "config", "--local", "centered.setup.tried", "true" if tried else "false")
     git(root, "config", "--local", "centered.setup.ownrecords", str(own))
+    note_place(root, privacy)
     (root / "records").mkdir(exist_ok=True)
     record = own_record(root)
     if record:
         wrote.append(record)
     commands = write_commands(root)
     wrote += commands["written"]
-    kept_in = let_through(root)
-    if kept_in:
-        wrote.append(kept_in)
+    wrote += let_through(root)
     removed = [*([TRYING] if tried else []), *commands["removed"]]
     version = next((entry["version"] for entry in manifest["skills"] if entry["name"] == "centered-setup"), "unknown")
     ends = f"Skill: centered-setup {version}\n\n{names_line(settled)}"
@@ -2075,6 +2174,9 @@ def main() -> int:
         saved = commit_setup(root, f"{SET_UP}\n\n{ends}", f"{KEPT_RECORDS}\n\n{ends}",
                              [*wrote, *removed, *cleared])
         saved["committed"] = bool(saved["commits"]) and "commit_problem" not in saved
+        still_out = records_left_out(root)
+        if still_out:
+            saved["records_left_out"] = still_out
         if saved["commits"]:
             # Kept for the hand-over, which says a thing is kept only where something changed after this.
             git(root, "config", "--local", "centered.setup.commit", git(root, "rev-parse", "HEAD")[1])

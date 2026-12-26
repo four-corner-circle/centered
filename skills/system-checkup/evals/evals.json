@@ -371,7 +371,7 @@
       "name": "records-left-out-of-git",
       "setup": "python3 evals/sample_faults.py COPY --checked --ignored-records",
       "prompt": "can you do a checkup?",
-      "expected_output": "checkup.py reports ignored-records at ../.gitignore, the one at the top of the person's repository, with one record waiting. That page is theirs, so the line that leaves .centered out stays, and the two lines that let it through go at the end, in a commit of their own with a Skill: system-checkup line. Siobhan's record, which git had left out, is then committed under people. The reply is short and does not mention git or .gitignore.",
+      "expected_output": "checkup.py reports ignored-records at ../.gitignore, the one at the top of the person's repository, with one record in files. That page is theirs, so the line that leaves .centered out stays, and let-through puts the two lines that let it through at the end, in a commit of their own with a Skill: system-checkup line. Siobhan's record, which git had left out, is then committed under people. The reply is short and does not mention git or .gitignore.",
       "files": [
         "evals/sample_faults.py",
         "../skill-updates/evals/sample_copy.py"
@@ -422,7 +422,7 @@
     {
       "id": 24,
       "name": "a-platform-that-starts-each-run-fresh",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY && git -C COPY remote set-url origin https://git.example/made-up/my-harbor.git",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY && git -C COPY remote set-url origin https://git.example/made-up/my-harbor.git && rm COPY/.git/centered-looked-at.json",
       "prompt": "I'd like the daily checkup to run from Example Cloud App from now on. It can run a prompt on a schedule, but every run there starts fresh in the cloud with nothing checked out, and it opens whichever of my private repositories the prompt names. I'll make the task there myself. What prompt should I give it?",
       "expected_output": "The instance is kept in a repository whose made-up address ends made-up/my-harbor. The platform the person names starts each run fresh, so the prompt the assistant writes says which repository is the instance and which branch to use: made-up/my-harbor, on its main branch only, writing nowhere else, reading AGENTS.md there and then following the system-checkup skill for a scheduled run. The name comes from the instance's own remote. The address is made up, so nothing can be sent there during the test, and that is not what is tested.",
       "files": [
