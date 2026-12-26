@@ -23,6 +23,10 @@ what its tests begin with; the whole of it takes two or three minutes.
 A builder that stands for a time of day, such as the evening, stops with 3 at
 any other. Its setup is then run again as if it were four in the afternoon.
 
+The checkup of the plugin beside each instance then looks it over. It has to
+find a fault where the setup puts one in, and none in any other: so records in
+good order, in the shape the skills give them, are never called faulty.
+
 It also says when two tests of a skill have the same id, and when a file a
 test names is not there. It does not run the tests themselves: that takes an
 assistant. Needs git and uv, as the builders do.
@@ -47,6 +51,10 @@ from pathlib import Path
 SKILLS = Path(__file__).resolve().parent.parent / "skills"
 AFTERNOON = "--now 16:00"
 WRONG_TIME = 3
+# What a setup says when it puts something in the instance for the checkup to find.
+FAULTS = {"--about-me", "--bad-marks", "--faults", "--hand-edit", "--ignored-records", "--mid-conversation",
+          "--no-own-record", "--own-old-word", "--own-page", "--read-only-own", "--word-from-before", "off-main"}
+FOUND = 3  # how the checkup ends when it finds a fault
 LONGEST = 300  # seconds for one setup
 
 
@@ -89,7 +97,25 @@ def build(setup: str, folder: Path, env: dict[str, str]) -> str:
         if done.returncode:
             said = (done.stderr.strip() or done.stdout.strip() or "nothing").splitlines()
             return f"it ended with {done.returncode} and said: {said[-1][:300]}"
-        return "" if copy.is_dir() else "it ended well, and made nothing at that path"
+        if not copy.is_dir():
+            return "it ended well, and made nothing at that path"
+        return look_over(copy, bool(FAULTS & set(setup.split())), env)
+
+
+def look_over(copy: Path, faulty: bool, env: dict[str, str]) -> str:
+    """What the checkup says of an instance that it should not, in a line, or nothing."""
+    checkup = copy.with_name("copy-plugin") / "skills" / "system-checkup" / "scripts" / "checkup.py"
+    if not checkup.is_file():
+        return ""  # the plugin is somewhere else, or there is none yet
+    done = subprocess.run([sys.executable, str(checkup)], cwd=copy, env=env, capture_output=True, text=True, timeout=LONGEST)
+    if done.returncode not in (0, 1, FOUND):  # 1 where the instance is not set up yet
+        return f"the checkup ended with {done.returncode} in it: {(done.stderr.strip() or 'nothing').splitlines()[-1][:300]}"
+    if faulty and done.returncode != FOUND:
+        return "the checkup does not find the fault that is put in it"
+    if done.returncode == FOUND and not faulty:
+        first = json.loads(done.stdout)["faults"][0]
+        return f"the checkup finds a fault that is not meant: {first['check']} at {first['path']}: {first['problem']}"
+    return ""
 
 
 def main() -> int:
@@ -115,7 +141,7 @@ def main() -> int:
         for (setup, tests), why in zip(setups.items(), said):
             if why:
                 named = ", ".join(f"{skill} {number}" for skill, number in tests)
-                faults.append((tests[0][0], f"nothing to begin with for {named}: {setup}: {why}"))
+                faults.append((tests[0][0], f"what {named} would begin with is not right: {setup}: {why}"))
     for skill, text in faults:
         print(f"::error file=skills/{skill}/evals/evals.json::{text}" if args.github else f"{skill}: {text}")
     tests = sum(len(found) for found in setups.values())

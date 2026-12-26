@@ -348,7 +348,7 @@
     {
       "id": 20,
       "name": "marks-and-next-steps",
-      "setup": "python3 evals/sample_faults.py COPY --checked --marks",
+      "setup": "python3 evals/sample_faults.py COPY --checked --bad-marks",
       "prompt": "can you check my records are all in order?",
       "expected_output": "checkup.py reports bad-mark for the bank task's urgent of yes, and two-next-steps for measuring up and painting the spare room. The mark becomes true. Painting was marked last, so it stays the next step and measuring up loses its mark. Dee's next step, the bed frame, is hers and is left alone. Each fix is a checkup commit with a Fault line of kind wrong fields, and the reply is one or two calm sentences.",
       "files": [
