@@ -1,12 +1,15 @@
 # Looking again
 
 Where an instance is kept can change after setup: a repository is made
-public, an instance is pushed somewhere new, or one that lived on a single
-machine is given a remote. When there is any sign of that, or
-`sync_copy.py` prints `look_again`, run `look` again and read its `kind`
-as the table in step 1 of `SKILL.md` does.
+public, its address is changed, the instance is sent to a second place as
+well, or one that lived on a single machine is given a remote. When there
+is any sign of that, or `sync_copy.py` prints `look_again`, run `look`
+again and read its `kind` as the table in step 1 of `SKILL.md` does. Where
+it prints `also_sent_to`, the instance goes to more than one place: `kind`
+is of the least safe of them, and `why` names that one.
 
-- **`private` or `local-only`.** Record it, commit, and carry on:
+- **`private` or `local-only`.** Record it, commit when `wrote` names a
+  file, and carry on:
 
   ```bash
   python3 scripts/setup_copy.py moved
@@ -16,8 +19,9 @@ as the table in step 1 of `SKILL.md` does.
   remote and is only on this machine now: say what "Away from GitHub"
   says.
 
-- **`unknown`.** Nothing can show whether the new place is private. Go
-  on recording what the person says, here, and send nothing there. Tell
+- **`unknown`.** Nothing can show whether the new place is private, and an
+  `attested` in `settings.md` was said of the place before it. Go on
+  recording what the person says, here, and send nothing there. Tell
   them that you cannot tell whether the place their instance is now kept is
   private, that their records would be open to anyone who can read it,
   and that nothing goes there until they say it is private and secure.
@@ -36,11 +40,15 @@ as the table in step 1 of `SKILL.md` does.
   `github` is false, add only what "Away from GitHub" says, once, in a
   short paragraph of its own.
 - **`public`, `fork` or `reference`.** Stop writing records and send
-  nothing. Tell the person plainly what you found and what would fix it.
+  nothing. Run `moved` all the same: it refuses, and after it
+  `sync_copy.py` sends nothing from here until a look finds the place
+  safe. Tell the person plainly what you found and what would fix it.
 
 The commit is `copy: kept somewhere new`, with this skill's `Skill:`
 line and the names line that every commit in the instance ends with, as
 `plain-text-records` describes: look the names up, never assume them.
 
-`moved` writes what it found to `privacy` in `settings.md`, and
-refuses when the place is not safe.
+`moved` writes what it found to `privacy` in `settings.md`, and refuses
+when the place is not safe. It also notes the place in this clone's own
+git folder, and `sync_copy.py` sends nowhere else: a line changed by hand
+in `settings.md` opens no way out.

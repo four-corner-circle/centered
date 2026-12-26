@@ -303,8 +303,12 @@ If the remote cannot be reached, work goes on from what is here, the
 person is told once, and it is sent the next time.
 
 An instance whose repository comes to be kept somewhere new is looked at
-again before anything is sent there, as at setup. The `privacy` setting
-then records what was found.
+again before anything is sent there, as at setup. That is so when its
+address is changed, when it is given a second place to be sent to, and
+when it had none and is given one. The `privacy` setting then records what
+was found. Each place the instance is used from also notes, in the
+repository's own git folder there, which address was looked at, and sends
+nothing to any other. That note is never committed or sent on.
 
 ## Where the records are kept
 
