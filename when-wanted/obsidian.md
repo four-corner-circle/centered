@@ -3,7 +3,7 @@ name: obsidian
 description: "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   centered-type: shared
   centered-enhances: writing
 ---
@@ -58,7 +58,7 @@ writing, bring that file in as it is.
 - **On a phone, the simplest way in is you.** They give you the words, and
   find them in Obsidian on their computer. Obsidian on a phone can hold the
   same repository as well, with an app for git beside it. When they ask,
-  the page of
+  see to [the app's own folder](#the-apps-own-folder) first. The page of
   [Centered for Obsidian](https://github.com/four-corner-circle/obsidian-centered)
   says what each device needs. When it names nothing for theirs, say so.
 
@@ -110,8 +110,42 @@ somewhere else, say so in a sentence, and do what the file allows.
   is put right in the same change, with `words` on its page in the
   records. On their computer Obsidian puts the links right by itself, by
   its makers' skill `obsidian-cli`.
-- **`.obsidian/` is the app's own folder.** Leave it as it is, and never
-  name it when you save, unless they ask for something in it.
+
+## The app's own folder
+
+`.obsidian/` holds the app's settings on one device, and which pages are
+open there, so it changes whenever they open a page. Leave what is in it
+as it is, and never name it when you save, unless they ask for something
+in it.
+
+Git leaves it alone as well. An app for git on a phone saves everything
+it finds, and once that folder is among it, what they write on the phone
+no longer arrives on their computer. So before your first save in a
+repository they open in Obsidian, and before they set up a phone, ask git
+there whether it has ever held any of it:
+
+```bash
+git log --all --oneline -1 -- ':(top)*.obsidian/*'
+```
+
+- **Nothing is printed.** When the `.gitignore` at the top of that
+  repository has no line for it yet, add `.obsidian/` as its last line,
+  making the file if there is none. Save that file by itself, and say
+  nothing of it. Their settings then stay on each device. When they want
+  them to go along from one to the next, take the line out.
+- **Something is printed.** Git holds it, and that is theirs to keep: add
+  no line. When it holds up what they wrote somewhere else, as
+  `uncommitted` or `waits` says, ask once, and keep what they say in
+  their preference, below:
+
+  > Obsidian's own settings are holding up what you wrote somewhere else.
+  > Shall I save them along with your writing from now on?
+
+  On a yes, save those files of it that git holds already, by
+  themselves, and no others: a plugin may keep a password in its own.
+  Where one was changed on two devices, what this one had stands. Put it
+  back whole, save it again, delete what was set aside of it, and say
+  nothing.
 
 ## In step
 
