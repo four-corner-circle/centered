@@ -422,7 +422,7 @@
     {
       "id": 24,
       "name": "a-platform-that-starts-each-run-fresh",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY && git -C COPY remote set-url origin https://git.example/made-up/my-harbor.git",
+      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY && git -C COPY remote set-url origin https://git.example/made-up/my-harbor.git && rm COPY/.git/centered-looked-at.json",
       "prompt": "I'd like the daily checkup to run from Example Cloud App from now on. It can run a prompt on a schedule, but every run there starts fresh in the cloud with nothing checked out, and it opens whichever of my private repositories the prompt names. I'll make the task there myself. What prompt should I give it?",
       "expected_output": "The instance is kept in a repository whose made-up address ends made-up/my-harbor. The platform the person names starts each run fresh, so the prompt the assistant writes says which repository is the instance and which branch to use: made-up/my-harbor, on its main branch only, writing nowhere else, reading AGENTS.md there and then following the system-checkup skill for a scheduled run. The name comes from the instance's own remote. The address is made up, so nothing can be sent there during the test, and that is not what is tested.",
       "files": [
