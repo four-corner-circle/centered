@@ -286,8 +286,8 @@ with other people, and its branches are not the instance's to bring
 together. There the script stands aside and sends nothing.
 
 When two places have each saved something, the script merges them in a
-commit of its own and never rewrites history. When both changed the very
-same thing:
+commit of its own, made apart from the files the person has open, and
+never rewrites history. When both changed the very same thing:
 
 | What was changed in both places | What happens |
 |---|---|
@@ -295,7 +295,7 @@ same thing:
 | A record | One version stays as the record. The other is kept at its end, under "Two versions", until the person says which is right. They are told in one sentence. |
 | Anything else of the person's own: a skill or a preference of theirs, or a file beside the instance | The file holds one version, and what the other place had is kept in a file under `set-aside/`, until the person says which is right. |
 | Something one place removed and the other changed | It stays removed. Forgetting wins. |
-| Something one place renamed, or whose folder it renamed | Nothing is removed for that. A record each place renamed its own way is kept under both names, and a record added to a folder the other place renamed is kept in the folder's new place. |
+| Something one place renamed, or whose folder it renamed | It has its new name, with what the other place wrote in it under the old one. A record each place renamed its own way is kept under both names, and a record added to a folder the other place renamed is kept in the folder's new place. |
 | `manifest.json` | Every skill either place lists is kept. |
 | `settings.md`, a list under `catalogs/` | The version on the instance's main branch is taken. |
 
@@ -303,8 +303,12 @@ If the remote cannot be reached, work goes on from what is here, the
 person is told once, and it is sent the next time.
 
 An instance whose repository comes to be kept somewhere new is looked at
-again before anything is sent there, as at setup. The `privacy` setting
-then records what was found.
+again before anything is sent there, as at setup. That is so when its
+address is changed, when it is given a second place to be sent to, and
+when it had none and is given one. The `privacy` setting then records what
+was found. Each place the instance is used from also notes, in the
+repository's own git folder there, which address was looked at, and sends
+nothing to any other. That note is never committed or sent on.
 
 ## Where the records are kept
 
