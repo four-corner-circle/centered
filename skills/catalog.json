@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.37.0",
+      "version": "0.37.1",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:7a8a4b773876878ceb1c30b661a80af880ceb3c9131acc4f922297ead0a39934"
+      "digest": "sha256:1e21ee891aa21ef4f59c3dc2cca906f6091a90721a2eea2956c6913cff6568f1"
     },
     {
       "name": "circle",
@@ -345,10 +345,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:25fa16978d08ba499bc774e3ddf8ff5733dd8e8329ca90b586b7d96e67485823"
+      "digest": "sha256:733ca09c2aee07a2000543aeb1a80a52de3662f52224f28930682c27bb22896d"
     },
     {
       "name": "plans",
@@ -618,13 +618,13 @@
     {
       "name": "writing-repository",
       "type": "interest",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "description": "Adds one thing to the writing skill: some of a person's writing can be kept in a git repository of its own, private and apart from the repository their records are in, so that they can let people they choose into it, such as a band into the song lyrics, or publish from it. Use whenever they say they want a kind of writing, or one piece, kept in another repository, a vault or a folder of its own, name one they have already, ask to move writing there or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository.",
       "enhances": [
         "writing"
       ],
       "path": "skills/writing-repository",
-      "digest": "sha256:0f48541427718b83e3e67ec112bda70eabb338ac8dc78683425dcaf4f56761c6"
+      "digest": "sha256:7ebe5fdb9081b61d58c58edcb872b40a3c7d0a16110e4c1c43f750eb4fd097e9"
     }
   ],
   "pages": [

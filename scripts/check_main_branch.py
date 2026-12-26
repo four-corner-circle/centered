@@ -206,6 +206,7 @@ C = ".centered"
 BESIDE = ["--accepted", "--attested", "--called", "Rowan", "--full-name", "Rowan E. Hale",
           "--usual", "system_name", "assistant_name", "telemetry"]
 NAMES = "Rowan E. Hale, assisted by EF"
+ANOTHER_THERE = {"branch": "main", "another_there": True}  # all that is printed where the remote holds something else
 REFUSE_MAIN = """#!/bin/sh
 # This made-up remote takes no change to its main branch.
 while read old new ref; do
@@ -1417,8 +1418,7 @@ def left_by_git(world: World) -> None:
     # A place that holds only the latest of the history, where the repository now holds another project. It
     # fetched all there is and the two still never met: that is said as it is for any other place. Only where
     # the rest could not be fetched is that what is said.
-    for name, text, words in (("fetched", None, "did not begin from this instance"),
-                              ("not-fetched", CANNOT_DEEPEN, "could not fetch the rest")):
+    for name, text, words in (("fetched", None, None), ("not-fetched", CANNOT_DEEPEN, "could not fetch the rest")):
         kept, one = a_copy(world, f"thin-{name}")
         world.save(one, "fern", "Fern")
         world.sync(one, "push")
@@ -1432,9 +1432,10 @@ def left_by_git(world: World) -> None:
         code, said, err = world.run(SYNC, thin, "push")
         if wrapper:
             wrapper.unlink()
-        expect(code == 2 and not said and words in err and world.branches(kept) == there and world.has(thin, "dill"),
+        told = code == 2 and not said and words in err if words else (code, said) == (0, ANOTHER_THERE)
+        expect(told and world.branches(kept) == there and world.has(thin, "dill"),
                f"a place with only the latest of the history, and a repository that now holds another project "
-               f"({name}): it was not told {words!r}: {code} {said} {err[:200]}")
+               f"({name}): it was not told so: {code} {said} {err[:200]}")
 
 
 class TwoPlaces:
@@ -2801,14 +2802,14 @@ def begun_apart(world: World) -> None:
     world.git(top, "remote", "add", "origin", str(kept))
     folder = top / C
     code, said, err = world.run(SETUP, folder, "start", *BESIDE)
-    expect(code == 0 and said.get("committed") is True and "sent" not in said
-           and "did not begin from this instance" in said.get("send_problem", "")
+    expect(code == 0 and said.get("committed") is True and said.get("sent") == ANOTHER_THERE
+           and "send_problem" not in said
            and "will never be sent" in said.get("then", "") and world.branches(kept) == there
            and not (top / "plan.md").exists() and world.git(folder, "status", "--porcelain") == "",
            f"a repository that holds something else: setup joined the instance to it, or did not say why it could not "
            f"send: {said.get('sent')} {said.get('send_problem')!r}")
     code, said, err = world.run(SYNC, folder, "pull")
-    expect(code == 2 and not said and "did not begin from this instance" in err and world.branches(kept) == there,
+    expect(code == 0 and said == ANOTHER_THERE and world.branches(kept) == there,
            f"a repository that holds something else: keeping in step did not stop and say so: {code} {said} {err[:160]}")
 
     # An address that only looks like one on GitHub is not looked up there.

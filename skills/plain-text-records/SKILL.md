@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   centered-type: core
 ---
 
@@ -368,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 2.2.0
+Skill: plain-text-records 2.3.0
 
 Rowan E. Hale, assisted by EF
 ```
@@ -457,7 +457,7 @@ anything from you.
 | only `branch`, `other_branch`, `also_from`, `tidied`, `pulled`, `records_changed`, `merged`, `"pushed": true` | Nothing. Trust no record you read before the run: read it again when you need it. |
 | `skills_changed` or `pages_changed` | Read again any of those you had already read in this conversation, before going on. |
 | `"reached": false` | Work from what is here, and commit as always. `waiting_to_push` counts the commits not sent yet. Tell the person once in the conversation, in a few words at the end of a reply, that you could not reach where their instance is kept and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. |
-| anything else, or the script fails | Read [references/keeping-in-step.md](references/keeping-in-step.md) and do what it says for that key: `both_kept`, `joined`, `stayed_removed`, `kept_renamed`, `took_remote`, `uncommitted`, `look_again`, `inside`, `waiting_for_main`, `"pushed": false`. |
+| anything else, or the script fails | Read [references/keeping-in-step.md](references/keeping-in-step.md) and do what it says for that key: `both_kept`, `joined`, `stayed_removed`, `kept_renamed`, `took_remote`, `uncommitted`, `look_again`, `another_there`, `inside`, `waiting_for_main`, `"pushed": false`. |
 
 ## Looking back
 

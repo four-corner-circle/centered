@@ -134,7 +134,9 @@ def look(setup, copy: Path, where: Path) -> tuple[dict, Path]:
     word = next((page["privacy"] for page in noted.values() if page.get("privacy")), None)
     ok = judged["kind"] in ("private", "local-only") or (judged["kind"], word) in (("unknown", "attested"),
                                                                                   ("public", "public"))
-    return {"ok": ok, "kind": judged["kind"], "why": judged["why"].replace("the instance exists", "it exists"),
+    # Setup says of a place with no remote what that means for an instance. This is no instance.
+    why = "There is no remote, so it exists only on this machine." if judged["kind"] == "local-only" else judged["why"]
+    return {"ok": ok, "kind": judged["kind"], "why": why,
             "folders": sorted(noted), **({"their_word": word} if word else {})}, top
 
 
