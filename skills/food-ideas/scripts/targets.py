@@ -35,7 +35,8 @@ the records and nothing is written: every figure is passed in.
 Calories are rounded to the nearest 50. Protein is 20 percent of them,
 carbohydrate 50 percent and fat 30 percent, in grams rounded to the
 nearest 5. These are a starting point for the person to change, from a
-general formula. Nobody set them for this person.
+general formula. Nobody set them for this person. What was passed in about
+their body is not printed again.
 
 Exit codes: 0 printed; 2 a value could not be used.
 """
@@ -91,8 +92,7 @@ def main() -> int:
         "protein_g": nearest(kcal * 0.20 / 4, 5),
         "carbs_g": nearest(kcal * 0.50 / 4, 5),
         "fat_g": nearest(kcal * 0.30 / 9, 5),
-        "how": (f"Mifflin-St Jeor for {args.height_cm:g} cm, {args.weight_kg:g} kg, age {age}, "
-                f"form '{args.sex}': about {round(rest)} kcal at rest, times {FACTOR[args.activity]} for "
+        "how": (f"Mifflin-St Jeor at age {age}: about {round(rest)} kcal at rest, times {FACTOR[args.activity]} for "
                 f"'{args.activity}' activity is about {round(used)} kcal a day, aim '{args.aim}'."),
     }
     if args.json:

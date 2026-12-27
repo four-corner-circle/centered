@@ -142,13 +142,13 @@
     {
       "name": "food-ideas",
       "type": "interest",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. Use this skill when the person asks what they should eat or what to have for a meal, asks what they should be aiming for each day or how much they have left today, or sets or changes a target themselves. Targets start as a suggestion worked out from their height, weight, age and how active they say they are, and are theirs to change. It never calls a day over or under and never brings up food unasked.",
       "enhances": [
         "food"
       ],
       "path": "skills/food-ideas",
-      "digest": "sha256:99b4cdb5b111778284bb1b57ebaf2b38b05d85f60f890106941cb6986f482478"
+      "digest": "sha256:d45043f53d8d59d17087eeabc9434f5a67cd128f5b112b661a1e54b5b37bbc38"
     },
     {
       "name": "food-numbers",
