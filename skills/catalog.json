@@ -24,13 +24,13 @@
     {
       "name": "body-reading-ranges",
       "type": "interest",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "Adds a person's own usual range to the body-readings skill, worked out from their history, so that a reading can be placed against what is normal for them. Use this skill when the person asks whether a reading is high or low for them, what their usual or baseline is, how a reading has been trending or how this week compares, and, once it is installed, to say in a few words where a new HRV reading sits whenever they give one. It compares like with like, uses neutral words and gives no medical opinion.",
       "enhances": [
         "body-readings"
       ],
       "path": "skills/body-reading-ranges",
-      "digest": "sha256:5e6ec8c05bbcfdb2cd862f8a599619fa713e011838191022bff48018e8326378"
+      "digest": "sha256:16727a14ef1ec6186da6cc556457440d58c04b5d8a211dd3349c2f180c156b0e"
     },
     {
       "name": "body-readings",
@@ -153,13 +153,13 @@
     {
       "name": "food-numbers",
       "type": "interest",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "Adds numbers to the food skill - calories, protein, carbohydrate and fat for what the person eats, and a small table of the foods they eat often so that the same food counts the same every time. Use this skill when the person asks to count or track calories or macros, asks how many calories or how much protein something had or what a day or a week adds up to, gives numbers from a label or packet, or corrects a number. Estimates are marked as estimates and are replaced when better numbers arrive. It never calls a total over, under, good or bad.",
       "enhances": [
         "food"
       ],
       "path": "skills/food-numbers",
-      "digest": "sha256:c6f167796e78002caff7d6c97ea26b4902e5192e2d54fce95cc9a24bfc42072b"
+      "digest": "sha256:7c1e6778ac6ce101a94802eb5acce7aadb520f6579eb0a22f010b82899a55b4b"
     },
     {
       "name": "gentle-pointers",
@@ -180,29 +180,29 @@
     {
       "name": "groceries-at-home",
       "type": "interest",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "Adds a rough picture of what is probably in the house to the groceries skill, worked out from what was bought and what has been eaten since. Use this skill when the person asks what they have in, whether they still have something, what should be left from the last shop, what is probably running low or what they could make from what is there, or tells you what is or is not in the fridge, freezer or cupboards. It is a likely picture and never a stock count, and it says so.",
       "enhances": [
         "groceries"
       ],
       "path": "skills/groceries-at-home",
-      "digest": "sha256:af12663601035bde7c1237b017cc40b0d645c63ee4f9d7283813d3a6186c50be"
+      "digest": "sha256:ae798211b5babc4d77782bf4fce6e975f2a489e7e8854d00eb445015d04c9742"
     },
     {
       "name": "health",
       "type": "interest",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "description": "Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. Use this skill when the person asks how two of these line up (\"is my HRV different after late dinners?\", \"what was I eating the week my HRV dipped?\"), asks for their health picture for a day, a week or a month, or mentions something about their health that no installed skill keeps, such as a symptom, a medicine or an appointment that happened. It reports what the records show without claiming a cause, and gives no medical opinion.",
       "path": "skills/health",
-      "digest": "sha256:41e3dba1690694e8e7a03ccaf77c47ad80b3c63aa8714eb894d6ef5095d2723e"
+      "digest": "sha256:79938fcf170e17801c15ca3a0d5d34661492722d3f4c24af9a42eec2bdf8a3ce"
     },
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:f0326112292a789c81478c702265eeca0364d28744f62e9bf81041f999687123"
+      "digest": "sha256:32f162d627de9102001d86d822b10a7f97d0107b6b7349f5471852dd05200ade"
     },
     {
       "name": "languages",
@@ -274,10 +274,10 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.7.4",
+      "version": "0.7.5",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:017a921abca7b8d4a3fca8370d5ad10fa5dc34c929125aa7227931c55ef89609"
+      "digest": "sha256:01bc7aa28ac32045166db77ef6cb62a4dd6a87dfc11d7b43949e86cf38ecb581"
     },
     {
       "name": "obsidian",
@@ -312,10 +312,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.6.4",
+      "version": "0.6.5",
       "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:df061549fc88162ab223c63fa501f4b6e46775bd1ba6e469fd6903a95d5cf64a"
+      "digest": "sha256:590b02eed6a940cbfffe3372e5dd7d12b418064d0fe506e81cc66c8926c4ab0e"
     },
     {
       "name": "people",
@@ -361,10 +361,10 @@
     {
       "name": "privacy-guard",
       "type": "core",
-      "version": "0.4.7",
+      "version": "0.4.8",
       "description": "Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the instance for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.",
       "path": "skills/privacy-guard",
-      "digest": "sha256:13e8e85bb88399873caf67083b79fc8227959623a92101175191e033db6bd3ca"
+      "digest": "sha256:0abd9d69b716e8c3bb5f7c78247f8ab0a84611ff8b5306d3dcdee19e05853e91"
     },
     {
       "name": "projects",
@@ -431,10 +431,10 @@
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:762be380132121180288a6f7e196d8dd5d22539761f09ebb6150179b32d506ad"
+      "digest": "sha256:bc66f34e0f1ed3487e85c93806daf82dad74c9d0d8c9a49d6d50e184a3c8ba84"
     },
     {
       "name": "skill-toys",
@@ -447,10 +447,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.36.0",
+      "version": "0.36.1",
       "description": "Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.",
       "path": "skills/skill-updates",
-      "digest": "sha256:5b6546603e51f9d4306c6b4e702c31c0b6105fd536f7837610d8876ebc8c797d"
+      "digest": "sha256:5cebe010a36bd206c39aad14a2fd4c10225bc3510963476296c1aa41a40e0b69"
     },
     {
       "name": "social-energy",
@@ -564,10 +564,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:7d633a10aab7e0870c4c3c2023b0575abd766ee2b87c5468f6b8d5a59dbcb754",
+      "digest": "sha256:30d3a06a97252bf13fa0e99871889f3dfbb702c2bb2c8e52419ca6a174470754",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]

@@ -2095,6 +2095,77 @@ def where_kept(world: World, plain: Path) -> None:
         wrapper.unlink()
 
 
+def earlier_pages(world: World) -> None:
+    """Every program that reads the person's pages reads those an older program saved just as it reads the same pages in
+    UTF-8. The check for private words knows each name and word in them."""
+    _, one = a_copy(world, "earlier-pages")
+    logs = "records/interests/{}/log/2026-12.jsonl"
+
+    def lines(*entries: dict) -> str:
+        return "".join(json.dumps(entry, ensure_ascii=False) + "\n" for entry in entries)
+
+    pages = {
+        "records/personhood/people/zoe.md": "---\nname: Zo\xeb Okonjo-F\xe6r\xf8\nto_me: friend\n---\n\n# Zo\xeb\n",
+        "records/personhood/words.jsonl": lines({"word": "gloaming", "means": "the hour\u2028after work"},
+                                                {"word": "br\xfbl\xe9e", "means": "a good day"}),
+        "records/personhood/log/2026-12.jsonl": lines({"at": "2026-12-20T10:00", "what": "tea at the caf\xe9", "minutes": 30}),
+        logs.format("body-readings"): lines(*({"at": f"2026-12-{day}T08:00", "reading": "weight", "value": 70 + day / 10,
+                                               "unit": "kg", "note": "apr\xe8s le caf\xe9"} for day in range(10, 20))),
+        logs.format("food"): lines({"at": "2026-12-20T13:00", "ate": "cr\xeape", "kcal": 300}),
+        logs.format("groceries"): lines({"at": "2026-12-19", "bought": "cr\xe8me fra\xeeche"}),
+        "reports/drafts/a-caf\xe9.md".replace("\xe9", "e"): '---\nname: "tasks: caf\xe9 sorts last"\nkind: fault\nstate: draft\n---\n\n'
+                                                          "A task named caf\xe9 sorts below the rest.\n",
+        "skills/moss-user/SKILL.md": "---\nname: moss-user\ndescription: Keeps moss, \xe0 la carte.\nmetadata:\n"
+                                     '  version: "0.1.0"\n  centered-type: user\n---\n\n# Moss\n',
+        "settings.md": (one / "settings.md").read_text(encoding="utf-8") + "\n<!-- the caf\xe9 -->\n",
+        "letter.md": "In the gloaming, so br\xfbl\xe9e, Zo\xeb and F\xe6r\xf8 rang.\n",
+    }
+    listing = json.loads((one / "manifest.json").read_text(encoding="utf-8"))
+    listing["skills"].append({"name": "moss-user", "type": "user", "version": "0.1.0", "source": "local"})
+    (one / "manifest.json").write_text(json.dumps(listing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    def program(skill: str, name: str) -> Path:
+        return TOP / "skills" / skill / "scripts" / name
+
+    span = ("--from", "2026-12-10", "--to", "2026-12-21")
+    calls = [(program("skill-updates", "skill_sync.py"), "update"), (program("skill-updates", "skill_sync.py"), "own"),
+             (program("outbox", "outbox.py"), "list"), (program("outbox", "outbox.py"), "drafts"),
+             (program("outbox", "outbox.py"), "ready"), (program("outbox", "outbox.py"), "text", "a-cafe"),
+             (program("nudges", "nudges.py"), "--today", "2026-12-21"), (program("timeline", "timeline.py"), "day", "2026-12-20"),
+             (program("timeline", "timeline.py"), "spans", "2026-12-20"),
+             (program("body-reading-ranges", "usual_range.py"), "--reading", "weight", "--on", "2026-12-21", "--json"),
+             (program("food-numbers", "food_totals.py"), *span, "--json"),
+             (program("groceries-at-home", "at_home.py"), "--on", "2026-12-21", "--json"),
+             (program("health", "side_by_side.py"), *span, "--json"),
+             (program("improvement-reports", "usage_report.py"), "show"),
+             (program("privacy-guard", "private_check.py"), "letter.md"),
+             (program("privacy-guard", "private_check.py"), "--public", "letter.md")]
+    said: dict[str, list] = {}
+    # In UTF-8, as an older program saves them, and with one line of each saved so and the rest not.
+    for way in ("utf-8", "cp1252", "both"):
+        for shown, text in pages.items():
+            (one / shown).parent.mkdir(parents=True, exist_ok=True)
+            coded = [line.encode("cp1252" if "\u2028" not in line and (way == "cp1252" or way == "both" and at % 2) else "utf-8")
+                     for at, line in enumerate(text.split("\n"))]
+            (one / shown).write_bytes(b"\n".join(coded))
+        if way == "utf-8":
+            world.run(calls[0][0], one, "update")  # what there is to note is noted once
+        said[way] = []
+        for script, *words in calls:
+            done = subprocess.run([sys.executable, str(script), *words], cwd=one, env=world.env, capture_output=True, text=True)
+            said[way].append((done.returncode, done.stdout, done.stderr))
+            expect("Traceback" not in done.stderr, f"{script.name} {words[0]}, with pages saved as {way}: it stops: {done.stderr[-160:]}")
+    for way in ("cp1252", "both"):
+        for (script, *words), was, now in zip(calls, said["utf-8"], said[way]):
+            expect(was == now, f"{script.name} {words[0]} reads pages saved as {way} another way: {now[1][:200]!r}, not {was[1][:200]!r}")
+    found = {item["text"].lower() for item in json.loads(said["cp1252"][-2][1])["found"]}
+    expect(found == {"gloaming", "br\xfbl\xe9e", "zo\xeb", "f\xe6r\xf8"},
+           f"the check for private words, with pages an older program saved: it finds {sorted(found)}")
+    (one / "skills/moss-user/SKILL.md").write_bytes(pages["skills/moss-user/SKILL.md"].encode("cp1252"))
+    code, checked, _ = world.run(program("skill-maker", "new_skill.py"), one, "check", "moss-user")
+    expect(code != 0 and "UTF-8" in json.dumps(checked), f"a skill of their own not in UTF-8: the check does not say so: {code} {checked}")
+
+
 def leftovers(world: World) -> None:
     """What a computer or Python leaves in a folder by itself is left out of git, beside the instance and in it. What the
     person wrote in their .gitignore stands, and only cache files go from Centered's own folder."""
@@ -3394,6 +3465,10 @@ def one_rule() -> None:
                  for path in paths}
         expect(len(found) == 1, f"what marks a folder as an instance is not decided by the same lines in "
                                 f"{', '.join(path.name for path in paths)}")
+    reads = [path for path in sorted((TOP / "skills").glob("*/scripts/*.py")) if path != SYNC
+             and "def read_page(" in path.read_text(encoding="utf-8")]
+    found = {re.search(r"(?ms)^def read_page\(.*?(?=^\S)", path.read_text(encoding="utf-8"))[0] for path in reads}
+    expect(len(found) == 1, f"a page an older program saved is not read by the same lines in {', '.join(p.name for p in reads)}")
 
 
 # Records of a made-up instance from when the sixth state was written "cancelled": one of every kind that has a
@@ -3493,6 +3568,7 @@ def main() -> int:
             other_manifests(world, plain)
             where_kept(world, plain)
             leftovers(world)
+            earlier_pages(world)
             looked_at_first(world)
             set_up_once(world)
             settings_by_hand(world)

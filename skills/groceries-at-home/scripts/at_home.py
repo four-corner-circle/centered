@@ -52,11 +52,24 @@ from datetime import date, timedelta
 from pathlib import Path
 
 
+def read_page(page: Path) -> str:
+    """A page or a log of the person's as text. A line that is not in UTF-8 was
+    saved by an older program, most often on Windows, and is read as those
+    write one."""
+    def text_of(line: bytes) -> str:
+        try:
+            return line.decode("utf-8")
+        except UnicodeDecodeError:
+            return line.decode("cp1252", errors="replace")
+
+    return "\n".join(map(text_of, page.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")))
+
+
 def lines(folder: Path):
     if not folder.is_dir():
         return
     for path in sorted(folder.glob("*.jsonl")):
-        for raw in path.read_text(encoding="utf-8").split("\n"):
+        for raw in read_page(path).split("\n"):
             try:
                 line = json.loads(raw)
                 day = date.fromisoformat(str(line.get("at", ""))[:10])

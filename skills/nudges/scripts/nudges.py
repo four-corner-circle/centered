@@ -185,10 +185,23 @@ def find_copy(start: Path) -> Path | None:
     return None
 
 
+def read_page(page: Path) -> str:
+    """A page or a log of the person's as text. A line that is not in UTF-8 was
+    saved by an older program, most often on Windows, and is read as those
+    write one."""
+    def text_of(line: bytes) -> str:
+        try:
+            return line.decode("utf-8")
+        except UnicodeDecodeError:
+            return line.decode("cp1252", errors="replace")
+
+    return "\n".join(map(text_of, page.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")))
+
+
 def read(path: Path) -> str:
     try:
-        return path.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
+        return read_page(path)
+    except OSError:
         return ""
 
 
@@ -433,7 +446,7 @@ def read_settings(copy: Path) -> dict:
     if not page.is_file():
         return {}
     found = {}
-    for line in page.read_text(encoding="utf-8").splitlines():
+    for line in read_page(page).splitlines():
         match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
         if not match or not match.group(2).strip():
             continue
@@ -595,7 +608,7 @@ def their_today(copy: Path) -> datetime.date:
     """Today where the person is: in the time zone on their settings page,
     or by the machine's own clock when none is kept."""
     page = copy / "settings.md"
-    text = page.read_text(encoding="utf-8") if page.is_file() else ""
+    text = read_page(page) if page.is_file() else ""
     found = re.search(r"^time_zone:[ \t]*(\S+)[ \t]*$", text, re.MULTILINE)
     if found:
         try:

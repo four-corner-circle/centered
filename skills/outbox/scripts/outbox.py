@@ -134,19 +134,32 @@ def find_copy(start: Path) -> Path | None:
     return None
 
 
+def read_page(page: Path) -> str:
+    """A page or a log of the person's as text. A line that is not in UTF-8 was
+    saved by an older program, most often on Windows, and is read as those
+    write one."""
+    def text_of(line: bytes) -> str:
+        try:
+            return line.decode("utf-8")
+        except UnicodeDecodeError:
+            return line.decode("cp1252", errors="replace")
+
+    return "\n".join(map(text_of, page.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")))
+
+
 def contributing(copy: Path) -> bool:
     """Whether the person has agreed to the contributor agreement: the line
     "contributing: on" in settings.md."""
     page = copy / "settings.md"
     if not page.is_file():
         return False
-    found = re.search(r"^contributing:[ \t]*(.*)$", page.read_text(encoding="utf-8"), re.MULTILINE)
+    found = re.search(r"^contributing:[ \t]*(.*)$", read_page(page), re.MULTILINE)
     return bool(found) and found.group(1).strip().strip("\"'`.").lower() == "on"
 
 
 def read_item(path: Path) -> tuple[dict, str]:
     """An item's frontmatter, as plain strings, and its body."""
-    text = path.read_text(encoding="utf-8")
+    text = read_page(path)
     fields: dict[str, str] = {}
     if not text.startswith("---"):
         return fields, text
@@ -163,7 +176,7 @@ def read_item(path: Path) -> tuple[dict, str]:
 
 def set_fields(path: Path, changes: dict[str, str | None]) -> None:
     """Set or remove frontmatter lines, leaving every other line as it is."""
-    text = path.read_text(encoding="utf-8")
+    text = read_page(path)
     head, mark, body = text[3:].partition("\n---")
     lines = head.strip("\n").splitlines()
     for key, value in changes.items():
@@ -256,7 +269,7 @@ def their_today(copy: Path) -> datetime.date:
     """Today where the person is: in the time zone on their settings page,
     or by the machine's own clock when none is kept."""
     page = copy / "settings.md"
-    text = page.read_text(encoding="utf-8") if page.is_file() else ""
+    text = read_page(page) if page.is_file() else ""
     found = re.search(r"^time_zone:[ \t]*(\S+)[ \t]*$", text, re.MULTILINE)
     if found:
         try:

@@ -1029,13 +1029,26 @@ def manifest_entry(entry: dict) -> dict:
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 
 
+def read_page(page: Path) -> str:
+    """A page or a log of the person's as text. A line that is not in UTF-8 was
+    saved by an older program, most often on Windows, and is read as those
+    write one."""
+    def text_of(line: bytes) -> str:
+        try:
+            return line.decode("utf-8")
+        except UnicodeDecodeError:
+            return line.decode("cp1252", errors="replace")
+
+    return "\n".join(map(text_of, page.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")))
+
+
 def read_settings(copy: Path) -> dict:
     """The person's choices: the 'key: value' lines of settings.md."""
     page = copy / "settings.md"
     if not page.is_file():
         return {}
     found = {}
-    for line in page.read_text(encoding="utf-8").splitlines():
+    for line in read_page(page).splitlines():
         match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
         if not match or not match.group(2).strip():
             continue
@@ -1085,8 +1098,8 @@ def said_at_top(page: Path) -> dict[str, str]:
     """What a SKILL.md says about itself at its top: its name and description,
     and its kind and the skills it stands in for or adds to."""
     try:
-        text = page.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
+        text = read_page(page)
+    except OSError:
         return {}
     if not text.startswith("---"):
         return {}

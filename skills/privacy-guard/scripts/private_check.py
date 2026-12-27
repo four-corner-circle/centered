@@ -153,6 +153,19 @@ def find_copy(start: Path) -> Path | None:
     return None
 
 
+def read_page(page: Path) -> str:
+    """A page or a log of the person's as text. A line that is not in UTF-8 was
+    saved by an older program, most often on Windows, and is read as those
+    write one."""
+    def text_of(line: bytes) -> str:
+        try:
+            return line.decode("utf-8")
+        except UnicodeDecodeError:
+            return line.decode("cp1252", errors="replace")
+
+    return "\n".join(map(text_of, page.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")))
+
+
 def frontmatter(text: str) -> dict[str, str]:
     """The top-level fields of a record's frontmatter, as written."""
     if not text.startswith("---\n"):
@@ -161,7 +174,7 @@ def frontmatter(text: str) -> dict[str, str]:
     if not found:
         return {}
     fields = {}
-    for line in head.splitlines():
+    for line in head.split("\n"):
         match = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
         if match:
             fields[match.group(1)] = match.group(2).strip()
@@ -197,7 +210,7 @@ def private_terms(copy: Path) -> dict[str, str]:
 
     records = copy / "records"
     for path in sorted((records / "personhood" / "people").glob("*.md")):
-        fields = frontmatter(path.read_text(encoding="utf-8", errors="replace"))
+        fields = frontmatter(read_page(path))
         names = listed(fields.get("name", "")) + listed(fields.get("also_called", ""))
         for name in names:
             add(name, "person" if len(name.split()) > 1 else "name-word")
@@ -206,7 +219,7 @@ def private_terms(copy: Path) -> dict[str, str]:
 
     words = records / "personhood" / "words.jsonl"
     if words.is_file():
-        for line in words.read_text(encoding="utf-8", errors="replace").splitlines():
+        for line in read_page(words).split("\n"):
             try:
                 entry = json.loads(line)
             except json.JSONDecodeError:
@@ -217,12 +230,12 @@ def private_terms(copy: Path) -> dict[str, str]:
     for path in sorted(records.rglob("*.md")) if records.is_dir() else []:
         if path.name == "README.md":
             continue
-        fields = frontmatter(path.read_text(encoding="utf-8", errors="replace"))
+        fields = frontmatter(read_page(path))
         add(plain(fields.get("name", "")), "record")
 
     page = copy / "settings.md"
     if page.is_file():
-        for key, value in re.findall(r"^([a-z_]+):[ \t]*(.+)$", page.read_text(encoding="utf-8", errors="replace"), re.M):
+        for key, value in re.findall(r"^([a-z_]+):[ \t]*(.+)$", read_page(page), re.M):
             usual = {"system_name": "centered", "assistant_name": "ef"}.get(key)
             if key in ("full_name", "called", "system_name", "assistant_name") and value.strip().lower() != usual:
                 if value.strip():  # whatever its length, and before any other kind
@@ -261,11 +274,11 @@ def kept_text(copy: Path) -> str:
     parts = []
     own = copy / "AGENTS-user.md"
     if own.is_file():
-        parts.append(own.read_text(encoding="utf-8", errors="replace"))
+        parts.append(read_page(own))
     records = copy / "records"
     for path in sorted(records.rglob("*")) if records.is_dir() else []:
         if path.suffix in (".md", ".jsonl") and path.name != "README.md" and path.stat().st_size < 400_000:
-            text = path.read_text(encoding="utf-8", errors="replace")
+            text = read_page(path)
             parts.append(text)
     return " ".join(" ".join(parts).lower().split())
 
@@ -306,7 +319,7 @@ def look_through(path: Path, copy: Path, today: str) -> list[dict]:
     named = noted_platforms(copy)
     own = [re.compile(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", re.IGNORECASE) for name in own_skills(copy)]
     own.append(re.compile(r"(?<![\w-])[a-z0-9][a-z0-9-]*-user(?:-pref)?(?![\w-])"))
-    for number, line in public_lines(path.read_text(encoding="utf-8", errors="replace")):
+    for number, line in public_lines(read_page(path)):
         seen = set()
 
         def note(kind: str, text: str) -> None:
@@ -352,7 +365,7 @@ def check(path: Path, terms: dict[str, str], public: bool = False) -> tuple[list
     """What must come out, and what the file's writer has read in context and passed."""
     found, passed = [], []
     patterns = [(as_written(term, kind), kind) for term, kind in sorted(terms.items(), key=lambda item: -len(item[0]))]
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = read_page(path)
     read = {" ".join(word.lower().split()) for word in listed(frontmatter(text).get("read_in_context", ""))}
     lines = public_lines(text) if public else list(enumerate(text.splitlines(), start=1))
     for number, line in lines:
@@ -399,7 +412,7 @@ def their_today(copy: Path) -> datetime.date:
     """Today where the person is: in the time zone on their settings page,
     or by the machine's own clock when none is kept."""
     page = copy / "settings.md"
-    text = page.read_text(encoding="utf-8") if page.is_file() else ""
+    text = read_page(page) if page.is_file() else ""
     found = re.search(r"^time_zone:[ \t]*(\S+)[ \t]*$", text, re.MULTILINE)
     if found:
         try:
