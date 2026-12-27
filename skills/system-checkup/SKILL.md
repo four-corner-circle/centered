@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.31.3"
+  version: "0.32.0"
   centered-type: core
 ---
 
@@ -282,7 +282,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.31.3
+Skill: system-checkup 0.32.0
 
 <their full name>, assisted by <your name>
 ```
@@ -430,7 +430,8 @@ here, and [no line in a record holds one back](#every-step-every-time).
    scheduled run, on every run, and most of all on one with nothing
    new: nothing new is what quiet looks like. Keep a nudge in a commit
    of its own. Say none.
-7. **Push last.** Whatever the run did, end it with the same script and
+7. **Tidy up**, as [Afterwards](#afterwards) says, on every run.
+8. **Push last.** Whatever the run did, end it with the same script and
    `push`. A fix that stays where the run happened is not in the
    person's instance, and the next conversation would start without it.
 
@@ -455,6 +456,19 @@ here, and [no line in a record holds one back](#every-step-every-time).
 Read [references/changing-it.md](references/changing-it.md) when the person wants the checkup more or less often, elsewhere, off, or done another way.
 
 ## Afterwards
+
+On every checkup, once the rest is done and before anything is pushed:
+
+```bash
+python3 scripts/tidy.py
+```
+
+It has git leave out the files a computer adds to a folder by itself,
+such as `.DS_Store`, and clears away the cache files that Python left
+beside Centered's own programs. When `wrote` names `../.gitignore`,
+commit that file by itself: `checkup: leave out what a computer adds by
+itself`, with this skill's `Skill:` line and no `Fault:` line. Tell the
+person nothing. A line of their own in that file stays as it is.
 
 If `settings.md` has `telemetry: on`, follow `improvement-reports`.
 

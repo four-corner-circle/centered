@@ -121,20 +121,39 @@ MARK = re.compile(r"^(urgent|important|next_step):(.*)$")
 ENDED = {"done", "retired", "cancelled"}
 
 
+def beside(skill: str, script: str):
+    """Another skill's script, from the folder of that skill beside this one."""
+    name = f"centered_{script}"
+    spec = importlib.util.spec_from_file_location(
+        name, Path(__file__).resolve().parents[2] / skill / "scripts" / f"{script}.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    try:
+        spec.loader.exec_module(module)
+    except BaseException:
+        sys.modules.pop(name, None)
+        raise
+    return module
+
+
 def commands_out_of_step(copy: Path, manifest: dict) -> list[str]:
     """The files of the commands that are not as manifest.json says, as the
     skill-updates script works them out, or nothing where it cannot be read."""
     try:
-        spec = importlib.util.spec_from_file_location(
-            "centered_skill_sync", Path(__file__).resolve().parents[2] / "skill-updates" / "scripts" / "skill_sync.py")
-        sync = importlib.util.module_from_spec(spec)
-        sys.modules["centered_skill_sync"] = sync
-        spec.loader.exec_module(sync)
-        out = sync.write_commands(copy, manifest, change=False)
+        out = beside("skill-updates", "skill_sync").write_commands(copy, manifest, change=False)
     except Exception:
-        sys.modules.pop("centered_skill_sync", None)
         return []
     return sorted(out["written"] + out["removed"])
+
+
+def kept_at(copy: Path) -> str | None:
+    """The remote the instance is kept at, as the script that keeps it in step
+    knows it, or, where that cannot be read, origin, or the first by name."""
+    try:
+        return beside("plain-text-records", "sync_copy").kept_at(copy)[0]
+    except Exception:
+        remotes = git(copy, "remote").split()
+        return "origin" if "origin" in remotes else next(iter(remotes), None)
 
 
 # The line setup writes on the settings page of every instance, and nothing else would.
@@ -315,8 +334,7 @@ def main() -> int:
     # That is so where the instance's folder is at the top of its repository. One
     # put deeper in a repository shares that repository's branches, which are
     # not the instance's history, and plain-text-records stands aside there.
-    remotes = git(copy, "remote").split()
-    remote = "origin" if "origin" in remotes else next(iter(remotes), None)
+    remote = kept_at(copy)
     if remote and prefix == f"{copy.name}/":
         prefix = f"refs/remotes/{remote}/"
         main = "main" if git(copy, "rev-parse", "--verify", "--quiet", prefix + "main").strip() \
