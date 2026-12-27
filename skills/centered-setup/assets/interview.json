@@ -231,6 +231,10 @@
         "is": "Whether they said anything about updates during setup, a choice or a question. Nothing in the instance can hold a choice about them, so they are told where it is set.",
         "from": "you: --about-updates"
       },
+      "clone": {
+        "is": "Whether Centered is a clone of its repository here, in the plugin's place.",
+        "from": "you: --clone"
+      },
       "telemetry": {
         "is": "on when a short summary may go back to the people who make Centered, otherwise off.",
         "from": "settings.md, telemetry"
@@ -430,9 +434,29 @@
         "name": "updates_with_the_plugin",
         "paragraph": 2,
         "when": {
-          "about_updates": true
+          "about_updates": true,
+          "clone": false
         },
         "say": "Centered's updates come with the plugin, so whether they arrive by themselves is set in your app's settings for plugins."
+      },
+      {
+        "name": "updates_with_a_clone",
+        "paragraph": 2,
+        "when": {
+          "about_updates": true,
+          "clone": true
+        },
+        "say": "Centered's updates come when your clone of it is brought up to date."
+      },
+      {
+        "name": "updates_i_can_bring",
+        "paragraph": 2,
+        "when": {
+          "about_updates": true,
+          "clone": true,
+          "commands": true
+        },
+        "say": "I can do that whenever you ask."
       },
       {
         "name": "no_commands",
@@ -447,16 +471,27 @@
         "name": "not_saved",
         "paragraph": 3,
         "when": {
-          "saved": false
+          "saved": false,
+          "commands": true
         },
         "say": "I couldn't finish saving the setup just now, and I'll try again the next time I look things over."
+      },
+      {
+        "name": "not_saved_by_hand",
+        "paragraph": 3,
+        "when": {
+          "saved": false,
+          "commands": false
+        },
+        "say": "What I write is in the folder, but from this app I can't save its history or send it anywhere. An assistant that can run commands does both when you open the folder with it."
       },
       {
         "name": "away_here",
         "paragraph": 4,
         "when": {
           "where": "here",
-          "away_said": false
+          "away_said": false,
+          "commands": true
         },
         "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your instance only on this computer works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
       },
@@ -465,9 +500,30 @@
         "paragraph": 4,
         "when": {
           "where": "elsewhere",
-          "away_said": false
+          "away_said": false,
+          "commands": true
         },
         "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your instance somewhere else works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
+      },
+      {
+        "name": "away_here_by_hand",
+        "paragraph": 4,
+        "when": {
+          "where": "here",
+          "away_said": false,
+          "commands": false
+        },
+        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your instance only on this computer works, but it isn't something Centered allows for as it changes, so it could stop working at any point. Moving it to a private repository on GitHub takes an assistant that can run commands."
+      },
+      {
+        "name": "away_elsewhere_by_hand",
+        "paragraph": 4,
+        "when": {
+          "where": "elsewhere",
+          "away_said": false,
+          "commands": false
+        },
+        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your instance somewhere else works, but it isn't something Centered allows for as it changes, so it could stop working at any point. Moving it to a private repository on GitHub takes an assistant that can run commands."
       },
       {
         "name": "folder",
@@ -484,6 +540,14 @@
           "new_folder": true
         },
         "say": "Your records are kept in a new folder, \"{folder}\", in {folder_in}, and that's the one to open me in from now on."
+      },
+      {
+        "name": "read_agents",
+        "paragraph": 5,
+        "when": {
+          "clone": true
+        },
+        "say": "If an assistant ever seems lost when you open it there, say \"Read AGENTS.md\"."
       },
       {
         "name": "keep_what_was_said",

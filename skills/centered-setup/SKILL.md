@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.40.0"
+  version: "0.41.0"
   centered-type: core
 ---
 
@@ -117,7 +117,9 @@ On a yes, make the repository as
 [a repository of their own](references/a-repository-of-their-own.md)
 says, or have them make it, then `git remote add origin ADDRESS` here,
 or `git remote set-url origin ADDRESS` for one kept elsewhere, and
-follow "Looking again". It is said once for each place, and never
+follow "Looking again". Where you can neither run commands nor reach
+GitHub, offer nothing: say that it takes an assistant that can run
+commands. It is said once for each place, and never
 again: not in a checkup, and not when they use their instance.
 
 **Without a shell**, read the repository's details through the platform's
@@ -323,7 +325,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.40.0
+Skill: centered-setup 0.41.0
 
 <their full name>, assisted by <your name>
 ```
@@ -427,10 +429,10 @@ know:
   conversation, somewhere other than where the conversation began. Say
   where it is in a few words from your side that fit after "in".
 - `--about-updates`: they said something about updates during setup, a
-  choice or a question. It then tells them where that is set, in
-  words written for the plugin. With a clone in the plugin's place,
-  leave it out, and after what the script printed say what
-  `skill-updates` has for a clone under "Turning updates on or off".
+  choice or a question. It then tells them how updates come.
+- `--clone`: Centered is a clone of its repository here, in the plugin's
+  place. What is said of updates then fits, and they are told what to
+  say to an assistant that does not find its way.
 - `--kept "Maya's birthday"`: something the person has already told you
   to keep. Keep it first, as `everyday-capture` says, then name it in a
   few words from your side that fit after "I've got": their "my mum's

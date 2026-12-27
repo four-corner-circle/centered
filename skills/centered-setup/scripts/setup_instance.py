@@ -74,7 +74,7 @@ or in the folder itself.
         manifest.json that the person has now accepted it.
 
     setup_instance.py hand-over [--kept WHAT ...] [--away-said] [--folder-in WHERE]
-                            [--about-updates] [--told-while-trying]
+                            [--about-updates] [--clone] [--told-while-trying]
         Print what to tell the person when setup is done, word for word,
         under "say": every sentence is on assets/interview.json, under
         hand_over, with the fact it is said under, and this action holds
@@ -92,7 +92,10 @@ or in the folder itself.
         --folder-in says where a folder made in this
         conversation is, and --about-updates that they said something
         about updates, which are not theirs to choose in the instance:
-        they are told where that is set. --told-while-trying, wherever
+        they are told where that is set. --clone says that Centered is a
+        clone of its repository here, in the plugin's place: what is said of
+        updates is then true of a clone, and they are told what to say to an
+        assistant that does not find its way. --told-while-trying, wherever
         they were looking round, adds the one question about
         what they said while looking round. "lines" names the lines said,
         "went_by" is every fact as it was taken, and "then" says what to
@@ -1655,7 +1658,7 @@ def show(step: dict) -> None:
 # The facts hand-over goes by, each with what it may be. The page's lines are
 # said under these, and under nothing else.
 FACTS = {
-    "has_name": (True, False), "about_updates": (True, False),
+    "has_name": (True, False), "about_updates": (True, False), "clone": (True, False),
     "telemetry": ("on", "off"),
     "system_named": (True, False), "assistant_named": (True, False), "tried": (True, False),
     "own_records": (True, False), "kept": (True, False), "sam_here": (True, False),
@@ -1801,6 +1804,7 @@ def hand_over(root: Path, args: argparse.Namespace) -> int:
     facts = {
         "has_name": bool(names.get("called")),
         "about_updates": bool(args.about_updates),
+        "clone": bool(args.clone),
         "telemetry": "on" if settings.get("telemetry") == "on" else "off",
         "system_named": bool(system) and system.casefold() != SYSTEM_NAME.casefold(),
         "assistant_named": bool(assistant) and assistant.casefold() != AGENT_NAME.casefold(),
@@ -1971,6 +1975,8 @@ def main() -> int:
                              "words that fit after \"in\"")
     parser.add_argument("--about-updates", action="store_true",
                         help="with hand-over: they said something about updates during setup")
+    parser.add_argument("--clone", action="store_true",
+                        help="with hand-over: Centered is a clone of its repository here, in the plugin's place")
     parser.add_argument("--told-while-trying", action="store_true",
                         help="with hand-over: they told you things while looking round that could be kept now")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")
