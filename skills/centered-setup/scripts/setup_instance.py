@@ -46,7 +46,10 @@ or in the folder itself.
         The person has not agreed to the terms and wants to look round with
         the sample records first. Write trying.md at the top of the instance, a
         short page that says so, and copy the samples from records-sample/
-        into records/, where the skills read them. Git does not leave them
+        into records/, where the skills read them, with every date in them
+        moved by the same number of days: the newest day in their logs is
+        then yesterday. Samples that are here already stay as they are. --time-zone says which day it is
+        where the person is. Git does not leave the samples
         alone there: only trying.md is to be committed. A file already in
         records/ is the person's: a .jsonl file
         gets the sample lines it does not have yet at its end, and any other
@@ -784,9 +787,48 @@ def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
 
 
 
-def place_samples(root: Path, source: Path) -> int:
+def samples_from(source: Path, day: str, zone: str | None) -> dict[str, str]:
+    """The samples as they are on a given day, by their place in records/.
+    Every date in them is moved by the same number of days, so that the
+    newest day in their logs is the day before that one; a date that comes
+    round every year moves as it falls in that same year. A line of a log
+    goes to the file of the month it is now in, and a time gets the offset
+    of the person's own zone, or of this machine's."""
+    pages = {path.relative_to(source).as_posix(): path.read_text(encoding="utf-8")
+             for path in sorted(source.rglob("*")) if path.is_file() and not path.name.startswith(".")}
+    pages.pop("README.md", None)
+    logged = [json.loads(line)["at"][:10] for place, text in pages.items() if MONTH_FILE.search(place)
+              for line in text.split("\n") if line.strip()]
+    if not logged:
+        return pages
+    newest = datetime.date.fromisoformat(max(logged))
+    by = datetime.date.fromisoformat(day) - datetime.timedelta(days=1) - newest
+
+    def moved(found: re.Match) -> str:
+        year, rest, time = found.groups()
+        date = (datetime.date.fromisoformat(f"{newest.year if year == '-' else year}{rest}") + by).isoformat()
+        if year == "-":
+            return f"-{date[4:]}"
+        if not time:
+            return date
+        there = datetime.datetime.fromisoformat(f"{date}{time[:9]}")
+        return (there.replace(tzinfo=zoneinfo.ZoneInfo(zone)) if zone else there.astimezone()).isoformat()
+
+    placed: dict[str, str] = {}
+    for place, text in pages.items():
+        text = A_DATE.sub(moved, text)
+        if not MONTH_FILE.search(place):
+            placed[place] = text
+            continue
+        for line in filter(None, text.split("\n")):
+            month = MONTH_FILE.sub(f"/log/{json.loads(line)['at'][:7]}.jsonl", place)
+            placed[month] = f"{placed.get(month, '')}{line}\n"
+    return placed
+
+
+def place_samples(root: Path, source: Path, day: str, zone: str | None = None) -> int:
     """For trying: copy the samples from records-sample/ into records/, where
-    the skills read them and git leaves them alone. A file already in
+    the skills read them, dated from the day given. A file already in
     records/ is the person's: a .jsonl file gets the sample lines it does
     not have yet at its end, where it is text in UTF-8, and any other is
     left as it is. Returns how many files the samples went into. Centered
@@ -794,12 +836,8 @@ def place_samples(root: Path, source: Path) -> int:
     if not source.is_dir():
         return 0
     placed = 0
-    for path in sorted(p for p in source.rglob("*") if p.is_file() and not p.name.startswith(".")):
-        relative = path.relative_to(source)
-        if relative.as_posix() == "README.md":
-            continue
+    for relative, text in samples_from(source, day, zone).items():
         target = root / "records" / relative
-        text = path.read_text(encoding="utf-8")
         if not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8")
@@ -894,6 +932,9 @@ TRYING = "trying.md"
 SAMPLES = "records-sample"  # where Centered keeps its invented samples
 SAMPLES_PAGE = "records/README.md"  # the samples' page, in records/ before they moved
 SAMPLES_TITLE = "# Sample records"
+MONTH_FILE = re.compile(r"/log/\d{4}-\d{2}\.jsonl$")
+# A day in a sample, with the time and the offset after it where it has them: "2026-11-28", or "--07-22" every year.
+A_DATE = re.compile(r"(?<![\w-])(\d{4}|-)(-\d{2}-\d{2})(T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2})?(?![\d-])")
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILINE)
 SAMPLE_MARK = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
 TRYING_PAGE = """# Trying Centered
@@ -1915,7 +1956,7 @@ def main() -> int:
                         help="with ask and start: the person said to leave these out: full_name, called")
     parser.add_argument("--unclear", action="store_true",
                         help="with ask: their last reply did not settle the step; print its second wording")
-    parser.add_argument("--time-zone", help="with start: the person's time zone by its name, such as Europe/London")
+    parser.add_argument("--time-zone", help="with start and try: the person's time zone by its name, such as Europe/London")
     parser.add_argument("--no-commit", action="store_true",
                         help="with start: write the files, and commit and send nothing")
     parser.add_argument("--at-commit", action="store_true",
@@ -2026,6 +2067,11 @@ def main() -> int:
                                   "setup. Go on as AGENTS.md says for an instance that is set up, from its first "
                                   "step."}, indent=2))
         return 0
+    zone = zone_name(args.time_zone)
+    if args.action in ("start", "try") and zone is None:
+        print(f"{args.time_zone!r} is not a time zone this machine knows. Give its name, such as Europe/London. "
+              "Nothing was written.", file=sys.stderr)
+        return 2
     if args.action == "try":
         if found["set_up"]:
             print("This instance is already set up. Nothing was changed.", file=sys.stderr)
@@ -2038,8 +2084,9 @@ def main() -> int:
             return 5
         root.mkdir(exist_ok=True)
         if not (root / TRYING).is_file():
-            (root / TRYING).write_text(TRYING_PAGE.format(day=today()), encoding="utf-8")
-        placed = place_samples(root, SKILLS.parent / SAMPLES)
+            (root / TRYING).write_text(TRYING_PAGE.format(day=today(zone)), encoding="utf-8")
+        # Samples that are here already keep the dates they were given.
+        placed = 0 if sort_records(root)[0] else place_samples(root, SKILLS.parent / SAMPLES, today(zone), zone)
         print(json.dumps({**found, "trying": True, "wrote": [TRYING], "samples_placed": placed}, indent=2))
         return 0
     if args.action == "accept":
@@ -2083,11 +2130,6 @@ def main() -> int:
     if args.action == "start" and found["set_up"]:
         print("manifest.json already exists. Nothing was changed.", file=sys.stderr)
         return 1
-    zone = zone_name(args.time_zone)
-    if args.action == "start" and zone is None:
-        print(f"{args.time_zone!r} is not a time zone this machine knows. Give its name, such as Europe/London. "
-              "Nothing was written.", file=sys.stderr)
-        return 2
     if args.action == "moved" and not (found["set_up"] and read_settings(root)):
         print("This instance is not set up yet. Nothing was changed.", file=sys.stderr)
         return 2

@@ -2,7 +2,7 @@
 
 Everything in this folder is invented. It comes with 4C² Centered so that
 you can try things out before any of it is about you: ask who Dee is,
-what is still open with her, how the last family dinner left you, or
+what is still open with her, what is coming up, how the last family dinner left you, or
 what is pulling at you.
 
 Nobody in these records is real.
@@ -10,7 +10,8 @@ Nobody in these records is real.
 Each one is marked `sample: true` at the top of its file, or
 `"sample": true` on its line. When you try Centered before setting it
 up, they are copied into `records/` in your own instance, where your own
-records will be kept, so you can see how things work. When you set up
+records will be kept, so you can see how things work. Their dates move
+on the way, so that the newest day is yesterday. When you set up
 for real, every sample goes from there in the same step. Anything in
 your `records/` that is not marked as a sample is yours, and it stays.
 

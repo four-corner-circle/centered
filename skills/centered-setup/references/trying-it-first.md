@@ -22,7 +22,10 @@ python3 scripts/setup_instance.py try
 The script makes the instance's folder, `.centered`, which `copy` names,
 writes one page in it, `trying.md`, and copies the sample records from
 `records-sample/`, at the top of Centered's folder, into its `records/`,
-where the skills read them. Work from that folder from here on. Nothing
+where the skills read them. Every date in them is moved, so that the
+newest day is yesterday and a plan or two are still to come: where you
+know their time zone, add `--time-zone` with its name. Work from that
+folder from here on. Nothing
 else is written: no manifest, no settings, no names, no records of
 theirs. Commit `trying.md` by itself (`instance: trying with the sample
 records`) if the folder is a git repository, naming it in the commit
@@ -34,12 +37,12 @@ and never in a repository other people work in. Without a shell, write
 the page yourself, as `.centered/trying.md`, two or three lines that say
 the instance is being tried and the terms have not been agreed to, and copy
 each file in `records-sample/` but its README to the same place under
-`.centered/records/`.
+`.centered/records/`, with the dates as they are.
 
 Then tell them, in three sentences or fewer: they can ask about the
 sample people and things, or just talk as they would; nothing they say
 is kept in the instance; and "set me up" starts it for real. Give one thing
-to try, such as "who is Dee?".
+to try, such as "who is Dee?" or "what's coming up?".
 
 **In every conversation while `trying.md` is there:**
 
