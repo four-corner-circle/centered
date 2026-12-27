@@ -110,10 +110,10 @@
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.6.2",
+      "version": "0.7.0",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:92218e7d1466be56025a3275b84830a1006b31d958185036723084cf16399d04"
+      "digest": "sha256:dd1da73a498990d15a2d2e1c20fae344b29911d5ce0779fc8de62cd0d4af1caf"
     },
     {
       "name": "fandoms",
@@ -293,10 +293,10 @@
     {
       "name": "open-threads",
       "type": "core",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "description": "Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.",
       "path": "skills/open-threads",
-      "digest": "sha256:31f50176fdf95f9bb541776f3cc21b7afa5eb422e54c1fa4af5d3e382ba117bf"
+      "digest": "sha256:faafecd55a95cd0a31c80974daa5ba3409478173000617023914efd9467d1962"
     },
     {
       "name": "organizations",
@@ -320,10 +320,10 @@
     {
       "name": "people",
       "type": "core",
-      "version": "1.6.1",
+      "version": "1.7.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:057993b6ca82579a22156415bb5a1adf7ab9d933f2e38e258937ef2db55edc30",
+      "digest": "sha256:19dc60c24d0a7c339960e233349b969f8d92f21e7d1f9db8d0d36d5bd6066484",
       "taken_in": [
         "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
       ]
@@ -353,10 +353,10 @@
     {
       "name": "plans",
       "type": "interest",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "description": "Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time (\"Dee is coming round on the 19th\", \"dentist Thursday at 9\", \"we're away the first week of March\"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.",
       "path": "skills/plans",
-      "digest": "sha256:00da0816ab2be065cdb396a89e64dcba7a2c236318b7e0be7fb109ac530a07c7"
+      "digest": "sha256:4170a5bf8d6ed71a702897260888541e9f7f198488c36eb8b3d2e9320ea61d5e"
     },
     {
       "name": "privacy-guard",
@@ -564,10 +564,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.3.5",
+      "version": "0.4.0",
       "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:30d3a06a97252bf13fa0e99871889f3dfbb702c2bb2c8e52419ca6a174470754",
+      "digest": "sha256:68ed9e9c07e290b19421b8694a6b06b870982e84951bdb48a40af1a831b32f73",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]

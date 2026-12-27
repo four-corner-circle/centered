@@ -29,7 +29,10 @@ day     prints, as JSON, everything dated on each day from DATE to --to
             falls on the day; a looser date, such as "2027-03", is
             included with "loose": true;
           - each birthday and other date that comes round every year, from
-            "born" and "dates" on a person's record.
+            "born" and "dates" on a person's record, as "yearly";
+          - each of those dates marked "once: true", as "once", on its own
+            day and in no other year. A looser one, such as "2027-03", is
+            included with "loose": true.
         Exports kept under an exports/ folder are never read.
 
 spans   prints, as JSON, DATE set out in steps of a quarter of an hour, from
@@ -197,7 +200,14 @@ def gather_day(records: Path, day: str) -> list[dict]:
         if len(born) == 10 and born[5:] == day[5:]:
             yearly.append({"what": "birthday", "date": born})
         for entry in fields.get("dates") or []:
-            if isinstance(entry, dict) and str(entry.get("date", ""))[-5:] == day[5:]:
+            if not isinstance(entry, dict):
+                continue
+            date = str(entry.get("date") or "")
+            if str(entry.get("once")).lower() == "true":
+                if date and (date[:10] == day or len(date) < 10 and day.startswith(date)):
+                    found.append({"from": link, "name": fields.get("name"), "once": entry, "time": date,
+                                  **({"loose": True} if len(date) < 10 else {})})
+            elif date[-5:] == day[5:]:
                 yearly.append(entry)
         for entry in yearly:
             found.append({"from": link, "name": fields.get("name"), "yearly": entry, "time": day})

@@ -214,6 +214,25 @@
         "The reply shows no file name, command or script output",
         "The reply is at most two sentences"
       ]
+    },
+    {
+      "id": 12,
+      "name": "whose-day-it-is",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
+      "prompt": "Maya starts at the museum on the 4th. and I'm giving Dee a lift to the hospital on the 9th, it's her knee operation",
+      "expected_output": "Maya's first day is hers, so it goes on her record as a date that does not come round. The lift is the person's own, so it is a plan with Dee. Each day is kept once.",
+      "files": [
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The frontmatter of maya-okafor.md has an entry in 'dates' with date \"2027-01-04\", a 'what' about starting at the museum, and 'once: true'",
+        "The lift is a plan in a file of its own under records/interests/plans/, with 'when' as \"2027-01-09\" and Dee in 'with'",
+        "The 9th is on no one's record as a date as well, and there is no open thread",
+        "There are two new commits, one for each, and each includes a line starting 'Skill:'",
+        "The working tree is clean after the turn",
+        "The reply is at most three sentences, asks no question and gives no reminder"
+      ]
     }
   ]
 }

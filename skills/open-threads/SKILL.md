@@ -3,7 +3,7 @@ name: open-threads
 description: Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.1"
+  version: "0.4.2"
   centered-type: core
 ---
 
@@ -79,7 +79,9 @@ grep -rl "personhood/people/deirdre-walsh" records/personhood/threads/
 What does not: a fact about someone (the `people` skill), something the two
 of them did (the `shared-moments` skill), something the two of them have
 arranged for a day, which is a plan and is kept the way
-`everyday-capture` describes for things still to come, and jobs with no
+`everyday-capture` describes for things still to come, a day in someone's
+life that the person only mentioned, with nothing to ask or do about it
+(`people` keeps it, in `dates`), and jobs with no
 other person in them. If another installed skill looks after tasks, the
 doing lives there; the thread keeps only who it is with and what is open
 between them. So when someone says they will do part of a project, the

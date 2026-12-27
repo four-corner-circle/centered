@@ -3,7 +3,7 @@ name: plans
 description: Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time ("Dee is coming round on the 19th", "dentist Thursday at 9", "we're away the first week of March"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
   centered-type: interest
 ---
 
@@ -61,6 +61,7 @@ A day, and somewhere to be or someone to be with. The day can be loose
 | "I need to book the dentist" | A task. Nothing is arranged yet. |
 | "I told Dee I'd drop her key back" | An open thread. It is a promise, not a day. |
 | "Maya's birthday is the 9th of March" | A date on Maya's record, which the `people` skill keeps. It comes round every year by itself. |
+| "Dee's operation is on the 9th" | A date on Dee's record, which the `people` skill keeps, with `once: true`. It is her day, and the person is not part of it. "I'm driving Dee to hospital on the 9th" is a plan. |
 | "Had lunch with Dee today" | A moment. It has happened. |
 
 One thing said can hold two of these. "I need to ring Dee about
@@ -74,7 +75,7 @@ Write it down at once: one file, one commit.
 ```
 plans: Dee coming round on the 19th
 
-Skill: plans 0.4.1
+Skill: plans 0.5.0
 
 <their full name>, assisted by <your name>
 ```
@@ -182,6 +183,19 @@ is simply news. Do not create a plan in order to finish it.
 - **Which few.** Plans that are `open` or `started` with a `when` that
   is today or later. A `waiting` plan in that range is named too, said
   plainly as not settled yet.
+- **Days in the lives of people they know** are named among them, said as
+  whose they are: "Dee's operation is on the Monday". They are not plans,
+  and `timeline` finds them. Look four weeks on from today:
+
+  ```bash
+  python3 ../timeline/scripts/timeline.py day 2026-12-15 --to 2027-01-12
+  ```
+
+  Take from it only what has `once` or `yearly`, such as a birthday, and
+  a thread whose `after` is a day when something happens. The rest is not
+  what they asked. A mark such as `(sensitive)` is for you, and is not
+  said. Without `timeline`, look in `dates` and `born` on the pages in
+  `records/personhood/people/`.
 - **Left out.** Plans that are `paused`, `done` or `retired`. Plans
   with no day. And any plan whose day has already passed, whatever its
   state: it is not coming up. Say nothing about those.

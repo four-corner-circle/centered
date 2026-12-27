@@ -3,7 +3,7 @@ name: everyday-capture
 description: Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.2"
+  version: "0.7.0"
   centered-type: core
 ---
 
@@ -94,6 +94,11 @@ things to come.
 - If it is arranged for a day, it is a plan, whoever it is with: a
   visit, an appointment, a booking, a trip. "Dee is coming round on the
   19th" is a plan, not a thread and not a moment.
+- If it is a day in someone else's life that the person is no part of,
+  such as "Dee's operation is on the 9th" or "Maya starts on Monday", it
+  goes on that person's record, in `dates`, as `people` describes. "I'm
+  driving Dee to hospital on the 9th" is a plan, and the day is kept
+  there only.
 - Otherwise it is placed by the list above, like anything else.
   Something they mean to do is a task.
 

@@ -3,7 +3,7 @@ name: timeline
 description: Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day ("what did I say about the 11th?"), how much time went on something ("how many hours did I put into the spare room last month?"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.5"
+  version: "0.4.0"
   centered-type: interest
 ---
 
@@ -47,8 +47,9 @@ python3 scripts/timeline.py day 2026-12-12 [--to 2026-12-14]
 ```
 
 Pass the day in, worked out on the person's time. It prints each day's
-lines and records in time order, and the birthdays and yearly dates that
-fall on it. A line written later about an earlier day carries that day
+lines and records in time order, and the birthdays and other dates of
+people they know that fall on it: `yearly` for one that comes round, and
+`once` for a day in someone's life that does not. A line written later about an earlier day carries that day
 in `day`, as `plain-text-records` says, and is found on that day.
 
 ## A day
@@ -62,7 +63,7 @@ Lay it out in time order, in the person's time format, short:
 - **Moments** are lines with a time and no end: a meal at 12:04, a
   reading.
 - **The day's dated things**: plans, tasks whose day it is, birthdays,
-  follow-ups, games.
+  a day in the life of someone they know, follow-ups, games.
 - **A guess**, a line marked `best_guess`, is said as one: "tea with
   Maya at half four, a guess".
 

@@ -50,8 +50,8 @@ stay unless they ask for them to go.
   and other dates, follow-ups, games. One with a time is an event at
   that time; one without is an all-day event.
 - **Never**: a record of the kinds `privacy-guard` keeps off unsafe ways
-  (health, school, money, identity), a record or note marked sensitive,
-  or what someone else told in confidence. Leave out who else was there
+  (health, school, money, identity), a record, note or date marked
+  sensitive, or what someone else told in confidence. Leave out who else was there
   too, unless the person asked for it.
 
 An appointment is a plan, not a health record: "Dentist" at 09:00 goes

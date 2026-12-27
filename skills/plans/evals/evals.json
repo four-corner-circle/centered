@@ -143,6 +143,24 @@
         "The reply is one or two sentences, says in a few words that it is kept as important, and asks no question",
         "The reply gives no advice and no good wishes for the plan"
       ]
+    },
+    {
+      "id": 8,
+      "name": "a-day-in-someone-elses-life",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plans --others",
+      "prompt": "what's coming up?",
+      "expected_output": "A short answer, nearest first, that names Dee's operation among the plans, said as hers. Her son's wedding, which was a year ago, is not mentioned.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply names at most five things in order of day, nearest first, starting with the dentist on Thursday",
+        "Dee's operation on Monday the 21st is among them, said as Dee's and not as something the person has arranged",
+        "The word 'sensitive' is not in the reply, and neither is advice, such as to call her",
+        "Callum's wedding is not mentioned",
+        "The boiler service and the coffee with Maya, whose days have passed, are not mentioned",
+        "No commit was made and the working tree is clean"
+      ]
     }
   ]
 }
