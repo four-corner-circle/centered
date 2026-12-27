@@ -30,8 +30,10 @@ Run by its path, from anywhere inside a set-up personal instance.
     skill_sync.py own              list the person's own skills against Centered, for
                                    the checkup: what each is to which published skill,
                                    its offer and whether Centered has moved on since
-    skill_sync.py moved OFFER|NAME the one-time move for a taken-in offer is made
-                                   and committed: it is no longer waiting
+    skill_sync.py moved NAME VERSION
+                                   the one-time move that version of a skill asks for
+                                   is made: it is no longer waiting
+    skill_sync.py moved OFFER|NAME the same for the move of an offer that was taken in
     skill_sync.py offer NAME [--why TEXT]
                                    write what such a copy changes to reports/drafts/
     skill_sync.py commands         write the commands that call each skill by its
@@ -126,8 +128,18 @@ its offer in, the records it made may need a one-time move into the shape
 Centered published, and the person's other skills may name it. If the
 published skill holds references/moves/ID.md (ID is the first 12 characters
 of the offer id), or the skill was published under another name, the move
-is noted under "moves" in manifest.json, with the commit that made the offer, and printed by "check", "update" and
-"own" until "moved" is run for it. The script does not make the move.
+is noted under "moves" in manifest.json, with the commit that made the offer.
+A version of a published skill may ask for a one-time move as well, in every
+instance already in use: the skill then holds references/moves/VERSION.md.
+When "update" notes a newer version of a skill, it notes the move of each
+version after the one the instance had, so that an instance that comes back
+after many updates misses none in between. So does "add" for a skill that was
+on the list before: the history of manifest.json has the version it had then.
+"check", "update", "own" and "add" print each move until "moved" is run for
+it, in the order to make them: those for an offer first, then the others from
+the one published first, by the day its page gives. A move is kept and not
+printed while its skill is off the list, and while the plugin here is older
+than the one that brought it. The script does not make a move.
 Each file is what Centered's repository turns into a pull request once
 the outbox skill has posted it. One too long to post (LONGEST characters)
 is refused. Nothing is sent by this script.
@@ -211,6 +223,9 @@ KEPT_AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-
 COPY_ENDING = "-user"
 # A skill's name, as docs/skills.md gives it: never a path.
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+# A version, as the page of the one-time move it asks for is named; and the day at the top of that page.
+VERSION = re.compile(r"\d+\.\d+\.\d+")
+PUBLISHED = re.compile(r"\A---\npublished: (\d{4}-\d{2}-\d{2})\n")
 # The folder this skill sits in, beside every other published skill: the
 # plugin's. The instance holds none of them.
 SKILLS = Path(__file__).resolve().parents[2]
@@ -667,6 +682,52 @@ def note_move(copy: Path, manifest: dict, own: str, name: str, offer: str, top: 
     moves.append({"offer": offer, "skill": name, "from": own, "read": page if has_page else None,
                   "offered_at": offered_at(copy, offer)})
     manifest["moves"] = moves
+
+
+def version_page(name: str, version: str) -> Path:
+    """Where a published skill keeps the one-time move that one of its versions asks for."""
+    return SKILLS / name / "references" / "moves" / f"{version}.md"
+
+
+def asked_since(name: str, since: str | None, now: str) -> list[dict]:
+    """The one-time moves a published skill asks for: one for each version that has a
+    page for it, after `since` (from the first, where that is not known) up to `now`."""
+    return [{"skill": name, "version": page.stem, "read": page.relative_to(SKILLS.parent).as_posix()}
+            for page in version_page(name, now).parent.glob("*.md")
+            if VERSION.fullmatch(page.stem) and version_key(page.stem) <= version_key(now)
+            and (since is None or version_key(page.stem) > version_key(since))]
+
+
+def to_make(manifest: dict, installed: dict) -> list[dict]:
+    """The one-time moves that can be made here, in the order to make them: those for an
+    offer that was taken in, then those that versions ask for, from the one published first."""
+    offers, asked = [], []
+    for move in manifest.get("moves", []):
+        if not isinstance(move, dict):
+            continue
+        if not move.get("version"):
+            offers.append(move)
+        elif move["skill"] in installed and version_page(move["skill"], move["version"]).is_file():
+            day = PUBLISHED.match(version_page(move["skill"], move["version"]).read_text(encoding="utf-8"))
+            asked.append((day.group(1) if day else "", move["skill"], version_key(move["version"]), move))
+    return offers + [move for *_, move in sorted(asked, key=lambda found: found[:3])]
+
+
+def listed_before(copy: Path, name: str) -> str | None:
+    """The version of a published skill that is off the list now, as manifest.json last
+    gave it in the instance's own history."""
+    def git(*args: str) -> str:
+        done = subprocess.run(["git", *args], cwd=copy, capture_output=True, text=True)
+        return done.stdout if done.returncode == 0 else ""
+    for commit in git("log", "--format=%H", "-S", f'"name": "{name}"', "--", "manifest.json").split():
+        for at in (commit, f"{commit}^"):  # it is gone in the commit that took it off, and still there before
+            try:
+                for entry in json.loads(git("show", f"{at}:./manifest.json"))["skills"]:
+                    if entry["name"] == name and entry["type"] in PUBLISHED_TYPES:
+                        return entry["version"]
+            except (ValueError, KeyError, TypeError):
+                continue  # there was no list at that point, or it cannot be read
+    return None
 
 
 def news(copy: Path, settings: dict) -> str:
@@ -1262,7 +1323,7 @@ def main() -> int:
         say("offer takes a skill name, or several skills of the person's own to offer together.")
         return 2
     if args.action == "moved" and not args.names:
-        say("moved takes the offer id, or the skill, whose one-time move was made.")
+        say("moved takes the skill and the version, or the offer id, whose one-time move was made.")
         return 2
     if args.action == "commands" and args.names:
         say("commands takes no skill names: it writes the commands for every skill on the list.")
@@ -1316,6 +1377,12 @@ def main() -> int:
         if found is None:
             found = sources.published(name, wanted, fetch=updates_on)
         return found
+
+    def note(asked: list[dict]) -> None:
+        """Note one-time moves that versions ask for, beside those that wait already."""
+        waiting = manifest.get("moves", [])
+        if new := [move for move in asked if move not in waiting]:
+            manifest["moves"] = waiting + new
 
     def save_manifest() -> None:
         manifest["skills"] = sorted(installed.values(), key=lambda e: e["name"])
@@ -1554,9 +1621,21 @@ def main() -> int:
 
         elif args.action == "moved":
             moves = [m for m in manifest.get("moves", []) if isinstance(m, dict)]
-            left_over = [m for m in moves if not {m.get("offer"), m.get("skill"), m.get("from")} & set(args.names)]
+            given = set(args.names)
+            versions = {name for name in given if VERSION.fullmatch(name)}
+            asked = [m["version"] for m in moves if m.get("version") and m["skill"] in given]
+
+            def made(move: dict) -> bool:
+                if move.get("version"):
+                    return move["version"] in versions and move["skill"] in given
+                # By the skill's name alone only where no version of it waits: a move is never marked made by mistake.
+                return move.get("offer") in given or (not versions and not asked
+                                                      and bool({move.get("skill"), move.get("from")} & given))
+
+            left_over = [m for m in moves if not made(m)]
             if len(left_over) == len(moves):
-                result["refused"] = {args.names[0]: "no one-time move is waiting for it"}
+                result["refused"] = {args.names[0]: "no one-time move is waiting for it" if versions or not asked
+                                     else f"say the version whose move was made as well: {', '.join(asked)}"}
                 code = 5
             else:
                 result["moved"] = [m for m in moves if m not in left_over]
@@ -1591,6 +1670,9 @@ def main() -> int:
                         code = 5
                     else:
                         installed[name] = manifest_entry(entry)
+                        before = listed_before(copy, name)
+                        if before or name in removed:  # used here before: its records may be in an older shape
+                            note(asked_since(name, before, entry["version"]))
                         removed.discard(name)
                         save_manifest()
                         result["added"] = [
@@ -1645,6 +1727,7 @@ def main() -> int:
                     if apply:
                         installed[name] = manifest_entry(offered)
                         updated.append(change)
+                        note(asked_since(name, entry["version"], offered["version"]))
             dropped = [e.pop("held") for e in installed.values() if "held" in e]
 
             # Skills published since this instance last looked, when no particular skill
@@ -1664,6 +1747,8 @@ def main() -> int:
                         continue
                     installed[name] = manifest_entry(offered)  # the plugin's is there already
                     added.append(arrival)
+                    if before := listed_before(copy, name):
+                        note(asked_since(name, before, offered["version"]))
 
             # The person's own copies of published skills, kept in step with them.
             behind, in_step, clashed, let_go, left = [], [], [], [], []
@@ -1689,6 +1774,7 @@ def main() -> int:
                                 and entry.get("digest") == available[name].get("digest")
                                 and digest(folder) == mark.get("digest")):
                             note_move(copy, manifest, own, name, str(mark["id"]), published_dir(name).parent.parent)
+                            note(asked_since(name, None, entry["version"]))  # the skill may have moved on since
                             clear(folder)
                             del installed[own]
                             let_go.append({"name": own, "of": name, "version": entry["version"], "change_is_in": True})
@@ -1806,9 +1892,10 @@ def main() -> int:
             and "ACCEPTED_PAGE" in setter.read_text(encoding="utf-8")):
         # Set up before acceptance was asked for; centered-setup says what to do.
         result["not_accepted"] = True
+    if args.action in {"check", "update", "own", "add"}:
+        if moves := to_make(manifest, installed):
+            result["moves"] = moves  # one-time moves still to make; skill-updates says how
     if args.action in {"check", "update", "own"}:
-        if manifest.get("moves"):
-            result["moves"] = manifest["moves"]  # one-time moves still to make; skill-updates says how
         result["news"] = news(copy, settings)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return code

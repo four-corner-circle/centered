@@ -120,7 +120,7 @@ and of a skill published since it last looked.
 | `copy_of` | Only in a user skill that is the person's own copy of a published skill: that skill's name, and its version and fingerprint when the copy was last in step with it. The copy's own `version` is the same version. |
 | `apart_from` | Only in a user skill that was written apart from a published skill and is used in its place, as an earlier update noted in some instances: that published skill's name. It is never kept in step with that skill, and never dropped by itself. |
 | `offered` | Only in a user skill that was offered to Centered: the id of the offer, the fingerprint of the skill as it was then, and for a whole skill the name it was offered under. Dropped when the person changes the skill afterwards. |
-| `moves` | One-time moves still to make, each for an offer Centered took in whose skill of the person's own was put away: the offer id, the published skill, the person's skill it came from, and `read`, the page in the published skill that says how (`references/moves/ID.md`), when it has one, and `offered_at`, the commit in which the instance made the offer: its skill as offered is its folder there. Taken off by `skill_sync.py moved` once the move is made. |
+| `moves` | One-time moves still to make. One that a version of a skill asks of every instance already in use has the published `skill`, its `version` and `read`, the page in that skill that says how (`references/moves/VERSION.md`). One for an offer Centered took in, whose skill of the person's own was put away, has the `offer` id, the published `skill`, `from`, the person's skill it came from, `read` (`references/moves/ID.md`) when there is such a page, and `offered_at`, the commit in which the instance made the offer: its skill as offered is its folder there. Taken off by `skill_sync.py moved` once the move is made. |
 | `removed` | Names of published skills the person asked to have removed. An update does not bring one back. Left out when empty. |
 
 The published repository has no manifest. One is created when a personal
@@ -162,6 +162,12 @@ instance is set up.
 
 - **Finding a newer version.** A skill has an update when its `version` in
   the catalog is higher than in the manifest.
+- **Missing nothing in between.** The version noted for a skill says which
+  versions this instance has been through. When the plugin carries a
+  newer one, `skill-updates` notes under `moves` what each version since
+  asks of an instance already in use. The version a skill had when it was
+  taken off the list is in the history of `manifest.json`, so one that
+  comes back later misses nothing either.
 - **Finding a new skill.** A core or method skill in the catalog that
   the manifest does not list has been published since the instance last
   looked, and joins the list with the next update. A new interest or

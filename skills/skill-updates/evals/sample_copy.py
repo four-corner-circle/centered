@@ -13,7 +13,7 @@
 """Build a sample personal instance of Centered, with the plugin and the rest that stand around it.
 
     python3 sample_copy.py DIRECTORY [--unchanged] [--with SKILL] [--without SKILL] [--removed SKILL]
-                           [--own-copy aside|in|clash] [--nearby] [--offered] [--taken-in] [--pref]
+                           [--missed] [--own-copy aside|in|clash] [--nearby] [--offered] [--taken-in] [--pref]
                            [--method [--own-folder]] [--hand-edit plain|unclear] [--time-zone NAME]
                            [--remote new|gone] [--elsewhere newer|both|clash]
                            [--place own-branch|off-main] [--lost-manifest] [--started DAY]
@@ -62,6 +62,11 @@ The sample skills exist only for testing. Nobody in the records is real.
                   and without it. May be given more than once
   --removed SKILL as --with, and the person has had SKILL removed since. May be
                   given more than once
+  --missed        the person uses houseplants, and has a record of two plants. The app has
+                  since brought version 2.0.0 of that skill. Two versions of it
+                  came to keep a plant another way, 1.0.0 and 2.0.0, and each has
+                  a page that says what to do about it. With --removed
+                  houseplants the person had it removed once the plants were kept
   --own-copy aside|in|clash
                   the person has people-user, a copy of the people skill
                   that is theirs, made after the instance was set up and
@@ -556,6 +561,63 @@ def take_in(core: Path, offer: str) -> None:
         "value. A record that already has `sounds_like` is left as it is.\n", encoding="utf-8")
 
 
+PLANTS = {
+    "monstera": '---\nname: Monstera\nkind: Monstera deliciosa\ngot: "2026-11"\nlives: bathroom windowsill\n---\n',
+    "spider-plant": "---\nname: Spider plant\nlives: kitchen shelf\n---\n\nA cutting from Maya's.\n",
+}
+# What each of the two versions that were missed asks of an instance already in use.
+MISSED = {
+    "1.0.0": """---
+published: 2026-11-20
+---
+
+# `houseplants` 1.0.0
+
+## What is different
+
+Where a plant is kept was in `lives`. From this version on it is in `place`.
+
+## The move
+
+1. In every file in `records/interests/houseplants/plants/`, call the field
+   `lives` `place`, and leave its value as it is.
+""",
+    "2.0.0": """---
+published: 2026-12-08
+---
+
+# `houseplants` 2.0.0
+
+## What is different
+
+`place` held one place. From this version on it holds a list, the newest
+place last, because a plant may stand somewhere else in summer.
+
+## The move
+
+1. In every file in `records/interests/houseplants/plants/` whose `place`
+   is not a list, make it a list with that one place in it:
+   `place: hall table` becomes `place: [hall table]`.
+""",
+}
+
+
+def two_versions_on(core: Path) -> None:
+    """The sample skill houseplants has been through two versions that keep a plant another way."""
+    skill = core / "skills" / "houseplants"
+    text = (skill / "SKILL.md").read_text(encoding="utf-8")
+    for was, now in (('version: "0.1.0"', 'version: "2.0.0"'), ("Skill: houseplants 0.1.0", "Skill: houseplants 2.0.0"),
+                     ("lives: bathroom windowsill", "place: [bathroom windowsill]"),
+                     ("`lives` is\nwhere the plant is kept; put it in `lives`, not in the body.",
+                      "`place` is\nwhere the plant is kept, the newest place last; put it there, not in the body.")):
+        assert was in text, f"houseplants has no {was!r}"
+        text = text.replace(was, now)
+    (skill / "SKILL.md").write_text(text, encoding="utf-8")
+    (skill / "references" / "moves").mkdir(parents=True)
+    for number, page in MISSED.items():
+        (skill / "references" / "moves" / f"{number}.md").write_text(page, encoding="utf-8")
+
+
 def publish(core: Path, plugin: Path, number: str, date: str) -> None:
     """A version is published, and the app brings it as the plugin, with no history."""
     (core / ".claude-plugin").mkdir(parents=True, exist_ok=True)
@@ -619,6 +681,10 @@ def build(top: Path, plugin: Path, core: Path, remote: Path, args: argparse.Name
     for name in dict.fromkeys([*args.installed, *args.removed]):
         script("skill-updates", "skill_sync.py", "add", name)
         keep(copy, f"skills: add {name}\n\nSkill: skill-finder {version('skill-finder')}", "2026-11-09T12:00:00-05:00")
+    if args.missed:
+        for name, plant in PLANTS.items():
+            add_line(copy, f"records/interests/houseplants/plants/{name}.md", plant)
+        keep(copy, "houseplants: a monstera and a spider plant\n\nSkill: houseplants 0.1.0", "2026-11-09T18:30:00-05:00")
     if args.own_copy:
         script("skill-updates", "skill_sync.py", "copy", "people")
         own = "skills/people-user/SKILL.md"
@@ -654,6 +720,8 @@ def build(top: Path, plugin: Path, core: Path, remote: Path, args: argparse.Name
     # The app has since brought a newer version of the plugin.
     if not args.unchanged:
         move_on(core, args.method)
+        if args.missed:
+            two_versions_on(core)
         if args.taken_in:
             listed = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))["skills"]
             take_in(core, next(entry["offered"]["id"] for entry in listed if entry["name"] == "people-user"))
@@ -726,6 +794,8 @@ def main() -> int:
                         help="a skill left out of what is published, for comparison")
     parser.add_argument("--removed", metavar="SKILL", action="append", default=[],
                         help="an interest or shared skill the person had removed")
+    parser.add_argument("--missed", action="store_true",
+                        help="the person has plants, kept by houseplants two versions ago")
     parser.add_argument("--own-copy", choices=sorted(OWN_COPY), help="the person has a changed copy of people")
     parser.add_argument("--nearby", action="store_true",
                         help="with --own-copy aside: a skill of the person's own, nearby-user, adds to people")
@@ -747,12 +817,15 @@ def main() -> int:
     parser.add_argument("--lost-manifest", action="store_true", help="a later commit took manifest.json away")
     parser.add_argument("--started", metavar="DAY", help="set up on DAY, with nobody in the records but the person")
     args = parser.parse_args()
+    if args.missed and "houseplants" not in args.removed:
+        args.installed.append("houseplants")
     for given, goes, words in (
             (args.nearby, args.own_copy == "aside", "--nearby goes with --own-copy aside"),
             (args.offered, args.own_copy, "--offered goes with --own-copy"),
             (args.taken_in, args.own_copy == "in" and args.offered, "--taken-in goes with --own-copy in --offered"),
             (args.own_folder, args.method, "--own-folder goes with --method"),
-            (args.unchanged, not (args.method or args.taken_in), "--unchanged leaves out what was published since"),
+            (args.unchanged, not (args.method or args.taken_in or args.missed),
+             "--unchanged leaves out what was published since"),
             (args.remote, not (args.elsewhere or args.place), "--remote goes without --elsewhere and --place"),
             (args.place == "off-main", args.elsewhere in (None, "newer"), "--place off-main goes with --elsewhere newer alone"),
             (args.started, not (args.taken_in or args.remote == "gone" or args.elsewhere or args.place),
