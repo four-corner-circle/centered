@@ -45,11 +45,15 @@ The checks:
     broken-link     a link to a record or a kept export that is not there
     same-name       two records in one table have the same name
     not-plain-text  a file under records/ that is not .md, .json or .jsonl
-    ignored-records git leaves records/ out of the instance, so a new record is
-                    never committed. "path" and "line" say where the rule is,
-                    named from the top of the instance like every other path: a
-                    file beside the instance begins with "../". "waiting" is how
-                    many files under records/ are not in git because of it.
+    ignored-records a rule leaves records out of git, so they are never
+                    committed or sent, and git says nothing of it. "path" and
+                    "line" say where the rule is, named from the top of the
+                    instance like every other path: a file beside the
+                    instance begins with "../", and one for the whole computer
+                    is given by its full path. "files" lists every record it
+                    keeps out. It is empty where only a new one would be.
+    own-repository  a folder in the instance is a git repository of its own, so
+                    git holds at most a link to it, and nothing that is in it
     off-main        commits here are where the instance is kept, on a branch of
                     their own, and its main branch does not have them: it
                     would not take them from the place that saved them.
@@ -108,6 +112,7 @@ PLAIN = {".md", ".json", ".jsonl"}
 LINK = re.compile(r"(?<![\w/.-])(?:personhood|interests)/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)+")
 # A link to a kept export holds its whole name, as it came: with its ending, and with any spaces or dots.
 KEPT = re.compile(r"(?:personhood|interests)/.+\.jsonl?")
+NEW_RECORD = "records/a-new-record.md"  # not there: it stands for the next one
 FIELD = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
 MARKS = {"urgent": {"true", "false"}, "important": {"true", "false"}, "next_step": {"true"}}
 MARK = re.compile(r"^(urgent|important|next_step):(.*)$")
@@ -174,9 +179,40 @@ def find_copy(start: Path) -> Path | None:
     return next((copy for copy in places(start) if all(signs(copy))), None)
 
 
-def git(copy: Path, *args: str) -> str:
-    done = subprocess.run(["git", *args], cwd=copy, capture_output=True, encoding="utf-8", errors="replace")
+def git(copy: Path, *args: str, given: str | None = None) -> str:
+    done = subprocess.run(["git", *args], cwd=copy, input=given, capture_output=True, encoding="utf-8",
+                          errors="replace")
     return done.stdout if done.returncode == 0 else ""
+
+
+def left_out(copy: Path) -> list[dict]:
+    """What is in the folder and not in git, though git does not say so, as faults: the records a rule leaves out,
+    one fault for each rule, and each folder that is a git repository of its own, which git never looks into."""
+    faults: list[dict] = []
+    # A name that begins with a dot is an app's or this computer's, and so is a file of any other kind.
+    kept_out = [name for name in git(copy, "ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--",
+                                     "records").split("\0")
+                if Path(name).suffix in PLAIN and not re.search(r"(?:^|/)\.", name)]
+    said = iter(git(copy, "check-ignore", "--verbose", "--no-index", "-z", "--stdin",
+                    given="\0".join([NEW_RECORD, *kept_out])).split("\0"))
+    rules: dict[tuple[str, str, str], list[str]] = {}
+    for where, line, rule, name in zip(said, said, said, said):
+        if not rule.startswith("!"):  # a rule that begins with "!" lets the path through
+            rules.setdefault((where, line, rule), []).append(name)
+    # Git names a file in the repository from its top. Here it is named from the top of the instance.
+    inside, up = (git(copy, "rev-parse", word).strip() for word in ("--show-prefix", "--show-cdup"))
+    for (where, line, rule), names in rules.items():
+        if not os.path.isabs(where):
+            where = where[len(inside):] if where.startswith(inside) else up + where
+        faults.append({"check": "ignored-records", "path": where, "line": int(line),
+                       "problem": f"this rule leaves records out of git ({rule}), so they are never committed or sent",
+                       "files": sorted(set(names) & set(kept_out))})
+    for name in sorted(set(git(copy, "ls-files", "--cached", "--others", "--exclude-standard", "-z").split("\0"))):
+        if name and (copy / name).is_dir() and not (copy / name).is_symlink():
+            faults.append({"check": "own-repository", "path": name.rstrip("/"),
+                           "problem": "this folder is a git repository of its own, so nothing in it is saved or sent "
+                                      "with the instance"})
+    return faults
 
 
 def plain(value: str) -> str:
@@ -263,24 +299,13 @@ def main() -> int:
             continue
         earlier = bool(set(entry[:2]) & set("RC"))
         name = entry[3:].removeprefix(prefix)
+        if (copy / name).is_dir() and not (copy / name).is_symlink():
+            continue  # a git repository of its own, which left_out says
         fault("uncommitted", name, "changed or added, and never committed")
         if (copy / name).is_file():
             faults[-1]["minutes"] = max(0, int((time.time() - (copy / name).stat().st_mtime) // 60))
 
-    # An instance keeps its records in git. A rule that leaves records/ out, such
-    # as the one Centered itself has, means a new record is never committed.
-    rule = re.match(r"(.*):(\d+):([^\t]*)\t", git(copy, "check-ignore", "-v", "--no-index", "records/a-new-record.md"))
-    if rule and not rule.group(3).startswith("!"):  # a rule that begins with "!" lets the path through
-        waiting = git(copy, "ls-files", "--others", "--ignored", "--exclude-standard", "--", "records").splitlines()
-        where = rule.group(1)
-        if prefix and not os.path.isabs(where):
-            # Git names a file in the repository from its top: here it is named from the top of the instance, like
-            # every other, so one beside the instance begins with "../".
-            top = copy.parents[len(Path(prefix).parts) - 1]
-            where = Path(os.path.relpath(top / where, copy)).as_posix()
-        fault("ignored-records", where, f"git leaves records/ out here ({rule.group(3)}), "
-              "so a new record is never committed", int(rule.group(2)))
-        faults[-1]["waiting"] = len(waiting)
+    faults += left_out(copy)
 
     # An instance has one line of history, on its main branch. What a place could
     # send only to a branch of its own is safe there, and every place brings

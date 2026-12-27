@@ -170,10 +170,15 @@ or in the folder itself.
         "commits" lists the commits made, "committed" says whether they
         were, "message" is the first one's, and "commit_problem" is what
         git said when one could not be made: the files are written all the
-        same. Where git was told to leave the instance's folder out, by a
-        rule such as ".*", two lines that let it through are added at the
-        end of the .gitignore at the top of the repository, and "wrote"
-        lists that file as "../.gitignore": nothing else in it is changed.
+        same. A .gitignore in the instance's folder says that git saves
+        every record, whatever a rule anywhere else leaves out. Where git
+        was told to leave that folder itself out, by a rule such as ".*",
+        two lines that let it through are added at the end of the
+        .gitignore at the top of the repository, and "wrote" lists that
+        file as "../.gitignore": nothing else in it is changed. What of the
+        person's own records git still does not take is listed under
+        "records_left_out", as the checkup lists it: by a rule beside the
+        records, or in a folder that is a git repository of its own.
         Two pages are written at the top of the repository, beside the
         instance's folder, and listed the same way: "../README.md", which the
         person sees first and which says how to use what is here, and
@@ -208,6 +213,11 @@ or in the folder itself.
         anyone can read it, or it is Centered's own or a fork of it, the
         note is emptied, so that nothing is sent from this clone until a
         look finds the place safe. Makes no commit.
+
+    setup_copy.py let-through
+        For an instance that is set up, where the checkup finds that git
+        leaves records out: write what "start" writes about that, where it
+        is not there yet. "wrote" lists the files. Makes no commit.
 
     setup_copy.py restore [--attested]
         For an instance that was set up before: put back a lost or damaged
@@ -278,8 +288,8 @@ Exit codes:
   1  already set up (manifest.json exists), or "start" or "try" in an instance
      that was set up before, where "restore" is what it needs; nothing was
      changed
-  2  bad usage, "moved" or "hand-over" in an instance that is not set up, or
-     "restore" in an instance that was never set up
+  2  bad usage, "moved", "let-through" or "hand-over" in an instance that is
+     not set up, or "restore" in an instance that was never set up
   3  skills/catalog.json was not found beside this script; this does not
      look like Centered
   4  this place is not safe for private records, or it is not in a private
@@ -520,17 +530,21 @@ def write_commands(root: Path) -> dict[str, list[str]]:
         return {"written": [], "removed": []}
 
 
+def borrowed(skill: str, script: str):
+    """Another skill's script, so that what it finds is found here the same way."""
+    name = f"centered_{script}"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, SKILLS / skill / "scripts" / f"{script}.py")
+        sys.modules[name] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules[name])
+    return sys.modules[name]
+
+
 def keeping():
     """The script plain-text-records fetches and sends with. It is asked which
     remote an instance is kept at and every place that leads to, so that what
     is looked at here is what is sent to, and it is told what was looked at."""
-    name = "centered_sync_copy"
-    if name not in sys.modules:
-        spec = importlib.util.spec_from_file_location(
-            name, SKILLS / "plain-text-records" / "scripts" / "sync_copy.py")
-        sys.modules[name] = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(sys.modules[name])
-    return sys.modules[name]
+    return borrowed("plain-text-records", "sync_copy")
 
 
 def note_place(root: Path, privacy: str) -> None:
@@ -718,8 +732,8 @@ def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
     person's own. A sample is marked: "sample: true" in a Markdown file's
     frontmatter, or "sample": true on a line of a .jsonl file; and
     records/README.md is the samples' own page. With clear, the samples go:
-    a file that holds only samples is removed, a file that also holds lines
-    of the person's own keeps those, and folders left empty are removed.
+    a file that holds only samples is removed, with a folder that leaves
+    empty, and a file that also holds lines of the person's own keeps those.
     Nothing of the person's is ever changed. Returns the files the samples
     were in, and how many files hold something of the person's own."""
     records = root / "records"
@@ -729,6 +743,8 @@ def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
     own = 0
     for path in sorted(p for p in records.rglob("*") if p.is_file() and not p.name.startswith(".")):
         shown = path.relative_to(root).as_posix()
+        if "/.git/" in shown:
+            continue  # what a git repository of the person's own holds
         try:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
@@ -755,12 +771,11 @@ def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
                 path.write_text(keep, encoding="utf-8")
             else:
                 path.unlink()
-    if clear:
-        for folder in sorted((p for p in records.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
-            if not any(folder.iterdir()):
-                folder.rmdir()
-        if not any(records.iterdir()):
-            records.rmdir()
+    for folder in (each for shown in samples if clear for each in (root / shown).parents):
+        if records in folder.parents and folder.is_dir() and not any(folder.iterdir()):
+            folder.rmdir()
+    if clear and not any(records.iterdir()):
+        records.rmdir()
     return samples, own
 
 
@@ -1318,44 +1333,68 @@ def names_line(names: dict) -> str:
     return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
 
 
+# What an instance's own .gitignore says. It comes before a rule in any file further up, and before the computer's own.
+# A name that begins with a dot is an app's, and stays as those rules have it.
+SAVE_RECORDS = ("# Git saves every record, whatever a rule anywhere else leaves out.\n"
+                "!/records/\n!/records/**/[!.]*/\n"
+                "!/records/**/[!.]*.md\n!/records/**/[!.]*.json\n!/records/**/[!.]*.jsonl\n")
 LET_THROUGH = ("# Centered keeps what is yours in the folder .centered. These two lines let git save it.\n"
                "!/.centered/\n!/.centered/**\n")
 
 
-def let_through(root: Path) -> str | None:
-    """Git may be told to leave the instance's folder out, or its records, most
-    often by a rule of the person's own that hides every name beginning
-    with a dot. Nothing in the instance would then be committed or sent. Where that is so, say at the
-    end of the .gitignore at the top of the repository that the instance's folder
-    is kept: what that file says last comes before every other rule. Nothing
-    else in it is changed. Returns the file, by its path from the top of the
-    instance, where it was written."""
-    if not any(git(root, "check-ignore", "-q", "--no-index", "--", name)[0] == 0
-               for name in ("manifest.json", "records/a-new-record.md")):
-        return None  # git takes the instance's list of skills and a new record, or this is no repository
-    page = root.parent / ".gitignore"
+def let_through(root: Path) -> list[str]:
+    """Git may be told to leave files out, by a rule of the person's own, such
+    as one for every folder called build, or by one for the whole computer.
+    A record it leaves out is never committed or sent, and git does not say
+    so. So the instance's own .gitignore says that every record is saved.
+    Where a rule leaves out the instance's folder itself, or what makes it an
+    instance, git never reads that file: then the end of the .gitignore at
+    the top of the repository says that the folder is kept, since what that
+    file says last comes before every other rule. Nothing else in either is
+    changed. Returns the files written, each by its path from the top of the
+    instance."""
+    def add(page: Path, lines: str, again: bool) -> bool:
+        try:
+            if page.is_symlink() or (page.exists() and not page.is_file()):
+                return False
+            held = page.read_bytes() if page.exists() else b""
+            if lines.encode() in held and not again:
+                return False
+            page.write_bytes(held + (b"\n" if held and not held.endswith(b"\n") else b"") + lines.encode())
+        except OSError:
+            return False
+        return True
+
+    wrote = [".gitignore"] if add(root / ".gitignore", SAVE_RECORDS, again=False) else []
+    if any(git(root, "check-ignore", "-q", "--no-index", "--", name)[0] == 0
+           for name in (".gitignore", "manifest.json", "settings.md", "records/a-new-record.md")) \
+            and add(root.parent / ".gitignore", LET_THROUGH, again=True):
+        wrote.append("../.gitignore")
+    return wrote
+
+
+def records_left_out(root: Path) -> list[dict]:
+    """What is in the records and git still did not take, as the checkup finds it."""
     try:
-        if page.is_symlink() or (page.exists() and not page.is_file()):
-            return None
-        text = page.read_text(encoding="utf-8") if page.exists() else ""
-        page.write_text(text + ("" if not text or text.endswith("\n") else "\n") + LET_THROUGH, encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
-        return None
-    return "../.gitignore"
+        return borrowed("system-checkup", "checkup").left_out(root)
+    except Exception:  # noqa: BLE001 - setup is done and committed by now, and the checkup says it at its next run
+        return []
 
 
 def commit_setup(root: Path, message: str, kept: str, paths: list[str]) -> dict:
     """Commit what setup wrote, and then, by themselves, any records of the
     person's own that were already here. Returns the first line of each commit made, and what git said if
-    one could not be made."""
+    one could not be made. A folder of theirs that is a git repository of its
+    own is left as it is: git would take in a link to it, and nothing that
+    is in it."""
     made: list[str] = []
     said: list[str] = []
     taken: list[str] = []
 
     left: list[str] = []
 
-    def add(*what: str) -> None:
-        code, _, err = git(root, "add", "-A", "--", *what)
+    def add(*what: str, but: list[str] | None = None) -> None:
+        code, _, err = git(root, "add", "-A", "--", *what, *(but or []))
         if code != 0:
             said.append(err or "git could not take in a file")
             left.extend(what)
@@ -1380,8 +1419,10 @@ def commit_setup(root: Path, message: str, kept: str, paths: list[str]) -> dict:
         if (root / shown).exists() or git(root, "ls-files", "--error-unmatch", "--", shown)[0] == 0:
             add(shown)
     problem = commit(message)
-    if problem is None and git(root, "status", "--porcelain", "--untracked-files=all", "--", "records")[1]:
-        add("records")
+    apart = [f":(exclude,literal){fault['path']}" for fault in records_left_out(root)
+             if fault["check"] == "own-repository"]
+    if problem is None and git(root, "status", "--porcelain", "--untracked-files=all", "--", "records", *apart)[1]:
+        add("records", but=apart)
         problem = commit(kept)
     # What git would not take is said, and not passed over: a rule of the
     # person's own may leave a path out that setup wrote.
@@ -1825,8 +1866,8 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("action",
-                        choices=["look", "ask", "start", "try", "join", "moved", "restore", "accept", "set", "settings",
-                                 "hand-over"])
+                        choices=["look", "ask", "start", "try", "join", "moved", "let-through", "restore", "accept",
+                                 "set", "settings", "hand-over"])
     parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
     parser.add_argument("--updates", choices=["on", "off"],
                         help="not a choice kept in the instance: updates come with Centered itself, and off is refused")
@@ -1907,6 +1948,12 @@ def main() -> int:
         record = own_record(root) if args.setting[0] in ("full_name", "called") else None
         print(json.dumps({"wrote": (["settings.md"] if changed else []) + ([record] if record else []),
                           "removed": []}, indent=2))
+        return 0
+    if args.action == "let-through":
+        if not all(signs(root)):
+            print("let-through needs an instance that is set up. Nothing was changed.", file=sys.stderr)
+            return 2
+        print(json.dumps({"wrote": let_through(root)}, indent=2))
         return 0
     if args.action == "ask":
         return ask(root, args)
@@ -2116,9 +2163,7 @@ def main() -> int:
         wrote.append(record)
     commands = write_commands(root)
     wrote += commands["written"]
-    kept_in = let_through(root)
-    if kept_in:
-        wrote.append(kept_in)
+    wrote += let_through(root)
     removed = [*([TRYING] if tried else []), *commands["removed"]]
     version = next((entry["version"] for entry in manifest["skills"] if entry["name"] == "centered-setup"), "unknown")
     ends = f"Skill: centered-setup {version}\n\n{names_line(settled)}"
@@ -2129,6 +2174,9 @@ def main() -> int:
         saved = commit_setup(root, f"{SET_UP}\n\n{ends}", f"{KEPT_RECORDS}\n\n{ends}",
                              [*wrote, *removed, *cleared])
         saved["committed"] = bool(saved["commits"]) and "commit_problem" not in saved
+        still_out = records_left_out(root)
+        if still_out:
+            saved["records_left_out"] = still_out
         if saved["commits"]:
             # Kept for the hand-over, which says a thing is kept only where something changed after this.
             git(root, "config", "--local", "centered.setup.commit", git(root, "rev-parse", "HEAD")[1])
