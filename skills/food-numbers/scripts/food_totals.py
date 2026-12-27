@@ -149,7 +149,7 @@ def main() -> int:
     foods: dict = {}
     unreadable = []
     for path in sorted(log.glob("*.jsonl")):
-        for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        for n, raw in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
             if not raw.strip():
                 continue
             try:

@@ -56,7 +56,7 @@ def lines(folder: Path):
     if not folder.is_dir():
         return
     for path in sorted(folder.glob("*.jsonl")):
-        for raw in path.read_text(encoding="utf-8").splitlines():
+        for raw in path.read_text(encoding="utf-8").split("\n"):
             try:
                 line = json.loads(raw)
                 day = date.fromisoformat(str(line.get("at", ""))[:10])
