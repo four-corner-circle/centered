@@ -167,7 +167,7 @@ def kept(copy: Path, writing: set[str]) -> dict[str, str]:
         top = TOP_OF_PAGE.match(text)
         held = [TOP_OF_PAGE.sub("", text)] if path.suffix == ".md" else []
         held += [re.sub(r"^\s*(?:-\s+|[\w-]+:\s+)+", "", line) for line in (top.group(1).splitlines() if top else ())]
-        for line in [] if held else text.splitlines() if path.suffix == ".jsonl" else [text]:
+        for line in [] if held else text.split("\n") if path.suffix == ".jsonl" else [text]:
             try:
                 held.append(json.loads(line))
             except ValueError:

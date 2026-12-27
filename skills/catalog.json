@@ -24,13 +24,13 @@
     {
       "name": "body-reading-ranges",
       "type": "interest",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Adds a person's own usual range to the body-readings skill, worked out from their history, so that a reading can be placed against what is normal for them. Use this skill when the person asks whether a reading is high or low for them, what their usual or baseline is, how a reading has been trending or how this week compares, and, once it is installed, to say in a few words where a new HRV reading sits whenever they give one. It compares like with like, uses neutral words and gives no medical opinion.",
       "enhances": [
         "body-readings"
       ],
       "path": "skills/body-reading-ranges",
-      "digest": "sha256:7a8ad14203cf3454b3bd877910caf3871c9d6cba8822ce64c897b93bf022920a"
+      "digest": "sha256:191088d781d6e09c9ace3d925aae903beff61bcfb0cd8b16502c59761d2169fd"
     },
     {
       "name": "body-readings",
@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.37.1",
+      "version": "0.38.0",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:1e21ee891aa21ef4f59c3dc2cca906f6091a90721a2eea2956c6913cff6568f1"
+      "digest": "sha256:933a64d7fcbee3e0d06b1ea834368543290972b16f7c332924bd2e978d2e4381"
     },
     {
       "name": "circle",
@@ -153,13 +153,13 @@
     {
       "name": "food-numbers",
       "type": "interest",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Adds numbers to the food skill - calories, protein, carbohydrate and fat for what the person eats, and a small table of the foods they eat often so that the same food counts the same every time. Use this skill when the person asks to count or track calories or macros, asks how many calories or how much protein something had or what a day or a week adds up to, gives numbers from a label or packet, or corrects a number. Estimates are marked as estimates and are replaced when better numbers arrive. It never calls a total over, under, good or bad.",
       "enhances": [
         "food"
       ],
       "path": "skills/food-numbers",
-      "digest": "sha256:d4abfe53ed24ad529cfb8a2da6523d5aa84a2b7971e0a04b74e83a398babbff0"
+      "digest": "sha256:51cf4454d6d3769bbd6d5acb8ab6f94b6c3101eeb5f0b326746f6248235f904b"
     },
     {
       "name": "gentle-pointers",
@@ -180,21 +180,21 @@
     {
       "name": "groceries-at-home",
       "type": "interest",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Adds a rough picture of what is probably in the house to the groceries skill, worked out from what was bought and what has been eaten since. Use this skill when the person asks what they have in, whether they still have something, what should be left from the last shop, what is probably running low or what they could make from what is there, or tells you what is or is not in the fridge, freezer or cupboards. It is a likely picture and never a stock count, and it says so.",
       "enhances": [
         "groceries"
       ],
       "path": "skills/groceries-at-home",
-      "digest": "sha256:bf0ce22417fd645f4b1bd2b7aef3f16e7dbddb6a5314998517024722de973663"
+      "digest": "sha256:20f3faa5b16fe828ad81d462c4416d6772a91e0fb394bcac7f15e087f05c0e71"
     },
     {
       "name": "health",
       "type": "interest",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "description": "Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. Use this skill when the person asks how two of these line up (\"is my HRV different after late dinners?\", \"what was I eating the week my HRV dipped?\"), asks for their health picture for a day, a week or a month, or mentions something about their health that no installed skill keeps, such as a symptom, a medicine or an appointment that happened. It reports what the records show without claiming a cause, and gives no medical opinion.",
       "path": "skills/health",
-      "digest": "sha256:31f5af1c0712f2a4ebeff1d8f9999398670f25243d47487a945e7c109f4cd7c3"
+      "digest": "sha256:8605f3ed0c2ba3251e9e52058b81de65ba54f6977133898c9ca2482f49e66029"
     },
     {
       "name": "improvement-reports",
@@ -274,10 +274,10 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.7.1",
+      "version": "0.7.2",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:3e0e413d5c5f4b10c13c5a6f4bcdf4be27fbc7633c5edfd95af9a4779c344f24"
+      "digest": "sha256:70a0653aa380a0b01fa0a33497b9d6f7816c78ecf6eb972e9d8693e7ecc49501"
     },
     {
       "name": "obsidian",
@@ -345,10 +345,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "2.3.0",
+      "version": "2.4.1",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:733ca09c2aee07a2000543aeb1a80a52de3662f52224f28930682c27bb22896d"
+      "digest": "sha256:6a81da5e680e4632c6d6fab176115226bfc911d76d39e706a24eb61c37ecd17a"
     },
     {
       "name": "plans",
@@ -510,10 +510,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.31.0",
+      "version": "0.31.2",
       "description": "Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:03813a5388f21afae50a163944828b439f94ad7451a32e665c97a5fe0225fedd"
+      "digest": "sha256:e324306f7b9e5e7f7f0f39e356a71b89e04b2e28f0e03b3c1e15fbc438793fa4"
     },
     {
       "name": "tabletop-rpgs",
@@ -564,10 +564,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:3664732352c26486904bee85e73ecd887bdc95b297fdd330bf2317b7628383dd",
+      "digest": "sha256:e2183064133d08fcd84bf54e5d9b5c130892cb7ee6c15a7cd832d71f8c131e84",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]
@@ -618,13 +618,13 @@
     {
       "name": "writing-repository",
       "type": "interest",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "description": "Adds one thing to the writing skill: some of a person's writing can be kept in a git repository of its own, private and apart from the repository their records are in, so that they can let people they choose into it, such as a band into the song lyrics, or publish from it. Use whenever they say they want a kind of writing, or one piece, kept in another repository, a vault or a folder of its own, name one they have already, ask to move writing there or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository.",
       "enhances": [
         "writing"
       ],
       "path": "skills/writing-repository",
-      "digest": "sha256:7ebe5fdb9081b61d58c58edcb872b40a3c7d0a16110e4c1c43f750eb4fd097e9"
+      "digest": "sha256:e729849bee2348c910541886b6f8a865c41fb280c41753ac95afaf5ceccbe06e"
     }
   ],
   "pages": [

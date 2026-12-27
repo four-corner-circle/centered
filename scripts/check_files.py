@@ -17,7 +17,9 @@ every file git tracks and reports any that is not one of these:
   - git's own list of what is never committed, .gitignore.
 
 Each of them must be UTF-8 text with no NUL byte in it. A JSON file must
-be valid JSON, and every line of a JSON Lines file a JSON object.
+be valid JSON, and every line of a JSON Lines file a JSON object. Such a
+line ends at a line feed and nowhere else, and a script of a skill that
+reads a log must take it so.
 
 The one exception is the 4C² logo, which is not text: the images in
 docs/images/ named 4cc-, then logo or favicon, then black, white, light
@@ -42,6 +44,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
 import subprocess
@@ -56,6 +59,8 @@ NAMES = {".gitignore"}
 LOGO = re.compile(r"docs/images/4cc-(?:logo|favicon)-(?:black|white|light|dark)-[1-9][0-9]*\.png")
 ICON = ".claude-plugin/icon.png"
 PNG = b"\x89PNG\r\n\x1a\n"
+READS_LOGS = re.compile(r"skills/[^/]+/scripts/[^/]+\.py")
+STILL_TO_CHANGE = {"skills/privacy-guard/scripts/private_check.py"}  # a skill whose changes are decided one by one
 # What an image needs to be drawn as it was made. Text, dates, camera
 # details and anything an app adds of its own are none of these.
 DRAWN = {b"IHDR", b"PLTE", b"tRNS", b"bKGD", b"pHYs", b"sRGB", b"gAMA", b"cHRM", b"IDAT", b"IEND"}
@@ -83,13 +88,32 @@ def text_problem(path: str, data: bytes) -> str | None:
         except ValueError as error:
             return f"it is not valid JSON: {error.msg}, on line {error.lineno}"
     elif path.endswith(".jsonl"):
-        for number, line in enumerate(text.splitlines(), start=1):
+        for number, line in enumerate(text.removesuffix("\n").split("\n") if text else [], start=1):
             try:
                 entry = json.loads(line)
             except ValueError:
                 return f"line {number} is not valid JSON"
             if not isinstance(entry, dict):
                 return f"line {number} is not a JSON object"
+    elif READS_LOGS.fullmatch(path) and path not in STILL_TO_CHANGE:
+        return log_problem(text)
+    return None
+
+
+def log_problem(text: str) -> str | None:
+    """Where a script cuts a log in the middle of a line, or None. splitlines()
+    also ends a line at characters that JSON leaves in one as they are, as
+    text pasted from another app may hold."""
+    def names(node: ast.AST, name: str) -> bool:
+        return any(isinstance(each, ast.Attribute) and each.attr == name for each in ast.walk(node))
+
+    try:
+        tree = ast.parse(text)
+    except SyntaxError as error:
+        return f"it is not valid Python, on line {error.lineno}"
+    for node in ast.walk(tree):
+        if isinstance(node, ast.For) and names(node.iter, "splitlines") and any(names(each, "loads") for each in node.body):
+            return f'it cuts the lines of a log with splitlines(), on line {node.lineno}: split("\\n") keeps each whole'
     return None
 
 

@@ -95,6 +95,13 @@ Keeping in step (skills/plain-text-records/scripts/sync_copy.py):
   top: a file of the person's own that two places changed is kept as the
   main line has it, with the other version shown in the instance, and is never
   joined line by line, whatever its name ends with;
+- keeps every line of a log that both places changed, as often as it was
+  written and just as it is, whatever characters are in it, without what
+  either took out, and says so where a line may have been taken out in one
+  place and changed in the other;
+- keeps both versions whole, just as they were, of a file that is not text
+  in UTF-8 in either place, and is stopped by none, the settings page
+  among them;
 - where the instance's folder is not at the top of the repository it is in,
   stands aside: it fetches, brings together and sends nothing, and changes
   nothing of that repository's;
@@ -198,6 +205,7 @@ TOP = Path(__file__).resolve().parent.parent
 SETUP = TOP / "skills" / "centered-setup" / "scripts" / "setup_copy.py"
 SYNC = TOP / "skills" / "plain-text-records" / "scripts" / "sync_copy.py"
 CHECKUP = TOP / "skills" / "system-checkup" / "scripts" / "checkup.py"
+RENAME = TOP / "skills" / "plain-text-records" / "scripts" / "change_id.py"
 INSIDE = {name: path.relative_to(TOP) for name, path in (("setup", SETUP), ("sync", SYNC))}
 # The one folder, at the top of a person's repository, that holds their instance. A made-up place here is that
 # folder, as it is to the scripts: the repository it is at the top of is its parent.
@@ -1550,6 +1558,140 @@ def by_their_history(world: World) -> None:
            and len(world.git(two, "log", "-1", "--format=%P").split()) == 2
            and "Made for merging" not in world.git(two, "log", "--format=%s"),
            f"records brought together by what each place did: the instance's own history holds something else: {said}")
+
+
+def lines_and_letters(world: World) -> None:
+    """A log both places changed, line by line, and files that an older
+    program saved in letters of its own, or that are no text at all."""
+    log, table = "records/personhood/log/2026-12.jsonl", "records/personhood/relationships.jsonl"
+    both = TwoPlaces(world, "letters", {"alex": "Alex", "dee": "Dee", "sol": "Sol"})
+    people, one, two, kept = both.people, both.one, both.two, both.kept
+
+    def entry(did: str, day: int = 20) -> str:
+        return json.dumps({"at": f"2026-12-{day}", "did": did}, ensure_ascii=False)
+
+    def keep(place: Path, shown: str, holds: str | bytes) -> None:
+        """Keep a file just as it is given, in a commit of its own."""
+        (place / shown).parent.mkdir(parents=True, exist_ok=True)
+        (place / shown).write_bytes(holds if isinstance(holds, bytes) else holds.encode("utf-8"))
+        world.git(place, "add", "--", shown)
+        world.git(place, "commit", "-q", "-m", f"people: a change to {Path(shown).name}\n\nSkill: people\n\n{NAMES}")
+
+    def lines(place: Path, *held: str, end: str = "\n") -> None:
+        keep(place, log, "".join(line + end for line in held))
+
+    def held(shown: str) -> bytes:
+        """What the main branch holds of a file, byte for byte."""
+        path = os.path.normpath(f"{C}/{shown}")
+        return subprocess.run(["git", "show", f"main:{path}"], cwd=kept, env=world.env, capture_output=True).stdout
+
+    def met() -> tuple[dict, list[str]]:
+        world.sync(one, "push")
+        said = world.sync(two, "push")
+        world.sync(one, "pull")
+        return said, held(log).decode("utf-8").split("\n")[:-1]
+
+    # One place takes a line out, and the other changes it. Each takes out another that the other place leaves alone.
+    began = [entry(did) for did in ("fed the cat", "saw Dee", "saw Sol", "swept the hall", "rang Alex")]
+    cat, dee, sol, hall, alex = began
+    lines(one, *began)
+    met()
+    changed = entry("saw Dee, who was tired")
+    lines(one, cat, sol, hall)
+    lines(two, cat, changed, hall, alex)
+    said, now = met()
+    expect(now == [cat, hall, changed] and said.get("joined") == [log] and said.get("taken_out") == [{"path": log, "line": dee}],
+           f"a line one place took out of a log and the other changed: what either took out is there, or nothing says "
+           f"which line may have come back: {said} {now}")
+
+    # Both places put one line right in the same way, as two checkups may, and one of them adds a line after it.
+    alike, added = entry("saw Dee, who was tired and is well now"), entry("rang Alex back")
+    lines(one, cat, hall, alike)
+    lines(two, cat, hall, alike, added)
+    said, now = met()
+    expect(now == [cat, hall, alike, added] and said.get("joined") == [log] and "taken_out" not in said,
+           f"a line both places changed alike: it is not there once, or is said to be taken out: {said} {now}")
+
+    # One line recorded twice, as for two things on one day with no time given, and one with characters that some
+    # programs end a line at. One place saves the log as an older program does, each line ending in two characters.
+    odd = entry("pasted a poem: one\u2028two\u2029three\x85four")
+    lines(one, *now, cat, cat, end="\r\n")
+    lines(two, *now, odd)
+    said, now = met()
+    expect(now == [cat, hall, alike, added, cat, cat, odd] and "taken_out" not in said,
+           f"a line recorded again, and one with odd characters in it: not each is there as often as it was written, "
+           f"and whole: {said} {now}")
+    faults_there = world.run(CHECKUP, two)[1].get("faults")
+    expect(faults_there == [], f"a log with odd characters in a line that is in order: the checkup says {faults_there}")
+
+    # Letters as an older program saves them: in a record, a log, and a page beside the instance; and a photo.
+    def old(text: str) -> bytes:
+        return text.encode("latin-1")
+
+    def person(name: str, note: str) -> str:
+        return f"---\nname: {name}\nto_me: friend\n---\n\n# {name}\n\n- {note}\n"
+
+    photo, sol_page = "../garden.jpg", f"{people}/sol.md"
+    began = {sol_page: old(person("Sol", "A caf\xe9 they like")), table: old('{"from": "Zo\xeb"}\n'),
+             "../plan.md": old("Caf\xe9 at noon\n"), photo: b"\xff\xd8\x00\x01 a photo"}
+    here = {sol_page: old(person("Sol", "A caf\xe9 they no longer like")), table: old('{"from": "Zo\xeb"}\n{"from": "Ren\xe9"}\n'),
+            "../plan.md": "Caf\xe9 at one\n".encode("utf-8"), photo: b"\xff\xd8\x00\x02 another"}
+    there = {sol_page: person("Sol", "A caf\xe9 by the river").encode("utf-8"), table: old('{"from": "Zo\xeb"}\n{"from": "Bj\xf6rn"}\n'),
+             "../plan.md": old("Caf\xe9 at two\n"), photo: b"\xff\xd8\x00\x03 a third"}
+    for shown, holds in began.items():
+        keep(one, shown, holds)
+    met()
+    for place, versions in ((one, there), (two, here)):
+        for shown, holds in versions.items():
+            keep(place, shown, holds)
+    said, _ = met()
+    aside = {each["path"]: each["kept"] for each in said.get("both_kept", [])}
+    whole = [sol_page, "../plan.md", photo]
+    expect(sorted(aside) == sorted(whole) and all(held(shown) == there[shown] and held(aside[shown]) == here[shown] for shown in whole)
+           and aside[photo].endswith(".jpg") and aside[sol_page].endswith(".md"),
+           f"files not in UTF-8 that both places changed: each version is not there whole, just as it was: {said}")
+    expect(held(table) == old('{"from": "Zo\xeb"}\n{"from": "Bj\xf6rn"}\n{"from": "Ren\xe9"}\n'),
+           f"a log not in UTF-8 that both places added to: its lines are not there just as they were: {held(table)!r}")
+
+    # The checkup names each such file and is stopped by none, and a link in one can be written over.
+    keep(two, f"{people}/dee.md", old(person("Zo\xeb", "Knows [[personhood/people/alex]]")))
+    code, said, err = world.run(CHECKUP, two)
+    unreadable = {each["path"] for each in said.get("faults", []) if each["check"] == "unreadable"}
+    expect(code == 3 and unreadable == {f"{people}/dee.md", table},
+           f"records that are not in UTF-8: the checkup does not name each: {code} {said.get('faults')} {err[-160:]}")
+    code, _, err = world.run(RENAME, two, "rename", f"{people}/alex.md".removeprefix("records/"), "alex-kim")
+    expect(code == 0 and (two / people / "dee.md").read_bytes() == old(person("Zo\xeb", "Knows [[personhood/people/alex-kim]]")),
+           f"a record renamed that one not in UTF-8 links to: the link did not follow, or more was changed: {code} {err[-160:]}")
+    world.git(two, "add", "-A", "--", "records")
+    world.git(two, "commit", "-q", "-m", f"people: Alex Kim\n\nSkill: people\n\n{NAMES}")
+
+    # The settings page, saved by such a program: everything goes on, its letters are left alone, and that is said.
+    page = two / "settings.md"
+    text = re.sub(r"(?m)^full_name:.*$", "full_name: Zo\xeb Hale", page.read_text(encoding="utf-8"))
+    page.write_bytes(old(re.sub(r"(?m)^nudges:.*$", "nudges: Light", text)))
+    edited = world.sync(two, "pull")
+    code, said, err = world.run(SETUP, two, "settings")
+    expect(edited.get("settings_edited") is True and code == 0 and said.get("unreadable") is True
+           and said.get("changed", {}).get("full_name") == "Zo\xeb Hale"
+           and page.read_bytes() == old(re.sub(r"(?m)^nudges:.*$", "nudges: light", text)),
+           f"a settings page not in UTF-8: it stops something, its letters were changed, or nothing says so: {edited} "
+           f"{code} {said} {err[-160:]}")
+    faults_there = [each["path"] for each in world.run(CHECKUP, two)[1].get("faults", []) if each["check"] == "unreadable"]
+    expect("settings.md" in faults_there, f"a settings page not in UTF-8: the checkup does not name it: {faults_there}")
+
+    # Setup, in a folder that has records of people in such letters already: it finishes, and leaves them as they are.
+    for name, theirs in (("friend", False), ("myself", True)):
+        folder = world.place(f"letters-{name}", world.kept("elsewhere", f"letters-{name}"))
+        page = folder / people / "zoe.md"
+        page.parent.mkdir(parents=True)
+        page.write_bytes(old(f"---\nname: Zo\xeb\nto_me: [{name}]\n---\n\n# Zo\xeb\n"))
+        was = page.read_bytes()
+        code, said, err = world.run(SETUP, folder, "start", *BESIDE)
+        pages = sorted(each.name for each in page.parent.glob("*.md"))
+        expect(code == 0 and said.get("committed") is True and page.read_bytes() == was
+               and pages == (["zoe.md"] if theirs else ["rowan-hale.md", "zoe.md"]),
+               f"setup where the record of {name} is not in UTF-8: it did not finish, changed that record, or the "
+               f"person has none or two of their own: {code} {pages} {err[-160:]}")
 
 
 def names_used_again(world: World) -> None:
@@ -3286,6 +3428,7 @@ def main() -> int:
             left_by_git(world)
             by_their_history(world)
             names_used_again(world)
+            lines_and_letters(world)
             through_no_link(world)
             ended_part_way(world)
             own_page(world)

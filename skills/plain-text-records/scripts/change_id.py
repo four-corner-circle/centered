@@ -93,7 +93,7 @@ def rewrite(records: Path, old: str, new: str | None) -> tuple[list[str], list[s
     for path in sorted(records.rglob("*")):
         if not path.is_file() or path.suffix not in TEXT:
             continue
-        text = path.read_text(encoding="utf-8")
+        text = path.read_text(encoding="utf-8", errors="surrogateescape")  # what is not in UTF-8 stays as it is
         found = bool(pattern.search(text))
         out = pattern.sub(new, text) if new else text
         if new and out != text:
@@ -114,7 +114,7 @@ def rewrite(records: Path, old: str, new: str | None) -> tuple[list[str], list[s
         if found:
             holds.append(path.relative_to(records.parent).as_posix())
         if out != text:
-            path.write_text(out, encoding="utf-8")
+            path.write_text(out, encoding="utf-8", errors="surrogateescape")
             changed.append(path.relative_to(records.parent).as_posix())
     return holds, changed
 

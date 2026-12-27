@@ -201,7 +201,7 @@ def day_of(value: object) -> datetime.date | None:
 
 def rows(path: Path) -> list[dict]:
     found = []
-    for line in read(path).splitlines():
+    for line in read(path).split("\n"):
         try:
             row = json.loads(line)
         except json.JSONDecodeError:

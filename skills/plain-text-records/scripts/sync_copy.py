@@ -89,11 +89,17 @@ Bringing together never rewrites history, and nothing is ever forced.
       * one that a place removed stays removed, though the other changed or
         renamed it.
   - If both changed the same lines of a file:
-      * a .jsonl log keeps every line from both;
+      * a .jsonl log keeps every line from both, as often as it was written,
+        without what either took out. Where one took a line out and the other
+        has something else in its place, that may be the same line, changed:
+        it is kept, and the line that is gone is printed;
       * a record or page of the person's own keeps the remote's version,
         and what this place had instead is written beside it: for a
         Markdown file under records/, in a section at its end headed
         "Two versions"; for any other file, in a file under set-aside/;
+      * where either version is not text in UTF-8, as a photo, or a page an
+        older program saved, neither is taken apart: this place's version is
+        kept whole, in a file of its own under set-aside/;
       * a link keeps leading where the remote's does, and where this
         place's led is written down in a file under set-aside/;
       * manifest.json keeps every skill either place lists;
@@ -158,6 +164,9 @@ say are left out.
     pulled           how many commits were brought in
     merged           true when a merge commit was made
     joined           .jsonl files whose lines were joined
+    taken_out        [{"path", "line"}] lines of those files that neither
+                     place has any more, where the two do not have the same
+                     in their place
     both_kept        [{"path", "kept"}] files changed in both places, and
                      where the other version was kept ("kept" is the same
                      path when it is in the record itself)
@@ -345,6 +354,16 @@ def read_json(data: bytes | None, default):
         return default
 
 
+def read_page(page: Path) -> str:
+    """A page of the instance as text. One that is not in UTF-8 was saved by
+    an older program, most often on Windows, and is read as those write one:
+    nothing in a page may stop an instance from being kept in step."""
+    try:
+        return page.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        return page.read_text(encoding="cp1252", errors="replace")
+
+
 def place_of(address: str) -> str:
     """Where an address leads, so that two of them can be compared. Left out is
     what can differ from one day to the next and lead to the same place: who
@@ -445,7 +464,7 @@ def names_line(copy: Path) -> str:
     full = called = ""
     agent = "EF"  # the assistant starts out as EF, until the person gives it another name
     page = copy / "settings.md"
-    lines = dict(re.findall(r"^([a-z_]+):[ \t]*(.*)$", page.read_text(encoding="utf-8"), re.M)) if page.is_file() else {}
+    lines = dict(re.findall(r"^([a-z_]+):[ \t]*(.*)$", read_page(page), re.M)) if page.is_file() else {}
     if "system_name" in lines:
         full, called = lines.get("full_name", "").strip(), lines.get("called", "").strip()
         agent = lines.get("assistant_name", "").strip() or agent
@@ -453,7 +472,7 @@ def names_line(copy: Path) -> str:
         return f"{person}, assisted by {agent}" if person else f"Assisted by {agent}"
     about = copy / "records" / "personhood" / "about-me.md"
     if about.is_file():
-        head = about.read_text(encoding="utf-8").partition("\n---")[0]
+        head = read_page(about).partition("\n---")[0]
         for key, value in re.findall(r"^(full_name|called):\s*(.+)$", head, re.M):
             value = value.strip()
             try:
@@ -466,7 +485,7 @@ def names_line(copy: Path) -> str:
                 called = str(value)
     words = copy / "records" / "personhood" / "words.jsonl"
     if words.is_file():
-        for line in words.read_text(encoding="utf-8").splitlines():
+        for line in read_page(words).split("\n"):
             try:
                 entry = json.loads(line)
             except ValueError:
@@ -481,7 +500,7 @@ def their_today(copy: Path) -> datetime.date:
     """Today where the person is: in the time zone on their settings page,
     or by the machine's own clock when none is kept."""
     page = copy / "settings.md"
-    text = page.read_text(encoding="utf-8") if page.is_file() else ""
+    text = read_page(page) if page.is_file() else ""
     found = re.search(r"^time_zone:[ \t]*(\S+)[ \t]*$", text, re.MULTILINE)
     if found:
         try:
@@ -541,27 +560,62 @@ def give_identity(copy: Path) -> None:
             git(copy, "config", "--local", key, value, check=False)
 
 
-def lines_of(data: bytes | None) -> list[str]:
-    return [line for line in (data or b"").decode("utf-8", errors="replace").splitlines() if line.strip()]
+def is_text(data: bytes) -> bool:
+    """Whether a file is text, in UTF-8, as all that Centered writes is."""
+    try:
+        return "\0" not in data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
 
 
-def join_lines(base: bytes | None, here: bytes, there: bytes) -> str:
-    """Every line from both places, without what either took out."""
+def lines_of(data: bytes | None) -> list[bytes]:
+    """The lines of a log, just as they are. One ends at a line feed and
+    nowhere else: what is said in it may hold other characters that some
+    programs end a line at, and may not be in UTF-8."""
+    return [line for line in re.split(rb"\r?\n", data or b"") if line.strip()]
+
+
+def join_lines(base: bytes | None, here: bytes, there: bytes) -> tuple[bytes, list[str]]:
+    """Every line from both places, as often as it was written, without what
+    either took out. And each line that neither has any more, where the two
+    do not have the same in its place: one may have taken it out, and the
+    other have changed it."""
     was, ours, theirs = lines_of(base), lines_of(here), lines_of(there)
-    gone = {line for line in was if line not in ours}
-    seen = set(theirs) | set(was)
-    joined = [line for line in theirs if line not in gone]
-    joined += [line for line in ours if line not in seen]
-    return "\n".join(joined) + "\n"
+    before, here_now, there_now = map(collections.Counter, (was, ours, theirs))
+    left: dict[bytes, int] = {}
+    for line in {*was, *ours, *theirs}:
+        had, (least, most) = before[line], sorted((here_now[line], there_now[line]))
+        # What both took out, or both wrote once more, counts once.
+        left[line] = min(had, least) + max(had, most) - had
+    joined, there_are = [], collections.Counter()
+    for lines in (theirs, ours):
+        so_far = collections.Counter()
+        for line in lines:
+            so_far[line] += 1
+            if there_are[line] < min(so_far[line], left[line]):
+                there_are[line] += 1
+                joined.append(line + b"\n")
+
+    def instead(now: list[bytes]) -> dict[bytes, list[bytes]]:
+        """The line that is there now in the place of each one that was there before, or none."""
+        told = difflib.SequenceMatcher(None, was, now, autojunk=False).get_opcodes()
+        return {was[at]: now[start + at - first:end][:1]
+                for _, first, last, start, end in told for at in range(first, last)}
+
+    gone = [line for line in dict.fromkeys(was) if not here_now[line] and not there_now[line]]
+    if gone:
+        here_instead, there_instead = instead(ours), instead(theirs)
+        gone = [line for line in gone if here_instead[line] != there_instead[line]]
+    return b"".join(joined), [line.decode("utf-8", errors="replace") for line in gone]
 
 
 def difference(path: str, there: bytes, here: bytes) -> str:
     """What this place had in place of the remote's version, as a fenced diff."""
-    lines = list(difflib.unified_diff(
-        there.decode("utf-8", errors="replace").splitlines(),
-        here.decode("utf-8", errors="replace").splitlines(),
-        f"kept/{path}", f"other/{path}", lineterm="",
-    ))
+    def lines_in(data: bytes) -> list[str]:
+        found = re.split(r"\r?\n", data.decode("utf-8", errors="replace"))
+        return found if found[-1] else found[:-1]
+
+    lines = list(difflib.unified_diff(lines_in(there), lines_in(here), f"kept/{path}", f"other/{path}", lineterm=""))
     fence = "`" * max(4, max((len(run) for line in lines for run in re.findall(r"`+", line)), default=0) + 1)
     return "\n".join([fence + "diff", *lines, fence])
 
@@ -599,7 +653,8 @@ def settle(copy: Path, top: Path, today: str, keep_here: bool = False) -> dict:
     already here, since what is being brought in is then another place's
     own branch, and this place already holds the main line. Each file is
     settled in git's index alone: see put."""
-    result: dict = {"joined": [], "both_kept": [], "stayed_removed": [], "kept_renamed": [], "took_remote": []}
+    result: dict = {"joined": [], "taken_out": [], "both_kept": [], "stayed_removed": [], "kept_renamed": [],
+                    "took_remote": []}
     # Git names every file from the top of the repository, which holds the
     # person's own files beside the instance: it is asked from there, and each
     # file is told apart, and listed, by its path from the top of the instance.
@@ -611,8 +666,20 @@ def settle(copy: Path, top: Path, today: str, keep_here: bool = False) -> dict:
     # The pages already set aside, here and in what is being brought in: a new one is given a name of its own.
     aside = set(entries(git(top, "ls-files", "-z", "--", f"{copy.name}/set-aside")))
 
-    def wrote(held: str, mode: str = "100644") -> Version:
-        return mode, text(git(top, "hash-object", "-w", "--stdin", given=held.encode("utf-8", errors="replace")))
+    def wrote(held: str | bytes, mode: str = "100644") -> Version:
+        given = held if isinstance(held, bytes) else held.encode("utf-8", errors="replace")
+        return mode, text(git(top, "hash-object", "-w", "--stdin", given=given))
+
+    def set_aside(name: str, suffix: str = ".md") -> str:
+        """A name nothing has yet, under set-aside/, for what one place had in this file."""
+        stem = re.sub(r"[^a-z0-9]+", "-", Path(name).with_suffix("").as_posix().lower()).strip("-")
+        stem = f"set-aside/two-versions-{stem[:120]}"
+        page, count = f"{stem}{suffix}", 1
+        while f"{copy.name}/{page}" in aside or os.path.lexists(copy / page):
+            count += 1
+            page = f"{stem}-{count}{suffix}"
+        aside.add(f"{copy.name}/{page}")
+        return page
 
     for path, held in unmerged.items():
         name = shown(copy, path)
@@ -645,8 +712,14 @@ def settle(copy: Path, top: Path, today: str, keep_here: bool = False) -> dict:
             put(top, {path: there})
             result["took_remote"].append(name)
         elif plain and name.endswith(".jsonl") and not name.startswith("../"):  # the instance's: a line for each record
-            put(top, {path: wrote(join_lines(inside(top, base), ours, theirs), there[0])})
+            lines, gone = join_lines(inside(top, base), ours, theirs)
+            put(top, {path: wrote(lines, there[0])})
             result["joined"].append(name)
+            result["taken_out"] += [{"path": name, "line": line} for line in gone]
+        elif plain and not (is_text(ours) and is_text(theirs)):
+            page = set_aside(name, re.sub(r"[^.a-z0-9]+", "", Path(name).suffix.lower())[:20].rstrip("."))
+            put(top, {path: there, f"{copy.name}/{page}": ("100644", here[1])})
+            result["both_kept"].append({"path": name, "kept": page})
         elif plain and name.endswith(".md") and Path(name).parts[0] == "records":
             put(top, {path: wrote("\n".join([
                 theirs.decode("utf-8", errors="replace").rstrip("\n"),
@@ -662,13 +735,7 @@ def settle(copy: Path, top: Path, today: str, keep_here: bool = False) -> dict:
             ]), there[0])})
             result["both_kept"].append({"path": name, "kept": name})
         else:
-            stem = re.sub(r"[^a-z0-9]+", "-", Path(name).with_suffix("").as_posix().lower()).strip("-")
-            stem = f"two-versions-{stem[:120]}"
-            page, count = f"set-aside/{stem}.md", 1
-            while f"{copy.name}/{page}" in aside or os.path.lexists(copy / page):
-                count += 1
-                page = f"set-aside/{stem}-{count}.md"
-            aside.add(f"{copy.name}/{page}")
+            page = set_aside(name)
             put(top, {path: there, f"{copy.name}/{page}": wrote("\n".join([
                 "---",
                 f"name: Two versions of {name}",
@@ -1092,7 +1159,7 @@ def read_settings(copy: Path) -> dict:
     if not page.is_file():
         return {}
     found = {}
-    for line in page.read_text(encoding="utf-8").splitlines():
+    for line in read_page(page).splitlines():
         match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
         if not match or not match.group(2).strip():
             continue

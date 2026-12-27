@@ -144,7 +144,7 @@ def log_lines(records: Path):
     for path in sorted(records.rglob("*.jsonl")):
         if "exports" in path.relative_to(records).parts or path.name in SKIP:
             continue
-        for number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        for number, raw in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
             try:
                 line = json.loads(raw) if raw.strip() else None
             except json.JSONDecodeError:

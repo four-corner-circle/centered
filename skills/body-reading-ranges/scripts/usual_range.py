@@ -96,7 +96,7 @@ def main() -> int:
     log = args.copy / "records" / "interests" / "body-readings" / "log"
     groups: dict[tuple, list] = {}
     for path in sorted(log.glob("*.jsonl")) if log.is_dir() else []:
-        for raw in path.read_text(encoding="utf-8").splitlines():
+        for raw in path.read_text(encoding="utf-8").split("\n"):
             try:
                 line = json.loads(raw)
                 at = str(line.get("at", ""))
