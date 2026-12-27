@@ -473,6 +473,13 @@ Test prompts and their sample files use **invented people and invented data
 only**. Nothing from a real person's records ever goes into a test, in this
 repository or in a pull request.
 
+An invented email address is at `example.org`, and an invented phone
+number is one that is kept for films and plays, such as 020 7946 0958.
+Those belong to nobody. With any other, and with a street address that
+is not in this repository yet, a person has to read the file before
+anything else is done with a pull request. `12 Harbour Lane` is there to
+be used.
+
 ## Before a skill is committed
 
 - It passes the Agent Skills reference validator

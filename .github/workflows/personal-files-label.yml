@@ -11,10 +11,15 @@
 # personal-files.yml; this only makes it visible in the list of pull
 # requests, including those from a fork, which cannot label themselves.
 #
+# It also labels one "may hold private details" when something in its
+# files looks like an email address, a phone or account number or a street
+# address: see scripts/check_private_details.py. That label is never taken
+# off here. A person does that, once they have read the file.
+#
 # This runs as it stands on main, and nothing of the change is put in a
-# folder or run: the check from main has git fetch it, reads it from there,
-# and prints only the names of the files it finds. When it cannot be read,
-# the label stays as it is and the run fails, saying why.
+# folder or run: the checks from main have git fetch it, read it from
+# there, and print only the names of the files they find. When it cannot be
+# read, the labels stay as they are and the run fails, saying why.
 #
 # GitHub starts it only on the events its Actions policy,
 # .github/actions-policies/personal-files-label.json, allows. When it
@@ -38,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fetch the check from main
+      - name: Fetch the checks from main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
@@ -54,5 +59,18 @@ jobs:
           case $said in
             0) gh api -X DELETE "repos/$REPO/issues/$NUMBER/labels/holds%20personal%20files" > /dev/null 2>&1 || true ;;
             1) gh api -X POST "repos/$REPO/issues/$NUMBER/labels" -f "labels[]=holds personal files" > /dev/null ;;
+            *) exit "$said" ;;
+          esac
+      - name: Label it when a person should read one of its files first
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          said=0
+          python3 scripts/check_private_details.py "$NUMBER" --github || said=$?
+          case $said in
+            0) ;;
+            1) gh api -X POST "repos/$REPO/issues/$NUMBER/labels" -f "labels[]=may hold private details" > /dev/null ;;
             *) exit "$said" ;;
           esac

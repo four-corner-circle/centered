@@ -193,6 +193,10 @@ Centered is in pre-release, so how this works may still change. Today:
   [contributor agreement](contributor-agreement.md), and the page you
   fill in reminds you of that. You can run
   the same check first: `python3 scripts/check_personal_files.py`.
+  When something in your files looks like an email address, a phone or
+  account number or a street address, a person reads it before anything
+  else. [`docs/skills.md`](skills.md#test-prompts) says which invented
+  ones to use.
 
 A person at Four-Corner Circle reads each thing that arrives and decides
 whether it becomes part of Centered.
