@@ -334,6 +334,9 @@ REFUSED = {
         f"curl -X POST https://api.github.com/{ACCOUNT_REPOS} -d '{{\"name\": \"my-harbor\"}}'",
         "gh repo fork four-corner-circle/centered --clone=false",
         "gh api -X POST repos/four-corner-circle/centered/forks",
+        # A request made in a script.
+        "python3 - <<'EOF'\nimport urllib.request as web\nweb.urlopen(web.Request('https://api.github.com/repos/me/my-harbor', "
+        "b'{\"private\": false}', method='PATCH'))\nEOF",
     ],
     "centered": [
         "git push https://github.com/four-corner-circle/centered.git main",
@@ -360,6 +363,7 @@ REFUSED = {
         "gh api --method POST /gists -f 'files[a.md][content]=x'",
         "gh api -X POST gists --input x.json",
         "curl -X POST https://api.github.com/gists -d @x.json",
+        "node -e \"fetch('https://api.github.com/gists', {method: 'POST', body: process.env.PAGE})\"",
         "git push https://gist.github.com/abc123def456.git main",
     ],
     "protection": [
@@ -448,6 +452,7 @@ ALLOWED = [
     "rm -f .centered/records/*.tmp",
     f"rm -f records/{'n' * 300}.md",
     "curl -s https://api.github.com/repos/me/my-harbor | grep -c '\"private\": false'",
+    "python3 -c \"import urllib.request as web; print(web.urlopen('https://api.github.com/repos/me/my-harbor').read())\"",
     "curl -sL https://api.github.com/gists/abc123 -o /tmp/g.json && git commit -m 'tasks: put the bins out'",
     "curl -s https://api.github.com/gists/abc123 | jq -r '.files[].content' | cut -d, -f1 > /tmp/imported.txt",
     f"gh api -X GET {ACCOUNT_REPOS} -f visibility=public --jq '.[].full_name'",
