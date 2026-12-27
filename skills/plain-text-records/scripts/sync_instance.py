@@ -185,6 +185,15 @@ say are left out.
                      in changed them
     records_changed  how many files under records/ what was brought in changed
     pushed           true when commits were sent, false when they could not be
+    can_send         false when a pull from a place that has sent nothing yet
+                     found that nothing can be sent from it. Nothing is sent
+                     to find that out
+    why              beside "reached", "pushed" or "can_send" being false,
+                     where what git said tells it: "blocked", when something
+                     on the way, such as a rule of the app's about which sites
+                     it may reach, turned it away; "sign_in", when nobody is
+                     signed in here to where the instance is kept; "refused",
+                     when that place itself said no
     waiting_for_main how many commits the remote would not take on its main
                      branch: they are on this place's own branch there
                      instead, or on another place's, and not on the main
@@ -243,6 +252,18 @@ NO_LIST = ("This instance's manifest.json is lost or does not read as its list o
 PLAINLY = {"LC_ALL": "C"}
 # What git says when a file or a folder here that is not committed is in the way of a merge.
 IN_THE_WAY = re.compile(r"would be overwritten by merge|would be removed by merge|would lose untracked files")
+# What git says when nothing can go to a remote, and what each means, looked for in this order. Where the remote
+# itself says no, git passes on its words, each line beginning "remote:"; what stands in the way before that has none,
+# or says there that it is a proxy.
+WHY_NOT = (
+    ("sign_in", re.compile(r"could not read (?:Username|Password)|Authentication failed|Permission denied \(|"
+                           r"returned error: 401|Host key verification failed|terminal prompts disabled")),
+    ("blocked", re.compile(r"(?im)^remote: .*\bproxy\b")),
+    ("refused", re.compile(r"(?m)^remote: \S|\[remote rejected\]")),
+    ("blocked", re.compile(r"(?i)returned error: (?:403|405|407|451)\b|\bHTTP (?:code )?(?:403|405|407|451)\b|"
+                           r"CONNECT tunnel failed|from proxy after CONNECT")),
+)
+SENDS = "centered.sends"  # git's own settings here note once that something was, or could be, sent from this place
 SHOWN_PAGES = ("AGENTS.md", "CLAUDE.md", "AGENTS-user.md")
 # The folder two places are brought together in: one of its own, inside git's own folder.
 TOGETHER = "together-"
@@ -335,6 +356,14 @@ def git(copy: Path, *args: str, check: bool = True, timeout: int | None = None,
     if check and done.returncode != 0:
         raise GitFailed(f"git {' '.join(args[:2])}: {done.stderr.decode(errors='replace').strip()}")
     return done
+
+
+def why_not(done: subprocess.CompletedProcess) -> str | None:
+    """Why git could not reach a remote or send to it, where what it said
+    tells: one of the words in WHY_NOT. None where it does not, as when
+    this machine is offline or the remote already has something newer."""
+    said = done.stderr.decode(errors="replace")
+    return next((word for word, sign in WHY_NOT if sign.search(said)), None)
 
 
 def text(done: subprocess.CompletedProcess) -> str:
@@ -1380,11 +1409,29 @@ def main() -> int:
             """Send what is here to one of the remote's branches, and note where
             that branch now is, which git does only in a clone made to follow it."""
             head = text(git(copy, "rev-parse", "HEAD"))
-            if git(copy, "push", "--quiet", "--set-upstream", remote, f"HEAD:refs/heads/{name}",
-                   check=False, timeout=60).returncode != 0:
+            sent = git(copy, "push", "--quiet", "--set-upstream", remote, f"HEAD:refs/heads/{name}",
+                       check=False, timeout=60, told=PLAINLY)
+            if sent.returncode != 0:
+                reason[:] = [why_not(sent)]
                 return False
             git(copy, "update-ref", tracked(name), head, check=False)
+            git(copy, "config", "--local", SENDS, "true", check=False)
             return True
+
+        def cannot_send(name: str) -> bool:
+            """Whether nothing can be sent from this place, asked the first time
+            only, and before anything is saved that would have to be: git goes
+            as far as it can without sending. True only where what it said
+            tells why."""
+            if text(git(copy, "config", "--local", "--get", SENDS, check=False)):
+                return False
+            tried = git(copy, "push", "--quiet", "--dry-run", "--no-verify", remote, f"HEAD:refs/heads/{name}",
+                        check=False, timeout=20, told=PLAINLY)
+            if tried.returncode == 0:
+                git(copy, "config", "--local", SENDS, "true", check=False)
+                return False
+            reason[:] = [why_not(tried)]
+            return bool(reason[0])
 
         def changed_here(untracked: bool) -> list[str]:
             """What is not committed, anywhere in the repository: git puts back
@@ -1524,6 +1571,7 @@ def main() -> int:
                 check=False, timeout=120)
             return found()
 
+        reason: list[str | None] = [None]  # why git could not reach the remote or send to it, the last time it could not
         # Whether the remote would not take what is here on its main branch, as it stands.
         refused = False
         # In a clone with no note yet, what the place holds is looked at before anything is sent.
@@ -1538,9 +1586,11 @@ def main() -> int:
 
         main = None
         for attempt in range(2):
-            if git(copy, "fetch", "--quiet", "--prune", remote, f"+refs/heads/*:{tracked('*')}",
-                   check=False, timeout=60).returncode != 0:
+            fetched = git(copy, "fetch", "--quiet", "--prune", remote, f"+refs/heads/*:{tracked('*')}",
+                          check=False, timeout=60, told=PLAINLY)
+            if fetched.returncode != 0:
                 result["reached"] = False
+                reason[:] = [why_not(fetched)]
                 break
             if not noted:
                 if not holds_it():
@@ -1587,6 +1637,11 @@ def main() -> int:
             # meanwhile, where the remote takes it as it stands, so that it is
             # safe where the instance is kept whatever becomes of this place.
             send(branch)
+        if args.action == "pull" and main and result.get("reached") is not False and "pushed" not in result \
+                and cannot_send(branch or main):
+            result["can_send"] = False
+        if reason[0] and False in (result.get("reached"), result.get("pushed"), result.get("can_send")):
+            result["why"] = reason[0]
         if waiting():
             result["waiting_to_push"] = waiting()
     except AnotherThere:

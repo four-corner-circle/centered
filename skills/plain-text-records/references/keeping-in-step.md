@@ -18,6 +18,7 @@ The everyday results are in the skill itself, under "Keeping in step".
 - [`inside`](#inside)
 - [`waiting_for_main`](#waiting_for_main)
 - [`"pushed": false`](#pushed-false)
+- [`"can_send": false`, and `why`](#can_send-false-and-why)
 - [The script fails](#the-script-fails)
 
 ## What the script has already done
@@ -326,6 +327,49 @@ The remote was reached and would not take what is here, on any branch.
 The commits are safe here, and `waiting_to_push` counts them. Treat it as
 `"reached": false`: say so once, in a few words, and keep trying after
 each commit. Do not force anything, and do not change the remote.
+
+## `"can_send": false`, and `why`
+
+`"can_send": false` comes from a pull, in a place that has sent nothing
+yet: what is kept elsewhere can be read here, and nothing can be sent from
+here. Nothing is lost yet, so tell the person before you keep the first
+thing in the conversation. `why` also stands beside `"pushed": false`
+or `"reached": false`, and says more than either: go by it, and leave out
+that what you save will go there next time, since it will not until
+something is changed.
+
+Say it once in the conversation, in two or three calm sentences at most:
+that what you save stays in this folder for now, and the one thing that
+would change it. It is the app's doing, never theirs.
+
+| `why` | What stands in the way | What to tell them |
+|---|---|---|
+| `blocked` | Something on the way, nearly always the app's own rule about which sites, or which repositories, it may reach. Some apps let things be brought in and nothing be sent. | That the app has a setting for what you may reach. Name it as the app does, from what its makers say, and which choice lets you send. Say in a clause that the choice is about every site and not only this one, where it is. |
+| `sign_in` | Nobody is signed in, here, to where the instance is kept. | That you need to be signed in there from this app, and how this app does that. Never ask for a password or a key in the conversation. |
+| `refused` | Where the instance is kept said no: the account used here may read it and not change it, or it is closed to changes. | That the account you are signed in with here may not save there, and to look at what that account may do. |
+
+As the makers of Cowork described it in December 2026, for instance, the
+setting is under Settings, Capabilities: "Which sites to allow". There
+"Standard download sites only" lets you bring an instance up to date and send
+nothing, and "Any website" lets you do both. Look at what
+[its page on network access](https://claude.com/docs/cowork/guide/network-access)
+says now before you go by this. Never change such a setting yourself, and
+never look for a way round one.
+
+> I can read your records here, but this app won't let me save back to
+> where they're kept. That's its setting for which sites I can reach.
+> Until it's changed, anything I keep stays in this folder.
+
+**Where the folder will not last,** as in an app that makes a new one for
+every conversation, what is only in it is gone when the conversation ends.
+Say that too, before you keep anything. If they go on, keep things as
+always, and before the conversation ends give them the text of what was
+saved, to be kept from a place that can send. Never say it is saved
+without saying where.
+
+If they leave it as it is, that is fine. Commit as always, run `push`
+after each commit, and say no more about it in this conversation. The first
+one that gets through takes everything with it.
 
 ## The script fails
 
