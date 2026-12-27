@@ -40,7 +40,11 @@ or in the folder itself.
         terms. "holds_centered" is true where the
         folder holds Centered itself, its skills and their list: a
         person's records are never kept there, so nothing is set up or
-        tried. Changes nothing.
+        tried. "cannot_send" is there only where nothing can be sent from
+        here to where the instance would be kept, and says why in the one
+        word the plain-text-records script has for it: "blocked", "sign_in"
+        or "refused". Git is asked to go as far as it can without sending
+        anything. Changes nothing.
 
     setup_instance.py try
         The person has not agreed to the terms and wants to look round with
@@ -856,6 +860,19 @@ def place_samples(root: Path, source: Path, day: str, zone: str | None = None) -
             continue
         placed += 1
     return placed
+
+
+def cannot_send(root: Path) -> dict:
+    """Whether nothing can be sent from here, asked before the first question:
+    {"cannot_send": why}, or nothing where something can, or where what git
+    said does not tell. Every branch here is named at once, so that a new
+    repository with nothing in it yet still has git ask."""
+    script, top = keeping(), root.parent
+    called, _ = script.kept_at(top)
+    tried = script.git(top, "push", "--quiet", "--dry-run", "--no-verify", called, "refs/heads/*:refs/heads/*",
+                       check=False, timeout=20, told=script.PLAINLY)
+    why = script.why_not(tried) if tried.returncode != 0 else None
+    return {"cannot_send": why} if why else {}
 
 
 def look(root: Path, here_only: bool = False) -> dict:
@@ -2039,6 +2056,9 @@ def main() -> int:
             return 2
     found = look(root)
     if args.action == "look":
+        if found["remote"] and found["kind"] in ("private", "unknown") and not found["set_up"] \
+                and not any(found.get(key) for key in ("set_up_before", "set_up_there", "git_refuses", "holds_centered")):
+            found.update(cannot_send(root))
         print(json.dumps(found, indent=2))
         return 0
 
