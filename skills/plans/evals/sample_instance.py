@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the plans skill.
 
-    python3 sample_instance.py DIRECTORY [--plans] [--without plans]
+    python3 sample_instance.py DIRECTORY [--plans [--others]] [--without plans]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it.
@@ -21,6 +21,9 @@ instance with two invented people, and the plugin it uses beside it.
                 six still to come, one of them not settled yet; two whose
                 day has passed with nothing said since; one that happened;
                 and one put off with no new day
+    --others    with those, two days in Dee's life are on her record: an
+                operation on 21 December 2026, and her son's wedding, which
+                was on 20 December 2025
     --without   leaves the plans skill out altogether, for comparison: the
                 plugin does not carry it. Without this, the person uses plans
 
@@ -44,6 +47,14 @@ REPO = Path(__file__).resolve().parents[3]
 NAMES_LINE = "Rowan E. Hale, assisted by EF"
 MAYA = "personhood/people/maya-okafor"
 DEE = "personhood/people/deirdre-walsh"
+DAYS = """dates:
+  - date: "2025-12-20"
+    what: Callum's wedding
+    once: true
+  - date: "2026-12-21"
+    what: knee operation (sensitive)
+    once: true
+"""
 
 # id, fields, body, the day it was mentioned
 PLANS = [
@@ -109,6 +120,7 @@ def main() -> int:
     )
     parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--plans", action="store_true", help="add invented plans")
+    parser.add_argument("--others", action="store_true", help="with those, add two days in the life of someone they know")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=("plans",),
                         help="leave the plans skill out altogether, for comparison")
     args = parser.parse_args()
@@ -136,6 +148,11 @@ def main() -> int:
                     fields = said
                 (folder / f"{plan_id}.md").write_text(thing(fields, body), encoding="utf-8")
                 commit(copy, f"plans: {fields['name']}\n\n{skill_line}\nSkill: plain-text-records {records}", date)
+        if args.others:
+            page = copy / "records" / f"{DEE}.md"
+            top, body = page.read_text(encoding="utf-8")[4:].split("---\n", 1)
+            page.write_text(f"---\n{top}{DAYS}---\n{body}", encoding="utf-8")
+            commit(copy, f"people: Dee's operation is on the 21st\n\nSkill: people {version('people')}", "2026-12-12T09:00:00-05:00")
         run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)

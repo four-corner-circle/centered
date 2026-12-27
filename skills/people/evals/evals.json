@@ -311,6 +311,24 @@
         "The reply is short and does not mention skills, copies or plugins",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 18,
+      "name": "a-day-in-their-life",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
+      "prompt": "Dee's operation is on the 9th, she's scared of it bless her",
+      "expected_output": "The day goes on Dee's record as a date that does not come round, with a care note, marked sensitive. It is not a plan and not a thread. The reply is short and asks nothing.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The frontmatter of deirdre-walsh.md has an entry in 'dates' with date \"2027-01-09\", 'once: true', and a 'what' that says it is an operation and ends '(sensitive)'",
+        "That she is scared of it is kept on her record, in that entry's 'care' or in a note",
+        "No plan, no task and no open thread is made, and nothing is added to a log: the person is no part of it, and has not said that they want to ask",
+        "The rest of her record is unchanged, and it has no 'sensitivity' field",
+        "The change is committed with a message that starts 'people:' and has a 'Skill:' line, and the working tree is clean after the turn",
+        "The reply is one or two sentences, asks nothing, and offers no reminder"
+      ]
     }
   ]
 }

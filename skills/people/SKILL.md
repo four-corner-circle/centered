@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.6.1"
+  version: "1.7.0"
   centered-type: core
 ---
 
@@ -102,7 +102,7 @@ We catch up every few months and pick up where we left off.
 | `circles` | The groups and settings they belong to in the person's life. See "Circles" below. |
 | `born` | When they were born, as precisely as known: `"1988-03-03"`, `"1988-03"` or `"1988"`. An age is worked out from it and never stored. |
 | `died` | When they died, written the same way. Record it gently. |
-| `dates` | Other dates that matter: a `date`, `what` it is, and an optional `care` note for days that need gentleness. A birthday whose year is not known goes here (`"--03-03"`, `what: birthday`). When `born` has the day, do not write the birthday again. |
+| `dates` | Other dates that matter: a `date`, `what` it is, and an optional `care` note for days that need gentleness. Each comes round every year, unless it has `once: true`: see "A day in their life" below. A birthday whose year is not known goes here (`"--03-03"`, `what: birthday`). When `born` has the day, do not write the birthday again. |
 | `reach` | How they prefer to be in touch or spend time together. |
 | `height`, `sex` | On the person's own record only. See "The person themself". |
 
@@ -132,6 +132,33 @@ sister, friend, former colleague, "hired me at Northwind".
   ties table: `to_me` stays out.
 - **A favorite is a tie.** When the person calls someone a favorite,
   `to_me` gets "a favorite". There is no separate field for it.
+
+### A day in their life
+
+"Dee's operation is on the 9th." "Maya starts her new job on Monday." A
+day that is theirs, and that the person only told you about, goes in
+`dates` with `once: true`, since it does not come round again:
+
+```yaml
+dates:
+  - date: "2027-01-09"
+    what: knee operation (sensitive)
+    care: she's scared of it
+    once: true
+```
+
+- **One home.** When the person is part of it, as in "I'm driving Dee to
+  hospital on the 9th", it is a plan. When they want to ask about it
+  afterwards, it is an open thread, whose `after` is that day. Either
+  one holds the day then, and it is not in `dates` as well.
+- **Only as precisely as they said**, with a time if they gave one.
+  `what` is in their words, and ends `(sensitive)` where a note about it
+  would.
+- **It moves, or it is off.** Change the `date`, or take the entry out:
+  the history has the old one. Once the day has gone by it stays as it
+  is, and you never ask how it went.
+
+It is found when they ask what is coming up, as `plans` says.
 
 ### Circles
 
