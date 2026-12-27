@@ -216,6 +216,7 @@ everywhere. [Support](SUPPORT.md) says what help to expect.
 |---|---|
 | Install plugins, read and change files, and run commands | Everything, the recommended way. |
 | Read and change files and run commands, but not install plugins | Everything but what only a plugin brings, with a clone. |
+| Run commands, but not send anything to GitHub | What you have can be read, and what is new stays in that folder. The assistant says so before it keeps anything, and which kind of setting to look for. |
 | Read Centered's skills and change files in your repository, but not run commands | Your records are kept, by hand. The daily checkup is left out, and the assistant tells you so. |
 | Only chat, or open your repository where Centered is not | Nothing can be kept, so the assistant should say so and stop. |
 

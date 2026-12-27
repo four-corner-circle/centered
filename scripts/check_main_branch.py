@@ -195,6 +195,7 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -3012,6 +3013,54 @@ def only_its_own(world: World) -> None:
            f"{err[:120]}")
 
 
+def may_not_send(world: World) -> None:
+    """A place that may bring things in and send nothing says so before anything is saved, and why."""
+    kept, first = a_copy(world, "may-not-send", None)
+    world.git(first, "config", "--local", "--unset", "centered.sends", ok=False)
+    real = shutil.which("git", path=os.environ.get("PATH"))
+    stand_in_for_git, words = world.base / "bin" / "git", world.base / "what-git-says"
+    before = world.branches(kept)
+
+    def turned_away(at: str, said: str) -> None:
+        words.write_text(said, encoding="utf-8")
+        stand_in_for_git.write_text(f"#!/bin/sh\nif [ \"$1\" = {at} ]; then cat {shlex.quote(str(words))} >&2; exit 128; fi\n"
+                                    f"exec {shlex.quote(real)} \"$@\"\n", encoding="utf-8")
+        stand_in_for_git.chmod(0o755)
+
+    there = "fatal: unable to access 'https://github.com/made_up/my-harbor.git/': "
+    for why, said in (("blocked", f"{there}The requested URL returned error: 403\n"),
+                      ("blocked", f"{there}CONNECT tunnel failed, response 403\n"),
+                      ("blocked", "remote: access denied by the git proxy: this repository is not one of this session's.\n"
+                                  f"{there}The requested URL returned error: 403\n"),
+                      ("sign_in", "fatal: could not read Username for 'https://github.com': terminal prompts disabled\n"),
+                      ("refused", "remote: Permission to made_up/my-harbor.git denied to rowan-hale.\n"
+                                  f"{there}The requested URL returned error: 403\n")):
+        turned_away("push", said)
+        pulled = world.sync(first, "pull")
+        expect(pulled == {"branch": "main", "can_send": False, "why": why},
+               f"a place that may not send ({why}): a pull does not say so before anything is saved: {pulled}")
+        turned_away("fetch", said)
+        pulled = world.sync(first, "pull")
+        expect(pulled == {"branch": "main", "reached": False, "why": why},
+               f"a place that may not reach where the instance is kept ({why}): it does not say why: {pulled}")
+    turned_away("push", f"{there}Could not resolve host: github.com\n")
+    pulled = world.sync(first, "pull")
+    expect(pulled == {"branch": "main"}, f"a send that failed for a reason git's words do not tell: more is said: {pulled}")
+    world.save(first, "clover", "Clover")
+    turned_away("push", f"{there}The requested URL returned error: 403\n")
+    sent = world.sync(first, "push")
+    expect(sent == {"branch": "main", "pushed": False, "why": "blocked", "waiting_to_push": 1},
+           f"a place that may not send: a push does not say why: {sent}")
+    expect(world.branches(kept) == before, "a place that may not send: something was sent to find that out")
+    stand_in_for_git.unlink()
+    expect(world.sync(first, "push") == {"branch": "main", "pushed": True},
+           "a place that may send again: what was waiting was not sent")
+    turned_away("push", f"{there}The requested URL returned error: 403\n")
+    pulled = world.sync(first, "pull")
+    expect(pulled == {"branch": "main"}, f"a place that has sent before is asked again whether it can: {pulled}")
+    stand_in_for_git.unlink()
+
+
 def not_sent(world: World, plain: Path) -> None:
     """Setup says so when what it committed could not be sent on."""
     plugin = world.base / "a-plugin-that-cannot-send"
@@ -3596,6 +3645,7 @@ def main() -> int:
             hidden_by_a_rule(world)
             every_record_saved(world)
             pages_at_the_top(world, plain)
+            may_not_send(world)
             not_sent(world, plain)
             begun_apart(world)
             not_a_copy(world)
