@@ -2138,6 +2138,19 @@ def looked_at_first(world: World) -> None:
            f"a remote was added beside the one looked at: the instance went there, or no longer goes where it is "
            f"kept: {said} {sorted(world.branches(added))}")
 
+    # What waits there on a branch of a place's own is found there, whichever remote comes first by name.
+    all_there = ("fetch", "-q", "--prune", "the-server", "+refs/heads/*:refs/remotes/the-server/*")
+    world.git(other, "update-ref", "refs/heads/aside", "main")
+    world.git(other, "update-ref", "refs/heads/main", "main~1")
+    world.git(one, *all_there)
+    waits = world.off_main(one)
+    world.git(other, "update-ref", "refs/heads/main", "aside")
+    world.git(other, "update-ref", "-d", "refs/heads/aside")
+    world.git(one, *all_there)
+    expect([fault.get("commits") for fault in waits] == [1] and not world.off_main(one),
+           f"a remote was added beside the one looked at: the checkup does not look where the instance is kept: "
+           f"{waits}")
+
     # A second address to send to, beside the one looked at.
     for address in (other, added):
         world.git(one, "remote", "set-url", "--add", "--push", "the-server", str(address))
