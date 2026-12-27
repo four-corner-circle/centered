@@ -18,7 +18,10 @@ so each begins with "../". Something of the person's own beside the instance,
 whatever it is named, is left as it is.
 Only the interest and shared skills on an instance's list have a command, and
 the person's own skills: the app lists the plugin's core and method skills
-itself. A copy of the person's own answers to the name of the
+itself. Once the script was told that Centered is a clone, which no app lists
+skills from, every published skill on the list has one, and leads to
+Centered's folder wherever that is; told that it is not, those are taken away
+again. A copy of the person's own answers to the name of the
 skill it stands in for, when that one has a command. A preference has none,
 and nor has a skill meant to stand in for one of the skills that are only
 ever used as published. Every file reads as YAML at its top and leads to the
@@ -104,12 +107,12 @@ def top_of(text: str) -> dict:
     return said if isinstance(said, dict) else {}
 
 
-def make(base: Path, catalog: dict, plugin: bool = True) -> Path:
+def make(base: Path, catalog: dict, plugin: bool = True, shape: str = "beside") -> Path:
     """An instance made up for the purpose, beside the plugin: its list holds the
     plugin's core and method skills and the tasks skill, and it holds the
     person's own skills above. Without plugin, its list names none, as one
     from an instance that held Centered's skills itself."""
-    copy = base / ("beside" if plugin else "names-no-plugin") / C
+    copy = base / (shape if plugin else "names-no-plugin") / C
     published = [entry for entry in catalog["skills"]
                  if entry["type"] in ("core", "method") or entry["name"] == "tasks"]
     for name, top in OWN.items():
@@ -246,6 +249,49 @@ def run(script: Path, copy: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, str(script), *args], cwd=copy, capture_output=True, text=True)
 
 
+def check_clone(sync, copy: Path, catalog: dict) -> None:
+    """The script is told that Centered is a clone, by either action that takes
+    it, and told that it is not. Left noted, with no command written, for the
+    checks that follow."""
+    script, listing = SKILLS / "skill-updates" / "scripts" / "skill_sync.py", copy / "manifest.json"
+    before, held = listing.read_bytes(), files_in(copy)
+    circle = f"../{sync.COMMANDS}/circle.md"
+
+    def told(*words: str) -> tuple[bool | None, dict]:
+        done = run(script, copy, *words)
+        if done.returncode not in (0, 3):
+            fault(f"with a clone: {' '.join(words)} ended with {done.returncode}: {done.stderr.strip()[:160]}")
+        return (json.loads(listing.read_text(encoding="utf-8"))["plugin"].get("clone"),
+                json.loads(done.stdout or "{}").get("commands", {}))
+
+    for action in ("update", "commands"):
+        noted, commands = told(action, "--clone")
+        if noted is not True or circle not in commands.get("written", []):
+            fault(f"with a clone: {action} --clone did not note it and write the core and method skills' commands")
+            continue
+        text = (copy.parent / sync.COMMANDS / "circle.md").read_text(encoding="utf-8")
+        if "centered.home" not in text or f"{sync.AGAIN}/" in text:
+            fault("with a clone: a core skill's command does not say where Centered's folder is, or names a page "
+                  "that only an interest or shared skill has")
+        noted, commands = told(action)
+        if noted is not True or commands:
+            fault(f"with a clone: {action} from a place that says nothing of it undid what another place noted")
+        noted, commands = told(action, "--no-clone")
+        if noted is not None or circle not in commands.get("removed", []):
+            fault(f"with a clone: {action} --no-clone did not take it back")
+    if run(script, copy, "list", "--clone").returncode != 2:
+        fault("with a clone: --clone was taken with an action that has no use for it")
+    for shown in files_in(copy) - held:
+        path = copy / shown
+        path.unlink()
+        for folder in (path.parent, path.parent.parent, path.parent.parent.parent):
+            if folder != copy.parent and folder.is_dir() and not any(folder.iterdir()):
+                folder.rmdir()
+    manifest = json.loads(before)
+    manifest["plugin"]["clone"] = True
+    listing.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+
 def check_names_no_plugin(base: Path, catalog: dict) -> None:
     """A list of skills that names no plugin is from an instance that held
     Centered's skills itself. Every action refuses it in one line, and
@@ -377,6 +423,13 @@ def main() -> int:
             listed = run(SKILLS / "skill-updates" / "scripts" / "skill_sync.py", copy, "list").stdout
             if not 0 < len(listed) < SHOWN or not all(name in listed for name in names):
                 fault(f"the list of skills is {len(listed)} characters, or lacks one")
+            # A clone's are nobody's to list: each published skill on the list has its command, and one of the
+            # person's own used in its place answers to its name.
+            clone = make(Path(base), catalog, shape="with-a-clone")
+            check_clone(sync, clone, catalog)
+            theirs = {"tasks": "tasks-user", "people": "people-user", "sourdough-bakes-user": "sourdough-bakes-user"}
+            check_copy(sync, clone, {**{name: name for name, kind in names.items() if kind in ("core", "method")},
+                                     **theirs}, args.validator)
             check_names_no_plugin(Path(base), catalog)
             check_page_not_carried(sync, Path(base), catalog)
     for text in faults:

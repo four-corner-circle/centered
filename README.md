@@ -236,9 +236,9 @@ say what this means for you.
   as a skill of your own that sits on top.
 - **Say how you like things done.** "From now on, always…" is kept beside
   the skill it is about, and no update touches it.
-- **Go straight to a skill** by its name, when you like: with the
-  plugin, `/centered:circle` for a circle in Claude Code, and `/circle`
-  in most other apps. Saying what you want works just as well,
+- **Go straight to a skill** by its name, when you like:
+  `/centered:circle` for a circle in Claude Code, and `/circle` in most
+  other apps. Saying what you want works just as well,
   everywhere.
 - **Use it from more than one place.** Wherever your assistant can open
   your repository, on your computer, your phone or in the daily
