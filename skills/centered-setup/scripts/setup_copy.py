@@ -1278,7 +1278,7 @@ THEN = {
                 "it, as step 3 says. " + HAND_OVER_NEXT,
     "another_there": "Setup is committed here, and it will never be sent: what is kept there did not begin from "
                      "this instance. Make no commit for it. Go on to step 4 of the skill, and tell the person once, as "
-                     "plain-text-records says under \"The script fails\". " + HAND_OVER_NEXT,
+                     "plain-text-records says for another_there. " + HAND_OVER_NEXT,
     "not_committed": "The files are written, and git could not make the commit: commit_problem is what it said. "
                      "Do as step 3 of the skill says for a commit that could not be made. " + HAND_OVER_NEXT,
     "left": "Nothing was committed or sent: --no-commit leaves both to whoever ran this.",
@@ -2187,9 +2187,11 @@ def main() -> int:
             sent, problem = send_on(root)
             if sent is None:
                 saved["send_problem"] = problem
-                saved["then"] = THEN["another_there" if "did not begin from this instance" in problem else "not_sent"]
+                saved["then"] = THEN["not_sent"]
             else:
                 saved["sent"] = sent
+                if sent.get("another_there"):
+                    saved["then"] = THEN["another_there"]
     show(
         {
             **found,

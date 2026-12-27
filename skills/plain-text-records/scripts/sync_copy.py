@@ -139,6 +139,9 @@ say are left out.
                      until it is at the top of one of the person's own
     look_again       true when the instance would be sent somewhere nobody
                      looked at: nothing was brought in and nothing sent
+    another_there    true when what is kept where the instance is sent did not
+                     begin from it, and is more than a new repository holds:
+                     nothing was brought in from it, and nothing is sent there
     reached          false when the remote could not be reached
     branch           the branch this place is on, left out where it is on none
     other_branch     the instance's main branch, when this place is on another:
@@ -238,6 +241,10 @@ TOGETHER = "together-"
 Version = tuple[str, str]
 # The modes of an ordinary file. Any other is a link's, or a repository's that is kept inside this one.
 ORDINARY = {"100644", "100755"}
+
+
+class AnotherThere(Exception):
+    """What is kept where this instance is sent is another history."""
 
 
 class GitFailed(Exception):
@@ -925,7 +932,7 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
                 # remote holds something else, however this place was cloned.
                 raise GitFailed("this place holds only the latest of the instance's history, and could not fetch the "
                                 "rest to bring the two together")
-            raise GitFailed("what is kept there did not begin from this instance, and holds more than a new repository does")
+            raise AnotherThere
         more, keep_here = ["--allow-unrelated-histories"], True
 
     def take_away(folder: Path) -> None:
@@ -1504,6 +1511,8 @@ def main() -> int:
             send(branch)
         if waiting():
             result["waiting_to_push"] = waiting()
+    except AnotherThere:
+        result["another_there"] = True
     except GitFailed as error:
         print(error, file=sys.stderr)
         return 2

@@ -3,7 +3,7 @@ name: writing-repository
 description: "Adds one thing to the writing skill: some of a person's writing can be kept in a git repository of its own, private and apart from the repository their records are in, so that they can let people they choose into it, such as a band into the song lyrics, or publish from it. Use whenever they say they want a kind of writing, or one piece, kept in another repository, a vault or a folder of its own, name one they have already, ask to move writing there or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.3"
+  version: "0.3.4"
   centered-type: interest
   centered-enhances: writing
 ---

@@ -13,6 +13,7 @@ The everyday results are in the skill itself, under "Keeping in step".
 - [`took_remote`](#took_remote)
 - [`uncommitted`](#uncommitted)
 - [`look_again`](#look_again)
+- [`another_there`](#another_there)
 - [`inside`](#inside)
 - [`waiting_for_main`](#waiting_for_main)
 - [`"pushed": false`](#pushed-false)
@@ -228,6 +229,15 @@ else. Run the script again once the new place is recorded as safe.
 Never send it another way meanwhile, such as with a push of your own.
 What is committed here is safe here, and goes once somebody has looked.
 
+## `another_there`
+
+The place this instance is meant to be kept at already holds something else,
+which did not begin from it. So nothing was brought in from there, and
+nothing will ever be sent there. Tell the person once, in plain words: the
+place their instance was to be kept already has something else in it, so
+what they save is kept here only for now. Ask where they would like it
+kept, and follow "Looking again" in `centered-setup` once they say.
+
 ## `inside`
 
 The instance's folder is not at the top of the repository it is in: it was
@@ -304,11 +314,3 @@ the instance was put back as it was. It says what git said. Work from what
 is here, commit as always, and treat it as `"reached": false`. Never
 try to repair it by rewriting history, forcing a push, or deleting and
 cloning again.
-
-One thing it says is not like `"reached": false`: that what is kept
-there did not begin from this instance. The repository this instance is meant
-to be kept in already holds something else, so nothing will ever be
-sent there. Tell the person once, in plain words: the place their instance
-was to be kept already has something else in it, so what they save is
-kept here only for now. Ask where they would like it kept, and follow
-"Looking again" in `centered-setup` once they say.
