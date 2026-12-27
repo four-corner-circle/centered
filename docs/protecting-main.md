@@ -15,7 +15,7 @@ Both have read-only access and no secrets.
 | Check | What it refuses | Where it lives |
 |---|---|---|
 | **Nothing from a personal copy** | Records that are not samples, the pages and folders only a personal instance has, a person's own skills, and the commands an instance writes for its skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
-| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a new major version of a skill that does not say what an instance already in use does about it, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, a skill that has an assistant look in its platform's memory or in past chats, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in an instance by its name, an update that does not hand an instance what each version it missed asks of it, a setup interview that asks two things at once, writes before every question is settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the instance's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, a look through a pull request's files that misses a private detail or names a file with none, a scan for issues about the same thing that pairs the wrong ones or repeats what one says, a usage report that goes where the person did not say yes or holds more than its page shows, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a new major version of a skill that does not say what an instance already in use does about it, a file that is not plain text and not the 4C² logo, a person called a "user", the method or EF named wrongly, a skill that has an assistant look in its platform's memory or in past chats, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in an instance by its name, an update that does not hand an instance what each version it missed asks of it, a setup interview that asks two things at once, writes before every question is settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the instance's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, a look through a pull request's files that misses a private detail or names a file with none, a check for personal files that passes one or names a file that is not, a scan for issues about the same thing that pairs the wrong ones or repeats what one says, a usage report that goes where the person did not say yes or holds more than its page shows, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
 | **The skills' tests can begin** | A skill's test that has nothing to begin with, because the made-up instance it names can no longer be made, and a made-up instance in good order that the checkup finds a fault in. | [`checks.yml`](../.github/workflows/checks.yml), [`check_test_prompts.py`](../scripts/check_test_prompts.py) |
 
 While a pull request is a draft, the catalog only has to build. Once it
@@ -104,12 +104,16 @@ is still made, and a comment on the issue gives the link that opens
 one.
 
 Two more tidy up after them. [`personal-files-label.yml`](../.github/workflows/personal-files-label.yml)
-labels a pull request `holds personal files` while it carries anything
-from a personal instance, including one from a fork, which cannot label
-itself. It also labels one `may hold private details` when something in
-its files looks like an email address, a phone or account number or a
-street address, as [`docs/issues.md`](issues.md#every-issue-and-pull-request)
-says. [`check_private_details.py`](../scripts/check_private_details.py)
+labels a pull request `holds personal files` while it, or any one of its
+commits, carries anything from a personal instance. That includes one
+from a fork, which cannot label itself. When a later commit took the
+file out again, the check above passes, the label stays on, and a
+maintainer decides. It also labels one `may hold private details` when
+something in its files looks like an email address, a phone or account
+number or a street address.
+[`docs/issues.md`](issues.md#every-issue-and-pull-request) says what a
+maintainer does about either.
+[`check_private_details.py`](../scripts/check_private_details.py)
 does that looking. It refuses nothing, because an invented example can
 look real. Nothing of the change is put in a folder or run: the checks
 from `main` have git fetch it, and read it from there. [`submitted-closed.yml`](../.github/workflows/submitted-closed.yml)

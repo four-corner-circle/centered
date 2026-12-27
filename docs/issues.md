@@ -297,6 +297,16 @@ group.
    number that is kept for examples. A maintainer reads the file. If it
    is invented, they take the label off, and a later push may put it
    back. If it is real, step 2 says what happens to the branch.
+
+   **The label `holds personal files` is for whole files** that belong
+   only in someone's own instance, such as a record or a settings page.
+   While one is there, a check refuses the pull request. When a later
+   commit took it out, that check passes and the label stays on, because
+   the file would still go into Centered's history with the rest. The
+   run that puts the label on names the file and the commit that brought
+   it. A maintainer reads the file as that commit has it, and decides. If
+   anything in it is private, step 2 says what happens to the branch. If
+   nothing is, the change can be merged as it is.
 1. **Check every new issue and pull request for leaks first.** Before
    it is answered, labelled or acted on, whoever filed it. Look for what
    an instance looks for before sending: names, contact details and numbers,
@@ -422,6 +432,7 @@ private in a post is taken down as step 2 says.
 | `may hold private details` | The arrival check held its text back, or a file of the pull request seems to hold a private detail. Read it before anything else |
 | `fault`, `idea` | What kind of thing it is, from its headings |
 | `from-a-copy` | It was written in someone's instance and sent through their outbox. Put on when it ends the way an outbox item ends |
+| `holds personal files` | A commit of the pull request has a file that belongs only in someone's own instance. A maintainer looks at it and decides, before anything is merged |
 | `core`, `method`, `interest`, `shared` | The kind of skill it is about. More than one may apply |
 | `new skill` | It asks for a skill that does not exist |
 | `privacy and security` | It touches what keeps an instance private |
@@ -436,7 +447,8 @@ private in a post is taken down as step 2 says.
 | `ready to merge` | It is the next pull request to be merged, and GitHub shows that it can be. Only one pull request carries it at a time |
 
 An instance sets `priority: highest` only, and only when it can. Every other
-label is put on here: the first four rows by the arrival check; `new
+label is put on here: the first four rows by the arrival check; `holds
+personal files` by the look through a pull request's files; `new
 skill`, the kind and `privacy and security`, on a skill offered from an
 instance, by the workflow that turns it into a pull request; the rest by a
 person.

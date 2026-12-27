@@ -5,11 +5,13 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-# Labels a pull request "holds personal files" when it carries anything
-# from a person's own instance of Centered, and takes the label off once it
-# no longer does. The check itself, and what it refuses, is in
-# personal-files.yml; this only makes it visible in the list of pull
-# requests, including those from a fork, which cannot label themselves.
+# Labels a pull request "holds personal files" when it, or any one of its
+# commits, carries anything from a person's own instance of Centered, and
+# takes the label off once none does. The check itself, and what it
+# refuses, is in personal-files.yml; this only makes it visible in the list
+# of pull requests, including those from a fork, which cannot label
+# themselves. When a later commit took the file out, that check passes and
+# the label stays on: a maintainer decides, as docs/issues.md says.
 #
 # It also labels one "may hold private details" when something in its
 # files looks like an email address, a phone or account number or a street
