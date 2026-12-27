@@ -122,8 +122,8 @@ was closed, merged or not, which leaves room to close one and open it
 again to start its checks. It touches no other branch.
 
 One more, [`pages.yml`](../.github/workflows/pages.yml), builds the
-GitHub Pages site from the front page, `docs/` and `LICENSE.md` on every
-push to `main`, with [`build_pages.py`](../scripts/build_pages.py). It
+GitHub Pages site from `docs/`, whose `index.md` is the front page, and
+`LICENSE.md` on every push to `main`, with [`build_pages.py`](../scripts/build_pages.py). It
 reads only this repository's own pages and can write only to Pages. It
 does nothing while the repository is private. The plugin for Obsidian
 builds its own site with the same script, as it is on `main` here, so a
