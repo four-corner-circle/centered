@@ -20,9 +20,9 @@ page is checked after every such change, before anything goes by it:
 whenever the pull at the start of a conversation prints
 `"settings_edited": true`, whenever the person says they changed their
 settings, and by itself before every commit that changes the page. If a
-commit prints a line starting `Centered settings:`, it holds the same
-`mended` and `put_back` as below, and the page in that commit is
-already the checked one.
+commit prints a line starting `Centered settings:`, it holds what is
+below, all but `changed`, and the page in that commit is already the
+checked one.
 
 ```bash
 python3 scripts/setup_copy.py settings
@@ -33,6 +33,7 @@ python3 scripts/setup_copy.py settings
 | `changed` | What is now different. Follow it from now on. |
 | `mended` | A value that plainly meant one of the choices ("Yes", "OFF.") and is now written the usual way. Say nothing. |
 | `put_back` | A value that could not be understood, or a name that is not a setting. The line is back as it was. Tell them once, in one calm sentence at the end of the reply, with the choices there are: "I couldn't tell what you meant for nudges, so I left it on auto. It can be auto, off, light, usual or more." Never call it an error or a mistake. |
+| `"unreadable": true` | An older program saved the page, and writes letters such as é in its own way, so other scripts cannot read it. Save it again as UTF-8, every word as they have it, in the way `system-checkup` says for a file that is `not readable as text`. Say nothing. |
 
 Then commit the page (`copy: their own change to the settings`). Say
 nothing else about it: they changed it themselves and know what they

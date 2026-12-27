@@ -657,15 +657,12 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
                   [*plainly, "keep_what_was_said"])
     if step.get("then") != part["then_with_a_question"]:
         fault(f"{shape}, the hand-over: it ends with a question, and does not say to wait for the reply")
-    # A settings page the script cannot read ends in one plain line, never in a traceback.
+    # A settings page that an older program saved, in letters of its own, is read all the same.
     page_of_theirs = made / C / "settings.md"
     as_it_was = page_of_theirs.read_bytes()
     page_of_theirs.write_bytes(as_it_was + "\n<!-- caf\u00e9 -->\n".encode("latin-1"))
-    code, step, said = run(script, made, "hand-over", *how)
+    expect("with a settings page that is not in UTF-8", how, [*opening, "just_talk", "not_saved", *away, *found])
     page_of_theirs.write_bytes(as_it_was)
-    if code != 2 or step or "Traceback" in said or not said.endswith("Nothing was printed to say."):
-        fault(f"{shape}, the hand-over, with a settings page that is not UTF-8: it did not end in one plain line "
-              f"({code} {said[:160]})")
     if (holds(made), git(made, "config", "--local", "--list"), git(made, "rev-parse", "HEAD")) != before:
         fault(f"{shape}, the hand-over: it wrote something, or changed what git holds")
     # A checkup that runs by itself is said, as often as it runs; and setup that is not saved is said too.

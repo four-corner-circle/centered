@@ -242,11 +242,14 @@ or in the folder itself.
         is put back to what it was and listed under "put_back", with the
         choices there are. "privacy" is not a choice and is always put
         back, unless "moved" or "restore" wrote it. "changed" lists what is
-        now different from the committed page. Makes no commit. Every clone of an instance also runs this by
-        itself before each commit that changes the page (--at-commit), so a
-        change made by hand never goes into the history unchecked; it then
-        prints a line starting "Centered settings:" only when something
-        was mended or put back.
+        now different from the committed page. "unreadable" is there, and
+        true, when the page is not text in UTF-8, as one an older program
+        saved: it is left in the letters it has. Makes no commit. Every
+        clone of an instance also runs this by itself before each commit
+        that changes the page (--at-commit), so a change made by hand never
+        goes into the history unchecked; it then prints a line starting
+        "Centered settings:" only when something was mended or put back,
+        or the page is unreadable.
 
 "look" prints one JSON object. Its "name" is the name of the repository the
 instance is kept in, when it has a remote, and "renamed" says whether that
@@ -428,7 +431,7 @@ def kept_there(root: Path, remote: str) -> str | None:
 
 def run(args: list[str], cwd: Path) -> tuple[int, str]:
     try:
-        done = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=30)
+        done = subprocess.run(args, cwd=cwd, capture_output=True, text=True, errors="replace", timeout=30)
     except (OSError, subprocess.TimeoutExpired):
         return 1, ""
     return done.returncode, done.stdout.strip()
@@ -756,7 +759,7 @@ def sort_records(root: Path, clear: bool = False) -> tuple[list[str], int]:
             front = FRONTMATTER.search(text)
             keep = "" if front and SAMPLE_MARK.search(front.group(1)) else text
         elif path.suffix == ".jsonl":
-            lines = [line for line in text.splitlines() if line.strip()]
+            lines = [line for line in text.split("\n") if line.strip()]
             theirs = [line for line in lines if not sample_line(line)]
             keep = text if len(theirs) == len(lines) else "".join(line + "\n" for line in theirs)
         else:
@@ -784,9 +787,9 @@ def place_samples(root: Path, source: Path) -> int:
     """For trying: copy the samples from records-sample/ into records/, where
     the skills read them and git leaves them alone. A file already in
     records/ is the person's: a .jsonl file gets the sample lines it does
-    not have yet at its end, and any other is left as it is. Returns how
-    many files the samples went into. Centered keeps them beside its
-    skills."""
+    not have yet at its end, where it is text in UTF-8, and any other is
+    left as it is. Returns how many files the samples went into. Centered
+    keeps them beside its skills."""
     if not source.is_dir():
         return 0
     placed = 0
@@ -799,10 +802,10 @@ def place_samples(root: Path, source: Path) -> int:
         if not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8")
-        elif target.suffix == ".jsonl" and target.is_file():
+        elif target.suffix == ".jsonl" and target.is_file() and keeping().is_text(target.read_bytes()):
             there = target.read_text(encoding="utf-8")
-            have = set(there.splitlines())
-            new = [line for line in text.splitlines() if line.strip() and line not in have]
+            have = set(there.split("\n"))
+            new = [line for line in text.split("\n") if line.strip() and line not in have]
             if not new:
                 continue
             joined = there if not there or there.endswith("\n") else there + "\n"
@@ -940,7 +943,7 @@ def read_settings(copy: Path) -> dict:
     if not page.is_file():
         return {}
     found = {}
-    for line in page.read_text(encoding="utf-8").splitlines():
+    for line in keeping().read_page(page).splitlines():
         match = re.match(r"^([a-z_]+):[ \t]*(.*)$", line)
         if not match or not match.group(2).strip():
             continue
@@ -1124,7 +1127,7 @@ def write_setting(root: Path, key: str, value: str) -> bool:
     if not page.is_file():
         page.write_text(SETTINGS_PAGE.format(updates_part=UPDATES_PART, telemetry="off", privacy="local",
                                              names=names_part({}), time_zone=""), encoding="utf-8")
-    text = page.read_text(encoding="utf-8")
+    text = page.read_text(encoding="utf-8", errors="surrogateescape")  # what is not in UTF-8 stays as it is
     line = f"{key}: {value}".rstrip()
     written = re.compile(rf"^{re.escape(key)}:[ \t]*.*$", re.MULTILINE)
     if written.search(text):
@@ -1136,7 +1139,7 @@ def write_setting(root: Path, key: str, value: str) -> bool:
         more = "" if "\n## Other\n" in text else "\n## Other\n\n"
         changed = text.rstrip("\n") + "\n" + more + line + "\n"
     if changed != text:
-        page.write_text(changed, encoding="utf-8")
+        page.write_text(changed, encoding="utf-8", errors="surrogateescape")
     return changed != text
 
 
@@ -1148,7 +1151,13 @@ def own_record(root: Path) -> str | None:
     name = str(settings.get("full_name") or settings.get("called") or "").strip()
     folder = root / "records" / "personhood" / "people"
     for path in sorted(folder.glob("*.md")) if folder.is_dir() else []:
-        text = path.read_text(encoding="utf-8")
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            # An older program saved it, in letters of its own. It is left as it is, whoever it is about.
+            if re.search(r"(?m)^to_me:.*\bmyself\b", keeping().read_page(path).partition("\n---\n")[0]):
+                return None
+            continue
         head = text.partition("\n---\n")[0] if text.startswith("---\n") else ""
         if re.search(r"(?m)^to_me:.*\bmyself\b", head):
             if not name or re.search(rf"(?m)^name:[ \t]*{re.escape(name)}[ \t]*$", head):
@@ -1214,7 +1223,7 @@ def check_settings(root: Path) -> dict:
     # bare name from the top of the repository. Before a commit it may also be told which repository it is in,
     # as in a second working folder of one, and it then takes the folder it is run in for that top.
     before = settings_lines(run(["git", "show", f"HEAD:./{root.name}/settings.md"], root.parent)[1])
-    text = page.read_text(encoding="utf-8")
+    text = keeping().read_page(page)
     now = settings_lines(text)
     mended, put_back = [], []
     for name, value in now.items():
@@ -1257,9 +1266,10 @@ def check_settings(root: Path) -> dict:
             known = [*NAMES, *CHOICES, *LISTS, "time_zone"]
             close = [key for key in known if key.startswith(name) or name.startswith(key) or key.replace("_", "") == name]
             put_back.append({"name": name, "wrote": value, "why": "not a setting", "did_you_mean": close})
-    changed = {name: value for name, value in settings_lines(page.read_text(encoding="utf-8")).items()
+    changed = {name: value for name, value in settings_lines(keeping().read_page(page)).items()
                if before and value != before.get(name, "")}
-    return {"changed": changed, "mended": mended, "put_back": put_back}
+    return {"changed": changed, "mended": mended, "put_back": put_back,
+            **({} if keeping().is_text(page.read_bytes()) else {"unreadable": True})}
 
 
 # The setup interview: what is said to the person, in order, and what each
@@ -1922,8 +1932,9 @@ def main() -> int:
             return 2
         checked = check_settings(root)
         if args.at_commit:
-            if checked["mended"] or checked["put_back"]:
-                print("Centered settings: " + json.dumps({k: checked[k] for k in ("mended", "put_back")}), file=sys.stderr)
+            del checked["changed"]
+            if any(checked.values()):
+                print("Centered settings: " + json.dumps(checked), file=sys.stderr)
             return 0
         print(json.dumps(checked, indent=2))
         return 0

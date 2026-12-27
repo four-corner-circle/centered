@@ -8,6 +8,7 @@ The everyday results are in the skill itself, under "Keeping in step".
 - [What the script has already done](#what-the-script-has-already-done)
 - [`both_kept`: one thing changed in two places](#both_kept-one-thing-changed-in-two-places)
 - [`joined`](#joined)
+- [`taken_out`](#taken_out)
 - [`stayed_removed`](#stayed_removed)
 - [`kept_renamed`](#kept_renamed)
 - [`took_remote`](#took_remote)
@@ -102,24 +103,54 @@ guesswork. If the two do not plainly add up, tell the person in one
 sentence and follow the version in the file until they say. When it is
 settled, delete the `set-aside/` file in the same commit.
 
+**A file that is not text in UTF-8** in either place, such as a photo, or
+a page an older program saved, is not taken apart. There is no diff:
+`kept` is the other version itself, whole and just as it was. Where it is
+a page, read both versions as `system-checkup` says for a file that is
+`not readable as text`, save what comes of them as UTF-8, and handle it
+the same way.
+
 **A file beside the instance**, whose `path` begins `../`, is something the
 person keeps in the same repository: a note, a page, anything of their
 own. It holds the version from the instance's main branch, whatever kind of
-file it is, and the diff is in a file under `set-aside/` in the same
-way. Never blend the two or choose between them. Tell the person in one
-sentence, at the end of your reply, that it was changed in two places,
-that the file holds one version and that you have kept what the other
-had, and change it only as they say. Then delete the `set-aside/` file,
-in a commit of its own.
+file it is, and what the other place had is in a file under
+`set-aside/` in the same way. Never blend the two or choose between
+them. Tell the person in one sentence, at the end of your reply, that it
+was changed in two places, that the file holds one version and that you
+have kept what the other had, and change it only as they say. Then delete
+the `set-aside/` file, in a commit of its own.
 
 ## `joined`
 
-Both places added lines to the same `.jsonl` log. Every line from both
-is kept, and a line either place took out stays out. Nothing to do, and
-nothing to say.
+Both places changed the same `.jsonl` log. Every line from both is kept,
+as often as each was written, and a line either place took out stays
+out. Nothing to do, and nothing to say.
 
 If two of the lines plainly record the same thing, once from each
 place, leave them. `system-checkup` sees to things recorded twice.
+
+## `taken_out`
+
+Each entry has a `path`, a log that was joined, and a `line` that was in
+it when the two places last met. Neither has that line now, and they do
+not have the same in its place. One may have taken it out and the other
+have changed it, and nothing but reading can tell. Look in the log for
+the same thing in other words:
+
+- **It is there once.** One place took it out, and the other, which had
+  not heard, changed it. See why it went, in
+  `git log -p -- records/personhood/log/2026-12.jsonl`. If it was to go,
+  or nothing says why it went, take it out: what a person asked to have
+  forgotten must never come back. If another line holds it now, put what
+  was added into that one, and then take it out.
+- **It is there twice.** Each place changed it in its own way. Make one
+  line of the two that holds all that both say. Where they cannot both
+  be true, leave both and keep a question for the person, as `both_kept`
+  says for a record.
+- **It is not there.** There is nothing to do.
+
+Commit what you changed by itself, as the skill that keeps the log would.
+Say nothing to the person.
 
 ## `stayed_removed`
 

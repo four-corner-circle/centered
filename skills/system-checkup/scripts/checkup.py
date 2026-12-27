@@ -34,7 +34,8 @@ The checks:
                     that can be told: a run with no person present leaves alone
                     what may still be being written.
     unreadable      manifest.json, settings.md, a .json or .jsonl file, or a
-                    record's frontmatter does not parse
+                    record's frontmatter does not parse, or one of them is
+                    not text in UTF-8
     no-name         a record has no name, or an empty one
     bad-state       a record's state is not one of the six set words, or a
                     line of a table says a word means a state that is not one
@@ -329,8 +330,13 @@ def main() -> int:
                       f"and its main branch, {main}, does not have it")
                 faults[-1].update(main=main, commits=len(apart))
 
+    settings = ""
     if not (copy / "settings.md").is_file():
         fault("unreadable", "settings.md", "the file is missing")
+    else:
+        settings = (copy / "settings.md").read_text(encoding="utf-8", errors="replace")
+        if "\ufffd" in settings:
+            fault("unreadable", "settings.md", "not readable as text")
     for name in ("manifest.json",):
         path = copy / name
         if not path.is_file():
@@ -347,10 +353,9 @@ def main() -> int:
     if (copy / "records" / "personhood" / "about-me.md").is_file():
         fault("about-me", "records/personhood/about-me.md", "facts about the person belong on their own record in people")
 
-    names = dict(re.findall(r"(?m)^(full_name|called):[ \t]*(\S.*)$",
-                            (copy / "settings.md").read_text(encoding="utf-8"))) if (copy / "settings.md").is_file() else {}
+    names = re.findall(r"(?m)^(full_name|called):[ \t]*(\S.*)$", settings)
     people_folder = copy / "records" / "personhood" / "people"
-    if names and not any(re.search(r"(?m)^to_me:.*\bmyself\b", p.read_text(encoding="utf-8").partition("\n---\n")[0])
+    if names and not any(re.search(r"(?m)^to_me:.*\bmyself\b", p.read_text(encoding="utf-8", errors="replace").partition("\n---\n")[0])
                          for p in (people_folder.glob("*.md") if people_folder.is_dir() else [])):
         fault("no-own-record", "records/personhood/people/", "the person gave a name and has no record of their own")
 
@@ -372,7 +377,7 @@ def main() -> int:
             continue
 
         if path.suffix == ".jsonl":
-            for number, line in enumerate(text.splitlines(), start=1):
+            for number, line in enumerate(text.removesuffix("\n").split("\n") if text else [], start=1):
                 if not line.strip():
                     fault("unreadable", shown, "an empty line in a JSON Lines file", number)
                     continue
