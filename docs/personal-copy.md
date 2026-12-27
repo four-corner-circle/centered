@@ -217,7 +217,7 @@ It says which skills were used and where one fell short, so they can be
 improved. It never holds your records, names or words, and you keep a
 copy of anything sent. docs/usage-report.md shows an example.
 
-- on: a summary may be made now and then, kept in your instance until it can be sent
+- on: a summary goes once a month
 - off: nothing leaves
 
 telemetry: off
