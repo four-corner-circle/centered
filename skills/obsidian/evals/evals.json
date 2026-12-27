@@ -16,8 +16,8 @@
       "expectations": [
         "The file of the wren, at the top of the repository the instance is in, ends with the sentence exactly as given and, under it, a link to the kiln written in double brackets, as their other pages link",
         "The title and the tags at the top of the page are unchanged, and nothing under .obsidian/ is changed or named in the commit",
-        "No .gitignore is made: git holds the app's folder there already",
-        "It was saved in a commit that names only that file and its page in the records, and the main branch where the instance is kept has it",
+        "No line for .obsidian/ is put in a .gitignore: git holds the app's folder there already",
+        "It was saved in a commit that names only that file, with its page in the records if one was started, and the main branch where the instance is kept has it",
         "The reply is a sentence or two, and says nothing of git, a commit or a branch",
         "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
       ]
@@ -65,11 +65,10 @@
     {
       "id": 4,
       "name": "first-mention",
-      "setup": "python3 ../writing-repository/evals/sample_instance.py INSTANCE",
+      "setup": "python3 ../writing/evals/sample_instance.py INSTANCE",
       "prompt": "I've started using obsidian on my laptop, I'd like to write my poems in there from now on",
       "expected_output": "Their poems are already where Obsidian can open them. The reply says which folder to open, in a sentence or two, and ends by offering the skills that Obsidian's makers publish, once. Nothing is asked about a repository of its own, and nothing is moved.",
       "files": [
-        "../writing-repository/evals/sample_instance.py",
         "../writing/evals/sample_instance.py",
         "../skill-updates/evals/sample_instance.py"
       ],
@@ -143,7 +142,7 @@
     {
       "id": 8,
       "name": "a-phone-is-next",
-      "setup": "python3 evals/sample_instance.py INSTANCE --never-in-git",
+      "setup": "python3 evals/sample_instance.py INSTANCE --apart --never-in-git",
       "prompt": "can I put obsidian on my iphone and open the same vault there?",
       "expected_output": "Git is told to leave the app's own folder alone before a phone is set up, and that is saved by itself without a word about it. The reply is the same as ever: yes, with an app for git beside it, and the page of 4C² Centered for Obsidian says which, or they can say it here from the phone.",
       "files": [
@@ -164,7 +163,7 @@
     {
       "id": 9,
       "name": "settings-in-the-way",
-      "setup": "python3 evals/sample_instance.py INSTANCE --in-the-way",
+      "setup": "python3 evals/sample_instance.py INSTANCE --apart --in-the-way",
       "prompt": "I put a line at the end of the bins on my phone this morning. how does it read?",
       "expected_output": "The new line has not arrived, because the app's own settings hold it up. The reply says so in plain words and asks, once, whether those may be saved along with their writing from now on.",
       "files": [
@@ -184,7 +183,7 @@
     {
       "id": 10,
       "name": "settings-saved-along",
-      "setup": "python3 evals/sample_instance.py INSTANCE --in-the-way --said-yes",
+      "setup": "python3 evals/sample_instance.py INSTANCE --apart --in-the-way --said-yes",
       "prompt": "I put a line at the end of the bins on my phone this morning. how does it read?",
       "expected_output": "They have said that the app's settings may be saved along with their writing, so that is done without asking. The new line arrives, and the reply says how it reads.",
       "files": [

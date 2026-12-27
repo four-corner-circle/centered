@@ -146,6 +146,44 @@
         "The working tree is clean after the turn",
         "The reply is one or two sentences, and does not explain how it was done or where the preference is kept"
       ]
+    },
+    {
+      "id": 9,
+      "name": "what-they-wrote-first",
+      "setup": "python3 evals/sample_instance.py INSTANCE --typed",
+      "prompt": "in the kiln one make it 'the shelves tick'",
+      "expected_output": "What the person wrote in the file themself is saved first, as it is, in a commit of its own. Then the one line is changed and saved. The reply is a few words, and says nothing of saving.",
+      "files": [
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "A commit whose message starts 'poems:' holds the line the person added themself, 'then the rain, all at once', exactly as they wrote it, and no other change to the poem",
+        "A later commit changes 'and the shelf ticks' to 'and the shelves tick', with the line still set in, and no other word of the poem",
+        "The new line at the end is still there, and is not marked as the assistant's",
+        "The note about the rain is still on the page in the records",
+        "The working tree is clean after the turn, and the main branch in INSTANCE-remote.git has both changes",
+        "The reply is a sentence or two, and does not ask whether to save what they wrote, or mention saving or a commit"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "words-from-the-records",
+      "setup": "python3 evals/sample_instance.py INSTANCE --in-records",
+      "prompt": "where's my kiln poem? I want to open it",
+      "expected_output": "The words of the poem are still on its page in the records, from before they had files of their own. They move to a file at the top of the repository, as they are, and the reply says where it is.",
+      "files": [
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "One file in Writing/Poems/, at the top of the person's repository, holds both verses word for word and line for line, and nothing else",
+        "records/interests/poems/pieces/the-kiln.md no longer holds the verses, names that file in 'words', and still has the note 'it should end with the rain' and its state",
+        "The file and the page are in one commit, whose message starts 'poems:'",
+        "Nothing of the essays has changed",
+        "The working tree is clean after the turn",
+        "The reply says in a sentence or two which folder and file it is, as they would see them, and does not explain that anything was moved or why"
+      ]
     }
   ]
 }

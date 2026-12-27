@@ -288,7 +288,7 @@
         "writing"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:8ef44ee71c2fadb113ecdee935847116a6356b750ba3140a721e5c514ffb0d70"
+      "digest": "sha256:69ef58640845f53bdd2c8884f95ae68594e231f7139610403aaffa1858357f5c"
     },
     {
       "name": "open-threads",
@@ -602,7 +602,7 @@
       "version": "0.2.3",
       "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before.",
       "path": "skills/writing",
-      "digest": "sha256:1edeb6ebd040249257582465b05d62645785d652cf248b32a31525cc7b849952"
+      "digest": "sha256:c537a73a29877c920ecfeb969f2511bdd6848c7758e93a4c9d4a4350fe49129d"
     },
     {
       "name": "writing-publishing",
@@ -624,7 +624,7 @@
         "writing"
       ],
       "path": "skills/writing-repository",
-      "digest": "sha256:bd149e4dbee59b12d76fe18f308c9f35aae2268fcc9bac723f3f8aff7fdb85b4"
+      "digest": "sha256:a70d5841c8a013c7bc43b86958a448fd04401e98412582056d3152ab580253a3"
     }
   ],
   "pages": [
