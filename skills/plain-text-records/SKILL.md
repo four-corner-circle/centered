@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "2.5.2"
+  version: "2.5.3"
   centered-type: core
 ---
 
@@ -368,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 2.5.2
+Skill: plain-text-records 2.5.3
 
 Rowan E. Hale, assisted by EF
 ```
@@ -399,6 +399,7 @@ Rowan E. Hale, assisted by EF
   whatever else happens to be lying around. Beside the instance, that is the
   person's own: where something of theirs is staged already, leave it
   out by naming your files in the commit, `git commit -m "..." -- PATHS`.
+  If a rule has git refuse one, see `ignored-records` in `system-checkup`.
 - After committing, send it on as "Keeping in step" says below. Never
   ask the person whether to commit or to push. Both are part of saving.
 - Never rewrite history: no amending, rebasing or force-pushing. Fix a

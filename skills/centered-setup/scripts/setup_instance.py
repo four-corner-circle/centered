@@ -171,7 +171,8 @@ or in the folder itself.
         were, "message" is the first one's, and "commit_problem" is what
         git said when one could not be made: the files are written all the
         same. A .gitignore in the instance's folder says that git saves
-        every record, whatever a rule anywhere else leaves out. Where git
+        every record, and what Centered keeps in catalogs/, outbox/, reports/
+        and set-aside/, whatever a rule anywhere else leaves out. Where git
         was told to leave that folder itself out, by a rule such as ".*",
         two lines that let it through are added at the end of the
         .gitignore at the top of the repository, and "wrote" lists that
@@ -216,8 +217,8 @@ or in the folder itself.
 
     setup_instance.py let-through
         For an instance that is set up, where the checkup finds that git
-        leaves records out: write what "start" writes about that, where it
-        is not there yet. "wrote" lists the files. Makes no commit.
+        leaves out what Centered keeps: write what "start" writes about that,
+        where it is not there yet. "wrote" lists the files. Makes no commit.
 
     setup_instance.py restore [--attested]
         For an instance that was set up before: put back a lost or damaged
@@ -1345,9 +1346,17 @@ def names_line(names: dict) -> str:
 
 # What an instance's own .gitignore says. It comes before a rule in any file further up, and before the computer's own.
 # A name that begins with a dot is an app's, and stays as those rules have it.
-SAVE_RECORDS = ("# Git saves every record, whatever a rule anywhere else leaves out.\n"
-                "!/records/\n!/records/**/[!.]*/\n"
-                "!/records/**/[!.]*.md\n!/records/**/[!.]*.json\n!/records/**/[!.]*.jsonl\n")
+def saved_in(folder: str) -> str:
+    return (f"!/{folder}/\n!/{folder}/**/[!.]*/\n"
+            f"!/{folder}/**/[!.]*.md\n!/{folder}/**/[!.]*.json\n!/{folder}/**/[!.]*.jsonl\n")
+
+
+# The folders only Centered writes in. skills/ is not one: a skill of the person's own may rightly leave a file out.
+KEPT = ("records", "catalogs", "outbox", "reports", "set-aside")
+SAVE_RECORDS = ("# Git saves every record, and what Centered keeps beside them, whatever a rule anywhere else leaves out.\n"
+                + "".join(map(saved_in, KEPT)))
+# What it said before it spoke of more than the records.
+SAVED_BEFORE = "# Git saves every record, whatever a rule anywhere else leaves out.\n" + saved_in("records")
 LET_THROUGH = ("# Centered keeps what is yours in the folder .centered. These two lines let git save it.\n"
                "!/.centered/\n!/.centered/**\n")
 
@@ -1356,7 +1365,8 @@ def let_through(root: Path) -> list[str]:
     """Git may be told to leave files out, by a rule of the person's own, such
     as one for every folder called build, or by one for the whole computer.
     A record it leaves out is never committed or sent, and git does not say
-    so. So the instance's own .gitignore says that every record is saved.
+    so. So the instance's own .gitignore says that every record is saved,
+    and so is what waits in the outbox, a report, and the like.
     Where a rule leaves out the instance's folder itself, or what makes it an
     instance, git never reads that file: then the end of the .gitignore at
     the top of the repository says that the folder is kept, since what that
@@ -1370,6 +1380,9 @@ def let_through(root: Path) -> list[str]:
             held = page.read_bytes() if page.exists() else b""
             if lines.encode() in held and not again:
                 return False
+            if SAVED_BEFORE.encode() in held and lines == SAVE_RECORDS:  # the new lines take their place
+                page.write_bytes(held.replace(SAVED_BEFORE.encode(), lines.encode(), 1))
+                return True
             page.write_bytes(held + (b"\n" if held and not held.endswith(b"\n") else b"") + lines.encode())
         except OSError:
             return False
@@ -1377,7 +1390,7 @@ def let_through(root: Path) -> list[str]:
 
     wrote = [".gitignore"] if add(root / ".gitignore", SAVE_RECORDS, again=False) else []
     if any(git(root, "check-ignore", "-q", "--no-index", "--", name)[0] == 0
-           for name in (".gitignore", "manifest.json", "settings.md", "records/a-new-record.md")) \
+           for name in (".gitignore", "manifest.json", "settings.md", *(f"{folder}/a-new-page.md" for folder in KEPT))) \
             and add(root.parent / ".gitignore", LET_THROUGH, again=True):
         wrote.append("../.gitignore")
     return wrote

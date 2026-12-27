@@ -46,12 +46,13 @@ The checks:
     broken-link     a link to a record or a kept export that is not there
     same-name       two records in one table have the same name
     not-plain-text  a file under records/ that is not .md, .json or .jsonl
-    ignored-records a rule leaves records out of git, so they are never
+    ignored-records a rule leaves records out of git, or what Centered keeps in
+                    catalogs/, outbox/, reports/ or set-aside/, so it is never
                     committed or sent, and git says nothing of it. "path" and
                     "line" say where the rule is, named from the top of the
                     instance like every other path: a file beside the
                     instance begins with "../", and one for the whole computer
-                    is given by its full path. "files" lists every record it
+                    is given by its full path. "files" lists every file it
                     keeps out. It is empty where only a new one would be.
     own-repository  a folder in the instance is a git repository of its own, so
                     git holds at most a link to it, and nothing that is in it
@@ -113,7 +114,8 @@ PLAIN = {".md", ".json", ".jsonl"}
 LINK = re.compile(r"(?<![\w/.-])(?:personhood|interests)/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)+")
 # A link to a kept export holds its whole name, as it came: with its ending, and with any spaces or dots.
 KEPT = re.compile(r"(?:personhood|interests)/.+\.jsonl?")
-NEW_RECORD = "records/a-new-record.md"  # not there: it stands for the next one
+SAVED = ("records", "catalogs", "outbox", "reports", "set-aside")  # the folders only Centered writes in
+NEW_PAGES = [f"{folder}/a-new-page.md" for folder in SAVED]  # not there: each stands for the next one
 FIELD = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
 MARKS = {"urgent": {"true", "false"}, "important": {"true", "false"}, "next_step": {"true"}}
 MARK = re.compile(r"^(urgent|important|next_step):(.*)$")
@@ -207,14 +209,15 @@ def git(copy: Path, *args: str, given: str | None = None) -> str:
 
 def left_out(copy: Path) -> list[dict]:
     """What is in the folder and not in git, though git does not say so, as faults: the records a rule leaves out,
-    one fault for each rule, and each folder that is a git repository of its own, which git never looks into."""
+    and what else Centered keeps, one fault for each rule, and each folder that is a git repository of its own, which
+    git never looks into."""
     faults: list[dict] = []
     # A name that begins with a dot is an app's or this computer's, and so is a file of any other kind.
     kept_out = [name for name in git(copy, "ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--",
-                                     "records").split("\0")
+                                     *SAVED).split("\0")
                 if Path(name).suffix in PLAIN and not re.search(r"(?:^|/)\.", name)]
     said = iter(git(copy, "check-ignore", "--verbose", "--no-index", "-z", "--stdin",
-                    given="\0".join([NEW_RECORD, *kept_out])).split("\0"))
+                    given="\0".join([*NEW_PAGES, *kept_out])).split("\0"))
     rules: dict[tuple[str, str, str], list[str]] = {}
     for where, line, rule, name in zip(said, said, said, said):
         if not rule.startswith("!"):  # a rule that begins with "!" lets the path through
@@ -224,8 +227,10 @@ def left_out(copy: Path) -> list[dict]:
     for (where, line, rule), names in rules.items():
         if not os.path.isabs(where):
             where = where[len(inside):] if where.startswith(inside) else up + where
+        folders = sorted({f"{name.partition('/')[0]}/" for name in names})
         faults.append({"check": "ignored-records", "path": where, "line": int(line),
-                       "problem": f"this rule leaves records out of git ({rule}), so they are never committed or sent",
+                       "problem": f"this rule leaves out of git what is kept in {', '.join(folders)} ({rule}), so it "
+                                  "is never committed or sent",
                        "files": sorted(set(names) & set(kept_out))})
     for name in sorted(set(git(copy, "ls-files", "--cached", "--others", "--exclude-standard", "-z").split("\0"))):
         if name and (copy / name).is_dir() and not (copy / name).is_symlink():
