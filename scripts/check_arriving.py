@@ -6,15 +6,17 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 """Try the check on what arrives, scripts/check_issue.py, on made-up texts,
-and the look through a pull request's files, scripts/check_private_details.py,
-on made-up changes.
+and the two that read a pull request's files on made-up changes: the look
+for private details, scripts/check_private_details.py, and the check for
+personal files, scripts/check_personal_files.py.
 
 The check reads every issue, comment and pull request description as it
 arrives here, and holds back a text that looks like it has a private
 detail in it. The look says which file of a pull request a person should
-read first, for the same reason. They guard what people send, so they are
-tried here on every change, on texts, events and changes made up for the
-purpose. Nothing is sent anywhere, and GitHub is asked nothing.
+read first, for the same reason, and the check for personal files says what
+belongs only in someone's own instance. They guard what people send, so
+they are tried here on every change, on texts, events and changes made up
+for the purpose. Nothing is sent anywhere, and GitHub is asked nothing.
 
 What is tried:
 
@@ -44,7 +46,11 @@ What is tried:
 - a file of a pull request with one of the three in it is named, also when
   a later commit takes it out again, and what it says is not repeated. An
   address or a number that is kept for examples is passed, and so is one
-  that is on main already.
+  that is on main already;
+- a file of someone's own instance is found in a pull request, also when a
+  later commit takes it out again, and then with the commit that brought
+  it. A file that was put right where it stands is passed, and so is what
+  main had once.
 
     check_arriving.py            try them
     check_arriving.py --github   also print GitHub's error lines
@@ -245,29 +251,76 @@ CHANGES = (
 )
 
 
-def changes(look) -> list[dict]:
-    """Which of CHANGES the look reads wrongly, each made a pull request of a made-up repository."""
+# What the check for personal files should find in one: (what is tried, the files each of its commits writes, or takes
+# away where nothing is written, and each file it finds, with which of the commits brought it, or 0 where the file is
+# still there). A change begins at main, or where its first word says, and MAIN is no file: that commit brings main in.
+MAIN = "main"
+RECORD, SKILL = ".centered/records/personhood/people/sam.md", "skills/bees/SKILL.md"
+OWN, SHARED = (f'---\nname: bees\nmetadata:\n  centered-type: {kind}\n---\n' for kind in ("user", "interest"))
+INSTANCE, SOMEONES = "a file in the folder that holds a person's own instance", "a person's own skill"
+TOP = "a page that only a personal instance has"
+PERSONAL = (
+    ("a page of someone's instance", [{"settings.md": "Sam"}], {"settings.md": (TOP, 0)}),
+    ("a record that the next commit takes out again", [{RECORD: "Sam"}, {RECORD: None}], {RECORD: (INSTANCE, 1)}),
+    ("a record that the next commit leaves in", [{RECORD: "Sam"}, {PAGE: "Bees."}], {RECORD: (INSTANCE, 0)}),
+    ("a person's own skill that is given a new name later",
+     [{"skills/bees-user/SKILL.md": OWN}, {"skills/bees-user/SKILL.md": None, SKILL: SHARED}],
+     {"skills/bees-user/SKILL.md": (SOMEONES, 1)}),
+    ("a person's own skill under another name", [{SKILL: OWN}, {SKILL: None}], {SKILL: (SOMEONES, 1)}),
+    ("a record brought in together with main, and taken out later",
+     ["main~1", {PAGE: "Bees."}, {MAIN: "", RECORD: "Sam"}, {RECORD: None}], {RECORD: (INSTANCE, 2)}),
+    ("a skill whose kind the next commit puts right", [{SKILL: OWN}, {SKILL: SHARED}], {}),
+    ("a sample that is given its mark later", [{SAMPLE: "Sam"}, {SAMPLE: "---\nsample: true\n---\n"}], {}),
+    ("a change begun when main still had records of its own", ["main~1", {PAGE: "Bees."}, {MAIN: ""}], {}),
+    ("a change with nothing personal in it", [{PAGE: "Bees."}, {SKILL: SHARED}], {}),
+)
+
+
+def changes(look, personal) -> list[dict]:
+    """Which of CHANGES the look reads wrongly, and which of PERSONAL the check for personal files does, each made a
+    pull request of a made-up repository."""
     found = []
     with tempfile.TemporaryDirectory() as folder:
-        def git(*args: str) -> None:
-            subprocess.run(["git", "-C", folder, "-c", "user.name=Trial", "-c", "user.email=trial@example.org",
-                            "-c", "commit.gpgsign=false", *args], capture_output=True, check=True)
+        def git(*args: str) -> str:
+            return subprocess.run(["git", "-C", folder, "-c", "user.name=Trial", "-c", "user.email=trial@example.org",
+                                   "-c", "commit.gpgsign=false", *args],
+                                  capture_output=True, check=True, text=True).stdout
 
-        def commit(files: dict[str, str]) -> None:
+        def commit(files: dict[str, str | None]) -> str:
+            if MAIN in files:
+                git("merge", "--quiet", "--no-commit", "--no-ff", "main")
             for name, text in files.items():
-                Path(folder, name).parent.mkdir(parents=True, exist_ok=True)
-                Path(folder, name).write_text(text + "\n", encoding="utf-8")
+                if text is None:
+                    Path(folder, name).unlink()
+                elif name != MAIN:
+                    Path(folder, name).parent.mkdir(parents=True, exist_ok=True)
+                    Path(folder, name).write_text(text + "\n", encoding="utf-8")
             git("add", "--all")
             git("commit", "--quiet", "-m", "Write it down")
+            return git("rev-parse", "HEAD")[:10]
+
+        def request(number: int, commits: list) -> list[str]:
+            begun = commits[0] if isinstance(commits[0], str) else "main"
+            git("checkout", "--quiet", "-B", "change", begun)
+            made = [commit(files) for files in commits[isinstance(commits[0], str):]]
+            git("update-ref", f"refs/pull/{number}/head", "HEAD")
+            return made
 
         git("init", "--quiet")
-        commit({"README.md": "It was sent to 12 Harbour Lane."})
+        git("remote", "add", "origin", folder)
+        commit({"README.md": "It was sent to 12 Harbour Lane.", "records/README.md": "Records were here."})
+        commit({"records/README.md": None})
         git("branch", "-M", "main")
+        for number, (tried, commits, should) in enumerate(PERSONAL, len(CHANGES) + 1):
+            its = {None: 0, **{sha: place for place, sha in enumerate(request(number, commits), 1)}}
+            made = [{**item, "commit": its.get(item.get("commit"), "none of its own")}
+                    for item in personal(Path(folder), number)]
+            named = [{"path": path, "why": why, "commit": which} for path, (why, which) in should.items()]
+            if made != named:
+                found.append({"tried": tried, "made": made, "should": named, "file": "scripts/check_personal_files.py",
+                              "said": f"The check for personal files read {tried} wrongly."})
         for number, (tried, commits, should) in enumerate(CHANGES, 1):
-            git("checkout", "--quiet", "-B", "change", "main")
-            for files in commits:
-                commit(files)
-            git("update-ref", f"refs/pull/{number}/head", "HEAD")
+            request(number, commits)
             made = look(folder, number)
             named = [{"path": path, "why": f"something that looks like {why}"} for path, why in should.items()]
             if made != named:
@@ -290,7 +343,8 @@ def main() -> int:
     args = parser.parse_args()
     try:
         check_issue = load(args.check)
-        found = changes(load(HERE / "check_private_details.py").look)
+        found = changes(load(HERE / "check_private_details.py").look,
+                        load(HERE / "check_personal_files.py").check_change)
     except (OSError, AttributeError, ImportError, SyntaxError, subprocess.CalledProcessError) as err:
         print(json.dumps({"error": f"the check could not be loaded or run: {err}"}))
         return 3
@@ -334,8 +388,8 @@ def main() -> int:
                       "should": row, "said": "docs/issues.md has no row for the label that the check on what "
                                              f"arrives puts on what is new: {row}"})
 
-    print(json.dumps({"tried": len(TEXTS) + len(tried_events) + len(new_ones()) + len(CHANGES) + 1, "found": found},
-                     indent=2, ensure_ascii=False))
+    tried = len(TEXTS) + len(tried_events) + len(new_ones()) + len(CHANGES) + len(PERSONAL) + 1
+    print(json.dumps({"tried": tried, "found": found}, indent=2, ensure_ascii=False))
     if args.github:
         for item in found:
             said = item.get("said") or f"The check on what arrives read {item['tried']} wrongly."

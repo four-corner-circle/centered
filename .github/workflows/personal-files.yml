@@ -55,9 +55,12 @@ jobs:
 
           Nothing is wrong with your instance. To put this right:
 
-          1. Remove those files from your branch, and send the change again.
-          2. If the files hold anything private, delete the branch as well,
-             and the fork if it has nothing else in it. A fork of a public
+          1. If the files hold nothing private, remove them from your
+             branch, and send the change again. They are still in its
+             history, so a person here looks at them and decides.
+          2. If they hold anything private, make the change again without
+             them, on a new branch. Then delete the old branch, and the
+             fork if it has nothing else in it. A fork of a public
              repository is public, and removing a file in a later commit
              does not remove it from the history.
           3. If something private was public even briefly, tell us in the

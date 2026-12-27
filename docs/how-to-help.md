@@ -188,11 +188,13 @@ Centered is in pre-release, so how this works may still change. Today:
   anything from your records, or a skill of your own as it is in your
   instance: one you offer this way goes in under its name without `-user`,
   as a published kind. Every pull request is checked for files that belong
-  only in a personal instance, and is refused if it holds any. Opening
-  one says you agree to the
+  only in a personal instance, and is refused while it holds any. One that
+  a later commit takes out is still in the history, so a person looks at
+  it before anything is merged. You can run the same check yourself, before
+  you commit: `python3 scripts/check_personal_files.py`. Opening a pull
+  request says you agree to the
   [contributor agreement](contributor-agreement.md), and the page you
-  fill in reminds you of that. You can run
-  the same check first: `python3 scripts/check_personal_files.py`.
+  fill in reminds you of that.
   When something in your files looks like an email address, a phone or
   account number or a street address, a person reads it before anything
   else. [`docs/skills.md`](skills.md#test-prompts) says which invented

@@ -28,6 +28,13 @@ git tracks and reports anything that belongs only in a personal instance:
     called by its name: anything under .claude/commands/centered/ or
     .agents/skills/.
 
+For a pull request it also looks at what each commit brought. Every commit
+of a change goes into this repository's history with it, and the history is
+public, so a file that a later commit takes out again is there for good.
+What becomes of such a change is for a maintainer to decide, as
+docs/issues.md says. A file that is still there is judged as it stands now:
+a sample that was given its mark later is a sample.
+
     check_personal_files.py              check the repository this file is in
     check_personal_files.py --root DIR   check the repository at DIR
     check_personal_files.py --github     also print GitHub's error lines
@@ -36,8 +43,9 @@ git tracks and reports anything that belongs only in a personal instance:
                                          files is put in a folder, where
                                          something could run it
 
-It prints one JSON object. It names each file and why it was found, and
-never prints what a file contains.
+It prints one JSON object. It names each file and why it was found, with the
+commit that brought it when a later one takes it out, and never prints what
+a file contains.
 
 Exit codes:
     0  nothing personal was found
@@ -153,19 +161,31 @@ def check_repository(root: Path) -> list[dict]:
 
 
 def check_change(root: Path, number: int) -> list[dict]:
-    """The same for a pull request, from where the repository at `root` was cloned. Git fetches it into a
-    bare repository, which has no folder of files, and which is gone again when this is done."""
+    """The same for a pull request, from where the repository at `root` was cloned: what it holds as it stands,
+    and what one of its commits brought and a later one takes out. Git fetches it into a bare repository, which
+    has no folder of files, and which is gone again when this is done."""
     source = git(root, "remote", "get-url", "origin").decode("utf-8").strip()
     with tempfile.TemporaryDirectory() as folder:
         bare = Path(folder)
 
-        def text(path: str) -> str:
-            said = git(bare, "cat-file", "blob", f"FETCH_HEAD:{path}", check=False)
-            return said.decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")  # as read() gives it
+        def look(paths: list[str], commit: str) -> list[dict]:
+            def text(path: str) -> str:
+                said = git(bare, "cat-file", "blob", f"{commit}:{path}", check=False)
+                return said.decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")  # as read() gives it
+            return check(paths, text)
 
         git(bare, "init", "--quiet", "--bare")
-        git(bare, "fetch", "--quiet", "--depth=1", source, f"refs/pull/{number}/head")
-        return check(names(git(bare, "ls-tree", "-r", "-z", "--name-only", "FETCH_HEAD")), text)
+        git(bare, "fetch", "--quiet", source, "refs/heads/main:refs/heads/main",
+            f"refs/pull/{number}/head:refs/heads/change")
+        now = names(git(bare, "ls-tree", "-r", "-z", "--name-only", "change"))
+        found, seen = look(now, "change"), set(now)
+        for commit in git(bare, "rev-list", "change", "--not", "main").decode("ascii").split():
+            brought = names(git(bare, "diff-tree", "--root", "-c", "-r", "-z", "--no-commit-id", "--name-only",
+                                "--no-renames", "--diff-filter=d", commit))
+            gone = look([path for path in brought if path not in seen], commit)
+            found += [{**item, "commit": commit[:10]} for item in gone]
+            seen.update(item["path"] for item in gone)
+        return found
 
 
 def main() -> int:
@@ -187,8 +207,15 @@ def main() -> int:
     print(json.dumps({"found": found}, indent=2))
     if args.github:
         for item in found:
-            print(f"::error file={item['path']}::This looks like {item['why']}. "
-                  "It belongs only in a private instance and cannot be accepted here.")
+            path = item["path"].encode("utf-8", "replace").decode("utf-8")
+            for sign in "%\r\n:,":  # GitHub would read these as part of its own line
+                path = path.replace(sign, f"%{ord(sign):02X}")
+            if "commit" in item:
+                print(f"::warning file={path}::This looks like {item['why']}. Commit {item['commit']} brought it, and a "
+                      "later one takes it out. It is still in the history, so a person decides what becomes of this.")
+            else:
+                print(f"::error file={path}::This looks like {item['why']}. "
+                      "It belongs only in a private instance and cannot be accepted here.")
     return 1 if found else 0
 
 
