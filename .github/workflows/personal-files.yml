@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   check:
-    name: Nothing from a personal copy
+    name: Nothing from a personal instance
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
