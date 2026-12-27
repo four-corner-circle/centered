@@ -119,15 +119,19 @@ COMMENT = (
 OFFER_ID = re.compile(r"sha256:[0-9a-f]{64}")  # the id of an offered skill, written by an instance
 
 
+def details(text: str | None) -> dict[str, list[str]]:
+    """What looks like a private detail in a text, kind by kind."""
+    text = OFFER_ID.sub(" ", text or "")
+    return {
+        "email": [m for m in private_check.EMAIL.findall(SSH_REMOTE.sub(" ", text)) if not OURS.search(m)],
+        "number": private_check.NUMBER.findall(ISO_DATE.sub(" ", text)),
+        "address": STREET.findall(text),
+    }
+
+
 def kinds(text: str | None) -> dict[str, int]:
     """Which kinds of private detail a text seems to hold, and how many of each."""
-    text = OFFER_ID.sub(" ", text or "")
-    found = {
-        "email": len([m for m in private_check.EMAIL.findall(SSH_REMOTE.sub(" ", text)) if not OURS.search(m)]),
-        "number": len(private_check.NUMBER.findall(ISO_DATE.sub(" ", text))),
-        "address": len(STREET.findall(text)),
-    }
-    return {kind: count for kind, count in found.items() if count}
+    return {kind: len(found) for kind, found in details(text).items() if found}
 
 
 def keepers() -> set[str]:

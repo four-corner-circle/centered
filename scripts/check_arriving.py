@@ -5,13 +5,16 @@
 #
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
-"""Try the check on what arrives, scripts/check_issue.py, on made-up texts.
+"""Try the check on what arrives, scripts/check_issue.py, on made-up texts,
+and the look through a pull request's files, scripts/check_private_details.py,
+on made-up changes.
 
-That check reads every issue, comment and pull request description as it
+The check reads every issue, comment and pull request description as it
 arrives here, and holds back a text that looks like it has a private
-detail in it. It guards what people send, so it is tried here on every
-change, on texts and events made up for the purpose. Nothing is sent
-anywhere, and GitHub is asked nothing.
+detail in it. The look says which file of a pull request a person should
+read first, for the same reason. They guard what people send, so they are
+tried here on every change, on texts, events and changes made up for the
+purpose. Nothing is sent anywhere, and GitHub is asked nothing.
 
 What is tried:
 
@@ -37,21 +40,26 @@ What is tried:
 - what arrives from someone else, or from anyone's instance, gets the
   label that says it is new, and what one of the people the owners file
   names opens here does not. The table of labels in docs/issues.md has
-  a row for that label, so the page and the check name it alike.
+  a row for that label, so the page and the check name it alike;
+- a file of a pull request with one of the three in it is named, also when
+  a later commit takes it out again, and what it says is not repeated. An
+  address or a number that is kept for examples is passed, and so is one
+  that is on main already.
 
     check_arriving.py            try them
     check_arriving.py --github   also print GitHub's error lines
 
-Prints one JSON object with a "found" list: what was tried, what the check
-made of it, and what it should have made of it. The made-up addresses are
-at example.org, a name kept for examples, which belongs to nobody. The
-people are made up too: for the trial the check is given an owners file
-of its own, so it does not matter who looks after Centered.
+Prints one JSON object with a "found" list: what was tried, what was made
+of it, and what should have been made of it. The made-up addresses are
+at example.org, a name kept for examples, which belongs to nobody, or at
+one that cannot be. The people are made up too: for the trial the check
+is given an owners file of its own, so it does not matter who looks after
+Centered.
 
 Exit codes:
-    0  every text and event was read as it should be
+    0  every text, event and change was read as it should be
     1  one was not; "found" lists which
-    3  the check could not be loaded
+    3  the check, or the look, could not be loaded or run
 """
 
 from __future__ import annotations
@@ -59,6 +67,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -218,20 +227,74 @@ def new_ones() -> tuple:
     )
 
 
+# What the look should say of a change: (what is tried, the files each of its commits writes, what each file it
+# names seems to hold). The details can belong to nobody, and look as if they could.
+PAGE, SAMPLE = "docs/a-page.md", "records-sample/personhood/people/sam.md"
+CHANGES = (
+    ("a sample record with a long number in it", [{SAMPLE: "Call 0000 0000."}], {SAMPLE: "a phone or account number"}),
+    ("a page with a street address in it", [{PAGE: "Sent to 7 Nowhere Lane."}], {PAGE: "a street address"}),
+    ("a page with an email address in it", [{PAGE: "Ask sam@example.nowhere."}], {PAGE: "an email address"}),
+    ("a street address that the next commit takes out again",
+     [{PAGE: "Sent to 7 Nowhere Lane."}, {PAGE: "Sent."}],
+     {PAGE: "a street address, in an earlier commit of this change"}),
+    ("a street address that the next commit leaves in", [{PAGE: "Sent to 7 Nowhere Lane."}, {SAMPLE: "Sent."}],
+     {PAGE: "a street address"}),
+    ("a change with nothing private in it", [{PAGE: "In summer the list sorts wrong."}], {}),
+    ("an address and a number that are kept for examples", [{PAGE: "sam.rivera@example.org, 020 7946 0958"}], {}),
+    ("a street address that is on main already", [{PAGE: "It was sent to 12 Harbour Lane."}], {}),
+)
+
+
+def changes(look) -> list[dict]:
+    """Which of CHANGES the look reads wrongly, each made a pull request of a made-up repository."""
+    found = []
+    with tempfile.TemporaryDirectory() as folder:
+        def git(*args: str) -> None:
+            subprocess.run(["git", "-C", folder, "-c", "user.name=Trial", "-c", "user.email=trial@example.org",
+                            "-c", "commit.gpgsign=false", *args], capture_output=True, check=True)
+
+        def commit(files: dict[str, str]) -> None:
+            for name, text in files.items():
+                Path(folder, name).parent.mkdir(parents=True, exist_ok=True)
+                Path(folder, name).write_text(text + "\n", encoding="utf-8")
+            git("add", "--all")
+            git("commit", "--quiet", "-m", "Write it down")
+
+        git("init", "--quiet")
+        commit({"README.md": "It was sent to 12 Harbour Lane."})
+        git("branch", "-M", "main")
+        for number, (tried, commits, should) in enumerate(CHANGES, 1):
+            git("checkout", "--quiet", "-B", "change", "main")
+            for files in commits:
+                commit(files)
+            git("update-ref", f"refs/pull/{number}/head", "HEAD")
+            made = look(folder, number)
+            named = [{"path": path, "why": f"something that looks like {why}"} for path, why in should.items()]
+            if made != named:
+                found.append({"tried": tried, "made": made, "should": named, "file": "scripts/check_private_details.py",
+                              "said": f"The look through a pull request's files read {tried} wrongly."})
+    return found
+
+
+def load(path: Path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Try the check on what arrives on made-up texts and events.")
     parser.add_argument("--check", type=Path, default=HERE / "check_issue.py", help="the check to try")
     parser.add_argument("--github", action="store_true")
     args = parser.parse_args()
     try:
-        spec = importlib.util.spec_from_file_location("check_issue", args.check)
-        check_issue = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(check_issue)
-    except (OSError, AttributeError, ImportError, SyntaxError) as err:
-        print(json.dumps({"error": f"the check could not be loaded: {err}"}))
+        check_issue = load(args.check)
+        found = changes(load(HERE / "check_private_details.py").look)
+    except (OSError, AttributeError, ImportError, SyntaxError, subprocess.CalledProcessError) as err:
+        print(json.dumps({"error": f"the check could not be loaded or run: {err}"}))
         return 3
 
-    found = []
     for tried, text, should in TEXTS:
         made = check_issue.kinds(text)
         if made != should:
@@ -271,12 +334,12 @@ def main() -> int:
                       "should": row, "said": "docs/issues.md has no row for the label that the check on what "
                                              f"arrives puts on what is new: {row}"})
 
-    print(json.dumps({"tried": len(TEXTS) + len(tried_events) + len(new_ones()) + 1, "found": found},
+    print(json.dumps({"tried": len(TEXTS) + len(tried_events) + len(new_ones()) + len(CHANGES) + 1, "found": found},
                      indent=2, ensure_ascii=False))
     if args.github:
         for item in found:
             said = item.get("said") or f"The check on what arrives read {item['tried']} wrongly."
-            print(f"::error file=scripts/check_issue.py::{said}")
+            print(f"::error file={item.get('file', 'scripts/check_issue.py')}::{said}")
     return 1 if found else 0
 
 
