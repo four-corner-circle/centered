@@ -32,8 +32,11 @@ Run by its path, from anywhere inside a set-up personal instance.
                                    its offer and whether Centered has moved on since
     skill_sync.py moved NAME VERSION
                                    the one-time move that version of a skill asks for
-                                   is made: it is no longer waiting
+                                   is made: it is no longer waiting, and never
+                                   asked for again
     skill_sync.py moved OFFER|NAME the same for the move of an offer that was taken in
+    skill_sync.py reminded         the person was told what "remind" was printed for:
+                                   it is not printed again for a good while
     skill_sync.py offer NAME [--why TEXT]
                                    write what such a copy changes to reports/drafts/
     skill_sync.py commands         write the commands that call each skill by its
@@ -50,9 +53,10 @@ skill's version and fingerprint, a core or method skill it has newly published
 wanted, or when it is published under the name a skill of the person's own was
 offered as, so that theirs is put away or kept in step with it), one it no
 longer carries ("withdrawn", taken off the list), and the plugin's version
-when it gives one ("plugin_updated"). Nothing is fetched for that, so it does
-so whatever settings.md says of updates. "remove" and "add" change only the
-list. A skill the person had removed stays off it: "remove" notes its name
+when it gives one ("plugin_updated"). Nothing is fetched for that. Where only
+a skill's tests have changed, its version is the same and it is not listed: its
+fingerprint is written down with the next change to the list. "remove" and
+"add" change only the list. A skill the person had removed stays off it: "remove" notes its name
 under "removed" in manifest.json, and it stays away until "add" brings it
 back. A published skill whose name a folder under skills/ in the instance already
 has, most often a skill of the person's own, is not put on the list: that
@@ -61,6 +65,16 @@ Some apps leave the SKILL.md of an interest or shared skill out of the plugin
 they install; the plugin carries the same page in when-wanted/ for them, and
 "add" says under "read" which of the two is there. Where neither is, it
 refuses, and says so in one line.
+
+An instance may be used from several apps, each with a plugin of its own, and one
+of them may be behind. Where the list has a later version of some skill than the
+plugin here carries, and an earlier version of none, the plugin here is the one
+behind: "update" then changes nothing at all, and lists those skills under
+"older_here". Otherwise each app would undo what the other had noted.
+An app may also never bring an update. "update" notes in manifest.json the day
+on which what the plugin carries last changed. When that is REMIND_AFTER days
+ago, or the plugin here is behind, "update" prints "remind", so that the person
+can be told, unless "reminded" was run in the last REMIND_AGAIN days.
 
 A manifest.json that names no plugin is from an instance that held Centered's
 skills itself, which is no longer kept current: every action refuses it, and
@@ -91,9 +105,8 @@ exactly as it is.
     copy is listed under "copies_clashed" with the files concerned.
   - If the published skill as it was when the copy was last in step cannot
     be found, the copy is left as it is and listed under "copies_left". It
-    is looked for in the instance's history, then in the plugin's, then, unless
-    a line in settings.md turns updates off, in the history of
-    four-corner-circle/centered, which is fetched for it. A "sources" line
+    is looked for in the instance's history, then in the plugin's, then in
+    the history of four-corner-circle/centered, which is fetched for it. A "sources" line
     in settings.md names another place in its stead, and is there for
     testing: "owner/name" on GitHub, or a path to a local checkout (a
     relative path starts at the top of the instance).
@@ -137,7 +150,8 @@ after many updates misses none in between. So does "add" for a skill that was
 on the list before: the history of manifest.json has the version it had then.
 "check", "update", "own" and "add" print each move until "moved" is run for
 it, in the order to make them: those for an offer first, then the others from
-the one published first, by the day its page gives. A move is kept and not
+the one published first, by the day its page gives. One that was made is noted
+under "moved" in manifest.json, and never asked for again. A move is kept and not
 printed while its skill is off the list, and while the plugin here is older
 than the one that brought it. The script does not make a move.
 Each file is what Centered's repository turns into a pull request once
@@ -180,8 +194,7 @@ and it is not written.
 The script changes only manifest.json, the person's own skills under
 skills/, reports/drafts/, the commands and those two pages. It never touches records/, and the
 only user skills it changes or removes are the copies described above. It
-makes no commits. "check" changes nothing at all. When a line in settings.md
-turns updates off, nothing is fetched by any action.
+makes no commits. "check" changes nothing at all.
 
 One JSON object is printed to standard output. Messages go to standard error.
 
@@ -200,6 +213,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import datetime
 import difflib
 import hashlib
 import json
@@ -212,6 +226,8 @@ import tempfile
 from pathlib import Path
 
 DEFAULT_SOURCES = ["four-corner-circle/centered"]
+REMIND_AFTER = 70  # days without any change in what the plugin carries
+REMIND_AGAIN = 84  # days before the person is told once more that updates do not come
 PUBLISHED_TYPES = {"core", "method", "interest", "shared"}
 # The kinds of the plugin's skills that the app does not list, and that join
 # the person's list only when they are wanted ("add").
@@ -741,15 +757,32 @@ def news(copy: Path, settings: dict) -> str:
     return "open" if done.returncode == 0 and done.stdout.strip() else "quiet"
 
 
+def today_there(settings: dict) -> datetime.date:
+    """Today where the person is, by the time zone on their settings page."""
+    try:
+        import zoneinfo
+        return datetime.datetime.now(zoneinfo.ZoneInfo(settings["time_zone"])).date()
+    except (ImportError, KeyError, ValueError, OSError):
+        return datetime.date.today()  # no time zone kept
+
+
+def days_since(day: object, today: datetime.date) -> int | None:
+    """How many days ago a day kept in manifest.json was, or None where there is none."""
+    try:
+        return (today - datetime.date.fromisoformat(str(day))).days
+    except ValueError:
+        return None
+
+
 def noted_after(copy: Path, folder: str, name: str, now: str | None) -> bool:
-    """Beside a plugin: whether manifest.json noted another fingerprint for the
+    """Beside a plugin: whether manifest.json noted another version of the
     published skill `name` after the last commit that changed `folder`."""
     def git(*args: str) -> str:
         done = subprocess.run(["git", *args], cwd=copy, capture_output=True, text=True)
         return done.stdout if done.returncode == 0 else ""
     last = git("log", "-1", "--format=%H", "--", folder).strip()
     try:
-        then = {e.get("name"): e.get("digest") for e in json.loads(git("show", f"{last}:./manifest.json")).get("skills", [])
+        then = {e.get("name"): e.get("version") for e in json.loads(git("show", f"{last}:./manifest.json")).get("skills", [])
                 if isinstance(e, dict)} if last else {}
     except (ValueError, AttributeError):
         return False
@@ -775,7 +808,7 @@ def own_skills(copy: Path, installed: dict, available: dict) -> list[dict]:
         if targets:
             item["of" if kind in {"copy", "apart"} else "adds_to"] = targets
         moved = [t for t in targets if t in installed and installed[t].get("type") != "user"
-                 and noted_after(copy, f"skills/{name}", t, installed[t].get("digest"))]
+                 and noted_after(copy, f"skills/{name}", t, installed[t].get("version"))]
         if moved:
             item["changed_since_theirs"] = moved
         mark = entry.get("offered") if isinstance(entry.get("offered"), dict) else None
@@ -936,9 +969,9 @@ class Plugin:
     def find(self, name: str) -> dict | None:
         return self.available().get(name)
 
-    def published(self, name: str, wanted: str, fetch: bool) -> dict[str, bytes] | None:
+    def published(self, name: str, wanted: str) -> dict[str, bytes] | None:
         """A published skill as it was, by its fingerprint: from the plugin's own
-        history when git keeps one, then from its source's, cloned when fetch."""
+        history when git keeps one, then from its source's, which is cloned."""
         if self.histories is None:
             self.histories = [SKILLS.parent]
             for source in self.history_names:
@@ -946,7 +979,7 @@ class Plugin:
                 local = local if local.is_absolute() else self.copy / local
                 if local.is_dir():
                     self.histories.append(local)
-                elif fetch:
+                else:
                     target = self.temp / (short_name(source) + "-history")
                     done = subprocess.run(
                         ["git", "clone", "--quiet", "--bare", f"https://github.com/{source}.git", str(target)],
@@ -1307,7 +1340,7 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("action", choices=["list", "check", "update", "add", "remove", "copy", "drop", "offer", "own", "moved",
-                                           "commands"])
+                                           "reminded", "commands"])
     parser.add_argument("names", nargs="*", help="skill names, where the action takes them")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")
     parser.add_argument("--again", action="store_true",
@@ -1328,6 +1361,9 @@ def main() -> int:
     if args.action == "commands" and args.names:
         say("commands takes no skill names: it writes the commands for every skill on the list.")
         return 2
+    if args.action == "reminded" and args.names:
+        say("reminded takes no skill names.")
+        return 2
 
     copy = find_copy(args.copy.resolve())
     if copy is None:
@@ -1342,14 +1378,35 @@ def main() -> int:
     if args.action == "commands":
         print(json.dumps({"commands": what_changed(write_commands(copy, manifest))}, indent=2, ensure_ascii=False))
         return 0
-    updates_on = settings.get("updates", "on") == "on"
+    today = today_there(settings)
+    if args.action == "reminded":  # only the day is noted, so an app that is behind changes nothing else
+        manifest["plugin"]["reminded"] = today.isoformat()
+        write_json(copy / "manifest.json", manifest)
+        print(json.dumps({"reminded": today.isoformat()}, indent=2))
+        return 0
     installed = {entry["name"]: entry for entry in manifest.get("skills", [])}
     # Published skills the person asked to have removed. An update does not bring one back.
     removed = {name for name in manifest.get("removed", []) if isinstance(name, str)}
     # The plugin carries the published skills: the instance holds none of them.
     sources = Plugin(copy, settings, str(manifest["plugin"].get("source") or DEFAULT_SOURCES[0]))
-    result: dict = {"updates": "on" if updates_on else "off"}
+    result: dict = {}
     code = 0
+    older_here, tests_changed = [], False
+    if (SKILLS / "catalog.json").is_file():
+        carried_now = {name: carried for name, carried in sources.available().items()
+                       if name in installed and installed[name]["type"] in PUBLISHED_TYPES}
+        earlier, later = ([name for name, carried in sorted(carried_now.items())
+                           if version_key(low[name]["version"]) < version_key(high[name]["version"])]
+                          for low, high in ((carried_now, installed), (installed, carried_now)))
+        if earlier and not later:  # another app this instance is used from has a later Centered
+            older_here = earlier
+        else:
+            for name, carried in carried_now.items():
+                if (carried["version"] == installed[name]["version"]
+                        and carried.get("digest") != installed[name].get("digest")):
+                    # Only its tests changed: noted here, and written down with the next change to the list.
+                    installed[name]["digest"] = carried.get("digest")
+                    tests_changed = True
     commands: dict[str, list[str]] = {}
 
     def keep_commands() -> None:
@@ -1375,13 +1432,15 @@ def main() -> int:
         """A published skill as it was, by its fingerprint."""
         found = published_before(copy, name, wanted)
         if found is None:
-            found = sources.published(name, wanted, fetch=updates_on)
+            found = sources.published(name, wanted)
         return found
 
     def note(asked: list[dict]) -> None:
-        """Note one-time moves that versions ask for, beside those that wait already."""
-        waiting = manifest.get("moves", [])
-        if new := [move for move in asked if move not in waiting]:
+        """Note one-time moves that versions ask for, beside those that wait already.
+        One that was made here once is never asked for again."""
+        waiting, made_before = manifest.get("moves", []), manifest.get("moved", [])
+        if new := [move for move in asked if move not in waiting
+                   and {"skill": move["skill"], "version": move["version"]} not in made_before]:
             manifest["moves"] = waiting + new
 
     def save_manifest() -> None:
@@ -1446,6 +1505,9 @@ def main() -> int:
                           "a change to it can be described and offered, never run from a copy")
             elif own in installed or (copy / "skills" / own).exists():
                 reason = f"a skill named {own} is already here, and it is not a copy of {name}"
+            elif name in older_here:
+                reason = ("Centered as this app has it is older than what this instance was last used with; "
+                          "bring it up to date in the app first")
             elif not here.is_dir() or digest(here) != entry.get("digest"):
                 reason = "the plugin carries another version than manifest.json notes; run update first"
             else:
@@ -1639,6 +1701,10 @@ def main() -> int:
                 code = 5
             else:
                 result["moved"] = [m for m in moves if m not in left_over]
+                once = [{"skill": m["skill"], "version": m["version"]} for m in result["moved"] if m.get("version")]
+                if once:
+                    before = [m for m in manifest.get("moved", []) if m not in once]
+                    manifest["moved"] = sorted(before + once, key=lambda m: (m["skill"], version_key(m["version"])))
                 if left_over:
                     manifest["moves"] = left_over
                 else:
@@ -1683,6 +1749,11 @@ def main() -> int:
         elif sources.catalog() is None:  # check, update
             say("The plugin's catalog could not be read. Nothing was changed.")
             code = 3
+
+        elif older_here:  # check, update: the plugin here is behind, so the list and their copies stay
+            result["updated" if args.action == "update" else "newer_available"] = []
+            result["withdrawn"] = []
+            result["older_here"] = older_here
 
         else:  # check, update
             apply = args.action == "update"
@@ -1854,6 +1925,8 @@ def main() -> int:
                     else:
                         in_step.append(change)
 
+            if apply and (updated or added or withdrawn or plugin_change):
+                manifest["plugin"]["since"] = today.isoformat()
             if updated or dropped or added or settled:
                 save_manifest()
             if apply:
@@ -1874,7 +1947,9 @@ def main() -> int:
                 result["copies_behind"] = behind
             if apply and refused:
                 result["refused"] = refused
-        if args.action == "update" and code in (0, 3):
+        if older_here:
+            pass  # the commands stay as the later one wrote them
+        elif args.action == "update" and code in (0, 3):
             keep_commands()  # also where nothing else changed: an instance made before commands were written
         elif args.action == "check" and code in (0, 3):
             out_of_step = what_changed(write_commands(copy, manifest, change=False))
@@ -1897,6 +1972,14 @@ def main() -> int:
             result["moves"] = moves  # one-time moves still to make; skill-updates says how
     if args.action in {"check", "update", "own"}:
         result["news"] = news(copy, settings)
+    if args.action == "update" and code == 0 and not args.names:
+        told = days_since(manifest["plugin"].get("reminded"), today)
+        since = manifest["plugin"].get("since") or (manifest.get("accepted") or {}).get("on")
+        if told is None or told >= REMIND_AGAIN:
+            if older_here:
+                result["remind"] = {"why": "older_here"}
+            elif not tests_changed and (days_since(since, today) or 0) >= REMIND_AFTER:
+                result["remind"] = {"why": "unchanged", "since": since}
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return code
 

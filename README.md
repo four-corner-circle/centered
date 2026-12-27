@@ -130,7 +130,8 @@ says more.
    Then type `/plugin`, open **Marketplaces**, choose
    **four-corner-circle** and turn on auto-update, so that Centered's
    updates arrive by themselves: Claude Code leaves that off for a
-   marketplace like this one until you turn it on. Other apps that take
+   marketplace like this one until you turn it on. If you use Centered
+   in more than one app, do this in each. Other apps that take
    plugins have their own way to add one from a GitHub repository and
    keep it up to date, and your assistant can tell you how in yours.
 2. **Open a folder with your assistant:** an empty one, or a private

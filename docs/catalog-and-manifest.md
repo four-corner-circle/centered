@@ -112,7 +112,7 @@ and of a skill published since it last looked.
 |---|---|
 | `manifest_version` | The version of this file format. |
 | `accepted` | The page of terms the person accepted, `page`, and the day they accepted it, `on`. An instance set up before acceptance was asked for has none until they accept. |
-| `plugin` | What carries the published skills: its `name`, its `version` when it gives one, and `source`, the repository it is published from. A clone of Centered's repository is named the same way, with no version. Where it is kept on a computer is not recorded: that differs from one computer to the next, and each script finds the others from its own folder. |
+| `plugin` | What carries the published skills: its `name`, its `version` when it gives one, and `source`, the repository it is published from. A clone of Centered's repository is named the same way, with no version. Where it is kept on a computer is not recorded: that differs from one computer to the next, and each script finds the others from its own folder. `since` is the day on which what it carries last changed, as an update saw it, and `reminded` the day the person was last told that updates may not be reaching their app. |
 | `skills` | One entry per skill in use, sorted by name. |
 | `name`, `type`, `version` | As in the catalog. |
 | `source` | The repository the skill comes from, or `local` for a user skill. |
@@ -121,6 +121,7 @@ and of a skill published since it last looked.
 | `apart_from` | Only in a user skill that was written apart from a published skill and is used in its place, as an earlier update noted in some instances: that published skill's name. It is never kept in step with that skill, and never dropped by itself. |
 | `offered` | Only in a user skill that was offered to Centered: the id of the offer, the fingerprint of the skill as it was then, and for a whole skill the name it was offered under. Dropped when the person changes the skill afterwards. |
 | `moves` | One-time moves still to make. One that a version of a skill asks of every instance already in use has the published `skill`, its `version` and `read`, the page in that skill that says how (`references/moves/VERSION.md`). One for an offer Centered took in, whose skill of the person's own was put away, has the `offer` id, the published `skill`, `from`, the person's skill it came from, `read` (`references/moves/ID.md`) when there is such a page, and `offered_at`, the commit in which the instance made the offer: its skill as offered is its folder there. Taken off by `skill_sync.py moved` once the move is made. |
+| `moved` | One-time moves of versions that were made here, each with the published `skill` and its `version`, so that none is asked for twice. Left out when there are none. |
 | `removed` | Names of published skills the person asked to have removed. An update does not bring one back. Left out when empty. |
 
 The published repository has no manifest. One is created when a personal
@@ -145,6 +146,9 @@ instance is set up.
   there. Some apps leave the `SKILL.md` of a skill they do not list out
   of the plugin they install, so the plugin carries the page of each of
   those skills in `when-wanted/` as well.
+- An instance may be used from several apps, and one of them may carry an
+  earlier Centered than the others. That app leaves the list as it is, so
+  the versions listed are always those of the latest one.
 - A published skill that is named under `removed` is not used. One that
   Centered no longer carries is taken off the list.
 - An instance keeps no catalog of its own. It goes by the one in Centered's

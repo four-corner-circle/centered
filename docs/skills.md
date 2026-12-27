@@ -414,6 +414,9 @@ Each skill has its own version, following [Semantic Versioning](https://semver.o
 | Minor | The skill gains something new and everything that worked before still works. |
 | Patch | Wording, fixes and clarifications that leave behaviour the same. |
 
+A version only ever goes up. An instance used from two apps tells by it
+which of them is behind, so a change that is taken back is a new version too.
+
 Skills start at `0.1.0`. Any change to a skill's files raises its version in
 the same commit.
 
