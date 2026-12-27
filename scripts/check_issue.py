@@ -18,7 +18,7 @@ searched, and never run or obeyed.
 What it looks for in a title and a body, with the same patterns an instance
 uses before it sends anything (skills/privacy-guard/scripts/private_check.py):
 
-    email      an email address, other than Four-Corner Circle's own. The
+    email      an email address, other than 4C²'s own. The
                SSH address of a git remote is not one: the word git in
                small letters, an at sign and a host, with a path after it.
     number     a run of seven or more digits: a phone, account or identity
@@ -104,13 +104,13 @@ NEW = "new"
 # The people who look after Centered are the ones the owners file names.
 OWNERS = HERE.parent / ".github" / "CODEOWNERS"
 NAMED = re.compile(r"(?<![\w.@/-])@([A-Za-z0-9][A-Za-z0-9-]*)(?![\w/-])")
-NOTICE = ("*This text is held back until a person at Four-Corner Circle has read it. "
+NOTICE = ("*This text is held back until a person at 4C² has read it. "
           "Nothing is lost, and nobody is in trouble.*")
 HELD_TITLE = "Held back until it has been read"
 COMMENT = (
     "Thank you for this. Something in it looked like it might be a private detail, such as a phone "
     "number, an email address or a street address, so the text has been taken off the page until a "
-    "person at Four-Corner Circle has read it. Nothing is lost. If it was a mistake, they will put it "
+    "person at 4C² has read it. Nothing is lost. If it was a mistake, they will put it "
     "back as it was. If it was private, they will remove it for good and tell you what was taken out. "
     "You do not need to do anything, and please do not post it again."
 )

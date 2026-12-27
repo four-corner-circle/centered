@@ -3,7 +3,7 @@ name: outbox
 description: Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.3"
+  version: "0.6.4"
   centered-type: core
 ---
 
@@ -94,7 +94,7 @@ below. With it, say in a few plain sentences what agreeing means:
 
 - it is their own work, or work they have the right to send;
 - it is given freely, and nobody is paid for it;
-- Four-Corner Circle may license Centered commercially as well as
+- 4C² may license Centered commercially as well as
   openly, and that can include what they send;
 - it is asked once and covers what they send later, until they take it
   back. `docs/contributor-agreement.md` has all of it.
@@ -259,7 +259,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.6.3
+Skill: outbox 0.6.4
 
 <their full name>, assisted by <your name>
 ```
@@ -327,7 +327,7 @@ say in a sentence that you did. Then wait.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.6.3
+   Skill: outbox 0.6.4
 
    <their full name>, assisted by <your name>
    ```

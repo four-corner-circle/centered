@@ -15,7 +15,7 @@ program that answers there, so that anyone can check what it does.
 - **They do not stay.** The job has each report deleted once it is added to
   the totals of its month. One that no job asked for is gone within 30 days.
 
-What makes the names in a report the names of Centered's skills, and never
+What makes the names in a report the names of 4C² Centered's skills, and never
 anyone's own, comes before this: your assistant makes it with
 [`usage_report.py`](../skills/improvement-reports/scripts/usage_report.py),
 which knows only the skills Centered publishes. The job adds the reports up
@@ -55,7 +55,7 @@ const GITHUB = "https://token.actions.githubusercontent.com"
 const OUR_JOB = {
   iss: GITHUB,
   aud: "https://fourcornercircle.com/usage-report",
-  repository_owner_id: "366112120", // Four-Corner Circle
+  repository_owner_id: "366112120", // 4C²
   repository_visibility: "private",
   ref: "refs/heads/main",
 }
@@ -177,6 +177,6 @@ export const onRequest = () => Response.redirect(PAGE, 302)
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

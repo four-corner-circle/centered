@@ -5,7 +5,7 @@ page adds what is particular to shared skills.
 
 ## What a shared skill is
 
-A shared skill connects Centered to a tool the person already uses. Its
+A shared skill connects 4C² Centered to a tool the person already uses. Its
 skills have `centered-type: shared`. The first two are
 [`obsidian`](../skills/obsidian/SKILL.md), for writing in, and
 [`quartz`](../skills/quartz/SKILL.md), for a site. Others are still
@@ -137,7 +137,7 @@ records.
 A preference is the person's own way, and is never offered. Their own
 skill for a tool nobody has written a shared skill for, built from the
 general one, can be offered to others: it arrives without anything
-private in it, and a person at Four-Corner Circle decides whether it is
+private in it, and a person at 4C² decides whether it is
 included.
 
 ## Private data
@@ -160,6 +160,6 @@ data only.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

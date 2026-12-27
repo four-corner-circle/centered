@@ -1,4 +1,4 @@
-# How Centered works
+# How 4C² Centered works
 
 This page is for anyone who wants the whole design: a developer, someone
 building a skill, or someone curious about what their assistant is
@@ -33,11 +33,12 @@ Four choices shape everything else:
 
 ## The method
 
-Centered is how a person applies the Four-Corner Circle method, 4C²
-(typed 4CC), a practice that puts neurodivergent people first. The method
-is described in full at [fourcornercircle.com](https://fourcornercircle.com),
-and [The 4C² method](the-method.md) sums it up for the person using
-Centered. Centered holds only what its skills need of it, in three places:
+Centered is how a person applies The 4C² Method, a practice that puts
+neurodivergent people first. 4C², typed 4CC when that is easier, is the
+group that makes the method and Centered. The method is described in full
+at [fourcornercircle.com](https://fourcornercircle.com), and [The 4C²
+Method](the-method.md) sums it up for the person using Centered. Centered
+holds only what its skills need of it, in three places:
 
 - **[`AGENTS.md`](../AGENTS.md)**, read at the start of every
   conversation, gives the method's name and the few points that never
@@ -53,7 +54,7 @@ Centered. Centered holds only what its skills need of it, in three places:
   the right words, and method skills, a kind of their own, hold its
   practice. See [Skills](#skills).
 
-`scripts/check_words.py` makes sure the name is always written right, and
+`scripts/check_words.py` makes sure the names are always written right, and
 `scripts/build_catalog.py` that every page `AGENTS.md` names is there.
 
 ## What is in this repository
@@ -87,7 +88,7 @@ higher in this list is used:
 | 1 | User | Skills that exist only in a person's own instance | The person |
 | 2 | Shared | Connections to the tools people already use, from apps to paper notebooks | This repository |
 | 3 | Interest | Areas of life that matter to some people and not others | This repository |
-| 4 | Method | The practice of the Four-Corner Circle method. Every instance has them, quiet until called on | This repository, written by Four-Corner Circle |
+| 4 | Method | The practice of The 4C² Method. Every instance has them, quiet until called on | This repository, written by 4C² |
 | 5 | Core | What every instance needs: keeping the system running, and the people in a person's life | This repository |
 | 6 | Native | What the assistant can already do by itself | The platform |
 
@@ -255,6 +256,6 @@ One release can take in several offers.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

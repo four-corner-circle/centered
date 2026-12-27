@@ -1,6 +1,6 @@
 # Sample records
 
-Everything in this folder is invented. It comes with Centered so that
+Everything in this folder is invented. It comes with 4C² Centered so that
 you can try things out before any of it is about you: ask who Dee is,
 what is still open with her, how the last family dinner left you, or
 what is pulling at you.
@@ -20,6 +20,6 @@ Centered's, so nothing private can be committed here by mistake.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

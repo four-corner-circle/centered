@@ -3,19 +3,18 @@
   <img width="80" height="80" src="docs/images/4cc-logo-black-512.png" alt="4C²">
 </picture>
 
-# Centered
+# 4C² Centered
 
 Executive-function support for neurodivergent people. You talk to an AI
 assistant the way you would jot a note, and it remembers the tasks,
 people, plans and interests, privately, in files that stay yours. You
 don't have to hold it all in your head.
 
-It is the reference implementation of the Four-Corner Circle System, the
-support a person builds for their practice of the Four-Corner Circle
-Method, 4C². Your own instance, with your assistant in it, is a cognitive
-prosthetic for executive function, which you design, fit and refit for
-yourself. Centered was built by a person with AuDHD, developed through
-that lens, and shared so anyone can use it.
+It is the reference implementation of the 4C² System, the support a person
+builds for their practice of The 4C² Method. Your own instance, with your
+assistant in it, is a cognitive prosthetic for executive function, which
+you design, fit and refit for yourself. Centered was built by a person with
+AuDHD, developed through that lens, and shared so anyone can use it.
 
 Centered is in pre-release: things may change, [the terms](docs/at-your-own-risk.md)
 are a first draft, and it is meant for adults deciding for themselves.
@@ -52,7 +51,8 @@ not a promise.
 
 ## The method
 
-Centered is how you put 4C², said "four-see-squared", into practice.
+Centered is how you put The 4C² Method into practice. 4C² is said
+"four-see-squared".
 Your energy, measured in time and attention, goes into four corners:
 Organize, Build, Craft and Recover. The method keeps them in balance,
 with Recover level with the rest, because your energy rises from
@@ -61,7 +61,7 @@ assistant: the First Circle settles you into the day, a circle at any
 time brings you back to center, and the Last Circle closes out the day.
 None of them is ever due, late or missed.
 
-[The 4C² method](docs/the-method.md) explains it in a few minutes, and
+[The 4C² Method](docs/the-method.md) explains it in a few minutes, and
 [fourcornercircle.com](https://fourcornercircle.com) has the method in
 full.
 
@@ -290,7 +290,7 @@ design for anyone who wants the details.
 Code is open source under the Mozilla Public License 2.0. Skill
 instructions and documentation are under Creative Commons BY-NC-SA 4.0:
 free to use, adapt and share with credit, but **not for commercial use
-without permission**. The 4C² logo is Four-Corner Circle's own, and under
+without permission**. The 4C² logo is our own, and under
 neither license.
 
 If you see a commercial opportunity, we would like to hear from you:
@@ -300,6 +300,6 @@ If you see a commercial opportunity, we would like to hear from you:
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](LICENSE.md).

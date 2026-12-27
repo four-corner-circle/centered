@@ -1,6 +1,6 @@
 # Reporting a security fault
 
-Centered keeps private things for people. If you find a way it could
+4C² Centered keeps private things for people. If you find a way it could
 expose them, please tell us privately first.
 
 ## What to report here
@@ -28,7 +28,7 @@ Please do not open a public issue for any of these.
 
 ## What happens then
 
-A person at Four-Corner Circle reads it and writes back. Centered is in
+A person at 4C² reads it and writes back. Centered is in
 pre-release and looked after by a very small group, so we cannot promise
 a time. A fault in one of the skills that keep an instance private is fixed
 before anything else.
@@ -43,6 +43,6 @@ from there.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](LICENSE.md).

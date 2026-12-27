@@ -3,7 +3,7 @@ name: everyday-capture
 description: Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.1"
+  version: "0.6.2"
   centered-type: core
 ---
 
@@ -127,7 +127,7 @@ A fact has one home. The second copy is the one that goes stale.
 
 ## Corners, gains and drains
 
-The person is applying the Four-Corner Circle method. Read its page,
+The person is applying The 4C² Method. Read its page,
 `references/the-method.md` in `plain-text-records`, before this part.
 
 - **Read the corners.** For anything they did, read which corner or

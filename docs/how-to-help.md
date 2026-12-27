@@ -1,7 +1,7 @@
 # How to help
 
 Thank you for wanting to. You do not have to be a developer to help
-with Centered, or to write a skill for it. A skill is a page of plain
+with 4C² Centered, or to write a skill for it. A skill is a page of plain
 instructions, written the way you would explain something to a careful
 friend. Your assistant does most of the work. Your part is knowing what
 you want, noticing what helped, and learning a few words.
@@ -45,7 +45,7 @@ higher in this list is used first.
 | **User** | A skill of your own, in your instance only. Its name ends in `-user`. | How you like your bakes written down |
 | **Shared** | A connection to a tool people already use | A tasks app, a calendar, a paper notebook |
 | **Interest** | An area of life that matters to some people and not others | Houseplants, food, tasks |
-| **Method** | Part of the Four-Corner Circle method, 4C², which Centered puts into practice. Every instance has them, and each stays quiet until you call on it. What goes in them is for Four-Corner Circle to choose | A circle, the First Circle of the day, the Last Circle |
+| **Method** | Part of The 4C² Method, which Centered puts into practice. Every instance has them, and each stays quiet until you call on it. What goes in them is for 4C² to choose | A circle, the First Circle of the day, the Last Circle |
 | **Core** | What every instance needs | Keeping records, the people in your life |
 | **Native** | What your assistant can already do by itself | Search, reminders, reading a picture |
 
@@ -124,7 +124,7 @@ Nothing leaves your instance unless you ask.
 becomes part of the Centered project under
 [Centered's licences](../LICENSE.md). Contributions are given freely,
 as in most open projects: Centered is built for the good of the people
-who use it. To keep it going, Four-Corner Circle may earn money from
+who use it. To keep it going, 4C² may earn money from
 Centered, including from what contributors have sent, and contributing
 does not come with a share of that. You are credited through
 the GitHub repository, where your account's name stays on what you sent.
@@ -200,7 +200,7 @@ Centered is in pre-release, so how this works may still change. Today:
   else. [`docs/skills.md`](skills.md#test-prompts) says which invented
   ones to use.
 
-A person at Four-Corner Circle reads each thing that arrives and decides
+A person at 4C² reads each thing that arrives and decides
 whether it becomes part of Centered.
 
 ## If you are a developer
@@ -212,6 +212,6 @@ connecting a tool.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

@@ -99,7 +99,7 @@ pushes it either way:
 4. When one folder needs what the template leaves out, a small skill of
    the person's own is made for that folder (`stamps-user`), and the
    others stay with the template.
-5. When that set of skills has settled, it can be offered to Centered,
+5. When that set of skills has settled, it can be offered to 4C² Centered,
    as below.
 
 **A special interest** is one a person goes deep on. It is the person's
@@ -187,6 +187,6 @@ data only.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

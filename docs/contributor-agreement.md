@@ -10,7 +10,7 @@ Contributor License Agreement, version 2.2, a widely used contributor
 agreement. What was changed is listed
 [at the end](#what-was-changed-from-the-apache-agreement).
 
-Centered is in pre-release. This agreement is a first draft and has not
+4C² Centered is in pre-release. This agreement is a first draft and has not
 yet been reviewed by a lawyer.
 
 ## Who agrees, and how
@@ -20,7 +20,7 @@ Centered: by posting an issue or a comment, by opening a pull request,
 or by having your assistant send something from your instance's outbox after
 you have seen it and said yes.
 
-The same holds for Centered for Obsidian, the plugin, which is kept in a
+The same holds for 4C² Centered for Obsidian, the plugin, which is kept in a
 repository of its own, `four-corner-circle/obsidian-centered`. You agree
 by posting an issue or a comment there, or by opening a pull request
 there.
@@ -30,24 +30,24 @@ Contributions under this agreement.
 
 ## The agreement
 
-Thank you for your interest in Centered, a project of Four-Corner Circle
-("Four-Corner Circle"). This agreement makes clear the intellectual
+Thank you for your interest in Centered, a project of
+Four-Corner Circle (4C²). This agreement makes clear the intellectual
 property licence granted with Contributions from any person or entity.
 It is for your protection as a Contributor as well as the protection of
-Four-Corner Circle and the people who use Centered. It does not change
+4C² and the people who use Centered. It does not change
 your rights to use your own Contributions for any other purpose.
 
 You accept and agree to the following terms and conditions for Your
-Contributions (present and future) that you submit to Four-Corner
-Circle. Except for the licence granted herein to Four-Corner Circle and
-recipients of the Work distributed by Four-Corner Circle, You reserve
+Contributions (present and future) that you submit to
+4C². Except for the licence granted herein to 4C² and
+recipients of the Work distributed by 4C², You reserve
 all right, title, and interest in and to Your Contributions.
 
 Centered is built for the good of the people who use it, and
 Contributions are given freely. To keep the project sustainable,
-Four-Corner Circle may distribute and license the Work, whole or in
+4C² may distribute and license the Work, whole or in
 part, under the licences in [`LICENSE.md`](../LICENSE.md), under the
-licences named in Centered for Obsidian's own repository, or under
+licences named in 4C² Centered for Obsidian's own repository, or under
 other terms, including commercial terms. The licences You grant below are
 granted at no charge, and making a Contribution does not entitle You to
 payment or to a share of any revenue from the Work.
@@ -56,7 +56,7 @@ payment or to a share of any revenue from the Work.
 
    "You" (or "Your") shall mean the copyright owner or legal entity
    authorized by the copyright owner that is making this Agreement with
-   Four-Corner Circle. For legal entities, the entity making a
+   4C². For legal entities, the entity making a
    Contribution and all other entities that control, are controlled by,
    or are under common control with that entity are considered to be a
    single Contributor. For the purposes of this definition, "control"
@@ -67,8 +67,8 @@ payment or to a share of any revenue from the Work.
 
    "Contribution" shall mean any original work of authorship, including
    any modifications or additions to an existing work, that is
-   intentionally submitted by You to Four-Corner Circle for inclusion
-   in, or documentation of, Centered or Centered for Obsidian, its
+   intentionally submitted by You to 4C² for inclusion
+   in, or documentation of, Centered or 4C² Centered for Obsidian, its
    plugin for Obsidian (together, the "Work"). For the purposes of
    this definition, "submitted" means posted as an issue, a comment or
    a pull request on the four-corner-circle/centered repository or the
@@ -78,16 +78,16 @@ payment or to a share of any revenue from the Work.
    designated in writing by You as "Not a Contribution."
 
 2. **Grant of Copyright License.** Subject to the terms and conditions
-   of this Agreement, You hereby grant to Four-Corner Circle and to
-   recipients of the Work distributed by Four-Corner Circle a perpetual,
+   of this Agreement, You hereby grant to 4C² and to
+   recipients of the Work distributed by 4C² a perpetual,
    worldwide, non-exclusive, no-charge, royalty-free, irrevocable
    copyright license to reproduce, prepare derivative works of, publicly
    display, publicly perform, sublicense, and distribute Your
    Contributions and such derivative works.
 
 3. **Grant of Patent License.** Subject to the terms and conditions of
-   this Agreement, You hereby grant to Four-Corner Circle and to
-   recipients of the Work distributed by Four-Corner Circle a perpetual,
+   this Agreement, You hereby grant to 4C² and to
+   recipients of the Work distributed by 4C² a perpetual,
    worldwide, non-exclusive, no-charge, royalty-free, irrevocable
    (except as stated in this section) patent license to make, have made,
    use, offer to sell, sell, import, and otherwise transfer the Work,
@@ -107,7 +107,7 @@ payment or to a share of any revenue from the Work.
    you create that includes your Contributions, you represent that you
    have received permission to make Contributions on behalf of that
    employer, or that your employer has waived such rights for your
-   Contributions to Four-Corner Circle.
+   Contributions to 4C².
 
 5. You represent that each of Your Contributions is Your original
    creation (see section 7 for submissions on behalf of others). You
@@ -127,15 +127,15 @@ payment or to a share of any revenue from the Work.
    MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE.
 
 7. Should You wish to submit work that is not Your original creation,
-   You may submit it to Four-Corner Circle separately from any
+   You may submit it to 4C² separately from any
    Contribution, identifying the complete details of its source and of
    any license or other restriction (including, but not limited to,
    related patents, trademarks, and license agreements) of which you are
    personally aware, and conspicuously marking the work as "Submitted on
-   behalf of a third-party: [named here]". A person at Four-Corner
-   Circle decides whether any such work is included.
+   behalf of a third-party: [named here]". A person at
+   4C² decides whether any such work is included.
 
-8. You agree to notify Four-Corner Circle of any facts or circumstances
+8. You agree to notify 4C² of any facts or circumstances
    of which you become aware that would make these representations
    inaccurate in any respect.
 
@@ -147,11 +147,11 @@ payment or to a share of any revenue from the Work.
 ## What was changed from the Apache agreement
 
 - "The Apache Software Foundation" and "the Foundation" became
-  "Four-Corner Circle", and "software distributed by the Foundation"
-  became "the Work distributed by Four-Corner Circle", since Centered is
+  "4C²", and "software distributed by the Foundation"
+  became "the Work distributed by 4C²", since Centered is
   mostly instructions and documentation.
 - "Contribution" covers only what is posted to the Centered repository,
-  or to the repository of Centered for Obsidian, as an issue, a comment
+  or to the repository of 4C² Centered for Obsidian, as an issue, a comment
   or a pull request, and only for Centered and that plugin. The Apache
   text also covers other products and any other communication.
 - The form for a name, address and signature was removed. Agreement is
@@ -162,7 +162,7 @@ payment or to a share of any revenue from the Work.
   they might send later.
 - The Foundation's promise about its nonprofit status was replaced by
   the paragraph saying that Contributions are given freely and that
-  Four-Corner Circle may license the Work commercially.
+  4C² may license the Work commercially.
 - The reference to a separate Corporate agreement in section 4 was
   removed. There is not one yet.
 - The last sentence of section 7 and the whole of section 9 were added.
@@ -173,6 +173,6 @@ Questions: **charles@fourcornercircle.com**.
 
 The agreement text above is adapted from the Individual Contributor
 License Agreement V2.2 of The Apache Software Foundation. The rest of
-this page is © 2026 Four-Corner Circle and licensed under
+this page is © 2026 4C² and licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

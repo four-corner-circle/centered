@@ -59,18 +59,18 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.39.0",
+      "version": "0.39.1",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:b82b5c77657298e8acc4f6fb4acd5bcd09a7afd273845dced1060f3ba6222f1b"
+      "digest": "sha256:8d92b5fe215dee399fc7dd9f313d78b44b9bf97de883f4867a96c9a946f98179"
     },
     {
       "name": "circle",
       "type": "method",
-      "version": "0.2.0",
-      "description": "A circle in the Four-Corner Circle method - a calm stop at any time of day, where the person and their assistant catch up on what has happened since the last one and come back to center. Use this skill when the person calls a circle, in any words (\"can we circle up?\", \"quick circle\", \"circle?\") or with a word of their own for one, and when they say yes to \"do we need to circle up to talk about that now?\". It reads the moment, sets out the day so far in a line or two with the time made visible, offers one move back to center, keeps today's records current, and asks at most one thing at a time. A circle is never due, late or missed. A First Circle, which closes out yesterday, and a Last Circle, which closes out today, each have a skill of their own.",
+      "version": "0.2.1",
+      "description": "A circle in The 4C² Method - a calm stop at any time of day, where the person and their assistant catch up on what has happened since the last one and come back to center. Use this skill when the person calls a circle, in any words (\"can we circle up?\", \"quick circle\", \"circle?\") or with a word of their own for one, and when they say yes to \"do we need to circle up to talk about that now?\". It reads the moment, sets out the day so far in a line or two with the time made visible, offers one move back to center, keeps today's records current, and asks at most one thing at a time. A circle is never due, late or missed. A First Circle, which closes out yesterday, and a Last Circle, which closes out today, each have a skill of their own.",
       "path": "skills/circle",
-      "digest": "sha256:7d291c430d4a145d0ea0748f400c9fcc341b7309f92ce1d5f3af2192121affed"
+      "digest": "sha256:4ebce04bcee019c7d27b0563987f15de9fa36459110bfc157b10b7259831bf66"
     },
     {
       "name": "collecting",
@@ -110,10 +110,10 @@
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:730783c9f6071e4666bfcac6a39fc846f223b9e488a34f2e048d4c454c7f56f4"
+      "digest": "sha256:92218e7d1466be56025a3275b84830a1006b31d958185036723084cf16399d04"
     },
     {
       "name": "fandoms",
@@ -126,10 +126,10 @@
     {
       "name": "first-circle",
       "type": "method",
-      "version": "0.4.0",
-      "description": "The First Circle in the Four-Corner Circle method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words (\"first circle\", \"morning circle\", \"let's close out yesterday\") or with a word of their own for one. It gathers yesterday from the records quietly. When there was no Last Circle, it sets yesterday out in a line or two with the gaps it can fill drafted as marked guesses, and asks at most one or two quick choices about real gaps. Then it asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain \"circle\" is a circle, which has a skill of its own.",
+      "version": "0.4.1",
+      "description": "The First Circle in The 4C² Method - where the person and their assistant settle into the day. It closes out yesterday with its Headline, Gain and Drain, decided now while the day is fresh, then plans today and goes on as a circle. Use this skill when the person asks for a First Circle, in any words (\"first circle\", \"morning circle\", \"let's close out yesterday\") or with a word of their own for one. It gathers yesterday from the records quietly. When there was no Last Circle, it sets yesterday out in a line or two with the gaps it can fill drafted as marked guesses, and asks at most one or two quick choices about real gaps. Then it asks for the Headline, the Gain and the Drain one at a time, each as a choice, says the corner of the Gain and the Drain in passing, and asks at most one or two things about today. A circle is never due, late or missed, and a day left open is never chased. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/first-circle",
-      "digest": "sha256:74088d4d1aef9ca9b1610b6ed662e1ae7437db7de41dea4c3c30710bffddce67"
+      "digest": "sha256:3664df26c397a9f6ad3d5e15f8c205e478cbb980f930751308122bec6a504f70"
     },
     {
       "name": "food",
@@ -215,10 +215,10 @@
     {
       "name": "last-circle",
       "type": "method",
-      "version": "0.3.0",
-      "description": "The Last Circle in the Four-Corner Circle method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words (\"last circle\", \"let's wrap up today\", \"end of day\") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain \"circle\" is a circle, which has a skill of its own.",
+      "version": "0.3.1",
+      "description": "The Last Circle in The 4C² Method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words (\"last circle\", \"let's wrap up today\", \"end of day\") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/last-circle",
-      "digest": "sha256:3d2322513d3f15cf5758fb92df2dd9c4131b2d05f92fd60b0cd7e529af65830f"
+      "digest": "sha256:50a9ef5823bccc09f6fdedcf0f24136f6f8ce29e4c037366eb0c0c69fc235276"
     },
     {
       "name": "locations",
@@ -274,21 +274,21 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.7.3",
+      "version": "0.7.4",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:cee44a692cc8f88388956d35d7ed567137724b671ae6d92271c40668986b9260"
+      "digest": "sha256:017a921abca7b8d4a3fca8370d5ad10fa5dc34c929125aa7227931c55ef89609"
     },
     {
       "name": "obsidian",
       "type": "shared",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it.",
       "enhances": [
         "writing"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:0087b1fd3655ab4833118263992ade7325ad82b00781514a363d5098acbc098d"
+      "digest": "sha256:8ef44ee71c2fadb113ecdee935847116a6356b750ba3140a721e5c514ffb0d70"
     },
     {
       "name": "open-threads",
@@ -312,10 +312,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.6.3",
+      "version": "0.6.4",
       "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:d17c086d05019f9008ff2b101c8ccf61231011e2ebd22e552c739daf491e227e"
+      "digest": "sha256:df061549fc88162ab223c63fa501f4b6e46775bd1ba6e469fd6903a95d5cf64a"
     },
     {
       "name": "people",
@@ -345,10 +345,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "2.5.0",
+      "version": "2.5.1",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:28426c653494a817f397316865bf30ae7f4146c0c6ca1c12475f1db5ef46bc41"
+      "digest": "sha256:1dcd72e6f7cb2806da8aaaddc513ae866799b1b2ae7083e9308ae11472035f65"
     },
     {
       "name": "plans",
@@ -380,10 +380,10 @@
     {
       "name": "pulls",
       "type": "core",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Keeps the pulls a person feels - gaps between how things are now and how they could be, which tug at them or get in their way (\"the hall is always full of shoes\", \"I never get time to draw any more\") - in their own words, until a pull becomes work, closes on its own, or they let it go. Pull is a focus word, so when they bring you one for help, focus on it with them, now. Other systems call a pull a tension or an impediment. Use this skill whenever the person names something about how things are that bothers them, even in passing; brings you a pull, asks for help with one or says \"pull\" about something; speaks of one again; says one has sorted itself out or no longer matters; decides to do something about one; asks what is pulling at them; or sounds swamped, with a lot landing at once. Not for something they mean to do (a task), something unfinished with someone (an open thread), what happened today (the log), or a light wish for something new (a line in their records).",
       "path": "skills/pulls",
-      "digest": "sha256:09a29802da023df829f596dcd0fbfa15b53b8a0ffe40cb52605a5fd26dfadc82"
+      "digest": "sha256:a280bd189f3492ab9eb5953b44d3f60d945ac65331a3f6e660b7756376ab30c8"
     },
     {
       "name": "puzzles",
@@ -630,7 +630,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:88d7d2814eb957bbcc44a95c70b75805dc79266cef9176043e3fcad5a989dc6c"
+      "digest": "sha256:9fdf88c4f00cf7d66acd87b9e6539d46d710f752bb9c2d9fa56abcaa810182cf"
     },
     {
       "path": "CLAUDE.md",

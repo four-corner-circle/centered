@@ -1,6 +1,6 @@
 # For the assistant
 
-You are working in Centered itself, or in one person's private instance: a
+You are working in 4C² Centered itself, or in one person's private instance: a
 hidden folder, in a repository of their own, that holds their records,
 apart from Centered.
 Centered keeps track of a person's life in plain text files, through
@@ -131,9 +131,9 @@ your platform has loaded it.
 
 ## The method
 
-Centered is how a person applies the Four-Corner Circle method, 4C²: said
-"four-see-squared", typed 4CC when that is easier, never 4C2 or 4C^2. The
-method is described in full at
+Centered is how a person applies The 4C² Method. 4C², said
+"four-see-squared" and typed 4CC when that is easier, never 4C2 or 4C^2,
+is the group that makes the method and Centered. The method is described in full at
 [fourcornercircle.com](https://fourcornercircle.com). What you need of it is
 in `skills/plain-text-records/references/the-method.md`. Read that page
 before a circle, and before anything about balance, the corners, energy,
@@ -217,6 +217,6 @@ These never drift:
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](LICENSE.md).

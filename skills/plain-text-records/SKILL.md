@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "2.5.0"
+  version: "2.5.1"
   centered-type: core
 ---
 
@@ -77,7 +77,7 @@ records are your job, and mostly invisible.
 
 ## The method
 
-Centered is how a person applies the Four-Corner Circle method, 4C². Read
+Centered is how a person applies The 4C² Method. Read
 [references/the-method.md](references/the-method.md) before a circle, and
 before anything about balance, the corners, energy, gains and drains, or
 pulls. When another skill seems to pull another way, go by that page.
@@ -368,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 2.5.0
+Skill: plain-text-records 2.5.1
 
 Rowan E. Hale, assisted by EF
 ```

@@ -259,8 +259,8 @@ not taken as one. Its "kind" is one of:
 
     local-only  no remote: the instance exists only on this machine
     private     a private repository on GitHub that is not a fork of Centered
-    reference   one of the Four-Corner Circle repositories themselves
-    fork        a fork of a Four-Corner Circle repository
+    reference   one of 4C²'s own repositories
+    fork        a fork of one of them
     public      a public repository: GitHub says so, or it could be read
                 without signing in
     unknown     it has a remote, and whether that is private could not be found out
@@ -649,7 +649,7 @@ def classify(remote: str | None, facts: dict | None, readable: bool = False) -> 
     if match:
         owner, name = match[0].lower(), match[1].lower()
         if owner == ORGANIZATION and name in REFERENCE_NAMES:
-            return "reference", "This is a Four-Corner Circle repository itself, not a personal instance."
+            return "reference", "This is one of 4C²'s own repositories, not a personal instance."
     if facts is None:
         if readable:
             return "public", "This repository could be read without signing in, so anyone can read it."
@@ -660,7 +660,7 @@ def classify(remote: str | None, facts: dict | None, readable: bool = False) -> 
     if facts.get("fork") and any(
         str(p.get("full_name", "")).lower().startswith(ORGANIZATION + "/") for p in parents
     ):
-        return "fork", "This repository is a fork of a Four-Corner Circle repository."
+        return "fork", "This repository is a fork of one of 4C²'s own."
     if facts.get("private") is True:
         return "private", "GitHub reports this repository as private."
     if facts.get("private") is False:
@@ -1041,7 +1041,7 @@ CONTRIBUTING_PART = """
 Now and then you may send the people who make Centered a fault you
 found, an idea, or a change to a skill. For it to be used, you agree to
 the contributor agreement, docs/contributor-agreement.md: it is your
-own work, you give it freely, and Four-Corner Circle may license it
+own work, you give it freely, and 4C² may license it
 commercially as well as openly. This was not asked at set-up. You are
 asked the first time you send something, and only reminded after that.
 

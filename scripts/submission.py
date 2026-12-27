@@ -58,7 +58,7 @@ pull request at a time. An offer carries an id ("Offer: `sha256:...`");
 the reviewer adds it to skills/taken-in.json when the offer is accepted,
 which is how the instance it came from knows. It also notes a new skill with
 no tests, and a method skill, since what goes into the method is for a
-person at Four-Corner Circle to choose. It labels what arrived: "new
+person at 4C² to choose. It labels what arrived: "new
 skill", its kind, and "privacy and security" when it touches one of those
 skills. The checks do not run by themselves on a pull request made this
 way; the pull request says how to start them.
@@ -239,13 +239,13 @@ def look_over(root: Path, offered: list[str], new: bool | list[str]) -> tuple[li
         if kind:
             add(labels, kind.group(1))
         if kind and kind.group(1) == "method":
-            add(notes, f"`{name}` is a method skill. What it says about the Four-Corner Circle method goes in "
-                       "only when a person at Four-Corner Circle chooses to include it.")
+            add(notes, f"`{name}` is a method skill. What it says about The 4C² Method goes in "
+                       "only when a person at 4C² chooses to include it.")
         names = " ".join(re.findall(r"(?m)^[ \t]+centered-(?:overrides|enhances):[ \t]*(.*)$", top)).split()
         if name in KEPT_AS_PUBLISHED or set(names) & set(KEPT_AS_PUBLISHED):
             add(labels, "privacy and security")
             add(notes, "It changes, stands in for or adds to a skill that keeps an instance private. "
-                       "A person at Four-Corner Circle decides.")
+                       "A person at 4C² decides.")
         if len(offered) > 1 and set(names) & set(offered):
             add(notes, f"`{name}` adds to {', '.join(f'`{n}`' for n in names if n in offered)}, offered with it. "
                        "It can only be taken in with, or after, what it adds to.")
@@ -296,7 +296,7 @@ def main() -> int:
                 if "private" not in found["refused"]:
                     say(f"/repos/{repo}/issues/{number}/comments", token, {"body": (
                         "Thank you for offering this. It could not be turned into a pull request by itself: "
-                        f"{found['refused']}. Nothing is lost. A person at Four-Corner Circle will read it and "
+                        f"{found['refused']}. Nothing is lost. A person at 4C² will read it and "
                         "do that part by hand.")})
             else:
                 root, branch = args.root.resolve(), f"submitted/issue-{number}"
@@ -349,7 +349,7 @@ def main() -> int:
                     # This repository does not let a workflow open a pull request. The branch is there.
                     say(f"/repos/{repo}/issues/{number}/comments", token, {"body": (
                         f"Thank you for offering this. It is on the branch `{branch}`, ready for a person at "
-                        "Four-Corner Circle to open as a pull request: "
+                        "4C² to open as a pull request: "
                         f"https://github.com/{repo}/compare/main...{branch}?expand=1 . "
                         "You do not need to do anything more."
                         "\n\nFor whoever reviews it:\n\n- Open it as a draft.\n" + LAST_STEP + noted)})
@@ -360,7 +360,7 @@ def main() -> int:
                     say(f"/repos/{repo}/issues/{pull['number']}/labels", token, {"labels": labels})
                 say(f"/repos/{repo}/issues/{number}/comments", token, {"body": (
                     f"Thank you for offering this. It is now pull request #{pull['number']}, where a person at "
-                    "Four-Corner Circle will read it. You do not need to do anything more.")})
+                    "4C² will read it. You do not need to do anything more.")})
                 found.update(branch=branch, pull_request=pull["number"])
     except (OSError, TypeError, KeyError, ValueError, urllib.error.URLError, subprocess.CalledProcessError) as error:
         detail = getattr(error, "stderr", "") or ""
