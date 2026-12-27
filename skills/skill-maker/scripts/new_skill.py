@@ -177,10 +177,23 @@ def taken_names(copy: Path, manifest: dict) -> dict[str, str]:
     return taken
 
 
+def read_page(page: Path) -> str:
+    """A page or a log of the person's as text. A line that is not in UTF-8 was
+    saved by an older program, most often on Windows, and is read as those
+    write one."""
+    def text_of(line: bytes) -> str:
+        try:
+            return line.decode("utf-8")
+        except UnicodeDecodeError:
+            return line.decode("cp1252", errors="replace")
+
+    return "\n".join(map(text_of, page.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")))
+
+
 def enhances_of(copy: Path, name: str) -> list[str]:
     """The skills that one skill says it adds to."""
     try:
-        text = (copy / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+        text = read_page(copy / "skills" / name / "SKILL.md")
     except OSError:
         return []
     return frontmatter(text)[1].get("centered-enhances", "").split()
@@ -204,8 +217,12 @@ def check(copy: Path, manifest: dict, name: str) -> tuple[str, list[str]]:
     skill_md = folder / "SKILL.md"
     if not skill_md.is_file():
         return "", [f"skills/{name}/SKILL.md does not exist"]
-    text = skill_md.read_text(encoding="utf-8")
+    text = read_page(skill_md)
     fields, metadata, problems = frontmatter(text)
+    try:
+        skill_md.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        problems.append("SKILL.md is not saved as UTF-8: read its letters such as \u00e9 the way they were written, and save it again")
 
     for key in sorted(set(fields) - FIELDS):
         problems.append(f"'{key}' is not one of the fields a skill may have")

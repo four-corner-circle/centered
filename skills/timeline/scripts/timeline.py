@@ -82,10 +82,23 @@ def scalar(value: str):
     return value.strip('"').strip("'")
 
 
+def read_page(page: Path) -> str:
+    """A page or a log of the person's as text. A line that is not in UTF-8 was
+    saved by an older program, most often on Windows, and is read as those
+    write one."""
+    def text_of(line: bytes) -> str:
+        try:
+            return line.decode("utf-8")
+        except UnicodeDecodeError:
+            return line.decode("cp1252", errors="replace")
+
+    return "\n".join(map(text_of, page.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")))
+
+
 def frontmatter(path: Path) -> dict:
     """The fields at the top of a record, with one level of lists of mappings (`dates`)."""
     try:
-        text = path.read_text(encoding="utf-8")
+        text = read_page(path)
     except OSError:
         return {}
     if not text.startswith("---"):
@@ -144,7 +157,7 @@ def log_lines(records: Path):
     for path in sorted(records.rglob("*.jsonl")):
         if "exports" in path.relative_to(records).parts or path.name in SKIP:
             continue
-        for number, raw in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+        for number, raw in enumerate(read_page(path).split("\n"), 1):
             try:
                 line = json.loads(raw) if raw.strip() else None
             except json.JSONDecodeError:

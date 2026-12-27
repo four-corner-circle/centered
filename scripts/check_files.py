@@ -60,7 +60,6 @@ LOGO = re.compile(r"docs/images/4cc-(?:logo|favicon)-(?:black|white|light|dark)-
 ICON = ".claude-plugin/icon.png"
 PNG = b"\x89PNG\r\n\x1a\n"
 READS_LOGS = re.compile(r"skills/[^/]+/scripts/[^/]+\.py")
-STILL_TO_CHANGE = {"skills/privacy-guard/scripts/private_check.py"}  # a skill whose changes are decided one by one
 # What an image needs to be drawn as it was made. Text, dates, camera
 # details and anything an app adds of its own are none of these.
 DRAWN = {b"IHDR", b"PLTE", b"tRNS", b"bKGD", b"pHYs", b"sRGB", b"gAMA", b"cHRM", b"IDAT", b"IEND"}
@@ -95,7 +94,7 @@ def text_problem(path: str, data: bytes) -> str | None:
                 return f"line {number} is not valid JSON"
             if not isinstance(entry, dict):
                 return f"line {number} is not a JSON object"
-    elif READS_LOGS.fullmatch(path) and path not in STILL_TO_CHANGE:
+    elif READS_LOGS.fullmatch(path):
         return log_problem(text)
     return None
 
