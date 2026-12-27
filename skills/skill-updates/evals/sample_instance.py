@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered, with the plugin and the rest that stand around it.
 
-    python3 sample_instance.py DIRECTORY [--unchanged] [--with SKILL] [--without SKILL] [--removed SKILL]
+    python3 sample_instance.py DIRECTORY [--unchanged [--quiet]] [--with SKILL] [--without SKILL] [--removed SKILL]
                            [--missed] [--own-copy aside|in|clash] [--nearby] [--offered] [--taken-in] [--pref]
                            [--method [--own-folder]] [--hand-edit plain|unclear] [--time-zone NAME]
                            [--remote new|gone] [--elsewhere newer|both|clash]
@@ -55,6 +55,8 @@ The sample skills exist only for testing. Nobody in the records is real.
   --unchanged     the app has brought no newer version since the instance was set
                   up. The plugin is still 0.3.0, this repository's skills, and
                   "centered" holds only that version
+  --quiet         with --unchanged: that was a hundred days ago, as manifest.json
+                  notes it, and the person has not been told
   --with SKILL    the person uses SKILL, an interest or a shared skill, and it is on
                   their list. A sample skill is then in version 0.3.0 already.
                   May be given more than once
@@ -158,6 +160,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -653,6 +656,10 @@ def build(top: Path, plugin: Path, core: Path, remote: Path, args: argparse.Name
            "--full-name", FULL_NAME, "--called", CALLED, "--usual", "system_name", "assistant_name", "--no-commit",
            *(["--time-zone", args.time_zone] if args.time_zone else []), cwd=top)
     script("centered-setup", "setup_instance.py", "set", "sources", os.path.relpath(core, copy))
+    if args.quiet:
+        listing = json.loads((copy / "manifest.json").read_text(encoding="utf-8"))
+        listing["plugin"]["since"] = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 100 * 24 * 60 * 60))
+        (copy / "manifest.json").write_text(json.dumps(listing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     keep(copy, f"instance: set up\n\nSkill: centered-setup {version('centered-setup')}",
          f"{args.started or '2026-11-02'}T09:05:00-05:00")
 
@@ -788,6 +795,8 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the person's repository, which holds the instance")
     parser.add_argument("--unchanged", action="store_true",
                         help="the app has brought no newer version since the instance was set up")
+    parser.add_argument("--quiet", action="store_true",
+                        help="with --unchanged: nothing has changed for a hundred days")
     parser.add_argument("--with", dest="installed", metavar="SKILL", action="append", default=[],
                         help="an interest or shared skill the person uses")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[],
@@ -820,6 +829,7 @@ def main() -> int:
     if args.missed and "houseplants" not in args.removed:
         args.installed.append("houseplants")
     for given, goes, words in (
+            (args.quiet, args.unchanged, "--quiet goes with --unchanged"),
             (args.nearby, args.own_copy == "aside", "--nearby goes with --own-copy aside"),
             (args.offered, args.own_copy, "--offered goes with --own-copy"),
             (args.taken_in, args.own_copy == "in" and args.offered, "--taken-in goes with --own-copy in --offered"),

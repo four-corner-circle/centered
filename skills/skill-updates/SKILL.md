@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.35.1"
+  version: "0.36.0"
   centered-type: core
 ---
 
@@ -77,6 +77,8 @@ Read the JSON it prints.
 | `moves` | Something is to be done here once: a version of a skill asks for it, or an offer of theirs was taken in. An instance that missed several versions has one for each. After the commit, read [references/a-one-time-move.md](references/a-one-time-move.md) and make them in the order they are listed. |
 | `not_accepted` | This instance was set up before the person was asked to accept `docs/at-your-own-risk.md`. Follow "An instance set up before this was asked" in `centered-setup`, once, at a quiet moment when they are here. |
 | `unreachable` | Nothing, and do not mention it. |
+| `older_here` | Centered in this app is behind another app the person uses the instance from. The list and their copies were left as the later one has them. There is nothing to commit. |
+| `remind` | Updates may not be reaching this app. See "When updates do not come". |
 | `refused` | A skill was left off the list: a folder with its name is already here and is not from Centered, most often one of the person's own. Nothing to do. |
 | `commands` | The commands that call each skill by its name, such as `/centered:people`, were brought in line with the list. Commit the files under `written` and `removed` with the rest. Nothing to tell the person. |
 | `plugin_newer`, `commands_out_of_step` (from `check`) | What the routine check would note or bring in line. Nothing to do now. |
@@ -96,7 +98,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.35.1
+Skill: skill-updates 0.36.0
 
 <their full name>, assisted by <your name>
 ```
@@ -124,6 +126,45 @@ theirs that Centered has taken up is worth a line, as "A copy of the
 person's own" says. Speak of what
 Centered can do, not of skills, versions or files. Never ask whether they
 want an update: the app brings them.
+
+Keep that line for a moment of its own. It never goes in the reply that
+finishes something of theirs, such as a piece of writing, a plan or a
+circle, nor in one about something hard: that moment is theirs. If no
+quiet moment comes in this conversation, leave it out.
+
+### When updates do not come
+
+Some apps update a plugin only once the person has turned that on. With
+`remind` in the output, tell the person in one calm sentence, at a quiet
+moment as above, how to have it done by itself in the app you are in:
+
+- `"why": "unchanged"`: nothing has changed since the day in `since`. That
+  may only mean that nothing new was published, so do not say that
+  something is wrong.
+
+  > Centered here hasn't changed since October. If your app isn't set to
+  > update it by itself, that's worth turning on.
+
+- `"why": "older_here"`: this is certain, since another app they use has a
+  later one.
+
+  > The Centered in this app is a little behind the one in your other
+  > app. Turning on updates for it in this app's plugin settings fixes
+  > that for good.
+
+With a clone in the plugin's place, offer instead to bring it up to date.
+If you can update the plugin yourself in this app, offer that too, and do
+it only on their yes. Then note that they were told, so that it does not
+come up again for a good while, and commit it as `skills: a word about
+updates`:
+
+```bash
+python3 scripts/skill_sync.py reminded
+```
+
+In a scheduled run nobody is there to hear it: say nothing, write nothing
+down and leave it for the next conversation. If they would rather leave
+updates as they are, that is their choice, and nothing more is said.
 
 ## How much to tell
 

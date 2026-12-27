@@ -25,6 +25,11 @@ an instance the page of every version it missed. What is tried:
   history is cut short. One that is new to the instance is handed none;
 - a page that cannot be followed here, because its skill is off the list or
   the plugin here is an older one, is kept, and not handed over until it can;
+- a move that was made is never asked for again, also where another app or
+  another place the instance is used from knew nothing of it;
+- an app whose plugin is behind the list changes nothing, and says so. The
+  person is reminded of that, and of an app that brings no updates, once in
+  a long while. New tests alone change nothing that is listed;
 - what scripts/build_catalog.py asks of the pages: every major version has
   one, each belongs to a version the skill has had or to an offer that was
   taken in, and each says the day it was published, never before the last.
@@ -35,6 +40,7 @@ Exit codes: 0 when all is well, 1 when something is not.
 from __future__ import annotations
 
 import argparse
+import datetime
 import importlib.util
 import json
 import subprocess
@@ -192,6 +198,77 @@ def check_not_here(base: Path, now: Path, earlier: Path) -> None:
          ["houseplants 2.0.0"])
 
 
+def check_two_apps(base: Path, now: Path, earlier: Path) -> None:
+    """An instance used from two apps, one of which carries an earlier Centered."""
+    copy = instance_with(base / "two-apps", {"houseplants": "1.0.0"})
+    listing = copy / "manifest.json"
+    run(now, copy, "update")
+    run(now, copy, "moved", "houseplants", "2.0.0")
+    before = listing.read_bytes()
+    code, said = run(earlier, copy, "update")
+    same("the app that is behind", (code, said.get("older_here"), said.get("updated"), said.get("remind")),
+         (0, ["houseplants"], [], {"why": "older_here"}))
+    same("what it changed", listing.read_bytes() == before, True)
+    same("the app that is behind, asked for a copy", run(earlier, copy, "copy", "houseplants")[0], 5)
+    run(earlier, copy, "reminded")
+    same("once the person was told, it reminds them", run(earlier, copy, "update")[1].get("remind"), None)
+    # An app from before this was so notes its earlier version all the same.
+    listed = json.loads(listing.read_text(encoding="utf-8"))
+    listed["skills"][0].update(version="1.3.0", digest="sha256:earlier")
+    listing.write_text(json.dumps(listed), encoding="utf-8")
+    said = run(now, copy, "update")[1]
+    same("a move that was made is asked for again", (len(said.get("updated", [])), names(said.get("moves"))), (1, []))
+    # Another place's list, brought in without that move marked made.
+    sync = load(TOP / "skills" / "plain-text-records" / "scripts" / "sync_instance.py")
+    ours = json.loads(listing.read_text(encoding="utf-8"))
+    move = {"skill": "houseplants", "version": "2.0.0", "read": "skills/houseplants/references/moves/2.0.0.md"}
+    theirs = {**ours, "moves": [move, {"offer": OFFER, "skill": "houseplants"}]}
+    del theirs["moved"]
+    joined = json.loads(sync.join_manifest(json.dumps(ours).encode(), json.dumps(theirs).encode()))
+    same("what waits once two places are brought together", (names(joined.get("moves")), joined.get("moved")),
+         (["the offer"], ours["moved"]))
+
+
+def check_quiet(base: Path, now: Path) -> None:
+    """An app that brings no updates, and a skill of which only the tests have changed."""
+    def days_ago(count: int) -> str:
+        return (datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=count)).isoformat()
+
+    copy = instance_with(base / "quiet", {name: version for name, (version, _) in NOW.items()})
+    listing = copy / "manifest.json"
+    run(now, copy, "add", "bird-notes")
+    carried = {e["name"]: e["digest"] for e in json.loads((now.parents[2] / "catalog.json").read_text())["skills"]}
+
+    def noted(digests: dict[str, str], **plugin) -> None:
+        listed = json.loads(listing.read_text(encoding="utf-8"))
+        listed["plugin"] = {"name": "centered", "source": "four-corner-circle/centered", **plugin}
+        for entry in listed["skills"]:
+            entry["digest"] = digests.get(entry["name"], "sha256:other")
+        listing.write_text(json.dumps(listed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    for what, digests, plugin, wanted in (
+        ("nothing new for a week", carried, {"since": days_ago(7)}, None),
+        ("nothing new for months", carried, {"since": days_ago(100)}, {"why": "unchanged", "since": days_ago(100)}),
+        ("nothing new, and they were told lately", carried, {"since": days_ago(100), "reminded": days_ago(20)}, None),
+        ("nothing new, and they were told long ago", carried, {"since": days_ago(300), "reminded": days_ago(200)},
+         {"why": "unchanged", "since": days_ago(300)}),
+        ("a day that cannot be read", carried, {"since": "a while ago"}, None),
+        ("only tests are new", {}, {"since": days_ago(100)}, None),
+    ):
+        noted(digests, **plugin)
+        run(now, copy, "commands")
+        before = listing.read_bytes()
+        said = run(now, copy, "update")[1]
+        same(what, (said.get("updated"), said.get("remind"), listing.read_bytes() == before), ([], wanted, True))
+    same("a copy where only tests are new", run(now, copy, "copy", "houseplants")[0], 0)
+    if json.loads(listing.read_text(encoding="utf-8"))["skills"][0]["digest"] not in carried.values():
+        faults.append("the fingerprint of a skill whose tests changed is not written down with the next change")
+    behind = instance_with(base / "since", {"houseplants": "1.0.0"})
+    run(now, behind, "update")
+    if "since" not in json.loads((behind / "manifest.json").read_text())["plugin"]:
+        faults.append("an update that brought something notes no day")
+
+
 def check_pages(base: Path) -> None:
     """Each set of pages, with the words that say what is wrong with it, or none."""
     catalog = load(TOP / "scripts" / "build_catalog.py")
@@ -227,11 +304,13 @@ def main() -> int:
         check_versions_behind(base, now)
         check_coming_back(base, now)
         check_not_here(base, now, earlier)
+        check_two_apps(base, now, earlier)
+        check_quiet(base, now)
         check_pages(base)
     for text in faults:
         print(f"::error::{text}" if args.github else text)
     if not faults:
-        print("Every version that asks something of an instance reaches it, each in its order.")
+        print("Every version that asks something of an instance reaches it, each in its order, and once.")
     return 1 if faults else 0
 
 

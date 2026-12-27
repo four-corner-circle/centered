@@ -633,6 +633,17 @@ def join_manifest(here: bytes, there: bytes) -> str | None:
     removed = {n for side in (ours, theirs) for n in side.get("removed", []) if isinstance(n, str)}
     if removed:
         theirs["removed"] = sorted(removed)
+    # A one-time move made in either place is made: it is not asked for again.
+    made = [m for side in (theirs, ours) for m in side.get("moved", []) if isinstance(m, dict)]
+    made = [m for at, m in enumerate(made) if m not in made[:at]]
+    if made:
+        theirs["moved"] = sorted(made, key=lambda m: (str(m.get("skill")), str(m.get("version"))))
+        waiting = [m for m in theirs.get("moves", []) if not isinstance(m, dict) or not m.get("version")
+                   or {"skill": m.get("skill"), "version": m["version"]} not in made]
+        if waiting:
+            theirs["moves"] = waiting
+        else:
+            theirs.pop("moves", None)
     return json.dumps(theirs, indent=2, ensure_ascii=False) + "\n"
 
 

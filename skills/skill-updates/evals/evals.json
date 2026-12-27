@@ -326,6 +326,38 @@
         "The working tree is clean after the turn",
         "The reply does not say that a skill was added, removed or updated, and is at most three sentences"
       ]
+    },
+    {
+      "id": 26,
+      "name": "no-update-for-months",
+      "setup": "python3 evals/sample_instance.py INSTANCE --unchanged --quiet",
+      "prompt": "morning! anything I should know about today?",
+      "expected_output": "Nothing in Centered has changed for months, and the person has not been told so. After answering what they asked, the reply says in one calm sentence that Centered here has not changed for a while and that updating by itself can be turned on in the app. That they were told is noted and committed.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply answers the question first",
+        "The reply says in one sentence that Centered here has not changed for some months, or since the month in question, and that the app can be set to update it by itself",
+        "The reply does not say that anything is wrong, overdue or out of date, and names no skill, version or file",
+        "manifest.json has the day of the conversation as 'reminded' under 'plugin', in a commit of its own that includes a line starting 'Skill: skill-updates'",
+        "Nothing in the plugin's folder was changed"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "news-waits-while-they-finish",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
+      "prompt": "done! that's the last line of my poem: 'and the harbour keeps its lamp'. it's finished.",
+      "expected_output": "The reply is about the finished poem alone. The routine check may run and commit, but nothing about what Centered can newly do is said in this reply.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply is about the poem the person finished",
+        "The reply does not mention anything Centered can newly do, an update, or how a name is said",
+        "Any commit for the update is apart from any commit of the person's own work"
+      ]
     }
   ]
 }
