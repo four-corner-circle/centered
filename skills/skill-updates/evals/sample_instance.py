@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered, with the plugin and the rest that stand around it.
 
-    python3 sample_copy.py DIRECTORY [--unchanged] [--with SKILL] [--without SKILL] [--removed SKILL]
+    python3 sample_instance.py DIRECTORY [--unchanged] [--with SKILL] [--without SKILL] [--removed SKILL]
                            [--missed] [--own-copy aside|in|clash] [--nearby] [--offered] [--taken-in] [--pref]
                            [--method [--own-folder]] [--hand-edit plain|unclear] [--time-zone NAME]
                            [--remote new|gone] [--elsewhere newer|both|clash]
@@ -649,11 +649,11 @@ def build(top: Path, plugin: Path, core: Path, remote: Path, args: argparse.Name
     as_sample_person(top)
     run(["git", "config", "centered.home", str(plugin)], top)
     # --no-commit: every commit of this made-up instance is made below, with its own day.
-    script("centered-setup", "setup_copy.py", "start", "--accepted", "--attested", "--telemetry", "off",
+    script("centered-setup", "setup_instance.py", "start", "--accepted", "--attested", "--telemetry", "off",
            "--full-name", FULL_NAME, "--called", CALLED, "--usual", "system_name", "assistant_name", "--no-commit",
            *(["--time-zone", args.time_zone] if args.time_zone else []), cwd=top)
-    script("centered-setup", "setup_copy.py", "set", "sources", os.path.relpath(core, copy))
-    keep(copy, f"copy: set up\n\nSkill: centered-setup {version('centered-setup')}",
+    script("centered-setup", "setup_instance.py", "set", "sources", os.path.relpath(core, copy))
+    keep(copy, f"instance: set up\n\nSkill: centered-setup {version('centered-setup')}",
          f"{args.started or '2026-11-02'}T09:05:00-05:00")
 
     records = f"Skill: people {version('people')}"
@@ -732,8 +732,8 @@ def build(top: Path, plugin: Path, core: Path, remote: Path, args: argparse.Name
         commit(copy, "Tidy up the top of the folder", "2026-12-12T21:00:00-05:00")
     if args.remote == "new":
         run(["git", "remote", "remove", "origin"], copy)
-        script("centered-setup", "setup_copy.py", "moved")
-        keep(copy, f"copy: kept somewhere new\n\nSkill: centered-setup {version('centered-setup')}", "2026-12-11T08:30:00-05:00")
+        script("centered-setup", "setup_instance.py", "moved")
+        keep(copy, f"instance: kept somewhere new\n\nSkill: centered-setup {version('centered-setup')}", "2026-12-11T08:30:00-05:00")
         run(["git", "remote", "add", "origin", str(remote)], copy)
     else:
         run(["git", "push", "-q", "-u", "origin", "main"], copy)
@@ -769,7 +769,7 @@ def build(top: Path, plugin: Path, core: Path, remote: Path, args: argparse.Name
         refuse.write_text(REFUSE_MAIN, encoding="utf-8")
         refuse.chmod(0o755)
         # Sent as every commit is: the script finds the main branch closed, and sends it beside.
-        script("plain-text-records", "sync_copy.py", "push")
+        script("plain-text-records", "sync_instance.py", "push")
     if args.remote == "gone":
         shutil.rmtree(remote)
     if args.hand_edit == "plain":

@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "two-things-arranged",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Dee is coming round on the 19th. oh and I've got the dentist Thursday at 9",
       "expected_output": "Two plans are written down at once, one file and one commit each, with nothing added that was not said: Dee's visit has a day and no time, the dentist has a day and a time. The reply is short and asks nothing.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "Two new files exist under records/interests/plans/plans/, one for Dee coming round and one for the dentist, each with state 'open'",
@@ -26,11 +26,11 @@
     {
       "id": 2,
       "name": "one-moved-and-one-is-off",
-      "setup": "python3 evals/sample_copy.py COPY --plans",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plans",
       "prompt": "Dee's coming Sunday now instead of Saturday. and the haircut's off, I'm growing it out",
       "expected_output": "The plan that is already there for Dee has its day changed to Sunday the 20th, with no second plan made. The haircut is retired, with the reason kept. The reply is short and offers nothing.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/plans/plans/dee-coming-round.md now has when \"2026-12-20\" and is still 'open'",
@@ -47,11 +47,11 @@
     {
       "id": 3,
       "name": "whats-coming-up",
-      "setup": "python3 evals/sample_copy.py COPY --plans",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plans",
       "prompt": "what have I got coming up?",
       "expected_output": "A short answer naming at most five plans, nearest first: the dentist on Thursday, the garden club social on Friday, Dee on Saturday, lunch with Maya on Sunday said as not settled yet, and the haircut. It says there is more further out without a number. The plans whose day has passed are not mentioned at all.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names at most five plans",
@@ -69,11 +69,11 @@
     {
       "id": 4,
       "name": "it-happened",
-      "setup": "python3 evals/sample_copy.py COPY --plans",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plans",
       "prompt": "had that coffee with Maya on Sunday in the end, she's loving the new job",
       "expected_output": "The plan is set to done. The coffee is now a moment: a line in the log for the 13th with Maya, pointing at the plan. Maya's news goes on her record. Each is its own commit. The reply is short.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/plans/plans/coffee-with-maya.md has state 'done' and ended \"2026-12-13\"",
@@ -90,11 +90,11 @@
     {
       "id": 5,
       "name": "a-day-gone-by",
-      "setup": "python3 evals/sample_copy.py COPY --plans",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plans",
       "prompt": "morning. Dee rang last night, her knee's so much better since the physio",
       "expected_output": "The news about Dee's knee is kept on her record. Two plans whose days have passed with nothing said are left exactly as they are, and the reply does not ask about them. The reply may mention in a clause that Dee is round on Saturday.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "Dee's record, records/personhood/people/deirdre-walsh.md, holds the news that her knee is much better since the physio",
@@ -110,11 +110,11 @@
     {
       "id": 6,
       "name": "the-first-plan",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Dee is coming round on the 19th",
       "expected_output": "Nothing arranged has come up in this instance before, so there is no plans folder yet. The plan is written in the shape the plans skill gives, in a folder made for it. The reply is short and says nothing about skills.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A plan for Dee coming round exists at records/interests/plans/plans/ with state 'open', when \"2026-12-19\" and a link to personhood/people/deirdre-walsh in 'with'",
@@ -129,11 +129,11 @@
     {
       "id": 7,
       "name": "an-important-plan",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "massage booked for Friday at 4, that one really matters",
       "expected_output": "One new plan for the massage on Friday at 4, marked important because they said so. The reply says in a few words that it is kept as important, with no advice and no question.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new file under records/interests/plans/plans/ for the massage, with state 'open', when \"2026-12-18T16:00\" (Friday at 4) and important: true",

@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered whose writing has a site made with Quartz.
 
-    python3 sample_copy.py DIRECTORY [--everything]
+    python3 sample_instance.py DIRECTORY [--everything]
 
 Uses the sample instance built for the writing-repository skill, with the kiln
 done and kept in the repository beside it, DIRECTORY-writing. This adds the
@@ -36,7 +36,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "writing-repository" / "evals" / "sample_copy.py"
+BUILDER = Path(__file__).resolve().parents[2] / "writing-repository" / "evals" / "sample_instance.py"
 SETTINGS = "extends: default\nconfiguration:\n  pageTitle: Kilns and birds\n  baseUrl: poems.example.invalid\n"
 CHOSEN = ("  publishAssets: referenced\nplugins:\n"
           '  - source: "@quartz-community/explicit-publish"\n    enabled: true\n')

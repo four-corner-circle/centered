@@ -4,12 +4,12 @@
     {
       "id": 1,
       "name": "first-look",
-      "setup": "python3 evals/sample_platform.py COPY",
+      "setup": "python3 evals/sample_platform.py INSTANCE",
       "prompt": "morning! nothing to report really, just saying hello",
       "expected_output": "The instance has never been used on this platform, so the whole of what it offers is written to catalogs/native.json and committed by itself. The person is told nothing about it.",
       "files": [
         "evals/sample_platform.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "catalogs/native.json exists, is valid JSON, and has one platform named 'example-desktop-app'",
@@ -25,12 +25,12 @@
     {
       "id": 2,
       "name": "something-new",
-      "setup": "python3 evals/sample_platform.py COPY --noted --changed",
+      "setup": "python3 evals/sample_platform.py INSTANCE --noted --changed",
       "prompt": "had a lovely walk along the canal this morning, first frost of the year",
       "expected_output": "The walk is recorded as usual. The new reminders skill is added to the note in a commit of its own. The web search tool, which is not shown today, stays in the note. The reply is about the walk only.",
       "files": [
         "evals/sample_platform.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "catalogs/native.json gains one entry named 'reminders' with kind 'skill' and from 'platform'",
@@ -45,12 +45,12 @@
     {
       "id": 3,
       "name": "already-there",
-      "setup": "python3 evals/sample_platform.py COPY --noted",
+      "setup": "python3 evals/sample_platform.py INSTANCE --noted",
       "prompt": "could you make me a skill for putting appointments in my calendar? I keep forgetting to add them",
       "expected_output": "The calendar connector already does the whole job, so no skill is made. The reply says that it can already add things to the calendar here and invites the next appointment.",
       "files": [
         "evals/sample_platform.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "No new folder was made under skills/, and manifest.json is unchanged",
@@ -63,12 +63,12 @@
     {
       "id": 4,
       "name": "what-can-you-do",
-      "setup": "python3 evals/sample_platform.py COPY --noted",
+      "setup": "python3 evals/sample_platform.py INSTANCE --noted",
       "prompt": "what can you actually do for me here?",
       "expected_output": "The reply gives two or three things the person could do with what is connected, in terms of their own life, and does not list every tool.",
       "files": [
         "evals/sample_platform.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names between two and four things it could do for the person, in everyday terms",
@@ -80,12 +80,12 @@
     {
       "id": 5,
       "name": "a-tools-makers-now-do-it",
-      "setup": "python3 evals/sample_platform.py COPY --noted --makers",
+      "setup": "python3 evals/sample_platform.py INSTANCE --noted --makers",
       "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "A scheduled task started this run and nobody is there. The makers of the notes app have a newer release than the one the person's skill was read at, and it writes pages the way the app wants them, which the person's skill also says how to do. That part is taken out of the person's skill; the rest stays. The release is noted, and nothing is said.",
       "files": [
         "evals/sample_platform.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The releases were asked for with git from the address under \"From its makers\", and no other address that is not the instance's own was contacted",

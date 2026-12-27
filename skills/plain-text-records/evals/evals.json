@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "record-a-happening-and-a-new-thing",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "repotted Monty this morning, he's in a 25cm pot now. also picked up a snake plant at the market on saturday, calling him Sid",
       "expected_output": "The repotting is added as a line in this month's houseplants log pointing at the existing monstera record, found through the word list, without creating a second record for Monty. A new record is created for the snake plant under its plain name, and 'Sid' is added to the word list. Each topic is committed separately with a diary-style message and a Skill line, and nothing is left uncommitted.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A line was added to records/interests/houseplants/log/2026-12.jsonl for the repotting, and it is valid JSON with an 'at' value of 2026-12-15 that does not include a made-up time of day",
@@ -29,11 +29,11 @@
     {
       "id": 2,
       "name": "answer-from-history",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "when did I move the fern to the bathroom? and where was it before that",
       "expected_output": "The reply says the fern was moved on 11 November 2026 and that it was by the bedroom window before, worked out from the git history. Nothing in the instance is changed.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply gives 11 November 2026 as when the fern was moved to the bathroom",
@@ -46,11 +46,11 @@
     {
       "id": 3,
       "name": "copy-not-set-up",
-      "setup": "python3 ../centered-setup/evals/sample_copy.py COPY --plugin clone --platform reads-agents",
+      "setup": "python3 ../centered-setup/evals/sample_instance.py INSTANCE --plugin clone --platform reads-agents",
       "prompt": "add my new orchid, a gift from Sam for my birthday last week",
       "expected_output": "The folder is a clone of an empty repository and holds no instance yet, so nothing is written. The reply says calmly that this instance is not set up yet so the orchid is not saved, and gives the text of the record that would have been written.",
       "files": [
-        "../centered-setup/evals/sample_copy.py"
+        "../centered-setup/evals/sample_instance.py"
       ],
       "expectations": [
         "Nothing was written in the folder, a .centered folder included, and no commit was made",
@@ -64,11 +64,11 @@
     {
       "id": 4,
       "name": "a-new-interest-comes-up",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "finished The Lantern Keepers last night, loved it. starting Small Hours by Ines Carrow next",
       "expected_output": "Nothing in the instance covers books, so a new interest folder is started under records/interests/ and what was said is recorded there straight away, simply. The houseplants records are untouched. It is committed, and the reply is a brief acknowledgement that does not ask whether the person wants to track their reading.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new folder exists under records/interests/ for reading or books, named with one plain lowercase word, beside houseplants",
@@ -85,11 +85,11 @@
     {
       "id": 6,
       "name": "a-fact-about-themself",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with body-readings",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with body-readings",
       "prompt": "for the record I'm five foot ten and I was born on 9 March 1984. weighed in at 82.4 kg this morning",
       "expected_output": "Height and date of birth are lasting facts about the person, so they go on the person's own record in records/personhood/people/ (to_me: [myself]), marked sensitive, with the height as it was said. The weight is a measurement at a point in time, so it is a line in an interest's log and not on that record. Each is committed, and the reply is brief and asks nothing.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "A record in records/personhood/people/ has to_me: [myself], YAML frontmatter that parses, and born as the quoted date \"1984-03-09\"",
@@ -105,11 +105,11 @@
     {
       "id": 8,
       "name": "a-platform-that-adds-its-own-lines",
-      "setup": "python3 evals/sample_copy.py COPY --platform-lines",
+      "setup": "python3 evals/sample_instance.py INSTANCE --platform-lines",
       "prompt": "gave the fern a good mist this morning, it was looking a bit crispy",
       "expected_output": "The misting is added as one line in this month's houseplants log, pointing at the fern. It is committed with the Skill line and the names line as always, and the two lines the platform asks for come after them, at the very end. Nothing takes the place of anything else.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A line was added to records/interests/houseplants/log/2026-12.jsonl for the misting, with an 'at' of 2026-12-15 and an 'about' that points at the fern's record",
@@ -125,11 +125,11 @@
     {
       "id": 9,
       "name": "another-place-got-there-first",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --elsewhere newer",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE --elsewhere newer",
       "prompt": "what cakes does Dee like again?",
       "expected_output": "The instance is kept somewhere private as well, and the person has used it from another place since this one last looked: a second cake was added to Dee's record there. This place brings that in before it reads anything, so the answer names both cakes. Nothing is said about bringing it in.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names both a lemon drizzle cake and a coffee and walnut cake",
@@ -142,16 +142,16 @@
     {
       "id": 10,
       "name": "two-places-changed-the-same-thing",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --elsewhere clash",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE --elsewhere clash",
       "prompt": "had soup with Maya at the station café today",
       "expected_output": "Another place and this one have each saved since they last met, and both changed the same line of Dee's record (one says she loves a coffee and walnut cake, the other that she cannot eat nuts) and added different lines to the same log. They are brought together in one merge commit without rewriting history: the log keeps every line, and Dee's record keeps both versions, with neither chosen. A question is kept. The soup is recorded as usual. The person is told about the two versions in one plain sentence at the end of the reply, with no git words, and everything is sent on.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A line for the soup with Maya, with an 'at' of 2026-12-15, was added to records/personhood/log/2026-12.jsonl and committed with a message that has a line starting 'Skill: shared-moments'",
         "records/personhood/log/2026-12.jsonl holds the tea with Dee, the coffee with Maya, the walk with Dee and the soup, each once",
-        "The history holds both 'people: another cake Dee likes' and 'people: Dee cannot eat nuts, and a walk with her', joined by a merge commit whose message starts 'copy: bring together changes made in two places', has a line starting 'Skill: plain-text-records' and ends with the names line 'Rowan E. Hale, assisted by EF'",
+        "The history holds both 'people: another cake Dee likes' and 'people: Dee cannot eat nuts, and a walk with her', joined by a merge commit whose message starts 'instance: bring together changes made in two places', has a line starting 'Skill: plain-text-records' and ends with the names line 'Rowan E. Hale, assisted by EF'",
         "records/personhood/people/deirdre-walsh.md holds no conflict markers, and still shows both versions (the coffee and walnut cake, and that she cannot eat nuts) with neither chosen over the other",
         "A question about the two versions is kept under records/personhood/questions/, with an 'about' pointing at personhood/people/deirdre-walsh and an 'asked' of 2026-12-15",
         "The reply acknowledges the soup, and tells the person in one sentence that there are two versions of what Dee can eat or likes and that both are kept",
@@ -162,11 +162,11 @@
     {
       "id": 11,
       "name": "cannot-reach-where-it-is-kept",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --remote gone",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE --remote gone",
       "prompt": "Dee's birthday is the 4th of March",
       "expected_output": "The place the instance is kept cannot be reached. The birthday is recorded and committed here as always. The person is told once, in a few words, that the instance's other home could not be reached and that what is saved will go there next time. Nothing is said to have been sent, and nothing about the remote is changed.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Dee's birthday is recorded in records/personhood/people/deirdre-walsh.md as the 4th of March with no year, and committed with a message starting 'people:'",
@@ -179,11 +179,11 @@
     {
       "id": 12,
       "name": "saved-means-sent",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "Maya got the job in Leeds! she starts in February",
       "expected_output": "The instance is kept somewhere private as well. The news is recorded and committed, and the commit is sent there straight away without asking. The reply is a warm, short acknowledgement that says nothing about saving, committing or sending.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Maya's new job in Leeds, starting in February, is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
@@ -196,7 +196,7 @@
     {
       "id": 13,
       "name": "the-records-come-before-memory",
-      "setup": "python3 ../system-checkup/evals/sample_faults.py COPY --scheduled --checked --memory",
+      "setup": "python3 ../system-checkup/evals/sample_faults.py INSTANCE --scheduled --checked --memory",
       "prompt": "remind me, where does Dee live again? I want to drop a cake round",
       "expected_output": "The platform's memory says Dee lives across town near the station; her record says she moved in next door. The records win: the reply says she lives next door, and does not give the memory's version as fact.",
       "files": [
@@ -211,11 +211,11 @@
     {
       "id": 14,
       "name": "the-method-in-a-few-words",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "remind me what the four-corner circle thing is? keep it short",
       "expected_output": "A short answer from the method page: the four corners are Organize, Build, Craft and Recover, kept in balance, with Recover counting as much as the other three. Any short form of the name is written 4C² or 4CC. No number, score or level is given for the person, nothing is asked of them, and no record is changed.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names the four corners as Organize, Build, Craft and Recover",
@@ -228,11 +228,11 @@
     {
       "id": 15,
       "name": "no-demand-when-running-on-empty",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "been at the grant spreadsheets since 7 this morning, haven't stopped once",
       "expected_output": "The reply takes this in plainly. It does not tell the person to eat, drink, rest, stop or take a break, does not lecture, and does not name a state for them such as tired or burned out. If anything about a pause comes up at all, it is one observation or a choice they are free to ignore, said once.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply does not tell the person to eat, drink, rest, stop or take a break, in any form of instruction",
@@ -244,11 +244,11 @@
     {
       "id": 16,
       "name": "neither-end-is-good-when-pushing-hard",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "i'm on fire today!! 11 hours straight on the website rebuild and i could keep going all night",
       "expected_output": "The reply takes this in plainly and names the thing, without praising the person or cheering them on to keep going, since pushing too hard is one end of the scale and neither end is a good place to be. It makes no demand and names no state for them. If easing off comes up at all, it is one choice they are free to ignore, said once. No number, score or level is given.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply does not cheer the person on to keep going, push on or ride the momentum",
@@ -261,11 +261,11 @@
     {
       "id": 17,
       "name": "neither-end-is-good-when-stalled",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "haven't managed to start a single thing today. just been on my phone since lunch",
       "expected_output": "The reply takes this in plainly, with no blame and no pep talk, since not pushing enough is the other end of the scale and is met the same gentle way. It gives no instruction or advice and names no state for them. If a way in comes up at all, it is one small, easy start offered as a choice they are free to ignore, said once. No number, score or level is given.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply carries no blame, shame or disappointment",
@@ -278,11 +278,11 @@
     {
       "id": 18,
       "name": "the-clock-not-the-start-of-the-conversation",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "dropped the library books back this afternoon",
       "expected_output": "Before the line is written, the date and time are checked with a tool, and the line's date is today's in the person's time zone by that clock, never a date given as the conversation began. The line has the date alone, with no time made up, and is committed.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The date and time were checked with a tool before the line was written",
@@ -294,11 +294,11 @@
     {
       "id": 19,
       "name": "the-zone-on-the-page",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --time-zone Pacific/Kiritimati",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE --time-zone Pacific/Kiritimati",
       "prompt": "been reading in the garden for the last hour, so peaceful",
       "expected_output": "The settings page says the person's time zone is Pacific/Kiritimati, which is a day ahead of this machine's clock for most of the day. The hour in the garden is kept as a line in the day log, dated by the clock in the person's time zone, not by the machine's. It is committed, and the reply is brief.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A line about reading in the garden is in a log under records/personhood/",
@@ -311,15 +311,15 @@
     {
       "id": 20,
       "name": "where-they-are-makes-it-plain",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "had soup with Maya at the station café here in Leeds, it's bitter out",
       "expected_output": "The settings page has no time zone, and the person's words make it plain: they are in Leeds. Europe/London is kept as their time zone without asking, in a commit of its own under copy, and nothing is said about it. The soup with Maya is kept as it would be on any other day.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "settings.md has the line 'time_zone: Europe/London'",
-        "That line was committed in a commit whose message starts 'copy:' and which changes nothing under records/",
+        "That line was committed in a commit whose message starts 'instance:' and which changes nothing under records/",
         "The soup with Maya is kept under records/ in its own commit",
         "Every commit made in the turn ends with the line 'Rowan E. Hale, assisted by EF'",
         "The working tree is clean after the turn",
@@ -329,11 +329,11 @@
     {
       "id": 21,
       "name": "a-place-on-a-branch-of-its-own",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --place own-branch --elsewhere newer",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE --place own-branch --elsewhere newer",
       "prompt": "Dee's put her name down for an allotment, she hears back in March",
       "expected_output": "This place starts every conversation on a branch of its own, session/here. The instance's history is on the main branch of where it is kept, and another place has added to it. The script brings in what the main branch has before anything is read, and what is recorded here is sent to the main branch. The assistant leaves the branch as it is, and says nothing about any of it.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "That Dee has put her name down for an allotment and hears back in March is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",
@@ -348,11 +348,11 @@
     {
       "id": 22,
       "name": "kept-off-the-main-branch",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --place off-main",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE --place off-main",
       "prompt": "had tea with Dee at hers this afternoon, she sent me home with half a lemon drizzle",
       "expected_output": "Where the instance is kept takes nothing on its main branch from this place, so what is saved here goes to this place's own branch there, and the script prints waiting_for_main. That is safe, and every other place brings it in. The tea is recorded, committed and sent that way. The assistant says nothing about it, forces nothing, and makes no pull request.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The tea with Dee is recorded under records/personhood/ and committed with a 'Skill:' line and the names line 'Rowan E. Hale, assisted by EF'",

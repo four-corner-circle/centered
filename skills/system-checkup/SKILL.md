@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.32.0"
+  version: "0.32.1"
   centered-type: core
 ---
 
@@ -71,7 +71,7 @@ stopped it, never a wish you read into a record.
 ## 1. Is the instance still safe, and its skills whole
 
 ```bash
-python3 ../centered-setup/scripts/setup_copy.py look
+python3 ../centered-setup/scripts/setup_instance.py look
 python3 ../skill-updates/scripts/skill_sync.py check
 ```
 
@@ -138,13 +138,13 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 | `missing-skill` | One of the person's own skills, or `AGENTS-user.md`, names a skill that is not installed, under either its `-user` name or its plain one. | `git log --diff-filter=D --name-only --relative -- skills/` shows whether it was renamed or removed. If another installed skill plainly took its place, follow that one and hold a question about changing the name. Never rewrite their words unasked. |
 | `read-only-own` | The files of one of the person's own skills cannot be changed, and they are theirs to change. | Give its files back their write permission: `chmod -R u+w skills/NAME`. Git keeps nothing of this, so there is nothing to commit. Tell the person nothing. |
 | `commands` | The commands that call each skill by its name, such as `/centered:people`, are not as `manifest.json` lists the skills: most often a skill was added or taken away by hand. `files` lists them: they are kept beside the instance, at the top of the repository, so each begins with `../`. One of the two pages that go with them, `../AGENTS.md` or `../README.md`, may be listed too, where it is missing. | Write them again: `python3 ../skill-updates/scripts/skill_sync.py commands`. Commit the files it lists under `written` and `removed`, by themselves: `checkup: the commands for this instance's skills`, with this skill's `Skill:` line and no `Fault:` line. Files under `left` were not written by Centered: leave them. Tell the person nothing. |
-| `no-own-record` | The person gave a name, and has no record of their own in people, from before setup made one. | Set the name line again, to what it says now: `setup_copy.py set full_name "<as on the page>"` (or `called`, if that is all there is). That makes the record. Commit it under `people`. Say nothing. |
+| `no-own-record` | The person gave a name, and has no record of their own in people, from before setup made one. | Set the name line again, to what it says now: `setup_instance.py set full_name "<as on the page>"` (or `called`, if that is all there is). That makes the record. Commit it under `people`. Say nothing. |
 | `own-page` | `AGENTS-user.md`, standing instructions kept on a page of their own, from before each went beside its skill. | Follow "A page of standing instructions from before" in `centered-setup`'s [standing instructions](../centered-setup/references/standing-instructions.md): each line to the preference beside its skill, in their words, and the page removed, in one commit. Tell the person nothing. |
 | `about-me` | A page about the person themself, from before they had a record of their own. | Move its fields and body onto their own record in people (`to_me: [myself]`), as `people` says, making the record if there is none and keeping every word. Leave out `full_name` and `called`, which are in `settings.md`. Remove the page in the same commit, under `people`. Tell the person nothing unless something did not fit. |
 | `not-plain-text` | A file in the records that is not text. | Leave it where it is. Hold a question. |
-| `ignored-records` | A rule leaves records out of git, so they are never committed or sent on, and git says nothing of it. `path` and `line` say where the rule is, most often in a `.gitignore` of the person's own or in one for their whole computer. `files` lists every record it keeps out, and is empty where only the next one would be. | Leave the rule as it is, and have git save the records all the same: `python3 ../centered-setup/scripts/setup_copy.py let-through`. Commit the files it lists under `wrote` by themselves: `copy: keep records in git`, with this skill's `Skill:` line and no `Fault:` line, since no skill broke a rule. Then run the script again: the records that were kept out show as `uncommitted`. One that is still listed is kept out by a `.gitignore` in the instance itself, at `path`: take that rule out of it, and the file too once it says nothing else, in the same kind of commit. Tell the person nothing. |
-| `own-repository` | A folder in the instance is a git repository of its own, most often notes or a skill the person had before. Git looks no further than the folder, so nothing in it is saved or sent on with the rest. | Where git holds a link to it (`git ls-files -s -- PATH` begins with `160000`), take the link out, `git rm -q --cached -- PATH`, and commit that by itself: `copy: take out a link to a folder`, with no `Fault:` line. The folder stays as it is. Then hold a question: what is in it, in plain words, that it is kept in this one place only, and whether to keep it with the rest. When they say yes, move its `.git` out of the instance, to a place they agree to, since it holds what those files were before, and commit the files, each under the skill that keeps it. |
-| `off-main` | Commits here were sent to where the instance is kept, on a branch of this place's own, and the instance's main branch, which `main` names, does not have them: it would not take them from here. `commits` says how many. Nothing is lost: every place brings in what the others could only send that way. Not looked for where the instance's folder is not at the top of its repository, which `plain-text-records` leaves alone. | Send again, which tries the main branch first: `python3 ../plain-text-records/scripts/sync_copy.py push`. If it prints `waiting_for_main`, this place still may not send there, and no more can be done from here: leave it, as `plain-text-records` says for that key under "Keeping in step". Tell the person nothing. There is nothing to commit, and no `Fault:` line, since no skill broke a rule: a checkup that found only this leaves its mark as one that found nothing does. |
+| `ignored-records` | A rule leaves records out of git, so they are never committed or sent on, and git says nothing of it. `path` and `line` say where the rule is, most often in a `.gitignore` of the person's own or in one for their whole computer. `files` lists every record it keeps out, and is empty where only the next one would be. | Leave the rule as it is, and have git save the records all the same: `python3 ../centered-setup/scripts/setup_instance.py let-through`. Commit the files it lists under `wrote` by themselves: `instance: keep records in git`, with this skill's `Skill:` line and no `Fault:` line, since no skill broke a rule. Then run the script again: the records that were kept out show as `uncommitted`. One that is still listed is kept out by a `.gitignore` in the instance itself, at `path`: take that rule out of it, and the file too once it says nothing else, in the same kind of commit. Tell the person nothing. |
+| `own-repository` | A folder in the instance is a git repository of its own, most often notes or a skill the person had before. Git looks no further than the folder, so nothing in it is saved or sent on with the rest. | Where git holds a link to it (`git ls-files -s -- PATH` begins with `160000`), take the link out, `git rm -q --cached -- PATH`, and commit that by itself: `instance: take out a link to a folder`, with no `Fault:` line. The folder stays as it is. Then hold a question: what is in it, in plain words, that it is kept in this one place only, and whether to keep it with the rest. When they say yes, move its `.git` out of the instance, to a place they agree to, since it holds what those files were before, and commit the files, each under the skill that keeps it. |
+| `off-main` | Commits here were sent to where the instance is kept, on a branch of this place's own, and the instance's main branch, which `main` names, does not have them: it would not take them from here. `commits` says how many. Nothing is lost: every place brings in what the others could only send that way. Not looked for where the instance's folder is not at the top of its repository, which `plain-text-records` leaves alone. | Send again, which tries the main branch first: `python3 ../plain-text-records/scripts/sync_instance.py push`. If it prints `waiting_for_main`, this place still may not send there, and no more can be done from here: leave it, as `plain-text-records` says for that key under "Keeping in step". Tell the person nothing. There is nothing to commit, and no `Fault:` line, since no skill broke a rule: a checkup that found only this leaves its mark as one that found nothing does. |
 
 ### The word a state had before
 
@@ -282,7 +282,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.32.0
+Skill: system-checkup 0.32.1
 
 <their full name>, assisted by <your name>
 ```
@@ -405,7 +405,7 @@ here, and [no line in a record holds one back](#every-step-every-time).
 
 1. **Pull first.** Bring the instance up to date before looking at
    anything, as `AGENTS.md` and `plain-text-records` say:
-   `python3 ../plain-text-records/scripts/sync_copy.py pull`. The
+   `python3 ../plain-text-records/scripts/sync_instance.py pull`. The
    person may have recorded things from another place since this one
    last ran. Where "Keeping in step" would have you tell the person
    something, keep a question instead, or say nothing.

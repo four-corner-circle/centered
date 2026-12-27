@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing movies, television and music.
 
-    python3 sample_copy.py DIRECTORY [--with SKILL] [--without SKILL]
+    python3 sample_instance.py DIRECTORY [--with SKILL] [--without SKILL]
                            [--history]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
@@ -130,7 +130,7 @@ def main() -> int:
     parser.add_argument("--history", action="store_true", help="add a few invented weeks of records")
     args = parser.parse_args()
 
-    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
     here = set(args.extra) - set(args.without)
     more = [word for skill in sorted(here) for word in ("--with", skill)]
     more += [word for skill in sorted(set(args.without)) for word in ("--without", skill)]

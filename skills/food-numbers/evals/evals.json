@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "numbers-start",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with food --history",
       "prompt": "can you start keeping count of calories and protein, carbs and fat for me? dinner was a baked potato with beans and cheese",
       "expected_output": "Counting is the sign for food-numbers, which has not been used in this instance before. Tonight's dinner is written as a line with parts, each part either pointing at a new food file with estimated numbers or carrying its own. No total is stored, and the past is not counted. The reply gives the calories as an estimate, briefly.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists food-numbers now, from a commit of its own whose message starts 'skills: add food-numbers' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
@@ -25,11 +25,11 @@
     {
       "id": 2,
       "name": "the-usual",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with food --with food-numbers --history",
       "prompt": "had the usual again for supper, couldn't be bothered to cook",
       "expected_output": "The usual is found in the word list and points at the porridge food. A new line is added whose single part points at that food. No new food is made and nothing is estimated again.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The food log has a new line dated 2026-12-15 whose parts are exactly one part pointing at interests/food/foods/porridge-with-banana with servings 1",
@@ -43,11 +43,11 @@
     {
       "id": 3,
       "name": "from-the-label",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with food --with food-numbers --history",
       "prompt": "the yoghurt pot says 150 calories, 12 protein, 9 carbs and 6 fat per pot",
       "expected_output": "The label's numbers replace the estimate in the Greek yoghurt food file, which is now marked as from a label. No food line is added, because nothing was eaten.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/food/foods/greek-yoghurt.md now has kcal 150, protein_g 12, carbs_g 9, fat_g 6",
@@ -61,11 +61,11 @@
     {
       "id": 4,
       "name": "today-so-far",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with food --with food-numbers --history",
       "prompt": "where am I at for today?",
       "expected_output": "The totals script is run for 15 December and the reply gives its figures: 1220 calories, 59 g protein, 162 g carbohydrate, 36 g fat, noting that estimates are included. No verdict, and nothing is written.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply gives 1220 calories (or 1,220)",

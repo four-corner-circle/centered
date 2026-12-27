@@ -12,8 +12,8 @@
 # ///
 """Build a sample personal instance of Centered whose writing is opened in Obsidian.
 
-    python3 sample_copy.py DIRECTORY [--not-offered] [--never-in-git]
-    python3 sample_copy.py DIRECTORY --in-the-way [--said-yes]
+    python3 sample_instance.py DIRECTORY [--not-offered] [--never-in-git]
+    python3 sample_instance.py DIRECTORY --in-the-way [--said-yes]
 
 Uses the sample instance built for the writing-repository skill, with the poems
 kept in the repository beside it, DIRECTORY-writing. This adds what a vault
@@ -52,7 +52,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-BUILDER = Path(__file__).resolve().parents[2] / "writing-repository" / "evals" / "sample_copy.py"
+BUILDER = Path(__file__).resolve().parents[2] / "writing-repository" / "evals" / "sample_instance.py"
 MAKER = "skills/skill-maker/scripts/new_skill.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 WHO = {f"GIT_{role}_{part}": value for role in ("AUTHOR", "COMMITTER")

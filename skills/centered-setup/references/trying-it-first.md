@@ -16,7 +16,7 @@ conversation the questions are asked afresh. Say in a clause that
 nothing was saved.
 
 ```bash
-python3 scripts/setup_copy.py try
+python3 scripts/setup_instance.py try
 ```
 
 The script makes the instance's folder, `.centered`, which `copy` names,
@@ -24,7 +24,7 @@ writes one page in it, `trying.md`, and copies the sample records from
 `records-sample/`, at the top of Centered's folder, into its `records/`,
 where the skills read them. Work from that folder from here on. Nothing
 else is written: no manifest, no settings, no names, no records of
-theirs. Commit `trying.md` by itself (`copy: trying with the sample
+theirs. Commit `trying.md` by itself (`instance: trying with the sample
 records`) if the folder is a git repository, naming it in the commit
 (`git commit -m "..." -- trying.md`), and nothing under `records/`: git
 does not leave the samples alone by itself. It works before there is a

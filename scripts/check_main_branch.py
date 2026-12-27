@@ -23,7 +23,7 @@ made-up place here is that folder, and the scripts are run from it, from
 the top of its repository while it is not there yet, or from a folder
 beside it.
 
-Setup (skills/centered-setup/scripts/setup_copy.py start):
+Setup (skills/centered-setup/scripts/setup_instance.py start):
 
 - makes the setup commit itself, with its "Skill:" line and the names
   line, and after it, by themselves, any records that were already there,
@@ -37,7 +37,7 @@ Setup (skills/centered-setup/scripts/setup_copy.py start):
   been told neither, and says so plainly when a commit cannot be made;
 - with --no-commit, writes the files and commits and sends nothing.
 
-Keeping in step (skills/plain-text-records/scripts/sync_copy.py):
+Keeping in step (skills/plain-text-records/scripts/sync_instance.py):
 
 - sends what is here to the instance's main branch from whatever branch this
   place is on, and brings in what the main branch has, in a clone made
@@ -202,8 +202,8 @@ import tempfile
 from pathlib import Path
 
 TOP = Path(__file__).resolve().parent.parent
-SETUP = TOP / "skills" / "centered-setup" / "scripts" / "setup_copy.py"
-SYNC = TOP / "skills" / "plain-text-records" / "scripts" / "sync_copy.py"
+SETUP = TOP / "skills" / "centered-setup" / "scripts" / "setup_instance.py"
+SYNC = TOP / "skills" / "plain-text-records" / "scripts" / "sync_instance.py"
 CHECKUP = TOP / "skills" / "system-checkup" / "scripts" / "checkup.py"
 RENAME = TOP / "skills" / "plain-text-records" / "scripts" / "change_id.py"
 INSIDE = {name: path.relative_to(TOP) for name, path in (("setup", SETUP), ("sync", SYNC))}
@@ -382,7 +382,7 @@ class World:
             raise RuntimeError(f"{folder.name}: the settings page has no one line for the time zone")
         page.write_text(text, encoding="utf-8")
         self.git(folder, "add", "--", "settings.md")
-        self.git(folder, "commit", "-q", "-m", f"copy: time zone\n\nSkill: centered-setup\n\n{NAMES}", "--",
+        self.git(folder, "commit", "-q", "-m", f"instance: time zone\n\nSkill: centered-setup\n\n{NAMES}", "--",
                  "settings.md")
 
     def zone(self, folder: Path) -> str:
@@ -466,10 +466,10 @@ def setup_details(world: World, plain: Path) -> None:
     lily.parent.mkdir(parents=True)
     lily.write_text("---\nname: Peace lily\n---\n\n# Peace lily\n", encoding="utf-8")
     code, said, err = world.run(SETUP, place, "start", *BESIDE)
-    expect(code == 0 and said.get("commits") == ["copy: set up", "copy: keep the records that were already here"],
+    expect(code == 0 and said.get("commits") == ["instance: set up", "instance: keep the records that were already here"],
            f"records already there: setup made {said.get('commits')} ({err[:120]})")
     check_setup_commit(world, "records already there", place,
-                       ["copy: set up", "copy: keep the records that were already here"])
+                       ["instance: set up", "instance: keep the records that were already here"])
     last = world.git(place, "show", "--name-only", "--format=", "HEAD", ok=False).splitlines()
     first = world.git(place, "show", "--name-status", "--format=", "HEAD~1", ok=False).splitlines()
     expect(last == [lily.relative_to(place.parent).as_posix()], f"records already there: the commit after setup holds {last}")
@@ -484,7 +484,7 @@ def setup_details(world: World, plain: Path) -> None:
            and (place / "manifest.json").is_file()
            and world.git(place, "log", "--format=%s", ok=False) == "" and not world.branches(kept),
            "--no-commit: setup committed or sent something, or did not write the files")
-    expect(str(said.get("message", "")).startswith("copy: set up\n\nSkill: centered-setup ")
+    expect(str(said.get("message", "")).startswith("instance: set up\n\nSkill: centered-setup ")
            and str(said.get("message", "")).endswith(NAMES),
            "--no-commit: setup does not print the message the commit is to have")
 
@@ -524,7 +524,7 @@ def setup_beside(world: World) -> tuple[Path, Path]:
     code, said, err = world.run(SETUP, first, "start", *BESIDE)
     sent = said.get("sent") or {}
     expect(code == 0 and said.get("committed") is True, f"beside the plugin: setup did not commit ({err[:160]})")
-    check_setup_commit(world, "beside the plugin", first, ["copy: set up"])
+    check_setup_commit(world, "beside the plugin", first, ["instance: set up"])
     expect(sent == {"branch": "session/first", "other_branch": "main", "pushed": True},
            f"beside the plugin: setup did not send the commit to main from a place on another branch, and say "
            f"only that: {sent}")
@@ -701,7 +701,7 @@ def split_before(world: World) -> None:
     if code != 0:
         raise RuntimeError(f"an instance from before could not be set up: {err[:160]}")
     world.git(old, "add", "-A")
-    world.git(old, "commit", "-q", "-m", f"copy: set up\n\nSkill: centered-setup\n\n{NAMES}")
+    world.git(old, "commit", "-q", "-m", f"instance: set up\n\nSkill: centered-setup\n\n{NAMES}")
     world.git(old, "push", "-q", "origin", "session/old")
     world.git(kept, "symbolic-ref", "HEAD", "refs/heads/session/old")
     later = world.place("a-later-place", kept)
@@ -1763,7 +1763,7 @@ def names_used_again(world: World) -> None:
         world.git(place, "push", "-q", "origin", f"HEAD:refs/held/{ref}")
     for place, ref in ((one, "two"), (two, "one")):
         world.git(place, "fetch", "-q", "origin", f"refs/held/{ref}")
-        world.git(place, "merge", "-q", "--no-ff", "-m", "copy: bring together changes made in two places", "FETCH_HEAD")
+        world.git(place, "merge", "-q", "--no-ff", "-m", "instance: bring together changes made in two places", "FETCH_HEAD")
     for name, note in (("ivy", "Plays chess."), ("lou", "Bakes bread.")):
         called = name.capitalize()
         rename(one, name, f"{name}-marsh")
@@ -1990,9 +1990,9 @@ exec REAL_GIT "$@"
 def where_kept(world: World, plain: Path) -> None:
     """Setup's look at where an instance is kept: what is GitHub's, a git that
     will not answer, and a reading made without signing in."""
-    spec = importlib.util.spec_from_file_location("centered_setup_copy", SETUP)
+    spec = importlib.util.spec_from_file_location("centered_setup_instance", SETUP)
     setup = importlib.util.module_from_spec(spec)
-    sys.modules["centered_setup_copy"] = setup
+    sys.modules["centered_setup_instance"] = setup
     spec.loader.exec_module(setup)
 
     # An address is GitHub's by its host alone, with or without a port, and never by its path.
@@ -2217,11 +2217,11 @@ def looked_at_first(world: World) -> None:
         _, alone = a_copy(world, name)
         world.git(alone, "remote", "remove", "origin")
         code, said, _ = world.run(SETUP, alone, "moved")
-        world.git(alone, "commit", "-q", "-am", f"copy: kept somewhere new\n\nSkill: centered-setup\n\n{NAMES}")
+        world.git(alone, "commit", "-q", "-am", f"instance: kept somewhere new\n\nSkill: centered-setup\n\n{NAMES}")
         kept_line = "privacy: local" in world.git(alone, "show", "HEAD:./settings.md").splitlines()
         page = alone / "settings.md"
         page.write_text(re.sub(r"(?m)^privacy:.*$", "privacy: attested", page.read_text(encoding="utf-8")), encoding="utf-8")
-        world.git(alone, "commit", "-q", "--no-verify", "-am", f"copy: by hand\n\nSkill: centered-setup\n\n{NAMES}")
+        world.git(alone, "commit", "-q", "--no-verify", "-am", f"instance: by hand\n\nSkill: centered-setup\n\n{NAMES}")
         if name.endswith("-before"):
             (alone.parent / ".git" / "centered-looked-at.json").unlink()
         new = world.kept("elsewhere", f"{name}-new")
@@ -2352,7 +2352,7 @@ def set_up_once(world: World) -> None:
             raise RuntimeError(f"set-up-twice-{name}: setup did not write its files: {err[:160]}")
         world.git(place, "add", "-A")
         world.env["GIT_COMMITTER_DATE"] = when
-        world.git(place, "commit", "-q", "-m", f"copy: set up\n\nSkill: centered-setup {version()}\n\n{NAMES}")
+        world.git(place, "commit", "-q", "-m", f"instance: set up\n\nSkill: centered-setup {version()}\n\n{NAMES}")
         del world.env["GIT_COMMITTER_DATE"]
         places.append(place)
     first, second = places
@@ -3134,7 +3134,7 @@ def other_manifests(world: World, plain: Path) -> None:
     for damage in ("{}\n", whole[: len(whole) // 2]):
         (one / "manifest.json").write_text(damage, encoding="utf-8")
         # Each damage is committed, so the last good one is one commit further back each time.
-        world.git(one, "commit", "-q", "-am", f"copy: by mistake\n\nSkill: plain-text-records\n\n{NAMES}")
+        world.git(one, "commit", "-q", "-am", f"instance: by mistake\n\nSkill: plain-text-records\n\n{NAMES}")
         if not world.has(one, "moss"):
             world.save(one, "moss", "Moss")
         mine, there = world.git(one, "rev-parse", "HEAD"), world.branches(kept)
@@ -3154,7 +3154,7 @@ def other_manifests(world: World, plain: Path) -> None:
                and (one / "manifest.json").read_text(encoding="utf-8") == whole,
                f"an instance whose manifest.json is damaged: restore did not put back the last one committed that "
                f"lists skills: {code} {said.get('restored')} {err[:120]}")
-    world.git(one, "commit", "-q", "-am", f"copy: put back manifest.json\n\nSkill: centered-setup\n\n{NAMES}")
+    world.git(one, "commit", "-q", "-am", f"instance: put back manifest.json\n\nSkill: centered-setup\n\n{NAMES}")
     said = world.sync(one, "push")
     expect(said.get("pushed") is True and f"{plants}/moss.md" in world.files(kept),
            f"an instance whose manifest.json was put back: what was saved meanwhile was not sent: {said}")
@@ -3165,7 +3165,7 @@ def other_manifests(world: World, plain: Path) -> None:
     page = (one / "settings.md").read_text(encoding="utf-8")
     for changed in (re.sub(r"(?m)^privacy:.*$", "privacy: public", page), re.sub(r"(?m)^privacy:.*\n", "", page)):
         (one / "settings.md").write_text(changed, encoding="utf-8")
-        world.git(one, "commit", "-q", "--no-verify", "-am", f"copy: by mistake\n\nSkill: plain-text-records\n\n{NAMES}")
+        world.git(one, "commit", "-q", "--no-verify", "-am", f"instance: by mistake\n\nSkill: plain-text-records\n\n{NAMES}")
         _, found, _ = world.run(SETUP, one, "look")
         code, _, err = world.run(SYNC, one, "push")
         put, _, said = world.run(SETUP, one, "restore", "--attested")
@@ -3175,7 +3175,7 @@ def other_manifests(world: World, plain: Path) -> None:
                f"an instance whose privacy line a commit changed or took out: it was taken for something else's, or "
                f"restore did not write the line again: {found.get('set_up_before')} {found.get('other_manifest')} "
                f"{code} {put} {said[:120]} {after.get('set_up')}")
-        world.git(one, "commit", "-q", "-am", f"copy: put back the privacy line\n\nSkill: centered-setup\n\n{NAMES}")
+        world.git(one, "commit", "-q", "-am", f"instance: put back the privacy line\n\nSkill: centered-setup\n\n{NAMES}")
     said = world.sync(one, "push")
     expect(said.get("pushed") is True, f"an instance whose privacy line was put back is not kept in step again: {said}")
 
@@ -3184,7 +3184,7 @@ def other_manifests(world: World, plain: Path) -> None:
     two = world.place("damaged-two", kept, "session/two")
     world.sync(two, "pull")
     world.git(one, "rm", "-q", "manifest.json")
-    world.git(one, "commit", "-q", "-m", f"copy: by mistake\n\nSkill: plain-text-records\n\n{NAMES}")
+    world.git(one, "commit", "-q", "-m", f"instance: by mistake\n\nSkill: plain-text-records\n\n{NAMES}")
     world.git(one, "push", "-q", "origin", "HEAD:refs/heads/main")
     code, said, err = world.run(SYNC, two, "pull")
     _, found, _ = world.run(SETUP, two, "look")
@@ -3253,7 +3253,7 @@ def settings_by_hand(world: World) -> None:
     code, _, err = world.run(SETUP, one, "set", "nudges", "light")
     if code != 0:
         raise RuntimeError(f"by-hand: a choice could not be set: {err[:160]}")
-    world.git(one, "commit", "-q", "-am", f"copy: fewer nudges\n\nSkill: centered-setup\n\n{NAMES}")
+    world.git(one, "commit", "-q", "-am", f"instance: fewer nudges\n\nSkill: centered-setup\n\n{NAMES}")
     was = lines(page.read_text(encoding="utf-8"))["privacy"]
     other = "checked" if was != "checked" else "local"
 
@@ -3273,7 +3273,7 @@ def settings_by_hand(world: World) -> None:
     # By hand again, and a commit made without the action: the check runs by itself before the commit goes in,
     # so the page in the history is the checked one.
     by_hand(privacy=other, nudges="sometimes")
-    world.git(one, "commit", "-q", "-am", f"copy: a choice made by hand\n\nSkill: centered-setup\n\n{NAMES}")
+    world.git(one, "commit", "-q", "-am", f"instance: a choice made by hand\n\nSkill: centered-setup\n\n{NAMES}")
     held = lines(world.git(one, "show", "HEAD:./settings.md"))
     left = world.git(one, "status", "--porcelain", "--untracked-files=all")
     expect((held.get("privacy"), held.get("nudges"), held.get("telemetry")) == (was, "light", "on") and left == "",
@@ -3287,7 +3287,7 @@ def settings_by_hand(world: World) -> None:
     world.git(one.parent, "worktree", "add", "-q", "-b", "session/two", str(second))
     two = second / C
     by_hand(two / "settings.md", privacy=other, nudges="sometimes")
-    world.git(two, "commit", "-q", "-am", f"copy: a choice made by hand, elsewhere\n\nSkill: centered-setup\n\n{NAMES}")
+    world.git(two, "commit", "-q", "-am", f"instance: a choice made by hand, elsewhere\n\nSkill: centered-setup\n\n{NAMES}")
     held = lines(world.git(two, "show", "HEAD:./settings.md"))
     left = world.git(two, "status", "--porcelain", "--untracked-files=all")
     expect((held.get("privacy"), held.get("nudges"), held.get("telemetry")) == (was, "light", "on") and left == "",
@@ -3298,7 +3298,7 @@ def settings_by_hand(world: World) -> None:
     # A second privacy line, written by hand below the first. The last line for a setting is the one that is
     # read, so every line for it is put back, and the page in the history says one thing.
     page.write_text(page.read_text(encoding="utf-8").rstrip("\n") + f"\nprivacy: {other}\n", encoding="utf-8")
-    world.git(one, "commit", "-q", "-am", f"copy: a second line by hand\n\nSkill: centered-setup\n\n{NAMES}")
+    world.git(one, "commit", "-q", "-am", f"instance: a second line by hand\n\nSkill: centered-setup\n\n{NAMES}")
     twice = re.findall(r"(?m)^privacy:[ \t]*(.*)$", world.git(one, "show", "HEAD:./settings.md"))
     expect(len(twice) == 2 and set(twice) == {was},
            f"a second privacy line written by hand, then committed: the page in the commit says {twice}, and "
@@ -3346,9 +3346,9 @@ def no_name_for_git(base: Path) -> None:
 
 def sync_script():
     """The script that keeps an instance in step, loaded for what its own functions answer."""
-    spec = importlib.util.spec_from_file_location("centered_sync_copy", SYNC)
+    spec = importlib.util.spec_from_file_location("centered_sync_instance", SYNC)
     sync = importlib.util.module_from_spec(spec)
-    sys.modules["centered_sync_copy"] = sync
+    sys.modules["centered_sync_instance"] = sync
     spec.loader.exec_module(sync)
     return sync
 

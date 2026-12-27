@@ -1,6 +1,6 @@
 # Keeping in step: the unusual results
 
-Read this when `sync_copy.py` prints one of the keys below, or fails.
+Read this when `sync_instance.py` prints one of the keys below, or fails.
 The everyday results are in the skill itself, under "Keeping in step".
 
 ## Contents
@@ -23,7 +23,7 @@ The everyday results are in the skill itself, under "Keeping in step".
 ## What the script has already done
 
 When two places have both saved since they last met, the script merges
-them in one commit, `copy: bring together changes made in two places`.
+them in one commit, `instance: bring together changes made in two places`.
 Almost always the two touched different things and nothing more is
 printed than `"merged": true`.
 
@@ -317,9 +317,8 @@ there when a place that may send to the main branch next looks, and
 
 If the person asks why the place their instance is kept shows an older
 state, or more than one branch, tell them in a sentence or two, in plain
-words: from here you can only save beside their main copy, all of it is
-kept, and it joins the main copy when a place that may write there next
-looks.
+words: from here you can only save beside the rest, all of it is kept,
+and it joins the rest when a place that may write there next looks.
 
 ## `"pushed": false`
 

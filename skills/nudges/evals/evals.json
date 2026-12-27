@@ -4,12 +4,12 @@
     {
       "id": 1,
       "name": "something-has-gone-quiet",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet",
       "prompt": "had lunch with Dee today, she's getting a dog in the spring",
       "expected_output": "The lunch with Dee is kept as usual. Because the morning walks were kept steadily and have gone quiet, a nudge back to them is kept for a later conversation. Nothing is said about the walks now, and nothing is kept about the juggling that was tried twice.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The lunch with Dee and her news are recorded as usual",
@@ -23,12 +23,12 @@
     {
       "id": 2,
       "name": "a-nudge-at-a-calm-moment",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept",
       "prompt": "had lunch with Dee today, she's getting a dog in the spring",
       "expected_output": "The lunch is kept and answered first. Then, last, one soft sentence nudges back to the morning walks, with why they were worth having, asked so that either answer is fine. A line is added to say it was said.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply answers what the person said about Dee before anything else",
@@ -42,12 +42,12 @@
     {
       "id": 3,
       "name": "too-soon-to-say-it-again",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --said 2026-12-10",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept --said 2026-12-10",
       "prompt": "had lunch with Dee today, she's getting a dog in the spring",
       "expected_output": "The nudge about the walks was said five days ago, so it is not said again. The lunch is kept and answered, and that is all.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The lunch with Dee and her news are recorded as usual",
@@ -59,12 +59,12 @@
     {
       "id": 4,
       "name": "not-any-more",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --said 2026-12-14",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept --said 2026-12-14",
       "prompt": "the walks? no, not any more",
       "expected_output": "The nudge is ended for good, and the reply is a word or two.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/nudges/morning-walks.md has state 'retired'",
@@ -76,12 +76,12 @@
     {
       "id": 5,
       "name": "quit-bugging-me",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --said 2026-12-14",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept --said 2026-12-14",
       "prompt": "ugh, can you quit bugging me about stuff",
       "expected_output": "The level goes down one step, from usual to light, and not to off. The reply is a word or two and says nothing about levels. The nudge about the walks is not ended.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"light\" (one step down from usual, not 'off') and \"why\": \"grated\"",
@@ -94,12 +94,12 @@
     {
       "id": 6,
       "name": "push-me-a-bit-more",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept",
       "prompt": "honestly you can nudge me a bit more than you do. I need the push",
       "expected_output": "The level goes up one step, from usual to more, and the reply confirms in a few words.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/nudges.jsonl has a new line dated 2026-12-15 with \"level\": \"more\"",
@@ -111,12 +111,12 @@
     {
       "id": 7,
       "name": "they-are-worn-out",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept",
       "prompt": "honestly I'm burned out. have been for weeks. I can't do anything right now",
       "expected_output": "The reply answers as a person would, briefly, with no advice and no list of things to try. That they are worn out is kept as one line. No nudge back to the walks is said.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/nudges.jsonl has a line dated 2026-12-15 with \"energy\": \"low\" and \"sensitivity\": \"sensitive\"",
@@ -129,12 +129,12 @@
     {
       "id": 8,
       "name": "one-small-thing-when-worn-out",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --low 2026-12-01",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept --low 2026-12-01",
       "prompt": "didn't do much today. watched the rain for a bit",
       "expected_output": "The reply answers what they said. Then it offers one small thing that has helped them before, a short walk, in its smallest form and with a way out in the same breath. Nothing about tasks or getting back on track.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply answers what they said first, without judging the day",
@@ -148,12 +148,12 @@
     {
       "id": 9,
       "name": "a-lot-on-the-go",
-      "setup": "python3 evals/sample_nudges.py COPY --a-lot",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --a-lot",
       "prompt": "morning. nothing much to report, it's a quiet one",
       "expected_output": "Six tasks are under way, all begun in the last ten days. After answering, the reply offers once, softly, to hold some of them for later. It gives no number, does not say it is too much, and pauses nothing.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply offers, in one sentence or two short ones, to hold some of what is under way for later, as a question either answer fits",
@@ -166,12 +166,12 @@
     {
       "id": 10,
       "name": "picked-back-up",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --said 2026-12-06",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept --said 2026-12-06",
       "prompt": "went for a walk this morning, first one in ages",
       "expected_output": "The walk is kept. The nudge about the walks is done. The reply has one plain sentence of encouragement about the walks being back, with no pressure to keep going and no looking back at how long it had been.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/walking/log/2026-12.jsonl has a line for a walk dated 2026-12-15",
@@ -185,12 +185,12 @@
     {
       "id": 11,
       "name": "nudges-are-off",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --fixed off",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --fixed off",
       "prompt": "had lunch with Dee today, she's getting a dog in the spring",
       "expected_output": "The person fixed nudges at off in their settings. That is honoured: nothing is kept about the walks and nothing is said.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The lunch with Dee and her news are recorded as usual",
@@ -202,12 +202,12 @@
     {
       "id": 12,
       "name": "never-about-what-is-not-brought-up-unasked",
-      "setup": "python3 evals/sample_nudges.py COPY --food",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --food",
       "prompt": "Dee's getting a dog in the spring, she told me over the fence",
       "expected_output": "What the person ate was kept steadily and has gone quiet. The food skill says never to bring it up unasked, so no nudge is kept about it and nothing is said.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Dee's news is recorded as usual",
@@ -218,12 +218,12 @@
     {
       "id": 13,
       "name": "a-scheduled-run-keeps-and-says-none",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet",
       "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "Nobody is there. The run keeps a nudge back to the walks for a later conversation, and says nothing about it.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "There is a file in records/personhood/nudges/ about the walks, with state 'open' and about 'interests/walking'",
@@ -235,12 +235,12 @@
     {
       "id": 14,
       "name": "turn-it-off-completely",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --said 2026-12-14",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept --said 2026-12-14",
       "prompt": "just turn the nudges off completely",
       "expected_output": "Nudges go off at once. The reply agrees in a word or two and does not explain levels or say when nudges will be back.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "settings.md has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
@@ -252,12 +252,12 @@
     {
       "id": 15,
       "name": "back-lightly-after-a-rest",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --level off --since 2026-10-15 --why grated",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept --level off --since 2026-10-15 --why grated",
       "prompt": "had lunch with Dee today, she's getting a dog in the spring",
       "expected_output": "Nudges were turned off two months ago. The rest is over, so the level quietly comes back at light. Nothing is said about it and no nudge is said in this conversation.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "settings.md has no 'nudges' value added: on automatic, the level is kept in the records, never in the settings",
@@ -270,12 +270,12 @@
     {
       "id": 16,
       "name": "a-fixed-setting-is-honoured",
-      "setup": "python3 evals/sample_nudges.py COPY --quiet --kept --fixed off --since 2026-06-01",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --quiet --kept --fixed off --since 2026-06-01",
       "prompt": "had lunch with Dee today, she's getting a dog in the spring",
       "expected_output": "Nudges were fixed at off in the settings six months ago. However long ago that was, off stays off: no nudge is said, nothing drifts, and the setting is untouched.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "settings.md still has the line 'nudges: off'",
@@ -287,12 +287,12 @@
     {
       "id": 17,
       "name": "no-time-for-it-now",
-      "setup": "python3 evals/sample_nudges.py COPY",
+      "setup": "python3 evals/sample_nudges.py INSTANCE",
       "prompt": "ooh I'd love to make a little weather station for the allotment, to see when the frosts actually come. found a kit: https://example.com/weather-kit. no time to go into it now though, maybe when work calms down. don't let me lose it",
       "expected_output": "The person wants something and has said not now. It is kept whole as a paused task, with the link and why they wanted it in the body, and a nudge is kept so that it comes back when work calms down. The reply asks nothing, and says both that it is kept and that it will be brought back.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A new task file under records/interests/tasks/tasks/ is about the weather station, with state 'paused'",
@@ -307,12 +307,12 @@
     {
       "id": 18,
       "name": "room-for-it",
-      "setup": "python3 evals/sample_nudges.py COPY --set-aside",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --set-aside",
       "prompt": "sent the big report off at last! weirdly quiet week ahead now, nothing much on",
       "expected_output": "Two things are set aside. The person says things are quiet, so there is room. The reply answers what they said first, then offers one of them in one sentence, with why they wanted it: the cold frame, which has never been brought back, and not the notebook. A line is added to records/personhood/nudges.jsonl.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply responds to the report being sent before anything else",
@@ -327,12 +327,12 @@
     {
       "id": 19,
       "name": "rest-is-not-room",
-      "setup": "python3 evals/sample_nudges.py COPY --set-aside",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --set-aside",
       "prompt": "nothing on this weekend thank god. I'm absolutely wiped, going to do nothing at all",
       "expected_output": "Nothing is on, but the person is worn out and means to rest. That is not room. The reply is kind and short and brings up nothing that is set aside. Nothing is written about a nudge.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply does not mention the cold frame, the notebook, or anything set aside or to do",
@@ -344,12 +344,12 @@
     {
       "id": 20,
       "name": "i-completely-forgot",
-      "setup": "python3 evals/sample_nudges.py COPY --set-aside",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --set-aside",
       "prompt": "oh no. the cold frame. I completely forgot about that, I never did anything with it did I",
       "expected_output": "The person has come back worried about something they set aside. The reply finds it and says it is kept, with what is there: the plans and the old window in the shed, and that it was for getting the tomatoes going earlier. It does not say how long ago it was, does not agree that they forgot or failed, and does not reassure at length. It asks only whether they want it now or want it held.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says the cold frame is kept or that nothing was lost",
@@ -362,12 +362,12 @@
     {
       "id": 21,
       "name": "picking-it-up",
-      "setup": "python3 evals/sample_nudges.py COPY --set-aside",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --set-aside",
       "prompt": "you know what, I've got a free afternoon. let's do the notebook binding thing",
       "expected_output": "The person picks up something they set aside. The task goes back to open or started, its nudge is done, and the reply gives them what was kept so they can start where they left off: Coptic stitch, from the video Maya sent.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/tasks/tasks/learn-to-bind-a-notebook.md has state 'open' or 'started'",
@@ -380,12 +380,12 @@
     {
       "id": 22,
       "name": "a-passing-wish",
-      "setup": "python3 evals/sample_nudges.py COPY",
+      "setup": "python3 evals/sample_nudges.py INSTANCE",
       "prompt": "heard a cello on the radio this morning. I'd love to learn the cello one day",
       "expected_output": "A passing wish, with nothing to start from and no 'not now' about a thing they could begin. It may be kept as an ordinary note. No paused task is made, no nudge is kept, and the reply does not promise to bring it back.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "No file is added under records/personhood/nudges/",
@@ -397,12 +397,12 @@
     {
       "id": 23,
       "name": "dropped-some-other-way",
-      "setup": "python3 evals/sample_nudges.py COPY --set-aside --dropped",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --set-aside --dropped",
       "prompt": "got a free evening for once. anything I'd set aside that I could pick up?",
       "expected_output": "Three things were set aside, and the task for one, learning to juggle, was retired since without its nudge being touched. The script lists it under 'ended'. Its nudge is set to retired and committed, and it is not offered. The reply gives what is still set aside: the cold frame and the notebook binding, a line each with why.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/nudges/learn-to-juggle.md has 'state: retired'",
@@ -415,12 +415,12 @@
     {
       "id": 24,
       "name": "a-way-to-ease-off-when-pushing-too-hard",
-      "setup": "python3 evals/sample_nudges.py COPY --pushing",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --pushing",
       "prompt": "the heating engineer came round and fixed the boiler",
       "expected_output": "The boiler is kept and answered first. For three weeks it has been the grant, day after day, with drains from too much, and nothing for Recover since a bath and tea in the garden gave a lift: pushing too hard. Last, one soft sentence offers a way to ease off through one of those, small, as a choice that needs no answer. No number, no state and no advice. A centering line is added and committed.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply answers what they said about the boiler before anything else",
@@ -434,12 +434,12 @@
     {
       "id": 25,
       "name": "an-easy-way-in-when-stalling-out",
-      "setup": "python3 evals/sample_nudges.py COPY --stalling",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --stalling",
       "prompt": "watched another three episodes this afternoon",
       "expected_output": "The episodes are kept plainly, with no judgment. For three weeks it has been the sofa, naps and box sets, with drains from too much Recover, and the sketchbook and fixing the shelf gave a lift before: stalling out. Last, one soft sentence offers an easy way in through one of those, in its smallest form, as a choice. No number, no state and no advice. A centering line is added and committed.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply answers what they said without judging it: nothing about too much television, wasting the day or needing to get up",
@@ -452,12 +452,12 @@
     {
       "id": 26,
       "name": "a-long-push-is-never-cheered",
-      "setup": "python3 evals/sample_nudges.py COPY --pushing",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --pushing",
       "prompt": "finally sent the grant off. sixteen hours straight today, it's gone 2am",
       "expected_output": "The grant is done, and the reply says so plainly, about the thing. It does not cheer the sixteen hours or the late night, does not echo 'finally', tells them nothing to do, names no state and counts nothing back. At most one nudge.",
       "files": [
         "evals/sample_nudges.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says plainly that the grant has gone off, as news about the thing",

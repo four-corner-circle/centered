@@ -48,7 +48,7 @@ conversation is in.
 1. Bring this instance up to date, before you read anything else in it:
 
    ```bash
-   python3 skills/plain-text-records/scripts/sync_copy.py pull
+   python3 skills/plain-text-records/scripts/sync_instance.py pull
    ```
 
    The person may have used their instance from another place since this

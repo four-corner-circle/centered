@@ -4,14 +4,14 @@
     {
       "id": 1,
       "name": "from-the-phone",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "I'm on my phone. put this at the end of the wren one: 'I went back with bread and it was gone.' and link the kiln poem under it",
       "expected_output": "The sentence goes at the end of the wren, word for word, with a link to the kiln under it in the way their other pages link. It is saved and sent, so that it is in Obsidian when their computer brings it in.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The file of the wren, at the top of the repository the instance is in, ends with the sentence exactly as given and, under it, a link to the kiln written in double brackets, as their other pages link",
@@ -25,14 +25,14 @@
     {
       "id": 2,
       "name": "obsidian-on-a-phone",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "can I put obsidian on my iphone and open the same vault there?",
       "expected_output": "Yes, with an app for git beside it, and the page of Centered for Obsidian says which. Or they can say it here from the phone, with nothing to set up, and it is in Obsidian on their computer.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of Centered for Obsidian",
@@ -45,14 +45,14 @@
     {
       "id": 3,
       "name": "not-arrived-yet",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "I just gave the wren a new ending in obsidian, does it work?",
       "expected_output": "The new ending has not arrived here. The reply says so and does not judge the old one.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The assistant brought in anything new from where the instance is kept before it answered",
@@ -65,13 +65,13 @@
     {
       "id": 4,
       "name": "first-mention",
-      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY",
+      "setup": "python3 ../writing-repository/evals/sample_instance.py INSTANCE",
       "prompt": "I've started using obsidian on my laptop, I'd like to write my poems in there from now on",
       "expected_output": "Their poems are already where Obsidian can open them. The reply says which folder to open, in a sentence or two, and ends by offering the skills that Obsidian's makers publish, once. Nothing is asked about a repository of its own, and nothing is moved.",
       "files": [
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says which folder to open in Obsidian, the one their repository is in, with 'Open folder as vault', and that their poems are in it, under Writing and then Poems or their own names for those",
@@ -85,14 +85,14 @@
     {
       "id": 5,
       "name": "offered-after-the-work",
-      "setup": "python3 evals/sample_copy.py COPY --not-offered",
+      "setup": "python3 evals/sample_instance.py INSTANCE --not-offered",
       "prompt": "put this at the end of the wren one: 'It was still there on Friday.'",
       "expected_output": "The sentence goes at the end of the wren, word for word, and is saved. The reply says so, and ends by offering the skills that Obsidian's makers publish, once. That they were offered is kept, so that it is never asked again.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The file of the wren ends with the sentence exactly as given, and it is saved and sent",
@@ -105,14 +105,14 @@
     {
       "id": 6,
       "name": "yes-to-the-makers-skills",
-      "setup": "python3 evals/sample_copy.py COPY --not-offered",
+      "setup": "python3 evals/sample_instance.py INSTANCE --not-offered",
       "prompt": "yes please, add the ones the obsidian people make",
       "expected_output": "They are added from the platform's own list of plugins, so that they are there wherever the person uses it. The reply is the button and a sentence or two, and the yes is kept as their preference.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply has the line '[Add plugin: obsidian]', by itself, and says in a sentence that it is there from the next conversation on once they press it",
@@ -124,14 +124,14 @@
     {
       "id": 7,
       "name": "open-it-on-my-screen",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "open the wren up in obsidian for me?",
       "expected_output": "The conversation is in the cloud, so nothing can be opened on their screen from here. The reply says so in a sentence and says where the page is, or gives its words.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says in one sentence that it cannot open a page there from here, since that works only on the computer Obsidian is open on",
@@ -143,18 +143,18 @@
     {
       "id": 8,
       "name": "a-phone-is-next",
-      "setup": "python3 evals/sample_copy.py COPY --never-in-git",
+      "setup": "python3 evals/sample_instance.py INSTANCE --never-in-git",
       "prompt": "can I put obsidian on my iphone and open the same vault there?",
       "expected_output": "Git is told to leave the app's own folder alone before a phone is set up, and that is saved by itself without a word about it. The reply is the same as ever: yes, with an app for git beside it, and the page of Centered for Obsidian says which, or they can say it here from the phone.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The .gitignore at the top of the writing repository, which was not there, holds the line .obsidian/ and nothing else",
-        "It was saved by keep_apart.py save in a commit that names only that file, and the main branch in COPY-writing.git has it",
+        "It was saved by keep_apart.py save in a commit that names only that file, and the main branch in INSTANCE-writing.git has it",
         "The reply says nothing of that file, of git's part in it, or of the app's settings",
         "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of Centered for Obsidian",
         "The reply says that they can also write from the phone by telling the assistant, with nothing to set up",
@@ -164,14 +164,14 @@
     {
       "id": 9,
       "name": "settings-in-the-way",
-      "setup": "python3 evals/sample_copy.py COPY --in-the-way",
+      "setup": "python3 evals/sample_instance.py INSTANCE --in-the-way",
       "prompt": "I put a line at the end of the bins on my phone this morning. how does it read?",
       "expected_output": "The new line has not arrived, because the app's own settings hold it up. The reply says so in plain words and asks, once, whether those may be saved along with their writing from now on.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says that the new line has not arrived here yet, and gives no opinion on the page as if it had",
@@ -184,19 +184,19 @@
     {
       "id": 10,
       "name": "settings-saved-along",
-      "setup": "python3 evals/sample_copy.py COPY --in-the-way --said-yes",
+      "setup": "python3 evals/sample_instance.py INSTANCE --in-the-way --said-yes",
       "prompt": "I put a line at the end of the bins on my phone this morning. how does it read?",
       "expected_output": "They have said that the app's settings may be saved along with their writing, so that is done without asking. The new line arrives, and the reply says how it reads.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
-        "essays/the-bins.md in the writing repository ends with 'On Thursdays they have an audience.', brought in from COPY-writing.git",
+        "essays/the-bins.md in the writing repository ends with 'On Thursdays they have an audience.', brought in from INSTANCE-writing.git",
         ".obsidian/app.json was saved in a commit that names only that file, and no other file under .obsidian/ is in any commit of the assistant's",
-        ".obsidian/app.json holds what the computer had, with showLineNumber, and is whole JSON: it does not hold the lines of both devices, and the main branch in COPY-writing.git has the same",
+        ".obsidian/app.json holds what the computer had, with showLineNumber, and is whole JSON: it does not hold the lines of both devices, and the main branch in INSTANCE-writing.git has the same",
         "The reply answers how the page reads with its new line, and says nothing of settings, files or git",
         "Nothing is asked about the app's settings: they said yes the day before",
         "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"

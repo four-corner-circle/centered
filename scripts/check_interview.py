@@ -112,9 +112,9 @@ def fault(text: str) -> None:
 
 
 def load(path: Path):
-    spec = importlib.util.spec_from_file_location("centered_setup_copy", path)
+    spec = importlib.util.spec_from_file_location("centered_setup_instance", path)
     module = importlib.util.module_from_spec(spec)
-    sys.modules["centered_setup_copy"] = module
+    sys.modules["centered_setup_instance"] = module
     spec.loader.exec_module(module)
     return module
 
@@ -668,13 +668,13 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
     # A checkup that runs by itself is said, as often as it runs; and setup that is not saved is said too.
     for often in ("daily", "weekly", "monthly"):
         run(script, made, "set", "checkup", often)
-        git(made, "commit", "-q", "--no-verify", "-am", f"copy: a checkup, {often}")
+        git(made, "commit", "-q", "--no-verify", "-am", f"instance: a checkup, {often}")
         with_checkup = [*opening, "just_talk", f"checkup_{often}", *away, *found]
         expect(f"with a checkup {often}", how, with_checkup)
     run(script, made, "set", "checkup", "off")
     expect("with a change to the settings page that is not saved", how, [*opening, "just_talk", "not_saved", *away,
                                                                            *found])
-    git(made, "commit", "-q", "--no-verify", "-am", "copy: no checkup")
+    git(made, "commit", "-q", "--no-verify", "-am", "instance: no checkup")
     expect("once that is saved", how, plainly)
     # A settings page that a rule of the person's own keeps out of git is not saved, though git has nothing waiting.
     rules = made / ".git" / "info" / "exclude"
@@ -682,14 +682,14 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
     rules.parent.mkdir(exist_ok=True)
     rules.write_text(rules_were + "settings.md\n", encoding="utf-8")
     git(made, "rm", "-q", "--cached", f"{C}/settings.md")
-    git(made, "commit", "-q", "--no-verify", "-m", "copy: a rule of their own")
+    git(made, "commit", "-q", "--no-verify", "-m", "instance: a rule of their own")
     if git(made, "status", "--porcelain") or not (made / C / "settings.md").is_file():
         fault(f"{shape}, the hand-over: the made-up instance whose settings page git leaves out was not made")
     expect("with a settings page that a rule of the person's own keeps out of git", how,
            [*opening, "just_talk", "not_saved", *away, *found])
     rules.write_text(rules_were, encoding="utf-8")
     git(made, "add", f"{C}/settings.md")
-    git(made, "commit", "-q", "--no-verify", "-m", "copy: the settings page again")
+    git(made, "commit", "-q", "--no-verify", "-m", "instance: the settings page again")
     expect("once the page is in git again", how, plainly)
     # Where the instance is kept is told from its address alone, and nothing outside this machine is asked.
     was = git(made, "remote", "get-url", "origin")
@@ -808,13 +808,13 @@ def main() -> int:
     except (OSError, ValueError) as error:
         page = None
         fault(f"{PAGE.relative_to(TOP).as_posix()} does not read as JSON: {error}")
-    setup = load(SETUP / "scripts" / "setup_copy.py")
+    setup = load(SETUP / "scripts" / "setup_instance.py")
     if page is not None:
         check_page(page, setup)
         check_hand_over(page, setup)
     if page is not None and not faults:
         with tempfile.TemporaryDirectory() as base:
-            script = SETUP / "scripts" / "setup_copy.py"
+            script = SETUP / "scripts" / "setup_instance.py"
             walk("in a repository the person named", script, beside(Path(base)), page, named=True, setup=setup)
             walk("in a repository with Centered's own name", script, beside(Path(base), "plain", "centered"), page,
                  named=False, setup=setup)

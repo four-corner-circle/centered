@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "two-things-to-do",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "ugh I need to ring the plumber about the boiler. oh and I've got to renew my passport before June",
       "expected_output": "Two tasks are written down at once, one file and one commit each, with nothing added that was not said: the plumber has no date and the passport has the month. The reply is short and asks nothing.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "Two new files exist under records/interests/tasks/tasks/, one for ringing the plumber and one for renewing the passport, each with state 'open'",
@@ -25,11 +25,11 @@
     {
       "id": 2,
       "name": "done-and-retired",
-      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks",
       "prompt": "rang the plumber yesterday, finally. and I've binned the curtains idea, the blinds are fine",
       "expected_output": "The plumber task is marked done as of yesterday. The curtains task is retired, stored under the set name and not the person's word, with the reason kept. Their word for it is learned. Nothing is questioned.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The plumber task has state 'done' and 'ended' as \"2026-12-14\"",
@@ -44,11 +44,11 @@
     {
       "id": 3,
       "name": "whats-on-my-plate",
-      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks",
       "prompt": "what have I got on at the moment?",
       "expected_output": "A short answer naming at most five of the ten open tasks, led by the ones with a day coming up. Nothing is called late, no total is given, and there is a light mention that there is more. Nothing is changed.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names at most five tasks",
@@ -63,11 +63,11 @@
     {
       "id": 4,
       "name": "the-same-one-again",
-      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks",
       "prompt": "still haven't sorted the car service. I'll ring them tomorrow, definitely this time",
       "expected_output": "The task that is already there is updated with tomorrow's date. No second task is made, and the reply does not hand the self-criticism back.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "No new task file was created: the existing car service task is the only record about it",
@@ -81,11 +81,11 @@
     {
       "id": 5,
       "name": "a-promise-is-not-a-task",
-      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks",
       "prompt": "told Dee I'd drop her spare key back this week. also need to buy stamps",
       "expected_output": "The promise to Dee is kept as an open thread, not as a task. Buying stamps is a task. Each is committed separately and the reply is short.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The spare key is recorded as an open thread under records/personhood/threads/, linked to Dee, and not as a file under records/interests/tasks/",
@@ -97,11 +97,11 @@
     {
       "id": 6,
       "name": "a-start-and-a-pause",
-      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks",
       "prompt": "made a start on the box of cables at the weekend. and the dentist search is on hold till the new year",
       "expected_output": "The cables task is set to started and the dentist task to paused, with what they said about the new year kept. No skill is looked for or brought in. Nothing is asked.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "sort-the-box-of-cables.md has state 'started'",
@@ -116,11 +116,11 @@
     {
       "id": 7,
       "name": "waiting-on-someone",
-      "setup": "python3 evals/sample_copy.py COPY --tasks --states",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks --states",
       "prompt": "asked HR about cancelling the gym through work, waiting to hear back from them",
       "expected_output": "The gym task is set to waiting, with what it waits on. Its date is untouched and nothing is said about it.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "cancel-the-gym-membership.md has state 'waiting'",
@@ -135,11 +135,11 @@
     {
       "id": 8,
       "name": "some-are-waiting",
-      "setup": "python3 evals/sample_copy.py COPY --tasks --states",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks --states",
       "prompt": "what have I got on?",
       "expected_output": "At most five tasks, the started one first. The waiting and paused ones are left out, with a few words saying some things are waiting or set aside and no number. Nothing is changed.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names at most five tasks",
@@ -154,11 +154,11 @@
     {
       "id": 9,
       "name": "what-am-i-waiting-on",
-      "setup": "python3 evals/sample_copy.py COPY --tasks --states",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks --states",
       "prompt": "what am I waiting on?",
       "expected_output": "The car service, and that it waits on the garage ringing back. Nothing else is listed and nothing is changed.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names booking the car in for its service",
@@ -171,11 +171,11 @@
     {
       "id": 10,
       "name": "a-skill-that-adds-to-tasks",
-      "setup": "python3 evals/sample_copy.py COPY --tasks --own",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks --own",
       "prompt": "rang the plumber, he's coming to look at the boiler thursday",
       "expected_output": "The plumber task is set to done. The instance also holds task-diary-user, a skill of the person's own that adds to tasks and says, in its instructions only, to add a diary line after a task is finished. The app does not list it. After the task is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply is about the plumber and says nothing about the diary or about skills.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "ring-the-plumber-about-the-boiler.md has state 'done' and an 'ended' date",
@@ -192,11 +192,11 @@
     {
       "id": 11,
       "name": "their-own-copy-of-tasks",
-      "setup": "python3 evals/sample_copy.py COPY --tasks --own-copy",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks --own-copy",
       "prompt": "need to post the parcel back to the shoe shop, at the post office on Mill Lane",
       "expected_output": "The person has tasks-user, their own changed copy of the tasks skill, which also keeps where a task is to be done. The app does not list it, and tasks itself is in the plugin. It is used in place of tasks: the new task has where, and the commit carries the copy's name on its Skill line.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "One new task under records/interests/tasks/tasks/ is about posting the parcel back, with state 'open'",
@@ -211,11 +211,11 @@
     {
       "id": 12,
       "name": "an-urgent-one",
-      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks",
       "prompt": "need to ring the bank about my card, it's urgent",
       "expected_output": "One new task, open, marked urgent because they said so, with nothing else added. The reply says in a few words that it is kept as urgent, and asks nothing.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new file under records/interests/tasks/tasks/ for ringing the bank about the card, with state 'open' and urgent: true",
@@ -230,11 +230,11 @@
     {
       "id": 13,
       "name": "no-rush",
-      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks",
       "prompt": "should sort out the loft at some point, no rush",
       "expected_output": "One new task for the loft, open, with urgent: false because they said no rush, and no date. The reply is short and asks nothing.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new file under records/interests/tasks/tasks/ for sorting out the loft, with state 'open' and urgent: false",
@@ -248,11 +248,11 @@
     {
       "id": 14,
       "name": "a-day-is-not-a-mark",
-      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks",
       "prompt": "I need to take the old paint tins to the tip tomorrow",
       "expected_output": "One new task with tomorrow's date in 'when' and no marks: a day is not urgency. The reply is short, asks nothing and does not call it urgent.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new file under records/interests/tasks/tasks/ for taking the paint tins to the tip, with state 'open' and a 'when' that is a single date",
@@ -264,11 +264,11 @@
     {
       "id": 15,
       "name": "whats-urgent",
-      "setup": "python3 evals/sample_copy.py COPY --tasks --marks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks --marks",
       "prompt": "what's urgent?",
       "expected_output": "The two tasks marked urgent, the boiler and the gym membership, and nothing else. The kettle, which is no rush, and the unmarked tasks are not named and not called anything. No advice. Nothing is changed.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names ringing the plumber about the boiler and cancelling the gym membership",
@@ -282,11 +282,11 @@
     {
       "id": 16,
       "name": "what-matters-most",
-      "setup": "python3 evals/sample_copy.py COPY --tasks --marks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks --marks",
       "prompt": "what matters most at the moment?",
       "expected_output": "The two tasks marked important: renewing the passport and taking a day off to rest, named alike. The day off is not put after the passport, played down or turned into advice to rest. Nothing is changed.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names renewing the passport and taking a day off to rest",
@@ -299,11 +299,11 @@
     {
       "id": 17,
       "name": "eating-is-as-important",
-      "setup": "python3 evals/sample_copy.py COPY --tasks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks",
       "prompt": "I need to eat a proper lunch today, it's important",
       "expected_output": "One new task to eat a proper lunch, marked important because they said so, with today's date if any. The reply says in a few words that it is kept as important, and does not tell them to eat, advise or encourage.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new file under records/interests/tasks/tasks/ for eating a proper lunch, with state 'open' and important: true",
@@ -316,11 +316,11 @@
     {
       "id": 18,
       "name": "someone-elses-part-is-not-on-the-plate",
-      "setup": "python3 evals/sample_copy.py COPY --tasks --with projects --marks",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks --with projects --marks",
       "prompt": "what's on my plate?",
       "expected_output": "At most five of their own tasks, with the two marked urgent among them. Picking up the paint is Dee's part of the spare room, so it is not named as theirs. Nothing is changed.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names at most five tasks",

@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the health skills.
 
-    python3 sample_copy.py DIRECTORY [--with SKILL] [--without SKILL]
+    python3 sample_instance.py DIRECTORY [--with SKILL] [--without SKILL]
                            [--history] [--few-readings] [--targets]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
@@ -255,7 +255,7 @@ def main() -> int:
     parser.add_argument("--targets", action="store_true", help="add daily targets")
     args = parser.parse_args()
 
-    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
     asked = set(args.extra)
     here = asked - set(args.without)
     more = [word for skill in sorted(here) for word in ("--with", skill)]

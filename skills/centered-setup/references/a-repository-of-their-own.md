@@ -52,7 +52,7 @@ To set up:
    `private`, or on `unknown` once they have said in so many words that
    it is private and secure. Where the repository already holds their
    instance, set up from another place, `look` prints `set_up_there` and
-   `ask` stops: run `setup_copy.py join`, which brings the instance into
+   `ask` stops: run `setup_instance.py join`, which brings the instance into
    this folder as it is, and ask nothing.
 
 Never make the repository public, and never put it under an

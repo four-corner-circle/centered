@@ -94,7 +94,7 @@ def made_up(notice: str, held: str) -> list:
     ours = [issue(100 + n, f"In tasks, {what}", "It is in `tasks`, in `scripts/tasks.py`.", by=KEEPER)
             for n, what in enumerate(said)]
     sorting = "**Skills:** tasks 0.4.0\n\n## What happens\n\nSee `references/sorting.md` and `scripts/tasks.py`."
-    renamed = "**Skills:** plain-text-records 2.0.3\n\nIt is in `scripts/sync_copy.py` and `references/keeping-in-step.md`."
+    renamed = "**Skills:** plain-text-records 2.0.3\n\nIt is in `scripts/sync_instance.py` and `references/keeping-in-step.md`."
     return ours + [
         # One fault, reported twice in other words: from the instance of one of the people who look after
         # the place, and by hand from someone else.

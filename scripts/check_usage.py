@@ -124,10 +124,10 @@ def instance(top: Path, telemetry: str = "on", version: str = OURS, address: str
 
     settings = copy / "settings.md"
     settings.write_text("telemetry: off\n", encoding="utf-8")
-    keep(f"{EARLIEST}-02", "copy: set up\n\nSkill: centered-setup 0.38.0")
+    keep(f"{EARLIEST}-02", "instance: set up\n\nSkill: centered-setup 0.38.0")
     keep(f"{EARLIER}-03", "people: add Maya, before they said yes\n\nSkill: people 1.6.0")
     settings.write_text(f"telemetry: {telemetry}\n", encoding="utf-8")
-    keep(f"{EARLIER}-04", "copy: their answer about reports\n\nSkill: centered-setup 0.38.0")
+    keep(f"{EARLIER}-04", "instance: their answer about reports\n\nSkill: centered-setup 0.38.0")
     keep(f"{EARLIER}-05", "people: tea with Maya Okafor\n\nSkill: people 1.6.1\nSkill: harbor-log-user 0.1.0")
     keep(f"{EARLIER}-06", "people: what Maya likes\n\nSkill: people 1.6.1")
     keep(f"{EARLIER}-07", "harbor: high water at 7 Nowhere Lane\n\nMade-with: Lantern Notes")

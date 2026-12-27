@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.38.1"
+  version: "0.39.0"
   centered-type: core
 ---
 
@@ -37,7 +37,7 @@ hand-over then says, once, that the regular checkup is left out here.
 ## 1. Look at where the instance lives
 
 ```bash
-python3 scripts/setup_copy.py look
+python3 scripts/setup_instance.py look
 ```
 
 Like every skill, this one names its files from its own folder: the
@@ -93,7 +93,7 @@ whether just now or before you asked, do not ask again: `ask` takes
 `--attested`, and carries it in `so_far` to `start`.
 
 ```bash
-python3 scripts/setup_copy.py ask --attested
+python3 scripts/setup_instance.py ask --attested
 ```
 
 **Away from GitHub.** Centered is made and tested with an instance kept in a
@@ -132,12 +132,12 @@ adding `--attested` when the kind was `unknown` and they have said it is
 private and secure:
 
 ```bash
-python3 scripts/setup_copy.py restore
+python3 scripts/setup_instance.py restore
 ```
 
 It looks again, and puts back the last committed `manifest.json` that
 lists skills, and `settings.md` if that went. If anything changed, commit
-what it lists under `restored` and `wrote` as `copy: put back
+what it lists under `restored` and `wrote` as `instance: put back
 manifest.json`, ending with the names line from the settings page, and
 send it on as in step 3. Tell the person in one plain sentence that their
 instance had lost the file that marks it as theirs, and that it is back. Then
@@ -152,7 +152,7 @@ for word, and it decides when a question is settled, so that nothing is
 left out and nothing is settled for them.
 
 ```bash
-python3 scripts/setup_copy.py ask
+python3 scripts/setup_instance.py ask
 ```
 
 It prints one step at a time:
@@ -172,7 +172,7 @@ added, and say the step it prints. Go on until it prints `"step":
 a list of what is still to come.
 
 ```bash
-python3 scripts/setup_copy.py ask --accepted --called "Rowan"
+python3 scripts/setup_instance.py ask --accepted --called "Rowan"
 ```
 
 **First, what they are accepting**, by itself (`"step": "terms"`).
@@ -250,7 +250,7 @@ ready, exactly as they are. Do not build them again from `settled`, and
 add nothing but their time zone:
 
 ```bash
-python3 scripts/setup_copy.py start --accepted --called Rowan --system-name 'My Harbor' \
+python3 scripts/setup_instance.py start --accepted --called Rowan --system-name 'My Harbor' \
   --usual assistant_name telemetry --skipped full_name --time-zone "Europe/London"
 ```
 
@@ -320,9 +320,9 @@ setup yourself, and send nothing. The commit holds what is listed under
 every commit in the instance from now on, it ends with the names line:
 
 ```
-copy: set up
+instance: set up
 
-Skill: centered-setup 0.38.1
+Skill: centered-setup 0.39.0
 
 <their full name>, assisted by <your name>
 ```
@@ -330,7 +330,7 @@ Skill: centered-setup 0.38.1
 With no full name, the line has what they are called. With neither, it
 is `Assisted by EF`, or your name in its place if they gave you another.
 Records of the person's own that were there before and were not
-committed yet go in a commit of their own straight after: `copy: keep
+committed yet go in a commit of their own straight after: `instance: keep
 the records that were already here`, ending the same way. `commits`
 lists the commits made, `branch` is the branch this place is on, and
 `then` says what to do next. `left_out` lists what setup wrote and git
@@ -360,7 +360,7 @@ records of theirs that were already here in a commit of their own, and
 send it on:
 
 ```bash
-python3 ../plain-text-records/scripts/sync_copy.py push
+python3 ../plain-text-records/scripts/sync_instance.py push
 ```
 
 If you cannot, go on: the hand-over says so, in one plain sentence, and
@@ -402,7 +402,7 @@ skills anywhere else: a second copy goes stale.
 The script words this as well. When step 4 is done, run:
 
 ```bash
-python3 scripts/setup_copy.py hand-over
+python3 scripts/setup_instance.py hand-over
 ```
 
 Say what it prints under `say`, as it is written, in the language they
@@ -471,7 +471,7 @@ Read [references/set-up-before-this-was-asked.md](references/set-up-before-this-
 Where an instance is kept can change after setup: a repository is made
 public, its address is changed, a second place is added, or an instance
 that lived on a single machine is given a remote. When there is any sign
-of that, or `sync_copy.py` prints `look_again`, read
+of that, or `sync_instance.py` prints `look_again`, read
 [references/looking-again.md](references/looking-again.md) and do as it
 says.
 

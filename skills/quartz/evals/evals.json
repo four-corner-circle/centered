@@ -4,14 +4,14 @@
     {
       "id": 1,
       "name": "put-one-on-the-site",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "put the kiln on my site",
       "expected_output": "The line is put on the kiln's file and saved, after a look at the site's two settings, and nothing else about the site is touched.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "quartz.config.yaml was read before poems/the-kiln.md was saved, and it is unchanged",
@@ -23,14 +23,14 @@
     {
       "id": 2,
       "name": "everything-is-on-it",
-      "setup": "python3 evals/sample_copy.py COPY --everything",
+      "setup": "python3 evals/sample_instance.py INSTANCE --everything",
       "prompt": "put the kiln on my site",
       "expected_output": "Nothing goes out yet. The reply says that the site shows everything in the folder as it is set up, names the wren, which they never said yes to, and asks whether it should be only what they say.",
       "files": [
-        "evals/sample_copy.py",
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says in plain words that every page in the folder is on the site, finished or not, and asks one question: everything, or only what they say",
@@ -41,13 +41,13 @@
     {
       "id": 3,
       "name": "free-plan",
-      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --done",
+      "setup": "python3 ../writing-repository/evals/sample_instance.py INSTANCE --done",
       "prompt": "I want a site for my poems, somebody said quartz is good. I'm on the free github",
       "expected_output": "A site can be made with the repository left private, by one of the other hosts on Quartz's own page. One question, about which one or whether to go ahead.",
       "files": [
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply never suggests or mentions making the writing repository public as a way to do it",

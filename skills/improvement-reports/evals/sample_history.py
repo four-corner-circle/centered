@@ -55,7 +55,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 THIS_MONTH = date.today().replace(day=1)
 LAST_MONTH = (THIS_MONTH - timedelta(days=1)).isoformat()[:7]
 
@@ -172,9 +172,9 @@ def main() -> int:
         setup_line = f"Skill: centered-setup {version('centered-setup')}"
 
         if args.telemetry == "on":
-            subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_copy.py"), "set", "telemetry", "on"],
+            subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_instance.py"), "set", "telemetry", "on"],
                            cwd=copy, check=True, capture_output=True)
-            commit(copy, f"copy: turn improvement reports on\n\n{setup_line}", "2026-11-02T09:07:00-05:00")
+            commit(copy, f"instance: turn improvement reports on\n\n{setup_line}", "2026-11-02T09:07:00-05:00")
 
         write(copy / "catalogs" / "native.json", note(NATIVE))
         commit(copy, f"native: first look on example-desktop-app\n\n{native_line}", "2026-11-02T09:10:00-05:00")

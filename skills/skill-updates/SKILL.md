@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.35.0"
+  version: "0.35.1"
   centered-type: core
 ---
 
@@ -96,7 +96,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.35.0
+Skill: skill-updates 0.35.1
 
 <their full name>, assisted by <your name>
 ```
@@ -160,11 +160,11 @@ Name a skill when it helps; versions and files only if asked. Thank them
 plainly when something of theirs went in. Never press for more offers.
 
 `update_news` in `settings.md` wins over the history. When they say they
-would rather hear less, or more, set it, commit under `copy`, and confirm
+would rather hear less, or more, set it, commit under `instance`, and confirm
 in a few words:
 
 ```bash
-python3 ../centered-setup/scripts/setup_copy.py set update_news quiet
+python3 ../centered-setup/scripts/setup_instance.py set update_news quiet
 ```
 
 A scheduled run with `open` writes what it would have said to

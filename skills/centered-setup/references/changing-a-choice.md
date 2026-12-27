@@ -1,7 +1,7 @@
 # Changing a choice later
 
 "You can send usage info after all", "fewer nudges, please": change the
-value in `settings.md`, commit it (`copy: send a short summary back`),
+value in `settings.md`, commit it (`instance: send a short summary back`),
 and confirm in a line. Updates are not a choice here, since they come
 with Centered itself: `skill-updates` says what to tell them.
 
@@ -11,7 +11,7 @@ what it is. Change one with the script, which leaves every other word
 of the page alone, or by editing that one line:
 
 ```bash
-python3 scripts/setup_copy.py set telemetry on
+python3 scripts/setup_instance.py set telemetry on
 ```
 
 **What the page says is always honoured**, whoever wrote it. A person
@@ -25,7 +25,7 @@ below, all but `changed`, and the page in that commit is already the
 checked one.
 
 ```bash
-python3 scripts/setup_copy.py settings
+python3 scripts/setup_instance.py settings
 ```
 
 | It prints | What to do |
@@ -35,7 +35,7 @@ python3 scripts/setup_copy.py settings
 | `put_back` | A value that could not be understood, or a name that is not a setting. The line is back as it was. Tell them once, in one calm sentence at the end of the reply, with the choices there are: "I couldn't tell what you meant for nudges, so I left it on auto. It can be auto, off, light, usual or more." Never call it an error or a mistake. |
 | `"unreadable": true` | An older program saved the page, and writes letters such as é in its own way, so other scripts cannot read it. Save it again as UTF-8, every word as they have it, in the way `system-checkup` says for a file that is `not readable as text`. Say nothing. |
 
-Then commit the page (`copy: their own change to the settings`). Say
+Then commit the page (`instance: their own change to the settings`). Say
 nothing else about it: they changed it themselves and know what they
 did. The one line that is not a choice is `privacy`. It records how
 it was established that the instance is private, and changing the word
@@ -47,12 +47,12 @@ choice.
 All four names can change at any time too: "call this place Harbor",
 "call me Ro", "my name's Rowan Hale-Okafor now", "I'm going to call you
 Sol". They are lines on the same page: `system_name`, `full_name`,
-`called` and `assistant_name`. Set the line, commit it (`copy: call them
+`called` and `assistant_name`. Set the line, commit it (`instance: call them
 Ro`), with their own record in people if `set` changed it, and confirm
 in a few words using the new name. Nothing else is renamed.
 
 ```bash
-python3 scripts/setup_copy.py set called Ro
+python3 scripts/setup_instance.py set called Ro
 ```
 
 A name written on the page by hand is taken as written. A name line
@@ -65,9 +65,9 @@ The script refuses a name it does not know as a time zone, and changes
 nothing:
 
 ```bash
-python3 scripts/setup_copy.py set time_zone Europe/London
+python3 scripts/setup_instance.py set time_zone Europe/London
 ```
 
-Commit it under `copy` (`copy: their time zone`). When they asked for
+Commit it under `instance` (`instance: their time zone`). When they asked for
 the change, confirm in a few words; when you kept it because it became
 plain, say nothing.

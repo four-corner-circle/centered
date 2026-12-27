@@ -17,8 +17,8 @@ beside it, set up in February. It holds four invented people, a few invented
 occasions with notes on how they left the person, and a short profile.
 Nobody in it is real.
 
-    python3 sample_copy.py DIRECTORY                the full sample instance
-    python3 sample_copy.py DIRECTORY --people-only  the people and nothing else
+    python3 sample_instance.py DIRECTORY                the full sample instance
+    python3 sample_instance.py DIRECTORY --people-only  the people and nothing else
 
 DIRECTORY must not exist yet, or must be empty. Prints the path of the
 instance, DIRECTORY/.centered, on success.
@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 
 PEOPLE = "records/personhood/people"

@@ -124,6 +124,14 @@ commit in a personal instance ends `<their full name>, assisted by EF` until
 then, never "assisted by the assistant", and every example and eval says
 the same. `scripts/check_words.py` checks every change for it.
 
+## A person's own Centered is an instance
+
+A person's own Centered is called their instance, on every page, in what
+every script says and in the names of things: `setup_instance.py`,
+`sync_instance.py`, the label `from-an-instance`. A copy is something
+else: a clone, or a person's changed copy of a published skill.
+`scripts/check_words.py` checks every change for the names that went.
+
 ## What is known is in the records
 
 A skill goes by the person's records. It never has the assistant look in
@@ -505,12 +513,12 @@ Scripts are Python. A script:
 A skill's test prompts live in `evals/evals.json` inside the skill.
 
 Each test says what it begins with in `setup`: a command, run from the
-skill's own folder, where `COPY` stands for a path with nothing there
+skill's own folder, where `INSTANCE` stands for a path with nothing there
 yet. The command makes a person's repository at that path, with a
 made-up instance in it, and beside it the plugin as their app keeps it.
 The conversation in the test begins in that repository. Most of these
 instances are made by one builder,
-`skills/skill-updates/evals/sample_copy.py`, which sets one up with the
+`skills/skill-updates/evals/sample_instance.py`, which sets one up with the
 plugin's own scripts, so its shape is the shape a real one has now. A
 skill whose tests need more in the records adds that on top, with a
 builder of its own.

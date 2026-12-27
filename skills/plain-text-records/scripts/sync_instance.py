@@ -13,12 +13,12 @@
 """Keep a personal Centered instance in step with the place it is kept.
 
 A person may use their instance from more than one place: a phone, a computer,
-a task that runs on a schedule. Each works on a copy of its own and they
+a task that runs on a schedule. Each works in a clone of its own, and they
 meet at the repository's remote. Run from anywhere in the repository a
 set-up instance is in.
 
-    sync_copy.py pull   before the first read or write of a conversation
-    sync_copy.py push   after committing
+    sync_instance.py pull   before the first read or write of a conversation
+    sync_instance.py push   after committing
 
 Both do the same three things, in order: fetch what other places have
 saved, bring it together with what is here, and send what is here. "push"
@@ -1054,7 +1054,7 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
                 git(top, "update-ref", ends[1], made("there", files[2], first))
         files, settled = merged(*ends)
         message = "\n".join([
-            "copy: bring together changes made in two places",
+            "instance: bring together changes made in two places",
             "",
             f"Skill: plain-text-records {skill_version()}",
             "",
@@ -1194,7 +1194,7 @@ def hook_for(copy: Path, theirs: Path | None = None) -> str:
     Git runs a hook at the top of the repository, so the settings page is
     named from there. When the person keeps hooks of their own for every
     repository, the hook runs theirs after its check."""
-    setup = Path(__file__).resolve().parents[2] / "centered-setup" / "scripts" / "setup_copy.py"
+    setup = Path(__file__).resolve().parents[2] / "centered-setup" / "scripts" / "setup_instance.py"
     after = AFTER.format(theirs=shlex.quote(theirs.as_posix())) if theirs else ""
     return HOOK.format(setup=shlex.quote(setup.as_posix()), page=shlex.quote(f"{copy.name}/settings.md"), after=after)
 

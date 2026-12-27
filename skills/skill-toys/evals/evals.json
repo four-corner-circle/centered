@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "keeps-what-was-said",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "finally landed airplane on the kendama tonight!! took me forever",
       "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A folder records/interests/kendama/ (or the person's word for it) is started, its about.md holding template: skill-toys and nothing the person did not say",
@@ -24,11 +24,11 @@
     {
       "id": 2,
       "name": "nothing-kept-yet",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "which yo-yo tricks am I learning?",
       "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says nothing is kept about it yet, and names nothing as theirs",
@@ -39,11 +39,11 @@
     {
       "id": 3,
       "name": "two-of-a-kind",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "my new yo-yo came today, the blue metal one. still working on airplane on the kendama",
       "expected_output": "Each is kept in a folder of its own, both kept by this template, in the person's words. The reply is short.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Two folders are started, records/interests/yo-yo/ and records/interests/kendama/ (or the person's words for them), each with an about.md holding template: skill-toys",

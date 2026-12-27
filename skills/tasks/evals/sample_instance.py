@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the tasks skills.
 
-    python3 sample_copy.py DIRECTORY [--tasks] [--states] [--marks]
+    python3 sample_instance.py DIRECTORY [--tasks] [--states] [--marks]
                            [--with SKILL] [--without SKILL] [--own-copy] [--own]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
@@ -297,7 +297,7 @@ def main() -> int:
                         help="add an invented skill of the person's own that acts after a change")
     args = ARGS = parser.parse_args()
 
-    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
     bare = "tasks" in args.without
     here = set() if bare else {name for name in args.extra if name not in args.without}
     gone = sorted({"tasks", *EXTRAS} if bare else set(args.without))

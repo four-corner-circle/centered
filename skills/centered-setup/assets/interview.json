@@ -1,7 +1,7 @@
 {
   "about": [
     "What setup says to a person, in order, and what each reply settles.",
-    "scripts/setup_copy.py reads this page. Its ask action prints one step of it at a time, and its start action writes nothing while a question is open.",
+    "scripts/setup_instance.py reads this page. Its ask action prints one step of it at a time, and its start action writes nothing while a question is open.",
     "An assistant that cannot run the script reads this page and does the same by hand, as by_hand says."
   ],
   "by_hand": [
@@ -219,7 +219,7 @@
   "hand_over": {
     "about": [
       "What setup says at the end, when the instance is written and step 4 of the skill is done.",
-      "The hand-over action of scripts/setup_copy.py reads this part and prints the words under say: it holds no words of its own. An assistant that cannot run the script says the same words by hand, as by_hand says.",
+      "The hand-over action of scripts/setup_instance.py reads this part and prints the words under say: it holds no words of its own. An assistant that cannot run the script says the same words by hand, as by_hand says.",
       "A line is said when everything under its when holds: each name there is one of the facts, and the value is what the fact has to be, or a list of what it may be. Lines are said in the order they have here. Lines with the same paragraph are joined with one space, and paragraphs with an empty line between them."
     ],
     "facts": {

@@ -13,7 +13,7 @@
 """Build a sample personal instance of Centered for testing sports, sports-playing
 and sports-seasons.
 
-    python3 sample_copy.py DIRECTORY [--history] [--television]
+    python3 sample_instance.py DIRECTORY [--history] [--television]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it.
@@ -169,7 +169,7 @@ def main() -> int:
     parser.add_argument("--television", action="store_true", help="add a few invented evenings of television")
     args = parser.parse_args()
 
-    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
     used = ["television"] * args.television + ["sports", "sports-playing", "sports-seasons"] * args.history
     built = subprocess.run([sys.executable, str(builder), str(args.directory), *(word for skill in used for word in ("--with", skill))],
                            capture_output=True, text=True)

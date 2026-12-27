@@ -143,7 +143,7 @@ import time
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 CENTERED_IGNORE = SKILLS.parent / ".gitignore"
 SIOBHAN = """---
 name: Siobhan Byrne
@@ -608,7 +608,7 @@ def main() -> int:
                    "2026-12-03T08:00:00-05:00")
         if args.own_page:
             write(copy / "AGENTS-user.md", OWN_PAGE)
-            commit(copy, "copy: standing instructions of their own\n\nSkill: centered-setup 0.16.1",
+            commit(copy, "instance: standing instructions of their own\n\nSkill: centered-setup 0.16.1",
                    "2026-12-02T08:30:00-05:00")
         if args.about_me:
             write(personhood / "about-me.md", ABOUT_ME)
@@ -655,9 +655,9 @@ def main() -> int:
 
         if args.scheduled:
             for name, value in (("checkup", "daily"), ("checkup_on", "example-desktop-app")):
-                subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_copy.py"), "set", name, value],
+                subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_instance.py"), "set", name, value],
                                cwd=copy, check=True, capture_output=True)
-            commit(copy, f"copy: a checkup every day on example-desktop-app\n\n{checkup_line}", "2026-12-13T20:00:00-05:00")
+            commit(copy, f"instance: a checkup every day on example-desktop-app\n\n{checkup_line}", "2026-12-13T20:00:00-05:00")
             schedule, page = top.with_name(top.name + "-schedule.json"), top.with_name(top.name + "-platform.md")
             task = {"name": "Centered checkup", "when": "every day at 04:17", "prompt": PROMPT, "notify": "never"}
             schedule.write_text(json.dumps([task], indent=2) + "\n", encoding="utf-8")

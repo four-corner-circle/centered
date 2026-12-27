@@ -1,7 +1,7 @@
 # Changing it
 
 - **"Check once a week instead."** Change the scheduled task, set
-  `checkup` to match, commit (`copy: a checkup every week`), and confirm
+  `checkup` to match, commit (`instance: a checkup every week`), and confirm
   in a few words.
 - **"Stop checking by yourself."** Remove the scheduled task, set
   `checkup` to `off`, take this platform out of `checkup_on`, commit, and

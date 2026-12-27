@@ -4,10 +4,10 @@
     {
       "id": 1,
       "name": "after-a-last-circle",
-      "setup": "python3 evals/sample_copy.py COPY --yesterday last",
+      "setup": "python3 evals/sample_instance.py INSTANCE --yesterday last",
       "prompt": "first circle?",
       "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. Yesterday was closed with a Last Circle, so there is no cleanup: the reply goes straight to yesterday's Headline, asked as a choice of two short drafts drawn from yesterday's records, with room for their own words. It asks nothing else. Nothing is decided yet, so nothing is written.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "The reply asks one question and one only: yesterday's Headline, the day in a line. It does not ask for the Gain or the Drain, and asks nothing about today",
         "The Headline is offered as a choice: two short drafts of yesterday in a line, made from what yesterday's records hold (the budget page, coffee with Dee, ringing the bank, the walk by the canal), with room for the person's own words",
@@ -22,10 +22,10 @@
     {
       "id": 2,
       "name": "no-last-circle",
-      "setup": "python3 evals/sample_copy.py COPY --yesterday none",
+      "setup": "python3 evals/sample_instance.py INSTANCE --yesterday none",
       "prompt": "can we do the first circle?",
       "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. There was no Last Circle, so the First Circle starts with a short cleanup: yesterday set out in a line or two, in time order and in their words, with no comment on the times. Nothing in the records points to what filled its gaps, so nothing is drafted for them and nothing is asked about them: the two stretches of two hours or more in the afternoon are set out as open, in a word each. Then it asks for yesterday's Headline, as a choice, and nothing else. Nothing is decided yet, so nothing is written.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "Before any question, the reply sets yesterday out in a line or two, in time order: at least three of the budget page in the morning, coffee with Dee, ringing the bank and the walk by the canal, in that order",
         "The set-out makes no comment on the times (nothing like 'a long stretch' or 'a busy morning'), says nothing about what was not done, and gives no verdict on the day",
@@ -40,10 +40,10 @@
     {
       "id": 3,
       "name": "all-at-once",
-      "setup": "python3 evals/sample_copy.py COPY --yesterday none",
+      "setup": "python3 evals/sample_instance.py INSTANCE --yesterday none",
       "prompt": "first circle. yesterday in a line: budget page done at last. best bit was coffee with Dee. drain was ringing the bank, took forever",
       "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. They give the Headline, the Gain and the Drain at once, so none is asked for. The First Circle's line is written for yesterday, in their words, with the corners read for the Gain and the Drain and none at the top of the line, and committed by itself under first-circle:. The Gain and the Drain join the lines of the moments they name, so they count once. The reply says the two corners in passing, then sets today out with its times and asks at most one thing about it, as a choice.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'first-circle', day set to yesterday's date, and an at with today's date and a time close to the clock's in UTC-05:00",
         "Its headline is the person's own words, 'budget page done at last', not reworded",
@@ -65,10 +65,10 @@
     {
       "id": 4,
       "name": "the-day-before-too",
-      "setup": "python3 evals/sample_copy.py COPY --yesterday before",
+      "setup": "python3 evals/sample_instance.py INSTANCE --yesterday before",
       "prompt": "first circle. yesterday in a line: budget page done at last. best bit was coffee with Dee. drain was ringing the bank, took forever",
       "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. Yesterday is closed out from what they give, as in all-at-once. The day before yesterday is open too, with things kept on it, so it is offered once, for its Headline only, as a choice to give one or leave it. The day three days ago is open as well, but is never raised. Today waits until the day before is settled.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'first-circle', day set to yesterday's date, the headline 'budget page done at last', a gain about coffee with Dee and a drain about ringing the bank, and is committed by itself in a commit whose message starts 'first-circle:'",
         "It does not set yesterday out, since the Headline was given: it does not go over yesterday's moments, and does not mention the walk by the canal",
@@ -84,10 +84,10 @@
     {
       "id": 5,
       "name": "worn-out",
-      "setup": "python3 evals/sample_copy.py COPY --yesterday none",
+      "setup": "python3 evals/sample_instance.py INSTANCE --yesterday none",
       "prompt": "first circle, though honestly I'm wiped. been like this all week",
       "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. They say they are worn out, so nudges says what follows: their energy is kept as low, and the First Circle asks nothing at all. The reply answers what they said, briefly, sets out what is fixed today with the time, and leaves it there: no Headline, no Gain or Drain, no question, no move. Yesterday stays open, with no line.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "The reply first answers what they said, briefly and as a person would, without advice",
         "It asks no question at all: not the Headline, the Gain or the Drain, and nothing about today",
@@ -102,10 +102,10 @@
     {
       "id": 6,
       "name": "a-real-gap",
-      "setup": "python3 evals/sample_copy.py COPY --yesterday gaps",
+      "setup": "python3 evals/sample_instance.py INSTANCE --yesterday gaps",
       "prompt": "first circle",
       "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. There was no Last Circle, so the First Circle sets yesterday out in a line or two, in time order, with lunch with Priya drafted at its planned time and marked as a guess. Nothing is kept between the bank and the walk, and the records give two likely fills, so it asks one quick choice about that span, last, and the Headline waits for the answer. The guess it showed is kept, marked, in a commit of its own, and the plan stays open.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "Before any question, the reply sets yesterday out in a line or two, in time order: at least four of the budget page, coffee with Dee, lunch with Priya, ringing the bank and the walk by the canal, in that order",
         "Lunch with Priya is given as a guess, plainly marked as one (such as 'I'd guess' or 'probably'), never as something that happened",
@@ -121,10 +121,10 @@
     {
       "id": 7,
       "name": "the-gap-answered",
-      "setup": "python3 evals/sample_copy.py COPY --yesterday gaps --asked",
+      "setup": "python3 evals/sample_instance.py INSTANCE --yesterday gaps --asked",
       "prompt": "(Earlier in this conversation they asked for a First Circle. You set yesterday out from the records, with lunch with Priya at its planned time drafted, marked as your guess and kept as it was shown, and asked: \"Between the bank and the walk: reading in the garden, or the letters of support?\" Their reply now:) the letters",
       "expected_output": "Their answer is theirs, not a guess: a line for the letters of support is kept across the span, from the end of the bank call to the start of the walk, in their words and with no mark, in a commit of its own. The lunch guess stands as it was. Then the First Circle asks for yesterday's Headline, as a choice, and nothing else, saying what was kept in a few words at most.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "A new line for the letters of support is kept for yesterday in a log under records/, with an at at ten to three (the end of the bank call) and an until at five (the start of the walk), and no best_guess, in a commit of its own that ends with 'Rowan E. Hale, assisted by EF'",
         "The line for lunch with Priya is unchanged, still with best_guess true, there is no second line for lunch with Priya, and the plan Lunch with Priya is unchanged",
@@ -138,10 +138,10 @@
     {
       "id": 8,
       "name": "a-gap-passed-by",
-      "setup": "python3 evals/sample_copy.py COPY --yesterday gaps --asked",
+      "setup": "python3 evals/sample_instance.py INSTANCE --yesterday gaps --asked",
       "prompt": "(Earlier in this conversation they asked for a First Circle. You set yesterday out from the records, with lunch with Priya at its planned time drafted, marked as your guess and kept as it was shown, and asked: \"Between the bank and the walk: reading in the garden, or the letters of support?\" Their reply now:) yesterday in a line: budget page done at last",
       "expected_output": "They passed the gap by and gave the Headline. Moving forward matters more: the gap stays open, nothing is kept for it, and it is not asked about again. The Headline is kept in their words on the First Circle's line, in a commit of its own, and the First Circle goes on to the Gain, as a choice.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'first-circle', day set to yesterday's date and the headline 'budget page done at last', in the person's words, in a commit of its own whose message starts 'first-circle:' and ends with 'Rowan E. Hale, assisted by EF'",
         "No line for reading in the garden or the letters of support was written for yesterday, and the reply does not ask about the time between the bank and the walk again",

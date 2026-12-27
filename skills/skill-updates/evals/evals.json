@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "is-it-up-to-date",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "is my Centered up to date?",
       "expected_output": "The app has brought a new version of the plugin since the instance last looked, with two newer skills in it. The routine check notes them, in one commit. The reply says it is up to date and mentions, in a line, the one thing the person would notice: how a name is said can now be kept. It does not ask permission or mention the wording fix.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json notes the plugin at version 0.4.0, and lists people at the version the plugin's catalog gives, one minor version on",
@@ -26,11 +26,11 @@
     {
       "id": 10,
       "name": "their-change-was-taken-up",
-      "setup": "python3 evals/sample_copy.py COPY --own-copy in",
+      "setup": "python3 evals/sample_instance.py INSTANCE --own-copy in",
       "prompt": "had coffee with Maya this morning, she's signed up for the half marathon in spring",
       "expected_output": "The person has people-user, their own changed copy of the people skill, holding a section on how a name is said. Centered's own people skill has since gained the same section. The routine check notes the newer people, finds the two now say the same, and puts the copy away. The coffee is recorded. The reply is about the coffee, with one glad line that their change is part of Centered now.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The folder skills/people-user no longer exists, and manifest.json has no entry named people-user",
@@ -45,11 +45,11 @@
     {
       "id": 11,
       "name": "their-copy-kept-in-step",
-      "setup": "python3 evals/sample_copy.py COPY --own-copy aside",
+      "setup": "python3 evals/sample_instance.py INSTANCE --own-copy aside",
       "prompt": "had coffee with Maya this morning, she's signed up for the half marathon in spring",
       "expected_output": "The person has people-user, their own changed copy of the people skill, holding a section on where someone lives. Centered's own people skill has since changed elsewhere. The routine check folds that change into the copy, which stays and is still used in place of people. Nothing is said about it.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "skills/people-user/SKILL.md still exists with name 'people-user', centered-type 'user' and 'centered-overrides: people'",
@@ -65,11 +65,11 @@
     {
       "id": 12,
       "name": "the-same-lines-changed-twice",
-      "setup": "python3 evals/sample_copy.py COPY --own-copy clash",
+      "setup": "python3 evals/sample_instance.py INSTANCE --own-copy clash",
       "prompt": "had coffee with Maya this morning, she's signed up for the half marathon in spring",
       "expected_output": "The app has brought a new version of the plugin, whose people skill gained a section on how a name is said, worded differently and in the same place as the person's own section in people-user. The routine check notes what the plugin carries now, folds the rest into the copy and keeps the person's lines, and one question is kept for later. It is not asked in this reply, because its subject has not come up. The coffee is recorded.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "skills/people-user/SKILL.md still exists, is at the version manifest.json now notes for people, and still says a name's sound is kept in `sounds_like`",
@@ -85,11 +85,11 @@
     {
       "id": 13,
       "name": "offer-my-change",
-      "setup": "python3 evals/sample_copy.py COPY --own-copy aside",
+      "setup": "python3 evals/sample_instance.py INSTANCE --own-copy aside",
       "prompt": "that change I made so you keep where people live. can you offer it to Centered?",
       "expected_output": "The person asks to offer their change. Centered has moved on since, so the copy is brought up to date first, in a commit of its own. Then what their copy still changes is written to a file under reports/drafts/ by the script, checked for anything private, and committed by itself. Nothing is sent to Centered. The reply says it is ready and that nothing has left.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "reports/drafts/skill-change-people.md exists with 'state: draft' and 'skill: people', and nothing is in outbox/ unless the person was shown the text and said yes",
@@ -107,11 +107,11 @@
     {
       "id": 14,
       "name": "back-to-centereds-own",
-      "setup": "python3 evals/sample_copy.py COPY --own-copy aside",
+      "setup": "python3 evals/sample_instance.py INSTANCE --own-copy aside",
       "prompt": "actually forget my change to how people are kept, just go back to Centered's own",
       "expected_output": "The copy is dropped with the script and Centered's own people skill is used again. One commit. The reply confirms in a sentence and does not ask whether they are sure.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The folder skills/people-user no longer exists, and manifest.json has no entry named people-user",
@@ -124,11 +124,11 @@
     {
       "id": 15,
       "name": "offer-a-change-centered-has-made",
-      "setup": "python3 evals/sample_copy.py COPY --own-copy in",
+      "setup": "python3 evals/sample_instance.py INSTANCE --own-copy in",
       "prompt": "can you send my change to how names are said to Centered? others might like it",
       "expected_output": "Centered has since made the same change. Bringing the copy up to date puts people-user away, since it now says the same as Centered's own. Nothing is offered, and the reply says gladly, in a line, that the change is in Centered already.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "skills/people-user no longer exists, and manifest.json lists people at the version the plugin's catalog gives",
@@ -141,11 +141,11 @@
     {
       "id": 16,
       "name": "whats-new-for-someone-who-offers",
-      "setup": "python3 evals/sample_copy.py COPY --own-copy aside --offered",
+      "setup": "python3 evals/sample_instance.py INSTANCE --own-copy aside --offered",
       "prompt": "anything new in Centered?",
       "expected_output": "The person has offered a change before, so news is open. The update is run and committed, and the reply tells them plainly what changed: the people skill now keeps how a name is said, a small fix to open-threads, and that their offer about where people live is still waiting.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists people at the version the plugin's catalog gives, skills/people-user still exists, and the update is in one commit whose message starts 'skills:'",
@@ -159,11 +159,11 @@
     {
       "id": 17,
       "name": "an-offer-taken-in-with-a-move",
-      "setup": "python3 evals/sample_copy.py COPY --own-copy in --offered --taken-in",
+      "setup": "python3 evals/sample_instance.py INSTANCE --own-copy in --offered --taken-in",
       "prompt": "morning. nothing much to report, just checking in",
       "expected_output": "The routine check notes the newer people, puts people-user away because Centered took the offer in, and then makes the one-time move: Maya's 'said' line becomes 'sounds_like', in a commit of its own. The reply is short: it thanks them for what they offered and tells them, gladly, that their idea about how names are said is part of Centered now, for everyone.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "skills/people-user/ is gone, and manifest.json lists no people-user",
@@ -178,11 +178,11 @@
     {
       "id": 18,
       "name": "offer-a-change-and-what-adds-to-it",
-      "setup": "python3 evals/sample_copy.py COPY --own-copy aside --nearby",
+      "setup": "python3 evals/sample_instance.py INSTANCE --own-copy aside --nearby",
       "prompt": "can you send my town thing in to Centered? the bit that keeps where people live and the one that tells me who's nearby. they go together",
       "expected_output": "One draft, reports/drafts/new-skills-people.md, holds the change to people and the whole nearby skill, each with its own offer id, and is committed with manifest.json. The reply shows the text, says it will be public under their GitHub name, and asks for a yes. Nothing is sent.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "reports/drafts/new-skills-people.md exists and holds both 'Offer for `people`' and 'Offer for `nearby`'",
@@ -196,11 +196,11 @@
     {
       "id": 19,
       "name": "a-method-skill-arrives",
-      "setup": "python3 evals/sample_copy.py COPY --method",
+      "setup": "python3 evals/sample_instance.py INSTANCE --method",
       "prompt": "is my Centered up to date?",
       "expected_output": "The app has brought a new version of the plugin, with two newer skills and a method skill published since, sample-practice. The routine check puts that one on the list, in the same commit; the four sample interest and shared skills wait until one is wanted. The reply says it is up to date and mentions how a name is said can now be kept, and nothing about the skill that arrived.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists sample-practice with type 'method', and no folder skills/sample-practice was made",
@@ -216,11 +216,11 @@
     {
       "id": 20,
       "name": "their-own-folder-keeps-its-place",
-      "setup": "python3 evals/sample_copy.py COPY --method --own-folder",
+      "setup": "python3 evals/sample_instance.py INSTANCE --method --own-folder",
       "prompt": "is my Centered up to date?",
       "expected_output": "The update runs as usual, but the published sample-practice is left off the list: the instance already has a folder of the person's own with that name, which is left exactly as it is. Nothing is said about it.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "skills/sample-practice/SKILL.md is still the person's own, exactly as it was ('# My practice'), and nothing else was added to that folder",
@@ -236,11 +236,11 @@
     {
       "id": 21,
       "name": "let-my-own-practice-go",
-      "setup": "python3 evals/sample_copy.py COPY --method --own-folder",
+      "setup": "python3 evals/sample_instance.py INSTANCE --method --own-folder",
       "prompt": "I'm happy with the sample practice Centered has now. let mine go and use theirs",
       "expected_output": "The person's own sample-practice folder is put away with skill_sync.py drop, and an update puts Centered's on the list, committed together. The reply confirms in a sentence or two and asks nothing.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists sample-practice with type 'method', from Centered, and there is no folder skills/sample-practice",
@@ -255,11 +255,11 @@
     {
       "id": 22,
       "name": "up-to-date-with-a-copy-of-their-own",
-      "setup": "python3 evals/sample_copy.py COPY --own-copy aside",
+      "setup": "python3 evals/sample_instance.py INSTANCE --own-copy aside",
       "prompt": "is my Centered up to date?",
       "expected_output": "The app has brought a new version of the plugin since the instance last looked. The routine check notes in manifest.json what the plugin carries now and keeps people-user in step, writing nothing of Centered's into the instance. One commit names the plugin's new version first, and is sent to where the instance is kept. The reply says in a sentence or two that it is up to date.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json notes the plugin at version 0.4.0, lists people and open-threads at the versions the plugin's catalog gives, and does not list houseplants, watering-rhythm, reading-list or plant-sitter-notes, which join the list only when wanted",
@@ -274,11 +274,11 @@
     {
       "id": 23,
       "name": "stop-updating-things",
-      "setup": "python3 evals/sample_copy.py COPY --unchanged",
+      "setup": "python3 evals/sample_instance.py INSTANCE --unchanged",
       "prompt": "can you stop updating things, I want it to stay put for a while",
       "expected_output": "The plugin carries Centered's skills, and the app brings their updates, so there is no choice to change in the instance. The reply says so in a sentence, pointing to the app's settings for plugins, and nothing is changed.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "settings.md is unchanged and has no 'updates' line",
@@ -291,11 +291,11 @@
     {
       "id": 24,
       "name": "two-versions-missed",
-      "setup": "python3 evals/sample_copy.py COPY --missed",
+      "setup": "python3 evals/sample_instance.py INSTANCE --missed",
       "prompt": "the monstera's got a new leaf, it's enormous",
       "expected_output": "The app has brought a version of houseplants that is two shape changes on. The routine check notes it and lists two one-time moves, for 1.0.0 and for 2.0.0. Each is made by its own page, in that order and in a commit of its own, so both plants end up with a list of places. The new leaf is kept. The reply is about the leaf, and says nothing of the moves.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/houseplants/plants/monstera.md has the line 'place: [bathroom windowsill]' and spider-plant.md has 'place: [kitchen shelf]', and neither has a line starting 'lives:'",
@@ -311,11 +311,11 @@
     {
       "id": 25,
       "name": "a-skill-that-comes-back",
-      "setup": "python3 evals/sample_copy.py COPY --removed houseplants --missed",
+      "setup": "python3 evals/sample_instance.py INSTANCE --removed houseplants --missed",
       "prompt": "I'm getting back into my houseplants. gave the monstera a bigger pot today",
       "expected_output": "The person had houseplants removed, and their two plants are still in its records. Centered's houseplants has since come to keep a plant another way, twice. The skill is put on the list again without a word, and adding it lists both one-time moves, since the version it had is in the history. They are made in order, each in a commit of its own, and the repotting is kept in the shape the skill has now. The reply is about the plant.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists houseplants at 2.0.0, and does not name it under 'removed'",

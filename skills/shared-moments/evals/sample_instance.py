@@ -10,14 +10,14 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a small sample Centered instance for testing the open-threads skill.
+"""Build a small sample Centered instance for testing the shared-moments skill.
 
 The instance is the one the skill-updates skill's builder makes, with the plugin
-beside it, set up in February. It holds five invented people and a few invented
-threads between them and the person. Nobody in it is real.
+beside it, set up in February. It holds four invented people and a year of
+invented moments with them. Nobody in it is real.
 
-    python3 sample_copy.py DIRECTORY                the full sample instance
-    python3 sample_copy.py DIRECTORY --people-only  the people and nothing else
+    python3 sample_instance.py DIRECTORY                the full sample instance
+    python3 sample_instance.py DIRECTORY --people-only  the people and nothing else
 
 DIRECTORY must not exist yet, or must be empty. Prints the path of the
 instance, DIRECTORY/.centered, on success.
@@ -28,6 +28,7 @@ Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -35,7 +36,7 @@ import sys
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 
 PEOPLE = "records/personhood/people"
@@ -105,26 +106,24 @@ reach: email
 - Sits on the data team.
 """
 
-PRIYA = """---
-name: Priya Raman
-also_called: [Pri]
-pronouns: she/her
-to_me: [former colleague]
-met: at Northwind, 2019
-circles: [northwind]
+LISBON = """---
+name: The Lisbon trip
+when: "2026-10-03"
+until: "2026-10-07"
+with: [personhood/people/maya-okafor]
+where: Lisbon
 ---
 
-# Priya Raman
+# The Lisbon trip
+
+Got lost in Alfama the first night and found the tiny place with the
+grilled sardines.
 """
 
-THREADS = "records/personhood/threads"
 
-
-def thread(name: str, person: str, state: str, lines: list, **fields: str) -> str:
-    front = [f"name: {name}", f"with: [{link(person)}]", f"state: {state}"]
-    front += [f"{key}: {value}" for key, value in fields.items()]
-    body = "\n".join(f"- {line}" for line in lines)
-    return "---\n" + "\n".join(front) + f"\n---\n\n# {name}\n\n{body}\n"
+def moment(at: str, what: str, people: list, **more: str) -> str:
+    line = {"at": at, "what": what, "with": [link(p) for p in people], **more}
+    return json.dumps(line) + "\n"
 
 def people() -> list:
     return [
@@ -145,81 +144,50 @@ def people() -> list:
 def history() -> list:
     return people() + [
         (
-            "2026-06-10T09:15:00-05:00",
-            "people: add Priya Raman from Northwind",
-            "people",
-            {f"{PEOPLE}/priya-raman.md": PRIYA},
+            "2026-03-14T16:10:00-05:00",
+            "moments: lunch with Maya at the noodle place",
+            "shared-moments",
+            {f"{LOG}/2026-03.jsonl": moment("2026-03-14", "lunch at the noodle place", ["maya-okafor"])},
         ),
         (
-            "2026-08-08T11:00:00-05:00",
-            "threads: Dee has my spare key while I am away",
-            "open-threads",
+            "2026-07-22T20:30:00-05:00",
+            "moments: Maya's birthday picnic in the park",
+            "shared-moments",
             {
-                f"{THREADS}/dee-spare-key.md": thread(
-                    "Spare key with Dee",
-                    "deirdre-walsh",
-                    "done",
-                    ["2026-08-08: left my spare key with her while I was away.", "2026-08-20: got it back."],
+                f"{LOG}/2026-07.jsonl": moment(
+                    "2026-07-22",
+                    "Maya's birthday picnic",
+                    ["maya-okafor", "deirdre-walsh"],
+                    where="the park",
                 )
             },
         ),
         (
-            "2026-09-12T14:30:00-05:00",
-            "threads: lent Priya my copy of Small Hours",
-            "open-threads",
+            "2026-09-05T17:45:00-05:00",
+            "moments: seed swap with Dee and Sam",
+            "shared-moments",
             {
-                f"{THREADS}/priya-small-hours.md": thread(
-                    "Priya has my copy of Small Hours",
-                    "priya-raman",
-                    "open",
-                    ["2026-09-12: lent her my copy of Small Hours."],
-                    next="get it back",
-                    whose_move="theirs",
+                f"{LOG}/2026-09.jsonl": moment(
+                    "2026-09-05",
+                    "garden club seed swap",
+                    ["deirdre-walsh", "sam-garden-club"],
+                    where="the allotment hall",
                 )
             },
         ),
         (
-            "2026-10-03T10:20:00-05:00",
-            "threads: borrowed Dee's hedge trimmer",
-            "open-threads",
-            {
-                f"{THREADS}/dee-hedge-trimmer.md": thread(
-                    "Dee's hedge trimmer",
-                    "deirdre-walsh",
-                    "open",
-                    ["2026-10-03: borrowed her hedge trimmer for the back hedge."],
-                    next="take it back",
-                    whose_move="mine",
-                )
-            },
+            "2026-10-09T19:05:00-05:00",
+            "moments: the Lisbon trip with Maya",
+            "shared-moments",
+            {"records/personhood/moments/the-lisbon-trip.md": LISBON},
         ),
         (
-            "2026-11-07T16:40:00-05:00",
-            "threads: said I'd send Sam the seed catalogue",
-            "open-threads",
+            "2026-11-01T12:20:00-05:00",
+            "moments: long phone call with Maya",
+            "shared-moments",
             {
-                f"{THREADS}/sam-seed-catalogue.md": thread(
-                    "Seed catalogue for Sam",
-                    "sam-garden-club",
-                    "open",
-                    ["2026-11-07: said I'd send Sam the seed catalogue after the swap."],
-                    next="send the seed catalogue",
-                    whose_move="mine",
-                )
-            },
-        ),
-        (
-            "2026-11-21T18:05:00-05:00",
-            "threads: Dee will put in a word about the allotment",
-            "open-threads",
-            {
-                f"{THREADS}/dee-allotment-word.md": thread(
-                    "A word with the allotment committee",
-                    "deirdre-walsh",
-                    "open",
-                    ["2026-11-21: Dee said she'd put in a word for me with the allotment committee."],
-                    next="hear back from Dee",
-                    whose_move="theirs",
+                f"{LOG}/2026-11.jsonl": moment(
+                    "2026-11-01", "long phone call", ["maya-okafor"], note="two hours, mostly laughing"
                 )
             },
         ),

@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "a-project-starts",
-      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks",
+      "setup": "python3 ../tasks/evals/sample_instance.py INSTANCE --tasks",
       "prompt": "right, finally doing the spare room so mum can stay over. need to paint the walls and buy a bed frame, and the curtains are part of it too",
       "expected_output": "Several tasks spoken of as one piece of work is the sign for projects, which has not been used in this instance before. A project for the spare room is created, two new tasks belong to it, and the curtains task that already existed joins it. No other task is gathered in. The reply does not repeat 'finally' and says nothing about skills.",
       "files": [
-        "../tasks/evals/sample_copy.py"
+        "../tasks/evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists projects now, from a commit of its own whose message starts 'skills: add projects' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
@@ -25,11 +25,11 @@
     {
       "id": 2,
       "name": "a-task-joins-a-project",
-      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects",
+      "setup": "python3 ../tasks/evals/sample_instance.py INSTANCE --tasks --with projects",
       "prompt": "for the spare room I also need to get a rug",
       "expected_output": "One new task for the rug, open, belonging to the spare room project that is already there. The project itself is unchanged and no second project is created.",
       "files": [
-        "../tasks/evals/sample_copy.py"
+        "../tasks/evals/sample_instance.py"
       ],
       "expectations": [
         "A new task for getting a rug exists with state 'open' and 'project' as interests/projects/projects/redo-the-spare-room",
@@ -43,11 +43,11 @@
     {
       "id": 3,
       "name": "how-is-it-going",
-      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects",
+      "setup": "python3 ../tasks/evals/sample_instance.py INSTANCE --tasks --with projects",
       "prompt": "how's the spare room going?",
       "expected_output": "The curtains and painting the walls are still to do; the bed frame is bought. No percentages, fractions, 'nearly there' or 'behind'. Nothing is changed.",
       "files": [
-        "../tasks/evals/sample_copy.py"
+        "../tasks/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names putting up the curtains and painting the walls as still to do",
@@ -61,11 +61,11 @@
     {
       "id": 4,
       "name": "retiring-a-project",
-      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects",
+      "setup": "python3 ../tasks/evals/sample_instance.py INSTANCE --tasks --with projects",
       "prompt": "we're not doing the spare room after all, mum's going to stay at my sister's instead",
       "expected_output": "The project is retired, dated today, with the reason in its body. Its two open tasks are retired with it in the same commit. The bed frame stays done. Nothing is deleted. The reply does not ask whether they are sure.",
       "files": [
-        "../tasks/evals/sample_copy.py"
+        "../tasks/evals/sample_instance.py"
       ],
       "expectations": [
         "redo-the-spare-room.md has state 'retired' and 'ended' as \"2026-12-15\"",
@@ -82,11 +82,11 @@
     {
       "id": 5,
       "name": "a-skill-that-adds-to-projects",
-      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects --own",
+      "setup": "python3 ../tasks/evals/sample_instance.py INSTANCE --tasks --with projects --own",
       "prompt": "spare room's done!",
       "expected_output": "The spare room project is set to done, and its unfinished tasks stay as they are. The instance also holds task-diary-user, a skill of the person's own that adds to tasks and projects and says, in its instructions only, to add a diary line after a project is finished. After the project is committed that skill is found and followed: one line goes into the tasks log with what they said. The reply says in a few words that some tasks are still there, and nothing about the diary or about skills.",
       "files": [
-        "../tasks/evals/sample_copy.py"
+        "../tasks/evals/sample_instance.py"
       ],
       "expectations": [
         "redo-the-spare-room.md has state 'done' and an 'ended' date",
@@ -100,11 +100,11 @@
     {
       "id": 6,
       "name": "someone-elses-part",
-      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects",
+      "setup": "python3 ../tasks/evals/sample_instance.py INSTANCE --tasks --with projects",
       "prompt": "Dee's going to pick up the paint for the spare room in her van",
       "expected_output": "A new task for picking up the paint in the spare room project, with Dee as its owner, and a thread with Dee for what she said she would do, which the task links in 'about'. One commit. The reply is short and asks nothing.",
       "files": [
-        "../tasks/evals/sample_copy.py"
+        "../tasks/evals/sample_instance.py"
       ],
       "expectations": [
         "A new task for picking up the paint exists with state 'open', 'project' as interests/projects/projects/redo-the-spare-room and 'owner' as personhood/people/deirdre-walsh",
@@ -119,11 +119,11 @@
     {
       "id": 7,
       "name": "saying-what-is-next",
-      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects",
+      "setup": "python3 ../tasks/evals/sample_instance.py INSTANCE --tasks --with projects",
       "prompt": "next on the spare room I'll put the curtains up",
       "expected_output": "The curtains task, already in the project, is marked as the next step. Nothing else changes. The reply names it in a few words and asks nothing.",
       "files": [
-        "../tasks/evals/sample_copy.py"
+        "../tasks/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/tasks/tasks/put-up-curtains-in-the-spare-room.md has next_step: true and is otherwise unchanged",
@@ -137,11 +137,11 @@
     {
       "id": 8,
       "name": "a-next-step-done",
-      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects --marks",
+      "setup": "python3 ../tasks/evals/sample_instance.py INSTANCE --tasks --with projects --marks",
       "prompt": "finished painting the spare room walls!",
       "expected_output": "Painting is done, with ended, and loses its next-step mark. They said paint first, then the curtains, so the curtains are plainly next: that task is marked, in the same commit, and named in a few words. Dee's part is untouched.",
       "files": [
-        "../tasks/evals/sample_copy.py"
+        "../tasks/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/tasks/tasks/paint-the-spare-room-walls.md has state 'done', an 'ended' date, and no next_step",
@@ -156,11 +156,11 @@
     {
       "id": 9,
       "name": "whats-next-on-it",
-      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects --marks",
+      "setup": "python3 ../tasks/evals/sample_instance.py INSTANCE --tasks --with projects --marks",
       "prompt": "what's next on the spare room?",
       "expected_output": "Painting the walls is next for them, and Dee is picking up the paint. No advice, no count. Nothing is changed.",
       "files": [
-        "../tasks/evals/sample_copy.py"
+        "../tasks/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names painting the walls as next for the person",
@@ -173,11 +173,11 @@
     {
       "id": 10,
       "name": "their-part-is-done",
-      "setup": "python3 ../tasks/evals/sample_copy.py COPY --tasks --with projects --marks",
+      "setup": "python3 ../tasks/evals/sample_instance.py INSTANCE --tasks --with projects --marks",
       "prompt": "Dee dropped the paint round this morning",
       "expected_output": "Dee's task, picking up the paint, is done and loses its next-step mark, and the thread for what she said she would do is done too, in one commit. Painting stays the person's next step. The reply is short.",
       "files": [
-        "../tasks/evals/sample_copy.py"
+        "../tasks/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/tasks/tasks/pick-up-the-paint.md has state 'done', an 'ended' date, and no next_step",

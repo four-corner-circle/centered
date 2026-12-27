@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the locations skill.
 
-    python3 sample_copy.py DIRECTORY [--places] [--saturday] [--best-guess] [--export]
+    python3 sample_instance.py DIRECTORY [--places] [--saturday] [--best-guess] [--export]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it. It belongs
@@ -115,7 +115,7 @@ def main() -> int:
     parser.add_argument("--export", action="store_true", help="share an export for Monday")
     args = parser.parse_args()
 
-    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
     more = ["--with", "locations"] if args.places or args.saturday else []
     built = subprocess.run([sys.executable, str(builder), str(args.directory), *more],
                            capture_output=True, text=True)

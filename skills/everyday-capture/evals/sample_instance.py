@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing everyday-capture.
 
-    python3 sample_copy.py DIRECTORY
+    python3 sample_instance.py DIRECTORY
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
 with two invented people, and the plugin beside it), then adds one
@@ -34,7 +34,7 @@ import sys
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 COFFEE = '{"at": "2026-12-14", "what": "coffee", "with": ["personhood/people/deirdre-walsh"]}\n'
 WISH = '{"at": "2025-12-09", "what": "heard a cello on the radio; would love to learn the cello one day"}\n'
 
