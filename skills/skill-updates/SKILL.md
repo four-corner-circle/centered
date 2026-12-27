@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.34.3"
+  version: "0.35.0"
   centered-type: core
 ---
 
@@ -71,10 +71,10 @@ Read the JSON it prints.
 | `plugin_updated` | The app brought a new version of the plugin. Commit (below), named first. |
 | `updated` lists skills | The plugin carries a newer version of each. Commit. If a skill in use this conversation was updated, read it again. |
 | `added` lists skills | Core or method skills published since this instance last looked; they are on the list now. Commit them with the rest, and read the `name` and `description` at the top of each so you know when it applies. Nothing to tell the person. |
-| An updated skill has `"major": true` | Its records are shaped differently now. Follow the new skill's own instructions for reshaping, in a separate commit. If it gives none, leave the records as they are. |
+| An updated skill has `"major": true` | It keeps its records another way now, and `moves` says what to do about it. Where `moves` lists nothing for it, follow what the skill itself says of records from before, in a separate commit. If it says nothing, leave the records as they are. |
 | `withdrawn` | The plugin no longer carries these, so they are off the list. Commit with the rest, named last (`board-games withdrawn`). Nothing to tell. |
 | `copies_in_step`, `copies_dropped`, `copies_clashed`, `copies_left` | See "A copy of the person's own". |
-| `moves` | An offer of theirs was taken in, and their records may need a one-time move into its shape. After the commit, read [references/a-one-time-move.md](references/a-one-time-move.md) and follow it. |
+| `moves` | Something is to be done here once: a version of a skill asks for it, or an offer of theirs was taken in. An instance that missed several versions has one for each. After the commit, read [references/a-one-time-move.md](references/a-one-time-move.md) and make them in the order they are listed. |
 | `not_accepted` | This instance was set up before the person was asked to accept `docs/at-your-own-risk.md`. Follow "An instance set up before this was asked" in `centered-setup`, once, at a quiet moment when they are here. |
 | `unreachable` | Nothing, and do not mention it. |
 | `refused` | A skill was left off the list: a folder with its name is already here and is not from Centered, most often one of the person's own. Nothing to do. |
@@ -96,7 +96,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.34.3
+Skill: skill-updates 0.35.0
 
 <their full name>, assisted by <your name>
 ```

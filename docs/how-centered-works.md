@@ -174,9 +174,15 @@ Published skills are never in a person's instance, so nothing there has to
 be replaced when one changes. With the plugin, the app brings Centered's
 updates. With a clone, the person brings it up to date with git. Either
 way `skill-updates` then notes each new version in the instance's manifest,
-keeps the person's `-user` copies in step, reshapes records when a skill
-needs it, and keeps the commands and the page for an assistant at the
-top of the repository as they should be.
+keeps the person's `-user` copies in step, and keeps the commands and the
+page for an assistant at the top of the repository as they should be.
+
+A version may need something done once in an instance already in use, such
+as records brought into the shape the skill keeps them in now. The skill
+has a page for each version that does, and an instance is handed the page of
+every version it missed, one after the other:
+[Skill conventions](skills.md#what-a-version-asks-of-an-instance-already-in-use)
+says what goes on one.
 
 ## The checkup
 

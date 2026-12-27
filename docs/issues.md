@@ -190,7 +190,10 @@ answer.
    - bring `main` into the branch and settle what conflicts, keeping
      what each person meant;
    - set the version (a new skill starts at 0.1.0; a change raises it
-     from what `main` has now, never from what the offer had);
+     from what `main` has now, never from what the offer had). A new
+     major version also needs its page for every instance already in use,
+     as [`docs/skills.md`](skills.md#what-a-version-asks-of-an-instance-already-in-use)
+     says;
    - if the offer is accepted, add its id (the `Offer:` line of the
      issue, one for each skill in a set, repeated in the pull request) to the list for the skill in
      [`skills/taken-in.json`](../skills/taken-in.json). Do this whether

@@ -81,6 +81,8 @@ jobs:
         run: python3 scripts/check_hooks.py --github
       - name: An instance's commands call each of its skills by name
         run: '"$RUNNER_TEMP/tools/bin/python" scripts/check_commands.py --validator "$RUNNER_TEMP/tools/bin/agentskills" --github'
+      - name: An instance is handed what each version it missed asks of it
+        run: '"$RUNNER_TEMP/tools/bin/python" scripts/check_moves.py --github'
       - name: Setup asks one thing at a time, and settles nothing for the person
         run: python3 scripts/check_interview.py --github
       - name: An instance's history begins on its main branch, and every place sends there
