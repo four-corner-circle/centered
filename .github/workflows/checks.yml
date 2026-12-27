@@ -14,10 +14,10 @@
 # and nothing else, the scan for issues about the same thing pairs the
 # right ones and repeats nothing they say, a usage report goes only where
 # the person said yes and holds only what its page shows, the plugin's
-# manifests are valid and Claude Code loads the skills they name, and the
-# Python has no errors. Beside them, every made-up instance the skills'
-# tests begin with is built, to see that it still can be, and the checkup
-# looks it over.
+# manifests are valid and Claude Code loads the skills they name, the
+# site can be built from its pages, and the Python has no errors. Beside
+# them, every made-up instance the skills' tests begin with is built, to
+# see that it still can be, and the checkup looks it over.
 #
 # While a pull request is a draft, the catalog only has to build: the
 # version and the catalog are settled last, so that two pull requests do
@@ -48,7 +48,8 @@ jobs:
       - name: Install the tools
         run: |
           python3 -m venv "$RUNNER_TEMP/tools"
-          "$RUNNER_TEMP/tools/bin/pip" install --quiet PyYAML==6.0.5 skills-ref==0.1.1 ruff==0.17.8 jsonschema==4.26.0
+          "$RUNNER_TEMP/tools/bin/pip" install --quiet PyYAML==6.0.5 skills-ref==0.1.1 ruff==0.17.8 jsonschema==4.26.0 \
+            markdown-it-py==4.4.0 mdit-py-plugins==0.8.0
       - name: The catalog can be built (a draft)
         if: github.event_name == 'pull_request' && github.event.pull_request.draft
         run: '"$RUNNER_TEMP/tools/bin/python" scripts/build_catalog.py'
@@ -95,6 +96,17 @@ jobs:
         run: python3 scripts/check_related.py --github
       - name: A usage report goes only where the person said yes, and holds only what its page shows
         run: python3 scripts/check_usage.py --github
+      - name: The site can be built, and one for another repository
+        run: |
+          "$RUNNER_TEMP/tools/bin/python" scripts/build_pages.py --out "$RUNNER_TEMP/site"
+          # The plugin for Obsidian builds its own site with this script, from its docs/ and LICENSE.md.
+          mkdir -p "$RUNNER_TEMP/another/docs"
+          cp docs/index.md "$RUNNER_TEMP/another/docs/"
+          cp LICENSE.md "$RUNNER_TEMP/another/"
+          "$RUNNER_TEMP/tools/bin/python" scripts/build_pages.py --out "$RUNNER_TEMP/another-site" \
+            --source "$RUNNER_TEMP/another" --repo https://github.com/made_up/another --name "4C² Another" \
+            --description "A made-up one." --nav "Centered=https://centered.fourcornercircle.com"
+          test -s "$RUNNER_TEMP/site/index.html" && test -s "$RUNNER_TEMP/another-site/index.html"
       - name: The plugin's manifests agree, and are valid Agent Plugins
         env:
           SPEC: https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/3d00b03add3144cf21697ece5b233cb2af41d886/schemas/1.1.0
