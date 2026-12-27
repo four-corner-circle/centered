@@ -334,8 +334,9 @@ def main() -> int:
     if not (copy / "settings.md").is_file():
         fault("unreadable", "settings.md", "the file is missing")
     else:
-        settings = (copy / "settings.md").read_text(encoding="utf-8", errors="replace")
-        if "\ufffd" in settings:
+        held = (copy / "settings.md").read_bytes()
+        settings = held.decode("utf-8", errors="replace")
+        if settings.encode("utf-8") != held:
             fault("unreadable", "settings.md", "not readable as text")
     for name in ("manifest.json",):
         path = copy / name

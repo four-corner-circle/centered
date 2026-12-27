@@ -597,9 +597,10 @@ def join_lines(base: bytes | None, here: bytes, there: bytes) -> tuple[bytes, li
                 joined.append(line + b"\n")
 
     def instead(now: list[bytes]) -> dict[bytes, list[bytes]]:
-        """What is there now in place of each line that was there before."""
+        """The line that is there now in the place of each one that was there before, or none."""
         told = difflib.SequenceMatcher(None, was, now, autojunk=False).get_opcodes()
-        return {line: now[start:end] for _, first, last, start, end in told for line in was[first:last]}
+        return {was[at]: now[start + at - first:end][:1]
+                for _, first, last, start, end in told for at in range(first, last)}
 
     gone = [line for line in dict.fromkeys(was) if not here_now[line] and not there_now[line]]
     if gone:

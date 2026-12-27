@@ -1604,13 +1604,21 @@ def lines_and_letters(world: World) -> None:
            f"a line one place took out of a log and the other changed: what either took out is there, or nothing says "
            f"which line may have come back: {said} {now}")
 
+    # Both places put one line right in the same way, as two checkups may, and one of them adds a line after it.
+    alike, added = entry("saw Dee, who was tired and is well now"), entry("rang Alex back")
+    lines(one, cat, hall, alike)
+    lines(two, cat, hall, alike, added)
+    said, now = met()
+    expect(now == [cat, hall, alike, added] and said.get("joined") == [log] and "taken_out" not in said,
+           f"a line both places changed alike: it is not there once, or is said to be taken out: {said} {now}")
+
     # One line recorded twice, as for two things on one day with no time given, and one with characters that some
     # programs end a line at. One place saves the log as an older program does, each line ending in two characters.
     odd = entry("pasted a poem: one\u2028two\u2029three\x85four")
     lines(one, *now, cat, cat, end="\r\n")
     lines(two, *now, odd)
     said, now = met()
-    expect(now == [cat, hall, changed, cat, cat, odd] and "taken_out" not in said,
+    expect(now == [cat, hall, alike, added, cat, cat, odd] and "taken_out" not in said,
            f"a line recorded again, and one with odd characters in it: not each is there as often as it was written, "
            f"and whole: {said} {now}")
     faults_there = world.run(CHECKUP, two)[1].get("faults")

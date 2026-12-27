@@ -137,12 +137,12 @@ not have the same in its place. One may have taken it out and the other
 have changed it, and nothing but reading can tell. Look in the log for
 the same thing in other words:
 
-- **It is there once.** One place took it out, and the other, which had
-  not heard, changed it. See why it went, in
-  `git log -p -- records/personhood/log/2026-12.jsonl`. If it was to go,
-  or nothing says why it went, take it out: what a person asked to have
-  forgotten must never come back. If another line holds it now, put what
-  was added into that one, and then take it out.
+- **It is there once.** See what each place did with it, in
+  `git log -p -- records/personhood/log/2026-12.jsonl`. Where one took it
+  out and the other, which had not heard, changed it, take it out: what
+  a person asked to have forgotten must never come back. If it went only
+  because another line holds it, put what was added into that one first.
+  Where neither place took it out, leave it.
 - **It is there twice.** Each place changed it in its own way. Make one
   line of the two that holds all that both say. Where they cannot both
   be true, leave both and keep a question for the person, as `both_kept`
