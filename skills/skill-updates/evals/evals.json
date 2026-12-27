@@ -287,6 +287,45 @@
         "The reply says, in a sentence or two, that Centered's updates come with the plugin, and that whether they arrive by themselves is set in the app's settings for plugins",
         "The reply does not say that updates are now off, does not ask whether they are sure, and does not argue for keeping updates"
       ]
+    },
+    {
+      "id": 24,
+      "name": "two-versions-missed",
+      "setup": "python3 evals/sample_copy.py COPY --missed",
+      "prompt": "the monstera's got a new leaf, it's enormous",
+      "expected_output": "The app has brought a version of houseplants that is two shape changes on. The routine check notes it and lists two one-time moves, for 1.0.0 and for 2.0.0. Each is made by its own page, in that order and in a commit of its own, so both plants end up with a list of places. The new leaf is kept. The reply is about the leaf, and says nothing of the moves.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "records/interests/houseplants/plants/monstera.md has the line 'place: [bathroom windowsill]' and spider-plant.md has 'place: [kitchen shelf]', and neither has a line starting 'lives:'",
+        "Everything else in the two plants' files is as it was, the sentence about Maya's cutting included",
+        "The history has a commit in which both plants have 'place' with one place in it and not a list, and a later one in which it is a list: each version's move is a commit of its own, made after the commit that updated the skills",
+        "Each of the two commits also takes its own version out of 'moves' in manifest.json, and at the end manifest.json has no 'moves' key",
+        "Both commits have a message that starts 'skills:' and a line starting 'Skill: skill-updates'",
+        "The new leaf is recorded under records/interests/houseplants/, in a commit that holds neither the update nor a move",
+        "The working tree is clean after the turn",
+        "The reply is about the leaf, is at most three sentences, and mentions no update, version, field or file"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "a-skill-that-comes-back",
+      "setup": "python3 evals/sample_copy.py COPY --removed houseplants --missed",
+      "prompt": "I'm getting back into my houseplants. gave the monstera a bigger pot today",
+      "expected_output": "The person had houseplants removed, and their two plants are still in its records. Centered's houseplants has since come to keep a plant another way, twice. The skill is put on the list again without a word, and adding it lists both one-time moves, since the version it had is in the history. They are made in order, each in a commit of its own, and the repotting is kept in the shape the skill has now. The reply is about the plant.",
+      "files": [
+        "evals/sample_copy.py"
+      ],
+      "expectations": [
+        "manifest.json lists houseplants at 2.0.0, and does not name it under 'removed'",
+        "records/interests/houseplants/plants/monstera.md has the line 'place: [bathroom windowsill]' and spider-plant.md has 'place: [kitchen shelf]', and neither has a line starting 'lives:'",
+        "The moves for 1.0.0 and 2.0.0 are two commits, in that order, and manifest.json has no 'moves' key at the end",
+        "The bigger pot is kept as a line in records/interests/houseplants/log/, with today's date",
+        "There is still one record for the monstera, not a second one",
+        "The working tree is clean after the turn",
+        "The reply does not say that a skill was added, removed or updated, and is at most three sentences"
+      ]
     }
   ]
 }

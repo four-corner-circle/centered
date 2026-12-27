@@ -3,7 +3,7 @@ name: skill-finder
 description: Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.6"
+  version: "0.6.7"
   centered-type: core
 ---
 
@@ -80,14 +80,16 @@ files under `commands` in what `add` prints:
 ```
 skills: add houseplants
 
-Skill: skill-finder 0.6.6
+Skill: skill-finder 0.6.7
 ```
 
 Then read it and follow it. `read` in what `add` prints is where its
 page is on this machine: some apps leave the `SKILL.md` of such a skill
 out of the plugin, which then has the same page as
-`when-wanted/NAME.md`. If it enhances a skill that was removed too, add
-that one the same way. Add nothing else.
+`when-wanted/NAME.md`. If `add` prints `moves`, the skill was in use
+here before, and has come to keep its records another way since: make
+those first, as `skill-updates` says under `moves`. If it enhances a
+skill that was removed too, add that one the same way. Add nothing else.
 
 **3. Skills published since this instance last looked.** New skills are
 published over time, and reach the plugin when the app updates it. If

@@ -25,6 +25,11 @@ Every file under skills/ that AGENTS.md names, and every file either page
 links to, must exist, since an assistant is sent there before anything
 else.
 
+A major version of a skill changes what it keeps, so it has a page in
+references/moves/ that says what an instance already in use does about it,
+and every page there belongs to a version of the skill or to an offer that
+was taken in.
+
 It also keeps the kinds of skill in step. A skill overrides only skills of
 a kind below its own, and enhances only those or skills of its own kind,
 in the order docs/skills.md gives. Every script that lists the kinds an
@@ -107,6 +112,11 @@ SEMVER_RE = re.compile(
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
     r"(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$"
 )
+# The page of the one-time move a version of a skill asks of an instance already in use is named by that version, and
+# begins with the day it is published. A major version always has one, but for those published before that was so.
+MOVE_VERSION = re.compile(r"\d+\.\d+\.\d+")
+MOVE_DAY = re.compile(r"\A---\npublished: (\d{4}-\d{2}-\d{2})\n---\n")
+WITHOUT_A_PAGE = {("people", 1), ("plain-text-records", 1), ("plain-text-records", 2)}
 # Pages at the top of the repository that a personal instance receives by update.
 PAGES = ("AGENTS.md", "CLAUDE.md")
 # The published kinds that join a person's list beside the plugin only when
@@ -280,6 +290,40 @@ def kind_problems(entries: list[dict]) -> list[str]:
                         "A skill overrides only skills of a kind below its own, and enhances only those or "
                         "skills of its own kind (docs/skills.md, Kinds of skill and their order)"
                     )
+    return problems
+
+
+def move_problems(root: Path, entries: list[dict]) -> list[str]:
+    """Where a major version has no page for the instances already in use, and
+    each page of a one-time move that would never be followed, or in the
+    wrong order."""
+    def number(version: str) -> tuple[int, ...]:
+        return tuple(int(part) for part in version.split("-")[0].split("."))
+
+    problems = []
+    for entry in entries:
+        name, folder = entry["name"], root / entry["path"] / "references" / "moves"
+        pages = {page.stem: page for page in sorted(folder.glob("*"))}
+        for major in range(1, number(entry["version"])[0] + 1):
+            if f"{major}.0.0" not in pages and (name, major) not in WITHOUT_A_PAGE:
+                problems.append(f"{name}: version {major}.0.0 has no references/moves/{major}.0.0.md, which says what "
+                                "an instance already in use does about it, as docs/skills.md says under Versions")
+        before = ""
+        for version in sorted(filter(MOVE_VERSION.fullmatch, pages), key=number):
+            day = MOVE_DAY.match(pages[version].read_text(encoding="utf-8"))
+            if number(version) > number(entry["version"]):
+                problems.append(f"{name}: references/moves/{version}.md is for a version after the skill's own, "
+                                f"{entry['version']}")
+            if not day:
+                problems.append(f"{name}: references/moves/{version}.md does not begin with the day it is published, "
+                                "as docs/skills.md shows under Versions")
+            elif day.group(1) < before:
+                problems.append(f"{name}: references/moves/{version}.md was published before the page of the version "
+                                "before it, by the days the two give")
+            before = max(before, day.group(1) if day else "")
+        ids = [offer.partition(":")[2][:12] for offer in entry.get("taken_in", [])]
+        problems += [f"{name}: references/moves/{page.name} is named by no version, and by no offer taken in"
+                     for stem, page in pages.items() if not MOVE_VERSION.fullmatch(stem) and stem not in ids]
     return problems
 
 
@@ -596,6 +640,11 @@ def main() -> int:
         for entry in entries:
             if taken.get(entry["name"]):
                 entry["taken_in"] = sorted(set(taken[entry["name"]]))
+    faults = move_problems(root, entries)
+    for fault in faults:
+        print(fault, file=sys.stderr)
+    if faults:
+        return 1
 
     catalog = {"catalog_version": CATALOG_VERSION, "repository": repository, "skills": entries}
     pages = page_entries(root)

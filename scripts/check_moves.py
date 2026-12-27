@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+"""Check that an instance is handed what each version it missed asks of it, in
+instances and with a plugin made up for the purpose.
+
+    check_moves.py [--github]
+
+A version of a skill that needs something done once in an instance already in use
+has a page that says what: references/moves/VERSION.md. skill-updates hands
+an instance the page of every version it missed. What is tried:
+
+- an instance several versions behind is handed each page since the version it
+  had, and none from before. The pages of different skills come in the order
+  of the days they were published, after a move for an offer taken in;
+- each stays on the list until that skill and that version are marked made,
+  and is never on it twice. The skill's name alone marks none made;
+- a skill that was removed and comes back is handed the pages since the
+  version it had, which the instance's history has, or every page where that
+  history is cut short. One that is new to the instance is handed none;
+- a page that cannot be followed here, because its skill is off the list or
+  the plugin here is an older one, is kept, and not handed over until it can;
+- what scripts/build_catalog.py asks of the pages: every major version has
+  one, each belongs to a version the skill has had or to an offer that was
+  taken in, and each says the day it was published, never before the last.
+
+Exit codes: 0 when all is well, 1 when something is not.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+TOP = Path(__file__).resolve().parent.parent
+SYNC = "skills/skill-updates/scripts/skill_sync.py"
+C = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
+# The made-up skills: the version each is at, and the day the page of each version that has one was published.
+NOW = {
+    "bird-notes": ("1.2.0", {"1.0.0": "2026-11-01"}),
+    "houseplants": ("2.1.0", {"1.0.0": "2026-11-20", "2.0.0": "2026-12-08"}),
+    "reading-list": ("0.3.0", {"0.3.0": "2026-12-01"}),
+}
+EARLIER = {"houseplants": ("1.3.0", {"1.0.0": "2026-11-20"})}
+OFFER = "sha256:" + "ab" * 32
+faults: list[str] = []
+
+
+def load(path: Path):
+    spec = importlib.util.spec_from_file_location(f"centered_{path.stem}", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def page(folder: Path, name: str, day: str | None) -> None:
+    (folder / "references" / "moves").mkdir(parents=True, exist_ok=True)
+    top = f"---\npublished: {day}\n---\n\n" if day else ""
+    (folder / "references" / "moves" / f"{name}.md").write_text(f"{top}# The move\n", encoding="utf-8")
+
+
+def plugin_with(top: Path, skills: dict) -> Path:
+    """A plugin that carries these skills and the script that keeps an instance in step."""
+    sync = load(TOP / SYNC)
+    (top / SYNC).parent.mkdir(parents=True)
+    (top / SYNC).write_bytes((TOP / SYNC).read_bytes())
+    listed = []
+    for name, (version, pages) in skills.items():
+        folder = top / "skills" / name
+        folder.mkdir()
+        (folder / "SKILL.md").write_text(f"---\nname: {name}\ndescription: Keeps {name}.\n---\n\n# {name}\n",
+                                         encoding="utf-8")
+        for number, day in pages.items():
+            page(folder, number, day)
+        listed.append({"name": name, "type": "interest", "version": version, "digest": sync.digest(folder)})
+    (top / "skills" / "catalog.json").write_text(json.dumps({"skills": listed}), encoding="utf-8")
+    return top / SYNC
+
+
+def instance_with(top: Path, skills: dict[str, str], **more) -> Path:
+    """An instance whose list has these skills, each at the version it was last brought to."""
+    (top / C).mkdir(parents=True)
+    listed = [{"name": name, "type": "interest", "version": version, "digest": f"sha256:{version}"}
+              for name, version in skills.items()]
+    manifest = {"manifest_version": "1", "plugin": {"name": "centered", "source": "four-corner-circle/centered"},
+                "skills": listed, **more}
+    (top / C / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return top / C
+
+
+def run(script: Path, copy: Path, *args: str) -> tuple[int, dict]:
+    done = subprocess.run([sys.executable, str(script), *args], cwd=copy, capture_output=True, text=True)
+    try:
+        return done.returncode, json.loads(done.stdout)
+    except ValueError:
+        faults.append(f"{' '.join(args)} printed no answer: {done.stderr.strip()[:300]}")
+        return done.returncode, {}
+
+
+def git(where: Path, *args: str) -> None:
+    subprocess.run(["git", "-c", "user.name=Sam", "-c", "user.email=sam@example.org", *args], cwd=where, check=True,
+                   capture_output=True)
+
+
+def keep(copy: Path) -> None:
+    """Commit what the instance holds now, as an assistant does after every change."""
+    git(copy.parent, "init", "--quiet")
+    git(copy.parent, "add", "--all")
+    git(copy.parent, "commit", "--quiet", "--allow-empty", "--message", "copy: as it is now")
+
+
+def names(moves: list[dict] | None) -> list[str]:
+    return [f"{move['skill']} {move['version']}" if "version" in move else "the offer" for move in moves or []]
+
+
+def waiting(copy: Path) -> list[str]:
+    return names(json.loads((copy / "manifest.json").read_text(encoding="utf-8")).get("moves"))
+
+
+def same(what: str, found, wanted) -> None:
+    if found != wanted:
+        faults.append(f"{what}: {found}, and not {wanted}")
+
+
+def check_versions_behind(base: Path, now: Path) -> None:
+    offered = {"offer": OFFER, "skill": "reading-list", "from": "book-log"}
+    copy = instance_with(base / "behind", {"bird-notes": "1.0.0", "houseplants": "0.9.0", "reading-list": "0.1.0"},
+                         moves=[offered])
+    each = ["the offer", "houseplants 1.0.0", "reading-list 0.3.0", "houseplants 2.0.0"]
+    code, said = run(now, copy, "update")
+    same("an instance several versions behind is handed", (code, names(said.get("moves"))), (0, each))
+    for move in said.get("moves", [])[1:]:
+        if not (now.parents[3] / move["read"]).is_file():
+            faults.append(f"the page of {names([move])[0]} is not where the update says it is")
+    same("a second update hands over", names(run(now, copy, "update")[1].get("moves")), each)
+    same("and notes", sorted(waiting(copy)), sorted(each))
+    for given, versions in ((["houseplants"], ("1.0.0", "2.0.0")), (["reading-list"], ("0.3.0",))):
+        code, said = run(now, copy, "moved", *given)
+        same(f"a move marked made by the name of {given[0]} alone", (code, sorted(waiting(copy))), (5, sorted(each)))
+        if not all(version in said.get("refused", {}).get(given[0], "") for version in versions):
+            faults.append(f"marking a move of {given[0]} made without a version does not say which versions wait")
+    same("the exit code for a version that is not waiting", run(now, copy, "moved", "houseplants", "2.1.0")[0], 5)
+    for given in (["houseplants", "1.0.0"], [OFFER], ["reading-list", "0.3.0"], ["houseplants", "2.0.0"]):
+        each.remove("the offer" if given == [OFFER] else " ".join(given))
+        same(f"what waits once {names([offered])[0] if given == [OFFER] else ' '.join(given)} is marked made",
+             (run(now, copy, "moved", *given)[0], names(run(now, copy, "check")[1].get("moves"))), (0, each))
+    if "moves" in json.loads((copy / "manifest.json").read_text(encoding="utf-8")):
+        faults.append("manifest.json still has moves once every one of them is marked made")
+
+
+def check_coming_back(base: Path, now: Path) -> None:
+    copy = instance_with(base / "back", {"houseplants": "0.9.0"})
+    keep(copy)
+    listing = copy / "manifest.json"
+    listing.write_text(listing.read_text(encoding="utf-8").replace("0.9.0", "1.0.0"), encoding="utf-8")
+    keep(copy)
+    run(now, copy, "remove", "houseplants")
+    keep(copy)
+    git(base, "clone", "--quiet", "--depth", "1", (base / "back").as_uri(), "cut-short")
+    same("a skill that comes back is handed", names(run(now, copy, "add", "houseplants")[1].get("moves")),
+         ["houseplants 2.0.0"])
+    same("one that comes back where the history is cut short is handed",
+         names(run(now, base / "cut-short" / C, "add", "houseplants")[1].get("moves")),
+         ["houseplants 1.0.0", "houseplants 2.0.0"])
+    same("a skill that is new to the instance is handed",
+         names(run(now, base / "cut-short" / C, "add", "bird-notes")[1].get("moves")),
+         ["houseplants 1.0.0", "houseplants 2.0.0"])
+
+
+def check_not_here(base: Path, now: Path, earlier: Path) -> None:
+    copy = instance_with(base / "not-here", {"houseplants": "1.0.0"})
+    run(now, copy, "update")
+    same("a plugin older than the instance hands over", names(run(earlier, copy, "update")[1].get("moves")), [])
+    same("and keeps", waiting(copy), ["houseplants 2.0.0"])
+    run(now, copy, "update")
+    keep(copy)
+    run(now, copy, "remove", "houseplants")
+    keep(copy)
+    same("with its skill off the list, an instance is handed", names(run(now, copy, "check")[1].get("moves")), [])
+    same("and keeps, once more,", waiting(copy), ["houseplants 2.0.0"])
+    same("and is handed, once the skill is back,", names(run(now, copy, "add", "houseplants")[1].get("moves")),
+         ["houseplants 2.0.0"])
+
+
+def check_pages(base: Path) -> None:
+    """Each set of pages, with the words that say what is wrong with it, or none."""
+    catalog = load(TOP / "scripts" / "build_catalog.py")
+    taken = [f"sha256:{'cd' * 32}"]
+    for name, version, pages, wrong in (
+        ("no-page", "1.0.0", {}, ["1.0.0 has no"]),
+        ("one-of-two", "2.4.0", {"2.0.0": "2026-12-08"}, ["1.0.0 has no"]),
+        ("both", "2.4.0", {"1.0.0": "2026-12-08", "2.0.0": "2026-12-08"}, []),
+        ("minor", "0.4.0", {"0.3.0": "2026-12-01"}, []),
+        ("not-yet", "0.4.0", {"0.5.0": "2026-12-01"}, ["after the skill's own"]),
+        ("no-day", "0.4.0", {"0.3.0": None}, ["does not begin with the day"]),
+        ("backwards", "2.0.0", {"1.0.0": "2026-12-08", "2.0.0": "2026-12-01"}, ["published before"]),
+        ("in-order", "10.0.0", {f"{n}.0.0": f"2026-12-{n:02d}" for n in range(1, 11)}, []),
+        ("of-an-offer", "0.1.0", {"cd" * 6: None}, []),
+        ("of-nothing", "0.1.0", {"ef" * 6: None}, ["by no version, and by no offer"]),
+        ("people", "1.6.1", {}, []),
+        ("people", "2.0.0", {}, ["2.0.0 has no"]),
+    ):
+        for number, day in pages.items():
+            page(base / "pages" / name, number, day)
+        found = catalog.move_problems(base / "pages", [{"name": name, "path": name, "version": version, "taken_in": taken}])
+        if len(found) != len(wrong) or not all(words in said for words, said in zip(wrong, found)):
+            faults.append(f"the pages of {name} {version}: {found}, and not {wrong}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Check that an instance is handed what each version it missed asks of it.")
+    parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as folder:
+        base = Path(folder)
+        now, earlier = plugin_with(base / "plugin", NOW), plugin_with(base / "earlier", EARLIER)
+        check_versions_behind(base, now)
+        check_coming_back(base, now)
+        check_not_here(base, now, earlier)
+        check_pages(base)
+    for text in faults:
+        print(f"::error::{text}" if args.github else text)
+    if not faults:
+        print("Every version that asks something of an instance reaches it, each in its order.")
+    return 1 if faults else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

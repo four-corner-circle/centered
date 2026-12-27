@@ -388,6 +388,57 @@ Each skill has its own version, following [Semantic Versioning](https://semver.o
 Skills start at `0.1.0`. Any change to a skill's files raises its version in
 the same commit.
 
+### What a version asks of an instance already in use
+
+When a skill changes, people already have records it kept. If a version
+needs something done once in their instances, such as those records
+brought into the shape the skill keeps them in now, it says so on a page
+of its own in the skill: `references/moves/VERSION.md`. **A major version
+always has one**, and `scripts/build_catalog.py` refuses one without. A
+minor version or a patch has one when it needs it.
+
+`skill-updates` hands an instance the page of every version it missed, one
+after the other. So an instance that comes back after a year goes the
+same way as one that never missed a day, and `scripts/check_moves.py`
+tries it on every change. For a sample skill, `houseplants`, the page
+could be `references/moves/1.0.0.md`:
+
+```markdown
+---
+published: 2027-03-04
+---
+
+# `houseplants` 1.0.0
+
+## What is different
+
+Where a plant is kept was in `lives`. From this version on it is in `place`.
+
+## The move
+
+1. In every file in `records/interests/houseplants/plants/`, call the field
+   `lives` `place`, and leave its value as it is.
+```
+
+- **It is read by itself.** Only the newest skill is there beside it, and
+  that may have moved on since. So the page says in full how things were
+  before this version, how they are from it on, and what to do.
+- **The shape changes, and nothing the person said does.** What has no
+  place in the new shape stays where it is, and the page says so.
+- **Following it twice does no harm.** What is in the new shape already is
+  left as it is.
+- **`published` is the day it goes out.** The pages of different skills
+  are followed in the order of those days.
+- **For many records a script is surer.** It is in the skill's `scripts/`,
+  the page says to run it, and it stays as long as the page does.
+- **A page is never taken away.** Some instance may still be that far
+  behind.
+- **A rule in `system-checkup` goes with it**, for a record still written
+  the old way in a place that is not up to date yet.
+- **What belongs to no one skill** goes with the core skill that looks
+  after it: a choice on the settings page with `centered-setup`, and the
+  daily checkup with `system-checkup`.
+
 ## Writing the instructions
 
 - Keep `SKILL.md` under 500 lines. Move detail into `references/`, one level
@@ -483,7 +534,9 @@ repository or in a pull request.
 - Its test prompts have been run with and without the skill, and the results
   reviewed.
 - Its version is raised if its files changed, and every `Skill:` line in
-  its examples, on every page, names that version.
+  its examples, on every page, names that version. A new major version
+  has [its page](#what-a-version-asks-of-an-instance-already-in-use) for
+  the instances already in use.
 - `uv run scripts/build_catalog.py` runs clean. It checks the skill against
   this page and rebuilds the skills index and the catalog.
 
