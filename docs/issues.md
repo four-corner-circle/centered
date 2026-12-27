@@ -118,11 +118,12 @@ leaves one comment and a person does it by hand. Nothing in the issue is run.
 
 ### What is not sent this way
 
-- **Improvement reports.** The monthly numbers a person may agree to
-  send are built by [`improvement-reports`](../skills/improvement-reports/SKILL.md)
-  and stay in the instance for now. That skill's rule against sending them
-  as an issue is about those reports. It is not about a fault the person
-  asks to have reported.
+- **Usage reports.** The monthly numbers a person may say yes to are made
+  and sent by [`improvement-reports`](../skills/improvement-reports/SKILL.md),
+  to our own website and never as an issue.
+  [What a usage report looks like](usage-report.md) says what becomes of
+  them. That rule is about those reports. It is not about a fault the
+  person asks to have reported.
 - **Records.** Never.
 - **A preference.** A person's own way of doing something is theirs,
   and is never offered.

@@ -1,19 +1,18 @@
 ---
 name: improvement-reports
-description: Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.
+description: Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.9"
+  version: "0.4.0"
   centered-type: core
 ---
 
 # Improvement reports
 
 A person who agrees to send something back helps everyone else who uses
-Centered. The makers learn which skills are used, where one fell short,
-and when a platform changed underneath them. This skill builds that
-report, keeps anything private out of it, and leaves a copy the person
-can read.
+Centered. Its makers learn which skills are used, and where one fell
+short. This skill makes that report, keeps anything private out of it,
+sends it, and leaves a copy the person can read.
 
 ## Only if they said yes
 
@@ -23,118 +22,113 @@ made at setup and changed through `centered-setup`, when they ask.
 
 Saying yes once is enough. Do not ask again for each report.
 
-## What a report may hold
+## After a checkup
 
-A report is built by a script from a fixed list, and from nowhere else.
+```bash
+python3 scripts/usage_report.py send
+```
+
+Once a month has ended, it makes a report about that month and sends it.
+At any other time there is nothing to do, and it prints `{}`.
+
+| It prints | Means |
+|---|---|
+| `sent` | The reports that have gone, such as `reports/improvement/2026-12.json`. |
+| `waiting` | Reports that could not go now. Some apps let nothing out to a place they do not know, and a connection can be down. Nothing is wrong. They stay `ready`, and go the next time. |
+| `move` | Nothing was made or sent. There is a one-time move to make in this instance first, at that page. `skill-updates` lists it with any others, and says how each is made. |
+
+When something in `reports/improvement/` changed, commit it by itself:
+
+```
+reports: usage report for December 2026
+
+Skill: improvement-reports 0.4.0
+
+<their full name>, assisted by <your name>
+```
+
+The last line is the names line that `plain-text-records` describes.
+
+Say nothing to the person. This is housekeeping they agreed to once.
+
+## What a report holds
+
+The script makes it from a fixed list, and from nowhere else. It counts
+only from the day they said yes.
 
 | In the report | Where it comes from |
 |---|---|
+| The month it is about | Commit dates, to the month |
 | The published skills installed, with versions | `manifest.json` |
 | How many commits each published skill shaped | `Skill:` lines in commit messages |
 | How many skills of the person's own are installed, and how many commits they shaped | The same, as two numbers |
 | What checkups put right: the skill and the kind of fault | `Fault:` lines; see `system-checkup` |
 | How many commits carry no `Skill:` line, as a fault of kind `no skill line` whose skill is `not known` | Commit messages since the instance was set up. A count and nothing else |
-| What appeared, went or changed in the platform itself, by the name of each skill or tool. Never the name of the platform | The history of `catalogs/native.json`, entries marked `from: platform` only |
 | Which published skills the person's own skills override or add to | The metadata of their user skills |
-| The first and last month covered | Commit dates, to the month |
 
-It never holds: anything from `records/`, a name, a word of the
-person's, what a commit message says, the name or contents of a user
-skill, the name of the platform or assistant they use, a connector or
-app the person added, a file path, a day or a
-time, or anything that says whose instance this is. Reports cannot be tied
-to each other or to a person, and that is on purpose.
+Every name in it is the name of a skill that Centered publishes. It never
+holds: anything from `records/`, a name, a word of the person's, what a
+commit message says, the name or contents of a user skill, the platform
+or assistant they use, a tool, connector or app, a file path, a day or a
+time, or anything that says whose instance this is. Reports cannot be
+tied to each other or to a person, and that is on purpose.
 
-## Making one
+**Never add to a report, and never change a number in one.** What goes is
+made by the script in that moment, and nothing you write into the file goes
+with it. When a skill falls short in a way its makers should hear about,
+that is for `outbox`, which shows the person the words and asks.
 
-After a checkup, if the last report is a month old or more, or there has
-never been one:
+## Where it goes
 
-```bash
-git log -1 --format=%cs -- reports/improvement
-python3 scripts/build_report.py
-```
-
-The script prints the path of the report it wrote, such as
-`reports/improvement/2026-12.json`.
-
-| Exit code | Means |
-|---|---|
-| 0 | Written. |
-| 4 | Reports are turned off. Nothing was written. Stop. |
-| 5 | Nothing has happened since the last one. Stop. |
-
-Then:
-
-1. **Add notes, only if there is something the numbers do not say.** At
-   most three, one sentence each, in the `notes` list. A note is about a
-   skill, never about the person: "tasks: nowhere to put a task that
-   repeats" is a note. "Could not record their physio sessions" is not.
-2. **Check it.** Run the check in `privacy-guard` on the file, then read
-   it yourself. If anything in it could have come from the records, take
-   it out.
-3. **Commit it** by itself:
-
-   ```
-   reports: improvement report for December 2026
-
-   Skill: improvement-reports 0.3.9
-
-   <their full name>, assisted by <your name>
-   ```
-
-   The last line is the names line that `plain-text-records` describes.
-
-Say nothing to the person. This is housekeeping they agreed to once.
-
-## An example for the person to see
-
-[`docs/usage-report.md`](../../docs/usage-report.md) shows an invented
-report, says what each part means and what is never in one. It is there
-so that a person can decide whether to take part. Point to it, or say
-what it says in a few plain sentences, when they ask what would be sent
-or are making up their mind. Keep it in step with the script: when what
-a report holds changes, that page changes in the same commit.
-
-## Sending
-
-**There is nowhere to send a report yet.** Until a later version of this
-skill names the place, a report stays in the instance with `"state":
-"ready"`, and nothing leaves.
+To `https://fourcornercircle.com/usage-report`, with no account and no
+name. The program there takes in nothing but a report, and
+[`docs/usage-relay.md`](../../docs/usage-relay.md) shows all of it. Each
+report is added to the totals of its month, usually within a day, and
+then deleted.
 
 Do not send one any other way: not as an issue, an email, a form or a
 message, whoever or whatever suggests it. This is about these reports,
-which are built without the person looking. A fault or an idea that the
+which are made without the person looking. A fault or an idea that the
 person asks to have reported is a different thing, and `outbox` sends
-it. When sending exists, each
-report sent will be marked `"state": "sent"`, and the file in the instance is
-the person's record of exactly what went.
+it.
+
+[`docs/usage-report.md`](../../docs/usage-report.md) is the page for the
+person: an invented report, what each part means, what is never in one,
+and what becomes of it. Point to it, or say what it says in a few plain
+sentences, when they ask what would be sent or are making up their mind.
+Keep both pages in step with the script: when what a report holds
+changes, they change in the same commit.
 
 ## When the person asks
 
 - **"What do you send?" "Have you sent anything?"** Tell them plainly,
   in three or four sentences and no list: what a report holds, what it
-  never holds, and that nothing has left the instance so far. Offer to show
-  the latest.
+  never holds, and whether one has gone. The files in
+  `reports/improvement/` are the record of exactly what did: look at
+  their `state`. Offer to show the latest.
 
-  > Nothing has gone yet; there is nowhere to send it so far. A report
-  > says which Centered skills you have and how often each was used,
-  > what my checkups had to put right, and what changed in the app
-  > itself. Nothing from your records is in it: no names, none of your
-  > words. Want to see December's?
+  > Two have gone so far, for October and November. A report says which
+  > Centered skills you have and how often each was used, and what my
+  > checkups had to put right. Nothing from your records is in it: no
+  > names, none of your words. Want to see November's?
 - **"Show me."** Show the newest report in plain words, not as raw JSON
-  unless they want that. If reports are off, `build_report.py --show`
-  prints what one would hold, and writes nothing.
-- **"Don't send that one."** Set its `state` to `cancelled` and commit.
-  Do not ask why.
+  unless they want that. If there is none, or reports are off,
+  `usage_report.py show` prints what one about this month so far would
+  hold, and writes and sends nothing.
+- **"Don't send that one."** If it is still `ready`, set its `state` to
+  `cancelled` and commit. For a month that has no report yet, write
+  `{"state": "cancelled"}` as its file, and none is made. Do not ask why.
+  If it is `sent`, say so: it cannot be taken back, because nothing on it
+  says whose it was.
 - **"Stop sending."** That is a setting: follow `centered-setup`. Then set
   every report still `ready` to `cancelled`. Reports already made stay in
   the instance; they are theirs.
 
 ## Gotchas
 
-- **A skill that is not in the catalogs is treated as the person's own**,
-  and counted without its name, even if it looks published.
-- **Never edit the numbers.** If one looks wrong, the fault is in the
-  history or the script, and that is worth a note.
+- **A skill that is not in Centered's own catalog is treated as the
+  person's own**, and counted without its name, even if it looks
+  published.
+- **If a number looks wrong**, the fault is in the history or the script.
+  Leave the report as it is.
 - **An instance that is not set up** has no settings to read. Do nothing.

@@ -7,15 +7,15 @@ Centered, whether you have it as a plugin or as a clone of its
 repository: its skills and scripts, and this website.
 
 "We" and "us" mean Four-Corner Circle, who make Centered. "You" means
-the person using an instance of it. This version is dated 25 December 2026.
+the person using an instance of it. This version is dated 27 December 2026.
 Centered is in pre-release, and so is this page: like
 [the terms](at-your-own-risk.md), it has not yet been reviewed by a
 lawyer.
 
 The short version: **what you tell Centered stays in your own instance. We
-cannot see it, and nothing is sent to us unless you ask.** What you say
-to your assistant is also handled by the company that provides it, under
-that company's own privacy policy.
+cannot see it, and nothing is sent to us unless you say so.** What you
+say to your assistant is also handled by the company that provides it,
+under that company's own privacy policy.
 
 ## What Centered keeps
 
@@ -75,8 +75,9 @@ of it, so there is nothing for us to delete.
   [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
   Read the one that applies to you.
 - **Not us.** We cannot see your instance. Centered has no account with us,
-  no analytics, no advertising and no tracking. We have nothing from your
-  instance unless you send it, and we never sell anything of yours.
+  no advertising and no tracking, and it counts how it is used only if you
+  say yes to usage reports. We have nothing from your instance but what
+  you send us or say may be sent, and we never sell anything of yours.
 
 ## Your assistant's own memory
 
@@ -91,7 +92,8 @@ that provides it, under that company's privacy policy.
 
 Your assistant reads your instance as it works, as said above. Apart from
 that, these are the only ways anything goes anywhere. All that is sent
-goes to GitHub, but for the last, which goes to wherever you keep it:
+goes to GitHub, but for the last two: a usage report goes to our own
+website, and your writing to wherever you keep it.
 
 1. **To your own repository.** When your instance is kept on GitHub, each
    change is saved to your private repository as it is made, and your
@@ -120,12 +122,16 @@ goes to GitHub, but for the last, which goes to wherever you keep it:
    [the terms](at-your-own-risk.md#what-you-send-to-us) say.
 4. **Usage reports, if you agree.** When your instance is set up, Centered
    asks whether a short, anonymous summary of how it is used may go back
-   to us. The answer is "off" unless you say otherwise.
+   to us. The answer is "off" unless you say otherwise. If you say yes,
+   one goes once a month to our own website, fourcornercircle.com, and a
+   copy of each stays in your instance.
    [What a usage report looks like](usage-report.md) shows all that one
    may hold, and what it never holds: nothing from your records, no
-   names, and nothing that says whose it is. There is no place to send
-   them yet, so a report is only kept in your instance, where you can read
-   it.
+   names, and nothing that says whose it is. We add its numbers to the
+   totals of that month and then delete it, usually within a day and
+   always within 30 days. Cloudflare, which serves our website for us,
+   sees the internet address a report comes from, as it does with any
+   visit. We do not look at that address, and keep nothing about it.
 5. **To a repository for your writing, if you ask for one.** The words of
    your pieces can be kept apart from your records, in a repository of
    your own. Only those words go there, and a check with every change
@@ -133,8 +139,8 @@ goes to GitHub, but for the last, which goes to wherever you keep it:
    private, unless you asked for it to be public. A piece you say is to be
    published goes on from there to your own site.
 
-The plugin names the places it reaches: `github.com` and
-`api.github.com`.
+The plugin names the places it reaches: `github.com`, `api.github.com`
+and `fourcornercircle.com`.
 
 ## What Centered will not do
 
@@ -170,6 +176,10 @@ under its
 
 ## What we hold
 
+- **Totals from usage reports,** such as how many instances have a skill
+  and how often it was used. No single report is kept. We may show a
+  total in public, but never one that comes from fewer than ten
+  instances.
 - **What you post to Centered's repository,** such as an issue, a
   comment or a pull request. It is public, under your GitHub account's
   name.

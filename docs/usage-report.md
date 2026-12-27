@@ -4,29 +4,25 @@ When you set up your instance, Centered asks whether a short summary may go
 back to the people who make it. The answer is "off" unless you say
 otherwise, and you can change it whenever you like by saying so.
 
-This page shows exactly the kind of report that would be made if you say
+This page shows exactly the kind of report that would be sent if you say
 yes, so that you can decide. The one below is invented.
 
 ```json
 {
-  "report_version": "2",
-  "state": "ready",
-  "period": {
-    "from": "2026-11",
-    "to": "2026-12"
-  },
+  "report_version": "3",
+  "month": "2026-12",
   "installed": [
-    {"name": "everyday-capture", "type": "core", "version": "0.4.1"},
-    {"name": "first-circle", "type": "method", "version": "0.3.1"},
-    {"name": "people", "type": "core", "version": "0.2.0"},
-    {"name": "plain-text-records", "type": "core", "version": "0.11.0"},
-    {"name": "system-checkup", "type": "core", "version": "0.6.0"},
-    {"name": "tasks", "type": "interest", "version": "0.2.6"}
+    {"name": "everyday-capture", "type": "core", "version": "0.6.1"},
+    {"name": "first-circle", "type": "method", "version": "0.4.0"},
+    {"name": "people", "type": "core", "version": "1.6.1"},
+    {"name": "plain-text-records", "type": "core", "version": "2.4.1"},
+    {"name": "system-checkup", "type": "core", "version": "0.31.3"},
+    {"name": "tasks", "type": "interest", "version": "0.4.1"}
   ],
   "used": [
-    {"name": "everyday-capture", "version": "0.4.1", "commits": 14},
-    {"name": "people", "version": "0.2.0", "commits": 9},
-    {"name": "tasks", "version": "0.2.6", "commits": 21}
+    {"name": "everyday-capture", "version": "0.6.1", "commits": 14},
+    {"name": "people", "version": "1.6.1", "commits": 9},
+    {"name": "tasks", "version": "0.4.1", "commits": 21}
   ],
   "user_skills": {
     "installed": 1,
@@ -36,22 +32,10 @@ yes, so that you can decide. The one below is invented.
     {"skill": "people", "kind": "guessed detail", "count": 1},
     {"skill": "user skill", "kind": "wrong fields", "count": 2}
   ],
-  "native": {
-    "appeared": [
-      {"name": "reminders", "kind": "skill"}
-    ],
-    "gone": [],
-    "changed": [
-      {"name": "web_search", "kind": "tool"}
-    ]
-  },
   "changed_for_themselves": {
     "overridden": [],
     "enhanced": ["everyday-capture"]
-  },
-  "notes": [
-    "tasks: nowhere to put a task that repeats"
-  ]
+  }
 }
 ```
 
@@ -59,14 +43,13 @@ yes, so that you can decide. The one below is invented.
 
 | Part | In plain words |
 |---|---|
-| `period` | The first and last month it covers. Never a day or a time. |
+| `report_version` | Which shape of report this is, for the program that adds them up. |
+| `month` | The month it is about. Never a day or a time. |
 | `installed` | The skills that come with Centered that your instance uses, with their versions. |
 | `used` | How many times each of those skills shaped a change to your instance. A number, and nothing about what the change was. |
 | `user_skills` | How many skills of your own you have, and how many changes they shaped. Two numbers. Never their names or what they do. |
 | `faults` | What the routine checkup had to put right: which skill, and what kind of slip. A fault in a skill of your own is listed only as "user skill". It also counts the changes that do not say which skill shaped them, as "no skill line": a number and nothing else. |
-| `native` | Skills, tools, connectors and plug-ins that came with your assistant's app, never ones you added, that appeared, went or changed, by name. The name of the assistant or app you use is left out. |
 | `changed_for_themselves` | Which of Centered's skills you have changed or added to for yourself. The names of Centered's skills only. |
-| `notes` | At most three short sentences from your assistant, each about a skill. Never about you. |
 
 ## What is never in one
 
@@ -74,22 +57,40 @@ yes, so that you can decide. The one below is invented.
 - Your name, anyone else's name, or any of your own words.
 - What any change to your instance said.
 - The name or contents of a skill of your own.
-- The name of the assistant or app you use, or anything you connected to
-  it.
+- The name of the assistant or app you use, what it can do, or anything
+  you connected to it.
 - A file path, a day or a time.
 - Anything that says whose instance it is. Reports cannot be tied to you or
   to each other, and that is on purpose.
 
-## Where it goes
+## What becomes of it
 
-Nowhere yet. Centered is in pre-release, and there is no place to send a
-report so far. If you say yes, a report is made about once a month and
-kept in your instance, in `reports/improvement/`, where you can read it. When
-there is a place to send them, each one sent stays in your instance as your
-record of exactly what went.
+1. **It goes once a month.** When a month has ended, your assistant makes
+   a report about it and sends it. It counts only from the day you said
+   yes, and there is none for a month in which nothing happened.
+2. **You keep a copy.** Each stays in your instance, in
+   `reports/improvement/`, as your record of exactly what went. `state` in
+   it says whether it has gone, and is not sent.
+3. **It goes to our own website,** fourcornercircle.com, with no account
+   and no name on it. A small program there takes it in, and
+   [you can read all of that program](usage-relay.md). It refuses anything
+   that does not have the shape shown above.
+4. **It is added up, then deleted.** Usually within a day, its numbers
+   are added to the totals of that month, and the report itself is gone.
+   One that could not be added up is gone after 30 days all the same. Only
+   the totals are kept: how many instances have a skill, how often it was
+   used, and where it fell short.
+
+Our website is served for us by Cloudflare, which sees the internet
+address each report comes from, as it does with any visit to a website.
+We do not look at that address, and keep nothing about it.
+
+Some apps let an assistant reach only certain places. There, a report
+stays in your instance, and goes when you next use Centered somewhere
+that lets it out.
 
 To see what yours would hold right now, ask your assistant: "show me what
-a usage report would say."
+a usage report would say." To hold one back, or to stop, say so.
 
 ---
 

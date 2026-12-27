@@ -170,7 +170,7 @@
       "name": "telemetry",
       "option": "--telemetry",
       "asks": "May a short summary go back to the people who make Centered?",
-      "say": "May a short summary go back to the people who make Centered? It says which skills were used and where one fell short, never your records, names or words, and you keep a copy of anything sent. Usually no: it stays off unless you say yes.",
+      "say": "May a short summary go back to the people who make Centered? It goes once a month. It says which skills were used and where one fell short, never your records, names or words, and you keep a copy. Usually no: it stays off unless you say yes.",
       "again": "May a short summary of which skills were used go back to the people who make Centered? It stays off unless you say yes.",
       "usual": "off",
       "replies": [
@@ -183,7 +183,7 @@
           "add": "--telemetry off"
         }
       ],
-      "if_asked": "It says which skills were used and where one fell short, and never holds records, names or the person's words. There is nowhere to send one yet, so each stays in their instance, where they can read it, until there is, and a copy of anything sent is kept there too. docs/usage-report.md has an example: say what it holds in two or three plain sentences. It can be changed later, just by saying so."
+      "if_asked": "It says which skills were used and where one fell short, and never holds records, names or the person's words. One goes each month to the website of the people who make Centered, where it is added to the totals and then deleted, and a copy of each stays in their instance, where they can read it. docs/usage-report.md has an example: say what it holds in two or three plain sentences. It can be changed later, just by saying so."
     }
   ],
   "any_question": [

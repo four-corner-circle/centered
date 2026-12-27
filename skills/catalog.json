@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.38.0",
+      "version": "0.38.1",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:933a64d7fcbee3e0d06b1ea834368543290972b16f7c332924bd2e978d2e4381"
+      "digest": "sha256:f756834d0d26ee79c893d8d0c8eac6583b2e766a3f3baa6b9e2d0fb7c0c61fea"
     },
     {
       "name": "circle",
@@ -199,10 +199,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.3.9",
-      "description": "Builds the short reports that a person may have agreed to send back to the people who make Centered - which skills were used, where one fell short, and what changed in the platform - and makes sure nothing private is in them. Use this skill after a system checkup when the person has agreed to send usage information, when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop, and when a skill keeps falling short in a way its makers should hear about. Does nothing at all unless the person has said yes.",
+      "version": "0.4.0",
+      "description": "Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:bcb641535ed6011dd51a7b6fe1c99e0ec4e0d20f886323776840f3b7e4f2d1c2"
+      "digest": "sha256:0f9036680a68e0255e48ca41d45091129e77a940700270c03e3e85d6fdbeb014"
     },
     {
       "name": "languages",
@@ -266,10 +266,10 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:fa514015d847d98a0bdb1d3a48b961e659bce056d2068845ca54044b8ce35f22"
+      "digest": "sha256:e882629a155743ddbd1077fe46a76d2e2237dcee68cb3519e9e70b2922026618"
     },
     {
       "name": "nudges",

@@ -3,7 +3,7 @@ name: native-skill-discovery
 description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.4"
+  version: "0.2.5"
   centered-type: core
 ---
 
@@ -69,8 +69,8 @@ What to put in:
 - **Nothing private in `does`.** "Reads the person's email", never whose.
 
 `from` matters. What a person has connected says something about their
-life: which apps they use, where they work, what they track. Entries
-marked `person` never leave the instance, in a report or any other way.
+life: which apps they use, where they work, what they track. Nothing in
+this note leaves the instance, and least of all an entry marked `person`.
 
 ## When to look
 
@@ -96,7 +96,7 @@ Commit the note by itself:
 ```
 native: a calendar connector appeared
 
-Skill: native-skill-discovery 0.2.4
+Skill: native-skill-discovery 0.2.5
 
 <their full name>, assisted by <your name>
 ```
@@ -142,13 +142,10 @@ otherwise left alone until the person does something that needs it.
   for something that needs it. Then say in one sentence that the
   connection is not here right now, and what you did instead.
 - **Something does its job differently.** Change its `does`. If an
-  installed skill no longer works with it, that is worth an improvement
-  report; see `improvement-reports`.
+  installed skill no longer works with it, that is a fault in the skill,
+  and `outbox` says what to do about one.
 - **A native skill now does what a Centered skill does.** Go by the last
-  line of the table above, and note the overlap for a report.
-
-`improvement-reports` reads the history of this file. Only entries marked
-`from: platform` are ever mentioned outside the instance.
+  line of the table above.
 
 ## What a tool's own makers do now
 
