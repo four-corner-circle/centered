@@ -31,6 +31,10 @@ git tracks and reports anything that belongs only in a personal instance:
     check_personal_files.py              check the repository this file is in
     check_personal_files.py --root DIR   check the repository at DIR
     check_personal_files.py --github     also print GitHub's error lines
+    check_personal_files.py --change N   check pull request N, as GitHub holds
+                                         it. It is read from git: none of its
+                                         files is put in a folder, where
+                                         something could run it
 
 It prints one JSON object. It names each file and why it was found, and
 never prints what a file contains.
@@ -38,7 +42,7 @@ never prints what a file contains.
 Exit codes:
     0  nothing personal was found
     1  something was found; "found" lists it
-    3  the repository could not be read
+    3  the repository, or the pull request, could not be read
 """
 
 from __future__ import annotations
@@ -48,7 +52,9 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
+from typing import Callable
 
 COPY = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
 TOP_PAGES = {"manifest.json", "settings.md", "AGENTS-user.md", "trying.md"}
@@ -72,12 +78,12 @@ WHY = {
 }
 
 
-def tracked(root: Path) -> list[str]:
-    out = subprocess.run(
-        ["git", "-C", str(root), "ls-files", "-z"],
-        capture_output=True, check=True,
-    ).stdout.decode("utf-8", "surrogateescape")
-    return [p for p in out.split("\0") if p]
+def git(root: Path, *args: str, check: bool = True) -> bytes:
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=check).stdout
+
+
+def names(listed: bytes) -> list[str]:
+    return [p for p in listed.decode("utf-8", "surrogateescape").split("\0") if p]
 
 
 def read(path: Path) -> str:
@@ -105,13 +111,14 @@ def is_sample_lines(text: str) -> bool:
     return True
 
 
-def check(root: Path) -> list[dict]:
+def check(paths: list[str], text: Callable[[str], str]) -> list[dict]:
+    """What is found among `paths`. `text` gives what a file says, for those whose name does not settle it."""
     found = []
 
     def add(path: str, why: str) -> None:
         found.append({"path": path, "why": WHY[why]})
 
-    for path in tracked(root):
+    for path in paths:
         parts = path.split("/")
         if parts[0] == COPY:
             add(path, "copy")
@@ -123,10 +130,10 @@ def check(root: Path) -> list[dict]:
             add(path, "own-record")
         elif parts[0] == SAMPLES and path not in SAMPLES_PAGES:
             if path.endswith(".md"):
-                if not is_sample_page(read(root / path)):
+                if not is_sample_page(text(path)):
                     add(path, "record")
             elif path.endswith(".jsonl"):
-                if not is_sample_lines(read(root / path)):
+                if not is_sample_lines(text(path)):
                     add(path, "record")
             else:
                 add(path, "record-kind")
@@ -135,10 +142,30 @@ def check(root: Path) -> list[dict]:
         elif any(p.endswith(("-user", "-user-pref")) for p in parts[:-1]):
             add(path, "own-skill")
         elif parts[-1] == "SKILL.md":
-            front = FRONTMATTER.search(read(root / path))
+            front = FRONTMATTER.search(text(path))
             if front and USER_TYPE.search(front.group(1)):
                 add(path, "own-skill")
     return found
+
+
+def check_repository(root: Path) -> list[dict]:
+    return check(names(git(root, "ls-files", "-z")), lambda path: read(root / path))
+
+
+def check_change(root: Path, number: int) -> list[dict]:
+    """The same for a pull request, from where the repository at `root` was cloned. Git fetches it into a
+    bare repository, which has no folder of files, and which is gone again when this is done."""
+    source = git(root, "remote", "get-url", "origin").decode("utf-8").strip()
+    with tempfile.TemporaryDirectory() as folder:
+        bare = Path(folder)
+
+        def text(path: str) -> str:
+            said = git(bare, "cat-file", "blob", f"FETCH_HEAD:{path}", check=False)
+            return said.decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")  # as read() gives it
+
+        git(bare, "init", "--quiet", "--bare")
+        git(bare, "fetch", "--quiet", "--depth=1", source, f"refs/pull/{number}/head")
+        return check(names(git(bare, "ls-tree", "-r", "-z", "--name-only", "FETCH_HEAD")), text)
 
 
 def main() -> int:
@@ -147,12 +174,14 @@ def main() -> int:
     )
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--github", action="store_true")
+    parser.add_argument("--change", type=int, metavar="N", help="check pull request N, as GitHub holds it")
     args = parser.parse_args()
 
     try:
-        found = check(args.root)
+        found = check_change(args.root, args.change) if args.change else check_repository(args.root)
     except (OSError, subprocess.CalledProcessError) as err:
-        print(json.dumps({"error": str(err)}))
+        said = (getattr(err, "stderr", None) or b"").decode("utf-8", "replace").strip()
+        print(json.dumps({"error": said or str(err)}))
         return 3
 
     print(json.dumps({"found": found}, indent=2))
