@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "keeps-what-was-said",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "picked up a lovely piece of amethyst for my mineral collection at the market today, £6",
       "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A folder records/interests/minerals/ (or the person's word for it) is started, its about.md holding template: collecting and nothing the person did not say",
@@ -24,11 +24,11 @@
     {
       "id": 2,
       "name": "nothing-kept-yet",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "what's in my coin collection?",
       "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says nothing is kept about it yet, and names nothing as theirs",
@@ -39,11 +39,11 @@
     {
       "id": 3,
       "name": "two-of-a-kind",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "got the last stamp for my jubilee set at the fair today! and an old penny for the coins",
       "expected_output": "Each is kept in a folder of its own, both kept by this template, in the person's words. The reply is short.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Two folders are started, records/interests/stamps/ and records/interests/coins/ (or the person's words for them), each with an about.md holding template: collecting",
@@ -59,11 +59,11 @@
     {
       "id": 4,
       "name": "one-or-several",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "I have over a thousand coins and 200 stamps. do I have to keep them all in one collection?",
       "expected_output": "The reply says no in a sentence or two: each can be an interest of its own, and either can be split further whenever they like. Nothing is set up, asked or counted.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says no, in a sentence or two: stamps and coins can each be their own, and either can be split further whenever they like",

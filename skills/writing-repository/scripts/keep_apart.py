@@ -79,10 +79,10 @@ WORDS = 5  # a line shorter than this could be anyone's
 
 def setup_script():
     """The script of the setup skill, which judges how private a place is."""
-    path = Path(__file__).resolve().parents[2] / "centered-setup" / "scripts" / "setup_copy.py"
-    spec = importlib.util.spec_from_file_location("centered_setup_copy", path)
+    path = Path(__file__).resolve().parents[2] / "centered-setup" / "scripts" / "setup_instance.py"
+    spec = importlib.util.spec_from_file_location("centered_setup_instance", path)
     module = importlib.util.module_from_spec(spec)
-    sys.modules["centered_setup_copy"] = module
+    sys.modules["centered_setup_instance"] = module
     spec.loader.exec_module(module)
     return module
 

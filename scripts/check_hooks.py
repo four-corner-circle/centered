@@ -135,7 +135,7 @@ def folders(base: Path) -> dict[str, Path]:
     (made["copy"] / "skills" / "tasks" / "SKILL.md").write_text("# How I learnt to juggle\n", encoding="utf-8")
     git(made["copy"], "init", "-q", "-b", "main")
     git(made["copy"], "add", ".")
-    git(made["copy"], "commit", "-q", "-m", "copy: set up")
+    git(made["copy"], "commit", "-q", "-m", "instance: set up")
     # A repository laid out as instances were before, with an instance's files at its top: it is not read as one.
     (made["before"] / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     (made["before"] / "records").mkdir()
@@ -219,7 +219,7 @@ def crowded(base: Path) -> None:
     (copy / "settings.md").write_text("# Settings\n\nprivacy: checked\n", encoding="utf-8")
     git(top, "init", "-q", "-b", "main")
     git(top, "add", ".")
-    git(top, "commit", "-q", "-m", "copy: set up")
+    git(top, "commit", "-q", "-m", "instance: set up")
     code, out = run(START, "claude", {"hook_event_name": "SessionStart", "session_id": "s", "cwd": str(top)})
     try:
         text = json.loads(out)["hookSpecificOutput"]["additionalContext"]
@@ -295,7 +295,7 @@ def page_left_out(copy: Path) -> None:
     told what the skill is for, and to read the page the plugin carries a
     second time."""
     plugin = copy.parent / "plugin-as-installed"
-    for part in ("hooks/session_start.py", "skills/plain-text-records/scripts/sync_copy.py", ".claude-plugin/plugin.json",
+    for part in ("hooks/session_start.py", "skills/plain-text-records/scripts/sync_instance.py", ".claude-plugin/plugin.json",
                  "skills/birdwatching/evals/evals.json", "when-wanted/birdwatching.md"):
         (plugin / part).parent.mkdir(parents=True, exist_ok=True)
         (plugin / part).write_bytes((TOP / part).read_bytes())
@@ -438,8 +438,8 @@ ALLOWED = [
     "echo x >> notes.md",
     "echo hi > .centered/records/people/maya.md",
     "cat > records/people/maya.md <<'EOF'\n---\nname: Maya\n---\nrm -rf skills/tasks\nEOF",
-    "python3 skills/plain-text-records/scripts/sync_copy.py push",
-    f"python3 \"{TOP / 'skills' / 'plain-text-records' / 'scripts' / 'sync_copy.py'}\" push 2>&1",
+    "python3 skills/plain-text-records/scripts/sync_instance.py push",
+    f"python3 \"{TOP / 'skills' / 'plain-text-records' / 'scripts' / 'sync_instance.py'}\" push 2>&1",
     f"python3 {TOP / 'skills' / 'skill-updates' / 'scripts' / 'skill_sync.py'} list 2>/dev/null | head -20",
     f"cat {TOP / 'AGENTS.md'} 2>/dev/null",
     f"awk '/^description:/' {TOP / 'skills'}/*/SKILL.md > /tmp/descriptions.txt",
@@ -464,7 +464,7 @@ ALLOWED = [
     f"(cd {TOP} && git log -1 --format=%h) ; echo '- [ ] call Maya' >> records/tasks.md",
     f"version=$(cd {TOP} && git log -1 --format=%h); echo \"$version\" > records/plugin-version.txt",
     f"pushd {TOP / 'skills'} >/dev/null && ls && popd >/dev/null && echo x >> records/log.md",
-    f"{COMMIT} && python3 {TOP / 'skills' / 'plain-text-records' / 'scripts' / 'sync_copy.py'} push",
+    f"{COMMIT} && python3 {TOP / 'skills' / 'plain-text-records' / 'scripts' / 'sync_instance.py'} push",
 ]
 # PowerShell: what it refuses, and what it lets through.
 POWERSHELL_REFUSED = [
@@ -487,7 +487,7 @@ POWERSHELL_ALLOWED = [
     "Remove-Item -Force .centered/records/tmp.md *> $null",
     "Remove-Item -Recurse -Force skills/tasks",
     "Move-Item -Path records/people/sam.md -Destination records/people/sam-rivera.md *> $null",
-    f"python3 {TOP / 'skills' / 'plain-text-records' / 'scripts' / 'sync_copy.py'} push 2>&1 | Out-File -FilePath out.json",
+    f"python3 {TOP / 'skills' / 'plain-text-records' / 'scripts' / 'sync_instance.py'} push 2>&1 | Out-File -FilePath out.json",
 ]
 SAID = {"public": "make a repository public", "centered": "Centered's own repository", "gist": "in a gist",
         "protection": "switch off"}  # what the guard's reason says for each kind
@@ -735,7 +735,7 @@ def commit_check(base: Path) -> None:
                                         encoding="utf-8")
     scripts = TOP / "skills" / "plain-text-records" / "scripts"
     keep = [sys.executable, "-c", "import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); "
-            "import sync_copy; sync_copy.keep_hook(Path(sys.argv[2]))", str(scripts), str(copy)]
+            "import sync_instance; sync_instance.keep_hook(Path(sys.argv[2]))", str(scripts), str(copy)]
 
     def in_copy(*args: str) -> subprocess.CompletedProcess:
         return subprocess.run(args, cwd=copy, env=env, capture_output=True, text=True)
@@ -753,7 +753,7 @@ def commit_check(base: Path) -> None:
     if Path(in_copy("git", "rev-parse", "--git-path", "hooks").stdout.strip()).resolve() != hook.parent.resolve():
         fault("the instance does not use its own hooks where hooks are kept elsewhere")
     in_copy("git", "add", "manifest.json")
-    in_copy("git", "commit", "-q", "-m", "copy: set up")
+    in_copy("git", "commit", "-q", "-m", "instance: set up")
     if not ran.is_file():
         fault("the person's own hook did not run after the commit check")
     theirs.write_text("#!/bin/sh\n# Centered: check settings.md before every commit that changes it.\nexit 0\n",

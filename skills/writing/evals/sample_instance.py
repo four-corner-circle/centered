@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the writing skill.
 
-    python3 sample_copy.py DIRECTORY [--with SKILL]
+    python3 sample_instance.py DIRECTORY [--with SKILL]
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
 with two invented people, and the plugin beside it), in which the person
@@ -44,7 +44,7 @@ import sys
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 
 ABOUT = "---\nname: {name}\ntemplate: writing\n---\n"

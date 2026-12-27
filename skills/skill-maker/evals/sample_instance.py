@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing skill-maker.
 
-    python3 sample_copy.py DIRECTORY [--bakes] [--offered]
+    python3 sample_instance.py DIRECTORY [--bakes] [--offered]
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
 with two invented people, and beside it the plugin, whose newer version has
@@ -41,7 +41,7 @@ import sys
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 
 BAKES = [
     ("2026-11", "2026-11-14T17:10:00-05:00", "first loaf with Gerald",

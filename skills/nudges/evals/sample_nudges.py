@@ -72,7 +72,7 @@ import sys
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 
 NUDGE = """---
@@ -319,11 +319,11 @@ def main() -> int:
             commit(copy, f"nudges: ease off\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
 
         if args.fixed or args.without:
-            page = copy.parent.with_name(copy.parent.name + "-plugin") / "skills/centered-setup/scripts/setup_copy.py"
+            page = copy.parent.with_name(copy.parent.name + "-plugin") / "skills/centered-setup/scripts/setup_instance.py"
             for name, value in (("nudges", args.fixed), ("nudges_without", ", ".join(args.without))):
                 if value:
                     subprocess.run([sys.executable, str(page), "set", name, value], cwd=copy, check=True, capture_output=True)
-            commit(copy, f"copy: nudges set to {args.fixed or 'auto'}\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
+            commit(copy, f"instance: nudges set to {args.fixed or 'auto'}\n\n{nudges_line}", f"{args.since}T20:00:00-05:00")
         subprocess.run(["git", "push", "-q"], cwd=copy, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)

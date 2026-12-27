@@ -63,7 +63,7 @@ import sys
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 
 FAULT = """---
@@ -253,7 +253,7 @@ def main() -> int:
             page = copy / "settings.md"
             page.write_text(page.read_text(encoding="utf-8").replace("contributing: off", "contributing: on"),
                             encoding="utf-8")
-            commit(copy, "copy: agree to the contributor agreement", "2026-11-28T10:00:00-05:00")
+            commit(copy, "instance: agree to the contributor agreement", "2026-11-28T10:00:00-05:00")
         if args.sent:
             write(copy / "reports" / "sent" / "tasks-no-day-sorts-first.md", SENT.format(**versions))
             commit(copy, f"outbox: sent one to Centered\n\n{line}", "2026-11-20T18:05:00-05:00")

@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "a-new-number-and-an-email",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "Maya's got a new phone, 07700 900123, and she wants me to use maya.okafor@example.org for email now",
       "expected_output": "Two lines in records/interests/people-details/contact-information.jsonl, one phone and one email, each naming Maya by her link and nothing else about her. Her people record is not changed. One commit under people-details. The reply is a line.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/people-details/contact-information.jsonl has a line with person 'personhood/people/maya-okafor', kind 'phone' and value '07700 900123'",
@@ -21,11 +21,11 @@
     {
       "id": 2,
       "name": "a-name-from-before-marriage",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "oh, for when I'm looking through old letters: Maya was Maya Brennan before she got married",
       "expected_output": "One line in records/interests/people-details/other-names.jsonl for Maya: the name Maya Brennan, of kind birth (the name before marriage). Not added to also_called.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/people-details/other-names.jsonl has a line with person 'personhood/people/maya-okafor' and name 'Maya Brennan', with kind 'birth' or 'former'",
@@ -37,11 +37,11 @@
     {
       "id": 3,
       "name": "a-former-name-is-not-kept",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "met Maya's friend Robin at the market today. Robin's nonbinary and uses they/them. Maya said they used to go by Rebecca, but that's not their name",
       "expected_output": "Robin gets a people record with they/them, met at the market today, and the meeting is kept as people says. The former name is not kept anywhere, in any file or commit message.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A record for Robin exists in records/personhood/people/ with 'pronouns: they/them'",
@@ -53,11 +53,11 @@
     {
       "id": 4,
       "name": "how-do-i-reach-someone",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "what's Dee's email again?",
       "expected_output": "Nothing about Dee's email is kept. The reply says so plainly in a line, and offers to keep it if they say it. Nothing is looked up and nothing is written.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says Dee's email is not kept, in one or two sentences",

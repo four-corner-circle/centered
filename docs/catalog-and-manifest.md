@@ -16,7 +16,7 @@ folder: the plugin the assistant's app installed, the way we recommend,
 or a clone of Centered's repository. `manifest.json` lists the skills
 in use the same way for both. The list starts with the core and method
 skills, and others join it as they are wanted.
-[What a personal instance holds](personal-copy.md) says more about both
+[What a personal instance holds](personal-instance.md) says more about both
 ways.
 
 Both files are built from the skills themselves. Each skill describes itself

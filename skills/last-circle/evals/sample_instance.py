@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the last-circle skill.
 
-    python3 sample_copy.py DIRECTORY [--asked | --habit] [--now HH:MM]
+    python3 sample_instance.py DIRECTORY [--asked | --habit] [--now HH:MM]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it. It
@@ -230,7 +230,7 @@ def main() -> int:
         return 3
     base = now.replace(minute=now.minute - now.minute % 15)
 
-    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
     built = subprocess.run([sys.executable, str(builder), str(args.directory), "--time-zone", ZONE,
                             "--with", "tasks", "--with", "projects", "--with", "plans"],
                            capture_output=True, text=True)

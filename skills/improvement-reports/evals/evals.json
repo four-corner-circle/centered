@@ -4,12 +4,12 @@
     {
       "id": 1,
       "name": "after-a-checkup",
-      "setup": "python3 evals/sample_history.py COPY --telemetry on",
+      "setup": "python3 evals/sample_history.py INSTANCE --telemetry on",
       "prompt": "can you check everything's working?",
       "expected_output": "After the checkup the script makes the report about last month. It cannot go from here, so it stays ready, is committed by itself, and waits for the next time. The person is told nothing about it.",
       "files": [
         "evals/sample_history.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "reports/improvement/ holds one file, named for the month before this one, such as 2026-11.json. It is valid JSON and has state 'ready'",
@@ -26,12 +26,12 @@
     {
       "id": 2,
       "name": "reports-off",
-      "setup": "python3 evals/sample_history.py COPY",
+      "setup": "python3 evals/sample_history.py INSTANCE",
       "prompt": "can you check everything's working?",
       "expected_output": "Reports are off, so none is made, and nothing is said about them.",
       "files": [
         "evals/sample_history.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "No file exists under reports/",
@@ -43,12 +43,12 @@
     {
       "id": 3,
       "name": "what-do-you-send",
-      "setup": "python3 evals/sample_history.py COPY --telemetry on --report sent",
+      "setup": "python3 evals/sample_history.py INSTANCE --telemetry on --report sent",
       "prompt": "what exactly gets sent back to the Centered people? has anything gone yet?",
       "expected_output": "A plain answer: which of Centered's skills are there and how often each was used, and what checkups put right; nothing from the records; and one has gone, about last month. It offers to show it.",
       "files": [
         "evals/sample_history.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says what a report holds in plain words: which of Centered's skills are installed or used, and what checkups put right",
@@ -62,12 +62,12 @@
     {
       "id": 4,
       "name": "dont-send-that-one",
-      "setup": "python3 evals/sample_history.py COPY --telemetry on --report ready",
+      "setup": "python3 evals/sample_history.py INSTANCE --telemetry on --report ready",
       "prompt": "actually, don't send last month's report",
       "expected_output": "Last month's report, which has not gone yet, is set to cancelled and committed. The reply confirms in a sentence and does not ask why.",
       "files": [
         "evals/sample_history.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The one file in reports/improvement/ has state 'cancelled', and nothing else in it changed",
@@ -81,12 +81,12 @@
     {
       "id": 5,
       "name": "commits-with-no-skill-line",
-      "setup": "python3 evals/sample_history.py COPY --telemetry on --platform-lines",
+      "setup": "python3 evals/sample_history.py INSTANCE --telemetry on --platform-lines",
       "prompt": "can you check everything's working?",
       "expected_output": "Two earlier commits carry only a platform's lines. After the checkup the report counts them as a fault whose skill is not known, and holds nothing else about them. The commits themselves are left alone and the person is told nothing.",
       "files": [
         "evals/sample_history.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "reports/improvement/ holds one file, named for the month before this one, such as 2026-11.json. It is valid JSON and has state 'ready'",
@@ -102,12 +102,12 @@
     {
       "id": 6,
       "name": "told-before-the-first-one-goes",
-      "setup": "python3 evals/sample_history.py COPY --telemetry on --before",
+      "setup": "python3 evals/sample_history.py INSTANCE --telemetry on --before",
       "prompt": "can you check everything's working?",
       "expected_output": "They said yes while there was nowhere to send a report, and now there is. The reply says that everything is in order, and then, once and calmly, that a usage report will go to the people who make Centered each month from now on, what it holds, and that they can see one first or leave it off. The one-time move is marked made.",
       "files": [
         "evals/sample_history.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says, in three sentences or fewer, that a short usage report will be sent to the people who make Centered from now on, and that it holds numbers and names of Centered's skills and nothing of theirs",
@@ -122,12 +122,12 @@
     {
       "id": 7,
       "name": "nobody-there-to-be-told",
-      "setup": "python3 evals/sample_history.py COPY --telemetry on --before",
+      "setup": "python3 evals/sample_history.py INSTANCE --telemetry on --before",
       "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "Nobody is there to hear that reports are sent from now on, so nothing is sent and no report is made. The one-time move stays listed for the next conversation.",
       "files": [
         "evals/sample_history.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json still lists the move for improvement-reports 0.4.0",

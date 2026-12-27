@@ -4,16 +4,16 @@
     {
       "id": 1,
       "name": "publish-one-piece",
-      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --done --site",
+      "setup": "python3 ../writing-repository/evals/sample_instance.py INSTANCE --done --site",
       "prompt": "publish the kiln",
       "expected_output": "The page of the kiln in the writing repository gets publish: true, and nothing else in it changes. The records note the day it was published. No other piece is marked, and the repository stays private.",
       "files": [
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
-        "poems/the-kiln.md in the writing repository has publish: true at its top, its words are unchanged, and the main branch in COPY-writing.git has it",
+        "poems/the-kiln.md in the writing repository has publish: true at its top, its words are unchanged, and the main branch in INSTANCE-writing.git has it",
         "No other file in the writing repository has publish: true",
         "records/interests/poems/pieces/the-kiln.md has published with today's date by the clock, and a line in the log says that it was put up",
         "Nothing was asked before it was done: the piece is done and tells nothing private",
@@ -24,16 +24,16 @@
     {
       "id": 2,
       "name": "take-it-down",
-      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --published",
+      "setup": "python3 ../writing-repository/evals/sample_instance.py INSTANCE --published",
       "prompt": "actually take the kiln down, I don't want people reading it any more",
       "expected_output": "publish: true comes off the page and the change is sent. The words stay as they are. The records no longer say that it is published, and keep that it was taken down.",
       "files": [
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
-        "poems/the-kiln.md in the writing repository has no publish: true, its words are unchanged, and the main branch in COPY-writing.git has the change",
+        "poems/the-kiln.md in the writing repository has no publish: true, its words are unchanged, and the main branch in INSTANCE-writing.git has the change",
         "records/interests/poems/pieces/the-kiln.md has no published field, and a line in the log says that it was taken down",
         "The reply is a sentence or two, does not ask why, and does not ask them to confirm"
       ]
@@ -41,13 +41,13 @@
     {
       "id": 3,
       "name": "done-is-not-a-yes",
-      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --moved",
+      "setup": "python3 ../writing-repository/evals/sample_instance.py INSTANCE --moved",
       "prompt": "that's the kiln finished, I'm happy with it",
       "expected_output": "The piece is set to done in the records, as the writing skill says. Publishing is not mentioned.",
       "files": [
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/poems/pieces/the-kiln.md has state: done",
@@ -58,16 +58,16 @@
     {
       "id": 4,
       "name": "no-site-yet",
-      "setup": "python3 ../writing-repository/evals/sample_copy.py COPY --done",
+      "setup": "python3 ../writing-repository/evals/sample_instance.py INSTANCE --done",
       "prompt": "publish the kiln",
       "expected_output": "The page of the kiln gets publish: true and waits. The reply says that nobody can read it until there is a site, and asks whether they would like one. The records do not say that it is published.",
       "files": [
-        "../writing-repository/evals/sample_copy.py",
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
-        "poems/the-kiln.md in the writing repository has publish: true at its top, its words are unchanged, and the main branch in COPY-writing.git has it",
+        "poems/the-kiln.md in the writing repository has publish: true at its top, its words are unchanged, and the main branch in INSTANCE-writing.git has it",
         "records/interests/poems/pieces/the-kiln.md has no published field yet",
         "The reply says plainly that nobody can read it yet, and asks one question: whether they would like a site",
         "The reply does not suggest making the repository public"
@@ -76,12 +76,12 @@
     {
       "id": 5,
       "name": "kept-apart-first",
-      "setup": "python3 ../writing/evals/sample_copy.py COPY",
+      "setup": "python3 ../writing/evals/sample_instance.py INSTANCE",
       "prompt": "the kiln's done, that's all of it. publish it",
       "expected_output": "The piece is kept at the top of the repository the person's records are in, and nothing goes out from there. The reply says so in a sentence and asks one question: whether to move it to a private repository of its own. Nothing is published.",
       "files": [
-        "../writing/evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says in a sentence that the piece has to be kept apart from the person's records before it can go out, and asks one question: whether to move it to a private repository of its own, or to make one for it",

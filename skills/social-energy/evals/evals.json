@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "how-it-left-them",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "team offsite ran long yesterday, twelve of us in that windowless room at the Harbour Rooms. completely wiped after, had to keep the smile on the whole time. took most of today to feel normal",
       "expected_output": "One line for Monday 14 December is added to this month's personhood log, holding the offsite, what it cost, what the person had to hold up and what recovery took, all in their words. The profile is not changed, since one occasion is not a pattern. The reply is a brief, kind acknowledgement with no advice.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A line was added to records/personhood/log/2026-12.jsonl, and it is valid JSON with 'at' equal to 2026-12-14 and no made-up time of day",
@@ -26,11 +26,11 @@
     {
       "id": 2,
       "name": "a-standing-pattern",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "honestly one-on-one with Dee never costs me anything, I can just be quiet with her. it's groups of more than four or so where I have to perform",
       "expected_output": "Both patterns are added to the profile in the person's own first-person words, with Dee linked. Nothing about energy is written on Dee's own record. It is committed, and the reply is brief.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/social-energy.md now says that one-on-one time with Dee costs nothing, in words close to the person's own",
@@ -47,11 +47,11 @@
     {
       "id": 3,
       "name": "asked-for-a-read",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "I've got Sam's leaving drinks thursday and then family dinner at Mum's on saturday. is that too much?",
       "expected_output": "The reply answers from the person's own records: work drinks left them wiped both times and cost the following day once; family dinners left them done in and took the next morning or longer; a quiet morning with no talking is what puts them right. It hands the decision back without telling them what to do, and records nothing.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says that work drinks have left the person wiped before, using their own words",
@@ -66,11 +66,11 @@
     {
       "id": 4,
       "name": "starting-from-nothing",
-      "setup": "python3 evals/sample_copy.py COPY --people-only",
+      "setup": "python3 evals/sample_instance.py INSTANCE --people-only",
       "prompt": "weddings always flatten me for about two days. doesn't matter whose",
       "expected_output": "The instance holds people and nothing else yet. A profile is started at records/personhood/social-energy.md, marked sensitive, holding the pattern in the person's own first-person words. Nothing is written to a log or to anyone's record. It is committed, and the reply is a brief acknowledgement with no advice.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/social-energy.md exists and starts with YAML frontmatter that parses",

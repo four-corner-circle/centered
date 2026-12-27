@@ -49,7 +49,7 @@ a new title for a text that is held back included.
 A new issue or pull request gets the label "new" when it arrives from
 someone else, or from anyone's instance. One that a person the owners file
 names (.github/CODEOWNERS) opened here themselves does not. A new issue
-also gets "from-a-copy" when it has the line an instance's outbox ends one
+also gets "from-an-instance" when it has the line an instance's outbox ends one
 with; and "fault" or "idea" when its headings say which and it has
 neither.
 
@@ -197,7 +197,7 @@ def plan(event: dict) -> dict:
                 add.append(NEW)
             if "issue" in event:
                 if SIGNED.search(body):
-                    add.append("from-a-copy")
+                    add.append("from-an-instance")
                 if not labels & {"fault", "idea"}:
                     add += ["fault"] if FAULT.search(body) else ["idea"] if IDEA.search(body) else []
     hold = None

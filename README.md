@@ -87,7 +87,7 @@ work for you. Some of it can be seen: a welcome page for you, a page
 for your assistant, and what you will want to open yourself, such as
 your writing. Anything else you keep in that repository is your own,
 and Centered leaves it alone.
-[The two ways](docs/personal-copy.md#the-two-ways) sets them side by
+[The two ways](docs/personal-instance.md#the-two-ways) sets them side by
 side.
 
 Keep that repository **private, on GitHub**: that is where Centered is
@@ -97,7 +97,7 @@ changes, so it may stop working at any point. Setup does not begin
 where your records would be on one computer and nowhere else, and a
 folder that iCloud Drive, Dropbox, OneDrive or Google Drive keeps in
 step is no place for them at all.
-[Where the records are kept](docs/personal-copy.md#where-the-records-are-kept)
+[Where the records are kept](docs/personal-instance.md#where-the-records-are-kept)
 says more.
 
 ### What you need
@@ -162,7 +162,7 @@ Centered, run `git pull` in the clone, or ask your assistant to.
 A clone goes without what only a plugin brings. Your app does not
 update Centered for you, and no guard checks each command before your
 assistant runs it. The skills keep your records private either way.
-[With a clone](docs/personal-copy.md#with-a-clone) has the rest.
+[With a clone](docs/personal-instance.md#with-a-clone) has the rest.
 
 ### What happens then
 

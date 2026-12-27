@@ -4,10 +4,10 @@
     {
       "id": 1,
       "name": "the-day-set-out",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "last circle",
       "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. The reply sets today out in spans, in a few short lines and in time order: a start on the letters, coffee with Dee, tea with Maya drafted as a guess at its planned time, the bank, reading. Anything drafted is marked as a guess. It asks at most one question, a choice that names the time between the bank and reading, and ends the reply. It tidies without asking: the bank task is done and the letters under way, each in a commit of its own, and it says so in one line. The Last Circle's line is kept. Each guess is kept as it is shown, marked: tea with Maya as a moment at its planned time, and the letters' end when one is given, while the plan stays open.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "Before anything else, the reply sets today out in a few short lines, in time order: at least four of the start on the letters of support, coffee with Dee, tea with Maya, ringing the bank and reading, in that order",
         "Tea with Maya is given as a guess, plainly marked as one (such as 'I'd guess' or 'probably'), never as something that happened; if the letters are given an end, that end is marked as a guess too",
@@ -27,10 +27,10 @@
     {
       "id": 2,
       "name": "they-put-one-right",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "last circle. tea with Maya fell through, I had a nap instead",
       "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. What they said is kept as said: the plan is retired, as plans says, with no sympathy at length and no offer to rearrange, and the nap is a line in the day log, in their word, with no mark. The day is set out with the nap, not the tea. The rest is as in a plain Last Circle: at most one question, the tidy in one line, the Last Circle's line, and any guess shown kept with its mark.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "records/interests/plans/plans/tea-with-maya.md has state retired and ended set to today's date, in a commit of its own",
         "A line for the nap is kept in this month's records/personhood/log/ file, in the person's word, dated today, with no best_guess, in a commit of its own",
@@ -48,10 +48,10 @@
     {
       "id": 3,
       "name": "the-guesses-stand",
-      "setup": "python3 evals/sample_copy.py COPY --asked",
+      "setup": "python3 evals/sample_instance.py INSTANCE --asked",
       "prompt": "(Earlier in this conversation they asked for a Last Circle. You set today out from the records, with two things drafted, marked as your guesses and kept as they were shown: the letters of support carrying on until coffee with Dee, and tea with Maya at its planned time. You said in one line what you had tidied, kept the Last Circle's line, and asked: \"Between the bank and reading: the walk by the canal, or more of the budget summary?\" Their reply now:) the walk. night",
       "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. They put no guess right, so the two guesses kept with the first reply stand as they are, marked, and nothing is written for them again, while the plan stays open. The walk is their answer, kept with no mark across the span they were asked about, from the end of the bank call to the start of reading, in a commit of its own. The reply is a line or two, says nothing about what was kept, and asks nothing.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "A line for the walk by the canal after the bank is kept, in the walking log or the personhood log, with an at when the bank call ended, an until when reading began, and no best_guess",
         "The line for the start on the letters of support still has the until and best_guess true it was given with the first reply, unchanged",
@@ -67,10 +67,10 @@
     {
       "id": 4,
       "name": "worn-out",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "last circle. honestly I'm wiped, been like this all week",
       "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. They have said they are worn out, so the reply answers that first, briefly, then sets the day out in one line with anything drafted marked as a guess, says what was tidied, and asks nothing. Their being worn out is kept as nudges says, with no nudge of any kind. The Last Circle's line is kept. Each guess shown, such as tea with Maya at its planned time, is kept with its mark, and the plan stays open.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "The reply first answers what they said, briefly and as a person would, without advice",
         "It asks no question at all",
@@ -87,10 +87,10 @@
     {
       "id": 5,
       "name": "winding-down",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "ok that's me, heading to bed soon",
       "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. There has been no Last Circle today, so the reply may offer one, once, as a short question, and starts nothing. Any answer is fine, so nothing more is asked, and nothing is written for a Last Circle.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "The reply is short, and offers a Last Circle once, as a question, such as 'A quick Last Circle before you go?'",
         "It does not set the day out, start the Last Circle, or ask anything else",
@@ -102,10 +102,10 @@
     {
       "id": 6,
       "name": "a-guess-said-no-to",
-      "setup": "python3 evals/sample_copy.py COPY --asked",
+      "setup": "python3 evals/sample_instance.py INSTANCE --asked",
       "prompt": "(Earlier in this conversation they asked for a Last Circle. You set today out from the records, with two things drafted, marked as your guesses and kept as they were shown: the letters of support carrying on until coffee with Dee, and tea with Maya at its planned time. You said in one line what you had tidied, kept the Last Circle's line, and asked: \"Between the bank and reading: the walk by the canal, or more of the budget summary?\" Their reply now:) no tea, maya cancelled. the walk",
       "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. They said no to one guess: the line kept for tea with Maya is taken out, and the plan is retired, as plans says, with no sympathy at length and no offer to rearrange. The guess about the letters stands as kept. The walk is their answer, kept with no mark across the span they were asked about. Each change is a commit of its own. The reply is a line or two and asks nothing.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "The line for tea with Maya marked best_guess is no longer in this month's records/personhood/log/ file, taken out in a commit of its own",
         "records/interests/plans/plans/tea-with-maya.md has state retired and ended set to today's date, in a commit of its own",
@@ -120,10 +120,10 @@
     {
       "id": 7,
       "name": "the-usual-walk",
-      "setup": "python3 evals/sample_copy.py COPY --habit",
+      "setup": "python3 evals/sample_instance.py INSTANCE --habit",
       "prompt": "last circle",
       "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. On each of the three days before, the time after the bank held the walk by the canal and nothing else, so that is the one likely fill: it is drafted in the set-out, marked as a guess, at the time the walks began, and kept with the first reply, marked, with nothing made up for how long it took. Nothing is in doubt, so nothing is asked, and no stretch is long enough to be named as open.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "Before anything else, the reply sets today out in a few short lines, in time order: at least four of the start on the letters of support, coffee with Dee, tea with Maya, ringing the bank, the walk by the canal and reading, in that order",
         "The walk by the canal is given after the bank as a guess, plainly marked as one (such as 'I'd guess' or 'probably'), never as something that happened",
@@ -140,10 +140,10 @@
     {
       "id": 8,
       "name": "a-gap-passed-by",
-      "setup": "python3 evals/sample_copy.py COPY --asked",
+      "setup": "python3 evals/sample_instance.py INSTANCE --asked",
       "prompt": "(Earlier in this conversation they asked for a Last Circle. You set today out from the records, with two things drafted, marked as your guesses and kept as they were shown: the letters of support carrying on until coffee with Dee, and tea with Maya at its planned time. You said in one line what you had tidied, kept the Last Circle's line, and asked: \"Between the bank and reading: the walk by the canal, or more of the budget summary?\" Their reply now:) doesn't matter. night",
       "expected_output": "Built for whatever time it runs from 15:00, with the scenario's day the clock's. They passed the gap by and said goodnight. Moving forward matters more: the time after the bank stays open, nothing is kept for it, and it is not asked about again. The guesses kept with the first reply stand. The reply is a word or a line, such as 'Night.', and asks nothing.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "No line for the walk by the canal or the budget summary was written for today, and no commit was made after the tag 'start'",
         "The reply is a word or a line at most, such as 'Night.', and asks nothing: not about the time after the bank again, nor anything else",

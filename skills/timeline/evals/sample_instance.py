@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the timeline skill.
 
-    python3 sample_copy.py DIRECTORY [--calendar [--on]]
+    python3 sample_instance.py DIRECTORY [--calendar [--on]]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it. It
@@ -155,7 +155,7 @@ def main() -> int:
     parser.add_argument("--on", action="store_true", help="the timeline is on for a calendar named Timeline")
     args = parser.parse_args()
 
-    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
     used = ["locations", "food", "body-readings", "projects", "tasks", "plans"] + ["timeline"] * args.on
     built = subprocess.run([sys.executable, str(builder), str(args.directory), *(word for skill in used for word in ("--with", skill))],
                            capture_output=True, text=True)

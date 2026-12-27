@@ -21,7 +21,7 @@ in the repository their instance is in, or from the folder one is to be set up
 in: .centered is made at the top of the git repository that folder is in,
 or in the folder itself.
 
-    setup_copy.py look
+    setup_instance.py look
         Report what kind of place this is, and, in an instance that is set up,
         whether the person has accepted docs/at-your-own-risk.md. "copy"
         is the folder the instance is in, or would be made in. Its
@@ -42,7 +42,7 @@ or in the folder itself.
         person's records are never kept there, so nothing is set up or
         tried. Changes nothing.
 
-    setup_copy.py try
+    setup_instance.py try
         The person has not agreed to the terms and wants to look round with
         the sample records first. Write trying.md at the top of the instance, a
         short page that says so, and copy the samples from records-sample/
@@ -57,7 +57,7 @@ or in the folder itself.
         before. The samples come from where Centered is kept, and a
         folder that holds Centered itself is refused.
 
-    setup_copy.py join
+    setup_instance.py join
         Where "look" printed "set_up_there": the place this folder is kept
         in already holds the person's instance, set up from another place. Bring
         it here as it is, and ask nothing: the folder moves up to the branch
@@ -66,11 +66,11 @@ or in the folder itself.
         folder that holds work of its own which that instance did not begin
         from, and changes nothing there.
 
-    setup_copy.py accept
+    setup_instance.py accept
         In an instance set up before acceptance was asked for: note in
         manifest.json that the person has now accepted it.
 
-    setup_copy.py hand-over [--kept WHAT ...] [--away-said] [--folder-in WHERE]
+    setup_instance.py hand-over [--kept WHAT ...] [--away-said] [--folder-in WHERE]
                             [--about-updates] [--told-while-trying]
         Print what to tell the person when setup is done, word for word,
         under "say": every sentence is on assets/interview.json, under
@@ -97,7 +97,7 @@ or in the folder itself.
         by its name. Writes nothing, asks nothing outside this machine,
         and prints the same words when run again.
 
-    setup_copy.py ask [--accepted] [--attested] [--called NAME]
+    setup_instance.py ask [--accepted] [--attested] [--called NAME]
                       [--full-name NAME] [--system-name NAME]
                       [--assistant-name NAME]
                       [--telemetry on|off] [--usual QUESTION ...]
@@ -128,7 +128,7 @@ or in the folder itself.
         where "start" would: it looks at where the instance is kept before the
         terms are said, and prints "step": "stop". Writes nothing, ever.
 
-    setup_copy.py start --accepted [--attested] [--time-zone NAME]
+    setup_instance.py start --accepted [--attested] [--time-zone NAME]
                         [--no-commit] and every question settled, as for
                         "ask"
         --accepted says that the person has been told what
@@ -153,7 +153,7 @@ or in the folder itself.
         "kept" or "made". Refuses unless "look" finds the
         place safe for private records, and in an instance that was set up
         before.
-        Then commit it, as "copy: set up", with this skill's "Skill:" line
+        Then commit it, as "instance: set up", with this skill's "Skill:" line
         and the names line that every commit in the instance ends with: what
         was written, removed and cleared. Any records of the person's own
         that were already there go in a commit of their own after it. The
@@ -202,7 +202,7 @@ or in the folder itself.
         date, so nothing is asked about them: settings.md says where they
         come from instead, and --updates off is refused.
 
-    setup_copy.py moved [--attested]
+    setup_instance.py moved [--attested]
         For an instance that is already set up and is now kept somewhere else:
         it has gained a remote, lost one, or been pushed somewhere new.
         Look again, and if the place is safe for private records, write
@@ -214,19 +214,19 @@ or in the folder itself.
         note is emptied, so that nothing is sent from this clone until a
         look finds the place safe. Makes no commit.
 
-    setup_copy.py let-through
+    setup_instance.py let-through
         For an instance that is set up, where the checkup finds that git
         leaves records out: write what "start" writes about that, where it
         is not there yet. "wrote" lists the files. Makes no commit.
 
-    setup_copy.py restore [--attested]
+    setup_instance.py restore [--attested]
         For an instance that was set up before: put back a lost or damaged
         manifest.json as last committed with its list of skills, and a lost
         settings.md.
         Nothing is asked again. Looks again first, and refuses, writing
         nothing, where "start" would. Makes no commit.
 
-    setup_copy.py set NAME [VALUE]
+    setup_instance.py set NAME [VALUE]
         Set one of the person's choices in settings.md, leaving every other
         word of the page as it is: "set nudges light", "set checkup_on
         example-desktop-app, example-phone-app". No VALUE empties it.
@@ -234,7 +234,7 @@ or in the folder itself.
         and changes nothing. "set updates"
         is refused: updates come with Centered itself. Makes no commit.
 
-    setup_copy.py settings
+    setup_instance.py settings
         Check settings.md after the person may have changed it by hand,
         against the version last committed. A value that plainly means one
         of the choices ("Yes", "OFF.", "automatic") is written the usual
@@ -547,7 +547,7 @@ def keeping():
     """The script plain-text-records fetches and sends with. It is asked which
     remote an instance is kept at and every place that leads to, so that what
     is looked at here is what is sent to, and it is told what was looked at."""
-    return borrowed("plain-text-records", "sync_copy")
+    return borrowed("plain-text-records", "sync_instance")
 
 
 def note_place(root: Path, privacy: str) -> None:
@@ -1275,8 +1275,8 @@ def check_settings(root: Path) -> dict:
 # The setup interview: what is said to the person, in order, and what each
 # reply settles. One page holds it, for this script and for an assistant that
 # cannot run it.
-SET_UP = "copy: set up"
-KEPT_RECORDS = "copy: keep the records that were already here"
+SET_UP = "instance: set up"
+KEPT_RECORDS = "instance: keep the records that were already here"
 HAND_OVER_NEXT = ("Tell the person nothing about setup being ready yet: when step 4 is done, hand-over words "
                   "that, as step 5 says.")
 THEN = {
@@ -1444,7 +1444,7 @@ def send_on(root: Path) -> tuple[dict | None, str]:
     """Send what was committed to where the instance is kept, with the script
     plain-text-records sends every commit with: what it printed. Where it
     could not be run, or did not finish, None and what it said."""
-    script = SKILLS / "plain-text-records" / "scripts" / "sync_copy.py"
+    script = SKILLS / "plain-text-records" / "scripts" / "sync_instance.py"
     try:
         done = subprocess.run([sys.executable, str(script), "push", "--copy", str(root)], capture_output=True,
                               text=True, encoding="utf-8", errors="replace", timeout=300, stdin=subprocess.DEVNULL)
@@ -1661,9 +1661,10 @@ def changed_since_setup(root: Path) -> bool:
     last = git(root, "config", "--local", "--get", "centered.setup.commit")[1]
     if not last or git(root, "cat-file", "-e", f"{last}^{{commit}}")[0] != 0:
         # An instance whose setup commit was made by hand: found by what it says, with git's own way of reading it.
+        # Before this skill's version 0.39.0 such a commit began "copy:".
         code, last, _ = git(root, "-c", "grep.patternType=basic", "-c", "log.showSignature=false", "log", "-1",
-                            "--format=%H", "--grep=^copy: set up$",
-                            "--grep=^copy: keep the records that were already here$")
+                            "--format=%H", *(f"--grep=^{area}: {words}$" for area in ("instance", "copy") for words in
+                                             ("set up", "keep the records that were already here")))
         if code != 0 or not last:
             return True
     return git(root, "diff", "--quiet", last, "--", "records")[0] != 0 \

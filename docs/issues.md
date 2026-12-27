@@ -431,7 +431,7 @@ private in a post is taken down as step 2 says.
 | `new` | Nobody here has considered it yet. Put on each issue and pull request that arrives from someone else, and on everything sent from an instance. Take it off when the thinking about that one thing begins, not when it is first read, and usually one at a time |
 | `may hold private details` | The arrival check held its text back, or a file of the pull request seems to hold a private detail. Read it before anything else |
 | `fault`, `idea` | What kind of thing it is, from its headings |
-| `from-a-copy` | It was written in someone's instance and sent through their outbox. Put on when it ends the way an outbox item ends |
+| `from-an-instance` | It was written in someone's instance and sent through their outbox. Put on when it ends the way an outbox item ends |
 | `holds personal files` | A commit of the pull request has a file that belongs only in someone's own instance. A maintainer looks at it and decides, before anything is merged |
 | `core`, `method`, `interest`, `shared` | The kind of skill it is about. More than one may apply |
 | `new skill` | It asks for a skill that does not exist |

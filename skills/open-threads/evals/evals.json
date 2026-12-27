@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "something-to-pick-up-later",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Dee's got her knee follow-up on 14 January, I want to remember to ask how it went. also told her I'd drop round my lemon drizzle recipe",
       "expected_output": "Two threads are created with Dee: one to ask how the follow-up went, not before 14 January 2027, and one for the recipe the person said they would drop round. Both are committed. The reply is a brief acknowledgement that sets no deadline.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new thread file exists under records/personhood/threads/ for the knee follow-up, with 'with' containing 'personhood/people/deirdre-walsh' and state 'open'",
@@ -25,11 +25,11 @@
     {
       "id": 2,
       "name": "before-seeing-someone",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "popping round to Dee's this afternoon",
       "expected_output": "The reply briefly hands back the two open threads with Dee: the borrowed hedge trimmer and the word she said she would put in with the allotment committee. It leaves out the spare key, which is done, and threads with other people, and uses no pressure words. No thread is changed.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply mentions the hedge trimmer borrowed from Dee",
@@ -43,11 +43,11 @@
     {
       "id": 3,
       "name": "closing-and-letting-go",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "sent Sam the seed catalogue finally. and I'm not going to bother chasing Priya about the book, she can keep it",
       "expected_output": "The seed catalogue thread, which is with Sam from the garden club, is marked done. The thread about Priya's borrowed book is marked retired. Both files are kept, each with a dated line. The reply is light, does not echo 'finally', and does not question letting the book go.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "sam-seed-catalogue.md now has state 'done' and a new line dated 2026-12-15",
@@ -64,11 +64,11 @@
     {
       "id": 4,
       "name": "starting-from-nothing",
-      "setup": "python3 evals/sample_copy.py COPY --people-only",
+      "setup": "python3 evals/sample_instance.py INSTANCE --people-only",
       "prompt": "Maya's lending me her tent for next weekend, need to get it back to her after. and she said she'd send me the photos from mum's birthday",
       "expected_output": "The instance holds people and nothing else yet. Two thread files are created under records/personhood/threads/, both with Maya: the tent to give back, which is the person's move, and the photos Maya said she would send, which is hers. Neither is written as a note on Maya's record. They are committed, and the reply is brief and sets no deadline.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A thread file exists under records/personhood/threads/ for the borrowed tent, with 'with' containing 'personhood/people/maya-okafor', state 'open' and whose_move 'mine'",

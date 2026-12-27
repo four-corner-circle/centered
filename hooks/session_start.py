@@ -19,7 +19,7 @@ begin in the folder that holds them: then it is the one of them that holds
 a set-up instance.
 
     an instance (signs) whose manifest.json names a plugin
-        brings the instance up to date with sync_copy.py pull, then says to
+        brings the instance up to date with sync_instance.py pull, then says to
         read the plugin's AGENTS.md first, where Centered's skills are, what
         the pull printed, and which skills in use here the app does not
         list, with what each is for: the person's own, with the skill each
@@ -71,8 +71,8 @@ SKILLS = ROOT / "skills"
 # The pages of the interest and shared skills once more: some apps leave the SKILL.md of a skill the plugin does
 # not list out of the plugin they install, and keep every other file.
 AGAIN = ROOT / "when-wanted"
-SYNC = SKILLS / "plain-text-records" / "scripts" / "sync_copy.py"
-SETUP = SKILLS / "centered-setup" / "scripts" / "setup_copy.py"
+SYNC = SKILLS / "plain-text-records" / "scripts" / "sync_instance.py"
+SETUP = SKILLS / "centered-setup" / "scripts" / "setup_instance.py"
 PULL_SECONDS = 40
 PRINTED = 1500  # the most of what the pull printed that is handed over
 WHEN_WANTED = ("interest", "shared")  # kinds the app does not list: they join the list when wanted
@@ -136,7 +136,7 @@ def signs(folder: Path) -> tuple[bool, bool]:
 def could_become_a_copy(folder: Path) -> bool:
     """Whether the folder holds nothing yet, by setup's own count."""
     try:
-        spec = importlib.util.spec_from_file_location("centered_setup_copy", SETUP)
+        spec = importlib.util.spec_from_file_location("centered_setup_instance", SETUP)
         setup = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(setup)
         return setup.others(folder) == 0

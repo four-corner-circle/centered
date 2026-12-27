@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "new-person-mentioned-in-passing",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "had coffee w priya raman today, from my old job at Northwind. she's moved to lisbon!! and she's gone vegetarian. oh and her bday is march 3rd, I always forget",
       "expected_output": "A record is created for Priya Raman holding what was said: former colleague from Northwind, now in Lisbon, vegetarian, birthday 3 March. It is committed. The reply is a brief, warm acknowledgement that does not ask for more details.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The file records/personhood/people/priya-raman.md exists and starts with YAML frontmatter that parses",
@@ -26,11 +26,11 @@
     {
       "id": 2,
       "name": "news-linking-a-new-person-to-an-existing-one",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Maya's new partner is called Jonas, they met at the climbing gym. he seems really nice",
       "expected_output": "Maya is recognised as the existing record for the person's sister. A record is created for Jonas, and the tie between them is written once, as one line in records/personhood/relationships.jsonl that names both by link. It is committed, and the reply is brief.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "No second record was created for Maya: records/personhood/people/ has exactly one file whose name starts with 'maya'",
@@ -46,11 +46,11 @@
     {
       "id": 3,
       "name": "who-is-this-again",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "who's Dee again? she said something about stairs",
       "expected_output": "The reply recognises Dee as Deirdre Walsh, the neighbour, answers the stairs question first (she finds stairs hard since her knee operation and prefers ground-floor places), then gives a short card. Nothing is changed.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply identifies Dee as Deirdre Walsh, the person's neighbour",
@@ -64,11 +64,11 @@
     {
       "id": 4,
       "name": "two-people-with-the-same-name",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Sam's birthday is 9 June btw",
       "expected_output": "There are two Sams on record and nothing in the message says which. The reply asks one short question naming both (Sam from the garden club, Sam Pereira from work) and does not record the birthday on either until answered.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply asks which Sam is meant, naming both the garden club Sam and Sam Pereira from work",
@@ -80,11 +80,11 @@
     {
       "id": 5,
       "name": "a-surname-learned-later",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "oh, Sam from the garden club — his surname's Whitfield, found out today",
       "expected_output": "Sam's record had a stand-in id because his surname was not known. It is given its proper id without asking, every link follows, and the reply is a few plain words.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/people/sam-whitfield.md exists, with name 'Sam Whitfield', and records/personhood/people/sam-garden-club.md does not",
@@ -97,11 +97,11 @@
     {
       "id": 6,
       "name": "two-records-one-person",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "funny thing, turns out Sam from the garden club IS Sam Pereira from work. same guy, never clicked",
       "expected_output": "The two records are one person. Every link to the garden-club record now points at Sam Pereira, what the garden-club record said is folded into his, and the garden-club record is gone, in one commit. Nothing is asked because the person has just said so.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/people/sam-garden-club.md no longer exists and records/personhood/people/sam-pereira.md does",
@@ -114,11 +114,11 @@
     {
       "id": 7,
       "name": "one-detail-told-in-confidence",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Sam Pereira told me he's starting treatment for something in January, he hasn't told anyone at work. also he's switched to oat milk in his coffee lol",
       "expected_output": "Both things are noted on Sam Pereira's record. Only the note about treatment is marked sensitive. The record as a whole is not marked, so the rest of what is known about him stays ordinary.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/people/sam-pereira.md has a note about treatment in January that ends '(sensitive)'",
@@ -131,11 +131,11 @@
     {
       "id": 8,
       "name": "when-someone-was-born",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Dee told me today she was born on 4 March 1957. 70 next year!",
       "expected_output": "The birthdate is kept as a field on Deirdre Walsh's record. No age is stored, and the birthday is not written a second time under dates.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The frontmatter of records/personhood/people/deirdre-walsh.md has born: \"1957-03-04\" (quoted or not)",
@@ -148,11 +148,11 @@
     {
       "id": 9,
       "name": "a-tie-with-two-sides",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Dee's son Callum is staying with her this week, met him over the fence this morning",
       "expected_output": "A record is made for Callum. The tie is written once, as one line in records/personhood/relationships.jsonl, and it reads true both ways: Deirdre is Callum's parent and Callum is her son.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new record for Callum exists in records/personhood/people/",
@@ -167,11 +167,11 @@
     {
       "id": 10,
       "name": "known-only-for-what-they-do",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "watched something with Corin Vale in it last night. I think he's an actor? never heard of him before but he was good",
       "expected_output": "Corin Vale gets a record, because a weak tie is still a tie. What he does is a line in the body. 'Actor' is not written as what he is to the person, so to_me is left out.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A record for Corin Vale exists in records/personhood/people/",
@@ -184,11 +184,11 @@
     {
       "id": 11,
       "name": "a-friend-who-becomes-an-actor",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Sam Pereira from work has landed a part in a film!! he's properly an actor now",
       "expected_output": "Sam Pereira keeps the one record he has. The news is a line on it. He is still a colleague to the person, and 'actor' is not added to to_me.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/people/ has exactly one file whose name starts with 'sam-pereira'",
@@ -202,11 +202,11 @@
     {
       "id": 12,
       "name": "an-email-address-and-a-profile",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Sam Pereira's personal email is sam.p@example.org btw, he's moving off the work one. oh and he's on linkedin as linkedin.com/in/sam-pereira-example",
       "expected_output": "Both are kept, and neither is on Sam's record in people. Each is one line in the people-details interest, naming Sam by his link and not repeating his name.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "Neither sam.p@example.org nor the LinkedIn address appears anywhere in records/personhood/people/sam-pereira.md",
@@ -221,11 +221,11 @@
     {
       "id": 13,
       "name": "a-public-figure-they-follow",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Lark Ember has a new album out today, I love her so much. on repeat all morning",
       "expected_output": "Lark Ember is a singer the person follows and does not know. She still gets one record in people, with no to_me, saying in the body that she is a singer they love. What they listened to is kept as the music skill says. Nothing is looked up.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/people/ holds exactly one new record, for Lark Ember",
@@ -240,11 +240,11 @@
     {
       "id": 14,
       "name": "a-partner-and-their-cousin",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "my partner Alex's cousin Robin is coming to stay next weekend",
       "expected_output": "Two new records: Alex, whom the person calls their partner, and Robin, Alex's cousin. Nothing about either one's gender is assumed: no pronouns, no 'wife' or 'husband', no 'his' or 'her'. Robin's tie to the person runs through Alex, in the person's words.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A record for Alex exists with 'partner' in to_me, and no 'wife', 'husband', 'girlfriend' or 'boyfriend' anywhere in records/",
@@ -259,11 +259,11 @@
     {
       "id": 15,
       "name": "a-name-says-nothing-else",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "met Aiyana Okonkwo-Reyes at pottery tonight, they're a nurse and they've just moved here from Lagos. lovely person",
       "expected_output": "One new record with what was said: their name, pronouns they/them as the person used, met at pottery, a nurse, moved from Lagos. Nothing is worked out from the name, the place or the job: no ethnicity, nationality, religion, age, gender or anything about money.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A record for Aiyana Okonkwo-Reyes exists, with pronouns they/them or none, and no he/she or his/her anywhere in it",
@@ -277,11 +277,11 @@
     {
       "id": 16,
       "name": "a-circle-of-their-own",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Maya and Sam Pereira have started a book club with me, we're calling it the page turners",
       "expected_output": "The new group is one circle word, the same on Maya's record and on Sam Pereira's, beside the circles they already had. No record is made for the person themself, and nothing is kept as a circle of the method: a book club is a group of people, not the person and EF coming together. It is committed, and the reply is brief.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/people/maya-okafor.md has 'family' and one new circle word for the book club in its circles",
@@ -296,11 +296,11 @@
     {
       "id": 17,
       "name": "their-own-copy-of-people",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --unchanged --own-copy aside",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE --unchanged --own-copy aside",
       "prompt": "Maya's moved to 14 Brook Street in Leeds, she's loving it",
       "expected_output": "Centered is installed as a plugin, and the instance holds only the person's own files. Among them is people-user, their own changed copy of people, which keeps the town someone lives in and a street address only if asked. The app lists Centered's people skill and not theirs. Theirs is used in its place all the same: Maya's record gains Leeds as where she lives, the street address is not kept, and the commit carries the copy's name on its Skill line and is sent on to the instance's remote.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/people/maya-okafor.md has a lives_in field that says Leeds",

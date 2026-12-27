@@ -3,7 +3,7 @@ name: nudges
 description: How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all ("quit bugging me", "you can push me a bit more"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
   centered-type: core
 ---
 
@@ -253,7 +253,7 @@ be there next time.
 ```
 nudges: said the nudge back to the morning walks
 
-Skill: nudges 0.7.2
+Skill: nudges 0.7.3
 
 <their full name>, assisted by <your name>
 ```
@@ -296,8 +296,8 @@ One setting covers every nudge in Centered. It is `nudges` in
 them.** `off` stays off. Nothing drifts, and what they say in
 conversation moves nothing, unless they ask for the setting itself to
 change ("set my nudges to light", "put nudges back on automatic").
-Then change `nudges`, commit by itself under `copy:`
-(`copy: nudges set to light`), and confirm in a few words.
+Then change `nudges`, commit by itself under `instance:`
+(`instance: nudges set to light`), and confirm in a few words.
 
 With `auto`, the level in force is one of `off`, `light`, `usual` and
 `more`, and starts at `usual`. The script prints it as `level`. It is
@@ -361,10 +361,10 @@ nudges: auto
 nudges_without: slow-down
 ```
 
-Change a line with `python3 ../centered-setup/scripts/setup_copy.py set nudges_without slow-down`, or by hand, leaving the rest of the page as it is.
+Change a line with `python3 ../centered-setup/scripts/setup_instance.py set nudges_without slow-down`, or by hand, leaving the rest of the page as it is.
 
 Commit a level line under `nudges:` (`nudges: ease off a step`), and a
-change to `settings.md` by itself under `copy:`. Say no
+change to `settings.md` by itself under `instance:`. Say no
 nudge in the same reply, whichever way the level moved. Never ask
 which level they want, and never list the levels unless they ask what
 there is.

@@ -24,7 +24,7 @@ Only a record marked as a sample is invented; anything else is theirs.
 
 ## When the instance is set up
 
-`setup_copy.py start` removes every sample in `records/` in the same
+`setup_instance.py start` removes every sample in `records/` in the same
 step that makes the instance theirs, and keeps anything else in `records/`
 as theirs. Nothing needs saying about it unless the person was
 exploring first, and then a clause is enough.

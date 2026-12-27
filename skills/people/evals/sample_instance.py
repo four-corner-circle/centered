@@ -15,7 +15,7 @@
 The instance is the one the skill-updates skill's builder makes, with the plugin
 beside it, set up in August. It holds four invented people. Nobody in it is real.
 
-    python3 sample_copy.py DIRECTORY
+    python3 sample_instance.py DIRECTORY
 
 DIRECTORY must not exist yet, or must be empty. Prints the path of the
 instance, DIRECTORY/.centered, on success.
@@ -34,7 +34,7 @@ import sys
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 
 MAYA = """---

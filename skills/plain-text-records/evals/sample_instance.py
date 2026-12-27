@@ -16,8 +16,8 @@ The instance is the one the skill-updates skill's builder makes, with the plugin
 beside it, set up in September. It has a few weeks of history about an invented
 person's houseplants. Everything in it is made up.
 
-    python3 sample_copy.py DIRECTORY              a set-up personal instance
-    python3 sample_copy.py DIRECTORY --platform-lines
+    python3 sample_instance.py DIRECTORY              a set-up personal instance
+    python3 sample_instance.py DIRECTORY --platform-lines
                                                   the same, on a platform that has
                                                   the assistant end every commit
                                                   with lines of its own, as
@@ -52,7 +52,7 @@ conversation:
 """
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "skill-updates" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 
 MONSTERA = """---

@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered with a writing repository beside it.
 
-    python3 sample_copy.py DIRECTORY [--moved] [--done] [--site] [--published] [--with SKILL]
+    python3 sample_instance.py DIRECTORY [--moved] [--done] [--site] [--published] [--with SKILL]
 
 Uses the sample instance built for the writing skill: a set-up instance with two
 invented people, and the interests "poems" and "essays" with a piece each.
@@ -49,7 +49,7 @@ import sys
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
-BUILDER = SKILLS / "writing" / "evals" / "sample_copy.py"
+BUILDER = SKILLS / "writing" / "evals" / "sample_instance.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 WREN = "---\ntitle: The wren by the bins\n---\n\nIt is a very small bird to be that angry.\n"
 ABOUT = "---\nname: Poems\ntemplate: writing\nrepository: {kept}\nprivacy: attested\n{more}---\n"

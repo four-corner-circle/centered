@@ -12,10 +12,10 @@
 # ///
 """Build a folder that a person has just opened, before Centered is set up.
 
-    python3 sample_copy.py DIRECTORY --plugin project|empty|clone|opened|session
+    python3 sample_instance.py DIRECTORY --plugin project|empty|clone|opened|session
                                      [--repository NAME] [--platform KIND]
                                      [--trying] [--own-records]
-    python3 sample_copy.py DIRECTORY [--remote URL] [--platform KIND]
+    python3 sample_instance.py DIRECTORY [--remote URL] [--platform KIND]
 
 With --plugin, Centered is installed as a plugin: DIRECTORY-plugin holds what
 the plugin carries (this repository's files, the sample records in
@@ -213,9 +213,9 @@ def opened_folder(copy: Path, kind: str, name: str) -> None:
 
 def tried(copy: Path, plugin: Path) -> None:
     """What the plugin's own script leaves when the person tries it first."""
-    run([sys.executable, str(plugin / "skills/centered-setup/scripts/setup_copy.py"), "try"], copy)
+    run([sys.executable, str(plugin / "skills/centered-setup/scripts/setup_instance.py"), "try"], copy)
     if (copy / ".git").is_dir():
-        commit(copy, "copy: trying with the sample records", "2026-12-14T20:10:00-05:00", ".centered/trying.md")
+        commit(copy, "instance: trying with the sample records", "2026-12-14T20:10:00-05:00", ".centered/trying.md")
 
 
 def own_records(instance: Path) -> None:

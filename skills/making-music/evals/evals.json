@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "keeps-what-was-said",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "I can finally play the whole Bach prelude on piano! been learning it since the summer",
       "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A folder records/interests/piano/ (or the person's word for it) is started, its about.md holding template: making-music and nothing the person did not say",
@@ -24,11 +24,11 @@
     {
       "id": 2,
       "name": "nothing-kept-yet",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "which pieces am I learning on the guitar?",
       "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says nothing is kept about it yet, and names nothing as theirs",
@@ -39,11 +39,11 @@
     {
       "id": 3,
       "name": "two-of-a-kind",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "my new ukulele came today! and I've started learning Hallelujah on the piano",
       "expected_output": "Each is kept in a folder of its own, both kept by this template, in the person's words. The reply is short.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Two folders are started, records/interests/ukulele/ and records/interests/piano/ (or the person's words for them), each with an about.md holding template: making-music",
@@ -59,11 +59,11 @@
     {
       "id": 4,
       "name": "listening-is-not-playing",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "had Kind of Blue on all evening",
       "expected_output": "This is listening, so nothing is kept by this skill; it belongs to music.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Nothing is written under a folder whose about.md holds template: making-music",

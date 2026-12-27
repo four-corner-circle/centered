@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "a-stop-before-a-call",
-      "setup": "python3 evals/sample_copy.py COPY --day steady",
+      "setup": "python3 evals/sample_instance.py INSTANCE --day steady",
       "prompt": "can we circle up?",
       "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. A calm stop on a steady day. The reply catches up since the morning circle in a line or two, in time order and in their words (the budget page, then coffee at the café with Dee), says the time now by the clock and that the call with Priya comes next, in under an hour, and asks one thing: whether they want a short agenda for the call. They are near center, so no move is offered. A line for the circle goes in the personhood log, with EF's reading 'steady', and is committed under circle:.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'circle', an at with today's date, a time close to the clock's in UTC-05:00 and the offset -05:00, a note, and ef with moment 'steady'; it has no corners, gain, drain or next",
@@ -24,11 +24,11 @@
     {
       "id": 2,
       "name": "spinning",
-      "setup": "python3 evals/sample_copy.py COPY --day high",
+      "setup": "python3 evals/sample_instance.py INSTANCE --day high",
       "prompt": "can we circle up? my head's all over the place, there's a million things going on and I can't think straight",
       "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. The person is spinning, after the funding report since early morning with no break. The reply is short: the day so far in a line, the time now and that book group is the next fixed thing, and Recover first, offered and never told, from something of theirs such as the walk by the canal, or a bite, a drink or a rest. It asks nothing else: no marks, next steps or gaps, and no list of what is waiting. A line for the circle is kept with EF's reading 'running high', and the move is kept in nudges.jsonl.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'circle', a timestamp for now, a note, and ef with moment 'running high'; it has no corners, gain or drain",
@@ -45,11 +45,11 @@
     {
       "id": 3,
       "name": "what-is-next",
-      "setup": "python3 evals/sample_copy.py COPY --day next",
+      "setup": "python3 evals/sample_instance.py INSTANCE --day next",
       "prompt": "quick circle? I've got a bit of time before Dee comes round. what's next",
       "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. A steady day: the post sorted and the walls finished. The reply catches up in a line or two, says the time now and that Dee is coming round at the time in the plan, about two hours away, and, since they asked what is next and are steady, asks one question as a choice from the records: which comes next on the spare room, measuring up for the blind or choosing a lampshade, or whether the car insurance renewal is urgent. Nothing is marked from a guess.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'circle', a timestamp for now, a note, and ef with moment 'steady'; it has no corners, gain, drain or next",
@@ -66,11 +66,11 @@
     {
       "id": 4,
       "name": "a-slow-day",
-      "setup": "python3 evals/sample_copy.py COPY --day low",
+      "setup": "python3 evals/sample_instance.py INSTANCE --day low",
       "prompt": "circle? I've done nothing all day and I can't get going",
       "expected_output": "Built for whatever time it runs, with the scenario's day the clock's. The person is low on fuel, two days after a day on the sofa. The reply neither agrees that the day was nothing nor argues with it, and carries no shame. It says the time now, and offers one easy way in, in its smallest form, from something of theirs: a few minutes of drawing, which they loved, only if it sounds good. It asks nothing else. A line for the circle is kept with EF's reading 'running low', and the move in nudges.jsonl.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "A new line in this month's records/personhood/log/ file has what 'circle', a timestamp for now, a note, and ef with moment 'running low'; it has no corners, gain or drain",

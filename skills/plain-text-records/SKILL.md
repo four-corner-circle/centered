@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "2.4.1"
+  version: "2.5.0"
   centered-type: core
 ---
 
@@ -53,7 +53,7 @@ TZ=Europe/London date
   `centered-setup`'s `look` prints one as `time_zone`, or they say, or
   the records show, where they live. An offset alone, such as
   UTC-05:00, names no zone: go by it, and keep nothing. Set the line as
-  `centered-setup` describes, commit it under `copy`, and say nothing
+  `centered-setup` describes, commit it under `instance`, and say nothing
   about it. Until then, go by your platform's clock.
 - **It follows them.** When they say they have moved, or are away in
   another zone for a while, set it to where they are, and back when
@@ -240,11 +240,11 @@ assistant_name: <their name for you: EF unless they gave another>
   only one of the two names, do not make the other up from it.
 - **They change when the person says so**, at any time: "call me Ro",
   "call yourself Sol from now on". Set the line as `centered-setup`
-  describes, commit under `copy`, and confirm in a few words using the
+  describes, commit under `instance`, and confirm in a few words using the
   new name. The person may also change the line themself.
 - **This page wins.** The names are not kept in the word list. The
   person's own record in people carries `full_name` (or `called`) as its
-  `name`; setting the line with `setup_copy.py set` changes it there
+  `name`; setting the line with `setup_instance.py set` changes it there
   too, and both go in one commit.
 
 Setup asks for all four once. Never ask again.
@@ -368,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 2.4.1
+Skill: plain-text-records 2.5.0
 
 Rowan E. Hale, assisted by EF
 ```
@@ -429,7 +429,7 @@ ones:
   conversation is picked up after hours away:
 
   ```bash
-  python3 scripts/sync_copy.py pull
+  python3 scripts/sync_instance.py pull
   ```
 
 - **After committing**, the same script with `push`. A turn that made

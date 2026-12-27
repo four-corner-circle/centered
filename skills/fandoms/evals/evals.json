@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "keeps-what-was-said",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "posted chapter 4 of my Lantern Saga fic tonight!! 2k words, people already commenting",
       "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A folder records/interests/lantern-saga/ (or the person's word for it) is started, its about.md holding template: fandoms and nothing the person did not say",
@@ -23,11 +23,11 @@
     {
       "id": 2,
       "name": "nothing-kept-yet",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "what was I writing?",
       "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says nothing is kept about it yet, and names nothing as theirs",

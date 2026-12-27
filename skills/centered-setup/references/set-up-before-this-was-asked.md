@@ -7,7 +7,7 @@ short version of the terms, as `assets/interview.json` holds it under
 `terms`, `say`. Say that this is new since they set up, and ask whether
 they accept.
 
-- **"I agree", or a yes that is plainly about this:** run `setup_copy.py accept` and commit (`copy: note that the
+- **"I agree", or a yes that is plainly about this:** run `setup_instance.py accept` and commit (`instance: note that the
   terms were accepted`). Say nothing more.
 - **No:** say that you will keep nothing new, and stop writing records.
   Their instance is theirs and stays as it is. Do not ask again unless they

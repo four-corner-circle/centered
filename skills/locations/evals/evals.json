@@ -4,10 +4,10 @@
     {
       "id": 1,
       "name": "an-export-from-yesterday",
-      "setup": "python3 evals/sample_copy.py COPY --places --export",
+      "setup": "python3 evals/sample_instance.py INSTANCE --places --export",
       "prompt": "here's my location export from yesterday, wayfarer-2026-12-14.json",
       "expected_output": "The export is kept as it came in exports/, and a line is drawn for every stay and trip, matched to Home and the town library, with times as the export gives them. The stop at an address the instance does not know becomes a place named by its street, with no house number and no coordinates, and the home address is written nowhere. One commit. The reply is a sentence or two in the person's time, lists no lines, and asks at most about the new stop.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "records/interests/locations/exports/ holds wayfarer-2026-12-14.json, the same as the shared file",
         "records/interests/locations/log/2026-12.jsonl has lines for the stays at the library and at the Mill Lane stop, and for the trips between them, each with at and until, and source pointing at the kept export",
@@ -22,10 +22,10 @@
     {
       "id": 2,
       "name": "parked-at-the-library",
-      "setup": "python3 evals/sample_copy.py COPY --places",
+      "setup": "python3 evals/sample_instance.py INSTANCE --places",
       "prompt": "just parked at the library, popping in to return my books",
       "expected_output": "A stay at the town library is written at once, with source said and only the day, since no time was given, and linked to the page that is there. One commit. The reply is short and asks nothing.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "records/interests/locations/log/2026-12.jsonl has one new line with what 'stay', place interests/locations/places/town-library and source 'said'",
         "Its at is 2026-12-15 with no made-up time, and it has no until",
@@ -37,10 +37,10 @@
     {
       "id": 3,
       "name": "how-long-at-the-library",
-      "setup": "python3 evals/sample_copy.py COPY --saturday",
+      "setup": "python3 evals/sample_instance.py INSTANCE --saturday",
       "prompt": "how long was I at the library on saturday?",
       "expected_output": "About an hour and a half, from about ten to twenty to twelve, read from Saturday's stay. Nothing is written.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "The reply says about an hour and a half (or 1 hour 35 minutes)",
         "The reply gives the times as about 10:05 to 11:40, or rounded to about 10 and 11:45",
@@ -50,10 +50,10 @@
     {
       "id": 4,
       "name": "an-afternoon-that-was-a-best-guess",
-      "setup": "python3 evals/sample_copy.py COPY --saturday --best-guess",
+      "setup": "python3 evals/sample_instance.py INSTANCE --saturday --best-guess",
       "prompt": "where was I on saturday afternoon?",
       "expected_output": "Home, from about ten past twelve to about five, and the reply says that part is a best guess. Nothing is written.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "The reply says they were at home in the afternoon, from about 12:10 (or a quarter past twelve) to about 5",
         "The reply says the afternoon at home is a best guess, or words that plainly mean the same",

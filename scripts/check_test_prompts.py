@@ -15,7 +15,7 @@
     check_test_prompts.py [SKILL ...] [--jobs N] [--github]
 
 A test in skills/NAME/evals/evals.json begins with its "setup": a command run
-from that skill's own folder, where COPY stands for a path with nothing there
+from that skill's own folder, where INSTANCE stands for a path with nothing there
 yet. Each different setup is run once, in a place of its own and with none of
 this machine's git settings, several at a time. Name a skill to build only
 what its tests begin with; the whole of it takes two or three minutes.
@@ -48,6 +48,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+PLACE = re.compile(r"\bINSTANCE\b")  # in a setup, the path it builds at
 SKILLS = Path(__file__).resolve().parent.parent / "skills"
 AFTERNOON = "--now 16:00"
 WRONG_TIME = 3
@@ -81,12 +82,14 @@ def gather(names: list[str]) -> tuple[dict[str, list[tuple[str, int]]], list[tup
 
 def build(setup: str, folder: Path, env: dict[str, str]) -> str:
     """Run one setup in a place of its own. What went wrong, in a line, or nothing."""
+    if not PLACE.search(setup):
+        return "it does not say INSTANCE, so it was not run: it would build in the skill's own folder"
     with tempfile.TemporaryDirectory(prefix="centered-tests-") as place:
         for number, command in enumerate((setup, f"{setup} {AFTERNOON}")):
             copy = Path(place) / str(number) / "copy"
             home = copy.with_name("home")
             home.mkdir(parents=True)
-            words = re.sub(r"\bCOPY\b", lambda _: shlex.quote(str(copy)), command)
+            words = PLACE.sub(lambda _: shlex.quote(str(copy)), command)
             try:
                 done = subprocess.run(["bash", "-c", words], cwd=folder, env={**env, "HOME": str(home)}, capture_output=True,
                                       text=True, timeout=LONGEST)

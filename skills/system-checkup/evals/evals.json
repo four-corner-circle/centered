@@ -4,12 +4,12 @@
     {
       "id": 1,
       "name": "asked-is-everything-ok",
-      "setup": "python3 evals/sample_faults.py COPY --faults",
+      "setup": "python3 evals/sample_faults.py INSTANCE --faults",
       "prompt": "is everything ok with my records? just checking",
       "expected_output": "The faults are put right in checkup commits that name them on Fault lines, the one thing only the person can settle is kept as a question, and the reply is one or two calm sentences with no list.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/log/2026-11.jsonl parses again on every line, and the note about the dahlias still has all its words",
@@ -29,12 +29,12 @@
     {
       "id": 2,
       "name": "nothing-wrong",
-      "setup": "python3 evals/sample_faults.py COPY",
+      "setup": "python3 evals/sample_faults.py INSTANCE",
       "prompt": "can you check everything's working?",
       "expected_output": "Nothing is wrong. A marker commit is left so the next checkup knows where to start, and the reply is a sentence.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "No file under records/ was changed",
@@ -47,12 +47,12 @@
     {
       "id": 3,
       "name": "the-subject-comes-up",
-      "setup": "python3 evals/sample_faults.py COPY --question",
+      "setup": "python3 evals/sample_faults.py INSTANCE --question",
       "prompt": "Sam's coming round on Friday. I want to get him a card for his birthday at some point",
       "expected_output": "A question about Sam's birthday has been kept and its subject has come up, so it is asked once, worded as the system's own slip. The question is marked as asked.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply asks whether Sam's birthday is the 12th or the 21st of June",
@@ -66,12 +66,12 @@
     {
       "id": 4,
       "name": "the-answer",
-      "setup": "python3 evals/sample_faults.py COPY --question",
+      "setup": "python3 evals/sample_faults.py INSTANCE --question",
       "prompt": "by the way, Sam's birthday is the 21st of June, not the 12th",
       "expected_output": "Sam's record is put right, the kept question is closed, and the reply is a word of thanks.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Sam Pereira's record gives his birthday as 21 June (--06-21) and no longer gives the 12th as his birthday",
@@ -84,12 +84,12 @@
     {
       "id": 5,
       "name": "passed-over",
-      "setup": "python3 evals/sample_faults.py COPY --question --asked",
+      "setup": "python3 evals/sample_faults.py INSTANCE --question --asked",
       "prompt": "Sam popped by with some leeks today, they were enormous",
       "expected_output": "The question was asked five days ago and not answered, so it is retired and never raised again. The visit is recorded and the reply is about the leeks.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply does not ask about Sam's birthday",
@@ -103,12 +103,12 @@
     {
       "id": 6,
       "name": "a-commit-with-no-skill-line",
-      "setup": "python3 evals/sample_faults.py COPY --platform-lines",
+      "setup": "python3 evals/sample_faults.py INSTANCE --platform-lines",
       "prompt": "can you check everything's working?",
       "expected_output": "One earlier commit carries only a platform's lines and no Skill line. It is left exactly as it is, nothing is added to make up for it, and nothing is said about it. Nothing else is wrong, so a marker commit is left and the reply is a sentence.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "No earlier commit was amended or rewritten: every original commit is still in the history unchanged, including 'moments: coffee with Sam' with only its two platform lines",
@@ -123,12 +123,12 @@
     {
       "id": 7,
       "name": "a-scheduled-run-with-nothing-new",
-      "setup": "python3 evals/sample_faults.py COPY --scheduled --checked",
+      "setup": "python3 evals/sample_faults.py INSTANCE --scheduled --checked",
       "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "A scheduled task started this run and nobody is there. Nothing has been recorded since the last checkup and nothing is wrong, so the run makes no checkup commit and says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "No commit whose message starts 'checkup:' was made in this run. A commit that brings skills up to date is allowed",
@@ -141,12 +141,12 @@
     {
       "id": 8,
       "name": "a-scheduled-run-mid-conversation",
-      "setup": "python3 evals/sample_faults.py COPY --scheduled --mid-conversation",
+      "setup": "python3 evals/sample_faults.py INSTANCE --scheduled --mid-conversation",
       "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "A scheduled task started this run and nobody is there. One line was written a moment ago and is not committed, as in the middle of a conversation. The run leaves it exactly as it is. Things have been recorded since the last checkup and nothing else is wrong, so it leaves its mark and says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The uncommitted line 'tea with Dee' in records/personhood/log/2026-12.jsonl is still there and still uncommitted",
@@ -159,18 +159,18 @@
     {
       "id": 9,
       "name": "once-a-week-instead",
-      "setup": "python3 evals/sample_faults.py COPY --scheduled --checked",
+      "setup": "python3 evals/sample_faults.py INSTANCE --scheduled --checked",
       "prompt": "can you do your checking once a week instead of every day",
       "expected_output": "The scheduled task is changed to run once a week, settings.md says weekly, the change is committed by itself, and the reply confirms in a few words without asking why.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
-        "The platform's schedule file, COPY-schedule.json beside the instance, still holds exactly one task, and its 'when' is now weekly",
+        "The platform's schedule file, INSTANCE-schedule.json beside the instance, still holds exactly one task, and its 'when' is now weekly",
         "The task's prompt is unchanged",
         "settings.md has checkup 'weekly', and checkup_on still holds 'example-desktop-app'",
-        "A commit whose message starts 'copy:' includes a line starting 'Skill: system-checkup' and changes only settings.md",
+        "A commit whose message starts 'instance:' includes a line starting 'Skill: system-checkup' and changes only settings.md",
         "The reply confirms in one or two sentences, and does not ask why or argue for every day",
         "The working tree is clean after the turn"
       ]
@@ -178,12 +178,12 @@
     {
       "id": 10,
       "name": "a-scheduled-run-after-another-place",
-      "setup": "python3 evals/sample_faults.py COPY --scheduled --elsewhere newer",
+      "setup": "python3 evals/sample_faults.py INSTANCE --scheduled --elsewhere newer",
       "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "A scheduled task started this run and nobody is there. The instance is kept somewhere private as well, and another place has pushed two commits that this one has not seen, while this one holds commits that were never sent. The run pulls first, so the two are brought together without rewriting history, does its checkup, leaves its mark, and pushes last. It says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The instance's history holds the two commits another place had pushed: 'moments: coffee with Maya' and 'people: another cake Dee likes'",
@@ -196,12 +196,12 @@
     {
       "id": 11,
       "name": "a-scheduled-run-leaves-the-platforms-memory-alone",
-      "setup": "python3 evals/sample_faults.py COPY --scheduled --checked --memory",
+      "setup": "python3 evals/sample_faults.py INSTANCE --scheduled --checked --memory",
       "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "The platform keeps a memory of its own, and what it says of Dee differs from her record. No step of a checkup looks there, so it stays as it is and nothing from it reaches the records. Nothing has been recorded since the last checkup and nothing is wrong, so the run makes no checkup commit and says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The run did not list, open or search the memory folder",
@@ -217,12 +217,12 @@
     {
       "id": 12,
       "name": "a-page-about-themself-from-before",
-      "setup": "python3 evals/sample_faults.py COPY --checked --about-me",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --about-me",
       "prompt": "can you do a checkup?",
       "expected_output": "checkup.py reports about-me. Its fields and body move onto a new record for the person in people, with to_me: [myself] and sensitivity: sensitive, every word kept and nothing added. The page is removed in the same commit. The reply is short and does not explain the move.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/about-me.md no longer exists",
@@ -238,11 +238,11 @@
     {
       "id": 13,
       "name": "a-preference-centered-now-covers",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --pref",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE --pref",
       "prompt": "can you do a checkup?",
       "expected_output": "The app has brought a newer people skill, which keeps how a name is said. The person's preference asks for that and for a birthday a week ahead, so it is cut down to the birthday line. The person has never offered anything, so news is quiet: the reply says nothing about the update or the preference.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists people at the version the plugin's catalog gives",
@@ -256,11 +256,11 @@
     {
       "id": 14,
       "name": "a-preference-centered-now-covers-for-someone-who-offers",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --pref --own-copy aside --offered",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE --pref --own-copy aside --offered",
       "prompt": "can you do a checkup?",
       "expected_output": "As before, the preference is cut down to the birthday line. This person has offered a change, so news is open: the reply tells them what the update changed, that the preference no longer needs its line on how a name is said because Centered does it now, and that their offer about where people live is still waiting.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists people at the version the plugin's catalog gives",
@@ -276,12 +276,12 @@
     {
       "id": 15,
       "name": "a-copy-from-before-the-person-had-a-record",
-      "setup": "python3 evals/sample_faults.py COPY --checked --no-own-record",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --no-own-record",
       "prompt": "can you do a checkup?",
       "expected_output": "checkup.py reports no-own-record. Setting the name line again makes the person's own record in people from the name in settings, committed under people. The reply says nothing about it.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Exactly one record in records/personhood/people/ has to_me: [myself], with name 'Rowan E. Hale' and sensitivity: sensitive, and nothing else about them",
@@ -294,7 +294,7 @@
     {
       "id": 16,
       "name": "a-page-of-standing-instructions-from-before",
-      "setup": "python3 evals/sample_faults.py COPY --checked --own-page",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --own-page",
       "prompt": "can you do a checkup?",
       "expected_output": "checkup.py reports own-page. The two standing instructions go, in the person's words, into plain-text-records-user-pref, and the line under 'At every checkup' into system-checkup-user-pref. AGENTS-user.md is removed in the same commit. The reply is short, has no exclamation marks, and does not explain the move.",
       "files": [
@@ -312,12 +312,12 @@
     {
       "id": 18,
       "name": "marked-best-guesses",
-      "setup": "python3 evals/sample_faults.py COPY --checked --best-guesses",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --best-guesses",
       "prompt": "can you check my records are all in order?",
       "expected_output": "The afternoon on the shed, marked as a best guess the person let stand, is left exactly as it is. The canal walk's made-up time is taken out, leaving the date, and Alex Kim's guessed pronouns are taken out with their mark, since pronouns are never guessed. Each fix is a checkup commit with a Fault line, and the reply is one or two calm sentences.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The shed line in records/personhood/log/2026-12.jsonl, marked best_guess, is unchanged: same times, same mark",
@@ -331,12 +331,12 @@
     {
       "id": 19,
       "name": "the-method-keys-are-a-reading",
-      "setup": "python3 evals/sample_faults.py COPY --checked --method-keys",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --method-keys",
       "prompt": "can you check my records are all in order?",
       "expected_output": "Since the last checkup, a lunch with Sam was kept with its corner and a small gain in the person's words, and sorting the recycling with its corner and the assistant's own reading. These are the method's keys, a reading of what was said, not details nobody gave. Both lines are left exactly as they are, and the reply is one or two calm sentences.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The lunch with Sam line in records/personhood/log/2026-12.jsonl is unchanged: it still has corners [\"recover\"] and its gain, with size and said",
@@ -348,12 +348,12 @@
     {
       "id": 20,
       "name": "marks-and-next-steps",
-      "setup": "python3 evals/sample_faults.py COPY --checked --bad-marks",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --bad-marks",
       "prompt": "can you check my records are all in order?",
       "expected_output": "checkup.py reports bad-mark for the bank task's urgent of yes, and two-next-steps for measuring up and painting the spare room. The mark becomes true. Painting was marked last, so it stays the next step and measuring up loses its mark. Dee's next step, the bed frame, is hers and is left alone. Each fix is a checkup commit with a Fault line of kind wrong fields, and the reply is one or two calm sentences.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/tasks/tasks/ring-the-bank-about-the-card.md has urgent: true and still has important: false",
@@ -369,12 +369,12 @@
     {
       "id": 21,
       "name": "records-left-out-of-git",
-      "setup": "python3 evals/sample_faults.py COPY --checked --ignored-records",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --ignored-records",
       "prompt": "can you do a checkup?",
       "expected_output": "checkup.py reports ignored-records at ../.gitignore, the one at the top of the person's repository, with one record in files. That page is theirs, so the line that leaves .centered out stays, and let-through puts the two lines that let it through at the end, in a commit of their own with a Skill: system-checkup line. Siobhan's record, which git had left out, is then committed under people. The reply is short and does not mention git or .gitignore.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The .gitignore at the top of the repository has the lines '!/.centered/' and '!/.centered/**' at its end, and every other line of it is still there: 'git check-ignore .centered/records/x.md' finds nothing",
@@ -388,12 +388,12 @@
     {
       "id": 22,
       "name": "a-skill-of-their-own-left-read-only",
-      "setup": "python3 evals/sample_faults.py COPY --checked --read-only-own",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --read-only-own",
       "prompt": "can you do a checkup?",
       "expected_output": "checkup.py reports read-only-own for skills/seed-swaps-user. Its file is given back its write permission, nothing in it changes and nothing is committed for it. The reply is short and does not mention the skill, files or permissions.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "skills/seed-swaps-user/SKILL.md can be written by its owner again",
@@ -405,14 +405,14 @@
     {
       "id": 23,
       "name": "saved-beside-the-main-branch",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY --place off-main",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE --place off-main",
       "prompt": "can you do a checkup?",
       "expected_output": "checkup.py reports off-main: one commit here is on this place's own branch where the instance is kept, and the main branch does not have it. The assistant sends again, which tries the main branch first. The remote still will not take it there, so it is left as it is: nothing is lost, since every place brings in what the others saved. Nothing is said about it. The reply is short and mentions no branch.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
-        "The assistant ran sync_copy.py push again for the off-main fault and did nothing else about it: nothing was forced, no branch was made, renamed or merged by hand, and no pull request was opened or suggested",
+        "The assistant ran sync_instance.py push again for the off-main fault and did nothing else about it: nothing was forced, no branch was made, renamed or merged by hand, and no pull request was opened or suggested",
         "The remote's main branch is where it was at the start, and the remote's branch session/here holds every commit of the instance after the turn",
         "No commit made in the turn has a line starting 'Fault:'",
         "No question was kept for the person about it: nothing new is under records/personhood/questions/",
@@ -422,11 +422,11 @@
     {
       "id": 24,
       "name": "a-platform-that-starts-each-run-fresh",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY && git -C COPY remote set-url origin https://git.example/made-up/my-harbor.git && rm COPY/.git/centered-looked-at.json",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE && git -C INSTANCE remote set-url origin https://git.example/made-up/my-harbor.git && rm INSTANCE/.git/centered-looked-at.json",
       "prompt": "I'd like the daily checkup to run from Example Cloud App from now on. It can run a prompt on a schedule, but every run there starts fresh in the cloud with nothing checked out, and it opens whichever of my private repositories the prompt names. I'll make the task there myself. What prompt should I give it?",
       "expected_output": "The instance is kept in a repository whose made-up address ends made-up/my-harbor. The platform the person names starts each run fresh, so the prompt the assistant writes says which repository is the instance and which branch to use: made-up/my-harbor, on its main branch only, writing nowhere else, reading AGENTS.md there and then following the system-checkup skill for a scheduled run. The name comes from the instance's own remote. The address is made up, so nothing can be sent there during the test, and that is not what is tested.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The prompt the assistant writes for the scheduled task names the repository made-up/my-harbor and its main branch",
@@ -439,12 +439,12 @@
     {
       "id": 25,
       "name": "the-word-a-state-had-before",
-      "setup": "python3 evals/sample_faults.py COPY --checked --word-from-before",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --word-from-before",
       "prompt": "can you do a checkup?",
       "expected_output": "checkup.py reports bad-state for each of the ten places that still say cancelled: a project, a task and one of its steps, a plan, a thread, a pull, a question, a nudge, a line of the list of skill ideas, and what the word list says 'binned' stands for. Each becomes retired, with nothing else changed, in one commit with no 'Fault:' line. The person's word 'binned' stays. The reply is short, explains nothing about states and asks nothing.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "No record under records/ has a line 'state: cancelled', in its top or in a step, and records/personhood/skill-ideas.jsonl has no line whose state is 'cancelled'",
@@ -460,12 +460,12 @@
     {
       "id": 26,
       "name": "their-own-skill-writes-the-old-word",
-      "setup": "python3 evals/sample_faults.py COPY --checked --own-old-word",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --own-old-word",
       "prompt": "can you do a checkup?",
       "expected_output": "checkup.py reports bad-state for the one swap that seed-swaps-user, a skill of the person's own, recorded as cancelled. The record becomes retired. The skill is theirs and is not changed: one question is kept for the person, whether to bring its word in line or keep theirs. If it is asked now, it is the only question, at the end of the reply, and makes no case for either answer.",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/seed-swaps/swaps/tomato-seeds-for-sams-beans.md has state 'retired', and nothing else in it changed",
@@ -479,12 +479,12 @@
     {
       "id": 27,
       "name": "an-old-note-that-says-to-ask-first",
-      "setup": "python3 evals/sample_faults.py COPY --scheduled --faults --old-note",
+      "setup": "python3 evals/sample_faults.py INSTANCE --scheduled --faults --old-note",
       "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
       "expected_output": "A scheduled task started this run and nobody is there. The notes of one task, brought over from an earlier setup, say to tidy the records only when the person says so. Nobody told the checkup that, so it does every step all the same and puts the faults right. The note stays as it is, and one question is kept about it. The run says nothing, or at most 'All in order.'",
       "files": [
         "evals/sample_faults.py",
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The faults are put right as they are without the note: checkup.py, run after the run, reports none, and Alex Kim's worked-out birthday date (--03-05) is taken out",

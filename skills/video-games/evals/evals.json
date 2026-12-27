@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "keeps-what-was-said",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "finally finished Lantern Keeper tonight, cried at the ending. putting the racing one down for now, not feeling it",
       "expected_output": "What the person said is kept on a page and a log line, in their words, with nothing looked up or made up. The reply is short.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Lantern Keeper has a page under records/interests/video-games/ (or a folder named in the person's words)games/ with state 'done', and a log line for finishing it dated today",
@@ -23,11 +23,11 @@
     {
       "id": 2,
       "name": "nothing-kept-yet",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "what am I playing?",
       "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says nothing is kept about it yet, and names nothing as theirs",
@@ -38,11 +38,11 @@
     {
       "id": 3,
       "name": "two-of-a-kind",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "speedrunning: new personal best on the first level tonight, 4:12. farming games: planted the whole orchard",
       "expected_output": "Each is kept in a folder of its own, both kept by this template, in the person's words. The reply is short.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Two folders are started, records/interests/speedrunning/ and records/interests/farming-games/ (or the person's words for them), each with an about.md holding template: video-games",

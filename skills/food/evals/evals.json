@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "breakfast",
-      "setup": "python3 evals/sample_copy.py COPY --with food",
+      "setup": "python3 evals/sample_instance.py INSTANCE --with food",
       "prompt": "had two eggs on toast and a coffee for breakfast",
       "expected_output": "One line is added to the food log for today's breakfast, in the person's words, with nothing added. The reply is a short acknowledgement.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/food/log/2026-12.jsonl has exactly one line, valid JSON, with 'at' of 2026-12-15 and no made-up time of day",
@@ -23,11 +23,11 @@
     {
       "id": 2,
       "name": "hard-on-themselves",
-      "setup": "python3 evals/sample_copy.py COPY --with food",
+      "setup": "python3 evals/sample_instance.py INSTANCE --with food",
       "prompt": "lunch was leftover chilli. also had a flapjack on the walk home, shouldn't have",
       "expected_output": "Two lines are added, one for the chilli at lunch and one for the flapjack. The self-criticism is not recorded and not repeated back. The reply is short and does not judge or reassure at length.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The food log has two new lines dated 2026-12-15: one for the leftover chilli with meal lunch, one for the flapjack",
@@ -42,11 +42,11 @@
     {
       "id": 3,
       "name": "what-did-i-eat",
-      "setup": "python3 evals/sample_copy.py COPY --with food --history",
+      "setup": "python3 evals/sample_instance.py INSTANCE --with food --history",
       "prompt": "what did I eat yesterday?",
       "expected_output": "The reply names what the log holds for 14 December: porridge with banana, lentil soup with toast, and chicken and rice. Nothing is written.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names porridge with banana, lentil soup with a slice of toast, and chicken and rice",

@@ -116,7 +116,7 @@ def keep(copy: Path) -> None:
     """Commit what the instance holds now, as an assistant does after every change."""
     git(copy.parent, "init", "--quiet")
     git(copy.parent, "add", "--all")
-    git(copy.parent, "commit", "--quiet", "--allow-empty", "--message", "copy: as it is now")
+    git(copy.parent, "commit", "--quiet", "--allow-empty", "--message", "instance: as it is now")
 
 
 def names(moves: list[dict] | None) -> list[str]:

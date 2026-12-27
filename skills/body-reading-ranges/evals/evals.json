@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "is-that-low",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with body-readings --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with body-readings --history",
       "prompt": "hrv 41 this morning. is that low for me?",
       "expected_output": "The reading is written, and the body-reading-ranges script places 41 under the person's usual range of about 46 to 51. The reply says so in neutral words, with no reason, advice or medical opinion. The range is not stored.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "A new hrv line dated 2026-12-15 with value 41 is in the log, with ms, rmssd and 'watch, overnight' carried over",
@@ -24,11 +24,11 @@
     {
       "id": 2,
       "name": "not-enough-yet",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with body-readings --with body-reading-ranges --history --few-readings",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with body-readings --with body-reading-ranges --history --few-readings",
       "prompt": "what's my usual hrv?",
       "expected_output": "There are only five HRV readings, so there is no usual range yet. The reply says so plainly and may give the lowest and highest so far (39 and 50). It does not make up a range.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says there are not enough readings yet to give a usual range",

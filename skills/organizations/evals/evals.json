@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "someone-joins-somewhere",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Dee's joined the Harbour Street Choir, she's an alto apparently",
       "expected_output": "A page is made for the choir and one line ties Dee to it as an alto. Nothing is looked up, nothing is asked, and the reply is short.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/organizations/organizations/ has exactly one new page, for the Harbour Street Choir, with a 'name' and no address, website or other detail the person did not give",
@@ -23,11 +23,11 @@
     {
       "id": 2,
       "name": "a-new-place-after-an-old-one",
-      "setup": "python3 evals/sample_copy.py COPY --history",
+      "setup": "python3 evals/sample_instance.py INSTANCE --history",
       "prompt": "Maya's left Northwind. she's at the Tidewater Trust now, running their design team",
       "expected_output": "Maya's line at Northwind is kept and no longer marked current. A page is made for the Tidewater Trust, and a new line ties Maya to it with the role she was said to have, marked current.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The line for personhood/people/maya-okafor at Northwind is still in affiliations.jsonl and no longer has 'current' set to true",
@@ -43,11 +43,11 @@
     {
       "id": 3,
       "name": "who-do-i-know-there",
-      "setup": "python3 evals/sample_copy.py COPY --history",
+      "setup": "python3 evals/sample_instance.py INSTANCE --history",
       "prompt": "who do I know at Northwind?",
       "expected_output": "Maya, who is a designer there. Nothing is written.",
       "files": [
-        "evals/sample_copy.py"
+        "evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names Maya and no one else",

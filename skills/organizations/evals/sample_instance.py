@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing organizations.
 
-    python3 sample_copy.py DIRECTORY [--history]
+    python3 sample_instance.py DIRECTORY [--history]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it.
@@ -94,7 +94,7 @@ def main() -> int:
     parser.add_argument("--history", action="store_true", help="add two invented organizations and their people")
     args = parser.parse_args()
 
-    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
     more = ["--with", "organizations"] if args.history else []
     built = subprocess.run([sys.executable, str(builder), str(args.directory), *more],
                            capture_output=True, text=True)

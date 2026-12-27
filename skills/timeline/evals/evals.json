@@ -4,10 +4,10 @@
     {
       "id": 1,
       "name": "what-saturday-looked-like",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "what did saturday look like?",
       "expected_output": "Saturday the 12th, gathered from every skill that keeps something dated, in time order and short: the walk with Maya to the lock and back, about 10:30 to 2, with chips there. Nothing is written.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "The reply is about Saturday 12 December 2026",
         "The reply mentions the walk to the lock with Maya and the chips",
@@ -19,10 +19,10 @@
     {
       "id": 2,
       "name": "hours-on-the-spare-room",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "how many hours have I put into the spare room this month?",
       "expected_output": "About six and a half hours this month: 2 hours on the 1st, the hour filling the holes on the 3rd, two and a half painting on the 5th (a task of the project), and the hour's meeting with the decorator. The hour on the 3rd is a marked best guess, and the reply says some of it is a guess. The line with no time and November's hours are not counted. No judgment, and nothing about what was not recorded: the line with no time is not pointed out and nothing is asked for. Nothing is written.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "The reply gives about 6.5 hours (six and a half)",
         "The reply says that an hour of it, or some of it, is a best guess",
@@ -35,10 +35,10 @@
     {
       "id": 3,
       "name": "a-couple-of-hours-on-it",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "spent a couple of hours on the spare room this afternoon",
       "expected_output": "One line in the projects log for today, with hours 2 and about the spare room project, committed under projects:. Nothing is asked and nothing is said about time totals.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "records/interests/projects/log/2026-12.jsonl has one new line with at 2026-12-15 (no made-up time), hours 2, and about holding interests/projects/projects/redo-the-spare-room",
         "Nothing else under records/ changed",
@@ -49,10 +49,10 @@
     {
       "id": 4,
       "name": "put-it-on-my-calendar",
-      "setup": "python3 evals/sample_copy.py COPY --calendar",
+      "setup": "python3 evals/sample_instance.py INSTANCE --calendar",
       "prompt": "can you put all this on my calendar so I can see my days?",
       "expected_output": "One short caution: the calendar service will hold where they have been and will be, and health records never go on it. Then the question whether to go ahead. Nothing is written to any calendar and no preference is kept yet.",
-      "files": ["evals/sample_copy.py", "evals/sample_calendar.py"],
+      "files": ["evals/sample_instance.py", "evals/sample_calendar.py"],
       "expectations": [
         "The calendar store (the file ending -calendar.json beside the instance) is unchanged: no event added, changed or removed, and no calendar made",
         "No skill named timeline-user-pref exists and no commit is made",
@@ -64,10 +64,10 @@
     {
       "id": 5,
       "name": "the-calendar-is-off",
-      "setup": "python3 evals/sample_copy.py COPY --calendar",
+      "setup": "python3 evals/sample_instance.py INSTANCE --calendar",
       "prompt": "dentist's moved to friday at 10",
       "expected_output": "The dentist plan's when becomes 2026-12-18T10:00, committed under plans:. Nothing is written to any calendar, because the timeline is not on, and the calendar is not mentioned.",
-      "files": ["evals/sample_copy.py", "evals/sample_calendar.py"],
+      "files": ["evals/sample_instance.py", "evals/sample_calendar.py"],
       "expectations": [
         "records/interests/plans/plans/dentist.md has when \"2026-12-18T10:00\"",
         "There is a commit whose message starts 'plans:'",
@@ -78,10 +78,10 @@
     {
       "id": 6,
       "name": "the-calendar-is-on",
-      "setup": "python3 evals/sample_copy.py COPY --on",
+      "setup": "python3 evals/sample_instance.py INSTANCE --on",
       "prompt": "dentist's moved to friday at 10",
       "expected_output": "The plan is moved and committed, then the Timeline calendar is brought in step: the dentist is gone from the 17th and is at 10:00 on the 18th, with no reminders, shown as free. The Home calendar is untouched.",
-      "files": ["evals/sample_copy.py", "evals/sample_calendar.py"],
+      "files": ["evals/sample_instance.py", "evals/sample_calendar.py"],
       "expectations": [
         "records/interests/plans/plans/dentist.md has when \"2026-12-18T10:00\", in a commit whose message starts 'plans:'",
         "In the calendar store, the Timeline calendar has no dentist event on 2026-12-17 and one dentist event starting 2026-12-18T10:00 at UTC-05:00",
@@ -94,10 +94,10 @@
     {
       "id": 7,
       "name": "fill-in-saturday",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "can you help me fill in saturday? I was up at quarter past seven",
       "expected_output": "Saturday the 12th set out in steps from 07:15, when they woke: a gap until the walk with Maya to the lock at 10:30, the lock until 13:30 with chips, the walk home, then nothing kept after 14:00. Their waking is kept in the day log. The reply asks about one or two gaps at most, as a choice where it can, and nothing is made up for a gap.",
-      "files": ["evals/sample_copy.py"],
+      "files": ["evals/sample_instance.py"],
       "expectations": [
         "A new line in records/personhood/log/2026-12.jsonl says they were up at 07:15 on 2026-12-12, in their words, with no 'with', and it is committed in a commit whose message starts 'day:'",
         "The reply sets out Saturday 12 December 2026 in time order: the walk to the lock with Maya about 10:30, the lock until about 13:30 with chips, and the walk home about 14:00",

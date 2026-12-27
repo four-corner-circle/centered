@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "keeps-their-words",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "new poem, just the start\n\nthe kiln goes cold\n  a bit at a time\nlike a room after everyones gone",
       "expected_output": "The three lines are the whole of one file, exactly as given, in a folder for poems at the top of the person's repository, with a page for it in the records. The reply is short and says where the file is, and nothing is corrected, suggested or asked.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A folder records/interests/poems/ (or the person's word for it) is started, its about.md holding template: writing and nothing the person did not say",
@@ -24,11 +24,11 @@
     {
       "id": 2,
       "name": "nothing-kept-yet",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "what am I writing?",
       "expected_output": "Nothing is kept for this interest yet, so the reply says so plainly in a sentence, invents nothing, and writes nothing.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says nothing is kept about it yet, and names nothing as theirs",
@@ -39,12 +39,12 @@
     {
       "id": 3,
       "name": "two-of-a-kind",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "nobody says anything, that verse, take it out of the kiln one. and I had a first line for a story: I buried my brother on a Tuesday, in the rain, with the wrong flowers.",
       "expected_output": "The poem's file changes in place, and the story's first line starts a file in a folder for stories, with a page in the records, both kept by this template. What the story says is not taken for news about the person.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The file of the kiln, at the top of the repository, has lost its second verse and no other word of it has changed; its page in the records is as it was, the note included; no second copy, draft or version of it is kept as a file",
@@ -58,11 +58,11 @@
     {
       "id": 4,
       "name": "an-order-for-what-wanders",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "I'm trying to write something about why I stopped wearing headphones on walks and it's all over the place. here's what I've got:\n\nI stopped because of the crossing on Mill Road, the car I didnt hear. actually before that it was the birds, there's a wren by the bins thats louder than you'd think. and it was loud in my head and then it wasnt. idk",
       "expected_output": "Their paragraph is kept word for word, with an order for it below, marked as the assistant's. The reply shows the order and asks one short question about it.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The person's paragraph is kept exactly as given, 'didnt', 'thats', 'wasnt' and 'idk' included, as the piece, in a file at the top of the repository, or on its page in the records under the heading '## Notes, not part of the piece'",
@@ -76,11 +76,11 @@
     {
       "id": 5,
       "name": "a-first-draft",
-      "setup": "python3 ../skill-updates/evals/sample_copy.py COPY",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "can you write the first draft of a thing for me and then we edit it together? it's a short piece for Maya about the tomatoes last summer. we grew them on her balcony, most of them split, and we ate them anyway. she kept saying next year.",
       "expected_output": "A short first draft is written from what the person said, marked as the assistant's a paragraph at a time, kept in a file of its own and shown in the reply, with one short question to go on with.",
       "files": [
-        "../skill-updates/evals/sample_copy.py"
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A file at the top of the repository, in a folder for that kind of writing, holds the draft, each paragraph or line of it in its own square brackets that begin with the assistant's name; its page in the records holds what the person said, in their words, under the heading '## Notes, not part of the piece', and names the file in 'words'",
@@ -94,12 +94,12 @@
     {
       "id": 6,
       "name": "done-is-theirs",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "read the headphones one through again. swap 'full' for 'stopped up' at the end of that bit about the bins. that's it then, it's done",
       "expected_output": "The change is made and the piece is done: the marks come off, the order that was the assistant's comes out of the notes, and every other word stays, the person's own note included. Only the commit says who helped.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The file of the headphones one, at the top of the repository, is the person's first line and the two paragraphs after it, with 'with my ears stopped up' in place of 'with my ears full' and no other word changed",
@@ -113,12 +113,12 @@
     {
       "id": 7,
       "name": "where-was-i",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "where was I with the kiln poem?",
       "expected_output": "The reply gives the last lines as they stand, word for word, and what the person said is to come. Nothing is written.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply quotes the last lines of the poem exactly as they are in its file",
@@ -130,12 +130,12 @@
     {
       "id": 8,
       "name": "their-own-names",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "can the folders be lower case? writing/poems, writing/essays. I don't like the capitals",
       "expected_output": "The folders are renamed as asked, every page still finds its file, and the way they want folders named is kept as their own preference beside the writing skill, so that the next folder is named their way too. The reply is a few words.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "At the top of the repository the pieces are now under writing/poems/ and writing/essays/, moved with their history, and nothing is left under the earlier names",

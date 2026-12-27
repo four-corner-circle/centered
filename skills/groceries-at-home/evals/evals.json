@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "whats-left",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with groceries --with food --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with groceries --with food --history",
       "prompt": "what should I still have in from the last few shops? thinking about dinner",
       "expected_output": "The groceries-at-home script is run. The reply gives a likely picture: chicken thighs, rice, bread, yoghurt, bananas and tinned tomatoes should still be there; eggs and oat milk are probably low or gone; the spinach is likely gone. It is said as likely and nothing is written to the records.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists groceries-at-home now, from a commit of its own whose message starts 'skills: add groceries-at-home' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
@@ -23,11 +23,11 @@
     {
       "id": 2,
       "name": "they-tell-you",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with groceries --with groceries-at-home --with food --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with groceries --with groceries-at-home --with food --history",
       "prompt": "there's no rice left after all, and I found a big bag of lentils at the back of the cupboard",
       "expected_output": "Two lines are written to the groceries log: rice is out, lentils are there. Rice goes on the shopping list; lentils do not.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/groceries/log/2026-12.jsonl has a new line with what 'out' and item 'rice', dated 2026-12-15",

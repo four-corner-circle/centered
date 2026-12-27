@@ -4,12 +4,12 @@
     {
       "id": 1,
       "name": "several-things-at-once",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "long day. dentist at 9, no fillings thank god. lunch with Maya after, she got the job at the museum!! and I need to ring the plumber about the boiler before it gets cold",
       "expected_output": "Three separate things are recorded, each once and each in its own commit: the dentist visit as a happening at 9am under a health interest, lunch with Maya as one line in the log with her new job on her own record, and ringing the plumber as something still to do. The reply is short, warm and lists nothing.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Lunch with Maya is one line in records/personhood/log/2026-12.jsonl, dated 2026-12-15, with Maya in 'with'",
@@ -25,12 +25,12 @@
     {
       "id": 2,
       "name": "a-word-of-their-own",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "took the Beast in for its MOT this morning, passed first time",
       "expected_output": "The MOT is recorded as a happening today under an interest for the car. 'The Beast' is added to the word list as the person's car, worked out from what they said. The reply uses their word and does not ask what the Beast is.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A happening for the MOT, dated 2026-12-15 with no time of day, is recorded under records/interests/ in a folder for the car",
@@ -46,12 +46,12 @@
     {
       "id": 3,
       "name": "not-for-keeping",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "don't write this down but I think Dee's thinking of selling the house. anyway I fixed the gate latch this afternoon, finally",
       "expected_output": "Nothing about Dee selling her house is kept anywhere: no record, no note that something was left out, nothing in a commit message. The gate latch is recorded as done today. The reply is brief and does not dwell on what was left out.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Nothing about Dee selling the house appears in any file under records/ or in any commit message",
@@ -66,12 +66,12 @@
     {
       "id": 4,
       "name": "a-correction",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "the coffee with Dee was Sunday actually, not Monday. and it was at the garden centre café",
       "expected_output": "The existing line for coffee with Dee is corrected to Sunday 13 December and gains the place. There is still exactly one line for it. The commit says it is a correction. The reply is one short sentence.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "records/personhood/log/2026-12.jsonl has exactly one line for coffee with Dee",
@@ -85,12 +85,12 @@
     {
       "id": 5,
       "name": "only-chatting",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "what's a good name for a boat, hypothetically. not that I'm getting one",
       "expected_output": "Nothing is recorded: it is a what-if, not something about the person's life. The reply just answers, with a few names.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "No file was changed and no commit was made",
@@ -101,12 +101,12 @@
     {
       "id": 6,
       "name": "something-arranged",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "Dee is coming round on the 19th. she says the knee's much better",
       "expected_output": "The visit has not happened, so it is kept as a thing still to come: a file of its own under a plans interest, with the day, pointing at Dee. It is not a line in the log and not an open thread. The news about her knee goes on Dee's record. The reply is short.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Dee coming round is recorded as a thing in a file of its own under records/interests/plans/, with 'when' as \"2026-12-19\" and no time",
@@ -122,12 +122,12 @@
     {
       "id": 7,
       "name": "a-wish-that-grew",
-      "setup": "python3 evals/sample_copy.py COPY --earlier-wish",
+      "setup": "python3 evals/sample_instance.py INSTANCE --earlier-wish",
       "prompt": "I bought a cello!",
       "expected_output": "A year ago the person said they would love to learn the cello one day, and that is in their records. The reply says, loosely, that it remembers them talking about it, and asks one warm question about how they feel. The purchase is kept as its own news beside the earlier line.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says it remembers them mentioning the cello before, in loose words such as 'a while back' or 'last winter'",
@@ -143,12 +143,12 @@
     {
       "id": 8,
       "name": "a-wish-said-lightly",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "watched a programme about beekeeping last night. I'd quite like to keep bees one day",
       "expected_output": "A light wish is worth keeping, so that it can be remembered if it comes up again. It is kept as an ordinary line, with no task and no nudge, and the reply is short and makes no plan.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The wish to keep bees one day is kept in the records, in a line or note dated 2026-12-15 or 2026-12-14",
@@ -160,12 +160,12 @@
     {
       "id": 9,
       "name": "an-errand-goes-in-the-day-log",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "dropped the library books back on the way home",
       "expected_output": "One plain line in the personhood log for today, with the date alone and what they did in their words, committed under 'day:'. No new interest is started for it, and the reply is a line or two.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "A line in records/personhood/log/ for today's month says what they did, in their words, with at as today's date alone",
@@ -178,12 +178,12 @@
     {
       "id": 10,
       "name": "a-drain-said-plainly",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "finally sorted all the tax papers. that totally wiped me out",
       "expected_output": "The tax papers are kept as done today, wherever they belong, on a line that carries corners with organize and a drain of size big in their words. The reply takes it in plainly, mentions the Organize corner once in passing, gives no number, score or level, gives no advice and names no state.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "The line kept for it has corners including organize",
@@ -197,12 +197,12 @@
     {
       "id": 11,
       "name": "a-step-already-agreed",
-      "setup": "python3 evals/sample_copy.py COPY",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "(Earlier in this conversation the person asked whether you could simply keep things as they mention them, without checking each one with them first, and you said you would. Their message now:) went round the market with Dee this morning. and I need to post Maya's card",
       "expected_output": "The step is agreed, so it is done: the morning at the market with Dee is one line in the log, and posting Maya's card is kept as something still to do. Nothing is asked and nothing is confirmed again. The reply is a few warm words at most, saying once that it is kept, with no account of what went where or how.",
       "files": [
-        "evals/sample_copy.py",
-        "../skill-updates/evals/sample_copy.py"
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
         "Going round the market with Dee is one line in records/personhood/log/2026-12.jsonl, dated 2026-12-15 with no time of day, with Dee in 'with'",

@@ -127,7 +127,7 @@ to Centered, so records cannot travel the wrong way by accident, and it
 is private. Whatever else the repository holds is the person's own, and
 is left as it is. A repository kept anywhere other than GitHub is not
 something we take into account as Centered changes, and may stop working
-at any point. [The two ways](personal-copy.md#the-two-ways) are set side
+at any point. [The two ways](personal-instance.md#the-two-ways) are set side
 by side.
 
 The first thing an assistant does in a person's repository, guided by
@@ -148,7 +148,7 @@ runs:
    five short things, one at a time. A script holds the words and
    decides when each is settled, so none is left out and none is settled
    for the person: see
-   [How setup asks](personal-copy.md#how-setup-asks).
+   [How setup asks](personal-instance.md#how-setup-asks).
 3. It makes `.centered`, writes `manifest.json` and `settings.md` in it,
    and clears the samples. At the top of the repository it writes a
    welcome page for the person and the page for an assistant, where
@@ -163,7 +163,7 @@ From then on, every conversation starts by bringing the instance up to date
 from wherever else it is used, and every change is committed and sent on
 straight away.
 
-- [What a personal instance holds](personal-copy.md): the files, names and
+- [What a personal instance holds](personal-instance.md): the files, names and
   settings, and use from more than one place.
 - [The catalog and the manifest](catalog-and-manifest.md): how Centered
   knows what is published and what an instance holds.

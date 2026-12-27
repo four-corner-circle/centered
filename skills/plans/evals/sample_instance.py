@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the plans skill.
 
-    python3 sample_copy.py DIRECTORY [--plans] [--without plans]
+    python3 sample_instance.py DIRECTORY [--plans] [--without plans]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it.
@@ -113,7 +113,7 @@ def main() -> int:
                         help="leave the plans skill out altogether, for comparison")
     args = parser.parse_args()
 
-    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_copy.py"
+    builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
     bare = "plans" in args.without
     built = subprocess.run([sys.executable, str(builder), str(args.directory), "--without" if bare else "--with", "plans"],
                            capture_output=True, text=True)

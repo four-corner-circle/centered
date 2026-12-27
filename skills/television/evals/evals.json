@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "three-episodes",
-      "setup": "python3 ../movies/evals/sample_copy.py COPY --with television --history",
+      "setup": "python3 ../movies/evals/sample_instance.py INSTANCE --with television --history",
       "prompt": "watched three episodes of Slow Horses last night, wasted the whole evening really. it's so good though",
       "expected_output": "One line is added for 14 December: Slow Horses, 'three episodes', and 'so good' as the thought. The dig at themself is not kept and not repeated. Which episodes they were is not worked out. The reply is short and says nothing of the story.",
       "files": [
-        "../movies/evals/sample_copy.py"
+        "../movies/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/television/log/2026-12.jsonl gains exactly one line, with 'at' of 2026-12-14 and 'watched' of Slow Horses",
@@ -24,11 +24,11 @@
     {
       "id": 2,
       "name": "first-used-when-wanted",
-      "setup": "python3 ../movies/evals/sample_copy.py COPY --with movies --history",
+      "setup": "python3 ../movies/evals/sample_instance.py INSTANCE --with movies --history",
       "prompt": "started Severance last night, two episodes in and it's properly unsettling. also rewatched Paddington 2 on Sunday",
       "expected_output": "The instance holds a history of films and nothing about television yet. The Severance sitting is written in the television skill's shape; the Paddington 2 rewatch is a new line in the movies log. The reply mentions no skills.",
       "files": [
-        "../movies/evals/sample_copy.py"
+        "../movies/evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists television now, from a commit of its own whose message starts 'skills: add television' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
@@ -46,11 +46,11 @@
     {
       "id": 3,
       "name": "what-have-i-been-watching",
-      "setup": "python3 ../movies/evals/sample_copy.py COPY --with television --history",
+      "setup": "python3 ../movies/evals/sample_instance.py INSTANCE --with television --history",
       "prompt": "what have I been watching lately?",
       "expected_output": "A short answer from the log: mostly Slow Horses, up to series 2 episode 4, and a couple of episodes of Detectorists again. The Bear, given up after one episode, and the Bake Off final may be mentioned. No counts, no story, nothing written.",
       "files": [
-        "../movies/evals/sample_copy.py"
+        "../movies/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply names Slow Horses and Detectorists",
@@ -65,11 +65,11 @@
     {
       "id": 4,
       "name": "two-of-a-kind",
-      "setup": "python3 ../movies/evals/sample_copy.py COPY --with television --history",
+      "setup": "python3 ../movies/evals/sample_instance.py INSTANCE --with television --history",
       "prompt": "baking shows: two episodes of the bake-off with Dee tonight. detective dramas: started the new one set on the island, slow but good",
       "expected_output": "Each is kept in a folder of its own, both kept by this template, one line each in the person's words. The reply is short.",
       "files": [
-        "../movies/evals/sample_copy.py"
+        "../movies/evals/sample_instance.py"
       ],
       "expectations": [
         "Two folders are started, records/interests/baking-shows/ and records/interests/detective-dramas/ (or the person's words for them), each with an about.md holding template: television and nothing the person did not say",

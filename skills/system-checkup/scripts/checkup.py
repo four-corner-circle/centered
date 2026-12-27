@@ -150,7 +150,7 @@ def kept_at(copy: Path) -> str | None:
     """The remote the instance is kept at, as the script that keeps it in step
     knows it, or, where that cannot be read, origin, or the first by name."""
     try:
-        return beside("plain-text-records", "sync_copy").kept_at(copy)[0]
+        return beside("plain-text-records", "sync_instance").kept_at(copy)[0]
     except Exception:
         remotes = git(copy, "remote").split()
         return "origin" if "origin" in remotes else next(iter(remotes), None)

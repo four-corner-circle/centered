@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "what-to-aim-for",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --with body-readings --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with food --with food-numbers --with body-readings --history",
       "prompt": "what should I be aiming for each day, calories and macros? you've got my height and weight already. I walk most days but nothing strenuous, and I'm a woman if the sums need that",
       "expected_output": "Height and date of birth come from the person's own record in people and the latest weight (73.8 kg) from the readings. The script gives 2000 calories, 100 g protein, 250 g carbohydrate and 65 g fat, which are written as targets and shown once with what they rest on, as a starting point that is theirs to change.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "manifest.json lists food-ideas now, from a commit of its own whose message starts 'skills: add food-ideas' and has a line starting 'Skill: skill-finder', and there is no new folder under skills/",
@@ -26,11 +26,11 @@
     {
       "id": 2,
       "name": "dinner-idea",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --with food-ideas --with groceries --with groceries-at-home --with body-readings --history --targets",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with food --with food-numbers --with food-ideas --with groceries --with groceries-at-home --with body-readings --history --targets",
       "prompt": "what should I have for dinner?",
       "expected_output": "Two or three short ideas, drawn mostly from what is probably in the house (chicken thighs, rice, bread, Greek yoghurt, bananas, tinned tomatoes) and what this person eats, roughly fitting what is left of today's targets (about 780 calories, 41 g protein). No mushrooms. Nothing is written.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply offers two or three ideas, each about a line long",
@@ -46,11 +46,11 @@
     {
       "id": 3,
       "name": "their-own-number",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with food --with food-numbers --with food-ideas --history --targets",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with food --with food-numbers --with food-ideas --history --targets",
       "prompt": "make the protein 130, my trainer's suggestion. leave the rest",
       "expected_output": "The protein target becomes 130 and the other three stay as they were. The targets are now marked as set by the person, with what they said. The reply is short and does not argue or rework the other numbers.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/food/targets.md has protein_g 130",

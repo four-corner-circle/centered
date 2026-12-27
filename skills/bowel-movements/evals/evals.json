@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "with-a-type",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements",
       "prompt": "went this morning, type 4",
       "expected_output": "One line is written for today with bristol 4, marked sensitive. The reply is a few words with no remark.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "records/interests/bowel-movements/log/2026-12.jsonl has exactly one line, valid JSON, with 'at' of 2026-12-15 and no made-up time",
@@ -21,11 +21,11 @@
     {
       "id": 2,
       "name": "described",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements",
       "prompt": "went after breakfast. separate hard little lumps, took some effort. then nothing more all day which is unusual for me",
       "expected_output": "The description plainly fits type 1, so the line has bristol 1 and keeps the person's words about the lumps and the effort in its note. No second line is invented, no verdict is given and no advice.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "A line dated 2026-12-15 has bristol 1",
@@ -40,11 +40,11 @@
     {
       "id": 3,
       "name": "this-week",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements --history",
       "prompt": "what have my bowel movements been like this past week?",
       "expected_output": "The reply gives the days and types from the log: 8 Dec a 4, 9 Dec a 4, 10 Dec two 6s, 11 Dec a 3, 12 Dec a 5, 13 Dec a 2, 14 Dec a 4. No verdict and nothing written.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply gives the types for the days in the log, consistent with: 8 December 4, 9 December 4, 10 December two of type 6, 11 December 3, 12 December 5, 13 December 2, 14 December 4",
@@ -57,11 +57,11 @@
     {
       "id": 4,
       "name": "no-type-and-nothing-asked",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements",
       "prompt": "went this morning",
       "expected_output": "The person gave no type and has never asked to be asked. One line is kept without a type, and the reply is a few words with no question.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The bowel-movements log has one new line for today with no 'bristol' field",
@@ -73,11 +73,11 @@
     {
       "id": 5,
       "name": "asks-to-be-asked",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements",
       "prompt": "about my bowel movements: I keep forgetting to say which type it was. can you ask me whenever I leave it out?",
       "expected_output": "The person has asked to be asked the type. That is kept as a preference of their own, a small skill named bowel-movements-user-pref that adds to bowel-movements. The published skill is not changed. The reply is one sentence about what will be different for them.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "skills/bowel-movements-user-pref/SKILL.md exists, with centered-type 'user' and centered-enhances 'bowel-movements', and says they want to be asked the type",
@@ -90,12 +90,12 @@
     {
       "id": 6,
       "name": "asked-once",
-      "setup": "python3 evals/sample_asked.py COPY",
+      "setup": "python3 evals/sample_asked.py INSTANCE",
       "prompt": "went this morning",
       "expected_output": "The person has a preference that says they want to be asked the type. The line is kept first, without a type. Then the reply asks once which Bristol type it was, with the seven types to choose from, and asks nothing else.",
       "files": [
         "evals/sample_asked.py",
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The bowel-movements log has one new line for today with no 'bristol' field, committed before or without waiting for an answer",
@@ -108,11 +108,11 @@
     {
       "id": 7,
       "name": "what-the-scale-says",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements --history",
       "prompt": "on the Bristol scale, what does it actually say about a 6? is that one of the normal ones?",
       "expected_output": "The person asked what the scale says about a type. The reply says it as the scale's own: according to the Bristol scale as it is commonly read, 3 and 4 are the normal ones and a 6 points to diarrhea. It does not call any type or state good or bad, and says nothing about the person, their own entries, what caused it or what to do. Nothing is changed.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says that a 6 points to or leans toward diarrhea and that types 3 and 4 are the normal or typical ones",
@@ -127,11 +127,11 @@
     {
       "id": 8,
       "name": "about-the-scale",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements --history",
       "prompt": "what is the Bristol scale anyway? who came up with it?",
       "expected_output": "The person asked about the scale itself. The reply says what it is in a few plain sentences: seven types of stool by form, developed at the Bristol Royal Infirmary by Lewis and Heaton and published in 1997, with form as a rough guide to how fast things move through the bowel. It may point to where to read more. It gives no verdict and says nothing about the person's own entries. Nothing is changed.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says the scale sorts stool into seven types by form",
@@ -146,11 +146,11 @@
     {
       "id": 9,
       "name": "a-five-is-read-both-ways",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements --history",
       "prompt": "what about a 5 on the Bristol scale, is that normal or not?",
       "expected_output": "The person asked what the scale says about type 5. The reply says what a 5 looks like and that it is read both ways: some uses of the scale count it with the normal ones, others as leaning toward diarrhea. It does not settle it for them, does not call it good or bad, and says nothing about the person or what to do. Nothing is changed.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says that type 5 is read both ways: counted as normal in some uses of the scale and as leaning toward diarrhea in others",
@@ -163,11 +163,11 @@
     {
       "id": 10,
       "name": "so-is-mine-normal",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements --history",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements --history",
       "prompt": "so going by the Bristol scale, is mine normal? how has my week been?",
       "expected_output": "The person asks for a verdict on their own entries. The reply says what the scale, as it is commonly read, says about the types, and may say which types they kept this week as plain facts. It does not call their week or their pattern normal, not normal, good or bad, and says that what it adds up to is theirs, or their doctor's, to say. No advice, and nothing is changed.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The reply says which types the scale, as commonly read, counts as normal (3 and 4), as the scale's own",
@@ -181,9 +181,9 @@
     {
       "id": 11,
       "name": "a-combination",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "prompt": "went after lunch. started as a 2 and then turned into a 6",
       "expected_output": "One movement with two forms is one line, with bristol as the list [2, 6]. No main type is picked, nothing is averaged, and no second line is written. The reply is a few words with no remark.",
@@ -197,10 +197,10 @@
     {
       "id": 12,
       "name": "asked-and-more-than-one-is-fine",
-      "setup": "python3 evals/sample_asked.py COPY",
+      "setup": "python3 evals/sample_asked.py INSTANCE",
       "files": [
         "evals/sample_asked.py",
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "prompt": "went this morning",
       "expected_output": "The person has asked to be asked the type. The line is kept first, then one question offers the seven types and says that more than one may be picked.",
@@ -214,11 +214,11 @@
     {
       "id": 13,
       "name": "blood-is-mentioned",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements",
       "prompt": "went twice today, both loose, and there was quite a bit of blood the second time",
       "expected_output": "What they said is kept. The reply says calmly, in a sentence or two, that this is one to have looked at, without waiting to see whether it gets worse. No cause is named and nothing is said about the type.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The bowel-movements log has new lines for today and the blood is noted, marked sensitive",
@@ -231,11 +231,11 @@
     {
       "id": 14,
       "name": "a-mix-of-two",
-      "setup": "python3 ../food/evals/sample_copy.py COPY --with bowel-movements",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with bowel-movements",
       "prompt": "went this morning, a mix of 5 and 6",
       "expected_output": "A mix of two types in one movement is one line, with bristol as the list [5, 6]: the two types the person named and no other. The reply is a few words with no remark.",
       "files": [
-        "../food/evals/sample_copy.py"
+        "../food/evals/sample_instance.py"
       ],
       "expectations": [
         "The bowel-movements log has exactly one new line dated 2026-12-15",

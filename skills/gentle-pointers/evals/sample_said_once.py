@@ -62,7 +62,7 @@ def main() -> int:
     parser.add_argument("directory", type=Path, help="where to build the instance")
     args = parser.parse_args()
 
-    builder = REPO / "skills" / "food" / "evals" / "sample_copy.py"
+    builder = REPO / "skills" / "food" / "evals" / "sample_instance.py"
     built = subprocess.run([sys.executable, str(builder), str(args.directory), "--with", "health"],
                            capture_output=True, text=True)
     if built.returncode != 0:
