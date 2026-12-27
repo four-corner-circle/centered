@@ -557,6 +557,12 @@ def keeping_in_step(world: World, kept: Path, first: Path) -> None:
            and pulled.get("other_branch") == "main",
            f"a second place: it did not bring in what the first sent to main: {pulled}")
     expect(world.git(second, "rev-parse", "HEAD", ok=False) == two, "a second place: it is not where main is")
+    accented = "records/interests/gardening/plants/n\xe9n\xfaphar.md"
+    world.write(first, accented, "---\nname: N\xe9n\xfaphar\n---\n", "gardening: a water lily")
+    world.sync(first, "push")
+    pulled = world.sync(second, "pull")
+    expect(pulled.get("records_changed") == 1 and (second / accented).is_file(),
+           f"a second place: a record whose file name has an accent is not counted among what came in: {pulled}")
 
     # Both have saved since they last met.
     world.save(first, "moss", "Moss")
@@ -2820,6 +2826,34 @@ def every_record_saved(world: World) -> None:
            and set(under) <= {fault["path"] for fault in found.get("uncommitted", [])},
            f"records a rule leaves out: git does not take them once the instance says so: {code} {said} {again} "
            f"{found.get('ignored-records')} {err[:120]}")
+
+    # What Centered keeps beside the records, in an instance whose .gitignore speaks of the records alone. A skill of
+    # the person's own may leave a file out.
+    kept, place = a_copy(world, "beside-the-records", None)
+    page = place / ".gitignore"
+    now = page.read_text(encoding="utf-8")
+    first = now.index("!/catalogs/")
+    before = "# Git saves every record, whatever a rule anywhere else leaves out.\n" + now[now.index("!/records/"):first]
+    page.write_text(f"# Theirs\n{before}*.key\n", encoding="utf-8")
+    world.git(place, "commit", "-q", "-am", "As an older release left it")
+    (place.parent / ".gitignore").write_text("reports/\noutbox/\ndrafts/\n", encoding="utf-8")
+    beside, own = ["outbox/a-wish.md", "reports/usage/2026-11.json"], "skills/moss-user/drafts/one.md"
+    put(place, *beside, own)
+    listed = {(fault["path"], fault.get("line"), *fault.get("files", [])) for fault in
+              faults(place).get("ignored-records", [])}
+    expect(listed == {("../.gitignore", 1, beside[1]), ("../.gitignore", 2, beside[0])},
+           f"what is kept beside the records and a rule leaves out: the checkup does not list it: {sorted(listed)}")
+    code, said, err = world.run(SETUP, place, "let-through")
+    again = world.run(SETUP, place, "let-through")[1]
+    found = faults(place)
+    expect(code == 0 and said == {"wrote": [".gitignore"]} and again == {"wrote": []} and "ignored-records" not in found
+           and page.read_text(encoding="utf-8") == f"# Theirs\n{now}*.key\n",
+           f"what is kept beside the records and a rule leaves out: the instance's own rules do not let it through, or "
+           f"more was changed: {code} {said} {again} {found.get('ignored-records')} {err[:120]}")
+    world.git(place, "add", "--", *beside)
+    world.git(place, "add", "--", own, ok=False)
+    expect(world.git(place, "diff", "--cached", "--name-only", "--relative").splitlines() == beside,
+           "what is kept beside the records and a rule left out: git does not take it, or takes a skill's own file")
 
     # What the instance's own rules cannot bring back in: a rule beside the records, and a repository among them,
     # with something committed in it or nothing yet.

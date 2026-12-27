@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.39.1"
+  version: "0.39.2"
   centered-type: core
 ---
 
@@ -283,8 +283,9 @@ and writes in it:
   from, in place of a choice about them, with the plugin and with a
   clone.
 - Their own record in people (`to_me: [myself]`), if they gave a name.
-- `.gitignore`: a few lines for git, so that it saves every record,
-  whatever a rule of theirs, or one for their whole computer, leaves out.
+- `.gitignore`: a few lines for git, so that it saves every record, and
+  what is in `catalogs/`, `outbox/`, `reports/` and `set-aside/`, whatever
+  a rule of theirs, or one for their whole computer, leaves out.
 
 Where git was told to leave that folder itself out, by a rule of theirs
 such as `.*`, it adds two lines that let it through at the end of the
@@ -322,7 +323,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.39.1
+Skill: centered-setup 0.39.2
 
 <their full name>, assisted by <your name>
 ```

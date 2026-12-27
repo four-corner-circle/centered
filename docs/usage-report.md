@@ -15,8 +15,8 @@ yes, so that you can decide. The one below is invented.
     {"name": "everyday-capture", "type": "core", "version": "0.6.2"},
     {"name": "first-circle", "type": "method", "version": "0.4.1"},
     {"name": "people", "type": "core", "version": "1.6.1"},
-    {"name": "plain-text-records", "type": "core", "version": "2.5.2"},
-    {"name": "system-checkup", "type": "core", "version": "0.32.1"},
+    {"name": "plain-text-records", "type": "core", "version": "2.5.3"},
+    {"name": "system-checkup", "type": "core", "version": "0.32.2"},
     {"name": "tasks", "type": "interest", "version": "0.4.1"}
   ],
   "used": [

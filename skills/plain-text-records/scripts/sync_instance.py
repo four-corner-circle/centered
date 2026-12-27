@@ -1003,7 +1003,7 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
                       check=False, timeout=120).returncode == 0
         shallow = text(git(copy, "rev-parse", "--is-shallow-repository", check=False)) == "true"
     if strangers():
-        there = text(git(copy.parent, "ls-tree", "--name-only", upstream)).splitlines()  # at the repository's top
+        there = entries(git(copy.parent, "ls-tree", "--name-only", "-z", upstream))  # at the repository's top
         if not there or any(name not in NEW_REPOSITORY for name in there):
             if shallow and not fetched:
                 # Where the rest was fetched and the two still never met, the
@@ -1127,7 +1127,7 @@ def left_under_way(copy: Path) -> None:
 
 def brought_in(copy: Path, before: str, after: str) -> dict:
     """What changed between two commits, by kind."""
-    paths = [p for p in text(git(copy, "diff", "--name-only", before, after)).splitlines() if p]
+    paths = entries(git(copy, "diff", "--name-only", "-z", before, after))
     # Git names each file from the top of the repository: what is the instance's is told by its path from the instance.
     inner = [p[len(copy.name) + 1:] for p in paths if p.startswith(f"{copy.name}/")]
     skills = sorted({Path(p).parts[1] for p in inner if p.startswith("skills/") and len(Path(p).parts) > 2})
