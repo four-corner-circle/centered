@@ -285,6 +285,17 @@ group.
    meaning, so step 1 is still done by a person, every time.
    [`arriving.yml`](../.github/workflows/arriving.yml) runs it, and
    [`check_issue.py`](../scripts/check_issue.py) is the check.
+
+   **The files of a pull request are looked through as well**, for the
+   same three things, each time something is pushed to it. Every commit
+   is read, because what was pushed once stays in the history. Nothing
+   is held back or refused: the same label goes on, and the run of
+   [`personal-files-label.yml`](../.github/workflows/personal-files-label.yml)
+   names the file and what it seems to hold, never what it says. What is
+   on `main` already is passed by, and so is an address or a phone
+   number that is kept for examples. A maintainer reads the file. If it
+   is invented, they take the label off, and a later push may put it
+   back. If it is real, step 2 says what happens to the branch.
 1. **Check every new issue and pull request for leaks first.** Before
    it is answered, labelled or acted on, whoever filed it. Look for what
    an instance looks for before sending: names, contact details and numbers,
@@ -407,7 +418,7 @@ private in a post is taken down as step 2 says.
 | Label | Means |
 |---|---|
 | `new` | Nobody here has considered it yet. Put on each issue and pull request that arrives from someone else, and on everything sent from an instance. Take it off when the thinking about that one thing begins, not when it is first read, and usually one at a time |
-| `may hold private details` | The arrival check held its text back. Read it before anything else |
+| `may hold private details` | The arrival check held its text back, or a file of the pull request seems to hold a private detail. Read it before anything else |
 | `fault`, `idea` | What kind of thing it is, from its headings |
 | `from-a-copy` | It was written in someone's instance and sent through their outbox. Put on when it ends the way an outbox item ends |
 | `core`, `method`, `interest`, `shared` | The kind of skill it is about. More than one may apply |
