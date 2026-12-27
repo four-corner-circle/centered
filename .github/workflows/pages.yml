@@ -5,8 +5,8 @@
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
 #
-# Builds the GitHub Pages site from the front page, docs/ and LICENSE.md
-# on every push to main, and publishes it. See scripts/build_pages.py.
+# Builds the GitHub Pages site from docs/, whose index.md is the front page, and
+# LICENSE.md on every push to main, and publishes it. See scripts/build_pages.py.
 # The HTML is built here each time and never committed. It reads only
 # this repository's own pages from main. It does nothing while the
 # repository is private, since Pages is switched on when it goes public.

@@ -16,6 +16,10 @@ assistant in it, is a cognitive prosthetic for executive function, which
 you design, fit and refit for yourself. Centered was built by a person with
 AuDHD, developed through that lens, and shared so anyone can use it.
 
+If you would like to use Centered, begin at
+[centered.fourcornercircle.com](https://centered.fourcornercircle.com).
+This page goes further into how it is set up and what it needs.
+
 Centered is in pre-release: things may change, [the terms](docs/at-your-own-risk.md)
 are a first draft, and it is meant for adults deciding for themselves.
 

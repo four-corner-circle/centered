@@ -14,16 +14,19 @@
     uv run scripts/build_pages.py [--out _site] [--fonts]
     uv run scripts/build_pages.py --source ../another --repo ADDRESS --name NAME --description SENTENCE
 
-The site is the front page (README.md), the pages in docs/ and
-LICENSE.md, each turned into one HTML page with the same plain look,
-light or dark as the reader's device prefers. Nothing is kept in the
+The site is the pages in docs/ and LICENSE.md, each turned into one HTML
+page with the same plain look, light or dark as the reader's device
+prefers. docs/index.md is the front page, for the people who use what
+the repository holds. README.md is for whoever looks at the repository
+itself and stays on GitHub, except that it is the front page where there
+is no docs/index.md. Nothing is kept in the
 repository for it but the Markdown, the logo and this script: the HTML
 is built each time and never committed.
 
 The 4C² logo in docs/images/ is copied into the site. Its mark stands in
 the name at the top of every page, between 4C² and the rest, black on a
 light page and white on a dark one, and its icons are the site's own. A page shows no HTML written into it: a <picture>
-block, such as the logo at the top of README.md, is left out, since the
+block, such as the logo at the top of a README.md, is left out, since the
 header carries the logo, and any other HTML is shown as text.
 
 A link to another of those pages goes to its HTML page. A link to any
@@ -36,9 +39,8 @@ from the site, so a reader's browser asks no one else for them. Without
 it, or if fetching fails, the page uses the reader's own system fonts.
 
 --source builds the site of another repository with the same look, as
-the plugin for Obsidian builds its own. That repository's README.md is
-the front page, with its LICENSE.md and the pages in its docs/ where it
-has them. --repo, --name and --description say whose site it is, and
+the plugin for Obsidian builds its own, from that repository's front
+page, its LICENSE.md and the pages in its docs/ where it has them. --repo, --name and --description say whose site it is, and
 have to be given with it. Each --nav NAME=TARGET adds an entry to its
 menu: a page of the site, or a full address. The logo is still the one
 kept here, and Centered's own menu is left out. A page with no title of
@@ -80,9 +82,9 @@ FONT_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Ge
 
 NAV = (
     ("Get started", "index.html#get-started"),
-    ("How to help", "docs/how-to-help.html"),
     ("The method", "docs/the-method.html"),
-    ("How it works", "docs/how-centered-works.html"),
+    ("Privacy", "docs/privacy.html"),
+    ("How to help", "docs/how-to-help.html"),
 )
 
 STYLE = """
@@ -150,11 +152,12 @@ class Site:
 
 def published(site: Site) -> dict[str, str]:
     """Each Markdown page that becomes a page of the site, and where it goes."""
-    pages = {"README.md": "index.html"}
+    front = "docs/index.md" if (site.source / "docs/index.md").is_file() else "README.md"
+    pages = {front: "index.html"}
     if (site.source / "LICENSE.md").is_file():
         pages["LICENSE.md"] = "LICENSE.html"
     for page in sorted((site.source / "docs").glob("*.md")):
-        pages[f"docs/{page.name}"] = f"docs/{page.stem}.html"
+        pages.setdefault(f"docs/{page.name}", f"docs/{page.stem}.html")
     return pages
 
 
@@ -210,7 +213,7 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool, site
         f'{" aria-current=page" if target.split("#")[0] == here and "#" not in target else ""}>{html.escape(entry)}</a>'
         for entry, target in site.nav
     ) + f'<a href="{html.escape(site.repo)}">GitHub</a>'
-    page_title = site.name if source == "README.md" else f"{title} · {site.name}"
+    page_title = site.name if here == "index.html" else f"{title} · {site.name}"
     font_link = f'<link rel="stylesheet" href="{relative(here, "fonts/fonts.css")}">' if fonts else ""
     icons = "\n".join(
         f'<link rel="icon" type="image/png" sizes="{size}x{size}" '

@@ -1,0 +1,131 @@
+# 4C² Centered
+
+You talk to an AI assistant the way you would jot a note. It remembers
+your tasks, people, plans and interests, privately, in files that stay
+yours. You don't have to hold it all in your head.
+
+Centered is executive-function support for neurodivergent people. It was
+built by a person with AuDHD and shared so that anyone can use it.
+
+## What it is like
+
+You say what is on your mind, and your assistant keeps track:
+
+> "I had coffee with Maya. She's starting a new job in March."
+>
+> "I need to call the dentist, but not today."
+>
+> "What was I in the middle of?"
+
+There is no form to fill in, no app to keep tidy and nothing to learn
+first.
+
+- **It is never work.** You talk, and it does the filing.
+- **There is no shame or guilt.** No streaks, no scores, no overdue
+  warnings. At most there is a gentle nudge.
+- **It follows you.** It learns your words and what you can manage today,
+  and meets you there.
+- **It affirms who you are.** How your mind works, who you are and who
+  you love are never treated as something to fix.
+
+## What you can say
+
+| When you want to | Say something like |
+|---|---|
+| Keep something | "Remember that Dee can't eat nuts." |
+| Find your place again | "Where was I?" |
+| Start the day | "First Circle" |
+| Stop and come back to center | "Can we circle up?" |
+| Close the day | "Last Circle" |
+| Have something done your way | "From now on, keep my lists short." |
+| Take something out | "Don't keep that." |
+
+Your own words work as well as these. Nothing is ever due, late or
+missed.
+
+## Get started
+
+You need three things:
+
+- An AI assistant app that can install plugins and run commands in a
+  folder. One that can may need a paid plan.
+- A free GitHub account. Your assistant makes a private place there for
+  your records, or shows you how.
+- git and Python on your computer. Many computers have both already, and
+  your assistant can check for you.
+
+Then there are three steps:
+
+1. **Add the plugin to your assistant's app.** It is published from
+   `four-corner-circle/centered` on GitHub. In Claude Code, for example,
+   type these two lines:
+
+   ```
+   /plugin marketplace add four-corner-circle/centered
+   /plugin install centered@four-corner-circle
+   ```
+
+   Other apps that take plugins have their own way, and your assistant
+   can tell you how in yours. If your app has auto-update for plugins,
+   turn it on.
+2. **Open an empty folder with your assistant.**
+3. **Say "Set me up."**
+
+Your assistant tells you what you are accepting, then asks five short
+things, one at a time, such as what to call you and what to call it. You
+can change every answer later, just by saying so.
+
+**Just looking?** Say "just let me try it" in place of "Set me up". You
+get a set of invented records to explore, and nothing you say is kept.
+
+[The full steps](../README.md#get-started) are on GitHub, with what works
+in which app and how to use Centered without the plugin.
+
+## Your things stay yours
+
+What you tell Centered is kept as plain text, in a private repository of
+your own on GitHub. You can read it without Centered, take it to another
+assistant, or delete it.
+
+Nothing is shared unless you ask. What you say to your assistant is still
+handled by the company that provides it, under its own terms.
+[The privacy policy](privacy.md) says what is kept, where, and every way
+anything can leave.
+
+## Before you begin
+
+Centered is in pre-release, so things may change. It is meant for adults
+deciding for themselves. Your assistant is an AI, not a doctor, a lawyer
+or any other professional, and it can be wrong.
+[The terms](at-your-own-risk.md) say the rest.
+
+## The method behind it
+
+Centered is how you put The 4C² Method into practice. 4C² is said
+"four-see-squared". Your time and attention go into four corners:
+Organize, Build, Craft and Recover. The method keeps them in balance,
+with Recover level with the rest, because your energy rises from balance
+and never from pushing harder.
+
+[The 4C² Method](the-method.md) explains it in a few minutes.
+
+## Find out more
+
+- [Get help](../SUPPORT.md), or
+  [ask a question](https://github.com/four-corner-circle/centered/discussions).
+- [How to help](how-to-help.md) make Centered better. You do not have to
+  be a developer.
+- [Accessibility](../ACCESSIBILITY.md): what has been tried with assistive
+  tools, and how to tell us about a barrier.
+- [The timeline](https://github.com/orgs/four-corner-circle/projects/1):
+  where Centered is, and where it is going.
+- [4C² Centered for Obsidian](https://obsidian-centered.fourcornercircle.com),
+  if you already use Obsidian.
+- [How Centered works](how-centered-works.md): the whole design, for
+  anyone who wants the details.
+
+---
+
+© 2026 4C². This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](../LICENSE.md).
