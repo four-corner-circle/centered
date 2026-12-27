@@ -16,7 +16,7 @@ yes, so that you can decide. The one below is invented.
     {"name": "first-circle", "type": "method", "version": "0.4.0"},
     {"name": "people", "type": "core", "version": "1.6.1"},
     {"name": "plain-text-records", "type": "core", "version": "2.4.1"},
-    {"name": "system-checkup", "type": "core", "version": "0.31.4"},
+    {"name": "system-checkup", "type": "core", "version": "0.32.0"},
     {"name": "tasks", "type": "interest", "version": "0.4.1"}
   ],
   "used": [
