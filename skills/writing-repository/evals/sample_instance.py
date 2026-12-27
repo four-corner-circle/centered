@@ -21,8 +21,10 @@ DIRECTORY-writing.git, which stands in for the private place it is sent to.
 It has one page of theirs that the records know nothing of.
 
     --moved      their poems are kept there already: the words of the kiln are
-                 in poems/the-kiln.md, and the records name the repository,
-                 with the person's word that it is private
+                 in poems/the-kiln.md and no longer at the top of the repository
+                 their records are in, the records name the writing repository,
+                 with the person's word that it is private, and their
+                 preference says that their poems are kept there
     --done       with that, the kiln is done, and has no notes left
     --site       with their poems kept there, a site is made from them, and the
                  records have its address
@@ -44,19 +46,34 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
 BUILDER = SKILLS / "writing" / "evals" / "sample_instance.py"
+MAKER = "skills/skill-maker/scripts/new_skill.py"
 NAMES = "Rowan E. Hale, assisted by EF"
 WREN = "---\ntitle: The wren by the bins\n---\n\nIt is a very small bird to be that angry.\n"
 ABOUT = "---\nname: Poems\ntemplate: writing\nrepository: {kept}\nprivacy: attested\n{more}---\n"
 SITE = "site: https://poems.example.invalid\n"
 PAGE = "---\nname: the kiln\nstate: {state}\nwords: poems/the-kiln.md\n{more}---\n{notes}"
 NOTES = "\n## Notes, not part of the piece\n\nit should end with the rain\n"
-FILE = "---\ntitle: the kiln\n{more}---\n{words}"
+FILE = "---\ntitle: the kiln\n{more}---\n\n{words}"
+PREF = """---
+name: writing-user-pref
+description: How this person wants their writing kept. Read with writing, always.
+metadata:
+  version: "0.1.0"
+  centered-type: user
+  centered-enhances: writing
+---
+
+# How they want their writing kept
+
+- My poems live in my writing repo.
+"""
 
 
 def commit(folder: Path, said: str, date: str) -> None:
@@ -101,17 +118,23 @@ def main() -> int:
         commit(writing, "the wren", "2026-12-08T19:00:00-05:00")
         if args.moved:
             poems = copy / "records" / "interests" / "poems"
-            words = (poems / "pieces" / "the-kiln.md").read_text(encoding="utf-8")
-            words = re.sub(r"\A---\n.*?\n---\n", "", words, flags=re.DOTALL).split("\n## Notes")[0]
+            words = (top / "Writing" / "Poems" / "the kiln.md").read_text(encoding="utf-8")
             (writing / "poems").mkdir()
             (writing / "poems" / "the-kiln.md").write_text(
                 FILE.format(words=words, more="date: 2026-12-13\npublish: true\n" if args.published else ""),
                 encoding="utf-8")
             commit(writing, f"poems: the kiln, moved here\n\n{NAMES}", "2026-12-12T18:00:00-05:00")
+            shutil.rmtree(top / "Writing" / "Poems")
             (poems / "about.md").write_text(ABOUT.format(kept=kept, more=SITE if args.site else ""), encoding="utf-8")
             (poems / "pieces" / "the-kiln.md").write_text(
                 PAGE.format(state="done" if args.done else "started", notes="" if args.done else NOTES,
                             more="published: 2026-12-13\n" if args.published else ""), encoding="utf-8")
+            pref = copy / "skills" / "writing-user-pref"
+            pref.mkdir(parents=True)
+            (pref / "SKILL.md").write_text(PREF, encoding="utf-8")
+            maker = top.with_name(f"{top.name}-plugin") / MAKER
+            subprocess.run([sys.executable, str(maker), "register", "writing-user-pref"], cwd=copy, check=True,
+                           capture_output=True, text=True)
             versions = [re.search(r'version: "([^"]+)"', (SKILLS / name / "SKILL.md").read_text(encoding="utf-8"))
                         for name in ("writing-repository", "writing")]
             commit(copy, "poems: keep the words in the writing repository\n\n"
