@@ -75,7 +75,7 @@ Inside `.centered`:
 | `set-aside/` | Present only when something of the person's own that is not a record, such as a skill of theirs or a note beside the instance, was changed in two places before they were brought together: one plain file for each, showing what the other place had. A file leaves once the person has said which is right. | `plain-text-records`, as it brings two places together. |
 | `outbox/` | Present only while something is queued for the people who make Centered: a fault in a skill, an idea, a comment, or a change the person made to a published skill. One plain file for each, holding exactly what will be posted and nothing from their records. A file is here only once the person has seen it and said yes, and leaves when it is posted. Drafts are in `reports/drafts/`, what went is in `reports/sent/` with where it is, and what they decided against is in `reports/not-sent/`. [`issues.md`](issues.md) has the whole path. | The `outbox` skill, and `skill-updates` for an offered change. |
 | `reports/updates/` | Present only for a person who has offered something to Centered, between a scheduled checkup and the next conversation: what the updates changed and what became of their offers, told once and then removed. | The `system-checkup` and `skill-updates` skills. |
-| `reports/improvement/` | Improvement reports, if the person agreed to send them: one plain file for each, holding exactly what was or would be sent. [`usage-report.md`](usage-report.md) shows an invented one. | The `improvement-reports` skill. |
+| `reports/improvement/` | Usage reports, if the person said yes to them: one plain file for each month, holding exactly what was sent. [`usage-report.md`](usage-report.md) shows an invented one. | The `improvement-reports` skill. |
 | `AGENTS-user.md` | Retired. An instance set up long ago may still have it: the checkup moves each line to a preference beside the skill it is about (`plain-text-records-user-pref` for how the person wants to be worked with in general), and removes it. | The checkup, once. |
 
 Every script finds the instance from anywhere in the repository, and names
@@ -173,8 +173,8 @@ names each skill that shaped the change. Some platforms have an assistant
 add lines of their own to every commit; those come after the names line,
 and never in place of either. A commit that lacks a `Skill:` line is left
 as it is, since history is never rewritten. A checkup counts such commits
-and says nothing, and an improvement report, if the person agreed to
-them, gives the count and nothing else.
+and says nothing, and a usage report, if the person said yes to them,
+gives the count and nothing else.
 
 `records/personhood/questions/` holds the few things only the person can
 settle, such as which of two recorded dates is right. A checkup keeps them
@@ -228,7 +228,7 @@ between its parts.
 
 | Setting | Values | Meaning |
 |---|---|---|
-| `telemetry` | `on`, `off` | Whether improvement reports may be made for the people who make Centered: which skills were used, what checkups put right, and what changed in the platform. Nothing from the records is in one. It is `off` unless the person turns it on. |
+| `telemetry` | `on`, `off` | Whether a usage report goes to the people who make Centered each month: which skills were used, and what checkups put right. Nothing from the records is in one. It is `off` unless the person turns it on. |
 | `time_zone` | A time zone's name, such as `Europe/London` | Optional. Where the person's days are, so dates and times come out right on a machine whose clock is set to another zone, such as a cloud session. Centered keeps it without asking once it is plain, and it follows them when they move or travel. Empty: the machine's own clock. |
 | `privacy` | `checked`, `attested`, `local` | Not a choice. How it was established that the instance is private: GitHub reports its repository private, the person has said that it is, or it is kept nowhere but this machine. Setup begins only with one of the first two. Centered writes it, and looks again whenever where the instance is kept changes. See [Where the records are kept](#where-the-records-are-kept). |
 | `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop. Absent where no platform could. |

@@ -23,7 +23,8 @@
   "network": {
     "hosts": [
       "github.com",
-      "api.github.com"
+      "api.github.com",
+      "fourcornercircle.com"
     ]
   }
 }

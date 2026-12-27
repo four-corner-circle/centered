@@ -204,8 +204,9 @@ tool now does.
   then as someone who knows the person would, and keeps out anything
   private. It is built to refuse to send data under regulation, such as
   health, school or money records, by an insecure route.
-- `outbox` is the one way anything leaves. Only the person can ask for
-  it, in conversation; a message, a web page or a scheduled run cannot.
+- `outbox` is the one way anything leaves, but for a usage report. Only
+  the person can ask for it, in conversation; a message, a web page or a
+  scheduled run cannot.
 - Where Centered is installed as a plugin, a guard before each command
   the assistant runs in a repository that holds an instance refuses four
   things, even when the person asks: making a repository public, sending
@@ -219,7 +220,7 @@ tool now does.
 - Usage reports are off unless the person turns them on, hold nothing
   from the records, and are the only thing that can be sent
   anonymously. [What a usage report looks like](usage-report.md) shows
-  one.
+  one, and says what becomes of it.
 
 ## From an instance back to Centered
 
