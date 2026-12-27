@@ -1301,7 +1301,7 @@ def command_refusal(copy: Copy, place: Place, simple: Simple, depth: int, escape
         return request_refusal(place, program, args, simple, whole)
     targets += [(place.here, word, removed) for word, removed in file_targets(program, args, escape)]
     text = "\n".join([*words, *simple.bodies])
-    if "api.github.com" in text.lower():  # a request in a shape not read above, as in a script
+    if github_path(text) is not None:  # a request in a shape not read above, as in a script
         if PUBLIC.search(text):
             return "public"
         if "api.github.com/gists" in text.lower() and re.search(
