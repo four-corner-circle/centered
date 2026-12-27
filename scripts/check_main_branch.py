@@ -254,6 +254,18 @@ class World:
                         HOME=str(base), PYTHONDONTWRITEBYTECODE="1",
                         PATH=f"{tools}{os.pathsep}{self.env.get('PATH', '')}")
 
+    def turned_away(self, at: str, said: str) -> None:
+        """From now on, git stops at one of its commands with these words. Said nothing, it is git again."""
+        stand_in_for_git, words = self.base / "bin" / "git", self.base / "what-git-says"
+        stand_in_for_git.unlink(missing_ok=True)
+        if not said:
+            return
+        words.write_text(said, encoding="utf-8")
+        stand_in_for_git.write_text(
+            f"#!/bin/sh\nif [ \"$1\" = {at} ]; then cat {shlex.quote(str(words))} >&2; exit 128; fi\n"
+            f"exec {shlex.quote(shutil.which('git', path=os.environ.get('PATH')))} \"$@\"\n", encoding="utf-8")
+        stand_in_for_git.chmod(0o755)
+
     @staticmethod
     def here(folder: Path) -> Path:
         """Where a command is run for a place: in the instance's own folder, as an
@@ -3017,16 +3029,7 @@ def may_not_send(world: World) -> None:
     """A place that may bring things in and send nothing says so before anything is saved, and why."""
     kept, first = a_copy(world, "may-not-send", None)
     world.git(first, "config", "--local", "--unset", "centered.sends", ok=False)
-    real = shutil.which("git", path=os.environ.get("PATH"))
-    stand_in_for_git, words = world.base / "bin" / "git", world.base / "what-git-says"
     before = world.branches(kept)
-
-    def turned_away(at: str, said: str) -> None:
-        words.write_text(said, encoding="utf-8")
-        stand_in_for_git.write_text(f"#!/bin/sh\nif [ \"$1\" = {at} ]; then cat {shlex.quote(str(words))} >&2; exit 128; fi\n"
-                                    f"exec {shlex.quote(real)} \"$@\"\n", encoding="utf-8")
-        stand_in_for_git.chmod(0o755)
-
     there = "fatal: unable to access 'https://github.com/made_up/my-harbor.git/': "
     for why, said in (("blocked", f"{there}The requested URL returned error: 403\n"),
                       ("blocked", f"{there}CONNECT tunnel failed, response 403\n"),
@@ -3035,30 +3038,52 @@ def may_not_send(world: World) -> None:
                       ("sign_in", "fatal: could not read Username for 'https://github.com': terminal prompts disabled\n"),
                       ("refused", "remote: Permission to made_up/my-harbor.git denied to rowan-hale.\n"
                                   f"{there}The requested URL returned error: 403\n")):
-        turned_away("push", said)
+        world.turned_away("push", said)
         pulled = world.sync(first, "pull")
         expect(pulled == {"branch": "main", "can_send": False, "why": why},
                f"a place that may not send ({why}): a pull does not say so before anything is saved: {pulled}")
-        turned_away("fetch", said)
+        world.turned_away("fetch", said)
         pulled = world.sync(first, "pull")
         expect(pulled == {"branch": "main", "reached": False, "why": why},
                f"a place that may not reach where the instance is kept ({why}): it does not say why: {pulled}")
-    turned_away("push", f"{there}Could not resolve host: github.com\n")
+    world.turned_away("push", f"{there}Could not resolve host: github.com\n")
     pulled = world.sync(first, "pull")
     expect(pulled == {"branch": "main"}, f"a send that failed for a reason git's words do not tell: more is said: {pulled}")
     world.save(first, "clover", "Clover")
-    turned_away("push", f"{there}The requested URL returned error: 403\n")
+    world.turned_away("push", f"{there}The requested URL returned error: 403\n")
     sent = world.sync(first, "push")
     expect(sent == {"branch": "main", "pushed": False, "why": "blocked", "waiting_to_push": 1},
            f"a place that may not send: a push does not say why: {sent}")
     expect(world.branches(kept) == before, "a place that may not send: something was sent to find that out")
-    stand_in_for_git.unlink()
+    world.turned_away("push", "")
     expect(world.sync(first, "push") == {"branch": "main", "pushed": True},
            "a place that may send again: what was waiting was not sent")
-    turned_away("push", f"{there}The requested URL returned error: 403\n")
+    world.turned_away("push", f"{there}The requested URL returned error: 403\n")
     pulled = world.sync(first, "pull")
     expect(pulled == {"branch": "main"}, f"a place that has sent before is asked again whether it can: {pulled}")
-    stand_in_for_git.unlink()
+    world.turned_away("push", "")
+
+    # Setup asks before its first question, in a repository that is new and holds nothing yet, or already holds something.
+    for name in ("new", "with-a-page"):
+        there_too = world.kept("github", f"to-set-up-{name}")
+        folder = world.place(f"to-set-up-{name}", there_too, None)
+        if name != "new":
+            (folder.parent / "a-page.md").write_text("# A page\n", encoding="utf-8")
+            world.git(folder, "add", "-A")
+            world.git(folder, "commit", "-q", "-m", "A page of their own")
+        before = world.branches(there_too)
+        world.turned_away("push", "")
+        code, found, err = world.run(SETUP, folder, "look")
+        expect(code == 0 and found.get("set_up") is False and "cannot_send" not in found,
+               f"{name}, a place that may send: setup's look says otherwise, or failed: {found} {err[:120]}")
+        for word, said in (("blocked", "The requested URL returned error: 403"), (None, "Could not resolve host: github.com")):
+            world.turned_away("push", f"{there}{said}\n")
+            code, found, err = world.run(SETUP, folder, "look")
+            expect(code == 0 and found.get("cannot_send") == word,
+                   f"{name}, git said {said!r}: setup's look has cannot_send {found.get('cannot_send')!r} {err[:120]}")
+        expect(world.branches(there_too) == before and not folder.exists(),
+               f"{name}: setup's look sent something or wrote something here")
+    world.turned_away("push", "")
 
 
 def not_sent(world: World, plain: Path) -> None:
