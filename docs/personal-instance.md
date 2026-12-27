@@ -1,6 +1,6 @@
 # What a personal instance holds
 
-Everything Centered keeps for a person is stored in a private git
+Everything 4C² Centered keeps for a person is stored in a private git
 repository of their own, kept on GitHub. Some of it is hidden: their
 instance of Centered is one folder, `.centered`, at the top of that
 repository, with their records in it. Some of it can be seen: what they
@@ -446,6 +446,6 @@ plugin and nothing does for a folder:
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

@@ -22,7 +22,7 @@ What is tried:
 
 - each kind of private detail is found and counted: an email address, a
   long number and a street address;
-- what only looks like one is passed: Four-Corner Circle's own address, a
+- what only looks like one is passed: 4C²'s own address, a
   date, and the id of an offered skill;
 - the SSH address of a git remote is not taken for an email address, as
   a host gives it for a clone or written after ssh://; while a mailbox
@@ -91,7 +91,7 @@ TEXTS = (
     # What only looks like one is passed.
     ("ordinary words", "In summer the list sorts wrong.", {}),
     ("no text at all", None, {}),
-    ("Four-Corner Circle's own address", "Ask at hello@fourcornercircle.com.", {}),
+    ("4C²'s own address", "Ask at hello@fourcornercircle.com.", {}),
     ("a date", "On 2026-12-15 it stopped.", {}),
     ("the id of an offered skill", "The offer is sha256:" + "ab12" * 16 + ".", {}),
     # The SSH address of a git remote is not an email address.

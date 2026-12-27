@@ -1,4 +1,4 @@
-# Before you use Centered: the terms
+# Before you use 4C² Centered: the terms
 
 These are the terms for using Centered. Please read them once. Your
 assistant goes over the short version with you when you set up your
@@ -8,7 +8,7 @@ Centered is in pre-release, and so are these terms. They are a first
 draft, written to say plainly what you are taking on. They have not yet
 been reviewed by a lawyer and will be before Centered is released.
 
-"We" and "us" mean Four-Corner Circle. "You" means the person using an
+"We" and "us" mean Four-Corner Circle (4C²). "You" means the person using an
 instance of Centered.
 
 The short version: **Centered is a tool for keeping track of your own
@@ -36,7 +36,7 @@ working.
 - **The assistant is an AI.** It is not a person and holds no licence or
   professional qualification. It can be wrong and sound sure. It can
   misread what you said, forget, guess, or make something up.
-- **Four-Corner Circle does not make or run the assistant.** You choose
+- **4C² does not make or run the assistant.** You choose
   it, and the company that provides it has its own terms.
 
 ## Health
@@ -115,7 +115,7 @@ To the fullest extent the law allows:
 - Centered is provided "as is" and "as available", without warranties of
   any kind, express or implied, including fitness for a particular
   purpose, accuracy and non-infringement.
-- Four-Corner Circle and everyone who contributes to Centered are not
+- 4C² and everyone who contributes to Centered are not
   liable for any loss, harm or damage arising from your use of it, from
   relying on anything it or an assistant says, or from your records being
   lost, changed or exposed.
@@ -139,7 +139,7 @@ comment, a change to a skill, a new skill or a pull request:
   the people who use it, and what you send is a gift to that. As with
   most open projects, contributing is voluntary and unpaid.
 - **Centered may earn money so that it can last.** To keep the project
-  going, Four-Corner Circle may offer Centered, whole or in part, under
+  going, 4C² may offer Centered, whole or in part, under
   commercial terms, and that can include what contributors have sent.
   You give us a lasting, worldwide, non-exclusive, royalty-free
   permission, which cannot be taken back, to use, copy, change,
@@ -179,9 +179,10 @@ one.
   commercial use without permission.
 - If you see a commercial opportunity, we would like to hear from you:
   **charles@fourcornercircle.com**.
-- "Centered", "Four-Corner Circle", "Four-Corner Circle System",
-  "Four-Corner Circle Method", "4C²" and "4CC" are our names. The
-  licences do not give you the right to present your own work as ours.
+- "Centered", "4C² Centered", "4C² Centered for Obsidian", "4C²",
+  "4CC", "4C² System" and "The 4C² Method" are our names, and so is our
+  full name, given at the top of this page. The licences do not give you
+  the right to present your own work as ours.
 
 ## Which assistant, and which device
 
@@ -256,6 +257,6 @@ Questions about any of this: **charles@fourcornercircle.com**.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

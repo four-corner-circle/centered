@@ -1,8 +1,8 @@
 # Licensing
 
-Copyright © 2026 Four-Corner Circle.
+Copyright © 2026 Four-Corner Circle (4C²).
 
-Centered is published under two licenses. Which one applies depends on the
+4C² Centered is published under two licenses. Which one applies depends on the
 file.
 
 | What | License | SPDX identifier |
@@ -61,7 +61,7 @@ please write to **charles@fourcornercircle.com**.
 The non-commercial term does not apply to the code. Nothing here adds any
 restriction to the files under MPL 2.0.
 
-Four-Corner Circle reserves the right to sell or license Centered, whole or
+4C² reserves the right to sell or license Centered, whole or
 in part, under other terms. That includes what people contribute:
 [the terms](docs/at-your-own-risk.md#what-you-send-to-us) and the
 [contributor agreement](docs/contributor-agreement.md) say what a
@@ -81,7 +81,7 @@ source" as the Open Source Initiative defines it.
 
 When you share or adapt material under CC BY-NC-SA 4.0, include:
 
-- the title and creator: *Centered* by Four-Corner Circle,
+- the title and creator: *Centered* by 4C²,
 - the source: <https://github.com/four-corner-circle/centered>,
 - the license: CC BY-NC-SA 4.0, with a link to
   <https://creativecommons.org/licenses/by-nc-sa/4.0/>, and
@@ -89,7 +89,7 @@ When you share or adapt material under CC BY-NC-SA 4.0, include:
 
 For example:
 
-> Adapted from *Centered* by Four-Corner Circle
+> Adapted from *Centered* by 4C²
 > (<https://github.com/four-corner-circle/centered>), licensed under
 > [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 > Changes: shortened the instructions.
@@ -120,18 +120,18 @@ license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md i
 this page is their notice.
 
 **The logo images** are the only files here that are not text, and carry
-no notice. They are Four-Corner Circle's own, as the next section says.
+no notice. They are our own, as the next section says.
 
 ## What the licenses do not cover
 
 - **Your own data.** When you use a personal copy of Centered, the records
   you create in it are yours. These licenses do not apply to them.
-- **Names.** Neither license gives any right to use the names "Centered",
-  "Four-Corner Circle", "Four-Corner Circle System", "Four-Corner Circle
-  Method", "4C²" or "4CC" to present your own work as ours or as endorsed
-  by us.
+- **Names.** Neither license gives any right to use our full name, given
+  at the top of this page, or the names "4C²", "4CC", "The 4C² Method",
+  "4C² System", "Centered", "4C² Centered" or "4C² Centered for Obsidian"
+  to present your own work as ours or as endorsed by us.
 - **The 4C² logo.** The logo images in `docs/images/`, and the plugin's
-  icon, `.claude-plugin/icon.png`, are Four-Corner Circle's own. All
+  icon, `.claude-plugin/icon.png`, are our own. All
   rights in them are reserved, and neither license covers them. They come
   with Centered to show where it is from, and you may keep them,
   unchanged, in your own copy and in a change you offer to us. Any other

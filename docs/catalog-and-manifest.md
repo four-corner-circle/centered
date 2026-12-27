@@ -1,6 +1,6 @@
 # The catalog and the manifest
 
-Centered needs to know two things at all times: which skills are published,
+4C² Centered needs to know two things at all times: which skills are published,
 and which skills a particular instance uses. Two small JSON files answer those
 questions.
 
@@ -209,6 +209,6 @@ A page's digest is simpler: the SHA-256 of that one file's bytes.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

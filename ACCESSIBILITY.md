@@ -1,6 +1,6 @@
 # Accessibility
 
-Centered is developed with ADHD specifically in mind, by a person with
+4C² Centered is developed with ADHD specifically in mind, by a person with
 AuDHD. ADHD is recognized as a disability under the Americans with
 Disabilities Act in the United States. Using Centered should never be
 work, and it should never bring shame or guilt.
@@ -58,7 +58,7 @@ assistive tool. Part of the story is still useful. You never have to
 say anything about yourself, and please leave out anything from your
 records.
 
-A person at Four-Corner Circle reads it and gives it the label
+A person at 4C² reads it and gives it the label
 `accessibility`. We cannot promise a time.
 
 ## If you change Centered
@@ -70,6 +70,6 @@ picture, and plain language.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](LICENSE.md).

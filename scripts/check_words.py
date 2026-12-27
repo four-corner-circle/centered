@@ -5,17 +5,20 @@
 #
 # Copyright (c) 2026 Four-Corner Circle
 # SPDX-License-Identifier: MPL-2.0
-"""Check Centered's words: "user", the method's name, EF, older names, and the platform's memory.
+"""Check Centered's words: "user", the names, EF, older names, and the platform's memory.
 
 Centered supports a person. Its pages, skills and scripts say "the person",
 or speak to them as "you". The word "user" is only for the kind of skill
 that is a person's own: a user skill, `centered-type: user`, a name ending
 in -user, AGENTS-user.md.
 
-The method is the Four-Corner Circle, with the hyphen, and its short form
-is 4C² (4CC when typing). It is never 4C2 or 4C^2, and never Four Corner
-without the hyphen. A page may name those forms only to say they are never
-used: "never 4C2 or 4C^2".
+4C² (4CC when typing) is the group that makes the method and Centered. It
+is never 4C2 or 4C^2, and a page may name those forms only to say they are
+never used: "never 4C2 or 4C^2". The method is The 4C² Method, wherever it
+stands in a sentence, and the system is the 4C² System. The group's name in
+full, Four-Corner Circle, is kept for the domain name, for a name that a
+computer reads (four-corner-circle), for the notice at the top of a
+program, and for one place in each legal text, which says who 4C² is.
 
 The assistant starts out as EF. Until the person gives it another name,
 the line that ends every commit in their instance says "assisted by EF",
@@ -36,7 +39,7 @@ either only to say so.
     check_words.py              check the repository this file is in
     check_words.py --github     also print GitHub's error lines
 
-The method's name, EF and older names are looked for in every file git tracks,
+The names, EF and older names are looked for in every file git tracks,
 apart from the license texts: pages, skills, scripts, tests and settings alike.
 "user" is looked for in every .md and .py file; a test may hold another
 system's wording on purpose. The platform's memory and past chats are
@@ -73,14 +76,22 @@ KIND = re.compile(
     | users\.noreply\.github    # the address GitHub gives an account
     """
 )
-# The method's name, written wrongly: 4C2, 4C^2, or Four Corner without the hyphen.
-NAME = re.compile(r"(?<![\w^-])4C(?:2|\^2)(?![\w^])|\bfour[ \t\n]+corner\b(?!s)", re.IGNORECASE)
-# Saying which forms are never used, in a page or in a test's expectations.
-NEVER = re.compile(r"""(?ix)
-    \b(?:never|writing)\s+(?:writes\s+)?4C2\s+or\s+4C\^2
-    | \\?"Four\s+Corner\\?"\s+without\s+the\s+hyphen
-    | \bnever\s+Four\s+Corner\s+without\s+the\s+hyphen
+# A name written wrongly: 4C2 or 4C^2, the group's name in full, or the method or the system said another way.
+NAME = re.compile(r"""(?ix)
+    (?<![\w^-])4C(?:2|\^2)(?![\w^])
+    | \bfour[\s-]+corners?\s+circles?\b
+    | \b(?:the\s+)?4C²\s+(?:method|system)\b
 """)
+# Where one may stand: saying which forms are never used, the two names as they are written, and a program's notice.
+NEVER = re.compile(r"""(?x)
+    \b(?:[Nn]ever|writing)\s+(?:writes\s+)?4C2\s+or\s+4C\^2
+    | \bThe\s+4C²\s+Method\b
+    | \b(?:[Tt]he\s+)?4C²\s+System\b
+    | Copyright\ \(c\)\ 2026\ Four-Corner\ Circle\b
+""")
+# The legal texts, each of which says once, in full, who 4C² is.
+LEGAL = ("LICENSE.md", "docs/at-your-own-risk.md", "docs/contributor-agreement.md", "docs/privacy.md")
+IN_FULL = "Four-Corner Circle (4C²)"
 # The names line with no name for the assistant, which is EF from the start.
 ASSISTANT = re.compile(r"\bassisted\s+by\s+the\s+assistant\b", re.IGNORECASE)
 # Saying that form is never used.
@@ -110,7 +121,8 @@ PAGES_AND_SCRIPTS = (".md", ".py")
 FOLLOWED = re.compile(r"AGENTS\.md|skills/(?!.*/evals/).*\.md")
 MESSAGES = {
     "user": 'Say "the person" or "you", not "user". "User" is only for the kind of skill.',
-    "name": "Write the Four-Corner Circle with the hyphen, and its short form as 4C² (or 4CC), never 4C2 or 4C^2.",
+    "name": "Write 4C² (or 4CC) for the group, never 4C2 or 4C^2 or its name in full, The 4C² Method for the method "
+            "and 4C² System for the system.",
     "ef": 'The assistant starts out as EF: write "assisted by EF", never "assisted by the assistant".',
     "went": "A person's own Centered is an instance: setup_instance.py, sync_instance.py, sample_instance.py, "
             "docs/personal-instance.md, the label from-an-instance, and a commit that begins with instance.",
@@ -120,7 +132,7 @@ MESSAGES = {
 
 def main() -> int:
     parser = argparse.ArgumentParser(description='Check that Centered never calls a person a "user", '
-                                                 "that the method's name is spelled right, that EF is EF, "
+                                                 "that the names are written right, that EF is EF, "
                                                  "and that no skill looks in the platform's memory or past chats.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--github", action="store_true")
@@ -148,6 +160,8 @@ def main() -> int:
             rules.append(("memory", MEMORY, NEVER_MEMORY))
         for rule, pattern, exceptions in rules:
             allowed = [m.span() for m in exceptions.finditer(text)]
+            if rule == "name" and path in LEGAL and IN_FULL in text:
+                allowed.append((text.index(IN_FULL), text.index(IN_FULL) + len(IN_FULL)))
             for match in pattern.finditer(text):
                 if any(a <= match.start() < b for a, b in allowed):
                     continue

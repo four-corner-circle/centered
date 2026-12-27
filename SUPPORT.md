@@ -1,6 +1,6 @@
 # Support
 
-Centered comes as it is, and you use it at your own risk. Nobody promises
+4C² Centered comes as it is, and you use it at your own risk. Nobody promises
 an answer, a fix or a date.
 
 - **For help, ask each other** in
@@ -16,6 +16,6 @@ an answer, a fix or a date.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](LICENSE.md).

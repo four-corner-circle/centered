@@ -1,12 +1,12 @@
 # Privacy policy
 
-Centered keeps track of your life for you, in plain-text files, in an
+4C² Centered keeps track of your life for you, in plain-text files, in an
 instance that is yours. This page says what it keeps, where it keeps it, who
 can see it, and every way anything can leave your instance. It covers
 Centered, whether you have it as a plugin or as a clone of its
 repository: its skills and scripts, and this website.
 
-"We" and "us" mean Four-Corner Circle, who make Centered. "You" means
+"We" and "us" mean Four-Corner Circle (4C²), who make Centered. "You" means
 the person using an instance of it. This version is dated 27 December 2026.
 Centered is in pre-release, and so is this page: like
 [the terms](at-your-own-risk.md), it has not yet been reviewed by a
@@ -215,6 +215,6 @@ can leave an instance, the notes for that release say so.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

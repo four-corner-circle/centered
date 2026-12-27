@@ -1,14 +1,14 @@
 {
   "name": "four-corner-circle",
   "owner": {
-    "name": "Four-Corner Circle"
+    "name": "4C²"
   },
-  "description": "Centered and the Four-Corner Circle Method, 4C², from Four-Corner Circle.",
+  "description": "4C² Centered, used with The 4C² Method, from 4C².",
   "plugins": [
     {
       "name": "centered",
       "source": "./",
-      "description": "Executive-function support for neurodivergent people, used with the Four-Corner Circle Method, 4C².",
+      "description": "Executive-function support for neurodivergent people, used with The 4C² Method.",
       "skills": [
         "./skills/centered-setup",
         "./skills/circle",

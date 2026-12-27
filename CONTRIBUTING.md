@@ -1,12 +1,12 @@
-# Contributing to Centered
+# Contributing to 4C² Centered
 
 Thank you for wanting to help. You do not have to be a developer:
 [How to help](docs/how-to-help.md) shows how, and your assistant does
 most of the work. This page says where each thing goes.
 
-Centered is in pre-release, and this repository is public. Anyone can
-read what is posted here. Everyone who takes part follows Four-Corner
-Circle's [code of conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT.md).
+Centered is in pre-release, and this repository is public. Anyone can read
+what is posted here. Everyone who takes part follows 4C²'s [code of
+conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Where it goes
 
@@ -62,7 +62,7 @@ says how a change is offered, with or without GitHub.
 
 ## Who looks after Centered
 
-Centered is looked after by Four-Corner Circle. A person there reads
+Centered is looked after by 4C². A person there reads
 what arrives and decides what becomes part of it.
 
 Nobody promises an answer, a fix or a date. [`SUPPORT.md`](SUPPORT.md)
@@ -70,6 +70,6 @@ says what to expect. Privacy and security are the exception.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](LICENSE.md).

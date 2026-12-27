@@ -1,4 +1,4 @@
-# Issues: how Centered hears from the people who use it
+# Issues: how 4C² Centered hears from the people who use it
 
 A person using Centered finds that a skill got something wrong, or
 thinks of something it should do. This page says how that reaches the
@@ -130,7 +130,7 @@ leaves one comment and a person does it by hand. Nothing in the issue is run.
 
 ## Arriving here
 
-This half is for the people at Four-Corner Circle, and for an assistant
+This half is for the people at 4C², and for an assistant
 helping one of them.
 
 ### When a skill is offered
@@ -158,8 +158,8 @@ answer.
 4. **Ask the questions a script cannot.**
    - Is anything in it private, or anyone in its examples and tests
      real? Tests use invented data only.
-   - Is it the contributor's own work? Only a person in the Four-Corner
-     Circle organization decides whether work from somewhere else may
+   - Is it the contributor's own work? Only a person in
+     the 4C² organization decides whether work from somewhere else may
      be included.
    - Does a published skill already do this, or could a small addition
      to one? A new skill needs a good reason.
@@ -348,7 +348,7 @@ group.
    label `privacy and security`, and are decided by a person in the
    organisation every time.
 5. **Changes to a method skill** (`circle`, `first-circle` and
-   `last-circle`) are decided by a person at Four-Corner Circle every
+   `last-circle`) are decided by a person at 4C² every
    time: what goes into the method is theirs to choose. A skill of a
    person's own is never taken in as a new method skill.
 
@@ -506,6 +506,6 @@ every instance's session the first way of posting by default.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

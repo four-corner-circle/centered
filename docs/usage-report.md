@@ -1,6 +1,6 @@
 # What a usage report looks like
 
-When you set up your instance, Centered asks whether a short summary may go
+When you set up your instance, 4C² Centered asks whether a short summary may go
 back to the people who make it. The answer is "off" unless you say
 otherwise, and you can change it whenever you like by saying so.
 
@@ -12,10 +12,10 @@ yes, so that you can decide. The one below is invented.
   "report_version": "3",
   "month": "2026-12",
   "installed": [
-    {"name": "everyday-capture", "type": "core", "version": "0.6.1"},
-    {"name": "first-circle", "type": "method", "version": "0.4.0"},
+    {"name": "everyday-capture", "type": "core", "version": "0.6.2"},
+    {"name": "first-circle", "type": "method", "version": "0.4.1"},
     {"name": "people", "type": "core", "version": "1.6.1"},
-    {"name": "plain-text-records", "type": "core", "version": "2.5.0"},
+    {"name": "plain-text-records", "type": "core", "version": "2.5.1"},
     {"name": "system-checkup", "type": "core", "version": "0.32.1"},
     {"name": "tasks", "type": "interest", "version": "0.4.1"}
   ],
@@ -94,6 +94,6 @@ a usage report would say." To hold one back, or to stop, say so.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

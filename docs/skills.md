@@ -1,6 +1,6 @@
 # Skill conventions
 
-Every skill in Centered follows these conventions, whoever writes it and
+Every skill in 4C² Centered follows these conventions, whoever writes it and
 whatever kind it is.
 
 ## The standard
@@ -58,7 +58,7 @@ nothing the tool does or its documentation says.
   one with nothing left is taken out.
 
 Skills are original work. A skill found elsewhere is not added until someone
-in the Four-Corner Circle organization has reviewed its license and its
+in the 4C² organization has reviewed its license and its
 contents.
 
 ## Folder layout
@@ -123,6 +123,27 @@ function, and keeps that name until the person gives it another. So a
 commit in a personal instance ends `<their full name>, assisted by EF` until
 then, never "assisted by the assistant", and every example and eval says
 the same. `scripts/check_words.py` checks every change for it.
+
+## What things are called
+
+| Name | What it is |
+|---|---|
+| **4C²** | The group that makes the method and the tools. Said "four-see-squared", typed 4CC when that is easier |
+| **The 4C² Method** | The method. Its "The" has a capital T wherever it stands |
+| **4C² System** | The support a person builds for their practice of the method |
+| **4C² Centered** | What is in this repository: the system's reference implementation, with an AI assistant. The first time on a page for people, and Centered after that |
+| **4C² Centered for Obsidian** | The plugin for Obsidian. Inside Obsidian it is called Centered |
+
+These have capitals too: the First Circle and the Last Circle, the
+Headline, the Gain and the Drain of a day, and the four corners,
+Organize, Build, Craft and Recover. Any other circle, gain or drain is
+written small.
+
+The group's name in full stands only where 4C² would not work: in the
+domain name, in a name that a computer reads, such as
+`four-corner-circle`, and in the notice at the top of a program. Each
+legal text gives it once as well, to say who 4C² is.
+`scripts/check_words.py` checks every change for it.
 
 ## A person's own Centered is an instance
 
@@ -245,15 +266,15 @@ When more than one skill could apply, the one higher in the order is used.
 It says so with `centered-overrides` or `centered-enhances`.
 `scripts/build_catalog.py` checks both rules for every published skill.
 
-A **method** skill holds part of the practice of the Four-Corner Circle
-method, 4C², which every instance applies (see
+A **method** skill holds part of the practice of The 4C² Method, which
+every instance applies (see
 [How Centered works](how-centered-works.md#the-method)). Method skills rest
 on the core: a method skill may add to a core skill, and the core takes on
 whatever the method skills need. Every instance has them, each stays quiet
 until the person calls on it, and, like core skills, they are not removed.
-What goes into the method is for Four-Corner Circle to choose: a skill of
+What goes into the method is for 4C² to choose: a skill of
 a person's own is never offered as a new method skill, and a change
-offered to one is taken in only when a person at Four-Corner Circle
+offered to one is taken in only when a person at 4C²
 chooses to include it. A person can still have their own copy of one, as
 of any published skill but the five that keep an instance private (below).
 
@@ -557,6 +578,6 @@ be used.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

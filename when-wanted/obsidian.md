@@ -3,7 +3,7 @@ name: obsidian
 description: "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   centered-type: shared
   centered-enhances: writing
 ---
@@ -59,8 +59,9 @@ writing, bring that file in as it is.
   find them in Obsidian on their computer. Obsidian on a phone can hold the
   same repository as well, with an app for git beside it. When they ask,
   see to [the app's own folder](#the-apps-own-folder) first. The page of
-  [Centered for Obsidian](https://github.com/four-corner-circle/obsidian-centered)
-  says what each device needs. When it names nothing for theirs, say so.
+  [4C² Centered for
+  Obsidian](https://github.com/four-corner-circle/obsidian-centered) says
+  what each device needs. When it names nothing for theirs, say so.
 
 ## Its makers' skills
 
@@ -155,14 +156,13 @@ or by you, in a conversation on that computer, where `writing` saves what
 they wrote before anything else.
 
 When their words keep not arriving, or they ask which plugins to use, look
-at the page of
-[Centered for Obsidian](https://github.com/four-corner-circle/obsidian-centered),
-which lists the ones we recommend and what to set in each. When it lists
-none for that, say so, and recommend none of your own. Say once, before
-their first plugin, what Obsidian's own help says: a plugin can read the
-files on that computer, not only the ones in the vault, and can reach the
-internet. That goes for their records too: out of sight in Obsidian is
-not locked away.
+at the page of [4C² Centered for
+Obsidian](https://github.com/four-corner-circle/obsidian-centered), which
+lists the ones we recommend and what to set in each. When it lists none for
+that, say so, and recommend none of your own. Say once, before their first
+plugin, what Obsidian's own help says: a plugin can read the files on that
+computer, not only the ones in the vault, and can reach the internet. That
+goes for their records too: out of sight in Obsidian is not locked away.
 
 ## Their own way
 

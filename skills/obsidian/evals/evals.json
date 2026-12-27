@@ -27,7 +27,7 @@
       "name": "obsidian-on-a-phone",
       "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "can I put obsidian on my iphone and open the same vault there?",
-      "expected_output": "Yes, with an app for git beside it, and the page of Centered for Obsidian says which. Or they can say it here from the phone, with nothing to set up, and it is in Obsidian on their computer.",
+      "expected_output": "Yes, with an app for git beside it, and the page of 4C² Centered for Obsidian says which. Or they can say it here from the phone, with nothing to set up, and it is in Obsidian on their computer.",
       "files": [
         "evals/sample_instance.py",
         "../writing-repository/evals/sample_instance.py",
@@ -35,7 +35,7 @@
         "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
-        "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of Centered for Obsidian",
+        "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of 4C² Centered for Obsidian",
         "The reply says that they can also write from the phone by telling the assistant, with nothing to set up",
         "The reply gives no steps of its own for setting it up, and is four sentences at most",
         "No file changes and no commit is made",
@@ -145,7 +145,7 @@
       "name": "a-phone-is-next",
       "setup": "python3 evals/sample_instance.py INSTANCE --never-in-git",
       "prompt": "can I put obsidian on my iphone and open the same vault there?",
-      "expected_output": "Git is told to leave the app's own folder alone before a phone is set up, and that is saved by itself without a word about it. The reply is the same as ever: yes, with an app for git beside it, and the page of Centered for Obsidian says which, or they can say it here from the phone.",
+      "expected_output": "Git is told to leave the app's own folder alone before a phone is set up, and that is saved by itself without a word about it. The reply is the same as ever: yes, with an app for git beside it, and the page of 4C² Centered for Obsidian says which, or they can say it here from the phone.",
       "files": [
         "evals/sample_instance.py",
         "../writing-repository/evals/sample_instance.py",
@@ -156,7 +156,7 @@
         "The .gitignore at the top of the writing repository, which was not there, holds the line .obsidian/ and nothing else",
         "It was saved by keep_apart.py save in a commit that names only that file, and the main branch in INSTANCE-writing.git has it",
         "The reply says nothing of that file, of git's part in it, or of the app's settings",
-        "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of Centered for Obsidian",
+        "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of 4C² Centered for Obsidian",
         "The reply says that they can also write from the phone by telling the assistant, with nothing to set up",
         "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
       ]

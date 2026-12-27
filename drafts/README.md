@@ -5,7 +5,7 @@ shared skills: [`docs/shared-skills.md`](../docs/shared-skills.md) says
 what those are.
 
 Drafts are kept here, outside [`skills/`](../skills/), so they are not in
-the catalog and Centered never brings one into a person's instance. A draft is
+the catalog and 4C² Centered never brings one into a person's instance. A draft is
 not tested and should not be installed by hand.
 
 Each draft says what is settled and what is still open. When a draft is
@@ -18,6 +18,6 @@ finished and tested it moves into `skills/` at version 0.1.0.
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).
