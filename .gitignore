@@ -18,12 +18,19 @@
 ._*
 .Spotlight-V100
 .Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
+.apdisk
 Thumbs.db
 ehthumbs.db
-Desktop.ini
+[Dd]esktop.ini
 $RECYCLE.BIN/
 *~
 .directory
+.Trash-*
+.fuse_hidden*
+.nfs*
 
 # --- Editors ---
 .vscode/

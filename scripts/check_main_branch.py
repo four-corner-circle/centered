@@ -2095,6 +2095,40 @@ def where_kept(world: World, plain: Path) -> None:
         wrapper.unlink()
 
 
+def leftovers(world: World) -> None:
+    """What a computer or Python leaves in a folder by itself is left out of git, beside the instance and in it. What the
+    person wrote in their .gitignore stands, and only cache files go from Centered's own folder."""
+    _, one = a_copy(world, "leftovers")
+    top, centered = one.parent, world.base / "leftovers-centered"
+    theirs = "!Thumbs.db\ndrafts/"  # the last line has no end
+    (top / ".gitignore").write_text(theirs, encoding="utf-8")
+    added = [".DS_Store", "Writing/.DS_Store", "Writing/Poems/._Rain.md", "Writing/Desktop.ini", f"{C}/records/.DS_Store",
+             f"{C}/skills/moss-user/scripts/__pycache__/moss.cpython-312.pyc"]
+    kept = ["Writing/Poems/Rain.md", "Writing/Thumbs.db", f"{C}/records/moss.md"]
+    for name in ("system-checkup/scripts/checkup.py", "system-checkup/scripts/tidy.py", "catalog.json"):
+        (centered / "skills" / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(TOP / "skills" / name, centered / "skills" / name)
+    caches = [centered / "hooks" / "__pycache__", centered / "skills" / "dice" / "scripts" / "__pycache__"]
+    for path in (*(top / name for name in added + kept), *(folder / "a.cpython-312.pyc" for folder in caches),
+                 caches[1] / "a-note.txt"):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("-\n", encoding="utf-8")
+    tidy = centered / "skills" / "system-checkup" / "scripts" / "tidy.py"
+    code, said, err = world.run(tidy, one)
+    shown = world.git(top, "status", "--porcelain", "--untracked-files=all").splitlines()
+    expect(code == 0 and said == {"wrote": ["../.gitignore"], "cleared": 2}
+           and sorted(line[3:] for line in shown) == sorted([".gitignore", *kept]),
+           f"what a computer leaves behind still shows in git, or a file of the person's own does not: {code} {said} {shown} {err}")
+    held = (top / ".gitignore").read_text(encoding="utf-8")
+    again = world.run(tidy, one)[1]
+    expect(held.startswith(theirs + "\n") and "\nThumbs.db" not in held and again == {"wrote": [], "cleared": 0}
+           and (top / ".gitignore").read_text(encoding="utf-8") == held,
+           f"the person's own .gitignore did not stay as it was, or is changed again each time: {again} {held!r}")
+    expect(sorted(path.name for path in centered.rglob("*") if path.is_file())
+           == ["a-note.txt", "catalog.json", "checkup.py", "tidy.py"] and not caches[0].exists(),
+           "something other than a cache file went from Centered's own folder, or an empty folder of them is left")
+
+
 def looked_at_first(world: World) -> None:
     """An instance is sent only to a place that was looked at: by setup, by
     "moved", or, for a clone with no note of either, one that has it already."""
@@ -3458,6 +3492,7 @@ def main() -> int:
             not_a_copy(world)
             other_manifests(world, plain)
             where_kept(world, plain)
+            leftovers(world)
             looked_at_first(world)
             set_up_once(world)
             settings_by_hand(world)
