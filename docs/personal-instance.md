@@ -414,9 +414,10 @@ plugin and nothing does for a folder:
   the instance's `manifest.json`, as it does with the plugin.
 - **No app lists the skills.** The assistant reads the name and
   description of each skill in use from the clone, as Centered's
-  `AGENTS.md` says. The repository holds commands for the same skills
-  as with the plugin, so the core and method skills have none: a circle
-  is called by asking for one.
+  `AGENTS.md` says. The first time it checks that the instance is in step,
+  it notes in `manifest.json` that Centered is a clone, and the repository
+  then holds a command for every skill in use: `/centered:circle` in
+  Claude Code, and `/circle` in most other apps.
 - **Each computer has its own clone.** `centered.home` is kept for one
   machine and is never sent on. On another computer the person clones
   Centered again and says once where it is.

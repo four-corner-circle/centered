@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.36.1"
+  version: "0.37.0"
   centered-type: core
 ---
 
@@ -61,6 +61,10 @@ say first; do not make them wait for housekeeping.
 python3 scripts/skill_sync.py update
 ```
 
+With a clone in the plugin's place, run it as `update --clone`. No app
+lists the skills of a clone, so the instance then holds a command for each
+core and method skill as well, such as `/centered:circle`.
+
 It notes in `manifest.json` what the plugin carries now, so that every
 `Skill:` line stays true, and keeps the person's own copies in step.
 Read the JSON it prints.
@@ -80,7 +84,7 @@ Read the JSON it prints.
 | `older_here` | Centered in this app is behind another app the person uses the instance from. The list and their copies were left as the later one has them. There is nothing to commit. |
 | `remind` | Updates may not be reaching this app. See "When updates do not come". |
 | `refused` | A skill was left off the list: a folder with its name is already here and is not from Centered, most often one of the person's own. Nothing to do. |
-| `commands` | The commands that call each skill by its name, such as `/centered:people`, were brought in line with the list. Commit the files under `written` and `removed` with the rest. Nothing to tell the person. |
+| `commands` | The commands that call each skill by its name, such as `/centered:birdwatching`, were brought in line with the list. Commit the files under `written` and `removed` with the rest, and `manifest.json`. Nothing to tell the person. |
 | `plugin_newer`, `commands_out_of_step` (from `check`) | What the routine check would note or bring in line. Nothing to do now. |
 
 The list starts with the plugin's core and method skills, which the app
@@ -98,7 +102,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.36.1
+Skill: skill-updates 0.37.0
 
 <their full name>, assisted by <your name>
 ```

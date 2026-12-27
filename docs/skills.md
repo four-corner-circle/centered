@@ -341,7 +341,7 @@ repository, where an app looks for them, and written from the instance's
   `.claude/commands/centered/NAME.md`. With the plugin, the app lists
   the plugin's core and method skills under those names already, so the
   repository holds commands only for the interest and shared skills on
-  the person's list, and for their own. Where no other command has
+  the person's list, and for the skills of their own. Where no other command has
   taken it, `/NAME` calls the plugin's skill as well.
 - **In most other apps**, from `.agents/skills/NAME/SKILL.md`, the folder
   that apps following the [Agent Skills](https://agentskills.io) standard
@@ -349,12 +349,24 @@ repository, where an app looks for them, and written from the instance's
   among them. Most call it `/NAME`; some `$NAME` or `@NAME`.
 
 Each is a few lines that say which skill to read and follow, so the
-skill itself stays in one place. A skill of the person's own used in
-place of a published one answers to that one's name, since it is used
-wherever that one is called for. A preference has none: it is read with
-the skill it adds to. The same commands are written where Centered is a
-clone, which no app lists skills from: there the core and method skills
-have none, and are called by asking.
+skill itself stays in one place. A preference has none: it is read with
+the skill it adds to.
+
+**A person's own changed copy** answers to the name of the skill it
+changes, where the repository holds the command for that name: with
+`tasks-user`, `/centered:tasks` leads to theirs. For a core or method
+skill the plugin has that name already, and an app gives it to the
+plugin. So with `people-user` the app's list shows both: `/centered:people`
+is the plugin's, and `/centered:people-user` is theirs. The assistant is
+told to use theirs whichever is called.
+
+**With a clone** no app lists any of Centered's skills, so the repository
+holds a command for each skill on the person's list, core and method
+skills included, and `people-user` answers to `/centered:people`. The
+assistant says that Centered is a clone, with `skill_sync.py update
+--clone`, and `manifest.json` notes it. Where the same instance is also
+used with the plugin, the app may show such a name twice: both lead to the
+same skill.
 
 The scripts that change the list write them: setup, `skill_sync.py` in
 `skill-updates` (`skill_sync.py commands` writes them again by itself)

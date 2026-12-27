@@ -112,7 +112,7 @@ and of a skill published since it last looked.
 |---|---|
 | `manifest_version` | The version of this file format. |
 | `accepted` | The page of terms the person accepted, `page`, and the day they accepted it, `on`. An instance set up before acceptance was asked for has none until they accept. |
-| `plugin` | What carries the published skills: its `name`, its `version` when it gives one, and `source`, the repository it is published from. A clone of Centered's repository is named the same way, with no version. Where it is kept on a computer is not recorded: that differs from one computer to the next, and each script finds the others from its own folder. `since` is the day on which what it carries last changed, as an update saw it, and `reminded` the day the person was last told that updates may not be reaching their app. |
+| `plugin` | What carries the published skills: its `name`, its `version` when it gives one, and `source`, the repository it is published from. A clone of Centered's repository is named the same way, with no version. Where it is kept on a computer is not recorded: that differs from one computer to the next, and each script finds the others from its own folder. `since` is the day on which what it carries last changed, as an update saw it, and `reminded` the day the person was last told that updates may not be reaching their app. `clone` is `true` once the instance has been used with a clone, so that the core and method skills have commands too, and is left out otherwise. |
 | `skills` | One entry per skill in use, sorted by name. |
 | `name`, `type`, `version` | As in the catalog. |
 | `source` | The repository the skill comes from, or `local` for a user skill. |

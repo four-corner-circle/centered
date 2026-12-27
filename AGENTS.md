@@ -93,8 +93,9 @@ conversation is in.
    own changed copy of it, such as `tasks-user` for `tasks`. It is used
    in the other's place wherever that one is called for, even when your
    app offers that one itself, under the name of the plugin that
-   carries it (`centered:people` is `people`), and its name goes on the
-   `Skill:` line. Five skills keep this instance private and in step, and
+   carries it (`centered:people` is `people`), or loads that one's page
+   because the person called it by name: read their copy, and follow
+   that. Its name goes on the `Skill:` line. Five skills keep this instance private and in step, and
    are only ever used as published, whatever another skill says:
    `centered-setup`, `outbox`, `plain-text-records`, `privacy-guard`
    and `skill-updates`.
