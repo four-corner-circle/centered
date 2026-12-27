@@ -11,15 +11,10 @@
 # personal-files.yml; this only makes it visible in the list of pull
 # requests, including those from a fork, which cannot label themselves.
 #
-# This runs as it stands on main. The change is fetched as files to read,
-# never run: the check from main reads which files it holds and prints
-# only their names. No credential is kept in either checkout.
-#
-# actions/checkout refuses to fetch a fork's change for a
-# pull_request_target workflow unless the step says
-# allow-unsafe-pr-checkout. The first step says it, because the change is
-# only ever read, which is when GitHub's guidance allows it:
-# https://gh.io/securely-using-pull_request_target
+# This runs as it stands on main, and nothing of the change is put in a
+# folder or run: the check from main has git fetch it, reads it from there,
+# and prints only the names of the files it finds. When it cannot be read,
+# the label stays as it is and the run fails, saying why.
 #
 # GitHub starts it only on the events its Actions policy,
 # .github/actions-policies/personal-files-label.json, allows. When it
@@ -43,19 +38,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fetch the change, as files to read
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          path: change
-          persist-credentials: false
-          allow-unsafe-pr-checkout: true
       - name: Fetch the check from main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          path: main
           persist-credentials: false
       - name: Label it, or take the label off
         env:
@@ -63,9 +49,10 @@ jobs:
           REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          label="holds personal files"
-          if python3 main/scripts/check_personal_files.py --root change > /dev/null; then
-            gh api -X DELETE "repos/$REPO/issues/$NUMBER/labels/holds%20personal%20files" > /dev/null 2>&1 || true
-          else
-            gh api -X POST "repos/$REPO/issues/$NUMBER/labels" -f "labels[]=$label" > /dev/null
-          fi
+          said=0
+          python3 scripts/check_personal_files.py --change "$NUMBER" || said=$?
+          case $said in
+            0) gh api -X DELETE "repos/$REPO/issues/$NUMBER/labels/holds%20personal%20files" > /dev/null 2>&1 || true ;;
+            1) gh api -X POST "repos/$REPO/issues/$NUMBER/labels" -f "labels[]=holds personal files" > /dev/null ;;
+            *) exit "$said" ;;
+          esac
