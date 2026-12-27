@@ -195,7 +195,8 @@ Centered comes with a small set of invented records in
 `records-sample/`, so that a person can explore before any of it is
 about them. Each is marked `sample: true`. Trying Centered makes the
 instance's folder, writes `trying.md` in it, and copies the samples into its
-`records/`, where the skills read them. The samples are never committed
+`records/`, where the skills read them, with their dates moved so that the
+newest day is yesterday. The samples are never committed
 there. They are only there until the instance is set up: setup clears every
 sample from `records/` in the same step, and keeps anything else there
 as the person's. A person's own records never sit beside invented ones

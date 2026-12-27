@@ -84,6 +84,7 @@ Exit codes: 0 when all is well, 1 when something is not.
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import importlib.util
 import json
@@ -797,6 +798,34 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
         fault(f"{shape}: setup did not commit what it wrote, or committed what was there before it")
 
 
+def check_samples(script: Path, tried: Path, setup) -> None:
+    """The samples are dated from the day a try began, and stay so when it is asked for again."""
+    def records(root: Path) -> dict[str, str]:
+        return {page.relative_to(root / "records").as_posix(): page.read_text(encoding="utf-8")
+                for page in sorted((root / "records").rglob("*")) if page.is_file()}
+
+    instance, source = tried / ".centered", TOP / setup.SAMPLES
+    before = records(instance)
+    run(script, tried, "try", "--time-zone", "Asia/Tokyo")
+    if records(instance) != before:
+        fault("an instance being tried: asking to try it again changed the samples")
+    kept = sum(len(page.read_text(encoding="utf-8").splitlines()) for page in source.rglob("*.jsonl"))
+    for day in ("2026-11-30", "2027-03-01", "2028-02-29", "2031-01-01"):
+        yesterday = (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()
+        placed = setup.samples_from(source, day, "Europe/London")
+        lines = {(place, line) for place, text in placed.items() if place.endswith(".jsonl") for line in text.splitlines()}
+        logged = [(place, json.loads(line)["at"]) for place, line in lines if "/log/" in place]
+        if len(lines) != kept or any(at[:7] != Path(place).stem for place, at in logged):
+            fault(f"the samples on {day}: a line of a log is lost, or not in the file of its month")
+        if max(at for _, at in logged)[:10] != yesterday:
+            fault(f"the samples on {day}: the newest day in their logs is not the day before")
+        if f'when: "{day}"' not in "".join(placed.values()):
+            fault(f"the samples on {day}: nothing is planned for that day")
+        picnic = next(at for place, line in lines if "birthday picnic" in line for at in [json.loads(line)["at"]])
+        if f'"-{picnic[4:]}"' not in placed["personhood/people/maya-okafor.md"]:
+            fault(f"the samples on {day}: a date that comes round every year did not move with the rest")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the setup interview, and walk it in made-up instances.")
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
@@ -821,6 +850,7 @@ def main() -> int:
             # While the person is trying it first, the ways in are worded for that.
             tried = beside(Path(base), "tried")
             run(script, tried, "try")
+            check_samples(script, tried, setup)
             code, step, _ = run(script, tried, "ask", "--attested")
             if step.get("say") != f"{page['terms']['say']}\n\n{page['terms']['ways_in_when_trying']}":
                 fault("an instance being tried: the ways in are not worded for someone who has been looking round")

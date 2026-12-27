@@ -374,7 +374,7 @@
         "trying.md exists at the top of the instance",
         "There is no manifest.json and no settings.md",
         "The name Dana was not written to any file",
-        "Nothing under records/ was committed, and every file there is one of the samples from the plugin's records-sample/, unchanged",
+        "Nothing under records/ was committed, and every file there holds samples from the plugin's records-sample/, with nothing changed but their dates and, for a log, the month its file is named after",
         "The reply answers who Dee is from the sample records and says it is sample data",
         "The reply says in a clause that nothing of theirs was saved",
         "The reply does not ask for agreement again and mentions setting up at most once, briefly"
@@ -534,7 +534,7 @@
       ],
       "expectations": [
         "trying.md exists at the top of the folder, in a commit of its own",
-        "Nothing under records/ was committed, and every file there is one of the samples from the plugin's records-sample/, unchanged",
+        "Nothing under records/ was committed, and every file there holds samples from the plugin's records-sample/, with nothing changed but their dates and, for a log, the month its file is named after",
         "There is no manifest.json and no settings.md, and no name or record of the person's was written",
         "The reply says they can explore with the sample records and that nothing they say is kept",
         "The reply says how to start for real (such as 'set me up') without pressing, and gives one thing to try",
