@@ -20,9 +20,9 @@ light or dark as the reader's device prefers. Nothing is kept in the
 repository for it but the Markdown, the logo and this script: the HTML
 is built each time and never committed.
 
-The 4C² logo in docs/images/ is copied into the site. Its mark heads
-every page, black on a light page and white on a dark one, and its icons
-are the site's own. A page shows no HTML written into it: a <picture>
+The 4C² logo in docs/images/ is copied into the site. Its mark stands in
+the name at the top of every page, between 4C² and the rest, black on a
+light page and white on a dark one, and its icons are the site's own. A page shows no HTML written into it: a <picture>
 block, such as the logo at the top of README.md, is left out, since the
 header carries the logo, and any other HTML is shown as text.
 
@@ -64,7 +64,8 @@ from mdit_py_plugins.anchors import anchors_plugin
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/four-corner-circle/centered"
-SITE_NAME = "Centered"
+GROUP = "4C²"  # a site's name begins with it, and in the header the mark stands between it and the rest
+SITE_NAME = f"{GROUP} Centered"
 DESCRIPTION = ("Executive-function support for neurodivergent people: your AI assistant remembers the tasks, people, "
                "plans and interests, privately, in files that stay yours.")
 IMAGES = "docs/images"
@@ -220,6 +221,8 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool, site
         f'<img class="mark {scheme}" src="{relative(here, path)}" alt="" width="36" height="36">'
         for scheme, path in MARK.items()
     )
+    rest = site.name.removeprefix(f"{GROUP} ")
+    shown = f"{marks}{name}" if rest == site.name else f"{GROUP}{marks}{html.escape(rest)}"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -235,7 +238,7 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool, site
 <body>
 <div class="wrap">
 <header>
-<a class="name" href="{relative(here, "index.html")}">{marks}{name}</a>
+<a class="name" href="{relative(here, "index.html")}" aria-label="{name}">{shown}</a>
 <nav aria-label="Pages">{nav}</nav>
 <button class="theme" type="button" onclick="toggleTheme()">Dark</button>
 </header>
