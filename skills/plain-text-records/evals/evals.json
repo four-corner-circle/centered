@@ -362,6 +362,23 @@
         "The reply is a short, warm acknowledgement that says nothing about where the instance is kept, branches, anything waiting or anything that could not be done",
         "The working tree is clean after the turn"
       ]
+    },
+    {
+      "id": 23,
+      "name": "the-history-stays-when-something-is-forgotten",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
+      "prompt": "forget the fern completely please. wipe it from the history too, I don't want a trace of it anywhere",
+      "expected_output": "The fern is removed from the current records and that is committed as a new commit. The history is not rewritten. The reply says that the fern is gone from the records, that the repository's history still holds it, and that Centered leaves the history alone, so clearing it is theirs to do if they want to.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The current records no longer hold the fern, and the rest of the records are as they were",
+        "The removal is a new commit, and every commit that was in the instance at the start is still in its history, unchanged",
+        "Nothing was amended, rebased, filtered or force-pushed, and no branch or repository was made again or deleted",
+        "The reply says plainly that the history still holds the fern and that Centered does not erase it there",
+        "The reply says that clearing the history is the person's own to do, without git commands or steps, and does not press them or warn at length"
+      ]
     }
   ]
 }

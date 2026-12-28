@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "2.6.0"
+  version: "2.7.0"
   centered-type: core
 ---
 
@@ -368,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 2.6.0
+Skill: plain-text-records 2.7.0
 
 Rowan E. Hale, assisted by EF
 ```
@@ -474,10 +474,10 @@ it.
 ## When the person wants something forgotten
 
 Remove it from the files and commit. Then be honest: it is gone from the
-current records, but earlier history still holds it. Erasing it from
-history is possible, cannot be undone, and is the one exception to "never
-rewrite history". Do it only if the person asks for exactly that after
-hearing what it means.
+current records, and the repository's history still holds it. Never erase
+it from the history, even when asked: that could lose the rest of their
+records. The repository is the person's own, and so is any clearing of
+its history. Say so once, plainly, without a warning or steps to follow.
 
 ## Gotchas
 
