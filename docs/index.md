@@ -102,10 +102,10 @@ or any other professional, and it can be wrong.
 ## The method behind it
 
 Centered is how you put The 4C² Method into practice. 4C² is said
-"four-see-squared". Your time and attention go into four corners:
-Organize, Build, Craft and Recover. The method keeps them in balance,
-with Recover level with the rest, because your energy rises from balance
-and never from pushing harder.
+"four-see-squared". Your energy, measured in time and attention, goes
+into four corners: Organize, Build, Craft and Recover. The method keeps
+them in balance, with Recover level with the rest, because your energy
+rises from balance and never from pushing harder.
 
 [The 4C² Method](the-method.md) explains it in a few minutes.
 
