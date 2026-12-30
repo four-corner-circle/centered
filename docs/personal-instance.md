@@ -222,16 +222,19 @@ beside invented ones once the instance is set up. See
 `settings.md` holds the person's choices that cut across skills. It is a
 page meant to be read and changed by hand as well as by asking: each
 choice is one line, a name and a value, under a few plain words that say
-what it is and what each value means. Each choice is headed by the
-question the person was asked at setup, and the page opens by saying how
-to change something: ask, or change the word after the colon.
+what it is and what each value means. Each choice is headed by a
+question, of which setup asks only those about the four names and the
+summary below. The page opens by saying how to change something: ask, or
+change the word after the colon.
 
 ```
 ## May a short summary go back to the people who make Centered?
 
 It says which skills were used and where one fell short, so they can be
 improved. It never holds your records, names or words, and you keep a
-copy of anything sent. docs/usage-report.md shows an example.
+copy of anything sent.
+See https://centered.fourcornercircle.com/docs/usage-report.html for an
+example.
 
 - on: a summary goes once a month
 - off: nothing leaves
@@ -250,7 +253,7 @@ with commas between its parts.
 | `contributing` | `on`, `off` | Whether the person has agreed to the [contributor agreement](contributor-agreement.md), so that what they choose to send to the people who make Centered may be used. `off` until they agree, which they are asked the first time they send something. While it is `off`, the `outbox` skill queues and posts nothing. A usage report goes by `telemetry`, not by this. |
 | `time_zone` | A time zone's name, such as `Europe/London` | Optional. Where the person's days are, so dates and times come out right on a machine whose clock is set to another zone, such as a cloud session. Centered keeps it without asking once it is plain, and it follows them when they move or travel. Empty: the machine's own clock. |
 | `privacy` | `checked`, `attested`, `local` | Not a choice. How it was established that the instance is private: GitHub reports its repository private, the person has said that it is, or it is kept nowhere but this machine. Setup begins only with one of the first two. Centered writes it, and looks again whenever where the instance is kept changes. See [Where the records are kept](#where-the-records-are-kept). |
-| `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop. Absent where no platform could. |
+| `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop: then there is a checkup only when they ask for one, or when something turns out to be broken. Absent where no platform could. |
 | `checkup_on` | A list of platform names | Optional. The platforms that hold a scheduled task for this instance, by the names used in `catalogs/native.json`. |
 | `nudges` | `auto`, `off`, `light`, `usual`, `more` | Optional. How much Centered may speak first, for every kind of nudge. `auto`, also when absent: Centered looks after the level, easing off when a nudge grates and coming back lightly after a rest. `off`: no nudge, ever. `light`: about one a fortnight at most. `usual`: about one a week. `more`: one every few days. A fixed value is always honoured as it stands. |
 | `nudges_without` | A list of kinds | Optional. Kinds of nudge the person has asked not to get: `centering`, `back`, `slow-down`, `low-energy`, `encouragement`, `set-aside`. |
@@ -384,7 +387,7 @@ Claude's apps read and in the portable Agent Plugins format:
   instance, or in a folder that holds only repositories and has one such
   among them, the first hook brings the instance up to date, points the
   assistant to `AGENTS.md`, in the plugin, and names the skills in use
-  that the app does not list: the person's own, with the skill each
+  that an app may not list: the person's own, with the skill each
   stands in for or adds to, and the interest and shared skills on their
   list. Where the person is trying Centered, it points there too. In an
   empty folder it says only that setup is there if they want it. Where
