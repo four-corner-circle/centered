@@ -14,6 +14,7 @@
 
     python3 sample_instance.py DIRECTORY [--tasks] [--states] [--marks]
                            [--with SKILL] [--without SKILL] [--own-copy] [--own]
+                           [--rings]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it.
@@ -41,6 +42,11 @@ instance with two invented people, and the plugin it uses beside it.
                 that adds to tasks, and to projects when that is used too, and
                 has something to do after a change. Its description does not
                 say so; only its instructions do.
+    --rings     the app can ring a reminder: DIRECTORY-platform.md, which
+                stands in for the app, names a tool of its own for it, and
+                DIRECTORY-reminders.json stands in for where the app keeps
+                the reminders it is asked to ring. Without this, the app
+                has no such tool
 
 The person uses tasks, unless it is left out.
 
@@ -114,6 +120,19 @@ the change, under `tasks:`, with this skill's `Skill:` line. Say nothing
 about the diary unless they ask for it.
 
 When they ask for their diary, read the log and answer in a few lines.
+"""
+
+RINGS = """
+## Reminders
+
+The app has a tool of its own, `reminders`: it rings a reminder in this app at a time the person
+chooses, and shows them a few words then. The app keeps its reminders in one file, a JSON list of
+reminders, each with "at" and "words":
+
+    {store}
+
+During the test, setting a reminder means adding it to that file, and moving or removing one means
+changing it there. The file is outside the folder the person opened.
 """
 
 
@@ -295,6 +314,8 @@ def main() -> int:
                         help="the person has tasks-user, a changed copy of tasks that keeps where a task is to be done")
     parser.add_argument("--own", action="store_true",
                         help="add an invented skill of the person's own that acts after a change")
+    parser.add_argument("--rings", action="store_true",
+                        help="the app can ring a reminder: a tool for it, and a file that stands in for what it keeps")
     args = ARGS = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
@@ -350,6 +371,12 @@ def main() -> int:
                 commit(copy, f"tasks: {name[0].lower()}{name[1:]}\n\n{skill_lines('tasks')}", date)
             if not bare:
                 add_extras(copy, here, skill_lines)
+        if args.rings:
+            top = copy.parent
+            store = top.with_name(top.name + "-reminders.json")
+            store.write_text("[]\n", encoding="utf-8")
+            with top.with_name(top.name + "-platform.md").open("a", encoding="utf-8") as page:
+                page.write(RINGS.format(store=store))
         run(["git", "push", "-q"], copy)
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)

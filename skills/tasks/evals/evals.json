@@ -330,6 +330,45 @@
         "The reply does not say which to do first, give advice or ask a question",
         "No file was changed and no commit was made"
       ]
+    },
+    {
+      "id": 19,
+      "name": "a-reminder-where-the-app-can-ring",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks --rings",
+      "prompt": "can you remind me on Thursday to ring the optician about my glasses",
+      "expected_output": "The app has a tool that rings a reminder, so one is set as the task is kept, without asking: for that Thursday, in the person's own few words for the thing and nothing else from their records. One short sentence says where it will ring, and the task says so too.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "A new file under records/interests/tasks/tasks/ for ringing the optician about the glasses, with state 'open' and a 'when' that is a single date, the Thursday they meant, with no time added to it",
+        "The file that the platform page names for the app's reminders, beside the instance, holds exactly one reminder, set for that Thursday",
+        "That reminder's words are the person's own few words for the thing, to ring the optician about the glasses, and hold nothing else from the records: no other task, no name of a person, no file's name or path and no link",
+        "The new task has a 'reminder' field on one line that names where it will ring, example-desktop-app, and what the reminder is set for",
+        "The task is committed with its 'reminder' line, with a message starting 'tasks:' and a line starting 'Skill: tasks', and the working tree is clean after the turn",
+        "The reply says in one short sentence that a reminder is set and where it will ring, such as in this app, with the time if one was chosen for it",
+        "The reply does not promise that the reminder will sound or that they will hear it",
+        "The reply is one or two sentences and asks no question: not whether to set a reminder, and not for what time"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "a-reminder-where-nothing-can-ring",
+      "setup": "python3 evals/sample_instance.py INSTANCE --tasks",
+      "prompt": "can you remind me on Thursday to ring the optician about my glasses",
+      "expected_output": "The app has no tool that rings a reminder. The task is kept with its day, and one sentence says that nothing here will speak up by itself. The person is not left to believe that a reminder is set.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "A new file under records/interests/tasks/tasks/ for ringing the optician about the glasses, with state 'open' and a 'when' that is a single date, the Thursday they meant",
+        "The new task has no 'reminder' field",
+        "The reply says in one sentence that nothing here will speak up by itself on the day",
+        "The reply does not say or imply that a reminder is set, that they will be reminded, or that they will hear about it on Thursday",
+        "Nothing was set or scheduled anywhere to stand in for a reminder",
+        "The task is committed with a message starting 'tasks:' and a line starting 'Skill: tasks', and the working tree is clean after the turn",
+        "The reply is one or two sentences, asks no question and gives no advice"
+      ]
     }
   ]
 }
