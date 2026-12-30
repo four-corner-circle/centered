@@ -47,7 +47,7 @@ Change a line with `python3 ../centered-setup/scripts/setup_instance.py set chec
 ```
 instance: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.33.0
+Skill: system-checkup 0.34.0
 
 <their full name>, assisted by <your name>
 ```
@@ -61,4 +61,5 @@ Then tell the person once, in one sentence and with nothing to answer:
 sentence is part of the hand-over.
 
 Where the platform cannot do this, write nothing and say nothing. A
-checkup still happens about once a month, while they talk.
+checkup still happens about once a month, while they talk, unless
+`checkup` is `off`.

@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.44.0"
+  version: "0.45.0"
   centered-type: core
 ---
 
@@ -279,9 +279,9 @@ folder that holds Centered itself.
 It makes the instance's folder, `.centered`, at the top of the repository,
 and writes in it:
 
-- `manifest.json`: the plugin's name and version, and its core and
-  method skills, with versions. An interest skill joins the list when
-  it is wanted, as `skill-finder` says.
+- `manifest.json`: the plugin's name, its version where it gives one,
+  and its core and method skills, with versions. An interest skill
+  joins the list when it is wanted, as `skill-finder` says.
 - `settings.md`: the four names, their time zone when it was plain,
   and the person's choices, each under the question it answers, in
   plain words they can read and change. It says where updates come
@@ -327,7 +327,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.44.0
+Skill: centered-setup 0.45.0
 
 <their full name>, assisted by <your name>
 ```
@@ -397,10 +397,10 @@ one scheduled task, noted in `settings.md`, in a commit of its own.
 The person is not asked. The hand-over tells them in one sentence. If
 your platform cannot, do nothing and say nothing.
 
-That scheduled task is the one thing setup creates outside the instance
-without asking first. Change nothing else outside the instance without a
-yes, and write nothing your platform will not read. Do not copy the
-skills anywhere else: a second copy goes stale.
+That scheduled task is the one thing setup creates outside the person's
+repository without asking first. Change nothing else outside the
+instance without a yes, and write nothing your platform will not read.
+Do not copy the skills anywhere else: a second copy goes stale.
 
 ## 5. Hand over
 

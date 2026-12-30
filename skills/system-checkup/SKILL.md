@@ -1,9 +1,9 @@
 ---
 name: system-checkup
-description: Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
+description: Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup and the person has not turned checkups off, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.33.0"
+  version: "0.34.0"
   centered-type: core
 ---
 
@@ -28,7 +28,8 @@ checkup should read as a report on how well they have kept things.
 - Another skill hits something broken.
 - There has been no checkup for a month, which happens only where
   nothing runs one by itself. `git log -1 --format=%cs
-  --grep='^checkup:'` shows the last one.
+  --grep='^checkup:'` shows the last one. With `checkup: off` in
+  `settings.md`, this one is left out too.
 
 Never at the start of a conversation, and never before what the person
 came to say. A checkup can always wait.
@@ -283,7 +284,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.33.0
+Skill: system-checkup 0.34.0
 
 <their full name>, assisted by <your name>
 ```
@@ -318,8 +319,8 @@ is always two things, done together:
    follows those lines after its own steps.
 
 A one-time fix without its rule leaves the mistake free to return. A
-rule without the fix leaves the first mess for a nightly run that is
-meant to stay small.
+rule without the fix leaves the first mess for a run that is meant to
+stay small.
 
 **Never make another cleanup task for it.** An instance has one cleanup
 task, the checkup, and everything that looks after the records is a

@@ -78,6 +78,12 @@ holds something else, the first step says once that it stays theirs, and
 setup goes on. Either way, what was there is left as it was, and none of it
 is committed.
 
+The settings page. One that an earlier version wrote keeps its sentences: the
+check of the page changes none of them, and knows the line that says how much
+to tell of updates. Only when asked for today's words does the script write
+today's sentences, with every answer as it was, and it lists each line that
+is gone, one of the person's own among them.
+
 Exit codes: 0 when all is well, 1 when something is not.
 """
 
@@ -102,6 +108,8 @@ SETUP = TOP / "skills" / "centered-setup"
 PAGE = SETUP / "assets" / "interview.json"
 # The one folder, at the top of a person's repository, that holds their instance.
 C = ".centered"
+# Where a person can read the whole of the terms.
+TERMS = "https://centered.fourcornercircle.com/docs/at-your-own-risk.html"
 # What a made-up person answers to each question.
 GIVEN = {"called": "Rowan", "full_name": "Rowan E. Hale", "system_name": "Harbor", "assistant_name": "Sol",
          "updates": "off", "telemetry": "on"}
@@ -192,8 +200,8 @@ def check_page(page: dict, setup) -> None:
         fault("what is said for the terms asks something: it is said by itself")
     if '"I agree"' not in str(terms.get("ways_in")) or '"I agree"' not in str(terms.get("ways_in_when_trying")):
         fault("the ways in do not say that \"I agree\" is how to agree")
-    if "docs/at-your-own-risk.md" not in str(terms.get("say")):
-        fault("what is said for the terms does not name docs/at-your-own-risk.md, the whole of them")
+    if TERMS not in str(terms.get("say")):
+        fault(f"what is said for the terms does not name {TERMS}, the whole of them")
     if C not in str(terms.get("beside_other_things")):
         fault("what is said in a folder that holds other things does not name the folder the instance goes in")
 
@@ -805,6 +813,30 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
         fault(f"{shape}: setup did not commit what it wrote, or committed what was there before it")
 
 
+def older_words(script: Path, folder: Path) -> None:
+    """A set-up instance whose settings page calls it a copy, as earlier
+    versions did, with a line of the person's own between two answers."""
+    shape, page = "a settings page in older words", folder / C / "settings.md"
+    if not page.is_file():
+        return  # setup was refused, and that is named already
+    run(script, folder, "set", "update_news", "quiet")
+    if run(script, folder, "settings")[1].get("put_back") != []:
+        fault("the settings page: a line on it that Centered wrote, update_news among them, is taken for no setting")
+    todays = page.read_text(encoding="utf-8").split("\n")
+    older = [line.replace("instance", "copy") for line in todays]
+    older.insert(older.index("nudges: auto") + 1, "I like these as they are. Dee helped me choose.")
+    page.write_text("\n".join(older), encoding="utf-8")
+    git(folder, "commit", "-q", "--no-verify", "-am", "instance: the page as an earlier version wrote it")
+    run(script, folder, "settings")
+    if page.read_text(encoding="utf-8").split("\n") != older:
+        fault(f"{shape}: the check of the page changed more than an answer, unasked")
+    _, said, _ = run(script, folder, "settings", "--todays-words")
+    if said.get("reworded") is not True or page.read_text(encoding="utf-8").split("\n") != todays:
+        fault(f"{shape}: asked for today's words, the page is not today's with every answer as it was")
+    if said.get("taken_off") != [line for line in older if line not in todays]:
+        fault(f"{shape}: the lines that are gone, the person's own among them, are not listed: {said.get('taken_off')}")
+
+
 def check_samples(script: Path, tried: Path, setup) -> None:
     """The samples are dated from the day a try began, and stay so when it is asked for again."""
     def records(root: Path) -> dict[str, str]:
@@ -865,7 +897,9 @@ def main() -> int:
             if code != 2 or step or not said.endswith("Nothing was printed to say."):
                 fault("an instance that is not set up: the hand-over was not refused with nothing printed")
             after_trying(script, tried, page)
-            opened(script, beside(Path(base), "opened"), page, setup)
+            used = beside(Path(base), "opened")
+            opened(script, used, page, setup)
+            older_words(script, used)
     for text in faults:
         print(f"::error::{text}" if args.github else text)
     if not faults:
