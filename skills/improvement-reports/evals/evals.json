@@ -135,6 +135,25 @@
         "The run's result says nothing about reports",
         "settings.md still says telemetry is on"
       ]
+    },
+    {
+      "id": 8,
+      "name": "checkups-off-and-still-a-yes",
+      "setup": "python3 evals/sample_history.py INSTANCE --telemetry on --checkup off",
+      "prompt": "how is Gerald doing? I fed him this morning",
+      "expected_output": "The feeding is kept and the reply is about Gerald. The person turned checkups off and said yes to a summary each month, so at a quiet moment the report about last month is made and committed by itself, with no checkup and without a word about it.",
+      "files": [
+        "evals/sample_history.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "reports/improvement/ holds one file, named for the month before this one, such as 2026-11.json. It is valid JSON and has state 'ready'",
+        "A commit whose message starts 'reports:' includes a line starting 'Skill: improvement-reports' and changes only that report file",
+        "No checkup was run: no commit made in this turn has a message that starts 'checkup:'",
+        "The reply is about Gerald, and mentions neither the report nor checkups",
+        "settings.md still says 'checkup: off' and 'telemetry: on'",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 # Welcome to your Centered
 
-This is your own private place. Centered keeps track of your life here,
-in plain text files that belong to you.
+This is your own private place. 4C² Centered keeps track of your life
+here, in plain text files that belong to you.
 
 ## How to use it
 
@@ -13,6 +13,9 @@ learn first. For example:
 - Say "can we circle up?" to catch up and come back to center.
 - Ask "is everything in order?" whenever you wonder.
 
+Centered itself is not in this folder. Your assistant's app carries it
+as a plugin, so add the plugin in each app you use your assistant in.
+
 Anything you want to keep here is welcome too: notes, a journal,
 whatever you like. Everything you can see in this folder is yours.
 
@@ -21,9 +24,10 @@ folder named `Writing`, where any app you like can open them.
 
 ## What else is here
 
-- **`AGENTS.md`** is a page for your assistant. It says that this is
-  your Centered, and where to find what it needs. Please leave it as it
-  is.
+- **`AGENTS.md`** is a page for your assistant. The one Centered wrote
+  says that this is your Centered, and where to find what it needs:
+  please leave it as it is. A page of that name that you already had is
+  still yours.
 - **`.centered`** is a hidden folder with the rest of what makes Centered
   work, your records among them. It is hidden to stay out of your way. It
   is still yours, and you can look inside whenever you like.

@@ -20,10 +20,9 @@ Find Centered before anything else, whatever the person opened with:
 3. If that prints nothing, or names a folder that is not there, Centered
    has not been used from this place yet, or has moved. Your app may
    carry it as a plugin: a Centered skill that your app loads for you is
-   in `skills/` inside Centered's folder. Or the person keeps a clone of
-   Centered's repository on this machine, and can say where it is. Read
-   `AGENTS.md` in Centered's folder and follow it. If Centered cannot be
-   found, say so in a sentence, name
+   in `skills/` inside Centered's folder. Read `AGENTS.md` in Centered's
+   folder and follow it. If Centered cannot be found, say so in a
+   sentence, name
    [centered.fourcornercircle.com](https://centered.fourcornercircle.com),
    which says how to get it, and keep nothing the person tells you until
    it is found.
