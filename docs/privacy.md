@@ -35,7 +35,8 @@ transcript of your conversations, only what is worth keeping from them.
 
 ## Where it is kept
 
-Everything is stored in a private repository of your own.
+Everything is stored in a repository of your own, which is private: a
+folder on your own computer, a private repository on GitHub, or both.
 
 - **Some of it is hidden.** Your records, and the rest of what makes
   Centered work for you, are in one folder there, `.centered`, which
@@ -46,16 +47,19 @@ Everything is stored in a private repository of your own.
 Hidden means out of your way, and no more than that: whoever can open
 the repository can open all of it.
 
-Your assistant works in that repository wherever you use it, and keeps
-it in step with its home on GitHub, which is where Centered is made and
-tested to be kept. Centered itself is kept apart from your repository,
-and nothing of yours is kept with it. When your instance is set up, your
-assistant checks that the place is private, and Centered tries to stop
-your records going anywhere public. It cannot guarantee that, and
-keeping your accounts and devices secure is up to you, as
+Your assistant works in that repository wherever you use it. Kept only
+on your own computer, that is the one copy. Given a home on GitHub, your
+assistant keeps it in step with that home, so that it is the same in
+each place you use it. Those are the two places Centered is made to be
+kept, as [the terms](at-your-own-risk.md#where-your-instance-is-kept)
+say. Centered itself is kept apart from your repository, and nothing of
+yours is kept with it. When your instance is set up, your assistant
+checks that the place is private, and Centered tries to stop your
+records going anywhere public. It cannot guarantee that, and keeping
+your accounts and devices secure is up to you, as
 [the terms](at-your-own-risk.md#privacy-and-security) say.
 
-GitHub keeps your repository under its own terms and its
+GitHub keeps a repository you have there under its own terms and its
 [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## How long it is kept
