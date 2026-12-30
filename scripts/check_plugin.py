@@ -8,7 +8,7 @@
 #
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["jsonschema>=4,<5"]
+# dependencies = ["jsonschema==4.25.1"]
 # ///
 """Check the plugin's manifests, as the apps that install it read them.
 
@@ -27,6 +27,14 @@ that is kept: on Centered's site (the homepage), a page the site is
 built from (README.md, LICENSE.md or a page in docs/), and anywhere else,
 somewhere in this repository on GitHub.
 
+This repository is the plugin, so everything in it is what an app
+installs. A plugin directory holds a version back until a person there
+has read it when the plugin has too many files, or one that is too large
+and neither an image nor a font, and takes none with a link to another
+file or a repository inside it. The numbers are at the top of this
+script, and a fault is found some way before each is reached, so that a
+change never meets it by surprise.
+
 With --schemas, plugin.json and hooks.json must also be valid against the
 Agent Plugins schemas kept in DIR as plugin.schema.json and
 hooks.schema.json. That needs the jsonschema package.
@@ -44,6 +52,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -58,6 +67,11 @@ SHARED = ("name", "displayName", "description", "author", "homepage", "repositor
 # The links a directory shows on the plugin's listing, read from Claude's manifest.
 LISTING = ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl")
 PNG = b"\x89PNG\r\n\x1a\n"
+# What a plugin directory holds a version back for, as one directory's checklist said on 30 December 2026.
+MOST_FILES = 512
+LARGEST_FILE = 256 * 1024  # in bytes, for a file that is neither an image nor a font
+NOT_COUNTED = (".gif", ".ico", ".jpeg", ".jpg", ".otf", ".png", ".svg", ".ttf", ".webp", ".woff", ".woff2")
+NEARLY = 0.95  # how much of each may be used before it is a fault here
 faults: list[str] = []
 
 
@@ -130,6 +144,28 @@ def listing(claude: dict) -> None:
             faults.append(f"{CLAUDE}: {field} leads to {url}, which is not a page this repository keeps")
 
 
+def limits() -> None:
+    try:
+        out = subprocess.run(["git", "-C", str(TOP), "ls-files", "-s", "-z"], capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError) as error:
+        faults.append(f"the plugin's files cannot be listed: {error}")
+        return
+    files = [(entry.split(" ", 1)[0], entry.split("\t", 1)[1])
+             for entry in out.decode("utf-8", "surrogateescape").split("\0") if entry]
+    if len(files) > MOST_FILES * NEARLY:
+        faults.append(f"the plugin has {len(files)} files, and a plugin directory holds back one with more than "
+                      f"{MOST_FILES}: keep it to {int(MOST_FILES * NEARLY)}")
+    for mode, path in files:
+        if mode in ("120000", "160000"):
+            faults.append(f"{path}: a link to another file, or a repository inside this one, "
+                          "which a plugin directory does not take")
+        elif not path.lower().endswith(NOT_COUNTED) and (TOP / path).is_file():
+            size = (TOP / path).stat().st_size
+            if size > LARGEST_FILE * NEARLY:
+                faults.append(f"{path}: {size} bytes, and a plugin directory holds back a plugin with a file over "
+                              f"{LARGEST_FILE}: keep each to {int(LARGEST_FILE * NEARLY)}, in two files if need be")
+
+
 def valid(schemas: Path) -> None:
     try:
         from jsonschema import Draft202012Validator
@@ -177,6 +213,7 @@ def main() -> int:
     claude = read(CLAUDE)
     agree(claude, read(PORTABLE), market)
     listing(claude)
+    limits()
     if args.schemas:
         valid(args.schemas)
     if args.loaded:
@@ -186,7 +223,8 @@ def main() -> int:
     if not faults:
         print("The plugin's manifests agree"
               + (", and are valid Agent Plugins" if args.schemas else "")
-              + (", and Claude Code loads the skills the marketplace names" if args.loaded else "") + ".")
+              + (", and Claude Code loads the skills the marketplace names" if args.loaded else "")
+              + ". Its files are inside a plugin directory's limits.")
     return 1 if faults else 0
 
 
