@@ -242,7 +242,7 @@ or in the folder itself.
         and changes nothing. "set updates"
         is refused: updates come with Centered itself. Makes no commit.
 
-    setup_instance.py settings
+    setup_instance.py settings [--todays-words]
         Check settings.md after the person may have changed it by hand,
         against the version last committed. A value that plainly means one
         of the choices ("Yes", "OFF.", "automatic") is written the usual
@@ -258,6 +258,18 @@ or in the folder itself.
         goes into the history unchecked; it then prints a line starting
         "Centered settings:" only when something was mended or put back,
         or the page is unreadable.
+        The sentences that explain the choices are Centered's own, and a
+        page keeps the ones it was written with: none of them is changed
+        here but with --todays-words, which only a page of moves asks for.
+        The page then has the sentences "start" writes today. Every answer
+        stays as it is, by its whole line, at its place on today's page.
+        One that has no place there goes under "Other" at the foot, where
+        "set" puts such a line. "reworded" says whether this changed the
+        page, and "taken_off" lists each line that is gone from it, in the
+        page's order: an older sentence of Centered's, or anything the
+        person wrote there themselves. A page that was never committed, has
+        a change that is not committed or cannot be read as UTF-8 keeps the
+        sentences it has, and "left" says which. Not taken with --at-commit.
 
 "look" prints one JSON object. Its "name" is the name of the repository the
 instance is kept in, when it has a remote, and "renamed" says whether that
@@ -305,9 +317,9 @@ Exit codes:
      look like Centered
   4  this place is not safe for private records, or it is not in a private
      repository yet; nothing was written
-  5  this folder is inside a larger repository, holds other things, or holds
-     Centered itself: records are kept in a folder and a repository of their
-     own; nothing was written
+  5  this folder holds Centered itself, or its .centered folder holds a
+     manifest.json that is something else's; or, with "join", it holds work
+     of its own that the instance did not begin from; nothing was written
 """
 
 from __future__ import annotations
@@ -956,12 +968,15 @@ FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILIN
 SAMPLE_MARK = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
 TRYING_PAGE = """# Trying Centered
 
-This instance is being tried with the sample records that come with Centered.
-Its terms, in docs/at-your-own-risk.md, have not been agreed to.
+This instance is being tried with the sample records that come with
+4C² Centered. Its terms, at
+https://centered.fourcornercircle.com/docs/at-your-own-risk.html, have
+not been agreed to.
 
 While this page is here:
 
-- nothing you say is kept in this instance, and no record is added or changed;
+- nothing you say is kept in this instance, and no record of yours is
+  added or changed;
 - the people and things in `records/` are invented samples;
 - your assistant says what it would have kept, so that you can see how
   Centered works.
@@ -1013,24 +1028,28 @@ def read_settings(copy: Path) -> dict:
 
 SETTINGS_PAGE = """# Your settings
 
-This page holds your choices for this instance of Centered. Nothing here can
-break anything, and nothing here is urgent.
+This page holds your choices for this instance of 4C² Centered. Nothing
+here can break anything, and nothing here is urgent.
 
 **To change something**, do either of these:
 
-- Ask. "Stop updating things" or "nudge me less" is enough.
+- Ask. "Call me Ro" or "nudge me less" is enough.
 - Or change it here yourself: find the line that looks like
   `name: value`, change the word after the colon, and save.
 
-Each choice below starts with the question you were asked when this
-instance was set up, then the answers you can give, then your answer.
-Whatever this page says is what happens.
+Each choice below starts with a question, then the answers you can
+give, then your answer. Of these, setup asks only about the four names
+and the summary. Whatever this page says is what happens, so long as it
+can be understood: a word that cannot be is put back as it was, and you
+are told.
 {names}<<time_zone>>{updates_part}
 ## May a short summary go back to the people who make Centered?
 
 It says which skills were used and where one fell short, so they can be
 improved. It never holds your records, names or words, and you keep a
-copy of anything sent. docs/usage-report.md shows an example.
+copy of anything sent.
+See https://centered.fourcornercircle.com/docs/usage-report.html for an
+example.
 
 - on: a summary goes once a month
 - off: nothing leaves
@@ -1063,11 +1082,13 @@ nudges_without:
 
 ## How often should Centered check itself over?
 
-Where your assistant can run things on a schedule, Centered tidies its
-own files between conversations. You do not have to do anything.
+Where your assistant can run things on a schedule, Centered looks over
+your records and its own files between conversations, and puts right
+small slips of its own, such as a detail it guessed. You do not have to
+do anything.
 
 - daily, weekly or monthly
-- off: only when you ask
+- off: only when you ask, or when something turns out to be broken
 - empty: not set up anywhere yet
 
 checkup:
@@ -1099,8 +1120,9 @@ CONTRIBUTING_PART = """
 
 Now and then you may send the people who make Centered a fault you
 found, an idea, or a change to a skill. For it to be used, you agree to
-the contributor agreement, docs/contributor-agreement.md: it is your
-own work, you give it freely, and 4C² may license it
+the contributor agreement,
+at https://centered.fourcornercircle.com/docs/contributor-agreement.html:
+it is your own work, you give it freely, and 4C² may license it
 commercially as well as openly. This was not asked at set-up. You are
 asked the first time you send something, and only reminded after that.
 
@@ -1149,8 +1171,9 @@ system_name: {system_name}
 
 ## What's your full name?
 
-It goes on the note kept with every change, and nowhere else unless you
-ask. Leave it empty to go without.
+It goes on the note kept with every change and on your own record among
+the people in your life, and nowhere else unless you ask. Leave it empty
+to go without.
 
 full_name: {full_name}
 
@@ -1244,6 +1267,9 @@ CHOICES = {
     "nudges": ("auto", "off", "light", "usual", "more"),
     "checkup": ("daily", "weekly", "monthly", "off"),
     "privacy": ("local", "checked", "attested"),
+    # There only where the person asked to hear more or less of updates: skill-updates has it written then, and
+    # setup neither writes it nor asks about it.
+    "update_news": ("open", "quiet"),
 }
 LISTS = {"nudges_without": ("centering", "back", "slow-down", "low-energy", "encouragement", "set-aside"),
          "checkup_on": None, "sources": None}
@@ -1325,6 +1351,40 @@ def check_settings(root: Path) -> dict:
                if before and value != before.get(name, "")}
     return {"changed": changed, "mended": mended, "put_back": put_back,
             **({} if keeping().is_text(page.read_bytes()) else {"unreadable": True})}
+
+
+def todays_words(root: Path, found: bytes) -> dict:
+    """Bring Centered's own sentences on settings.md up to the ones setup
+    writes today: a page keeps those it was written with until this is asked
+    for. The page is then today's, with every line there is for a setting at
+    that setting's place, just as it stands. A line today's page has no place
+    for goes at the foot, where write_setting puts one. found is the page
+    before the check mended anything on it: where the history does not hold
+    just that, nothing is written over, since a person may have typed there.
+    Returns whether the page changed, and each line that is gone from it."""
+    page, as_it_is = root / "settings.md", {"reworded": False, "taken_off": []}
+    if not keeping().is_text(found):
+        return {**as_it_is, "left": "the page cannot be read as UTF-8"}
+    held = keeping().read_page(page).split("\n")
+    answers: dict[str, list[str]] = {}
+    for line in held:
+        if re.match(r"[a-z_]+:", line):  # as settings_lines finds one
+            answers.setdefault(line.partition(":")[0], []).append(line)
+    fresh: list[str] = []
+    for line in SETTINGS_PAGE.format(updates_part=UPDATES_PART, telemetry=USUAL["telemetry"], privacy="",
+                                     names=names_part({}), time_zone="").split("\n"):
+        fresh += answers.pop(line.partition(":")[0], [line.rstrip()])
+    if answers:
+        fresh += ["## Other", "", *(line for lines in answers.values() for line in lines), ""]
+    if fresh == held:
+        return as_it_is
+    kept = last_committed(root, "settings.md")
+    if kept is None:
+        return {**as_it_is, "left": "the page was never committed"}
+    if kept.replace(b"\r\n", b"\n") != found.replace(b"\r\n", b"\n"):
+        return {**as_it_is, "left": "the page has a change that is not committed"}
+    page.write_bytes(("\r\n" if b"\r\n" in found else "\n").join(fresh).encode("utf-8"))
+    return {"reworded": True, "taken_off": [line for line in held if line.strip() and line not in fresh]}
 
 
 # The setup interview: what is said to the person, in order, and what each
@@ -1677,7 +1737,7 @@ FACTS = {
 }
 # What the other actions take, as argparse names each. hand-over refuses these, and never passes one over.
 OTHER_ACTIONS = ("updates", "telemetry", "attested", "accepted", "system_name", "full_name", "called", "agent_name",
-                 "usual", "skipped", "unclear", "time_zone", "no_commit", "at_commit")
+                 "usual", "skipped", "unclear", "time_zone", "no_commit", "at_commit", "todays_words")
 # Words of the person's own side, which a thing named for the hand-over must not hold.
 # Words from the person's side, as English writes them in a sentence. Capitals are gone by: US is a country
 # and ME an illness, and a name may hold "Our" or "My". At the very start of the words a capital is only how a
@@ -1973,6 +2033,9 @@ def main() -> int:
                         help="with start: write the files, and commit and send nothing")
     parser.add_argument("--at-commit", action="store_true",
                         help="with settings: called by git before a commit; print only when something was mended or put back")
+    parser.add_argument("--todays-words", action="store_true",
+                        help="with settings: also bring Centered's own sentences on the page up to today's, every "
+                             "answer as it is, and list the lines that are gone; for a page of moves alone")
     parser.add_argument("--kept", action="append", metavar="WHAT",
                         help="with hand-over: something they have already told you to keep, once it is kept, in a "
                              "few words from your side that fit after \"I've got\"; may be given more than once")
@@ -1993,11 +2056,19 @@ def main() -> int:
         print("skills/catalog.json was not found beside this script.", file=sys.stderr)
         return 3
     if args.action == "settings":
+        if args.todays_words and args.at_commit:
+            print("--todays-words and --at-commit do not go together: the check before a commit never changes "
+                  "Centered's own sentences on the page. Nothing was changed.", file=sys.stderr)
+            return 2
         listed, page = signs(root)  # a privacy line changed by hand is put back here, from the page last committed
         if not (root / "settings.md").is_file() or not listed or not (page or had_the_line(root)):
             print("There is no settings.md of a set-up instance here. Nothing was changed.", file=sys.stderr)
             return 2
+        as_found = (root / "settings.md").read_bytes()
         checked = check_settings(root)
+        if args.todays_words:
+            show({**checked, **todays_words(root, as_found)})  # each line as it is written, to go back word for word
+            return 0
         if args.at_commit:
             del checked["changed"]
             if any(checked.values()):

@@ -1,9 +1,9 @@
 ---
 name: improvement-reports
-description: Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.
+description: Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   centered-type: core
 ---
 
@@ -31,6 +31,11 @@ python3 scripts/usage_report.py send
 Once a month has ended, it makes a report about that month and sends it.
 At any other time there is nothing to do, and it prints `{}`.
 
+Where `settings.md` says `checkup: off`, no checkup brings you here. Run
+it then about once a month, at a quiet moment while you talk. The person
+said yes to a summary each month, and turning checkups off does not take
+that back.
+
 | It prints | Means |
 |---|---|
 | `sent` | The reports that have gone, such as `reports/improvement/2026-12.json`. |
@@ -42,7 +47,7 @@ When something in `reports/improvement/` changed, commit it by itself:
 ```
 reports: usage report for December 2026
 
-Skill: improvement-reports 0.5.0
+Skill: improvement-reports 0.6.0
 
 <their full name>, assisted by <your name>
 ```

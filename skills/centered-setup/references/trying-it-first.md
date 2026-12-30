@@ -46,10 +46,10 @@ to try, such as "who is Dee?" or "what's coming up?".
 
 **In every conversation while `trying.md` is there:**
 
-- **Keep nothing.** No record is added or changed, nothing is written
-  under `records/`, no name is kept, and no commit is made. This holds
-  even when they ask you to remember something: say in a sentence that
-  you would once it is set up.
+- **Keep nothing.** No record of theirs is added or changed, nothing of
+  theirs is written under `records/`, no name is kept, and no commit is
+  made. This holds even when they ask you to remember something: say in
+  a sentence that you would once it is set up.
 - **Answer from the samples** as the skills describe, with the few words
   that say it is sample data. Read a skill when what they say calls for
   it, exactly as in an instance that is set up.
