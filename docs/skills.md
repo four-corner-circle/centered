@@ -14,8 +14,10 @@ Skills are written and tested with the process in Anthropic's
 draft the skill, run realistic test prompts with and without it, review the
 results, and revise.
 
-Both the specification and skill-creator change over time. Skills are
-re-checked against the current versions periodically.
+Both the specification and skill-creator change over time. Every change
+to Centered is checked with the reference validator, at the version
+`.github/workflows/checks.yml` names. Raising that version, and reading
+skill-creator again, is done by hand.
 
 ## When a skill should exist
 
@@ -52,10 +54,10 @@ nothing the tool does or its documentation says.
   can go quiet while the tool moves on. No skill here stops working when
   that happens.
 - **Keep looking.** Tools change by the month: what was worth building in
-  October may come with the tool by December. The nightly checkup looks
-  out for it, as `native-skill-discovery` describes. When a tool takes
-  over part of what a skill does, the skill is cut down to the rest, and
-  one with nothing left is taken out.
+  October may come with the tool by December. The checkup that runs by
+  itself looks out for it, as `native-skill-discovery` describes. When a
+  tool takes over part of what a skill does, the skill is cut down to the
+  rest, and one with nothing left is taken out.
 
 Skills are original work. A skill found elsewhere is not added until someone
 in the 4C² organization has reviewed its license and its
@@ -83,7 +85,7 @@ in its metadata, not in its path.
 A skill that is still being worked out may be kept in a `drafts/` folder
 beside `skills/`, laid out the same way. A draft:
 
-- is not in the catalog, so it is never brought into a person's instance;
+- is not in the catalog, so it cannot join a person's list;
 - has a version below `0.1.0` and says in its first lines that it is a
   draft;
 - says what is settled and what is still open;
@@ -121,8 +123,11 @@ other use.
 The assistant starts out as EF, there to support the person's executive
 function, and keeps that name until the person gives it another. So a
 commit in a personal instance ends `<their full name>, assisted by EF` until
-then, never "assisted by the assistant", and every example and eval says
-the same. `scripts/check_words.py` checks every change for it.
+then, never "assisted by the assistant", and no example or eval writes
+that: an example on a skill's page ends `assisted by <your name>` or
+`assisted by EF`, and a test says EF unless its made-up person gave
+another name. `scripts/check_words.py` checks every change for the form
+that is never written.
 
 ## What things are called
 
@@ -152,6 +157,8 @@ every script says and in the names of things: `setup_instance.py`,
 `sync_instance.py`, the label `from-an-instance`. A copy is something
 else: a clone, or a person's changed copy of a published skill.
 `scripts/check_words.py` checks every change for the names that went.
+A few older names stayed in the scripts, such as `--copy`, the switch
+that says where an instance is.
 
 ## What is known is in the records
 
@@ -184,8 +191,8 @@ also says which of three things it is:
 
 | Name | What it is |
 |---|---|
-| `reading-list-user` | Their changed copy of the published skill `reading-list`, used in its place. See [A person's own copy of a published skill](#a-persons-own-copy-of-a-published-skill). |
-| `reading-list-user-pref` | Their preferences for `reading-list`: a small skill that enhances it. |
+| `tasks-user` | Their changed copy of the published skill `tasks`, used in its place. See [A person's own copy of a published skill](#a-persons-own-copy-of-a-published-skill). |
+| `tasks-user-pref` | Their preferences for `tasks`: a small skill that enhances it. |
 | `sourdough-bakes-user-pref` | Their preferences for a skill of their own, `sourdough-bakes-user`: which of its options they use. The skill itself stays the same for everyone. |
 | `sourdough-bakes-user` | A skill for something no published skill covers. |
 
@@ -270,8 +277,9 @@ A **method** skill holds part of the practice of The 4C² Method, which
 every instance applies (see
 [How Centered works](how-centered-works.md#the-method)). Method skills rest
 on the core: a method skill may add to a core skill, and the core takes on
-whatever the method skills need. Every instance has them, each stays quiet
-until the person calls on it, and, like core skills, they are not removed.
+whatever the method skills need. Every instance has them, each begins only
+when the person asks for it or says yes to a question that offers it,
+and, like core skills, they are not removed.
 What goes into the method is for 4C² to choose: a skill of
 a person's own is never offered as a new method skill, and a change
 offered to one is taken in only when a person at 4C²
@@ -299,19 +307,20 @@ theirs to change.
   `centered-overrides: tasks`, and the skill's own name where its files
   give a path under `skills/` or a `Skill:` line.
 - **It is used in place of the original** for as long as it is there.
-  With the plugin, the app lists the plugin's core and method skills
-  under its name, such as `centered:people`, and not the person's own,
-  which are in their instance. The hook that starts each conversation names
-  the person's own skills, with the skill each stands in for or adds to,
-  and `AGENTS.md` says that the copy is used even when the app offers
-  the original.
+  The app lists the plugin's core and method skills under its name, such
+  as `centered:people`, and not the person's own, which are in their
+  instance. The hook that starts each conversation names the person's own
+  skills, with the skill each stands in for or adds to, and `AGENTS.md`
+  says that the copy is used even when the app offers the original.
 - **Its version is never raised.** It is the version of the published
   skill the copy is in step with. `manifest.json` notes that version and
   the published skill's fingerprint under `copy_of`.
-- **It does not fall behind.** When the published skill changes, each
-  update folds those changes into the copy. Where the person and Centered
+- **It is kept in step.** When the published skill changes, each update
+  folds those changes into the copy. Where the person and Centered
   changed the same lines, the person's are kept and one question is held
-  for them.
+  for them. Where the published skill as it was cannot be found, as with
+  no connection to fetch Centered's history, the copy is left as it is
+  until an update can find it.
 - **It goes away when it is no longer needed.** Once the copy and the
   published skill say the same, because the change was taken up or was
   undone, the copy is removed and the published skill is used again. The
@@ -337,11 +346,11 @@ repository, where an app looks for them, and written from the instance's
 `manifest.json`:
 
 - **In Claude Code**, `/centered:NAME`, from
-  `.claude/commands/centered/NAME.md`. With the plugin, the app lists
-  the plugin's core and method skills under those names already, so the
-  repository holds commands only for the interest and shared skills on
-  the person's list, and for the skills of their own. Where no other command has
-  taken it, `/NAME` calls the plugin's skill as well.
+  `.claude/commands/centered/NAME.md`. The app lists the plugin's core
+  and method skills under those names already, so the repository holds
+  commands only for the interest and shared skills on the person's list,
+  and for the skills of their own. Where no other command has taken it,
+  `/NAME` calls the plugin's skill as well.
 - **In most other apps**, from `.agents/skills/NAME/SKILL.md`, the folder
   that apps following the [Agent Skills](https://agentskills.io) standard
   share: Codex, Gemini CLI, GitHub Copilot, OpenCode, Goose and Roo Code
@@ -427,11 +436,18 @@ Each skill has its own version, following [Semantic Versioning](https://semver.o
 | Minor | The skill gains something new and everything that worked before still works. |
 | Patch | Wording, fixes and clarifications that leave behaviour the same. |
 
+Below `1.0.0` a skill is still finding its shape, and a change that would
+be major may be a minor step, as Semantic Versioning allows.
+
 A version only ever goes up. An instance used from two apps tells by it
 which of them is behind, so a change that is taken back is a new version too.
 
-Skills start at `0.1.0`. Any change to a skill's files raises its version in
-the same commit.
+Skills start at `0.1.0`. Any change to a skill's files, other than only
+its tests in `evals/`, raises its version. In a pull request the version
+and the catalog may be settled last, so that two pull requests do not
+collide on them, as long as the change and its version reach `main`
+together. No check sees to this, or to a version only going up: whoever
+reviews the change does.
 
 ### What a version asks of an instance already in use
 
@@ -439,8 +455,13 @@ When a skill changes, people already have records it kept. If a version
 needs something done once in their instances, such as those records
 brought into the shape the skill keeps them in now, it says so on a page
 of its own in the skill: `references/moves/VERSION.md`. **A major version
-always has one**, and `scripts/build_catalog.py` refuses one without. A
-minor version or a patch has one when it needs it.
+has one**, and `scripts/build_catalog.py` refuses one without, but for
+the three published before that was so: `people` 1.0.0, and
+`plain-text-records` 1.0.0 and 2.0.0. `references/states.md` in
+`plain-text-records` says what 2.0.0 asks. A minor version or a patch
+has one when it needs it. A page there may also be named for an offer
+that was taken in, for the one instance it came from:
+[When a skill is offered](issues.md#when-a-skill-is-offered) says how.
 
 `skill-updates` hands an instance the page of every version it missed, one
 after the other. So an instance that comes back after a year goes the
@@ -482,12 +503,14 @@ Where a plant is kept was in `lives`. From this version on it is in `place`.
   the old way in a place that is not up to date yet.
 - **What belongs to no one skill** goes with the core skill that looks
   after it: a choice on the settings page with `centered-setup`, and the
-  daily checkup with `system-checkup`.
+  checkup that runs by itself with `system-checkup`.
 
 ## Writing the instructions
 
 - Keep `SKILL.md` under 500 lines. Move detail into `references/`, one level
-  deep, and say in `SKILL.md` exactly when each file should be read.
+  deep, and say in `SKILL.md` exactly when each file should be read. The
+  pages of one-time moves are the one exception: they are in
+  `references/moves/`, and `skill-updates` hands them over.
 - Add what the assistant would not know by itself. Leave out what it already
   knows.
 - Explain why an instruction matters instead of shouting it. An assistant
@@ -511,7 +534,7 @@ Where a plant is kept was in `lives`. From this version on it is in `place`.
 
 ## Scripts
 
-Scripts are Python. A script:
+A skill's scripts are Python. Each:
 
 - never waits for typed input;
 - explains itself with `--help`;
@@ -532,7 +555,8 @@ Scripts are Python. A script:
 - when it lists every kind of skill, lists every published kind, with
   `user` or without it, so that no kind is left out when one is added.
   `scripts/build_catalog.py` checks every list of kinds that names
-  `core`;
+  `core`, in a skill's scripts and in `scripts/`. It does not read the
+  hooks: the list in `hooks/privacy_guard.py` is kept in step by hand;
 - names the kinds that join a person's list only when one is wanted,
   where it needs them, as `WHEN_WANTED`: `interest` and
   `shared`. The plugin's entry in `.claude-plugin/marketplace.json` lists
@@ -590,10 +614,11 @@ be used.
   `python3 scripts/check_test_prompts.py NAME`.
 - Its test prompts have been run with and without the skill, and the results
   reviewed.
-- Its version is raised if its files changed, and every `Skill:` line in
-  its examples, on every page, names that version. A new major version
-  has [its page](#what-a-version-asks-of-an-instance-already-in-use) for
-  the instances already in use.
+- Its version is raised if its files changed, other than only its tests,
+  and every `Skill:` line in its examples, on every page, names that
+  version. A new major version has
+  [its page](#what-a-version-asks-of-an-instance-already-in-use) for the
+  instances already in use.
 - `uv run scripts/build_catalog.py` runs clean. It checks the skill against
   this page and rebuilds the skills index and the catalog.
 

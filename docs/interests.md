@@ -18,8 +18,12 @@ kind of skill has that one name and no narrower one.
 
 An interest keeps its records in a folder of its own,
 `records/interests/<interest>/`, in the shape the `plain-text-records`
-skill describes. One interest, one folder. Adding or removing an interest
-skill never adds or removes records.
+skill describes. One interest, one folder. A few skills of this kind keep
+nothing of their own, such as `timeline`, which reads what the others
+keep, and `dice`, which keeps no rolls. `writing` keeps the words of each
+piece beside the instance, at the top of the repository, and the rest in
+the records. Adding or removing an interest skill never adds or removes
+records.
 
 ## An interest of your own: the same start for everyone
 
@@ -34,8 +38,10 @@ written out in
 [`skills/skill-maker/references/an-interest-skill.md`](../skills/skill-maker/references/an-interest-skill.md):
 what the interest is to them, the things in it, what happens in it, the
 people and places linked to it, its dates, and whether it is private or
-only theirs. A published interest has the same parts, so the same
-questions get the same answers in every interest.
+only theirs. Many published interests have the same parts, such as
+`collecting` and `trains`, so the same questions get the same answers in
+each of them. Others are shaped by what they keep: a film watched is one
+line, and a task is one file.
 
 ```
 records/interests/houseplants/
@@ -117,9 +123,11 @@ collecting becomes a published interest that anyone can use, built by
 someone who cares about it. [How to help](how-to-help.md) says how
 things are offered.
 
-An interest of your own is not private by being your own. Its records
-are as private as every other record, which is to say entirely. An
-interest that is also sensitive is marked so, like any other record.
+Private and your own are two separate things. The records of an interest
+of your own are as private as every other record:
+[the privacy policy](privacy.md) says who can see them. Whether a skill
+of your own is ever offered to Centered is only yours to say. An interest
+that is also sensitive is marked so, like any other record.
 
 ## Light first, deeper as needed
 
@@ -173,7 +181,8 @@ the conversation sounds like the person.
 An interest skill is used by someone who may be tired, overloaded or
 ashamed of how something has gone. Whatever the interest:
 
-- recording something never requires answering questions;
+- recording something asks nothing of them, but for one short question
+  when it cannot be recorded correctly otherwise;
 - nothing is called late, overdue, missed or behind;
 - there are no streaks, scores or targets unless the person asks for
   exactly that;

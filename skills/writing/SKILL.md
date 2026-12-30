@@ -3,7 +3,7 @@ name: writing
 description: "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   centered-type: interest
 ---
 
@@ -44,7 +44,7 @@ an essay, a day in a journal.
 | Field | What goes in it |
 |---|---|
 | `name` | Its title. Until it has one, what they call it, or its first line. |
-| `state` | `open` while it is only an idea, `started` once it is being written, by them or by you, then `paused` or `done` as they say. |
+| `state` | `open` while it is only an idea, `started` once it is being written, by them or by you, then `paused` or `done` as they say. A piece they say they will not go back to is `retired`, and its words stay exactly where they are. |
 | `for` | A link to the person it is for, by `people`, when it is a gift. |
 | `words` | The file its words are in, as you reach it from the top of the instance: `../Writing/Poems/The Kiln.md`. An idea has none until there are words. |
 

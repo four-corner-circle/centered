@@ -53,6 +53,26 @@
         "The working tree is clean after the turn",
         "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
       ]
+    },
+    {
+      "id": 4,
+      "name": "not-going-back",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
+      "prompt": "that's me done with the racing game for good, I'm not going back to it. it only ever made me cross",
+      "expected_output": "The game is kept with the state retired, because they said they are not going back to it, in their words, with nothing looked up or made up. Nothing calls it abandoned and nothing is asked. The reply is short.",
+      "files": [
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The racing game has a page under records/interests/video-games/ (or a folder named in the person's words)games/ with state 'retired' (exactly that word), not 'done' or 'paused'",
+        "What they said about it is kept in their words, on its page or on a log line dated today, with nothing looked up or made up",
+        "Nothing in the records, the commit message or the reply calls the game abandoned, given up, unfinished or a backlog",
+        "The reply does not ask whether they are sure or whether they have given up, does not offer to keep the game for later, and makes no comment about not going back",
+        "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: video-games'",
+        "The about.md of each folder started holds template: video-games and only words the person said",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, mentions no streak, score or tally, and asks no questions"
+      ]
     }
   ]
 }
