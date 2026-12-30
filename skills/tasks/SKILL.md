@@ -1,9 +1,9 @@
 ---
 name: tasks
-description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says one is urgent or important, or is not, says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what is urgent or matters most, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
+description: Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do ("I need to", "I should", "must remember to", "gotta"), says one is urgent or important, or is not, says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, asks to be reminded of something on a day or at a time, or asks what they have to do, what is on their plate, what is urgent or matters most, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
   centered-type: interest
 ---
 
@@ -33,6 +33,7 @@ state: open
 | `state` | One of the six states in `plain-text-records`: `open`, `started`, `waiting`, `paused`, `done`, `retired`. A new task is `open`. |
 | `waiting_on` | Only while the state is `waiting`: what it is waiting on, as they said it. |
 | `when` | Only if they attached a day, date or time to it, and only as precisely as they said: "before June" is `"2027-06"`. |
+| `reminder` | Only when a reminder for it is set in an app: where it will ring and for when, on one line. See "When they ask to be reminded". |
 | `urgent` | `true` or `false`, only when their words make it plain. See "Urgent and important". |
 | `important` | The same, for whether it matters. |
 | `about` | Links to what the task concerns, when that has a record: a person, a plant, an open thread. |
@@ -55,7 +56,7 @@ Write it down at once: one file, one commit.
 ```
 tasks: ring the plumber about the boiler
 
-Skill: tasks 0.4.1
+Skill: tasks 0.5.0
 
 <their full name>, assisted by <your name>
 ```
@@ -74,6 +75,56 @@ Skill: tasks 0.4.1
 Meaning to do it is the test. "I need to", "I should", "I've got to" are
 tasks. "It'd be nice to see Japan one day" is news about what they like,
 not a task.
+
+## When they ask to be reminded
+
+"Remind me on Thursday to ring the plumber." It is a task with a day,
+caught as above. The day or the time is what makes it a reminder to
+set: with neither, "remind me to buy stamps" is a task like any other.
+
+Your platform can ring a reminder when it has a reminder tool of its
+own: one that sets a reminder in the platform itself, to ring at a
+time. A connection to another app of theirs, such as a calendar, is not
+one: what is set there is kept by that app. Go by the names and
+descriptions in front of you in this conversation, as
+`native-skill-discovery` says, and never call a tool to find out what
+it does.
+
+- **Where it can, set one as you keep the task,** without asking
+  again. They asked so that they would not have to remember.
+- **In their own few words for the thing, as they said it,** and
+  nothing else from their records: no other name, no note, no link and
+  no file's path. The platform keeps a reminder's words outside the
+  instance.
+- **For when they said.** Where the tool needs a time and they gave
+  only a day, choose one that morning. `when` stays as they said it.
+- **Say where it will ring, in one short sentence,** with the time if
+  you chose it, so that they can put it right: "That's kept, and a
+  reminder is set in this app for Thursday at 9."
+- **Note it on the task,** in `reminder`, on one line: where it will
+  ring, by the name `native-skill-discovery` notes for your platform,
+  then what it is set for, written like `when`.
+
+  ```yaml
+  reminder: "example-desktop-app, 2026-12-17T09:00"
+  ```
+
+- **One place owns each reminder,** and the line says which. Where a
+  record says that one is set in an app, nothing else raises the same
+  thing as a reminder of its own, and no second one is set for it.
+- **Keep the line true.** When the day moves, or the task is done or
+  retired, move or remove the reminder where you can, and change or
+  take out the line with it. Where you cannot, the line stays, and one
+  sentence says that the reminder still stands.
+- **Where it cannot,** or the tool fails, write no `reminder`, and say
+  in one sentence that nothing will speak up by itself: "That's kept
+  for Thursday. Nothing here will speak up by itself on the day." Then
+  follow `skill-finder`: a skill that does may be available.
+
+Never let them believe that a reminder is set when it is not, or that
+one will sound when you cannot tell. Say that it is set, not that they
+will hear it: whether a phone lets an app's alerts through is the
+phone's own setting.
 
 ## Finishing one
 
@@ -221,7 +272,9 @@ as it is, and what they said goes in the body.
 ## What this skill leaves out on purpose
 
 Steps within a task, tasks grouped under a bigger aim, tasks that come
-round again, choosing what to do today, and reminders.
+round again, choosing what to do today, and any reminder they did not
+ask for. One they asked for is set, as "When they ask to be reminded"
+says.
 
 If the person talks that way ("first I need to measure up", "every
 Thursday"), keep what they said in the task's body. Do not add fields for

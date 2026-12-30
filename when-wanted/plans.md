@@ -1,9 +1,9 @@
 ---
 name: plans
-description: Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time ("Dee is coming round on the 19th", "dentist Thursday at 9", "we're away the first week of March"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.
+description: Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time ("Dee is coming round on the 19th", "dentist Thursday at 9", "we're away the first week of March"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, asks to be reminded of one, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app, and it sets a reminder only when one is asked for. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   centered-type: interest
 ---
 
@@ -35,6 +35,7 @@ with: [personhood/people/deirdre-walsh]
 | `state` | One of the six states in `plain-text-records`. See "The states of a plan". A new plan is `open`. |
 | `when` | The day, and the time if they gave one, only as precisely as they said: `"2026-12-19"`, `"2026-12-17T09:00"`, `"2027-03"`. Left out if they gave no day at all. |
 | `until` | Only for a plan that runs over more than one day: its last day. Or, for a plan they gave an end time, that time: `"2026-12-17T10:00"`. |
+| `reminder` | Only when a reminder for it is set in an app: where it will ring and for when, on one line. See "When they ask to be reminded". |
 | `with` | Links to the people it is with. Find each person first, as the `people` skill describes. Someone new gets a record from that skill. |
 | `where` | The place, if they said. |
 | `waiting_on` | Only while the state is `waiting`: what it is waiting on, as they said it. |
@@ -75,7 +76,7 @@ Write it down at once: one file, one commit.
 ```
 plans: Dee coming round on the 19th
 
-Skill: plans 0.5.0
+Skill: plans 0.6.0
 
 <their full name>, assisted by <your name>
 ```
@@ -92,6 +93,46 @@ Skill: plans 0.5.0
   is already there, not a new one. Add whatever is new to the record
   that exists.
 - **Several at once** are one file and one commit each.
+
+## When they ask to be reminded
+
+"Dentist Thursday at 9, remind me the day before." The plan is caught
+as above, and the reminder is set by the same rules as `tasks` gives
+under "When they ask to be reminded":
+
+- **Where your platform has a reminder tool of its own, set one as you
+  keep the plan,** without asking again. Go by the names and
+  descriptions in front of you in this conversation, as
+  `native-skill-discovery` says. A calendar is not one.
+- **In their own few words for the plan, as they said it,** and nothing
+  else from their records: not who it is with or where, unless those
+  were their words for it.
+- **For when they said.** Where the tool needs a time and they gave
+  none, choose one ahead of the plan. `when` stays as they said it.
+- **Say where it will ring, in one short sentence,** with the time if
+  you chose it, so that they can put it right: "That's kept, and a
+  reminder is set in this app for Wednesday at 9."
+- **Note it on the plan,** in `reminder`, on one line: where it will
+  ring, by the name `native-skill-discovery` notes for your platform,
+  then what it is set for, written like `when`.
+
+  ```yaml
+  reminder: "example-desktop-app, 2026-12-16T09:00"
+  ```
+
+- **One place owns each reminder,** and the line says which. Where a
+  record says that one is set in an app, nothing else raises the same
+  thing as a reminder of its own, and no second one is set for it.
+- **Keep the line true.** When the plan moves or is off, move or
+  remove the reminder where you can, and change or take out the line
+  with it. Where you cannot, one sentence says that it still stands.
+- **Where it has none,** write no `reminder`, and say in one sentence
+  that the plan is kept and that nothing here speaks up by itself.
+  Then follow `skill-finder`: a skill that does may be available.
+
+Never let them believe that a reminder is set when it is not, or that
+one will sound when you cannot tell: whether a phone lets an app's
+alerts through is the phone's own setting.
 
 ## When a plan changes
 
@@ -228,16 +269,15 @@ on, or are arranging something else for that day.
   they said touches it, it does not come up.
 - Never a plan whose day has passed.
 
-This skill sends no reminders. If they ask to be reminded, say plainly
-that plans are kept and can be asked for at any time, and that nothing
-here speaks up by itself. Then follow `skill-finder`: a skill that does
-may be available.
+Nothing here speaks up by itself. If they ask to be reminded, see "When
+they ask to be reminded".
 
 ## What this skill leaves out on purpose
 
 - **Plans that come round**, such as "yoga every Thursday". Keep what
   they said in the body of one plan. Do not make a plan for each week.
-- **Reminders and alerts.**
+- **A reminder they did not ask for.** One they asked for is set, as
+  "When they ask to be reminded" says.
 - **A calendar app.** If the person's assistant has a calendar of its
   own, this skill neither reads it nor writes to it. The records here
   are what Centered knows. Showing plans with everything else dated,

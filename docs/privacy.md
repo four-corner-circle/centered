@@ -7,7 +7,7 @@ Centered, whether you have it as a plugin or as a clone of its
 repository: its skills and scripts, and this website.
 
 "We" and "us" mean Four-Corner Circle (4C²), who make Centered. "You" means
-the person using an instance of it. This version is dated 27 December 2026.
+the person using an instance of it. This version is dated 30 December 2026.
 Centered is in pre-release, and so is this page: like
 [the terms](at-your-own-risk.md), it has not yet been reviewed by a
 lawyer.
@@ -87,6 +87,15 @@ from them. It keeps what it needs in your records, and asks your
 assistant to put no more in its own memory than a note of where to find a
 thing there. What your assistant remembers by itself is up to the company
 that provides it, under that company's privacy policy.
+
+Two things are kept in your assistant's app, because only the app can do
+them. When you ask to be reminded of something on a day, and the app can
+ring a reminder, your assistant sets one there in your own few words for
+the thing, and puts nothing else from your records in it. Where a
+checkup runs by itself, the app keeps its schedule and the few words
+that start each run, which name your repository. The app keeps both
+under its company's privacy policy, and may go on keeping them for a
+time after you delete them.
 
 ## Every way Centered sends anything
 
