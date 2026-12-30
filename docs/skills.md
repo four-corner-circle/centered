@@ -504,6 +504,9 @@ Where a plant is kept was in `lives`. From this version on it is in `place`.
 - **What belongs to no one skill** goes with the core skill that looks
   after it: a choice on the settings page with `centered-setup`, and the
   checkup that runs by itself with `system-checkup`.
+- **A change to the terms that matters** comes with a one-time move in
+  `centered-setup`, which has the assistant say once what changed, and
+  ask again whether the person agrees.
 
 ## Writing the instructions
 
