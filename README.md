@@ -178,10 +178,10 @@ Where your repository has never had a `README.md`, setup leaves a
 short welcome page of that name at its top, for the day you want a
 reminder of how. One you already have stays as it is.
 
-Where your assistant can run things on a schedule, Centered also looks
-itself over once a day: it mends small slips in how things were kept and
-never changes what you said. "Check once a week instead" or "stop
-checking by yourself" changes that.
+Where your assistant can run things on a schedule, and Centered is there
+when they run, Centered also looks itself over once a day: it mends small
+slips in how things were kept and never changes what you said. "Check
+once a week instead" or "stop checking by yourself" changes that.
 
 ### Just looking?
 
@@ -203,7 +203,7 @@ help to expect.
 
 | Your assistant can | What works |
 |---|---|
-| Install plugins and run their hooks, read and change files, and run commands | Everything, with the daily checkup where the app can also run things on a schedule. |
+| Install plugins and run their hooks, read and change files, and run commands | Everything, with the daily checkup where the app can also run things on a schedule and Centered is there when they run. |
 | Read and change files and run commands, but not install plugins | Centered is not offered there yet. |
 | Run commands, but not send anything to GitHub | What you have can be read, and what is new stays in that folder. The assistant says so before it keeps anything, and which kind of setting to look for. |
 | Read Centered's skills and change files in your repository, but not run commands | Your records are kept, by hand. The daily checkup is left out, and the assistant tells you so. |
