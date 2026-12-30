@@ -24,10 +24,10 @@ Four choices shape everything else:
   4C² logo, whose images show where Centered is from.
 - **Any assistant.** Skills follow the open
   [Agent Skills](https://agentskills.io/) format. Nothing depends on one
-  platform: the skills come as a plugin where the assistant's app
-  installs one, and as a clone of this repository anywhere else. The
-  records are plain text in the person's own repository, so they can
-  take them to another assistant at any time.
+  platform: the skills come as a plugin, wherever the assistant's app
+  installs one. Where an app cannot install plugins, Centered is not
+  offered yet. The records are plain text in the person's own
+  repository, so they can take them to another assistant at any time.
 - **Private by default.** An instance holds one person's records and nothing
   leaves it unless they ask.
 
@@ -69,7 +69,7 @@ holds only what its skills need of it, in three places:
 | [`scripts/`](https://github.com/four-corner-circle/centered/tree/main/scripts) | The checks run on every change, and the helpers for what arrives from instances |
 | [`hooks/`](https://github.com/four-corner-circle/centered/tree/main/hooks), `hooks.json` | The plugin's two hooks: a note as each conversation starts, and the privacy guard before each command. They run only where Centered is installed as a plugin |
 | [`.github/`](https://github.com/four-corner-circle/centered/tree/main/.github) | Workflows, the pull request template, the link for reporting a security fault privately, and the rules on `main` |
-| [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md) | What an assistant reads at the start of a conversation: here, or, from the plugin or a clone, in a person's own repository |
+| [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md) | What an assistant reads at the start of a conversation: here, or, from the plugin, in a person's own repository |
 | [`LICENSE.md`](../LICENSE.md) | Which license covers which files |
 
 ## Skills
@@ -119,17 +119,15 @@ repository of their own on GitHub, which is where they work. Some of it
 is hidden: their instance is one folder, `.centered`, at the top of that
 repository, with their records in it. Some of it can be seen: what they
 will want to open themself, such as their writing, is beside that
-folder. Centered itself is never in that repository. The way
-we recommend is the plugin: the assistant's app installs Centered,
-which carries the skills. Someone who would rather not use the plugin
-clones this repository to their computer, and that clone is the tool.
-Either way the instance holds only what is the person's, it has no link back
+folder. Centered itself is never in that repository. It comes as a
+plugin: the assistant's app installs Centered, which carries the
+skills, as [The plugin](personal-instance.md#the-plugin) sets out.
+The instance holds only what is the person's, it has no link back
 to Centered, so records cannot travel the wrong way by accident, and it
 is private. Whatever else the repository holds is the person's own, and
 is left as it is. A repository kept anywhere other than GitHub is not
 something we take into account as Centered changes, and may stop working
-at any point. [The two ways](personal-instance.md#the-two-ways) are set side
-by side.
+at any point.
 
 The first thing an assistant does in a person's repository, guided by
 [`AGENTS.md`](../AGENTS.md), is look for `.centered/manifest.json`. The
@@ -172,11 +170,11 @@ straight away.
 ## Keeping instances current
 
 Published skills are never in a person's instance, so nothing there has to
-be replaced when one changes. With the plugin, the app brings Centered's
-updates. With a clone, the person brings it up to date with git. Either
-way `skill-updates` then notes each new version in the instance's manifest,
-keeps the person's `-user` copies in step, and keeps the commands and the
-page for an assistant at the top of the repository as they should be.
+be replaced when one changes. The app brings Centered's updates with the
+plugin. `skill-updates` then notes each new version in the instance's
+manifest, keeps the person's `-user` copies in step, and keeps the
+commands and the page for an assistant at the top of the repository as
+they should be.
 
 A version may need something done once in an instance already in use, such
 as records brought into the shape the skill keeps them in now. The skill
@@ -241,8 +239,7 @@ One release can take in several offers.
   happens when it arrives, including how anything private that arrives
   by mistake is removed.
 - [How main is protected](protecting-main.md): the checks, reviews and
-  rules on `main`, which the plugin and every clone take their skills
-  from.
+  rules on `main`, which the plugin takes its skills from.
 
 ## Terms and licences
 

@@ -79,7 +79,7 @@ can change every answer later, just by saying so.
 get a set of invented records to explore, and nothing you say is kept.
 
 [The full steps](../README.md#get-started) are on GitHub, with what works
-in which app and how to use Centered without the plugin.
+in which app.
 
 ## Your things stay yours
 

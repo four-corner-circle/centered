@@ -1,8 +1,7 @@
 # Skills
 
-Every skill 4C² Centered publishes is here. The plugin, or a clone of this
-repository, carries all of them from the start, and none of them is kept
-in a person's instance.
+Every skill 4C² Centered publishes is here. The plugin carries all of
+them from the start, and none of them is kept in a person's instance.
 
 - **Core** skills are what every instance needs: the skills that keep the
   system itself running, and the skills for the people in your life.
