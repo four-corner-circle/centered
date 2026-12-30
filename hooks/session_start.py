@@ -279,14 +279,15 @@ def in_use(folder: Path, found: dict) -> str:
         if adding:
             how.append("A skill of theirs that adds to another is read in full each time that one is used, or a "
                        "copy in its place, whatever its description says.")
-        parts.append(" ".join(["These skills are the person's own, in their instance, and your app does not list them.",
+        parts.append(" ".join(["These skills are the person's own, in their instance. Your app may list a command for "
+                               "each, which only leads to it.",
                                *how, "Know when each applies, and read the whole of one when it does:"])
                      + "\n\n" + "\n".join(kept) + more(over, "in their instance", "SKILL.md"))
     if theirs:
         lines = [(name, f"- {name}, in {plugins_page(name)}: {top_of(plugins_page(name)).get('description', '')}")
                  for name in theirs]
         kept, over, _ = fitted(lines, left)
-        parts.append("These of Centered's skills are in use here too, though your app does not list them. The page of "
+        parts.append("These of Centered's skills are in use here too, whether or not your app lists them. The page of "
                      "each is in the plugin, as given here. Know when each applies, and read the whole of one when it "
                      f"does. The other files that a page names are in that skill's own folder in {SKILLS}.\n\n"
                      + "\n".join(kept)
@@ -294,29 +295,34 @@ def in_use(folder: Path, found: dict) -> str:
     return "\n\n".join(parts)
 
 
-def beside(copy: Path, trying: bool) -> str:
+def beside(copy: Path, trying: bool, among: str | None = None) -> str:
     what = ("where the person is trying Centered with its sample records" if trying else
             "the person's own instance of it: their records and settings, and any skills of their own")
     # A try needs no repository, so the folder it is in may be none.
     place = "repository" if (copy.parent / ".git").exists() else "folder"
+    where = f"{among}, in the folder this conversation is in" if among else "this conversation is in"
+    files = "`records/` or `trying.md`" if trying else "`records/`, `settings.md` or `manifest.json`"
+    example = "" if trying else f", as in `cd \"{copy}\" && python3 \"{SYNC}\" push`"
     return (
-        f"Centered is installed as a plugin, and the hidden folder {copy}, at the top of the {place} this "
-        f"conversation is in, is {what}. Before anything else, read {ROOT / 'AGENTS.md'} and follow it. That "
+        f"Centered is installed as a plugin, and the hidden folder {copy}, at the top of the {place} {where}, "
+        f"is {what}. Before anything else, read {ROOT / 'AGENTS.md'} and follow it. That "
         "folder is \"the instance\" wherever AGENTS.md or a skill says so, and every file they name, such as "
-        "`records/`, `settings.md` or `manifest.json`, is named from the top of it. Work from there: run every "
-        "script and every git command in that folder, a script by the plugin's path, as in "
-        f"`cd \"{copy}\" && python3 \"{SYNC}\" push`. Centered's own skills are in the plugin, in {SKILLS}: "
+        f"{files}, is named from the top of it. Work from there: run every "
+        f"script and every git command in that folder, a script by the plugin's path{example}. "
+        f"Centered's own skills are in the plugin, in {SKILLS}: "
         "where AGENTS.md or a skill names a file under `skills/`, a skill of the person's own is in the instance and "
         f"any other is in the plugin. Whatever else the {place} holds, beside that folder, is the person's "
-        "own: leave it as it is unless they ask."
+        "own: leave it as it is unless they ask, or a skill keeps it there for them, as `writing` keeps what they "
+        "write."
     )
 
 
 def context(cwd: Path) -> str | None:
     """What to add to the conversation, or None."""
-    folder = top(cwd)
-    if not (folder / ".git").exists():
-        folder = side_by_side(folder) or folder
+    folder, among = top(cwd), None
+    one = None if (folder / ".git").exists() else side_by_side(folder)
+    if one:
+        folder, among = one, one.name
     copy = folder / HIDDEN
     listed, page = signs(copy)
     found = manifest(copy)
@@ -331,7 +337,7 @@ def context(cwd: Path) -> str | None:
             return None
         pulled = pull(copy)
         found = manifest(copy) or found  # the pull may have brought a newer list
-        return "\n\n".join(part for part in (beside(copy, False), pulled, in_use(copy, found)) if part)
+        return "\n\n".join(part for part in (beside(copy, False, among), pulled, in_use(copy, found)) if part)
     if (copy / "trying.md").is_file():
         return beside(copy, True)
     if could_become_a_copy(folder):

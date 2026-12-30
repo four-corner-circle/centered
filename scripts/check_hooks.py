@@ -271,6 +271,9 @@ def session_start(made: dict[str, Path]) -> None:
             if place and (f"at the top of the {place} this conversation is in" not in text
                           or f"Whatever else the {place} holds" not in text):
                 fault(f"session start in {name} ({fmt}) did not call where the instance is a {place}")
+            # A try has no settings page and no list of skills, and nothing is sent from it.
+            if name == "trying" and ("such as `records/` or `trying.md`," not in text or "sync_instance.py" in text):
+                fault(f"session start in {name} ({fmt}) named a file or a command that only an instance has")
             if name == "copy":
                 own_skills(text, made["copy"] / C, fmt)
             if name in ("copy", "trying"):
@@ -646,8 +649,11 @@ def side_by_side(made: dict[str, Path]) -> None:
     git(other, "init", "-q")
     subprocess.run(["git", "clone", "-q", str(made["copy"]), str(copy)], check=True, capture_output=True)
     event = {"hook_event_name": "SessionStart", "session_id": "s", "cwd": str(shelf), "source": "startup"}
-    if str(copy / C) not in run(START, "claude", event)[1]:
+    said = run(START, "claude", event)[1]
+    if str(copy / C) not in said:
         fault("session start beside several repositories did not find the instance among them")
+    if "at the top of the repository my-copy, in the folder this conversation is in, is" not in said:
+        fault("session start beside several repositories did not say which of them holds the instance")
     cases = {  # a command, the folder it is run in, where the conversation began, and whether the guard refuses it
         ("rm my-copy/AGENTS.md", shelf, None): True,
         ("gh repo create recipes-site --public", shelf, None): True,
