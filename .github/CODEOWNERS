@@ -20,7 +20,7 @@
 /hooks/                         @chleggett
 /hooks.json                     @chleggett
 
-# The pages an assistant reads first, from the plugin or a clone.
+# The pages an assistant reads first.
 /AGENTS.md                      @chleggett
 /CLAUDE.md                      @chleggett
 
