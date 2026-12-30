@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.32.2"
+  version: "0.33.0"
   centered-type: core
 ---
 
@@ -179,9 +179,10 @@ case for either.
   word list, `{"word": "cancelled", "means": "state: retired"}`, and
   use it when speaking to them. What the skill writes is brought to
   `retired` at each checkup, quietly.
-- **Either way, once.** Before keeping a question about a skill, look
-  for one already kept about it, answered or passed over. If there is
-  one, keep none.
+- **Either way, one question.** Before keeping a question about a
+  skill, look for one already kept about it, answered or passed over.
+  If there is one, keep none. When they like theirs, or pass it over,
+  it is an offer that rests, as "An offer is the exception" says below.
 
 ## 3. Records against the skills that wrote them
 
@@ -282,7 +283,7 @@ checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.32.2
+Skill: system-checkup 0.33.0
 
 <their full name>, assisted by <your name>
 ```
@@ -340,7 +341,8 @@ about: personhood/people/sam-pereira
 I wrote down both: the 3rd in November and the 30th in December.
 ```
 
-`state` is `open`, `done` once answered, or `retired`.
+`state` is `open`, `done` once answered, or `retired`. An offer that
+rests is `paused`.
 
 - **Only what only they can answer**, in a few words. Word it as the
   system's slip: "I wrote down both", never "you told me two things".
@@ -354,6 +356,13 @@ I wrote down both: the 3rd in November and the 30th in December.
   and no answer was passed over: set it to `retired`, leave the records
   as they are, and never raise it again. A fault that stays is better
   than a person asked twice.
+- **An offer is the exception.** A question may offer the person
+  something: a tool their app could add, a change to a skill of their
+  own. That is no slip in the records, and a no is an answer for now.
+  After a no, or with `asked` and no answer, set it to `paused`, never
+  `retired`, with `asked` as its day. It then comes back only as
+  `nudges` says under "An offer that comes back", and `asked` becomes
+  that day. On a yes, do it and set the question to `done`.
 - **Few at a time.** If three are open, a new one waits for the next
   checkup.
 - When they answer, or say the answer without being asked, put the
@@ -374,7 +383,8 @@ and a nudge must not move that mark.
 
 A nudge is not a question. A question about a fault in the records is
 still asked once and never again, and never in the same conversation as
-a nudge.
+a nudge. An offer that comes back by itself is that conversation's
+nudge, as `nudges` says.
 
 ## Replying
 

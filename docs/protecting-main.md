@@ -1,9 +1,8 @@
 # How main is protected
 
 4C² Centered reaches everyone from the `main` branch of this repository:
-the plugin is published from it, and a clone is brought up to date from
-it. What reaches `main` reaches everyone whose app updates the plugin,
-and everyone who updates a clone, so GitHub is set to guard it. This
+the plugin is published from it. What reaches `main` reaches everyone
+whose app updates the plugin, so GitHub is set to guard it. This
 page says what guards it and how a
 maintainer switches each part on.
 

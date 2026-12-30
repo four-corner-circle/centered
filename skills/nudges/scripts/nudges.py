@@ -41,6 +41,10 @@ the time zone on their settings page, unless --today gives another day. Prints o
                    too little. Overall, plus is pushing too hard and minus
                    not pushing enough. Both ends are a crash.
     encouragement  true when an encouragement could be said today
+    offer          true when an offer the person said no to, or passed by,
+                   could come back by itself today, in a nudge's place: by
+                   the pace below a nudge could be said, and the person is
+                   not worn out. The skill says what else it takes.
     keep           interests that were kept steadily and have gone quiet,
                    with no nudge kept about them yet and room for one
     set_aside      kept nudges for things the person wanted and had no time
@@ -57,7 +61,8 @@ the time zone on their settings page, unless --today gives another day. Prints o
     a_lot          null, or how much is on the go now ("started") and how
                    much was begun in the last two weeks ("begun_lately"),
                    when that is a lot
-    last_said      the day the last nudge of any kind was said, or null
+    last_said      the day the last nudge of any kind was said, or an offer
+                   came back by itself, or null
     drift          null, or the level to move to now, quietly: the level
                    was turned down or off a good while ago and nothing has
                    grated since. Only ever with "auto".
@@ -85,6 +90,10 @@ The pace is in weeks and months, never hours and days:
 
 The last gap repeats: a nudge keeps coming back until the person says no.
 Nothing is said twice on one day. At "off" nothing is said or kept.
+
+An offer that came back by itself is a line with "said": "offer". It is not
+one of the kinds, and it counts as a nudge between any two: it takes a
+nudge's turn.
 
 A nudge for something set aside goes by "the same one again" only. It is
 left out while the person is worn out: rest is not room. A year after it
@@ -153,6 +162,7 @@ LEVELS = {
     "more": {"between": 3, "again": [4, 7, 14], "encouragement": 3, "open": 4},
 }
 KINDS = ("back", "slow-down", "low-energy", "encouragement", "set-aside", "centering")
+OFFER = "offer"  # what "said" is for an offer that came back by itself: it takes a nudge's turn
 STARTED_IS_A_LOT = 5
 BEGUN_IS_A_LOT = 8
 LATELY = 14
@@ -472,14 +482,14 @@ def look(copy: Path, today: datetime.date) -> dict:
             energy = row["energy"]
         if row.get("level") in ("off", *LEVELS):
             changes.append((day, row["level"], row.get("why", "asked")))
-        if row.get("said") in KINDS:
+        if row.get("said") in (*KINDS, OFFER):
             said.append((day, row["said"], str(row.get("about", "")).rstrip("/")))
     said.sort()
     last_said = said[-1][0] if said else None
     changes.sort(key=lambda change: change[0])
     level = setting if setting != "auto" else (changes[-1][1] if changes else "usual")
     result = {"setting": setting, "level": level, "without": without, "energy": energy, "say": None, "encouragement": False,
-              "keep": [], "set_aside": [], "picked_up": [], "ended": [], "a_lot": None,
+              "offer": False, "keep": [], "set_aside": [], "picked_up": [], "ended": [], "a_lot": None,
               "last_said": last_said.isoformat() if last_said else None, "drift": None, "balance": None}
     stand = where_they_stand(copy, today)
     if stand:
@@ -555,10 +565,11 @@ def look(copy: Path, today: datetime.date) -> dict:
     result["encouragement"] = ("encouragement" not in without and not said_today
                                and (cheered is None or cheered >= pace["encouragement"]))
 
-    asked = since(("back", "slow-down", "low-energy", "set-aside"))
+    asked = since(("back", "slow-down", "low-energy", "set-aside", OFFER))
     if said_today or (asked is not None and asked < pace["between"]):
         return result
 
+    result["offer"] = energy == "usual"
     if energy == "low":
         if "low-energy" not in without:
             helped = [{"nudge": nudge["id"], "name": nudge["name"]} for nudge in kept

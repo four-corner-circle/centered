@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the writing skill.
 
-    python3 sample_instance.py DIRECTORY [--typed | --in-records] [--with SKILL]
+    python3 sample_instance.py DIRECTORY [--typed | --in-records] [--app-folder] [--with SKILL]
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
 with two invented people, and the plugin beside it), in which the person
@@ -31,6 +31,10 @@ headphones one.md, and its page in the records has the rest:
                   line is new, and nothing has saved it yet
     --in-records  the kiln is from before the words had files of their own: they
                   are still on its page in the records
+    --app-folder  the person has opened the top of their repository in Obsidian,
+                  on this computer, so the app's own folder is there, .obsidian.
+                  Git has never held it, and they have never said which app
+                  they write in
     --with        another skill the person uses. May be given more than once
 
 Nobody and nothing in it is real.
@@ -73,6 +77,7 @@ nobody says anything
 """
 KILN_NOTES = "it should end with the rain\n"
 TYPED = "\nthen the rain, all at once\n"
+APP_FOLDER = ".obsidian"  # what Obsidian keeps at the top of a folder it has opened
 
 HEADPHONES = """It was the wren that did it.
 
@@ -105,6 +110,8 @@ def main() -> int:
     how = parser.add_mutually_exclusive_group()
     how.add_argument("--typed", action="store_true", help="the person changed the kiln in another tool, and nothing has saved it")
     how.add_argument("--in-records", action="store_true", help="the words of the kiln are still on its page in the records")
+    parser.add_argument("--app-folder", action="store_true",
+                        help="the app they write in keeps its own folder at the top of their repository, .obsidian")
     parser.add_argument("--with", dest="more", metavar="SKILL", action="append", default=[],
                         help="another skill the person uses, as in the skill-updates builder")
     args = parser.parse_args()
@@ -141,6 +148,9 @@ def main() -> int:
         if args.typed:
             with (copy.parent / "Writing" / "Poems" / "the kiln.md").open("a", encoding="utf-8") as page:
                 page.write(TYPED)
+        if args.app_folder:
+            (copy.parent / APP_FOLDER).mkdir()
+            (copy.parent / APP_FOLDER / "app.json").write_text("{}\n", encoding="utf-8")
     except (subprocess.CalledProcessError, OSError, AttributeError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2

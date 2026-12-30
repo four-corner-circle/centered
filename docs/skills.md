@@ -279,13 +279,12 @@ chooses to include it. A person can still have their own copy of one, as
 of any published skill but the five that keep an instance private (below).
 
 Published skills, of every kind but `user`, never change in a person's
-instance, because they are not in it. The plugin carries them, or a clone
-of Centered's repository does, and they change only by update. With the
-plugin, its privacy guard also refuses a change to its files. Only user
-skills are the person's to change. To change how a published skill
-behaves for yourself, add a user skill: a small one that enhances it for
-a preference, or a copy of the whole of it when the skill itself has to
-work differently.
+instance, because they are not in it. The plugin carries them, and they
+change only by update. Its privacy guard also refuses a change to its
+files. Only user skills are the person's to change. To change how a
+published skill behaves for yourself, add a user skill: a small one that
+enhances it for a preference, or a copy of the whole of it when the
+skill itself has to work differently.
 
 ## A person's own copy of a published skill
 
@@ -360,14 +359,6 @@ plugin. So with `people-user` the app's list shows both: `/centered:people`
 is the plugin's, and `/centered:people-user` is theirs. The assistant is
 told to use theirs whichever is called.
 
-**With a clone** no app lists any of Centered's skills, so the repository
-holds a command for each skill on the person's list, core and method
-skills included, and `people-user` answers to `/centered:people`. The
-assistant says that Centered is a clone, with `skill_sync.py update
---clone`, and `manifest.json` notes it. Where the same instance is also
-used with the plugin, the app may show such a name twice: both lead to the
-same skill.
-
 The scripts that change the list write them: setup, `skill_sync.py` in
 `skill-updates` (`skill_sync.py commands` writes them again by itself)
 and `new_skill.py` in `skill-maker`. Each file says at its top that
@@ -389,11 +380,19 @@ a person has grows with how they use it.
 - **Each deeper ability is a small skill of its own.** It names the light
   skill in `centered-enhances`, and its description says when it is
   wanted, as every description does. That description is its sign.
+- **A sign in a folder is named in the first sentence.** A skill may be
+  wanted for something that is in a folder, and not only for what a
+  person says, as `obsidian` is for the app's own folder, `.obsidian/`,
+  beside what they write. Such a skill names that thing in the first
+  sentence of its description. While a skill waits to join a person's
+  list, `skill_sync.py list` prints that sentence of its description
+  and no more, so a sign named further down is never seen: the skill
+  would wait for a word the person may never say.
 - **It is read when its sign is seen, not before.** Every published skill
-  is there from the start, in the plugin or the clone, but one that
-  enhances another stays unread until the person does what its
-  description names. An interest or shared skill also joins the person's
-  list only then, as `skill-finder` says.
+  is there from the start, in the plugin, but one that enhances another
+  stays unread until the person does what its description names. An
+  interest or shared skill also joins the person's list only then, as
+  `skill-finder` says.
 - **It only adds.** It may add fields, tables and things it can do. It
   never changes the shape of what another skill wrote, so the simplest
   record stays valid however far the person goes.
@@ -414,7 +413,9 @@ then `sent` or `cancelled`. Those words say where a text is on its way
 out. They are not the state of something in the person's life, and they
 stay as they are. Whatever a skill tells a person about where something
 of theirs stands, it tells in the six all the same: a skill they
-offered, a fault they reported or an idea they sent as well.
+offered, a fault they reported or an idea they sent as well. So a skill
+that keeps words of its own for its steps says which of the six a person
+hears for each, as `outbox` and `improvement-reports` do.
 
 ## Versions
 
@@ -494,6 +495,11 @@ Where a plant is kept was in `lives`. From this version on it is in `place`.
   foresee.
 - Write for the person the skill serves: no shame, no guilt, no pressure, in
   their own words where known.
+- When a skill makes an offer, a no is an answer for now. The skill never
+  says that an offer is made once and never again: it keeps the answer with
+  its day, and points to `nudges` for when the offer may come back. The one
+  exception is sending something to the people who make Centered: that no
+  stands until the person brings it up.
 - Name a file from the skill's own folder, as the Agent Skills standard
   does, such as `scripts/timeline.py`, and a script of another skill from
   beside it, such as `../nudges/scripts/nudges.py`. A path from the instance's
