@@ -279,13 +279,12 @@ chooses to include it. A person can still have their own copy of one, as
 of any published skill but the five that keep an instance private (below).
 
 Published skills, of every kind but `user`, never change in a person's
-instance, because they are not in it. The plugin carries them, or a clone
-of Centered's repository does, and they change only by update. With the
-plugin, its privacy guard also refuses a change to its files. Only user
-skills are the person's to change. To change how a published skill
-behaves for yourself, add a user skill: a small one that enhances it for
-a preference, or a copy of the whole of it when the skill itself has to
-work differently.
+instance, because they are not in it. The plugin carries them, and they
+change only by update. Its privacy guard also refuses a change to its
+files. Only user skills are the person's to change. To change how a
+published skill behaves for yourself, add a user skill: a small one that
+enhances it for a preference, or a copy of the whole of it when the
+skill itself has to work differently.
 
 ## A person's own copy of a published skill
 
@@ -360,14 +359,6 @@ plugin. So with `people-user` the app's list shows both: `/centered:people`
 is the plugin's, and `/centered:people-user` is theirs. The assistant is
 told to use theirs whichever is called.
 
-**With a clone** no app lists any of Centered's skills, so the repository
-holds a command for each skill on the person's list, core and method
-skills included, and `people-user` answers to `/centered:people`. The
-assistant says that Centered is a clone, with `skill_sync.py update
---clone`, and `manifest.json` notes it. Where the same instance is also
-used with the plugin, the app may show such a name twice: both lead to the
-same skill.
-
 The scripts that change the list write them: setup, `skill_sync.py` in
 `skill-updates` (`skill_sync.py commands` writes them again by itself)
 and `new_skill.py` in `skill-maker`. Each file says at its top that
@@ -390,10 +381,10 @@ a person has grows with how they use it.
   skill in `centered-enhances`, and its description says when it is
   wanted, as every description does. That description is its sign.
 - **It is read when its sign is seen, not before.** Every published skill
-  is there from the start, in the plugin or the clone, but one that
-  enhances another stays unread until the person does what its
-  description names. An interest or shared skill also joins the person's
-  list only then, as `skill-finder` says.
+  is there from the start, in the plugin, but one that enhances another
+  stays unread until the person does what its description names. An
+  interest or shared skill also joins the person's list only then, as
+  `skill-finder` says.
 - **It only adds.** It may add fields, tables and things it can do. It
   never changes the shape of what another skill wrote, so the simplest
   record stays valid however far the person goes.
