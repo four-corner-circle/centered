@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.42.0"
+  version: "0.43.0"
   centered-type: core
 ---
 
@@ -73,10 +73,9 @@ blame. Forking is what most people would try first.
 Before step 2, say so as [`why`](../plain-text-records/references/keeping-in-step.md#can_send-false-and-why)
 does for that word, and ask: change that first, or go on, kept only here?
 
-**Making an instance.** Centered stays where it is, as the tool: a plugin
-their assistant's app installs, or a clone of its repository on their
-computer, as `README.md` describes. Their records go in a private
-repository of their own, which you can make with them:
+**Making an instance.** Centered stays where it is, as the tool: the plugin
+their assistant's app installs, as `README.md` describes. Their records go
+in a private repository of their own, which you can make with them:
 [a repository of their own](references/a-repository-of-their-own.md)
 says how. They can give it whatever name they would like their system
 to have. Records are never kept in Centered's own repository, in a
@@ -127,8 +126,10 @@ commands. It is said once for each place, and never
 again: not in a checkup, and not when they use their instance.
 
 **Without a shell**, read the repository's details through the platform's
-GitHub connection: whether it is a fork, and whether it is private. If
-there is no way to find out, the kind is `unknown`.
+GitHub connection: whether it is a fork, whether it is private, and
+whether it holds Centered itself (`skills/catalog.json` is at its top).
+If it does, stop as for Centered itself, private or not, whoever vouches
+for the place. If there is no way to find out, the kind is `unknown`.
 
 **An instance that was set up before.** If `look` says `set_up_before` is
 true, the instance was set up once, and `manifest.json` or `settings.md`
@@ -329,7 +330,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.42.0
+Skill: centered-setup 0.43.0
 
 <their full name>, assisted by <your name>
 ```
