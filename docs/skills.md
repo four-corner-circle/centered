@@ -414,7 +414,9 @@ then `sent` or `cancelled`. Those words say where a text is on its way
 out. They are not the state of something in the person's life, and they
 stay as they are. Whatever a skill tells a person about where something
 of theirs stands, it tells in the six all the same: a skill they
-offered, a fault they reported or an idea they sent as well.
+offered, a fault they reported or an idea they sent as well. So a skill
+that keeps words of its own for its steps says which of the six a person
+hears for each, as `outbox` and `improvement-reports` do.
 
 ## Versions
 
