@@ -7,39 +7,30 @@ repository, with their records in it. Some of it can be seen: what they
 will want to open themself, such as their writing, is beside that
 folder, in plain sight. The instance becomes theirs when the
 `centered-setup` skill has run. Centered itself is never in that
-repository. It reaches the person's assistant in one of two ways:
+repository. It reaches the person's assistant as a plugin: the
+assistant's app installs Centered, which carries its skills, and brings
+their updates. The person works in their own repository.
 
-- **As a plugin**, the way we recommend. The assistant's app installs
-  Centered, which carries its skills, and brings their updates.
-- **As a clone of Centered's repository**, for someone who would rather
-  not use the plugin, whatever their reason. The clone, on their own
-  computer, is the tool, and they bring it up to date themselves.
+## The plugin
 
-Either way the person works in their own repository, and the instance in it
-is the same.
+| | With the plugin |
+|---|---|
+| Centered's skills | In the plugin, installed in the assistant's app |
+| Updates | The app brings them with the plugin. Its settings for plugins say when. |
+| What the person's repository holds | Only what is theirs |
+| Which assistant | One whose app can install the plugin. In an app that cannot install plugins, Centered is not offered yet |
+| How an assistant finds Centered | The plugin says, as each conversation starts |
+| From more than one place | The plugin is added in each app |
+| The privacy guard before each command | Yes, where the app runs a plugin's hooks |
+| Commands that call a skill by its name | The app lists the core and method skills, and the repository holds the rest |
+| How it starts | "Set me up", in an empty folder or a repository of the person's own |
 
-## The two ways
+The repository is kept private, on GitHub, where Centered is made and
+tested. See [Where the records are kept](#where-the-records-are-kept).
 
-| | The plugin (recommended) | A clone of Centered's repository |
-|---|---|---|
-| Centered's skills | In the plugin, installed in the assistant's app | In the clone, a folder on the person's computer |
-| Updates | The app brings them with the plugin. Its settings for plugins say when. | `git pull` in the clone, by the person, or by their assistant when asked |
-| What the person's repository holds | Only what is theirs | The same |
-| Which assistant | One whose app can install the plugin | Any that can read and change files, and run commands, on the computer the clone is on |
-| How an assistant finds Centered | The plugin says, as each conversation starts | The first time, the person says where the clone is. After that, `AGENTS.md` at the top of their repository leads there |
-| From more than one place | The plugin is added in each app | A clone is kept on each computer |
-| The privacy guard before each command | Yes, where the app runs a plugin's hooks | No. The skills keep the instance private either way |
-| Commands that call a skill by its name | The app lists the core and method skills, and the repository holds the rest | No app lists any, so the repository holds one for every skill in use |
-| How it starts | "Set me up", in an empty folder or a repository of the person's own | The same, once the assistant has been told where the clone is |
-
-Either way, the repository is kept private, on GitHub, where Centered is
-made and tested. See
-[Where the records are kept](#where-the-records-are-kept).
-
-A repository opened where Centered is not, in an app without the plugin
-on a computer without a clone, finds none of Centered's skills. The
-`AGENTS.md` at its top has the assistant say so, and keep nothing until
-Centered is found.
+A repository opened where Centered is not, in an app without the
+plugin, finds none of Centered's skills. The `AGENTS.md` at its top has
+the assistant say so, and keep nothing until Centered is found.
 
 ## What a person's repository holds
 
@@ -48,9 +39,9 @@ At the top of the repository, in plain sight:
 | Path | What it is | Who changes it |
 |---|---|---|
 | `README.md` | A welcome page for the person: how to use what is here, in a few lines. Centered writes it once, where the repository has never had a README. From then on it is theirs: Centered never writes it again, and never puts it back if they remove it. | Setup, once. Then the person. |
-| `AGENTS.md` | A short page for an assistant that was handed nothing: it says that this repository holds a person's instance, and how to find Centered on this machine. It is not Centered's own `AGENTS.md`, which stays in the plugin or the clone. Centered keeps it current, and puts it back if it goes. A page of that name the person already had is theirs, and stays as it is. | Setup and `skill-updates`. |
+| `AGENTS.md` | A short page for an assistant that was handed nothing: it says that this repository holds a person's instance, and how to find Centered on this machine. It is not Centered's own `AGENTS.md`, which stays in the plugin. Centered keeps it current, and puts it back if it goes. A page of that name the person already had is theirs, and stays as it is. | Setup and `skill-updates`. |
 | `.gitignore` | Names of files for git to leave out: what a computer or Python leaves in a folder by itself, such as `.DS_Store`. Any other line in it is the person's, and stays as it is. | The checkup, which adds a line that is missing, and the person. |
-| `.claude/commands/centered/`, `.agents/skills/` | The commands that call a skill by its name: `/centered:birdwatching` and the like in Claude Code, and in most other apps `/birdwatching`, `$birdwatching` or `@birdwatching`, as the app has it. See [Calling a skill by its name](skills.md#calling-a-skill-by-its-name). Each only says which skill to read and follow. The interest and shared skills on the person's list have one, and their own skills; with a clone, every skill in use has one. | Written from `manifest.json` by the scripts that change it, and put right by the checkup. Never by hand. |
+| `.claude/commands/centered/`, `.agents/skills/` | The commands that call a skill by its name: `/centered:birdwatching` and the like in Claude Code, and in most other apps `/birdwatching`, `$birdwatching` or `@birdwatching`, as the app has it. See [Calling a skill by its name](skills.md#calling-a-skill-by-its-name). Each only says which skill to read and follow. The interest and shared skills on the person's list have one, and their own skills. | Written from `manifest.json` by the scripts that change it, and put right by the checkup. Never by hand. |
 | `.centered/` | The instance: the person's records and the rest of what makes Centered work for them, in the next table. Its name begins with a dot, so most file listings leave it out. It is the person's, and they can look inside whenever they like. | See the next table. |
 | `Writing/` | Present once the person writes with Centered: what they write, in plain sight, where any tool of theirs can open it. A folder for each kind, such as `Writing/Poems`, and one plain file for each piece, named by its title. The `writing` skill makes the folders and saves what is in them, the person's own changes included. What Centered keeps about a piece, such as how far along it is and the notes on it, stays in the records. | The person, in any tool they like, and the `writing` skill. |
 | Anything else | The person's own: notes, a journal, another project. Centered leaves it as it is, and commits none of it unless the person says so. | The person. |
@@ -241,9 +232,7 @@ between its parts.
 
 Updates are not a choice on this page, which only says where they come
 from. Centered is kept apart from the instance: it arrives with the plugin,
-when the app's own settings for plugins say, or with the clone, when
-the person brings it up to date. The page's own words about this are
-written for the plugin, whichever way Centered is kept.
+when the app's own settings for plugins say.
 
 The file records no dates. The git history shows when each choice was made
 and changed.
@@ -317,9 +306,9 @@ nothing to any other. That note is never committed or sent on.
 
 An instance is part of a git repository, and its records go only where git
 sends them. Centered is made and tested with that repository kept
-**private, on GitHub**, either way Centered is had. GitHub can say that
-the repository is private (`checked`), its history is safe if a computer
-is lost, and the instance can be used from more than one place.
+**private, on GitHub**. GitHub can say that the repository is private
+(`checked`), its history is safe if a computer is lost, and the instance
+can be used from more than one place.
 
 Records start in a repository that is kept somewhere. In a folder that
 is in no repository, or in one kept nowhere but that computer, setup
@@ -350,8 +339,8 @@ remote.
 
 ## What the plugin brings
 
-Where the assistant's app installs Centered as a plugin, the app lists
-the plugin's core and method skills: the plugin's entry in
+The assistant's app installs Centered as a plugin, and lists the
+plugin's core and method skills: the plugin's entry in
 [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)
 names them, and `scripts/build_catalog.py` writes that list from the
 catalog. Its interest and shared skills come with it too, and each joins
@@ -388,43 +377,6 @@ Claude's apps read and in the portable Agent Plugins format:
 
 `scripts/check_hooks.py` tries both in made-up folders with every change.
 
-## With a clone
-
-A clone of Centered's repository is the same tool without the plugin
-round it. The scripts treat its folder as they treat a plugin's, and
-the instance it sets up is the same. What differs is what an app does for a
-plugin and nothing does for a folder:
-
-- **Nothing is said as a conversation starts.** The first time, the
-  person tells their assistant where the clone is: "Read AGENTS.md in
-  the centered folder in my home folder, and set me up." Setup writes
-  the `AGENTS.md` at the top of their repository, and the script that
-  keeps the instance in step notes the clone's folder in that repository's
-  own git settings on that machine, as `centered.home`. From then on
-  that page leads an assistant there: it asks git for `centered.home`,
-  and reads Centered's own `AGENTS.md` in the folder named. Most
-  assistants read the `AGENTS.md` at the top of a repository by
-  themselves. One that does not is told to, in two words, as a
-  conversation begins.
-- **No guard checks a command before it runs.** The privacy guard is a
-  hook, and hooks come only with a plugin. The skills are what keep an
-  instance private, with the guard or without it: it only backs them up.
-- **Updates are the person's to bring.** `git pull` in the clone brings
-  Centered up to date. The next conversation notes the new versions in
-  the instance's `manifest.json`, as it does with the plugin.
-- **No app lists the skills.** The assistant reads the name and
-  description of each skill in use from the clone, as Centered's
-  `AGENTS.md` says. The first time it checks that the instance is in step,
-  it notes in `manifest.json` that Centered is a clone, and the repository
-  then holds a command for every skill in use: `/centered:circle` in
-  Claude Code, and `/circle` in most other apps.
-- **Each computer has its own clone.** `centered.home` is kept for one
-  machine and is never sent on. On another computer the person clones
-  Centered again and says once where it is.
-- **The clone holds nothing of the person's.** Setup does not begin in
-  a folder that holds Centered itself, and git leaves `.centered/` out
-  there.
-
 ## What a personal instance is not
 
 - **Not a fork.** A fork of a public repository is public. Setup makes
@@ -441,9 +393,9 @@ plugin and nothing does for a folder:
 - **Not in a sync folder.** See
   [Where the records are kept](#where-the-records-are-kept).
 - **Not a place to edit published skills.** They are not in the instance at
-  all: the plugin or the clone carries them, and they change only by
-  update. A personal variation is a user skill: a small one that adds
-  to the original, or the person's own copy of the whole of it. See
+  all: the plugin carries them, and they change only by update. A
+  personal variation is a user skill: a small one that adds to the
+  original, or the person's own copy of the whole of it. See
   [A person's own copy of a published skill](skills.md#a-persons-own-copy-of-a-published-skill).
 
 ---
