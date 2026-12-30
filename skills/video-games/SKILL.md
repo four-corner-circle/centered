@@ -3,7 +3,7 @@ name: video-games
 description: "An interest template that keeps the person's video games as one interest or several, such as speedrunning and farming games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -41,7 +41,7 @@ is not counted among what they have.
 | `name` | What the person calls it. |
 | `platform` | What they play it on, in their words. |
 | `got` | When it came to them, and `until` when it left, if it did. |
-| `state` | `started`, `paused` or `done`, and `open` for one they have not started. Their own words are kept as `plain-text-records` says. |
+| `state` | `started`, `paused` or `done`, `open` for one they have not started, and `retired` for one they say they are not going back to. Their own words are kept as `plain-text-records` says. |
 | `wanted` | `true` for one they would like. |
 | `best` | A personal best, only when they ask for one to be kept, exactly as they give it. |
 
@@ -64,10 +64,12 @@ in.
 in their words. A field that is not in the table above is kept on a line
 only when they said it.
 
-A game put down is `paused` or `done`, never abandoned, and that is said
-without comment. Hours played are not counted, totalled or brought up. A
-personal best is kept only when they ask, and never compared with anyone
-else's.
+A game put down is still `paused`, however long it has been, and never
+late or abandoned. It is `retired` only when they say they are not going
+back to it, and they are never asked whether they have given up. Either
+is said without comment. Hours played are not counted, totalled or
+brought up. A personal best is kept only when they ask, and never
+compared with anyone else's.
 
 ## What it leaves out
 

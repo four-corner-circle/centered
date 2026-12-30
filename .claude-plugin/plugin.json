@@ -16,8 +16,8 @@
     "four-corner-circle"
   ],
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://centered.fourcornercircle.com/docs/how-centered-works.html",
-  "supportUrl": "https://github.com/four-corner-circle/centered/issues",
+  "documentationUrl": "https://centered.fourcornercircle.com/#get-started",
+  "supportUrl": "https://github.com/four-corner-circle/centered/blob/main/SUPPORT.md",
   "privacyPolicyUrl": "https://centered.fourcornercircle.com/docs/privacy.html",
   "termsOfServiceUrl": "https://centered.fourcornercircle.com/docs/at-your-own-risk.html",
   "network": {

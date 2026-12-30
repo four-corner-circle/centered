@@ -3,7 +3,7 @@ name: retro-computing
 description: "An interest template that keeps the person's retro computing as one interest or several, such as home computers and old consoles: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -41,7 +41,7 @@ with only its name, and is not counted among what they have.
 | `name` | What the person calls it. |
 | `got` | When it came to them, and `until` when it left. |
 | `works` | Whether it works, in their words: "boots, no sound". |
-| `state` | For a restoration: `open`, `started`, `paused` or `done`. |
+| `state` | For a restoration: `open`, `started`, `paused` or `done`, and `retired` for one they say they are not going back to. |
 | `wanted` | `true` for one they would like. |
 
 Leave out any field they gave nothing for. The body holds the rest, only

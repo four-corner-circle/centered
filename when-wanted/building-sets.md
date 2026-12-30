@@ -3,7 +3,7 @@ name: building-sets
 description: "An interest template that keeps the person's building sets and models as one interest or several, such as brick sets and model kits: the brick sets, kits and builds they have, want or have in progress, and what happens with them, a build started or finished, a missing piece, a set taken apart. Use whenever they mention a building set, construction bricks, a model kit or a build, or ask what they have, what is half built or what is missing."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -40,7 +40,7 @@ page with only its name, and is not counted among what they have.
 |---|---|
 | `name` | What the person calls it. |
 | `got` | When it came to them, and `until` when it left, if it did. |
-| `state` | Where the build is, in the set words: `open` (not started), `started`, `paused`, `done`. Their own words for these are kept as `plain-text-records` says. |
+| `state` | Where the build is, in the set words: `open` (not started), `started`, `paused`, `done`, `retired` (they say they are not going back to it). Their own words for these are kept as `plain-text-records` says. |
 | `wanted` | `true` for one they would like. |
 | `missing` | What is missing, in their words, while something is. |
 
@@ -63,9 +63,11 @@ in.
 in their words. A field that is not in the table above is kept on a line
 only when they said it.
 
-A build left for months is `paused`, never late or abandoned, and is not
-brought up unless they ask. A build of their own design is a set like
-any other, with what they made it from in the body.
+A build put down is still `paused`, however many months it is left,
+never late or abandoned, and is not brought up unless they ask. It is
+`retired` only when they say they are not going back to it, and they are
+never asked whether they have given up. A build of their own design is a
+set like any other, with what they made it from in the body.
 
 ## What it leaves out
 
