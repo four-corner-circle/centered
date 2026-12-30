@@ -118,10 +118,10 @@
     {
       "name": "fandoms",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "An interest template that keeps each of the person's fandoms as an interest of its own: the stories, worlds and series they love, the characters and lore they care about, fan works they read or make, and what happens, a convention, a theory, a new chapter of their own. Use whenever they mention a fandom, a world or series they are into, a favourite character, fan fiction or fan art, cosplay, or a convention, or ask what they were working on or what is coming up.",
       "path": "skills/fandoms",
-      "digest": "sha256:9e22ad2c6f472e08a7ed2c8333ca2f6328fa0e885a682ea2976bd31dfe4f67b0"
+      "digest": "sha256:90fbed7fb78e32bcabc86a4baf6a93450113f0912b71614f09732e5cc1f1ee5f"
     },
     {
       "name": "first-circle",
@@ -266,10 +266,10 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:180f77df820b05f2aeaac2805ae70e61122cd304fe93ac8716466e47f10a775b"
+      "digest": "sha256:ae5d5169dfdeeb11aa91088e566e6e34d36f1c1198f414fab2fd41b27e57f7b5"
     },
     {
       "name": "nudges",
@@ -431,10 +431,10 @@
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:5e169d70be3ab5ed5803a2ff97963f03ef7beb42692aca9d346e17b26cc59dc5"
+      "digest": "sha256:d1bb52a1f13f2a2e5e336a6cccf6a5d9b287d5e8f76a694f654d4262838fe712"
     },
     {
       "name": "skill-toys",
@@ -510,10 +510,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.33.0",
+      "version": "0.33.1",
       "description": "Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:5a035ff2554f7a1f0641ffbe69bfe2f6579ff13007b719da2c72bcd9af250c88"
+      "digest": "sha256:bc1b11372055188b0823e67b075733df916f8fda518304b579123c5b3244a5f6"
     },
     {
       "name": "tabletop-rpgs",

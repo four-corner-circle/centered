@@ -30,7 +30,9 @@ made from them.
 
 What Centered is designed around is in the
 [README](README.md#what-to-expect): you talk the way you would jot a
-note, nothing is ever late or behind, and nothing has to be exact.
+note, and nothing is ever late or behind. Nothing has to be exact
+either, as [How to help](docs/how-to-help.md#what-makes-a-skill-good)
+says.
 
 ## What is known to get in the way
 
@@ -46,6 +48,10 @@ note, nothing is ever late or behind, and nothing has to be exact.
 - **There is a lot to read.** These pages are long, and an answer from
   a skill can be too. You can always ask your assistant for the short
   version.
+- **Your records are in a hidden folder,** `.centered`, which most
+  lists of files leave out. To open one yourself, you may first have
+  to make hidden files show, or you can ask your assistant to show it
+  to you.
 
 If something else gets in your way, please tell us.
 
@@ -53,8 +59,11 @@ If something else gets in your way, please tell us.
 
 A barrier is a fault, and it is reported like one:
 [`CONTRIBUTING.md`](CONTRIBUTING.md) says where it goes. Say what got
-in the way and what you were using: the assistant, the device, and any
-assistive tool. Part of the story is still useful. You never have to
+in the way and what you were using: the kind of assistant app, the
+device, and any assistive tool. When your assistant writes the report
+for you, it leaves the app's name out, as it does in everything it
+sends us. You can add the name yourself, in a comment on the issue,
+if you wish. Part of the story is still useful. You never have to
 say anything about yourself, and please leave out anything from your
 records.
 

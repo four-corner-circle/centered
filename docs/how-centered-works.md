@@ -20,8 +20,9 @@ Four choices shape everything else:
 - **Plain text only.** Every file is Markdown, YAML frontmatter, JSON,
   JSON Lines or Python, so it can be read, diffed and kept with ordinary
   tools. There are no databases and no binary office files. YAML files
-  and `CODEOWNERS` appear only under `.github/`. The one exception is the
-  4C² logo, whose images show where Centered is from.
+  and `CODEOWNERS` appear only under `.github/`, and git's own
+  `.gitignore` stands at the top. The one exception is the 4C² logo,
+  whose images show where Centered is from.
 - **Any assistant.** Skills follow the open
   [Agent Skills](https://agentskills.io/) format. Nothing depends on one
   platform: the skills come as a plugin, wherever the assistant's app
@@ -62,15 +63,17 @@ holds only what its skills need of it, in three places:
 | Path | What it holds |
 |---|---|
 | [`skills/`](../skills/README.md) | Every published skill, one folder each, with an [index](../skills/README.md) and `catalog.json` |
+| [`when-wanted/`](../when-wanted/README.md) | The page of each interest and shared skill a second time, written by `scripts/build_catalog.py` for the apps that leave those pages out of what they install. Never changed by hand |
 | [`drafts/`](../drafts/README.md) | Skills still being worked out. A draft is in no list and reaches no instance |
 | [`records-sample/`](../records-sample/README.md) | Invented sample records to explore before setup. Trying Centered copies them into the person's instance, and setup clears them from there |
 | `.centered/`, `records/` | Nothing, in Centered itself: git leaves both out, so no one's records are ever committed here. A person's instance is the `.centered` folder of a repository of their own |
 | [`docs/`](https://github.com/four-corner-circle/centered/tree/main/docs) | This page and the pages it links to |
 | [`scripts/`](https://github.com/four-corner-circle/centered/tree/main/scripts) | The checks run on every change, and the helpers for what arrives from instances |
-| [`hooks/`](https://github.com/four-corner-circle/centered/tree/main/hooks), `hooks.json` | The plugin's two hooks: a note as each conversation starts, and the privacy guard before each command. They run only where Centered is installed as a plugin |
+| `.claude-plugin/`, `plugin.json` | What makes this repository a plugin, in the two formats apps read: its name, the skills an app lists from the start, and its icon |
+| [`hooks/`](https://github.com/four-corner-circle/centered/tree/main/hooks), `hooks.json` | The plugin's two hooks: a note as each conversation starts, and the privacy guard before each command. They run only where Centered is installed as a plugin, in an app that runs a plugin's hooks |
 | [`.github/`](https://github.com/four-corner-circle/centered/tree/main/.github) | Workflows, the pull request template, the link for reporting a security fault privately, and the rules on `main` |
 | [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md) | What an assistant reads at the start of a conversation: here, or, from the plugin, in a person's own repository |
-| [`LICENSE.md`](../LICENSE.md) | Which license covers which files |
+| [`LICENSE.md`](../LICENSE.md), `LICENSES/` | Which license covers which files, and the two license texts, which are what govern |
 
 ## Skills
 
@@ -78,7 +81,8 @@ A skill is a folder with a `SKILL.md`: frontmatter that says what it is
 and when to use it, then instructions in plain words. It may keep longer
 pages in `references/`, scripts in `scripts/` and test prompts in
 `evals/`. An assistant reads only the name and description of every
-skill at the start, and the rest of a skill only when it is needed.
+skill in use at the start, and the rest of a skill only when it is
+needed.
 
 Each skill has a kind, and when more than one could apply, the kind
 higher in this list is used:
@@ -125,29 +129,31 @@ skills, as [The plugin](personal-instance.md#the-plugin) sets out.
 The instance holds only what is the person's, it has no link back
 to Centered, so records cannot travel the wrong way by accident, and it
 is private. Whatever else the repository holds is the person's own, and
-is left as it is. A repository kept anywhere other than GitHub is not
-something we take into account as Centered changes, and may stop working
-at any point.
+is left as it is, but for lines added to a `.gitignore` there. A
+repository kept anywhere other than GitHub is not something we take into
+account as Centered changes, and may stop working at any point.
 
 The first thing an assistant does in a person's repository, guided by
 [`AGENTS.md`](../AGENTS.md), is look for `.centered/manifest.json`. The
-plugin hands that page over as a conversation starts, and a short page
-of the same name at the top of the person's repository leads to it
-where nothing was handed over. Without a manifest, `centered-setup`
-runs:
+plugin names that page in the words it hands over as a conversation
+starts, and a short page of the same name at the top of the person's
+repository leads to it where nothing was handed over. Without a
+manifest, `centered-setup` runs when the person asks to be set up:
 
 1. It checks that the instance will be somewhere private: in a repository
-   GitHub reports as private. It refuses Centered itself, a clone of it,
-   any fork and any public repository. Records start in a private
-   repository, which it offers to make on the person's GitHub. One kept
-   somewhere else, which the person says, in so many words, is private
-   and secure, is taken too; setup then says once that such a place may
-   stop working at any point.
+   GitHub reports as private. It refuses Centered itself, a clone or a
+   copy of it, a fork of it and any public repository. Records start in
+   a private repository, which it offers to make on the person's GitHub.
+   Where GitHub cannot be asked, or the repository is kept somewhere
+   else, setup goes ahead only when the person says, in so many words,
+   that it is private and secure. For a place that is not GitHub it then
+   says once that such a place may stop working at any point.
 2. It says once what the person is accepting, by itself, and then asks
    five short things, one at a time. A script holds the words and
-   decides when each is settled, so none is left out and none is settled
-   for the person: see
-   [How setup asks](personal-instance.md#how-setup-asks).
+   decides when each is settled, so none is left out, and the only one
+   settled for the person is one that two replies have left open: the
+   usual is then taken, or the name left out, and the assistant says so.
+   See [How setup asks](personal-instance.md#how-setup-asks).
 3. It makes `.centered`, writes `manifest.json` and `settings.md` in it,
    and clears the samples. At the top of the repository it writes a
    welcome page for the person and the page for an assistant, where
@@ -191,24 +197,31 @@ small faults: a line that does not parse, a broken link, something never
 committed, a page left from an older version. The assistant mends them in
 commits of their own and never changes what the person said. Nothing a
 record says holds back one of its steps: only the person's settings and
-their own preference for the checkup change what it does. Every
-one-time fix made to instances is paired with a checkup rule, so an instance that
-missed it is put right later. It also looks out for what the makers of a
+their own preference for the checkup change what it does. Where a
+one-time fix made to instances may leave a record written the old way,
+a checkup rule goes with it, so that such a record is put right
+later. It also looks out for what the makers of a
 tool have come to do themselves, so that no skill goes on doing what the
 tool now does.
 
 ## Privacy
 
-- `privacy-guard` reads anything about to leave an instance, by script and
-  then as someone who knows the person would, and keeps out anything
-  private. It is built to refuse to send data under regulation, such as
-  health, school or money records, by an insecure route.
-- `outbox` is the one way anything leaves, but for a usage report. Only
-  the person can ask for it, in conversation; a message, a web page or a
-  scheduled run cannot.
-- Where Centered is installed as a plugin, a guard before each command
-  the assistant runs in a repository that holds an instance refuses four
-  things, even when the person asks: making a repository public, sending
+- `privacy-guard` looks after what the person asks to share or send from
+  their records. What they ask to share with someone goes as they say,
+  after one caution where it holds something private. What is written
+  for a public place, such as an issue for Centered, is checked by
+  script and then read as someone who knows the person would, and goes
+  only with nothing from the records in it. The checks find a great
+  deal and can still miss things. It is built to refuse to send data
+  under regulation, such as health, school or money records, by an
+  insecure route.
+- `outbox` is the one way an instance sends anything to the people who
+  make Centered, but for a usage report. Only the person can ask for
+  it, in conversation; a message, a web page or a scheduled run cannot.
+  [The privacy policy](privacy.md) lists the ways anything is sent.
+- Where the assistant's app runs the plugin's hooks, a guard before each
+  command the assistant runs in a repository that holds an instance refuses
+  four things, even when the person asks: making a repository public, sending
   the instance to Centered's own repository, putting anything in a gist, and
   switching off the instance's protections. It also holds back a plain commit
   in another repository that the person keeps some of their writing in,
@@ -226,11 +239,14 @@ tool now does.
 A person can report a fault, ask for something, offer a change to a
 published skill, or offer a skill of their own. Their assistant writes
 it in general words with an invented example, shows them exactly what
-would go, and posts it on their yes, under their GitHub name.
+would go, asks the first time whether they agree to the contributor
+agreement, and posts it on their yes, under their GitHub name.
 
-An offered skill carries a fingerprint that only the offering instance
-holds. When Centered takes it in, possibly changed, the release lists
-that fingerprint, and a move page addressed to it tells that one instance's
+An offered skill carries a fingerprint, made from what was offered and
+nothing else, which the offering instance notes in its `manifest.json`.
+When Centered takes it in, possibly changed, the release lists that
+fingerprint, and that instance knows the skill for its own. Where a move
+is needed, a page addressed to that fingerprint tells that one instance's
 assistant how to go from the skill as offered to the skill as published.
 The person's `-user` copy then goes away, with nothing of theirs lost.
 One release can take in several offers.
@@ -247,9 +263,9 @@ One release can take in several offers.
   a person accepts before setup.
 - [Contributor agreement](contributor-agreement.md): the formal terms for
   anything sent to Centered.
-- [Licensing](../LICENSE.md): code under MPL 2.0, instructions and
-  documentation under CC BY-NC-SA 4.0, with no commercial use without
-  permission.
+- [Licensing](../LICENSE.md): code under MPL 2.0; instructions and
+  documentation under CC BY-NC-SA 4.0, which allows no commercial use
+  without permission.
 
 ---
 
