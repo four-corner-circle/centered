@@ -205,20 +205,14 @@ you.
 
 ## Where your instance is kept
 
-Your instance is kept in a repository of your own. A folder on your own
-computer is enough for that. It is then the only copy, and keeping
-another is yours to do.
-
-We encourage you to give it a private home online as well: a private
-repository of your own on GitHub. That is a second copy, and a way to
-use your instance from your other devices. Your assistant can set it up
-with you whenever you like.
-
-Those two places are what we take into account as Centered changes. Any
-other home for it, such as a drive or a server of your own or another
-host, and any folder that a service keeps in step, is not. It may work
-for a while, and it may stop working at any point. Your assistant says
-this once if you choose such a place, and the choice stays yours.
+Centered is made and tested with your instance kept in a private repository
+of your own on GitHub. Anywhere else, such as on a drive or a server of
+your own, with another host, or in a folder that a service keeps in
+step, is not something we take into account as Centered changes. It may
+work for a while, and it may stop working at any point. Your assistant
+says this once if you choose such a place, and the choice stays yours.
+Setup does not begin where your instance would be on one computer and
+nowhere else.
 
 ## Other people's services
 
