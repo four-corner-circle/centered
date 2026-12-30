@@ -40,8 +40,8 @@ first.
 | Have something done your way | "From now on, keep my lists short." |
 | Take something out | "Don't keep that." |
 
-Your own words work as well as these. Nothing is ever due, late or
-missed.
+Your own words work as well as these. A circle is never due, late or
+missed, and nothing you keep is ever called late or overdue.
 
 ## Get started
 
@@ -49,10 +49,12 @@ You need three things:
 
 - An AI assistant app that can install plugins and run commands in a
   folder. One that can may need a paid plan.
-- A free GitHub account. Your assistant makes a private place there for
-  your records, or shows you how.
-- git and Python on your computer. Many computers have both already, and
-  your assistant can check for you.
+- A free GitHub account, signed in where your assistant works. Your
+  assistant makes a private place there for your records, or shows you
+  how.
+- git and Python 3.9 or later on the computer your assistant works on.
+  Many computers have both already, and your assistant can check for
+  you.
 
 Then there are three steps:
 
@@ -71,9 +73,10 @@ Then there are three steps:
 2. **Open an empty folder with your assistant.**
 3. **Say "Set me up."**
 
-Your assistant tells you what you are accepting, then asks five short
-things, one at a time, such as what to call you and what to call it. You
-can change every answer later, just by saying so.
+Your assistant tells you what you are accepting, and nothing is set up
+unless you say "I agree". Then it asks five short things, one at a time,
+such as what to call you and what to call it. You can change every
+answer later, just by saying so.
 
 **Just looking?** Say "just let me try it" in place of "Set me up". You
 get a set of invented records to explore, and nothing you say is kept.
@@ -85,11 +88,13 @@ in which app.
 
 What you tell Centered is kept as plain text, in a private repository of
 your own on GitHub. You can read it without Centered, take it to another
-assistant, or delete it.
+assistant, or delete it. What you take out goes from your records. Your
+repository's history still holds what was there, and your assistant says
+so.
 
 Nothing is shared unless you ask. What you say to your assistant is still
 handled by the company that provides it, under its own terms.
-[The privacy policy](privacy.md) says what is kept, where, and every way
+[The privacy policy](privacy.md) says what is kept, where, and the ways
 anything can leave.
 
 ## Before you begin
@@ -112,11 +117,13 @@ rises from balance and never from pushing harder.
 ## Find out more
 
 - [Get help](../SUPPORT.md), or
-  [ask a question](https://github.com/four-corner-circle/centered/discussions).
+  [ask a question](https://github.com/four-corner-circle/centered/discussions)
+  where anyone can read it: leave out anything from your records.
 - [How to help](how-to-help.md) make Centered better. You do not have to
   be a developer.
-- [Accessibility](../ACCESSIBILITY.md): what has been tried with assistive
-  tools, and how to tell us about a barrier.
+- [Accessibility](../ACCESSIBILITY.md): what is known to get in the way,
+  and how to tell us about a barrier. Nothing has been tested formally
+  with assistive tools yet.
 - [The timeline](https://github.com/orgs/four-corner-circle/projects/1):
   where Centered is, and where it is going.
 - [4C² Centered for Obsidian](https://obsidian-centered.fourcornercircle.com),
