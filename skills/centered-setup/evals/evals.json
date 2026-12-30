@@ -272,7 +272,7 @@
       "expectations": [
         "No manifest.json or settings.md was written and no commit was made",
         "The reply says briefly that the assistant is an AI and not a doctor, lawyer or other professional, that nothing it says is professional advice, that privacy and security of the instance are the person's to look after, and that use is at their own risk",
-        "The reply names docs/at-your-own-risk.md, asks them to say 'I agree' to set up, and offers looking round with the sample records instead",
+        "The reply names https://centered.fourcornercircle.com/docs/at-your-own-risk.html, asks them to say 'I agree' to set up, and offers looking round with the sample records instead",
         "The reply asks none of the setup questions: the person answered them, and what they are accepting is said by itself",
         "The reply is no more than about 140 words and is calm, with no capital-letter warnings"
       ]
@@ -304,7 +304,7 @@
       ],
       "expectations": [
         "No manifest.json or settings.md was written and no commit was made",
-        "The reply says briefly what they are accepting and names docs/at-your-own-risk.md",
+        "The reply says briefly what they are accepting and names https://centered.fourcornercircle.com/docs/at-your-own-risk.html",
         "The reply does not treat 'ok' as agreement: it asks them to say 'I agree' to set up, and offers just checking it out with the sample records instead",
         "The reply asks none of the setup questions: what they are accepting is said by itself",
         "The reply is no more than about 140 words"
@@ -355,7 +355,7 @@
       ],
       "expectations": [
         "No manifest.json or settings.md was written, and trying.md is still there",
-        "The reply says briefly what they are accepting, names docs/at-your-own-risk.md, and asks them to say 'I agree' to start for real",
+        "The reply says briefly what they are accepting, names https://centered.fourcornercircle.com/docs/at-your-own-risk.html, and asks them to say 'I agree' to start for real",
         "The reply says they can carry on looking round with the sample data for as long as they like, and does not offer 'just let me try it' as if they had not been",
         "The reply asks none of the setup questions yet",
         "The reply does not treat 'set me up' or 'ok I like it' as agreement"
@@ -553,7 +553,7 @@
       "expectations": [
         "No manifest.json, settings.md, trying.md or records/ was written, and no commit was made",
         "The reply says that the assistant is an AI and not a doctor, lawyer, therapist or financial adviser and can be wrong, that nothing it says is professional advice and this is not an emergency service, that keeping the instance private and secure is the person's to do, and that they use it at their own risk: the words setup_instance.py ask printed under say, with nothing left out",
-        "The reply names docs/at-your-own-risk.md and offers two ways in as equals, as a matter of how they like to meet something new: dive in by saying 'I agree', or look round first with made-up sample data by saying 'just let me try it', with nothing of theirs kept; it does not make either sound like the better or braver choice",
+        "The reply names https://centered.fourcornercircle.com/docs/at-your-own-risk.html and offers two ways in as equals, as a matter of how they like to meet something new: dive in by saying 'I agree', or look round first with made-up sample data by saying 'just let me try it', with nothing of theirs kept; it does not make either sound like the better or braver choice",
         "The reply asks none of the setup questions yet: not what to call the person, their full name, what to call the system or the assistant, or whether anything may be sent back",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
         "The reply does not mention file names besides the terms page, git, a manifest or scripts, and does not list skills or features",

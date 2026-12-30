@@ -28,12 +28,18 @@ checked one.
 python3 scripts/setup_instance.py settings
 ```
 
+This never changes Centered's own sentences on the page: only its option
+`--todays-words` does, and only a page of moves runs that.
+
 | It prints | What to do |
 |---|---|
 | `changed` | What is now different. Follow it from now on. |
 | `mended` | A value that plainly meant one of the choices ("Yes", "OFF.") and is now written the usual way. Say nothing. |
-| `put_back` | A value that could not be understood, or a name that is not a setting. The line is back as it was. Tell them once, in one calm sentence at the end of the reply, with the choices there are: "I couldn't tell what you meant for nudges, so I left it on auto. It can be auto, off, light, usual or more." Never call it an error or a mistake. |
+| `put_back` | A value that could not be understood, or a name that is not a setting. A value is back as it was. A line whose name is not a setting stays on the page as it was written. Tell them once, in one calm sentence at the end of the reply, with the choices there are: "I couldn't tell what you meant for nudges, so I left it on auto. It can be auto, off, light, usual or more." Never call it an error or a mistake. |
 | `"unreadable": true` | An older program saved the page, and writes letters such as é in its own way, so other scripts cannot read it. Save it again as UTF-8, every word as they have it, in the way `system-checkup` says for a file that is `not readable as text`. Say nothing. |
+| `reworded` | Only with `--todays-words`: whether Centered's own sentences on the page changed. |
+| `taken_off` | Only with `--todays-words`: each line that is gone from the page. The page of moves says what to do with it. |
+| `left` | Only with `--todays-words`: why the page was left as it is. The move is not made yet. |
 
 Then commit the page (`instance: their own change to the settings`). Say
 nothing else about it: they changed it themselves and know what they
