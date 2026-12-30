@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.42.0",
+      "version": "0.43.0",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:68638704eb4094865106626af015fbce5b2c770d0ecad3804bca4b8ddcd2e586"
+      "digest": "sha256:2d84bcce7e8c7c7b97947d0eadb2afc694380e72bffb9afc4a599873b9a989d1"
     },
     {
       "name": "circle",
@@ -199,10 +199,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "description": "Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:32f162d627de9102001d86d822b10a7f97d0107b6b7349f5471852dd05200ade"
+      "digest": "sha256:40821923d1e50a07d6b749aec9d1ed4141273e72484e925aa39e3ba161f2ee0b"
     },
     {
       "name": "languages",
@@ -312,10 +312,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.6.5",
+      "version": "0.7.0",
       "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:590b02eed6a940cbfffe3372e5dd7d12b418064d0fe506e81cc66c8926c4ab0e"
+      "digest": "sha256:c0174d26fdb274ac6036b170c86aedabb3298355e6ac5be6e1ceef16680076c5"
     },
     {
       "name": "people",

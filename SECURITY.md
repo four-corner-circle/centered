@@ -38,8 +38,7 @@ is published, if you would like that.
 
 ## Which versions
 
-Only what is on `main`. The plugin, and every clone, take their skills
-from there.
+Only what is on `main`. The plugin takes its skills from there.
 
 ---
 

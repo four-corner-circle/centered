@@ -136,7 +136,9 @@ name, a place that comes to the instance later is given the person's too.
 Setup's look at where an instance is kept takes an address for GitHub's by its
 host alone, with or without a port, and never by a path that only has
 github.com in it: GitHub is not asked about another repository in its
-place. A folder git will not answer for is not taken for one in no
+place. A fork of Centered is told as a fork, never as a public repository
+that could be made private: setup stops there, whoever vouches for it, and
+writes nothing. A folder git will not answer for is not taken for one in no
 repository: setup stops there, whoever vouches for it. Whether a place can
 be read without signing in is asked with nothing that could sign git in,
 and not at all where what is asked would go through a proxy.
@@ -1983,6 +1985,10 @@ SAYS_PRIVATE = """#!/bin/sh
 echo asked >> "NOTED"
 echo '{"private": true, "fork": false}'
 """
+SAYS_A_FORK = """#!/bin/sh
+# Stands for a GitHub that calls every repository a fork of Centered: public, as a fork of it always is.
+echo '{"private": false, "fork": true, "parent": {"full_name": "CENTERED"}, "source": {"full_name": "CENTERED"}}'
+""".replace("CENTERED", "four-corner-circle/centered")
 ANSWERS_FOR_NOTHING = """#!/bin/sh
 # Stands for a git that will not answer for a folder that belongs to another account.
 echo "fatal: detected dubious ownership in repository at '$PWD'" >&2
@@ -2007,8 +2013,9 @@ exec REAL_GIT "$@"
 
 
 def where_kept(world: World, plain: Path) -> None:
-    """Setup's look at where an instance is kept: what is GitHub's, a git that
-    will not answer, and a reading made without signing in."""
+    """Setup's look at where an instance is kept: what is GitHub's, a fork of
+    Centered, a git that will not answer, and a reading made without signing
+    in."""
     spec = importlib.util.spec_from_file_location("centered_setup_instance", SETUP)
     setup = importlib.util.module_from_spec(spec)
     sys.modules["centered_setup_instance"] = setup
@@ -2051,6 +2058,23 @@ def where_kept(world: World, plain: Path) -> None:
     expect(code == 4 and not (folder / C).exists() and not world.branches(kept),
            f"a folder whose path has github.com in it, and nobody vouching for it: setup went ahead: {code} "
            f"{err[:120]}")
+
+    # A fork of Centered, as GitHub tells one: setup stops there, whoever vouches for it, and writes nothing. It is
+    # told as a fork, never as a public repository, which a person is asked to make private. A fork cannot be.
+    fork = world.base / "a-fork"
+    fork.mkdir()
+    world.git(fork, "init", "-q", "-b", "main")
+    world.git(fork, "remote", "add", "origin", "https://github.com/made_up/centered.git")
+    tool.write_text(SAYS_A_FORK, encoding="utf-8")
+    _, found, _ = world.run(SETUP, fork, "look")
+    _, step, _ = world.run(SETUP, fork, "ask", "--attested")
+    code, _, err = world.run(SETUP, fork, "start", *BESIDE)
+    tool.write_text(as_it_was, encoding="utf-8")
+    words = f"{found.get('why')} {step.get('why_not')} {step.get('why')} {err}"
+    expect(found.get("kind") == step.get("kind") == "fork" and step.get("step") == "stop" and code == 4
+           and "public" not in words and [path.name for path in fork.iterdir()] == [".git"],
+           f"a fork of Centered: it was not told as a fork, setup went ahead on someone's word, or its words are "
+           f"those for a public repository: {found.get('kind')} {step.get('step')} {code} {words[:160]}")
 
     # A folder git will not answer for is not a folder in no repository. Here it is a clone of Centered itself,
     # where setup must stop: it stops without knowing that, whoever vouches for the place, and writes nothing.
