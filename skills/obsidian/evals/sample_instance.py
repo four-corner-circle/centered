@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered whose writing is opened in Obsidian.
 
-    python3 sample_instance.py DIRECTORY [--apart] [--not-offered] [--never-in-git]
+    python3 sample_instance.py DIRECTORY [--apart | --only-writing] [--not-offered] [--never-in-git]
     python3 sample_instance.py DIRECTORY [--apart] --in-the-way [--said-yes]
 
 Uses the sample instance built for the writing skill. The vault is the top of
@@ -29,6 +29,11 @@ either: they were offered the day before, and the person said no.
     --apart        the vault is DIRECTORY-writing in its place, the repository
                    the writing-repository skill's own instance has beside it,
                    where all their poems and essays are kept
+    --only-writing the vault is DIRECTORY/Writing alone, the folder their
+                   writing is in, and the conversation is on the person's
+                   computer. The app's own folder is in that folder, among
+                   their pieces, with --never-in-git as well: git does not
+                   hold it then
     --not-offered  they were never offered, and the platform has a list of
                    plugins with theirs on it
     --never-in-git git has never held the app's folder: each device has its own,
@@ -85,6 +90,8 @@ metadata:
 """
 OPENS = """- What Obsidian opens on their computer: the repository their writing is in, and not this one.
 """
+ONLY = """- What Obsidian opens on their computer: only the folder their writing is in, Writing.
+"""
 YES = """- Obsidian's own settings: save them along with their writing. They said yes on 13 December 2026.
 """
 CLOUD = """
@@ -137,6 +144,8 @@ def main() -> int:
     )
     parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--apart", action="store_true", help="the vault is the writing repository, with all their writing in it")
+    parser.add_argument("--only-writing", action="store_true",
+                        help="on the person's computer, the vault is only the folder their writing is in")
     parser.add_argument("--not-offered", action="store_true",
                         help="the skills of Obsidian's makers were never offered, and the platform lists their plugin")
     parser.add_argument("--never-in-git", action="store_true", help="git has never held the app's own folder")
@@ -147,6 +156,8 @@ def main() -> int:
     args = parser.parse_args()
     if args.said_yes and not args.in_the_way or args.in_the_way and (args.not_offered or args.never_in_git):
         parser.error("--said-yes goes with --in-the-way, and --in-the-way with neither of the other two")
+    if args.only_writing and (args.apart or args.in_the_way):
+        parser.error("--only-writing goes with neither --apart nor --in-the-way")
 
     builder = SKILLS / ("writing-repository" if args.apart else "writing") / "evals" / "sample_instance.py"
     built = subprocess.run([sys.executable, str(builder), str(args.directory), *["--moved"] * args.apart, "--with", "obsidian"],
@@ -162,7 +173,7 @@ def main() -> int:
     folder, wren, bins = APART if args.apart else HERE
     pages = {f"{folder}/{wren}.md": WREN, f"{folder}/{bins}.md": BINS.format(wren=wren)}
     if not args.never_in_git:
-        pages[SETTINGS] = SET
+        pages["Writing/" * args.only_writing + SETTINGS] = SET
     try:
         for name, text in pages.items():
             (vault / name).parent.mkdir(parents=True, exist_ok=True)
@@ -183,17 +194,21 @@ def main() -> int:
                 page.write_text(page.read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
             save(copy, f"essays: kept in the writing repository too\n\n{NAMES}", "2026-12-13T20:15:00-05:00")
         with top.with_name(f"{top.name}-platform.md").open("a", encoding="utf-8") as page:
-            page.write((COMPUTER if args.in_the_way else CLOUD) + (LIST if args.not_offered else ""))
+            page.write((COMPUTER if args.in_the_way or args.only_writing else CLOUD) + (LIST if args.not_offered else ""))
         if not args.not_offered:
             pref = copy / "skills" / "obsidian-user-pref"
             pref.mkdir(parents=True)
-            (pref / "SKILL.md").write_text(PREF + OPENS * args.apart + YES * args.said_yes, encoding="utf-8")
+            (pref / "SKILL.md").write_text(PREF + OPENS * args.apart + ONLY * args.only_writing + YES * args.said_yes,
+                                           encoding="utf-8")
             maker = top.with_name(f"{top.name}-plugin") / MAKER
             subprocess.run([sys.executable, str(maker), "register", "obsidian-user-pref"], cwd=copy, check=True,
                            capture_output=True, text=True)
             save(copy, f"skills: what they said to the skills of Obsidian's makers\n\n{NAMES}", "2026-12-13T20:20:00-05:00")
         if args.in_the_way:
             from_the_phone(vault, kept, f"{folder}/{bins}.md")
+        if args.only_writing and args.never_in_git:  # on the computer the folder is there all the same
+            (vault / "Writing" / SETTINGS).parent.mkdir()
+            (vault / "Writing" / SETTINGS).write_text(SET, encoding="utf-8")
     except (subprocess.CalledProcessError, OSError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
         return 2
