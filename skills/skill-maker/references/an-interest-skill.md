@@ -1,16 +1,16 @@
 # An interest skill: the template
 
-Every interest skill starts here, whether it is the person's own or one
+A new interest skill starts here, whether it is the person's own or one
 Centered publishes: stamp collecting or competition robotics, the parts
 are the same. Copy the shape below, rename what is in angle brackets,
 and add only what is particular to this interest: the fields a stamp
 has, or the fields a robot has. Leave out any part the interest does not
 need yet; add it when it does.
 
-Because every interest has the same parts, the same questions get the
-same answers in all of them ("what's new in it?", "who do I know
+Interests made this way have the same parts, so the same questions get
+the same answers in all of them ("what's new in it?", "who do I know
 through it?", "what's coming up?"), and records move easily between a
-skill of the person's own and a published one.
+skill of the person's own and a published one of the same shape.
 
 ````markdown
 ---
@@ -95,8 +95,8 @@ Answer in a sentence or a short list, in their words.
 Commit under `<interest>:` with this skill's `Skill:` line.
 ````
 
-A published interest has the same parts, with its plain name (no
-`-user`), `centered-type: interest`, and the license line every
+A published interest made this way has the same parts, with its plain
+name (no `-user`), `centered-type: interest`, and the license line every
 published skill carries.
 
 A published interest for things a person has or does, such as
