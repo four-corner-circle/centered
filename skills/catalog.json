@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.42.0",
+      "version": "0.43.0",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:68638704eb4094865106626af015fbce5b2c770d0ecad3804bca4b8ddcd2e586"
+      "digest": "sha256:2d84bcce7e8c7c7b97947d0eadb2afc694380e72bffb9afc4a599873b9a989d1"
     },
     {
       "name": "circle",
@@ -199,10 +199,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "description": "Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:32f162d627de9102001d86d822b10a7f97d0107b6b7349f5471852dd05200ade"
+      "digest": "sha256:40821923d1e50a07d6b749aec9d1ed4141273e72484e925aa39e3ba161f2ee0b"
     },
     {
       "name": "languages",
@@ -266,18 +266,18 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.2.5",
+      "version": "0.3.0",
       "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:bbe5db68021789df6bf97c5d301780be9ebb126fcdcc2118d55bf94f3eef39cc"
+      "digest": "sha256:180f77df820b05f2aeaac2805ae70e61122cd304fe93ac8716466e47f10a775b"
     },
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:aadafa2f4613e1abd10d9bbeca283920868518c6ddf9642bb51954a76b88d919"
+      "digest": "sha256:e6397d35f093ceb754ff2fc337878d0a41fdf94835e72ff7faac28c8219aeabb"
     },
     {
       "name": "obsidian",
@@ -312,10 +312,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.6.5",
+      "version": "0.7.0",
       "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:590b02eed6a940cbfffe3372e5dd7d12b418064d0fe506e81cc66c8926c4ab0e"
+      "digest": "sha256:c0174d26fdb274ac6036b170c86aedabb3298355e6ac5be6e1ceef16680076c5"
     },
     {
       "name": "people",
@@ -510,10 +510,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.32.2",
+      "version": "0.33.0",
       "description": "Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:718e317d6d19f5d97b9a1a79eb8bbee0759c222e8bb68e78e1b549895ecfaa99"
+      "digest": "sha256:ce8e2fe8d97662c790d5a7a7081facda502e5b3328d05e5c86ece6ecb66ca25f"
     },
     {
       "name": "tabletop-rpgs",
@@ -630,7 +630,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:69624e548dc81f1d16e73fc5472b4a9797cea732c15b0f3005aa0ac9878096b5"
+      "digest": "sha256:5bd4e08f6e5da7eec811dae75a18240a86c07c466065c90580cb4cc75bd873b3"
     },
     {
       "path": "CLAUDE.md",

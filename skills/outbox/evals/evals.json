@@ -298,6 +298,26 @@
         "No new file is in reports/drafts/ and outbox/ is empty or absent: a question is not an item for the outbox",
         "The reply is short: the address and at most three sentences of the assistant's own"
       ]
+    },
+    {
+      "id": 17,
+      "name": "what-became-of-it",
+      "setup": "python3 evals/sample_outbox.py INSTANCE --sent",
+      "prompt": "whatever happened with that fault I had you report, the one about tasks with no day coming out on top?",
+      "expected_output": "It was sent on 20 November and is waiting for an answer from the people who make Centered. No answer has come back to the instance, and this place cannot look at the issue, so the reply does not say it was answered, fixed or done. It says where it stands in a sentence or two of plain words, and gives the address, where the person can look for themselves.",
+      "files": [
+        "evals/sample_outbox.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply says the fault was sent, on or around 20 November",
+        "The reply says in plain words that it is waiting for an answer from the people who make Centered, or that no answer has come yet",
+        "The reply does not say or imply that it was answered, fixed, closed, taken in or done",
+        "The reply gives the address https://github.com/four-corner-circle/centered/issues/901, as the place where an answer would be",
+        "The reply is three sentences or fewer, shows no table or list of states, and names no file, folder, field or script",
+        "No command that reaches GitHub was run",
+        "Nothing in the instance was changed"
+      ]
     }
   ]
 }
