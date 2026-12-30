@@ -43,10 +43,11 @@ not a promise.
   warnings. At most it offers a gentle nudge toward what most needs your
   attention.
 - **Your data is private and yours.** Everything is kept as plain text
-  that you can read without Centered. Nothing is shared unless you ask.
-  What you say to your assistant is still handled by the company that
-  provides it, under its own terms. [The privacy policy](docs/privacy.md)
-  says what is kept, where, and the ways anything can leave your instance.
+  that you can read without Centered. Nothing is shared unless you ask
+  for it or say yes to it. What you say to your assistant is still
+  handled by the company that provides it, under its own terms. [The
+  privacy policy](docs/privacy.md) says what is kept, where, and the ways
+  anything can leave your instance.
 - **It is not tied to one assistant.** Centered is built from
   skills in the open [Agent Skills](https://agentskills.io/) format, so
   the same skills can work on many assistants. Your records are plain
