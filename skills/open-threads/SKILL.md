@@ -3,7 +3,7 @@ name: open-threads
 description: Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.2"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -55,6 +55,7 @@ after: "2027-01-14"
 | `whose_move` | `mine` when the person said they would do something; `theirs` when someone else did. Leave it out when it is only something to pick up. |
 | `after` | A date before which there is nothing to do, such as an appointment that has not happened yet. |
 | `by` | A date, only when someone actually named one. Never work one out or suggest one. |
+| `reminder` | Only when a reminder for it is set in an app: where it will ring, by the name `native-skill-discovery` notes for the platform, then for when: `"example-desktop-app, 2027-01-14T09:00"`. |
 
 The body holds dated lines as the thread moves on, newest last.
 
@@ -163,9 +164,29 @@ Most of the time that needs no comment. "I want to remember to ask how it
 went" is a thread, not a request for an alarm: record it and say no more.
 
 Only when the person asks to be reminded at a particular time ("remind me
-on the 14th") say in one sentence that this will come back when the
-person comes up, not on the day, and use a reminder or calendar tool if
-one is available. Do not let them believe a reminder is set when it is not.
+on the 14th") say in one short sentence what will happen, and never more
+than is so:
+
+- **The platform has a reminder tool of its own.** Use it as you keep the
+  thread, without asking again. Go by the names and descriptions in front
+  of you, as `native-skill-discovery` says. A calendar is not one. Give it
+  the person's own few words for the thing, as they said them, and
+  nothing else from their records: what a thread holds about someone else
+  stays here. Then say where it will ring, with the time if you had to
+  choose one: "That's kept, and a reminder is set in this app for the
+  14th at 9."
+- **It has none.** Say that nothing will speak up on the day: this comes
+  back when the person comes up.
+
+A reminder that is set is noted on the thread, in `reminder`. One place
+owns each reminder, and that line says which: where a record says that
+one is set in an app, nothing else raises the same thing as a reminder of
+its own. When the day moves or the thread closes, move or remove the
+reminder where you can, and the line with it.
+
+Do not let them believe a reminder is set when it is not, or that one
+will sound when you cannot tell: whether a phone lets an app's alerts
+through is the phone's own setting.
 
 ## Other people's information
 

@@ -274,29 +274,29 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:a3cb18f5bcb875644eb20b2225131db4857bf6c01ac09a14040dadb578441755"
+      "digest": "sha256:e6397d35f093ceb754ff2fc337878d0a41fdf94835e72ff7faac28c8219aeabb"
     },
     {
       "name": "obsidian",
       "type": "shared",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "description": "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it.",
       "enhances": [
         "writing"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:69ef58640845f53bdd2c8884f95ae68594e231f7139610403aaffa1858357f5c"
+      "digest": "sha256:7d1509e1c83cbf014cd446ddb538a028d72691f2ceb838eabb762ceebd41041b"
     },
     {
       "name": "open-threads",
       "type": "core",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "description": "Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.",
       "path": "skills/open-threads",
-      "digest": "sha256:faafecd55a95cd0a31c80974daa5ba3409478173000617023914efd9467d1962"
+      "digest": "sha256:fcb208d19f97434fd25102433699a9a3ef3cea289a6aa4d3bfd9ff2b82f6acf8"
     },
     {
       "name": "organizations",
@@ -353,10 +353,10 @@
     {
       "name": "plans",
       "type": "interest",
-      "version": "0.5.0",
-      "description": "Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time (\"Dee is coming round on the 19th\", \"dentist Thursday at 9\", \"we're away the first week of March\"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app and it sends no reminders. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.",
+      "version": "0.6.0",
+      "description": "Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time (\"Dee is coming round on the 19th\", \"dentist Thursday at 9\", \"we're away the first week of March\"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, asks to be reminded of one, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app, and it sets a reminder only when one is asked for. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.",
       "path": "skills/plans",
-      "digest": "sha256:4170a5bf8d6ed71a702897260888541e9f7f198488c36eb8b3d2e9320ea61d5e"
+      "digest": "sha256:f9bdece7ee1c712e49aee9440cf459aaf5d20c230ce79223118be242216605c3"
     },
     {
       "name": "privacy-guard",
@@ -548,10 +548,10 @@
     {
       "name": "tasks",
       "type": "interest",
-      "version": "0.4.1",
-      "description": "Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do (\"I need to\", \"I should\", \"must remember to\", \"gotta\"), says one is urgent or important, or is not, says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, or asks what they have to do, what is on their plate, what is urgent or matters most, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.",
+      "version": "0.5.0",
+      "description": "Keeps the things a person means to do - tasks, to-dos, errands, chores, things to sort out - so they do not have to hold them in their head. Use this skill whenever the person mentions something they need, ought or mean to do (\"I need to\", \"I should\", \"must remember to\", \"gotta\"), says one is urgent or important, or is not, says they have started, finished or cancelled one, are waiting on something for it or have put it on hold, mentions one again, asks to be reminded of something on a day or at a time, or asks what they have to do, what is on their plate, what is urgent or matters most, what they are waiting on or what they got done. It catches each task without asking anything, never calls anything late or overdue, and answers with a short list. Not for promises between the person and someone in their life; those belong to open-threads.",
       "path": "skills/tasks",
-      "digest": "sha256:fcaaa1a3d4ee2d766a8a3ff4552f7fc9f56429dc20526350aa6569d8088a0e6a"
+      "digest": "sha256:f8634f6861db0ef6559b1f42d6fd69782b56f702624128481628c157f917e96d"
     },
     {
       "name": "television",
