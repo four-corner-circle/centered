@@ -3,7 +3,7 @@ name: crafts
 description: "An interest template that keeps each of the person's crafts as an interest of its own, knitting, crochet, sewing, woodworking, pottery, painting or whatever they make: the projects, the materials and tools they have, and what happens, a start, a finished piece, a gift given. Use whenever they mention making something by hand, a project, a pattern or plan, materials or tools for a craft, or ask what they are making, what they have to make it with, or who a piece is for."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -42,7 +42,7 @@ they have.
 | `name` | What the person calls it. |
 | `kind` | `project`, `material` (yarn, timber, clay) or `tool`. |
 | `pattern` | For a project: the pattern, plan or design, in their words or as a link they give. |
-| `state` | For a project: `open` until it is begun, then `started`, `paused` or `done`. |
+| `state` | For a project: `open` until it is begun, then `started`, `paused` or `done`, and `retired` for one they say they are not going back to. |
 | `for` | For a project: a link to the person it is for, by `people`, when it is a gift. |
 | `uses` | For a project: links to the materials and tools it uses. |
 | `got` | For a material or tool: when it came to them, and `until` when it was used up, given away or let go. |

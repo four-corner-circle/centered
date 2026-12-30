@@ -3,7 +3,7 @@ name: tabletop-rpgs
 description: "An interest template that keeps the person's tabletop role-playing games as one interest or several, such as thursday game and solo game: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -44,7 +44,7 @@ with only its name, and is not counted among what they have.
 | `role` | `player`, `game master`, or their own words. |
 | `character` | Their character's name, and the rest in the body, in their words. |
 | `players` | Links to the people who play, by `people`. |
-| `state` | `started`, `paused` or `done`. |
+| `state` | `started`, `paused` or `done`, and `retired` for one they say they are not going back to. |
 
 Leave out any field they gave nothing for. The body holds the rest, only
 as they said it. With nothing more said, it holds nothing more. Nothing

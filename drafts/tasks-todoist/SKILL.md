@@ -40,10 +40,11 @@ Everything under "Settled" in
 | A description | the task's body | |
 | A project | a project, kept by the projects interest | Not settled |
 | A section | nothing yet | |
-| A sub-task | not in the base skill | Waits for steps |
-| A repeating due date | not in the base skill | Waits for repeats |
-| A reminder | not in the base skill | |
-| A priority, a label, a comment | nothing yet | |
+| A sub-task | a step, kept by `task-steps` | Not settled |
+| A repeating due date | a rhythm, kept by `task-rhythms` | Not settled |
+| A reminder | not settled | `reminder` in the base skill is for one set in the assistant's own app, and one place owns each reminder |
+| A priority | not settled | The base skill has `urgent` and `important`, set only from their words |
+| A label, a comment | nothing yet | |
 
 ## Still open
 
