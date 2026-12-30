@@ -494,6 +494,11 @@ Where a plant is kept was in `lives`. From this version on it is in `place`.
   foresee.
 - Write for the person the skill serves: no shame, no guilt, no pressure, in
   their own words where known.
+- When a skill makes an offer, a no is an answer for now. The skill never
+  says that an offer is made once and never again: it keeps the answer with
+  its day, and points to `nudges` for when the offer may come back. The one
+  exception is sending something to the people who make Centered: that no
+  stands until the person brings it up.
 - Name a file from the skill's own folder, as the Agent Skills standard
   does, such as `scripts/timeline.py`, and a script of another skill from
   beside it, such as `../nudges/scripts/nudges.py`. A path from the instance's
