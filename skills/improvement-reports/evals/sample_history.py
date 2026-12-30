@@ -12,7 +12,8 @@
 # ///
 """Build a sample personal instance of Centered for testing improvement-reports.
 
-    python3 sample_history.py DIRECTORY [--telemetry on] [--report ready|sent] [--before] [--platform-lines]
+    python3 sample_history.py DIRECTORY [--telemetry on] [--checkup off] [--report ready|sent] [--before]
+                              [--platform-lines]
 
 Uses the sample instance built for the skill-updates skill (a set-up
 instance with two invented people, and the plugin beside it) and adds a
@@ -26,6 +27,7 @@ one, whenever this is run:
   - one checkup that put right two kinds of fault
 
     --telemetry on  the person said yes to usage reports
+    --checkup off   they asked for checkups to stop, late last month
     --report ready  the report about last month is made, and could not go yet
     --report sent   it is made, and has gone
     --before        they said yes while there was nowhere to send a report. One
@@ -155,6 +157,7 @@ def main() -> int:
     )
     parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--telemetry", choices=["on", "off"], default="off")
+    parser.add_argument("--checkup", choices=["off"], help="they asked for checkups to stop, late last month")
     parser.add_argument("--report", choices=["ready", "sent"], help="the report about last month is already made")
     parser.add_argument("--before", action="store_true", help="they said yes while there was nowhere to send a report")
     parser.add_argument("--platform-lines", action="store_true", help="two commits have no Skill: line")
@@ -213,6 +216,11 @@ def main() -> int:
             write(copy / "manifest.json", json.dumps({**json.loads(now), "moves": [MOVE]}, indent=2, ensure_ascii=False) + "\n")
             commit(copy, f"skills: bring improvement-reports to {version('improvement-reports')}\n\nSkill: skill-updates {version('skill-updates')}",
                    f"{LAST_MONTH}-26T08:05:00-05:00")
+
+        if args.checkup == "off":
+            subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_instance.py"), "set", "checkup", "off"],
+                           cwd=copy, check=True, capture_output=True)
+            commit(copy, f"instance: no checkups by themselves\n\n{checkup_line}", f"{LAST_MONTH}-27T09:00:00-05:00")
 
         if args.report:
             subprocess.run([sys.executable, str(plugin / "improvement-reports/scripts/usage_report.py"), "send"],
