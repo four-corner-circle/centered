@@ -282,13 +282,13 @@
     {
       "name": "obsidian",
       "type": "shared",
-      "version": "0.5.0",
-      "description": "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it.",
+      "version": "0.5.1",
+      "description": "Connects what a person writes to Obsidian, the app they write in, whose own folder, .obsidian, is beside what they write: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it.",
       "enhances": [
         "writing"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:7d1509e1c83cbf014cd446ddb538a028d72691f2ceb838eabb762ceebd41041b"
+      "digest": "sha256:c3467ed10ccb323a2a641e968f85c51df3bbcfe990ca00a345e1c0ac2b3d6afe"
     },
     {
       "name": "open-threads",
@@ -396,13 +396,13 @@
     {
       "name": "quartz",
       "type": "shared",
-      "version": "0.1.2",
-      "description": "Connects the pieces a person publishes to Quartz, the tool that makes their site: the two settings that keep everything else off it, how a piece reaches it and comes back, and how its page is found. Use whenever they mention Quartz or a site made with it, ask to put a piece on that site or take it down, want a site for their writing and name Quartz, or ask why a piece is not there yet. How the site is set up, where it is hosted and how it looks are left to the people who make Quartz.",
+      "version": "0.1.3",
+      "description": "Connects the pieces a person publishes to Quartz, the tool that makes their site, whose settings, quartz.config.yaml, are in the repository with those pieces: the two settings that keep everything else off the site, how a piece reaches it and comes back, and how its page is found. Use whenever they mention Quartz or a site made with it, ask to put a piece on that site or take it down, want a site for their writing and name Quartz, or ask why a piece is not there yet. How the site is set up, where it is hosted and how it looks are left to the people who make Quartz.",
       "enhances": [
         "writing-publishing"
       ],
       "path": "skills/quartz",
-      "digest": "sha256:9a59084394ad482af2007de623edd4324194cc93f7cc94e06cc4fbf2112e5e6a"
+      "digest": "sha256:aeaba007e6792b9f63430b2f00354b80df6f7bf40a092c50514c3cd65c0424cd"
     },
     {
       "name": "retro-computing",
@@ -423,10 +423,10 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.6.7",
+      "version": "0.7.0",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:fc36cc34cc08e527e9e9153ae5707e504b6e8608bcd39e00ab2917cefc8dfd8b"
+      "digest": "sha256:f40c5ec89c3f71a9be08a0e20dae56989f158d226945f5963eab70f6a81e18c4"
     },
     {
       "name": "skill-maker",
@@ -599,10 +599,10 @@
     {
       "name": "writing",
       "type": "interest",
-      "version": "0.2.4",
+      "version": "0.3.0",
       "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before.",
       "path": "skills/writing",
-      "digest": "sha256:fee93a1cec2fa8e65a3307fc88071dc4d342fe665c847b22ce5af68bb7c2cef1"
+      "digest": "sha256:9de7764e07828630c16bd822cb750e8bc21a78f3770aa0b4fd93795d3f30b67c"
     },
     {
       "name": "writing-publishing",

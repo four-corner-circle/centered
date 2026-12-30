@@ -3,7 +3,7 @@ name: skill-finder
 description: Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.7"
+  version: "0.7.0"
   centered-type: core
 ---
 
@@ -80,7 +80,7 @@ files under `commands` in what `add` prints:
 ```
 skills: add houseplants
 
-Skill: skill-finder 0.6.7
+Skill: skill-finder 0.7.0
 ```
 
 Then read it and follow it. `read` in what `add` prints is where its
@@ -139,6 +139,14 @@ So a skill that enhances another waits for its sign:
 
 A passing remark is not a sign. "I should water these more" is not someone
 keeping a watering rhythm; "the fern gets watered every Sunday" is.
+
+Something in a folder is a sign as well, the same as something said: what
+a tool keeps for itself where it is used, such as `.obsidian/` beside
+what a person writes. When a skill in use finds one, as `writing` does
+where the words are, look under `available` in what `list` prints for a
+skill whose sentence names it, and go on as step 4 says. One marked
+`removed` is not brought back by a folder: that takes something the
+person says or does. Nothing is asked of the person.
 
 Nothing is said about this either. The person kept talking about their
 plants, and Centered kept up.

@@ -380,6 +380,14 @@ a person has grows with how they use it.
 - **Each deeper ability is a small skill of its own.** It names the light
   skill in `centered-enhances`, and its description says when it is
   wanted, as every description does. That description is its sign.
+- **A sign in a folder is named in the first sentence.** A skill may be
+  wanted for something that is in a folder, and not only for what a
+  person says, as `obsidian` is for the app's own folder, `.obsidian/`,
+  beside what they write. Such a skill names that thing in the first
+  sentence of its description. While a skill waits to join a person's
+  list, `skill_sync.py list` prints that sentence of its description
+  and no more, so a sign named further down is never seen: the skill
+  would wait for a word the person may never say.
 - **It is read when its sign is seen, not before.** Every published skill
   is there from the start, in the plugin, but one that enhances another
   stays unread until the person does what its description names. An
