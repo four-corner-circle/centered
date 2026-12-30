@@ -5,10 +5,13 @@ If you say yes to [usage reports](usage-report.md), each one goes to
 program that answers there, so that anyone can check what it does.
 
 - **It takes in a report and nothing else.** What is sent has to have
-  exactly the shape of a report: names, versions, a month and numbers. A
-  sentence, an address, or one part more than there should be, and it is
-  refused.
-- **It keeps nothing about who sent it.** Not from where, and not when.
+  exactly the shape of a report: names shaped like a skill's, versions,
+  a month and numbers. A sentence or an address as it is written, or one
+  part more than there should be, and it is refused. It cannot tell
+  whose skill a name is: that is seen to before and after, as below.
+- **It keeps nothing about who sent it.** Not from where, and not at
+  what time. Only the day a report came can be told, from the day by
+  which it will be gone.
 - **Only we can read what is waiting.** The reports go to a job in a
   private repository of ours, and GitHub vouches for that job each time.
   There is no key that could be lost.
@@ -23,7 +26,8 @@ with [`usage_totals.py`](../scripts/usage_totals.py), which drops any name
 that is not one of them.
 
 The program runs beside our website, on
-[Cloudflare Pages](https://developers.cloudflare.com/pages/functions/).
+[Cloudflare Pages](https://developers.cloudflare.com/pages/functions/),
+and the reports wait in a store there.
 When it changes, this page changes too.
 
 ```js
@@ -177,6 +181,7 @@ export const onRequest = () => Response.redirect(PAGE, 302)
 
 ---
 
-© 2026 4C². This page is licensed under
+The program above is under the Mozilla Public License 2.0, as its first
+lines say. The rest of this page is © 2026 4C² and licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](../LICENSE.md).

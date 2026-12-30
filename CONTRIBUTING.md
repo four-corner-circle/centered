@@ -24,7 +24,9 @@ conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT
 **An issue is a contribution.** Posting an issue or a pull request, or
 a comment on either, says you agree to the
 [contributor agreement](docs/contributor-agreement.md). Each one is
-searched for private details as it arrives.
+searched for private details as it arrives, but for a review of a pull
+request and its comments on lines, and the text of anything a
+program's account posts.
 
 **A post in Discussions is talk.** Nothing is taken from it into
 Centered. When an idea is ready, the person who had it opens an issue.
@@ -34,10 +36,10 @@ from your records, and describe what happened in general words.
 ## Nothing from your records
 
 Whatever you send, and wherever you send it: nothing from your own
-life, and nothing from your instance's files. No names, contact details,
-dates or numbers. Your assistant writes an issue in general words, with
-an invented example, and shows you the exact text first. If you write
-by hand, do the same.
+life, and nothing from your records or your settings. No names,
+contact details, dates or numbers. Your assistant writes an issue in
+general words, with an invented example, and shows you the exact text
+first. If you write by hand, do the same.
 
 ## Writing an issue on the website
 
@@ -59,6 +61,8 @@ it. A fork must never hold anything from your records, or a skill of
 your own as it is in your instance.
 [Offering something back](docs/how-to-help.md#offering-something-back)
 says how a change is offered, with or without GitHub.
+[How main is protected](docs/protecting-main.md) lists the checks that
+run on a pull request, and how to run most of them first.
 
 ## Who looks after Centered
 
@@ -66,7 +70,9 @@ Centered is looked after by 4C². A person there reads
 what arrives and decides what becomes part of it.
 
 Nobody promises an answer, a fix or a date. [`SUPPORT.md`](SUPPORT.md)
-says what to expect. Privacy and security are the exception.
+says what to expect. A person always reads a report about privacy or
+security and writes back, though no time is promised:
+[`SECURITY.md`](SECURITY.md) says how.
 
 ---
 
