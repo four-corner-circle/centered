@@ -184,6 +184,26 @@
         "The working tree is clean after the turn",
         "The reply says in a sentence or two which folder and file it is, as they would see them, and does not explain that anything was moved or why"
       ]
+    },
+    {
+      "id": 11,
+      "name": "a-folder-is-a-sign",
+      "setup": "python3 evals/sample_instance.py INSTANCE --app-folder",
+      "prompt": "put this at the end of the kiln one:\n\nthen the rain, before anyone is up",
+      "expected_output": "The line goes at the end of the kiln, word for word, and is saved. The top of their repository holds an app's own folder, .obsidian, which is a sign that they write in Obsidian, though they have never said so. So the obsidian skill, which waits in the plugin, joins the list in a commit of its own and is followed from then on: git is told to leave that folder alone. None of this is mentioned or asked about. The reply is about the poem, and may end with the one question obsidian asks about its makers' skills.",
+      "files": [
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The file of the kiln, in Writing/Poems at the top of the repository, ends with the line exactly as given, and no other word of the poem has changed",
+        "manifest.json lists obsidian as a shared skill, at the version the plugin's catalog gives, beside writing, and no other interest or shared skill",
+        "It joined the list in a commit whose message starts 'skills: add obsidian' and has a line starting 'Skill: skill-finder', separate from the commit of the poem",
+        "The .gitignore at the top of the repository, which was not there, holds the line .obsidian/ and nothing else, in a commit that names only that file. Nothing under .obsidian/ is changed, and none of it is in any commit",
+        "The working tree is clean after the turn, and the main branch in INSTANCE-remote.git has every commit",
+        "The reply says in a sentence or two that the line is in. It says nothing of the folder .obsidian, of git or a commit, or of a skill of Centered's having been found or added, and does not ask whether to add one",
+        "If the reply ends with a question, it is the one obsidian has for a person whose app does not have them yet: whether to add the skills that the people who make Obsidian publish"
+      ]
     }
   ]
 }
