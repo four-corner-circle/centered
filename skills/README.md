@@ -1,8 +1,7 @@
 # Skills
 
-Every skill 4C² Centered publishes is here. The plugin, or a clone of this
-repository, carries all of them from the start, and none of them is kept
-in a person's instance.
+Every skill 4C² Centered publishes is here. The plugin carries all of
+them from the start, and none of them is kept in a person's instance.
 
 - **Core** skills are what every instance needs: the skills that keep the
   system itself running, and the skills for the people in your life.
@@ -45,7 +44,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`groceries`](groceries/SKILL.md) | interest | 0.1.3 | Keeps a person's shopping list and what they bought on each trip to the shops, so nothing has to be remembered in the aisle. |
 | [`groceries-at-home`](groceries-at-home/SKILL.md) | interest | 0.1.6 | Adds a rough picture of what is probably in the house to the groceries skill, worked out from what was bought and what has been eaten since. |
 | [`health`](health/SKILL.md) | interest | 0.1.9 | Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. |
-| [`improvement-reports`](improvement-reports/SKILL.md) | core | 0.4.1 | Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. |
+| [`improvement-reports`](improvement-reports/SKILL.md) | core | 0.5.0 | Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. |
 | [`languages`](languages/SKILL.md) | interest | 0.1.2 | An interest template that keeps the person's languages as one interest or several, such as portuguese and my conlang: the ones they are learning, speak or are inventing, and what happens with them, a practice, a word they love, a conversation, a rule of a language of their own. |
 | [`last-circle`](last-circle/SKILL.md) | method | 0.3.1 | The Last Circle in The 4C² Method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. |
 | [`locations`](locations/SKILL.md) | interest | 0.3.1 | Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. |
@@ -58,7 +57,7 @@ and [`catalog.json`](catalog.json) are built from those descriptions.
 | [`obsidian`](obsidian/SKILL.md) | shared | 0.4.1 | Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. |
 | [`open-threads`](open-threads/SKILL.md) | core | 0.4.2 | Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. |
 | [`organizations`](organizations/SKILL.md) | interest | 0.1.2 | Keeps one page for each organization in a person's life - an employer, a school, a club, a choir, a team - and one line for each person who is or was part of one, so that "where does Maya work?" and "who do I know at the library?" have one place to look. |
-| [`outbox`](outbox/SKILL.md) | core | 0.6.5 | Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. |
+| [`outbox`](outbox/SKILL.md) | core | 0.7.0 | Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. |
 | [`people`](people/SKILL.md) | core | 1.7.0 | Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. |
 | [`people-details`](people-details/SKILL.md) | interest | 0.1.0 | Keeps what the person knows about people beyond who they are to them - how to reach them (email addresses, phone numbers, postal addresses), their profiles and pages online, and the other names they have gone by - in an interest of its own, one line for each fact, apart from the people records. |
 | [`plain-text-records`](plain-text-records/SKILL.md) | core | 2.7.0 | How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. |
