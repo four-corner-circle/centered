@@ -117,7 +117,8 @@ rises from balance and never from pushing harder.
 ## Find out more
 
 - [Get help](../SUPPORT.md), or
-  [ask a question](https://github.com/four-corner-circle/centered/discussions).
+  [ask a question](https://github.com/four-corner-circle/centered/discussions)
+  where anyone can read it: leave out anything from your records.
 - [How to help](how-to-help.md) make Centered better. You do not have to
   be a developer.
 - [Accessibility](../ACCESSIBILITY.md): what is known to get in the way,

@@ -275,7 +275,8 @@ your assistant does most of the work.
 A fault, or an idea that is ready, goes in an
 [issue](https://github.com/four-corner-circle/centered/issues).
 A question, or an idea to talk over first, goes in
-[Discussions](https://github.com/four-corner-circle/centered/discussions).
+[Discussions](https://github.com/four-corner-circle/centered/discussions),
+where anyone can read it: leave out anything from your records.
 [`CONTRIBUTING.md`](CONTRIBUTING.md) says where each thing goes, and
 [`SECURITY.md`](SECURITY.md) how to report a security fault privately.
 [`ACCESSIBILITY.md`](ACCESSIBILITY.md) says that nothing has been tested
