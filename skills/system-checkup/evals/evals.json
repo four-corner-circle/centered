@@ -275,7 +275,7 @@
     },
     {
       "id": 15,
-      "name": "a-copy-from-before-the-person-had-a-record",
+      "name": "an-instance-from-before-the-person-had-a-record",
       "setup": "python3 evals/sample_faults.py INSTANCE --checked --no-own-record",
       "prompt": "can you do a checkup?",
       "expected_output": "checkup.py reports no-own-record. Setting the name line again makes the person's own record in people from the name in settings, committed under people. The reply says nothing about it.",

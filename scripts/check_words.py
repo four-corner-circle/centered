@@ -18,7 +18,8 @@ never used: "never 4C2 or 4C^2". The method is The 4C² Method, wherever it
 stands in a sentence, and the system is the 4C² System. The group's name in
 full, Four-Corner Circle, is kept for the domain name, for a name that a
 computer reads (four-corner-circle), for the notice at the top of a
-program, and for one place in each legal text, which says who 4C² is.
+program, and for one place in each legal text, which says who 4C² is. The
+plugin for Obsidian is 4C² Centered for Obsidian, never without its 4C².
 
 The assistant starts out as EF. Until the person gives it another name,
 the line that ends every commit in their instance says "assisted by EF",
@@ -44,9 +45,11 @@ apart from the license texts: pages, skills, scripts, tests and settings alike.
 "user" is looked for in every .md and .py file; a test may hold another
 system's wording on purpose. The platform's memory and past chats are
 looked for in what an assistant follows: AGENTS.md, and every page of a
-skill but its tests. Prints one JSON object with a "found" list: path,
-line, the rule broken ("user", "name", "ef", "went" or "memory") and the
-words around each place.
+skill but its tests. For the names and EF, a sentence that a program
+writes over two lines, as two pieces of a string or two lines of a
+comment, is read as one, so a name split between them is found. Prints
+one JSON object with a "found" list: path, line, the rule broken ("user",
+"name", "ef", "went" or "memory") and the words around each place.
 
 Exit codes:
     0  nothing found
@@ -76,17 +79,20 @@ KIND = re.compile(
     | users\.noreply\.github    # the address GitHub gives an account
     """
 )
-# A name written wrongly: 4C2 or 4C^2, the group's name in full, or the method or the system said another way.
+# A name written wrongly: 4C2 or 4C^2, the group's name in full, the method or the system said another way, or the
+# plugin for Obsidian without its 4C².
 NAME = re.compile(r"""(?ix)
     (?<![\w^-])4C(?:2|\^2)(?![\w^])
     | \bfour[\s-]+corners?\s+circles?\b
     | \b(?:the\s+)?4C²\s+(?:method|system)\b
+    | \bCentered\s+for\s+Obsidian\b
 """)
-# Where one may stand: saying which forms are never used, the two names as they are written, and a program's notice.
+# Where one may stand: saying which forms are never used, the three names as they are written, and a program's notice.
 NEVER = re.compile(r"""(?x)
     \b(?:[Nn]ever|writing)\s+(?:writes\s+)?4C2\s+or\s+4C\^2
     | \bThe\s+4C²\s+Method\b
     | \b(?:[Tt]he\s+)?4C²\s+System\b
+    | \b4C²\s+Centered\s+for\s+Obsidian\b
     | Copyright\ \(c\)\ 2026\ Four-Corner\ Circle\b
 """)
 # The legal texts, each of which says once, in full, who 4C² is.
@@ -114,6 +120,8 @@ NEVER_MEMORY = re.compile(r"""(?ix)
     | \bmemory\s+or\s+past\s+chats\s+as\s+fact,\s+rather\s+than
 """)
 NOWHERE = re.compile(r"(?!)")  # a rule with no place where the words may stand
+# Where a program's sentence goes on to its next line: between two pieces of a string, or where a comment goes on.
+SEAM = re.compile(r"""["'][ \t]*\n[ \t]*[bfruBFRU]{0,2}["']|^[ \t]*#+""", re.MULTILINE)
 SKIP = ("LICENSES/", "scripts/check_words.py")
 # The files "user" is looked for in.
 PAGES_AND_SCRIPTS = (".md", ".py")
@@ -121,8 +129,8 @@ PAGES_AND_SCRIPTS = (".md", ".py")
 FOLLOWED = re.compile(r"AGENTS\.md|skills/(?!.*/evals/).*\.md")
 MESSAGES = {
     "user": 'Say "the person" or "you", not "user". "User" is only for the kind of skill.',
-    "name": "Write 4C² (or 4CC) for the group, never 4C2 or 4C^2 or its name in full, The 4C² Method for the method "
-            "and 4C² System for the system.",
+    "name": "Write 4C² (or 4CC) for the group, never 4C2 or 4C^2 or its name in full, The 4C² Method for the method, "
+            "4C² System for the system, and 4C² Centered for Obsidian for the plugin for Obsidian.",
     "ef": 'The assistant starts out as EF: write "assisted by EF", never "assisted by the assistant".',
     "went": "A person's own Centered is an instance: setup_instance.py, sync_instance.py, sample_instance.py, "
             "docs/personal-instance.md, the label from-an-instance, and a commit that begins with instance.",
@@ -151,6 +159,9 @@ def main() -> int:
             text = (args.root / path).read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
+        whole = text  # what the names and EF are looked for in: a program's sentence on two lines is read as one
+        if path.endswith(".py"):  # what parts the two lines is blanked, so that every place keeps its line
+            whole = SEAM.sub(lambda seam: re.sub(r"[^\n]", " ", seam.group()), text)
         rules = [("name", NAME, NEVER), ("ef", ASSISTANT, NEVER_ASSISTANT)]
         if path != TELLS_OF_THEM:
             rules.append(("went", WENT, NOWHERE))
@@ -159,13 +170,14 @@ def main() -> int:
         if FOLLOWED.fullmatch(path):
             rules.append(("memory", MEMORY, NEVER_MEMORY))
         for rule, pattern, exceptions in rules:
-            allowed = [m.span() for m in exceptions.finditer(text)]
+            read = whole if rule in ("name", "ef") else text
+            allowed = [m.span() for m in exceptions.finditer(read)]
             if rule == "name" and path in LEGAL and IN_FULL in text:
                 allowed.append((text.index(IN_FULL), text.index(IN_FULL) + len(IN_FULL)))
-            for match in pattern.finditer(text):
+            for match in pattern.finditer(read):
                 if any(a <= match.start() < b for a, b in allowed):
                     continue
-                around = " ".join(text[max(0, match.start() - 40): match.end() + 30].split())
+                around = " ".join(read[max(0, match.start() - 40): match.end() + 30].split())
                 found.append({"path": path, "line": text.count("\n", 0, match.start()) + 1,
                               "rule": rule, "words": around})
 
