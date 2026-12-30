@@ -3,8 +3,8 @@
 4C² Centered keeps track of your life for you, in plain-text files, in an
 instance that is yours. This page says what it keeps, where it keeps it, who
 can see it, and every way anything can leave your instance. It covers
-Centered, whether you have it as a plugin or as a clone of its
-repository: its skills and scripts, and this website.
+Centered, which comes as a plugin for your assistant's app: its skills
+and scripts, and this website.
 
 "We" and "us" mean Four-Corner Circle (4C²), who make Centered. "You" means
 the person using an instance of it. This version is dated 30 December 2026.
@@ -25,17 +25,32 @@ under that company's own privacy policy.
   for you.
 - **Your answers when your instance was set up,** such as what to call you
   and your assistant, in `settings.md` and `manifest.json`.
+- **What your assistant works out for itself,** such as its own reading
+  of what gave or took your energy, kept beside your words and never in
+  place of them, and what it shows you as a guess, marked as one until
+  you put it right.
+- **What Centered notes so that it can work for you,** such as what
+  your assistant's app can do and what you have connected to it, each
+  nudge it gave you, and what was written to send to us, whether it
+  went or not.
 - **A note with each change,** saved in your instance's history, saying what
-  changed and which skill changed it, under the name you gave.
+  changed and which skill changed it, under the name you gave. Git, which
+  keeps that history, adds the time, and whatever name and email address
+  it is set up with where your assistant works, and some apps add lines
+  of their own.
 
-Each is a plain-text file you can read, change or delete, yourself or by
-asking your assistant. It is used only to help you: your assistant reads
-it to answer, remind and suggest as you ask. Centered keeps no
+All but the last are plain-text files you can read, change or delete,
+yourself or by asking your assistant. The notes with each change are in
+the history, which you can read, and which your assistant never
+rewrites. All of it is used to help you: your assistant reads it to
+answer, to remind and, now and then, to suggest. If you say yes to
+usage reports, some of it is also counted for those. Centered keeps no
 transcript of your conversations, only what is worth keeping from them.
 
 ## Where it is kept
 
-Everything is stored in a private repository of your own.
+Everything is stored in a private repository of your own, but for the
+few things named further down this page.
 
 - **Some of it is hidden.** Your records, and the rest of what makes
   Centered work for you, are in one folder there, `.centered`, which
@@ -62,18 +77,36 @@ GitHub keeps your repository under its own terms and its
 
 For as long as you keep your instance. Its history keeps earlier versions of
 each file, so something you change or delete can still be found there.
-Deleting your instance, and its repository, removes all of it. We hold none
-of it, so there is nothing for us to delete.
+When you ask for something to be forgotten, your assistant takes it out
+of your records and tells you that the history still holds it. It does
+not clear the history, even when asked, since that could lose the rest:
+clearing it is yours to do.
+
+Deleting your repository, where it is kept and in each place you used
+it from, removes what Centered kept in it. Deleting only the `.centered`
+folder leaves your records in the repository's history. We hold none of
+it, so there is nothing for us to delete.
+
+What was put somewhere else is not removed by that: a reminder you
+asked for, or the daily checkup, in your assistant's app; your days on
+a calendar, if you asked for that; a repository for your writing; and
+anything you sent us or published.
 
 ## Who can see it
 
 - **You,** and anyone you let into your repository or your devices.
-- **Your assistant, while you use it.** It reads and writes your instance to
-  do what you ask. What you say to it, and what it reads from your instance,
+- **Your assistant, while you use it, and by itself where your app can
+  run a checkup on a schedule.** That checkup runs once a day unless
+  you change how often. It is set up without asking, and you are told
+  in a sentence; "stop checking by yourself" ends it. Either way your
+  assistant reads and writes your instance to do what you ask and to
+  keep it in order. What you say to it, and what it reads from your instance,
   is handled by the company that provides it, under that company's
   terms and privacy policy, not ours. If you use Claude, that is
   [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
   Read the one that applies to you.
+- **Whoever hosts your repository.** GitHub keeps it under its own
+  terms, as said above.
 - **Not us.** We cannot see your instance. Centered has no account with us,
   no advertising and no tracking, and it counts how it is used only if you
   say yes to usage reports. We have nothing from your instance but what
@@ -93,16 +126,17 @@ them. When you ask to be reminded of something on a day, and the app can
 ring a reminder, your assistant sets one there in your own few words for
 the thing, and puts nothing else from your records in it. Where a
 checkup runs by itself, the app keeps its schedule and the few words
-that start each run, which name your repository. The app keeps both
+that start each run. The app knows which repository the run is for, and
+in some apps those words name it. The app keeps both
 under its company's privacy policy, and may go on keeping them for a
 time after you delete them.
 
 ## Every way Centered sends anything
 
-Your assistant reads your instance as it works, as said above. Apart from
-that, these are the only ways anything goes anywhere. All that is sent
-goes to GitHub, but for the last two: a usage report goes to our own
-website, and your writing to wherever you keep it.
+Your assistant reads your instance as it works, as said above, and its
+app keeps the two things named there. Apart from that, these are the
+ways anything goes anywhere, and each says where it goes. The last
+three are done with whatever tools your app has.
 
 1. **To your own repository.** When your instance is kept on GitHub, each
    change is saved to your private repository as it is made, and your
@@ -111,54 +145,94 @@ website, and your writing to wherever you keep it.
    or in plain sight, and for what you change there yourself, such as a
    piece you are writing. A repository is sent as one thing, so anything
    else of yours that you have saved in it goes there with your instance.
-   Centered saves none of that unless you say so.
-2. **Updates coming in.** Your assistant's app updates the plugin, or
-   you bring a clone of Centered up to date yourself. To keep a skill
-   you changed for yourself in step, Centered may also fetch its own
-   history from its public repository. None of this sends anything
+   Centered saves none of that unless you say so. Where you keep your
+   instance somewhere else, as
+   [the terms](at-your-own-risk.md#where-your-instance-is-kept)
+   describe, all of this goes there instead.
+2. **Updates coming in.** Your assistant's app updates the plugin. To
+   keep a skill you changed for yourself in step, Centered may also fetch
+   its own history from its public repository. None of this sends anything
    about you. GitHub sees the request, as it does any download.
    Where the skills you use work with a tool, such as a notes app, the
    daily checkup also reads what that tool's makers say is new, on their
    own public pages, in the same way: it sends nothing about you, and
    those pages see the request.
-3. **What you choose to send us:** a fault, an idea, a change to a skill
-   or a skill of your own. Your assistant writes it for strangers to
-   read, checks it for anything private, and shows you exactly what will
-   be posted. Only your "yes", in your own words, sends it. It is posted
-   as an issue on
+3. **What you choose to send us:** a fault, an idea, a comment on one
+   you sent before, a change to a skill or a skill of your own. Your
+   assistant writes it for strangers to read, checks it for anything
+   private, and shows you exactly what will be posted. Only your "yes",
+   in your own words, sends it. It is posted as an issue, or as a
+   comment on one, on
    [Centered's public repository](https://github.com/four-corner-circle/centered/issues),
    under your GitHub account's name, where anyone can read it, as
    [the terms](at-your-own-risk.md#what-you-send-to-us) say.
 4. **Usage reports, if you agree.** When your instance is set up, Centered
    asks whether a short, anonymous summary of how it is used may go back
-   to us. The answer is "off" unless you say otherwise. If you say yes,
+   to us. The answer is "off" unless you say otherwise, also when you
+   take the usual answers without hearing the question. If you say yes,
    one goes once a month to our own website, fourcornercircle.com, and a
    copy of each stays in your instance.
    [What a usage report looks like](usage-report.md) shows all that one
    may hold, and what it never holds: nothing from your records, no
    names, and nothing that says whose it is. We add its numbers to the
    totals of that month and then delete it, usually within a day and
-   always within 30 days. Cloudflare, which serves our website for us,
-   sees the internet address a report comes from, as it does with any
-   visit. We do not look at that address, and keep nothing about it.
+   always within 30 days. While a report waits, it is kept for us by
+   Cloudflare, which serves our website and sees the internet address
+   a report comes from, as it does with any visit. We do not look at
+   that address, and keep nothing about it.
 5. **To a repository for your writing, if you ask for one.** The words of
    your pieces can be kept apart from your records, in a repository of
    your own. Only those words go there, and a check with every change
    keeps your records out. Your assistant writes there only while it is
    private, unless you asked for it to be public. A piece you say is to be
    published goes on from there to your own site.
+6. **What you ask your assistant to send, post or show to someone.**
+   When you say "email Maya the plan for Saturday", it sends that and
+   no more, by whatever your app can send with, under that service's
+   own terms. If what is to go holds another person's private details,
+   anything marked sensitive, where you live or will be, a password, a
+   key, an account or identity number, or anything about a child, your
+   assistant asks you once whether it stays in, or leaves it out and
+   tells you. For a public place, such as a forum, it leaves out
+   everything from your records, and posts only once you have seen the
+   words and said yes. Health, school, money and identity records never
+   go by an unsafe way, as said below. What you ask it to put into
+   another app that you have connected goes there too, and that app
+   keeps it under its own terms.
+7. **To a calendar of yours, if you ask.** Where your app can write to
+   your calendar service, your days as Centered keeps them can be
+   shown there, on a calendar of their own. Your assistant asks once
+   before it starts, because that service then holds where you have
+   been and where you will be. From then on it keeps that calendar in
+   step as your records change. A plan goes on by its name. What your
+   records say about health, school, money and identity stays off it,
+   and so does anything marked sensitive or told to you in confidence.
+   When you turn it off, what is already there stays until you ask for
+   it to go.
+8. **What your assistant looks up,** such as a forecast or a score when
+   you ask for one, or a public fact about someone when it matters to
+   what you are doing. The question goes to whatever your app searches
+   with, or to the page itself. For a fact about someone it carries
+   their name and nothing else from your records.
 
-The plugin names the places it reaches: `github.com`, `api.github.com`
-and `fourcornercircle.com`.
+The plugin names three places for an app that asks where it goes:
+`github.com`, `api.github.com` and `fourcornercircle.com`. Those are
+where Centered's own programs go while your repository and your
+writing are kept on GitHub. Kept anywhere else, the programs go there
+too. Your assistant may also reach the other places named above: the
+public pages of a tool's makers, a calendar of yours, wherever it
+looks something up, and wherever you ask it to send something.
 
 ## What Centered will not do
 
-- **Make your records public.** Where the plugin carries Centered, its
-  privacy guard refuses, whoever asks, to make a repository public, to
-  send your instance to Centered's own repository, to put anything in a
-  gist, or to switch off what keeps your instance private. With a clone
-  there is no such guard: the skills, which the guard only backs up,
-  are what keep your instance private.
+- **Make your records public.** Where your assistant's app runs the
+  plugin's privacy guard, the guard refuses four things, whoever asks:
+  making a repository public, sending your instance to Centered's own
+  repository, putting anything in a gist, and switching off what keeps
+  your instance private. It reads only the plain forms of the commands
+  your assistant runs, so it cannot catch every one, and it sees
+  nothing that you do yourself. The skills, which the guard only backs
+  up, are what keep your instance private.
 - **Send health, school, money or identity records an unsafe way,** such
   as ordinary email, a chat message or anything public. These are
   protected by laws such as HIPAA, FERPA and GLBA in many places. It
@@ -176,19 +250,25 @@ for anyone under 18.
 
 ## This website
 
-This site is hosted on GitHub Pages. It sets no cookies, runs no
-analytics and loads nothing from anywhere else. If you choose a light or
-dark look, your browser remembers the choice, and it never leaves your
-browser. GitHub may log visits, such as the address they come from,
-under its
+This site, centered.fourcornercircle.com, is hosted on GitHub Pages. It
+sets no cookies, runs no analytics and loads nothing from anywhere
+else. If you choose a light or dark look, your browser remembers the
+choice, and it never leaves your browser. GitHub may log visits, such
+as the address they come from, under its
 [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+
+Our own website, fourcornercircle.com, is another site, which
+Cloudflare serves for us. This page covers it only for usage reports.
 
 ## What we hold
 
 - **Totals from usage reports,** such as how many instances have a skill
-  and how often it was used. No single report is kept. We may show a
-  total in public, but never one that comes from fewer than ten
-  instances.
+  and how often it was used, kept in a private repository of ours on
+  GitHub. No report is kept as it came: its numbers are added to the
+  totals of its month, and it is deleted, as said above. When only one
+  instance sends a report for a month, that month's totals are its
+  numbers. We may show a total in public, but never one that comes from
+  fewer than ten instances.
 - **What you post to Centered's repository,** such as an issue, a
   comment or a pull request. It is public, under your GitHub account's
   name.
@@ -208,8 +288,8 @@ GitHub lets us.
 
 ## Questions
 
-- **About how Centered treats privacy:** open an issue on
-  [Centered's repository](https://github.com/four-corner-circle/centered/issues),
+- **About how Centered treats privacy:** ask in
+  [Discussions](https://github.com/four-corner-circle/centered/discussions),
   leaving out anything private, or write to
   **charles@fourcornercircle.com**.
 - **A security fault, or something private that became public:**
@@ -219,8 +299,10 @@ GitHub lets us.
 ## When this page changes
 
 It changes in the open. This page's history in Centered's repository
-shows every change. When a change alters what Centered keeps, or what
-can leave an instance, the notes for that release say so.
+shows every change. A change to Centered can reach your app as soon as
+it is part of Centered, which can be before the release it belongs to.
+When a change alters what Centered keeps, or what can leave an
+instance, the notes for that release say so.
 
 ---
 

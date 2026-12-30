@@ -11,7 +11,7 @@ agreement. What was changed is listed
 [at the end](#what-was-changed-from-the-apache-agreement).
 
 4C² Centered is in pre-release. This agreement is a first draft and has not
-yet been reviewed by a lawyer.
+yet been reviewed by a lawyer. This version is dated 30 December 2026.
 
 ## Who agrees, and how
 
@@ -20,10 +20,10 @@ Centered: by posting an issue or a comment, by opening a pull request,
 or by having your assistant send something from your instance's outbox after
 you have seen it and said yes.
 
-The same holds for 4C² Centered for Obsidian, the plugin, which is kept in a
-repository of its own, `four-corner-circle/obsidian-centered`. You agree
-by posting an issue or a comment there, or by opening a pull request
-there.
+The same holds for 4C² Centered for Obsidian, the plugin for Obsidian,
+which is kept in a repository of its own,
+`four-corner-circle/obsidian-centered`. You agree by posting an issue
+or a comment there, or by opening a pull request there.
 
 Usage reports that a person agrees to share are anonymous and are not
 Contributions under this agreement.
@@ -150,16 +150,26 @@ payment or to a share of any revenue from the Work.
   "4C²", and "software distributed by the Foundation"
   became "the Work distributed by 4C²", since Centered is
   mostly instructions and documentation.
+- The title of the Apache text, where it names itself the "Agreement",
+  was left out, and so was its closing note about the personal details
+  on its form.
+- The opening paragraph was reworded: it thanks you for your interest
+  in Centered, no longer asks for a signed agreement on file, and
+  names "the people who use Centered" where the Apache text names
+  those who use the Foundation's software. It and the paragraph after
+  it spell "licence" where the Apache text has "license".
 - "Contribution" covers only what is posted to the Centered repository,
   or to the repository of 4C² Centered for Obsidian, as an issue, a comment
   or a pull request, and only for Centered and that plugin. The Apache
   text also covers other products and any other communication.
+- The words "including by an assistant from an instance of Centered on
+  Your yes" were added to the definition of "submitted".
 - The form for a name, address and signature was removed. Agreement is
   by sending a Contribution, as set out above.
-  From an instance of Centered, a person is asked once, the first time
-  they send anything, and is only reminded after that. Their answer is
-  kept on their own settings page, where they can change it for what
-  they might send later.
+  From an instance of Centered, a person is asked the first time they
+  send anything. Once they have agreed, they are only reminded after
+  that. Their answer is kept on their own settings page, where they
+  can change it for what they might send later.
 - The Foundation's promise about its nonprofit status was replaced by
   the paragraph saying that Contributions are given freely and that
   4C² may license the Work commercially.

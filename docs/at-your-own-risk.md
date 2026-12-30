@@ -1,15 +1,16 @@
 # Before you use 4C² Centered: the terms
 
 These are the terms for using Centered. Please read them once. Your
-assistant goes over the short version with you when you set up your
-instance, and setup does not go ahead until you say "I agree".
+assistant goes over a short version with you when you set up your
+instance, unless you have already said that you agree. Setup does not
+go ahead until you say "I agree".
 
 Centered is in pre-release, and so are these terms. They are a first
 draft, written to say plainly what you are taking on. They have not yet
 been reviewed by a lawyer and will be before Centered is released.
 
 "We" and "us" mean Four-Corner Circle (4C²). "You" means the person using an
-instance of Centered.
+instance of Centered. This version is dated 30 December 2026.
 
 The short version: **Centered is a tool for keeping track of your own
 life. It is not a doctor, a lawyer, a therapist or a financial adviser,
@@ -159,9 +160,9 @@ comment, a change to a skill, a new skill or a pull request:
   anyone and cannot be reliably taken back.
 - **Usage reports are the one exception to credit.** If you agree to
   share how Centered is used, those reports are anonymous: they carry no
-  name or account, cannot be tied to you, and are not published. Nothing
-  else is sent anonymously. A fault, an idea, a change or a skill always
-  goes under your GitHub account's name.
+  name or account and nothing that says whose they are, and are not
+  published. Nothing else is sent anonymously. A fault, an idea, a
+  change or a skill always goes under your GitHub account's name.
 - **We may use it, change it, or not use it.** Sending something does
   not mean it will become part of Centered.
 
@@ -187,9 +188,9 @@ one.
 ## Which assistant, and which device
 
 Centered is designed to work with any AI assistant whose app can install
-it as a plugin, or that can read and change files, and run commands,
-where you keep a clone of Centered, on any device. It is plain text and
-follows open formats for that reason.
+it as a plugin, on any device. It is plain text and follows open formats
+for that reason. The plugin is the one way to have Centered: in an app
+that cannot install plugins, it is not offered yet.
 
 We cannot promise that all of it works everywhere. Assistants differ in
 what they can do, and they change. On some, parts of Centered will be
@@ -207,12 +208,14 @@ you.
 
 Centered is made and tested with your instance kept in a private repository
 of your own on GitHub. Anywhere else, such as on a drive or a server of
-your own, with another host, or in a folder that a service keeps in
-step, is not something we take into account as Centered changes. It may
-work for a while, and it may stop working at any point. Your assistant
-says this once if you choose such a place, and the choice stays yours.
-Setup does not begin where your instance would be on one computer and
-nowhere else.
+your own, or with another host, is not something we take into account
+as Centered changes. It may work for a while, and it may stop working at
+any point. Your assistant says this once if you choose such a place, and
+the choice stays yours. Setup does not begin where your instance would
+be on one computer and nowhere else. A folder that a service such as
+iCloud Drive, Dropbox, OneDrive or Google Drive keeps in step is no
+place for an instance at all: such a service can break the repository.
+Centered does not look for one, so that is yours to see to.
 
 ## Other people's services
 
@@ -223,9 +226,14 @@ and limits, and may change or stop. Those are between you and them.
 ## If you stop
 
 You can stop at any time by deleting your instance, and removing the plugin
-from your assistant's app, or deleting your clone of Centered, whichever
-you have. Nothing of yours is held by us. Anything you sent to the
-project while using Centered stays part of it.
+from your assistant's app. Your records stay in the history of the
+repository your instance was in until you delete that repository too,
+where it is kept and in each place you used it from. If a checkup runs
+by itself, or a reminder was set for you, your assistant's app keeps
+it: remove it there as well. We hold nothing from your instance but
+what you sent us or said may be sent, and
+[the privacy policy](privacy.md#what-we-hold) lists what we hold.
+Anything you sent to the project while using Centered stays part of it.
 
 ## Trying it first
 
@@ -242,8 +250,9 @@ what the assistant is, whether you have agreed or not.
 
 ## Accepting this
 
-When your instance is set up, your assistant tells you the short version at
-the top of this page and points you here. Setup goes ahead only if you
+When your instance is set up, your assistant tells you a short version of
+this page and names it, unless you have already said that you agree.
+Setup goes ahead only if you
 say "I agree", or that you accept, in so many words. A plain "ok" is
 not enough, because it could be about something else. The day you agreed
 is noted in your instance. If you do not

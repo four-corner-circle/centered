@@ -7,7 +7,7 @@ file.
 
 | What | License | SPDX identifier |
 |---|---|---|
-| Code: every `.py` file, every file inside a `scripts/` folder, and the workflow files under `.github/` | [Mozilla Public License 2.0](LICENSES/MPL-2.0.md) | `MPL-2.0` |
+| Code: every `.py` file, every file inside a `scripts/` folder, and every file under `.github/` but its Markdown | [Mozilla Public License 2.0](LICENSES/MPL-2.0.md) | `MPL-2.0` |
 | Everything else, but for the 4C² logo: skill instructions (`SKILL.md` and the files a skill keeps in `references/`, `assets/` and `evals/`), documentation, and data files | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSES/CC-BY-NC-SA-4.0.md) | `CC-BY-NC-SA-4.0` |
 
 Put simply: every Python file is MPL 2.0, and every Markdown file is
@@ -24,7 +24,7 @@ or built into another product. Only the scripts a skill carries are under
 MPL 2.0.
 
 **Using your own copy is not commercial use.** Keeping your own life in
-your own copy, including your own work, is what Centered is for.
+your own instance, including your own work, is what Centered is for.
 Selling Centered or its skills, offering them as a service to others, or
 building them into a product is commercial use, and needs permission.
 
@@ -107,6 +107,9 @@ For example:
 # SPDX-License-Identifier: MPL-2.0
 ```
 
+**The YAML files under `.github/`** start with the same notice, and
+`CODEOWNERS` there names MPL 2.0 in a line of its own.
+
 **Skills** name both licenses in the `license` field of their `SKILL.md`, so
 the terms travel with the skill wherever it is installed:
 
@@ -124,7 +127,7 @@ no notice. They are our own, as the next section says.
 
 ## What the licenses do not cover
 
-- **Your own data.** When you use a personal copy of Centered, the records
+- **Your own data.** When you use an instance of Centered, the records
   you create in it are yours. These licenses do not apply to them.
 - **Names.** Neither license gives any right to use our full name, given
   at the top of this page, or the names "4C²", "4CC", "The 4C² Method",
