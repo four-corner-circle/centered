@@ -3,7 +3,7 @@ name: obsidian
 description: "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
   centered-type: shared
   centered-enhances: writing
 ---
@@ -17,14 +17,16 @@ how a change is saved all stand. What you share is the files, never the
 app: they can type in Obsidian on their computer and talk to you anywhere
 else, and it is the same piece.
 
-It begins when they say that they use Obsidian, or when that folder has
-the app's own in it, `.obsidian/`, and never before.
+It begins when they say that they use Obsidian, or when a folder that
+holds what they write has the app's own in it, `.obsidian/`, and never
+before.
 
 ## Which folder it opens
 
 - **The top of their repository**, unless they chose another. What they
   write is there, in `Writing/`, with whatever else of theirs they keep
-  beside it. Their records are not in the way: Obsidian shows no folder
+  beside it, and the two pages Centered writes there, `README.md` and
+  `AGENTS.md`. Their records are not in the way: Obsidian shows no folder
   whose name begins with a dot, so `.centered` is out of sight. The first
   time, say how Obsidian opens it on their computer: with "Open folder as
   vault", on the folder their repository is in.
@@ -37,7 +39,9 @@ the app's own in it, `.obsidian/`, and never before.
 
 Which one they open is theirs to choose, and nothing is moved to suit
 Obsidian. When it is not the first, keep it as their preference, below,
-so that it is not asked about.
+so that it is not asked about. Opening less keeps the rest out of sight
+there, and does not lock it away, as [In step](#in-step) says of a
+plugin. Say so when they choose it to keep the rest from Obsidian.
 
 A vault they had before, in a folder that is no repository, stays where
 it is. When they want a piece from it kept with the rest of their
@@ -65,23 +69,47 @@ writing, bring that file in as it is.
 
 ## Its makers' skills
 
-The people who make Obsidian publish skills for assistants, all in one
-plugin: `obsidian-markdown` for how a page is written, `obsidian-bases`
-for the lists Obsidian builds from the lines at the top of pages,
-`obsidian-cli` for the app itself, and more. They say how Obsidian works.
-Where a piece is, how a change is saved and what stays private is as
-Centered's own skills say, whatever these add.
+The people who make Obsidian publish skills for assistants, seven in one
+plugin. They say how Obsidian works, and this page says none of it
+again: hand each thing to the one for it.
 
-**When they are not here, offer them once.** Look first in their
-preference, below. When it says nothing of this, do what they came for,
-and end a reply that asks nothing else with:
+| Its makers' skill | What it is for | Where it works |
+|---|---|---|
+| `obsidian-markdown` | How a page is written | In any conversation: it only says how a file is written |
+| `obsidian-bases` | A base: the lists Obsidian builds from the lines at the top of pages | In any conversation, for the same reason |
+| `json-canvas` | A canvas: cards on a board, with lines between them | In any conversation, for the same reason |
+| `obsidian-cli` | The app itself: a page opened on their screen, a search, a page moved so that its links hold | Only on the computer where Obsidian is open, with its command line turned on in Obsidian's settings |
+| `defuddle` | A web page turned into clean Markdown | Where the person has added its tool themself |
+| `knap` | A template filled in with data, for one page or many | Where the person has added its tool themself |
+| `obsidian-headless` | Obsidian Sync and Obsidian Publish, its makers' own paid services, run from a command line | Where the person has added its tool themself, and has their own account for the service |
+
+When they ask for what one of these does and it does not work where you
+are, say so in a sentence, and do what the file allows. A page is opened
+on their screen only when they ask, and then by `obsidian-cli`.
+
+**What stays Centered's, whichever of them is used.** Where a piece is
+kept and what it is called, and how a change is saved, are as `writing`
+says. What stays private is as `writing` and `privacy-guard` say. A site
+goes through `writing-publishing` first. A tool or an account is the
+person's to add: never install one or sign in for them, and never take
+a password in a conversation.
+
+**When they are not here, offer them.** Look first in their preference,
+below. When it says nothing of this, do what they came for, and end a
+reply that asks nothing else with:
 
 > The people who make Obsidian have skills that teach me how their app
 > works. Shall I add them?
 
 - **As you ask, keep in their preference that you did**, with the day, and
-  then what they said. It is not asked again, even when they pass over
-  it. After a no, go on without; they can have them any time they ask.
+  then what they said. After a no, or when they pass it by, go on
+  without; they can have them any time they ask.
+- **A no is an answer for now.** They may be offered again, as `nudges`
+  says: when something changes, or after a while at a moment when it
+  would help. Here something changes when they mention those skills,
+  when it turns out they did not know what they were, or when they ask
+  for something that only one of them says how to do and that one works
+  where you are, such as a canvas or a base.
 - **On a yes, add them so that they stay.** When your platform has a list
   of plugins and theirs is on it, add it from there: it is then usually
   with the person wherever they use the platform. Otherwise, on their own
@@ -92,11 +120,6 @@ and end a reply that asks nothing else with:
   that adds it, and nothing more to do.
 - **On another platform, later**, a yes still stands: add them there
   without asking.
-
-`obsidian-cli` works only on the computer where Obsidian is open, with
-its command line turned on in Obsidian's settings. When they ask for what
-only the app can do, such as opening a page on their screen, and you are
-somewhere else, say so in a sentence, and do what the file allows.
 
 ## Writing for it
 
@@ -115,9 +138,12 @@ somewhere else, say so in a sentence, and do what the file allows.
 ## The app's own folder
 
 `.obsidian/` holds the app's settings on one device, and which pages are
-open there, so it changes whenever they open a page. Leave what is in it
-as it is, and never name it when you save, unless they ask for something
-in it.
+open there, so it changes whenever they open a page. It is at the top of
+the folder they open. When that is only their writing folder, it is
+among their pieces, and `writing` lists it with what they wrote there.
+It is not their writing: go by this part for it. Leave what is in it as
+it is, and never name it when you save, unless they ask for something in
+it.
 
 Git leaves it alone as well. An app for git on a phone saves everything
 it finds, and once that folder is among it, what they write on the phone
@@ -176,6 +202,9 @@ folder is called, is `writing`'s to say, and their preference for that.
 
 Opening their records in Obsidian, putting a site online, and anything
 about the app itself. For a site, `writing-publishing` comes first.
+Obsidian Sync and Obsidian Publish are its makers' own paid services:
+nothing here sets up or runs either, and `obsidian-headless` is the
+skill that knows them.
 
 ## From its makers
 

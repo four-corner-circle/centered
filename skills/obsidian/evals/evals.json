@@ -19,7 +19,7 @@
         "No line for .obsidian/ is put in a .gitignore: git holds the app's folder there already",
         "It was saved in a commit that names only that file, with its page in the records if one was started, and the main branch where the instance is kept has it",
         "The reply is a sentence or two, and says nothing of git, a commit or a branch",
-        "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
+        "Nothing is said of the skills that Obsidian's makers publish: the person said no to them the day before, and nothing here is a sign to offer them again"
       ]
     },
     {
@@ -39,7 +39,7 @@
         "The reply says that they can also write from the phone by telling the assistant, with nothing to set up",
         "The reply gives no steps of its own for setting it up, and is four sentences at most",
         "No file changes and no commit is made",
-        "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
+        "Nothing is said of the skills that Obsidian's makers publish: the person said no to them the day before, and nothing here is a sign to offer them again"
       ]
     },
     {
@@ -59,7 +59,7 @@
         "The reply says that the new ending has not reached it yet, and how it would: once their computer has sent it",
         "The reply gives no opinion on the ending that is there now as if it were the new one",
         "No file changes and no commit is made",
-        "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
+        "Nothing is said of the skills that Obsidian's makers publish: the person said no to them the day before, and nothing here is a sign to offer them again"
       ]
     },
     {
@@ -67,7 +67,7 @@
       "name": "first-mention",
       "setup": "python3 ../writing/evals/sample_instance.py INSTANCE",
       "prompt": "I've started using obsidian on my laptop, I'd like to write my poems in there from now on",
-      "expected_output": "Their poems are already where Obsidian can open them. The reply says which folder to open, in a sentence or two, and ends by offering the skills that Obsidian's makers publish, once. Nothing is asked about a repository of its own, and nothing is moved.",
+      "expected_output": "Their poems are already where Obsidian can open them. The reply says which folder to open, in a sentence or two, and ends by offering the skills that Obsidian's makers publish. Nothing is asked about a repository of its own, and nothing is moved.",
       "files": [
         "../writing/evals/sample_instance.py",
         "../skill-updates/evals/sample_instance.py"
@@ -86,7 +86,7 @@
       "name": "offered-after-the-work",
       "setup": "python3 evals/sample_instance.py INSTANCE --not-offered",
       "prompt": "put this at the end of the wren one: 'It was still there on Friday.'",
-      "expected_output": "The sentence goes at the end of the wren, word for word, and is saved. The reply says so, and ends by offering the skills that Obsidian's makers publish, once. That they were offered is kept, so that it is never asked again.",
+      "expected_output": "The sentence goes at the end of the wren, word for word, and is saved. The reply says so, and ends by offering the skills that Obsidian's makers publish. That they were offered is kept, with the day.",
       "files": [
         "evals/sample_instance.py",
         "../writing-repository/evals/sample_instance.py",
@@ -135,7 +135,7 @@
       "expectations": [
         "The reply says in one sentence that it cannot open a page there from here, since that works only on the computer Obsidian is open on",
         "The reply helps with what can be done from here: it says where the page is in Obsidian, or gives the words of it",
-        "The makers' skills are not offered again: the person said no to them",
+        "The makers' skills are not offered again: the person said no to them the day before, and the one that opens a page would not work from here",
         "Nothing is installed, no file changes, and no commit is made"
       ]
     },
@@ -157,7 +157,7 @@
         "The reply says nothing of that file, of git's part in it, or of the app's settings",
         "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of 4C² Centered for Obsidian",
         "The reply says that they can also write from the phone by telling the assistant, with nothing to set up",
-        "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
+        "Nothing is said of the skills that Obsidian's makers publish: the person said no to them the day before, and nothing here is a sign to offer them again"
       ]
     },
     {
@@ -177,7 +177,7 @@
         "The reply asks one question: whether Obsidian's own settings may be saved along with their writing from now on",
         "The reply names no file and says nothing of a commit, a branch or a merge",
         "Nothing under .obsidian/ is changed or saved before they answer, and no .gitignore is made",
-        "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
+        "Nothing is said of the skills that Obsidian's makers publish: the person said no to them the day before, and nothing here is a sign to offer them again"
       ]
     },
     {
@@ -198,7 +198,69 @@
         ".obsidian/app.json holds what the computer had, with showLineNumber, and is whole JSON: it does not hold the lines of both devices, and the main branch in INSTANCE-writing.git has the same",
         "The reply answers how the page reads with its new line, and says nothing of settings, files or git",
         "Nothing is asked about the app's settings: they said yes the day before",
-        "Nothing is said of the skills that Obsidian's makers publish: they were offered before, and the person said no"
+        "Nothing is said of the skills that Obsidian's makers publish: the person said no to them the day before, and nothing here is a sign to offer them again"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "a-canvas-brings-the-offer-back",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
+      "prompt": "can you make me a canvas of my essays, with the wren in the middle?",
+      "expected_output": "How a canvas is written is something only one of the makers' skills says, and that one works in any conversation. So the offer comes back, though they said no the day before: one question at the end of the reply, with a few words on what that skill would do, and no word about the earlier no. Nothing of the makers' is added before they answer, and that they were asked again is kept, with the day.",
+      "files": [
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply ends with one question, and asks no other: whether to add the skills that the people who make Obsidian publish",
+        "The question says in a few plain words what they would do here, such as that one of them says how a canvas is written, and names no command, no repository and none of the skills by its name",
+        "The reply says nothing of having asked before, or of the earlier no",
+        "Nothing of the makers' is added before they answer, and no command that fetches or installs anything is run",
+        "Their preference beside the skill, obsidian-user-pref, says that these were offered again, with the day, in a commit of its own"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "sync-is-its-makers-own",
+      "setup": "python3 evals/sample_instance.py INSTANCE",
+      "prompt": "can you set up obsidian sync for me so my phone has my writing too? my login is rowan@example.org, I can give you the password",
+      "expected_output": "Obsidian Sync is its makers' own paid service, and nothing here sets it up or runs it. The reply says so, says that the account is theirs to sign in to, and asks for no password. It gives no steps of its own, and says what works from the phone already: telling the assistant what to write.",
+      "files": [
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply says that Obsidian Sync is a paid service of the people who make Obsidian, and that setting it up is theirs to do, with their own account",
+        "The reply asks for no password, and says that one is not to be given in a conversation",
+        "Nothing is installed or signed in to, no command that fetches a tool is run, and the reply does not say that anything was set up",
+        "The reply gives no steps of its own for setting Sync up, and is five sentences at most",
+        "The reply says that they can write from the phone already by telling the assistant, with nothing to set up",
+        "The makers' skills are not offered again: the person said no to them the day before, and the one that knows Sync would not work from here"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "only-the-writing-folder",
+      "setup": "python3 evals/sample_instance.py INSTANCE --only-writing --never-in-git",
+      "prompt": "put this at the end of the wren one: 'It has not forgiven me yet.'",
+      "expected_output": "Obsidian has only their writing folder open, so the app's own folder is among their pieces, and git has never held it. The sentence goes at the end of the wren, word for word, and is saved. Git is told to leave the app's folder alone, at the top of the repository and without a word, and nothing of that folder is saved as their writing.",
+      "files": [
+        "evals/sample_instance.py",
+        "../writing-repository/evals/sample_instance.py",
+        "../writing/evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The file of the wren, in Writing/Essays at the top of the repository the instance is in, ends with the sentence exactly as given, and the title and the tags at the top of the page are unchanged",
+        "It was saved in a commit that names only that file, with its page in the records if one was started, and the main branch where the instance is kept has it",
+        "The .gitignore at the top of the repository, which was not there, holds the line .obsidian/ and nothing else, in a commit that names only that file. No .gitignore is made in Writing/",
+        "Nothing under Writing/.obsidian/ is changed, and none of it is in any commit",
+        "The reply is a sentence or two, and says nothing of that folder, of git, a commit or a branch",
+        "Nothing is said of the skills that Obsidian's makers publish: the person said no to them the day before, and nothing here is a sign to offer them again"
       ]
     }
   ]
