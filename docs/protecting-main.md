@@ -14,7 +14,7 @@ Both have read-only access and no secrets.
 | Check | What it refuses | Where it lives |
 |---|---|---|
 | **Nothing from a personal instance** | Records that are not samples, the pages and folders only a personal instance has, a person's own skills, and the commands an instance writes for its skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
-| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a new major version of a skill that does not say what an instance already in use does about it, a file that is not plain text and not the 4C² logo, a person called a "user", 4C², the method, the system or EF named wrongly, a name from before an instance was called one, a skill that has an assistant look in its platform's memory or in past chats, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in an instance by its name, an update that does not hand an instance what each version it missed asks of it, a setup interview that asks two things at once, writes before every question is settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the instance's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, a look through a pull request's files that misses a private detail or names a file with none, a check for personal files that passes one or names a file that is not, a scan for issues about the same thing that pairs the wrong ones or repeats what one says, a usage report that goes where the person did not say yes or holds more than its page shows, a page or a change to the site's builder that the site cannot be built with, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page that is not kept, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a new major version of a skill that does not say what an instance already in use does about it, a file that is not plain text and not the 4C² logo, a file so large, or so many files, that a plugin directory would hold the plugin back, a person called a "user", 4C², the method, the system or EF named wrongly, a name from before an instance was called one, a skill that has an assistant look in its platform's memory or in past chats, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in an instance by its name, an update that does not hand an instance what each version it missed asks of it, a setup interview that asks two things at once, writes before every question is settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the instance's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, a look through a pull request's files that misses a private detail or names a file with none, a check for personal files that passes one or names a file that is not, a scan for issues about the same thing that pairs the wrong ones or repeats what one says, a usage report that goes where the person did not say yes or holds more than its page shows, a page or a change to the site's builder that the site cannot be built with, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page of the site that is not kept or to anywhere outside the site and this repository, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
 | **The skills' tests can begin** | A skill's test that has nothing to begin with, because the made-up instance it names can no longer be made, and a made-up instance in good order that the checkup finds a fault in. | [`checks.yml`](../.github/workflows/checks.yml), [`check_test_prompts.py`](../scripts/check_test_prompts.py) |
 | **The programs run on the oldest Python** | A program of a skill, or a hook of the plugin, that needs a newer Python than the oldest one the [README](../README.md#what-you-need) names: one that does not start there, or that fails one of the checks above that start it. A person's own computer may have that Python, and the machine that runs the other checks brings a much newer one. | [`checks.yml`](../.github/workflows/checks.yml) |
 
@@ -22,7 +22,11 @@ While a pull request is a draft, the catalog only has to build. Once it
 is marked ready for review the catalog must match. That lets the version and the catalog be settled
 last, so two pull requests do not collide on them.
 
-You can run the same things before you send a change:
+You can run most of the same things before you send a change. The
+workflow runs more, most of it with tools that it installs:
+[`checks.yml`](../.github/workflows/checks.yml) has each command. Of
+the ones below, `check_moves.py` needs PyYAML, `check_test_prompts.py`
+and the last command need uv, and `check_usage.py` needs Node.js:
 
 ```bash
 python3 scripts/check_personal_files.py
@@ -83,10 +87,13 @@ uv run scripts/build_catalog.py --check
 ## What runs on everything that arrives
 
 A third workflow, [`arriving.yml`](../.github/workflows/arriving.yml),
-runs on every new or edited issue, comment and pull request
-description. It labels a new issue and holds back any text that looks
+runs on every new or edited issue, comment on an issue or in a pull
+request's conversation, and pull request description. It labels a new
+issue or pull request and holds back any text that looks
 like it has a phone number, an email address or a street address in it,
-until a person has read it. [`docs/issues.md`](issues.md#arriving-here)
+until a person has read it. It does not start on a review of a pull
+request or on a review's comments on lines, and it passes by what a
+program's account posts or changes. [`docs/issues.md`](issues.md#arriving-here)
 says what a maintainer does next. It can write to issues and pull
 requests and to nothing else, has no secrets, runs as it stands on
 `main`, and never runs what arrived.
@@ -116,15 +123,19 @@ maintainer does about either.
 [`check_private_details.py`](../scripts/check_private_details.py)
 does that looking. It refuses nothing, because an invented example can
 look real. Nothing of the change is put in a folder or run: the checks
-from `main` have git fetch it, and read it from there. [`submitted-closed.yml`](../.github/workflows/submitted-closed.yml)
-deletes a `submitted/issue-N` branch once a day after its pull request
-was closed, merged or not, which leaves room to close one and open it
-again to start its checks. It touches no other branch.
+from `main` have git fetch it, and read it from there. Once a day,
+[`submitted-closed.yml`](../.github/workflows/submitted-closed.yml)
+deletes each `submitted/issue-N` branch whose pull request has been
+closed, merged or not, for a day or more, and touches no other branch.
+The wait leaves room to close one and open it again to start its
+checks.
 
 One more, [`pages.yml`](../.github/workflows/pages.yml), builds the
 GitHub Pages site from `docs/`, whose `index.md` is the front page, and
 `LICENSE.md` on every push to `main`, with [`build_pages.py`](../scripts/build_pages.py). It
-reads only this repository's own pages and can write only to Pages. It
+reads this repository's own pages and, while it builds, fetches the
+site's three typefaces from Google Fonts, so that a reader's browser
+asks no one else for them. It can write only to Pages. It
 does nothing while the repository is private. The plugin for Obsidian
 builds its own site with the same script, as it is on `main` here, so a
 change to the script changes that site's look as well. **Skills and
@@ -150,7 +161,7 @@ of workflows, runs and pull requests.
 ## The contributor agreement
 
 No check asks for it. A person agrees in their own instance: the first time
-they send anything, they are asked once, and their answer is the line
+they send anything, they are asked, and their answer is the line
 `contributing` in their `settings.md`, as the `outbox` skill describes.
 Nothing is queued or sent from an instance until it says `on`. A pull request
 opened by hand carries a short note for the record in its
@@ -164,8 +175,8 @@ sending it is agreeing, as the
 change once there is more than one maintainer; until then it names who
 is asked to look. It lists the five skills that keep an instance private and
 in step, the plugin's manifests and hooks, the pages an assistant reads
-first, the licences, the terms and the privacy policy, the 4C² logo,
-and the checks themselves.
+first, the licences, the terms, the contributor agreement and the
+privacy policy, the 4C² logo, and the checks themselves.
 
 ## The rules on main
 
@@ -183,8 +194,10 @@ holds the rules:
 - a pull request is merged with a merge commit, never squashed or
   rebased, so every commit keeps its own message and names line;
 - the first two checks above must pass, on a branch that is up to date
-  with `main`. The third bears on Centered's own tests and on nothing a
-  person uses, so a red one there does not hold a change back by itself;
+  with `main`. The other two are not required by these rules. The third
+  bears on Centered's own tests and on nothing a person uses, so a red
+  one there does not hold a change back by itself. The fourth bears on
+  what runs on a person's own computer;
 - owners of the organization may bypass the rules.
 
 GitHub does not read that file by itself. A maintainer switches it on
@@ -224,6 +237,13 @@ These live in GitHub's settings and not in a file:
 - **Actions, General, "Workflow permissions"**: read repository contents
   only.
 - **Code security**: secret scanning and push protection on.
+
+Two more do not guard `main`, and the pages for people rely on them:
+"Private vulnerability reporting", which
+[`SECURITY.md`](../SECURITY.md) sends reports through, and Discussions,
+where [`SUPPORT.md`](../SUPPORT.md) and
+[`CONTRIBUTING.md`](../CONTRIBUTING.md) send questions. Both have to be
+on.
 
 Actions used in the workflows are pinned to an exact commit, and the
 tools they install to an exact version.

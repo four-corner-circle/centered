@@ -6,9 +6,9 @@ them from the start, and none of them is kept in a person's instance.
 - **Core** skills are what every instance needs: the skills that keep the
   system itself running, and the skills for the people in your life.
 - **Method** skills hold the practice of
-  The 4C² Method: the circles. Every instance has them, and each stays quiet until
-  you call on it. [`docs/the-method.md`](../docs/the-method.md) sums the
-  method up.
+  The 4C² Method: the circles. Every instance has them, and each begins
+  only when you ask for it, or say yes to a question that offers it.
+  [`docs/the-method.md`](../docs/the-method.md) sums the method up.
 - **Interest** skills are for parts of life that matter to some people and
   not to others. [`docs/interests.md`](../docs/interests.md) says how they
   start light and grow.

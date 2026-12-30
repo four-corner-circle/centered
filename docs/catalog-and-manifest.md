@@ -19,9 +19,11 @@ others join it as they are wanted.
 
 Both files are built from the skills themselves. Each skill describes itself
 in its `SKILL.md`, and the files gather those descriptions in one place.
-Neither file is edited by hand.
+Neither file is edited by hand, with one exception: an assistant writes
+`manifest.json` itself where a skill says to, as one that cannot run the
+programs does.
 
-Neither file records when a skill arrived, changed or left: git history
+Neither file records when each skill arrived, changed or left: git history
 already holds that.
 
 ## The catalog
@@ -117,7 +119,7 @@ and of a skill published since it last looked.
 | `digest` | The fingerprint the catalog gave the skill when it joined the list or was last updated. User skills have none: they are yours to change. |
 | `copy_of` | Only in a user skill that is the person's own copy of a published skill: that skill's name, and its version and fingerprint when the copy was last in step with it. The copy's own `version` is the same version. |
 | `apart_from` | Only in a user skill that was written apart from a published skill and is used in its place, as an earlier update noted in some instances: that published skill's name. It is never kept in step with that skill, and never dropped by itself. |
-| `offered` | Only in a user skill that was offered to Centered: the id of the offer, the fingerprint of the skill as it was then, and for a whole skill the name it was offered under. Dropped when the person changes the skill afterwards. |
+| `offered` | Only in a user skill that was offered to Centered: the id of the offer, the fingerprint of the skill as it was then, and for a whole skill the name it was offered under. A copy loses it when the person changes the copy afterwards. |
 | `moves` | One-time moves still to make. One that a version of a skill asks of every instance already in use has the published `skill`, its `version` and `read`, the page in that skill that says how (`references/moves/VERSION.md`). One for an offer Centered took in, whose skill of the person's own was put away, has the `offer` id, the published `skill`, `from`, the person's skill it came from, `read` (`references/moves/ID.md`) when there is such a page, and `offered_at`, the commit in which the instance made the offer: its skill as offered is its folder there. Taken off by `skill_sync.py moved` once the move is made. |
 | `moved` | One-time moves of versions that were made here, each with the published `skill` and its `version`, so that none is asked for twice. Left out when there are none. |
 | `removed` | Names of published skills the person asked to have removed. An update does not bring one back. Left out when empty. |
@@ -131,10 +133,11 @@ instance is set up.
   that the catalog in Centered's folder gives it. Its folder is there,
   not in the instance. The person's own skills are in the instance's `skills/`
   folder.
-- The versions listed are the ones in use, so `Skill:` lines and the
-  checkup go by them. When Centered is updated, its entry and its
-  skills' entries change together, in one commit, and the instance's history
-  shows when the software changed.
+- The versions listed are the ones in use, except in an app that is
+  behind, as below, so `Skill:` lines and the checkup go by them. When
+  Centered is updated, its entry and its skills' entries change
+  together, in one commit, and the instance's history shows when the
+  software changed.
 - The list starts with the core and method skills, the ones an app lists
   itself where Centered is a plugin. The interest and shared skills join
   the list one at a time, when one is wanted, and an update adds a newly
@@ -143,7 +146,10 @@ instance is set up.
   skills stays short, and the descriptions of the skills in use are all
   there. Some apps leave the `SKILL.md` of a skill they do not list out
   of the plugin they install, so the plugin carries the page of each of
-  those skills in `when-wanted/` as well.
+  those skills in `when-wanted/` as well. In such an app a person's own
+  copy of one of those skills can be neither made nor kept in step,
+  since the skill's folder there is not whole: that is done from an app
+  that installs the whole plugin.
 - An instance may be used from several apps, and one of them may carry an
   earlier Centered than the others. That app leaves the list as it is, so
   the versions listed are always those of the latest one.
@@ -159,6 +165,8 @@ instance is set up.
   skills itself, as an instance made from Centered's repository once did.
   That way of keeping an instance is no longer kept current, and
   `skill-updates` changes nothing there.
+  [What a personal instance is not](personal-instance.md#what-a-personal-instance-is-not)
+  says how to go on with one.
 
 ## What the two files make possible
 
