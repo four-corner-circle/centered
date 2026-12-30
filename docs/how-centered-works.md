@@ -29,8 +29,9 @@ Four choices shape everything else:
   installs one. Where an app cannot install plugins, Centered is not
   offered yet. The records are plain text in the person's own
   repository, so they can take them to another assistant at any time.
-- **Private by default.** An instance holds one person's records and nothing
-  leaves it unless they ask.
+- **Private by default.** An instance holds one person's records. Nothing
+  in it is shared with anyone, or sent to the people who make Centered,
+  unless the person asks for it or has said yes to it.
 
 ## The method
 

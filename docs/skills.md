@@ -158,7 +158,8 @@ every script says and in the names of things: `setup_instance.py`,
 else: a clone, or a person's changed copy of a published skill.
 `scripts/check_words.py` checks every change for the names that went.
 A few older names stayed in the scripts, such as `--copy`, the switch
-that says where an instance is.
+that says where an instance is, and `copy`, the key under which some of
+them print its folder.
 
 ## What is known is in the records
 
@@ -308,10 +309,12 @@ theirs to change.
   give a path under `skills/` or a `Skill:` line.
 - **It is used in place of the original** for as long as it is there.
   The app lists the plugin's core and method skills under its name, such
-  as `centered:people`, and not the person's own, which are in their
-  instance. The hook that starts each conversation names the person's own
-  skills, with the skill each stands in for or adds to, and `AGENTS.md`
-  says that the copy is used even when the app offers the original.
+  as `centered:people`. The person's own are in their instance, and the
+  app may list a command that leads to each, as
+  [Calling a skill by its name](#calling-a-skill-by-its-name) says. The
+  hook that starts each conversation names the person's own skills, with
+  the skill each stands in for or adds to, and `AGENTS.md` says that the
+  copy is used even when the app offers the original.
 - **Its version is never raised.** It is the version of the published
   skill the copy is in step with. `manifest.json` notes that version and
   the published skill's fingerprint under `copy_of`.

@@ -92,10 +92,10 @@ assistant, or delete it. What you take out goes from your records. Your
 repository's history still holds what was there, and your assistant says
 so.
 
-Nothing is shared unless you ask. What you say to your assistant is still
-handled by the company that provides it, under its own terms.
-[The privacy policy](privacy.md) says what is kept, where, and the ways
-anything can leave.
+Nothing is shared unless you ask for it or say yes to it. What you say to
+your assistant is still handled by the company that provides it, under
+its own terms. [The privacy policy](privacy.md) says what is kept, where,
+and the ways anything can leave.
 
 ## Before you begin
 
