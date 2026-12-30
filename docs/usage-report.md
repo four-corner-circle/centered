@@ -48,7 +48,7 @@ yes, so that you can decide. The one below is invented.
 | `installed` | The skills that come with Centered that your instance uses, with their versions. |
 | `used` | How many times each of those skills shaped a change to your instance. A number, and nothing about what the change was. |
 | `user_skills` | How many skills of your own you have, and how many changes they shaped. Two numbers. Never their names or what they do. |
-| `faults` | What the routine checkup had to put right: which skill, and what kind of slip. A fault in a skill of your own is listed only as "user skill". It also counts the changes that do not say which skill shaped them, as "no skill line": a number and nothing else. |
+| `faults` | What the routine checkup had to put right: which skill, and what kind of slip. A fault in a skill of your own is listed only as "user skill". It also counts the changes that do not say which skill shaped them: the skill is then "not known" and the kind "no skill line", with a number and nothing else. |
 | `changed_for_themselves` | Which of Centered's skills you have changed or added to for yourself. The names of Centered's skills only. |
 
 ## What is never in one
@@ -60,8 +60,9 @@ yes, so that you can decide. The one below is invented.
 - The name of the assistant or app you use, what it can do, or anything
   you connected to it.
 - A file path, a day or a time.
-- Anything that says whose instance it is. Reports cannot be tied to you or
-  to each other, and that is on purpose.
+- Anything that says whose instance it is, or that marks two reports as
+  coming from the same one. That is on purpose. Each report lists the
+  skills its instance has, so two from one instance can look alike.
 
 ## What becomes of it
 
@@ -87,7 +88,8 @@ We do not look at that address, and keep nothing about it.
 
 Some apps let an assistant reach only certain places. There, a report
 stays in your instance, and goes when you next use Centered somewhere
-that lets it out.
+that lets it out, in the three months after the month it is about.
+After that it is not sent.
 
 To see what yours would hold right now, ask your assistant: "show me what
 a usage report would say." To hold one back, or to stop, say so.

@@ -33,7 +33,7 @@ and it will know what you mean.
 |---|---|
 | **Skill** | A small folder of instructions your assistant picks up when what you are doing calls for it. |
 | **Records** | What Centered keeps about your life, as plain text. A skill says how to keep them. A skill is never a record, and holds nothing private. |
-| **Instance** | Your own private Centered, in a private repository of your own on GitHub. Everything personal is stored there and nowhere else. Your records, your settings and any skills of your own are in one hidden folder, `.centered`, and what you write is in plain sight beside it. |
+| **Instance** | Your own private Centered, in a private repository of your own on GitHub. What Centered keeps for you is stored there. Your records, your settings and any skills of your own are in one hidden folder, `.centered`, and what you write is in plain sight beside it. [The privacy policy](privacy.md#your-assistants-own-memory) says what your assistant's app keeps by itself, such as a reminder you asked for. |
 | **Published** | A skill that comes with Centered, for everyone who uses it. |
 | **Draft** | A skill still being worked out. It says what is settled and what is still open. |
 
@@ -45,9 +45,12 @@ higher in this list is used first.
 | **User** | A skill of your own, in your instance only. Its name ends in `-user`. | How you like your bakes written down |
 | **Shared** | A connection to a tool people already use | A tasks app, a calendar, a paper notebook |
 | **Interest** | An area of life that matters to some people and not others | Houseplants, food, tasks |
-| **Method** | Part of The 4C² Method, which Centered puts into practice. Every instance has them, and each stays quiet until you call on it. What goes in them is for 4C² to choose | A circle, the First Circle of the day, the Last Circle |
+| **Method** | Part of The 4C² Method, which Centered puts into practice. Every instance has them, and each starts only when you ask for it, or say yes when one is offered. What goes in them is for 4C² to choose | A circle, the First Circle of the day, the Last Circle |
 | **Core** | What every instance needs | Keeping records, the people in your life |
 | **Native** | What your assistant can already do by itself | Search, reminders, reading a picture |
+
+The examples show what each kind is for.
+[The list of skills](../skills/README.md) has every published skill.
 
 Two more words say how one skill sits beside another:
 
@@ -71,7 +74,7 @@ to be good enough to build on.
 
 Having no time is fine too. "I want a skill for this app, but not
 today" is a complete thing to say. What you said is kept, and it is
-brought back, once and gently, when you say you have room for it.
+brought back gently when you say you have room for it.
 
 If it would help other people too, it can be offered back.
 [Offering something back](#offering-something-back) says how.
@@ -118,7 +121,7 @@ for all of them:
 
 ## Offering something back
 
-Nothing leaves your instance unless you ask.
+Nothing is sent from your instance unless you agree to it.
 
 **What happens to what you send.** If you choose to send something, it
 becomes part of the Centered project under
@@ -135,9 +138,11 @@ your account's name.
 and the [contributor agreement](contributor-agreement.md) is the formal
 text.
 
-**You are asked once.** The first time you send anything, your
+**You agree once.** The first time you send anything, your
 assistant says what the agreement means and asks whether you agree.
-After that, one sentence each time says that by sending it you agree
+If you say no, nothing is sent, and you are asked again only when you
+next ask for something to be sent. Once you have agreed, one sentence
+each time says that by sending it you agree
 that you are following the agreement and giving it freely, with no
 payment or other compensation expected. Your answer is the line
 `contributing` on your settings page. To take it back for anything you
@@ -174,12 +179,14 @@ Centered is in pre-release, so how this works may still change. Today:
   it when you say yes. It stays in your instance and keeps working for
   you either way. If Centered takes it in, possibly changed, your
   assistant moves you onto Centered's version by itself, and your own
-  copy goes away with nothing of yours lost.
+  version is put away with nothing of yours lost. If you have changed
+  yours since you offered it, yours stays in use, as your own changed
+  copy of Centered's.
 - **When something of yours is taken in**, a change or a skill, you
   are thanked for it by your GitHub name, on the issue and in the
   notes of that release, and your assistant tells you once it is part
-  of Centered. That is so whether your words were kept or put another
-  way.
+  of Centered, if yours is still as you offered it. That is so whether
+  your words were kept or put another way.
 - **If you are comfortable with GitHub**, you can fork this
   repository, make your change and open a pull request yourself. Read
   [`docs/skills.md`](skills.md) first: every skill has to meet it.
@@ -190,8 +197,9 @@ Centered is in pre-release, so how this works may still change. Today:
   as a published kind. Every pull request is checked for files that belong
   only in a personal instance, and is refused while it holds any. One that
   a later commit takes out is still in the history, so a person looks at
-  it before anything is merged. You can run the same check yourself, before
-  you commit: `python3 scripts/check_personal_files.py`. Opening a pull
+  it before anything is merged. You can run the same check yourself, after
+  `git add` and before you commit: `python3 scripts/check_personal_files.py`.
+  It sees only the files git knows. Opening a pull
   request says you agree to the
   [contributor agreement](contributor-agreement.md), and the page you
   fill in reminds you of that.
@@ -208,7 +216,8 @@ whether it becomes part of Centered.
 Everything above still holds, and you are welcome. Read
 [`docs/skills.md`](skills.md) for names, versions, layout, scripts and
 test prompts, and [`docs/shared-skills.md`](shared-skills.md) if you are
-connecting a tool.
+connecting a tool. [How main is protected](protecting-main.md) lists the
+checks that run on a pull request, and how to run most of them first.
 
 ---
 
