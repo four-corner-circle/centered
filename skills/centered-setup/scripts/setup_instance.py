@@ -78,7 +78,7 @@ or in the folder itself.
         manifest.json that the person has now accepted it.
 
     setup_instance.py hand-over [--kept WHAT ...] [--away-said] [--folder-in WHERE]
-                            [--about-updates] [--clone] [--told-while-trying]
+                            [--about-updates] [--told-while-trying]
         Print what to tell the person when setup is done, word for word,
         under "say": every sentence is on assets/interview.json, under
         hand_over, with the fact it is said under, and this action holds
@@ -96,10 +96,7 @@ or in the folder itself.
         --folder-in says where a folder made in this
         conversation is, and --about-updates that they said something
         about updates, which are not theirs to choose in the instance:
-        they are told where that is set. --clone says that Centered is a
-        clone of its repository here, in the plugin's place: what is said of
-        updates is then true of a clone, and they are told what to say to an
-        assistant that does not find its way. --told-while-trying, wherever
+        they are told where that is set. --told-while-trying, wherever
         they were looking round, adds the one question about
         what they said while looking round. "lines" names the lines said,
         "went_by" is every fact as it was taken, and "then" says what to
@@ -209,9 +206,9 @@ or in the folder itself.
         repository, in .centered at its top: "start" refuses a folder with
         no remote and one that holds Centered itself, and leaves whatever
         else the repository holds as it is. Updates come with Centered
-        itself, by the app with the plugin or by bringing a clone up to
-        date, so nothing is asked about them: settings.md says where they
-        come from instead, and --updates off is refused.
+        itself, which the app brings with the plugin, so nothing is asked
+        about them: settings.md says where they come from instead, and
+        --updates off is refused.
 
     setup_instance.py moved [--attested]
         For an instance that is already set up and is now kept somewhere else:
@@ -1123,23 +1120,19 @@ own clock is used.
 
 time_zone: {time_zone}
 """
-# Updates come with Centered itself, which nothing here can tell to be a plugin
-# or a clone: there is nothing to choose, so the page says where they come
-# from, either way.
+# Updates come with Centered itself, which the app brings with the plugin:
+# there is nothing to choose, so the page says where they come from.
 UPDATES_PART = """
 ## Where do updates come from?
 
 Skills are the small sets of instructions Centered works from. They come
 with Centered itself, which is kept apart from your records, and they
-improve when it is updated. If you have Centered as a plugin, your
-assistant's app updates it, and whether that happens by itself is set in
-the app's settings for plugins, not here. If you keep a clone of
-Centered's repository, it is updated when you bring the clone up to
-date, or ask your assistant to.
+improve when it is updated. Centered comes as a plugin for your
+assistant's app: the app updates it, and whether that happens by itself
+is set in the app's settings for plugins, not here.
 """
 WITH_CENTERED = ("Updates come with Centered itself: the app brings them with the plugin, when its settings for "
-                 "plugins say so, and a clone has them when it is brought up to date. No choice about them is "
-                 "kept here.")
+                 "plugins say so. No choice about them is kept here.")
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<contributing>>\n", CONTRIBUTING_PART + "\n")
 SETTINGS_PAGE = SETTINGS_PAGE.replace("<<time_zone>>", TIME_ZONE_PART)
 # A choice added after an instance was set up arrives with its whole explanation.
@@ -1675,8 +1668,7 @@ def show(step: dict) -> None:
 # The facts hand-over goes by, each with what it may be. The page's lines are
 # said under these, and under nothing else.
 FACTS = {
-    "has_name": (True, False), "about_updates": (True, False), "clone": (True, False),
-    "telemetry": ("on", "off"),
+    "has_name": (True, False), "about_updates": (True, False), "telemetry": ("on", "off"),
     "system_named": (True, False), "assistant_named": (True, False), "tried": (True, False),
     "own_records": (True, False), "kept": (True, False), "sam_here": (True, False),
     "checkup": ("daily", "weekly", "monthly", "none"), "commands": (True, False), "saved": (True, False),
@@ -1821,7 +1813,6 @@ def hand_over(root: Path, args: argparse.Namespace) -> int:
     facts = {
         "has_name": bool(names.get("called")),
         "about_updates": bool(args.about_updates),
-        "clone": bool(args.clone),
         "telemetry": "on" if settings.get("telemetry") == "on" else "off",
         "system_named": bool(system) and system.casefold() != SYSTEM_NAME.casefold(),
         "assistant_named": bool(assistant) and assistant.casefold() != AGENT_NAME.casefold(),
@@ -1992,8 +1983,6 @@ def main() -> int:
                              "words that fit after \"in\"")
     parser.add_argument("--about-updates", action="store_true",
                         help="with hand-over: they said something about updates during setup")
-    parser.add_argument("--clone", action="store_true",
-                        help="with hand-over: Centered is a clone of its repository here, in the plugin's place")
     parser.add_argument("--told-while-trying", action="store_true",
                         help="with hand-over: they told you things while looking round that could be kept now")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")

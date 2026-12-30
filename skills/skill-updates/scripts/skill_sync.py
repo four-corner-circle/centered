@@ -41,10 +41,6 @@ Run by its path, from anywhere inside a set-up personal instance.
                                    write what such a copy changes to reports/drafts/
     skill_sync.py commands         write the commands that call each skill by its
                                    name again, from the list in manifest.json
-    skill_sync.py update --clone   Centered is a clone of its repository here, in
-                                   the plugin's place: note that once, so that the
-                                   core and method skills have commands too. Also
-                                   with "commands". --no-clone takes it back
 
 A plugin carries Centered's skills, manifest.json names it, and the instance
 holds only the person's own skills. The plugin's own catalog, in the skills
@@ -170,12 +166,9 @@ apps read .agents/skills/NAME/SKILL.md as a skill called NAME. Each says only
 which skill to read and follow, and says at its top that Centered wrote it.
 The app offers the plugin's own core and method skills by name, so
 only the interest and shared skills on the list have one, and the person's
-own skills. No app does that for a clone of Centered's repository, and
-nothing on disk tells a clone from a plugin: with --clone the script is told,
-and manifest.json notes it as "clone" under "plugin". From then on every
-published skill on the list has a command, wherever the instance is used from,
-so that two places never undo what the other wrote. Where an app offers a
-skill by the same name, both lead to the same skill. A skill of the person's own used in a published skill's place
+own skills. A list may still note "clone" under "plugin", from when a clone of
+Centered's repository could stand in the plugin's place: that note is neither
+read nor removed here. A skill of the person's own used in a published skill's place
 answers to that skill's name, where that one has a command. A preference has
 none, and nor has a skill of the person's own meant for the place of one of
 the five that are only ever used as published. A file at one of those paths
@@ -1139,13 +1132,6 @@ def plugins_page(name: str) -> Path:
     return again if again.is_file() and not page.is_file() else page
 
 
-def with_a_clone(manifest: dict) -> bool:
-    """Whether the instance is used with a clone of Centered's repository, from
-    any place: "clone" under "plugin" in manifest.json, as --clone noted it."""
-    plugin = manifest.get("plugin")
-    return isinstance(plugin, dict) and plugin.get("clone") is True
-
-
 def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
     """The skills that can be called by name in this instance: for each name, the
     skill whose SKILL.md is followed, whether it is one of the person's own,
@@ -1153,8 +1139,7 @@ def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
 
     The app lists the plugin's core and method skills already, so only the
     interest and shared skills on the list have a command, and the person's
-    own skills. Where the instance is used with a clone of Centered, which no
-    app lists skills from, every published skill on the list has one. A skill of theirs used in place of a published
+    own skills. A skill of theirs used in place of a published
     one is called by that one's name, when that one has a command here. A
     preference has none, and nor has a skill meant to stand in for one of the
     skills that are only ever used as published, which is never used. "found"
@@ -1174,9 +1159,9 @@ def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
             never_used.add(name)
         elif over and (over[0] not in standing_in or name == over[0] + COPY_ENDING):
             standing_in[over[0]] = name
-    wanted, clone = {}, with_a_clone(manifest)
+    wanted = {}
     for name, entry in sorted(entries.items()):
-        if entry.get("type") in WHEN_WANTED or clone and entry.get("type") in PUBLISHED_TYPES:
+        if entry.get("type") in WHEN_WANTED:
             wanted[name] = standing_in.get(name, name)
     for name in sorted(own):
         if name not in never_used and name not in wanted.values():
@@ -1189,17 +1174,13 @@ def commands_wanted(copy: Path, manifest: dict) -> dict[str, dict]:
         if len(about) > LONGEST_DESCRIPTION:
             about = about[: LONGEST_DESCRIPTION - 3].rsplit(" ", 1)[0] + "..."
         commands[name] = {"skill": skill, "own": skill in own, "about": about, "found": skill in own or page.is_file(),
-                          "clone": clone, "again": entries.get(skill, {}).get("type") in WHEN_WANTED}
+                          "again": entries.get(skill, {}).get("type") in WHEN_WANTED}
     return commands
 
 
 def leads_to(name: str, command: dict) -> str:
     """What a command asks for: the skill it leads to, read and followed."""
     skill = command["skill"]
-    if not command["own"] and command["clone"]:
-        return (f"Use Centered's `{name}` skill now. Read `skills/{skill}/SKILL.md` in Centered's folder, and follow "
-                "it. Where Centered is a clone, `git config --get centered.home` says where that folder is; "
-                "otherwise it is the plugin your app installed")
     if not command["own"]:
         return (f"Use Centered's `{name}` skill now. Read `skills/{skill}/SKILL.md` in Centered's plugin, which "
                 "carries Centered's skills, and follow it")
@@ -1383,12 +1364,7 @@ def main() -> int:
     parser.add_argument("--why", default="", help="offer: a sentence or two on what the change is for")
     parser.add_argument("--type", default="interest", choices=["core", "interest", "shared"],
                         help="offer, for a skill of the person's own: the kind it is offered as")
-    parser.add_argument("--clone", action=argparse.BooleanOptionalAction, default=None,
-                        help="update and commands: Centered is a clone of its repository here, in the plugin's place")
     args = parser.parse_args()
-    if args.clone is not None and args.action not in ("update", "commands"):
-        say("--clone and --no-clone go with update or commands.")
-        return 2
     if args.action in {"add", "remove", "copy", "drop"} and len(args.names) != 1:
         say(f"{args.action} takes exactly one skill name.")
         return 2
@@ -1416,16 +1392,7 @@ def main() -> int:
         return 1
     settings = read_settings(copy)
 
-    def note_clone() -> None:
-        """Note in the list whether Centered is a clone, where that was said and is news."""
-        if args.clone is not None and args.clone != with_a_clone(manifest):
-            manifest["plugin"].pop("clone", None)
-            if args.clone:
-                manifest["plugin"]["clone"] = True
-            write_json(copy / "manifest.json", manifest)
-
     if args.action == "commands":
-        note_clone()
         print(json.dumps({"commands": what_changed(write_commands(copy, manifest))}, indent=2, ensure_ascii=False))
         return 0
     today = today_there(settings)
@@ -2000,7 +1967,6 @@ def main() -> int:
         if older_here:
             pass  # the commands stay as the later one wrote them
         elif args.action == "update" and code in (0, 3):
-            note_clone()
             keep_commands()  # also where nothing else changed: an instance made before commands were written
         elif args.action == "check" and code in (0, 3):
             out_of_step = what_changed(write_commands(copy, manifest, change=False))

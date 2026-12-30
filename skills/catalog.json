@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.43.0",
+      "version": "0.44.0",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:2d84bcce7e8c7c7b97947d0eadb2afc694380e72bffb9afc4a599873b9a989d1"
+      "digest": "sha256:f8e187c029cad5ca3d227d334b3f2af6ab5bda00057e8466e27b267cff0f0059"
     },
     {
       "name": "circle",
@@ -282,13 +282,13 @@
     {
       "name": "obsidian",
       "type": "shared",
-      "version": "0.5.0",
-      "description": "Connects what a person writes to Obsidian, the app they write in: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it.",
+      "version": "0.5.1",
+      "description": "Connects what a person writes to Obsidian, the app they write in, whose own folder, .obsidian, is beside what they write: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it.",
       "enhances": [
         "writing"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:7d1509e1c83cbf014cd446ddb538a028d72691f2ceb838eabb762ceebd41041b"
+      "digest": "sha256:c3467ed10ccb323a2a641e968f85c51df3bbcfe990ca00a345e1c0ac2b3d6afe"
     },
     {
       "name": "open-threads",
@@ -396,13 +396,13 @@
     {
       "name": "quartz",
       "type": "shared",
-      "version": "0.1.2",
-      "description": "Connects the pieces a person publishes to Quartz, the tool that makes their site: the two settings that keep everything else off it, how a piece reaches it and comes back, and how its page is found. Use whenever they mention Quartz or a site made with it, ask to put a piece on that site or take it down, want a site for their writing and name Quartz, or ask why a piece is not there yet. How the site is set up, where it is hosted and how it looks are left to the people who make Quartz.",
+      "version": "0.1.3",
+      "description": "Connects the pieces a person publishes to Quartz, the tool that makes their site, whose settings, quartz.config.yaml, are in the repository with those pieces: the two settings that keep everything else off the site, how a piece reaches it and comes back, and how its page is found. Use whenever they mention Quartz or a site made with it, ask to put a piece on that site or take it down, want a site for their writing and name Quartz, or ask why a piece is not there yet. How the site is set up, where it is hosted and how it looks are left to the people who make Quartz.",
       "enhances": [
         "writing-publishing"
       ],
       "path": "skills/quartz",
-      "digest": "sha256:9a59084394ad482af2007de623edd4324194cc93f7cc94e06cc4fbf2112e5e6a"
+      "digest": "sha256:aeaba007e6792b9f63430b2f00354b80df6f7bf40a092c50514c3cd65c0424cd"
     },
     {
       "name": "retro-computing",
@@ -423,18 +423,18 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.6.7",
+      "version": "0.7.0",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:fc36cc34cc08e527e9e9153ae5707e504b6e8608bcd39e00ab2917cefc8dfd8b"
+      "digest": "sha256:f40c5ec89c3f71a9be08a0e20dae56989f158d226945f5963eab70f6a81e18c4"
     },
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.9.2",
+      "version": "0.10.0",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:bc66f34e0f1ed3487e85c93806daf82dad74c9d0d8c9a49d6d50e184a3c8ba84"
+      "digest": "sha256:5e169d70be3ab5ed5803a2ff97963f03ef7beb42692aca9d346e17b26cc59dc5"
     },
     {
       "name": "skill-toys",
@@ -447,10 +447,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.37.0",
+      "version": "0.38.0",
       "description": "Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.",
       "path": "skills/skill-updates",
-      "digest": "sha256:09efdfa85b595e83d207a3c6f9fafac39ac66656be5a5bc7fd20aba8320b2e36"
+      "digest": "sha256:7e127983c65377b07a6f36b2f61ef70109e31b3fd7c9c665d6c6a079e0bafb69"
     },
     {
       "name": "social-energy",
@@ -599,10 +599,10 @@
     {
       "name": "writing",
       "type": "interest",
-      "version": "0.2.3",
+      "version": "0.3.0",
       "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before.",
       "path": "skills/writing",
-      "digest": "sha256:c537a73a29877c920ecfeb969f2511bdd6848c7758e93a4c9d4a4350fe49129d"
+      "digest": "sha256:9de7764e07828630c16bd822cb750e8bc21a78f3770aa0b4fd93795d3f30b67c"
     },
     {
       "name": "writing-publishing",
@@ -630,7 +630,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:5bd4e08f6e5da7eec811dae75a18240a86c07c466065c90580cb4cc75bd873b3"
+      "digest": "sha256:8bf258ae18f1cc8aa78bd62e194a85d6cf2cb1851f478fbb6dc51f6c6b0de00c"
     },
     {
       "path": "CLAUDE.md",

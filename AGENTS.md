@@ -11,11 +11,10 @@ platform, and the few rules that hold in every conversation. It changes
 only by update. Everything else is in the skills, and so is every way
 the person wants something done: beside the skill that does it.
 
-This page and Centered's own skills are in Centered's folder, most
-often a plugin's, which the words handed over as the conversation began
-name. Where a skill says "the plugin", it means that folder, whether an
-app installed it or the person keeps a clone of Centered's repository
-there. An instance is one hidden folder, `.centered`, at the top of a private
+This page and Centered's own skills are in Centered's folder, the
+plugin's, which the words handed over as the conversation began name.
+Where a skill says "the plugin", it means that folder.
+An instance is one hidden folder, `.centered`, at the top of a private
 repository of the person's own, and it holds only what is theirs. Every
 file this page or a skill names in an instance, such as `records/`,
 `settings.md` or `manifest.json`, is named from the top of that folder.
