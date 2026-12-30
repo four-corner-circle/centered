@@ -8,7 +8,7 @@
 #
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["pyyaml>=6,<7"]
+# dependencies = ["pyyaml==6.0.3"]
 # ///
 """Build the skills catalog and index from each skill's own SKILL.md.
 
