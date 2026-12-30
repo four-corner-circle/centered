@@ -3,7 +3,7 @@ name: puzzles
 description: "An interest template that keeps the person's puzzles as one interest or several, such as crosswords and cubing: crosswords, jigsaws, twisty cubes, ciphers and logic puzzles, the ones they have or are working on, and what happens, a solve, a time when they want one kept, a jigsaw finished. Use whenever they mention a puzzle they did or are doing, a crossword, a jigsaw, a cube, a cipher or a puzzle book, or ask what they are working on or a time they kept."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -41,7 +41,7 @@ page with only its name, and is not counted among what they have.
 | `name` | What the person calls it. |
 | `kind` | `crossword`, `jigsaw`, `cube`, `cipher`, `logic` or their own word. |
 | `got` | When it came to them, and `until` when it left, if it did. |
-| `state` | `open`, `started`, `paused` or `done`. |
+| `state` | `open`, `started`, `paused` or `done`, and `retired` for one they say they are not going back to. |
 | `best` | A best time or result, only when they ask for one to be kept, as they give it. |
 
 Leave out any field they gave nothing for. The body holds the rest, only
@@ -65,8 +65,11 @@ only when they said it.
 
 Answers to a puzzle are never given unless they ask for one, and then
 only the one asked for. A time is kept only when they want it kept, and
-is never compared with anyone else's. A puzzle put down is `paused`, and
-that is fine.
+is never compared with anyone else's. A puzzle put down is still
+`paused`, however long it has been, and that is fine. It is `retired`
+only when they say they are not going back to it, and that is fine too.
+Nothing is called late or abandoned, and they are never asked whether
+they have given up.
 
 ## What it leaves out
 

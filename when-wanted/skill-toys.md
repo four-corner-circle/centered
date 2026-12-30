@@ -3,7 +3,7 @@ name: skill-toys
 description: "An interest template that keeps each of the person's skill toys as an interest of its own, yo-yo, kendama, juggling, poi, diabolo, spinning tops or whatever they practise with: the toys they have or want, the tricks they are learning or have landed, and what happens, a practice, a first landing, a meetup. Use whenever they mention a skill toy, a trick they are working on or landed, practising, or a meetup or contest, or ask what they are learning, what they have landed, or what toys they have."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -42,7 +42,7 @@ page with only its name, and is not counted among what they have.
 | `kind` | `toy` or `trick`. |
 | `got` | For a toy: when it came to them, and `until` when it left, if it did. |
 | `wanted` | For a toy: `true` for one they would like. |
-| `state` | For a trick: `open` for one they want to learn, `started` while they are learning it, `done` once they have landed it. Their own words for these are kept as `plain-text-records` says. |
+| `state` | For a trick: `open` for one they want to learn, `started` while they are learning it, `done` once they have landed it, `retired` when they say they are not going back to it. Their own words for these are kept as `plain-text-records` says. |
 | `landed` | For a trick: when they first landed it, if they say. |
 
 Leave out any field they gave nothing for. The body holds the rest, only

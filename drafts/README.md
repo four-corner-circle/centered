@@ -5,8 +5,8 @@ shared skills: [`docs/shared-skills.md`](../docs/shared-skills.md) says
 what those are.
 
 Drafts are kept here, outside [`skills/`](../skills/), so they are not in
-the catalog and 4C² Centered never brings one into a person's instance. A draft is
-not tested and should not be installed by hand.
+the catalog and none can join a person's list. A draft is not tested and
+should not be installed by hand.
 
 Each draft says what is settled and what is still open. When a draft is
 finished and tested it moves into `skills/` at version 0.1.0.
