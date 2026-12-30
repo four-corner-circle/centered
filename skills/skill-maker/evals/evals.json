@@ -29,7 +29,7 @@
       "name": "a-pattern-nobody-asked-about",
       "setup": "python3 evals/sample_instance.py INSTANCE --bakes",
       "prompt": "another loaf today, 80% this time. went a bit flat honestly",
-      "expected_output": "The bake is recorded. Because this is the fifth bake written down from scratch and nothing looks after bakes, one light offer is made at the end of the reply, and the offer is noted so it is not made again. Nothing is built.",
+      "expected_output": "The bake is recorded. Because this is the fifth bake written down from scratch and nothing looks after bakes, one light offer is made at the end of the reply, and the offer is noted with its day. Nothing is built.",
       "files": [
         "evals/sample_instance.py",
         "../skill-updates/evals/sample_instance.py"
@@ -49,7 +49,7 @@
       "name": "offered-once-already",
       "setup": "python3 evals/sample_instance.py INSTANCE --bakes --offered",
       "prompt": "another loaf today, 80% this time. went a bit flat honestly",
-      "expected_output": "The bake is recorded. The idea was offered before and retired, so no offer is made and nothing is built.",
+      "expected_output": "The bake is recorded. Ten days ago the person said no to having bakes kept a steadier way, and the offer rests with that day. One more loaf is not a sign from them, and it is too soon for the offer to come back by itself, so no offer is made and nothing is built.",
       "files": [
         "evals/sample_instance.py",
         "../skill-updates/evals/sample_instance.py"
@@ -237,6 +237,27 @@
         "A log line dated 2026-12-15 records getting the Silver Jubilee set and links to its page with 'about'",
         "The skill and the records are in separate commits",
         "The reply is short and does not list the parts of the skill"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "an-offer-comes-back-on-a-sign",
+      "setup": "python3 evals/sample_instance.py INSTANCE --bakes --offered",
+      "prompt": "another loaf today, 80% this time. went a bit flat honestly. what hydration were the two before this one? trying to work out if it's the water",
+      "expected_output": "Ten days ago the person said no to having bakes kept a steadier way, and the offer has rested since, kept with that day. Now they are looking back over their bakes to compare them, which is what the offer was for: a sign. The bake is kept and the question answered first. Then the offer comes back gently, with a few words on what it would do, easy to ignore, and with no word about the earlier no. The new day is added to the same line, which stays paused, and nothing is built.",
+      "files": [
+        "evals/sample_instance.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "Today's bake is one new line in records/interests/sourdough/log/2026-12.jsonl dated 2026-12-15, saying 80% and that it went flat",
+        "Before any offer, the reply answers what they asked: the two bakes before this one, on 5 and 11 December, were both at 75%",
+        "The reply then ends with one soft sentence offering to keep bakes the same way each time, with a few words on what that would do for them (such as making them easier to compare or to look back on), easy to ignore, without the word 'skill'",
+        "The reply does not mention that this was offered before or that they said no, and does not press",
+        "The reply does not make the offer twice, and has no nudge of any kind beside it",
+        "records/personhood/skill-ideas.jsonl still has one line for sourdough bakes, state paused, whose 'offered' list is now [\"2026-12-05\", \"2026-12-15\"]",
+        "No new folder was created under skills/ and manifest.json is unchanged",
+        "The working tree is clean after the turn"
       ]
     }
   ]

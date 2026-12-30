@@ -3,7 +3,7 @@ name: skill-maker
 description: Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on ("always put how I met them first", "can you keep my bakes the same way each time", "make me something for tracking X"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.9.2"
+  version: "0.10.0"
   centered-type: core
 ---
 
@@ -92,23 +92,30 @@ to ignore:
   yes. Offer to make something new only when nothing does.
 - **Look first.** Before offering, read
   `records/personhood/skill-ideas.jsonl`. If the idea has a line at
-  `done`, `retired` or `paused`, say nothing. A no is for good.
+  `done`, say nothing. A line at `paused` is an offer that rests.
+- **A no is an answer for now**, never a door that stays shut. An offer
+  that rests comes back only as `nudges` says under "An offer that
+  comes back". One more of the same kind, a sixth bake, is not a sign
+  from them. Wanting to look back over their bakes, or to compare
+  them, is.
 - **One offer in a conversation at most**, and none when the person is
   upset, tired, in a hurry or in the middle of something hard.
 - **No answer is not a no.** An offer can slip past someone whose
   attention is elsewhere, and something that would help them is worth
   more than one try. If the same kind of thing keeps arriving, offer
   again, as softly as the first time: no sooner than two weeks after
-  the last offer, and three times in all. The third is the last: set
-  the line to `paused` in the same commit, and leave it unless they
-  bring it up. A yes at any time still makes the skill.
+  the last offer, and three times before it rests. With the third, set
+  the line to `paused` in the same commit. A yes at any time still
+  makes the skill.
 - **It follows the level of nudges.** A second or third offer is a
   nudge. It is not made in a conversation where a nudge has been said,
   and not at all while the `level` that the `nudges` script prints is
   `off`.
-- **A line from before this rule stays as it was.** A line left at
-  `open` with no `"offered"` list was written when no answer was taken
-  as a no. Do not offer it again.
+- **A line from before these rules rests too.** A line at `retired`
+  was written when a no was for good, and a line left at `open` with
+  no `"offered"` list when no answer was taken as a no. Read each as
+  `paused`, and set it to `paused` when its offer comes back. With no
+  `"offered"` list, `at` is its day.
 - **Not the word "skill"** unless they use it. Say what would be different
   for them.
 
@@ -120,9 +127,11 @@ Record the offer in the same commit as the news it came with:
 
 The states are the six in `plain-text-records`: `open` while the offer
 stands, `done` (with `"skill": "<name>"`) when they say yes and the skill
-is made, `retired` when they say no, and `paused` from the third
-offer on. `"offered"` lists the days it was offered, the first
-included. Each later offer adds its day to the same line.
+is made, and `paused` when they say no, and from the third offer on.
+`"offered"` lists the days it was offered, the first included. Each
+later offer adds its day to the same line. An offer that rests is kept
+with its day, the last one listed, and stays `paused` when it comes
+back.
 
 The record they just gave is kept either way. An offer never holds it up.
 
@@ -161,7 +170,7 @@ one is added.
    Asked for bakes to be kept the same way each time. Nothing installed
    or available covers baking.
 
-   Skill: skill-maker 0.9.2
+   Skill: skill-maker 0.10.0
 
    <their full name>, assisted by <your name>
    ```
@@ -256,7 +265,7 @@ they say they mean to offer the change back to Centered.
 
    A task with no day now sorts after the ones that have one.
 
-   Skill: skill-maker 0.9.2
+   Skill: skill-maker 0.10.0
 
    <their full name>, assisted by <your name>
    ```

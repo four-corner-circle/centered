@@ -47,10 +47,11 @@ Only the tool's own makers are on it: a skill does not rest on what
 somebody else has built around the tool.
 
 When the makers' skills are not there, a shared skill may offer them, as
-`obsidian` does: once, in one question. The assistant adds them only on
-the person's yes, since a skill is a set of instructions followed with
-their records open. They are never copied into Centered, and never
-come with it unasked.
+`obsidian` does: in one question, whose answer it keeps with its day. A
+no is an answer for now. The assistant adds them only on the person's
+yes, since a skill is a set of instructions followed with their records
+open. They are never copied into Centered, and never come with it
+unasked.
 
 ## The records are the truth
 
