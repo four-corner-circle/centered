@@ -3,7 +3,7 @@ name: improvement-reports
 description: Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -42,7 +42,7 @@ When something in `reports/improvement/` changed, commit it by itself:
 ```
 reports: usage report for December 2026
 
-Skill: improvement-reports 0.4.1
+Skill: improvement-reports 0.5.0
 
 <their full name>, assisted by <your name>
 ```
@@ -123,6 +123,11 @@ changes, they change in the same commit.
 - **"Stop sending."** That is a setting: follow `centered-setup`. Then set
   every report still `ready` to `cancelled`. Reports already made stay in
   the instance; they are theirs.
+
+When the person asks where a report stands, they hear one of the six
+states in `plain-text-records`, in plain words or their own word for
+it. `ready` is started, since it is made and goes the next time; `sent`
+is done, since nothing answers a usage report; `cancelled` is retired.
 
 ## Gotchas
 

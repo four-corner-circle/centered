@@ -6,18 +6,16 @@ questions.
 
 | File | Where it lives | What it answers |
 |---|---|---|
-| `skills/catalog.json` | The published repository, `centered`, and so the plugin and every clone of it | Which skills does Centered publish, and at what version? |
+| `skills/catalog.json` | The published repository, `centered`, and so the plugin | Which skills does Centered publish, and at what version? |
 | `manifest.json` | A person's instance: the `.centered` folder of their own repository | Which skills are in use here, at what version, and where did each come from? |
 
 Every published skill, of every kind, is in the one catalog.
 
 A published skill is never in a person's instance. It is in Centered's
-folder: the plugin the assistant's app installed, the way we recommend,
-or a clone of Centered's repository. `manifest.json` lists the skills
-in use the same way for both. The list starts with the core and method
-skills, and others join it as they are wanted.
-[What a personal instance holds](personal-instance.md) says more about both
-ways.
+folder: the plugin the assistant's app installed. `manifest.json` lists
+the skills in use. The list starts with the core and method skills, and
+others join it as they are wanted.
+[What a personal instance holds](personal-instance.md) says more.
 
 Both files are built from the skills themselves. Each skill describes itself
 in its `SKILL.md`, and the files gather those descriptions in one place.
@@ -112,7 +110,7 @@ and of a skill published since it last looked.
 |---|---|
 | `manifest_version` | The version of this file format. |
 | `accepted` | The page of terms the person accepted, `page`, and the day they accepted it, `on`. An instance set up before acceptance was asked for has none until they accept. |
-| `plugin` | What carries the published skills: its `name`, its `version` when it gives one, and `source`, the repository it is published from. A clone of Centered's repository is named the same way, with no version. Where it is kept on a computer is not recorded: that differs from one computer to the next, and each script finds the others from its own folder. `since` is the day on which what it carries last changed, as an update saw it, and `reminded` the day the person was last told that updates may not be reaching their app. `clone` is `true` once the instance has been used with a clone, so that the core and method skills have commands too, and is left out otherwise. |
+| `plugin` | What carries the published skills: its `name`, its `version` when it gives one, and `source`, the repository it is published from. Where it is kept on a computer is not recorded: that differs from one computer to the next, and each script finds the others from its own folder. `since` is the day on which what it carries last changed, as an update saw it, and `reminded` the day the person was last told that updates may not be reaching their app. `clone` is `true` in an instance that was set up earlier with a clone of Centered's repository, and is left out otherwise. |
 | `skills` | One entry per skill in use, sorted by name. |
 | `name`, `type`, `version` | As in the catalog. |
 | `source` | The repository the skill comes from, or `local` for a user skill. |
@@ -189,9 +187,9 @@ instance is set up.
 
 The catalog these go by is the one in Centered's folder, never one
 fetched for the purpose. A newer version or a new skill arrives with
-the plugin or the clone, and the manifest is brought in step with what
-it carries. Nothing of Centered's is in the instance, so no skill or page
-is ever put back there.
+the plugin, and the manifest is brought in step with what it carries.
+Nothing of Centered's is in the instance, so no skill or page is ever
+put back there.
 
 A person's own standing instructions live in preferences beside the
 skills they are about, which are user skills and are never replaced.

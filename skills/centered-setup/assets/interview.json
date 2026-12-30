@@ -5,6 +5,7 @@
     "An assistant that cannot run the script reads this page and does the same by hand, as by_hand says."
   ],
   "by_hand": [
+    "Before you begin, read whether the repository holds Centered itself, which it does when skills/catalog.json is at its top. Where it does, say nothing from this page, ask nothing and write nothing: stop as step 1 of the skill says for Centered itself, whoever vouches for the place. A copy of Centered in a private repository of the person's own is neither a fork nor public, and still never holds an instance.",
     "Say the terms first, by themselves: say, then ways_in, or ways_in_when_trying while trying.md is at the top of the instance. Where the repository already holds other things, and nothing is being tried, say beside_other_things between the two. Until the person agrees in so many words, ask nothing and write nothing.",
     "Then ask the questions that are still open, in the order they have here, one in each message. Say what the question holds under say, as it is written, and wait for the reply.",
     "Before the first question, when nothing is settled yet, say opening. Before the first question that \"the usual for the rest\" would settle, when none of those is settled yet, say usual_hint. Each message ends with its question.",
