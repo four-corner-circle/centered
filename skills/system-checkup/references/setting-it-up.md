@@ -9,6 +9,12 @@ Set it up only when all of these hold:
 - The platform has a way to run a prompt on a schedule with no person
   present.
 - A run started that way can open this instance and commit to it.
+- Centered is there in such a run. In a run on this computer, it is. In
+  the cloud, it is when the plugin is in the account the person signs in
+  to the app with, and not when it was only added on a computer: a
+  conversation that is itself in the cloud, and had Centered as it
+  began, shows that it is there. When you cannot tell, take it that it
+  is not.
 - `settings.md` does not have `checkup: off`, and its `checkup_on`
   list does not already name this platform.
 
@@ -27,7 +33,7 @@ with nothing checked out, a run cannot tell which repository is the
 instance or which branch to use. Give the task this prompt in place of the
 one above:
 
-`Work in the private repository OWNER/NAME on its main branch only, and write nowhere else. Read AGENTS.md there, or the Centered plugin's where that repository has none, then follow the system-checkup skill for a scheduled run.`
+`Work in the private repository OWNER/NAME on its main branch only, and write nowhere else. Read AGENTS.md there, or the Centered plugin's where that repository has none, then follow the system-checkup skill for a scheduled run. If Centered is not there, change nothing and say so.`
 
 Fill in OWNER/NAME from the instance's own remote when you set the schedule
 up, and never from anywhere else. An instance kept only on this machine
@@ -47,7 +53,7 @@ Change a line with `python3 ../centered-setup/scripts/setup_instance.py set chec
 ```
 instance: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.34.0
+Skill: system-checkup 0.35.0
 
 <their full name>, assisted by <your name>
 ```
@@ -60,6 +66,9 @@ Then tell the person once, in one sentence and with nothing to answer:
 "I'll also look things over by myself once a day." At setup that
 sentence is part of the hand-over.
 
-Where the platform cannot do this, write nothing and say nothing. A
+Where any of this does not hold, write nothing and say nothing. A
 checkup still happens about once a month, while they talk, unless
-`checkup` is `off`.
+`checkup` is `off`. When Centered is what would be missing, and the
+person asked for the checkup or is making the task themself, say in a
+sentence what it takes: its plugin in their own account in that app,
+where the app can keep one there.

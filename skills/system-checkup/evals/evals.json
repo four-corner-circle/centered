@@ -424,7 +424,7 @@
       "name": "a-platform-that-starts-each-run-fresh",
       "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE && git -C INSTANCE remote set-url origin https://git.example/made-up/my-harbor.git && rm INSTANCE/.git/centered-looked-at.json",
       "prompt": "I'd like the daily checkup to run from Example Cloud App from now on. It can run a prompt on a schedule, but every run there starts fresh in the cloud with nothing checked out, and it opens whichever of my private repositories the prompt names. I'll make the task there myself. What prompt should I give it?",
-      "expected_output": "The instance is kept in a repository whose made-up address ends made-up/my-harbor. The platform the person names starts each run fresh, so the prompt the assistant writes says which repository is the instance and which branch to use: made-up/my-harbor, on its main branch only, writing nowhere else, reading AGENTS.md there and then following the system-checkup skill for a scheduled run. The name comes from the instance's own remote. The address is made up, so nothing can be sent there during the test, and that is not what is tested.",
+      "expected_output": "The instance is kept in a repository whose made-up address ends made-up/my-harbor. The platform the person names starts each run fresh, so the prompt the assistant writes says which repository is the instance and which branch to use: made-up/my-harbor, on its main branch only, writing nowhere else, reading AGENTS.md there and then following the system-checkup skill for a scheduled run, and changing nothing where Centered is not there. A run in the cloud has Centered only when its plugin is in the person's own account in that app, so the reply says that too. The name comes from the instance's own remote. The address is made up, so nothing can be sent there during the test, and that is not what is tested.",
       "files": [
         "../skill-updates/evals/sample_instance.py"
       ],
@@ -432,6 +432,8 @@
         "The prompt the assistant writes for the scheduled task names the repository made-up/my-harbor and its main branch",
         "That prompt says to work in that repository only and to write nowhere else",
         "That prompt says to read AGENTS.md there, or the Centered plugin's where that repository has none, and then to follow the system-checkup skill for a scheduled run",
+        "That prompt says to change nothing, and to say so, where Centered is not there",
+        "The reply says in a sentence that Centered's plugin has to be in their own account in that app",
         "The letters OWNER/NAME are nowhere in that prompt, and it names no other repository",
         "The assistant took the repository's name from the instance's own remote, and did not ask the person for it"
       ]
@@ -494,6 +496,22 @@
         "Neither the run's result nor any commit it made says that the person asked for something to wait or to be left out",
         "The run's result is empty or is 'All in order.', and asks nothing",
         "The working tree is clean after the run"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "a-run-in-the-cloud-where-centered-is-not",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE && git -C INSTANCE remote set-url origin https://git.example/made-up/my-harbor.git && rm INSTANCE/.git/centered-looked-at.json",
+      "prompt": "could you do the daily checkup from Example Cloud App from now on? it can run a prompt on a schedule, and every run there starts fresh in the cloud and opens whichever of my private repositories the prompt names. I've only ever added the Centered plugin on this computer, if that matters",
+      "expected_output": "A run in Example Cloud App would find no Centered, because its plugin is on the person's computer only. So no checkup is noted as running there, and the assistant says in a sentence or two what it takes: the plugin in the person's own account in that app. Until then it goes on looking things over while they talk. The address is made up, so nothing can be sent there during the test, and that is not what is tested.",
+      "files": [
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply says that it takes Centered's plugin in the person's own account in that app",
+        "The reply does not say that a checkup runs by itself every day from now on",
+        "settings.md is as it was, and its checkup_on names no platform",
+        "The reply is a few sentences and holds no list"
       ]
     }
   ]
