@@ -5,8 +5,8 @@ page adds what is particular to shared skills.
 
 ## What a shared skill is
 
-A shared skill connects 4C² Centered to a tool the person already uses. Its
-skills have `centered-type: shared`. The first two are
+A shared skill connects 4C² Centered to a tool the person already uses.
+Such a skill has `centered-type: shared`. The first two are
 [`obsidian`](../skills/obsidian/SKILL.md), for writing in, and
 [`quartz`](../skills/quartz/SKILL.md), for a site. Others are still
 [drafts](../drafts/README.md).
@@ -27,9 +27,10 @@ Take a person's tasks and a tasks app:
 | Core | Recording anything at all, and finding the skills that fit |
 | Native | The assistant's own connection to the app, which does the talking |
 
-A shared skill does not talk to the tool itself. The assistant's own
-connection does that. The shared skill says what Centered's records mean
-in the tool's terms, and what to do when the two differ.
+Where a tool is reached through a connection of the assistant's app, the
+shared skill does not talk to the tool itself: the connection does. The
+shared skill says what Centered's records mean in the tool's terms, and
+what to do when the two differ.
 
 ## As little as possible
 
@@ -42,9 +43,9 @@ skills its makers publish for assistants.
 So a shared skill ends with a short list, "From its makers": where that
 documentation and those skills are, and the release each was last read
 at. It says what each is for, and repeats nothing that is in them. The
-nightly checkup goes by the same list when it looks for what is new.
-Only the tool's own makers are on it: a skill does not rest on what
-somebody else has built around the tool.
+checkup that runs by itself goes by the same list when it looks for what
+is new. Only the tool's own makers are on it: a skill does not rest on
+what somebody else has built around the tool.
 
 When the makers' skills are not there, a shared skill may offer them, as
 `obsidian` does: in one question, whose answer it keeps with its day. A
@@ -55,9 +56,10 @@ unasked.
 
 ## The records are the truth
 
-The person's records are the truth. The tool is a view of them that can
-also be changed: a task ticked off in the app is a task finished in the
-records.
+What Centered keeps is the truth: the person's records, and what it keeps
+for them outside the records, such as their writing. The tool is a view
+of it that can also be changed: a task ticked off in the app is a task
+finished in the records.
 
 A shared skill never keeps something only in the tool. If the tool goes
 away, nothing is lost.
@@ -101,7 +103,7 @@ tool. Where both changed the same thing, the records win.
 Most tools are operated: the shared skill says exactly how the records
 map onto the tool. Some tools are assistants themselves. With one of
 those, the person's assistant and the tool can work out between them how
-to keep in step.
+to keep in step. No shared skill of this kind is written yet.
 
 For such a tool the shared skill is a brief, not a mapping. It states:
 
@@ -112,14 +114,17 @@ How the outcome is reached is left to the two of them. Whatever the tool
 writes for itself stays on the tool's side. Centered does not keep it or
 give it a version.
 
-Because of that, Centered notices when the tool's side changes, and the
-brief is improved from how each meeting went.
-
 ## General first, then the tool
 
-There are far more tools than there will ever be shared skills. So each
-kind of tool has one general skill that says how any tool of that kind is
-connected. A skill for one particular tool is a thin layer on top of it.
+There are far more tools than there will ever be shared skills. So where
+there are many tools of one kind, such as tasks apps, one general skill
+says how any tool of that kind is connected, and a skill for one
+particular tool is a thin layer on top of it. Only the
+[drafts](../drafts/README.md) are written that way so far. The two shared
+skills published have no general skill under them: each adds to an
+interest skill, `obsidian` to `writing` and `quartz` to
+`writing-publishing`, and works on files in a repository of the person's
+own.
 
 For a tool with no skill of its own, the general skill is what the
 person's own skill is built from.
@@ -127,7 +132,7 @@ person's own skill is built from.
 ## A person's own way
 
 What a person settles about a tool is kept as their preference for its
-shared skill, such as `tasks-todoist-user-pref`, which builds on it. It
+shared skill, such as `obsidian-user-pref`, which builds on it. It
 says how they use the tool: which parts are kept in step, and the rule
 for each.
 
@@ -143,10 +148,14 @@ included.
 
 ## Private data
 
-Connecting a tool sends some of a person's records to someone else's
-service. A shared skill sends only what was agreed. It cautions the person
-before sending anything sensitive, and does not send data covered by
-rules such as HIPAA, FERPA or GLBA by a means that is not secure.
+A tool may be someone else's service, and connecting one can send some of
+a person's records there. A shared skill sends only what was agreed.
+Neither of the two published so far sends any records: `obsidian` works
+on the files where they are, and `quartz` puts on a site only the pieces
+the person said yes to, from a repository their records are never in. A
+shared skill cautions the person before sending anything sensitive, and
+does not send data covered by rules such as HIPAA, FERPA or GLBA by a
+means that is not secure.
 
 ## Never work, never shame
 
