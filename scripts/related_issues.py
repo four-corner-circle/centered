@@ -126,8 +126,8 @@ NUMBER = re.compile(r"(?<![\w/&#])#(\d+)\b")
 ADDRESS = "(?:github\\.com/{repo}/(?:issues|pull)/|(?<![\\w/.-]){repo}#)(\\d+)"
 SAME = "This may be about the same thing as {others}, so {they} are best read together."
 HOW = ("*A program noticed this, from the skills and files the issues name and the words of their titles. "
-       "It cannot read meaning, so it may be wrong. Nobody needs to do anything: a person at Four-Corner "
-       "Circle reads every issue.*")
+       "It cannot read meaning, so it may be wrong. Nobody needs to do anything: a person at 4C² "
+       "reads every issue.*")
 
 
 def fold(word: str) -> str:
