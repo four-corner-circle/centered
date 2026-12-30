@@ -3,7 +3,7 @@ name: native-skill-discovery
 description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   centered-type: core
 ---
 
@@ -96,7 +96,7 @@ Commit the note by itself:
 ```
 native: a calendar connector appeared
 
-Skill: native-skill-discovery 0.3.0
+Skill: native-skill-discovery 0.3.1
 
 <their full name>, assisted by <your name>
 ```
@@ -152,7 +152,7 @@ otherwise left alone until the person does something that needs it.
 The people who make a tool keep adding to it: a skill for assistants, a
 connector, a setting. Any of them may have come to do what a skill here
 was written for, and then theirs is the one to use. The checkup that runs
-by itself each night looks for this.
+by itself looks for this.
 
 1. **Where to look.** A skill that works with a tool ends with a list,
    "From its makers". Take the list of each shared skill the person uses,
