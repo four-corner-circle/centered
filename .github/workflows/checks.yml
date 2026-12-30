@@ -19,6 +19,11 @@
 # them, every made-up instance the skills' tests begin with is built, to
 # see that it still can be, and the checkup looks it over.
 #
+# The machine that runs all this brings a new Python, and a person's own
+# computer may have an older one. So the programs an instance runs, the
+# skills' own and the plugin's hooks, are started and checked once more
+# on the oldest Python the README names.
+#
 # While a pull request is a draft, the catalog only has to build: the
 # version and the catalog are settled last, so that two pull requests do
 # not collide on them. Once it is marked ready, the catalog must match.
@@ -145,3 +150,56 @@ jobs:
           echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
       - name: Every made-up instance a test begins with can be made
         run: python3 scripts/check_test_prompts.py --github
+
+  oldest:
+    name: The programs run on the oldest Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OLDEST: "3.9"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the oldest Python the README names
+        run: |
+          if ! grep --quiet "Python $OLDEST or later" README.md; then
+            echo "::error file=README.md::The README no longer names Python $OLDEST as the oldest. Give this job the one it names."
+            exit 1
+          fi
+          # GitHub's own builds of a Python this old stop at an earlier Ubuntu, so uv fetches it.
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install --quiet uv==0.11.32
+          "$RUNNER_TEMP/tools/bin/uv" venv --quiet --python "$OLDEST" "$RUNNER_TEMP/oldest"
+          # uv, as the builders need it, and the newest PyYAML this Python can have, for the check that reads the catalog's rules.
+          "$RUNNER_TEMP/tools/bin/uv" pip install --quiet --python "$RUNNER_TEMP/oldest/bin/python" uv==0.11.32 PyYAML==6.0.3
+          # From the next step on, python3 is this one: for each check, and for whatever a check starts by that name.
+          echo "$RUNNER_TEMP/oldest/bin" >> "$GITHUB_PATH"
+      - name: Every program of a skill, and each hook, starts on it
+        run: |
+          python3 --version
+          test "$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')" = "$OLDEST"
+          failed=0
+          for program in skills/*/scripts/*.py hooks/*.py; do
+            if ! python3 "$program" --help > /dev/null; then
+              echo "::error file=$program::It does not start on Python $OLDEST."
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: The plugin's hooks do what they should
+        run: python3 scripts/check_hooks.py --github
+      - name: An instance's commands call each of its skills by name
+        run: python3 scripts/check_commands.py --github
+      - name: An instance is handed what each version it missed asks of it
+        run: python3 scripts/check_moves.py --github
+      - name: Setup asks one thing at a time, and settles nothing for the person
+        run: python3 scripts/check_interview.py --github
+      - name: An instance's history begins on its main branch, and every place sends there
+        run: python3 scripts/check_main_branch.py --github
+      - name: A usage report goes only where the person said yes, and holds only what its page shows
+        run: python3 scripts/check_usage.py --github
+      # The job above builds every made-up instance. Here, the ones the checkup's own tests begin
+      # with, a fault of each kind among them, so that the checkup reads each on this Python too.
+      - name: The checkup looks over the made-up instances its own tests begin with
+        run: python3 scripts/check_test_prompts.py system-checkup --github
