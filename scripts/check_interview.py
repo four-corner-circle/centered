@@ -210,8 +210,6 @@ CHOSEN = {
                  "could stop working at any point. I can put it in a private repository on GitHub whenever you like.",
     "updates_with_the_plugin": "Centered's updates come with the plugin, so whether they arrive by themselves is "
                                "set in your app's settings for plugins.",
-    "updates_with_a_clone": "Centered's updates come when your clone of it is brought up to date.",
-    "updates_i_can_bring": "I can do that whenever you ask.",
 }
 CHOSEN_CHOICES = ["nothing sent back"]
 # Lines that say one thing in more than one way: how many of each may be said at once, at least and at most.
@@ -222,9 +220,7 @@ FAMILIES = {
     ("records_kept",): (0, 1),
     ("just_talk", "just_talk_other_name", "kept"): (1, 1),
     ("checkup_daily", "checkup_weekly", "checkup_monthly"): (0, 1),
-    ("updates_with_the_plugin", "updates_with_a_clone"): (0, 1),
-    ("updates_i_can_bring",): (0, 1),
-    ("read_agents",): (0, 1),
+    ("updates_with_the_plugin",): (0, 1),
     ("no_commands",): (0, 1),
     ("not_saved", "not_saved_by_hand"): (0, 1),
     ("away_here", "away_elsewhere", "away_here_by_hand", "away_elsewhere_by_hand"): (0, 1),
@@ -303,8 +299,7 @@ def check_hand_over(page: dict, setup) -> None:
         if places - set(part["fill"]):
             fault(f"hand_over, {label}: the page does not say how to fill {sorted(places - set(part['fill']))}")
         words = set(re.findall(r"[a-z]+", said.lower()))
-        # A person who keeps a clone of Centered made it themselves, and knows it by that name.
-        if "!" in said or words & set(GITS_WORDS) - ({"clone"} if label == "updates_with_a_clone" else set()) or "us" "er" in words:
+        if "!" in said or words & set(GITS_WORDS) or "us" "er" in words:
             fault(f"hand_over, {label}: it holds an exclamation mark, one of git's words, or a word for the person "
                   "that Centered never says")
         if line in lines and said[-1] not in ".?":
@@ -317,9 +312,8 @@ def check_hand_over(page: dict, setup) -> None:
             fault(f"hand_over, {name}: the sentence the skill chose is not on the page word for word")
     updates = " ".join((TOP / "skills" / "skill-updates" / "SKILL.md").read_text(encoding="utf-8")
                        .replace("\n> ", " ").split())
-    if CHOSEN["updates_with_the_plugin"] not in updates \
-            or f"{CHOSEN['updates_with_a_clone']} {CHOSEN['updates_i_can_bring']}" not in updates:
-        fault("hand_over: what is said of updates, beside a plugin or a clone, is not what skill-updates has for it")
+    if CHOSEN["updates_with_the_plugin"] not in updates:
+        fault("hand_over: what is said of updates is not what skill-updates has for it")
     if [each["say"] for each in part["choices"] if each["say"] in CHOSEN_CHOICES] != CHOSEN_CHOICES:
         fault("hand_over: the choices do not hold \"nothing sent back\"")
     last = [line for line in lines if line["say"].endswith("?")]
@@ -620,9 +614,10 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
            [*opening, "just_talk", *away, "folder_new"], {"{folder_in}": "your Documents folder"})
     expect("where they said something about updates", ["--about-updates"],
            [*opening, "just_talk", "updates_with_the_plugin", *away, *found])
-    expect("with a clone in the plugin's place", [*how, "--clone"], [*plainly, "read_agents"])
-    expect("with a clone, where they said something about updates", [*how, "--clone", "--about-updates"],
-           [*opening, "just_talk", "updates_with_a_clone", "updates_i_can_bring", *away, *found, "read_agents"])
+    # The option that said a clone of Centered stands in the plugin's place is no longer taken.
+    code, step, said = run(script, made, "hand-over", *how, "--clone")
+    if code != 2 or step or "--clone" not in said:
+        fault(f"{shape}, the hand-over, given --clone: it was taken, or something was printed ({code} {said[:120]})")
     refused("a new folder's place named from the person's side", "--folder-in", "my Documents folder")
     refused("a new folder's place that is not a few plain words", "--folder-in", "the \"work\" drive")
     # An option that belongs to another action is refused by its name, and never passed over without a word.

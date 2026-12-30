@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.43.0"
+  version: "0.44.0"
   centered-type: core
 ---
 
@@ -18,9 +18,8 @@ A person's instance holds only their own files: their records, their
 settings, `manifest.json` and any skills of their own. All of it is in
 one hidden folder, `.centered`, at the top of a private repository of
 theirs, and every file this page names in an instance is in that folder.
-Centered's skills stay where Centered is, in the plugin or in a clone
-of its repository. Whatever else the repository holds is the person's
-own, and is left as it is.
+Centered's skills stay where Centered is, in the plugin. Whatever else
+the repository holds is the person's own, and is left as it is.
 
 Until setup is finished, write no records: nothing private goes into a
 place that has not been checked. The invented sample records, in
@@ -233,10 +232,9 @@ hurry, and not to save a question. "I agree" answers none of them.
   question is a reason to put this off.
 - **Updates are not a question.** They come with Centered itself: the
   app brings them with the plugin, when its settings for the plugin
-  say, and a clone is brought up to date by the person. Nothing in the
-  instance can hold them back or let them in. If they say anything
-  about updates during setup, a choice or a question, step 5 tells
-  them where that is set.
+  say. Nothing in the instance can hold them back or let them in. If
+  they say anything about updates during setup, a choice or a question,
+  step 5 tells them where that is set.
 - **Where the repository holds other things**, the first message says
   so. If they then say that other people work in it, or that it is a
   project's, stop, and read
@@ -287,8 +285,7 @@ and writes in it:
 - `settings.md`: the four names, their time zone when it was plain,
   and the person's choices, each under the question it answers, in
   plain words they can read and change. It says where updates come
-  from, in place of a choice about them, with the plugin and with a
-  clone.
+  from, in place of a choice about them.
 - Their own record in people (`to_me: [myself]`), if they gave a name.
 - `.gitignore`: a few lines for git, so that it saves every record, and
   what is in `catalogs/`, `outbox/`, `reports/` and `set-aside/`, whatever
@@ -330,7 +327,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.43.0
+Skill: centered-setup 0.44.0
 
 <their full name>, assisted by <your name>
 ```
@@ -435,9 +432,6 @@ know:
   where it is in a few words from your side that fit after "in".
 - `--about-updates`: they said something about updates during setup, a
   choice or a question. It then tells them how updates come.
-- `--clone`: Centered is a clone of its repository here, in the plugin's
-  place. What is said of updates then fits, and they are told what to
-  say to an assistant that does not find its way.
 - `--kept "Maya's birthday"`: something the person has already told you
   to keep. Keep it first, as `everyday-capture` says, then name it in a
   few words from your side that fit after "I've got": their "my mum's

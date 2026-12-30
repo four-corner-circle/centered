@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.37.0"
+  version: "0.38.0"
   centered-type: core
 ---
 
@@ -13,9 +13,7 @@ Skills get better over time, and new ones are published. A plugin carries
 Centered's skills, and the person's app brings its updates: the instance holds
 only the person's own files. This skill keeps the instance in step with what
 the plugin carries, quietly, so that keeping Centered current is never a
-job. Where the person keeps a clone of Centered's repository in the
-plugin's place, all of it holds for the clone, but for one thing: no app
-brings its updates, so the person does, or asks you to.
+job.
 
 All of the work is done by one script:
 
@@ -61,10 +59,6 @@ say first; do not make them wait for housekeeping.
 python3 scripts/skill_sync.py update
 ```
 
-With a clone in the plugin's place, run it as `update --clone`. No app
-lists the skills of a clone, so the instance then holds a command for each
-core and method skill as well, such as `/centered:circle`.
-
 It notes in `manifest.json` what the plugin carries now, so that every
 `Skill:` line stays true, and keeps the person's own copies in step.
 Read the JSON it prints.
@@ -102,7 +96,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.37.0
+Skill: skill-updates 0.38.0
 
 <their full name>, assisted by <your name>
 ```
@@ -156,7 +150,6 @@ moment as above, how to have it done by itself in the app you are in:
   > app. Turning on updates for it in this app's plugin settings fixes
   > that for good.
 
-With a clone in the plugin's place, offer instead to bring it up to date.
 If you can update the plugin yourself in this app, offer that too, and do
 it only on their yes. Then note that they were told, so that it does not
 come up again for a good while, and commit it as `skills: a word about
@@ -226,9 +219,13 @@ answer from it in a sentence or two: it is up to date, and the one thing
 they would notice, if there is one. The newest the app has brought is
 what there is.
 
-With a clone in the plugin's place, "update Centered" is yours to do
-when they ask: run `git pull` in Centered's folder, change nothing else
-there, and then run the routine check, which notes what arrived.
+Where `manifest.json` still has `"clone": true` under `"plugin"`, the
+instance was set up with a clone of Centered's repository in the plugin's
+place, and Centered is no longer made for that: while this app has not
+installed the plugin, offer it again when the person asks about updates,
+or when something does not work for want of it, in the words of
+[references/moves/0.38.0.md](references/moves/0.38.0.md). A no is an
+answer for now.
 
 To look without changing anything, at any time:
 
@@ -340,11 +337,6 @@ nothing.
 
 > Centered's updates come with the plugin, so whether they arrive by
 > themselves is set in your app's settings for plugins.
-
-With a clone in the plugin's place, say this instead:
-
-> Centered's updates come when your clone of it is brought up to date.
-> I can do that whenever you ask.
 
 ## Removing a skill
 
