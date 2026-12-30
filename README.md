@@ -217,6 +217,33 @@ does not, begin with "Read AGENTS.md".
 [The terms](docs/at-your-own-risk.md#which-assistant-and-which-device)
 say what this means for you.
 
+### What it runs, and what it sends
+
+Centered is skills, which your assistant reads, and small programs in
+Python, which it runs to keep your records. Where your app runs a
+plugin's hooks, two of the programs run by themselves:
+
+- **As a conversation begins,** one brings your instance up to date with
+  its repository, sends on what was saved and had not gone yet, and
+  tells your assistant where things are.
+- **Before each command your assistant runs,** one refuses the few that
+  would undo what keeps your instance private.
+
+What is sent, in short:
+
+- **Your records** go to your own private repository, as each change is
+  made.
+- **A usage report,** numbers on which skills were used, goes to us once
+  a month, and only if you say yes. Nothing from your records is in it.
+- **A fault, an idea or a skill** goes to this public repository, only
+  when you say to send it.
+- **What you ask for,** such as a message to someone, goes where you
+  say, by your app's own tools.
+
+Centered needs no key, and no account but yours on GitHub.
+[The privacy policy](docs/privacy.md) has the whole list, and
+[What a usage report looks like](docs/usage-report.md) shows one.
+
 ### Later
 
 - **Change your mind** about any of your answers by saying so.
