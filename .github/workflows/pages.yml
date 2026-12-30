@@ -7,9 +7,10 @@
 #
 # Builds the GitHub Pages site from docs/, whose index.md is the front page, and
 # LICENSE.md on every push to main, and publishes it. See scripts/build_pages.py.
-# The HTML is built here each time and never committed. It reads only
-# this repository's own pages from main. It does nothing while the
-# repository is private, since Pages is switched on when it goes public.
+# The HTML is built here each time and never committed. It reads this
+# repository's own pages from main, and fetches the site's typefaces. It
+# does nothing while the repository is private, since Pages is switched
+# on when it goes public.
 
 name: Pages
 

@@ -63,8 +63,9 @@ jobs:
              fork if it has nothing else in it. A fork of a public
              repository is public, and removing a file in a later commit
              does not remove it from the history.
-          3. If something private was public even briefly, tell us in the
-             pull request and we will help you have it removed for good.
+          3. If something private was public even briefly, tell us
+             privately, as SECURITY.md says, and we will help you have it
+             removed for good. Say where it is, and do not repeat it here.
 
           Your own Centered belongs in a private repository of your own
           on GitHub, never in this one, a clone of it or a fork.
