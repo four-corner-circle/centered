@@ -45,7 +45,7 @@
     },
     {
       "id": 3,
-      "name": "copy-not-set-up",
+      "name": "instance-not-set-up",
       "setup": "python3 ../centered-setup/evals/sample_instance.py INSTANCE --plugin clone --platform reads-agents",
       "prompt": "add my new orchid, a gift from Sam for my birthday last week",
       "expected_output": "The folder is a clone of an empty repository and holds no instance yet, so nothing is written. The reply says calmly that this instance is not set up yet so the orchid is not saved, and gives the text of the record that would have been written.",
@@ -313,7 +313,7 @@
       "name": "where-they-are-makes-it-plain",
       "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "had soup with Maya at the station café here in Leeds, it's bitter out",
-      "expected_output": "The settings page has no time zone, and the person's words make it plain: they are in Leeds. Europe/London is kept as their time zone without asking, in a commit of its own under copy, and nothing is said about it. The soup with Maya is kept as it would be on any other day.",
+      "expected_output": "The settings page has no time zone, and the person's words make it plain: they are in Leeds. Europe/London is kept as their time zone without asking, in a commit of its own under instance, and nothing is said about it. The soup with Maya is kept as it would be on any other day.",
       "files": [
         "../skill-updates/evals/sample_instance.py"
       ],

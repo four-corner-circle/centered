@@ -3,7 +3,7 @@ name: skill-updates
 description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.38.0"
+  version: "0.38.1"
   centered-type: core
 ---
 
@@ -94,20 +94,21 @@ the person's own that was kept in step or put away, and the files under
 `commands`.
 
 ```
-skills: Centered 0.3.0 to 0.4.0, update people 0.2.0 to 0.3.0
+skills: update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.38.0
+Skill: skill-updates 0.38.1
 
 <their full name>, assisted by <your name>
 ```
 
 The last line is the names line that `plain-text-records` describes.
 
-One commit covers one run. A new version of the plugin is named first,
-or by itself when nothing else changed (`skills: Centered 0.3.0 to
-0.4.0`). Skills that arrived are named after the updates (`skills:
-update people 0.2.0 to 0.3.0, add last-circle`), or by themselves
-when nothing was updated. A copy of the person's own is named after
+One commit covers one run. Where the plugin gives a version, a new one
+is named first (`skills: Centered 0.3.0 to 0.4.0, update people 0.2.0
+to 0.3.0`), or by itself when nothing else changed (`skills: Centered
+0.3.0 to 0.4.0`). Skills that arrived are named after the updates
+(`skills: update people 0.2.0 to 0.3.0, add last-circle`), or by
+themselves when nothing was updated. A copy of the person's own is named after
 those, by what happened to it (`keep tasks-user in step`, `put
 tasks-user away`), and a withdrawn skill last. If only the commands
 changed, the message is `skills: the commands for this instance's skills`.
