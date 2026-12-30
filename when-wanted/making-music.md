@@ -3,7 +3,7 @@ name: making-music
 description: "An interest template that keeps each kind of music the person makes as an interest of its own, an instrument, singing, a band or choir they are in, writing songs, producing tracks or whatever they play: the instruments they have or want, the pieces and songs they are learning or writing, and what happens, a practice, a lesson, a rehearsal, a gig, a song finished. Use whenever they mention playing, singing, practising, a lesson, a rehearsal, a gig or performance, an instrument they got or want, or a piece or song they are learning or writing, or ask what they are learning, what they can play, or what is coming up. Music they listen to is kept by `music`."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -43,7 +43,7 @@ with only its name, and is not counted among what they have.
 | `kind` | `instrument` or `piece`, or their own word for it. |
 | `got` | For an instrument: when it came to them, and `until` when it left, if it did. |
 | `wanted` | For an instrument: `true` for one they would like. |
-| `state` | For a piece: `open` for one they want to learn or write, `started` while they are working on it, `paused` when they have put it down, `done` once they can play it or have finished it. Their own words for these are kept as `plain-text-records` says. |
+| `state` | For a piece: `open` for one they want to learn or write, `started` while they are working on it, `paused` when they have put it down, `done` once they can play it or have finished it, `retired` when they say they are not going back to it. Their own words for these are kept as `plain-text-records` says. |
 | `by` | For a piece: who it is by, only if they said. `me` when it is their own. |
 
 Leave out any field they gave nothing for. The body holds the rest, only

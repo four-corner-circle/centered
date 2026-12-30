@@ -51,10 +51,10 @@
     {
       "name": "building-sets",
       "type": "interest",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's building sets and models as one interest or several, such as brick sets and model kits: the brick sets, kits and builds they have, want or have in progress, and what happens with them, a build started or finished, a missing piece, a set taken apart. Use whenever they mention a building set, construction bricks, a model kit or a build, or ask what they have, what is half built or what is missing.",
       "path": "skills/building-sets",
-      "digest": "sha256:66f73ee24f5f30e6057711098bc140870cdfa28379726fadec9697e53131ee84"
+      "digest": "sha256:1e3a66ad727f7c2a8df4b5e61415ec6b3ddb9518b1a0c74e2b41d9e54c555c47"
     },
     {
       "name": "centered-setup",
@@ -83,10 +83,10 @@
     {
       "name": "crafts",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps each of the person's crafts as an interest of its own, knitting, crochet, sewing, woodworking, pottery, painting or whatever they make: the projects, the materials and tools they have, and what happens, a start, a finished piece, a gift given. Use whenever they mention making something by hand, a project, a pattern or plan, materials or tools for a craft, or ask what they are making, what they have to make it with, or who a piece is for.",
       "path": "skills/crafts",
-      "digest": "sha256:4d5b633a4edeca1088cb4661da7bd204a9bdc427dfcbbfe3eb7813181345d692"
+      "digest": "sha256:18e70f5d0384de123ae9e29b3a7d349b2196d488be09fdfae192d06cee1bbfb4"
     },
     {
       "name": "dice",
@@ -118,10 +118,10 @@
     {
       "name": "fandoms",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps each of the person's fandoms as an interest of its own: the stories, worlds and series they love, the characters and lore they care about, fan works they read or make, and what happens, a convention, a theory, a new chapter of their own. Use whenever they mention a fandom, a world or series they are into, a favourite character, fan fiction or fan art, cosplay, or a convention, or ask what they were working on or what is coming up.",
       "path": "skills/fandoms",
-      "digest": "sha256:3dbdfbc956fffcaf6ed3cb80e14dec0b838de7ecd80adc68b6e465e2ca72bf84"
+      "digest": "sha256:9e22ad2c6f472e08a7ed2c8333ca2f6328fa0e885a682ea2976bd31dfe4f67b0"
     },
     {
       "name": "first-circle",
@@ -234,10 +234,10 @@
     {
       "name": "making-music",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps each kind of music the person makes as an interest of its own, an instrument, singing, a band or choir they are in, writing songs, producing tracks or whatever they play: the instruments they have or want, the pieces and songs they are learning or writing, and what happens, a practice, a lesson, a rehearsal, a gig, a song finished. Use whenever they mention playing, singing, practising, a lesson, a rehearsal, a gig or performance, an instrument they got or want, or a piece or song they are learning or writing, or ask what they are learning, what they can play, or what is coming up. Music they listen to is kept by `music`.",
       "path": "skills/making-music",
-      "digest": "sha256:45b068a1c514136e5c3d14b0e221fd199113a98a47be03d4fbc1e67683fc9b80"
+      "digest": "sha256:9d1ebd0c339d58b3a3ee586b8bfd645288fbd985b5b3e7463e70603291aebc15"
     },
     {
       "name": "maps",
@@ -388,10 +388,10 @@
     {
       "name": "puzzles",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's puzzles as one interest or several, such as crosswords and cubing: crosswords, jigsaws, twisty cubes, ciphers and logic puzzles, the ones they have or are working on, and what happens, a solve, a time when they want one kept, a jigsaw finished. Use whenever they mention a puzzle they did or are doing, a crossword, a jigsaw, a cube, a cipher or a puzzle book, or ask what they are working on or a time they kept.",
       "path": "skills/puzzles",
-      "digest": "sha256:d7721e9f0f73efee77bd21cee9b9f3f4c2f6cb16672dd5a097f218cfb1e1f89e"
+      "digest": "sha256:9f6d826690ad4cba41d533c87efd85b9fc16d3606bd4c8a28857feb4b706b8d0"
     },
     {
       "name": "quartz",
@@ -407,10 +407,10 @@
     {
       "name": "retro-computing",
       "type": "interest",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's retro computing as one interest or several, such as home computers and old consoles: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing.",
       "path": "skills/retro-computing",
-      "digest": "sha256:b5b94dbb7e30a5473f6e830b082eca76fb6c15a41c1b1cb84d7224d2a4e4a8ea"
+      "digest": "sha256:ad6f8e443b21eecd7f5718a5e3e5cbda22d082b9fa63f31cb867659382279778"
     },
     {
       "name": "shared-moments",
@@ -439,10 +439,10 @@
     {
       "name": "skill-toys",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps each of the person's skill toys as an interest of its own, yo-yo, kendama, juggling, poi, diabolo, spinning tops or whatever they practise with: the toys they have or want, the tricks they are learning or have landed, and what happens, a practice, a first landing, a meetup. Use whenever they mention a skill toy, a trick they are working on or landed, practising, or a meetup or contest, or ask what they are learning, what they have landed, or what toys they have.",
       "path": "skills/skill-toys",
-      "digest": "sha256:eaff07400ca06e84b93cfc741db745c656865a9ddf84c5735a5a3068d536ba80"
+      "digest": "sha256:1056cc957cfc9926793bd70ea338f02e31095f3ad80fff251ad4f3c7bdf3fd10"
     },
     {
       "name": "skill-updates",
@@ -518,10 +518,10 @@
     {
       "name": "tabletop-rpgs",
       "type": "interest",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's tabletop role-playing games as one interest or several, such as thursday game and solo game: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up.",
       "path": "skills/tabletop-rpgs",
-      "digest": "sha256:0d64220494d9247555513e696116805ec2de2b1d68bbe6accd9d49dbf431d50a"
+      "digest": "sha256:96cc1b01ff54f8b993b7ad195c15b8297191eeabf077d674a0727acb49693226"
     },
     {
       "name": "task-rhythms",
@@ -583,10 +583,10 @@
     {
       "name": "video-games",
       "type": "interest",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's video games as one interest or several, such as speedrunning and farming games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next.",
       "path": "skills/video-games",
-      "digest": "sha256:97bc4c6a8dc80b834ff979a34b30fc8ff6f17f6fc16cfe625a2c17deb44b20cf"
+      "digest": "sha256:cc89a3dee4efe880199f95fea43e043d66e7101ae50162dfff055cd4c742ef2d"
     },
     {
       "name": "weather",
@@ -599,10 +599,10 @@
     {
       "name": "writing",
       "type": "interest",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before.",
       "path": "skills/writing",
-      "digest": "sha256:9de7764e07828630c16bd822cb750e8bc21a78f3770aa0b4fd93795d3f30b67c"
+      "digest": "sha256:27182f240463f2299fcea1003451a08cf2e4bab06408600f03289e2550f35625"
     },
     {
       "name": "writing-publishing",
