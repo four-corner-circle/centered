@@ -431,10 +431,10 @@
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.9.2",
+      "version": "0.10.0",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:bc66f34e0f1ed3487e85c93806daf82dad74c9d0d8c9a49d6d50e184a3c8ba84"
+      "digest": "sha256:5e169d70be3ab5ed5803a2ff97963f03ef7beb42692aca9d346e17b26cc59dc5"
     },
     {
       "name": "skill-toys",
@@ -599,10 +599,10 @@
     {
       "name": "writing",
       "type": "interest",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before.",
       "path": "skills/writing",
-      "digest": "sha256:c537a73a29877c920ecfeb969f2511bdd6848c7758e93a4c9d4a4350fe49129d"
+      "digest": "sha256:fee93a1cec2fa8e65a3307fc88071dc4d342fe665c847b22ce5af68bb7c2cef1"
     },
     {
       "name": "writing-publishing",

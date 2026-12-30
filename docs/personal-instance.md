@@ -170,7 +170,10 @@ gives the count and nothing else.
 
 `records/personhood/questions/` holds the few things only the person can
 settle, such as which of two recorded dates is right. A checkup keeps them
-there and asks one, once, when its subject comes up.
+there and asks one, once, when its subject comes up. A question that
+offers the person something, such as a tool their app could add, rests
+after a no, or no answer, and may come back as the `nudges` skill says,
+while a question about a slip in the records is asked at most one time.
 
 `records/personhood/nudges/` holds a small record for each thing that
 was helping the person and has gone quiet, and for each thing they
