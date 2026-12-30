@@ -80,7 +80,8 @@ yes, so that you can decide. The one below is invented.
    are added to the totals of that month, and the report itself is gone.
    One that could not be added up is gone after 30 days all the same. Only
    the totals are kept: how many instances have a skill, how often it was
-   used, and where it fell short.
+   used, and where it fell short. We may show a total in public, but never
+   one that comes from fewer than ten instances.
 
 Our website is served for us by Cloudflare, which sees the internet
 address each report comes from, as it does with any visit to a website.

@@ -1,6 +1,6 @@
 ## What this changes
 
-<!-- A sentence or two: what it changes, and why. -->
+<!-- A sentence or two: what it changes, and why. If it changes what Centered keeps, or what can leave an instance, say so here, for the notes of the release. -->
 
 ## For the record
 
