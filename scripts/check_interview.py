@@ -113,7 +113,11 @@ is gone, one of the person's own among them. An answer that someone typed with
 a capital or behind a dash is taken for what it is, and what else stood on the
 line stays, on one of its own. A sentence that only begins like an answer is
 left as it is. A yes to sending something with words behind it is none, and
-none is put back where the person has written something else.
+none is put back where the person has written something else. A name that was
+taken off the page on a website, or changed there, goes from the person's own
+record too, also where the page was saved there more than once, or was looked
+at in between; one that only the record ever had stays, and so does everything
+where the history does not tell what a skill last saved.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -1212,6 +1216,111 @@ def typed_by_hand(script: Path, folder: Path) -> None:
               "words kept once")
 
 
+def on_a_website(script: Path, base: Path, page: dict) -> None:
+    """Their name changed on the website the instance is kept on, in a commit
+    that no skill made: what the check of the page says of it, and what their
+    own record has then."""
+    made = {}
+    for kind, words in (("named", answered(page)), ("nameless", [
+            "--accepted", "--skipped", "full_name", "called", "--system-name", "Harbor", "--usual", "rest"])):
+        made[kind] = beside(base, f"website-{kind}")
+        code, _, said = run(script, made[kind], "start", "--attested", *words)
+        if code != 0:
+            fault(f"a page changed on a website: a made-up instance could not be set up ({code} {said[:160]})")
+            return
+    people = Path(C, "records", "personhood", "people")
+
+    def saved(folder: Path, typed: dict[str, str]) -> None:
+        """The page saved on the website, with these lines typed there."""
+        text = (folder / C / "settings.md").read_text(encoding="utf-8")
+        for name, value in typed.items():
+            text = re.sub(rf"(?m)^{name}:.*$", f"{name}: {value}".rstrip(), text)
+        (folder / C / "settings.md").write_text(text, encoding="utf-8")
+        git(folder, "commit", "-q", "--no-verify", "-am", "Update settings.md")
+
+    none, sam, whole = {"full_name": "", "called": ""}, {"full_name": "Sam Hale"}, GIVEN["full_name"]
+    # What was saved there, one commit after the other, the name on their own record before, where it is not the
+    # page's, and then what is said to have changed, and the name on their record.
+    for at, (shape, kind, commits, by_hand, changed, name) in enumerate((
+            ("both names taken off", "named", [none], None, none, ""),
+            ("both names taken off, one after the other", "named", [{"full_name": ""}, {"called": ""}], None, none, ""),
+            ("another name, and then none", "named", [sam, none], None, none, ""),
+            ("the full name taken off", "named", [{"full_name": ""}], None, {"full_name": ""}, "Rowan"),
+            ("another name", "named", [sam], None, sam, "Sam Hale"),
+            ("a name taken off and put back", "named", [none, {"full_name": whole, "called": "Rowan"}], None, {}, whole),
+            ("both taken off, and another name on the record", "named", [none], "R. H. Vale", none, "R. H. Vale"),
+            ("no name touched", "nameless", [{"nudges": "light"}], "R. H. Vale", {}, "R. H. Vale"),
+            ("a history too short to tell", "named", [none], None, {}, whole))):
+        shape = f"a page changed on a website, {shape}"
+        folder = base / f"website-{at}"
+        shutil.copytree(made[kind], folder)
+        mine = folder / people / "rowan-hale.md"
+        if by_hand:
+            mine.parent.mkdir(parents=True, exist_ok=True)
+            mine.write_text(f"---\nname: {by_hand}\nto_me: [myself]\n---\n\n# {by_hand}\n", encoding="utf-8")
+            git(folder, "add", "-A")
+            git(folder, "commit", "-q", "--no-verify", "-m", "people: my name\n\nSkill: people 1.9.0")
+        for typed in commits:
+            saved(folder, typed)
+        if "too short" in shape:
+            whole_one, folder = folder, base / "website-short"
+            git(base, "clone", "-q", "--depth", "1", whole_one.as_uri(), str(folder))
+            mine = folder / people / "rowan-hale.md"
+        was = mine.read_text(encoding="utf-8")
+        _, said, _ = run(script, folder, "settings")
+        held = mine.read_text(encoding="utf-8")
+        found = re.findall(r"(?m)^(?:name:|#) (.*)$", held)
+        if said.get("changed") != changed or found != [name] * 2 * bool(name) or "to_me: [myself]" not in held \
+                or said.get("record") != (None if held == was else (people / mine.name).relative_to(C).as_posix()):
+            fault(f"{shape}: {said.get('changed')} is said to have changed, their own record, said to be "
+                  f"{said.get('record')}, has the name {found}")
+        if changed == none and whole in git(folder, "config", "--local", "--get", "user.name"):
+            fault(f"{shape}: what is saved from here on is still signed with it")
+        _, again, _ = run(script, folder, "settings")
+        if again.get("changed") != {} or "record" in again or mine.read_text(encoding="utf-8") != held:
+            fault(f"{shape}: looked at a second time, there is something left to do: {again}")
+
+    # The page looked at here in between: what is held against it is that page, and not the one a skill saved before it.
+    for shape, typed, by_hand, then, changed, name in (
+            ("another name looked at, and the first one back", sam, None, {"full_name": whole}, {"full_name": whole},
+             whole),
+            ("no name looked at, one put on the record after, and no name touched", none, whole, {"nudges": "light"},
+             {}, whole)):
+        folder = base / f"website-between-{len(changed)}"
+        shutil.copytree(made["named"], folder)
+        mine = folder / people / "rowan-hale.md"
+        saved(folder, typed)
+        run(script, folder, "settings")
+        if by_hand:
+            mine.write_text(mine.read_text(encoding="utf-8").replace("---\n", f"---\nname: {by_hand}\n", 1),
+                            encoding="utf-8")
+        git(folder, "commit", "-q", "--no-verify", "-am", "people: their own record\n\nSkill: people 1.9.0")
+        saved(folder, then)
+        _, said, _ = run(script, folder, "settings")
+        found = re.findall(r"(?m)^name: (.*)$", mine.read_text(encoding="utf-8"))
+        if said.get("changed") != changed or found != [name]:
+            fault(f"a page changed on a website, {shape}: {said.get('changed')} is said to have changed, their own "
+                  f"record has the name {found}")
+
+    # The check before a commit is as good, where nobody looked before it, also in a second working folder of the
+    # repository, where git tells it which repository it is in.
+    for name in ("website-at-commit", "website-second-folder"):
+        folder = base / name
+        if "second" in name:
+            git(made["named"], "worktree", "add", "-q", "-b", "session/two", str(folder))
+        else:
+            shutil.copytree(made["named"], folder)
+        saved(folder, none)
+        hook = base / f"{name}-hooks" / "pre-commit"
+        hook.parent.mkdir()
+        hook.write_text(f"#!/bin/sh\nexec {shlex.quote(sys.executable)} {shlex.quote(str(script))} settings --at-commit "
+                        f"--copy {C}\n", encoding="utf-8")
+        hook.chmod(0o755)
+        git(folder, "-c", f"core.hooksPath={hook.parent}", "commit", "-q", "--allow-empty", "-m", "A commit")
+        if whole in (folder / people / "rowan-hale.md").read_text(encoding="utf-8"):
+            fault(f"a page changed on a website, looked at only before a commit ({name}): the name is still on their record")
+
+
 def check_samples(script: Path, tried: Path, setup) -> None:
     """The samples are dated from the day a try began, and stay so when it is asked for again."""
     def records(root: Path) -> dict[str, str]:
@@ -1281,6 +1390,7 @@ def main() -> int:
             opened(script, used, page, setup)
             older_words(script, used)
             typed_by_hand(script, used)
+            on_a_website(script, Path(base), page)
             places(script, Path(base), page, setup)
     for text in faults:
         print(f"::error::{text}" if args.github else text)

@@ -248,9 +248,9 @@ change the word after the colon.
 ```
 ## May a short summary go back to the people who make 4C² Centered?
 
-It says which skills were used and where one fell short, so they can be
-improved. It never holds your records, names or words, and you keep a
-copy of anything sent.
+It says which parts of 4C² Centered were used and which didn't work
+well, so they can be improved. It never holds your records, names or
+words, and you keep a copy of anything sent.
 See https://centered.fourcornercircle.com/docs/usage-report.html for an
 example.
 
