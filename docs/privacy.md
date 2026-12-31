@@ -7,7 +7,7 @@ Centered, which comes as a plugin for your assistant's app: its skills
 and scripts, and this website.
 
 "We" and "us" mean Four-Corner Circle (4C²), who make Centered. "You" means
-the person using an instance of it. This version is dated 30 December 2026.
+the person using an instance of it. This version is dated 31 December 2026.
 Centered is in pre-release, and so is this page: like
 [the terms](at-your-own-risk.md), it has not yet been reviewed by a
 lawyer.
@@ -52,9 +52,12 @@ transcript of your conversations, only what is worth keeping from them.
 Everything is stored in a private repository of your own, but for the
 few things named further down this page.
 
-- **Some of it is hidden.** Your records, and the rest of what makes
-  Centered work for you, are in one folder there, `.centered`, which
-  most lists of files leave out.
+- **Some of it is hidden.** Your records, and nearly all the rest of
+  what makes Centered work for you, are in one folder there,
+  `.centered`, which most lists of files leave out. Two more hidden
+  folders may come beside it, `.claude` and `.agents`, with the commands
+  that call a skill by its name, your own skills included, each with a
+  line on what that skill is for.
 - **Some of it can be seen.** What you will want to open yourself, such
   as your writing, is kept beside that folder, in plain sight.
 
@@ -62,8 +65,8 @@ Hidden means out of your way, and no more than that: whoever can open
 the repository can open all of it.
 
 Your assistant works in that repository wherever you use it, and keeps
-it in step with its home on GitHub, which is where Centered is made and
-tested to be kept. Centered itself is kept apart from your repository,
+it in step with its home on GitHub, where Centered is made and tested to
+keep it. Centered itself is kept apart from your repository,
 and nothing of yours is kept with it. When your instance is set up, your
 assistant checks that the place is private, and Centered tries to stop
 your records going anywhere public. It cannot guarantee that, and
@@ -110,7 +113,10 @@ anything you sent us or published.
 - **Not us.** We cannot see your instance. Centered has no account with us,
   no advertising and no tracking, and it counts how it is used only if you
   say yes to usage reports. We have nothing from your instance but what
-  you send us or say may be sent, and we never sell anything of yours.
+  you send us or say may be sent, and we never sell anything about you.
+  What you send us for Centered, such as a skill of yours, may be part
+  of what we offer commercially, as
+  [the terms](at-your-own-risk.md#what-you-send-to-us) say.
 
 ## Your assistant's own memory
 
@@ -196,9 +202,9 @@ three are done with whatever tools your app has.
    tells you. For a public place, such as a forum, it leaves out
    everything from your records, and posts only once you have seen the
    words and said yes. Health, school, money and identity records never
-   go by an unsafe way, as said below. What you ask it to put into
-   another app that you have connected goes there too, and that app
-   keeps it under its own terms.
+   go by an unsafe way, as said below, whatever you answer. What you ask
+   it to put into another app that you have connected goes there too, and
+   that app keeps it under its own terms.
 7. **To a calendar of yours, if you ask.** Where your app can write to
    your calendar service, your days as Centered keeps them can be
    shown there, on a calendar of their own. Your assistant asks once
@@ -228,8 +234,11 @@ looks something up, and wherever you ask it to send something.
 - **Make your records public.** Where your assistant's app runs the
   plugin's privacy guard, the guard refuses four things, whoever asks:
   making a repository public, sending your instance to Centered's own
-  repository, putting anything in a gist, and switching off what keeps
-  your instance private. It reads only the plain forms of the commands
+  repository, putting anything in a gist (a page on GitHub that anyone
+  with its link can read), and switching off what keeps your instance
+  private. It also holds back what your assistant would save straight to
+  a repository for your writing, so that the check named above sees it
+  first. It reads only the plain forms of the commands
   your assistant runs, so it cannot catch every one, and it sees
   nothing that you do yourself. The skills, which the guard only backs
   up, are what keep your instance private.

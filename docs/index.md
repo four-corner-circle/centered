@@ -73,7 +73,7 @@ Then there are three steps:
 3. **Say "Set me up."**
 
 Your assistant welcomes you and tells you what you are accepting, and
-nothing is set up unless you say "I agree". Then it asks five short
+nothing is set up unless you agree. Then it asks five short
 things, one at a time, such as what to call you and what to call it. You
 can change every answer later, just by saying so. Last comes the private
 place for your records. Your assistant makes it, or gives you a link
