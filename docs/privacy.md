@@ -2,27 +2,29 @@
 
 4C² Centered keeps track of your life for you, in plain-text files, in an
 instance that is yours. This page says what it keeps, where it keeps it, who
-can see it, and every way anything can leave your instance. It covers
+can see it, and every way 4C² Centered sends anything. It covers
 4C² Centered, which comes as a plugin for your assistant's app: its skills
 and scripts, and this website.
 
 "We" and "us" mean Four-Corner Circle (4C²), who make 4C² Centered. "You"
-means the person using an instance of it. This version is dated 31
-December 2026. 4C² Centered is in pre-release, and so is this page: like
+means the person using an instance of it. This version is dated 1
+January 2027. 4C² Centered is in pre-release, and so is this page: like
 [the terms](at-your-own-risk.md), it has not yet been reviewed by a
 lawyer.
 
-The short version: **what you tell 4C² Centered stays in your own
-instance. We cannot see it, and nothing is sent to us unless you say so.**
-What you say to your assistant is also handled by the company that
-provides it, under that company's own privacy policy.
+The short version: **what you tell 4C² Centered is kept in your own
+instance. We have no access to it, and nothing from it is sent to us
+unless you say so.** What you say to your assistant, and what it reads in
+your records, is also handled by the company that provides it, under that
+company's own privacy policy.
 
 ## What 4C² Centered keeps
 
-- **What is worth keeping from what you tell your assistant:** your
-  tasks, plans and projects, the people in your life, your interests,
-  what you write, how your days go, and how you like 4C² Centered to
-  work for you.
+- **What is worth keeping from what you tell your assistant,** such as
+  your tasks, plans and projects, the people in your life and how to
+  reach them, your health, what you eat, where you go, what you say of
+  school, work or money, your interests, what you write, how your days
+  go, and how you like 4C² Centered to work for you.
 - **Your answers when your instance was set up,** such as what to call you
   and your assistant, in `settings.md` and `manifest.json`.
 - **What your assistant works out for itself,** such as its own reading
@@ -89,14 +91,16 @@ not clear the history, even when asked, since that could lose the rest:
 clearing it is yours to do.
 
 Deleting your repository, where it is kept and in each place you used
-it from, removes what 4C² Centered kept in it. Deleting only the
-`.centered` folder leaves your records in the repository's history. We
-hold none of it, so there is nothing for us to delete.
+it from, removes what 4C² Centered kept in it, though GitHub or your app
+may hold on to it for a time. Deleting only the `.centered` folder leaves
+your records in the repository's history. We hold none of it, so there is
+nothing for us to delete.
 
-What was put somewhere else is not removed by that: a reminder you
-asked for, or the daily checkup, in your assistant's app; your days on
-a calendar, if you asked for that; a repository for your writing; and
-anything you sent us or published.
+What was put somewhere else is not removed by that: your chats, a
+reminder you asked for, or the daily checkup, in your assistant's app;
+your days on a calendar, if you asked for that; a repository for your
+writing; and anything you sent or published.
+[Stopping, and leaving](leaving.md) goes through it step by step.
 
 ## Who can see it
 
@@ -113,13 +117,14 @@ anything you sent us or published.
   Read the one that applies to you.
 - **Whoever hosts your repository.** GitHub keeps it under its own
   terms, as said above.
-- **Not us.** We cannot see your instance. 4C² Centered has no account with
-  us, no advertising and no tracking, and it counts how it is used only if
-  you say yes to usage reports. We have nothing from your instance but what
-  you send us or say may be sent, and we never sell anything about you.
-  What you send us for 4C² Centered, such as a skill of yours, may be part
-  of what we offer commercially, as
-  [the terms](at-your-own-risk.md#what-you-send-to-us) say.
+- **Not us.** We have no access to your instance, unless you yourself let
+  one of us into your repository. 4C² Centered has no account with us, no
+  advertising and no tracking, and it counts how it is used only if you
+  say yes to usage reports. We have nothing from your instance but what
+  you send us or say may be sent, and we never sell what we hold about
+  you, for money or for anything else. A change, a skill or words that
+  you offer for 4C² Centered may be part of what we offer commercially,
+  as [the terms](at-your-own-risk.md#what-you-send-to-us) say.
 
 ## Your assistant's own memory
 
@@ -144,8 +149,10 @@ time after you delete them.
 
 Your assistant reads your instance as it works, as said above, and its
 app keeps the two things named there. Apart from that, these are the
-ways anything goes anywhere, and each says where it goes. The last
-three are done with whatever tools your app has.
+ways 4C² Centered sends anything, and each says where it goes. The last
+three are done with whatever tools your app has. Much of this page rests
+on your assistant doing what 4C² Centered's skills say. It is an AI, and
+now and then it can get something wrong.
 
 1. **To your own repository.** When your instance is kept on GitHub, each
    change is saved to your private repository as it is made, and your
@@ -163,11 +170,12 @@ three are done with whatever tools your app has.
 2. **Updates coming in.** Your assistant's app updates the plugin. To
    keep a skill you changed for yourself in step, 4C² Centered may also
    fetch its own history from its public repository. None of this sends
-   anything about you. GitHub sees the request, as it does any download.
-   Where the skills you use work with a tool, such as a notes app, the
-   daily checkup also reads what that tool's makers say is new, on their
-   own public pages, in the same way: it sends nothing about you, and
-   those pages see the request.
+   anything from your records. GitHub sees the request, and the internet
+   address it comes from, as it does with any download. Where the skills
+   you use work with a tool, such as a notes app, the daily checkup also
+   reads what that tool's makers say is new, on their own public pages,
+   in the same way: it sends nothing from your records, and those pages
+   see the request and where it comes from.
 3. **What you choose to send us:** a fault, an idea, a comment on one
    you sent before, a change to a skill or a skill of your own. Your
    assistant writes it for strangers to read, checks it for anything
@@ -178,25 +186,32 @@ three are done with whatever tools your app has.
    under your GitHub account's name, where anyone can read it, as
    [the terms](at-your-own-risk.md#what-you-send-to-us) say.
 4. **Usage reports, if you agree.** When your instance is set up,
-   4C² Centered asks whether a short, anonymous summary of how it is used
-   may go back to us. The answer is "off" unless you say otherwise, also
-   when you take the usual answers without hearing the question. If you
-   say yes, one goes once a month to our own website,
-   fourcornercircle.com, and a copy of each stays in your instance.
+   4C² Centered asks whether a short summary of how it is used, with no
+   name on it, may go back to us. The answer is "off" unless you say
+   otherwise, also when you take the usual answers without hearing the
+   question. If you say yes, one goes once a month, without a word to
+   you each time, to our own website, fourcornercircle.com, and a copy of
+   each stays in your instance.
    [What a usage report looks like](usage-report.md) shows all that one
    may hold, and what it never holds: nothing from your records, no
-   names, and nothing that says whose it is. We add its numbers to the
-   totals of that month and then delete it, usually within a day and
-   always within 30 days. While a report waits, it is kept for us by
-   Cloudflare, which serves our website and sees the internet address
-   a report comes from, as it does with any visit. We do not look at
-   that address, and keep nothing about it.
+   names, and nothing that says whose it is. Which of our skills are in
+   it can still tell something about you, such as that you keep track of
+   your health. We add its numbers to the totals of that month and then
+   delete it, usually within a day and always within 30 days. While a
+   report waits, it is kept for us by Cloudflare, which serves our
+   website and sees the internet address a report comes from, as it does
+   with any visit. We do not look at that address, and keep nothing
+   about it. What Cloudflare notes in logs of its own is outside our
+   reach. The job that adds a report up runs on a machine at GitHub,
+   which is thrown away afterwards.
 5. **To a repository for your writing, if you ask for one.** The words of
    your pieces can be kept apart from your records, in a repository of
-   your own. Only those words go there, and a check with every change
-   keeps your records out. Your assistant writes there only while it is
-   private, unless you asked for it to be public. A piece you say is to be
-   published goes on from there to your own site.
+   your own. Only those words go there, and with each change a short
+   note, your name, and any email address your changes carry. A check each
+   time holds back what it finds from your records, though it can miss
+   what is said in other words. Your assistant writes there only while it
+   is private, unless you asked for it to be public. A piece you say is to
+   be published goes on from there to your own site.
 6. **What you ask your assistant to send, post or show to someone.**
    When you say "email Maya the plan for Saturday", it sends that and
    no more, by whatever your app can send with, under that service's
@@ -204,22 +219,24 @@ three are done with whatever tools your app has.
    anything marked sensitive, where you live or will be, a password, a
    key, an account or identity number, or anything about a child, your
    assistant asks you once whether it stays in, or leaves it out and
-   tells you. For a public place, such as a forum, it leaves out
-   everything from your records, and posts only once you have seen the
-   words and said yes. Health, school, money and identity records never
-   go by an unsafe way, as said below, whatever you answer. What you ask
-   it to put into another app that you have connected goes there too, and
-   that app keeps it under its own terms.
+   tells you. For a public place, such as a forum, it leaves out what it
+   finds from your records, and posts only once you have seen the words
+   and said yes. It can miss something, so do read them. Health, school,
+   money and identity records never go by an unsafe way, as said below,
+   whatever you answer. What you ask it to put into another app that you
+   have connected goes there too, and that app keeps it under its own
+   terms.
 7. **To a calendar of yours, if you ask.** Where your app can write to
    your calendar service, your days as 4C² Centered keeps them can be
    shown there, on a calendar of their own. Your assistant asks once
    before it starts, because that service then holds where you have
    been and where you will be. From then on it keeps that calendar in
-   step as your records change. A plan goes on by its name. What your
-   records say about health, school, money and identity stays off it,
-   and so does anything marked sensitive or told to you in confidence.
-   When you turn it off, what is already there stays until you ask for
-   it to go.
+   step as your records change, wherever your app can reach it. Where it
+   cannot, the calendar may be behind for a while. A plan goes on by its
+   name, so one called "Dentist" says so there. What else your records
+   say about health, school, money and identity stays off it, and so does
+   anything marked sensitive or told to you in confidence. When you turn
+   it off, what is already there stays until you ask for it to go.
 8. **What your assistant looks up,** such as a forecast or a score when
    you ask for one, or a public fact about someone when it matters to
    what you are doing. The question goes to whatever your app searches
@@ -260,7 +277,11 @@ looks something up, and wherever you ask it to send something.
 ## Who 4C² Centered is for
 
 4C² Centered is meant for adults deciding for themselves. It is not
-meant for anyone under 18.
+meant for anyone under 18, and a child does not use it. An adult may
+keep things about a child, or about somebody they look after, in their
+own records, though not in a professional role, and is responsible for
+those records, as [the terms](at-your-own-risk.md#who-it-is-for) say.
+Nobody is asked for a birth date to check their age.
 
 ## This website
 
@@ -279,10 +300,11 @@ Cloudflare serves for us. This page covers it only for usage reports.
 - **Totals from usage reports,** such as how many instances have a skill
   and how often it was used, kept in a private repository of ours on
   GitHub. No report is kept as it came: its numbers are added to the
-  totals of its month, and it is deleted, as said above. When only one
-  instance sends a report for a month, that month's totals are its
-  numbers. We may show a total in public, but never one that comes from
-  fewer than ten instances.
+  totals of its month, and it is deleted, as said above. When a report is
+  the only one of its month, or comes alone on a day, the totals and
+  their history still show its numbers. We do not show these totals in
+  public. Should that change one day, this page says so first, and says
+  what keeps anybody from being recognised in them.
 - **What you post to 4C² Centered's repository,** such as an issue, a
   comment or a pull request. It is public, under your GitHub account's
   name.
