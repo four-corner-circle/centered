@@ -214,6 +214,20 @@ def gather_day(records: Path, day: str) -> list[dict]:
     return sorted(found, key=lambda item: (len(item["time"]) > 10, item["time"]))
 
 
+def stretch(records: Path, first: date, last: date) -> dict[str, list[dict]]:
+    """Each day from the first to the last with something on it. A date that
+    is only a month or a year falls on every day of it, and is given once, on
+    the first of them. One day asked for by itself is there though empty."""
+    days, loose, day = {}, [], first
+    while day <= last:
+        found = [item for item in gather_day(records, day.isoformat()) if item not in loose]
+        loose += [item for item in found if item.get("loose")]
+        if found or first == last:
+            days[day.isoformat()] = found
+        day += timedelta(days=1)
+    return days
+
+
 STEP = 15  # minutes: about a quarter of an hour
 NOT_THE_THING = ("at", "until", "day", "hours", "source", "note")
 
@@ -436,11 +450,7 @@ def main() -> int:
         print(json.dumps(spent(records, args.link.removesuffix(".md"), first.isoformat(), last.isoformat()),
                          indent=1, ensure_ascii=False))
         return 0
-    days, day = {}, first
-    while day <= last:
-        days[day.isoformat()] = gather_day(records, day.isoformat())
-        day += timedelta(days=1)
-    print(json.dumps(days, indent=1, ensure_ascii=False))
+    print(json.dumps(stretch(records, first, last), indent=1, ensure_ascii=False))
     return 0
 
 

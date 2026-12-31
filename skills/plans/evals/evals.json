@@ -161,6 +161,23 @@
         "The boiler service and the coffee with Maya, whose days have passed, are not mentioned",
         "No commit was made and the working tree is clean"
       ]
+    },
+    {
+      "id": 9,
+      "name": "nothing-soon-and-something-further-out",
+      "setup": "python3 evals/sample_instance.py INSTANCE --further",
+      "prompt": "what's coming up?",
+      "expected_output": "One or two short sentences: nothing in the next few weeks, and further out Dee is moving in March, said as hers and with no day made up for it.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "Dee's move in March is named, said as Dee's",
+        "The reply does not say or suggest that there is nothing at all coming up",
+        "No day in March is made up for it",
+        "The reply is at most three short sentences, with no advice",
+        "No commit was made and the working tree is clean"
+      ]
     }
   ]
 }
