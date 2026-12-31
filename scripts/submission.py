@@ -332,7 +332,7 @@ def main() -> int:
                 request = {
                     "title": what, "head": branch, "base": "main", "draft": True,
                     "body": (
-                        f"Closes #{number}.\n\n@{who['login']} offered this from their own instance of Centered, under the "
+                        f"Closes #{number}.\n\n@{who['login']} offered this from their own instance of 4C² Centered, under the "
                         f"[contributor agreement](https://github.com/{repo}/blob/main/docs/contributor-agreement.md). "
                         "It was put on this branch from the issue exactly as written. Nothing in it has been run.\n\n"
                         "## For whoever reviews it\n\n"

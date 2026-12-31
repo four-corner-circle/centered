@@ -3,8 +3,8 @@
 4C² Centered is how you put The 4C² Method into practice. The method is a way
 of running a life with a brain that doesn't run on a neurotypical
 schedule. It puts neurodivergent people first. 4C², said
-"four-see-squared" and typed 4CC when that is easier, is the group that
-makes the method and Centered.
+"four-see-squared" and typed 4CC when that is easier, is the company that
+makes the method and 4C² Centered.
 
 This page is a short summary. The method is defined, explained and
 explored in full at [fourcornercircle.com](https://fourcornercircle.com).
@@ -16,8 +16,8 @@ explored in full at [fourcornercircle.com](https://fourcornercircle.com).
 - **Your 4C² System is the support you build for that practice.** It is a
   cognitive prosthetic for executive function, which you design, fit and
   refit for yourself, a little at a time.
-- **Centered is the reference implementation of that system.** Your own
-  instance, with your assistant in it, is yours.
+- **4C² Centered is the reference implementation of that system.** Your
+  own instance, with your assistant in it, is yours.
 
 ## EF, your assistant
 
@@ -165,8 +165,8 @@ that now?" If you don't take it up, it lets it go.
 
 The method is defined, explained and explored in full at
 [fourcornercircle.com](https://fourcornercircle.com).
-[How Centered works](how-centered-works.md#the-method) says how Centered
-holds it.
+[How 4C² Centered works](how-centered-works.md#the-method) says how
+4C² Centered holds it.
 
 ---
 

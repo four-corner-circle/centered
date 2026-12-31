@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.51.0",
-      "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
+      "version": "0.51.1",
+      "description": "Sets up a person's own private instance of 4C² Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try 4C² Centered, when the person says they have just installed, cloned, copied or downloaded 4C² Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:1116ab1aa63fabb7c208736f6575150a9fe1bbeaddac125ec2161d81ed0ee1b7"
+      "digest": "sha256:dedc2665ce6d1de56c8c8e874c09712640099093a7ed1ce2c4f94650dd2a93d9"
     },
     {
       "name": "circle",
@@ -164,10 +164,10 @@
     {
       "name": "gentle-pointers",
       "type": "core",
-      "version": "0.4.1",
-      "description": "How Centered speaks when something touches the person's health, the law, their money or their state of mind - no \"I am not a doctor\" or \"I am not a lawyer\", no \"this is not medical advice\", no list of what it might be, and at most one calm sentence, once, such as \"if that gets worse, it's worth asking a doctor about it\". When something may be urgent, it steps aside. Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.",
+      "version": "0.4.2",
+      "description": "How 4C² Centered speaks when something touches the person's health, the law, their money or their state of mind - no \"I am not a doctor\" or \"I am not a lawyer\", no \"this is not medical advice\", no list of what it might be, and at most one calm sentence, once, such as \"if that gets worse, it's worth asking a doctor about it\". When something may be urgent, it steps aside. Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.",
       "path": "skills/gentle-pointers",
-      "digest": "sha256:23a30e5541d418c2527f6aafb7df6c2595800d399ef0b34aab73fd5e7705eb5b"
+      "digest": "sha256:b46803430fdd195c158994d97b570a5349c9497be9276bd3f6342c3aee2e8da7"
     },
     {
       "name": "groceries",
@@ -199,10 +199,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.6.1",
-      "description": "Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.",
+      "version": "0.6.2",
+      "description": "Makes and sends the short usage reports that a person may have said yes to - which of 4C² Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, and when the person asks what 4C² Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:2ea43d4c1ec93655ee888dbd9ba90b342d80a6f24d809e6d2db47a16dddbce32"
+      "digest": "sha256:2f999fc771f84e4289a789cbeceb1e32e8543a2e252248c540ddf9b50a6515d9"
     },
     {
       "name": "languages",
@@ -266,18 +266,18 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.3.1",
-      "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
+      "version": "0.3.2",
+      "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so 4C² Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:ae5d5169dfdeeb11aa91088e566e6e34d36f1c1198f414fab2fd41b27e57f7b5"
+      "digest": "sha256:8bc5af0f143ba8ae1d1315c5f829170ea54676ba9fb50cfe7bac4cd114aa7ef1"
     },
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.10.0",
-      "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
+      "version": "0.10.1",
+      "description": "How 4C² Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of 4C² Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:91051023dfaaee48bc258643455520a166520635472cc49ec423b087125e7fa6"
+      "digest": "sha256:aebb69c5c2ab54320ecb0e270e230e45cac631c3e9f21e9b7a556c6c3fa1cf2e"
     },
     {
       "name": "obsidian",
@@ -312,10 +312,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.8.0",
-      "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
+      "version": "0.8.1",
+      "description": "Notices when something a person says is a fault in a skill or a wish for something 4C² Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make 4C² Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make 4C² Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:39305704264d1b7f28e472d357b70b9e6059d708ab4e0af00aa04cd4238e84a3"
+      "digest": "sha256:c5c088a3819140bf81081ac72deda856763d2c77fbdde4c6764495b4ff0d0447"
     },
     {
       "name": "people",
@@ -345,10 +345,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "2.9.0",
-      "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
+      "version": "2.9.1",
+      "description": "How 4C² Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their 4C² Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:72b415a6ed45cf9563baf309558dcb123498faf727aa0e3b74d1616a78b2490f"
+      "digest": "sha256:fd80a7e01eee962782ffd397561341fc84e10ff0d8430b7036c51029052fc1ff"
     },
     {
       "name": "plans",
@@ -361,10 +361,10 @@
     {
       "name": "privacy-guard",
       "type": "core",
-      "version": "0.5.0",
-      "description": "Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the instance for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.",
+      "version": "0.5.1",
+      "description": "Looks after anything that leaves a person's 4C² Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the instance for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.",
       "path": "skills/privacy-guard",
-      "digest": "sha256:3ed61b6f4bc99cd30122094efd394ba1117710b8f63ec513b541c33ba036c021"
+      "digest": "sha256:3bf60563791e163aa89c2a1dc9daccf63ec1d1fe9d43523c0e96b85cf51e1a60"
     },
     {
       "name": "projects",
@@ -423,18 +423,18 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.7.1",
-      "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
+      "version": "0.7.2",
+      "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what 4C² Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:8660a5ac3af82fdd5f8082a2490e7c81b25be3afeca6b8db109b13becdc90e8e"
+      "digest": "sha256:f6b3656712cbc9c272c91d34d4efdd0a9384d9ca59bb0a4ce5e86c0c3fc3300c"
     },
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.11.0",
-      "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
+      "version": "0.11.1",
+      "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with 4C² Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:285f30e08dfd91465d31a695e9504be2f2663db0ad3748ef0c19b74dd478cb98"
+      "digest": "sha256:b207b7481f72eb5a3920afc7f562fe4ad2d8965a2ddc49e649a1d376807cc72a"
     },
     {
       "name": "skill-toys",
@@ -447,10 +447,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.38.2",
-      "description": "Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once in a conversation in a set-up instance, at a quiet moment; also when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.",
+      "version": "0.38.3",
+      "description": "Keeps a person's 4C² Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once in a conversation in a set-up instance, at a quiet moment; also when the person asks whether 4C² Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to 4C² Centered, or to go back to 4C² Centered's own version of it. The app brings 4C² Centered's updates with the plugin, so never ask permission for a routine check.",
       "path": "skills/skill-updates",
-      "digest": "sha256:7504c3f0a6be03094ad1d0a2064b213070482e6b3b4e86f2f7863db217455f76"
+      "digest": "sha256:b9e12fabfadafa4d6cb83789d3562d1f14f803235ad33b80b61919735ac9054a"
     },
     {
       "name": "social-energy",
@@ -510,10 +510,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.37.0",
-      "description": "Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup and the person has not turned checkups off, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
+      "version": "0.37.1",
+      "description": "Checks that a person's 4C² Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup and the person has not turned checkups off, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:7a3c7216b7b1eb069f46e85b456119435adc29cf1224df4ed469400811f0986d"
+      "digest": "sha256:e0295572e59a0ffbfdb22f648cff7d88c3ea209ae7f36a7ad086e6a6b76224fd"
     },
     {
       "name": "tabletop-rpgs",
@@ -564,10 +564,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.5.0",
-      "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
+      "version": "0.5.1",
+      "description": "4C² Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that 4C² Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:eb32c8c4f55485e21161c5441e6fc90e0eedf0c16440e829c556eefbc1c3850a",
+      "digest": "sha256:e3272727d56d56f631eebb810cdae4447498583c9e299c75bf1b87904280e6f7",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]

@@ -334,8 +334,8 @@ CHOSEN = {
                  "it's kept.",
     "kept": "And I've got {kept}.",
     "checkup_daily": "I'll also look things over by myself once a day.",
-    "away_here": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your "
-                 "records only on this computer works, but it isn't something Centered allows for as it changes, so it "
+    "away_here": "One thing to know: 4C² Centered is made and tested with a private repository on GitHub. Keeping "
+                 "your records only on this computer works, but it isn't something 4C² Centered allows for as it changes, so it "
                  "could stop working at any point. I can put it in a private repository on GitHub whenever you like.",
     "repository": "Your records are kept in your private repository \"{repository}\" on GitHub.",
     "next_time": "Next time, start a conversation with it, or tell me its name, and I'll pick up where we left off.",
@@ -350,8 +350,8 @@ CHOSEN = {
     "updates_with_the_plugin": "Centered's updates come with the plugin, so whether they arrive by themselves is "
                                "set in your app's settings for plugins.",
 }
-CHOSEN_CHOICES = ["no summary goes back to the people who make Centered",
-                  "a short summary may go back to the people who make Centered"]
+CHOSEN_CHOICES = ["no summary goes back to the people who make 4C² Centered",
+                  "a short summary may go back to the people who make 4C² Centered"]
 # Lines that say one thing in more than one way: how many of each may be said at once, at least and at most.
 WHERE_KEPT = ("repository", "folder", "folder_on_computer")
 NEXT_TIME = ("next_time", "next_time_beside", "next_time_folder", "next_time_folder_beside",

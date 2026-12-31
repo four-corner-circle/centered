@@ -21,8 +21,8 @@ program that answers there, so that anyone can check what it does.
 What makes the names in a report the names of 4C² Centered's skills, and never
 anyone's own, comes before this: your assistant makes it with
 [`usage_report.py`](../skills/improvement-reports/scripts/usage_report.py),
-which knows only the skills Centered publishes. The job adds the reports up
-with [`usage_totals.py`](../scripts/usage_totals.py), which drops any name
+which knows only the skills 4C² Centered publishes. The job adds the reports
+up with [`usage_totals.py`](../scripts/usage_totals.py), which drops any name
 that is not one of them.
 
 The program runs beside our website, on

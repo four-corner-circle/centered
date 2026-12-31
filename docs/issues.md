@@ -1,10 +1,10 @@
 # Issues: how 4C² Centered hears from the people who use it
 
-A person using Centered finds that a skill got something wrong, or
+A person using 4C² Centered finds that a skill got something wrong, or
 thinks of something it should do. This page says how that reaches the
-people who make Centered, and what happens to it when it arrives. The
-first half is about a person's instance. The second half is for whoever
-looks after this repository.
+people who make 4C² Centered, and what happens to it when it arrives.
+The first half is about a person's instance. The second half is for
+whoever looks after this repository.
 
 What a person sends arrives in one place: the
 [issues of this repository](https://github.com/four-corner-circle/centered/issues).
@@ -13,14 +13,14 @@ arrive there.
 
 A question, or an idea someone wants to talk over first, goes in
 [Discussions](https://github.com/four-corner-circle/centered/discussions)
-instead. A post there is talk: nothing is taken from it into Centered,
-and when an idea is ready, the person who had it opens an issue.
-Nothing there is searched for private details, so anything from a
+instead. A post there is talk: nothing is taken from it into
+4C² Centered, and when an idea is ready, the person who had it opens an
+issue. Nothing there is searched for private details, so anything from a
 person's records is left out.
 [`CONTRIBUTING.md`](../CONTRIBUTING.md) says where each thing goes.
 
-Centered is in pre-release, and this repository is public: anyone can
-read what arrives here. Every issue is written with that in mind.
+4C² Centered is in pre-release, and this repository is public: anyone
+can read what arrives here. Every issue is written with that in mind.
 
 ## From an instance
 
@@ -46,9 +46,10 @@ scheduled run cannot.
 They are tried in this order.
 
 1. **The session posts.** Where an assistant's session can be given
-   Centered's repository for creating issues and comments, and nothing
-   else, and posts there under the person's own GitHub account, it does.
-   The repository is public, so nothing private is read from it.
+   4C² Centered's repository for creating issues and comments, and
+   nothing else, and posts there under the person's own GitHub account,
+   it does. The repository is public, so nothing private is read from
+   it.
 2. **The person's own GitHub connection posts.** Where they have
    connected GitHub to their assistant.
 3. **A link.** The assistant gives the person a link that opens a new
@@ -267,10 +268,10 @@ answer.
    instance thanks them as well, when its own version is still as it
    was offered, at its first update after the change is merged: it
    finds the id in [`skills/taken-in.json`](../skills/taken-in.json)
-   and tells them that what they offered is part of Centered now.
+   and tells them that what they offered is part of 4C² Centered now.
    Nothing else is promised.
 
-There is no promised time. Centered is looked after by a very small
+There is no promised time. 4C² Centered is looked after by a very small
 group.
 
 ### Every issue and pull request
@@ -319,7 +320,7 @@ group.
    only in someone's own instance, such as a record or a settings page.
    While one is there, a check refuses the pull request. When a later
    commit took it out, that check passes and the label stays on, because
-   the file would still go into Centered's history with the rest. The
+   the file would still go into 4C² Centered's history with the rest. The
    run that puts the label on names the file and the commit that brought
    it. A maintainer reads the file as that commit has it, and decides. If
    anything in it is private, step 2 says what happens to the branch. If
@@ -394,7 +395,7 @@ issue and every issue closed in the last 90 days.
 - **Which it compares.** Each open issue that arrived, with every other
   issue it reads. An issue arrived when it was sent from someone's
   instance, or opened by someone the owners file does not name. What
-  the people who look after Centered write here themselves is never
+  the people who look after 4C² Centered write here themselves is never
   compared with each other: whoever writes one names the other by hand.
 - **What it does.** It posts one comment on each of the two that is
   open. The comment names the other by its number and repeats nothing
@@ -434,9 +435,9 @@ made-up issues on every change.
 
 A post in
 [Discussions](https://github.com/four-corner-circle/centered/discussions)
-is talk. Nothing is taken from it into Centered: not its words, and not
-a change made from it. When an idea there is ready, the person who had
-it is asked to open an issue, and the
+is talk. Nothing is taken from it into 4C² Centered: not its words, and
+not a change made from it. When an idea there is ready, the person who
+had it is asked to open an issue, and the
 [contributor agreement](contributor-agreement.md) applies to that
 issue.
 
@@ -459,7 +460,7 @@ private in a post is taken down as step 2 says.
 | `core`, `method`, `interest`, `shared` | The kind of skill it is about. More than one may apply |
 | `new skill` | It asks for a skill that does not exist |
 | `privacy and security` | It touches what keeps an instance private |
-| `accessibility` | It is about a barrier: something that gets in the way of using Centered |
+| `accessibility` | It is about a barrier: something that gets in the way of using 4C² Centered |
 | `priority: highest`, `priority: soon`, `priority: later` | When it is looked at |
 | `bug`, `enhancement`, `documentation`, `question` | What kind of thing it is, in GitHub's own words, on an issue written here by hand |
 | `good first issue`, `help wanted` | A small thing that is a good place to start, and one where help is welcome. GitHub shows the first to people who are looking for a place to start |
@@ -478,7 +479,7 @@ instance, by the workflow that turns it into a pull request; the rest by a
 person.
 
 `new` is for what comes from outside. An issue or a pull
-request that one of the people who look after Centered opens here
+request that one of the people who look after 4C² Centered opens here
 themselves does not get it. The arrival check takes those people from
 the owners file, [`CODEOWNERS`](../.github/CODEOWNERS). What an instance
 sends gets it whoever the instance belongs to, and an offered skill carries
@@ -491,7 +492,7 @@ kept. `fault` and `idea` are the words an instance uses: the arrival check
 puts one on when an issue has the headings an instance writes. `bug`,
 `enhancement`, `documentation` and `question` are GitHub's own. A
 person puts them on, mostly on issues that the people who look after
-Centered write themselves.
+4C² Centered write themselves.
 
 A release label and a milestone say different things, and an issue can
 have both. A milestone names what the issue is part of. A release label

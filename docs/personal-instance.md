@@ -3,14 +3,14 @@
 Everything 4C² Centered keeps for a person is stored in a private git
 repository of their own, kept on GitHub or, at their own choice,
 somewhere else they vouch for. Some of it is hidden: their
-instance of Centered is one folder, `.centered`, at the top of that
+instance of 4C² Centered is one folder, `.centered`, at the top of that
 repository, with their records in it. Some of it can be seen: what they
 will want to open themself, such as their writing, is beside that
 folder, in plain sight. The instance becomes theirs when the
-`centered-setup` skill has run. Centered itself is never in that
+`centered-setup` skill has run. 4C² Centered itself is never in that
 repository. It reaches the person's assistant as a plugin: the
-assistant's app installs Centered, which carries its skills, and brings
-their updates. The person works in their own repository.
+assistant's app installs 4C² Centered, which carries its skills, and
+brings their updates. The person works in their own repository.
 
 Two small things are kept in the assistant's app instead, because only
 the app can do them: a reminder the person asked for, and the schedule
@@ -21,26 +21,28 @@ what each holds.
 
 | | With the plugin |
 |---|---|
-| Centered's skills | In the plugin, installed in the assistant's app |
+| 4C² Centered's skills | In the plugin, installed in the assistant's app |
 | Updates | The app brings them with the plugin. Its settings for plugins say when. |
 | What the person's repository holds | Only what is theirs |
-| Which assistant | One whose app can install the plugin. In an app that cannot install plugins, Centered is not offered yet |
-| How an assistant finds Centered | The plugin says, as each conversation starts. Where it said nothing, `AGENTS.md` at the top of the person's repository leads there |
+| Which assistant | One whose app can install the plugin. In an app that cannot install plugins, 4C² Centered is not offered yet |
+| How an assistant finds 4C² Centered | The plugin says, as each conversation starts. Where it said nothing, `AGENTS.md` at the top of the person's repository leads there |
 | From more than one place | The plugin is added in each app. Added on one computer, it is on that computer only. Where the app can keep a plugin in the account the person signs in with, it is added there, and can then go with them wherever they sign in |
 | The privacy guard before each thing the assistant does with a tool | Yes, where the app runs a plugin's hooks |
 | Commands that call a skill by its name | The app lists the core and method skills, and the repository holds the rest |
 | How it starts | "Set me up", in any conversation |
 
-The repository is kept private, on GitHub, where Centered is made and
-tested. See [Where the records are kept](#where-the-records-are-kept).
+The repository is kept private, on GitHub, where 4C² Centered is made
+and tested. See
+[Where the records are kept](#where-the-records-are-kept).
 
-A repository opened where Centered is not finds none of Centered's
-skills: in an app without the plugin, or on a phone or in the cloud when
-the plugin was added on one computer only. The `AGENTS.md` at its top
-has the assistant say so, offer to say how to add it there, and keep
-nothing until Centered is found. Where the person already had a page of
-that name, it stays theirs, and the assistant is told none of this. The
-same goes for an app that does not read such a page by itself.
+A repository opened where 4C² Centered is not finds none of
+4C² Centered's skills: in an app without the plugin, or on a phone or in
+the cloud when the plugin was added on one computer only. The
+`AGENTS.md` at its top has the assistant say so, offer to say how to add
+it there, and keep nothing until 4C² Centered is found. Where the person
+already had a page of that name, it stays theirs, and the assistant is
+told none of this. The same goes for an app that does not read such a
+page by itself.
 
 ## What a person's repository holds
 
@@ -48,14 +50,14 @@ At the top of the repository:
 
 | Path | What it is | Who changes it |
 |---|---|---|
-| `README.md` | A welcome page for the person: how to use what is here, in a few lines. Centered writes it once, where the repository has never had a README. From then on it is theirs: Centered never writes it again, and never puts it back if they remove it. | Setup, or the first update in a repository that never had one. Then the person. |
-| `AGENTS.md` | A short page for an assistant that was handed nothing: it says that this repository holds a person's instance, and how to find Centered on this machine. It is not Centered's own `AGENTS.md`, which stays in the plugin. Centered keeps it current, and puts it back if it goes. A page of that name the person already had is theirs, and stays as it is. Where the privacy guard runs, it refuses an assistant's change to a page called `AGENTS.md` or `CLAUDE.md` at the top of the repository, the person's own included, even when they ask: the person changes those by hand. | Setup and `skill-updates`. One of the person's own: the person. |
+| `README.md` | A welcome page for the person: how to use what is here, in a few lines. 4C² Centered writes it once, where the repository has never had a README. From then on it is theirs: 4C² Centered never writes it again, and never puts it back if they remove it. | Setup, or the first update in a repository that never had one. Then the person. |
+| `AGENTS.md` | A short page for an assistant that was handed nothing: it says that this repository holds a person's instance, and how to find 4C² Centered on this machine. It is not 4C² Centered's own `AGENTS.md`, which stays in the plugin. 4C² Centered keeps it current, and puts it back if it goes. A page of that name the person already had is theirs, and stays as it is. Where the privacy guard runs, it refuses an assistant's change to a page called `AGENTS.md` or `CLAUDE.md` at the top of the repository, the person's own included, even when they ask: the person changes those by hand. | Setup and `skill-updates`. One of the person's own: the person. |
 | `.gitignore` | Names of files for git to leave out: what a computer or Python leaves in a folder by itself, such as `.DS_Store`. Where a rule of the person's own would leave out `.centered` itself, two more lines let git save it. Any other line in it is the person's, and stays as it is. | Setup and the checkup, each adding lines that are missing, and the person. |
 | `.claude/commands/centered/`, `.agents/skills/` | The commands that call a skill by its name: `/centered:birdwatching` and the like in Claude Code, and in most other apps `/birdwatching`, `$birdwatching` or `@birdwatching`, as the app has it. See [Calling a skill by its name](skills.md#calling-a-skill-by-its-name). Each only says which skill to read and follow. The interest and shared skills on the person's list have one, and their own skills. | Written from `manifest.json` by the scripts that change it, and put right by the checkup. Never by hand. |
-| `.centered/` | The instance: the person's records and the rest of what makes Centered work for them, in the next table. Its name begins with a dot, so most file listings leave it out. It is the person's, and they can look inside whenever they like. | See the next table. |
-| `.git/` | Git's own folder. In each place the instance is used from, Centered keeps a few things of its own there, never committed or sent on: the check that runs before a commit that changes `settings.md`, and notes for itself, such as where Centered is on that machine, which address was looked at and may be sent to, and what setup found, kept for what it says at the end. Where git had been told no name to put on a commit, it is given the person's there, or the system's where they gave none, and no address. That name goes along when theirs changes on the settings page, and one they gave git themselves is never changed. | Git, and in each place `plain-text-records` and setup. |
-| `Writing/` | Present once the person writes with Centered: what they write, in plain sight, where any tool of theirs can open it. A folder for each kind, such as `Writing/Poems`, and one plain file for each piece, named by its title. The `writing` skill makes the folders and saves what is in them, the person's own changes included. What Centered keeps about a piece, such as how far along it is and the notes on it, stays in the records. | The person, in any tool they like, and the `writing` skill. |
-| Anything else | The person's own: notes, a journal, another project. Centered leaves it as it is, and commits none of it unless the person says so. | The person. |
+| `.centered/` | The instance: the person's records and the rest of what makes 4C² Centered work for them, in the next table. Its name begins with a dot, so most file listings leave it out. It is the person's, and they can look inside whenever they like. | See the next table. |
+| `.git/` | Git's own folder. In each place the instance is used from, 4C² Centered keeps a few things of its own there, never committed or sent on: the check that runs before a commit that changes `settings.md`, and notes for itself, such as where 4C² Centered is on that machine, which address was looked at and may be sent to, and what setup found, kept for what it says at the end. Where git had been told no name to put on a commit, it is given the person's there, or the system's where they gave none, and no address. That name goes along when theirs changes on the settings page, and one they gave git themselves is never changed. | Git, and in each place `plain-text-records` and setup. |
+| `Writing/` | Present once the person writes with 4C² Centered: what they write, in plain sight, where any tool of theirs can open it. A folder for each kind, such as `Writing/Poems`, and one plain file for each piece, named by its title. The `writing` skill makes the folders and saves what is in them, the person's own changes included. What 4C² Centered keeps about a piece, such as how far along it is and the notes on it, stays in the records. | The person, in any tool they like, and the `writing` skill. |
+| Anything else | The person's own: notes, a journal, another project. 4C² Centered leaves it as it is, and commits none of it unless the person says so. | The person. |
 
 A folder that a skill makes at the top, for something the person will
 want to open themself, is named in UpperCamelCase: each word with a
@@ -69,15 +71,15 @@ Inside `.centered`:
 | Path | What it is | Who changes it |
 |---|---|---|
 | `manifest.json` | The skills in use in this instance, and what carries them. Together with the privacy line that setup writes in `settings.md`, it marks an instance that has been set up. An instance that loses it, or whose own is damaged, gets it back from its history: `centered-setup` puts it back, and asks none of its questions again. See [The catalog and the manifest](catalog-and-manifest.md). | Setup, and the skills that add, update and remove skills. |
-| `settings.md` | The person's choices. | Setup, the person, by asking or by hand, and Centered itself for the lines nobody is asked about. |
-| `records/` | Everything the person has told Centered. While they are trying Centered it holds the invented samples, which setup clears. | The person, by talking. |
+| `settings.md` | The person's choices. | Setup, the person, by asking or by hand, and 4C² Centered itself for the lines nobody is asked about. |
+| `records/` | Everything the person has told 4C² Centered. While they are trying 4C² Centered it holds the invented samples, which setup clears. | The person, by talking. |
 | `.gitignore` | A few lines for git, which say that it saves every record and what is in `catalogs/`, `outbox/`, `reports/` and `set-aside/`, whatever a rule of the person's own, or one for their whole computer, leaves out. | Setup, and the checkup in an instance that does not have it yet. |
 | `skills/` | The person's own user skills, and nothing else: a published skill is never in an instance. | The person, by asking, through `skill-maker` and `skill-updates`. |
-| `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. For each tool the person's skills work with, it also has the newest release seen from that tool's makers. It is how Centered avoids building what is already there. It never leaves the instance. | The `native-skill-discovery` skill. |
-| `trying.md` | Present only while the person is trying Centered with the sample records, before agreeing to anything: a short page that says so. Setup removes it. | Setup. |
+| `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. For each tool the person's skills work with, it also has the newest release seen from that tool's makers. It is how 4C² Centered avoids building what is already there. It never leaves the instance. | The `native-skill-discovery` skill. |
+| `trying.md` | Present only while the person is trying 4C² Centered with the sample records, before agreeing to anything: a short page that says so. Setup removes it. | Setup. |
 | `set-aside/` | Present only when something of the person's own that is not a record, such as a skill of theirs or a note beside the instance, was changed in two places before they were brought together: one plain file for each, showing what the other place had. A file leaves once the person has said which is right. | `plain-text-records`, as it brings two places together. |
-| `outbox/` | Present only while something is queued for the people who make Centered: a fault in a skill, an idea, a comment, a change the person made to a published skill, or a skill of their own that they offer. One plain file for each, holding exactly what will be posted and nothing from their records. A file is here only once the person has seen it and said yes, and leaves when it is posted. Drafts are in `reports/drafts/`, what went is in `reports/sent/` with where it is, and what they decided against is in `reports/not-sent/`. [`issues.md`](issues.md) has the whole path. | The `outbox` skill, and `skill-updates` for an offered change. |
-| `reports/updates/` | Present only for a person who has had something of theirs written up for the people who make Centered, or asked to hear more about updates, between a scheduled checkup and the next conversation: what the updates changed and what became of their offers, told once and then removed. | The `system-checkup` and `skill-updates` skills. |
+| `outbox/` | Present only while something is queued for the people who make 4C² Centered: a fault in a skill, an idea, a comment, a change the person made to a published skill, or a skill of their own that they offer. One plain file for each, holding exactly what will be posted and nothing from their records. A file is here only once the person has seen it and said yes, and leaves when it is posted. Drafts are in `reports/drafts/`, what went is in `reports/sent/` with where it is, and what they decided against is in `reports/not-sent/`. [`issues.md`](issues.md) has the whole path. | The `outbox` skill, and `skill-updates` for an offered change. |
+| `reports/updates/` | Present only for a person who has had something of theirs written up for the people who make 4C² Centered, or asked to hear more about updates, between a scheduled checkup and the next conversation: what the updates changed and what became of their offers, told once and then removed. | The `system-checkup` and `skill-updates` skills. |
 | `reports/improvement/` | Usage reports, if the person said yes to them: one plain file for each month, holding exactly what was sent. [`usage-report.md`](usage-report.md) shows an invented one. | The `improvement-reports` skill. |
 | `AGENTS-user.md` | Retired. An instance set up long ago may still have it: the checkup moves each line to a preference beside the skill it is about (`plain-text-records-user-pref` for how the person wants to be worked with in general), and removes it. | The checkup, once. |
 
@@ -85,8 +87,8 @@ Every script finds the instance from anywhere in the repository, and names
 each file from the top of the instance: `records/`, `settings.md`. A file
 beside the instance is named with `../` in front, as `../AGENTS.md`.
 
-Centered's own repository holds none of this: no `.centered` folder and
-no commands. Git leaves that folder out there, and
+4C² Centered's own repository holds none of this: no `.centered` folder
+and no commands. Git leaves that folder out there, and
 `scripts/check_personal_files.py` refuses a change that brings any of
 it in.
 
@@ -101,7 +103,7 @@ kept them in `about-me.md`, and its next checkup moves them across.
 
 ## How setup asks
 
-Setup is the one conversation in Centered that a program leads, word
+Setup is the one conversation in 4C² Centered that a program leads, word
 for word. What is asked there, and what happens to the answers, matters
 too much to leave to how an assistant reads a page.
 
@@ -115,7 +117,8 @@ options each reply adds. The assistant says it, waits, and runs the
 script again with what the person answered. An assistant that cannot run
 the script reads the same page and does the same by hand.
 
-- **It looks first.** Where they already use Centered, it asks nothing.
+- **It looks first.** Where they already use 4C² Centered, it asks
+  nothing.
 - **Then it welcomes them, and says what they are accepting.** Nothing
   is asked until the person agrees in so many words.
 - **Then one question in each message,** with a few words on it, and
@@ -213,16 +216,16 @@ while a question about a slip in the records is asked at most one time.
 was helping the person and has gone quiet, and for each thing they
 wanted to do and set aside for a quiet day, and
 `records/personhood/nudges.jsonl` has one line for each nudge that was
-said, for each change in how much Centered speaks first while the setting
-`nudges` is `auto`, with why, and for when the person said they were
-worn out or better. The `nudges` skill keeps both, and works out from
-them when a nudge may be said again.
+said, for each change in how much 4C² Centered speaks first while the
+setting `nudges` is `auto`, with why, and for when the person said they
+were worn out or better. The `nudges` skill keeps both, and works out
+from them when a nudge may be said again.
 
 ## Sample records
 
-Centered comes with a small set of invented records in
+4C² Centered comes with a small set of invented records in
 `records-sample/`, so that a person can explore before any of it is
-about them. Each is marked `sample: true`. Trying Centered makes the
+about them. Each is marked `sample: true`. Trying 4C² Centered makes the
 instance's folder, writes `trying.md` in it, and copies the samples into its
 `records/`, where the skills read them, with their dates moved so that the
 newest day is yesterday. The assistant commits none of the samples
@@ -243,7 +246,7 @@ summary below. The page opens by saying how to change something: ask, or
 change the word after the colon.
 
 ```
-## May a short summary go back to the people who make Centered?
+## May a short summary go back to the people who make 4C² Centered?
 
 It says which skills were used and where one fell short, so they can be
 improved. It never holds your records, names or words, and you keep a
@@ -266,20 +269,20 @@ commas between its parts.
 
 | Setting | Values | Meaning |
 |---|---|---|
-| `telemetry` | `on`, `off` | Whether a usage report goes to the people who make Centered each month: which skills were used, and what checkups put right. Nothing from the records is in one. It is `off` unless the person turns it on. |
-| `contributing` | `on`, `off` | Whether the person has agreed to the [contributor agreement](contributor-agreement.md), so that what they choose to send to the people who make Centered may be used. `off` until they agree, which they are asked the first time they send something. While it is `off`, the `outbox` skill queues and posts nothing. A usage report goes by `telemetry`, not by this. |
-| `time_zone` | A time zone's name, such as `Europe/London` | Optional. Where the person's days are, so dates and times come out right on a machine whose clock is set to another zone, such as a cloud session. Centered keeps it without asking once it is plain, and it follows them when they move or travel. Empty: the machine's own clock. |
-| `privacy` | `checked`, `attested`, `local` | Not a choice. How it was established that the instance is private: GitHub reports its repository private, the person has said that it is or their assistant saw on GitHub that it is, or it is kept nowhere but this machine. Setup finishes only with one of the first two. Centered writes it, and looks again whenever where the instance is kept changes. See [Where the records are kept](#where-the-records-are-kept). |
-| `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule and Centered is there when they run. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop, or no longer agrees to the terms: then there is a checkup only when they ask for one, or when something turns out to be broken. Absent where no platform could: then there is one about once a month, while they talk. |
+| `telemetry` | `on`, `off` | Whether a usage report goes to the people who make 4C² Centered each month: which skills were used, and what checkups put right. Nothing from the records is in one. It is `off` unless the person turns it on. |
+| `contributing` | `on`, `off` | Whether the person has agreed to the [contributor agreement](contributor-agreement.md), so that what they choose to send to the people who make 4C² Centered may be used. `off` until they agree, which they are asked the first time they send something. While it is `off`, the `outbox` skill queues and posts nothing. A usage report goes by `telemetry`, not by this. |
+| `time_zone` | A time zone's name, such as `Europe/London` | Optional. Where the person's days are, so dates and times come out right on a machine whose clock is set to another zone, such as a cloud session. 4C² Centered keeps it without asking once it is plain, and it follows them when they move or travel. Empty: the machine's own clock. |
+| `privacy` | `checked`, `attested`, `local` | Not a choice. How it was established that the instance is private: GitHub reports its repository private, the person has said that it is or their assistant saw on GitHub that it is, or it is kept nowhere but this machine. Setup finishes only with one of the first two. 4C² Centered writes it, and looks again whenever where the instance is kept changes. See [Where the records are kept](#where-the-records-are-kept). |
+| `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule and 4C² Centered is there when they run. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop, or no longer agrees to the terms: then there is a checkup only when they ask for one, or when something turns out to be broken. Absent where no platform could: then there is one about once a month, while they talk. |
 | `checkup_on` | A list of platform names | Optional. The platforms that hold a scheduled task for this instance, by the names used in `catalogs/native.json`. |
-| `nudges` | `auto`, `off`, `light`, `usual`, `more` | Optional. How much Centered may speak first, for every kind of nudge. `auto`, also when absent: Centered looks after the level, easing off when a nudge grates and coming back lightly after a rest. `off`: no nudge, ever. `light`: about one a fortnight at most. `usual`: about one a week. `more`: one every few days. A fixed value is always honoured as it stands. |
+| `nudges` | `auto`, `off`, `light`, `usual`, `more` | Optional. How much 4C² Centered may speak first, for every kind of nudge. `auto`, also when absent: 4C² Centered looks after the level, easing off when a nudge grates and coming back lightly after a rest. `off`: no nudge, ever. `light`: about one a fortnight at most. `usual`: about one a week. `more`: one every few days. A fixed value is always honoured as it stands. |
 | `nudges_without` | A list of kinds | Optional. Kinds of nudge the person has asked not to get: `centering`, `back`, `slow-down`, `low-energy`, `encouragement`, `set-aside`. |
-| `update_news` | `quiet`, `open` | Optional. How much the person is told about updates: only what they would notice (`quiet`), or what changed and what became of their offers (`open`). Absent: `quiet` until something of theirs has been written up for the people who make Centered, and `open` from then on. |
+| `update_news` | `quiet`, `open` | Optional. How much the person is told about updates: only what they would notice (`quiet`), or what changed and what became of their offers (`open`). Absent: `quiet` until something of theirs has been written up for the people who make 4C² Centered, and `open` from then on. |
 | `sources` | A list of repositories | Optional, and meant for testing. Where a published skill as it once was is looked for, in place of `four-corner-circle/centered`, to keep a person's own copy of it in step. |
 
 Updates are not a choice on this page, which only says where they come
-from. Centered is kept apart from the instance: it arrives with the plugin,
-when the app's own settings for plugins say.
+from. 4C² Centered is kept apart from the instance: it arrives with the
+plugin, when the app's own settings for plugins say.
 
 The file records no dates. The git history shows when each choice was made
 and changed.
@@ -300,8 +303,8 @@ are the assistant's to follow, never the person's:
 One script does both: `scripts/sync_instance.py`, in the `plain-text-records`
 skill.
 
-Centered has to be in each place too, as [The plugin](#the-plugin) says.
-Nothing in the repository brings it there, the commands kept there
+4C² Centered has to be in each place too, as [The plugin](#the-plugin)
+says. Nothing in the repository brings it there, the commands kept there
 included. On a phone or in the cloud, a conversation may also begin with
 no repository in it, and nothing is kept until the person's is open.
 
@@ -365,7 +368,7 @@ sent until the repository is private again.
 ## Where the records are kept
 
 An instance is part of a git repository, and its records are kept where git
-sends them. Centered is made and tested with that repository kept
+sends them. 4C² Centered is made and tested with that repository kept
 **private, on GitHub**. GitHub can say that the repository is private
 (`checked`), its history is safe if a computer is lost, and the instance
 can be used from more than one place.
@@ -375,7 +378,7 @@ is in no repository, or in one kept nowhere but that computer, setup
 writes nothing: [How setup asks](#how-setup-asks) says what it does.
 
 Anywhere other than GitHub is **not something we take into account as
-Centered changes, so it may stop working at any point**:
+4C² Centered changes, so it may stop working at any point**:
 
 | Where | What happens |
 |---|---|
@@ -392,14 +395,14 @@ many computers that is so of Documents and the Desktop. Such a service
 copies each file on its own, so when two places change the instance
 before it has caught up, git's own files in it can end up mixed, and the
 repository broken. And a folder there is easily shared, or linked to,
-in ways that Centered cannot see or check. Nothing in Centered looks
-for such a folder, so this is the person's to see to: keep the
+in ways that 4C² Centered cannot see or check. Nothing in 4C² Centered
+looks for such a folder, so this is the person's to see to: keep the
 repository in a folder outside them, and let git carry it between
 places, through its remote.
 
 ## What the plugin brings
 
-The assistant's app installs Centered as a plugin, and lists the
+The assistant's app installs 4C² Centered as a plugin, and lists the
 plugin's core and method skills: the plugin's entry in
 [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)
 names them, and `scripts/build_catalog.py` writes that list from the
@@ -418,13 +421,13 @@ Plugins format:
   `AGENTS.md`, in the plugin, and names the skills in use that an app
   may not list: the person's own, with the skill each stands in for or
   adds to, and the interest and shared skills on their list. Where the
-  person is trying Centered, it points there too. In an
+  person is trying 4C² Centered, it points there too. In an
   empty folder it says only that setup is there if they want it, and
   what to run if an instance is brought in later. Where an instance has
   lost its list of skills, it says to put that back first. Anywhere else
-  it says nothing, a folder that holds Centered itself included. Where
-  an instance is brought in after a conversation has begun, or the app
-  does not run a plugin's hooks, the assistant runs the same program
+  it says nothing, a folder that holds 4C² Centered itself included.
+  Where an instance is brought in after a conversation has begun, or the
+  app does not run a plugin's hooks, the assistant runs the same program
   itself, as `AGENTS.md` says, and gets the same words. When a
   conversation is picked up again, cleared or made shorter, the hook
   also looks just inside the folder it began in, if that is in no
@@ -435,17 +438,17 @@ Plugins format:
   at it. In a repository that holds an instance, brought in later or
   there from the start, it refuses four things, even when the person
   asks: making a repository public, or making one that is public from
-  the start, as every fork of Centered is; sending the instance to
-  Centered's own repository; putting anything in a gist; and switching
-  off the instance's protections. That last is a commit made without
-  the check of the settings page that runs before it, another place for
-  its git hooks, a change to that check, a change written straight into
-  the repository's own git settings file, or a change to a page called
-  `AGENTS.md` or `CLAUDE.md` at the top of the repository, whoever
-  wrote it, or to the plugin's own files. It holds back one thing
-  more: a plain commit in another repository that the person keeps some
-  of their writing in, which goes instead through the check that keeps
-  their records out of it.
+  the start, as every fork of 4C² Centered is; sending the instance to
+  4C² Centered's own repository; putting anything in a gist; and
+  switching off the instance's protections. That last is a commit made
+  without the check of the settings page that runs before it, another
+  place for its git hooks, a change to that check, a change written
+  straight into the repository's own git settings file, or a change to a
+  page called `AGENTS.md` or `CLAUDE.md` at the top of the repository,
+  whoever wrote it, or to the plugin's own files. It holds back one
+  thing more: a plain commit in another repository that the person keeps
+  some of their writing in, which goes instead through the check that
+  keeps their records out of it.
   The guard reads only the plain shapes of these things, so it backs up
   the skills and never stands in for them.
 
@@ -455,13 +458,13 @@ Plugins format:
 
 - **Not a fork.** A fork of a public repository is public. Setup makes
   a private repository with the person, or uses one they made.
-- **Not Centered's own repository, a clone of it or a copy of it.**
-  Setup writes nothing there, and Centered's skills are never kept in a
+- **Not 4C² Centered's own repository, a clone of it or a copy of it.**
+  Setup writes nothing there, and 4C² Centered's skills are never kept in a
   person's repository. Earlier in the pre-release, a person could make
-  their repository from Centered's with **Use this template**, and it
-  held all of Centered beside their records. That way of keeping an instance
-  is no longer kept current: `skill-updates` changes nothing in an instance
-  whose `manifest.json` names no plugin. To go on with such an
+  their repository from 4C² Centered's with **Use this template**, and it
+  held all of 4C² Centered beside their records. That way of keeping an
+  instance is no longer kept current: `skill-updates` changes nothing in an
+  instance whose `manifest.json` names no plugin. To go on with such an
   instance, make a private repository of its own, copy `records/` into
   `.centered/records/` there, and say "set me up": setup keeps the
   records that are already there, and asks its few questions again.

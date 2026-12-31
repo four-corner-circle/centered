@@ -1,28 +1,28 @@
 # Before you use 4C² Centered: the terms
 
-These are the terms for using Centered. Please read them once. Your
+These are the terms for using 4C² Centered. Please read them once. Your
 assistant goes over a short version with you when you set up your
 instance, unless you have already said that you agree. Setup does not
 go ahead until you agree.
 
-Centered is in pre-release, and so are these terms. They are a first
+4C² Centered is in pre-release, and so are these terms. They are a first
 draft, written to say plainly what you are taking on. They have not yet
-been reviewed by a lawyer and will be before Centered is released.
+been reviewed by a lawyer and will be before 4C² Centered is released.
 
 "We" and "us" mean Four-Corner Circle (4C²). "You" means the person using an
-instance of Centered. "Your instance" is your own Centered: a hidden
+instance of 4C² Centered. "Your instance" is your own 4C² Centered: a hidden
 folder, `.centered`, in a private repository of yours, which holds your
 records, your settings and any skills of your own. This version is dated
 31 December 2026.
 
-The short version: **Centered is a tool for keeping track of your own
-life. It is not a doctor, a lawyer, a therapist or a financial adviser,
-and neither is the assistant that runs it. You use it, and you keep your
-instance private and secure, at your own risk.**
+The short version: **4C² Centered is a tool for keeping track of your
+own life. It is not a doctor, a lawyer, a therapist or a financial
+adviser, and neither is the assistant that runs it. You use it, and you
+keep your instance private and secure, at your own risk.**
 
-## What Centered is
+## What 4C² Centered is
 
-Centered is a set of plain-text instructions, called skills, and some
+4C² Centered is a set of plain-text instructions, called skills, and some
 small programs. An AI assistant that you choose follows them to keep
 records about your life in a private instance that belongs to you. It was
 built by a person, with the help of AI, to support their own executive
@@ -34,9 +34,9 @@ working.
 
 ## Who is speaking
 
-- **The people who make Centered are not your doctor, lawyer, therapist,
-  accountant or adviser of any kind**, and nothing in Centered is written
-  by one acting for you.
+- **The people who make 4C² Centered are not your doctor, lawyer,
+  therapist, accountant or adviser of any kind**, and nothing in
+  4C² Centered is written by one acting for you.
 - **The assistant is an AI.** It is not a person and holds no licence or
   professional qualification. It can be wrong and sound sure. It can
   misread what you said, forget, guess, or make something up.
@@ -45,44 +45,44 @@ working.
 
 ## Health
 
-- Nothing Centered or the assistant says is medical advice, a diagnosis
-  or a treatment.
-- Centered is not a medical device. Readings, ranges, calories, food
+- Nothing 4C² Centered or the assistant says is medical advice, a
+  diagnosis or a treatment.
+- 4C² Centered is not a medical device. Readings, ranges, calories, food
   numbers and targets are estimates or general figures. They may be
   wrong, and they are not fitted to you by anyone qualified.
 - Patterns the assistant points out in your records are observations,
   not findings.
 - Do not start, stop or change a medicine, a diet or a treatment because
-  of something Centered said. Ask a qualified professional who knows
+  of something 4C² Centered said. Ask a qualified professional who knows
   you.
-- **Centered is not an emergency service and nobody is watching your
+- **4C² Centered is not an emergency service and nobody is watching your
   records.** If you or someone else may be in danger, call your local
   emergency number.
-- Centered may sometimes say that something is worth having looked at.
-  That is a prompt to get proper help. Its silence is never a sign that
-  all is well.
+- 4C² Centered may sometimes say that something is worth having looked
+  at. That is a prompt to get proper help. Its silence is never a sign
+  that all is well.
 
 ## Mind and mood
 
-Centered is not therapy, counselling or crisis support, and it is not a
-substitute for any of them. Gentle nudges and encouragement are there to
-help you keep hold of your own life. They are not treatment.
+4C² Centered is not therapy, counselling or crisis support, and it is
+not a substitute for any of them. Gentle nudges and encouragement are
+there to help you keep hold of your own life. They are not treatment.
 
 ## Law, money and other advice
 
-Nothing Centered or the assistant says is legal, financial, tax,
+Nothing 4C² Centered or the assistant says is legal, financial, tax,
 insurance, employment, educational or other professional advice. Check
 anything that matters with someone qualified before you act on it.
 
 ## Privacy and security
 
-- **Your instance is yours to keep private and secure.** Centered checks
-  where your instance lives when you set it up, and tries to stop private
-  records being kept somewhere public. It cannot guarantee that. Where
-  it cannot tell, it takes your word.
+- **Your instance is yours to keep private and secure.** 4C² Centered
+  checks where your instance lives when you set it up, and tries to stop
+  private records being kept somewhere public. It cannot guarantee that.
+  Where it cannot tell, it takes your word.
 - You are responsible for the accounts, devices, passwords, backups and
   sharing settings that hold your instance. If your instance is made public,
-  lost, stolen or shared, the people who make Centered cannot get it
+  lost, stolen or shared, the people who make 4C² Centered cannot get it
   back or undo it.
 - **What you tell the assistant is handled by the company that provides
   it**, under its terms and privacy policy, not ours. Read them. The
@@ -90,37 +90,37 @@ anything that matters with someone qualified before you act on it.
   your assistant.
 - Your records may hold details about other people. Looking after those
   is your responsibility too.
-- The people who make Centered cannot see your instance. Nothing is sent to
-  them unless you agree, and [`usage-report.md`](usage-report.md) and
-  [`issues.md`](issues.md) show exactly what could be.
-- The privacy checks in Centered find a great deal and can still miss
-  things. Anything you post in public is yours to have checked.
-- Centered is not built to meet the rules that bind organisations
+- The people who make 4C² Centered cannot see your instance. Nothing is
+  sent to them unless you agree, and [`usage-report.md`](usage-report.md)
+  and [`issues.md`](issues.md) show exactly what could be.
+- The privacy checks in 4C² Centered find a great deal and can still
+  miss things. Anything you post in public is yours to have checked.
+- 4C² Centered is not built to meet the rules that bind organisations
   handling health, school or financial records, such as HIPAA, FERPA or
   GLBA. Do not use it to hold records you keep on behalf of others in a
   professional role.
 
 ## Your records
 
-Centered keeps what it understood you to say. It may record something
-wrongly or not at all. Do not rely on it as your only record of anything
-that matters, such as medicines, appointments, deadlines, money or legal
-dates.
+4C² Centered keeps what it understood you to say. It may record
+something wrongly or not at all. Do not rely on it as your only record
+of anything that matters, such as medicines, appointments, deadlines,
+money or legal dates.
 
 ## Who it is for
 
-Centered is meant for adults deciding for themselves, and not for anyone
-under 18. If you use it for, or with, someone else, you are responsible
-for that.
+4C² Centered is meant for adults deciding for themselves, and not for
+anyone under 18. If you use it for, or with, someone else, you are
+responsible for that.
 
 ## No warranty, and limits on liability
 
 To the fullest extent the law allows:
 
-- Centered is provided "as is" and "as available", without warranties of
-  any kind, express or implied, including fitness for a particular
-  purpose, accuracy and non-infringement.
-- 4C² and everyone who contributes to Centered are not
+- 4C² Centered is provided "as is" and "as available", without
+  warranties of any kind, express or implied, including fitness for a
+  particular purpose, accuracy and non-infringement.
+- 4C² and everyone who contributes to 4C² Centered are not
   liable for any loss, harm or damage arising from your use of it, from
   relying on anything it or an assistant says, or from your records being
   lost, changed or exposed.
@@ -133,24 +133,24 @@ apply as far as the law there permits.
 ## What you send to us
 
 Nothing is sent from your instance unless you agree to it. If you do choose
-to send something to Centered, such as a report of a fault, an idea, a
+to send something to 4C² Centered, such as a report of a fault, an idea, a
 comment on one, a change to a skill, a new skill or a pull request:
 
-- **It becomes part of the Centered project, under Centered's
+- **It becomes part of the 4C² Centered project, under 4C² Centered's
   licences.** Instructions, documentation and other text are licensed
   under CC BY-NC-SA 4.0, and code under MPL 2.0, as
   [`LICENSE.md`](../LICENSE.md) sets out.
-- **Contributions are given freely.** Centered is built for the good of
-  the people who use it, and what you send is a gift to that. As with
+- **Contributions are given freely.** 4C² Centered is built for the good
+  of the people who use it, and what you send is a gift to that. As with
   most open projects, contributing is voluntary and unpaid.
-- **Centered may earn money so that it can last.** To keep the project
-  going, 4C² may offer Centered, whole or in part, under
+- **4C² Centered may earn money so that it can last.** To keep the
+  project going, 4C² may offer 4C² Centered, whole or in part, under
   commercial terms, and that can include what contributors have sent.
   You give us a lasting, worldwide, non-exclusive, royalty-free
   permission, which cannot be taken back, to use, copy, change,
-  publish, sublicense and sell what you send as part of Centered or
+  publish, sublicense and sell what you send as part of 4C² Centered or
   anything that comes from it, under these licences or any other terms.
-  Contributing does not give you a share in anything Centered earns.
+  Contributing does not give you a share in anything 4C² Centered earns.
 - **Only send what you are glad to give on those terms.** Anything you
   keep to yourself goes on working in your own instance.
 - **You keep your own rights in what you wrote.** Sending it to us does
@@ -163,12 +163,12 @@ comment on one, a change to a skill, a new skill or a pull request:
 - **It is public.** What is posted to the repository can be read by
   anyone and cannot be reliably taken back.
 - **Usage reports are the one exception to credit.** If you agree to
-  share how Centered is used, those reports are anonymous: they carry no
-  name or account and nothing that says whose they are, and are not
-  published. Nothing else is sent anonymously. A fault, an idea, a
+  share how 4C² Centered is used, those reports are anonymous: they
+  carry no name or account and nothing that says whose they are, and are
+  not published. Nothing else is sent anonymously. A fault, an idea, a
   change or a skill always goes under your GitHub account's name.
 - **We may use it, change it, or not use it.** Sending something does
-  not mean it will become part of Centered.
+  not mean it will become part of 4C² Centered.
 
 The formal text of this is the
 [contributor agreement](contributor-agreement.md), which is adapted from
@@ -178,8 +178,8 @@ one.
 ## Your instance, and what you build
 
 - Your instance and your records are yours. We claim nothing in them.
-- Skills you write for yourself are yours. If you share Centered's own
-  skills or documentation, or versions you adapted from them, the
+- Skills you write for yourself are yours. If you share 4C² Centered's
+  own skills or documentation, or versions you adapted from them, the
   licences apply: with credit, under the same licence, and not for
   commercial use without permission.
 - If you see a commercial opportunity, we would like to hear from you:
@@ -191,18 +191,18 @@ one.
 
 ## Which assistant, and which device
 
-Centered is designed to work with any AI assistant whose app can install
-it as a plugin, on any device. It is plain text and follows open formats
-for that reason. The plugin is the one way to have Centered: in an app
-that cannot install plugins, it is not offered yet.
+4C² Centered is designed to work with any AI assistant whose app can
+install it as a plugin, on any device. It is plain text and follows open
+formats for that reason. The plugin is the one way to have 4C² Centered:
+in an app that cannot install plugins, it is not offered yet.
 
 We cannot promise that all of it works everywhere. Assistants differ in
-what they can do, and they change. On some, parts of Centered will be
-done by hand, done less well, or left out: for example where an
+what they can do, and they change. On some, parts of 4C² Centered will
+be done by hand, done less well, or left out: for example where an
 assistant cannot run a program, cannot reach your instance from a phone,
 cannot run anything on a schedule, or cannot post on your behalf.
-Centered has not been tried on every assistant or device, and what works
-today may stop working when an assistant changes.
+4C² Centered has not been tried on every assistant or device, and what
+works today may stop working when an assistant changes.
 
 Where a part cannot be done, your assistant does not always say so. You
 should not assume a check, an update or a reminder happened unless it
@@ -210,20 +210,20 @@ tells you.
 
 ## Where your instance is kept
 
-Centered is made and tested with your instance kept in a private repository
-of your own on GitHub. Anywhere else, such as on a drive or a server of
-your own, or with another host, is not something we take into account
-as Centered changes. It may work for a while, and it may stop working at
-any point. Your assistant says this once if you choose such a place, and
-the choice stays yours. Setup does not finish where your instance would
-be on one computer and nowhere else. A folder that a service such as
-iCloud Drive, Dropbox, OneDrive or Google Drive keeps in step is no
+4C² Centered is made and tested with your instance kept in a private
+repository of your own on GitHub. Anywhere else, such as on a drive or a
+server of your own, or with another host, is not something we take into
+account as 4C² Centered changes. It may work for a while, and it may stop
+working at any point. Your assistant says this once if you choose such a
+place, and the choice stays yours. Setup does not finish where your
+instance would be on one computer and nowhere else. A folder that a service
+such as iCloud Drive, Dropbox, OneDrive or Google Drive keeps in step is no
 place for an instance at all: such a service can break the repository.
-Centered does not look for one, so that is yours to see to.
+4C² Centered does not look for one, so that is yours to see to.
 
 ## Other people's services
 
-Centered runs on things we do not provide: an AI assistant and its app,
+4C² Centered runs on things we do not provide: an AI assistant and its app,
 GitHub or wherever else you keep your instance, and anything you connect. Each has its own terms, prices
 and limits, and may change or stop. Those are between you and them.
 
@@ -239,17 +239,17 @@ such as your days on a calendar or a repository for your writing, stays
 there until you remove it. We hold nothing from your instance but
 what you sent us or said may be sent, and
 [the privacy policy](privacy.md#what-we-hold) lists what we hold.
-Anything you sent to the project while using Centered stays part of it.
+Anything you sent to the project while using 4C² Centered stays part of it.
 
 ## Trying it first
 
 You do not have to agree to anything to look round. When your assistant
 asks whether you agree, say "just let me try it", or simply carry on
 without agreeing, and it will let you explore with the invented sample
-records that come with Centered. You do not have to give your name.
+records that come with 4C² Centered. You do not have to give your name.
 When you are ready to use it for real, say so, and setup starts then. While you are trying it, nothing you
 say is kept in your instance, and your assistant tells you what it would
-have kept, so that you can see how Centered works. What you say is still
+have kept, so that you can see how 4C² Centered works. What you say is still
 handled by the company that provides your assistant, under its terms.
 The sections above about who is speaking, health and advice describe
 what the assistant is, whether you have agreed or not.
@@ -264,12 +264,12 @@ because it could be about something else. The day you agreed is noted in
 your instance. If you do not accept, nothing is set up and nothing is
 kept.
 
-These terms may change as Centered does. When they change in a way that
-matters, you will be told once, and asked again. If you then say no,
-nothing new is kept from that day on, and what you have stays yours. If
-you do not answer, you are asked once more, and Centered goes on keeping
-your records as before. If any part of these terms cannot be enforced
-where you live, the rest still stands.
+These terms may change as 4C² Centered does. When they change in a way
+that matters, you will be told once, and asked again. If you then say
+no, nothing new is kept from that day on, and what you have stays yours.
+If you do not answer, you are asked once more, and 4C² Centered goes on
+keeping your records as before. If any part of these terms cannot be
+enforced where you live, the rest still stands.
 
 Questions about any of this: **charles@fourcornercircle.com**.
 

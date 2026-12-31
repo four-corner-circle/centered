@@ -1,6 +1,6 @@
 ---
 name: tasks-todoist
-description: Draft, not ready for use. Keeps a person's tasks in step with Todoist, so Todoist shows what Centered holds and what they change in Todoist comes back. Use when the person wants their tasks in Todoist, or mentions adding, finishing or changing a task there.
+description: Draft, not ready for use. Keeps a person's tasks in step with Todoist, so Todoist shows what 4C² Centered holds and what they change in Todoist comes back. Use when the person wants their tasks in Todoist, or mentions adding, finishing or changing a task there.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 compatibility: Needs the assistant's own Todoist connection.
 metadata:
@@ -14,9 +14,9 @@ metadata:
 **This is a draft.** It records what is settled and what is still open. It
 is not in the catalog and is not ready to use.
 
-This skill will be the suggested way of using Todoist with Centered. It is
-a thin layer on top of `tasks-apps`, which holds everything that is true
-of any tasks app. This skill adds only what is particular to Todoist.
+This skill will be the suggested way of using Todoist with 4C² Centered.
+It is a thin layer on top of `tasks-apps`, which holds everything that is
+true of any tasks app. This skill adds only what is particular to Todoist.
 
 ## Settled
 
@@ -30,7 +30,7 @@ Everything under "Settled" in
 
 ## How Todoist lines up
 
-| In Todoist | In Centered | Note |
+| In Todoist | In 4C² Centered | Note |
 |---|---|---|
 | A task | a task file | |
 | A completed task | `state: done`, `ended` | |
@@ -54,6 +54,6 @@ and:
 - How a task that was retired is shown in Todoist, and what a task deleted
   in Todoist becomes in the records.
 - Whether a past date is sent, given that Todoist marks it overdue.
-- Whether Centered keeps to one Todoist project of its own or works across
-  the person's projects, and how that is settled with them.
+- Whether 4C² Centered keeps to one Todoist project of its own or works
+  across the person's projects, and how that is settled with them.
 - Which of the person's own names can be shown in Todoist.

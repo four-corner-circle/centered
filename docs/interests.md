@@ -118,16 +118,16 @@ each stays in their instance.
 
 **From one person's interest to everyone's.** When a set of skills round
 a special interest has settled, the person can offer the whole set to
-Centered, with everything personal taken out. If it is accepted, stamp
-collecting becomes a published interest that anyone can use, built by
-someone who cares about it. [How to help](how-to-help.md) says how
+4C² Centered, with everything personal taken out. If it is accepted,
+stamp collecting becomes a published interest that anyone can use, built
+by someone who cares about it. [How to help](how-to-help.md) says how
 things are offered.
 
 Private and your own are two separate things. The records of an interest
 of your own are as private as every other record:
 [the privacy policy](privacy.md) says who can see them. Whether a skill
-of your own is ever offered to Centered is only yours to say. An interest
-that is also sensitive is marked so, like any other record.
+of your own is ever offered to 4C² Centered is only yours to say. An
+interest that is also sensitive is marked so, like any other record.
 
 ## Light first, deeper as needed
 
@@ -141,7 +141,7 @@ So each interest is built as a family of small skills:
   is all that most people will ever need.
 - **Further small skills**, each adding one ability, such as steps within a
   task. All of them are there from the start, in the plugin, but one is
-  used only when the way the person uses Centered shows the need for
+  used only when the way the person uses 4C² Centered shows the need for
   it, and it joins the person's list at that moment. They are not
   asked, and it is not a ladder: someone may use the third and never
   the first.
@@ -173,8 +173,8 @@ interest, and every other skill, read the same records.
 
 The person may call those things something else. Their own names are kept
 with their other words, in `records/personhood/words.jsonl`, and are what
-Centered uses when it speaks to them. The records sound like the system;
-the conversation sounds like the person.
+4C² Centered uses when it speaks to them. The records sound like the
+system; the conversation sounds like the person.
 
 ## Never work, never shame
 

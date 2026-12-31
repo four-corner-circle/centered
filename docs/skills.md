@@ -5,9 +5,10 @@ whatever kind it is.
 
 ## The standard
 
-A Centered skill is a valid [Agent Skill](https://agentskills.io/specification).
-Where this page and the Agent Skills specification disagree, the
-specification wins and this page gets fixed.
+A 4C² Centered skill is a valid
+[Agent Skill](https://agentskills.io/specification). Where this page and the
+Agent Skills specification disagree, the specification wins and this page gets
+fixed.
 
 Skills are written and tested with the process in Anthropic's
 [skill-creator](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator/skills/skill-creator):
@@ -15,7 +16,7 @@ draft the skill, run realistic test prompts with and without it, review the
 results, and revise.
 
 Both the specification and skill-creator change over time. Every change
-to Centered is checked with the reference validator, at the version
+to 4C² Centered is checked with the reference validator, at the version
 `.github/workflows/checks.yml` names. Raising that version, and reading
 skill-creator again, is done by hand.
 
@@ -26,9 +27,9 @@ check:
 
 1. **Does the assistant already do this well without any skill?** Test it. If
    the result is as good without the skill, the skill is not needed.
-2. **Does a native skill already cover it?** Centered does not duplicate what
-   a platform provides. A small skill that teaches a native skill how to work
-   with Centered is better than a replacement.
+2. **Does a native skill already cover it?** 4C² Centered does not duplicate
+   what a platform provides. A small skill that teaches a native skill how to
+   work with 4C² Centered is better than a replacement.
 3. **Would this fit better inside an existing skill, or as a later step that
    an existing skill leads to?** Prefer several focused skills that are
    brought in as needed over one skill that tries to hold everything.
@@ -103,15 +104,17 @@ Every file is plain text that standard tools can read and git can diff:
 - git's own list of what is never committed, `.gitignore`
 
 No binary files: no databases, spreadsheets, word-processor documents,
-images or archives. The one exception is the 4C² logo, so that Centered's
-pages and its plugin show where it is from: its images in `docs/images/`
-and the plugin's icon, `.claude-plugin/icon.png`. A skill or a record never
-holds an image. `scripts/check_files.py` checks every file git keeps.
+images or archives. The one exception is the 4C² logo, so that
+4C² Centered's pages and its plugin show where it is from: its images in
+`docs/images/` and the plugin's icon, `.claude-plugin/icon.png`. A skill or
+a record never holds an image. `scripts/check_files.py` checks every file
+git keeps.
 
 ## Say "the person", never "user"
 
-Centered supports a person. Every page, skill and script message says
-"the person", or speaks to them as "you". Nobody is called a "user".
+4C² Centered supports a person. Every page, skill and script message
+says "the person", or speaks to them as "you". Nobody is called a
+"user".
 
 The one place the word belongs is the kind of skill that is a person's
 own: a user skill, `centered-type: user`, a name ending in `-user`, and
@@ -133,27 +136,35 @@ that is never written.
 
 | Name | What it is |
 |---|---|
-| **4C²** | The group that makes the method and the tools. Said "four-see-squared", typed 4CC when that is easier |
+| **4C²** | The company that makes the method and the tools. Said "four-see-squared", typed 4CC when that is easier |
 | **The 4C² Method** | The method. Its "The" has a capital T wherever it stands |
 | **4C² System** | The support a person builds for their practice of the method |
-| **4C² Centered** | What is in this repository: the system's reference implementation, with an AI assistant. The first time on a page for people, and Centered after that |
-| **4C² Centered for Obsidian** | The plugin for Obsidian. Inside Obsidian it is called Centered |
+| **4C² Centered** | What is in this repository: the reference implementation of a 4C² System, running on an AI platform's chat tool |
+| **4C² Centered for Obsidian** | The community plugin for Obsidian. Inside Obsidian it is called Centered |
+
+**The name stands in full wherever people read it,** every time and not
+only the first: on a page, in what setup says, in the form for a change,
+and in the `description` of a skill, which an app shows. "Centered" by
+itself is the usual name of a person's own system, once it is set up:
+"This is Centered, and I'm EF." What a skill says to the assistant alone,
+and what is inside a program, may say it too. The heading of our websites
+has the logo between "4C²" and the rest.
 
 These have capitals too: the First Circle and the Last Circle, the
 Headline, the Gain and the Drain of a day, and the four corners,
 Organize, Build, Craft and Recover. Any other circle, gain or drain is
 written small.
 
-The group's name in full stands only where 4C² would not work: in the
+The company's name in full stands only where 4C² would not work: in the
 domain name, in a name that a computer reads, such as
 `four-corner-circle`, and in the notice at the top of a program. Each
 legal text gives it once as well, to say who 4C² is.
-`scripts/check_words.py` checks every change for it.
+`scripts/check_words.py` checks every change for these names.
 
-## A person's own Centered is an instance
+## A person's own 4C² Centered is an instance
 
-A person's own Centered is called their instance, on every page, in what
-every script says and in the names of things: `setup_instance.py`,
+A person's own 4C² Centered is called their instance, on every page, in
+what every script says and in the names of things: `setup_instance.py`,
 `sync_instance.py`, the label `from-an-instance`. A copy is something
 else: a clone, or a person's changed copy of a published skill.
 `scripts/check_words.py` checks every change for the names that went.
@@ -210,10 +221,10 @@ repository instead, in plain sight.
   name or place, the skill moves the folder and keeps what they asked
   for as their preference, such as `writing-user-pref`.
 - What the person had there already stays as they named it.
-- What the skill writes there is plain text, like everything Centered
-  writes, and it puts nothing of Centered's own beside it. A file of
-  another kind that the person keeps there is theirs, like anything
-  else beside the instance.
+- What the skill writes there is plain text, like everything
+  4C² Centered writes, and it puts nothing of 4C² Centered's own beside
+  it. A file of another kind that the person keeps there is theirs, like
+  anything else beside the instance.
 
 ## Frontmatter
 
@@ -231,12 +242,12 @@ metadata:
 ---
 ```
 
-| Field | Use in Centered |
+| Field | Use in 4C² Centered |
 |---|---|
 | `name` | Required. See [Names](#names). |
 | `description` | Required. Up to 1024 characters. Says what the skill does and when to use it, in terms of what the person is trying to do. No angle brackets. |
 | `license` | Required in every published skill. Use the line shown above, naming the repository the skill is published in. A user skill is the person's own and needs none. |
-| `metadata` | Required in Centered. See below. |
+| `metadata` | Required in 4C² Centered. See below. |
 | `compatibility` | Only when the skill needs something specific, such as a particular app or network access. |
 | `allowed-tools` | Avoid. It is experimental and not supported everywhere. |
 
@@ -260,7 +271,7 @@ Every value is a string.
 | 3 | `interest` | `four-corner-circle/centered` |
 | 4 | `method` | `four-corner-circle/centered` |
 | 5 | `core` | `four-corner-circle/centered` |
-| 6 | (native) | The platform. Not stored in Centered. |
+| 6 | (native) | The platform. Not stored in 4C² Centered. |
 
 When more than one skill could apply, the one higher in the order is used.
 
@@ -276,11 +287,11 @@ It says so with `centered-overrides` or `centered-enhances`.
 
 A **method** skill holds part of the practice of The 4C² Method, which
 every instance applies (see
-[How Centered works](how-centered-works.md#the-method)). Method skills rest
-on the core: a method skill may add to a core skill, and the core takes on
-whatever the method skills need. Every instance has them, each begins only
-when the person asks for it or says yes to a question that offers it,
-and, like core skills, they are not removed.
+[How 4C² Centered works](how-centered-works.md#the-method)). Method skills
+rest on the core: a method skill may add to a core skill, and the core
+takes on whatever the method skills need. Every instance has them, each
+begins only when the person asks for it or says yes to a question that
+offers it, and, like core skills, they are not removed.
 What goes into the method is for 4C² to choose: a skill of
 a person's own is never offered as a new method skill, and a change
 offered to one is taken in only when a person at 4C²
@@ -321,23 +332,23 @@ theirs to change.
   skill the copy is in step with. `manifest.json` notes that version and
   the published skill's fingerprint under `copy_of`.
 - **It is kept in step.** When the published skill changes, each update
-  folds those changes into the copy. Where the person and Centered
+  folds those changes into the copy. Where the person and 4C² Centered
   changed the same lines, the person's are kept and one question is held
   for them. Where the published skill as it was cannot be found, as with
-  no connection to fetch Centered's history, the copy is left as it is
-  until an update can find it. Some apps leave the `SKILL.md` of an
+  no connection to fetch 4C² Centered's history, the copy is left as it
+  is until an update can find it. Some apps leave the `SKILL.md` of an
   interest or shared skill out of what they install: there a copy of one
   can be neither made nor kept in step, and an app that installs the
   whole plugin does both.
 - **It goes away when it is no longer needed.** Once the copy and the
   published skill say the same, because the change was taken up or was
   undone, the copy is removed and the published skill is used again. The
-  same happens when Centered has taken in what the person offered, even
-  in other words, and the copy is still as they offered it. The copy's
-  history stays in git.
-- **Offering the change to Centered is the person's to bring up**, with
-  one exception: when the copy was made to put right a fault, they are
-  asked once, in the turn where the fix works, whether to send it, as
+  same happens when 4C² Centered has taken in what the person offered,
+  even in other words, and the copy is still as they offered it. The
+  copy's history stays in git.
+- **Offering the change to 4C² Centered is the person's to bring up**,
+  with one exception: when the copy was made to put right a fault, they
+  are asked once, in the turn where the fix works, whether to send it, as
   `outbox` describes. When they want to offer it, what the copy changes
   is written to `reports/drafts/` and checked for anything private. It is
   queued and sent on their yes. Until then nothing in it leaves the
@@ -384,17 +395,17 @@ told to use theirs whichever is called.
 The scripts that change the list write them: setup, `skill_sync.py` in
 `skill-updates` (`skill_sync.py commands` writes them again by itself)
 and `new_skill.py` in `skill-maker`. Each file says at its top that
-Centered wrote it, and a file by the same name that something else wrote
+4C² Centered wrote it, and a file by the same name that something else wrote
 is left as it is. The checkup finds any that are out of step, and puts
-them right. Centered itself holds none: `scripts/check_personal_files.py`
+them right. 4C² Centered itself holds none: `scripts/check_personal_files.py`
 refuses them, and `scripts/check_commands.py` makes up an instance and checks
 that each of its skills can be called by its name.
 
 ## Skills that start light and grow
 
-People differ in how far they go into the same thing. Centered does not
-offer a simple version and a full version. A skill starts light, and what
-a person has grows with how they use it.
+People differ in how far they go into the same thing. 4C² Centered does
+not offer a simple version and a full version. A skill starts light, and
+what a person has grows with how they use it.
 
 - **A light skill says what it leaves out**, and tells the assistant to
   keep what was said plainly and then follow `skill-finder` when the
@@ -540,8 +551,8 @@ Where a plant is kept was in `lives`. From this version on it is in `place`.
 - When a skill makes an offer, a no is an answer for now. The skill never
   says that an offer is made once and never again: it keeps the answer with
   its day, and points to `nudges` for when the offer may come back. The one
-  exception is sending something to the people who make Centered: that no
-  stands until the person brings it up.
+  exception is sending something to the people who make 4C² Centered: that
+  no stands until the person brings it up.
 - Name a file from the skill's own folder, as the Agent Skills standard
   does, such as `scripts/timeline.py`, and a script of another skill from
   beside it, such as `../nudges/scripts/nudges.py`. A path from the instance's
@@ -566,8 +577,8 @@ A skill's scripts are Python. Each:
   kept, is a line ending `# no time zone kept`. `scripts/build_catalog.py`
   checks for any other use;
 - finds another skill's script, or its own `SKILL.md`, from its own
-  folder, never through the instance's `skills/` folder. Centered's skills sit
-  side by side, and a published skill is never kept in the instance.
+  folder, never through the instance's `skills/` folder. 4C² Centered's skills
+  sit side by side, and a published skill is never kept in the instance.
   A skill beside it is not always one the person has, either, so before
   it runs a script of a skill that is not core, it looks for that skill
   in `manifest.json`. `scripts/build_catalog.py` checks for both;

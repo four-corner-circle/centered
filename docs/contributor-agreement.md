@@ -16,7 +16,7 @@ yet been reviewed by a lawyer. This version is dated 31 December 2026.
 ## Who agrees, and how
 
 Nothing is signed. You agree to this by sending a Contribution to
-Centered: by posting an issue, a pull request, or a comment on either,
+4C² Centered: by posting an issue, a pull request, or a comment on either,
 or by having your assistant send something from your instance's outbox after
 you have seen it and said yes.
 
@@ -30,11 +30,11 @@ Contributions under this agreement.
 
 ## The agreement
 
-Thank you for your interest in Centered, a project of
+Thank you for your interest in 4C² Centered, a project of
 Four-Corner Circle (4C²). This agreement makes clear the intellectual
 property licence granted with Contributions from any person or entity.
 It is for your protection as a Contributor as well as the protection of
-4C² and the people who use Centered. It does not change
+4C² and the people who use 4C² Centered. It does not change
 your rights to use your own Contributions for any other purpose.
 
 You accept and agree to the following terms and conditions for Your
@@ -43,7 +43,7 @@ Contributions (present and future) that you submit to
 recipients of the Work distributed by 4C², You reserve
 all right, title, and interest in and to Your Contributions.
 
-Centered is built for the good of the people who use it, and
+4C² Centered is built for the good of the people who use it, and
 Contributions are given freely. To keep the project sustainable,
 4C² may distribute and license the Work, whole or in
 part, under the licences in [`LICENSE.md`](../LICENSE.md), under the
@@ -68,13 +68,13 @@ payment or to a share of any revenue from the Work.
    "Contribution" shall mean any original work of authorship, including
    any modifications or additions to an existing work, that is
    intentionally submitted by You to 4C² for inclusion
-   in, or documentation of, Centered or 4C² Centered for Obsidian, its
+   in, or documentation of, 4C² Centered or 4C² Centered for Obsidian, its
    plugin for Obsidian (together, the "Work"). For the purposes of
    this definition, "submitted" means posted as an issue, a pull request,
    or a comment on either, in the four-corner-circle/centered repository
    or the four-corner-circle/obsidian-centered repository,
-   including by an assistant from an instance of Centered on Your yes, but
-   excluding communication that is conspicuously marked or otherwise
+   including by an assistant from an instance of 4C² Centered on Your yes,
+   but excluding communication that is conspicuously marked or otherwise
    designated in writing by You as "Not a Contribution."
 
 2. **Grant of Copyright License.** Subject to the terms and conditions
@@ -148,29 +148,29 @@ payment or to a share of any revenue from the Work.
 
 - "The Apache Software Foundation" and "the Foundation" became
   "4C²", and "software distributed by the Foundation"
-  became "the Work distributed by 4C²", since Centered is
+  became "the Work distributed by 4C²", since 4C² Centered is
   mostly instructions and documentation.
 - The title of the Apache text, where it names itself the "Agreement",
   was left out, and so was its closing note about the personal details
   on its form.
 - The opening paragraph was reworded: it thanks you for your interest
-  in Centered, no longer asks for a signed agreement on file, and
-  names "the people who use Centered" where the Apache text names
+  in 4C² Centered, no longer asks for a signed agreement on file, and
+  names "the people who use 4C² Centered" where the Apache text names
   those who use the Foundation's software. It and the paragraph after
   it spell "licence" where the Apache text has "license".
-- "Contribution" covers only what is posted to the Centered repository,
-  or to the repository of 4C² Centered for Obsidian, as an issue, a pull
-  request, or a comment on either, and only for Centered and that
-  plugin. The Apache text also covers other products and any other
-  communication.
-- The words "including by an assistant from an instance of Centered on
-  Your yes" were added to the definition of "submitted".
+- "Contribution" covers only what is posted to the 4C² Centered
+  repository, or to the repository of 4C² Centered for Obsidian, as an
+  issue, a pull request, or a comment on either, and only for
+  4C² Centered and that plugin. The Apache text also covers other
+  products and any other communication.
+- The words "including by an assistant from an instance of 4C² Centered
+  on Your yes" were added to the definition of "submitted".
 - The form for a name, address and signature was removed. Agreement is
   by sending a Contribution, as set out above.
-  From an instance of Centered, a person is asked the first time they
-  send anything. Once they have agreed, they are only reminded after
-  that. Their answer is kept on their own settings page, where they
-  can change it for what they might send later.
+  From an instance of 4C² Centered, a person is asked the first time
+  they send anything. Once they have agreed, they are only reminded
+  after that. Their answer is kept on their own settings page, where
+  they can change it for what they might send later.
 - The Foundation's promise about its nonprofit status was replaced by
   the paragraph saying that Contributions are given freely and that
   4C² may license the Work commercially.

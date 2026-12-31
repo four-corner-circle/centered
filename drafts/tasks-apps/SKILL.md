@@ -1,6 +1,6 @@
 ---
 name: tasks-apps
-description: Draft, not ready for use. Keeps a person's tasks in step with an outside tasks app they already use, so the app shows what Centered holds and what they change in the app comes back. Use when the person wants their tasks to appear in a tasks app, or mentions adding, finishing or changing a task in one.
+description: Draft, not ready for use. Keeps a person's tasks in step with an outside tasks app they already use, so the app shows what 4C² Centered holds and what they change in the app comes back. Use when the person wants their tasks to appear in a tasks app, or mentions adding, finishing or changing a task in one.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
   version: "0.0.4"
@@ -40,14 +40,14 @@ These follow from [`docs/shared-skills.md`](../../docs/shared-skills.md).
 - What the person settles is kept as their preference for the app's
   skill, or in their own skill for an app that has none. Anything private
   stays in their records.
-- Centered never calls a task late, whatever the app shows.
+- 4C² Centered never calls a task late, whatever the app shows.
 
 ## The parts of a connection
 
 Each row is a part a person may or may not want. A row that names another
 skill holds only where that skill is on the person's list.
 
-| Part | In Centered | Suggested default |
+| Part | In 4C² Centered | Suggested default |
 |---|---|---|
 | A task appears in the app | a task file | not settled |
 | Finishing a task | `state: done`, `ended` | not settled |
@@ -66,7 +66,7 @@ skill holds only where that skill is on the person's list.
 
 - The smallest useful connection to start from.
 - The suggested default for each part above.
-- When Centered looks at the app: only when tasks come up, or on a
+- When 4C² Centered looks at the app: only when tasks come up, or on a
   schedule as well.
 - Where the link between a task and its item in the app is kept. It must
   be in the records, outside the task's own file, so this skill can leave

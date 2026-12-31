@@ -13,21 +13,22 @@ don't have to hold it all in your head.
 It is the reference implementation of the 4C² System, the support a person
 builds for their practice of The 4C² Method. Your own instance, with your
 assistant in it, is a cognitive prosthetic for executive function, which
-you design, fit and refit for yourself. Centered was built by a person with
-AuDHD (autism and ADHD together), developed through that lens, and shared
-so anyone can use it.
+you design, fit and refit for yourself. 4C² Centered was built by a person
+with AuDHD (autism and ADHD together), developed through that lens, and
+shared so anyone can use it.
 
-If you would like to use Centered, begin at
+If you would like to use 4C² Centered, begin at
 [centered.fourcornercircle.com](https://centered.fourcornercircle.com).
 This page goes further into how it is set up and what it needs.
 
-Centered is in pre-release: things may change, [the terms](docs/at-your-own-risk.md)
-are a first draft, and it is meant for adults deciding for themselves.
+4C² Centered is in pre-release: things may change,
+[the terms](docs/at-your-own-risk.md) are a first draft, and it is meant for
+adults deciding for themselves.
 
 [The timeline](https://github.com/orgs/four-corner-circle/projects/1)
-shows where Centered is and where it is going. It holds only the big
-things, each under Open, Started or Done, with a lane for Centered and
-one for its plugin for Obsidian. It is a plan, which can change, and
+shows where 4C² Centered is and where it is going. It holds only the big
+things, each under Open, Started or Done, with a lane for 4C² Centered
+and one for its plugin for Obsidian. It is a plan, which can change, and
 not a promise.
 
 ## What to expect
@@ -43,12 +44,12 @@ not a promise.
 - **No shame, no guilt.** There are no streaks, scores or overdue
   warnings. At most there is a gentle nudge.
 - **Your data is private and yours.** Everything is kept as plain text
-  that you can read without Centered. Nothing is shared unless you ask
-  for it or say yes to it. What you say to your assistant is still
+  that you can read without 4C² Centered. Nothing is shared unless you
+  ask for it or say yes to it. What you say to your assistant is still
   handled by the company that provides it, under its own terms. [The
   privacy policy](docs/privacy.md) says what is kept, where, and the ways
   anything can leave your instance.
-- **It is not tied to one assistant.** Centered is built from
+- **It is not tied to one assistant.** 4C² Centered is built from
   skills in the open [Agent Skills](https://agentskills.io/) format, so
   the same skills can work on many assistants. Your records are plain
   text in a repository of your own, so if you move to another assistant,
@@ -56,7 +57,7 @@ not a promise.
 
 ## The method
 
-Centered is how you put The 4C² Method into practice. 4C² is said
+4C² Centered is how you put The 4C² Method into practice. 4C² is said
 "four-see-squared".
 Your energy, measured in time and attention, goes into four corners:
 Organize, Build, Craft and Recover. The method keeps them in balance,
@@ -72,13 +73,13 @@ full.
 
 ## Get started
 
-Centered is the tool, and what it keeps for you is yours. The two are
-never in the same place: Centered comes to your assistant, and your
-records go in a **private repository of your own**, which is where you
-work.
+4C² Centered is the tool, and what it keeps for you is yours. The two
+are never in the same place: 4C² Centered comes to your assistant, and
+your records go in a **private repository of your own**, which is where
+you work.
 
-There is one way to have Centered: **the plugin**. Your assistant's app
-installs Centered as a plugin and brings its updates.
+There is one way to have 4C² Centered: **the plugin**. Your assistant's
+app installs 4C² Centered as a plugin and brings its updates.
 [The plugin](docs/personal-instance.md#the-plugin) sets out how it
 works.
 
@@ -90,8 +91,8 @@ call a skill by its name go in two hidden folders beside it, where apps
 look for them. Some of it can be seen: a welcome page for you and a page
 for your assistant, where you had none of your own, and what you will
 want to open yourself, such as your writing. Anything else you keep in
-that repository is your own, and Centered leaves it alone, but for lines
-it adds to a `.gitignore` there.
+that repository is your own, and 4C² Centered leaves it alone, but for
+lines it adds to a `.gitignore` there.
 
 Where your app runs the plugin's hooks, small programs that start by
 themselves, your assistant will not do a few things there, even when you
@@ -102,13 +103,13 @@ off what keeps your instance private.
 [What the plugin brings](docs/personal-instance.md#what-the-plugin-brings)
 lists all of them, and you can still do any of them yourself.
 
-Keep that repository **private, on GitHub**: that is where Centered is
+Keep that repository **private, on GitHub**: that is where 4C² Centered is
 made and tested. Anywhere else, such as a drive or a server of your own,
-or another host, is not something we take into account as Centered
+or another host, is not something we take into account as 4C² Centered
 changes, so it may stop working at any point. Setup does not finish
 where your records would be on one computer and nowhere else. Keep the
 repository out of any folder that iCloud Drive, Dropbox, OneDrive or
-Google Drive keeps in step: Centered does not look for one, and such a
+Google Drive keeps in step: 4C² Centered does not look for one, and such a
 service can break the repository.
 [Where the records are kept](docs/personal-instance.md#where-the-records-are-kept)
 says more.
@@ -131,10 +132,10 @@ says more.
    phone can have it too. In Claude, for example, on the web or in its
    desktop app: open **Plugins**, which may be under **Customize**,
    choose **Add**, then **Add marketplace**, and enter
-   `four-corner-circle/centered`. Then add Centered from the plugins it
-   shows, and turn on **Sync automatically** for that marketplace, so
-   that Centered's updates arrive by themselves. Claude Code then has it
-   as well, wherever you sign in to it with that account.
+   `four-corner-circle/centered`. Then add 4C² Centered from the plugins
+   it shows, and turn on **Sync automatically** for that marketplace, so
+   that 4C² Centered's updates arrive by themselves. Claude Code then
+   has it as well, wherever you sign in to it with that account.
 
    Or add it on one computer only. In Claude Code, for example, type
    these two lines:
@@ -147,41 +148,43 @@ says more.
    Then type `/plugin`, open **Marketplaces**, choose
    **four-corner-circle** and turn on auto-update, which Claude Code
    leaves off for a marketplace like this one until you turn it on.
-   Centered is then on that computer, and not on your phone or in the
-   cloud.
+   4C² Centered is then on that computer, and not on your phone or in
+   the cloud.
 
    Other apps that take plugins have their own way to add one from a
    GitHub repository and keep it up to date, and your assistant can tell
    you how in yours.
 2. **Start a conversation with your assistant.** Anywhere will do. If
-   you want Centered in a private repository you have, start it there.
+   you want 4C² Centered in a private repository you have, start it
+   there.
 3. **Say "Set me up."**
 
-If you set Centered up earlier from a clone of this repository,
-Centered now comes as a plugin: step 1 adds it, and your records stay
-exactly as they are.
+If you set 4C² Centered up earlier from a clone of this repository,
+4C² Centered now comes as a plugin: step 1 adds it, and your records
+stay exactly as they are.
 
 ### What happens then
 
-Where you already use Centered, nothing is asked: you go on from there.
-Elsewhere your assistant welcomes you and tells you, once and briefly,
-what you are accepting: it is an AI and not a doctor, a lawyer or any
-other professional, it can be wrong, and you use Centered and keep your
-instance private at your own risk. [The terms](docs/at-your-own-risk.md)
-have all of it, and nothing is set up unless you agree.
+Where you already use 4C² Centered, nothing is asked: you go on from
+there. Elsewhere your assistant welcomes you and tells you, once and
+briefly, what you are accepting: it is an AI and not a doctor, a lawyer
+or any other professional, it can be wrong, and you use 4C² Centered and
+keep your instance private at your own risk.
+[The terms](docs/at-your-own-risk.md) have all of it, and nothing is set
+up unless you agree.
 
 Then it asks five short things, one at a time: what to call you, your
 full name (it goes on the note saved with each change, and on your own
 record among the people in your life), what to call the system, what
 to call your assistant, and whether anything may be sent back to the
-people who make Centered. You can leave either name out, "the usual
+people who make 4C² Centered. You can leave either name out, "the usual
 for the rest" takes the usual answer wherever there is one (what to
 call the system is still asked in an empty repository you named
 yourself), and every one can be changed later just by saying so. Each
 of the five is asked, or settled by something you said. If two replies
 leave one open, your assistant goes with the usual, or leaves the name
 out, and says so. A few more choices start without a question and are
-on your settings page, such as how much Centered speaks first, the
+on your settings page, such as how much 4C² Centered speaks first, the
 daily checkup and your time zone.
 
 Last comes a private place for your records: a new repository on your
@@ -197,14 +200,15 @@ Where your repository has never had a `README.md`, setup leaves a
 short welcome page of that name at its top, for the day you want a
 reminder of how. One you already have stays as it is.
 
-Where your assistant can run things on a schedule, and Centered is there
-when they run, Centered also looks itself over once a day: it mends small
-slips in how things were kept and never changes what you said. "Check
-once a week instead" or "stop checking by yourself" changes that.
+Where your assistant can run things on a schedule, and 4C² Centered is
+there when they run, 4C² Centered also looks itself over once a day: it
+mends small slips in how things were kept and never changes what you
+said. "Check once a week instead" or "stop checking by yourself" changes
+that.
 
 ### Just looking?
 
-Centered comes with a small set of invented records, in
+4C² Centered comes with a small set of invented records, in
 `records-sample/`, so you can explore before any of it is about you.
 Say "just let me try it" in place of "Set me up", or at any point before
 you are set up. It takes no repository and no agreement, only a folder.
@@ -214,33 +218,34 @@ records never sit beside invented ones.
 
 ### What works where
 
-Centered is designed to work with any AI assistant whose app can install
-a plugin, on any device. It has not yet been tried on every one, so not
-every part can be promised everywhere. [Support](SUPPORT.md) says what
-help to expect.
+4C² Centered is designed to work with any AI assistant whose app can
+install a plugin, on any device. It has not yet been tried on every one,
+so not every part can be promised everywhere. [Support](SUPPORT.md) says
+what help to expect.
 
 | Your assistant can | What works |
 |---|---|
-| Install plugins and run their hooks, read and change files, and run commands | Everything, with the daily checkup where the app can also run things on a schedule and Centered is there when they run. |
+| Install plugins and run their hooks, read and change files, and run commands | Everything, with the daily checkup where the app can also run things on a schedule and 4C² Centered is there when they run. |
 | Do all of that but run a plugin's hooks, as in some chats | Your records are kept the same way. The plugin runs nothing by itself there: your assistant looks up for itself what it is otherwise told as a conversation begins, and its instructions alone keep your instance private. |
-| Read and change files and run commands, but not install plugins | Centered is not offered there yet. |
+| Read and change files and run commands, but not install plugins | 4C² Centered is not offered there yet. |
 | Run commands, but not send anything to GitHub | What you have can be read, and what is new stays in that folder. Where your app makes a new folder for each conversation, it is gone when the conversation ends. The assistant says so before it keeps anything, and which kind of setting to look for. |
-| Read Centered's skills and change files in your repository, but not run commands | Your records are kept, by hand. The daily checkup is left out, and the assistant tells you so. |
-| Only chat, or open your repository where Centered is not | Nothing can be kept, so the assistant should say so. |
+| Read 4C² Centered's skills and change files in your repository, but not run commands | Your records are kept, by hand. The daily checkup is left out, and the assistant tells you so. |
+| Only chat, or open your repository where 4C² Centered is not | Nothing can be kept, so the assistant should say so. |
 
 Once you are set up, the plugin tells your assistant where to begin as
 each conversation in your repository starts, where your app runs a
 plugin's hooks. The `AGENTS.md` that setup puts at the top of your
 repository does too, where you had none of your own: most assistants
-read it by themselves and find Centered without being told, where you
-have added the plugin. If yours does not, begin with "Read AGENTS.md".
+read it by themselves and find 4C² Centered without being told, where
+you have added the plugin. If yours does not, begin with "Read
+AGENTS.md".
 [The terms](docs/at-your-own-risk.md#which-assistant-and-which-device)
 say what this means for you.
 
 ### What it runs, and what it sends
 
-Centered is skills, which your assistant reads, and small programs in
-Python, which it runs to keep your records. Git runs one of them by
+4C² Centered is skills, which your assistant reads, and small programs
+in Python, which it runs to keep your records. Git runs one of them by
 itself, in each place you use your instance: it checks your settings
 page before a commit that changes it. Where your app runs a plugin's
 hooks, two more run by themselves:
@@ -263,21 +268,21 @@ What is sent, in short:
 - **What you ask for,** such as a message to someone, goes where you
   say, by your app's own tools.
 
-Centered needs no key, and no account but yours on GitHub.
+4C² Centered needs no key, and no account but yours on GitHub.
 [The privacy policy](docs/privacy.md) has the whole list, and
 [What a usage report looks like](docs/usage-report.md) shows one.
 
 ### Later
 
 - **Change your mind** about any of your answers by saying so.
-- **Do something differently.** The skills that come with Centered
+- **Do something differently.** The skills that come with 4C² Centered
   change only by update. Ask for what you want changed, and it is made
   as a skill of your own that sits on top. The five skills that keep
   your instance private and in step are the exception: they are only
   ever used as published.
 - **Say how you like things done.** "From now on, always…" is kept beside
   the skill it is about, and an update never writes over it. If
-  Centered comes to do the same by itself, the checkup puts your line
+  4C² Centered comes to do the same by itself, the checkup puts your line
   away.
 - **Go straight to a skill** by its name, when you like:
   `/centered:circle` for a circle in Claude Code. Other apps that offer
@@ -288,47 +293,47 @@ Centered needs no key, and no account but yours on GitHub.
 - **Use it from more than one place.** Wherever your assistant can open
   your repository, on your computer, your phone or in the daily
   checkup, all of them work on the same records, through GitHub.
-  Centered has to be in each place too. Added to the account you sign
-  in with, it can go with you wherever you sign in to your app. Added on
-  one computer, it is on that computer only: [step 1](#three-steps) says
-  how to add it to your account. Where your app keeps no plugins in an
-  account, add it on each device. You are never asked to save, commit or
-  push.
+  4C² Centered has to be in each place too. Added to the account you
+  sign in with, it can go with you wherever you sign in to your app.
+  Added on one computer, it is on that computer only:
+  [step 1](#three-steps) says how to add it to your account. Where your
+  app keeps no plugins in an account, add it on each device. You are
+  never asked to save, commit or push.
 - **On your phone or in the cloud,** a new conversation may begin with
   nothing of yours open. Ask for your repository by name first, the
   place your records are in: until it is open, nothing is kept.
 - **Keep other things beside it.** Notes, a journal, anything you like
-  can live in the same repository. Centered leaves them as they are,
+  can live in the same repository. 4C² Centered leaves them as they are,
   and saves them when you say so. Where one that is changed and not
   saved yet holds up what you changed in another place, your assistant
   says so and offers to save it.
-- **Open what you write with any app.** Your records are in Centered's
-  hidden folder, out of your way. What you write is in plain sight
-  beside it, in a folder named `Writing`: one plain file for each
-  piece, such as `Writing/Poems/The Kiln.md`. Name the folders another
-  way, or keep one kind of writing somewhere else, by saying so.
-- **Leave.** What Centered kept for you is in your own repository:
+- **Open what you write with any app.** Your records are in
+  4C² Centered's hidden folder, out of your way. What you write is in
+  plain sight beside it, in a folder named `Writing`: one plain file for
+  each piece, such as `Writing/Poems/The Kiln.md`. Name the folders
+  another way, or keep one kind of writing somewhere else, by saying so.
+- **Leave.** What 4C² Centered kept for you is in your own repository:
   where it is kept, on GitHub, and whole in the folder in each place
   you used it from. Delete it on GitHub and in each of those folders,
   and remove the plugin wherever you added it, and it is gone, but for
   anything you asked to have kept somewhere else: a repository for your
   writing, or your days on a calendar. To keep the repository for other
   things, delete its `.centered` folder instead, and then the
-  `AGENTS.md` that Centered wrote at its top, which tells an assistant
+  `AGENTS.md` that 4C² Centered wrote at its top, which tells an assistant
   that your instance is there.
   [What a person's repository holds](docs/personal-instance.md#what-a-persons-repository-holds)
-  lists what else Centered wrote beside it. The repository's history
+  lists what else 4C² Centered wrote beside it. The repository's history
   still holds your records then. If the daily checkup was set up, that
   is one scheduled task in each assistant app that runs one: say "stop
   checking by yourself" in each, or remove it there. What you said to
   your assistant is still handled by the company that provides it, a
   reminder you asked for stays in your app until you remove it, and
-  anything you posted to Centered stays there, where anyone can read
+  anything you posted to 4C² Centered stays there, where anyone can read
   it.
 
 ## Help make it better
 
-You do not have to be a developer to improve Centered.
+You do not have to be a developer to improve 4C² Centered.
 [How to help](docs/how-to-help.md) shows how: you learn a few words, and
 your assistant does most of the work.
 
@@ -346,15 +351,15 @@ how to tell us about a barrier.
 You can also support the work on
 [Patreon](https://patreon.com/four_corner_circle), or through GitHub
 Sponsors, with the Sponsor button on
-[Centered's page on GitHub](https://github.com/four-corner-circle/centered).
+[4C² Centered's page on GitHub](https://github.com/four-corner-circle/centered).
 
 ## How it works
 
-Centered is made of skills: small folders of instructions that an
+4C² Centered is made of skills: small folders of instructions that an
 assistant picks up when what you are doing calls for them. The plugin
 carries every published skill, and each stays out of the way until it
 is needed.
-[How Centered works](docs/how-centered-works.md) explains the whole
+[How 4C² Centered works](docs/how-centered-works.md) explains the whole
 design for anyone who wants the details.
 
 ## License

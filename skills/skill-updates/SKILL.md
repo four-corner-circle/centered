@@ -1,9 +1,9 @@
 ---
 name: skill-updates
-description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once in a conversation in a set-up instance, at a quiet moment; also when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
+description: Keeps a person's 4C² Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once in a conversation in a set-up instance, at a quiet moment; also when the person asks whether 4C² Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to 4C² Centered, or to go back to 4C² Centered's own version of it. The app brings 4C² Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.38.2"
+  version: "0.38.3"
   centered-type: core
 ---
 
@@ -99,7 +99,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.38.2
+Skill: skill-updates 0.38.3
 
 <their full name>, assisted by <your name>
 ```

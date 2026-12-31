@@ -20,7 +20,7 @@ expose them, please tell us privately first.
 Use
 [**Report a vulnerability**](https://github.com/four-corner-circle/centered/security/advisories/new)
 on this repository's Security page. Only the people who look after
-Centered can read what you send there.
+4C² Centered can read what you send there.
 
 If you cannot use that, write to **charles@fourcornercircle.com**.
 
@@ -28,7 +28,7 @@ Please do not open a public issue for any of these.
 
 ## What happens then
 
-A person at 4C² reads it and writes back. Centered is in
+A person at 4C² reads it and writes back. 4C² Centered is in
 pre-release and looked after by a very small group, so we cannot promise
 a time. A fault in one of the skills that keep an instance private is fixed
 before anything else.
