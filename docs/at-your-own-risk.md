@@ -211,7 +211,7 @@ of your own on GitHub. Anywhere else, such as on a drive or a server of
 your own, or with another host, is not something we take into account
 as Centered changes. It may work for a while, and it may stop working at
 any point. Your assistant says this once if you choose such a place, and
-the choice stays yours. Setup does not begin where your instance would
+the choice stays yours. Setup does not finish where your instance would
 be on one computer and nowhere else. A folder that a service such as
 iCloud Drive, Dropbox, OneDrive or Google Drive keeps in step is no
 place for an instance at all: such a service can break the repository.

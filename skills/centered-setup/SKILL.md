@@ -3,16 +3,17 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.45.1"
+  version: "0.46.1"
   centered-type: core
 ---
 
 # Centered setup
 
-A fresh instance of Centered becomes someone's own in three steps: make sure it
-is a safe place for private records, ask the few things only the person can
-decide, one at a time, and write the files that mark the instance as theirs. It
-should take a minute and feel like nothing.
+A fresh instance of Centered becomes someone's own in three steps: look at
+where the conversation is, welcome the person and ask the few things only
+they can decide, one at a time, with the place for their records last, and
+write the files that mark the instance as theirs. It should take a minute
+and feel like nothing.
 
 A person's instance holds only their own files: their records, their
 settings, `manifest.json` and any skills of their own. All of it is in
@@ -33,70 +34,51 @@ assistant that can open their instance. If you can change files but cannot
 run commands, go on: each step says what to do without a shell. The
 hand-over then says, once, that the regular checkup is left out here.
 
-## 1. Look at where the instance lives
+## 1. Look at where the conversation is
 
 ```bash
 python3 scripts/setup_instance.py look
 ```
 
-Like every skill, this one names its files from its own folder: the
-script is in the `scripts` folder beside this page. Run it from the
-folder the person opened.
+Like every skill, this one names its files from its own folder: the script
+is in the `scripts` folder beside this page. Run it from the folder the
+person opened, or the one the conversation began in. Where that is in no
+repository and this conversation holds one or more, run it in each of
+those as well: one of them may be the one they use Centered in. Where
+none is, and there is only one, go on in that one.
 
-It prints what kind of place this is, the `name` of the repository the
-instance is kept in, if it has one, in `github` whether that is on GitHub,
-and in `copy` the instance's folder, there or still to be made. `renamed`
-says only that the name is not Centered's own, so it may be one the
-person chose: it is no sign that anything has moved.
+Do it before you say a word about setting up. It shows whether they
+already use Centered here. Go by the first of these that fits:
 
-Where it says `"holds_centered": true`, the folder holds Centered
-itself: never set up or try it there, whatever `kind` is, and read
-[references/a-repository-of-their-own.md](references/a-repository-of-their-own.md)
-now. Where `others` is above 0, the repository holds other things of
-the person's, and step 2 says once that they stay theirs. Act on `kind`:
+| It prints | What to do |
+|---|---|
+| `"set_up_before": true` | They did once, and a file of it is lost: "An instance that was set up before", below. |
+| `"set_up": true` | They do, in this repository. Where `kind` is `public`, `fork` or `reference`, follow "Looking again" first. Ask nothing, say nothing about setup, and go on here as `AGENTS.md` says for an instance that is set up. |
+| `set_up_there` | They do, and set it up from another place. Run `setup_instance.py join`, which brings it here as it is. Where it prints `public` as its `kind`, follow "Looking again" first. Then go on as its `then` says. |
+| `git_refuses` or `other_manifest` | Something stands in the way. Say calmly, in two or three sentences, what you found, that nothing has been saved, and the one thing to do next. No alarm, no blame. |
+| none of these | Go on to step 2, whatever kind of place this is. Nothing is written before the end of it, and a place for their records is its last part. |
 
-| `kind` | What it means | What to do |
-|---|---|---|
-| `local-only` | The folder is in no repository, or in one that is kept nowhere else. | Stop. Records start in a private repository: [a repository of their own](references/a-repository-of-their-own.md) says how to make one with them, and that they can look round first. |
-| `private` | A private repository on GitHub. | Go on. |
-| `reference` | This is Centered itself, not an instance. | Stop. Explain how to make an instance (below). |
-| `fork` | A fork of Centered. A fork of a public repository is public and cannot be made private. | Stop. Explain how to make an instance instead. |
-| `public` | A public repository. Records written here could be read by anyone. | Stop. Ask them to make it private, or to make a private instance, then look again. |
-| `unknown` | It is kept somewhere whose privacy could not be checked. | Stop and ask them to check. See below. |
+`kind` says what kind of place this is, for the end of step 2 and for
+"Looking again":
 
-**When you stop**, say so calmly in two or three sentences: what you found,
-that nothing has been saved, and the one thing to do next. No alarm and no
-blame. Forking is what most people would try first.
+| `kind` | What it means |
+|---|---|
+| `private` | A private repository on GitHub. |
+| `local-only` | The folder is in no repository, or in one that is kept nowhere else. |
+| `public` | A public repository. Records written here could be read by anyone. |
+| `fork` | A fork of Centered. A fork of a public repository is public and cannot be made private. |
+| `reference` | This is Centered itself, not an instance. |
+| `unknown` | It is kept somewhere whose privacy could not be checked. |
 
-**Where it prints `cannot_send`**, nothing can be sent there from here.
-Before step 2, say so as [`why`](../plain-text-records/references/keeping-in-step.md#can_send-false-and-why)
-does for that word, and ask: change that first, or go on, kept only here?
-
-**Making an instance.** Centered stays where it is, as the tool: the plugin
-their assistant's app installs, as `README.md` describes. Their records go
-in a private repository of their own, which you can make with them:
-[a repository of their own](references/a-repository-of-their-own.md)
-says how. They can give it whatever name they would like their system
-to have. Records are never kept in Centered's own repository, in a
-fork of it or in a copy of it.
-
-**When the kind is `unknown`.** Tell the person plainly that you cannot
-tell whether this repository is private, and that their private
-information could be exposed if it is not. Say that second part in so
-many words, calmly; hinting at it is not enough. Ask them to check and
-to tell you that it is private and secure. Go on only when they have
-said so in so many words. "Probably", "I think so" or silence is not a
-yes. Their word is recorded, so that it is clear later how privacy was
-established.
-
-Asking them to check is the whole reply. What they are accepting and
-the questions wait until they have said it is private. When they have,
-whether just now or before you asked, do not ask again: `ask` takes
-`--attested`, and carries it in `so_far` to `start`.
-
-```bash
-python3 scripts/setup_instance.py ask --attested
-```
+It also prints the `name` of the repository, if it has one, in `github`
+whether that is on GitHub, in `copy` the instance's folder, there or
+still to be made, in `others` how many other things the repository holds,
+and `"organization": true` where an organization owns it. `renamed` says
+only that the name is not Centered's own, so it may be one the person
+chose: it is no sign that anything has moved. Where it says
+`"holds_centered": true`, the folder holds Centered itself, its
+repository, a fork of it or a copy of it: never set up or try it there,
+whatever `kind` is and whoever vouches for the place.
 
 **Away from GitHub.** Centered is made and tested with an instance kept in a
 private repository on GitHub. Where `github` is false, the instance is only
@@ -105,7 +87,7 @@ their own or another host. That can work, but it is not something
 Centered takes into account as it changes, so it may stop working at any
 point. Say so once, when where it is kept is settled: in the hand-over
 (step 5 words it), or when "Looking again" has recorded a new place. Say it
-plainly, in a short paragraph of its own, and offer once to keep it in a
+plainly, in a short paragraph of its own, and offer to keep it in a
 private repository on GitHub instead. No alarm and no pressing: where it
 is kept stays their choice.
 
@@ -121,21 +103,25 @@ says, or have them make it, then `git remote add origin ADDRESS` here,
 or `git remote set-url origin ADDRESS` for one kept elsewhere, and
 follow "Looking again". Where you can neither run commands nor reach
 GitHub, offer nothing: say that it takes an assistant that can run
-commands. It is said once for each place, and never
-again: not in a checkup, and not when they use their instance.
+commands. A no is an answer for now: keep it with its day, as
+`system-checkup` keeps an offer. It may be offered again when something
+about the place changes, or after a while, as `nudges` says: not in
+every checkup, and not each time they use their instance.
 
-**Without a shell**, read the repository's details through the platform's
-GitHub connection: whether it is a fork, whether it is private, and
-whether it holds Centered itself (`skills/catalog.json` is at its top).
-If it does, stop as for Centered itself, private or not, whoever vouches
-for the place. If there is no way to find out, the kind is `unknown`.
+**Without a shell**, read the same through the platform's GitHub
+connection: whether `.centered` is at the top with a `manifest.json` in
+it (they use Centered here already), whether the repository is a fork, is
+private or is an organization's, and whether it holds Centered itself
+(`skills/catalog.json` is at its top). If there is no way to find out,
+the kind is `unknown`.
 
-**An instance that was set up before.** If `look` says `set_up_before` is
-true, the instance was set up once, and `manifest.json` or `settings.md`
-is lost or damaged. Do not set it up again, and ask nothing.
-Where the kind says stop, stop as above. Otherwise put back what it lost,
-adding `--attested` when the kind was `unknown` and they have said it is
-private and secure:
+**An instance that was set up before** has a `manifest.json` or a
+`settings.md` that is lost or damaged. Do not set it up again, and ask
+none of the questions. Where `kind` is `public`, `fork` or `reference`,
+put nothing back: stop, as for something that stands in the way.
+Otherwise put back what it lost. Where `kind` is `unknown`, have them
+check first that it is private and secure, as step 2 does, and add
+`--attested`:
 
 ```bash
 python3 scripts/setup_instance.py restore
@@ -151,7 +137,7 @@ go on with what they came for. Without a shell, read the last committed
 `manifest.json` through the platform's GitHub connection, and write it
 back as it was.
 
-## 2. Ask, one thing at a time
+## 2. Welcome them, and ask one thing at a time
 
 The script leads this step. It holds what is said to the person, word
 for word, and it decides when a question is settled, so that nothing is
@@ -181,7 +167,7 @@ a list of what is still to come.
 python3 scripts/setup_instance.py ask --accepted --called "Rowan"
 ```
 
-**First, what they are accepting**, by itself (`"step": "terms"`).
+**First the welcome, with what they are accepting** (`"step": "terms"`).
 `docs/at-your-own-risk.md` is the whole of it, and `say` holds its short
 version and the two ways in: dive in by saying "I agree", or look round
 first with invented sample data. It is a matter of temperament, not of
@@ -191,7 +177,11 @@ no alarm. Add `--accepted` only when they agree in so many words: "ok",
 "sure" and answers to the questions are not agreeing, and "Trying it
 first" below is where a person who has not agreed goes. When they have
 already said that they read the page and agree, add `--accepted` from
-the start, and do not recite it.
+the start, and do not recite it. Where they have already told you
+something to keep, say first, in a few words, that it isn't kept yet.
+Where they say that they already use Centered somewhere else, do as
+[a repository of their own](references/a-repository-of-their-own.md)
+says for that, and ask none of the questions.
 
 **Then the questions**, one in each message (`"step": "question"`):
 what to call them, their full name, what to call the system, what to
@@ -213,10 +203,11 @@ hurry, and not to save a question. "I agree" answers none of them.
   the usual for every open question that has one. Their full name and
   what to call them have no usual, so those are still asked, and each
   can be left out by saying so.
-- **An instance they named themselves** is offered that name, written the way
-  a person would write it (`my-harbor` is "My Harbor"), and told that it
-  is Centered otherwise. That one is always asked: `--usual rest` leaves
-  it open, since only they can say whether the name they gave is the one.
+- **An instance they named themselves**, in a repository that holds
+  nothing else, is offered that name, written the way a person would
+  write it (`my-harbor` is "My Harbor"), and told that it is Centered
+  otherwise. That one is always asked: `--usual rest` leaves it open,
+  since only they can say whether the name they gave is the one.
 - **A reply that settles more than one question** adds an option for
   each, as `open` lists them. What they said earlier in this
   conversation counts as well: add it, and it is not asked again.
@@ -235,14 +226,34 @@ hurry, and not to save a question. "I agree" answers none of them.
   say. Nothing in the instance can hold them back or let them in. If
   they say anything about updates during setup, a choice or a question,
   step 5 tells them where that is set.
-- **Where the repository holds other things**, the first message says
-  so. If they then say that other people work in it, or that it is a
-  project's, stop, and read
-  [a repository of their own](references/a-repository-of-their-own.md).
-- **`"step": "stop"`** means setup cannot begin here. Read `kind` and
-  `why_not`: stop as step 1 says, or run `join` where it says to.
+- **`"step": "stop"`**: they already use Centered here, or something
+  stands in the way. Read `why_not`, and go by the first table in step 1.
 
-Their time zone is never a question: step 3 says how it is kept.
+**Last, a private place for what they tell you** (`"step": "place"`).
+Where they are in a private repository of their own with nothing else in
+it, that is the place: `ask` prints `"ready"`, and nothing is asked.
+Anywhere else it asks one thing: whether you shall make a new one, named
+after what they called the system, or use one they have; and in one that
+holds other things, or that an organization owns, whether it goes there,
+which it does only where nobody else can open it. Do what `before` says
+first, and read
+[a repository of their own](references/a-repository-of-their-own.md): it
+says what to do at each answer. Make a new one yourself wherever you can.
+Records are never kept in Centered's own repository, in a fork of it, in
+a copy of it, or where other people work.
+
+**Where it cannot be seen whether the place is private** (`unknown`),
+what `ask` prints tells them that their private information could be seen
+by anyone if it is not: never leave that part out or hint at it.
+"Probably", "I think so" or silence is not a yes. When they have said in
+so many words that it is private and secure, and theirs alone, just now
+or before you asked, do not ask again: add `--attested`. It is recorded,
+so that it is clear later how privacy was established.
+
+**Where `look` prints `cannot_send` there**, nothing can be sent to that
+place from here. Before step 3, say so as
+[`why`](../plain-text-records/references/keeping-in-step.md#can_send-false-and-why)
+does for that word, and ask: change that first, or go on, kept only here?
 
 **Without a shell**, read [assets/interview.json](assets/interview.json),
 the page the script works from, and do as its `by_hand` says: the same
@@ -270,11 +281,9 @@ platform names it or where they are, they said where they live, or
 it by its name, as `--time-zone "Europe/London"`. An offset alone, such
 as UTC-05:00, names no zone. When you cannot tell, leave it out:
 `plain-text-records` says how it is kept later. It is never a question,
-and the hand-over does not mention it. Add `--attested` only when the
-kind was `unknown` and the person has said it is private and secure. The
-script looks again before writing and refuses, with exit code 4, anywhere
-that is not safe or is in no repository yet, and with exit code 5 in a
-folder that holds Centered itself.
+and the hand-over does not mention it. The script looks again before writing
+and refuses, with exit code 4, anywhere that is not safe or is in no
+repository yet, and with exit code 5 in a folder that holds Centered itself.
 
 It makes the instance's folder, `.centered`, at the top of the repository,
 and writes in it:
@@ -313,7 +322,7 @@ says how the names are used from here on.
 | Setting | Values |
 |---|---|
 | `telemetry` | `on` or `off` |
-| `privacy` | How privacy was established: `local`, `checked` (GitHub says private) or `attested` (the person said so). |
+| `privacy` | How privacy was established: `local`, `checked` (GitHub says private) or `attested` (the person said so, or you saw on GitHub that it is private). |
 | `time_zone` | The person's time zone by its name, such as `Europe/London`, or empty. |
 
 Two more settings, `checkup` and `checkup_on`, are written in step 4 if a
@@ -327,7 +336,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.45.1
+Skill: centered-setup 0.46.1
 
 <their full name>, assisted by <your name>
 ```
@@ -343,17 +352,15 @@ would not take, by a rule of the person's own or for a reason it gives:
 leave it as it is. `records_left_out` lists what of their records is
 still not saved: do what `system-checkup` says for each `check` in it.
 
-`look` has just found the repository private, so the commits are sent
-there, by the script that sends every commit from here on, and `sent`
-is what that script printed: read it as
-`plain-text-records` says under "Keeping in step". Where it could not
-be sent, there is no `sent`, and `send_problem` is what was said: run
-that script with `push` yourself after step 4. The history goes to
-the instance's main branch whatever branch this conversation began on, and
-the first send makes that branch in a repository with nothing in it, so
-leave the branch as it is: never rename it, switch to another, or merge
-by hand. The person is never asked whether to commit or to push. That
-the place is private was settled here, and is looked at again only as
+The commits are sent on by the script that sends every commit from here
+on, and `sent` is what that script printed. With `"pushed": true` there
+is nothing to do and nothing to say. Otherwise, or where `send_problem`
+says why it could not be sent, `then` says what to do. The history goes
+to the instance's main branch whatever branch this conversation began on,
+and the first send makes that branch in a repository with nothing in it,
+so leave the branch as it is: never rename it, switch to another, or
+merge by hand. The person is never asked whether to commit or to push.
+That the place is private is settled, and is looked at again only as
 "Looking again" says.
 
 `"committed": false` means git would not make the commit, and
@@ -369,10 +376,9 @@ python3 ../plain-text-records/scripts/sync_instance.py push
 ```
 
 If you cannot, go on: the hand-over says so, in one plain sentence, and
-`system-checkup` finds what is not committed. Where git had been
-told no name to put on a commit, `identity` lists what `start` set, for
-this repository alone: the person's name, and no address. Say nothing
-about it.
+`system-checkup` finds what is not committed. Where git had been told no
+name to put on a commit, `identity` lists what `start` set, for this
+repository alone: the person's name, and no address. Say nothing about it.
 
 **Without a shell**, write the same files yourself, and commit them
 together, with that message, the way your platform saves a change.
@@ -404,7 +410,8 @@ Do not copy the skills anywhere else: a second copy goes stale.
 
 ## 5. Hand over
 
-The script words this as well. When step 4 is done, run:
+The script words this as well. When step 4 is done and its commits are
+sent on, run:
 
 ```bash
 python3 scripts/setup_instance.py hand-over
@@ -418,18 +425,19 @@ may follow it.
 > something like "had lunch with Sam, she's moving in March" and it's
 > kept.
 >
-> This folder, "my-harbor", is where your records are kept, and it's
-> the one to open me in from now on.
+> Your records are kept in your private repository "my-harbor" on
+> GitHub. Next time, start a conversation with it, or tell me its name,
+> and I'll pick up where we left off.
 
 An assistant is led to Centered at the start of a conversation, by the
 plugin or by the `AGENTS.md` that step 3 put at the top of their
-repository: the person only needs to know which folder to open. The
-script reads the instance for nearly all of it. Tell it only what it cannot
-know:
+repository: the person only needs to know which repository it is. The
+script reads the instance for nearly all of it. Tell it only the rest:
 
-- `--folder-in "your Documents folder"`: you made the folder in this
-  conversation, somewhere other than where the conversation began. Say
-  where it is in a few words from your side that fit after "in".
+- `--folder-in "your home folder"`: the folder is on the person's own
+  computer. Say where, in a few words from your side that fit after
+  "in". Leave it out on any other machine, where the folder goes when
+  the conversation does.
 - `--about-updates`: they said something about updates during setup, a
   choice or a question. It then tells them how updates come.
 - `--kept "Maya's birthday"`: something the person has already told you
@@ -461,8 +469,7 @@ kept, and you say what you would have kept. Read
 [references/trying-it-first.md](references/trying-it-first.md) when they
 ask to try it first, and in every conversation where `trying.md` is at
 the top of the instance and `manifest.json` is not. It takes no agreement
-and no repository, so it does not wait for step 1 to find a safe
-place.
+and no repository.
 
 ## An instance set up before this was asked
 
@@ -479,11 +486,8 @@ says.
 
 ## Gotchas
 
-- **An instance that is already set up.** If `manifest.json` exists, do not run
-  `ask` or `start`. Go straight to what the person asked for.
-- **"I agree" answers no question.** It settles what they are accepting
-  and nothing else. Each question is still asked, one at a time, unless
-  they answered it or took the usual for it in so many words.
+- **"I agree" answers no question.** Each is still asked, one at a time,
+  unless they answered it or took the usual for it in so many words.
 - **A private fork is still a fork.** Updates to Centered would arrive as
   pull requests from a public project into private records, and a slip
   could send records the other way. A repository of their own has no

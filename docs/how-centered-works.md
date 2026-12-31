@@ -141,28 +141,32 @@ starts, and a short page of the same name at the top of the person's
 repository leads to it where nothing was handed over. Without a
 manifest, `centered-setup` runs when the person asks to be set up:
 
-1. It checks that the instance will be somewhere private: in a repository
-   GitHub reports as private. It refuses Centered itself, a clone or a
-   copy of it, a fork of it and any public repository. Records start in
-   a private repository, which it offers to make on the person's GitHub.
-   Where GitHub cannot be asked, or the repository is kept somewhere
-   else, setup goes ahead only when the person says, in so many words,
-   that it is private and secure. For a place that is not GitHub it then
-   says once that such a place may stop working at any point.
-2. It says once what the person is accepting, by itself, and then asks
-   five short things, one at a time. A script holds the words and
-   decides when each is settled, so none is left out, and the only one
-   settled for the person is one that two replies have left open: the
-   usual is then taken, or the name left out, and the assistant says so.
+1. It looks first. Where they already use Centered, it asks nothing.
+2. It welcomes the person, says once what they are accepting, and, when
+   they agree, asks five short things, one at a time. A script holds the
+   words and decides when each is settled, so none is left out, and the
+   only one settled for the person is one that two replies have left
+   open: the usual is then taken, or the name left out, and it says so.
    See [How setup asks](personal-instance.md#how-setup-asks).
-3. It makes `.centered`, writes `manifest.json` and `settings.md` in it,
+3. It finds a private place for the records: a new repository on their
+   GitHub, named after what they called the system. The assistant makes
+   it, or gives them a link with everything filled in. If they began in
+   a private repository, that is used, and, where it holds other things
+   or an organization owns it, only if they say so. It refuses Centered
+   itself, a clone or a copy of it, a fork of it and any public
+   repository. Where GitHub cannot be asked, or the repository is kept
+   somewhere else, setup goes ahead only when the person says, in so
+   many words, that it is private and secure, and theirs alone. For a
+   place that is not GitHub it then says once that such a place may stop
+   working at any point.
+4. It makes `.centered`, writes `manifest.json` and `settings.md` in it,
    and clears the samples. At the top of the repository it writes a
    welcome page for the person and the page for an assistant, where
    there is none. Then it commits, and sends the commit to where the
    repository is kept, on its main branch. The same script does all of
    it, so an instance's history begins in one place whatever assistant set it
    up.
-4. It looks at what the platform offers, and sets up a daily checkup
+5. It looks at what the platform offers, and sets up a daily checkup
    where the platform can run one.
 
 From then on, every conversation starts by bringing the instance up to date
