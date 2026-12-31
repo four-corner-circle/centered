@@ -1039,7 +1039,7 @@ MONTH_FILE = re.compile(r"/log/\d{4}-\d{2}\.jsonl$")
 A_DATE = re.compile(r"(?<![\w-])(\d{4}|-)(-\d{2}-\d{2})(T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2})?(?![\d-])")
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*$", re.DOTALL | re.MULTILINE)
 SAMPLE_MARK = re.compile(r"^sample:\s*true\s*$", re.MULTILINE)
-TRYING_PAGE = """# Trying Centered
+TRYING_PAGE = """# Trying 4C² Centered
 
 This instance is being tried with the sample records that come with
 4C² Centered. Its terms, at
@@ -1052,9 +1052,9 @@ While this page is here:
   added or changed;
 - the people and things in `records/` are invented samples;
 - your assistant says what it would have kept, so that you can see how
-  Centered works.
+  4C² Centered works.
 
-To use Centered for real, say "set me up". This page then goes.
+To use 4C² Centered for real, say "set me up". This page then goes.
 
 Trying since {day}.
 """
@@ -1116,7 +1116,7 @@ and the summary. Whatever this page says is what happens, so long as it
 can be understood: a word that cannot be is put back as it was, and you
 are told.
 {names}<<time_zone>>{updates_part}
-## May a short summary go back to the people who make Centered?
+## May a short summary go back to the people who make 4C² Centered?
 
 It says which skills were used and where one fell short, so they can be
 improved. It never holds your records, names or words, and you keep a
@@ -1191,9 +1191,9 @@ privacy: {privacy}
 
 
 CONTRIBUTING_PART = """
-## May what you send become part of Centered?
+## May what you send become part of 4C² Centered?
 
-Now and then you may send the people who make Centered a fault you
+Now and then you may send the people who make 4C² Centered a fault you
 found, an idea, or a change to a skill. For it to be used, you agree to
 the contributor agreement,
 at https://centered.fourcornercircle.com/docs/contributor-agreement.html:
@@ -1222,9 +1222,9 @@ time_zone: {time_zone}
 UPDATES_PART = """
 ## Where do updates come from?
 
-Skills are the small sets of instructions Centered works from. They come
-with Centered itself, which is kept apart from your records, and they
-improve when it is updated. Centered comes as a plugin for your
+Skills are the small sets of instructions 4C² Centered works from. They
+come with 4C² Centered itself, which is kept apart from your records, and
+they improve when it is updated. 4C² Centered comes as a plugin for your
 assistant's app: the app updates it, and whether that happens by itself
 is set in the app's settings for plugins, not here.
 """

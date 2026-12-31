@@ -70,7 +70,7 @@ anything else is written in the skill's records.
    ```
    skills: bring the houseplants records to 1.0.0
 
-   Skill: skill-updates 0.38.2
+   Skill: skill-updates 0.38.3
 
    <their full name>, assisted by <your name>
    ```
@@ -120,7 +120,7 @@ Centered published it.
    ```
    skills: move FROM records into SKILL's shape
 
-   Skill: skill-updates 0.38.2
+   Skill: skill-updates 0.38.3
 
    <their full name>, assisted by <your name>
    ```

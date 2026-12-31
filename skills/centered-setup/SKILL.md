@@ -1,9 +1,9 @@
 ---
 name: centered-setup
-description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
+description: Sets up a person's own private instance of 4C² Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try 4C² Centered, when the person says they have just installed, cloned, copied or downloaded 4C² Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.51.0"
+  version: "0.51.1"
   centered-type: core
 ---
 
@@ -91,11 +91,11 @@ plainly, in a short paragraph of its own, and offer to keep it in a
 private repository on GitHub instead. No alarm and no pressing: where it
 is kept stays their choice.
 
-> One thing to know: Centered is made and tested with a private
+> One thing to know: 4C² Centered is made and tested with a private
 > repository on GitHub. Keeping your records only on this computer works,
-> but it isn't something Centered allows for as it changes, so it could
-> stop working at any point. I can put it in a private repository on
-> GitHub whenever you like.
+> but it isn't something 4C² Centered allows for as it changes, so it
+> could stop working at any point. I can put it in a private repository
+> on GitHub whenever you like.
 
 On a yes, make the repository as
 [a repository of their own](references/a-repository-of-their-own.md)
@@ -336,7 +336,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.51.0
+Skill: centered-setup 0.51.1
 
 <their full name>, assisted by <your name>
 ```
@@ -421,9 +421,9 @@ write in: that is all you say about setup being ready. `then` says what
 may follow it.
 
 > You're set up, Rowan: no summary goes back to the people who make
-> Centered. This is My Harbor now, and I'm EF. From here you just talk.
-> Say something like "had lunch with Sam, she's moving in March" and it's
-> kept.
+> 4C² Centered. This is My Harbor now, and I'm EF. From here you just
+> talk. Say something like "had lunch with Sam, she's moving in March"
+> and it's kept.
 >
 > Your records are kept in your private repository "my-harbor" on
 > GitHub. Next time, start a conversation with it, or tell me its name,

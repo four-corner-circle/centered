@@ -6,15 +6,16 @@ instructions, written the way you would explain something to a careful
 friend. Your assistant does most of the work. Your part is knowing what
 you want, noticing what helped, and learning a few words.
 
-The easiest help of all is to use Centered and say when something went
-wrong or felt like work. Everything else on this page is optional.
+The easiest help of all is to use 4C² Centered and say when something
+went wrong or felt like work. Everything else on this page is optional.
 
-If you would like the full design, [How Centered works](how-centered-works.md)
-explains it, and [`docs/skills.md`](skills.md) has the exact rules.
+If you would like the full design,
+[How 4C² Centered works](how-centered-works.md) explains it, and
+[`docs/skills.md`](skills.md) has the exact rules.
 
 ## Ways to help
 
-| What you do | What it gives Centered |
+| What you do | What it gives 4C² Centered |
 |---|---|
 | Use it, and say when something went wrong or felt like work | The most useful thing there is. A skill is improved from how it went for a real person. Say "tell the people who make this", and your assistant writes it up with nothing of yours in it, shows you, and sends it when you say. |
 | Ask for something to be kept or done your way | A skill of your own. Many published skills began as one. |
@@ -32,9 +33,9 @@ and it will know what you mean.
 | Word | What it means |
 |---|---|
 | **Skill** | A small folder of instructions your assistant picks up when what you are doing calls for it. |
-| **Records** | What Centered keeps about your life, as plain text. A skill says how to keep them. A skill is never a record, and holds nothing private. |
-| **Instance** | Your own private Centered, in a private repository of your own on GitHub. What Centered keeps for you is stored there. Your records, your settings and any skills of your own are in one hidden folder, `.centered`, and what you write is in plain sight beside it. [The privacy policy](privacy.md#your-assistants-own-memory) says what your assistant's app keeps by itself, such as a reminder you asked for. |
-| **Published** | A skill that comes with Centered, for everyone who uses it. |
+| **Records** | What 4C² Centered keeps about your life, as plain text. A skill says how to keep them. A skill is never a record, and holds nothing private. |
+| **Instance** | Your own private 4C² Centered, in a private repository of your own on GitHub. What 4C² Centered keeps for you is stored there. Your records, your settings and any skills of your own are in one hidden folder, `.centered`, and what you write is in plain sight beside it. [The privacy policy](privacy.md#your-assistants-own-memory) says what your assistant's app keeps by itself, such as a reminder you asked for. |
+| **Published** | A skill that comes with 4C² Centered, for everyone who uses it. |
 | **Draft** | A skill still being worked out. It says what is settled and what is still open. |
 
 A skill is one of six kinds. When more than one could apply, the kind
@@ -45,7 +46,7 @@ higher in this list is used first.
 | **User** | A skill of your own, in your instance only. Its name ends in `-user`. | How you like your bakes written down |
 | **Shared** | A connection to a tool people already use | A tasks app, a calendar, a paper notebook |
 | **Interest** | An area of life that matters to some people and not others | Houseplants, food, tasks |
-| **Method** | Part of The 4C² Method, which Centered puts into practice. Every instance has them, and each starts only when you ask for it, or say yes when one is offered. What goes in them is for 4C² to choose | A circle, the First Circle of the day, the Last Circle |
+| **Method** | Part of The 4C² Method, which 4C² Centered puts into practice. Every instance has them, and each starts only when you ask for it, or say yes when one is offered. What goes in them is for 4C² to choose | A circle, the First Circle of the day, the Last Circle |
 | **Core** | What every instance needs | Keeping records, the people in your life |
 | **Native** | What your assistant can already do by itself | Search, reminders, reading a picture |
 
@@ -123,16 +124,16 @@ for all of them:
 Nothing is sent from your instance unless you agree to it.
 
 **What happens to what you send.** If you choose to send something, it
-becomes part of the Centered project under
-[Centered's licences](../LICENSE.md). Contributions are given freely,
-as in most open projects: Centered is built for the good of the people
-who use it. To keep it going, 4C² may earn money from
-Centered, including from what contributors have sent, and contributing
-does not come with a share of that. You are credited through
-the GitHub repository, where your account's name stays on what you sent.
-It is public, and it may be used, changed or not used. Only usage
-reports, if you agree to them, are anonymous; everything else carries
-your account's name.
+becomes part of the 4C² Centered project under
+[4C² Centered's licences](../LICENSE.md). Contributions are given
+freely, as in most open projects: 4C² Centered is built for the good of
+the people who use it. To keep it going, 4C² may earn money from
+4C² Centered, including from what contributors have sent, and
+contributing does not come with a share of that. You are credited
+through the GitHub repository, where your account's name stays on what
+you sent. It is public, and it may be used, changed or not used. Only
+usage reports, if you agree to them, are anonymous; everything else
+carries your account's name.
 [The terms](at-your-own-risk.md#what-you-send-to-us) say this in full,
 and the [contributor agreement](contributor-agreement.md) is the formal
 text.
@@ -151,7 +152,8 @@ sent while it was on stays as it was given.
 If you would rather keep something to yourself, do not send it: it goes
 on working in your own instance.
 
-Centered is in pre-release, so how this works may still change. Today:
+4C² Centered is in pre-release, so how this works may still change.
+Today:
 
 - **A fault or an idea.** Say it the way you would to a friend: "the
   task list did that thing again, can you tell them". Your assistant
@@ -167,7 +169,7 @@ Centered is in pre-release, so how this works may still change. Today:
 - **A question, or an idea to talk over first.** That goes in
   [Discussions](https://github.com/four-corner-circle/centered/discussions).
   You write there yourself, on the website. A post there is talk:
-  nothing is taken from it into Centered, and when your idea is ready,
+  nothing is taken from it into 4C² Centered, and when your idea is ready,
   you send it as above. Leave out anything from your records, because
   nothing there is searched for private details the way issues are.
 - **A change to a published skill.** When you ask, your assistant
@@ -176,16 +178,16 @@ Centered is in pre-release, so how this works may still change. Today:
 - **A new skill of your own.** Say you would like to offer it. Your
   assistant writes it up, shows you exactly what would go, and sends
   it when you say yes. It stays in your instance and keeps working for
-  you either way. If Centered takes it in, possibly changed, your
-  assistant moves you onto Centered's version by itself, and your own
-  version is put away with nothing of yours lost. If you have changed
-  yours since you offered it, yours stays in use, as your own changed
-  copy of Centered's.
+  you either way. If 4C² Centered takes it in, possibly changed, your
+  assistant moves you onto 4C² Centered's version by itself, and your
+  own version is put away with nothing of yours lost. If you have
+  changed yours since you offered it, yours stays in use, as your own
+  changed copy of 4C² Centered's.
 - **When something of yours is taken in**, a change or a skill, you
   are thanked for it by your GitHub name, on the issue and in the
   notes of that release, and your assistant tells you once it is part
-  of Centered, if yours is still as you offered it. That is so whether
-  your words were kept or put another way.
+  of 4C² Centered, if yours is still as you offered it. That is so
+  whether your words were kept or put another way.
 - **If you are comfortable with GitHub**, you can fork this
   repository, make your change and open a pull request yourself. Read
   [`docs/skills.md`](skills.md) first: every skill has to meet it.
@@ -208,7 +210,7 @@ Centered is in pre-release, so how this works may still change. Today:
   ones to use.
 
 A person at 4C² reads each thing that arrives and decides
-whether it becomes part of Centered.
+whether it becomes part of 4C² Centered.
 
 ## If you are a developer
 

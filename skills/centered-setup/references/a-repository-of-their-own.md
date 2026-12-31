@@ -151,7 +151,7 @@ its own to copy:
 ```
 Set me up. I agree to the terms. Call me Rowan. My full name is Rowan
 E. Hale. Call the system Harbor, and you're EF. Send nothing back to
-the people who make Centered.
+the people who make 4C² Centered.
 ```
 
 A name they left out is said as well: "No full name."

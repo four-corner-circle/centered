@@ -4,7 +4,7 @@ Thank you for wanting to help. You do not have to be a developer:
 [How to help](docs/how-to-help.md) shows how, and your assistant does
 most of the work. This page says where each thing goes.
 
-Centered is in pre-release, and this repository is public. Anyone can read
+4C² Centered is in pre-release, and this repository is public. Anyone can read
 what is posted here. Everyone who takes part follows 4C²'s [code of
 conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT.md).
 
@@ -12,7 +12,7 @@ conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT
 
 | What you have | Where it goes |
 |---|---|
-| A fault: Centered did something it should not | An [issue](https://github.com/four-corner-circle/centered/issues) |
+| A fault: 4C² Centered did something it should not | An [issue](https://github.com/four-corner-circle/centered/issues) |
 | An idea that is ready | An issue |
 | An idea you would like to talk over first | [Discussions](https://github.com/four-corner-circle/centered/discussions). When it is ready, you open the issue |
 | A question, or anything else to talk about | Discussions |
@@ -29,9 +29,9 @@ request and its comments on lines, and the text of anything a
 program's account posts.
 
 **A post in Discussions is talk.** Nothing is taken from it into
-Centered. When an idea is ready, the person who had it opens an issue.
-Nothing there is searched for private details, so leave out anything
-from your records, and describe what happened in general words.
+4C² Centered. When an idea is ready, the person who had it opens an
+issue. Nothing there is searched for private details, so leave out
+anything from your records, and describe what happened in general words.
 
 ## Nothing from your records
 
@@ -64,9 +64,9 @@ says how a change is offered, with or without GitHub.
 [How main is protected](docs/protecting-main.md) lists the checks that
 run on a pull request, and how to run most of them first.
 
-## Who looks after Centered
+## Who looks after 4C² Centered
 
-Centered is looked after by 4C². A person there reads
+4C² Centered is looked after by 4C². A person there reads
 what arrives and decides what becomes part of it.
 
 Nobody promises an answer, a fix or a date. [`SUPPORT.md`](SUPPORT.md)

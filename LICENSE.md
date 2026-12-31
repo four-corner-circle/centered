@@ -24,9 +24,10 @@ or built into another product. Only the scripts a skill carries are under
 MPL 2.0.
 
 **Using your own copy is not commercial use.** Keeping your own life in
-your own instance, including your own work, is what Centered is for.
-Selling Centered or its skills, offering them as a service to others, or
-building them into a product is commercial use, and needs permission.
+your own instance, including your own work, is what 4C² Centered is for.
+Selling 4C² Centered or its skills, offering them as a service to
+others, or building them into a product is commercial use, and needs
+permission.
 
 If a file states a different license inside it, that statement wins for that
 file.
@@ -55,18 +56,18 @@ selling a renamed or reworded copy of them, or shipping them inside a paid
 product or service are all commercial use.
 
 Permission is something we are glad to talk about. If you see a commercial
-opportunity for Centered, such as a product, a service or an integration,
-please write to **charles@fourcornercircle.com**.
+opportunity for 4C² Centered, such as a product, a service or an
+integration, please write to **charles@fourcornercircle.com**.
 
 The non-commercial term does not apply to the code. Nothing here adds any
 restriction to the files under MPL 2.0.
 
-4C² reserves the right to sell or license Centered, whole or
+4C² reserves the right to sell or license 4C² Centered, whole or
 in part, under other terms. That includes what people contribute:
 [the terms](docs/at-your-own-risk.md#what-you-send-to-us) and the
 [contributor agreement](docs/contributor-agreement.md) say what a
 contributor agrees to. Contributions are given freely, and contributing
-does not come with a share of anything Centered earns.
+does not come with a share of anything 4C² Centered earns.
 
 ## Open source and source-available
 
@@ -81,7 +82,7 @@ source" as the Open Source Initiative defines it.
 
 When you share or adapt material under CC BY-NC-SA 4.0, include:
 
-- the title and creator: *Centered* by 4C²,
+- the title and creator: *4C² Centered* by 4C²,
 - the source: <https://github.com/four-corner-circle/centered>,
 - the license: CC BY-NC-SA 4.0, with a link to
   <https://creativecommons.org/licenses/by-nc-sa/4.0/>, and
@@ -89,7 +90,7 @@ When you share or adapt material under CC BY-NC-SA 4.0, include:
 
 For example:
 
-> Adapted from *Centered* by 4C²
+> Adapted from *4C² Centered* by 4C²
 > (<https://github.com/four-corner-circle/centered>), licensed under
 > [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 > Changes: shortened the instructions.
@@ -127,8 +128,9 @@ no notice. They are our own, as the next section says.
 
 ## What the licenses do not cover
 
-- **Your own data.** When you use an instance of Centered, the records
-  you create in it are yours. These licenses do not apply to them.
+- **Your own data.** When you use an instance of 4C² Centered, the
+  records you create in it are yours. These licenses do not apply to
+  them.
 - **Names.** Neither license gives any right to use our full name, given
   at the top of this page, or the names "4C²", "4CC", "The 4C² Method",
   "4C² System", "Centered", "4C² Centered" or "4C² Centered for Obsidian"
@@ -136,9 +138,9 @@ no notice. They are our own, as the next section says.
 - **The 4C² logo.** The logo images in `docs/images/`, and the plugin's
   icon, `.claude-plugin/icon.png`, are our own. All
   rights in them are reserved, and neither license covers them. They come
-  with Centered to show where it is from, and you may keep them,
+  with 4C² Centered to show where it is from, and you may keep them,
   unchanged, in your own copy and in a change you offer to us. Any other
-  use needs permission, including with a changed version of Centered that
-  you share.
+  use needs permission, including with a changed version of 4C² Centered
+  that you share.
 - **The license texts.** The texts in `LICENSES/` belong to the Mozilla
   Foundation and to Creative Commons, and are reproduced unchanged.

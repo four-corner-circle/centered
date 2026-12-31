@@ -3,33 +3,33 @@
 4C² Centered keeps track of your life for you, in plain-text files, in an
 instance that is yours. This page says what it keeps, where it keeps it, who
 can see it, and every way anything can leave your instance. It covers
-Centered, which comes as a plugin for your assistant's app: its skills
+4C² Centered, which comes as a plugin for your assistant's app: its skills
 and scripts, and this website.
 
-"We" and "us" mean Four-Corner Circle (4C²), who make Centered. "You" means
-the person using an instance of it. This version is dated 31 December 2026.
-Centered is in pre-release, and so is this page: like
+"We" and "us" mean Four-Corner Circle (4C²), who make 4C² Centered. "You"
+means the person using an instance of it. This version is dated 31
+December 2026. 4C² Centered is in pre-release, and so is this page: like
 [the terms](at-your-own-risk.md), it has not yet been reviewed by a
 lawyer.
 
-The short version: **what you tell Centered stays in your own instance. We
-cannot see it, and nothing is sent to us unless you say so.** What you
-say to your assistant is also handled by the company that provides it,
-under that company's own privacy policy.
+The short version: **what you tell 4C² Centered stays in your own
+instance. We cannot see it, and nothing is sent to us unless you say so.**
+What you say to your assistant is also handled by the company that
+provides it, under that company's own privacy policy.
 
-## What Centered keeps
+## What 4C² Centered keeps
 
 - **What is worth keeping from what you tell your assistant:** your
   tasks, plans and projects, the people in your life, your interests,
-  what you write, how your days go, and how you like Centered to work
-  for you.
+  what you write, how your days go, and how you like 4C² Centered to
+  work for you.
 - **Your answers when your instance was set up,** such as what to call you
   and your assistant, in `settings.md` and `manifest.json`.
 - **What your assistant works out for itself,** such as its own reading
   of what gave or took your energy, kept beside your words and never in
   place of them, and what it shows you as a guess, marked as one until
   you put it right.
-- **What Centered notes so that it can work for you,** such as what
+- **What 4C² Centered notes so that it can work for you,** such as what
   your assistant's app can do and what you have connected to it, each
   nudge it gave you, and what was written to send to us, whether it
   went or not.
@@ -44,8 +44,9 @@ yourself or by asking your assistant. The notes with each change are in
 the history, which you can read, and which your assistant never
 rewrites. All of it is used to help you: your assistant reads it to
 answer, to remind and, now and then, to suggest. If you say yes to
-usage reports, some of it is also counted for those. Centered keeps no
-transcript of your conversations, only what is worth keeping from them.
+usage reports, some of it is also counted for those. 4C² Centered keeps
+no transcript of your conversations, only what is worth keeping from
+them.
 
 ## Where it is kept
 
@@ -53,7 +54,7 @@ Everything is stored in a private repository of your own, but for the
 few things named further down this page.
 
 - **Some of it is hidden.** Your records, and nearly all the rest of
-  what makes Centered work for you, are in one folder there,
+  what makes 4C² Centered work for you, are in one folder there,
   `.centered`, which most lists of files leave out. Two more hidden
   folders may come beside it, `.claude` and `.agents`, with the commands
   that call a skill by its name, your own skills included, each with a
@@ -65,13 +66,13 @@ Hidden means out of your way, and no more than that: whoever can open
 the repository can open all of it.
 
 Your assistant works in that repository wherever you use it, and keeps
-it in step with its home on GitHub, where Centered is made and tested to
-keep it. Centered itself is kept apart from your repository,
-and nothing of yours is kept with it. When your instance is set up, your
-assistant checks that the place is private, and Centered tries to stop
-your records going anywhere public. It cannot guarantee that, and
-keeping your accounts and devices secure is up to you, as
-[the terms](at-your-own-risk.md#privacy-and-security) say.
+it in step with its home on GitHub, where 4C² Centered is made and
+tested to keep it. 4C² Centered itself is kept apart from your
+repository, and nothing of yours is kept with it. When your instance is
+set up, your assistant checks that the place is private, and
+4C² Centered tries to stop your records going anywhere public. It cannot
+guarantee that, and keeping your accounts and devices secure is up to
+you, as [the terms](at-your-own-risk.md#privacy-and-security) say.
 
 GitHub keeps your repository under its own terms and its
 [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
@@ -86,9 +87,9 @@ not clear the history, even when asked, since that could lose the rest:
 clearing it is yours to do.
 
 Deleting your repository, where it is kept and in each place you used
-it from, removes what Centered kept in it. Deleting only the `.centered`
-folder leaves your records in the repository's history. We hold none of
-it, so there is nothing for us to delete.
+it from, removes what 4C² Centered kept in it. Deleting only the
+`.centered` folder leaves your records in the repository's history. We
+hold none of it, so there is nothing for us to delete.
 
 What was put somewhere else is not removed by that: a reminder you
 asked for, or the daily checkup, in your assistant's app; your days on
@@ -110,18 +111,18 @@ anything you sent us or published.
   Read the one that applies to you.
 - **Whoever hosts your repository.** GitHub keeps it under its own
   terms, as said above.
-- **Not us.** We cannot see your instance. Centered has no account with us,
-  no advertising and no tracking, and it counts how it is used only if you
-  say yes to usage reports. We have nothing from your instance but what
+- **Not us.** We cannot see your instance. 4C² Centered has no account with
+  us, no advertising and no tracking, and it counts how it is used only if
+  you say yes to usage reports. We have nothing from your instance but what
   you send us or say may be sent, and we never sell anything about you.
-  What you send us for Centered, such as a skill of yours, may be part
+  What you send us for 4C² Centered, such as a skill of yours, may be part
   of what we offer commercially, as
   [the terms](at-your-own-risk.md#what-you-send-to-us) say.
 
 ## Your assistant's own memory
 
 Some assistants keep a memory of their own about you, and your past
-chats with them. Centered does not look in either, and copies nothing
+chats with them. 4C² Centered does not look in either, and copies nothing
 from them. It keeps what it needs in your records, and asks your
 assistant to put no more in its own memory than a note of where to find a
 thing there. What your assistant remembers by itself is up to the company
@@ -137,7 +138,7 @@ in some apps those words name it. The app keeps both
 under its company's privacy policy, and may go on keeping them for a
 time after you delete them.
 
-## Every way Centered sends anything
+## Every way 4C² Centered sends anything
 
 Your assistant reads your instance as it works, as said above, and its
 app keeps the two things named there. Apart from that, these are the
@@ -147,18 +148,18 @@ three are done with whatever tools your app has.
 1. **To your own repository.** When your instance is kept on GitHub, each
    change is saved to your private repository as it is made, and your
    instance is brought up to date from it, so that it is the same wherever
-   you use it. That goes for everything Centered keeps for you, hidden
+   you use it. That goes for everything 4C² Centered keeps for you, hidden
    or in plain sight, and for what you change there yourself, such as a
    piece you are writing. A repository is sent as one thing, so anything
    else of yours that you have saved in it goes there with your instance.
-   Centered saves none of that unless you say so. Where you keep your
+   4C² Centered saves none of that unless you say so. Where you keep your
    instance somewhere else, as
    [the terms](at-your-own-risk.md#where-your-instance-is-kept)
    describe, all of this goes there instead.
 2. **Updates coming in.** Your assistant's app updates the plugin. To
-   keep a skill you changed for yourself in step, Centered may also fetch
-   its own history from its public repository. None of this sends anything
-   about you. GitHub sees the request, as it does any download.
+   keep a skill you changed for yourself in step, 4C² Centered may also
+   fetch its own history from its public repository. None of this sends
+   anything about you. GitHub sees the request, as it does any download.
    Where the skills you use work with a tool, such as a notes app, the
    daily checkup also reads what that tool's makers say is new, on their
    own public pages, in the same way: it sends nothing about you, and
@@ -169,15 +170,15 @@ three are done with whatever tools your app has.
    private, and shows you exactly what will be posted. Only your "yes",
    in your own words, sends it. It is posted as an issue, or as a
    comment on one, on
-   [Centered's public repository](https://github.com/four-corner-circle/centered/issues),
+   [4C² Centered's public repository](https://github.com/four-corner-circle/centered/issues),
    under your GitHub account's name, where anyone can read it, as
    [the terms](at-your-own-risk.md#what-you-send-to-us) say.
-4. **Usage reports, if you agree.** When your instance is set up, Centered
-   asks whether a short, anonymous summary of how it is used may go back
-   to us. The answer is "off" unless you say otherwise, also when you
-   take the usual answers without hearing the question. If you say yes,
-   one goes once a month to our own website, fourcornercircle.com, and a
-   copy of each stays in your instance.
+4. **Usage reports, if you agree.** When your instance is set up,
+   4C² Centered asks whether a short, anonymous summary of how it is used
+   may go back to us. The answer is "off" unless you say otherwise, also
+   when you take the usual answers without hearing the question. If you
+   say yes, one goes once a month to our own website,
+   fourcornercircle.com, and a copy of each stays in your instance.
    [What a usage report looks like](usage-report.md) shows all that one
    may hold, and what it never holds: nothing from your records, no
    names, and nothing that says whose it is. We add its numbers to the
@@ -206,7 +207,7 @@ three are done with whatever tools your app has.
    it to put into another app that you have connected goes there too, and
    that app keeps it under its own terms.
 7. **To a calendar of yours, if you ask.** Where your app can write to
-   your calendar service, your days as Centered keeps them can be
+   your calendar service, your days as 4C² Centered keeps them can be
    shown there, on a calendar of their own. Your assistant asks once
    before it starts, because that service then holds where you have
    been and where you will be. From then on it keeps that calendar in
@@ -223,22 +224,22 @@ three are done with whatever tools your app has.
 
 The plugin names three places for an app that asks where it goes:
 `github.com`, `api.github.com` and `fourcornercircle.com`. Those are
-where Centered's own programs go while your repository and your
+where 4C² Centered's own programs go while your repository and your
 writing are kept on GitHub. Kept anywhere else, the programs go there
 too. Your assistant may also reach the other places named above: the
 public pages of a tool's makers, a calendar of yours, wherever it
 looks something up, and wherever you ask it to send something.
 
-## What Centered will not do
+## What 4C² Centered will not do
 
 - **Make your records public.** Where your assistant's app runs the
   plugin's privacy guard, the guard refuses four things, whoever asks:
-  making a repository public, sending your instance to Centered's own
-  repository, putting anything in a gist (a page on GitHub that anyone
-  with its link can read), and switching off what keeps your instance
-  private. It also holds back what your assistant would save straight to
-  a repository for your writing, so that the check named above sees it
-  first. It reads only the plain forms of the commands
+  making a repository public, sending your instance to 4C² Centered's
+  own repository, putting anything in a gist (a page on GitHub that
+  anyone with its link can read), and switching off what keeps your
+  instance private. It also holds back what your assistant would save
+  straight to a repository for your writing, so that the check named
+  above sees it first. It reads only the plain forms of the commands
   your assistant runs, so it cannot catch every one, and it sees
   nothing that you do yourself. The skills, which the guard only backs
   up, are what keep your instance private.
@@ -246,16 +247,16 @@ looks something up, and wherever you ask it to send something.
   as ordinary email, a chat message or anything public. These are
   protected by laws such as HIPAA, FERPA and GLBA in many places. It
   makes you a file to take yourself instead, and names a safe way where
-  there is one. Centered is not built to meet the rules for
+  there is one. 4C² Centered is not built to meet the rules for
   organisations that hold such records, and is not for records you keep
   for others in a professional role.
 - **Collect anything for us.** It keeps only what serves you, in your
   instance. A usage report is made only if you agree, as above.
 
-## Who Centered is for
+## Who 4C² Centered is for
 
-Centered is meant for adults deciding for themselves. It is not meant
-for anyone under 18.
+4C² Centered is meant for adults deciding for themselves. It is not
+meant for anyone under 18.
 
 ## This website
 
@@ -278,7 +279,7 @@ Cloudflare serves for us. This page covers it only for usage reports.
   instance sends a report for a month, that month's totals are its
   numbers. We may show a total in public, but never one that comes from
   fewer than ten instances.
-- **What you post to Centered's repository,** such as an issue, a
+- **What you post to 4C² Centered's repository,** such as an issue, a
   comment or a pull request. It is public, under your GitHub account's
   name.
 - **A security report you send privately, or an email you write to
@@ -290,14 +291,14 @@ Cloudflare serves for us. This page covers it only for usage reports.
   with the accounts you sponsor, under GitHub's
   [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
-Nothing else. If something of yours, or about you, is in Centered's
+Nothing else. If something of yours, or about you, is in 4C² Centered's
 repository and should not be, tell us privately, as
 [`SECURITY.md`](../SECURITY.md) says, and we will take it down wherever
 GitHub lets us.
 
 ## Questions
 
-- **About how Centered treats privacy:** ask in
+- **About how 4C² Centered treats privacy:** ask in
   [Discussions](https://github.com/four-corner-circle/centered/discussions),
   leaving out anything private, or write to
   **charles@fourcornercircle.com**.
@@ -307,11 +308,11 @@ GitHub lets us.
 
 ## When this page changes
 
-It changes in the open. This page's history in Centered's repository
-shows every change. A change to Centered can reach your app as soon as
-it is part of Centered, which can be before the release it belongs to.
-When a change alters what Centered keeps, or what can leave an
-instance, the notes for that release say so.
+It changes in the open. This page's history in 4C² Centered's repository
+shows every change. A change to 4C² Centered can reach your app as soon
+as it is part of 4C² Centered, which can be before the release it
+belongs to. When a change alters what 4C² Centered keeps, or what can
+leave an instance, the notes for that release say so.
 
 ---
 

@@ -12,14 +12,20 @@ or speak to them as "you". The word "user" is only for the kind of skill
 that is a person's own: a user skill, `centered-type: user`, a name ending
 in -user, AGENTS-user.md.
 
-4C² (4CC when typing) is the group that makes the method and Centered. It
+4C² (4CC when typing) is the company that makes the method and Centered. It
 is never 4C2 or 4C^2, and a page may name those forms only to say they are
 never used: "never 4C2 or 4C^2". The method is The 4C² Method, wherever it
-stands in a sentence, and the system is the 4C² System. The group's name in
-full, Four-Corner Circle, is kept for the domain name, for a name that a
+stands in a sentence, and the system is the 4C² System. The company's name
+in full, Four-Corner Circle, is kept for the domain name, for a name that a
 computer reads (four-corner-circle), for the notice at the top of a
 program, and for one place in each legal text, which says who 4C² is. The
 plugin for Obsidian is 4C² Centered for Obsidian, never without its 4C².
+
+Wherever people read it, 4C² Centered stands in full, every time: on a
+page for people, in what setup says, in a form on GitHub, and in the
+description of a skill, which an app shows. "Centered" by itself is the
+usual name of a person's own system, once it is set up. A program, and what
+a page says to the assistant alone, may say it too.
 
 The assistant starts out as EF. Until the person gives it another name,
 the line that ends every commit in their instance says "assisted by EF",
@@ -47,9 +53,11 @@ system's wording on purpose. The platform's memory and past chats are
 looked for in what an assistant follows: AGENTS.md, and every page of a
 skill but its tests. For the names and EF, a sentence that a program
 writes over two lines, as two pieces of a string or two lines of a
-comment, is read as one, so a name split between them is found. Prints
-one JSON object with a "found" list: path, line, the rule broken ("user",
-"name", "ef", "went" or "memory") and the words around each place.
+comment, is read as one, so a name split between them is found. What
+stands in a block of code on a page is a program's, and may say Centered.
+Prints one JSON object with a "found" list: path, line, the rule broken
+("user", "name", "alone", "ef", "went" or "memory") and the words around
+each place.
 
 Exit codes:
     0  nothing found
@@ -79,7 +87,7 @@ KIND = re.compile(
     | users\.noreply\.github    # the address GitHub gives an account
     """
 )
-# A name written wrongly: 4C2 or 4C^2, the group's name in full, the method or the system said another way, or the
+# A name written wrongly: 4C2 or 4C^2, the company's name in full, the method or the system said another way, or the
 # plugin for Obsidian without its 4C².
 NAME = re.compile(r"""(?ix)
     (?<![\w^-])4C(?:2|\^2)(?![\w^])
@@ -94,6 +102,28 @@ NEVER = re.compile(r"""(?x)
     | \b(?:[Tt]he\s+)?4C²\s+System\b
     | \b4C²\s+Centered\s+for\s+Obsidian\b
     | Copyright\ \(c\)\ 2026\ Four-Corner\ Circle\b
+""")
+# 4C² Centered without its 4C², where people read it: a page for them, a form, what setup says and what a skill is for.
+ALONE = re.compile(r"(?<!4C²\s)\bCentered\b")
+FOR_PEOPLE = re.compile(r"""(?x)
+    (?!AGENTS|CLAUDE)[^/]+\.md | docs/[^/]+\.md | (?:records-sample|skills)/README\.md
+    | skills/centered-setup/assets/(?:top-README\.md|interview\.json)
+    | (?:skills|drafts)/[^/]+/SKILL\.md
+    | \.github/(?:pull_request_template\.md|ISSUE_TEMPLATE/config\.yml)
+""")
+# What is in one of them and not for people: a block of code, a skill's page but for its description, and what the
+# interview has for the assistant.
+NOT_FOR_THEM = {
+    ".md": re.compile(r"(?ms)^[ >]*```.*?^[ >]*```"),
+    "SKILL.md": re.compile(r"(?m)^(?!description:).+$"),
+    "interview.json": re.compile(r"""(?m)^(?!\s*"\w+":).+$|^\s*"(?:they|do|is|usual)":.*$"""),
+}
+# Where it may stand alone: the usual name of a person's own system, a list of our names, the plugin in Obsidian, and
+# the sentence on updates that skill-updates has, which setup says word for word once someone is set up.
+USUAL = re.compile(r"""(?x)
+    "Centered" | \b[Ii]t(?:'s|\s+is)\s+(?:called\s+)?Centered\b | \bcall\s+this\s+Centered\b | ,\s+or\s+Centered,
+    | \bCentered's\s+updates\s+come\s+with\s+the\s+plugin\b
+    | \bThis\s+is\s+Centered,\s+and\s+I'm\b | `system_name`[^|\n]*\|\s*Centered\s*\|
 """)
 # The legal texts, each of which says once, in full, who 4C² is.
 LEGAL = ("LICENSE.md", "docs/at-your-own-risk.md", "docs/contributor-agreement.md", "docs/privacy.md")
@@ -129,8 +159,10 @@ PAGES_AND_SCRIPTS = (".md", ".py")
 FOLLOWED = re.compile(r"AGENTS\.md|skills/(?!.*/evals/).*\.md")
 MESSAGES = {
     "user": 'Say "the person" or "you", not "user". "User" is only for the kind of skill.',
-    "name": "Write 4C² (or 4CC) for the group, never 4C2 or 4C^2 or its name in full, The 4C² Method for the method, "
-            "4C² System for the system, and 4C² Centered for Obsidian for the plugin for Obsidian.",
+    "name": "Write 4C² (or 4CC) for the company, never 4C2 or 4C^2 or its name in full, The 4C² Method for the "
+            "method, 4C² System for the system, and 4C² Centered for Obsidian for the plugin for Obsidian.",
+    "alone": "Write 4C² Centered in full wherever people read it. Centered by itself is only the usual name of a "
+             "person's own system.",
     "ef": 'The assistant starts out as EF: write "assisted by EF", never "assisted by the assistant".',
     "went": "A person's own Centered is an instance: setup_instance.py, sync_instance.py, sample_instance.py, "
             "docs/personal-instance.md, the label from-an-instance, and a commit that begins with instance.",
@@ -162,7 +194,13 @@ def main() -> int:
         whole = text  # what the names and EF are looked for in: a program's sentence on two lines is read as one
         if path.endswith(".py"):  # what parts the two lines is blanked, so that every place keeps its line
             whole = SEAM.sub(lambda seam: re.sub(r"[^\n]", " ", seam.group()), text)
+        for_people = text
+        for ending, others in NOT_FOR_THEM.items():
+            if path.endswith(ending):
+                for_people = others.sub(lambda part: re.sub(r"[^\n]", " ", part.group()), for_people)
         rules = [("name", NAME, NEVER), ("ef", ASSISTANT, NEVER_ASSISTANT)]
+        if FOR_PEOPLE.fullmatch(path):
+            rules.append(("alone", ALONE, USUAL))
         if path != TELLS_OF_THEM:
             rules.append(("went", WENT, NOWHERE))
         if path.endswith(PAGES_AND_SCRIPTS):
@@ -170,7 +208,7 @@ def main() -> int:
         if FOLLOWED.fullmatch(path):
             rules.append(("memory", MEMORY, NEVER_MEMORY))
         for rule, pattern, exceptions in rules:
-            read = whole if rule in ("name", "ef") else text
+            read = whole if rule in ("name", "ef") else for_people if rule == "alone" else text
             allowed = [m.span() for m in exceptions.finditer(read)]
             if rule == "name" and path in LEGAL and IN_FULL in text:
                 allowed.append((text.index(IN_FULL), text.index(IN_FULL) + len(IN_FULL)))

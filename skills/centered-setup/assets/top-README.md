@@ -1,4 +1,4 @@
-# Welcome to your Centered
+# Welcome to your 4C² Centered
 
 This is your own private place. 4C² Centered keeps track of your life
 here, in plain text files that belong to you.
@@ -13,8 +13,8 @@ learn first. For example:
 - Say "can we circle up?" to catch up and come back to center.
 - Ask "is everything in order?" whenever you wonder.
 
-Centered itself is not in this folder. Your assistant's app carries it
-as a plugin, so add the plugin in each app you use your assistant in.
+4C² Centered itself is not in this folder. Your assistant's app carries
+it as a plugin, so add the plugin in each app you use your assistant in.
 Added on one computer, it is on that computer only. For your phone or
 another computer, ask your assistant how first.
 
@@ -30,15 +30,15 @@ folder named `Writing`, where any app you like can open them.
 
 ## What else is here
 
-- **`AGENTS.md`** is a page for your assistant. The one Centered wrote
-  says that this is your Centered, and where to find what it needs:
-  please leave it as it is. A page of that name that you already had is
-  still yours.
-- **`.centered`** is a hidden folder with the rest of what makes Centered
-  work, your records among them. It is hidden to stay out of your way. It
-  is still yours, and you can look inside whenever you like. Two smaller
-  hidden folders may come beside it, `.claude` and `.agents`: they let
-  you call a skill by its name.
+- **`AGENTS.md`** is a page for your assistant. The one 4C² Centered
+  wrote says that this is your 4C² Centered, and where to find what it
+  needs: please leave it as it is. A page of that name that you already
+  had is still yours.
+- **`.centered`** is a hidden folder with the rest of what makes
+  4C² Centered work, your records among them. It is hidden to stay out of
+  your way. It is still yours, and you can look inside whenever you like.
+  Two smaller hidden folders may come beside it, `.claude` and `.agents`:
+  they let you call a skill by its name.
 
 ## Keep it private
 
@@ -49,5 +49,5 @@ those can break it.
 
 ## More
 
-How Centered works, and everything else, is at
+How 4C² Centered works, and everything else, is at
 [centered.fourcornercircle.com](https://centered.fourcornercircle.com).

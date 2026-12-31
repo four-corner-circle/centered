@@ -11,8 +11,9 @@ Such a skill has `centered-type: shared`. The first two are
 [`quartz`](../skills/quartz/SKILL.md), for a site. Others are still
 [drafts](../drafts/README.md).
 
-Talking with Centered is always enough by itself. A tool is there for a
-person who also wants to see or change the same things somewhere else.
+Talking with 4C² Centered is always enough by itself. A tool is there
+for a person who also wants to see or change the same things somewhere
+else.
 
 ## Where a shared skill sits
 
@@ -20,8 +21,8 @@ Take a person's tasks and a tasks app:
 
 | Kind of skill | Its part |
 |---|---|
-| User | The person's own way of using the app with Centered, and their own skill for an app nobody has written a shared skill for |
-| Shared | How Centered's records meet an outside app |
+| User | The person's own way of using the app with 4C² Centered, and their own skill for an app nobody has written a shared skill for |
+| Shared | How 4C² Centered's records meet an outside app |
 | Interest | What a task is, and how it is recorded |
 | Method | The circles, where the day's tasks come up and what was done with them is kept |
 | Core | Recording anything at all, and finding the skills that fit |
@@ -29,8 +30,8 @@ Take a person's tasks and a tasks app:
 
 Where a tool is reached through a connection of the assistant's app, the
 shared skill does not talk to the tool itself: the connection does. The
-shared skill says what Centered's records mean in the tool's terms, and
-what to do when the two differ.
+shared skill says what 4C² Centered's records mean in the tool's terms,
+and what to do when the two differ.
 
 ## As little as possible
 
@@ -51,15 +52,15 @@ When the makers' skills are not there, a shared skill may offer them, as
 `obsidian` does: in one question, whose answer it keeps with its day. A
 no is an answer for now. The assistant adds them only on the person's
 yes, since a skill is a set of instructions followed with their records
-open. They are never copied into Centered, and never come with it
+open. They are never copied into 4C² Centered, and never come with it
 unasked.
 
 ## The records are the truth
 
-What Centered keeps is the truth: the person's records, and what it keeps
-for them outside the records, such as their writing. The tool is a view
-of it that can also be changed: a task ticked off in the app is a task
-finished in the records.
+What 4C² Centered keeps is the truth: the person's records, and what it
+keeps for them outside the records, such as their writing. The tool is a
+view of it that can also be changed: a task ticked off in the app is a
+task finished in the records.
 
 A shared skill never keeps something only in the tool. If the tool goes
 away, nothing is lost.
@@ -91,8 +92,8 @@ So a shared skill:
 ## Which side starts
 
 Keeping two places in step needs something to start it. Some tools can
-start it themselves. Others are only brought level when Centered looks. A
-shared skill says which is possible for its tool.
+start it themselves. Others are only brought level when 4C² Centered
+looks. A shared skill says which is possible for its tool.
 
 Whichever side starts, the rule is the same. What only the tool has seen
 is brought into the records. What changed in the records is sent to the
@@ -107,12 +108,12 @@ to keep in step. No shared skill of this kind is written yet.
 
 For such a tool the shared skill is a brief, not a mapping. It states:
 
-- the outcome wanted, in Centered's terms;
+- the outcome wanted, in 4C² Centered's terms;
 - the terms that are not open to change, which are the ones on this page.
 
 How the outcome is reached is left to the two of them. Whatever the tool
-writes for itself stays on the tool's side. Centered does not keep it or
-give it a version.
+writes for itself stays on the tool's side. 4C² Centered does not keep
+it or give it a version.
 
 ## General first, then the tool
 
@@ -159,9 +160,9 @@ means that is not secure.
 
 ## Never work, never shame
 
-A tool may count streaks or mark things overdue. Centered does not repeat
-that back. Whatever the tool shows, Centered's own words stay the same:
-nothing is late, nothing is behind.
+A tool may count streaks or mark things overdue. 4C² Centered does not
+repeat that back. Whatever the tool shows, 4C² Centered's own words stay
+the same: nothing is late, nothing is behind.
 
 ## Test prompts
 

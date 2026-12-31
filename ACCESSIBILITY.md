@@ -3,21 +3,21 @@
 4C² Centered is developed with ADHD specifically in mind, by a person with
 AuDHD, which is autism and ADHD together. ADHD is recognized as a
 disability under the Americans with Disabilities Act in the United
-States. Using Centered should never be work, and it should never bring
+States. Using 4C² Centered should never be work, and it should never bring
 shame or guilt.
 
-This page says what Centered is made of, what has been tried, what is
-known to get in the way, and how to tell us about a barrier. It does
+This page says what 4C² Centered is made of, what has been tried, what
+is known to get in the way, and how to tell us about a barrier. It does
 not claim that there are no barriers.
 
-## What Centered is made of
+## What 4C² Centered is made of
 
-Centered has no screen of its own.
+4C² Centered has no screen of its own.
 
 - **You talk with an AI assistant,** in an app you already use. What
   you can see, hear and reach there depends on that app and on your
   device. A screen reader, voice typing, a switch or large text works
-  with Centered as far as it works with them.
+  with 4C² Centered as far as it works with them.
 - **What is kept is plain text,** in files of your own. Any app that
   opens plain text can open them.
 - **These pages are plain text too.** They are read on GitHub, and on
@@ -29,7 +29,7 @@ Nothing has been tested formally with assistive tools yet. That holds
 for the skills, for the pages in this repository, and for the website
 made from them.
 
-What Centered is designed around is in the
+What 4C² Centered is designed around is in the
 [README](README.md#what-to-expect): you talk the way you would jot a
 note, and nothing is ever late or behind. Nothing has to be exact
 either, as [How to help](docs/how-to-help.md#what-makes-a-skill-good)
@@ -72,7 +72,7 @@ yourself, and please leave out anything from your records.
 A person at 4C² reads it and gives it the label
 `accessibility`. We cannot promise a time.
 
-## If you change Centered
+## If you change 4C² Centered
 
 A change to what a person reads, hears or says should work as well as
 before with a screen reader, voice typing or large text. That means
