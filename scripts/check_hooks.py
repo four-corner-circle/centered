@@ -1116,14 +1116,14 @@ def everything_kept_is_known(base: Path) -> None:
     (details / "other-names.jsonl").write_text(
         json.dumps({**priya, "name": "Priya R. Menon", "kind": "professional"}) + "\n", encoding="utf-8")
     (details / "contact-information.jsonl").write_text(
-        json.dumps({**priya, "kind": "address", "value": "Flat 2, 12 Harbour Lane, Leeds LS1 4DY"}) + "\n", encoding="utf-8")
+        json.dumps({**priya, "kind": "address", "value": "Flat 2, 12 Harbour Lane, Leeds LS1 4OK"}) + "\n", encoding="utf-8")
     (pref / "SKILL.md").write_text(
         "---\nname: plain-text-records-user-pref\n---\n\n- Greet me in French, and only then.\n", encoding="utf-8")
     tried = (  # what is written, what must come out of it, and what is to be read in it
         ("centered: the list from Centered sorts wrong", [], []),
         ("A menon, tomas and Tom O\u2019Hale", ["menon", "tomas", "Tom", "O\u2019Hale"], []),
         ("Bo and flat 2 say little, and bo less", [], ["Bo"]),
-        ("At 12 Harbour\nLane, 12 harbour ln or LS14DY", ["12 Harbour Lane", "12 harbour ln", "LS14DY"], []),
+        ("At 12 Harbour\nLane, 12 harbour ln or LS14OK", ["12 Harbour Lane", "12 harbour ln", "LS14OK"], []),
         ("020.7946.0958, 07700.900.123, (01632) 960264", ["020.7946.0958", "07700.900.123", "(01632) 960264"], []),
         ("From 9.00-17.00, in 2019-2024, version 10.0.19045", [], []),
         ("31.12.1986, 31-12-86, 1986-12-31 10:30, 5 May", [], ["31.12.1986", "31-12-86", "1986-12-31", "5 May"]),

@@ -330,7 +330,7 @@ STREETS = dict(street="st", road="rd", avenue="ave", lane="ln", drive="dr", clos
                highway="hwy")
 STREETS.update({short: long for long, short in STREETS.items()})
 HOUSE = re.compile(rf"\b\d+[a-z]?,? (?:[^\W\d_][\w'.-]* ){{1,3}}?(?:{'|'.join(STREETS)})\b", re.IGNORECASE)
-# A postcode that is a few houses, or one: LS1 4DY, K1A 0B1, D02 X285 and 1016 GV.
+# A postcode that is a few houses, or one, as the United Kingdom, Canada, Ireland and the Netherlands have them.
 POSTCODE = re.compile(r"\b(?i:[a-z]{1,2}\d[a-z\d]? ?\d[a-z]{2}|[a-z]\d[a-z] ?\d[a-z]\d"
                       r"|[a-z]\d[\dw] ?(?=[a-z]*\d)[a-z\d]{4})\b|\b\d{4} ?[A-Z]{2}\b")
 # Which flat or floor it is gives no place away by itself, and is left out as often as not. An address is taken apart
