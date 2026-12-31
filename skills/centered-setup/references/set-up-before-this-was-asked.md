@@ -16,3 +16,11 @@ they accept.
   conversation, and then not again.
 
 A scheduled run never asks and never accepts.
+
+Someone who said no, or gave no answer, here or when the terms changed,
+may come to agree. Run `setup_instance.py accept --again`. Where their
+preference beside `plain-text-records` has the line that has you keep
+nothing new, take it out. Commit that with the same message as above. The
+checkup and the usage reports start again only when they ask for them.
+Someone may come to say no as well: do what step 4 of
+[the page on the changed terms](moves/0.47.0.md) says for a no.

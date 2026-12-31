@@ -509,7 +509,10 @@ Where a plant is kept was in `lives`. From this version on it is in `place`.
   checkup that runs by itself with `system-checkup`.
 - **A change to the terms that matters** comes with a one-time move in
   `centered-setup`, which has the assistant say once what changed, and
-  ask again whether the person agrees.
+  ask again whether the person agrees. The pull request that changes a
+  legal page says whether the change matters. It does when it takes
+  something from a person, asks more of them or takes back what they were
+  told. The notes for that release then say it again.
 
 ## Writing the instructions
 
