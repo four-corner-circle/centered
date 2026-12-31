@@ -7,7 +7,7 @@ They get here in one of two ways. They ask to try it, at any point, also
 when only the place for their records is still open. Or setup began, they
 were asked to agree, and they did not: they said "ok", gave their name or
 some other answer, or just started talking. They were then asked once
-whether they would like to agree or to keep checking it out, and they
+whether they would like to agree or to look round first, and they
 chose to look, or carried on without saying "I agree". Either way it is
 the same from here. Whatever they answered on the way, their name
 included, is written nowhere. Hold it in mind for the rest of this

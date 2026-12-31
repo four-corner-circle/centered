@@ -23,10 +23,10 @@
   ],
   "terms": {
     "welcome": "Welcome to Centered. You talk, and I keep track, so that you don't have to hold it all in your head. If you already use it somewhere else, just say so, and we'll pick up there instead.",
-    "say": "Before we start, one thing to know. I'm an AI, not a doctor, lawyer, therapist or financial adviser, and I can get things wrong. Nothing I say is professional advice, and this isn't an emergency service. Keeping your instance private and secure is yours to do, and what you tell me is handled by whoever provides me. You use this at your own risk; https://centered.fourcornercircle.com/docs/at-your-own-risk.html has all of it.",
+    "say": "Before we start, one thing to know. I'm an AI, not a doctor, lawyer, therapist or financial adviser, and I can get things wrong. Nothing I say is professional advice, and this isn't an emergency service. Keeping your records private and secure is yours to do, and what you tell me is handled by the company that provides me. You use this at your own risk; https://centered.fourcornercircle.com/docs/at-your-own-risk.html has all of it.",
     "ways_in": "There are two ways in, and it's just a matter of how you like to meet something new. To dive in and find out as you go, say \"I agree\". To look round first with made-up sample data, say \"just let me try it\"; nothing of yours is kept, and you can start for real any time.",
     "ways_in_when_trying": "You've been looking round with the made-up sample data, and you can carry on for as long as you like. To start for real, say \"I agree\".",
-    "again": "You've started setting up, but haven't agreed to the terms yet. Would you like to say \"I agree\", or just keep checking it out with the sample records?",
+    "again": "For this one I need the words \"I agree\". Or just look round, with the made-up sample data.",
     "replies": [
       {
         "they": "They agree in so many words: \"I agree\", \"I accept\", or a yes that is plainly about this.",
@@ -42,7 +42,7 @@
       },
       {
         "they": "They say no.",
-        "do": "Set nothing up and keep nothing. Say that is fine, and that they are welcome to keep looking round. Do not persuade."
+        "do": "Set nothing up and keep nothing. Say that is fine, and that they are welcome to look round with the made-up sample data. Do not persuade."
       },
       {
         "they": "They ask about it.",
@@ -59,7 +59,7 @@
     ],
     "replies_again": [
       {
-        "they": "They agree in so many words.",
+        "they": "They agree in so many words: \"I agree\", \"I accept\", or a yes that is plainly about this.",
         "add": "--accepted"
       },
       {
@@ -71,7 +71,7 @@
   "opening": "A few quick things now, one at a time.",
   "opening_before_a_place": "A few quick things now, one at a time, and then we'll find a private place for what you tell me.",
   "usual_hint": "From here on, each one has a usual answer, so you can say \"the usual for the rest\" at any point.",
-  "no_usual": "This one has no usual.",
+  "no_usual": "This one has no usual answer.",
   "questions": [
     {
       "name": "called",
@@ -94,14 +94,14 @@
           "add": "--skipped called full_name"
         }
       ],
-      "if_asked": "It is how you speak to them. It goes on the note kept with every change only when they give no full name. It can be changed or taken away later, just by saying so."
+      "if_asked": "It is how you speak to them. What you write down for them is signed with it only when they give no full name. It can be changed or taken away later, just by saying so."
     },
     {
       "name": "full_name",
       "option": "--full-name",
       "asks": "What's your full name?",
-      "say": "What's your full name? It goes on the note kept with every change. You can leave it out.",
-      "again": "I didn't catch a full name. Would you like one on the note kept with every change, or shall I leave it out?",
+      "say": "What's your full name? What I write down for you is signed with it. You can leave it out.",
+      "again": "I didn't catch a full name. What is it, or shall I leave it out?",
       "may_skip": true,
       "replies": [
         {
@@ -117,7 +117,7 @@
           "add": "--skipped full_name"
         }
       ],
-      "if_asked": "It goes on the note kept with every change, and on their own record among the people in their life. It is never worked out from what they are called. It can be changed or taken away later, just by saying so."
+      "if_asked": "Each time you write something down for them, it stands at the end of a short note on what changed. It also goes on their own record among the people in their life. It is never worked out from what they are called. Where they leave it out, what you call them stands in its place. It can be changed or taken away later, just by saying so."
     },
     {
       "name": "system_name",
@@ -179,8 +179,8 @@
       "name": "telemetry",
       "option": "--telemetry",
       "asks": "May a short summary go back to the people who make Centered?",
-      "say": "May a short summary go back to the people who make Centered? It goes once a month. It says which skills were used and where one fell short, never your records, names or words, and you keep a copy. Usually no: it stays off unless you say yes.",
-      "again": "May a short summary of which skills were used go back to the people who make Centered? It stays off unless you say yes.",
+      "say": "May a short summary go back to the people who make Centered? It goes once a month. It says which parts of Centered were used and which didn't work well, never your records, names or words, and you keep a copy. Usually no: it stays off unless you say yes.",
+      "again": "May a short summary of which parts of Centered were used go back to the people who make it? It stays off unless you say yes.",
       "usual": "off",
       "replies": [
         {
@@ -192,7 +192,7 @@
           "add": "--telemetry off"
         }
       ],
-      "if_asked": "It says which skills were used and where one fell short, and never holds records, names or the person's words. One goes each month to the website of the people who make Centered, where it is added to the totals and then deleted, and a copy of each stays in their instance, where they can read it. docs/usage-report.md has an example: say what it holds in two or three plain sentences. It can be changed later, just by saying so."
+      "if_asked": "It says which parts of Centered were used and which didn't work well, and never holds records, names or the person's words. One goes each month to the website of the people who make Centered, where it is added to the totals and then deleted, and a copy of each stays in their instance, where they can read it. docs/usage-report.md has an example: say what it holds in two or three plain sentences. It can be changed later, just by saying so."
     }
   ],
   "any_question": [
@@ -450,13 +450,13 @@
         "when": {
           "telemetry": "off"
         },
-        "say": "nothing sent back"
+        "say": "no summary goes back to the people who make Centered"
       },
       {
         "when": {
           "telemetry": "on"
         },
-        "say": "a short summary may go back"
+        "say": "a short summary may go back to the people who make Centered"
       }
     ],
     "lines": [
@@ -492,7 +492,7 @@
           "system_named": true,
           "assistant_named": false
         },
-        "say": "This is {system_name} now."
+        "say": "This is {system_name} now, and I'm EF."
       },
       {
         "name": "names_assistant",
@@ -501,7 +501,16 @@
           "system_named": false,
           "assistant_named": true
         },
-        "say": "I'm {assistant_name} now."
+        "say": "This is Centered, and I'm {assistant_name} now."
+      },
+      {
+        "name": "names_usual",
+        "paragraph": 1,
+        "when": {
+          "system_named": false,
+          "assistant_named": false
+        },
+        "say": "This is Centered, and I'm EF."
       },
       {
         "name": "samples_gone",
@@ -584,7 +593,7 @@
           "commands": false,
           "checkup": "none"
         },
-        "say": "In this app I can't run commands, so the regular checkup is left out here."
+        "say": "In this app I can't look things over by myself between our conversations."
       },
       {
         "name": "not_saved",
@@ -612,7 +621,7 @@
           "away_said": false,
           "commands": true
         },
-        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your instance only on this computer works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
+        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your records only on this computer works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
       },
       {
         "name": "away_elsewhere",
@@ -622,7 +631,7 @@
           "away_said": false,
           "commands": true
         },
-        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your instance somewhere else works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
+        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your records somewhere else works, but it isn't something Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
       },
       {
         "name": "away_here_by_hand",
@@ -632,7 +641,7 @@
           "away_said": false,
           "commands": false
         },
-        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your instance only on this computer works, but it isn't something Centered allows for as it changes, so it could stop working at any point. Moving it to a private repository on GitHub takes an assistant that can run commands."
+        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your records only on this computer works, but it isn't something Centered allows for as it changes, so it could stop working at any point. Moving it to a private repository on GitHub takes an assistant that can run commands."
       },
       {
         "name": "away_elsewhere_by_hand",
@@ -642,7 +651,7 @@
           "away_said": false,
           "commands": false
         },
-        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your instance somewhere else works, but it isn't something Centered allows for as it changes, so it could stop working at any point. Moving it to a private repository on GitHub takes an assistant that can run commands."
+        "say": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your records somewhere else works, but it isn't something Centered allows for as it changes, so it could stop working at any point. Moving it to a private repository on GitHub takes an assistant that can run commands."
       },
       {
         "name": "repository",
@@ -678,6 +687,15 @@
         "say": "Your records are kept in the folder \"{folder}\", in {folder_in}."
       },
       {
+        "name": "on_this_computer",
+        "paragraph": 5,
+        "when": {
+          "where": "github",
+          "own_computer": true
+        },
+        "say": "On this computer that's the folder \"{folder}\", in {folder_in}."
+      },
+      {
         "name": "beside",
         "paragraph": 5,
         "when": {
@@ -695,18 +713,20 @@
         "paragraph": 5,
         "when": {
           "where": "github",
-          "own_computer": false
+          "own_computer": false,
+          "beside": false
         },
         "say": "Next time, start a conversation with it, or tell me its name, and I'll pick up where we left off."
       },
       {
-        "name": "on_this_computer",
+        "name": "next_time_beside",
         "paragraph": 5,
         "when": {
           "where": "github",
-          "own_computer": true
+          "own_computer": false,
+          "beside": true
         },
-        "say": "On this computer that's the folder \"{folder}\", in {folder_in}."
+        "say": "Next time, start a conversation with \"{repository}\", or tell me that name, and I'll pick up where we left off."
       },
       {
         "name": "next_time_folder",
@@ -716,17 +736,41 @@
             "here",
             "elsewhere"
           ],
-          "own_computer": false
+          "own_computer": false,
+          "beside": false
         },
         "say": "Next time, start our conversation in that folder, and I'll pick up where we left off."
+      },
+      {
+        "name": "next_time_folder_beside",
+        "paragraph": 5,
+        "when": {
+          "where": [
+            "here",
+            "elsewhere"
+          ],
+          "own_computer": false,
+          "beside": true
+        },
+        "say": "Next time, start our conversation in \"{folder}\", and I'll pick up where we left off."
       },
       {
         "name": "next_time_folder_on_computer",
         "paragraph": 5,
         "when": {
-          "own_computer": true
+          "own_computer": true,
+          "beside": false
         },
         "say": "Next time, start our conversation in that folder, and I'll pick up where we left off."
+      },
+      {
+        "name": "next_time_folder_beside_on_computer",
+        "paragraph": 5,
+        "when": {
+          "own_computer": true,
+          "beside": true
+        },
+        "say": "Next time, start our conversation in \"{folder}\", and I'll pick up where we left off."
       },
       {
         "name": "another_device",
