@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.9.0"
+  version: "1.10.0"
   centered-type: core
 ---
 
@@ -199,11 +199,15 @@ parent, child, sibling, relative.
   money, health or abilities either. Each is kept only when the person
   says it, in their words, or as a public fact (below), and only if it
   matters to them.
-- **A public fact is not a guess.** What someone states publicly about
-  themself (pronouns on their own profile, where they are from, a
-  diagnosis they write about), or what is published about a public
-  figure, may be looked up and kept, when it matters to what the person
-  is doing. Only what is stated in words: never from a name, a photo, a
+- **A public fact is not a guess, and you ask before you look for one.**
+  What someone states publicly about themself (pronouns on their own
+  profile, where they are from, a diagnosis they write about), or what is
+  published about a public figure, may be looked up and kept, when it
+  matters to what the person is doing and they have said yes. Ask in a
+  few words, where it comes up: "Shall I look on Ines's own page for the
+  pronouns to use?" When they asked you to look, that is their yes. A no,
+  or no answer, is an answer for now: go on without it, and guess
+  nothing. Only what is stated in words: never from a name, a photo, a
   place or how a profile looks, so a profile that states no pronouns
   gives none. Look it up where it is stated, such as an encyclopedia
   entry or their own profile or site, sending nothing from the records
