@@ -849,11 +849,11 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
     # Where the instance is kept is told from its address alone, and nothing outside this machine is asked.
     was = git(made, "remote", "get-url", "origin")
     git(made, "remote", "remove" if was else "add", "origin", *([] if was else ["/srv/made-up/my-harbor.git"]))
-    for address, lines in (("/srv/made-up/my-harbor.git", ["away_elsewhere"]),
-                           ("https://github.com/made_up/my-harbor.git", []), ("", ["away_here"])):
+    for address, lines, on_its_way in (("/srv/made-up/my-harbor.git", ["away_elsewhere"], False),
+                                       ("https://github.com/made_up/my-harbor.git", [], True),
+                                       ("", ["away_here"], False)):
         if address:
             git(made, "remote", "add", "origin", address)
-        on_its_way = "github.com" in address
         expect(f"kept at {address or 'no address'}", how, [*opening, "just_talk", *lines, *([] if on_its_way else found)])
         if on_its_way:
             expect("on its way to GitHub, in a folder on their own computer", ["--folder-in", "your home folder"],
