@@ -3752,11 +3752,6 @@ def changed_on_the_website(world: World) -> None:
     world.git(there, "commit", "-q", "--no-verify", "-am", "Update settings.md")
     world.git(there, "push", "-q", "origin", "HEAD:main")
     came = world.sync(one, "pull").get("settings_edited")
-    world.run(SETUP, one, "settings")
-    world.git(one, "commit", "-q", "-am", f"instance: as it was typed\n\nSkill: centered-setup\n\n{NAMES}")
-    expect(came is True and "\nnudges: off\n" in (one / "settings.md").read_text(encoding="utf-8")
-           and "settings_edited" not in world.sync(one, "pull"),
-           f"a page changed on the website: the pull did not say so just once, or an answer was not heard: {came}")
     first = noticed()
     row = re.search(r"(?m)^\| `no-own-record` .*$", (CHECKUP.parents[1] / "SKILL.md").read_text(encoding="utf-8"))
     remedy = re.search(r"`setup_instance\.py ([^`]+)`", row.group(0) if row else "")
@@ -3766,6 +3761,11 @@ def changed_on_the_website(world: World) -> None:
            and not noticed(),
            f"their name changed on the website: the checkup did not notice, or did before there was anything, or its "
            f"remedy did not mend it: {before}, {first}, {held[:80]!r}, {noticed()}")
+    world.run(SETUP, one, "settings")
+    world.git(one, "commit", "-q", "-am", f"instance: as it was typed\n\nSkill: centered-setup\n\n{NAMES}")
+    expect(came is True and "\nnudges: off\n" in (one / "settings.md").read_text(encoding="utf-8")
+           and "settings_edited" not in world.sync(one, "pull"),
+           f"a page changed on the website: the pull did not say so just once, or an answer was not heard: {came}")
     expect(friend.read_text(encoding="utf-8") == dee,
            f"a friend they can be themself around got their new name: {friend.read_text(encoding='utf-8')[:60]!r}")
 

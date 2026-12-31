@@ -296,10 +296,15 @@ or in the folder itself.
         lists each: it is left as it is, and nothing goes by it. Where it
         was typed over a setting's own line, that line is back above it.
         "changed" lists what is
-        now different from the committed page. Where their full name or
-        what they are called changed, their own record in people gets the
-        new name, as with "set", and "record" is its path, to be committed
-        with the page. "unreadable" is there, and true, when the page is
+        now different from the committed page. Where that page was last
+        saved by no skill, as on a website, and nobody has looked at it here
+        since, it also has each name of the person's that a skill had saved
+        there, or that was there at the last look, and that is gone from the
+        page or is another one now. Where
+        their full name or what they are called changed, their own record in
+        people gets the new name, or has none where the page has none, as
+        with "set", and "record" is its path, to be committed with the page.
+        "unreadable" is there, and true, when the page is
         not text in UTF-8, as one an older program saved: it is left in
         the letters it has. Makes no commit. Every
         clone of an instance also runs this by itself before each commit
@@ -1113,14 +1118,14 @@ here can break anything, and nothing here is urgent.
 Each choice below starts with a question, then the answers you can
 give, then your answer. Of these, setup asks only about the four names
 and the summary. Whatever this page says is what happens, so long as it
-can be understood: a word that cannot be is put back as it was, and you
-are told.
+can be understood. A word that cannot be is put back as it was, and a
+choice about sending something is off then. Either way you are told.
 {names}<<time_zone>>{updates_part}
 ## May a short summary go back to the people who make 4C² Centered?
 
-It says which skills were used and where one fell short, so they can be
-improved. It never holds your records, names or words, and you keep a
-copy of anything sent.
+It says which parts of 4C² Centered were used and which didn't work
+well, so they can be improved. It never holds your records, names or
+words, and you keep a copy of anything sent.
 See https://centered.fourcornercircle.com/docs/usage-report.html for an
 example.
 
@@ -1246,9 +1251,9 @@ system_name: {system_name}
 
 ## What's your full name?
 
-It goes on the note kept with every change and on your own record among
-the people in your life, and nowhere else unless you ask. Leave it
-empty, and what I call you stands there instead.
+What I write down for you is signed with it, and it is on your own
+record among the people in your life. It goes nowhere else unless you
+ask. Leave it empty, and what I call you stands there instead.
 
 full_name: {full_name}
 
@@ -1305,13 +1310,20 @@ MYSELF = re.compile(r"""(?m)^to_me:(?:(?:.*[\[,])?|[ \t]*\n(?:[ \t]*-.*\n)*?[ \t
 NAMED = re.compile(r"""(?m)^name:[ \t]*(?:"((?:[^"\\]|\\.)*)"|'((?:[^']|'')*)'|(.*?))([ \t]+#.*)?[ \t]*$""")
 
 
+THEIRS = ("full_name", "called")  # the two lines of the settings page that have the person's own name
+
+
+def bare(name: str) -> str:
+    """A name without the quotation marks somebody typed around it."""
+    return one_line(re.sub(r"""\A(["'`])((?:(?!\1).)*)\1\Z""", r"\2", name)) or ""
+
+
 def their_name(root: Path) -> str:
     """The name their own record has: their full name on the settings page, or
     what they are called. One typed on a website, where nothing checks the
     page, may stand there in quotation marks."""
     settings = read_settings(root)
-    said = (re.sub(r"""\A(["'`])((?:(?!\1).)*)\1\Z""", r"\2", settings.get(key, "")) for key in ("full_name", "called"))
-    return next(filter(None, map(one_line, said)), "")
+    return next(filter(None, (bare(settings.get(key, "")) for key in THEIRS)), "")
 
 
 def own_records(root: Path) -> list[tuple[Path, str]]:
@@ -1336,16 +1348,54 @@ def has_name(top: str, name: str) -> bool:
     return name == said or bool(name and re.fullmatch(re.escape(name) + r"(?:[ \t]+#.*)?", said + comment))
 
 
-def own_record(root: Path) -> str | None:
+def names_elsewhere(root: Path) -> tuple[dict[str, str], set[str]]:
+    """Where the settings page was last saved by no skill, as on a website,
+    and nobody has looked at it here since: each of the person's two name
+    lines that had a name when a skill last saved the page, or when it was
+    looked at here after that, and has none or another now, with what it says
+    now. And every name that those lines ever had. Neither anywhere else, nor
+    where the history does not tell."""
+    # Before a commit git may have been told which repository it is in, and takes the folder it is run in for its top:
+    # that is left out while this is asked, since it is asked from inside the instance's own folder.
+    told = os.environ.pop("GIT_DIR", None)
+    try:
+        elsewhere = keeping().typed_elsewhere(root)
+    finally:
+        os.environ.update({"GIT_DIR": told} if told is not None else {})
+    if not elsewhere:
+        return {}, set()
+    # Asked for from the folder the instance's own folder is in, by its name, as check_settings asks.
+    top, page = root.parent, f"{root.name}/settings.md"
+    saved = run(["git", "rev-list", "-1", "--basic-regexp", "--grep=^Skill: ", "HEAD", "--", page], top)[1]
+    if saved:  # what was looked at here since then has been followed already
+        seen = git(root, "config", "--local", "--get", keeping().LOOKED)[1]
+        since = run(["git", "rev-list", f"{saved}..HEAD", "--", page], top)[1].split()
+        saved = next((one for one in since if seen
+                      and run(["git", "rev-parse", f"{one}:./{page}"], top)[1] == seen), saved)
+    was = settings_lines(run(["git", "show", f"{saved}:./{page}"], top)[1]) if saved else {}
+    now = settings_lines(keeping().read_page(root / "settings.md"))
+    other = {name: now[name] for name in THEIRS
+             if name in now and was.get(name) and bare(was[name]) != bare(now[name])}
+    if not other:
+        return {}, set()
+    pages = run(["git", "-c", "log.showRoot=true", "log", "-p", "--no-color", "--no-ext-diff", "--format=", "--", page],
+                top)[1]
+    return other, {bare(name) for name in re.findall(rf"(?m)^[-+ ](?:{'|'.join(THEIRS)}):[ \t]*(\S.*)$", pages)}
+
+
+def own_record(root: Path, had: set[str] | None = None) -> str | None:
     """The person's own record in people, kept in step with the names in
     settings.md, which win: made once they have given a name, its name
     changed when theirs is, and taken off when the page has none any more.
     Where more than one record says it is theirs, this cannot tell which to
-    change, and changes none: the checkup says so. Returns the path written,
-    if any."""
+    change, and changes none: the checkup says so. With had, the names that
+    the page has had, a name on the record that is none of them stays.
+    Returns the path written, if any."""
     name, own, folder = their_name(root), own_records(root), root / "records" / "personhood" / "people"
     if len(own) > 1 or any(has_name(top, name) for _, top in own):
         return None
+    if own and had is not None and not any(has_name(own[0][1], one) for one in {"", *had}):
+        return None  # the page never had that name, so it cannot have lost it
     if own:
         path = own[0][0]
         try:
@@ -2452,9 +2502,12 @@ def main() -> int:
             return 2
         as_found = (root / "settings.md").read_bytes()
         checked = check_settings(root)
-        if {"full_name", "called"} & set(checked["changed"]):
+        typed_here = {*THEIRS} & {*checked["changed"]}
+        other, had = names_elsewhere(root)
+        checked["changed"] = {**other, **checked["changed"]}
+        if typed_here or other:
             sign_as_now(root)
-            record = own_record(root)
+            record = own_record(root, None if typed_here else had)
             if record:
                 checked["record"] = record
         if args.todays_words:
@@ -2489,7 +2542,7 @@ def main() -> int:
             value = zone
         changed = write_setting(root, args.setting[0], value)
         record = None
-        if args.setting[0] in ("full_name", "called"):
+        if args.setting[0] in THEIRS:
             sign_as_now(root)
             record = own_record(root)
         print(json.dumps({"wrote": (["settings.md"] if changed else []) + ([record] if record else []),
