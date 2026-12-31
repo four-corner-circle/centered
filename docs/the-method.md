@@ -111,7 +111,7 @@ circles you're part of, such as family, friends, work and community.
   gathers the day itself, sets it out in a few short lines, tidies up,
   and asks only a few quick choices. Say "last circle" or "let's wrap up
   today". If you say you're winding down for the night, EF may offer one,
-  once.
+  once that night.
 
 A circle is never due, late or missed. Skip a day, or a week, and pick up
 wherever you are.
@@ -156,6 +156,8 @@ that now?" If you don't take it up, it lets it go.
   tells you it's a guess and keeps it marked as one. Put it right, or say
   no to it, whenever you like.
 - **What you've decided stays decided,** unless you bring it up again.
+  A no to something EF offered is an answer for now: the offer may come
+  back, gently, after a while.
 - **Small changes,** a little at a time. Never a big setup.
 - **Your words win.** If you call Recover "recharge", so does EF.
 
