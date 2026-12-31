@@ -179,6 +179,16 @@ in step, the plugin's manifests and hooks, the pages an assistant reads
 first, the licences, the terms, the contributor agreement and the
 privacy policy, the 4C² logo, and the checks themselves.
 
+A change to one of the five skills, or to a hook, carries a short list
+on its pull request:
+
+- what it changes for a person;
+- what was tried, and how that came out;
+- how to take it back.
+
+Whoever merges the change reads the list first. It stays there, for
+anybody to see.
+
 ## The rules on main
 
 [`.github/rulesets/protect-main.json`](../.github/rulesets/protect-main.json)
@@ -250,6 +260,20 @@ on.
 
 Actions used in the workflows are pinned to an exact commit, and the
 tools they install to an exact version.
+
+### When somebody last looked
+
+On 31 December 2026 these were on:
+
+- the rules on `main`, and with them the first two checks;
+- private vulnerability reporting;
+- secret scanning and push protection;
+- the updates GitHub offers when something the workflows use has a
+  security fault.
+
+Somebody looks again before each release, and changes the date here.
+What only an owner of the organization can see, such as how its members
+sign in and which apps have access, an owner looks at then as well.
 
 ---
 
