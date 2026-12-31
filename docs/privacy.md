@@ -238,10 +238,10 @@ now and then it can get something wrong.
    anything marked sensitive or told to you in confidence. When you turn
    it off, what is already there stays until you ask for it to go.
 8. **What your assistant looks up,** such as a forecast or a score when
-   you ask for one, or a public fact about someone when it matters to
-   what you are doing. The question goes to whatever your app searches
-   with, or to the page itself. For a fact about someone it carries
-   their name and nothing else from your records.
+   you ask for one, or a public fact about someone once you have said yes
+   to that. The question goes to whatever your app searches with, or to
+   the page itself. For a fact about someone it carries their name and
+   nothing else from your records.
 
 The plugin names three places for an app that asks where it goes:
 `github.com`, `api.github.com` and `fourcornercircle.com`. Those are
