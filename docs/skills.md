@@ -289,11 +289,12 @@ of any published skill but the five that keep an instance private (below).
 
 Published skills, of every kind but `user`, never change in a person's
 instance, because they are not in it. The plugin carries them, and they
-change only by update. Its privacy guard also refuses a change to its
-files. Only user skills are the person's to change. To change how a
-published skill behaves for yourself, add a user skill: a small one that
-enhances it for a preference, or a copy of the whole of it when the
-skill itself has to work differently.
+change only by update. Where the app runs the plugin's hooks, its privacy
+guard also refuses a change to its files. Only user skills are the
+person's to change. To change how a published skill behaves for
+yourself, add a user skill: a small one that enhances it for a
+preference, or a copy of the whole of it when the skill itself has to
+work differently.
 
 ## A person's own copy of a published skill
 
@@ -313,7 +314,8 @@ theirs to change.
   app may list a command that leads to each, as
   [Calling a skill by its name](#calling-a-skill-by-its-name) says. The
   hook that starts each conversation names the person's own skills, with
-  the skill each stands in for or adds to, and `AGENTS.md` says that the
+  the skill each stands in for or adds to (where no hook ran, the
+  assistant runs the same program itself), and `AGENTS.md` says that the
   copy is used even when the app offers the original.
 - **Its version is never raised.** It is the version of the published
   skill the copy is in step with. `manifest.json` notes that version and
@@ -323,18 +325,24 @@ theirs to change.
   changed the same lines, the person's are kept and one question is held
   for them. Where the published skill as it was cannot be found, as with
   no connection to fetch Centered's history, the copy is left as it is
-  until an update can find it.
+  until an update can find it. Some apps leave the `SKILL.md` of an
+  interest or shared skill out of what they install: there a copy of one
+  can be neither made nor kept in step, and an app that installs the
+  whole plugin does both.
 - **It goes away when it is no longer needed.** Once the copy and the
   published skill say the same, because the change was taken up or was
   undone, the copy is removed and the published skill is used again. The
-  copy's history stays in git.
+  same happens when Centered has taken in what the person offered, even
+  in other words, and the copy is still as they offered it. The copy's
+  history stays in git.
 - **Offering the change to Centered is the person's to bring up**, with
   one exception: when the copy was made to put right a fault, they are
   asked once, in the turn where the fix works, whether to send it, as
   `outbox` describes. When they want to offer it, what the copy changes
   is written to `reports/drafts/` and checked for anything private. It is
-  queued and sent on their yes. Until then nothing about it leaves the
-  instance.
+  queued and sent on their yes. Until then nothing in it leaves the
+  instance: a usage report, if the person said yes to those, names the
+  published skill they changed, and never what they changed in it.
 - **Five skills are never copied**: `centered-setup`, `outbox`,
   `plain-text-records`, `privacy-guard` and `skill-updates`. They keep an
   instance private and in step, so they are only ever used as published. A
@@ -593,8 +601,9 @@ Each test says what it begins with in `setup`: a command, run from the
 skill's own folder, where `INSTANCE` stands for a path with nothing there
 yet. The command makes a person's repository at that path, with a
 made-up instance in it, and beside it the plugin as their app keeps it.
-The conversation in the test begins in that repository. Most of these
-instances are made by one builder,
+The conversation in the test begins in that repository. Tests of setup
+mostly begin earlier, in a folder where nothing is set up yet. Most of
+the instances are made by one builder,
 `skills/skill-updates/evals/sample_instance.py`, which sets one up with the
 plugin's own scripts, so its shape is the shape a real one has now. A
 skill whose tests need more in the records adds that on top, with a

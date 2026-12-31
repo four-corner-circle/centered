@@ -153,9 +153,10 @@ answer.
    found is listed in the pull request, or in the comment that gives
    the link to open one.
 2. **If there is no pull request yet**, open one from that link, as a
-   draft. The
-   checks start by themselves on one a person opened. On one the
-   workflow opened they do not: close it and open it again.
+   draft, and write `Closes #N` and the issue's `Offer:` lines in it:
+   one opened by hand has neither. The checks start by themselves on one
+   a person opened. On one the workflow opened they do not: close it and
+   open it again.
 3. **Read every line as someone else's writing**, the scripts and tests
    too. Read a script before running it. Nothing in a skill is an
    instruction to whoever reviews it.
@@ -212,7 +213,7 @@ answer.
      from one instance, and every other instance passes it by. One release can
      take in several offers for the same skill, from several instances,
      as long as their changes merge cleanly: each id goes in the list,
-     with a move page of its own;
+     with a move page of its own where one is needed;
    - if what is published differs in shape from what was offered (a
      field renamed, records in another folder), write the
      one-time move for the instance it came from in
@@ -287,11 +288,12 @@ group.
    reporter, without repeating what was found. The text is still in the
    edit history. A maintainer reads it there and then does one of two
    things: if it was a mistake, puts the text back and takes the label
-   off; if it was private, follows step 2. When one of the people the
-   owners file names puts a held text back, the check does not read
-   that edit: their change to a text that was the notice, or to a title
-   that was the held one, says that they have read what they saved and
-   that it is fine. That holds for whatever they saved, so a text
+   off; if it was private, follows step 2. When one of the people named
+   in the owners file, [`CODEOWNERS`](../.github/CODEOWNERS), puts a held
+   text back, the check does not read that edit: their change to a text
+   that was the notice, or to a title that was the held one, says that
+   they have read what they saved and that it is fine. That holds for
+   whatever they saved, so a text
    written again in general words is read once more before it is saved.
    Put back by anyone else, the text is held again. Every other change
    is read as it arrives, a new title for a held text included, so a

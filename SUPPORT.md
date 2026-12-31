@@ -9,7 +9,9 @@ an answer, a fix or a date.
   and to talk an idea over. Leave out anything from your records:
   nothing there is searched for private details the way issues are.
 - **A fault, or an idea that is ready,** goes in an
-  [issue](https://github.com/four-corner-circle/centered/issues).
+  [issue](https://github.com/four-corner-circle/centered/issues), which
+  anyone can read. Your assistant can write it for you, with nothing of
+  yours in it, and sends it when you say.
   [`CONTRIBUTING.md`](CONTRIBUTING.md) says where each thing goes.
 - **Privacy and security are the exception.** A person always reads those
   reports and writes back: see [`SECURITY.md`](SECURITY.md).

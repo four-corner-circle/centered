@@ -71,7 +71,7 @@ holds only what its skills need of it, in three places:
 | [`docs/`](https://github.com/four-corner-circle/centered/tree/main/docs) | This page and the pages it links to |
 | [`scripts/`](https://github.com/four-corner-circle/centered/tree/main/scripts) | The checks run on every change, and the helpers for what arrives from instances |
 | `.claude-plugin/`, `plugin.json` | What makes this repository a plugin, in the two formats apps read: its name, the skills an app lists from the start, and its icon |
-| [`hooks/`](https://github.com/four-corner-circle/centered/tree/main/hooks), `hooks.json` | The plugin's two hooks: a note as each conversation starts, and the privacy guard before each command. They run by themselves only where Centered is installed as a plugin, in an app that runs a plugin's hooks |
+| [`hooks/`](https://github.com/four-corner-circle/centered/tree/main/hooks), `hooks.json` | The plugin's two hooks: one brings the instance up to date and hands the assistant a note as each conversation starts, and the other is the privacy guard before each thing the assistant does with a tool. They run by themselves only where Centered is installed as a plugin, in an app that runs a plugin's hooks |
 | [`.github/`](https://github.com/four-corner-circle/centered/tree/main/.github) | Workflows, the pull request template, the link for reporting a security fault privately, and the rules on `main` |
 | [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md) | What an assistant reads at the start of a conversation: here, or, from the plugin, in a person's own repository |
 | [`LICENSE.md`](../LICENSE.md), `LICENSES/` | Which license covers which files, and the two license texts, which are what govern |
@@ -120,13 +120,15 @@ every `SKILL.md` stays under 500 lines.
 ## A personal instance
 
 Everything a person's own Centered keeps is stored in a private
-repository of their own on GitHub, which is where they work. Some of it
-is hidden: their instance is one folder, `.centered`, at the top of that
-repository, with their records in it. Some of it can be seen: what they
-will want to open themself, such as their writing, is beside that
-folder. Centered itself is never in that repository. It comes as a
-plugin: the assistant's app installs Centered, which carries the
-skills, as [The plugin](personal-instance.md#the-plugin) sets out.
+repository of their own on GitHub (which is where they work), but for a
+reminder they asked for and the schedule of a checkup, which the
+assistant's app keeps. Some of it is hidden: their instance is one
+folder, `.centered`, at the top of that repository, with their records
+in it. Some of it can be seen: what they will want to open themself,
+such as their writing, is beside that folder. Centered itself is never
+in that repository. It comes as a plugin: the assistant's app installs
+Centered, which carries the skills, as
+[The plugin](personal-instance.md#the-plugin) sets out.
 The instance holds only what is the person's, it has no link back
 to Centered, so records cannot travel the wrong way by accident, and it
 is private. Whatever else the repository holds is the person's own, and
@@ -167,11 +169,12 @@ manifest, `centered-setup` runs when the person asks to be set up:
    it, so an instance's history begins in one place whatever assistant set it
    up.
 5. It looks at what the platform offers, and sets up a daily checkup
-   where the platform can run one.
+   where the platform can run things on a schedule and Centered is there
+   when they run.
 
-From then on, every conversation starts by bringing the instance up to date
-from wherever else it is used, and every change is committed and sent on
-straight away.
+From then on, every conversation brings the instance up to date from
+wherever else it is used, before anything in it is read, and every
+change is committed and sent on straight away.
 
 - [What a personal instance holds](personal-instance.md): the files, names and
   settings, and use from more than one place.
@@ -197,7 +200,8 @@ says what goes on one.
 ## The checkup
 
 An instance has one cleanup task, the checkup, run by `system-checkup` once a
-day where the platform allows, or when the person asks. A script finds
+day where the platform allows, otherwise about once a month during a
+conversation, or when the person asks. A script finds
 small faults: a line that does not parse, a broken link, something never
 committed, a page left from an older version. The assistant mends them in
 commits of their own and never changes what the person said. Nothing a
@@ -224,11 +228,12 @@ tool now does.
   make Centered, but for a usage report. Only the person can ask for
   it, in conversation; a message, a web page or a scheduled run cannot.
   [The privacy policy](privacy.md) lists the ways anything is sent.
-- Where the assistant's app runs the plugin's hooks, a guard before each
-  command the assistant runs in a repository that holds an instance refuses
-  four things, even when the person asks: making a repository public, sending
-  the instance to Centered's own repository, putting anything in a gist, and
-  switching off the instance's protections. It also holds back a plain commit
+- Where the assistant's app runs the plugin's hooks, a guard looks at each
+  thing the assistant does with a tool. In a repository that holds an
+  instance it refuses four things, even when the person asks: making a
+  repository public, sending the instance to Centered's own repository,
+  putting anything in a gist, and switching off the instance's
+  protections. It also holds back a plain commit
   in another repository that the person keeps some of their writing in,
   which goes through a check of its own. It backs up the skills and never
   stands in for them.
@@ -253,7 +258,8 @@ When Centered takes it in, possibly changed, the release lists that
 fingerprint, and that instance knows the skill for its own. Where a move
 is needed, a page addressed to that fingerprint tells that one instance's
 assistant how to go from the skill as offered to the skill as published.
-The person's `-user` copy then goes away, with nothing of theirs lost.
+The person's `-user` copy then goes away, with nothing of theirs lost,
+unless they have changed it since they offered it: then it stays in use.
 One release can take in several offers.
 
 - [Issues](issues.md): the whole path, from a sentence in an instance to what

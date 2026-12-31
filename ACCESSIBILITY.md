@@ -1,9 +1,10 @@
 # Accessibility
 
 4C² Centered is developed with ADHD specifically in mind, by a person with
-AuDHD. ADHD is recognized as a disability under the Americans with
-Disabilities Act in the United States. Using Centered should never be
-work, and it should never bring shame or guilt.
+AuDHD, which is autism and ADHD together. ADHD is recognized as a
+disability under the Americans with Disabilities Act in the United
+States. Using Centered should never be work, and it should never bring
+shame or guilt.
 
 This page says what Centered is made of, what has been tried, what is
 known to get in the way, and how to tell us about a barrier. It does
@@ -37,9 +38,10 @@ says.
 ## What is known to get in the way
 
 - **Getting started takes some setting up.** It needs an AI assistant
-  app that can run commands in a folder, which may need a paid plan,
-  with git and Python on the computer, and a free GitHub account.
-  Adding the plugin means typing or pasting a line or two in that app.
+  app that can install plugins and run commands in a folder, which may
+  need a paid plan, with git and Python on the computer, and a free
+  GitHub account. Adding the plugin means a few menus and a name to type
+  in that app, or a line or two to type or paste.
   [What you need](README.md#what-you-need) has the list, and your
   assistant does as much of it as it can.
 - **An assistant that can only chat cannot keep anything.**
@@ -58,14 +60,14 @@ If something else gets in your way, please tell us.
 ## Telling us about a barrier
 
 A barrier is a fault, and it is reported like one:
-[`CONTRIBUTING.md`](CONTRIBUTING.md) says where it goes. Say what got
-in the way and what you were using: the kind of assistant app, the
-device, and any assistive tool. When your assistant writes the report
-for you, it leaves the app's name out, as it does in everything it
-sends us. You can add the name yourself, in a comment on the issue,
-if you wish. Part of the story is still useful. You never have to
-say anything about yourself, and please leave out anything from your
-records.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) says where it goes. What you write
+there is public, under your GitHub account's name. Say what got in the
+way and what you were using: the kind of assistant app, the device, and
+any assistive tool. When your assistant writes the report for you, it
+leaves the app's name out, as it does in everything it sends us. You can
+add the name yourself, in a comment on the issue, if you wish. Part of
+the story is still useful. You never have to say anything about
+yourself, and please leave out anything from your records.
 
 A person at 4C² reads it and gives it the label
 `accessibility`. We cannot promise a time.

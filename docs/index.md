@@ -5,7 +5,8 @@ your tasks, people, plans and interests, privately, in files that stay
 yours. You don't have to hold it all in your head.
 
 Centered is executive-function support for neurodivergent people. It was
-built by a person with AuDHD and shared so that anyone can use it.
+built by a person with AuDHD, which is autism and ADHD together, and
+shared so that anyone can use it.
 
 ## What it is like
 
@@ -84,9 +85,12 @@ get a set of invented records to explore, and nothing you say is kept.
 **On your phone, or another computer?** Added to your account, Centered
 can go with you wherever you sign in to your app. Added on one computer,
 it is on that computer only: step 1 says how to add it to your account.
+On a phone, a new conversation may begin with nothing of yours open. Ask
+first for the private place your records are in, by its name: until it
+is open, nothing is kept.
 
-[The full steps](../README.md#get-started) are on GitHub, with what works
-in which app.
+[The full steps](../README.md#get-started) are on GitHub, with
+[what works where](../README.md#what-works-where).
 
 ## Your things stay yours
 

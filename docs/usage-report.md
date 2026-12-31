@@ -57,8 +57,10 @@ yes, so that you can decide. The one below is invented.
 - Your name, anyone else's name, or any of your own words.
 - What any change to your instance said.
 - The name or contents of a skill of your own.
-- The name of the assistant or app you use, what it can do, or anything
-  you connected to it.
+- The name of the assistant you use or of its app, what it can do, or
+  anything you connected to it. The list of skills does say what you
+  keep track of, such as `groceries` or `health`, and names a tool that
+  has a skill of its own, such as `obsidian`.
 - A file path, a day or a time.
 - Anything that says whose instance it is, or that marks two reports as
   coming from the same one. That is on purpose. Each report lists the
@@ -78,14 +80,15 @@ yes, so that you can decide. The one below is invented.
    that does not have the shape shown above.
 4. **It is added up, then deleted.** Usually within a day, its numbers
    are added to the totals of that month, and the report itself is gone.
-   One that could not be added up is gone after 30 days all the same. Only
+   One that could not be added up is gone within 30 days all the same. Only
    the totals are kept: how many instances have a skill, how often it was
    used, and where it fell short. We may show a total in public, but never
    one that comes from fewer than ten instances.
 
-Our website is served for us by Cloudflare, which sees the internet
-address each report comes from, as it does with any visit to a website.
-We do not look at that address, and keep nothing about it.
+Our website is served for us by Cloudflare, which keeps each report for
+us while it waits, and sees the internet address it comes from, as it
+does with any visit to a website. We do not look at that address, and
+keep nothing about it.
 
 Some apps let an assistant reach only certain places. There, a report
 stays in your instance, and goes when you next use Centered somewhere

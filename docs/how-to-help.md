@@ -114,8 +114,7 @@ for all of them:
 ## What you never have to do
 
 - Write code, or read any.
-- Learn git, or anything about files and folders, beyond making your
-  instance once.
+- Learn git, or anything about files and folders.
 - Get it right the first time.
 - Share anything. A skill of your own can stay yours for good.
 
@@ -140,7 +139,7 @@ text.
 
 **You agree once.** The first time you send anything, your
 assistant says what the agreement means and asks whether you agree.
-If you say no, nothing is sent, and you are asked again only when you
+If you say no, it is not sent, and you are asked again only when you
 next ask for something to be sent. Once you have agreed, one sentence
 each time says that by sending it you agree
 that you are following the agreement and giving it freely, with no
