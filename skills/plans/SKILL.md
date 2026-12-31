@@ -3,7 +3,7 @@ name: plans
 description: Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time ("Dee is coming round on the 19th", "dentist Thursday at 9", "we're away the first week of March"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, asks to be reminded of one, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app, and it sets a reminder only when one is asked for. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
   centered-type: interest
 ---
 
@@ -76,7 +76,7 @@ Write it down at once: one file, one commit.
 ```
 plans: Dee coming round on the 19th
 
-Skill: plans 0.6.0
+Skill: plans 0.7.0
 
 <their full name>, assisted by <your name>
 ```
@@ -181,7 +181,7 @@ by the same rules as `tasks` gives them:
   important, is as important as a meeting marked important.
 
 "What's urgent?" and "what matters most?" are answered as `tasks` says,
-and take in plans with the mark whose day is today or later.
+and take in plans with the mark whose last day is today or later.
 
 ## When the day has passed
 
@@ -221,9 +221,9 @@ is simply news. Do not create a plan in order to finish it.
   day said the way a person would say it ("Thursday at 9", "Saturday the
   19th"), not as numbers. If the person has standing instructions about
   how dates are written, follow them.
-- **Which few.** Plans that are `open` or `started` with a `when` that
-  is today or later. A `waiting` plan in that range is named too, said
-  plainly as not settled yet.
+- **Which few.** Plans that are `open` or `started` with a `when`, or an
+  `until`, that is today or later. A `waiting` plan in that range is
+  named too, said plainly as not settled yet.
 - **Days in the lives of people they know** are named among them, said as
   whose they are: "Dee's operation is on the Monday". They are not plans,
   and `timeline` finds them. Look four weeks on from today:
@@ -238,8 +238,8 @@ is simply news. Do not create a plan in order to finish it.
   said. Without `timeline`, look in `dates` and `born` on the pages in
   `records/personhood/people/`.
 - **Left out.** Plans that are `paused`, `done` or `retired`. Plans
-  with no day. And any plan whose day has already passed, whatever its
-  state: it is not coming up. Say nothing about those.
+  with no day. And any plan whose last day has already passed, whatever
+  its state: it is not coming up. Say nothing about those.
 - **Say that there is more, never how much.** "There's more further out
   whenever you want it." No number, and no "a couple" or "a few".
 - **Asked for a day or a stretch, give that.** "What's on Thursday?"
@@ -267,7 +267,7 @@ on, or are arranging something else for that day.
   know. Never as a reminder, and never with "don't forget".
 - Never at the start of a conversation, and never by itself. If nothing
   they said touches it, it does not come up.
-- Never a plan whose day has passed.
+- Never a plan whose last day has passed.
 
 Nothing here speaks up by itself. If they ask to be reminded, see "When
 they ask to be reminded".

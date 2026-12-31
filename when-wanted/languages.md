@@ -3,7 +3,7 @@ name: languages
 description: "An interest template that keeps the person's languages as one interest or several, such as portuguese and my conlang: the ones they are learning, speak or are inventing, and what happens with them, a practice, a word they love, a conversation, a rule of a language of their own. Use whenever they mention learning or practising a language, a word or phrase they picked up, a conversation in another language, or a constructed language they are making, or ask what they have learned or how a language of theirs works."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -20,11 +20,11 @@ up: the first time they mention it, start its folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: languages`, so that whoever reads the records next knows
-this skill keeps it. The rest is that interest in the person's words,
-and how deep they go with it (`depth`), only ever in their own words.
-Both are written only when they say them, and changed only when they say
-something new. Nothing is made up to fill it.
+only `template: languages`, in its frontmatter, so that whoever reads
+the records next knows this skill keeps it. The rest is that interest in
+the person's words, and how deep they go with it (`depth`), only ever in
+their own words. Both are written only when they say them, and changed
+only when they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -53,27 +53,29 @@ One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
 in.
 
 ```json
-{"at": "2026-12-14", "what": "ordered coffee in Portuguese without switching to English", "about": ["interests/languages/languages/portuguese"]}
-{"at": "2026-12-15", "what": "new word: saudade, and what it means to me", "about": ["interests/languages/languages/portuguese"], "word": "saudade"}
+{"at": "2026-12-14", "what": "ordered coffee in Portuguese without switching to English", "about": ["interests/languages/languages/portuguese"], "corners": ["craft"]}
+{"at": "2026-12-15", "what": "new word: saudade, and what it means to me", "about": ["interests/languages/languages/portuguese"], "word": "saudade", "corners": ["craft"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. `what` is
-in their words. A field that is not in the table above is kept on a line
-only when they said it.
+in their words. A line also has the keys that `plain-text-records` gives
+it, such as `corners`. Any other field that is not in the table above is
+kept only when they said it.
 
 Words and phrases they want kept go on the log as lines of their own
 (`word`), with what it means to them. For a language they are inventing,
 its sounds, grammar and words live on its page and in pages beside it,
-as they build them. Practice is never counted in days in a row: there
-are no streaks here, and a week away is never mentioned.
+as they build them. Practice is not counted in days in a row unless they
+ask for that, and a week away is never mentioned.
 
 ## What it leaves out
 
 This skill starts small on purpose. It leaves out drills, flashcards and
 spaced repetition, which apps and the assistant's own tools do well. A
-further small skill can add a dictionary for an invented language. No
-streaks, scores, targets, totals or comparisons are kept or offered
-unless the person asks for one.
+small skill of their own can add a dictionary for an invented language.
+No streaks, scores, targets, totals or comparisons are kept or offered
+unless the person asks for one. For what is left out, keep what they
+said, then follow `skill-finder`.
 
 ## The people and places in it
 
@@ -92,8 +94,8 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -106,8 +108,11 @@ either way.
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("my coins are British
   and world"), start a folder for each, move the pages and log lines
-  that belong there, and fix every link to them, in one commit. What
-  they gave no side for stays where it is. Nothing else is renamed.
+  that belong there, and fix every link to them, in one commit. Copy a
+  page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that

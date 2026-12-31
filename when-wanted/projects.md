@@ -3,7 +3,7 @@ name: projects
 description: Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together, with who is doing each part and what is next. Use this skill when the person names a project or speaks of several things to do as one piece of work ("redoing the spare room", "the job hunt", "sorting Mum's move"), says a task is part of one, says someone else is doing part of one, says what is next on one, says a project is finished, cancelled, waiting or on hold, or asks what their projects are, how one is going or what is next on one. Not for a single task, however big.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   centered-type: interest
   centered-enhances: tasks
 ---
@@ -48,9 +48,9 @@ is on hold till spring" is `paused`, and "waiting on the landlord's say
 so" is `waiting`, with `waiting_on`. A task standing by itself is already
 a project of one; nothing has to be converted either way.
 
-Ids, dates, links and commits follow the `plain-text-records` skill.
-Commit messages start with `projects:` and carry this skill's `Skill:`
-line.
+Ids, dates, links, corners and commits follow the `plain-text-records`
+skill. Commit messages start with `projects:` and carry this skill's
+`Skill:` line.
 
 After each commit here, check for a skill of the person's own that adds
 to this one, as `AGENTS.md` describes, and do what it asks.
@@ -186,15 +186,16 @@ spends on a project, or on one of its tasks, with nobody else, is one
 line in `records/interests/projects/log/YYYY-MM.jsonl`:
 
 ```json
-{"at": "2026-12-15", "what": "worked on it", "hours": 2, "about": ["interests/projects/projects/redo-the-spare-room"]}
-{"at": "2026-12-15T13:00-05:00", "until": "2026-12-15T15:00-05:00", "what": "painted the walls", "about": ["interests/tasks/tasks/paint-the-spare-room"]}
+{"at": "2026-12-15", "what": "worked on it", "hours": 2, "about": ["interests/projects/projects/redo-the-spare-room"], "corners": ["build"]}
+{"at": "2026-12-15T13:00-05:00", "until": "2026-12-15T15:00-05:00", "what": "painted the walls", "about": ["interests/tasks/tasks/paint-the-spare-room"], "corners": ["build"]}
 ```
 
 `about` links the project, or the task when they named one. Time is
 `at` and `until` when they gave both, or `hours` when they gave an
 amount, as `plain-text-records` says; never one made up from the other.
 Time with someone is a moment instead, as `shared-moments` says, with
-the project in its `about`. `timeline` adds it up when they ask.
+the project in its `about` unless a plan has that time already.
+`timeline` adds it up when they ask.
 
 Commit it under `projects:`. Say nothing about how much time it was.
 
@@ -234,10 +235,11 @@ speaking to them.
 
 ## What this skill leaves out on purpose
 
-Stages and milestones, notes and files, money, plans with dates, and
-choosing which project to work on. If the
-person talks that way, keep what they said in the project's body, then
-follow `skill-finder`.
+Stages and milestones, notes and files, money, a schedule, and choosing
+which project to work on. If the person talks that way, keep what they
+said in the project's body, then follow `skill-finder`. Something
+arranged for a day is a plan, which `plans` keeps, with the project in
+its `about`.
 
 This skill knows nothing about any other app. Showing projects somewhere
 else is the work of a shared skill.

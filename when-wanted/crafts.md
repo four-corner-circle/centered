@@ -3,7 +3,7 @@ name: crafts
 description: "An interest template that keeps each of the person's crafts as an interest of its own, knitting, crochet, sewing, woodworking, pottery, painting or whatever they make: the projects, the materials and tools they have, and what happens, a start, a finished piece, a gift given. Use whenever they mention making something by hand, a project, a pattern or plan, materials or tools for a craft, or ask what they are making, what they have to make it with, or who a piece is for."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -20,11 +20,11 @@ mention it, start its folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: crafts`, so that whoever reads the records next knows
-this skill keeps it. The rest is that interest in the person's words,
-and how deep they go with it (`depth`), only ever in their own words.
-Both are written only when they say them, and changed only when they say
-something new. Nothing is made up to fill it.
+only `template: crafts`, in its frontmatter, so that whoever reads the
+records next knows this skill keeps it. The rest is that interest in the
+person's words, and how deep they go with it (`depth`), only ever in
+their own words. Both are written only when they say them, and changed
+only when they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -42,10 +42,10 @@ they have.
 | `name` | What the person calls it. |
 | `kind` | `project`, `material` (yarn, timber, clay) or `tool`. |
 | `pattern` | For a project: the pattern, plan or design, in their words or as a link they give. |
-| `state` | For a project: `open` until it is begun, then `started`, `paused` or `done`, and `retired` for one they say they are not going back to. |
+| `state` | For a project: `open` until it is begun, then `started`, `waiting`, `paused` or `done`, and `retired` for one they say they are not going back to. |
 | `for` | For a project: a link to the person it is for, by `people`, when it is a gift. |
 | `uses` | For a project: links to the materials and tools it uses. |
-| `got` | For a material or tool: when it came to them, and `until` when it was used up, given away or let go. |
+| `got` | For a material or tool: when it came to them, or `true` when they have it and gave no day, and `until` when it was used up, given away or let go. |
 
 Leave out any field they gave nothing for. The body holds the rest, only
 as they said it. With nothing more said, it holds nothing more. Nothing
@@ -58,13 +58,14 @@ One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
 in.
 
 ```json
-{"at": "2026-12-10", "what": "cast on the green scarf", "about": ["interests/knitting/projects/green-scarf"]}
-{"at": "2026-12-16", "what": "glued up the box and gave it to Tomás", "about": ["interests/woodworking/projects/oak-box"], "with": ["personhood/people/tomas-hale"]}
+{"at": "2026-12-10", "what": "cast on the green scarf", "about": ["interests/knitting/projects/green-scarf"], "corners": ["craft"]}
+{"at": "2026-12-16", "what": "glued up the box and gave it to Tomás", "about": ["interests/woodworking/projects/oak-box"], "with": ["personhood/people/tomas-hale"], "corners": ["build"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. `what` is
-in their words. A field that is not in the table above is kept on a line
-only when they said it.
+in their words. A line also has the keys that `plain-text-records` gives
+it, such as `corners`. Any other field that is not in the table above is
+kept only when they said it.
 
 A material or tool used in more than one craft is kept once, in the
 craft they first mention it with, and linked from the others. A gift is
@@ -78,10 +79,11 @@ they ask how to do something risky, never as a lecture.
 ## What it leaves out
 
 This skill starts small on purpose. It leaves out pattern charts,
-cutting lists, counters and calculations. A further small skill can add
-what one craft needs, such as a pattern library for knitting or a firing
-log for pottery. No streaks, scores, targets, totals or comparisons are
-kept or offered unless the person asks for one.
+cutting lists, counters and calculations. A small skill of their own can
+add what one craft needs, such as a pattern library for knitting or a
+firing log for pottery. No streaks, scores, targets, totals or
+comparisons are kept or offered unless the person asks for one. For what
+is left out, keep what they said, then follow `skill-finder`.
 
 ## The people and places in it
 
@@ -100,8 +102,8 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -114,8 +116,11 @@ either way.
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("my coins are British
   and world"), start a folder for each, move the pages and log lines
-  that belong there, and fix every link to them, in one commit. What
-  they gave no side for stays where it is. Nothing else is renamed.
+  that belong there, and fix every link to them, in one commit. Copy a
+  page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that
@@ -129,7 +134,7 @@ either way.
 Asked about one, answer from its folder; asked about the whole of it,
 from all of its folders.
 
-- "What am I making?": the projects that are `started`, in every craft or the one they name.
+- "What am I making?": the projects that are `started` or `waiting`, in every craft or the one they name.
 - "What have I got to make it with?": the materials and tools with `got` and no `until`.
 - "What's coming up?": the plans about it.
 

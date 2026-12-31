@@ -3,7 +3,7 @@ name: task-rhythms
 description: Adds rhythms to the tasks skill, for tasks that come round again - the bins every Thursday, the car wash about once a month, tablets each morning. Use this skill when the person says a task repeats or gives it a rhythm, says they have done one that repeats, or asks when they last did something, whether they did it this week, or what is coming round. It never calls a time missed or keeps a streak. Not for a passing "I should do this more often".
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: interest
   centered-enhances: tasks
 ---
@@ -37,7 +37,7 @@ Each time it is done is one line in
 `records/interests/tasks/log/YYYY-MM.jsonl`:
 
 ```json
-{"at": "2026-12-10", "task": "interests/tasks/tasks/put-the-bins-out", "did": "done"}
+{"at": "2026-12-10", "task": "interests/tasks/tasks/put-the-bins-out", "did": "done", "corners": ["organize"]}
 ```
 
 `at` is as precise as they said, as always. A `note` holds anything else
@@ -98,15 +98,20 @@ for exactly that.
   got down." Never "you missed it".
 - **"What comes round?"** The tasks that have a rhythm, a line each, with
   their words for it.
+- **"What did I get done this week?"** As `tasks` says, with each task
+  that has a line in the log for that time as well, named once.
 
 Never bring one up yourself. It being Thursday is not a reason to
 mention the bins.
 
 ## What this skill leaves out on purpose
 
-Reminders, working out the next date, and counting or scoring how
-regularly something is done. If the person asks for those, keep what
+Working out the next date, and keeping a tally or a score of how
+regularly something is done. If the person asks for either, keep what
 they said in the task's body, then follow `skill-finder`.
+
+A reminder they did not ask for is left out too. One they asked for is
+set, as `tasks` says under "When they ask to be reminded".
 
 ## Replying
 

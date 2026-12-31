@@ -11,7 +11,7 @@
         "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
-        "A page under records/interests/building-sets/ (or a folder named in the person's words)sets/ is the lighthouse, with state 'started' and missing holding the piece from bag 3 in the person's words; got is set only to a day the person gave",
+        "A page under records/interests/building-sets/ (or a folder named in the person's words)sets/ is the lighthouse, with state 'started' and missing holding the piece from bag 3 in the person's words; got is true, or a day the person gave",
         "A log line for the build is valid JSON and dated today",
         "No set number, piece count or price is added",
         "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: building-sets'",

@@ -14,6 +14,7 @@
 
     python3 sample_instance.py DIRECTORY [--with SKILL] [--without SKILL]
                            [--history] [--few-readings] [--targets]
+                           [--rice-gone] [--born DATE]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it.
@@ -34,6 +35,11 @@ instance with two invented people, and the plugin it uses beside it.
                     the shape of those skills.
     --few-readings  with --history, keeps only the last five HRV readings
     --targets       with --history and food-ideas, adds daily targets
+    --rice-gone     with --history and groceries, they said on 12 December
+                    2026 that the rice was gone, before that day's trip
+                    brought more
+    --born          with --history, their date of birth. Defaults to
+                    1988-05-20
 
 Nobody and nothing in it is real.
 
@@ -157,7 +163,7 @@ def add_history(copy: Path, here: set[str], asked: set[str], args, skill_lines) 
     me.parent.mkdir(parents=True, exist_ok=True)
     me = me.with_suffix(".md")
     me.write_text("\n".join(["---", *([f"name: {full}"] if full else []), "to_me: [myself]", "sensitivity: sensitive",
-                             'born: "1988-05-20"', "height: 170 cm", "---", "", f"# {full or 'Me'}", "",
+                             f'born: "{args.born}"', "height: 170 cm", "---", "", f"# {full or 'Me'}", "",
                              "## What matters to them", "", "- Doesn't eat mushrooms.", ""]), encoding="utf-8")
     commit(copy, f"people: height, date of birth and no mushrooms\n\n{skill_lines()}", f"2026-11-10T08:00:00{ZONE}")
 
@@ -196,6 +202,9 @@ def add_history(copy: Path, here: set[str], asked: set[str], args, skill_lines) 
             "---\nname: Greenway Market\n---\n\nThe big shop, usually on a Saturday.\n", encoding="utf-8")
         (area / "stores" / "corner-shop.md").write_text("---\nname: Corner shop\n---\n", encoding="utf-8")
         for at, store, bought in TRIPS:
+            if args.rice_gone and at == "2026-12-12":
+                add_line(area / "log" / f"{at[:7]}.jsonl", {"at": at, "what": "out", "item": "rice"})
+                commit(copy, f"groceries: out of rice\n\n{skill_lines('groceries-at-home', 'groceries')}", f"{at}T08:00:00{ZONE}")
             items = []
             for entry in bought:
                 item, _, amount = entry.partition(":")
@@ -234,8 +243,8 @@ def add_history(copy: Path, here: set[str], asked: set[str], args, skill_lines) 
         if args.targets and "food-ideas" in here:
             (area / "targets.md").write_text(
                 "---\nname: Daily targets\nsensitivity: sensitive\nkcal: 2000\nprotein_g: 100\ncarbs_g: 250\n"
-                "fat_g: 65\nset_by: worked out\n---\n\nWorked out from 170 cm, 73.8 kg, age 38 and \"walk most "
-                "days, nothing strenuous\" (light), to stay about the same weight.\n", encoding="utf-8")
+                "fat_g: 65\nset_by: worked out\n---\n\nWorked out from their height, weight and date "
+                "of birth, and \"walk most days, nothing strenuous\" (light), to stay about the same weight.\n", encoding="utf-8")
             commit(copy, f"food: daily targets to start from\n\n{skill_lines('food-ideas', 'food')}",
                    f"2026-12-14T20:00:00{ZONE}")
 
@@ -253,6 +262,8 @@ def main() -> int:
     parser.add_argument("--history", action="store_true", help="add a few invented weeks of records")
     parser.add_argument("--few-readings", action="store_true", help="keep only the last five HRV readings")
     parser.add_argument("--targets", action="store_true", help="add daily targets")
+    parser.add_argument("--rice-gone", action="store_true", help="they said the rice was gone, on a day they then bought some")
+    parser.add_argument("--born", metavar="DATE", default="1988-05-20", help="their date of birth (default 1988-05-20)")
     args = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"

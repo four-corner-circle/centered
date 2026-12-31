@@ -3,7 +3,7 @@ name: puzzles
 description: "An interest template that keeps the person's puzzles as one interest or several, such as crosswords and cubing: crosswords, jigsaws, twisty cubes, ciphers and logic puzzles, the ones they have or are working on, and what happens, a solve, a time when they want one kept, a jigsaw finished. Use whenever they mention a puzzle they did or are doing, a crossword, a jigsaw, a cube, a cipher or a puzzle book, or ask what they are working on or a time they kept."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -20,11 +20,11 @@ start its folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: puzzles`, so that whoever reads the records next knows
-this skill keeps it. The rest is that interest in the person's words,
-and how deep they go with it (`depth`), only ever in their own words.
-Both are written only when they say them, and changed only when they say
-something new. Nothing is made up to fill it.
+only `template: puzzles`, in its frontmatter, so that whoever reads the
+records next knows this skill keeps it. The rest is that interest in the
+person's words, and how deep they go with it (`depth`), only ever in
+their own words. Both are written only when they say them, and changed
+only when they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -40,8 +40,8 @@ page with only its name, and is not counted among what they have.
 |---|---|
 | `name` | What the person calls it. |
 | `kind` | `crossword`, `jigsaw`, `cube`, `cipher`, `logic` or their own word. |
-| `got` | When it came to them, and `until` when it left, if it did. |
-| `state` | `open`, `started`, `paused` or `done`, and `retired` for one they say they are not going back to. |
+| `got` | When it came to them, or `true` when they have it and gave no day, and `until` when it left, if it did. |
+| `state` | `open`, `started`, `waiting`, `paused` or `done`, and `retired` for one they say they are not going back to. |
 | `best` | A best time or result, only when they ask for one to be kept, as they give it. |
 
 Leave out any field they gave nothing for. The body holds the rest, only
@@ -55,13 +55,14 @@ One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
 in.
 
 ```json
-{"at": "2026-12-13", "what": "finished the 1000-piece harbour jigsaw with Dee", "about": ["interests/puzzles/puzzles/harbour-jigsaw"], "with": ["personhood/people/deirdre-walsh"]}
-{"at": "2026-12-15", "what": "solved the cube in under two minutes", "about": ["interests/puzzles/puzzles/three-by-three"], "best": "1:52"}
+{"at": "2026-12-13", "what": "finished the 1000-piece harbour jigsaw with Dee", "about": ["interests/puzzles/puzzles/harbour-jigsaw"], "with": ["personhood/people/deirdre-walsh"], "corners": ["craft", "recover"]}
+{"at": "2026-12-15", "what": "solved the cube in under two minutes", "about": ["interests/puzzles/puzzles/three-by-three"], "best": "1:52", "corners": ["craft"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. `what` is
-in their words. A field that is not in the table above is kept on a line
-only when they said it.
+in their words. A line also has the keys that `plain-text-records` gives
+it, such as `corners`. Any other field that is not in the table above is
+kept only when they said it.
 
 Answers to a puzzle are never given unless they ask for one, and then
 only the one asked for. A time is kept only when they want it kept, and
@@ -74,10 +75,11 @@ they have given up.
 ## What it leaves out
 
 This skill starts small on purpose. It leaves out solving methods and
-algorithms, which the assistant explains when asked. A further small
-skill can add a solve log for someone who times every solve. No streaks,
+algorithms, which the assistant explains when asked. A small skill of
+their own can add a solve log, when they time every solve. No streaks,
 scores, targets, totals or comparisons are kept or offered unless the
-person asks for one.
+person asks for one. For what is left out, keep what they said, then
+follow `skill-finder`.
 
 ## The people and places in it
 
@@ -96,8 +98,8 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -110,8 +112,11 @@ either way.
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("my coins are British
   and world"), start a folder for each, move the pages and log lines
-  that belong there, and fix every link to them, in one commit. What
-  they gave no side for stays where it is. Nothing else is renamed.
+  that belong there, and fix every link to them, in one commit. Copy a
+  page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that
@@ -125,7 +130,7 @@ either way.
 Asked about one, answer from its folder; asked about the whole of it,
 from all of its folders.
 
-- "What am I in the middle of?": the puzzles that are `started`.
+- "What am I in the middle of?": the puzzles that are `started` or `waiting`.
 - "What's my best on the cube?": `best` on its page, if they kept one.
 - "What's coming up?": the plans about it.
 

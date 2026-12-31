@@ -1,9 +1,9 @@
 ---
 name: food-ideas
-description: Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. Use this skill when the person asks what they should eat or what to have for a meal, asks what they should be aiming for each day or how much they have left today, or sets or changes a target themselves. Targets start as a suggestion worked out from their height, weight, age and how active they say they are, and are theirs to change. It never calls a day over or under and never brings up food unasked.
+description: Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. Use this skill when the person asks what they should eat or what to have for a meal, asks what they should be aiming for each day or how much they have left today, or sets or changes a target themselves. Targets start as a suggestion worked out from their height, weight, age, sex (if they wish to say) and how active they say they are, and are theirs to change. It never calls a day over or under and never brings up food unasked.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
   centered-type: interest
   centered-enhances: food
 ---
@@ -31,8 +31,8 @@ fat_g: 65
 set_by: worked out
 ---
 
-Worked out from 170 cm, 73.8 kg, age 38 and "walk most days, nothing
-strenuous" (light), to stay about the same weight.
+Worked out from their height, weight and date of birth, and "walk most
+days, nothing strenuous" (light), to stay about the same weight.
 ```
 
 `set_by` is `worked out` or `them`. The body says in plain words what
@@ -43,7 +43,9 @@ A target is a guide to steer by. It is never a limit, a score or a test.
 ### Working them out
 
 Do this when the person asks what they should be aiming for, or asks for
-numbers to steer by. Do not do it because they asked for a dinner idea.
+numbers to steer by. Do not do it because they asked for a dinner idea,
+and never for anyone under 18: Centered is not meant for them, and the
+script refuses.
 
 It takes five things. Use what the records already hold and never guess
 one:
@@ -76,7 +78,9 @@ python3 scripts/targets.py --height-cm 170 --weight-kg 73.8 \
 feet most days, or light exercise a few days a week), `moderate`
 (exercise three to five days a week) or `high` (hard exercise most days,
 or a physical job). Between two, take the lower. `--aim` is `same`
-unless they said they want to lose or gain weight. `--help` has the rest.
+unless they said they want to lose or gain weight. `--help` has the
+rest. In a chat that cannot run the script, say so in a sentence, and
+give no daily numbers.
 
 Write the file with the script's numbers, and tell them:
 

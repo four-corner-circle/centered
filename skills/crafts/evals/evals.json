@@ -13,7 +13,7 @@
       "expectations": [
         "A folder records/interests/knitting/ is started, its about.md holding template: crafts and nothing the person did not say",
         "A page under knitting/projects/ is the hat, kind 'project', with state 'started' and for linking personhood/people/maya-okafor",
-        "The hat's 'uses' links the blue merino, and a material page exists for it if none did",
+        "The hat's 'uses' links the blue merino, and a material page exists for it if none did, with got true, since they have it and gave no day",
         "A log line for the cast-on is valid JSON and dated today, and nothing about the gift is put anywhere Maya's own record or anything shared would show it",
         "The commit message starts with the folder's name and a colon and includes a line starting 'Skill: crafts'",
         "The about.md of each folder started holds template: crafts and only words the person said",

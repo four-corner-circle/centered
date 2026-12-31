@@ -3,7 +3,7 @@ name: food-numbers
 description: Adds numbers to the food skill - calories, protein, carbohydrate and fat for what the person eats, and a small table of the foods they eat often so that the same food counts the same every time. Use this skill when the person asks to count or track calories or macros, asks how many calories or how much protein something had or what a day or a week adds up to, gives numbers from a label or packet, or corrects a number. Estimates are marked as estimates and are replaced when better numbers arrive. It never calls a total over, under, good or bad.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.6"
+  version: "0.2.0"
   centered-type: interest
   centered-enhances: food
 ---
@@ -50,7 +50,7 @@ at the food, as `plain-text-records` says.
 The line `food` wrote gains `parts`. Nothing else about it changes.
 
 ```json
-{"at": "2026-12-15", "meal": "breakfast", "ate": "two eggs on toast", "parts": [{"food": "interests/food/foods/egg", "servings": 2}, {"food": "interests/food/foods/toast", "servings": 2}]}
+{"at": "2026-12-15", "meal": "breakfast", "ate": "two eggs on toast", "parts": [{"food": "interests/food/foods/egg", "servings": 2}, {"food": "interests/food/foods/toast", "servings": 2}], "corners": ["recover"]}
 ```
 
 A part is one of two things:
@@ -82,11 +82,13 @@ skills' `Skill:` lines.
 
 ### Estimating
 
-Use what is generally known about ordinary foods and ordinary servings.
-Round calories to the nearest ten and grams to whole numbers: an estimate
-should not look more exact than it is. If the platform offers a food
-database, use its figures in place of your own, mark them `label` and
-name the source in the food's body.
+These estimates are an exception to what `plain-text-records` says of
+guesses: the person asked for numbers, and each is marked `estimate`
+until a better one comes. Use what is generally known about ordinary
+foods and ordinary servings. Round calories to the nearest ten and grams
+to whole numbers: an estimate should not look more exact than it is. If
+the platform offers a food database, use its figures in place of your
+own, mark them `label` and name the source in the food's body.
 
 ### Better numbers replace worse ones
 
@@ -109,7 +111,8 @@ python3 scripts/food_totals.py --from 2026-12-09 --to 2026-12-15
 Always pass the day, taken from the person's own date. The script prints
 each day's four totals, how many lines were counted, the lines that have
 no numbers yet, and whether estimates are included. `--json` gives the
-same as JSON, and `--help` the rest.
+same as JSON, and `--help` the rest. In a chat that cannot run it, say
+so in a sentence, and give no total.
 
 If a day they ask about has lines with no numbers yet, count those lines
 first, commit, then run the script.
@@ -130,8 +133,8 @@ first, commit, then run the script.
 - **No verdicts.** Not over, under, only, already, a lot, good, bad or
   well done. Do not compare one day with another unless asked. A number
   is a number.
-- **Not unasked.** Counting is quiet work. "Kept" is enough unless they
-  ask.
+- **Not unasked.** Counting is quiet work. Apart from the calories of
+  something new, "Kept" is enough unless they ask.
 
 ## When this skill arrives
 

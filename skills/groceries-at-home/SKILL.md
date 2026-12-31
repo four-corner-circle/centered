@@ -3,7 +3,7 @@ name: groceries-at-home
 description: Adds a rough picture of what is probably in the house to the groceries skill, worked out from what was bought and what has been eaten since. Use this skill when the person asks what they have in, whether they still have something, what should be left from the last shop, what is probably running low or what they could make from what is there, or tells you what is or is not in the fridge, freezer or cupboards. It is a likely picture and never a stock count, and it says so.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.6"
+  version: "0.2.0"
   centered-type: interest
   centered-enhances: groceries
 ---
@@ -49,12 +49,16 @@ python3 scripts/at_home.py --on 2026-12-15
 ```
 
 For each item it prints when it was last bought, how often it is usually
-bought, how many times the food log mentions it since, the last thing the
-person said about it, and a first call: `out`, `have`,
-`probably there`, `probably low or gone` or `not known`. `--json` gives
-the same as JSON, and `--help` the rest.
+bought, how many times the food log mentions it since, the last thing
+the person said about it, and a first call: `out`, `have`,
+`probably there`, `probably low or gone` or `not known`. It looks back
+60 days and prints nothing from before that, and `--days` takes it
+further. `--json` gives the same as JSON, and `--help` the rest. In a
+chat that cannot run it, say so in a sentence, and say what the last
+trips show, as `groceries` does.
 
-The script goes only by dates. You add what it cannot know:
+The script goes only by when things were bought and said. You add what
+it cannot know:
 
 - **Whether it keeps.** Rice bought three weeks ago is there. Spinach
   bought three weeks ago is not.
@@ -106,4 +110,6 @@ follow `skill-finder`.
 - **Never write the picture into the records**, as a file, a field or a
   line. Only what the person says is written.
 - **Not everything in the house came from a recorded trip.** "Not known"
-  is an honest answer.
+  is an honest answer there. The script also prints it for anything
+  bought only once or twice: then go by the day, and by whether it
+  keeps.

@@ -53,7 +53,6 @@ FIVES = "interests/sports/teams/thursday-five-a-side"
 PAGES = {
     "teams/kestrels.md": ("2026-11-21", "Northfield Kestrels", """---
 name: Northfield Kestrels
-also_called: [Kestrels]
 sport: football
 ---
 
@@ -82,6 +81,8 @@ team: {KESTRELS}
 - 2026-11-29: a decent start, "mid-table would be fine".
 """),
 }
+
+WORD = {"word": "Kestrels", "means": KESTRELS}
 
 LOG = [
     {"at": "2026-11-21", "what": "watched", "game": "Kestrels v Harbour Town", "about": [KESTRELS],
@@ -141,6 +142,8 @@ def add_history(copy: Path) -> None:
             name, text = item
             (root / path).parent.mkdir(parents=True, exist_ok=True)
             (root / path).write_text(text, encoding="utf-8")
+            if path == "teams/kestrels.md":
+                append(copy / "records" / "personhood" / "words.jsonl", WORD)
             skill = "sports-seasons" if path.startswith("seasons/") else (
                 "sports-playing" if "five-a-side" in path else "sports")
             commit(copy, f"sports: {name}", [skill], at)

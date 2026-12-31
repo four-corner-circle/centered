@@ -3,7 +3,7 @@ name: people-details
 description: Keeps what the person knows about people beyond who they are to them - how to reach them (email addresses, phone numbers, postal addresses), their profiles and pages online, and the other names they have gone by - in an interest of its own, one line for each fact, apart from the people records. Use with the people skill whenever any of these comes up, when the person asks how to reach someone or whether someone is on a site, and when contacts are brought in from somewhere else.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: interest
   centered-enhances: people
 ---
@@ -71,9 +71,9 @@ already there.
   one `people` makes: the person asks to keep it for finding old
   mentions. It is then a line of kind `former`, and is never shown or
   said unless that is the task.
-- **Where someone works, studies or belongs is not here.** If an
-  installed skill looks after organizations, let it have that. If none
-  does, it is a file of its own beside these, kept the same way.
+- **Where someone works, studies or belongs is not here.**
+  `organizations` keeps it. If that skill is not here, follow
+  `skill-finder`.
 - **Any other kind of detail** the person wants kept is also a file of
   its own beside these, one line for each fact.
 

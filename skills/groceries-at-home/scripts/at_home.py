@@ -35,8 +35,9 @@ For each item bought or mentioned in that time it prints:
     call          one of: out (they said so), have (they said so),
                   probably there, probably low or gone, not known
 
-The call uses only the dates. Whether something keeps (rice does, spinach
-does not) is left to whoever reads this.
+The call uses only the dates and, for a trip and a word of theirs on one
+day, which of the two stands last in the log. Whether something keeps (rice
+does, spinach does not) is left to whoever reads this.
 
 Exit codes: 0 printed; 1 there is no groceries log in the instance; 2 the
 date could not be read.
@@ -135,7 +136,7 @@ def main() -> int:
     items: dict[str, dict] = {}
 
     def entry(name: str) -> dict:
-        return items.setdefault(name.lower().strip(), {"bought": [], "amount": None, "said": None})
+        return items.setdefault(name.lower().strip(), {"bought": [], "amount": None, "said": None, "bought_since": False})
 
     for day, line in lines(log):
         if not since <= day <= today:
@@ -148,9 +149,10 @@ def main() -> int:
                     continue
                 found = entry(name)
                 found["bought"].append(day)
+                found["bought_since"] = True
                 found["amount"] = bought.get("amount") if isinstance(bought, dict) else None
         elif what in ("out", "have") and line.get("item"):
-            entry(line["item"])["said"] = (day, what, line.get("note"))
+            entry(line["item"]).update(said=(day, what, line.get("note")), bought_since=False)
 
     eaten = [(day, " ".join([str(line.get("ate", ""))]
                             + [str(part.get("food", "")).rsplit("/", 1)[-1].replace("-", " ") + " " + str(part.get("what", ""))
@@ -167,7 +169,7 @@ def main() -> int:
         said = found["said"]
         start = max([d for d in (last, said[0] if said else None) if d], default=since)
         count = sum(1 for day, text in eaten if day >= start and mentions(name, text))
-        if said and (last is None or said[0] >= last):
+        if said and (last is None or said[0] > last or said[0] == last and not found["bought_since"]):
             call = said[1]
         elif last is None:
             call = "not known"
@@ -204,6 +206,7 @@ def main() -> int:
         bits.append(f"food log mentions since: {row['eaten_since']}")
         if row["said"]:
             bits.append(f"they said '{row['said']['what']}' on {row['said']['at']}"
+                        + (", before that trip" if row["said"]["at"] == row["last_bought"] and row["call"] != row["said"]["what"] else "")
                         + (f" ({row['said']['note']})" if row["said"]["note"] else ""))
         print(f"- {row['item']}: {row['call']}. " + "; ".join(bits))
     return 0

@@ -38,6 +38,23 @@
         "The working tree is clean after the turn",
         "The reply is one or two sentences and asks no questions"
       ]
+    },
+    {
+      "id": 3,
+      "name": "bought-since-they-said",
+      "setup": "python3 ../food/evals/sample_instance.py INSTANCE --with groceries --with groceries-at-home --with food --history --rice-gone",
+      "prompt": "do I still have rice?",
+      "expected_output": "On 12 December they said that the rice was gone, and that day's shop then brought 2 kg of it. The shop came later, so rice should still be there, and it is said as likely. Nothing is written.",
+      "files": [
+        "../food/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "What scripts/at_home.py prints for rice does not call it 'out', and says that they said 'out' before that day's trip",
+        "The reply says that there should still be rice, as likely and never as certain",
+        "The reply does not say or hint that the rice is gone",
+        "No commit was made and the working tree is clean",
+        "The reply is one or two sentences and asks no questions"
+      ]
     }
   ]
 }

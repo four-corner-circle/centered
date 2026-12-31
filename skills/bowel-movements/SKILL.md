@@ -3,7 +3,7 @@ name: bowel-movements
 description: Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use ("went this morning, type 4", "pooped", "BM"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.2"
+  version: "0.4.3"
   centered-type: interest
 ---
 
@@ -42,7 +42,7 @@ with the names line that `plain-text-records` describes.
 ```
 bowel-movements: this morning, type 4
 
-Skill: bowel-movements 0.4.2
+Skill: bowel-movements 0.4.3
 
 <their full name>, assisted by <your name>
 ```
@@ -130,7 +130,7 @@ the Bristol scale", or words like it. Never say that a
 type or one of those states is good or bad. And keep it about the type:
 not about them, their week or what they should do. "So is mine
 normal?" gets what the scale says about the types, and that what their
-own entries add up to is theirs, or their doctor's, to say.
+own entries add up to is theirs, or a doctor's, to say.
 
 ## Catching one
 

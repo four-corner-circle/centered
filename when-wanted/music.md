@@ -3,7 +3,7 @@ name: music
 description: An interest template that keeps the music a person listens to, as one interest or several such as jazz or film scores, one line for each time they mention it, so they can look back and answer "what was that album I had on all of last month?". Use this skill whenever the person mentions music they heard or put on ("had Kind of Blue on all week", "been listening to a lot of Nina Simone", "saw a band at the Old Fire Station on Saturday"), says what they thought of a song, an album, an artist or a concert, or asks what they have been listening to, when they heard something, or what concerts they have been to. It writes down what they said, asks nothing and looks nothing up. It does not keep playlists, a list of what to hear next, facts about artists, ratings or recommendations.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
   centered-type: interest
 ---
 
@@ -23,10 +23,11 @@ nothing set up: the first time they mention it, start its folder.
 
 `about.md`, one page in a folder. A folder named for something other
 than `music` is started with an `about.md` holding only
-`template: music`, so that whoever reads the records next knows this
-skill keeps it. In any folder, `about.md` holds what that interest is to
-them and how deep they go with it (`depth`), only ever in their own
-words, written only when they say them. Nothing is made up to fill it.
+`template: music`, in its frontmatter, so that whoever reads the records
+next knows this skill keeps it. In any folder, `about.md` holds what
+that interest is to them and how deep they go with it (`depth`), only
+ever in their own words, written only when they say them. Nothing is
+made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Each line goes in the one folder it most plainly
@@ -41,7 +42,7 @@ One line for each mention, in
 `records/interests/<folder>/log/YYYY-MM.jsonl`:
 
 ```json
-{"at": "2026-12-15", "heard": "Kind of Blue", "note": "on most evenings this week"}
+{"at": "2026-12-15", "heard": "Kind of Blue", "note": "on most evenings this week", "corners": ["recover"]}
 ```
 
 | Field | Use |
@@ -55,15 +56,15 @@ One line for each mention, in
 | `with` | Only if they said: links to the people they heard it with. |
 | `note` | Anything else they said about it that is worth keeping, in their words. |
 
-Dates, links and commits follow the `plain-text-records` skill. Commit
-messages start with the folder's name, such as `music:`, carry this
-skill's `Skill:` line and end with the names line that
+Dates, links, corners and commits follow the `plain-text-records` skill.
+Commit messages start with the folder's name, such as `music:`, carry
+this skill's `Skill:` line and end with the names line that
 `plain-text-records` describes.
 
 ```
 music: Kind of Blue most evenings
 
-Skill: music 0.2.2
+Skill: music 0.2.3
 
 <their full name>, assisted by <your name>
 ```

@@ -5,18 +5,18 @@
     {
       "name": "birdwatching",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's birdwatching as one interest or several, such as garden birds and seabirds: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it.",
       "path": "skills/birdwatching",
-      "digest": "sha256:27ef00e352ff5fc425a8f57027871216758908d253530bdefc2839abbbe72275"
+      "digest": "sha256:1463db219028048c0518b58d2201fb6e6717f8c996091fcf1d1347643b910a5b"
     },
     {
       "name": "board-games",
       "type": "interest",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "description": "An interest template that keeps the person's board games, card games and tabletop games as one interest or several, such as card games and war games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up.",
       "path": "skills/board-games",
-      "digest": "sha256:345f9e1af7c570e1f3d0128a852211f096e3b4905e006eb397579df2691af9c6",
+      "digest": "sha256:f08a6a5a93cacce1bc9065f3f695091816963924c502e2659fcf66a1c9520b87",
       "taken_in": [
         "sha256:b35db9e07add181f6f7f0dfee942e0a1270502fb66f8e86c9f9883027c1ac6a8"
       ]
@@ -24,37 +24,37 @@
     {
       "name": "body-reading-ranges",
       "type": "interest",
-      "version": "0.1.6",
+      "version": "0.2.0",
       "description": "Adds a person's own usual range to the body-readings skill, worked out from their history, so that a reading can be placed against what is normal for them. Use this skill when the person asks whether a reading is high or low for them, what their usual or baseline is, how a reading has been trending or how this week compares, and, once it is installed, to say in a few words where a new HRV reading sits whenever they give one. It compares like with like, uses neutral words and gives no medical opinion.",
       "enhances": [
         "body-readings"
       ],
       "path": "skills/body-reading-ranges",
-      "digest": "sha256:16727a14ef1ec6186da6cc556457440d58c04b5d8a211dd3349c2f180c156b0e"
+      "digest": "sha256:070d142036663f17b89f5449daa3fed47b90e6dde8542e7fa9d81b1585e11fb7"
     },
     {
       "name": "body-readings",
       "type": "interest",
-      "version": "0.1.6",
+      "version": "0.2.0",
       "description": "Keeps the numbers a person measures about their body - heart rate variability (HRV), weight, resting heart rate, blood pressure, temperature and the like - one line for each reading, so they can be looked back over. Use this skill whenever the person gives a reading (\"hrv was 48 this morning\", \"82.4 kg today\"), shares a screenshot or photo that shows one, corrects one, or asks what a reading was or has been lately. It keeps the number as given, never judges it and gives no medical opinion. It does not work out what is usual for them; a small skill that adds that arrives when it is wanted.",
       "path": "skills/body-readings",
-      "digest": "sha256:3a87a7b9d33715b10c93e267fd6c038b9276fd19663d0cf0ea86d31116a0d8e2"
+      "digest": "sha256:d2aa6b31ada62219ae2014eca073003440a4ac485007ad6fffe8dd5b902b363d"
     },
     {
       "name": "bowel-movements",
       "type": "interest",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "description": "Keeps a person's bowel movements, one line for each, with its type on the Bristol stool scale when they give or describe it, so that patterns can be looked back over. Use this skill whenever the person says they have been to the toilet for a bowel movement in whatever words they use (\"went this morning, type 4\", \"pooped\", \"BM\"), describes one, says they have not been, corrects one, or asks how their bowel movements have been lately. It keeps what they said plainly, asks nothing unless they have asked to be asked the type, and gives no verdict and no medical opinion.",
       "path": "skills/bowel-movements",
-      "digest": "sha256:0b90143692a3946191453a75aecb36048ddb681c4d9d1e22a8dbf935cad6b192"
+      "digest": "sha256:c6cd05f824910d591917543c597f6b8bc38149e2d504b2be36a3efdde45496a7"
     },
     {
       "name": "building-sets",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "An interest template that keeps the person's building sets and models as one interest or several, such as brick sets and model kits: the brick sets, kits and builds they have, want or have in progress, and what happens with them, a build started or finished, a missing piece, a set taken apart. Use whenever they mention a building set, construction bricks, a model kit or a build, or ask what they have, what is half built or what is missing.",
       "path": "skills/building-sets",
-      "digest": "sha256:1e3a66ad727f7c2a8df4b5e61415ec6b3ddb9518b1a0c74e2b41d9e54c555c47"
+      "digest": "sha256:69edb1e783bdbe2c377670ad4ac06b1caa526609ad9daf1f25896bd6fd0a201e"
     },
     {
       "name": "centered-setup",
@@ -75,18 +75,18 @@
     {
       "name": "collecting",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps each of the person's collections as an interest of its own: stamps, coins, cards, minerals, vintage tech or whatever they collect, each thing in it, what they are still after, and what happens, a find, a swap, a sale. Use whenever they mention collecting, adding to or trading from a collection, a find at a market or fair, or ask what they have, where something came from, or what they are still after.",
       "path": "skills/collecting",
-      "digest": "sha256:ccf9359fc96260d1445dc49eb6512a686ecdc0712aa9f8651c1eea24677bcc72"
+      "digest": "sha256:aee2e91deffe7e097b5cf59fda63d47b46d744bbeb37fd325f9db46f497b0905"
     },
     {
       "name": "crafts",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "An interest template that keeps each of the person's crafts as an interest of its own, knitting, crochet, sewing, woodworking, pottery, painting or whatever they make: the projects, the materials and tools they have, and what happens, a start, a finished piece, a gift given. Use whenever they mention making something by hand, a project, a pattern or plan, materials or tools for a craft, or ask what they are making, what they have to make it with, or who a piece is for.",
       "path": "skills/crafts",
-      "digest": "sha256:18e70f5d0384de123ae9e29b3a7d349b2196d488be09fdfae192d06cee1bbfb4"
+      "digest": "sha256:49eb0de4195c7187b47150b50b7456ed1e68da3e29daef716566bb13eb5f8982"
     },
     {
       "name": "dice",
@@ -102,10 +102,10 @@
     {
       "name": "dinosaurs",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's dinosaurs and fossils as one interest or several, such as dinosaur models and fossil hunting: the creatures they love, the fossils, models and books they have, and what happens with them, a museum visit, a find on the beach, a new favourite. Use whenever they mention a dinosaur, a fossil, a prehistoric creature, fossil hunting or a natural history museum, or ask what they have found, seen or have.",
       "path": "skills/dinosaurs",
-      "digest": "sha256:b3d9f4dc7a8d0bfcdc732552848e83c8407556e33a6dc3801e696cc622069722"
+      "digest": "sha256:153747be63acca128c95f6949c129ba24a6eb095ba85ab9dea5a26c81e96924c"
     },
     {
       "name": "everyday-capture",
@@ -118,10 +118,10 @@
     {
       "name": "fandoms",
       "type": "interest",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "description": "An interest template that keeps each of the person's fandoms as an interest of its own: the stories, worlds and series they love, the characters and lore they care about, fan works they read or make, and what happens, a convention, a theory, a new chapter of their own. Use whenever they mention a fandom, a world or series they are into, a favourite character, fan fiction or fan art, cosplay, or a convention, or ask what they were working on or what is coming up.",
       "path": "skills/fandoms",
-      "digest": "sha256:90fbed7fb78e32bcabc86a4baf6a93450113f0912b71614f09732e5cc1f1ee5f"
+      "digest": "sha256:d09ae0b6fb55359891745aca3d6227180d43f4f8f50c4bb9c7f083ef7199c09f"
     },
     {
       "name": "first-circle",
@@ -134,32 +134,32 @@
     {
       "name": "food",
       "type": "interest",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "description": "Keeps what a person eats and drinks, one line for each time they mention it, so they can look back without having kept a diary. Use this skill whenever the person mentions something they ate or drank (\"had eggs on toast\", \"just a coffee so far\", \"skipped lunch\"), shares a photo of a meal, corrects what they said they ate, or asks what they ate today, yesterday or over a stretch of time. It writes down what they said, asks nothing, and never judges a food or a day. It does not count calories or suggest what to eat; small skills that add those arrive when they are wanted.",
       "path": "skills/food",
-      "digest": "sha256:87300ef05ec85c53e06b2dfd73b896b4f580ccc42a2ac898b6ae07e44a2a1b41"
+      "digest": "sha256:26a9ac6a4090405e26e0114e35e265cb4e076e19097da389188bb7b20daf0d73"
     },
     {
       "name": "food-ideas",
       "type": "interest",
-      "version": "0.2.2",
-      "description": "Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. Use this skill when the person asks what they should eat or what to have for a meal, asks what they should be aiming for each day or how much they have left today, or sets or changes a target themselves. Targets start as a suggestion worked out from their height, weight, age and how active they say they are, and are theirs to change. It never calls a day over or under and never brings up food unasked.",
+      "version": "0.3.0",
+      "description": "Adds suggestions to the food skill - ideas for what to eat next, and daily targets for calories, protein, carbohydrate and fat to steer them by. Use this skill when the person asks what they should eat or what to have for a meal, asks what they should be aiming for each day or how much they have left today, or sets or changes a target themselves. Targets start as a suggestion worked out from their height, weight, age, sex (if they wish to say) and how active they say they are, and are theirs to change. It never calls a day over or under and never brings up food unasked.",
       "enhances": [
         "food"
       ],
       "path": "skills/food-ideas",
-      "digest": "sha256:937f63778f81a0e85be0f79b4675acb2c14db789d59f1d4db9caf1014eb1d864"
+      "digest": "sha256:8b0afda2a3bd32b0681b2551985fdbd509609be4a4ecf7b7439bfc91285a9d1b"
     },
     {
       "name": "food-numbers",
       "type": "interest",
-      "version": "0.1.6",
+      "version": "0.2.0",
       "description": "Adds numbers to the food skill - calories, protein, carbohydrate and fat for what the person eats, and a small table of the foods they eat often so that the same food counts the same every time. Use this skill when the person asks to count or track calories or macros, asks how many calories or how much protein something had or what a day or a week adds up to, gives numbers from a label or packet, or corrects a number. Estimates are marked as estimates and are replaced when better numbers arrive. It never calls a total over, under, good or bad.",
       "enhances": [
         "food"
       ],
       "path": "skills/food-numbers",
-      "digest": "sha256:7c1e6778ac6ce101a94802eb5acce7aadb520f6579eb0a22f010b82899a55b4b"
+      "digest": "sha256:8d787f99c5e3b2a116d2e2ac44de02b53647356b1ee940f5f906f4c33f2e695b"
     },
     {
       "name": "gentle-pointers",
@@ -172,29 +172,29 @@
     {
       "name": "groceries",
       "type": "interest",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Keeps a person's shopping list and what they bought on each trip to the shops, so nothing has to be remembered in the aisle. Use this skill whenever the person says they need, are out of or are running low on something that comes from an ordinary shop (food, drink, household things), says what they bought or shares a receipt, says which shop they went to, takes something off the list, or asks what they need to get or when they last bought something. A thing to pick up on the next shop belongs here and is not a task. It does not work out what is in the house; a small skill that adds that arrives when it is wanted.",
       "path": "skills/groceries",
-      "digest": "sha256:eb106521628de4cda6c4f67a648da0c5f840602ad917a858a72351308af087a7"
+      "digest": "sha256:ce43e6b8099613c5c35d7a8a58509edc8cd6b9fc447a920f75b1428185aca3a8"
     },
     {
       "name": "groceries-at-home",
       "type": "interest",
-      "version": "0.1.6",
+      "version": "0.2.0",
       "description": "Adds a rough picture of what is probably in the house to the groceries skill, worked out from what was bought and what has been eaten since. Use this skill when the person asks what they have in, whether they still have something, what should be left from the last shop, what is probably running low or what they could make from what is there, or tells you what is or is not in the fridge, freezer or cupboards. It is a likely picture and never a stock count, and it says so.",
       "enhances": [
         "groceries"
       ],
       "path": "skills/groceries-at-home",
-      "digest": "sha256:ae798211b5babc4d77782bf4fce6e975f2a489e7e8854d00eb445015d04c9742"
+      "digest": "sha256:55fb3893209913aa587c1a633ca480c39c63f5ec9d7d00b3c2c7d826f0849077"
     },
     {
       "name": "health",
       "type": "interest",
-      "version": "0.1.9",
+      "version": "0.2.0",
       "description": "Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. Use this skill when the person asks how two of these line up (\"is my HRV different after late dinners?\", \"what was I eating the week my HRV dipped?\"), asks for their health picture for a day, a week or a month, or mentions something about their health that no installed skill keeps, such as a symptom, a medicine or an appointment that happened. It reports what the records show without claiming a cause, and gives no medical opinion.",
       "path": "skills/health",
-      "digest": "sha256:79938fcf170e17801c15ca3a0d5d34661492722d3f4c24af9a42eec2bdf8a3ce"
+      "digest": "sha256:0591a8a29e506deda78afd15319f67cf0b050247c411fde129bbeaf0d7e8353e"
     },
     {
       "name": "improvement-reports",
@@ -207,10 +207,10 @@
     {
       "name": "languages",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's languages as one interest or several, such as portuguese and my conlang: the ones they are learning, speak or are inventing, and what happens with them, a practice, a word they love, a conversation, a rule of a language of their own. Use whenever they mention learning or practising a language, a word or phrase they picked up, a conversation in another language, or a constructed language they are making, or ask what they have learned or how a language of theirs works.",
       "path": "skills/languages",
-      "digest": "sha256:ac32d59cc7a8d516dcb04774f10e198067688f58ba8868ed6b08f5e56c7f4266"
+      "digest": "sha256:937db0c8cab45e88d325938e72f8652e046c14c87922208b8524f6868cfea7d1"
     },
     {
       "name": "last-circle",
@@ -223,10 +223,10 @@
     {
       "name": "locations",
       "type": "interest",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "description": "Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going (\"parking now\", \"heading home\", \"at the school\"), or ask where they were, when, or how long they spent somewhere.",
       "path": "skills/locations",
-      "digest": "sha256:7c8dc3e118856ebf2d86a0f83c8ad61c391705c4687aab102383fafc9295d6da",
+      "digest": "sha256:a06b35d4f123c54fcfca41a9c8b3dd8424c97cd99639abb0ec36899e72ebdb10",
       "taken_in": [
         "sha256:90337dfe56cf7f23fa4580efab7ab6df8bd60a7346f3c54efa7a904fa9e48fb7"
       ]
@@ -234,34 +234,34 @@
     {
       "name": "making-music",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "An interest template that keeps each kind of music the person makes as an interest of its own, an instrument, singing, a band or choir they are in, writing songs, producing tracks or whatever they play: the instruments they have or want, the pieces and songs they are learning or writing, and what happens, a practice, a lesson, a rehearsal, a gig, a song finished. Use whenever they mention playing, singing, practising, a lesson, a rehearsal, a gig or performance, an instrument they got or want, or a piece or song they are learning or writing, or ask what they are learning, what they can play, or what is coming up. Music they listen to is kept by `music`.",
       "path": "skills/making-music",
-      "digest": "sha256:9d1ebd0c339d58b3a3ee586b8bfd645288fbd985b5b3e7463e70603291aebc15"
+      "digest": "sha256:f26afc8ddf091010785b446922df987fc4025bdaef23c18ac0be6b5ebfc7ab45"
     },
     {
       "name": "maps",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's maps and geography as one interest or several, such as old maps and flags: the maps, atlases and flags they have or love, maps they draw, places they want to know about, and what happens, a new map, a route traced, a country learned. Use whenever they mention a map, an atlas, a globe, flags, drawing a map or learning about a place, or ask what maps they have or which places they wanted to read about.",
       "path": "skills/maps",
-      "digest": "sha256:dcf9b3f0057465dd88acd520fe42b39e25cae5a8c1c5c687d7e24f88a1bc05a2"
+      "digest": "sha256:3cb11e2c901ca1b6ec5e2526405cf0994ee8c61000a0caf33d4e41dcede92d1f"
     },
     {
       "name": "movies",
       "type": "interest",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "An interest template that keeps the films a person watches, as one interest or several such as horror or old musicals, one line for each time they mention watching one, so they can look back and answer \"have I seen that?\". Use this skill whenever the person mentions a film they watched (\"watched Casablanca last night\", \"we saw the new one at the cinema\", \"fell asleep halfway through\"), says what they thought of a film they saw, or asks what they have watched, when they saw something, or whether they have seen it before. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, cast or crew, ratings or recommendations.",
       "path": "skills/movies",
-      "digest": "sha256:4ea4582a2f43ca41cc44d4bf40c5f290c2a8cf2ef5f184c2595cd77cc6f8d991"
+      "digest": "sha256:80aec8a872e379438f1e1b76dd1106dd991ca3388673b98f8b794b9d18b541ff"
     },
     {
       "name": "music",
       "type": "interest",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "description": "An interest template that keeps the music a person listens to, as one interest or several such as jazz or film scores, one line for each time they mention it, so they can look back and answer \"what was that album I had on all of last month?\". Use this skill whenever the person mentions music they heard or put on (\"had Kind of Blue on all week\", \"been listening to a lot of Nina Simone\", \"saw a band at the Old Fire Station on Saturday\"), says what they thought of a song, an album, an artist or a concert, or asks what they have been listening to, when they heard something, or what concerts they have been to. It writes down what they said, asks nothing and looks nothing up. It does not keep playlists, a list of what to hear next, facts about artists, ratings or recommendations.",
       "path": "skills/music",
-      "digest": "sha256:5171edfaa744a21c33f2e62b2f10309d49d7d3c016c6d49083125d785779b236"
+      "digest": "sha256:d0d906e6518be2c03687bffa96a69bec34fe95ee99f812c1809736a25922ddce"
     },
     {
       "name": "native-skill-discovery",
@@ -301,13 +301,13 @@
     {
       "name": "organizations",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Keeps one page for each organization in a person's life - an employer, a school, a club, a choir, a team - and one line for each person who is or was part of one, so that \"where does Maya work?\" and \"who do I know at the library?\" have one place to look. Use this skill whenever the person mentions an organization as somewhere someone works, studies or belongs (\"Maya started at Northwind\", \"we were at the same school\", \"he's left the choir\"), says something lasting about an organization itself, or asks where someone works or who they know somewhere. It writes down what they said, asks nothing and looks nothing up. It does not keep contact details, meetings or who reports to whom.",
       "enhances": [
         "people"
       ],
       "path": "skills/organizations",
-      "digest": "sha256:b595dc9f9295c442055f8977932967df476a7e25d11a138bd0eda5423482ea3d"
+      "digest": "sha256:05eb927794bfb76c7414d7016ff259fd5cdaabe95b35276658257b6931e1a642"
     },
     {
       "name": "outbox",
@@ -331,13 +331,13 @@
     {
       "name": "people-details",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Keeps what the person knows about people beyond who they are to them - how to reach them (email addresses, phone numbers, postal addresses), their profiles and pages online, and the other names they have gone by - in an interest of its own, one line for each fact, apart from the people records. Use with the people skill whenever any of these comes up, when the person asks how to reach someone or whether someone is on a site, and when contacts are brought in from somewhere else.",
       "enhances": [
         "people"
       ],
       "path": "skills/people-details",
-      "digest": "sha256:eb641bef4057399b5684d7c768103fff7a10de9c06a85e0cc39a78ba4558bcb1",
+      "digest": "sha256:238782e7213a8e41194f919e25b35af55c07eb8943cb6e5ed82367d27b75b3e1",
       "taken_in": [
         "sha256:c1b1877c5e1b081dcd2e3e4f864768130ba2cd1fbb55a6ecceb1ada141c9fe8f"
       ]
@@ -353,10 +353,10 @@
     {
       "name": "plans",
       "type": "interest",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "description": "Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time (\"Dee is coming round on the 19th\", \"dentist Thursday at 9\", \"we're away the first week of March\"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, asks to be reminded of one, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app, and it sets a reminder only when one is asked for. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.",
       "path": "skills/plans",
-      "digest": "sha256:f9bdece7ee1c712e49aee9440cf459aaf5d20c230ce79223118be242216605c3"
+      "digest": "sha256:71b617e5d1f2a3b642205df60a302f3db087317143916bb2fd7887c6bb0495d9"
     },
     {
       "name": "privacy-guard",
@@ -369,13 +369,13 @@
     {
       "name": "projects",
       "type": "interest",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "Keeps the larger things a person is working on - projects - so the tasks that belong to each can be found together, with who is doing each part and what is next. Use this skill when the person names a project or speaks of several things to do as one piece of work (\"redoing the spare room\", \"the job hunt\", \"sorting Mum's move\"), says a task is part of one, says someone else is doing part of one, says what is next on one, says a project is finished, cancelled, waiting or on hold, or asks what their projects are, how one is going or what is next on one. Not for a single task, however big.",
       "enhances": [
         "tasks"
       ],
       "path": "skills/projects",
-      "digest": "sha256:62dcbfd9088c46b1eee0185c9cc53dc6fc21d96d6c07848e9237ef3cefd16632"
+      "digest": "sha256:c13a0c97d49579999d28315f3335d478645b3e270a92e8f48e9dec79959befce"
     },
     {
       "name": "pulls",
@@ -388,10 +388,10 @@
     {
       "name": "puzzles",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "An interest template that keeps the person's puzzles as one interest or several, such as crosswords and cubing: crosswords, jigsaws, twisty cubes, ciphers and logic puzzles, the ones they have or are working on, and what happens, a solve, a time when they want one kept, a jigsaw finished. Use whenever they mention a puzzle they did or are doing, a crossword, a jigsaw, a cube, a cipher or a puzzle book, or ask what they are working on or a time they kept.",
       "path": "skills/puzzles",
-      "digest": "sha256:9f6d826690ad4cba41d533c87efd85b9fc16d3606bd4c8a28857feb4b706b8d0"
+      "digest": "sha256:95bcd3799a8998a8077c11bbe53499f625688f25ff23f61bcedc8f40773298f2"
     },
     {
       "name": "quartz",
@@ -407,10 +407,10 @@
     {
       "name": "retro-computing",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "An interest template that keeps the person's retro computing as one interest or several, such as home computers and old consoles: the old machines, consoles and parts they have or want, and what happens with them, a restoration, a repair, a program written, a machine that finally boots. Use whenever they mention a vintage computer or console, recapping or repairing one, an old program or game they run, or code they wrote for an old machine, or ask what they have, what works, or what they were fixing.",
       "path": "skills/retro-computing",
-      "digest": "sha256:ad6f8e443b21eecd7f5718a5e3e5cbda22d082b9fa63f31cb867659382279778"
+      "digest": "sha256:9c177dc7acf2f07bd0490e2a7c4bac8f76d3e27612019fa7da0406902a216205"
     },
     {
       "name": "shared-moments",
@@ -439,10 +439,10 @@
     {
       "name": "skill-toys",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "An interest template that keeps each of the person's skill toys as an interest of its own, yo-yo, kendama, juggling, poi, diabolo, spinning tops or whatever they practise with: the toys they have or want, the tricks they are learning or have landed, and what happens, a practice, a first landing, a meetup. Use whenever they mention a skill toy, a trick they are working on or landed, practising, or a meetup or contest, or ask what they are learning, what they have landed, or what toys they have.",
       "path": "skills/skill-toys",
-      "digest": "sha256:1056cc957cfc9926793bd70ea338f02e31095f3ad80fff251ad4f3c7bdf3fd10"
+      "digest": "sha256:ce219c0ec76ed76bc796c04fd807f4da080ea0ee35b72a95ea0d325b55224a4e"
     },
     {
       "name": "skill-updates",
@@ -463,18 +463,18 @@
     {
       "name": "space",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's stargazing and space watching as one interest or several, such as stargazing and rocket launches: what they have seen, the kit they use, and what happens, a night out with a telescope, a launch watched, a meteor shower. Use whenever they mention stargazing, a planet, the moon, a comet, a meteor, a telescope, a rocket launch or space news they care about, or ask what they have seen or what is coming up.",
       "path": "skills/space",
-      "digest": "sha256:420eb8aaf35620cb9421609c5ba3554d86df726089c4a6daf9e765c3bebed29d"
+      "digest": "sha256:b4f5d5c38ac1e43c13266f3f20d34a7a47ff82fcfb60142df5f129b886543708"
     },
     {
       "name": "sports",
       "type": "interest",
-      "version": "0.1.1",
-      "description": "Keeps the sport a person follows - a page for each team, player or competition they care about, and one line for each game they mention watching or going to - so they can look back and answer \"when did I last see them play?\" or \"who was I with for the final?\". Use this skill whenever the person mentions a team or a player as theirs or one they follow (\"the Kestrels are my team\", \"I've started following the cycling\"), mentions a game, a match, a race or a fight they watched or went to (\"watched the Kestrels lose again\", \"we were at the ground on Saturday\", \"had the darts on\"), says what they made of one, or asks what they have watched, when, or who with. It writes down what they said, asks nothing, looks nothing up, and never says a score or a result they have not said themself.",
+      "version": "0.2.0",
+      "description": "Keeps the sport a person follows - a page for each team, player or competition they care about, and one line for each game they mention watching or going to - so they can look back and answer \"when did I last see them play?\" or \"who was I with for the final?\". Use this skill whenever the person mentions a team or a player as theirs or one they follow (\"the Kestrels are my team\", \"I've started following the cycling\"), mentions a game, a match, a race or a fight they watched or went to (\"watched the Kestrels lose again\", \"we were at the ground on Saturday\", \"had the darts on\"), says what they made of one, or asks what they have watched, when, or who with. It writes down what they said, asks nothing, looks nothing up unasked, and never says a score or a result they have not said or asked for.",
       "path": "skills/sports",
-      "digest": "sha256:dd9c13ecc4d32164ce936b44ee7dfc9d4b2d368bbd96b3958b5e11ca8c3275d0",
+      "digest": "sha256:860d4218ddda62f800c1d122cc1ab08ccb2bde94ebf67dd6ae25275d69046d84",
       "taken_in": [
         "sha256:ab172523847468d3331a8aaade1a952333a7f3d68aeaf91683934ff73e9ec68d"
       ]
@@ -482,13 +482,13 @@
     {
       "name": "sports-playing",
       "type": "interest",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "description": "Adds sport the person plays themself to the sports skill - one line for each time they played, trained or raced, with how it went in their words, and a page for a team or club they play for - so they can look back and answer \"when did I last play?\" or \"what's my best round?\". Use this skill whenever the person mentions playing, training for or competing in a sport themself (\"five-a-side tonight, lost 3-2\", \"eighteen holes this morning, shot 92\", \"first parkrun, 31 minutes\", \"back at training on Tuesday was hard\"), says something was a best, joins or leaves a team or a club, or asks when they last played, how it went or what their best is. It sets no targets, counts nothing at them, and never mentions that they have not played.",
       "enhances": [
         "sports"
       ],
       "path": "skills/sports-playing",
-      "digest": "sha256:758f6eac606b6c412f2737cb6ba7297e8fc97d13d4a14ffc346af9dfa77ff21c",
+      "digest": "sha256:c497d02a9c08b7dca965d5eff8a79c7115815534ac076761c99af9feadb73357",
       "taken_in": [
         "sha256:b5a5210157fcf47ea402026730a7e18663e802011bbe755eb19e6b715b903f11"
       ]
@@ -496,13 +496,13 @@
     {
       "name": "sports-seasons",
       "type": "interest",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Adds a season to the sports skill - the games ahead a person wants to catch, and how the year is going for a team they follow, in their words - so that \"when do they play next?\" and \"how did last season end?\" have one place to look. Use this skill whenever the person mentions a game that is coming up (\"the derby's on the 3rd, half twelve kick-off\", \"the final is a week on Sunday\"), says how a season is going or what they hope for from it (\"top four would do me\", \"we're going down, aren't we\"), says a season is over or how it ended, or asks what is coming up, when a team plays next or how a past season went. It keeps only what they said, and never gives away the result of a game they may not have seen.",
       "enhances": [
         "sports"
       ],
       "path": "skills/sports-seasons",
-      "digest": "sha256:5d4ebbd67831d3d88c4dfcefa344630e9e90825a0b72b99352b10fd6f2b07c3c",
+      "digest": "sha256:ef349c1c4f28ec428beff98729d54de34c84c13aa4e345d4596b57b28588b2ee",
       "taken_in": [
         "sha256:cd820a301df77186f69c838b4efe5aad767fe6ba760c86e269f656e7b46b382c"
       ]
@@ -518,21 +518,21 @@
     {
       "name": "tabletop-rpgs",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "An interest template that keeps the person's tabletop role-playing games as one interest or several, such as thursday game and solo game: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up.",
       "path": "skills/tabletop-rpgs",
-      "digest": "sha256:96cc1b01ff54f8b993b7ad195c15b8297191eeabf077d674a0727acb49693226"
+      "digest": "sha256:3c5573c761067574837ff1b5e234c3c0585a40334763c45d4e67d728471695e5"
     },
     {
       "name": "task-rhythms",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Adds rhythms to the tasks skill, for tasks that come round again - the bins every Thursday, the car wash about once a month, tablets each morning. Use this skill when the person says a task repeats or gives it a rhythm, says they have done one that repeats, or asks when they last did something, whether they did it this week, or what is coming round. It never calls a time missed or keeps a streak. Not for a passing \"I should do this more often\".",
       "enhances": [
         "tasks"
       ],
       "path": "skills/task-rhythms",
-      "digest": "sha256:801b976781b5165d34608a1606788dc7c80a1d5af34932c030a45cf682d610f0"
+      "digest": "sha256:828919fee5060f95faaf6f7d0954a98da28657324c1e4ee5455e8c5217f2a0c4"
     },
     {
       "name": "task-steps",
@@ -556,18 +556,18 @@
     {
       "name": "television",
       "type": "interest",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "An interest template that keeps the television a person watches, as one interest or several such as baking shows or detective dramas, one line for each time they mention watching a show, so they can look back and answer \"what was I watching?\" or \"where had I got to?\". Use this skill whenever the person mentions a series, show or programme they watched (\"two more episodes of Happy Valley\", \"finished the series last night\", \"had the cooking show on all afternoon\"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.",
       "path": "skills/television",
-      "digest": "sha256:2e2d6118d457655ce8622398e08eecacd9c83a778bfdfa137abb91cb9be2556b"
+      "digest": "sha256:b94dd1739e661fb5b6e8f8f71f6eda6ac261998dd130860cf89ba6d126ffd048"
     },
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "description": "Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:68ed9e9c07e290b19421b8694a6b06b870982e84951bdb48a40af1a831b32f73",
+      "digest": "sha256:eb32c8c4f55485e21161c5441e6fc90e0eedf0c16440e829c556eefbc1c3850a",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]
@@ -575,34 +575,34 @@
     {
       "name": "trains",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's trains and railways as one interest or several, such as model railway and trainspotting: the lines, trains and models they care about, and what happens with them, a ride, a sighting, a model built or run. Use whenever they mention a train, a railway line, a station, trainspotting or a model railway, or ask what they have ridden, seen or built lately, or what is coming up.",
       "path": "skills/trains",
-      "digest": "sha256:608ea31422f097c866d4b5217be8fb864e7debd662103aa2c5969c60365e6eb8"
+      "digest": "sha256:505c4802002a25d985419e69077819a83a47e2e4d5a55c326e6384d7188d2706"
     },
     {
       "name": "video-games",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "An interest template that keeps the person's video games as one interest or several, such as speedrunning and farming games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next.",
       "path": "skills/video-games",
-      "digest": "sha256:cc89a3dee4efe880199f95fea43e043d66e7101ae50162dfff055cd4c742ef2d"
+      "digest": "sha256:ae94d6040210a9a6f8878e145fc0418b2080ef7ebb9809395e90268a85f91d0e"
     },
     {
       "name": "weather",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "An interest template that keeps the person's weather watching as one interest or several, such as weather station and cloud spotting: what they observe, the gauges and instruments they keep, and what happens, a frost, a storm, a reading from the rain gauge. Use whenever they mention weather they watched or measured, a rain gauge, a thermometer, a weather station, clouds or a storm they want kept, or ask what the weather was on a day, or how much rain fell.",
       "path": "skills/weather",
-      "digest": "sha256:aa61d3090011b996426619263cbbf729c45a627a137411bf161c0d051f43ead6"
+      "digest": "sha256:50118ab4e9341dd897a227e775ab165f01695c7b8e893edd3dd683efda1733ab"
     },
     {
       "name": "writing",
       "type": "interest",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before.",
       "path": "skills/writing",
-      "digest": "sha256:27182f240463f2299fcea1003451a08cf2e4bab06408600f03289e2550f35625"
+      "digest": "sha256:265a5fc45bd8ffbbaeb8a0792c3ed9bfe713c80d0d4c654d8ba65771d53d476a"
     },
     {
       "name": "writing-publishing",
@@ -618,13 +618,13 @@
     {
       "name": "writing-repository",
       "type": "interest",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "description": "Adds one thing to the writing skill: some of a person's writing can be kept in a git repository of its own, private and apart from the repository their records are in, so that they can let people they choose into it, such as a band into the song lyrics, or publish from it. Use whenever they say they want a kind of writing, or one piece, kept in another repository, a vault or a folder of its own, name one they have already, ask to move writing there or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository.",
       "enhances": [
         "writing"
       ],
       "path": "skills/writing-repository",
-      "digest": "sha256:698e33a67019e05d722994f249d796252633770031611862a4d5d52e8a831bbe"
+      "digest": "sha256:ff7e4737ae7bef23c1ba5e12261945027a7372f7336e9c8ba6facd7a02f87e84"
     }
   ],
   "pages": [

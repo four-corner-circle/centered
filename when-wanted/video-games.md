@@ -3,7 +3,7 @@ name: video-games
 description: "An interest template that keeps the person's video games as one interest or several, such as speedrunning and farming games: the games they have, are playing, have put down or finished, and what happens with them, a session, a finish, a personal best when they want one kept. Use whenever they mention a video game, playing, finishing or putting one down, a console or a speedrun, or ask what they are playing, what they have, or what they wanted next."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -20,11 +20,11 @@ up: the first time they mention it, start its folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: video-games`, so that whoever reads the records next
-knows this skill keeps it. The rest is that interest in the person's
-words, and how deep they go with it (`depth`), only ever in their own
-words. Both are written only when they say them, and changed only when
-they say something new. Nothing is made up to fill it.
+only `template: video-games`, in its frontmatter, so that whoever reads
+the records next knows this skill keeps it. The rest is that interest in
+the person's words, and how deep they go with it (`depth`), only ever in
+their own words. Both are written only when they say them, and changed
+only when they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -40,8 +40,8 @@ is not counted among what they have.
 |---|---|
 | `name` | What the person calls it. |
 | `platform` | What they play it on, in their words. |
-| `got` | When it came to them, and `until` when it left, if it did. |
-| `state` | `started`, `paused` or `done`, `open` for one they have not started, and `retired` for one they say they are not going back to. Their own words are kept as `plain-text-records` says. |
+| `got` | When it came to them, or `true` when they have it and gave no day, and `until` when it left, if it did. |
+| `state` | `started`, `waiting`, `paused` or `done`, `open` for one they have not started, and `retired` for one they say they are not going back to. Their own words are kept as `plain-text-records` says. |
 | `wanted` | `true` for one they would like. |
 | `best` | A personal best, only when they ask for one to be kept, exactly as they give it. |
 
@@ -56,13 +56,14 @@ One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
 in.
 
 ```json
-{"at": "2026-12-15", "what": "finished it, cried at the ending", "about": ["interests/video-games/games/lantern-keeper"]}
-{"at": "2026-12-16", "what": "new best on the first level", "about": ["interests/video-games/games/lantern-keeper"], "best": "4:12"}
+{"at": "2026-12-15", "what": "finished it, cried at the ending", "about": ["interests/video-games/games/lantern-keeper"], "corners": ["recover"]}
+{"at": "2026-12-16", "what": "new best on the first level", "about": ["interests/video-games/games/lantern-keeper"], "best": "4:12", "corners": ["craft"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. `what` is
-in their words. A field that is not in the table above is kept on a line
-only when they said it.
+in their words. A line also has the keys that `plain-text-records` gives
+it, such as `corners`. Any other field that is not in the table above is
+kept only when they said it.
 
 A game put down is still `paused`, however long it has been, and never
 late or abandoned. It is `retired` only when they say they are not going
@@ -74,9 +75,10 @@ compared with anyone else's.
 ## What it leaves out
 
 This skill starts small on purpose. It leaves out achievements, hours
-played and a full backlog manager. A further small skill can add a
-speedrun log for someone who runs. No streaks, scores, targets, totals
-or comparisons are kept or offered unless the person asks for one.
+played and a full backlog manager. A small skill of their own can add a
+speedrun log, when they want one. No streaks, scores, targets, totals or
+comparisons are kept or offered unless the person asks for one. For what
+is left out, keep what they said, then follow `skill-finder`.
 
 ## The people and places in it
 
@@ -95,8 +97,8 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -109,8 +111,11 @@ either way.
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("my coins are British
   and world"), start a folder for each, move the pages and log lines
-  that belong there, and fix every link to them, in one commit. What
-  they gave no side for stays where it is. Nothing else is renamed.
+  that belong there, and fix every link to them, in one commit. Copy a
+  page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that
@@ -124,7 +129,7 @@ either way.
 Asked about one, answer from its folder; asked about the whole of it,
 from all of its folders.
 
-- "What am I playing?": the games that are `started`.
+- "What am I playing?": the games that are `started` or `waiting`.
 - "What did I want next?": the games that are `wanted` or `open`.
 - "What's coming up?": the plans about it.
 

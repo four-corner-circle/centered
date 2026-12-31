@@ -3,7 +3,7 @@ name: movies
 description: An interest template that keeps the films a person watches, as one interest or several such as horror or old musicals, one line for each time they mention watching one, so they can look back and answer "have I seen that?". Use this skill whenever the person mentions a film they watched ("watched Casablanca last night", "we saw the new one at the cinema", "fell asleep halfway through"), says what they thought of a film they saw, or asks what they have watched, when they saw something, or whether they have seen it before. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, cast or crew, ratings or recommendations.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   centered-type: interest
 ---
 
@@ -24,10 +24,11 @@ folder.
 
 `about.md`, one page in a folder. A folder named for something other
 than `movies` is started with an `about.md` holding only
-`template: movies`, so that whoever reads the records next knows this
-skill keeps it. In any folder, `about.md` holds what that interest is to
-them and how deep they go with it (`depth`), only ever in their own
-words, written only when they say them. Nothing is made up to fill it.
+`template: movies`, in its frontmatter, so that whoever reads the
+records next knows this skill keeps it. In any folder, `about.md` holds
+what that interest is to them and how deep they go with it (`depth`),
+only ever in their own words, written only when they say them. Nothing
+is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Each line goes in the one folder it most plainly
@@ -39,7 +40,7 @@ One line for each time they watched a film, in
 `records/interests/<folder>/log/YYYY-MM.jsonl`:
 
 ```json
-{"at": "2026-12-11", "watched": "Casablanca", "where": "at the cinema", "thought": "funnier than I remembered", "with": ["personhood/people/maya-okafor"]}
+{"at": "2026-12-11", "watched": "Casablanca", "where": "at the cinema", "thought": "funnier than I remembered", "with": ["personhood/people/maya-okafor"], "corners": ["recover"]}
 ```
 
 | Field | Use |
@@ -51,15 +52,15 @@ One line for each time they watched a film, in
 | `with` | Only if they said: links to the people they watched it with. |
 | `note` | Anything else they said about it that is worth keeping, in their words. |
 
-Dates, links and commits follow the `plain-text-records` skill. Commit
-messages start with the folder's name, such as `movies:`, carry this
-skill's `Skill:` line and end with the names line that
+Dates, links, corners and commits follow the `plain-text-records` skill.
+Commit messages start with the folder's name, such as `movies:`, carry
+this skill's `Skill:` line and end with the names line that
 `plain-text-records` describes.
 
 ```
 movies: Casablanca at the cinema with Maya
 
-Skill: movies 0.2.1
+Skill: movies 0.2.2
 
 <their full name>, assisted by <your name>
 ```
