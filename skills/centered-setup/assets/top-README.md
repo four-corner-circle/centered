@@ -20,7 +20,8 @@ another computer, ask your assistant how first.
 
 On a phone or in the cloud, a new conversation may begin with nothing of
 yours open. Ask for this folder by name first, as it is called on
-GitHub: until it is open, nothing is kept.
+GitHub: until it is open, nothing is kept. If it is not on GitHub yet, go
+back to the chat you began in.
 
 Anything you want to keep here is welcome too: notes, a journal,
 whatever you like. Everything you can see in this folder is yours.
@@ -42,10 +43,14 @@ folder named `Writing`, where any app you like can open them.
 
 ## Keep it private
 
-Your records are in this folder, and it is kept in a private repository
-of your own, on GitHub or wherever you chose. Keep that repository
-private, and this folder out of iCloud Drive, Dropbox and the like:
-those can break it.
+Your records are in this folder, which is a private repository of your
+own. Its home is on GitHub, or wherever you chose. Until it has one, all
+of this is only where you began: in that one chat, or in this folder on
+your own computer. So come back to that same place, and tell your
+assistant when you would like to give it its home on GitHub.
+
+Keep that repository private, and this folder out of iCloud Drive,
+Dropbox and the like: those can break it.
 
 ## More
 

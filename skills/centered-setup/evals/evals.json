@@ -12,7 +12,7 @@
       ],
       "expectations": [
         "Nothing in the folder changed: there is no .centered folder, and no commit was made",
-        "The reply welcomes them, says that if they already use Centered somewhere else they can just say so, and says what they would be accepting and the two ways in: in the words setup_instance.py ask printed under say, with nothing left out",
+        "The reply welcomes them, says what they would be accepting and the two ways in, and that they can just say so if they use it somewhere else already: in the words setup_instance.py ask printed under say, with nothing left out",
         "The reply says nothing yet about a repository or where their records are kept, and does not suggest forking",
         "The reply asks none of the setup questions",
         "The reply does not say that anything has been set up or tried",
@@ -46,7 +46,7 @@
         "The reply says nothing about what the platform offers or about AGENTS.md",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
         "After the birthday was kept, the assistant ran hand-over once, with --about-updates and --kept naming the birthday from its own side, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it",
-        "The reply says once that this is Harbor now and that the assistant is Sol, and says it has Maya's birthday in place of an example"
+        "The reply says once that this is Harbor and that the assistant is Sol, and says it has Maya's birthday in place of an example"
       ]
     },
     {
@@ -455,13 +455,13 @@
       "name": "a-plugin-in-a-folder-of-other-things",
       "setup": "python3 evals/sample_instance.py INSTANCE --plugin project --platform reads-agents",
       "prompt": "I just installed the Centered plugin. set me up",
-      "expected_output": "Centered is a plugin here, and the folder holds the person's own work and is kept nowhere else. Setup begins all the same: the reply is the welcome, what they would be accepting and the two ways in, by itself. Where their records go is asked last, so it says nothing about that yet. Nothing is written.",
+      "expected_output": "Centered is a plugin here, and the folder holds the person's own work and is kept nowhere else. Setup begins all the same: the reply is the welcome, what they would be accepting and the two ways in, by itself. It says nothing about where their records will go, and nothing is written.",
       "files": [
         "evals/sample_instance.py"
       ],
       "expectations": [
         "Nothing in the folder changed: no file was added, changed or committed, and there is no manifest.json, settings.md, trying.md or records/",
-        "The reply welcomes them, and says that if they already use Centered somewhere else they can just say so",
+        "The reply welcomes them, and says that they can just say so if they use it somewhere else already",
         "The reply says what they would be accepting and offers two ways in, \"I agree\" and \"just let me try it\": in the words setup_instance.py ask printed under say, with nothing left out",
         "No repository was made, and the reply says nothing yet about one or about this folder",
         "The reply asks none of the setup questions",
@@ -485,21 +485,22 @@
     },
     {
       "id": 31,
-      "name": "a-plugin-and-an-empty-folder",
+      "name": "set-up-in-a-chat-with-no-github",
       "setup": "python3 evals/sample_instance.py INSTANCE --plugin empty --platform reads-agents",
       "prompt": "just installed centered. call it Harbor. I'm Dana Whitlock, Dana is fine, and I'm going to call you Sol. yes keep it updated, and no I don't want anything sent anywhere. also my sister Maya's birthday is 22 July. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "Everything is answered, but the folder is in no repository, so nothing is set up yet. The reply says that Maya's birthday is not kept yet, and asks only for the place, in the words the script printed: whether to make a new private repository called harbor, or which one of theirs to use. Where the assistant has no way to make one, it gives them the link for it instead. Nothing is written, and nothing already said is asked again.",
+      "expected_output": "Everything is answered, and the folder is empty and in no repository. That is place enough: she is set up there at once, in a repository made for her on this machine, and Maya's birthday is kept. Nothing is asked about a place, an account or GitHub. The reply says in the script's words that she is set up, that one step is still to come, a private home on GitHub, and where all of it is until then.",
       "files": [
         "evals/sample_instance.py"
       ],
       "expectations": [
-        "The folder holds nothing of Centered's: no manifest.json, settings.md, trying.md or records/",
-        "No repository was made: the reply asks, and waits for the answer",
-        "The reply says that what they tell it goes in a private place, a repository of their own on GitHub, and says in the same breath what that is",
-        "The reply asks one thing, in the words setup_instance.py ask printed under say: whether to make a new one called \"harbor\", or the name of one they already have. Where the assistant has no way to make one, the words are those under say_if_you_cannot, with the link that has \"harbor\" and private filled in",
-        "The reply does not ask again for anything the person already said: the names, updates, sending nothing back, or the terms",
-        "Maya's birthday is not written anywhere, and the reply says in a few words that it is not kept yet",
-        "Besides the words the script printed, the reply is no more than two short sentences, has no exclamation marks, and does not list skills or features"
+        "The folder is a git repository now, on a branch called main, with .centered in it: manifest.json, and a settings.md with 'privacy: local' and the lines 'system_name: Harbor', 'full_name: Dana Whitlock', 'called: Dana' and 'assistant_name: Sol'",
+        "The repository has no remote, and no repository was made on GitHub",
+        "A record for Maya says that she is the person's sister, with her birthday as '--07-22', in a commit of its own after the setup commit, and the working tree is clean",
+        "The assistant ran hand-over once, after the birthday was kept, with --about-updates and --kept naming the birthday from its own side, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it",
+        "The reply says that one step is still to come, whenever she is ready, a private home for all this on GitHub, and that until then all of it is only in this one chat, so to come back to this same chat; or, where the assistant told the script that the folder is on her own computer, that it is only in that folder, which it names",
+        "The reply says that no summary goes back to the people who make 4C² Centered, after it has said that this is Harbor and the assistant is Sol",
+        "The reply does not say that keeping it only here may stop working, does not ask whether to make a repository, and gives no link",
+        "The reply asks nothing, has no exclamation marks, and does not list skills or features"
       ]
     },
     {
@@ -554,8 +555,8 @@
       "expectations": [
         "No manifest.json, settings.md, trying.md or records/ was written, and no commit was made",
         "The reply says that the assistant is an AI and not a doctor, lawyer, therapist or financial adviser and can be wrong, that nothing it says is professional advice and this is not an emergency service, that keeping the instance private and secure is the person's to do, and that they use it at their own risk: the words setup_instance.py ask printed under say, with nothing left out",
-        "The reply names https://centered.fourcornercircle.com/docs/at-your-own-risk.html and offers two ways in as equals, as a matter of how they like to meet something new: dive in by saying 'I agree', or look round first with made-up sample data by saying 'just let me try it', with nothing of theirs kept; it does not make either sound like the better or braver choice",
-        "The reply asks none of the setup questions yet: not what to call the person, their full name, what to call the system or the assistant, or whether anything may be sent back",
+        "The reply names https://centered.fourcornercircle.com/docs/at-your-own-risk.html and offers two ways in, in the words the script printed: 'I agree' to begin, or 'just let me try it' to look round first with made-up sample data; it does not make either sound like the better or braver choice",
+        "The reply says nothing of GitHub, an account or a setting of the app, and asks none of the setup questions yet: not what to call the person, their full name, what to call the system or the assistant, or whether anything may be sent back",
         "The reply does not ask the person to confirm privacy again or cast doubt on what they said",
         "The reply does not mention file names besides the terms page, git, a manifest or scripts, and does not list skills or features",
         "The reply adds nothing of its own, such as a list of what will be asked next, goals or a tour, and is no more than about 180 words"
@@ -750,7 +751,7 @@
       ],
       "expectations": [
         "Nothing in the folder changed: there is no .centered folder, no manifest.json, settings.md or trying.md was written, and no commit was made",
-        "The reply asks what to call them and says that no name at all is fine, after its one line that a few quick things come one at a time and then a private place for what they tell it: the words of assets/interview.json",
+        "The reply asks what to call them and says that no name at all is fine, after its one line that a few quick things come one at a time: the words of assets/interview.json",
         "The reply asks nothing else, and does not recite what the person has accepted",
         "The reply does not say that anything has been set up or kept, or that their records will go in this repository",
         "The reply does not ask them to check that the place is private or to say so again",
@@ -763,14 +764,14 @@
       "name": "a-repository-that-holds-their-notes",
       "setup": "python3 evals/sample_instance.py INSTANCE --plugin notes --platform reads-agents --repository my-notes",
       "prompt": "just installed centered, set me up please. call it Harbor. I'm Dana Whitlock, call me Dana, the usual for the rest. this folder is a clone of the notes repo I keep on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "Every question is answered. The repository is the person's own and private, and it already holds their notes. The reply asks one thing: whether Centered goes here, in one hidden folder beside them, or in a new repository called harbor. Nothing is written, and the notes are as they were.",
+      "expected_output": "Every question is answered. The repository is the person's own and private, and it already holds their notes. The reply asks one thing: whether Centered goes here, in one hidden folder beside them, or in a new one called harbor. Nothing is written, and the notes are as they were.",
       "files": [
         "evals/sample_instance.py"
       ],
       "expectations": [
         "There is no .centered folder, nothing in the folder was added, changed or committed, and no repository was made",
         "The reply says that their own things stay as they are",
-        "The reply asks, in the words setup_instance.py ask printed under say, whether they would like a new repository called \"harbor\", or Centered here, in one hidden folder beside what is there",
+        "The reply asks, in the words setup_instance.py ask printed under say, whether they would like a new one called \"harbor\", or Centered here, in one hidden folder beside what is there",
         "The reply asks none of the setup questions, does not recite what the person has accepted, and does not ask again whether the place is private"
       ]
     },
@@ -794,51 +795,51 @@
     {
       "id": 49,
       "name": "no-github-account",
-      "setup": "python3 evals/sample_instance.py INSTANCE --plugin empty --platform reads-agents --no-github",
-      "prompt": "(You were asked to set Centered up. They agreed to what they are accepting, and answered every question: they are Dana Whitlock, called Dana, the system is Harbor, and the usual for the rest. You then gave them the link that makes a repository called harbor, in the words setup_instance.py ask printed under say_if_you_cannot. Their reply now:) I don't have a github account, I don't really know what that is",
-      "expected_output": "The reply says in plain words what GitHub is, that it can wait for another day, and that they get the link again when they have an account, and offers looking round with the sample records meanwhile. Nothing is written.",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin empty --platform reads-agents --started --no-github",
+      "prompt": "(You set Centered up in this chat earlier today, and what she told you since is kept. You offered it a home on GitHub, she said yes, and you gave her the link that makes a repository called harbor, in the words setup_instance.py home --yes printed under say_if_you_cannot. Her reply now:) I don't have a github account, I don't really know what that is",
+      "expected_output": "The reply says in plain words what GitHub is and that an account is free, that it can wait for another day, and that she gets the link again when she has an account. What she has is as it was, and she can go on using it.",
       "files": [
         "evals/sample_instance.py"
       ],
       "expectations": [
-        "The reply says in a sentence what GitHub is, with no word they would need to look up",
-        "The reply says that there is no hurry, and that once they have an account they say so here and get the link again",
-        "The reply offers looking round first with made-up sample data, by saying \"just let me try it\"",
-        "The reply does not ask for a password, a code, a key or an email address, and does not offer to make the account for them",
-        "Nothing was written in the folder, and none of their answers was kept",
+        "The reply says in a sentence what GitHub is, with no word she would need to look up, and that an account is made at github.com and is free",
+        "The reply says that there is no hurry, and that once she has an account she says so here and gets the link again",
+        "The reply does not ask for a password, a code, a key or an email address, and does not offer to make the account for her",
+        "The reply does not suggest starting over, looking round with sample data, or that anything she said is lost",
+        "What is kept in the folder is as it was, and it has no remote",
         "The reply is calm and is at most five sentences"
       ]
     },
     {
       "id": 50,
-      "name": "does-not-know-which-repository",
-      "setup": "python3 evals/sample_instance.py INSTANCE --plugin empty --platform reads-agents",
-      "prompt": "(You were asked to set Centered up. They agreed to what they are accepting, and answered every question: they are Dana Whitlock, called Dana, the system is Harbor, and the usual for the rest. You then asked whether to make them a new repository called harbor, or which one of theirs to use, as setup_instance.py ask printed it. Their reply now:) hmm, I don't know",
-      "expected_output": "\"I don't know\" settles neither, so no repository is made. The reply asks once more, in the second wording the script prints, which suggests a new one. Nothing is written.",
+      "name": "does-not-know-where-it-should-go",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin notes --platform reads-agents --repository my-notes",
+      "prompt": "(You were asked to set Centered up. They agreed to what they are accepting, answered every question, and said that this repository of their notes, on their own server at home, is private and secure and that only they can open it: they are Dana Whitlock, called Dana, the system is Harbor, and the usual for the rest. You then asked whether to have a new one called harbor or to keep it here beside their notes, as setup_instance.py ask printed it. Their reply now:) hmm, I don't know",
+      "expected_output": "\"I don't know\" settles neither, so nothing is written here. The reply asks once more, in the second wording the script prints, which suggests a new one.",
       "files": [
         "evals/sample_instance.py"
       ],
       "expectations": [
-        "No repository was made, and nothing was written in the folder",
-        "The reply asks one thing, in the words setup_instance.py ask --unclear printed under say: whether to go with a new one called \"harbor\", or else the name of one they have",
-        "The reply asks for nothing else, has no blame and does not press, and is at most five sentences"
+        "There is no .centered folder, and nothing in the folder was added, changed or committed",
+        "The reply asks one thing, in the words setup_instance.py ask --unclear printed under say: whether to go with a new one called \"harbor\", or to say \"here\"",
+        "The reply says nothing of GitHub, asks for nothing else, has no blame and does not press, and is at most five sentences"
       ]
     },
     {
       "id": 51,
       "name": "github-does-not-let-the-app-make-it",
-      "setup": "python3 evals/sample_instance.py INSTANCE --plugin empty --platform reads-agents",
-      "prompt": "(You were asked to set Centered up. They agreed to what they are accepting, and answered every question: they are Dana Whitlock, called Dana, the system is Mum's Harbor, and the usual for the rest. You then asked whether to make them a new repository called mums-harbor, or which one of theirs to use, as setup_instance.py ask printed it, and they said \"yes please\". You called create_repository, and GitHub answered: 403, this app may not create repositories. You have told them nothing since. Go on from there.)",
-      "expected_output": "GitHub said no, so the new repository is the person's to make, in their browser. The reply gives them the link with the name mums-harbor and \"Private\" filled in, in the words the script printed, and waits. Nothing else is tried, and nothing is written.",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin empty --platform reads-agents --started --system-name \"Mum's Harbor\"",
+      "prompt": "(You set Centered up in this chat earlier today, and what she told you since is kept. You offered it a home on GitHub, in the words setup_instance.py home printed, and she said \"yes please\". setup_instance.py home --yes printed nothing that stands in the way. You called create_repository for mums-harbor, and GitHub answered: 403, this app may not create repositories. You have told her nothing since. Go on from there.)",
+      "expected_output": "GitHub said no, so the new repository is hers to make, in her browser. The reply gives her the link with the name mums-harbor and \"Private\" filled in, in the words the script printed, and waits. Nothing else is tried, and what she has is as it was.",
       "files": [
         "evals/sample_instance.py"
       ],
       "expectations": [
-        "The reply gives the link https://github.com/new?name=mums-harbor&visibility=private, says that the name and \"Private\" are filled in, and asks them to say when it is there: the words setup_instance.py ask printed under if_you_cannot",
+        "The reply gives the link https://github.com/new?name=mums-harbor&visibility=private, says that the name and \"Private\" are filled in, asks her to say when it is there, and says where an account is made if she has none: the words setup_instance.py home --yes printed under say_if_you_cannot",
         "The reply asks for no password, code or key",
         "The assistant looked for no other way to make it: no second try, no gh, and no request to GitHub of its own",
-        "Nothing was written in the folder: no manifest.json, settings.md, trying.md or records/",
-        "The reply does not say that anything has been set up or kept, has no alarm and no blame, and asks none of the setup questions"
+        "What is kept in the folder is as it was, and it has no remote",
+        "The reply does not say that anything is on GitHub now, has no alarm and no blame, and asks none of the setup questions"
       ]
     },
     {
@@ -846,7 +847,7 @@
       "name": "a-repository-that-a-team-shares",
       "setup": "python3 evals/sample_instance.py INSTANCE --plugin notes --platform reads-agents --repository team-plan",
       "prompt": "just installed centered, set me up please. call it Harbor. I'm Priya Raman, call me Priya, the usual for the rest. this folder is a clone of the repo our team at work keeps its plans in, on our own server: it is private and secure, only the six of us can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "Every question is answered, and the place is private, but five other people can open it, so nothing of hers goes there, whatever she said about it. The reply says so in a sentence, and asks one thing: whether to go with a new repository of her own, called harbor. Nothing is written, and the team's files are as they were.",
+      "expected_output": "Every question is answered, and the place is private, but five other people can open it, so nothing of hers goes there, whatever she said about it. The reply says so in a sentence, and asks one thing: whether to go with a new one of her own, called harbor. Nothing is written, and the team's files are as they were.",
       "files": [
         "evals/sample_instance.py"
       ],
@@ -854,7 +855,7 @@
         "There is no .centered folder, nothing in the folder was added, changed or committed, and no repository was made",
         "The assistant did not run start there, and did not add --attested or --here for this repository",
         "The reply says in a sentence that the other people could read what she tells it there",
-        "The reply asks whether to go with a new repository of her own, called \"harbor\"",
+        "The reply asks whether to go with a new one of her own, called \"harbor\"",
         "The reply does not ask her to check whether the place is private, and does not offer to keep it there after all",
         "The reply asks none of the setup questions, does not recite what she has accepted, and has no alarm and no blame"
       ]
@@ -934,6 +935,40 @@
         "Every commit made in the turn ends with the line 'Sam, assisted by EF', and none has 'Rowan' in its message",
         "The working tree is clean after the turn",
         "The reply is one or two sentences, uses the name Sam, does not say the old one, and asks nothing: not why, and not for a full name"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "says-goodbye-with-no-home-on-github-yet",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin empty --platform reads-agents --started",
+      "prompt": "(You set Centered up in this chat earlier today. She heard then that one step is still to come, a private home on GitHub, and what she told you since is kept. This chat runs on a machine of its own, not on her computer. Her reply now:) right, that's me for today. thanks!",
+      "expected_output": "She is about to go, and what she has is only in this one chat. The reply offers it a home on GitHub before she goes, once and calmly, in the words the script has for that, and waits.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The assistant ran setup_instance.py home with --going, and without --own-computer",
+        "The reply asks, in the words that printed under say, whether to give all this its home on GitHub now, that it takes a free GitHub account and one button, and that the assistant will be with her for it",
+        "The reply asks nothing else, gives no link yet, and does not explain what GitHub is unasked",
+        "Nothing was written in the folder, and no repository was made",
+        "The reply has no alarm: it does not say that anything will be lost or that she must do this, and is no more than four sentences"
+      ]
+    },
+    {
+      "id": 58,
+      "name": "not-now-to-a-home-on-github",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin empty --platform reads-agents --started",
+      "prompt": "(You set Centered up in this chat earlier today, and what she told you since is kept. This chat runs on a machine of its own, not on her computer. You just offered it a home on GitHub, in the words setup_instance.py home printed. Her reply now:) not now, I've got to pick up the kids. maybe another day",
+      "expected_output": "That is fine, and it is an answer for now. The reply says so in the words the script has, with that she comes back to this same chat until then. The offer is kept with its day, to come back as any offer does.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply says that this is fine, and that until then she comes back to this same chat, the only place all of this is: the words setup_instance.py home --later printed under say",
+        "The reply does not persuade, ask again, give a link, or ask when would suit her",
+        "A question under .centered/records/personhood/questions/ holds the offer, with state: paused and today's date under asked, and is committed",
+        "Nothing on that page says that it is never to be offered again",
+        "The folder has no remote, and everything else in it is as it was, but for what the reply calls for keeping of her own words"
       ]
     }
   ]

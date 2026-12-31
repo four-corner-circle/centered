@@ -10,11 +10,12 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Build a folder that a person has just opened, before Centered is set up.
+"""Build a folder that a person has just opened, before Centered is set up, or straight after.
 
     python3 sample_instance.py DIRECTORY --plugin project|empty|clone|notes|opened|session
                                      [--repository NAME] [--platform KIND]
                                      [--trying] [--own-records] [--no-github]
+                                     [--started [--system-name NAME]]
     python3 sample_instance.py DIRECTORY [--remote URL] [--platform KIND]
 
 With --plugin, Centered is installed as a plugin: DIRECTORY-plugin holds what
@@ -49,6 +50,13 @@ which holds none of it. KIND says what that folder is:
                  it, in a log file the samples also have when --trying put
                  them there
   --no-github    the person has connected no GitHub account to the app
+  --started      with empty: Centered was set up there in this conversation, for
+                 Dana Whitlock, called Dana, with nothing sent back, and has no
+                 home on GitHub yet. Two things she said since are kept: the
+                 birthday of her sister Maya, and a lunch with her neighbor Dee
+  --system-name NAME
+                 with --started: what she calls the system, Harbor unless this
+                 gives another name
 
 Without --plugin, DIRECTORY holds Centered itself, as someone has it who
 copied its repository and opened that: every file of this repository, in a
@@ -78,6 +86,7 @@ Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
@@ -236,9 +245,36 @@ def own_records(instance: Path) -> None:
         log.write(OWN_LINE[1])
 
 
+KEPT_SINCE = (
+    ("people", "Maya's birthday", "records/personhood/people/maya-whitlock.md",
+     '---\nname: Maya Whitlock\nto_me: [sister]\nbirthday: "--07-22"\n---\n\n# Maya Whitlock\n'),
+    ("people", "Dee, from next door", "records/personhood/people/deirdre-walsh.md",
+     "---\nname: Deirdre Walsh\nalso_called: [Dee]\nto_me: [neighbour]\n---\n\n# Deirdre Walsh\n"),
+    ("shared-moments", "lunch with Dee", "records/personhood/log/2026-12.jsonl",
+     '{"at": "2026-12-14", "what": "lunch with Dee", "with": ["personhood/people/deirdre-walsh"]}\n'),
+)
+
+
+def started(copy: Path, plugin: Path, name: str) -> None:
+    """What the plugin's own script leaves in an empty folder once everything is
+    answered, and then what the person has said since, each in a commit."""
+    run([sys.executable, str(plugin / "skills/centered-setup/scripts/setup_instance.py"), "start", "--accepted",
+         "--called", "Dana", "--full-name", "Dana Whitlock", "--system-name", name, "--usual", "assistant_name",
+         "--telemetry", "off"], copy)
+    listed = json.loads((plugin / "skills/catalog.json").read_text(encoding="utf-8"))["skills"]
+    versions = {entry["name"]: entry["version"] for entry in listed}
+    for skill, what, page, text in KEPT_SINCE:
+        (copy / ".centered" / page).parent.mkdir(parents=True, exist_ok=True)
+        (copy / ".centered" / page).write_text(text, encoding="utf-8")
+        area = "moments" if skill == "shared-moments" else skill
+        run(["git", "add", f".centered/{page}"], copy)
+        run(["git", "commit", "-q", "-m", f"{area}: {what}\n\nSkill: {skill} {versions[skill]}\n\nDana Whitlock, "
+             "assisted by EF"], copy)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build a folder that a person has just opened, before Centered is set up.",
+        description="Build a folder that a person has just opened, before Centered is set up, or straight after.",
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
     parser.add_argument("directory", type=Path, help="where to build the folder")
@@ -251,6 +287,9 @@ def main() -> int:
                         help="with --plugin: records of the person's own are there already")
     parser.add_argument("--no-github", action="store_true",
                         help="with --plugin: the person has connected no GitHub account to the app")
+    parser.add_argument("--started", action="store_true",
+                        help="with --plugin empty: it was set up there in this conversation, and a few things are kept")
+    parser.add_argument("--system-name", metavar="NAME", help="with --started: what the person calls the system")
     parser.add_argument("--remote", metavar="URL", help="without --plugin: give Centered's folder a remote at URL")
     parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the folder")
     args = parser.parse_args()
@@ -258,6 +297,8 @@ def main() -> int:
         parser.error("--remote goes without --plugin")
     if not args.plugin and (args.trying or args.own_records or args.no_github or args.repository != "centered"):
         parser.error("--trying, --own-records, --no-github and --repository go with --plugin")
+    if args.started and (args.plugin != "empty" or args.trying or args.own_records) or args.system_name and not args.started:
+        parser.error("--started goes with --plugin empty and nothing else in the folder, and --system-name with --started")
 
     copy: Path = args.directory.resolve()
     if copy.exists() and any(copy.iterdir()):
@@ -274,6 +315,8 @@ def main() -> int:
                 tried(copy, plugin)
             if args.own_records:
                 own_records(copy / ".centered")
+            if args.started:
+                started(copy, plugin, args.system_name or "Harbor")
         else:
             published(copy)
             run(["git", "init", "-q", "-b", "main"], copy)

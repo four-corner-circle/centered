@@ -4,7 +4,7 @@ A person may want to see what Centered is like before agreeing to
 anything. That is welcome, and it is not second best.
 
 They get here in one of two ways. They ask to try it, at any point, also
-when only the place for their records is still open. Or setup began, they
+when only one question is still open. Or setup began, they
 were asked to agree, and they did not: they said "ok", gave their name or
 some other answer, or just started talking. They were then asked once
 whether they would like to agree or to look round first, and they
@@ -87,8 +87,9 @@ to try, such as "who is Dee?" or "what's coming up?".
 
 **When they say "set me up", "I'm ready to use it for real" or "I
 agree"**, go back to step 1 and set up as usual: a look at where the
-conversation is, their agreement in so many words, the questions, one at
-a time, and last a private place for what they tell you. While
+conversation is, their agreement in so many words, and the questions, one
+at a time. The folder they looked round in will do, where it holds nothing
+else of theirs: `start` makes a repository of it where it is in none. While
 `trying.md` is there, `ask` leaves out the welcome, and words the two
 ways in for someone who has been looking round. "Set me up" is not
 agreeing: "I agree" is. `start` removes `trying.md` and every sample

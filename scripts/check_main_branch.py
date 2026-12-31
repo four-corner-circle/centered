@@ -140,7 +140,7 @@ Setup's look at where an instance is kept takes an address for GitHub's by its
 host alone, with or without a port, and never by a path that only has
 github.com in it: GitHub is not asked about another repository in its
 place. A fork of Centered is told as a fork, never as a public repository
-that could be made private: setup asks for another place, whoever vouches
+that could be made private: setup goes to another place, whoever vouches
 for this one, and writes nothing. A folder git will not answer for is not
 taken for one in no repository: setup stops there, whoever vouches for it.
 Whether a place can be read without signing in is asked with nothing that
@@ -531,8 +531,8 @@ def setup_details(world: World, plain: Path) -> None:
         _, found, _ = world.run(script, copy, "look")
         code, step, _ = world.run(script, copy, "ask", *BESIDE)
         expect(found.get("holds_centered") is True and code == 0 and step.get("place") == "centered"
-               and "Centered itself" in step.get("say", ""),
-               f"a folder that holds Centered itself: setup does not say so and ask for another place: "
+               and step.get("step") == "folder" and "say" not in step,
+               f"a folder that holds Centered itself: setup does not go to another place: "
                f"{found.get('holds_centered')} {code} {step.get('step')} {step.get('place')}")
         for words in (["start", *BESIDE], ["try"]):
             code, said, err = world.run(script, copy, *words)
@@ -2070,7 +2070,7 @@ def where_kept(world: World, plain: Path) -> None:
            f"a folder whose path has github.com in it, and nobody vouching for it: setup went ahead: {code} "
            f"{err[:120]}")
 
-    # A fork of Centered, as GitHub tells one: setup asks for another place, whoever vouches for this one, and writes
+    # A fork of Centered, as GitHub tells one: setup goes to another place, whoever vouches for this one, and writes
     # nothing. It is never told as a public repository, which a person is asked to make private. A fork cannot be.
     fork = world.base / "a-fork"
     fork.mkdir()

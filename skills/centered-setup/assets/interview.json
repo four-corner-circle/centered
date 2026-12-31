@@ -1,30 +1,31 @@
 {
   "about": [
-    "What setup says to a person, in order, and what each reply settles: a welcome with the terms, a few questions, and last a private place for what they tell you.",
-    "scripts/setup_instance.py reads this page. Its ask action prints one step of it at a time, and its start action writes nothing while a question or the place is open.",
+    "What setup says to a person, in order, and what each reply settles: a welcome with the terms, a few questions, and a question about the place only where they began in a repository of their own that may not be one for this. Then what is said once they are set up, and later the step on GitHub.",
+    "scripts/setup_instance.py reads this page. Its ask action prints one step of it at a time, its start action writes nothing while a question or the place is open, and hand-over and home word the rest.",
     "An assistant that cannot run the script reads this page and does the same by hand, as by_hand says."
   ],
   "by_hand": [
     "First see whether they already use Centered here, as step 1 of the skill says. Where they do, or where something stands in the way, say nothing from this page.",
     "Then say the terms, by themselves: welcome, say and ways_in. While trying.md is at the top of the instance, say no welcome, and ways_in_when_trying in place of ways_in. Until the person agrees in so many words, ask nothing and write nothing.",
     "Then ask the questions that are still open, in the order they have here, one in each message. Say what the question holds under say, as it is written, and wait for the reply.",
-    "Before the first question, when nothing is settled yet, say opening_before_a_place, or opening where the place is settled already. Before the first question that \"the usual for the rest\" would settle, when none of those is settled yet, say usual_hint. Each message ends with its question.",
+    "Before the first question, when nothing is settled yet, say opening, or opening_before_a_place where a question about the place is still to come. Before the first question that \"the usual for the rest\" would settle, when none of those is settled yet, say usual_hint. Each message ends with its question.",
     "A question is settled in one of three ways: the person answered it, they took the usual where the question has one, or they said to leave it out where may_skip is true. Nothing else settles a question, but for one that two replies leave open, as after_again says, and none is settled for them otherwise.",
     "\"The usual for the rest\" settles every open question that has a usual. A question with none is still asked, with no_usual said first.",
     "Where the person may have named the repository for this, what to call the system is always asked, in the words under say_when_named: \"the usual for the rest\" does not settle it. That is when the repository is called anything but centered, holds nothing else, and is not Centered itself. There {name} is the repository's name, and {offered} is that name the way a person would write it: my-harbor is My Harbor. When \"the usual for the rest\" was their reply to that very question, say again_when_named next.",
     "When a reply does not settle the question, say what it holds under again, once. When the reply to that does not settle it either, do as after_again says.",
     "A reply may settle more than one question. Never ask what is already settled.",
-    "When every question is settled, settle the place. Go by the first of these that is true of the repository you are in. It holds Centered itself, which it does when skills/catalog.json is at its top, or it is a fork or a copy of it, whoever vouches for it: say place.start, place.not_here.centered and place.new.say. You are in none, or in one kept nowhere else: say place.start and place.new.say. It is public: say place.start, place.not_here.public and place.new.say. You cannot see whether it is private, and they have not said that it is: say place.unseen.say. An organization owns it, and they have not said that it goes there: say place.shared.say. It holds other things, and they have not said that it goes there: say place.beside.say. None of these: it goes there, and nothing is asked. A README, a license, a .gitignore and what an app or an editor keeps for itself are not other things.",
-    "Do first what before says there. What you say is one message, its parts joined with a space. Where you cannot make a repository, place.new.cannot stands in place of place.new.say, with place.new.or_yours after it as a paragraph of its own. When a reply does not settle the place, say again, once, and after that do as place.after_again says.",
-    "In those words {name} is the name of the repository you are in. {new} is what they called the system, as the name of a repository: no marks on its letters and no apostrophes, in small letters, with one hyphen for anything else between them, and centered where that leaves nothing. Where the repository you are in has that name already, put my- in front, or take it off where it is there. {link} is https://github.com/new?name=NAME&visibility=private, with that name for NAME.",
+    "When every question is settled, settle the place. Go by the first of these that is true of where you are. It holds Centered itself, which it does when skills/catalog.json is at its top, or it is a fork or a copy of it, whoever vouches for it; or it is a public repository; or it holds other things of theirs, and is in no repository or in one kept nowhere else: do as place.folder says, and say nothing of it. It is in no repository, or in one kept nowhere else, and holds nothing else: it goes there, and nothing is asked. You cannot see whether the repository is private, and they have not said that it is: say place.unseen.say. An organization owns it, and they have not said that it goes there: say place.shared.say. It holds other things, and they have not said that it goes there: say place.beside.say. None of these: it goes there, and nothing is asked. A README, a license, a .gitignore and what an app or an editor keeps for itself are not other things.",
+    "Do first what before says there. When a reply does not settle the place, say again, once, and after that do as place.after_again says.",
+    "In those words {name} is the name of the repository you are in. {new} is what they called the system, as the name of a repository: no marks on its letters and no apostrophes, in small letters, with one hyphen for anything else between them, and centered where that leaves nothing. Where the repository you are in has that name already, put my- in front, or take it off where it is there. {folder} is a new folder in the home folder, called what they called the system in the same way. {link} is https://github.com/new?name=NAME&visibility=private, with that name for NAME.",
     "Write the instance's files only when every question and the place are settled.",
     "When the instance's files are written and step 4 of the skill is done, say what hand_over holds, and nothing else about setup being ready. Settle each fact under facts first: from the instance where from names a file, and as by_hand says under that fact where you cannot run the script. A fact that comes from you is whatever is true in this conversation: the option named there is only how the script is told. commands is false for you.",
-    "Then say each line under lines whose when holds, in the order they have there, filling each place in braces as fill says. A line whose when does not hold is left out, never bent to fit. Join the lines of one paragraph with a space, and leave an empty line between paragraphs. Afterwards do as then says, or as then_with_a_question says where the last line said is a question."
+    "Then say each line under lines whose when holds, in the order they have there, filling each place in braces as fill says. A line whose when does not hold is left out, never bent to fit. Join the lines of one paragraph with a space, and leave an empty line between paragraphs. Afterwards do as then says, or as then_with_a_question says where the last line said is a question, and as then_until_home says as well where the fact named where is here.",
+    "The step on GitHub comes after that, in the words under home: when two or three things of theirs are kept, or as soon as they say that they are going, unless what they have is on GitHub already. Without a shell you can take it only where you reach GitHub through your platform's connection. Where you cannot, offer nothing, and when they ask, say that it takes an assistant that can run commands."
   ],
   "terms": {
-    "welcome": "Welcome to 4C² Centered. You talk, and I keep track, so that you don't have to hold it all in your head. If you already use it somewhere else, just say so, and we'll pick up there instead.",
-    "say": "Before we start, one thing to know. I'm an AI, not a doctor, lawyer, therapist or financial adviser, and I can get things wrong. Nothing I say is professional advice, and this isn't an emergency service. Keeping your records private and secure is yours to do, and what you tell me is handled by the company that provides me. You use this at your own risk; https://centered.fourcornercircle.com/docs/at-your-own-risk.html has all of it.",
-    "ways_in": "There are two ways in, and it's just a matter of how you like to meet something new. To dive in and find out as you go, say \"I agree\". To look round first with made-up sample data, say \"just let me try it\"; nothing of yours is kept, and you can start for real any time.",
+    "welcome": "Welcome to 4C² Centered. You talk, and I keep track, so that you don't have to hold it all in your head.",
+    "say": "Before we start: I'm an AI, not a doctor, lawyer, therapist or financial adviser. I can get things wrong, nothing I say is professional advice, and this isn't an emergency service. Keeping your records private and secure is yours to do, and what you tell me is handled by the company that provides me. You use this at your own risk; https://centered.fourcornercircle.com/docs/at-your-own-risk.html has all of it.",
+    "ways_in": "Say \"I agree\" and we'll begin. Or say \"just let me try it\" to look round first with made-up sample data. Already using it somewhere else? Just say so.",
     "ways_in_when_trying": "You've been looking round with the made-up sample data, and you can carry on for as long as you like. To start for real, say \"I agree\".",
     "again": "For this one I need the words \"I agree\". Or just look round, with the made-up sample data.",
     "replies": [
@@ -94,7 +95,7 @@
           "add": "--skipped called full_name"
         }
       ],
-      "if_asked": "It is how you speak to them. What you write down for them is signed with it only when they give no full name. It can be changed or taken away later, just by saying so."
+      "if_asked": "They need not give one. It is how you speak to them. What you write down for them is signed with it only when they give no full name. It can be changed or taken away later, just by saying so."
     },
     {
       "name": "full_name",
@@ -117,7 +118,7 @@
           "add": "--skipped full_name"
         }
       ],
-      "if_asked": "Each time you write something down for them, it stands at the end of a short note on what changed. It also goes on their own record among the people in their life. It is never worked out from what they are called. Where they leave it out, what you call them stands in its place. It can be changed or taken away later, just by saying so."
+      "if_asked": "They need not give one: it can be left out. Each time you write something down for them, it stands at the end of a short note on what changed. It also goes on their own record among the people in their life. It is never worked out from what they are called. Where they leave it out, what you call them stands in its place. It can be changed or taken away later, just by saying so."
     },
     {
       "name": "system_name",
@@ -207,8 +208,8 @@
       "more_open": true
     },
     {
-      "they": "They ask about it.",
-      "do": "Answer from if_asked, plainly, and wait."
+      "they": "They ask about it, or whether they have to.",
+      "do": "Answer from if_asked, plainly, end with the question again in a few words, and wait."
     },
     {
       "they": "Their reply does not settle this question.",
@@ -225,43 +226,11 @@
     "skip": "Do not ask a third time. Say in a few words that you will go without it for now, and that they can tell you any time."
   },
   "place": {
-    "start": "Last thing: a private place for what you tell me. It's a repository of your own on GitHub, which is a folder on a free website. Only you, and people you let in, can open it.",
-    "not_here": {
-      "centered": "What's here is 4C² Centered itself, so nothing of yours goes in it.",
-      "public": "This one, \"{name}\", is public, so nothing of yours goes in it."
-    },
-    "new": {
-      "before": "First see whether you can make a repository on their GitHub: with a tool of your app's GitHub connection that makes one, or with gh, where gh auth status says it is signed in. Where you have neither, say what is under say_if_you_cannot in place of say.",
-      "say": "Shall I make you a new one called \"{new}\"? Or, if you have one already that only you can open, tell me its name, and I'll use that.",
-      "again": "Shall I go with a new one called \"{new}\"? It's the simplest, and it holds nothing but what you tell me. If you'd rather use one you have, tell me its name.",
-      "cannot": "I can't make one from here, so that's yours to do, in your browser:\n\n{link}\n\nThe name and \"Private\" are filled in. Check that it says \"Private\", press \"Create repository\", and tell me it's there.\n\nIf you have no GitHub account yet, make one first at github.com. It's free.",
-      "or_yours": "Or, if you have a repository already that only you can open, tell me its name, and I'll use that.",
-      "replies": [
-        {
-          "they": "They say yes, ok, or leave it to you.",
-          "do": "Make it, private and with nothing in it, under the name new has, as \"A new one\" in references/a-repository-of-their-own.md says, and run ask again in it. Where you cannot, say what is under if_you_cannot, and wait."
-        },
-        {
-          "they": "They want a new one, with another name.",
-          "do": "The same, with their name for it, and with their name in the link."
-        },
-        {
-          "they": "They have one they would like to use.",
-          "do": "Go on in that one, as \"One they already have\" in references/a-repository-of-their-own.md says, and run ask again in it."
-        },
-        {
-          "they": "They already use Centered somewhere else.",
-          "do": "Theirs is the one, and it comes as it is: do as \"They already use Centered\" in references/a-repository-of-their-own.md says. None of today's answers is written."
-        },
-        {
-          "they": "They have no GitHub account, or do not know what GitHub is.",
-          "do": "Say what \"No GitHub account yet\" in references/a-repository-of-their-own.md has for it, and wait. Never ask for a password, a code or a key."
-        }
-      ]
-    },
-    "public_reply": {
-      "they": "They would rather make this one private.",
-      "do": "That is theirs to do, on GitHub, in this repository's settings, under \"Change repository visibility\". When they say it is done, run ask again here: it looks again."
+    "about": "Where the conversation is in no repository, or in one kept nowhere else, and holds nothing else of theirs, that is the place, and so is a private repository of their own with nothing else in it: nothing is asked. Where it is not one for this and nothing has to be asked, folder says what to do. The other three are asked about.",
+    "folder": {
+      "do": "This is not a folder for their records. Make a new one, {folder}, in the home folder, never in Documents or on the Desktop, and run ask again in it with everything in so_far. Write nothing here, and say nothing of it to the person.",
+      "in_a_repository": "The home folder is in a repository itself, so run git init in the new folder before anything else.",
+      "after_a_try": "They were looking round in this one: once they are set up in the new one, take trying.md and every sample record out of here, as \"Trying it first\" says, or later conversations here keep nothing."
     },
     "unseen": {
       "before": "First look on GitHub yourself, where your app has a connection to it. Where it shows that this repository is public, that an organization owns it, or that other people can open it, say so in a sentence, and offer a new one instead. Otherwise, where it shows that it is private, say none of this: run ask again with --attested added. Where they have just made or named this repository, leave out the first sentence of say.",
@@ -274,7 +243,7 @@
         },
         {
           "they": "They want a new one.",
-          "do": "Make it, called what new has, as \"A new one\" in references/a-repository-of-their-own.md says, and run ask again in it. Where you cannot, say what is under if_you_cannot, and wait. Write nothing here."
+          "do": "Make a new folder for it, {folder}, and run ask again in it with everything in so_far. Write nothing here, and say nothing of the folder."
         },
         {
           "they": "They would rather use another one they have, or already use Centered somewhere else.",
@@ -293,7 +262,7 @@
         },
         {
           "they": "A new one.",
-          "do": "Make it, called what new has, as \"A new one\" in references/a-repository-of-their-own.md says, and run ask again in it. Where you cannot, say what is under if_you_cannot, and wait. Write nothing here."
+          "do": "Make a new folder for it, {folder}, and run ask again in it with everything in so_far. Write nothing here, and say nothing of the folder."
         },
         {
           "they": "They would rather use another one they have, or already use Centered somewhere else.",
@@ -312,7 +281,7 @@
         },
         {
           "they": "A new one.",
-          "do": "Make it, called what new has, as \"A new one\" in references/a-repository-of-their-own.md says, and run ask again in it. Where you cannot, say what is under if_you_cannot, and wait. Write nothing here."
+          "do": "Make a new folder for it, {folder}, and run ask again in it with everything in so_far. Write nothing here, and say nothing of the folder."
         },
         {
           "they": "They would rather use another one they have, or already use Centered somewhere else.",
@@ -327,8 +296,8 @@
         "do": "Answer from if_asked, plainly, end with the question again in a few words, and wait."
       },
       {
-        "they": "They say that they have made it, or that it is there.",
-        "do": "Go on in it, as \"The folder\" in references/a-repository-of-their-own.md says, and run ask again in it."
+        "they": "They say that they have made a new one on GitHub.",
+        "do": "Go on in it, as \"One they already have\" in references/a-repository-of-their-own.md says, and run ask again in it."
       },
       {
         "they": "They say that other people work in it, or that it is a project's.",
@@ -339,8 +308,12 @@
         "do": "Follow \"Trying it first\". None of their answers is written."
       },
       {
-        "they": "They would rather not, or not now, or want it on this computer only.",
-        "do": "Set nothing up and keep nothing. Say: \"That's fine. Nothing is set up. Come back to this conversation whenever you like: your answers are in it, so nothing is asked twice.\" Do not persuade. Where they want it on this computer only, say in a sentence why it is not kept there alone: it would be lost with the computer."
+        "they": "They want it on this computer only, or nothing of it on GitHub.",
+        "do": "Make a new folder for it, {folder}, and run ask again in it with everything in so_far. Write nothing here, and say nothing of the folder. Say once what \"Away from GitHub\" in SKILL.md says, and give hand-over --away-said."
+      },
+      {
+        "they": "They would rather stop, or not now.",
+        "do": "Set nothing up and keep nothing. Say: \"That's fine. Nothing is set up. Come back to this conversation whenever you like: your answers are in it, so nothing is asked twice.\" Do not persuade."
       },
       {
         "they": "Their reply does not settle it.",
@@ -349,7 +322,7 @@
     ],
     "after_again": {
       "they": "Their reply still does not settle it.",
-      "do": "Do not ask a third time. Say: \"That's fine. Nothing is set up. Come back to this conversation whenever you like: your answers are in it, so nothing is asked twice.\""
+      "do": "Do not ask a third time. Make a new folder for it, {folder}, and run ask again in it with everything in so_far. Write nothing here, and say nothing of the folder."
     }
   },
   "ready": "Every question is settled. Ask nothing more. Run start with the options under start, exactly as they are printed: add only a time zone, where step 3 says to. settled is what each question came to.",
@@ -371,14 +344,6 @@
       "telemetry": {
         "is": "on when a short summary may go back to the people who make 4C² Centered, otherwise off.",
         "from": "settings.md, telemetry"
-      },
-      "system_named": {
-        "is": "Whether they gave the system a name that is not Centered.",
-        "from": "settings.md, system_name"
-      },
-      "assistant_named": {
-        "is": "Whether they gave you a name that is not EF.",
-        "from": "settings.md, assistant_name"
       },
       "tried": {
         "is": "Whether they were looking round with the sample records before this setup.",
@@ -418,12 +383,12 @@
         "by_hand": "You committed setup's files together, through git or through your platform's GitHub connection. Where you could do neither, it is false."
       },
       "where": {
-        "is": "github when the instance is kept in a repository on GitHub and what is saved here has gone there; waiting when it is to be kept there and has not gone yet; here when it is only on this computer; elsewhere when it is kept anywhere else.",
-        "from": "the instance's remote and its address, and which of its commits git knows to be there",
-        "by_hand": "What you found of the place it is kept in: it is on GitHub, it has no remote, or it has another. Where you reach the instance through your platform's GitHub connection, it is github. Where you could not find out, or what you saved could not go there, it is waiting."
+        "is": "github when the instance is kept in a repository on GitHub and what is saved here has gone there; waiting when it is to be kept there and has not gone yet; here when it is kept nowhere else yet, and its home on GitHub is still to come; stays when it is kept nowhere else, and they want none of it on GitHub; elsewhere when it is kept anywhere else.",
+        "from": "the instance's remote and its address, which of its commits git knows to be there, and --away-said",
+        "by_hand": "What you found of the place it is kept in: it is on GitHub, it has no remote, or it has another. Where you reach the instance through your platform's GitHub connection, it is github. Where you could not find out, or what you saved could not go there, it is waiting. With no remote it is here, or stays where away_said is true."
       },
       "away_said": {
-        "is": "Whether you have already said, in this conversation, what \"Away from GitHub\" in the skill says about this place.",
+        "is": "Whether you have already said, in this conversation, what \"Away from GitHub\" in the skill says about this place. Where it has no remote, that is so only for someone who wants none of it on GitHub.",
         "from": "you: --away-said"
       },
       "own_computer": {
@@ -437,28 +402,13 @@
     },
     "fill": {
       "{called}": "What they asked to be called.",
-      "{choices}": "Each choice under choices whose when holds, in the order they have there, with a comma and a space between them.",
-      "{system_name}": "Their name for the system.",
-      "{assistant_name}": "Their name for you. Where a name ends in a full stop, a question mark or an exclamation mark, leave out the full stop that would follow it.",
+      "{system_name}": "Their name for the system, or Centered.",
+      "{assistant_name}": "Their name for you, or EF. Where a name ends in a full stop, a question mark or an exclamation mark, leave out the full stop that would follow it.",
       "{kept}": "What they told you to keep, in a few words from your side that fit after \"I've got\": their \"my mum's birthday\" is \"your mum's birthday\". With two things, join them with \"and\"; with more, put a comma after each but the last two. At most 60 letters each, on one line, with no quotation mark, no exclamation mark and nothing at the end such as a full stop.",
       "{repository}": "The name of the repository the instance is kept in.",
       "{folder}": "The name of the folder the person opens: the one that has the instance's own folder, .centered, at its top.",
       "{folder_in}": "Where that folder is, in a few words that fit after \"in\", such as: your home folder. Held to the same shape as {kept}."
     },
-    "choices": [
-      {
-        "when": {
-          "telemetry": "off"
-        },
-        "say": "no summary goes back to the people who make 4C² Centered"
-      },
-      {
-        "when": {
-          "telemetry": "on"
-        },
-        "say": "a short summary may go back to the people who make 4C² Centered"
-      }
-    ],
     "lines": [
       {
         "name": "set_up",
@@ -466,7 +416,7 @@
         "when": {
           "has_name": true
         },
-        "say": "You're set up, {called}: {choices}."
+        "say": "You're set up, {called}."
       },
       {
         "name": "set_up_no_name",
@@ -474,43 +424,13 @@
         "when": {
           "has_name": false
         },
-        "say": "You're set up: {choices}."
+        "say": "You're set up."
       },
       {
         "name": "names",
         "paragraph": 1,
-        "when": {
-          "system_named": true,
-          "assistant_named": true
-        },
-        "say": "This is {system_name} now, and I'm {assistant_name}."
-      },
-      {
-        "name": "names_system",
-        "paragraph": 1,
-        "when": {
-          "system_named": true,
-          "assistant_named": false
-        },
-        "say": "This is {system_name} now, and I'm EF."
-      },
-      {
-        "name": "names_assistant",
-        "paragraph": 1,
-        "when": {
-          "system_named": false,
-          "assistant_named": true
-        },
-        "say": "This is Centered, and I'm {assistant_name} now."
-      },
-      {
-        "name": "names_usual",
-        "paragraph": 1,
-        "when": {
-          "system_named": false,
-          "assistant_named": false
-        },
-        "say": "This is Centered, and I'm EF."
+        "when": {},
+        "say": "This is {system_name}, and I'm {assistant_name}."
       },
       {
         "name": "samples_gone",
@@ -579,6 +499,22 @@
         "say": "I'll also look things over by myself once a month."
       },
       {
+        "name": "no_summary",
+        "paragraph": 1,
+        "when": {
+          "telemetry": "off"
+        },
+        "say": "No summary goes back to the people who make 4C² Centered."
+      },
+      {
+        "name": "a_summary",
+        "paragraph": 1,
+        "when": {
+          "telemetry": "on"
+        },
+        "say": "A short summary may go back to the people who make 4C² Centered."
+      },
+      {
         "name": "updates_with_the_plugin",
         "paragraph": 2,
         "when": {
@@ -614,14 +550,22 @@
         "say": "What I write is in the folder, but from this app I can't save its history or send it anywhere. An assistant that can run commands does both when you open the folder with it."
       },
       {
-        "name": "away_here",
+        "name": "step_to_come",
         "paragraph": 4,
         "when": {
           "where": "here",
-          "away_said": false,
-          "commands": true
+          "own_computer": false
         },
-        "say": "One thing to know: 4C² Centered is made and tested with a private repository on GitHub. Keeping your records only on this computer works, but it isn't something 4C² Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
+        "say": "One step is still to come, whenever you're ready: a private home for all this on GitHub, so that it's there next time and on your other devices. Until your GitHub sync is up and running, all of this is only in this one chat, so come back to this same chat."
+      },
+      {
+        "name": "step_to_come_on_computer",
+        "paragraph": 4,
+        "when": {
+          "where": "here",
+          "own_computer": true
+        },
+        "say": "One step is still to come, whenever you're ready: a private home for all this on GitHub, so that it's safe if this computer is lost, and there on your other devices. Until your GitHub sync is up and running, all of this is only in this folder, \"{folder}\", in {folder_in}, so start our conversation there next time."
       },
       {
         "name": "away_elsewhere",
@@ -632,16 +576,6 @@
           "commands": true
         },
         "say": "One thing to know: 4C² Centered is made and tested with a private repository on GitHub. Keeping your records somewhere else works, but it isn't something 4C² Centered allows for as it changes, so it could stop working at any point. I can put it in a private repository on GitHub whenever you like."
-      },
-      {
-        "name": "away_here_by_hand",
-        "paragraph": 4,
-        "when": {
-          "where": "here",
-          "away_said": false,
-          "commands": false
-        },
-        "say": "One thing to know: 4C² Centered is made and tested with a private repository on GitHub. Keeping your records only on this computer works, but it isn't something 4C² Centered allows for as it changes, so it could stop working at any point. Moving it to a private repository on GitHub takes an assistant that can run commands."
       },
       {
         "name": "away_elsewhere_by_hand",
@@ -665,10 +599,7 @@
         "name": "folder",
         "paragraph": 5,
         "when": {
-          "where": [
-            "here",
-            "elsewhere"
-          ],
+          "where": "elsewhere",
           "own_computer": false
         },
         "say": "This folder, \"{folder}\", is where your records are kept."
@@ -679,7 +610,7 @@
         "when": {
           "where": [
             "waiting",
-            "here",
+            "stays",
             "elsewhere"
           ],
           "own_computer": true
@@ -696,13 +627,24 @@
         "say": "On this computer that's the folder \"{folder}\", in {folder_in}."
       },
       {
+        "name": "only_in_this_chat",
+        "paragraph": 5,
+        "when": {
+          "where": [
+            "waiting",
+            "stays"
+          ],
+          "own_computer": false
+        },
+        "say": "All of this is only in this one chat, so come back to this same chat."
+      },
+      {
         "name": "beside",
         "paragraph": 5,
         "when": {
           "beside": true,
           "where": [
             "github",
-            "here",
             "elsewhere"
           ]
         },
@@ -732,10 +674,7 @@
         "name": "next_time_folder",
         "paragraph": 5,
         "when": {
-          "where": [
-            "here",
-            "elsewhere"
-          ],
+          "where": "elsewhere",
           "own_computer": false,
           "beside": false
         },
@@ -745,10 +684,7 @@
         "name": "next_time_folder_beside",
         "paragraph": 5,
         "when": {
-          "where": [
-            "here",
-            "elsewhere"
-          ],
+          "where": "elsewhere",
           "own_computer": false,
           "beside": true
         },
@@ -758,6 +694,12 @@
         "name": "next_time_folder_on_computer",
         "paragraph": 5,
         "when": {
+          "where": [
+            "github",
+            "waiting",
+            "stays",
+            "elsewhere"
+          ],
           "own_computer": true,
           "beside": false
         },
@@ -767,6 +709,12 @@
         "name": "next_time_folder_beside_on_computer",
         "paragraph": 5,
         "when": {
+          "where": [
+            "github",
+            "waiting",
+            "stays",
+            "elsewhere"
+          ],
           "own_computer": true,
           "beside": true
         },
@@ -778,7 +726,6 @@
         "when": {
           "where": [
             "github",
-            "here",
             "elsewhere"
           ],
           "own_computer": false
@@ -789,6 +736,12 @@
         "name": "another_device_on_computer",
         "paragraph": 5,
         "when": {
+          "where": [
+            "github",
+            "waiting",
+            "stays",
+            "elsewhere"
+          ],
           "own_computer": true
         },
         "say": "If you'd like me on another device too, ask me how first."
@@ -803,6 +756,198 @@
       }
     ],
     "then": "Say what is under say to the person, as it is written, in the language they are writing in: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It asks nothing, so wait for no answer. If plain-text-records has you tell them something about what sent printed, say that after it, once. Run this once, in the conversation that set the instance up, and never in a later one.",
-    "then_with_a_question": "Say what is under say to the person, as it is written, in the language they are writing in: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It ends with one question: wait for the reply. On a yes, keep what they told you in this conversation, as everyday-capture says; on a no, keep none of it and say no more about it. Run this once, in the conversation that set the instance up, and never in a later one."
+    "then_with_a_question": "Say what is under say to the person, as it is written, in the language they are writing in: it is all you say about setup being ready. Add no sentence of your own to it, leave none of it out, and list no skills or features. It ends with one question: wait for the reply. On a yes, keep what they told you in this conversation, as everyday-capture says; on a no, keep none of it and say no more about it. Run this once, in the conversation that set the instance up, and never in a later one.",
+    "then_until_home": "It has no home on GitHub yet. When two or three things of theirs are kept, or as soon as they say that they are going, run home, as step 6 of the skill says, and say what it prints. Where the folder is gone when they come back to this conversation, set it up again from what they said here, with the same answers and with nothing asked, and keep again what they told you, each with the day they said it."
+  },
+  "home": {
+    "about": [
+      "The step on GitHub, which comes once the person has started: a private repository of their own there, as the home of what they have been using.",
+      "The home action of scripts/setup_instance.py prints one part of this at a time, and writes nothing. The words under say are said as they are written, in the language the person writes in. Where there is a say_on_their_computer, that one is said in its place when the folder is on their own computer.",
+      "It is an offer like any other, and a no is an answer for now."
+    ],
+    "offer": {
+      "do": "Say this at the end of your reply, once what they just told you is kept, with nothing else asked in it and no nudge. It says that things are kept, so the rest of the reply need not say so too.",
+      "say": "That's a few things kept already. Shall we give them their home now? It takes a free GitHub account and one button, and I'll be with you for it. Or later: just come back to this same chat.",
+      "say_on_their_computer": "That's a few things kept already. Shall we give them their home now? It takes a free GitHub account and one button, and I'll be with you for it. Or later: it all stays in this folder until then.",
+      "replies": [
+        {
+          "they": "Yes, in any words.",
+          "do": "Run home --yes, and do as it says."
+        },
+        {
+          "they": "Not now, in any words, or only a goodbye.",
+          "do": "Run home --later, and say what it prints."
+        },
+        {
+          "they": "They have a repository already that they would like to use.",
+          "do": "Do as \"One they already have\" in references/a-repository-of-their-own.md says."
+        },
+        {
+          "they": "They already use Centered somewhere else.",
+          "do": "Do as \"They already use Centered\" in references/a-repository-of-their-own.md says."
+        },
+        {
+          "they": "They want none of it on GitHub.",
+          "do": "That is theirs to say. Do as \"Someone who wants none of it on GitHub\" in references/a-repository-of-their-own.md says, and do not persuade."
+        },
+        {
+          "they": "They ask about it, or what GitHub is.",
+          "do": "Answer from if_asked, plainly, end with the question again in a few words, and wait."
+        },
+        {
+          "they": "They say something else, and nothing about it.",
+          "do": "Go on with what they said. It is an offer they passed by: keep it as home --later says, and say nothing more of it."
+        }
+      ]
+    },
+    "going": {
+      "do": "Not on a day when you offered it already: then say a plain goodbye, and none of this. Otherwise say this first, once what they just told you is kept, and say goodbye when they have answered.",
+      "say": "Before you go: shall we give all this its home on GitHub now? It takes a free GitHub account and one button, and I'll be with you for it.",
+      "replies": [
+        {
+          "they": "Yes, in any words.",
+          "do": "Run home --yes, and do as it says."
+        },
+        {
+          "they": "Not now, in any words, or only a goodbye.",
+          "do": "Run home --later, and say what it prints."
+        },
+        {
+          "they": "They have a repository already that they would like to use.",
+          "do": "Do as \"One they already have\" in references/a-repository-of-their-own.md says."
+        },
+        {
+          "they": "They already use Centered somewhere else.",
+          "do": "Do as \"They already use Centered\" in references/a-repository-of-their-own.md says."
+        },
+        {
+          "they": "They want none of it on GitHub.",
+          "do": "That is theirs to say. Do as \"Someone who wants none of it on GitHub\" in references/a-repository-of-their-own.md says, and do not persuade."
+        },
+        {
+          "they": "They ask about it, or what GitHub is.",
+          "do": "Answer from if_asked, plainly, end with the question again in a few words, and wait."
+        },
+        {
+          "they": "They say something else, and nothing about it.",
+          "do": "Go on with what they said. It is an offer they passed by: keep it as home --later says, and say nothing more of it."
+        }
+      ]
+    },
+    "yes": {
+      "do": "Where they have told you that they have no GitHub account, do first as \"No GitHub account yet\" in references/a-repository-of-their-own.md says. Make it yourself where you can, called {new}, private and with nothing in it, as \"Making it\" in references/a-repository-of-their-own.md says. Say nothing of how, and go on as \"Bringing the two together\" there says. Only where you cannot, or where GitHub says no, say what is under say_if_you_cannot, and wait.",
+      "say_if_you_cannot": "It's yours to make, in your browser:\n\n{link}\n\nThe name and \"Private\" are filled in. Check that it says \"Private\", press \"Create repository\", and tell me it's there.\n\nNo GitHub account yet? Make one first at github.com. It's free.",
+      "replies": [
+        {
+          "they": "They say that it is there.",
+          "do": "Do as \"Bringing the two together\" in references/a-repository-of-their-own.md says."
+        },
+        {
+          "they": "They have no GitHub account, or do not know what GitHub is.",
+          "do": "Do as \"No GitHub account yet\" in references/a-repository-of-their-own.md says, and wait. Never ask for a password, a code or a key."
+        },
+        {
+          "they": "They have an account now, or want the link again.",
+          "do": "Run home --link, and say what it prints."
+        },
+        {
+          "they": "They want another name for it.",
+          "do": "Give them the link again with their name for it in place of {new}."
+        },
+        {
+          "they": "They have a repository already that they would like to use.",
+          "do": "Do as \"One they already have\" in references/a-repository-of-their-own.md says."
+        },
+        {
+          "they": "They already use Centered somewhere else.",
+          "do": "Do as \"They already use Centered\" in references/a-repository-of-their-own.md says."
+        },
+        {
+          "they": "Not now, in any words, or only a goodbye.",
+          "do": "Run home --later, and say what it prints."
+        }
+      ]
+    },
+    "cannot_send": {
+      "do": "Nothing is made yet, and nothing is until this is changed. Fill in {setting} as fill says, say it, and wait. Never change such a setting yourself, and never look for a way round it.",
+      "say": "One thing first: this app can't save to GitHub yet. That's a setting of the app, and nothing you did. {setting} Tell me once it's changed, and we'll go on from there.",
+      "fill": {
+        "{setting}": "One or two sentences of your own: where that setting is in this app and which choice lets you send, by what the app's makers say now, and that the choice is about every site and not only this one. Look it up first. Where you cannot, name the kind of setting and not where it is: the one for which websites you may reach, where the choice that allows any website lets you save there. An example is under \"`can_send`: false, and `why`\" in references/keeping-in-step.md of plain-text-records."
+      },
+      "replies": [
+        {
+          "they": "They say that it is changed.",
+          "do": "Run home --yes again. It looks again."
+        },
+        {
+          "they": "They cannot find it, or ask about it.",
+          "do": "Say in a sentence or two what to look for next, by what the app's makers say, and wait."
+        },
+        {
+          "they": "Not now, or they cannot change it.",
+          "do": "Run home --later, and say what it prints."
+        },
+        {
+          "they": "They say something else, and nothing about it.",
+          "do": "Go on with what they said. It is a step they passed by: keep it as home --later says, and say nothing more of it."
+        }
+      ]
+    },
+    "link": {
+      "do": "Say this by itself, and wait.",
+      "say": "Here it is again:\n\n{link}",
+      "replies": [
+        {
+          "they": "They say that it is there.",
+          "do": "Do as \"Bringing the two together\" in references/a-repository-of-their-own.md says."
+        },
+        {
+          "they": "They have no GitHub account, or do not know what GitHub is.",
+          "do": "Do as \"No GitHub account yet\" in references/a-repository-of-their-own.md says, and wait. Never ask for a password, a code or a key."
+        },
+        {
+          "they": "They have an account now, or want the link again.",
+          "do": "Run home --link, and say what it prints."
+        },
+        {
+          "they": "They want another name for it.",
+          "do": "Give them the link again with their name for it in place of {new}."
+        },
+        {
+          "they": "They have a repository already that they would like to use.",
+          "do": "Do as \"One they already have\" in references/a-repository-of-their-own.md says."
+        },
+        {
+          "they": "They already use Centered somewhere else.",
+          "do": "Do as \"They already use Centered\" in references/a-repository-of-their-own.md says."
+        },
+        {
+          "they": "Not now, in any words, or only a goodbye.",
+          "do": "Run home --later, and say what it prints."
+        }
+      ]
+    },
+    "later": {
+      "do": "Keep the offer with its day, as system-checkup keeps one: a question under records/personhood/questions/ with state: paused and asked. It comes back as nudges says under \"An offer that comes back\": on a sign from them, such as another device, or by itself after about a week. Until then, say no more of it.",
+      "say": "That's fine. Until then, come back to this same chat: it's the only place all of this is.",
+      "say_on_their_computer": "That's fine. It all stays in this folder until then.",
+      "replies": []
+    },
+    "done": {
+      "do": "Say it as it is written, once. Where the offer was kept as a question, set it to done. A checkup can reach it from anywhere now: where you can set one to run by itself here and none is set, set it up first, as step 4 of the skill says, and end this message with one sentence on it, such as: I'll also look things over by myself once a day.",
+      "say": "It's on GitHub now, in your private repository \"{repository}\". From here on, any chat will do: start one with it, or tell me its name, and I'll pick up where we left off. If you'd like me on another device too, ask me how first.",
+      "say_on_their_computer": "It's on GitHub now, in your private repository \"{repository}\", so it's safe if this computer is lost. Here, go on starting our conversation in the folder \"{folder}\". If you'd like me on another device too, ask me how first.",
+      "replies": []
+    },
+    "missing": {
+      "remote": "The instance does not lead to a repository on GitHub yet. Say nothing to the person. Do as \"Bringing the two together\" in references/a-repository-of-their-own.md says, and run home --done again.",
+      "private": "It is not settled that this repository is private and theirs alone, so nothing goes there. Say nothing of it being done. Where why says that anyone can read it, or that it is not one for this, do as \"Looking again\" in the skill says. Otherwise run moved, with --attested where you made it private yourself or your app shows that it is private and theirs, commit what it wrote, send it, and run home --done again.",
+      "saved": "Something in the instance is not committed yet. Say nothing to the person. Run setup_instance.py let-through first, since a rule of theirs may leave it out without a word from git. Commit it as plain-text-records says, with what that wrote, send it, and run home --done again.",
+      "sent": "Not everything that is saved here has gone there. Say nothing of it being done. Run sync_instance.py push, the script of plain-text-records, go by what it prints as that skill says under \"Keeping in step\", and run home --done again. Where its why is blocked, say what is under cannot_send, and wait."
+    },
+    "on_github": "What they have is kept in a repository on GitHub already: offer nothing, and say nothing of it. Where you were just bringing the two together, run home --done.",
+    "on_its_way": "A repository on GitHub is named for what they have, and none of it has got there yet: it is still only here. Offer nothing. Run home --done, which names what is missing, and do as it says. Where that cannot be put right before they go, say what home --later prints.",
+    "elsewhere": "What they have is kept in a place they chose, somewhere else than GitHub: offer nothing, and say nothing of it. Where they bring it up, \"Away from GitHub\" in the skill has what to say. On a yes to that, run home --yes.",
+    "if_asked": "GitHub is a website that keeps folders like this one online, free of charge, with every change ever made in them. There it is safe if this chat or a computer is lost, and it can be used from other places. Private means that only they, and people they let in, can open it. An account is made at github.com, and costs nothing."
   }
 }

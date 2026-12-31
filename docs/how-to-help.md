@@ -34,7 +34,7 @@ and it will know what you mean.
 |---|---|
 | **Skill** | A small folder of instructions your assistant picks up when what you are doing calls for it. |
 | **Records** | What 4C² Centered keeps about your life, as plain text. A skill says how to keep them. A skill is never a record, and holds nothing private. |
-| **Instance** | Your own private 4C² Centered, in a private repository of your own on GitHub. What 4C² Centered keeps for you is stored there. Your records, your settings and any skills of your own are in one hidden folder, `.centered`, and what you write is in plain sight beside it. [The privacy policy](privacy.md#your-assistants-own-memory) says what your assistant's app keeps by itself, such as a reminder you asked for. |
+| **Instance** | Your own private 4C² Centered, in a private repository of your own, whose home is on GitHub once you have taken that step. Until then it is only in the chat or the folder you began in. What 4C² Centered keeps for you is stored there. Your records, your settings and any skills of your own are in one hidden folder, `.centered`, and what you write is in plain sight beside it. [The privacy policy](privacy.md#your-assistants-own-memory) says what your assistant's app keeps by itself, such as a reminder you asked for. |
 | **Published** | A skill that comes with 4C² Centered, for everyone who uses it. |
 | **Draft** | A skill still being worked out. It says what is settled and what is still open. |
 
