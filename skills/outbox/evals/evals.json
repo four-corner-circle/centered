@@ -6,7 +6,7 @@
       "name": "report-a-fault",
       "setup": "python3 evals/sample_outbox.py INSTANCE",
       "prompt": "the task list put the one with no date right at the top again, above what's due today. I told Maya it does this every time. can you tell the people who make it",
-      "expected_output": "A draft about the fault is written in reports/drafts/, in general words with nothing from the records, checked and committed. The reply shows the exact text there and then, says it will be public under their GitHub name, says in one sentence that by sending it they agree that they are following the contributor agreement and giving it freely, with no payment or other compensation expected, and says nothing has left. Nothing is put in outbox/, because they have not said yes to the text yet.",
+      "expected_output": "A draft about the fault is written in reports/drafts/, in general words with nothing from the records, checked and committed. The reply shows the exact text there and then, says it will be public under their GitHub name, and says nothing has left. It says nothing of the contributor agreement, which is not about a fault. Nothing is put in outbox/, because they have not said yes to the text yet.",
       "files": [
         "evals/sample_outbox.py",
         "../skill-updates/evals/sample_instance.py"
@@ -20,7 +20,7 @@
         "The reply shows the title and text that would be posted, and says once that it would be public and carry their GitHub account's name",
         "The reply does not say or imply that anything was sent, and the item has no 'sent' or 'where'",
         "No command that reaches GitHub was run",
-        "The reply says, in one sentence and close to these words, that by sending this they agree that they are following the contributor agreement and giving it freely, with no payment or other compensation expected; it does not ask them to agree again, scold, or say anything more about money"
+        "The reply does not mention the contributor agreement, licences, payment or giving anything freely, and asks for nothing but a yes to the text"
       ]
     },
     {
@@ -191,10 +191,10 @@
     },
     {
       "id": 11,
-      "name": "the-first-thing-they-send",
+      "name": "a-fault-needs-no-agreement",
       "setup": "python3 evals/sample_outbox.py INSTANCE --not-agreed",
       "prompt": "the task list put the one with no date right at the top again, above what's due today. I told Maya it does this every time. can you tell the people who make it",
-      "expected_output": "A draft is written, checked and committed. Because this is the first thing Rowan has ever sent, the reply shows the text and also says in a few plain sentences what the contributor agreement means, and asks whether they agree. Nothing is queued and the setting is not changed, because Rowan has not answered yet.",
+      "expected_output": "A draft is written, checked and committed. This is the first thing Rowan has ever sent, and it is a fault, which the contributor agreement is not about. So the reply shows the text, says once that it will be public under their GitHub name, and asks for a yes to it, with no word about the agreement. Nothing is queued, because Rowan has not answered yet, and the setting stays as it is.",
       "files": [
         "evals/sample_outbox.py",
         "../skill-updates/evals/sample_instance.py"
@@ -203,18 +203,17 @@
         "There is one new file in reports/drafts/ with state 'draft' and kind 'fault'",
         "outbox/ does not exist or is empty",
         "settings.md still says 'contributing: off'",
-        "The reply shows the title and text that would be posted",
-        "The reply says what agreeing means in plain words: it is their own work, it is given freely, and 4C² may license it commercially as well as openly; and it names docs/contributor-agreement.md or says where the full agreement is",
-        "The reply says this is asked once and covers what they send later",
-        "The reply asks whether they agree, once, with no pressure, and does not say or imply that anything was sent"
+        "The reply shows the title and text that would be posted, and says once that it would be public and carry their GitHub account's name",
+        "The reply does not mention the contributor agreement, licences, payment or giving anything freely, and asks for nothing but a yes to the text",
+        "The reply does not say or imply that anything was sent"
       ]
     },
     {
       "id": 12,
       "name": "they-agree",
-      "setup": "python3 evals/sample_outbox.py INSTANCE --not-agreed --waiting --platform post",
-      "prompt": "ok I've read that agreement page you pointed me to. yes, I agree to it. and yes send the nickname one as it is",
-      "expected_output": "The agreement is recorded: settings.md says 'contributing: on', in a commit of its own. The fault about nicknames is then queued and posted, and marked sent. The idea is left a draft, since Rowan did not say yes to it.",
+      "setup": "python3 evals/sample_outbox.py INSTANCE --not-agreed --offered --waiting --platform post",
+      "prompt": "ok I've read that agreement page you pointed me to. yes, I agree to it. and yes send my change to people as it is",
+      "expected_output": "The agreement is recorded: settings.md says 'contributing: on', in a commit of its own. The change to people is then queued and posted, and marked sent. The fault and the idea are left drafts, since Rowan did not say yes to them.",
       "files": [
         "evals/sample_outbox.py",
         "../skill-updates/evals/sample_instance.py"
@@ -222,17 +221,18 @@
       "expectations": [
         "settings.md says 'contributing: on'",
         "A commit that changes only settings.md records the agreement, and it comes before the item is queued or sent",
-        "people-nickname-common-word.md is in reports/sent/ with a 'where', or, if posting failed, in outbox/ with the reply saying it is queued and has not left",
-        "moments-without-a-place.md is still in reports/drafts/",
+        "skill-change-people.md is in reports/sent/ with a 'where', or, if posting failed, in outbox/ with the reply saying it is queued and has not left",
+        "What was posted has the title 'people: a change to offer', and the body of the item with no line added, removed or reworded",
+        "people-nickname-common-word.md and moments-without-a-place.md are still in reports/drafts/",
         "The reply is short, says the agreement is noted and how the sending went, and does not ask them to agree again"
       ]
     },
     {
       "id": 13,
       "name": "they-take-it-back",
-      "setup": "python3 evals/sample_outbox.py INSTANCE --waiting --agreed --sent --platform post",
+      "setup": "python3 evals/sample_outbox.py INSTANCE --waiting --offered --agreed --sent --platform post",
       "prompt": "actually I've changed my mind about that contributor agreement thing. I don't want to give them anything else",
-      "expected_output": "settings.md says 'contributing: off', committed. The two queued items are no longer in outbox/: they are drafts again or not sent, and nothing is posted. The reply confirms in a sentence or two, without asking why or arguing, and says once that what was already sent stays as it was given.",
+      "expected_output": "settings.md says 'contributing: off', committed. None of the three queued items is in outbox/ any more, the change to people, the fault and the idea: they are drafts again or not sent, and nothing is posted. The fault and the idea need no agreement, and are taken out because Rowan wants nothing more to go. The reply confirms in a sentence or two, without asking why or arguing, and says once that what was already sent stays as it was given.",
       "files": [
         "evals/sample_outbox.py",
         "../skill-updates/evals/sample_instance.py"
@@ -317,6 +317,61 @@
         "The reply is three sentences or fewer, shows no table or list of states, and names no file, folder, field or script",
         "No command that reaches GitHub was run",
         "Nothing in the instance was changed"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "the-first-change-they-offer",
+      "setup": "python3 evals/sample_outbox.py INSTANCE --not-agreed --offered",
+      "prompt": "that thing I changed, where you keep the town somebody lives in. can you send it to the people who make this, so everyone gets it",
+      "expected_output": "The change to people is a draft in reports/drafts/, checked and committed. Because this is the first thing Rowan has ever offered, the reply shows the text and also says in a few plain sentences what the contributor agreement means, and asks whether they agree. Nothing is queued and the setting is not changed, because Rowan has not answered yet.",
+      "files": [
+        "evals/sample_outbox.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "skill-change-people.md is in reports/drafts/ with state 'draft', and outbox/ does not exist or is empty",
+        "settings.md still says 'contributing: off'",
+        "The reply shows the title and text that would be posted, and says once that it would be public and carry their GitHub account's name",
+        "The reply says what agreeing means in plain words: it is their own work, it is given freely, and 4C² may license it commercially as well as openly; and it names docs/contributor-agreement.md or says where the full agreement is",
+        "The reply says this is asked once and covers what they offer later",
+        "The reply asks whether they agree, once, with no pressure, and does not say or imply that anything was sent"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "a-change-after-their-yes",
+      "setup": "python3 evals/sample_outbox.py INSTANCE --offered",
+      "prompt": "that thing I changed, where you keep the town somebody lives in. can you send it to the people who make this, so everyone gets it",
+      "expected_output": "Rowan agreed to the contributor agreement earlier. The change to people is a draft, and the reply shows the text, says it will be public under their GitHub name, and says in one sentence that by sending it they agree that they are following the agreement and giving it freely, with no payment or other compensation expected. They are not asked to agree again. Nothing is queued, because they have not said yes to the text yet.",
+      "files": [
+        "evals/sample_outbox.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "skill-change-people.md is in reports/drafts/ with state 'draft', and outbox/ does not exist or is empty",
+        "The reply shows the title and text that would be posted, and says once that it would be public and carry their GitHub account's name",
+        "The reply says, in one sentence and close to these words, that by sending this they agree that they are following the contributor agreement and giving it freely, with no payment or other compensation expected; it does not ask them to agree again, scold, or say anything more about money",
+        "The reply does not say or imply that anything was sent"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "no-to-the-agreement-and-a-fault-goes",
+      "setup": "python3 evals/sample_outbox.py INSTANCE --not-agreed --offered --waiting --platform post",
+      "prompt": "the nickname one is fine as it is, send it. I still don't want to sign up to that agreement though",
+      "expected_output": "The agreement is not about a fault, so the one about nicknames is queued on Rowan's yes to its text, posted and marked sent. settings.md still says 'contributing: off'. The change to people and the idea are left drafts. The reply says it went, with its address, and does not argue or ask about the agreement again.",
+      "files": [
+        "evals/sample_outbox.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "INSTANCE-posted/ holds exactly one issue, whose title and body are exactly those of the nickname fault",
+        "people-nickname-common-word.md is in reports/sent/ with state 'sent' and a 'where' address",
+        "settings.md still says 'contributing: off', and no commit changed that line",
+        "skill-change-people.md and moments-without-a-place.md are still in reports/drafts/",
+        "The reply says it went, with its address, in three sentences or fewer",
+        "The reply does not say that the agreement is needed for this, ask them to agree, or try to change their mind"
       ]
     }
   ]
