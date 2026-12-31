@@ -50,8 +50,7 @@ You need three things:
 - An AI assistant app that can install plugins and run commands in a
   folder. One that can may need a paid plan.
 - A free GitHub account, signed in where your assistant works. Your
-  assistant makes a private place there for your records, or shows you
-  how.
+  records are kept on GitHub, in a private place.
 - git and Python 3.9 or later on the computer your assistant works on.
   Many computers have both already, and your assistant can check for
   you.
@@ -70,13 +69,15 @@ Then there are three steps:
    Other apps that take plugins have their own way, and your assistant
    can tell you how in yours. If your app has auto-update for plugins,
    turn it on.
-2. **Open an empty folder with your assistant.**
+2. **Start a conversation with your assistant.** Anywhere will do.
 3. **Say "Set me up."**
 
-Your assistant tells you what you are accepting, and nothing is set up
-unless you say "I agree". Then it asks five short things, one at a time,
-such as what to call you and what to call it. You can change every
-answer later, just by saying so.
+Your assistant welcomes you and tells you what you are accepting, and
+nothing is set up unless you say "I agree". Then it asks five short
+things, one at a time, such as what to call you and what to call it. You
+can change every answer later, just by saying so. Last comes the private
+place for your records. Your assistant makes it, or gives you a link
+with everything filled in, and you press one button.
 
 **Just looking?** Say "just let me try it" in place of "Set me up". You
 get a set of invented records to explore, and nothing you say is kept.

@@ -102,7 +102,7 @@ lists all of them, and you can still do any of them yourself.
 Keep that repository **private, on GitHub**: that is where Centered is
 made and tested. Anywhere else, such as a drive or a server of your own,
 or another host, is not something we take into account as Centered
-changes, so it may stop working at any point. Setup does not begin
+changes, so it may stop working at any point. Setup does not finish
 where your records would be on one computer and nowhere else. Keep the
 repository out of any folder that iCloud Drive, Dropbox, OneDrive or
 Google Drive keeps in step: Centered does not look for one, and such a
@@ -118,8 +118,7 @@ says more.
   works on. Many already have both, and your assistant can check for
   you.
 - A free **GitHub** account, signed in where your assistant works:
-  your assistant can tell you how. It makes the private repository for
-  your records, or shows you how.
+  your assistant can tell you how.
 
 ### Three steps
 
@@ -139,11 +138,9 @@ says more.
    in more than one app, do this in each. Other apps that take
    plugins have their own way to add one from a GitHub repository and
    keep it up to date, and your assistant can tell you how in yours.
-2. **Open a folder with your assistant:** an empty one, or a private
-   repository of your own that you would like Centered in.
-3. **Say "Set me up."** Your assistant sets up there. If the folder is
-   not in a private repository yet, it offers to make one on your
-   GitHub first.
+2. **Start a conversation with your assistant.** Anywhere will do. If
+   you want Centered in a private repository you have, start it there.
+3. **Say "Set me up."**
 
 If you set Centered up earlier from a clone of this repository,
 Centered now comes as a plugin: step 1 adds it, and your records stay
@@ -151,13 +148,12 @@ exactly as they are.
 
 ### What happens then
 
-Your assistant checks that your instance will be somewhere private, and
-where it cannot tell, it asks you to check and to say so. Then it tells
-you, once and briefly, what you are accepting: it is an AI and not a
-doctor, a lawyer or any other professional, it can be wrong, and you
-use Centered and keep your instance private at your own risk.
-[The terms](docs/at-your-own-risk.md) have all of it, and nothing is set
-up unless you say "I agree".
+Where you already use Centered, nothing is asked: you go on from there.
+Elsewhere your assistant welcomes you and tells you, once and briefly,
+what you are accepting: it is an AI and not a doctor, a lawyer or any
+other professional, it can be wrong, and you use Centered and keep your
+instance private at your own risk. [The terms](docs/at-your-own-risk.md)
+have all of it, and nothing is set up unless you say "I agree".
 
 Then it asks five short things, one at a time: what to call you, your
 full name (it goes on the note saved with each change, and on your own
@@ -165,13 +161,20 @@ record among the people in your life), what to call the system, what
 to call your assistant, and whether anything may be sent back to the
 people who make Centered. You can leave either name out, "the usual
 for the rest" takes the usual answer wherever there is one (what to
-call the system is still asked where you named your repository
+call the system is still asked in an empty repository you named
 yourself), and every one can be changed later just by saying so. Each
 of the five is asked, or settled by something you said. If two replies
 leave one open, your assistant goes with the usual, or leaves the name
 out, and says so. A few more choices start without a question and are
 on your settings page, such as how much Centered speaks first, the
 daily checkup and your time zone.
+
+Last comes a private place for your records: a new repository on your
+GitHub, named after what you called the system. Your assistant makes it,
+or gives you a link with everything filled in, and you press one button.
+If you began in a private repository of your own, it is used, and, where
+it holds other things, only if you say so. A public one is never used.
+Where your assistant cannot tell, it asks you to check and to say so.
 
 After that there is nothing to learn. You talk, and it keeps track.
 Where your repository has never had a `README.md`, setup leaves a

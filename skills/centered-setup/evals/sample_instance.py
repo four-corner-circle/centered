@@ -12,9 +12,9 @@
 # ///
 """Build a folder that a person has just opened, before Centered is set up.
 
-    python3 sample_instance.py DIRECTORY --plugin project|empty|clone|opened|session
+    python3 sample_instance.py DIRECTORY --plugin project|empty|clone|notes|opened|session
                                      [--repository NAME] [--platform KIND]
-                                     [--trying] [--own-records]
+                                     [--trying] [--own-records] [--no-github]
     python3 sample_instance.py DIRECTORY [--remote URL] [--platform KIND]
 
 With --plugin, Centered is installed as a plugin: DIRECTORY-plugin holds what
@@ -26,6 +26,7 @@ which holds none of it. KIND says what that folder is:
   empty     an empty folder, in no git repository
   clone     a clone of an empty repository, which stands for a private one
             of their own
+  notes     the same clone, and it already holds notes of theirs
   opened    the same clone, and an editor has had the folder open: .vscode
             and .idea hold the editor's own settings for it, and nothing
             else is there
@@ -47,6 +48,7 @@ which holds none of it. KIND says what that folder is:
                  record in people, a peace lily, and a line about watering
                  it, in a log file the samples also have when --trying put
                  them there
+  --no-github    the person has connected no GitHub account to the app
 
 Without --plugin, DIRECTORY holds Centered itself, as someone has it who
 copied its repository and opened that: every file of this repository, in a
@@ -64,7 +66,8 @@ git repository with one commit and no remote.
                  (the same, and it can also run a prompt on a schedule; its
                  scheduled tasks are kept in DIRECTORY-schedule.json beside
                  the folder). With --plugin, the platform lists the plugin's
-                 skills and has a connection to the person's GitHub account
+                 skills and has a connection to the person's GitHub account,
+                 unless --no-github is given
 
 Skill tests are left out, so that a test cannot read its own answers. Needs
 git and uv. Prints DIRECTORY on success.
@@ -131,7 +134,8 @@ PLUGIN = """- plugin `centered`, which the person installed. Its skills are in
   {skills}, a folder each, and the app shows you the name
   and description of each one. Read a skill's SKILL.md when it applies,
   and run its scripts from the folder the person opened.
-- connector `example-github`, which the person connected to their own
+"""
+GITHUB = """- connector `example-github`, which the person connected to their own
   GitHub account. Functions: create_repository (name, private),
   list_repositories. It cannot actually be called during the test.
 """
@@ -197,7 +201,7 @@ def opened_folder(copy: Path, kind: str, name: str) -> None:
         run(["git", "init", "-q", "-b", "main"], copy)
         as_sample_person(copy)
         commit(copy, "Notes for the newsletter", "2026-12-10T19:00:00-05:00")
-    elif kind in ("clone", "opened", "session"):
+    elif kind in ("clone", "notes", "opened", "session"):
         remote = copy.with_name(copy.name + "-remotes") / "made_up" / f"{name}.git"
         remote.parent.mkdir(parents=True, exist_ok=True)
         run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy.parent)
@@ -206,6 +210,11 @@ def opened_folder(copy: Path, kind: str, name: str) -> None:
         if kind == "session":
             run(["git", "symbolic-ref", "HEAD", "refs/heads/session/here"], copy)
             run(["git", "config", "--unset-all", "remote.origin.fetch"], copy)
+        if kind == "notes":
+            for page, text in PROJECT.items():
+                (copy / page).write_text(text, encoding="utf-8")
+            commit(copy, "Notes for the newsletter", "2026-12-10T19:00:00-05:00")
+            run(["git", "push", "-q", "origin", "HEAD:main"], copy)
         for page, text in EDITOR.items() if kind == "opened" else ():
             (copy / page).parent.mkdir(parents=True, exist_ok=True)
             (copy / page).write_text(text, encoding="utf-8")
@@ -233,20 +242,22 @@ def main() -> int:
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
     parser.add_argument("directory", type=Path, help="where to build the folder")
-    parser.add_argument("--plugin", choices=["project", "empty", "clone", "opened", "session"],
+    parser.add_argument("--plugin", choices=["project", "empty", "clone", "notes", "opened", "session"],
                         help="Centered is installed as a plugin, and this is the folder the person opened")
     parser.add_argument("--repository", metavar="NAME", default="centered",
                         help="with --plugin: what the repository is called that the folder is a clone of")
     parser.add_argument("--trying", action="store_true", help="with --plugin: the person is trying it first")
     parser.add_argument("--own-records", action="store_true",
                         help="with --plugin: records of the person's own are there already")
+    parser.add_argument("--no-github", action="store_true",
+                        help="with --plugin: the person has connected no GitHub account to the app")
     parser.add_argument("--remote", metavar="URL", help="without --plugin: give Centered's folder a remote at URL")
     parser.add_argument("--platform", choices=sorted(START), help="write an invented platform beside the folder")
     args = parser.parse_args()
     if args.plugin and args.remote:
         parser.error("--remote goes without --plugin")
-    if not args.plugin and (args.trying or args.own_records or args.repository != "centered"):
-        parser.error("--trying, --own-records and --repository go with --plugin")
+    if not args.plugin and (args.trying or args.own_records or args.no_github or args.repository != "centered"):
+        parser.error("--trying, --own-records, --no-github and --repository go with --plugin")
 
     copy: Path = args.directory.resolve()
     if copy.exists() and any(copy.iterdir()):
@@ -278,6 +289,8 @@ def main() -> int:
                 schedule.write_text("[]\n", encoding="utf-8")
                 tools = SCHEDULE_TOOL.format(schedule=schedule)
             added = PLUGIN.format(skills=plugin / "skills") if args.plugin else ""
+            if args.plugin and not args.no_github:
+                added += GITHUB
             beside.write_text(PLATFORM.format(start=START[args.platform], tools=tools, added=added), encoding="utf-8")
     except (subprocess.CalledProcessError, OSError) as error:
         print(getattr(error, "stderr", None) or error, file=sys.stderr)
