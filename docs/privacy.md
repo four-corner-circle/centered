@@ -67,12 +67,14 @@ the repository can open all of it.
 
 Your assistant works in that repository wherever you use it, and keeps
 it in step with its home on GitHub, where 4C² Centered is made and
-tested to keep it. 4C² Centered itself is kept apart from your
-repository, and nothing of yours is kept with it. When your instance is
-set up, your assistant checks that the place is private, and
-4C² Centered tries to stop your records going anywhere public. It cannot
-guarantee that, and keeping your accounts and devices secure is up to
-you, as [the terms](at-your-own-risk.md#privacy-and-security) say.
+tested to keep it. Until it has that home, it is only where you began:
+in that one chat, or in a folder on your own computer. 4C² Centered
+itself is kept apart from your repository, and nothing of yours is kept
+with it. When your instance is set up, your assistant checks that the
+place is private, and 4C² Centered tries to stop your records going
+anywhere public. It cannot guarantee that, and keeping your accounts and
+devices secure is up to you, as
+[the terms](at-your-own-risk.md#privacy-and-security) say.
 
 GitHub keeps your repository under its own terms and its
 [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
@@ -155,7 +157,9 @@ three are done with whatever tools your app has.
    4C² Centered saves none of that unless you say so. Where you keep your
    instance somewhere else, as
    [the terms](at-your-own-risk.md#where-your-instance-is-kept)
-   describe, all of this goes there instead.
+   describe, all of this goes there instead. When you say yes to a home on
+   GitHub, your assistant first looks whether your app lets anything be sent
+   there. That look sends nothing of yours.
 2. **Updates coming in.** Your assistant's app updates the plugin. To
    keep a skill you changed for yourself in step, 4C² Centered may also
    fetch its own history from its public repository. None of this sends

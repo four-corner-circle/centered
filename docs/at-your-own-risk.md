@@ -211,15 +211,17 @@ tells you.
 ## Where your instance is kept
 
 4C² Centered is made and tested with your instance kept in a private
-repository of your own on GitHub. Anywhere else, such as on a drive or a
-server of your own, or with another host, is not something we take into
-account as 4C² Centered changes. It may work for a while, and it may stop
-working at any point. Your assistant says this once if you choose such a
-place, and the choice stays yours. Setup does not finish where your
-instance would be on one computer and nowhere else. A folder that a service
-such as iCloud Drive, Dropbox, OneDrive or Google Drive keeps in step is no
-place for an instance at all: such a service can break the repository.
-4C² Centered does not look for one, so that is yours to see to.
+repository of your own on GitHub. You can begin without it. Until your
+instance has its home on GitHub, what you tell it is kept only where you
+are, and in some apps only in that one conversation. Anywhere else, such
+as on a drive or a server of your own, or with another host, is not
+something we take into account as 4C² Centered changes. It may work for a
+while, and it may stop working at any point. Your assistant says this
+once if you choose such a place, and the choice stays yours. A folder that
+a service such as iCloud Drive, Dropbox, OneDrive or Google Drive keeps in
+step is no place for an instance at all: such a service can break the
+repository. 4C² Centered does not look for one, so that is yours to see
+to.
 
 ## Other people's services
 

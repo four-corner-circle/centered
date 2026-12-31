@@ -46,17 +46,20 @@ missed, and nothing you keep is ever called late or overdue.
 
 ## Get started
 
-You need three things:
+You need two things to begin:
 
 - An AI assistant app that can install plugins and run commands in a
   folder. One that can may need a paid plan.
-- A free GitHub account, signed in where your assistant works. Your
-  records are kept on GitHub, in a private place.
 - git and Python 3.9 or later on the computer your assistant works on.
   Many computers have both already, and your assistant can check for
   you.
 
-Then there are three steps:
+You do not need a GitHub account to begin. To keep what you have, you do:
+a free one, with one private place in it for your records. That lets them
+be there in your next conversation, and on your other devices. Your
+assistant offers that step once you have started, and is with you for it.
+
+There are three steps:
 
 1. **Add the plugin to your assistant's app.** It is published from
    `four-corner-circle/centered` on GitHub. If your app keeps plugins in
@@ -75,9 +78,14 @@ Then there are three steps:
 Your assistant welcomes you and tells you what you are accepting, and
 nothing is set up unless you agree. Then it asks five short
 things, one at a time, such as what to call you and what to call it. You
-can change every answer later, just by saying so. Last comes the private
-place for your records. Your assistant makes it, or gives you a link
-with everything filled in, and you press one button.
+can change every answer later, just by saying so. Then you are set up,
+and you start using it.
+
+**Until your GitHub sync is up and running, all of it is in one place:**
+only in that one chat, or only in a folder on your own computer. So come
+back to that same chat, or start in that same folder, until then. When
+you are ready, your assistant makes the private place on GitHub, or gives
+you a link with everything filled in, and you press one button.
 
 **Just looking?** Say "just let me try it" in place of "Set me up". You
 get a set of invented records to explore, and nothing you say is kept.
@@ -87,7 +95,8 @@ get a set of invented records to explore, and nothing you say is kept.
 one computer, it is on that computer only: step 1 says how to add it to
 your account. On a phone, a new conversation may begin with nothing of
 yours open. Ask first for the private place your records are in, by its
-name: until it is open, nothing is kept.
+name: until it is open, nothing is kept. If it is not on GitHub yet, go
+back to the chat or the folder you began in.
 
 [The full steps](../README.md#get-started) are on GitHub, with
 [what works where](../README.md#what-works-where).
@@ -95,10 +104,11 @@ name: until it is open, nothing is kept.
 ## Your things stay yours
 
 What you tell 4C² Centered is kept as plain text, in a private
-repository of your own on GitHub. You can read it without 4C² Centered,
-take it to another assistant, or delete it. What you take out goes from
-your records. Your repository's history still holds what was there, and
-your assistant says so.
+repository of your own. Its home is on GitHub, once you have taken that
+step. You can read it without 4C² Centered, take it to another
+assistant, or delete it. What you take out goes from your records. Your
+repository's history still holds what was there, and your assistant says
+so.
 
 Nothing is shared unless you ask for it or say yes to it. What you say to
 your assistant is still handled by the company that provides it, under

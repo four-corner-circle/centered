@@ -122,8 +122,9 @@ every `SKILL.md` stays under 500 lines.
 Everything a person's own 4C² Centered keeps is stored in a private
 repository of their own on GitHub (which is where they work), but for a
 reminder they asked for and the schedule of a checkup, which the
-assistant's app keeps. Some of it is hidden: their instance is one
-folder, `.centered`, at the top of that repository, with their records
+assistant's app keeps. They can begin before it is on GitHub, and until
+then it is only where they began. Some of it is hidden: their instance is
+one folder, `.centered`, at the top of that repository, with their records
 in it. Some of it can be seen: what they will want to open themself,
 such as their writing, is beside that folder. 4C² Centered itself is
 never in that repository. It comes as a plugin: the assistant's app
@@ -133,7 +134,7 @@ The instance holds only what is the person's, it has no link back
 to 4C² Centered, so records cannot travel the wrong way by accident, and
 it is private. Whatever else the repository holds is the person's own,
 and is left as it is, but for lines added to a `.gitignore` there. A
-repository kept anywhere other than GitHub is not something we take into
+repository with a home anywhere but GitHub is not something we take into
 account as 4C² Centered changes, and may stop working at any point.
 
 The first thing an assistant does in a person's repository, guided by
@@ -150,31 +151,39 @@ manifest, `centered-setup` runs when the person asks to be set up:
    only one settled for the person is one that two replies have left
    open: the usual is then taken, or the name left out, and it says so.
    See [How setup asks](personal-instance.md#how-setup-asks).
-3. It finds a private place for the records: a new repository on their
-   GitHub, named after what they called the system. The assistant makes
-   it, or gives them a link with everything filled in. If they began in
-   a private repository, that is used, and, where it holds other things
-   or an organization owns it, only if they say so. It refuses
-   4C² Centered itself, a clone or a copy of it, a fork of it and any
-   public repository. Where GitHub cannot be asked, or the repository is
-   kept somewhere else, setup goes ahead only when the person says, in
-   so many words, that it is private and secure, and theirs alone. For a
-   place that is not GitHub it then says once that such a place may stop
-   working at any point.
+3. It settles where the records begin, and needs no GitHub account for
+   it: a repository made for them where they are, or in a new folder
+   where that one is not a place for it. If they began in a private
+   repository that is already kept somewhere, that is used, and, where
+   it holds other things or an organization owns it, only if they say
+   so. It refuses 4C² Centered itself, a clone or a copy of it, a fork
+   of it and any public repository. Where GitHub cannot be asked, or the
+   repository is kept somewhere else, setup goes ahead only when the
+   person says, in so many words, that it is private and secure, and
+   theirs alone. For a place that is not GitHub it then says once that
+   such a place may stop working at any point.
 4. It makes `.centered`, writes `manifest.json` and `settings.md` in it,
    and clears the samples. At the top of the repository it writes a
    welcome page for the person and the page for an assistant, where
-   there is none. Then it commits, and sends the commit to where the
-   repository is kept, on its main branch. The same script does all of
-   it, so an instance's history begins in one place whatever assistant set it
-   up.
+   there is none. Then it commits, and, where the repository is kept
+   somewhere already, sends the commit there, on its main branch. The
+   same script does all of it, so an instance's history begins in one
+   place whatever assistant set it up.
 5. It looks at what the platform offers, and sets up a daily checkup
    where the platform can run things on a schedule and 4C² Centered is
    there when they run.
+6. Where the records have no home yet, it says that one step is still to
+   come, and that until their GitHub sync is up and running, all of it
+   is only in that one chat, or in that folder on their own computer: so
+   they come back to the same place. Once a few things are kept, or when
+   they are about to go, the assistant offers that step: a new private
+   repository on their GitHub, named after what they called the system.
+   The assistant makes it, or gives them a link with everything filled
+   in. A "not now" is fine, and it is brought up again when it helps.
 
 From then on, every conversation brings the instance up to date from
 wherever else it is used, before anything in it is read, and every
-change is committed and sent on straight away.
+change is committed straight away, and sent on where it has a home.
 
 - [What a personal instance holds](personal-instance.md): the files, names and
   settings, and use from more than one place.

@@ -2,11 +2,13 @@
 
 Everything 4C² Centered keeps for a person is stored in a private git
 repository of their own, kept on GitHub or, at their own choice,
-somewhere else they vouch for. Some of it is hidden: their
-instance of 4C² Centered is one folder, `.centered`, at the top of that
-repository, with their records in it. Some of it can be seen: what they
-will want to open themself, such as their writing, is beside that
-folder, in plain sight. The instance becomes theirs when the
+somewhere else they vouch for. They can begin before it has that home:
+[Where the records are kept](#where-the-records-are-kept) says where it
+is until then. Some of it is hidden: their instance of 4C² Centered is
+one folder, `.centered`, at the top of that repository, with their
+records in it. Some of it can be seen: what they will want to open
+themself, such as their writing, is beside that folder,
+in plain sight. The instance becomes theirs when the
 `centered-setup` skill has run. 4C² Centered itself is never in that
 repository. It reaches the person's assistant as a plugin: the
 assistant's app installs 4C² Centered, which carries its skills, and
@@ -111,11 +113,11 @@ One page holds all of it:
 [`skills/centered-setup/assets/interview.json`](../skills/centered-setup/assets/interview.json).
 It has the welcome, what the person is accepting, each question in order,
 the usual answer where a question has one, the place for their records,
-and what each reply settles. The setup script reads it and prints one
-step at a time, with `setup_instance.py ask`: what to say now, and which
-options each reply adds. The assistant says it, waits, and runs the
-script again with what the person answered. An assistant that cannot run
-the script reads the same page and does the same by hand.
+the step on GitHub, and what each reply settles. The setup script reads
+it and prints one step at a time, with `setup_instance.py ask`: what to say
+now, and which options each reply adds. The assistant says it, waits,
+and runs the script again with what the person answered. An assistant
+that cannot run the script reads the same page and does the same by hand.
 
 - **It looks first.** Where they already use 4C² Centered, it asks
   nothing.
@@ -135,22 +137,22 @@ the script reads the same page and does the same by hand.
 - **In an empty repository that they named themselves, what to call the
   system is always asked.** "The usual for the rest" leaves that one
   open, since only they can say whether the name they gave is the one.
-- **The place for their records comes last:** a new repository on their
-  GitHub, named after what they called the system, or one they have. The
-  assistant makes a new one, or gives them a link with everything filled
-  in, and they press one button. In a private one of their own, nothing
-  is asked. Where that holds other things, they choose: there, in one
-  hidden folder beside them, or a new one. Where an organization owns
-  it, setup says that other people may be able to open it, and they
-  choose as well. Where setup cannot see that one is private, it asks
-  them to check, and to say that it is, and that only they can open it.
+- **Nobody needs GitHub, or a repository, to be set up.** Where they
+  began with neither, nothing is asked about a place: setup makes the
+  repository for them, where they are. In a private one of their own
+  that is already kept somewhere, nothing is asked either. Where that
+  holds other things, they choose: there, in one hidden folder beside
+  them, or a new one. Where an organization owns it, setup says that
+  other people may be able to open it, and they choose as well. Where
+  setup cannot see that one is private, it asks them to check, and to
+  say that it is, and that only they can open it.
 - **Nothing is written while a question or the place is open.**
   `setup_instance.py start` refuses, and says what is still open. "I
   agree" answers no question.
 - **Nothing is written before that either.** The script keeps the
   answers nowhere: the assistant passes them back each time, so a
-  person who stops part way has left nothing behind but, at most, the
-  new repository, with nothing in it.
+  person who stops part way has left nothing behind but, at most, a
+  new folder, with nothing in it.
 - **What setup says at the end is on the page too.** Every sentence is
   there with the fact it is said under: the names and choices, a checkup
   that runs by itself, where the instance is kept, how the assistant is
@@ -158,6 +160,16 @@ the script reads the same page and does the same by hand.
   all of those and prints the words, and the assistant says them as
   they are. It tells the script only what the script cannot know, such
   as something the person has already asked to have kept.
+- **The step on GitHub comes last,** once they are using it, where their
+  records have no home yet. The assistant offers it when a few things
+  are kept, or when they are about to go: a new private repository on
+  their GitHub, named after what they called the system. The assistant
+  makes it, or gives them a link with everything filled in, and they
+  press one button. If they have one already that only they can open, it
+  goes there: the two histories are joined, and a page that both had
+  stays theirs. A "not now" is fine, and it is brought up again when it
+  helps. `setup_instance.py home` prints the words, one message at a
+  time, and writes nothing.
 
 `scripts/check_interview.py` walks the interview in made-up
 repositories with every change: one step at a time, nothing written
@@ -193,8 +205,8 @@ person would write it (`my-harbor` is "My Harbor"), and says that it is
 Centered otherwise. Whatever the system is called, nothing is renamed:
 the folders, files and skills keep their names, `.centered` among them,
 and the person's name for the system is used only in conversation, for a
-new repository that setup makes, and as the name git puts on each change
-where it has no other.
+new folder or repository that setup makes, and as the name git puts on
+each change where it has no other.
 
 Every commit in a personal instance ends with a line naming the person and the
 agent, such as `Rowan E. Hale, assisted by EF`. Above it, a `Skill:` line
@@ -272,7 +284,7 @@ commas between its parts.
 | `telemetry` | `on`, `off` | Whether a usage report goes to the people who make 4C² Centered each month: which skills were used, and what checkups put right. Nothing from the records is in one. It is `off` unless the person turns it on. |
 | `contributing` | `on`, `off` | Whether the person has agreed to the [contributor agreement](contributor-agreement.md), so that what they choose to send to the people who make 4C² Centered may be used. `off` until they agree, which they are asked the first time they send something. While it is `off`, the `outbox` skill queues and posts nothing. A usage report goes by `telemetry`, not by this. |
 | `time_zone` | A time zone's name, such as `Europe/London` | Optional. Where the person's days are, so dates and times come out right on a machine whose clock is set to another zone, such as a cloud session. 4C² Centered keeps it without asking once it is plain, and it follows them when they move or travel. Empty: the machine's own clock. |
-| `privacy` | `checked`, `attested`, `local` | Not a choice. How it was established that the instance is private: GitHub reports its repository private, the person has said that it is or their assistant saw on GitHub that it is, or it is kept nowhere but this machine. Setup finishes only with one of the first two. 4C² Centered writes it, and looks again whenever where the instance is kept changes. See [Where the records are kept](#where-the-records-are-kept). |
+| `privacy` | `checked`, `attested`, `local` | Not a choice. How it was established that the instance is private: GitHub reports its repository private, the person has said that it is or their assistant saw on GitHub that it is, or it is kept nowhere but this machine. It is `local` from setup on where the repository has no home yet, and one of the first two once it has. 4C² Centered writes it, and looks again whenever where the instance is kept changes. See [Where the records are kept](#where-the-records-are-kept). |
 | `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule and 4C² Centered is there when they run. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop, or no longer agrees to the terms: then there is a checkup only when they ask for one, or when something turns out to be broken. Absent where no platform could: then there is one about once a month, while they talk. |
 | `checkup_on` | A list of platform names | Optional. The platforms that hold a scheduled task for this instance, by the names used in `catalogs/native.json`. |
 | `nudges` | `auto`, `off`, `light`, `usual`, `more` | Optional. How much 4C² Centered may speak first, for every kind of nudge. `auto`, also when absent: 4C² Centered looks after the level, easing off when a nudge grates and coming back lightly after a rest. `off`: no nudge, ever. `light`: about one a fortnight at most. `usual`: about one a week. `more`: one every few days. A fixed value is always honoured as it stands. |
@@ -373,9 +385,21 @@ sends them. 4C² Centered is made and tested with that repository kept
 (`checked`), its history is safe if a computer is lost, and the instance
 can be used from more than one place.
 
-Records start in a repository that is kept somewhere. In a folder that
-is in no repository, or in one kept nowhere but that computer, setup
-writes nothing: [How setup asks](#how-setup-asks) says what it does.
+Nobody needs that to begin. Where the person began in a folder that is in
+no repository, or in one kept nowhere else, setup makes the instance
+there, in a repository of their own on that machine (`local`). Where that
+folder holds other things of theirs, it is a new folder instead. Until
+their GitHub sync is up and running, everything is in that one place:
+
+- **In an app whose chats each have a machine of their own,** it is only
+  in that one chat, since the machine may go when the conversation does.
+  They come back to the same chat until then.
+- **On their own computer,** it is only in that folder, and lost if the
+  computer is. They start their conversation there until then.
+
+Setup says so at the end, and [How setup asks](#how-setup-asks) says when
+the step on GitHub is offered. Once the repository is there, it is looked
+at as any new place is, and everything kept so far is sent to it.
 
 Anywhere other than GitHub is **not something we take into account as
 4C² Centered changes, so it may stop working at any point**:
@@ -383,7 +407,7 @@ Anywhere other than GitHub is **not something we take into account as
 | Where | What happens |
 |---|---|
 | A drive the person owns, such as a USB drive or a home server, or a private repository with another host | Setup goes ahead once the person has said, in so many words, that it is private and secure (`attested`). |
-| On one computer only, with no remote | Setup does not finish there. An instance that was set up and is later taken off the place it was kept is noted as `local`: it is lost with that computer, and can be used from nowhere else. |
+| On one computer only, with no remote | It is noted as `local`, as every instance is that has no home yet, or was taken off the one it had: it is lost with that computer, and can be used from nowhere else. |
 
 Setup says so once, when such a place is chosen, or when an instance is kept
 somewhere new, and says that it can be kept on GitHub instead whenever

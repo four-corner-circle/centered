@@ -15,9 +15,12 @@ is of the least safe of them, and `why` names that one.
   python3 scripts/setup_instance.py moved
   ```
 
-  Say nothing on `private`. On `local-only`, the instance was taken off its
-  remote and is only on this machine now: say what "Away from GitHub"
-  says.
+  Say nothing on `private`: where it has just got its home on GitHub,
+  `home --done` has the words, as
+  [a repository of their own](a-repository-of-their-own.md) says. On
+  `local-only`, the instance was taken off its remote and is only on this
+  machine now: say what "Away from GitHub" says. One whose home on GitHub
+  is still to come has not moved, and nothing is said of it here.
 
 - **`unknown`.** Nothing can show whether the new place is private, and an
   `attested` in `settings.md` was said of the place before it. Go on
@@ -31,7 +34,8 @@ is of the least safe of them, and `why` names that one.
   read it. So nothing goes there until you tell me it's private and
   secure."
 - **`unknown`, and they have said it.** Only when the person says, in so
-  many words, that the place is private and secure, run
+  many words, that the place is private and secure, or when you made it
+  private yourself or your app shows that it is private and theirs, run
   `moved --attested`, commit, and send what has been waiting with
   `sync_instance.py push`. Confirm in one short sentence: "Done, your instance
   is kept there as well now." Do not repeat the caution, do not thank
