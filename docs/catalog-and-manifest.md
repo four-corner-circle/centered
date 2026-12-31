@@ -111,7 +111,7 @@ and of a skill published since it last looked.
 | Field | Meaning |
 |---|---|
 | `manifest_version` | The version of this file format. |
-| `accepted` | The page of terms the person accepted, `page`, and the day they accepted it, `on`. An instance set up before acceptance was asked for has none until they accept. Two more are there only when the terms have changed since: `again`, the days on which they agreed once more, and `asked`, the day they were last asked whether they still agree, which goes once they do. |
+| `accepted` | The page of terms the person accepted, `page`, and the day they accepted it, `on`. An instance set up before acceptance was asked for has none until they accept. Two more are there only when the terms have changed since: `again`, the days on which they agreed once more, and `asked`, the day they were last asked whether they still agree, which goes once they do. A no to changed terms is not noted here: it is a line in the person's preference beside `plain-text-records`. |
 | `plugin` | What carries the published skills: its `name`, its `version` when it gives one, and `source`, the repository it is published from. Where it is kept on a computer is not recorded: that differs from one computer to the next, and each script finds the others from its own folder. `since` is the day on which what it carries last changed, as an update saw it, and `reminded` the day the person was last told that updates may not be reaching their app. `clone` is `true` in an instance that was set up earlier with a clone of Centered's repository, and is left out otherwise. |
 | `skills` | One entry per skill in use, sorted by name. |
 | `name`, `type`, `version` | As in the catalog. |

@@ -14,7 +14,8 @@ It is the reference implementation of the 4C² System, the support a person
 builds for their practice of The 4C² Method. Your own instance, with your
 assistant in it, is a cognitive prosthetic for executive function, which
 you design, fit and refit for yourself. Centered was built by a person with
-AuDHD, developed through that lens, and shared so anyone can use it.
+AuDHD (autism and ADHD together), developed through that lens, and shared
+so anyone can use it.
 
 If you would like to use Centered, begin at
 [centered.fourcornercircle.com](https://centered.fourcornercircle.com).
@@ -40,8 +41,7 @@ not a promise.
   you live and how your mind works are never treated as something to fix.
   It assumes nothing about you or the people in your life.
 - **No shame, no guilt.** There are no streaks, scores or overdue
-  warnings. At most it offers a gentle nudge toward what most needs your
-  attention.
+  warnings. At most there is a gentle nudge.
 - **Your data is private and yours.** Everything is kept as plain text
   that you can read without Centered. Nothing is shared unless you ask
   for it or say yes to it. What you say to your assistant is still
@@ -83,19 +83,22 @@ installs Centered as a plugin and brings its updates.
 works.
 
 What is yours is a private repository of your own, where everything is
-stored. Some of it is hidden: one folder, `.centered`, holds your
-records and the rest of what makes Centered work for you. Some of it
-can be seen: a welcome page for you and a page for your assistant,
-where you had none of your own, and what you will want to open
-yourself, such as your writing. Anything else you keep in that
-repository is your own, and Centered leaves it alone, but for lines it
-adds to a `.gitignore` there.
+stored, but for a little that your app keeps, such as a reminder you
+asked for. Some of it is hidden: one folder, `.centered`, holds your
+records, your settings and any skills of your own, and the commands that
+call a skill by its name go in two hidden folders beside it, where apps
+look for them. Some of it can be seen: a welcome page for you and a page
+for your assistant, where you had none of your own, and what you will
+want to open yourself, such as your writing. Anything else you keep in
+that repository is your own, and Centered leaves it alone, but for lines
+it adds to a `.gitignore` there.
 
-Where your app runs the plugin's hooks, your assistant will not do a
-few things there, even when you ask: change the pages at the top of
-that repository that an assistant reads first, such as `AGENTS.md`,
-make a repository public, make a gist, or switch off what keeps your
-instance private.
+Where your app runs the plugin's hooks, small programs that start by
+themselves, your assistant will not do a few things there, even when you
+ask: change the pages at the top of that repository that an assistant
+reads first, such as `AGENTS.md`, make a repository public, make a gist,
+which is a note on GitHub that anyone with its link can read, or switch
+off what keeps your instance private.
 [What the plugin brings](docs/personal-instance.md#what-the-plugin-brings)
 lists all of them, and you can still do any of them yourself.
 
@@ -186,7 +189,8 @@ GitHub, named after what you called the system. Your assistant makes it,
 or gives you a link with everything filled in, and you press one button.
 If you began in a private repository of your own, it is used, and, where
 it holds other things, only if you say so. A public one is never used.
-Where your assistant cannot tell, it asks you to check and to say so.
+Where your assistant cannot see that yours is private, it asks you to
+check, and to say that it is, and that only you can open it.
 
 After that there is nothing to learn. You talk, and it keeps track.
 Where your repository has never had a `README.md`, setup leaves a
@@ -202,12 +206,11 @@ once a week instead" or "stop checking by yourself" changes that.
 
 Centered comes with a small set of invented records, in
 `records-sample/`, so you can explore before any of it is about you.
-Say "just let me try it" in place of "Set me up", or whenever the
-assistant asks whether you are ready to start. It takes no repository
-and no agreement, only a folder. Ask who Dee is, or what is still open
-with Dee. Nothing you say while exploring is kept. When you set up for
-real, the samples go, so your own records never sit beside invented
-ones.
+Say "just let me try it" in place of "Set me up", or at any point before
+you are set up. It takes no repository and no agreement, only a folder.
+Ask who Dee is, or what is still open with Dee. Nothing you say while
+exploring is kept. When you set up for real, the samples go, so your own
+records never sit beside invented ones.
 
 ### What works where
 
@@ -221,7 +224,7 @@ help to expect.
 | Install plugins and run their hooks, read and change files, and run commands | Everything, with the daily checkup where the app can also run things on a schedule and Centered is there when they run. |
 | Do all of that but run a plugin's hooks, as in some chats | Your records are kept the same way. The plugin runs nothing by itself there: your assistant looks up for itself what it is otherwise told as a conversation begins, and its instructions alone keep your instance private. |
 | Read and change files and run commands, but not install plugins | Centered is not offered there yet. |
-| Run commands, but not send anything to GitHub | What you have can be read, and what is new stays in that folder. The assistant says so before it keeps anything, and which kind of setting to look for. |
+| Run commands, but not send anything to GitHub | What you have can be read, and what is new stays in that folder. Where your app makes a new folder for each conversation, it is gone when the conversation ends. The assistant says so before it keeps anything, and which kind of setting to look for. |
 | Read Centered's skills and change files in your repository, but not run commands | Your records are kept, by hand. The daily checkup is left out, and the assistant tells you so. |
 | Only chat, or open your repository where Centered is not | Nothing can be kept, so the assistant should say so. |
 
@@ -237,14 +240,17 @@ say what this means for you.
 ### What it runs, and what it sends
 
 Centered is skills, which your assistant reads, and small programs in
-Python, which it runs to keep your records. Where your app runs a
-plugin's hooks, two of the programs run by themselves:
+Python, which it runs to keep your records. Git runs one of them by
+itself, in each place you use your instance: it checks your settings
+page before a commit that changes it. Where your app runs a plugin's
+hooks, two more run by themselves:
 
 - **As a conversation begins,** one brings your instance up to date with
   its repository, sends on what was saved and had not gone yet, and
   tells your assistant where things are.
-- **Before each command your assistant runs,** one refuses the few that
-  would undo what keeps your instance private.
+- **Before each thing your assistant does with a tool,** a command, a
+  change to a file or a call to a connected app, one refuses the few
+  that would undo what keeps your instance private.
 
 What is sent, in short:
 
@@ -304,10 +310,12 @@ Centered needs no key, and no account but yours on GitHub.
 - **Leave.** What Centered kept for you is in your own repository:
   where it is kept, on GitHub, and whole in the folder in each place
   you used it from. Delete it on GitHub and in each of those folders,
-  and remove the plugin wherever you added it, and it is gone. To keep
-  the repository for other things, delete its `.centered` folder
-  instead, and then the `AGENTS.md` that Centered wrote at its top,
-  which tells an assistant that your instance is there.
+  and remove the plugin wherever you added it, and it is gone, but for
+  anything you asked to have kept somewhere else: a repository for your
+  writing, or your days on a calendar. To keep the repository for other
+  things, delete its `.centered` folder instead, and then the
+  `AGENTS.md` that Centered wrote at its top, which tells an assistant
+  that your instance is there.
   [What a person's repository holds](docs/personal-instance.md#what-a-persons-repository-holds)
   lists what else Centered wrote beside it. The repository's history
   still holds your records then. If the daily checkup was set up, that
