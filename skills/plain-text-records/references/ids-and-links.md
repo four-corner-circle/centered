@@ -7,8 +7,12 @@ hyphens, taken from the plain name of the thing.
   `words.jsonl` for the person's own word for it. A second record for the
   same thing is the most common way records go wrong, and the hardest to
   notice later.
-- **An id stays when a name really changes**: a marriage, or a new name
-  someone goes by. Put the new name in `name` and keep the id.
+- **An id stays when a name really changes**, as with a marriage. Put the
+  new name in `name` and keep the id.
+- **A name that someone has left behind goes from the id too**, as after a
+  transition, so that it stands in no file name and in no link. Put the
+  id right as below, on the person's own record as on anyone's, without
+  asking, and in a commit that says the new name alone.
 - **An id is put right when it was wrong or a stand-in**: a misspelling,
   or `sam-garden-club` once Sam's surname is known. Do it as a matter of
   course, without asking and without making the person explain:

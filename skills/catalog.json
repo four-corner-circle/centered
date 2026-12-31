@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.48.0",
+      "version": "0.49.0",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:bdb43ed6f795b501fc2e3fb65b408b7d70d6f8c085b73d955a9c01180a97ee21"
+      "digest": "sha256:a75812524b3f4e15bcba53472da14707256506a92548613fc991a687a4f2a468"
     },
     {
       "name": "circle",
@@ -312,18 +312,18 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.7.1",
+      "version": "0.8.0",
       "description": "Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:784c87a452b1fa445da62882a1e34830044184b09b403bd38d89c9b291844877"
+      "digest": "sha256:39305704264d1b7f28e472d357b70b9e6059d708ab4e0af00aa04cd4238e84a3"
     },
     {
       "name": "people",
       "type": "core",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:4e75cb2bc6875b0046e6f76afc20ae069e36f75ce87cf2f3613b27c183cd20a0",
+      "digest": "sha256:e678492b7efb9ad37dce6112d10c69022568c6a3274093bae7fa26522703b731",
       "taken_in": [
         "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
       ]
@@ -345,10 +345,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "2.7.1",
+      "version": "2.7.2",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:98d6effb3597981d3732756bb9b20f0aaebc43c6cf28d76ab8b079c458f420d7"
+      "digest": "sha256:cde8bc9d3e3778e710bcc3b56d6ace8ddec0f200544a107a146bf7bb65b9b9a5"
     },
     {
       "name": "plans",
@@ -361,10 +361,10 @@
     {
       "name": "privacy-guard",
       "type": "core",
-      "version": "0.4.8",
+      "version": "0.5.0",
       "description": "Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the instance for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.",
       "path": "skills/privacy-guard",
-      "digest": "sha256:0abd9d69b716e8c3bb5f7c78247f8ab0a84611ff8b5306d3dcdee19e05853e91"
+      "digest": "sha256:3ed61b6f4bc99cd30122094efd394ba1117710b8f63ec513b541c33ba036c021"
     },
     {
       "name": "projects",
@@ -447,10 +447,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.38.1",
-      "description": "Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.",
+      "version": "0.38.2",
+      "description": "Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once in a conversation in a set-up instance, at a quiet moment; also when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.",
       "path": "skills/skill-updates",
-      "digest": "sha256:5d74fe394a8a09ced1e182ef330e7159644d72751d1d27159eac2d991852b226"
+      "digest": "sha256:7504c3f0a6be03094ad1d0a2064b213070482e6b3b4e86f2f7863db217455f76"
     },
     {
       "name": "social-energy",
@@ -630,7 +630,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:565c691655d4aea6b24f7cf6b994367688c34d17a5afa9b29bac5fd612864bb1"
+      "digest": "sha256:8e2f21d90b51eb3e9c7d7980380af111c976511119c38e02aa7eb1e8ed5950fc"
     },
     {
       "path": "CLAUDE.md",

@@ -47,8 +47,8 @@ They are tried in this order.
 
 1. **The session posts.** Where an assistant's session can be given
    Centered's repository for creating issues and comments, and nothing
-   else, it posts there. The repository is public, so nothing private is
-   read from it.
+   else, and posts there under the person's own GitHub account, it does.
+   The repository is public, so nothing private is read from it.
 2. **The person's own GitHub connection posts.** Where they have
    connected GitHub to their assistant.
 3. **A link.** The assistant gives the person a link that opens a new
@@ -484,7 +484,7 @@ the owners file, [`CODEOWNERS`](../.github/CODEOWNERS). What an instance
 sends gets it whoever the instance belongs to, and an offered skill carries
 it on its issue. A post in Discussions gets no label: the check does
 not start on one. What a program's account opens gets none from the
-arrival check, even when an instance sent it: the check passes it by.
+arrival check, which passes it by.
 
 Two sets of words say what kind of thing an issue is, and both are
 kept. `fault` and `idea` are the words an instance uses: the arrival check

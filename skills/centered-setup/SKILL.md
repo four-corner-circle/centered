@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.48.0"
+  version: "0.49.0"
   centered-type: core
 ---
 
@@ -172,7 +172,7 @@ python3 scripts/setup_instance.py ask --accepted --called "Rowan"
 version and the two ways in: dive in by saying "I agree", or look round
 first with invented sample data. It is a matter of temperament, not of
 readiness, and neither is the better choice. Nothing is asked in that
-message. It is said once and never again, with no capital letters and
+message. It is said once in a setup, with no capital letters and
 no alarm. Add `--accepted` only when they agree in so many words: "ok",
 "sure" and answers to the questions are not agreeing, and "Trying it
 first" below is where a person who has not agreed goes. When they have
@@ -187,7 +187,7 @@ says for that, and ask none of the questions.
 what to call them, their full name, what to call the system, what to
 call you, and whether a short summary may go back to the people who
 make Centered. A question is settled in one of three ways, and in no
-other:
+other, but for one that two replies leave open:
 
 | The person | Add |
 |---|---|
@@ -253,7 +253,7 @@ so that it is clear later how privacy was established.
 **Where `look` prints `cannot_send` there**, nothing can be sent to that
 place from here. Before step 3, say so as
 [`why`](../plain-text-records/references/keeping-in-step.md#can_send-false-and-why)
-does for that word, and ask: change that first, or go on, kept only here?
+does for that word. Setup waits until that is changed: then look again.
 
 **Without a shell**, read [assets/interview.json](assets/interview.json),
 the page the script works from, and do as its `by_hand` says: the same
@@ -336,7 +336,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.48.0
+Skill: centered-setup 0.49.0
 
 <their full name>, assisted by <your name>
 ```
@@ -490,10 +490,10 @@ says.
 
 - **"I agree" answers no question.** Each is still asked, one at a time,
   unless they answered it or took the usual for it in so many words.
-- **A private fork is still a fork.** Updates to Centered would arrive as
-  pull requests from a public project into private records, and a slip
-  could send records the other way. A repository of their own has no
-  such link.
+- **A fork is never the place.** A fork of Centered is public, as the
+  table in step 1 says, and a slip could send records from it to
+  Centered's own repository. A repository of their own has no such link.
 - **Someone setting up for another person.** The choices and the names
   belong to the person whose records these will be. If it is not clear
-  that they are the one answering, ask.
+  that they are the one answering, ask. For anyone under 18, say in a
+  sentence that Centered is not for them, and set nothing up.

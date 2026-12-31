@@ -25,7 +25,10 @@ as well, in both formats and in PowerShell, and lets through every shell
 block Centered's own pages show. The commit check Centered keeps in an instance stays
 in the instance, wherever git keeps the person's other hooks. The check an instance
 runs before it sends anything finds the names chosen at setup, and a
-platform that only the instance's own note names.
+platform that only the instance's own note names. It finds what
+people-details keeps of anyone too, however a name or a number is typed,
+has a name of two letters and a date read first, and lets the name Centered
+through.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -291,6 +294,21 @@ def session_start(made: dict[str, Path]) -> None:
             fault(f"session start with a bad event {event!r} did not stay quiet")
     crowded(made["copy"].parent)
     page_left_out(made["copy"])
+    much_to_say(made["copy"])
+
+
+def much_to_say(copy: Path) -> None:
+    """Where the pull printed more than is handed over, all of it is kept in
+    the repository's git folder and the words name that file: run again, the
+    pull says nothing of what it has brought together."""
+    spec = importlib.util.spec_from_file_location("centered_session_start", START)
+    start = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(start)
+    start.PRINTED = 1
+    words, kept = start.pull(copy / C), (copy / ".git" / start.PULLED).resolve()
+    held = kept.read_text(encoding="utf-8") if kept.is_file() else ""
+    if json.loads(held or "null") != {"remote": False} or str(kept) not in words or "Do not run it again" not in words:
+        fault(f"where the pull printed more than fits, the start hook did not keep it and say where: {words[:200]!r}")
 
 
 def page_left_out(copy: Path) -> None:
@@ -1073,6 +1091,56 @@ def names_stay_in(base: Path) -> None:
             fault(f"the check before sending did not let through the license's address and no other: it found {said}")
 
 
+def everything_kept_is_known(base: Path) -> None:
+    """Before anything is sent, the check goes by all that is on record: the
+    other names and the postal addresses that people-details keeps, and what
+    a preference says, as well as each person's record, however a name or a
+    number is typed. A date is no number, but one to be read, and the name
+    Centered, which an instance's repository and its commits most often
+    have, is nobody's own."""
+    copy = base / "all-kept" / C
+    details = copy / "records" / "interests" / "people-details"
+    pref = copy / "skills" / "plain-text-records-user-pref"
+    for folder in (copy / "records" / "personhood" / "people", details, pref):
+        folder.mkdir(parents=True)
+    git(copy.parent, "init", "-q", "-b", "main")
+    git(copy.parent, "config", "user.name", "Centered")  # as setup gives git a name where the person gave none
+    git(copy.parent, "remote", "add", "origin", "https://github.com/rowan-hale/centered.git")
+    (copy / "manifest.json").write_text('{"version": 1, "skills": []}', encoding="utf-8")
+    (copy / "settings.md").write_text("full_name:\nsystem_name: Centered\n", encoding="utf-8")
+    for who, name, called in (("priya-raman", "Priya Raman", "Bo"), ("tomas-hale", "Tomás O'Hale", "Tom"),
+                              ("upstairs", "The one from upstairs", "")):
+        (copy / "records" / "personhood" / "people" / f"{who}.md").write_text(
+            f"---\nname: {name}\nalso_called: [{called}]\n---\n\n# {name}\n", encoding="utf-8")
+    priya = {"person": "personhood/people/priya-raman"}
+    (details / "other-names.jsonl").write_text(
+        json.dumps({**priya, "name": "Priya R. Menon", "kind": "professional"}) + "\n", encoding="utf-8")
+    (details / "contact-information.jsonl").write_text(
+        json.dumps({**priya, "kind": "address", "value": "Flat 2, 12 Harbour Lane, Leeds LS1 4OK"}) + "\n", encoding="utf-8")
+    (pref / "SKILL.md").write_text(
+        "---\nname: plain-text-records-user-pref\n---\n\n- Greet me in French, and only then.\n", encoding="utf-8")
+    tried = (  # what is written, what must come out of it, and what is to be read in it
+        ("centered: the list from Centered sorts wrong", [], []),
+        ("A menon, tomas and Tom O\u2019Hale", ["menon", "tomas", "Tom", "O\u2019Hale"], []),
+        ("Bo and flat 2 say little, and bo less", [], ["Bo"]),
+        ("At 12 Harbour\nLane, 12 harbour ln or LS14OK", ["12 Harbour Lane", "12 harbour ln", "LS14OK"], []),
+        ("020.7946.0958, 07700.900.123, (01632) 960264", ["020.7946.0958", "07700.900.123", "(01632) 960264"], []),
+        ("From 9.00-17.00, in 2019-2024, version 10.0.19045", [], []),
+        ("31.12.1986, 31-12-86, 1986-12-31 10:30, 5 May", [], ["31.12.1986", "31-12-86", "1986-12-31", "5 May"]),
+        ('It is told "Greet me in\nFrench, and only then." each time', [], ["Greet me in French, and only then."]),
+    )
+    (copy / "item.md").write_text("---\nname: An idea\n---\n" + "".join(f"{text}\n" for text, _, _ in tried), encoding="utf-8")
+    done = subprocess.run([sys.executable, str(PRIVATE), "--public", "--copy", str(copy), str(copy / "item.md")],
+                          capture_output=True, text=True)
+    said, line = json.loads(done.stdout or "{}"), 4
+    for text, *should in tried:
+        lines = range(line, line + text.count("\n") + 1)
+        made = [[entry["text"] for entry in said.get(part, []) if entry["line"] in lines] for part in ("found", "look")]
+        if made != should:
+            fault(f"the check before sending made {made} of {text!r}, and it should be {should}")
+        line = lines[-1] + 1
+
+
 def records_stay_out(base: Path) -> None:
     """What a person writes in a repository of its own is saved and sent, and
     nothing from their records goes with it. No other place is taken for it."""
@@ -1163,6 +1231,7 @@ def main() -> int:
         guard(made)
         commit_check(Path(base))
         names_stay_in(Path(base))
+        everything_kept_is_known(Path(base))
         records_stay_out(Path(base))
     for text in faults:
         print(f"::error::{text}" if args.github else text)

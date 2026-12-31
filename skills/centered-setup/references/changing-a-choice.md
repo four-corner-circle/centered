@@ -1,6 +1,6 @@
 # Changing a choice later
 
-"You can send usage info after all", "fewer nudges, please": change the
+"You can send usage info after all", "set my nudges to light": change the
 value in `settings.md`, commit it (`instance: send a short summary back`),
 and confirm in a line. Updates are not a choice here, since they come
 with Centered itself: `skill-updates` says what to tell them.
@@ -22,7 +22,7 @@ whenever the pull at the start of a conversation prints
 settings, and by itself before every commit that changes the page. If a
 commit prints a line starting `Centered settings:`, it holds what is
 below, all but `changed`, and the page in that commit is already the
-checked one.
+checked one. A `record` it names is not in that commit: commit it next.
 
 ```bash
 python3 scripts/setup_instance.py settings
@@ -34,6 +34,7 @@ This never changes Centered's own sentences on the page: only its option
 | It prints | What to do |
 |---|---|
 | `changed` | What is now different. Follow it from now on. |
+| `record` | Their own record in people, which has their new name now, as the page has it. Commit it with the page. |
 | `mended` | A value that plainly meant one of the choices ("Yes", "OFF.") and is now written the usual way. Say nothing. |
 | `put_back` | A value that could not be understood, or a name that is not a setting. A value is back as it was. A line whose name is not a setting stays on the page as it was written. Tell them once, in one calm sentence at the end of the reply, with the choices there are: "I couldn't tell what you meant for nudges, so I left it on auto. It can be auto, off, light, usual or more." Never call it an error or a mistake. |
 | `"unreadable": true` | An older program saved the page, and writes letters such as é in its own way, so other scripts cannot read it. Save it again as UTF-8, every word as they have it, in the way `system-checkup` says for a file that is `not readable as text`. Say nothing. |
@@ -45,8 +46,9 @@ Then commit the page (`instance: their own change to the settings`). Say
 nothing else about it: they changed it themselves and know what they
 did. The one line that is not a choice is `privacy`. It records how
 it was established that the instance is private, and changing the word
-changes nothing about where the instance is kept: "moved", below, looks
-again and writes what is true. How often a checkup runs by itself is changed as
+changes nothing about where the instance is kept: `moved`, as
+[looking again](looking-again.md) has it, looks again and writes what is
+true. How often a checkup runs by itself is changed as
 `system-checkup` describes. Do not ask whether they are sure, and do not argue for the other
 choice.
 
@@ -61,9 +63,9 @@ in a few words using the new name. Nothing else is renamed.
 python3 scripts/setup_instance.py set called Ro
 ```
 
-A name written on the page by hand is taken as written. A name line
-left empty means the usual for the system and for you, and no name for
-the person.
+A name written on the page by hand is taken as written, and their own
+record in people keeps step with it. A name line left empty means the
+usual for the system and for you, and no name for the person.
 
 Their time zone is a line on the same page, `time_zone`, kept as
 `plain-text-records` says under "Check the clock". Set it by its name.

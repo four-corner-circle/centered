@@ -252,7 +252,7 @@ See https://centered.fourcornercircle.com/docs/usage-report.html for an
 example.
 
 - on: a summary goes once a month
-- off: nothing leaves
+- off: no summary goes
 
 telemetry: off
 ```

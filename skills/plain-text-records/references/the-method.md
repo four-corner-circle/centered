@@ -206,7 +206,8 @@ with them, so:
 - **Discover, never interview.** Learn their words and habits as they
   come up.
 - **Settled stays settled.** What is decided is reported as decided, and
-  not asked again unless they reopen it.
+  not asked again unless they reopen it. A no to something you offered is
+  an answer for now: the offer may come back, gently, as `nudges` says.
 - **Kaizen.** Small changes for the better, a little at a time. Never a
   big setup.
 - **Their words win,** over the method's words too.

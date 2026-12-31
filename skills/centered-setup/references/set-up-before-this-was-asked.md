@@ -9,11 +9,17 @@ they accept.
 
 - **"I agree", or a yes that is plainly about this:** run `setup_instance.py accept` and commit (`instance: note that the
   terms were accepted`). Say nothing more.
-- **No:** say that you will keep nothing new, and stop writing records.
-  Their instance is theirs and stays as it is. Do not ask again unless they
-  bring it up.
+- **No:** do what step 4 of
+  [the page on the changed terms](moves/0.47.0.md) says for a no, so that
+  every later conversation knows. Where the line it puts in their
+  preference is there, do not ask again unless they bring it up.
 - **No answer:** carry on as before, and ask once more in a later
-  conversation, and then not again.
+  conversation, and then not again. So that each conversation knows,
+  commit that you asked, with nothing in it (`git commit --allow-empty`,
+  `instance: note that they were asked about the terms`), and count that
+  line in `git log` before you ask: where it is there twice, do not ask.
+  Where the history is not all here, bring it in first
+  (`git fetch --unshallow`).
 
 A scheduled run never asks and never accepts.
 

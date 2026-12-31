@@ -17,10 +17,13 @@
 Run from anywhere inside the instance. Each FILE is searched for:
 
     person       the names of the people in the records, where a name is
-                 more than one word
+                 more than one word: the one on each person's record, and
+                 the other names people-details keeps, such as a birth name.
     name-word    one word of a name: a first name, a surname or a nickname
                  of someone in the records, or of the person themself,
-                 of three letters or more
+                 of three letters or more. The words that join a name
+                 together, as in "Sam from the garden club", are not looked
+                 for by themselves.
     name-chosen-at-setup
                  one of the four names kept in settings.md: the person's
                  full name, what they are called, and what they call
@@ -31,13 +34,21 @@ Run from anywhere inside the instance. Each FILE is searched for:
                  not searched for.
     word         the person's own words, from records/personhood/words.jsonl
     record       the names of recorded things: tasks, plants, threads and so on
+    address      a postal address people-details keeps, the person's own among
+                 them: all of it, the house with its street, written out
+                 (Lane) or short (Ln), the postcode, or another part of it
+                 with a number in it, however the words are parted
     copy         what identifies this instance: the git user name and email, and
-                 the owner and name of its remote
+                 the owner and name of its remote. The word "centered" by
+                 itself, the usual name of a repository and of the system, is
+                 never searched for.
     email        anything shaped like an email address
     link         anything shaped like a web address
-    number       a run of seven or more digits, spaces and dashes allowed:
-                 phone, account and identity numbers. A date written
-                 2026-03-09 is not one.
+    number       a run of seven or more digits, with a space, a dash or a
+                 dot between any two, or brackets round the first of them:
+                 phone, account and identity numbers. A date in figures is
+                 not one, nor are years such as 2019-2024, a time, and
+                 nearly every decimal and version.
 
 A program knows the words and cannot read them. "Summer" is a name in one
 sentence and a season in the next, and the capital letter proves nothing:
@@ -53,10 +64,10 @@ frontmatter, which is never posted:
 Those words are then listed under "look" with the kind "in-context", for
 the person to see with the text, and no longer under "found". Only a
 name-word or a record's name can be passed this way. A whole name, the
-person's own words, an email address, a link, a number and what
-identifies the instance never can. Nor can a name chosen at setup, also when
-it is one ordinary word: its entry has a "note" that says so, and it is
-always written round.
+person's own words, a postal address, an email address, a link, a number
+and what identifies the instance never can. Nor can a name chosen at
+setup, also when it is one ordinary word: its entry has a "note" that
+says so, and it is always written round.
 
 With --public, for text that is to be posted where anyone can read it,
 such as an issue for Centered, the check is stricter. A file's frontmatter
@@ -69,10 +80,15 @@ the text goes:
     relation     a word for how people are related, or what someone is to
                  someone: sister, partner, carer, manager, therapist
     age          an age
-    date         a date other than today's
+    date         a date other than today's, in figures or with the name of the
+                 month
     count        a count of records, such as "11 of 39"
+    short-name   a name of two letters of someone in the records, such as
+                 "Jo", where it has a capital letter: many are ordinary
+                 words as well
     quoted       text in quotation marks that is also in the records or in
-                 the person's own standing instructions
+                 the person's preferences, where their standing
+                 instructions are kept
     own-skill    the name of a skill of the person's own
     sensitive    a health, money, school or identity word
     platform     the name of an assistant or its maker, a platform named in
@@ -81,7 +97,9 @@ the text goes:
     in-context   a name-word or a record's name that the file says was read
                  in every place and is not about the person or the thing
 
-Matching ignores case and looks for whole words.
+Matching looks for whole words, on one line or over the end of it. It goes
+by the letters: small or capital (but for a short-name), with their accents
+or without, and with any kind of apostrophe.
 
 Prints one JSON object: the files checked and a "found" list, each entry
 with file, line, kind and the text that matched; with --public, a note as
@@ -103,17 +121,58 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import bisect
 import datetime
+import functools
 import json
 import re
 import subprocess
 import sys
+import unicodedata
 import zoneinfo
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 LINK = re.compile(r"\b(?:https?://|www\.)[^\s<>()\"']+", re.IGNORECASE)
-NUMBER = re.compile(r"(?<![\w.])\+?\d(?:[ -]?\d){6,}(?!\w|\.\d)")
+# One space or one dash: the thin ones, the long ones and those that hold a line together as well.
+GAP, DASH = "[ \u00a0\u2009\u202f\u2010-\u2013-]", "[\u2010-\u2013-]"
+DD, MM, YYYY = r"(?:0?[1-9]|[12]\d|3[01])", r"(?:0?[1-9]|1[0-2])", r"(?:19|20)\d\d"
+# A day in figures: 31.12.2026, 12/31/2026, 2026-12-31 and so on, and 20261231.
+DAY = "(?:" + "|".join(rf"{DD}{dot}{DD}{dot}{YYYY}|{YYYY}{dot}{MM}{dot}{DD}" for dot in (r"\.", "-", "/")) + ")"
+RUN_ON_DAY = rf"{YYYY}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])"
+# What has as many digits as a phone number and is none: a day or a span of days, years as in 2019-2024, and two amounts
+# with a long dash between them.
+NO_NUMBER = re.compile(
+    rf"(?<![\w.+])(?<!\d{DASH})(?:{DAY}(?:{DASH}{DAY})?(?!\.?\d|-\d{{5}})"
+    rf"|(?<!\d )(?:{RUN_ON_DAY}(?!\w|-\d| \d{{3,5}}(?!\d))"
+    rf"|{YYYY}(?:{GAP}{YYYY})+(?!{GAP}?\d)|\d{{1,5}}[\u2012\u2013]\d{{1,5}}(?!{GAP}?\d)))")
+# Seven digits or more, as phone, account and identity numbers are written. With dots, only as those have them, so that
+# a time and nearly every decimal and version pass.
+LONG_NUMBER = re.compile(
+    r"(?:(?<![\w.])|(?<=[^\W\d_]\.))(?:"  # at the start of a word, or after "Tel."
+    r"\d\d\.\d\d\.\d\d-\d{3}\.\d\d"  # some identity numbers, which begin as a day does
+    r"|[A-Z]{2}\d\d(?=[A-Z\d]*\d{7})[A-Z\d]{11,30}"  # an account number in one piece, with its letters
+    rf"|(?:\(\+?\d{{2,6}}\)|0\d{{2,5}} ?/ ?)(?:(?:{GAP}|\.)?\d){{5,}}"  # (01632) 960264, 01632/960264
+    rf"|\+?\d(?:{GAP}?\d){{6,}}"  # 020 7946 0958
+    r"|(?<!\d:)(?=\+?(?:\.?\d){7})(?:"  # and with dots, but not the seconds of a time:
+    r"\+?\d{1,5}(?:\.\d{2,8}){2,}(?:-\d{1,6})?"  # 020.7946.0958
+    r"|(?:\+|0)\d{1,5}(?:\.\d{1,12})+"  # 07700.900123, and any number of dots after a + or a 0
+    r"|\d{3,4}\.\d{4}|\d{3}\.\d{7})"  # 555.0142
+    r")(?!(?!x\d)\w|\.\d)")  # to the end of a word, or to an extension such as x12
+
+
+class Numbers:
+    """The long numbers in a text, asked for as a pattern is: the check on what arrives at Centered goes by them too."""
+
+    def finditer(self, text: str) -> Iterator[re.Match]:
+        return LONG_NUMBER.finditer(NO_NUMBER.sub(lambda match: "_" * len(match.group(0)), text))
+
+    def findall(self, text: str) -> list[str]:
+        return [match.group(0) for match in self.finditer(text)]
+
+
+NUMBER = Numbers()
 CENTERED = re.compile(r"^https://github\.com/four-corner-circle/centered(?:[/#?][^\s]*)?$", re.IGNORECASE)
 LICENSE = "https://mozilla.org/MPL/2.0/"  # as it is in the notice at the top of every script; no other address there
 RELATIONS = ("mother mum mom father dad parent parents sister brother sibling wife husband spouse partner girlfriend "
@@ -126,17 +185,19 @@ SENSITIVE = ("diagnosis diagnosed medication prescription dose therapy surgery o
              "salary wage debt loan mortgage overdraft bankrupt bankruptcy benefits tax "
              "grade grades transcript expelled suspended passport licence license visa immigration").split()
 PLATFORMS = ("claude anthropic chatgpt openai gemini copilot cursor codex llama mistral grok siri alexa").split()
+MONTHS = ("(?i:january|february|april|june|july|august|september|october|november|december|"
+          "jan|feb|apr|jun|jul|aug|sept?|oct|nov|dec)|March|Mar|May")  # "may" and "march" are words as well
 LOOK = [
     ("relation", re.compile(r"(?<!\w)(?:" + "|".join(RELATIONS) + r")(?:'s)?(?!\w)", re.IGNORECASE)),
     ("age", re.compile(r"\b\d{1,3}[- ]years?[- ]old\b|\baged? \d{1,3}\b|\bturn(?:s|ed|ing)? \d{1,3}\b", re.IGNORECASE)),
-    ("date", re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}(?:st|nd|rd|th)? (?:of )?(?:January|February|March|April|June|July|"
-                        r"August|September|October|November|December)\b|\b(?:January|February|March|April|June|July|August|"
-                        r"September|October|November|December) \d{1,2}(?:st|nd|rd|th)?\b")),
+    ("date", re.compile(rf"(?<!\w)(?<!\d\.)(?:{DAY}|{RUN_ON_DAY}|\d\d([.-])\d\d\1\d\d|\d\d?/\d\d?/\d\d)(?!\w|\.\d)"
+                        rf"|\b\d{{1,2}}(?:st|nd|rd|th)?[ -](?:of )?(?:{MONTHS})\b"
+                        rf"|\b(?:{MONTHS})\.?[ -]\d{{1,2}}(?:st|nd|rd|th)?\b")),
     ("count", re.compile(r"\b\d+ (?:of|out of) \d+\b", re.IGNORECASE)),
     ("sensitive", re.compile(r"(?<!\w)(?:" + "|".join(SENSITIVE) + r")(?!\w)", re.IGNORECASE)),
     ("platform", re.compile(r"(?<!\w)(?:" + "|".join(PLATFORMS) + r")(?!\w)|generated (?:by|with)|co-authored-by", re.IGNORECASE)),
 ]
-QUOTED = re.compile(r"[\"\u201c]([^\"\u201c\u201d]{12,})[\"\u201d]")
+QUOTED = re.compile(r"(?<=[\"\u201c])[^\"\u201c\u201d]{12,400}(?=[\"\u201d])")
 REMOTE = re.compile(r"[:/]([^/:\s]+)/([^/\s]+?)(?:\.git)?/?$")
 
 
@@ -166,6 +227,33 @@ def read_page(page: Path) -> str:
     return "\n".join(map(text_of, page.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")))
 
 
+def read_whole(page: Path) -> str:
+    """A page as text, with each accent on its letter: some programs write the two apart."""
+    return unicodedata.normalize("NFC", read_page(page))
+
+
+# Signs that are typed one way here and another way there, and are read as one.
+ALIKE = {**dict.fromkeys("\u00a0\u2009\u202f", " "), **dict.fromkeys("\u2010\u2011\u2012\u2013\u2014", "-"),
+         **dict.fromkeys("\u2018\u2019\u02bc\u00b4`", "'"), "\u00f8": "o", "\u0142": "l", "\u0111": "d", "\u0131": "i",
+         "\u03c2": "\u03c3"}
+
+
+@functools.cache
+def bare_sign(sign: str) -> str:
+    parts = unicodedata.normalize("NFD", sign)
+    if len(parts) > 1 and unicodedata.combining(parts[1]) and sign < "\u2000":  # an accent, and no letter of its own
+        sign = parts[0]
+    sign = sign.lower()[0]
+    return ALIKE.get(sign, sign)
+
+
+def bare(text: str) -> str:
+    """The text as names are looked for in it: in small letters without their accents, and with one kind of space,
+    dash and apostrophe, so that Tomás is found as tomas, and O’Hale as O'Hale. Each sign stays one sign, so a place
+    in the one is the same place in the other."""
+    return "".join(map(bare_sign, unicodedata.normalize("NFC", text)))
+
+
 def frontmatter(text: str) -> dict[str, str]:
     """The top-level fields of a record's frontmatter, as written."""
     if not text.startswith("---\n"):
@@ -193,9 +281,95 @@ def listed(value: str) -> list[str]:
     return [plain(value)] if plain(value) else []
 
 
+def kept_lines(page: Path) -> list[dict]:
+    """The lines of a table or a log that read as one entry each."""
+    found = []
+    for line in read_whole(page).split("\n") if page.is_file() else []:
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(entry, dict):
+            found.append(entry)
+    return found
+
+
+def names_on_record(copy: Path) -> list[str]:
+    """The name and the nicknames on each person's record, and the other names people-details keeps of them."""
+    names = []
+    for path in sorted((copy / "records" / "personhood" / "people").glob("*.md")):
+        fields = frontmatter(read_whole(path))
+        names += listed(fields.get("name", "")) + listed(fields.get("also_called", ""))
+    kept = kept_lines(copy / "records" / "interests" / "people-details" / "other-names.jsonl")
+    return names + [entry["name"].strip() for entry in kept if isinstance(entry.get("name"), str)]
+
+
+# Words that join a name together, as in "Sam from the garden club" or in a surname with "van der", and are nobody's name.
+JOINING = set("the The and for from with van der den von del los las bin ten".split())
+
+
+def name_words(name: str) -> list[str]:
+    """Each word of a name that is looked for by itself: Rob too, in 'Robert "Rob" Hale' and in "Hale, Rob"."""
+    words = [part.strip(".,;:()[]\"'\u201c\u201d\u2018\u2019") for part in re.split(r"[\s/-]+", name)]
+    return [word for word in words if word and (len(words) == 1 or word not in JOINING)]
+
+
+def short_names(copy: Path) -> set[str]:
+    """Each name of two letters on record, or word of a name, such as Jo. Many are ordinary words as well, so one is
+    listed to be read, and only where it has a capital letter."""
+    found = set()
+    for words in map(name_words, names_on_record(copy)):
+        found |= {bare(word) for word in words
+                  if len(word) == 2 and word[0].isalpha() and (len(words) == 1 or not word[0].islower())}
+    return found
+
+
+# How a street is written out, and how it is written short.
+STREETS = dict(street="st", road="rd", avenue="ave", lane="ln", drive="dr", close="cl", court="ct", place="pl",
+               square="sq", crescent="cres", terrace="ter", gardens="gdns", grove="grv", boulevard="blvd", way="wy",
+               highway="hwy")
+STREETS.update({short: long for long, short in STREETS.items()})
+HOUSE = re.compile(rf"\b\d+[a-z]?,? (?:[^\W\d_][\w'.-]* ){{1,3}}?(?:{'|'.join(STREETS)})\b", re.IGNORECASE)
+# A postcode that is a few houses, or one, as the United Kingdom, Canada, Ireland and the Netherlands have them.
+POSTCODE = re.compile(r"\b(?i:[a-z]{1,2}\d[a-z\d]? ?\d[a-z]{2}|[a-z]\d[a-z] ?\d[a-z]\d"
+                      r"|[a-z]\d[\dw] ?(?=[a-z]*\d)[a-z\d]{4})\b|\b\d{4} ?[A-Z]{2}\b")
+# Which flat or floor it is gives no place away by itself, and is left out as often as not. An address is taken apart
+# there, as at a comma.
+WITHIN = "flat apartment apt unit suite room floor level block house".split()
+APART = re.compile(rf"[,;\n]|#\s*\w+|\b(?:{'|'.join(WITHIN)})\b\.?\s*(?:\d+[a-z]?|[a-z])(?!\w)", re.IGNORECASE)
+
+
+def addresses(copy: Path) -> list[str]:
+    """Each postal address people-details keeps, and what gives the place away by itself: the house with its street,
+    the postcode, and any other part with a number in it."""
+    found = []
+    for entry in kept_lines(copy / "records" / "interests" / "people-details" / "contact-information.jsonl"):
+        value = entry.get("value")
+        if entry.get("kind") != "address" or not isinstance(value, str):
+            continue
+        if re.search(r"\d", value) or len(value.split()) > 2:
+            found.append(value)
+        found += HOUSE.findall(value) + POSTCODE.findall(value)
+        parts = [part.strip() for part in APART.split(value) if part.strip()]
+        if len(parts) > 2 and not re.search(r"\d", parts[0]):
+            found.append(" ".join(parts[:2]))  # a house that has a name, with its street
+        for at, part in enumerate(parts):
+            words = {word for word in re.findall(r"[^\W\d_]+", part.lower()) if len(word) > 1}
+            if not re.search(r"\d", part):
+                continue
+            if words - {*WITHIN, "st", "nd", "rd", "th", "no", "nr"}:
+                found.append(part)
+            else:  # a number by itself, which goes with the street before it or after it
+                found += [" ".join(pair) for pair in (parts[at - 1:at + 1], parts[at:at + 2]) if len(pair) == 2]
+    return found
+
+
 def git(copy: Path, *args: str) -> str:
     done = subprocess.run(["git", *args], cwd=copy, capture_output=True, text=True)
     return done.stdout.strip() if done.returncode == 0 else ""
+
+
+USUAL = "centered"  # what a repository and the system are called unless the person says otherwise: nobody's own
 
 
 def private_terms(copy: Path) -> dict[str, str]:
@@ -204,45 +378,37 @@ def private_terms(copy: Path) -> dict[str, str]:
     terms: dict[str, str] = {}
 
     def add(term: str, kind: str) -> None:
-        term = term.strip()
-        if len(term) >= 3:
-            terms.setdefault(term.lower(), kind)
+        term = bare(term.strip())
+        if len(term) >= 3 and term != USUAL:
+            terms.setdefault(term, kind)
 
     records = copy / "records"
-    for path in sorted((records / "personhood" / "people").glob("*.md")):
-        fields = frontmatter(read_page(path))
-        names = listed(fields.get("name", "")) + listed(fields.get("also_called", ""))
-        for name in names:
-            add(name, "person" if len(name.split()) > 1 else "name-word")
-            for part in re.split(r"[\s-]+", name):
-                add(part, "name-word")
-
-    words = records / "personhood" / "words.jsonl"
-    if words.is_file():
-        for line in read_page(words).split("\n"):
-            try:
-                entry = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if isinstance(entry, dict) and isinstance(entry.get("word"), str):
-                add(entry["word"], "word")
+    for name in names_on_record(copy):
+        add(name, "person" if len(name.split()) > 1 else "name-word")
+        for part in name_words(name):
+            add(part, "name-word")
+    for entry in kept_lines(records / "personhood" / "words.jsonl"):
+        if isinstance(entry.get("word"), str):
+            add(entry["word"], "word")
+    for each in addresses(copy):
+        add(each, "address")
 
     for path in sorted(records.rglob("*.md")) if records.is_dir() else []:
         if path.name == "README.md":
             continue
-        fields = frontmatter(read_page(path))
+        fields = frontmatter(read_whole(path))
         add(plain(fields.get("name", "")), "record")
 
     page = copy / "settings.md"
     if page.is_file():
-        for key, value in re.findall(r"^([a-z_]+):[ \t]*(.+)$", read_page(page), re.M):
-            usual = {"system_name": "centered", "assistant_name": "ef"}.get(key)
+        for key, value in re.findall(r"^([a-z_]+):[ \t]*(.+)$", read_whole(page), re.M):
+            usual = {"system_name": USUAL, "assistant_name": "ef"}.get(key)
             if key in ("full_name", "called", "system_name", "assistant_name") and value.strip().lower() != usual:
                 if value.strip():  # whatever its length, and before any other kind
-                    terms[value.strip().lower()] = CHOSEN
+                    terms[bare(value.strip())] = CHOSEN
                 if key in ("full_name", "called"):
-                    for part in re.split(r"[\s-]+", value):
-                        add(part.strip("."), "name-word")
+                    for part in name_words(value):
+                        add(part, "name-word")
     add(git(copy, "config", "user.name"), "copy")
     add(git(copy, "config", "user.email"), "copy")
     for url in git(copy, "remote", "-v").split():
@@ -269,18 +435,29 @@ def public_lines(text: str) -> list[tuple[int, str]]:
     return kept
 
 
+def laid_out(path: Path, public: bool) -> tuple[str, Callable[[int], int]]:
+    """What is searched of a file, and which line a place in it is on. The lines are read together, since a name, a
+    quotation or a date may be broken over the end of one."""
+    text = read_whole(path)
+    lines = public_lines(text) if public else list(enumerate(text.splitlines(), start=1))
+    begins = [0]
+    for _, line in lines:
+        begins.append(begins[-1] + len(line) + 1)
+    return "\n".join(line for _, line in lines), lambda place: lines[bisect.bisect_right(begins, place) - 1][0]
+
+
 def kept_text(copy: Path) -> str:
     """What the person has said and kept, for finding quoted text."""
     parts = []
-    own = copy / "AGENTS-user.md"
-    if own.is_file():
-        parts.append(read_page(own))
+    for own in [copy / "AGENTS-user.md", *sorted((copy / "skills").glob("*-user-pref/SKILL.md"))]:
+        if own.is_file():
+            parts.append(read_whole(own))
     records = copy / "records"
     for path in sorted(records.rglob("*")) if records.is_dir() else []:
         if path.suffix in (".md", ".jsonl") and path.name != "README.md" and path.stat().st_size < 400_000:
-            text = read_page(path)
+            text = read_whole(path)
             parts.append(text)
-    return " ".join(" ".join(parts).lower().split())
+    return " ".join(bare(" ".join(parts)).split())
 
 
 def own_skills(copy: Path) -> list[str]:
@@ -314,97 +491,94 @@ def noted_platforms(copy: Path) -> list[re.Pattern]:
 
 def look_through(path: Path, copy: Path, today: str) -> list[dict]:
     """Things that are not certainly private, for someone to read before the text is posted."""
-    look = []
+    text, line_at = laid_out(path, True)
+    line, small = text.replace("\n", " "), bare(text).replace("\n", " ")
+    look: dict[tuple[int, str, str], tuple[int, dict]] = {}  # each thing once for a line
     kept = kept_text(copy)
-    named = noted_platforms(copy)
+
+    def note(kind: str, match: re.Match) -> None:
+        at, text = line_at(match.start()), " ".join(line[match.start():match.end()].split())
+        if not (kind == "date" and text == today):
+            entry = {"file": str(path), "line": at, "kind": kind, "text": text}
+            look.setdefault((at, kind, text.lower()), (match.start(), entry))
+
+    for kind, pattern in LOOK:
+        for match in pattern.finditer(line):
+            note(kind, match)
+    said: list[tuple[int, int]] = []  # a whole name is noted once, not again for its first word
+    for pattern in noted_platforms(copy):
+        for match in pattern.finditer(line):
+            if not any(start <= match.start() and match.end() <= end for start, end in said):
+                said.append(match.span())
+                note("platform", match)
+    for match in QUOTED.finditer(line):
+        words = " ".join(small[match.start():match.end()].split())
+        if len(words) > 11 and words in kept:
+            note("quoted", match)
     own = [re.compile(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", re.IGNORECASE) for name in own_skills(copy)]
-    own.append(re.compile(r"(?<![\w-])[a-z0-9][a-z0-9-]*-user(?:-pref)?(?![\w-])"))
-    for number, line in public_lines(read_page(path)):
-        seen = set()
-
-        def note(kind: str, text: str) -> None:
-            if (kind, text.lower()) not in seen:
-                seen.add((kind, text.lower()))
-                look.append({"file": str(path), "line": number, "kind": kind, "text": text})
-
-        for kind, pattern in LOOK:
-            for match in pattern.finditer(line):
-                if not (kind == "date" and match.group(0) == today):
-                    note(kind, match.group(0))
-        said: list[tuple[int, int]] = []  # a whole name is noted once, not again for its first word
-        for pattern in named:
-            for match in pattern.finditer(line):
-                if not any(start <= match.start() and match.end() <= end for start, end in said):
-                    said.append(match.span())
-                    note("platform", match.group(0))
-        for match in QUOTED.finditer(line):
-            if " ".join(match.group(1).lower().split()) in kept:
-                note("quoted", match.group(1))
-        for pattern in own:
-            for match in pattern.finditer(line):
-                note("own-skill", match.group(0))
-    return look
+    for pattern in [*own, re.compile(r"(?<![\w-])[a-z0-9][a-z0-9-]*-user(?:-pref)?(?![\w-])")]:
+        for match in pattern.finditer(line):
+            note("own-skill", match)
+    for name in short_names(copy):
+        for match in places(name, "short-name", small):
+            if not line[match.start()].islower():
+                note("short-name", match)
+    return [entry for _, entry in sorted(look.values(), key=lambda item: item[0])]
 
 
 IN_CONTEXT = ("name-word", "record")  # the kinds a writer may pass after reading each place
 CHOSEN = "name-chosen-at-setup"
 WRITE_ROUND = "This is one of the names chosen at setup. It can never be passed: write round it."
-ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+# What may stand between two words of what is on record, where that is not just a space or the end of a line.
+BETWEEN = {CHOSEN: r"[\s-]+", "address": r"[\s,;.-]*"}
 
 
-def as_written(term: str, kind: str) -> re.Pattern:
-    """A term as a pattern for whole words in any letter case. The words of
-    a name chosen at setup may be parted by spaces, a hyphen or the end of
-    a line, so that "My Harbor" is found as "my-harbor" too."""
-    words = [word for word in re.split(r"[\s-]+", term) if word] if kind == CHOSEN else []
-    return re.compile(r"(?<!\w)" + (r"[\s-]+".join(map(re.escape, words)) if words else re.escape(term)) + r"(?!\w)",
-                      re.IGNORECASE)
+def places(term: str, kind: str, small: str) -> list[re.Match]:
+    """Where a term stands in a text, both as bare() has them. Its words stand one after the other, as whole words: no
+    letter comes before the first or after the last. But where a script runs words together, as those of Hebrew,
+    Arabic, Thai, Chinese, Japanese and Korean do, one may. A street may be written out or short."""
+    between, either = BETWEEN.get(kind, r"\s+"), STREETS if kind == "address" else {}
+    words = [term] if kind == "copy" else [word for word in re.split(between.replace("*", "+"), term) if word]
+    # Most of what is on record is nowhere in a text, and that is quickly seen.
+    if not words or not all(word in small or either.get(word, word) in small for word in words):
+        return []
+    said = between.join(f"(?:{word}|{either[word]})" if word in either else re.escape(word) for word in words)
+    return list(re.finditer((r"(?<!\w)" if words[0][0] < "\u0590" else "") + said
+                            + (r"(?!\w)" if words[-1][-1] < "\u0590" else ""), small))
 
 
 def check(path: Path, terms: dict[str, str], public: bool = False) -> tuple[list[dict], list[dict]]:
     """What must come out, and what the file's writer has read in context and passed."""
-    found, passed = [], []
-    patterns = [(as_written(term, kind), kind) for term, kind in sorted(terms.items(), key=lambda item: -len(item[0]))]
-    text = read_page(path)
-    read = {" ".join(word.lower().split()) for word in listed(frontmatter(text).get("read_in_context", ""))}
-    lines = public_lines(text) if public else list(enumerate(text.splitlines(), start=1))
-    for number, line in lines:
-        taken: list[tuple[int, int]] = []
+    text, line_at = laid_out(path, public)
+    small = bare(text)
+    read = {" ".join(bare(word).split()) for word in listed(frontmatter(read_whole(path)).get("read_in_context", ""))}
+    taken: list[tuple[int, int]] = []
+    found: list[tuple[int, dict]] = []
+    passed: list[tuple[int, dict]] = []
 
-        def note(match: re.Match, kind: str) -> None:
-            span = match.span()
-            if any(span[0] < end and start < span[1] for start, end in taken):
-                return
-            taken.append(span)
-            address = match.group(0).rstrip(".,)")
-            if public and kind == "link" and (CENTERED.match(address) or address == LICENSE):
-                return
-            if public and kind in IN_CONTEXT and " ".join(match.group(0).lower().split()) in read:
-                passed.append({"file": str(path), "line": number, "kind": "in-context", "text": match.group(0)})
-            else:
-                found.append({"file": str(path), "line": number, "kind": kind, "text": match.group(0),
-                              **({"note": WRITE_ROUND} if public and kind == CHOSEN else {})})
+    def note(match: re.Match, kind: str) -> None:
+        start, end = match.span()
+        if any(start < until and since < end for since, until in taken):
+            return
+        taken.append((start, end))
+        address = text[start:end].rstrip(".,)")
+        if public and kind == "link" and (CENTERED.match(address) or address == LICENSE):
+            return
+        entry = {"file": str(path), "line": line_at(start), "kind": kind, "text": " ".join(text[start:end].split())}
+        if public and kind in IN_CONTEXT and " ".join(small[start:end].split()) in read:
+            passed.append((start, {**entry, "kind": "in-context"}))
+        else:
+            found.append((start, {**entry, **({"note": WRITE_ROUND} if public and kind == CHOSEN else {})}))
 
-        for pattern, kind in ((EMAIL, "email"), (LINK, "link")):
-            for match in pattern.finditer(line):
-                note(match, kind)
-        for pattern, kind in patterns:
-            for match in pattern.finditer(line):
-                note(match, kind)
-        for match in NUMBER.finditer(line):
-            if not ISO_DATE.fullmatch(match.group(0)):
-                note(match, "number")
-    # A name chosen at setup that is broken over the end of a line: the lines are read together as well.
-    whole, begins, at = "\n".join(line for _, line in lines), [], 0
-    for number, line in lines:
-        begins.append((at, number))
-        at += len(line) + 1
-    for pattern, kind in patterns:
-        for match in pattern.finditer(whole) if kind == CHOSEN else ():
-            if "\n" in match.group(0):
-                number = [each for start, each in begins if start <= match.start()][-1]
-                found.append({"file": str(path), "line": number, "kind": kind, "text": " ".join(match.group(0).split()),
-                              **({"note": WRITE_ROUND} if public else {})})
+    for pattern, kind, where in ((EMAIL, "email", small), (LINK, "link", text)):
+        for match in pattern.finditer(where):
+            note(match, kind)
+    for term, kind in sorted(terms.items(), key=lambda item: -len(item[0])):
+        for match in places(term, kind, small):
+            note(match, kind)
+    for match in NUMBER.finditer(text):
+        note(match, "number")
+    found, passed = ([entry for _, entry in sorted(each, key=lambda item: item[0])] for each in (found, passed))
     return found, passed
 
 

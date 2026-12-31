@@ -3,7 +3,7 @@ name: outbox
 description: Notices when something a person says is a fault in a skill or a wish for something Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.1"
+  version: "0.8.0"
   centered-type: core
 ---
 
@@ -30,7 +30,7 @@ hand.
 What is sent goes to Centered's issues, at
 `https://github.com/four-corner-circle/centered/issues`. That page is
 public, and what is posted there carries the name of the person's
-GitHub account. It becomes part of Centered under Centered's licences,
+GitHub account. It may become part of Centered, under Centered's licences,
 with that account's name as the credit; `docs/at-your-own-risk.md` says
 so in full under "What you send to us". It is the only place this skill
 sends anything.
@@ -84,20 +84,22 @@ An `ID` is the file's name without `.md`.
 ## The agreement, asked once
 
 What a person sends may become part of Centered, so they agree to the
-contributor agreement, `docs/contributor-agreement.md`, before the
-first thing is queued. Once, like the terms at set-up. Their answer is
-the line `contributing` in `settings.md`, `on` or `off`, and `drafts`
-and `ready` print it.
+contributor agreement, at
+https://centered.fourcornercircle.com/docs/contributor-agreement.html,
+before the first thing is queued. Once, like the terms at set-up. Their
+answer is the line `contributing` in `settings.md`, `on` or `off`, and
+`drafts` and `ready` print it.
 
 **The first time, it is `false`.** Write the draft and show it, as
 below. With it, say in a few plain sentences what agreeing means:
 
-- it is their own work, or work they have the right to send;
+- it is their own work, and theirs to give;
 - it is given freely, and nobody is paid for it;
 - 4C² may license Centered commercially as well as
   openly, and that can include what they send;
 - it is asked once and covers what they send later, until they take it
-  back. `docs/contributor-agreement.md` has all of it.
+  back. https://centered.fourcornercircle.com/docs/contributor-agreement.html
+  has all of it.
 
 Then ask whether they agree. Once, and with no pressure.
 
@@ -261,8 +263,8 @@ headings. A comment is a few sentences with no headings, and its `on`
 is the `where` of an item sent before that is still open, when
 something has changed since. A change the person made to a published skill, or a whole
 skill of their own, is written as a draft by `skill-updates` and goes
-like the rest. Its title and text are not reworded by hand, because
-Centered reads them to make the pull request.
+like the rest. But for what is personal, its title and text are not
+reworded by hand, because Centered reads them to make the pull request.
 
 Keep the body short, general and invented, as `privacy-guard` says. No
 "what my instance showed", no name of an assistant or platform, no
@@ -275,7 +277,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.7.1
+Skill: outbox 0.8.0
 
 <their full name>, assisted by <your name>
 ```
@@ -312,7 +314,8 @@ say in a sentence that you did. Then wait.
    `back`, reword it, and show them the new text.
 4. **Post each one**, most pressing first, by the first of these ways
    that works here:
-   - **This session can post to Centered's repository.** Create an
+   - **This session can post to Centered's repository under the
+     person's own GitHub account**, never under an app's. Create an
      issue in `four-corner-circle/centered` with the title and body
      from `text ID`, changed in nothing. For a comment, post the body
      on the issue named in `on`.
@@ -343,7 +346,7 @@ say in a sentence that you did. Then wait.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.7.1
+   Skill: outbox 0.8.0
 
    <their full name>, assisted by <your name>
    ```

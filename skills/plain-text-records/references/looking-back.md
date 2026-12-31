@@ -39,6 +39,12 @@ git log --diff-filter=A --date=short --format='%ad %s' -- records/interests/hous
 git log --reverse --date=short --format='--- %ad %s' -p -- records/interests/houseplants/plants/boston-fern.md
 ```
 
+Where the file has been given another name since, these two begin at the
+day of that. `git log --diff-filter=R --name-status --relative` shows the name
+it had before: give the command both names, and it goes back to the
+first day. Do not use `--follow`, which can take one record for another
+much like it.
+
 **When a particular fact appeared or disappeared**
 
 ```bash
@@ -57,7 +63,7 @@ git show "$(git rev-list -1 --before='2026-10-31 23:59' HEAD)":./records/interes
 **What was recorded during a period**
 
 ```bash
-git log --since='2026-11-01' --until='2026-11-30 23:59' --date=short \
+git log --since='2026-11-01 00:00' --until='2026-11-30 23:59' --date=short \
   --format='%ad %s' -- records/
 ```
 

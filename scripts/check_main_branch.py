@@ -161,7 +161,8 @@ A settings page the person changed by hand is checked against the page
 last committed: a privacy line changed by hand is put back, a second one
 written below it as well, a value that cannot be understood is put back
 to the one last committed and not to the usual one, and what was changed
-is named. The same is done by itself before a commit that changes the
+is named. A name changed there is put on the person's own record in people
+too. The same is done by itself before a commit that changes the
 page goes in, in a second working folder of the instance's repository as in
 the first.
 
@@ -3571,6 +3572,28 @@ def settings_by_hand(world: World) -> None:
     expect(len(twice) == 2 and set(twice) == {was},
            f"a second privacy line written by hand, then committed: the page in the commit says {twice}, and "
            f"each line should say {was}")
+
+    # Their name changed by hand is on their own record in people as well, its heading with it: when the settings
+    # action is run, and when the page is committed without it. That commit does not hold the record, and says so.
+    mine = one / "records" / "personhood" / "people" / "rowan-hale.md"
+    page.write_text(page.read_text(encoding="utf-8").rsplit("\nprivacy: ", 1)[0] + "\n", encoding="utf-8")
+    for new, how in (("Rowan Hale-Okafor", "settings"), ("Rowan E. Hale", "commit")):
+        by_hand(full_name=new)
+        if how == "settings":
+            _, said, _ = world.run(SETUP, one, "settings")
+            told = said.get("record")
+            world.git(one, "add", "-A")
+            world.git(one, "commit", "-q", "-m", f"instance: their own change to the settings\n\nSkill: centered-setup\n\n{NAMES}")
+        else:
+            done = subprocess.run(["git", "commit", "-am", f"instance: by hand\n\nSkill: centered-setup\n\n{NAMES}"],
+                                  cwd=one, env=world.env, capture_output=True, text=True)
+            told = "rowan-hale.md" if '"record": "records/personhood/people/rowan-hale.md"' in done.stderr else None
+        held = mine.read_text(encoding="utf-8")
+        waits = world.git(one, "status", "--porcelain", "--untracked-files=all").split()
+        expect(told and f"\nname: {new}\n" in held and f"\n# {new}\n" in held
+               and waits == ([] if how == "settings" else ["M", f"{C}/records/personhood/people/rowan-hale.md"]),
+               f"their name changed by hand to {new}, and then {how}: their own record did not get it, or it was not "
+               f"said: {told!r}, left {waits}, {held[:80]!r}")
 
 
 def no_name_for_git(base: Path) -> None:
