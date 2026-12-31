@@ -437,9 +437,10 @@ A post in
 [Discussions](https://github.com/four-corner-circle/centered/discussions)
 is talk. Nothing is taken from it into 4C² Centered: not its words, and
 not a change made from it. When an idea there is ready, the person who
-had it is asked to open an issue, and the
-[contributor agreement](contributor-agreement.md) applies to that
-issue.
+had it is asked to open an issue. A post is not under the
+[contributor agreement](contributor-agreement.md), and neither is that
+issue: the agreement is about a change, a skill or words that somebody
+offers.
 
 The arrival check does not read Discussions.
 [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`SUPPORT.md`](../SUPPORT.md),

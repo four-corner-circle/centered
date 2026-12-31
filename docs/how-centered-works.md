@@ -282,7 +282,7 @@ One release can take in several offers.
 - [At your own risk](at-your-own-risk.md): what 4C² Centered is not, and
   what a person accepts before setup.
 - [Contributor agreement](contributor-agreement.md): the formal terms for
-  anything sent to 4C² Centered.
+  what somebody offers for 4C² Centered.
 - [Licensing](../LICENSE.md): code under MPL 2.0; instructions and
   documentation under CC BY-NC-SA 4.0, which allows no commercial use
   without permission.

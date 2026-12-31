@@ -13,7 +13,7 @@ been reviewed by a lawyer and will be before 4C² Centered is released.
 instance of 4C² Centered. "Your instance" is your own 4C² Centered: a hidden
 folder, `.centered`, in a private repository of yours, which holds your
 records, your settings and any skills of your own. This version is dated
-31 December 2026.
+1 January 2027.
 
 The short version: **4C² Centered is a tool for keeping track of your
 own life. It is not a doctor, a lawyer, a therapist or a financial
@@ -134,11 +134,29 @@ apply as far as the law there permits.
 
 Nothing is sent from your instance unless you agree to it. If you do choose
 to send something to 4C² Centered, such as a report of a fault, an idea, a
-comment on one, a change to a skill, a new skill or a pull request:
+comment on one, a change to a skill, a new skill or a pull request, this
+holds for each of them:
 
-- **It becomes part of the 4C² Centered project, under 4C² Centered's
-  licences.** Instructions, documentation and other text are licensed
-  under CC BY-NC-SA 4.0, and code under MPL 2.0, as
+- **It is public at once, under your GitHub account's name.** What is
+  posted to the repository can be read by anyone and cannot be reliably
+  taken back.
+- **Usage reports are the one exception to credit.** If you agree to
+  share how 4C² Centered is used, those reports are anonymous: they
+  carry no name or account and nothing that says whose they are, and are
+  not published. Nothing else is sent anonymously. A fault, an idea, a
+  change or a skill always goes under your GitHub account's name.
+- **You confirm that it holds nothing private** about you or anyone else,
+  and nothing you have no right to share.
+- **We may use it, change it, or not use it.** Sending something does
+  not mean it will become part of 4C² Centered.
+
+Some of what you send may be an offer for 4C² Centered: a change, a
+skill, or words of yours for one of its pages or skills. For an offer,
+this holds as well:
+
+- **If it is taken in, it becomes part of 4C² Centered, under
+  4C² Centered's licences.** Instructions, documentation and other text
+  are licensed under CC BY-NC-SA 4.0, and code under MPL 2.0, as
   [`LICENSE.md`](../LICENSE.md) sets out.
 - **Contributions are given freely.** 4C² Centered is built for the good
   of the people who use it, and what you send is a gift to that. As with
@@ -151,29 +169,23 @@ comment on one, a change to a skill, a new skill or a pull request:
   publish, sublicense and sell what you send as part of 4C² Centered or
   anything that comes from it, under these licences or any other terms.
   Contributing does not give you a share in anything 4C² Centered earns.
-- **Only send what you are glad to give on those terms.** Anything you
-  keep to yourself goes on working in your own instance.
 - **You keep your own rights in what you wrote.** Sending it to us does
   not stop you using it yourself.
 - **You are credited through the GitHub repository:** your account's
   name stays on the issue, the pull request or the commit that carries
   what you sent. That record is the attribution.
-- **You confirm it is yours to give**, that it holds nothing private
-  about you or anyone else, and nothing you have no right to share.
-- **It is public.** What is posted to the repository can be read by
-  anyone and cannot be reliably taken back.
-- **Usage reports are the one exception to credit.** If you agree to
-  share how 4C² Centered is used, those reports are anonymous: they
-  carry no name or account and nothing that says whose they are, and are
-  not published. Nothing else is sent anonymously. A fault, an idea, a
-  change or a skill always goes under your GitHub account's name.
-- **We may use it, change it, or not use it.** Sending something does
-  not mean it will become part of 4C² Centered.
+- **Only offer what you are glad to give on those terms.** You confirm
+  it is yours to give. Anything you keep to yourself goes on working in
+  your own instance.
 
-The formal text of this is the
+The formal text for what you offer is the
 [contributor agreement](contributor-agreement.md), which is adapted from
 the Apache Software Foundation's contributor agreement, a widely used
-one.
+one. You agree to it by ticking the box in your pull request, or by
+saying yes in your instance before your assistant sends such a thing. A
+question, a comment, and the report of a fault or an idea are not under
+it, and posting one is not agreeing to it. If you suggest exact words in
+one, we ask you before we take them in.
 
 ## Your instance, and what you build
 
@@ -241,7 +253,8 @@ such as your days on a calendar or a repository for your writing, stays
 there until you remove it. We hold nothing from your instance but
 what you sent us or said may be sent, and
 [the privacy policy](privacy.md#what-we-hold) lists what we hold.
-Anything you sent to the project while using 4C² Centered stays part of it.
+Anything you posted to 4C² Centered stays there, where anyone can read
+it, and what was taken in stays part of it.
 
 ## Trying it first
 
