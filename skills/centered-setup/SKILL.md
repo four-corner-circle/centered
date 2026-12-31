@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.50.0"
+  version: "0.51.0"
   centered-type: core
 ---
 
@@ -32,7 +32,7 @@ You need to read and change files in the folder the person opened. If
 you cannot, change nothing and tell the person that Centered needs an
 assistant that can open their instance. If you can change files but cannot
 run commands, go on: each step says what to do without a shell. The
-hand-over then says, once, that the regular checkup is left out here.
+hand-over then says, once, that you cannot look things over by yourself.
 
 ## 1. Look at where the conversation is
 
@@ -92,7 +92,7 @@ private repository on GitHub instead. No alarm and no pressing: where it
 is kept stays their choice.
 
 > One thing to know: Centered is made and tested with a private
-> repository on GitHub. Keeping your instance only on this computer works,
+> repository on GitHub. Keeping your records only on this computer works,
 > but it isn't something Centered allows for as it changes, so it could
 > stop working at any point. I can put it in a private repository on
 > GitHub whenever you like.
@@ -336,7 +336,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.50.0
+Skill: centered-setup 0.51.0
 
 <their full name>, assisted by <your name>
 ```
@@ -410,8 +410,7 @@ Do not copy the skills anywhere else: a second copy goes stale.
 
 ## 5. Hand over
 
-The script words this as well. When step 4 is done and its commits are
-sent on, run:
+The script words this too. Once the commits of step 4 are sent on, run:
 
 ```bash
 python3 scripts/setup_instance.py hand-over
@@ -421,8 +420,9 @@ Say what it prints under `say`, as it is written, in the language they
 write in: that is all you say about setup being ready. `then` says what
 may follow it.
 
-> You're set up, Rowan: nothing sent back. From here you just talk. Say
-> something like "had lunch with Sam, she's moving in March" and it's
+> You're set up, Rowan: no summary goes back to the people who make
+> Centered. This is My Harbor now, and I'm EF. From here you just talk.
+> Say something like "had lunch with Sam, she's moving in March" and it's
 > kept.
 >
 > Your records are kept in your private repository "my-harbor" on

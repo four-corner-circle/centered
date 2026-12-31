@@ -99,7 +99,8 @@ made up for each kind of place, with a stand-in for what GitHub says of them:
   the rest" among it, and what they said of the first one, that it is
   private or that the instance goes there, is not taken for it;
 - the name for a new one is one that GitHub takes, and never the name of the
-  repository here;
+  repository here, and the person's own record has their name in the same
+  letters;
 - GitHub is asked before the terms, before the first question and once every
   question is settled, and not in between;
 - "ask" writes nothing, nor does "start" while the place is open.
@@ -108,7 +109,11 @@ The settings page. One that an earlier version wrote keeps its sentences: the
 check of the page changes none of them, and knows the line that says how much
 to tell of updates. Only when asked for today's words does the script write
 today's sentences, with every answer as it was, and it lists each line that
-is gone, one of the person's own among them.
+is gone, one of the person's own among them. An answer that someone typed with
+a capital or behind a dash is taken for what it is, and what else stood on the
+line stays, on one of its own. A sentence that only begins like an answer is
+left as it is. A yes to sending something with words behind it is none, and
+none is put back where the person has written something else.
 
 Exit codes: 0 when all is well, 1 when something is not.
 """
@@ -330,25 +335,31 @@ CHOSEN = {
     "kept": "And I've got {kept}.",
     "checkup_daily": "I'll also look things over by myself once a day.",
     "away_here": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your "
-                 "instance only on this computer works, but it isn't something Centered allows for as it changes, so it "
+                 "records only on this computer works, but it isn't something Centered allows for as it changes, so it "
                  "could stop working at any point. I can put it in a private repository on GitHub whenever you like.",
     "repository": "Your records are kept in your private repository \"{repository}\" on GitHub.",
     "next_time": "Next time, start a conversation with it, or tell me its name, and I'll pick up where we left off.",
     **dict.fromkeys(("next_time_folder", "next_time_folder_on_computer"),
                     "Next time, start our conversation in that folder, and I'll pick up where we left off."),
+    "next_time_beside": "Next time, start a conversation with \"{repository}\", or tell me that name, and I'll pick up "
+                        "where we left off.",
+    **dict.fromkeys(("next_time_folder_beside", "next_time_folder_beside_on_computer"),
+                    "Next time, start our conversation in \"{folder}\", and I'll pick up where we left off."),
     **dict.fromkeys(("another_device", "another_device_on_computer"),
                     "If you'd like me on another device too, ask me how first."),
     "updates_with_the_plugin": "Centered's updates come with the plugin, so whether they arrive by themselves is "
                                "set in your app's settings for plugins.",
 }
-CHOSEN_CHOICES = ["nothing sent back"]
+CHOSEN_CHOICES = ["no summary goes back to the people who make Centered",
+                  "a short summary may go back to the people who make Centered"]
 # Lines that say one thing in more than one way: how many of each may be said at once, at least and at most.
 WHERE_KEPT = ("repository", "folder", "folder_on_computer")
-NEXT_TIME = ("next_time", "next_time_folder", "next_time_folder_on_computer")
+NEXT_TIME = ("next_time", "next_time_beside", "next_time_folder", "next_time_folder_beside",
+             "next_time_folder_on_computer", "next_time_folder_beside_on_computer")
 ANOTHER_DEVICE = ("another_device", "another_device_on_computer")
 FAMILIES = {
     ("set_up", "set_up_no_name"): (1, 1),
-    ("names", "names_system", "names_assistant"): (0, 1),
+    ("names", "names_system", "names_assistant", "names_usual"): (1, 1),
     ("samples_gone",): (0, 1),
     ("records_kept",): (0, 1),
     ("just_talk", "just_talk_other_name", "kept"): (1, 1),
@@ -452,7 +463,7 @@ def check_hand_over(page: dict, setup) -> None:
     if CHOSEN["updates_with_the_plugin"] not in updates:
         fault("hand_over: what is said of updates is not what skill-updates has for it")
     if [each["say"] for each in part["choices"] if each["say"] in CHOSEN_CHOICES] != CHOSEN_CHOICES:
-        fault("hand_over: the choices do not hold \"nothing sent back\"")
+        fault("hand_over: the choices do not say whether a summary goes back, and to whom, word for word")
     last = [line for line in lines if line["say"].endswith("?")]
     if [line["name"] for line in last] != ["keep_what_was_said"] or lines[-1] is not last[0]:
         fault("hand_over: one line asks something, and it is the last one said")
@@ -705,14 +716,14 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
     up with the answers given: the page's lines for what is true there."""
     part = page["hand_over"]
     by_name = {line["name"]: line for line in part["lines"]}
-    choices = ["a short summary may go back" if given["telemetry"] == "on" else "nothing sent back"]
+    choices = [CHOSEN_CHOICES[given["telemetry"] == "on"]]
     system, assistant = given.get("system_name", ""), given.get("assistant_name", "")
     fills = {"{called}": given.get("called", ""), "{choices}": ", ".join(choices), "{system_name}": system,
              "{assistant_name}": assistant, "{folder}": made.name}
     opening = ["set_up" if given.get("called") else "set_up_no_name"]
     named = (system.lower() != "centered", assistant.lower() != "ef")
-    opening += {(True, True): ["names"], (True, False): ["names_system"], (False, True): ["names_assistant"]}.get(
-        named, [])
+    opening += {(True, True): ["names"], (True, False): ["names_system"], (False, True): ["names_assistant"],
+                (False, False): ["names_usual"]}[named]
     # A made-up instance is kept in a folder on this machine or nowhere, and a folder never reads as GitHub.
     away = ["away_elsewhere" if git(made, "remote") else "away_here"]
     found = ["folder", "next_time_folder", "another_device"]
@@ -892,7 +903,7 @@ def after_trying(script: Path, tried: Path, page: dict) -> None:
             git(tried, "config", "--local", "--get", "centered.setup.ownrecords")) != ("true", "1"):
         fault(f"{shape}: start did not keep, for the hand-over, that the person was trying and had a record here")
     by_name = {line["name"]: line["say"] for line in part["lines"]}
-    first = " ".join([by_name["set_up"].replace("{called}", "Sam").replace("{choices}", "nothing sent back"),
+    first = " ".join([by_name["set_up"].replace("{called}", "Sam").replace("{choices}", CHOSEN_CHOICES[0]),
                       "This is Harbor now, and I'm Sol!", by_name["samples_gone"], by_name["records_kept"],
                       by_name["just_talk_other_name"]])
     names = ["set_up", "names", "samples_gone", "records_kept", "just_talk_other_name", "away_elsewhere", "folder",
@@ -966,7 +977,7 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
         fault(f"{shape}: start refused a folder that holds other things ({said[:160]})")
         return
     _, step, _ = run(script, folder, "hand-over")
-    if step.get("lines", [])[-4:] != ["folder", "beside", "next_time_folder", "another_device"]:
+    if step.get("lines", [])[-4:] != ["folder", "beside", "next_time_folder_beside", "another_device"]:
         fault(f"{shape}: the hand-over does not say that what was there is as it was: {step.get('lines')}")
     after = holds(folder)
     if any(after.get(shown) != before[shown] for shown in left):
@@ -1110,6 +1121,20 @@ def places(script: Path, base: Path, page: dict, setup) -> None:
             fault(f"a system called {system!r}, from a repository called {here}: the name for a new one is "
                   f"{setup.as_a_repository(system, here)!r}, not {name!r}")
 
+    # The file of the person's own record has their name in the same letters.
+    for name, kept in (("Tom\u00e1s Hale", "tomas-hale"), ("Bj\u00f8rn O'Hale", "bjorn-ohale")):
+        theirs = base / kept / C
+        theirs.mkdir(parents=True)
+        (theirs / "settings.md").write_text(f"full_name: {name}\n", encoding="utf-8")
+        made = setup.own_record(theirs)
+        if made != f"records/personhood/people/{kept}.md":
+            fault(f"someone called {name}: their own record is {made}, not {kept}.md")
+    # Where others have such names already, none of their records is written over.
+    for name in ("bjorn-ohale", "bjorn-ohale-me"):
+        (theirs / "records" / "personhood" / "people" / f"{name}.md").write_text("---\nname: Alex Kim\n---\n", encoding="utf-8")
+    if setup.own_record(theirs) != "records/personhood/people/bjorn-ohale-me-me.md":
+        fault("someone whose name two other records have already: their own is written over one of them")
+
 
 def older_words(script: Path, folder: Path) -> None:
     """A set-up instance whose settings page calls it a copy, as earlier
@@ -1133,6 +1158,58 @@ def older_words(script: Path, folder: Path) -> None:
         fault(f"{shape}: asked for today's words, the page is not today's with every answer as it was")
     if said.get("taken_off") != [line for line in older if line not in todays]:
         fault(f"{shape}: the lines that are gone, the person's own among them, are not listed: {said.get('taken_off')}")
+
+
+def typed_by_hand(script: Path, folder: Path) -> None:
+    """The same instance, its settings page changed by hand, as people type:
+    answers in a form of their own, one with words behind it, a yes that is
+    none, a no over a yes, a note over a setting's line, and sentences that
+    begin like an answer."""
+    shape, page = "a settings page changed by hand", folder / C / "settings.md"
+    if not page.is_file():
+        return  # setup was refused, and that is named already
+    git(folder, "commit", "-q", "--no-verify", "-am", "instance: the page in today's words")
+    typed = wanted = page.read_text(encoding="utf-8")
+    for was, wrote, now in (
+            ("called: Rowan", "Called: Ro", "called: Ro"),
+            ("telemetry: on", "Telemetry: not any more", "telemetry: off\nTelemetry: not any more"),
+            ("contributing: off", "contributing: on second thoughts, no", "contributing: off\non second thoughts, no"),
+            ("nudges: auto", "- Nudges : Light, until the exams are over",
+             "nudges: light\nuntil the exams are over"),
+            ("checkup:", "Checkup: Tuesday", "checkup:\nCheckup: Tuesday")):
+        typed = typed.replace(f"\n{was}\n", f"\n{wrote}\n")
+        wanted = wanted.replace(f"\n{was}\n", f"\n{now}\n")
+    theirs = ["- Nudges: off", "Called: the vet, twice"]  # where the settings' own lines are there as well
+    page.write_text("\n".join([typed, *theirs, ""]), encoding="utf-8")
+    _, said, _ = run(script, folder, "settings")
+    if page.read_text(encoding="utf-8") != "\n".join([wanted, *theirs, ""]):
+        fault(f"{shape}: an answer is not taken for what it is, a word is gone, a line of the person's own changed, "
+              "or a yes to sending something was put back")
+    mended, put_back = ([entry.get("wrote") for entry in said.get(key, [])] for key in ("mended", "put_back"))
+    if (mended, put_back, said.get("in_doubt")) != (["Called: Ro", "- Nudges : Light, until the exams are over"],
+                                                    ["on second thoughts, no"],
+                                                    ["Telemetry: not any more", "Checkup: Tuesday", *theirs]):
+        fault(f"{shape}: what was mended, put back and left in doubt is not said: {said}")
+    # The part on what to call them is taken out, and a sentence that begins with its name stands in its place.
+    alone = re.sub(r"(?s)\n## What should I call you\?.*?(?=\n## )", f"\n{theirs[1]}\n",
+                   page.read_text(encoding="utf-8").replace(f"\n{theirs[1]}\n", "\n"))
+    page.write_text(alone, encoding="utf-8")
+    _, said, _ = run(script, folder, "settings")
+    if page.read_text(encoding="utf-8") != alone or theirs[1] not in said.get("in_doubt", []):
+        fault(f"{shape}: a sentence of the person's own is taken for what to call them, or not named as in doubt")
+    # Two answers in one, and a word that is none, saved on a website, where no check runs: the usual stands again,
+    # and what they wrote stays, once. A time zone is left alone, since it may be that only this machine lacks it.
+    typed = re.sub(r"(?m)^time_zone:.*$", "time_zone: Europe/Nowhere", alone).replace(
+        "\nnudges: light\n", "\nnudges: light or usual\n").replace("\nnudges_without:\n", "\nnudges_without: walking\n")
+    wanted = typed.replace("nudges: light or usual", "nudges: auto\nlight or usual").replace(
+        "nudges_without: walking", "nudges_without:\nwalking")
+    page.write_text(typed, encoding="utf-8")
+    git(folder, "commit", "-q", "--no-verify", "-am", "instance: a change made on a website")
+    for _ in range(2):
+        run(script, folder, "settings")
+    if "light or usual" not in typed or "walking" not in typed or page.read_text(encoding="utf-8") != wanted:
+        fault(f"{shape}: what was saved before and cannot be understood does not go back to the usual, with their "
+              "words kept once")
 
 
 def check_samples(script: Path, tried: Path, setup) -> None:
@@ -1203,6 +1280,7 @@ def main() -> int:
             used = beside(Path(base), "opened")
             opened(script, used, page, setup)
             older_words(script, used)
+            typed_by_hand(script, used)
             places(script, Path(base), page, setup)
     for text in faults:
         print(f"::error::{text}" if args.github else text)

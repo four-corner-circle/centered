@@ -259,8 +259,10 @@ telemetry: off
 
 What the page says is honoured wherever it can be understood. A value
 that cannot be is put back to what it was, and the person is told once.
-So is a change to `privacy`, which is not a choice. A list is written
-with commas between its parts.
+So is a change to `privacy`, which is not a choice. A yes to sending
+something counts only by itself: with anything else there, it is `off`.
+Whatever else the person wrote stays on the page. A list is written with
+commas between its parts.
 
 | Setting | Values | Meaning |
 |---|---|---|

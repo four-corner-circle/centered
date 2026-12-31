@@ -265,6 +265,7 @@ WHY_NOT = (
 )
 SENDS = "centered.sends"  # git's own settings here note once that something was, or could be, sent from this place
 GAVE = "centered.gavename"  # and the name Centered gave git here, while it still is that one; empty where git's is not
+LOOKED = "centered.settingslooked"  # and which settings page setup last looked at here, by git's own id for it
 SHOWN_PAGES = ("AGENTS.md", "CLAUDE.md", "AGENTS-user.md")
 # The folder two places are brought together in: one of its own, inside git's own folder.
 TOGETHER = "together-"
@@ -647,6 +648,16 @@ def give_identity(folder: Path, name: str, follow: bool = True) -> list[str]:
     if given != noted:
         put(GAVE, given)
     return made
+
+
+def typed_elsewhere(copy: Path) -> bool:
+    """Whether the settings page was last saved by no skill, as on the
+    website the repository is kept on, where nothing looks at what was
+    typed, and setup has not looked at it here since."""
+    page = text(git(copy, "rev-parse", "--verify", "--quiet", "HEAD:./settings.md", check=False))
+    saved = text(git(copy, "log", "-1", "--format=%B", "--", "settings.md", check=False))
+    return bool(page and saved) and not re.search(r"(?m)^Skill: ", saved) \
+        and page != text(git(copy, "config", "--local", "--get", LOOKED, check=False))
 
 
 def is_text(data: bytes) -> bool:
@@ -1706,6 +1717,8 @@ def main() -> int:
             result["why"] = reason[0]
         if waiting():
             result["waiting_to_push"] = waiting()
+        if args.action == "pull" and typed_elsewhere(copy):
+            edited = {"settings_edited": True}
     except AnotherThere:
         result["another_there"] = True
     except GitFailed as error:

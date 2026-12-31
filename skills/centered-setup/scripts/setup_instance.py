@@ -281,10 +281,21 @@ or in the folder itself.
         Check settings.md after the person may have changed it by hand,
         against the version last committed. A value that plainly means one
         of the choices ("Yes", "OFF.", "automatic") is written the usual
-        way and listed under "mended". A value that cannot be understood
+        way and listed under "mended". So is a line that is plainly an
+        answer in a form of the person's own ("- Nudges : off"), typed
+        over the setting's own line, or by itself where there is none.
+        A value that cannot be understood
         is put back to what it was and listed under "put_back", with the
         choices there are. "privacy" is not a choice and is always put
-        back, unless "moved" or "restore" wrote it. "changed" lists what is
+        back, unless "moved" or "restore" wrote it. What else stood on the
+        line goes on one of its own under the answer, word for word, and
+        is listed with it as "kept". A yes to "telemetry" or
+        "contributing" counts only by itself: anything else there is "off".
+        "in_doubt" is there where a line may be an answer
+        or a sentence of the person's own ("Called: the vet, twice"), and
+        lists each: it is left as it is, and nothing goes by it. Where it
+        was typed over a setting's own line, that line is back above it.
+        "changed" lists what is
         now different from the committed page. Where their full name or
         what they are called changed, their own record in people gets the
         new name, as with "set", and "record" is its path, to be committed
@@ -294,9 +305,9 @@ or in the folder itself.
         clone of an instance also runs this by itself before each commit
         that changes the page (--at-commit), so a change made by hand never
         goes into the history unchecked; it then prints a line starting
-        "Centered settings:" only when something was mended or put back,
-        the page is unreadable, or the person's own record got a new name,
-        which that commit does not hold.
+        "Centered settings:" only when something was mended, put back or
+        left in doubt, the page is unreadable, or the person's own record
+        got a new name, which that commit does not hold.
         The sentences that explain the choices are Centered's own, and a
         page keeps the ones it was written with: none of them is changed
         here but with --todays-words, which only a page of moves asks for.
@@ -368,7 +379,9 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import difflib
 import importlib.util
+import itertools
 import json
 import os
 import re
@@ -705,6 +718,13 @@ def remote_name(remote: str | None) -> str | None:
 def one_line(value: str | None) -> str | None:
     value = " ".join((value or "").split())
     return value or None
+
+
+def in_plain_letters(name: str) -> str:
+    """A name in small letters, with no marks on them and no apostrophes, as a
+    file or a repository is named after it: Café is cafe, and O'Brien obrien."""
+    letters = unicodedata.normalize("NFKD", APOSTROPHES.sub("", name))
+    return "".join(letter for letter in letters if not unicodedata.combining(letter)).lower().translate(PLAIN_LETTERS)
 
 
 def classify(remote: str | None, facts: dict | None, readable: bool = False) -> tuple[str, str]:
@@ -1255,17 +1275,18 @@ def names_part(names: dict) -> str:
 
 
 def write_setting(root: Path, key: str, value: str) -> bool:
-    """Set one line of settings.md, leaving every other word as it is."""
+    """Set one line of settings.md, leaving every other word as it is: what
+    stood behind the answer before goes on a line of its own under it."""
     page = root / "settings.md"
     if not page.is_file():
         page.write_text(SETTINGS_PAGE.format(updates_part=UPDATES_PART, telemetry="off", privacy="local",
                                              names=names_part({}), time_zone=""), encoding="utf-8")
     text = page.read_text(encoding="utf-8", errors="surrogateescape")  # what is not in UTF-8 stays as it is
     line = f"{key}: {value}".rstrip()
-    written = re.compile(rf"^{re.escape(key)}:[ \t]*.*$", re.MULTILINE)
+    written = re.compile(rf"^{re.escape(key)}:[ \t]*(.*)$", re.MULTILINE)
     if written.search(text):
         # Every line there is for it: a page changed by hand may have two, and the last is the one that is read.
-        changed = written.sub(lambda _: line, text)
+        changed = written.sub(lambda was: f"{line}\n{besides(key, was.group(1).strip())}".rstrip("\n"), text)
     elif key in LATER_PARTS:
         changed = text.rstrip("\n") + "\n" + re.sub(rf"^{key}:.*$", line, LATER_PARTS[key], flags=re.MULTILINE)
     else:
@@ -1345,12 +1366,12 @@ def own_record(root: Path) -> str | None:
         return path.relative_to(root).as_posix()
     if not name:
         return None
-    words = [re.sub(r"[^a-z0-9]+", "", w) for w in name.lower().split()]
+    words = [re.sub(r"[^a-z0-9]+", "", w) for w in in_plain_letters(name).split()]
     words = [w for w in words if w]
     stem = "-".join(words[:1] + words[1:][-1:]) or "me"
     path = folder / f"{stem}.md"
-    if path.exists():
-        path = folder / f"{stem}-me.md"
+    while path.exists():  # another record's
+        path = path.with_name(f"{path.stem}-me.md")
     folder.mkdir(parents=True, exist_ok=True)
     path.write_text(f"---\nname: {name}\nto_me: [myself]\nsensitivity: sensitive\n---\n\n# {name}\n",
                     encoding="utf-8")
@@ -1371,25 +1392,171 @@ CHOICES = {
 LISTS = {"nudges_without": ("centering", "back", "slow-down", "low-energy", "encouragement", "set-aside"),
          "checkup_on": None, "sources": None}
 SAME_AS = {"yes": "on", "true": "on", "enabled": "on", "no": "off", "false": "off", "disabled": "off", "none": "off",
-           "never": "off", "automatic": "auto", "normal": "usual", "less": "light", "lighter": "light",
+           "never": "off", "stop": "off", "automatic": "auto", "normal": "usual", "less": "light", "lighter": "light",
            "every day": "daily", "every week": "weekly", "every month": "monthly", "slow down": "slow-down",
            "slowdown": "slow-down", "low energy": "low-energy", "set aside": "set-aside",
            "setaside": "set-aside", "centring": "centering", "back to center": "centering",
            "back to centre": "centering"}
+SETTINGS = (*NAMES, *CHOICES, *LISTS, "time_zone")
+# On an older page or for testing, and no choice of the person's: never written for them.
+NOT_ASKED = ("updates", "sources")
+# The choices about sending something. A yes to one has to be plain and stand by itself: anything else there is a no.
+SENDING = ("telemetry", "contributing")
+# The line of a setting as a person may type it: with a capital, as a phone begins one, behind a dash, with a space
+# of any kind before the colon, or with a space in its name.
+TYPED = re.compile(r"\s*(?:[-*+\u2022\u2013\u2014]\s+)?([A-Za-z]+(?:[ _-][A-Za-z]+)*)\s*:\s*(.*)")
 
 
 def settings_lines(text: str) -> dict:
     return {m.group(1): m.group(2).strip() for m in re.finditer(r"^([a-z_]+):[ \t]*(.*)$", text, re.MULTILINE)}
 
 
-def plain(word: str, allowed) -> str | None:
-    """What a hand-written value plainly means, or None when it cannot be told."""
-    word = word.strip().strip("\"'`.,;!").strip().lower()
+# An answer with more behind it, and what would make that no answer: another one, joined to it or straight after it.
+WITH_MORE = re.compile(r"[\"'`]*([A-Za-z]+(?:-[A-Za-z]+)*)[\"'`]*(?=[\s,;:.!()\[\]{}\u2026\u2013\u2014]|-\s)(.*)")
+ANOTHER = re.compile(r"[\s,;]*((?:or|and|to)\s+|(?:[/&+\u2192]|[-=]+>)\s*)?([\w-]+)")
+# What only parts an answer from the words behind it, and is not one of them.
+PARTING = re.compile(r"^(?:[\s,;:.!\u2026\u2013\u2014]|-+(?=\s|$)|#+(?=\s|$))+")
+
+
+def plain(value: str, allowed) -> tuple[str | None, str]:
+    """What a hand-written value plainly means, or None when it cannot be told,
+    and the words behind the answer: "light (until the exams are over)" is
+    light. Two answers in one ("light or usual") are none, nor is "more" with
+    a word straight behind it, as in "more gently". A yes stands by itself:
+    "on second thoughts, no" is not one."""
+    word = value.strip().strip("\"'`.,;!").strip().lower()
     word = SAME_AS.get(word, word)
-    if allowed is None or word in allowed:
-        return word
-    near = [choice for choice in allowed if choice.startswith(word) or word.startswith(choice)] if len(word) > 1 else []
-    return near[0] if len(near) == 1 else None
+    if word in allowed:
+        return word, ""
+    if re.fullmatch(r"[a-z-]{2,}\??", word):  # one word: "week" is weekly, and "lightly" light
+        near = [choice for choice in allowed if choice != "on" and (choice.startswith(word) or word.startswith(choice))]
+        if len(near) != 1 or word[len(near[0]):] in allowed:  # "autooff" is typed on to what stood there
+            return None, ""
+        return near[0], ""
+    found = WITH_MORE.fullmatch(value.strip())
+    first, more = (found.group(1).lower(), found.group(2)) if found else ("", "")
+    answer = SAME_AS.get(first, first) if "on" in allowed else first  # "no, thank you" is as plain as "off"
+    if answer not in allowed or answer == "on" or answer == "more" and re.match(r"\s+\w", more):
+        return None, ""
+    after = ANOTHER.match(more.lower())
+    joined, other = after.groups() if after else (None, "")
+    if joined:  # "off and on", "more or less", "auto -> light"
+        another = SAME_AS.get(other, other) in {*allowed, "on"} - {answer}
+    else:  # "light, usual", but "off on Sundays"
+        another = other in {*allowed} - {answer, "on"}
+    if another:
+        return None, ""
+    return answer, PARTING.sub("", more).rstrip() if answer == first else value
+
+
+def understood(name: str, value: str) -> tuple[str | None, str]:
+    """What the line of a setting that is no name says: its answer, the usual
+    way, or None when that cannot be told, and what else stands on the line."""
+    if not value:
+        return "", ""
+    if name in CHOICES:
+        return plain(value, CHOICES[name])
+    if name == "time_zone":
+        zone, (first, _, more) = zone_name(value), value.partition(" ")
+        if zone is None and "/" in first and "/" not in more:  # "Europe/London until May"; two of them are none
+            return zone_name(first), more.strip()
+        return zone, ""
+    if not LISTS[name]:
+        return ", ".join(part.strip() for part in value.split(",") if part.strip()), ""
+    # Commas between the kinds, or "and". One in brackets stands between other words.
+    parts = [plain(part, LISTS[name]) for part in re.split(r"(?:[,;&]|\band\b)(?![^()]*\))", value) if part.strip()]
+    if not all(meant for meant, _ in parts):
+        return None, ""
+    return ", ".join(meant for meant, _ in parts), "\n".join(more for _, more in parts if more)
+
+
+def besides(name: str, value: str) -> str:
+    """What stays, on a line of its own, when the line of a setting is written
+    anew: the words behind the answer, or all of them where no answer could be
+    told. An old name goes as a whole."""
+    if name in NAMES or name not in SETTINGS:
+        return ""
+    meant, more = understood(name, value)
+    return re.sub(r"(?m)^([a-z_]+:.*)$", r"(\1)", value if meant is None else more)  # never read as a setting's line
+
+
+def typed_for(line: str) -> tuple[str, str]:
+    """The setting a line is for and what it says, where a person typed it in a
+    form of their own: "- Nudges : off" is for nudges."""
+    found = None if settings_lines(line) else TYPED.fullmatch(line)
+    name = re.sub("[ -]", "_", found.group(1)).lower() if found else ""
+    return (name, found.group(2).strip()) if name in SETTINGS else ("", "")
+
+
+def typed_by_hand(page: Path, was: str, last) -> tuple[dict[str, str], list[str]]:
+    """Write an answer the usual way that a person typed in a form of their own,
+    where the page has no other line for that setting. It has to be plain that
+    it is one, and was, the page last committed, helps to tell. Either it was
+    typed over the setting's own line, and nothing else of that page went with
+    it. Or none of their own words stand beside it, and it says what the
+    setting's line said before, or gives one of the choices and no more.
+    Any other stays word for word, since it may be a sentence of theirs:
+    "Called: the vet, twice". Where it was typed over the setting's own line,
+    that line is put back above it, with what last says for it. Returns the
+    lines written anew, as they were typed, by their setting, and those that
+    were left in doubt."""
+    lines = keeping().read_page(page).split("\n")
+    places = [at for at, line in enumerate(lines) if line.strip()]
+    before = [line for line in was.split("\n") if line.strip()]
+    had, has = settings_lines(was), {*settings_lines("\n".join(lines))}
+    gone: dict[int, set[str]] = {}  # for a place, the settings whose own line stood there, and is nowhere now
+    over: set[int] = set()  # the places where nothing but such a line stood
+    for what, a, b, c, d in difflib.SequenceMatcher(None, before, [lines[at] for at in places], False).get_opcodes():
+        if what == "replace":
+            gone.update(dict.fromkeys(places[c:d], {*settings_lines("\n".join(before[a:b]))} - has))
+            over.update(places[c:d] if all(map(settings_lines, before[a:b])) else ())
+
+    def apart(at: int) -> bool:
+        """Whether a line has none of their own words beside it: it stands by itself, or among other settings' lines."""
+        first = next((n + 1 for n in range(at, -1, -1) if not lines[n].strip()), 0)
+        return all(settings_lines(line) or typed_for(line)[0] for line in itertools.takewhile(str.strip, lines[first:]))
+
+    def plainly(name: str, value: str) -> bool:
+        """Whether what a line says is an answer wherever it stands apart. Any words at all may stand behind the name
+        of some settings, and a yes to sending something is taken only in its place."""
+        if value == had.get(name):
+            return True
+        if name in (*NAMES, "privacy", "checkup_on"):
+            return False
+        meant, more = understood(name, value)
+        return bool(meant) and not more and not (name in SENDING and meant == "on")
+
+    in_place: dict[str, list[int]] = {}
+    elsewhere: dict[str, list[int]] = {}
+    for at in places:
+        name, value = typed_for(lines[at])
+        if at in over and name in gone[at]:
+            in_place.setdefault(name, []).append(at)
+        elif name and name not in has and apart(at) and plainly(name, value):
+            elsewhere.setdefault(name, []).append(at)
+    text = page.read_text(encoding="utf-8", errors="surrogateescape")  # what is not in UTF-8 stays so
+    held, typed = text.split("\n"), {}
+    for name, found in {**elsewhere, **in_place}.items():
+        at, value = found[0], typed_for(held[found[0]])[1]
+        if name in NOT_ASKED:
+            continue
+        if len(found) == 1 and (apart(at) if name in NAMES else understood(name, value)[0] is not None):
+            typed[name] = at
+            held[at] = f"{name}: {value}".rstrip()
+        elif name in in_place:
+            held[at] = f"{name}: {last(name)}".rstrip() + f"\n{held[at]}"
+    if "\n".join(held) != text:
+        page.write_text("\n".join(held), encoding="utf-8", errors="surrogateescape")
+    in_doubt = []
+    for at in places:
+        name = typed_for(lines[at])[0]
+        if at in typed.values() or settings_lines(lines[at]):
+            continue
+        # One that was on the page last committed has been read, unless its setting still has no line.
+        if gone.get(at, set()) - {*typed} or name and (
+                lines[at] not in before or name not in {*has, *typed, *NOT_ASKED}):
+            in_doubt.append(lines[at])
+    return {name: lines[at] for name, at in typed.items()}, in_doubt
 
 
 def check_settings(root: Path) -> dict:
@@ -1400,53 +1567,51 @@ def check_settings(root: Path) -> dict:
     # Asked for from the folder the instance's own folder is in, by its name, as last_committed asks. Git reads a
     # bare name from the top of the repository. Before a commit it may also be told which repository it is in,
     # as in a second working folder of one, and it then takes the folder it is run in for that top.
-    before = settings_lines(run(["git", "show", f"HEAD:./{root.name}/settings.md"], root.parent)[1])
-    text = keeping().read_page(page)
-    now = settings_lines(text)
+    was = run(["git", "show", f"HEAD:./{root.name}/settings.md"], root.parent)[1]
+    before = settings_lines(was)
+
+    def last(name: str) -> str:
+        """What a setting goes back to: its answer on the page last committed,
+        or the usual where that is none either. No check runs before a commit
+        that is made on a website. A yes to sending something is never put
+        back: the person has written something else in its place. And a time
+        zone stays, since it may be one that only this machine does not know."""
+        told = "" if name in SENDING else before.get(name, "")
+        as_it_was = name in NAMES or name == "time_zone" and ZONE.fullmatch(told)
+        return (told if as_it_was else understood(name, told)[0]) or {**USUAL, "privacy": found}.get(name) or ""
+
+    typed, in_doubt = typed_by_hand(page, was, last)
+    now = settings_lines(keeping().read_page(page))
     mended, put_back = [], []
     for name, value in now.items():
-        if name in NAMES:
-            meant = one_line(value.strip("\"'`")) or USUAL.get(name, "")
-            if meant != value:
-                mended.append({"name": name, "wrote": value, "now": meant})
-                write_setting(root, name, meant)
-        elif name in CHOICES:
-            meant = plain(value, CHOICES[name]) if value else ""
-            if name == "privacy" and value not in (before.get(name, value), found):
-                put_back.append({"name": name, "wrote": value, "why": "not a choice: run the moved action to look again"})
-                write_setting(root, name, before[name])
-            elif meant is None or (value == "" and name in ("updates", "telemetry", "nudges")):
-                kept = before.get(name) or USUAL.get(name, "")
-                put_back.append({"name": name, "wrote": value, "choices": list(CHOICES[name]), "now": kept})
-                write_setting(root, name, kept)
-            elif meant != value:
-                mended.append({"name": name, "wrote": value, "now": meant})
-                write_setting(root, name, meant)
-        elif name in LISTS:
-            parts = [plain(part, LISTS[name]) if LISTS[name] else part.strip() for part in value.split(",") if part.strip()]
-            if None in parts:
-                put_back.append({"name": name, "wrote": value, "choices": list(LISTS[name]), "now": before.get(name, "")})
-                write_setting(root, name, before.get(name, ""))
-            elif ", ".join(parts) != value:
-                mended.append({"name": name, "wrote": value, "now": ", ".join(parts)})
-                write_setting(root, name, ", ".join(parts))
-        elif name == "time_zone":
-            meant = zone_name(value)
-            if meant is None:
-                kept = before.get(name, "")
-                put_back.append({"name": name, "wrote": value,
-                                 "why": "not a time zone: give its name, such as Europe/London", "now": kept})
-                write_setting(root, name, kept)
-            elif meant != value:
-                mended.append({"name": name, "wrote": value, "now": meant})
-                write_setting(root, name, meant)
-        else:
-            known = [*NAMES, *CHOICES, *LISTS, "time_zone"]
-            close = [key for key in known if key.startswith(name) or name.startswith(key) or key.replace("_", "") == name]
+        if name in NOT_ASKED:
+            continue
+        if name not in SETTINGS:
+            close = [key for key in SETTINGS
+                     if key.startswith(name) or name.startswith(key) or key.replace("_", "") == name]
             put_back.append({"name": name, "wrote": value, "why": "not a setting", "did_you_mean": close})
+            continue
+        if name in NAMES:
+            meant = one_line(re.sub(r"^([\"'`])(.*)\1$", r"\2", value)) or USUAL.get(name, "")  # 't Hart keeps its mark
+        else:
+            meant = understood(name, value)[0]
+        entry, more = {"name": name, "wrote": typed.get(name, value)}, besides(name, value)
+        kept = {"kept": more} if more and value != last(name) else {}
+        if name == "privacy" and value not in (before.get(name, value), last(name), found):
+            put_back.append({**entry, "why": "not a choice: run the moved action to look again", **kept})
+            write_setting(root, name, last(name))
+        elif meant is None or (value == "" and name in ("telemetry", "nudges")):
+            why = {"why": "not a time zone: give its name, such as Europe/London"} if name == "time_zone" \
+                else {"choices": list(CHOICES.get(name) or LISTS[name])}
+            put_back.append({**entry, **why, "now": last(name), **kept})
+            if value != last(name):
+                write_setting(root, name, last(name))
+        elif meant != value or name in typed:
+            mended.append({**entry, "now": meant, **kept})
+            write_setting(root, name, meant)
     changed = {name: value for name, value in settings_lines(keeping().read_page(page)).items()
                if before and value != before.get(name, "")}
-    return {"changed": changed, "mended": mended, "put_back": put_back,
+    return {"changed": changed, "mended": mended, "put_back": put_back, **({"in_doubt": in_doubt} if in_doubt else {}),
             **({} if keeping().is_text(page.read_bytes()) else {"unreadable": True})}
 
 
@@ -1551,6 +1716,13 @@ def sign_as_now(root: Path) -> None:
     there by hand, has settings of its own, and they stay as they are."""
     if (root.parent / ".git").exists():
         give_identity(root, keeping().name_for_git(root))
+
+
+def looked_at(root: Path) -> None:
+    """Note, where git keeps its own settings here, which settings page was
+    looked at: a pull asks for one saved on a website to be looked at once."""
+    if (root.parent / ".git").exists():
+        git(root, "config", "--local", keeping().LOOKED, git(root, "hash-object", "settings.md")[1])
 
 
 def names_line(names: dict) -> str:
@@ -1726,9 +1898,7 @@ def as_a_repository(system: str, here: str | None) -> str:
     GitHub takes is Centered's own. The repository here has its name already,
     and GitHub refuses a second one of that name: my- goes in front of it,
     or comes off where it is there."""
-    letters = unicodedata.normalize("NFKD", APOSTROPHES.sub("", system))
-    plain = "".join(letter for letter in letters if not unicodedata.combining(letter)).lower().translate(PLAIN_LETTERS)
-    name = re.sub(r"[^a-z0-9]+", "-", plain).strip("-")[:100].rstrip("-") or SYSTEM_NAME.lower()
+    name = re.sub(r"[^a-z0-9]+", "-", in_plain_letters(system)).strip("-")[:100].rstrip("-") or SYSTEM_NAME.lower()
     if name != (here or "").lower():
         return name
     return name[3:] if name.startswith("my-") else f"my-{name}"[:100].rstrip("-")
@@ -2288,7 +2458,10 @@ def main() -> int:
             if record:
                 checked["record"] = record
         if args.todays_words:
-            show({**checked, **todays_words(root, as_found)})  # each line as it is written, to go back word for word
+            checked.update(todays_words(root, as_found))
+        looked_at(root)
+        if args.todays_words:
+            show(checked)  # each line as it is written, to go back word for word
             return 0
         if args.at_commit:
             del checked["changed"]

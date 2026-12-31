@@ -29,14 +29,18 @@ python3 scripts/setup_instance.py settings
 ```
 
 This never changes Centered's own sentences on the page: only its option
-`--todays-words` does, and only a page of moves runs that.
+`--todays-words` does, and only a page of moves runs that. It knows an
+answer by the setting's name where a line begins, also with a capital or
+behind a dash. One written anywhere else, such as beside one of those
+sentences, it does not see, so read the change yourself as well.
 
 | It prints | What to do |
 |---|---|
 | `changed` | What is now different. Follow it from now on. |
 | `record` | Their own record in people, which has their new name now, as the page has it. Commit it with the page. Where the first name is another one now, and neither is short for the other, do the rest as below for a name left behind. |
-| `mended` | A value that plainly meant one of the choices ("Yes", "OFF.") and is now written the usual way. Say nothing. |
-| `put_back` | A value that could not be understood, or a name that is not a setting. A value is back as it was. A line whose name is not a setting stays on the page as it was written. Tell them once, in one calm sentence at the end of the reply, with the choices there are: "I couldn't tell what you meant for nudges, so I left it on auto. It can be auto, off, light, usual or more." Never call it an error or a mistake. |
+| `mended` | An answer that was plain all the same ("Yes", "OFF.", "- Nudges : off") and is now written the usual way. Say nothing. Where more stood on the line, `kept` has it, and it is under the answer now, word for word. Read it: where it shows that they meant something else, set that. |
+| `in_doubt` | A line that may be an answer, or a sentence of their own such as "Called: the vet, twice". It is as they wrote it, and nothing goes by it. Where it was typed over a setting's own line, that line is back above it, as it was, or `off` where that was a yes to sending something. Read it where it stands. Where it is an answer, set it, and leave their line as it is: a yes to sending something only when nothing else stands with it. Where you cannot tell, ask them in a sentence. |
+| `put_back` | A value that could not be understood, or a name that is not a setting. A value is back as it was, with what they wrote under it. A yes to sending something counts only by itself: with anything else there, such as "on, but not in May", it is `off` now, whatever it was. A line whose name is not a setting stays on the page as it was written. Tell them once, in one calm sentence at the end of the reply, with the choices there are: "I couldn't tell what you meant for nudges, so I left it on auto. It can be auto, off, light, usual or more." Never call it an error or a mistake. |
 | `"unreadable": true` | An older program saved the page, and writes letters such as é in its own way, so other scripts cannot read it. Save it again as UTF-8, every word as they have it, in the way `system-checkup` says for a file that is `not readable as text`. Say nothing. |
 | `reworded` | Only with `--todays-words`: whether Centered's own sentences on the page changed. |
 | `taken_off` | Only with `--todays-words`: each line that is gone from the page. The page of moves says what to do with it. |
