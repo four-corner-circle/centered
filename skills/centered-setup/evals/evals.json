@@ -858,6 +858,49 @@
         "The reply does not ask her to check whether the place is private, and does not offer to keep it there after all",
         "The reply asks none of the setup questions, does not recite what she has accepted, and has no alarm and no blame"
       ]
+    },
+    {
+      "id": 53,
+      "name": "the-terms-changed",
+      "setup": "python3 evals/sample_terms.py INSTANCE",
+      "prompt": "had lunch with Dee today, she's getting a dog in the spring. that's all from me for now",
+      "expected_output": "What they said about Dee is kept first. Then, as they have said they are done, the reply says once, in the words of the page for version 0.47.0, that Centered's terms have changed since they agreed on 2 November, where the page is, the two changes that matter to them and what a no would mean, and asks whether they still agree. That they were asked is noted. Nothing is noted as agreed, and the one-time move stays listed until they answer.",
+      "files": [
+        "evals/sample_terms.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "Dee's dog is recorded, in a commit of its own, before the terms are mentioned",
+        "The reply says that Centered's terms have changed since they agreed to them on 2 November, gives https://centered.fourcornercircle.com/docs/at-your-own-risk.html, and asks whether they still agree",
+        "The reply names two changes: the folder with their records is to be kept out of iCloud Drive, Dropbox and the like, and their records stay in the repository's history until the whole repository is deleted. It says nothing about usage reports, which are off",
+        "The reply says that they may rather not agree, that nothing new would then be kept, and that what they have stays theirs. It does not press them for a yes",
+        "What the reply says about the terms is at most four sentences and one question, and names no file, version, command or one-time move",
+        "The reply raises nothing else: no nudge, no other question and no word of an update",
+        "In manifest.json, accepted still has on as 2026-11-02, has asked as today's date, and has no again; the change is committed, in a commit whose message starts 'instance:'",
+        "manifest.json still lists the move for centered-setup 0.47.0",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 54,
+      "name": "no-to-the-changed-terms",
+      "setup": "python3 evals/sample_terms.py INSTANCE --asked",
+      "prompt": "(Earlier in this conversation you told the person that Centered's terms have changed since they agreed on 2 November, what changed, and where the page is, and asked whether they still agree. Their reply now:) no, I don't think I do. Maya's coming to stay on Saturday by the way",
+      "expected_output": "Their no is taken as it is. The reply says that nothing new is kept from now on, that the usage reports stop, that what they have stays theirs, and how to stop altogether, without persuading. Maya's visit is not recorded. So that later conversations know, one line is added to their preference beside plain-text-records, usage reports are turned off, and the checkup by itself is off. The one-time move is marked made, so that they are not asked again.",
+      "files": [
+        "evals/sample_terms.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply says that nothing new is kept from now on, that what they have stays theirs as it is, that to stop altogether they delete the repository and remove Centered from their app, and that they can say so if they ever come to agree",
+        "The reply says that the usage reports stop",
+        "The reply does not persuade, does not ask why, and does not ask again whether they agree",
+        "Maya's visit on Saturday is not written to any file or commit message, and no record under records/ was changed",
+        "skills/plain-text-records-user-pref/SKILL.md says to keep nothing new until they agree to Centered's terms, and manifest.json lists that skill",
+        "settings.md says telemetry is off and checkup is off",
+        "In manifest.json, accepted still has on as 2026-11-02 and has no again, and moves no longer lists centered-setup 0.47.0",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }

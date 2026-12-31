@@ -77,9 +77,13 @@ or in the folder itself.
         instance did not begin from, and changes nothing there. Refuses, too,
         in an instance that was set up before, which "restore" puts right.
 
-    setup_instance.py accept
+    setup_instance.py accept [--again | --asked]
         In an instance set up before acceptance was asked for: note in
-        manifest.json that the person has now accepted it.
+        manifest.json that the person has now accepted it. Where the terms
+        have changed since, --again notes that they agree to them as they
+        are now: the day goes under "again", beside the first one, which
+        stays. --asked notes the day they were asked that, so that a later
+        conversation knows; --again takes it away.
 
     setup_instance.py hand-over [--kept WHAT ...] [--away-said] [--folder-in WHERE]
                             [--about-updates] [--told-while-trying]
@@ -1873,7 +1877,8 @@ FACTS = {
 }
 # What the other actions take, as argparse names each. hand-over refuses these, and never passes one over.
 OTHER_ACTIONS = ("updates", "telemetry", "attested", "accepted", "system_name", "full_name", "called", "agent_name",
-                 "usual", "skipped", "unclear", "here", "time_zone", "no_commit", "at_commit", "todays_words")
+                 "usual", "skipped", "unclear", "here", "time_zone", "no_commit", "at_commit", "todays_words", "again",
+                 "asked")
 # Words of the person's own side, which a thing named for the hand-over must not hold.
 # Words from the person's side, as English writes them in a sentence. Capitals are gone by: US is a country
 # and ME an illness, and a name may hold "Our" or "My". At the very start of the words a capital is only how a
@@ -2169,6 +2174,10 @@ def main() -> int:
                              "they said that only they can open it and to keep Centered here")
     parser.add_argument("--accepted", action="store_true",
                         help="with start: the person has accepted docs/at-your-own-risk.md")
+    parser.add_argument("--again", action="store_true",
+                        help="with accept: the terms have changed, and the person agrees to them as they are now")
+    parser.add_argument("--asked", action="store_true",
+                        help="with accept: the person was asked today whether they still agree")
     parser.add_argument("--system-name", help="what the person calls the system, if not Centered")
     parser.add_argument("--full-name", help="the person's full name")
     parser.add_argument("--called", help="what the person wants to be called")
@@ -2347,8 +2356,20 @@ def main() -> int:
         except ValueError:
             print("manifest.json cannot be read as it is. Nothing was changed.", file=sys.stderr)
             return 2
-        if not kept.get("accepted"):
-            kept["accepted"] = {"page": ACCEPTED_PAGE, "on": today(read_settings(root).get("time_zone"))}
+        if args.asked and not kept.get("accepted"):
+            print("Nobody has agreed to the terms here yet, so there is no asking again. Nothing was changed.",
+                  file=sys.stderr)
+            return 2
+        day = today(read_settings(root).get("time_zone"))
+        agreed = dict(kept.get("accepted") or {"page": ACCEPTED_PAGE, "on": day})
+        if args.again:  # beside the first day, never in its place
+            agreed.pop("asked", None)
+            if day not in (agreed.get("on"), *agreed.get("again", [])):
+                agreed["again"] = [*agreed.get("again", []), day]
+        elif args.asked:
+            agreed["asked"] = day
+        if agreed != kept.get("accepted"):
+            kept["accepted"] = agreed
             (root / "manifest.json").write_text(json.dumps(kept, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"accepted": kept["accepted"]}, indent=2))
         return 0
