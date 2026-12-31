@@ -361,7 +361,9 @@ repository, where an app looks for them, and written from the instance's
 
 Each is a few lines that say which skill to read and follow, so the
 skill itself stays in one place. A preference has none: it is read with
-the skill it adds to.
+the skill it adds to. An app may read them only as a conversation
+begins, so a new one may be in its list only from the next conversation
+on.
 
 **A person's own changed copy** answers to the name of the skill it
 changes, where the repository holds the command for that name: with

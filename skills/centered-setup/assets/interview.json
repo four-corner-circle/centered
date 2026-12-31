@@ -729,6 +729,27 @@
         "say": "Next time, start our conversation in that folder, and I'll pick up where we left off."
       },
       {
+        "name": "another_device",
+        "paragraph": 5,
+        "when": {
+          "where": [
+            "github",
+            "here",
+            "elsewhere"
+          ],
+          "own_computer": false
+        },
+        "say": "If you'd like me on another device too, ask me how first."
+      },
+      {
+        "name": "another_device_on_computer",
+        "paragraph": 5,
+        "when": {
+          "own_computer": true
+        },
+        "say": "If you'd like me on another device too, ask me how first."
+      },
+      {
         "name": "keep_what_was_said",
         "paragraph": 6,
         "when": {

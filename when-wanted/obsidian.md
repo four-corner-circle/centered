@@ -3,7 +3,7 @@ name: obsidian
 description: "Connects what a person writes to Obsidian, the app they write in, whose own folder, .obsidian, is beside what they write: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.1"
+  version: "0.5.2"
   centered-type: shared
   centered-enhances: writing
 ---
@@ -59,10 +59,12 @@ writing, bring that file in as it is.
 - **When what they wrote is not here yet**, say so in a sentence: it has
   not been sent from their computer, or you could not fetch it. Never
   answer from what the file said before as if it were the new words.
-- **On a phone, the simplest way in is you.** They give you the words, and
-  find them in Obsidian on their computer. Obsidian on a phone can hold the
-  same repository as well, with an app for git beside it. When they ask,
-  see to [the app's own folder](#the-apps-own-folder) first. The page of
+- **On a phone, the simplest way in is you,** once Centered is there too:
+  "Use it from more than one place" in Centered's `README.md` says how.
+  They give you the words, and find them in Obsidian on their computer.
+  Obsidian on a phone can hold the same repository as well, with an app
+  for git beside it. When they ask, see to
+  [the app's own folder](#the-apps-own-folder) first. The page of
   [4C² Centered for
   Obsidian](https://github.com/four-corner-circle/obsidian-centered) says
   what each device needs. When it names nothing for theirs, say so.

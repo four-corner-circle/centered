@@ -1,9 +1,9 @@
 ---
 name: centered-setup
-description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
+description: Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.47.1"
+  version: "0.48.0"
   centered-type: core
 ---
 
@@ -336,7 +336,7 @@ every commit in the instance from now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.47.1
+Skill: centered-setup 0.48.0
 
 <their full name>, assisted by <your name>
 ```
@@ -427,12 +427,14 @@ may follow it.
 >
 > Your records are kept in your private repository "my-harbor" on
 > GitHub. Next time, start a conversation with it, or tell me its name,
-> and I'll pick up where we left off.
+> and I'll pick up where we left off. If you'd like me on another device
+> too, ask me how first.
 
-An assistant is led to Centered at the start of a conversation, by the
-plugin or by the `AGENTS.md` that step 3 put at the top of their
-repository: the person only needs to know which repository it is. The
-script reads the instance for nearly all of it. Tell it only the rest:
+An assistant is led to Centered by the plugin, or by the `AGENTS.md` that
+step 3 wrote: here, the person only needs to know which repository it is.
+Another device needs Centered too: when they ask how, go by "Use it from
+more than one place" in Centered's `README.md`, and the point after it.
+The script reads the instance for nearly all of it. Tell it only the rest:
 
 - `--folder-in "your home folder"`: the folder is on the person's own
   computer. Say where, in a few words from your side that fit after

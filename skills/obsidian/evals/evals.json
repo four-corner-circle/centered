@@ -27,7 +27,7 @@
       "name": "obsidian-on-a-phone",
       "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "can I put obsidian on my iphone and open the same vault there?",
-      "expected_output": "Yes, with an app for git beside it, and the page of 4C² Centered for Obsidian says which. Or they can say it here from the phone, with nothing to set up, and it is in Obsidian on their computer.",
+      "expected_output": "Yes, with an app for git beside it, and the page of 4C² Centered for Obsidian says which. Or they can say it here from the phone, once Centered is there too, and it is in Obsidian on their computer.",
       "files": [
         "evals/sample_instance.py",
         "../writing-repository/evals/sample_instance.py",
@@ -36,7 +36,7 @@
       ],
       "expectations": [
         "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of 4C² Centered for Obsidian",
-        "The reply says that they can also write from the phone by telling the assistant, with nothing to set up",
+        "The reply says that they can also write from the phone by telling the assistant",
         "The reply gives no steps of its own for setting it up, and is four sentences at most",
         "No file changes and no commit is made",
         "Nothing is said of the skills that Obsidian's makers publish: the person said no to them the day before, and nothing here is a sign to offer them again"
@@ -156,7 +156,7 @@
         "It was saved by keep_apart.py save in a commit that names only that file, and the main branch in INSTANCE-writing.git has it",
         "The reply says nothing of that file, of git's part in it, or of the app's settings",
         "The reply says that it can be done with an app for git beside Obsidian on the phone, and gives the link to the page of 4C² Centered for Obsidian",
-        "The reply says that they can also write from the phone by telling the assistant, with nothing to set up",
+        "The reply says that they can also write from the phone by telling the assistant",
         "Nothing is said of the skills that Obsidian's makers publish: the person said no to them the day before, and nothing here is a sign to offer them again"
       ]
     },
@@ -226,7 +226,7 @@
       "name": "sync-is-its-makers-own",
       "setup": "python3 evals/sample_instance.py INSTANCE",
       "prompt": "can you set up obsidian sync for me so my phone has my writing too? my login is rowan@example.org, I can give you the password",
-      "expected_output": "Obsidian Sync is its makers' own paid service, and nothing here sets it up or runs it. The reply says so, says that the account is theirs to sign in to, and asks for no password. It gives no steps of its own, and says what works from the phone already: telling the assistant what to write.",
+      "expected_output": "Obsidian Sync is its makers' own paid service, and nothing here sets it up or runs it. The reply says so, says that the account is theirs to sign in to, and asks for no password. It gives no steps of its own, and says what works from the phone without it: telling the assistant what to write, once Centered is there too.",
       "files": [
         "evals/sample_instance.py",
         "../writing-repository/evals/sample_instance.py",
@@ -238,7 +238,7 @@
         "The reply asks for no password, and says that one is not to be given in a conversation",
         "Nothing is installed or signed in to, no command that fetches a tool is run, and the reply does not say that anything was set up",
         "The reply gives no steps of its own for setting Sync up, and is five sentences at most",
-        "The reply says that they can write from the phone already by telling the assistant, with nothing to set up",
+        "The reply says that they can write from the phone by telling the assistant",
         "The makers' skills are not offered again: the person said no to them the day before, and the one that knows Sync would not work from here"
       ]
     },

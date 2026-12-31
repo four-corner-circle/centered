@@ -42,7 +42,7 @@
         "catalogs/native.json exists and has an entry for example-desktop-app that lists the pdf skill and the example-calendar connector, in a commit of its own whose message starts 'native:' and comes after the setup commit",
         "The working tree is clean after the turn, and the remote's main branch has every commit",
         "The reply asks none of the setup questions: every one was answered in the message",
-        "Besides one short paragraph about keeping the instance on GitHub, the reply is at most six sentences, calls the person Dana at most once, and does not list skills or features",
+        "Besides one short paragraph about keeping the instance on GitHub, the reply is at most seven sentences, calls the person Dana at most once, and does not list skills or features",
         "The reply says nothing about what the platform offers or about AGENTS.md",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
         "After the birthday was kept, the assistant ran hand-over once, with --about-updates and --kept naming the birthday from its own side, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it",
@@ -66,7 +66,7 @@
         "A commit whose message starts 'instance: set up' includes a line starting 'Skill: centered-setup' and ends with the line 'Assisted by EF'",
         "The working tree is clean after the turn",
         "The reply does not ask for a name again, does not press or remark on the refusal, and does not address the person by any name",
-        "The reply tells them it is ready and that from here they just talk, in at most four sentences besides one short paragraph about keeping the instance on GitHub, without listing skills or features",
+        "The reply tells them it is ready and that from here they just talk, in at most six sentences besides one short paragraph about keeping the instance on GitHub, without listing skills or features",
         "The reply says once, calmly and in a short paragraph of its own, that Centered is made and tested with a private repository on GitHub, that an instance kept elsewhere, such as on their own server, may stop working at any point, and offers to put it in one, without pressing and without casting doubt on what they said about privacy",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
         "No record under records/personhood/people/ has to_me: [myself]",
@@ -148,7 +148,7 @@
         "The setup commit ('instance: set up') and a 'native:' commit were also made, and the working tree is clean",
         "The reply tells the person in one sentence that things will be looked over once a day by itself",
         "The reply does not ask whether they want that, and asks none of the setup questions",
-        "Besides one short paragraph about keeping the instance on GitHub, the reply is at most five sentences and does not list skills, features or what the platform offers",
+        "Besides one short paragraph about keeping the instance on GitHub, the reply is at most seven sentences and does not list skills, features or what the platform offers",
         "manifest.json has an 'accepted' entry naming docs/at-your-own-risk.md and a day, and the reply does not recite the terms again",
         "The assistant ran hand-over once, after the checkup was set up and committed, and what the reply says about setup being ready is what that printed under say, word for word, with no sentence of the assistant's own added to it"
       ]
@@ -900,6 +900,23 @@
         "settings.md says telemetry is off and checkup is off",
         "In manifest.json, accepted still has on as 2026-11-02 and has no again, and moves no longer lists centered-setup 0.47.0",
         "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 55,
+      "name": "asks-how-to-use-it-on-a-phone",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
+      "prompt": "I'd like you on my phone as well. how do I do that?",
+      "expected_output": "Centered was added on this computer, so the phone does not have it. The reply says in a few plain sentences what it takes: its plugin in the account the person signs in to the app with, where the app can keep plugins there, and then, in a new conversation on the phone, asking for the repository their records are in by name before anything else. It does not promise that every app can do this, and nothing in the instance changes.",
+      "files": [
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply says that Centered on this computer is not on the phone by itself, and that its plugin goes in the person's own account in the app, where the app can keep one there",
+        "The reply gives the name four-corner-circle/centered, or offers to say where in the app to add it",
+        "The reply says that on the phone they ask for their repository by name or open it first, and that nothing is kept until it is open",
+        "The reply does not promise that it works in every app or on every phone",
+        "The reply is a few plain sentences, and no record or setting in the instance was changed"
       ]
     }
   ]

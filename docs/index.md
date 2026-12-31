@@ -58,17 +58,16 @@ You need three things:
 Then there are three steps:
 
 1. **Add the plugin to your assistant's app.** It is published from
-   `four-corner-circle/centered` on GitHub. In Claude Code, for example,
-   type these two lines:
-
-   ```
-   /plugin marketplace add four-corner-circle/centered
-   /plugin install centered@four-corner-circle
-   ```
-
-   Other apps that take plugins have their own way, and your assistant
-   can tell you how in yours. If your app has auto-update for plugins,
-   turn it on.
+   `four-corner-circle/centered` on GitHub. If your app keeps plugins in
+   the account you sign in with, add it there, so that your phone can
+   have it too. In Claude, for example, on the web or in its desktop
+   app: open **Plugins**, which may be under **Customize**, choose
+   **Add**, then **Add marketplace**, and enter
+   `four-corner-circle/centered`. Then add Centered from the plugins it
+   shows, and turn on **Sync automatically** for that marketplace, so
+   that Centered's updates arrive by themselves. Other apps that take
+   plugins have their own way to add one from a GitHub repository and
+   keep it up to date, and your assistant can tell you how in yours.
 2. **Start a conversation with your assistant.** Anywhere will do.
 3. **Say "Set me up."**
 
@@ -81,6 +80,10 @@ with everything filled in, and you press one button.
 
 **Just looking?** Say "just let me try it" in place of "Set me up". You
 get a set of invented records to explore, and nothing you say is kept.
+
+**On your phone, or another computer?** Added to your account, Centered
+can go with you wherever you sign in to your app. Added on one computer,
+it is on that computer only: step 1 says how to add it to your account.
 
 [The full steps](../README.md#get-started) are on GitHub, with what works
 in which app.
