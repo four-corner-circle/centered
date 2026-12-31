@@ -7,22 +7,30 @@ page that says how to work here, is not in this repository.
 
 Find Centered before anything else, whatever the person opened with:
 
-1. If the words handed over as this conversation began name Centered's
-   folder, go by them. They say what this page says, and more.
-2. If not, ask git where Centered is on this machine, from anywhere in
-   this repository:
+1. If you have been given words in this conversation that name this
+   repository's `.centered` folder, go by them. They say what this page
+   says, and more.
+2. If not, as when this repository was brought in after the conversation
+   began, find Centered's folder. Ask git where it is on this machine,
+   from anywhere in this repository:
 
    ```bash
    git config --get centered.home
    ```
 
-   Read `AGENTS.md` in the folder it names, and follow it.
-3. If that prints nothing, or names a folder that is not there, Centered
+   If that prints nothing, or names a folder that is not there, Centered
    has not been used from this place yet, or has moved. Your app may
    carry it as a plugin: a Centered skill that your app loads for you is
-   in `skills/` inside Centered's folder. Read `AGENTS.md` in Centered's
-   folder and follow it. If Centered cannot be found, say so in a
-   sentence, name
+   in `skills/` inside Centered's folder.
+3. Run this at the top of this repository, with Centered's folder in
+   place of `CENTERED`, and go by what it prints. If it does not run,
+   read `AGENTS.md` in Centered's folder and follow it.
+
+   ```bash
+   python3 "CENTERED/hooks/session_start.py" --here
+   ```
+
+4. If Centered cannot be found, say so in a sentence, name
    [centered.fourcornercircle.com](https://centered.fourcornercircle.com),
    which says how to get it, and keep nothing the person tells you until
    it is found.

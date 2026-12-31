@@ -16,7 +16,9 @@ person's instance is one hidden folder there, .centered, which holds everything
 Centered keeps for them: whatever else the repository holds is theirs, and
 is not looked at. Where a conversation is given several repositories it may
 begin in the folder that holds them: then it is the one of them that holds
-a set-up instance.
+a set-up instance. Where an instance is brought into a conversation that has
+begun already, the platform runs no hook: the assistant runs this itself, with
+--here, from the instance's repository, and the same words are printed plain.
 
     an instance (signs) whose manifest.json names a plugin
         brings the instance up to date with sync_instance.py pull, then says to
@@ -33,10 +35,19 @@ a set-up instance.
         says to read AGENTS.md first, and where Centered's skills are
     a folder with nothing in it yet: at most what a new repository starts
     with, and what an app or an editor keeps for a folder it has opened
-        a few lines: setup is there if the person wants it. Setup goes
-        ahead in a repository that holds other things too, when the person
-        asks for it there: this only keeps Centered from being offered in
-        every folder a conversation begins in
+        a few lines: setup is there if the person wants it, and what to run
+        if an instance is brought in later. Setup goes ahead in a repository
+        that holds other things too, when the person asks for it there: this
+        only keeps Centered from being offered in every folder a
+        conversation begins in
+    a folder in no repository that holds one set-up instance just inside it,
+    with other things beside that
+        nothing as a conversation begins. When one is picked up again,
+        cleared or made shorter, the instance may have been brought into it:
+        then where it is, and what to run if the conversation is about it,
+        also when its shell has left the folder it began in since. The same
+        at any time where the person tried Centered in the folder before
+        they were set up
     anywhere else, a folder that holds Centered itself included, or a
     manifest.json that lists skills with no settings page of an instance or
     names no plugin
@@ -44,6 +55,7 @@ a set-up instance.
 
     session_start.py --format claude     Claude Code and Cowork
     session_start.py --format portable   clients of Agent Plugins 1.1
+    session_start.py --here              the assistant, in the folder it is run in
 
 AGENTS.md is named, not handed over: a platform may cap what a hook hands
 over, and Claude Code moves anything over 10,000 characters to a file. For
@@ -52,7 +64,7 @@ the names of any that do not fit are given, and what each is for is at the
 top of its SKILL.md.
 
 Exit codes: 0, so that a conversation never fails to start because of this;
-2 when the format is not given.
+1 when --here has nothing to say; 2 when neither --here nor the format is given.
 """
 
 from __future__ import annotations
@@ -62,11 +74,13 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve()
+ROOT = HERE.parent.parent
 SKILLS = ROOT / "skills"
 # The pages of the interest and shared skills once more: some apps leave the SKILL.md of a skill the plugin does
 # not list out of the plugin they install, and keep every other file.
@@ -82,6 +96,13 @@ UNNAMED = 500  # the most that is handed over of the names of those that do not 
 AS_PUBLISHED = ("centered-setup", "outbox", "plain-text-records", "privacy-guard", "skill-updates")
 # The one folder, at the top of a person's repository, that holds their instance.
 HIDDEN = ".centered"
+# How the name of a folder is read from the app and from git, and written, so that it leads there: in UTF-8 with
+# Windows and on a Mac, whatever set of letters the machine has, and in the machine's own elsewhere. A byte that is no
+# letter stays as it is.
+LETTERS = {"encoding": sys.getfilesystemencoding(), "errors": "surrogateescape"}
+# What an app says of a conversation that goes on: picked up again, cleared, made shorter, or gone on from in another.
+GOING_ON = ("resume", "clear", "compact", "fork")
+MOST_BESIDE = 200  # in a folder that holds more than this, no instance is looked for one folder down
 # The line setup writes on the settings page of every instance, and nothing else would.
 PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*\r?$")
 TOP_FIELD = re.compile(r"(name|description|  centered-(?:type|overrides|enhances)):[ \t]*(.*)$")
@@ -92,8 +113,8 @@ def top(cwd: Path) -> Path:
     folder itself, or the folder that holds the instance's own folder when the
     conversation is in that one or under it."""
     try:
-        done = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=cwd, capture_output=True,
-                              text=True, timeout=10)
+        done = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=cwd, capture_output=True, timeout=10,
+                              **LETTERS)
         if done.returncode == 0 and done.stdout.strip():
             return Path(done.stdout.strip())
     except (OSError, subprocess.SubprocessError):
@@ -112,6 +133,20 @@ def side_by_side(folder: Path) -> Path | None:
     except OSError:
         return None
     return copies[0] if len(copies) == 1 else None
+
+
+def one_down(folder: Path) -> Path | None:
+    """The one folder just inside this one that holds a set-up instance, whatever
+    else is beside it; None where there is none, or more than one. It looks no
+    deeper, and not at all in a folder that holds more than MOST_BESIDE things."""
+    if sys.platform == "darwin" and folder == Path.home():
+        return None  # a look inside Documents or Desktop may have a Mac ask the person about it
+    try:
+        each = list(folder.iterdir())
+        copies = [child for child in each if all(signs(child / HIDDEN))] if len(each) <= MOST_BESIDE else []
+    except OSError:
+        return None
+    return copies[0] if len({os.path.realpath(copy) for copy in copies}) == 1 else None  # a link to it is no second one
 
 
 def manifest(folder: Path) -> dict | None:
@@ -151,20 +186,18 @@ def pull(folder: Path) -> str:
         done = subprocess.run([sys.executable, str(SYNC), "pull"], cwd=folder, capture_output=True, text=True,
                               timeout=PULL_SECONDS, env=env)
     except subprocess.TimeoutExpired:
-        return ("Step 1 of AGENTS.md could not finish as the conversation began: the pull took too long. "
-                "Run it yourself now.")
+        return "Step 1 of AGENTS.md could not finish: the pull took too long. Run it yourself now."
     except OSError:
-        return "Step 1 of AGENTS.md could not run as the conversation began. Run it yourself now."
+        return "Step 1 of AGENTS.md could not run. Run it yourself now."
     printed = done.stdout.strip()
     if done.returncode != 0 or not printed:
-        return "Step 1 of AGENTS.md did not finish as the conversation began. Run it yourself now."
+        return "Step 1 of AGENTS.md did not finish. Run it yourself now."
     if len(printed) > PRINTED:
-        return ("Step 1 of AGENTS.md has been done as the conversation began, and printed more than fits "
-                "here. Run it again yourself, to see what it printed, and go by \"Keeping in step\" in "
-                "plain-text-records.")
-    return ("Step 1 of AGENTS.md has been done: this instance was brought up to date as the conversation "
-            "began. Do not run it again now. It printed this, and \"Keeping in step\" in plain-text-records "
-            f"says what to do with it:\n\n{printed}")
+        return ("Step 1 of AGENTS.md has been done, and printed more than fits here. Run it again yourself, to see "
+                "what it printed, and go by \"Keeping in step\" in plain-text-records.")
+    return ("Step 1 of AGENTS.md has been done: this instance has just been brought up to date. Do not run it again "
+            "now. It printed this, and \"Keeping in step\" in plain-text-records says what to do with it:"
+            f"\n\n{printed}")
 
 
 def top_of(skill: Path) -> dict[str, str]:
@@ -295,6 +328,12 @@ def in_use(folder: Path, found: dict) -> str:
     return "\n\n".join(parts)
 
 
+def quoted(path: Path) -> str:
+    """A path as one word of a command: in double quotes, or in single ones
+    where its name holds what a shell would act on inside double ones."""
+    return shlex.quote(str(path)) if re.search(r'["$`]|\\(?:[\\\n]|\Z)', str(path)) else f'"{path}"'
+
+
 def beside(copy: Path, trying: bool, among: str | None = None) -> str:
     what = ("where the person is trying Centered with its sample records" if trying else
             "the person's own instance of it: their records and settings, and any skills of their own")
@@ -302,7 +341,7 @@ def beside(copy: Path, trying: bool, among: str | None = None) -> str:
     place = "repository" if (copy.parent / ".git").exists() else "folder"
     where = f"{among}, in the folder this conversation is in" if among else "this conversation is in"
     files = "`records/` or `trying.md`" if trying else "`records/`, `settings.md` or `manifest.json`"
-    example = "" if trying else f", as in `cd \"{copy}\" && python3 \"{SYNC}\" push`"
+    example = "" if trying else f", as in `cd {quoted(copy)} && python3 {quoted(SYNC)} push`"
     return (
         f"Centered is installed as a plugin, and the hidden folder {copy}, at the top of the {place} {where}, "
         f"is {what}. Before anything else, read {ROOT / 'AGENTS.md'} and follow it. That "
@@ -317,8 +356,9 @@ def beside(copy: Path, trying: bool, among: str | None = None) -> str:
     )
 
 
-def context(cwd: Path) -> str | None:
-    """What to add to the conversation, or None."""
+def context(cwd: Path, going_on: bool = False) -> str | None:
+    """What to add to the conversation, or None. Where one is going on, an
+    instance may have been brought into it: it is looked for one folder down too."""
     folder, among = top(cwd), None
     one = None if (folder / ".git").exists() else side_by_side(folder)
     if one:
@@ -338,27 +378,50 @@ def context(cwd: Path) -> str | None:
         pulled = pull(copy)
         found = manifest(copy) or found  # the pull may have brought a newer list
         return "\n\n".join(part for part in (beside(copy, False, among), pulled, in_use(copy, found)) if part)
-    if (copy / "trying.md").is_file():
+    trying = os.path.isfile(copy / "trying.md")  # and no error where it may not be read
+    near = one_down(folder) if (going_on or trying) and not (folder / ".git").exists() else None
+    if near:
+        return (
+            f"Centered is installed as a plugin, and {near} holds the person's own instance of it. If this "
+            "conversation has been working in that instance, or the person turns to Centered, run this before "
+            f"anything else, and go by what it prints: `cd {quoted(near)} && python3 {quoted(HERE)} --here`. "
+            "Otherwise leave that folder alone, and say nothing about it."
+        )
+    if trying:
         return beside(copy, True)
     if could_become_a_copy(folder):
         return (
             f"Centered is installed as a plugin, and this folder ({folder}) holds nothing of anyone's yet. If "
             "the person wants to set Centered up or try it here, follow centered-setup, in "
             f"{SKILLS / 'centered-setup' / 'SKILL.md'}, and once it is set up or being tried, read "
-            f"{ROOT / 'AGENTS.md'} and follow it. Otherwise nothing of Centered's applies here: say nothing "
-            "about it."
+            f"{ROOT / 'AGENTS.md'} and follow it. If a repository with a `{HIDDEN}` folder at its top is brought in "
+            f"later, run `python3 {quoted(HERE)} --here` from there before anything else, and go by what it prints. "
+            "Otherwise nothing of Centered's applies here: say nothing about it."
         )
     return None
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Start a conversation in an instance of Centered.")
-    parser.add_argument("--format", choices=("claude", "portable"), required=True)
+    how = parser.add_mutually_exclusive_group(required=True)
+    how.add_argument("--format", choices=("claude", "portable"))
+    how.add_argument("--here", action="store_true", help="print the words themselves, for the folder this is run in")
     args = parser.parse_args()
+    # As the app reads it, whatever set of letters this machine has: what a skill says of itself may hold any.
+    sys.stdout.reconfigure(encoding="utf-8", errors="surrogateescape")
+    if args.here:
+        text = context(Path.cwd(), going_on=True)
+        print(text or "There is nothing to say here: no whole instance of Centered set up with the plugin was found "
+                      f"from {Path.cwd()}. If there should be one, read {ROOT / 'AGENTS.md'} and follow it.")
+        return 0 if text else 1
     try:
-        event = json.load(sys.stdin)
-        cwd = Path(event["cwd"])
-        text = context(cwd) if cwd.is_absolute() and cwd.is_dir() else None
+        # And as the app writes it, but for the mark that a text may begin with.
+        event = json.loads(sys.stdin.buffer.read().decode(**LETTERS).lstrip("\ufeff"))
+        going_on = event.get("source") in GOING_ON
+        began = os.environ.get("CLAUDE_PROJECT_DIR")  # where the conversation began, which its shell may have left
+        places = [Path(event["cwd"]), *([Path(began)] if began and going_on else [])]
+        said = (context(each, going_on) for each in places if each.is_absolute() and each.is_dir())
+        text = next(filter(None, said), None)
     except Exception:  # whatever goes wrong, the conversation starts
         return 0
     if not text:

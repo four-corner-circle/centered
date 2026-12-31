@@ -25,7 +25,7 @@ what each holds.
 | Updates | The app brings them with the plugin. Its settings for plugins say when. |
 | What the person's repository holds | Only what is theirs |
 | Which assistant | One whose app can install the plugin. In an app that cannot install plugins, Centered is not offered yet |
-| How an assistant finds Centered | The plugin says, as each conversation starts |
+| How an assistant finds Centered | The plugin says, as each conversation starts. Where it said nothing, `AGENTS.md` at the top of the person's repository leads there |
 | From more than one place | The plugin is added in each app |
 | The privacy guard before each command | Yes, where the app runs a plugin's hooks |
 | Commands that call a skill by its name | The app lists the core and method skills, and the repository holds the rest |
@@ -390,14 +390,22 @@ Claude's apps read and in the portable Agent Plugins format:
   that an app may not list: the person's own, with the skill each
   stands in for or adds to, and the interest and shared skills on their
   list. Where the person is trying Centered, it points there too. In an
-  empty folder it says only that setup is there if they want it. Where
-  an instance has lost its list of skills, it says to put that back
-  first. Anywhere else it says nothing, a folder that holds Centered
-  itself included.
+  empty folder it says only that setup is there if they want it, and
+  what to run if an instance is brought in later. Where an instance has
+  lost its list of skills, it says to put that back first. Anywhere else
+  it says nothing, a folder that holds Centered itself included. Where
+  an instance is brought in after a conversation has begun, or the app
+  does not run a plugin's hooks, the assistant runs the same program
+  itself, as `AGENTS.md` says, and gets the same words. When a
+  conversation is picked up again, cleared or made shorter, the hook
+  also looks just inside the folder it began in, if that is in no
+  repository and holds 200 things at most, and says where an instance is
+  if it finds exactly one.
 - **Before each command the assistant runs** in a repository that holds
-  an instance, the privacy guard refuses four things, even when the person
-  asks: making a repository public, or making one that is public from
-  the start, as every fork of Centered is; sending the instance to
+  an instance, brought in later or there from the start, the privacy
+  guard refuses four things, even when the person asks: making a
+  repository public, or making one that is public from the start, as
+  every fork of Centered is; sending the instance to
   Centered's own repository; putting anything in a gist; and switching
   off the instance's protections. That last is a commit made without
   the check of the settings page that runs before it, another place for

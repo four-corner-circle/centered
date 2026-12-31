@@ -71,7 +71,7 @@ holds only what its skills need of it, in three places:
 | [`docs/`](https://github.com/four-corner-circle/centered/tree/main/docs) | This page and the pages it links to |
 | [`scripts/`](https://github.com/four-corner-circle/centered/tree/main/scripts) | The checks run on every change, and the helpers for what arrives from instances |
 | `.claude-plugin/`, `plugin.json` | What makes this repository a plugin, in the two formats apps read: its name, the skills an app lists from the start, and its icon |
-| [`hooks/`](https://github.com/four-corner-circle/centered/tree/main/hooks), `hooks.json` | The plugin's two hooks: a note as each conversation starts, and the privacy guard before each command. They run only where Centered is installed as a plugin, in an app that runs a plugin's hooks |
+| [`hooks/`](https://github.com/four-corner-circle/centered/tree/main/hooks), `hooks.json` | The plugin's two hooks: a note as each conversation starts, and the privacy guard before each command. They run by themselves only where Centered is installed as a plugin, in an app that runs a plugin's hooks |
 | [`.github/`](https://github.com/four-corner-circle/centered/tree/main/.github) | Workflows, the pull request template, the link for reporting a security fault privately, and the rules on `main` |
 | [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](../CLAUDE.md) | What an assistant reads at the start of a conversation: here, or, from the plugin, in a person's own repository |
 | [`LICENSE.md`](../LICENSE.md), `LICENSES/` | Which license covers which files, and the two license texts, which are what govern |

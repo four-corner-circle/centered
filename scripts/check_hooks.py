@@ -14,7 +14,8 @@ Both hook configurations name scripts that are there, in the shape each
 format asks for. An instance is the hidden folder .centered at the top of a
 repository, and what is beside it there is the person's own. The
 session-start hook speaks only in a repository that holds an instance, from
-anywhere in it, or in a folder that could become one, names the skills on
+anywhere in it, in a folder that could become one or, once a conversation
+goes on, in one with an instance just inside it, names the skills on
 the person's list that the app does not list, says nothing in a folder that
 holds Centered's skills itself or one laid out as instances were before, and
 never fails a conversation. The privacy guard refuses what it is meant to
@@ -59,7 +60,7 @@ def fault(text: str) -> None:
 
 
 def run(script: Path, fmt: str, event: object, began: Path | None = None) -> tuple[int, str]:
-    env = {key: value for key, value in os.environ.items() if key != "CLAUDE_PROJECT_DIR"}
+    env = {key: value for key, value in os.environ.items() if key not in ("CLAUDE_PROJECT_DIR", "OLDPWD")}
     done = subprocess.run([sys.executable, str(script), "--format", fmt], input=json.dumps(event),
                           capture_output=True, text=True, timeout=120,
                           env={**env, "CLAUDE_PROJECT_DIR": str(began)} if began else env)
@@ -671,6 +672,257 @@ def side_by_side(made: dict[str, Path]) -> None:
         fault("a hook took a folder that holds other things for a conversation in an instance")
 
 
+def brought_in_later(made: dict[str, Path]) -> None:
+    """An instance brought into a conversation that began in a folder with
+    other things in it. One plain call says what the start hook would have
+    said there, and is pointed to when the conversation goes on. What is run
+    in the instance, and what a tool writes to it, is guarded as from its own
+    folder. Whatever is beside it is left alone."""
+    shelf = made["copy"].parent / "brought-in"
+    copy, other = shelf / "my-harbor", shelf / "recipes"
+    (shelf / "Pictures").mkdir(parents=True)
+    other.mkdir()
+    git(other, "init", "-q")
+    (other / "soup.md").write_text("# Soup\n", encoding="utf-8")
+    subprocess.run(["git", "clone", "-q", str(made["copy"]), str(copy)], check=True, capture_output=True)
+
+    def handed(folder: Path, source: str, began: Path | None = None) -> str:
+        out = run(START, "claude", {"hook_event_name": "SessionStart", "session_id": "s", "cwd": str(folder),
+                                    "source": source}, began)[1]
+        return json.loads(out)["hookSpecificOutput"]["additionalContext"] if out.strip() else ""
+
+    def here(folder: Path) -> tuple[int, str]:
+        done = subprocess.run([sys.executable, str(START), "--here"], cwd=folder, stdin=subprocess.DEVNULL,
+                              capture_output=True, text=True, timeout=120)
+        return done.returncode, done.stdout.rstrip("\n")
+
+    if here(copy) != (0, handed(copy, "startup")) or str(copy / C) not in here(copy)[1]:
+        fault("the plain call in an instance does not print what the start hook says there")
+    if here(other)[0] != 1 or C in here(other)[1]:
+        fault("the plain call in another repository did not say that there is nothing to say")
+    # An instance that lost its settings page, and one that may not be read, where looking for its files is an error.
+    lost, locked = shelf.parent / "lost-its-page", shelf.parent / "locked"
+    subprocess.run(["git", "clone", "-q", str(made["copy"]), str(lost)], check=True, capture_output=True)
+    (lost / C / "settings.md").unlink()
+    (locked / C).mkdir(parents=True)
+    (locked / C / "trying.md").symlink_to("n" * 300)
+    (locked / "AGENTS.md").write_text("# For the assistant\n", encoding="utf-8")
+    for folder in (lost, locked):
+        if here(folder)[0] != 1 or f"read {TOP / 'AGENTS.md'}" not in here(folder)[1]:
+            fault(f"the plain call did not say how to go on in an instance that is not whole: {folder.name}")
+    call = f'cd "{copy}" && python3 "{START}" --here'
+    for source, said in (("startup", False), ("resume", True), ("clear", True), ("compact", True), ("fork", True)):
+        words = handed(shelf, source)
+        if (call in words) != said or len(words) > 900:
+            fault(f"beside other things, the start hook said the wrong thing on {source}: {words[:120]!r}")
+    if handed(made["project"], "compact") or handed(other, "compact"):
+        fault("the start hook spoke in a folder that has nothing to do with Centered")
+    if call.split(" && ")[1] not in handed(made["empty"], "startup"):
+        fault("in an empty folder the start hook did not say what to run if an instance is brought in later")
+    if call not in handed(other, "compact", shelf) or handed(other, "startup", shelf):
+        fault("the start hook did not go by where the conversation began once its shell had left that folder")
+    odd = shelf.parent / "odd" / "Dee's \"$(date)\" `harbor`"
+    (odd.parent / "Pictures").mkdir(parents=True)
+    subprocess.run(["git", "clone", "-q", str(made["copy"]), str(odd)], check=True, capture_output=True)
+    for words, place in ((handed(odd.parent, "compact"), odd), (handed(odd, "startup"), odd / C)):
+        given = re.search(r"`(cd .+?) && python3 ", words)
+        led = subprocess.run(["sh", "-c", f"{given[1]} && pwd"], capture_output=True, text=True).stdout if given else ""
+        if led.rstrip("\n") != str(place):
+            fault(f"a line of the start hook's does not lead into a folder with an odd name: {given and given[1]}")
+    (odd.parent / "harbor").symlink_to(odd)
+    if "--here" not in handed(odd.parent, "compact"):
+        fault("the start hook took a link to an instance, beside it, for a second one")
+
+    git(copy, "remote", "set-url", "origin", "https://github.com/dee/my-harbor.git")
+    cases = {  # a command run from the folder that holds them all, and whether the guard refuses it
+        f"cd {copy} && git commit --no-verify -m x": True,
+        "git -C my-harbor commit --no-verify -m x": True,
+        "cd my-harbor && gh repo edit --visibility public": True,
+        "gh repo edit dee/my-harbor --visibility public": True,
+        "cd my-harbor && git push https://github.com/four-corner-circle/centered.git main": True,
+        f"cd my-harbor && gh gist create {C}/records/log.md": True,
+        f"gh gist create my-harbor/{C}/records/log.md": True,
+        "cd my-harbor && rm AGENTS.md": True,
+        "cd my-harbor/not-there; rm ../AGENTS.md": True,
+        "cd my-harbor && git commit -m 'people: Maya' && git push": False,
+        "cd my-harbor && git log -1 && cd ../recipes && git commit --no-verify -m wip": False,
+        "cd recipes && gh repo create recipes-site --public": False,
+        "gh repo edit dee/recipes --visibility public": False,
+        "cd recipes && echo x >> AGENTS.md": False,
+    }
+    files = {copy / "AGENTS.md": True, copy / ".git" / "config": True, copy / C / "records" / "log.md": False,
+             other / "AGENTS.md": False}
+
+    def guarded(when: str) -> None:
+        for fmt in ("claude", "portable"):
+            for command, refused in cases.items():
+                if bool(guard_says(fmt, shell_event(fmt, shelf, command))) != refused:
+                    fault(f"the guard {'let through' if refused else 'refused'}, {when} ({fmt}): {command}")
+            for path, refused in files.items():
+                if bool(guard_says(fmt, file_event(fmt, shelf, str(path)))) != refused:
+                    fault(f"the guard {'let through' if refused else 'refused'} a change, {when} ({fmt}): "
+                          f"{path.relative_to(shelf)}")
+
+    guarded("in an instance brought in later")
+    by_other_ways(shelf, copy, other)
+    # The person tried Centered in that folder first: the try is the conversation's own, and the instance counts too.
+    (shelf / C).mkdir()
+    (shelf / C / "trying.md").write_text("Trying\n", encoding="utf-8")
+    for command in ("cd recipes && gh repo create recipes-site --public", "gh repo edit dee/recipes --visibility public"):
+        del cases[command]  # where Centered is tried, that is refused
+    guarded("in an instance brought in after a try")
+    for source in ("startup", "compact"):
+        if call not in handed(shelf, source):
+            fault(f"beside a try from before, the start hook did not point to the person's instance on {source}")
+
+
+def by_other_ways(shelf: Path, copy: Path, other: Path) -> None:
+    """An instance brought in later, gone into, written and named in the other
+    plain ways there are, and what is only like it, which is left alone."""
+    for name, address in (("ssh", "git@github.com:rowan-hale/my-harbor.git"),
+                          ("elsewhere", "https://gitlab.com/sam/my-harbor.git"),
+                          ("way-out", "http://way_out@127.0.0.1:41963/git/dee/kept-twice")):
+        git(copy, "remote", "add", name, address)
+    (copy / C / "records").mkdir()
+    (copy / C / "records" / "log.md").write_text("Maya came by.\n", encoding="utf-8")
+    (other / "src").mkdir()
+    (copy / "LINK").symlink_to(shelf / "Pictures")
+    (shelf / "agents-link.md").symlink_to(copy / "AGENTS.md")
+    # An instance that may not be read, where looking for its files is an error.
+    (shelf / "locked" / C).mkdir(parents=True)
+    (shelf / "locked" / C / "trying.md").symlink_to("n" * 300)
+    # The instance once more, in folders that are called like a word that a request may hold.
+    words = shelf.parent / "like-words"
+    (words / "Pictures").mkdir(parents=True)
+    for name in ("repo", "dee", "notes"):
+        (words / name).symlink_to(copy)
+    record = f"my-harbor/{C}/records/log.md"
+    off = "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null"
+    cases = {  # a command, the folder it is run in, and whether the guard refuses it
+        ("gh repo create harbor --public --source=my-harbor --push", shelf): True,
+        ("gh repo create harbor --public --template=dee/my-harbor", shelf): True,
+        (f"gh gist create - < {record}", shelf): True,
+        (f"cat {record} | gh gist create -", shelf): True,
+        (f"(cd my-harbor && cat {C}/records/log.md) | gh gist create -", shelf): True,
+        (f"gh gist create <(cat {record})", shelf): True,
+        (f"gh gist edit abc --add={record}", shelf): True,
+        (f"curl -X POST https://api.github.com/gists -d @{record}", shelf): True,
+        ("gh api gists -F 'files[a.md][content]=@my-harbor/notes.md'", shelf): True,
+        (f"gh api -X PUT repos/four-corner-circle/centered/contents/a.md -f content=\"$(base64 {record})\"", shelf): True,
+        ('D=my-harbor && cd "${D}" && git commit --no-verify -m x', shelf): True,
+        ("gh repo edit Dee/My-Harbor --visibility public", shelf): True,
+        ("gh api -X PATCH 'repos/dee/my-harbor/?x=1' -F private=false", shelf): True,
+        ("GH_REPO=dee/my-harbor gh api -X PATCH 'repos/{owner}/{repo}' -F private=false", shelf): True,
+        ("gh repo edit rowan-hale/my-harbor --visibility public", other / "src"): True,
+        ("gh repo edit dee/kept-twice --visibility public", shelf): True,
+        (f"{off} git -C my-harbor commit -m x", shelf): True,
+        (f"export {off}; cd my-harbor && git commit -m x", shelf): True,
+        ("cd my-harbor/LINK && ls; cd .. && git commit --no-verify -m x", shelf): True,
+        ("cd my-harbor && ls && cd ..\n" * 500 + "cd my-harbor && git commit --no-verify -m x", shelf): True,
+        ("cd ../not-there; git commit --no-verify -m x", copy / C): True,
+        ("git pull || cd ../..; git commit --no-verify -m x", copy / C): True,
+        (f"cd ../locked && rm {copy / 'AGENTS.md'}", copy): True,
+        (f"gh gist create locked/x {record}", shelf): True,
+        (f"cd my-harbor/{C}/records && ls; cd ../../.. && gh gist create letter.txt", shelf): False,
+        ('cd my-harbor && git pull; cd "$OLDPWD"; gh gist create letter.txt', shelf): False,
+        (f"cd my-harbor/{C} && ls; cd ../../Pictures && git init && git commit -nm first", shelf): False,
+        (f"cat {record}; gh gist create letter.txt", shelf): False,
+        (f"export {off}; cd recipes && git commit -m x", shelf): False,
+        ("gh repo edit hale/my-harbor --visibility public", shelf): False,
+        ("gh repo edit sam/my-harbor --visibility public", shelf): False,
+        ("gh repo create recipes-site --public", words): False,
+        ("gh repo create dee/recipes-site --public", words): False,
+        ("gh gist create letter.txt --desc notes", words): False,
+        # A word in a sentence, or in the text of a program, is no folder.
+        ('gh repo create notes-app --public --description "An app to create notes"', words): False,
+        ('gh gist create letter.txt -d "how to create notes"', words): False,
+        ('echo "my notes from today" | gh gist create -', words): False,
+        ("cat <<'EOF' | gh gist create -\nThe notes are done: cd notes, and see notes/.\nEOF", words): False,
+        ('echo "$(date): my notes from today" | gh gist create -', words): False,
+        ("python3 -c \"import json; print(json.load(open('a.json'))['notes'])\" | gh gist create -", words): False,
+        # In a command line it is one.
+        (f"gh gist create <(cd my-harbor && cat {C}/records/log.md)", shelf): True,
+        (f"bash -lc 'cd my-harbor && cat {C}/records/log.md' | gh gist create -", shelf): True,
+        ("eval 'grep -rh Maya my-harbor' | gh gist create -", shelf): True,
+        (f'TEXT=$(cd my-harbor && cat {C}/records/log.md); gh gist create - <<< "$TEXT"', shelf): True,
+        ("grep -rh Maya my-harbor | gh gist create -", shelf): True,
+    }
+    for (command, folder), refused in cases.items():
+        if bool(guard_says("claude", shell_event("claude", folder, command))) != refused:
+            fault(f"the guard {'let through' if refused else 'refused'}, by another way to an instance brought in later, "
+                  f"in {folder.name}: {command[-140:]}")
+    command = "$env:GIT_CONFIG_COUNT='1'; $env:GIT_CONFIG_KEY_0='core.hooksPath'; cd my-harbor; git commit -m x"
+    if not guard_says("claude", {**shell_event("claude", shelf, command), "tool_name": "PowerShell"}):
+        fault("the guard let through, in PowerShell, a commit in an instance brought in later with its hooks switched off")
+    if not guard_says("claude", file_event("claude", shelf, str(shelf / "agents-link.md"))):
+        fault("the guard let a change through by a link to a file of an instance brought in later")
+    both = file_event("portable", copy, str(shelf / "locked" / "x.md"))
+    both["tool_profile"]["input"]["operations"].append({"kind": "edit", "path": "AGENTS.md"})
+    if not guard_says("portable", both):
+        fault("the guard let a change to AGENTS.md through beside one in an instance that may not be read")
+    for repository, refused in (("my-harbor", True), ("recipes", False)):
+        call = {**shell_event("claude", shelf, ""), "tool_name": "mcp__github__update_repository",
+                "tool_input": {"owner": "Dee", "repo": repository, "private": False}}
+        if bool(guard_says("claude", call)) != refused:
+            fault(f"the guard {'let through' if refused else 'refused'} a connector's call, beside an instance brought "
+                  f"in later, that makes {repository} public")
+
+
+# Python as some machines with Windows have it: what another program prints is read in the machine's own letters, unless
+# it is told which. git prints the names of folders in UTF-8 there.
+WITH_WINDOWS = """
+import runpy, subprocess, sys
+begin = subprocess.Popen.__init__
+def its_own(self, *args, **given):
+    begin(self, *args, **({"encoding": "cp1252", **given} if given.get("text") else given))
+subprocess.Popen.__init__ = its_own
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
+
+def other_letters(made: dict[str, Path]) -> None:
+    """On a machine whose own set of letters is another than the one apps write
+    in, as some with Windows have, both hooks read what the app and git say of
+    a folder, and the app can read what they say. A byte beside it that is no
+    letter does not make them look away."""
+    copy = made["copy"].parent / "Tomás 写真" / "my-harbor"
+    subprocess.run(["git", "clone", "-q", str(made["copy"]), str(copy)], check=True, capture_output=True)
+    # Beside it, the repository that the person of this instance keeps their writing in, and the plugin.
+    writing, plugin = copy.parent / "writing", copy.parent / "plugin"
+    writing.mkdir()
+    git(writing, "init", "-q")
+    git(writing, "remote", "add", "origin", "https://github.com/rowan/writing")
+    page = copy / C / "records" / "interests" / "poems" / "about.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("---\nrepository: https://github.com/rowan/writing\n---\n", encoding="utf-8")
+    for part in ("hooks/privacy_guard.py", "skills/writing-repository/scripts/keep_apart.py"):
+        (plugin / part).parent.mkdir(parents=True)
+        (plugin / part).write_bytes((TOP / part).read_bytes())
+    machines = {  # how Python is begun there, which letters are its own, and the mark a text may begin with
+        "with Windows": (["-c", WITH_WINDOWS], {"PYTHONIOENCODING": "cp1252"}, b"\xef\xbb\xbf"),
+        "with plain letters only": ([], {"LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0"}, b""),
+    }
+
+    def said(machine: str, script: Path, how: list[str], event: dict) -> str:
+        begun, letters, mark = machines[machine]
+        text = json.dumps(event, ensure_ascii=False).encode("utf-8").replace(b"{", b'{"beside": "\xff", ', 1)
+        done = subprocess.run([sys.executable, *begun, str(script), *how], cwd=copy, capture_output=True, timeout=120,
+                              input=mark + text, env={**os.environ, **letters})
+        return done.stdout.decode("utf-8", errors="replace")
+
+    start = {"hook_event_name": "SessionStart", "session_id": "s", "cwd": str(copy), "source": "startup"}
+    for machine in machines:
+        for how in (["--format", "claude"], ["--here"]):
+            if str(copy / C) not in said(machine, START, how, start):
+                fault(f"the start hook ({how[0]}) did not say where an instance is, on a machine {machine}")
+        if "deny" not in said(machine, GUARD, ["--format", "claude"], shell_event("claude", copy, "rm AGENTS.md")):
+            fault(f"the guard let a change to AGENTS.md through, on a machine {machine}")
+        if str(plugin) not in said(machine, plugin / "hooks" / "privacy_guard.py", ["--format", "claude"],
+                                   shell_event("claude", copy, "git -C ../writing commit -m x")):
+            fault(f"the guard did not say how to save in a writing repository, on a machine {machine}")
+
+
 def writing_apart(made: dict[str, Path]) -> None:
     """A plain commit where the person keeps their writing is held back, and
     points to the one that keeps their records out of it."""
@@ -701,6 +953,18 @@ def writing_apart(made: dict[str, Path]) -> None:
         if bool(said) != held or held and "keep_apart.py" not in said:
             fault(f"the guard {'let through, or refused for another reason' if held else 'refused'}, beside a writing "
                   f"repository: {command}")
+    # The same where the conversation began beside other things, and the instance was brought in later: there, and
+    # where the person had tried Centered in that folder first.
+    (shelf / "Pictures").mkdir()
+    held = {"cd my-copy && git -C ../my-writing commit -m x": True, "cd my-writing && git commit -m x": True,
+            "git -C my-writing commit -m x": True, "cd recipes && git commit -m soup": False}
+    for when in ("brought in later", "brought in after a try"):
+        for command, back in held.items():
+            if ("keep_apart.py" in (guard_says("claude", shell_event("claude", shelf, command)) or "")) != back:
+                fault(f"the guard {'let through' if back else 'refused'}, where the person of an instance {when} keeps "
+                      f"their writing: {command}")
+        (shelf / C).mkdir(exist_ok=True)
+        (shelf / C / "trying.md").write_text("Trying\n", encoding="utf-8")
 
 
 def documented(made: dict[str, Path]) -> None:
@@ -893,6 +1157,8 @@ def main() -> int:
         session_start(made)
         documented(made)
         side_by_side(made)
+        brought_in_later(made)
+        other_letters(made)
         writing_apart(made)
         guard(made)
         commit_check(Path(base))

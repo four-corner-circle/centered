@@ -2150,8 +2150,8 @@ def main() -> int:
             return 5
         print(json.dumps({**look(root, here_only=True), "joined": found["set_up_there"],
                           "then": "The instance is here as the other place left it: ask nothing, and say nothing about "
-                                  "setup. Go on as AGENTS.md says for an instance that is set up, from its first "
-                                  "step."}, indent=2))
+                                  "setup. Go on as AGENTS.md says for an instance that is set up, from the top of "
+                                  "that part."}, indent=2))
         return 0
     zone = zone_name(args.time_zone)
     if args.action in ("start", "try") and zone is None:

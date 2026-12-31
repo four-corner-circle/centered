@@ -16,7 +16,10 @@ trying.md, in the hidden folder .centered at the top of the repository the
 conversation is in, even from inside its git folder) does it look at the
 call. A conversation that began there, or in a folder that holds only
 repositories, one of them with an instance, counts as in it wherever its shell
-has gone since. There it refuses, whoever asked for it:
+has gone since. One that began anywhere else may have an instance brought into
+it: there a command counts as in the instance it is run in, a request to GitHub
+also as in the one it names or sends something from, and a file that a tool
+writes as in the one that holds it. There it refuses, whoever asked for it:
 
     public      making a repository public: changing its visibility to
                 public, creating one without saying it is private, or
@@ -66,6 +69,7 @@ import argparse
 import fnmatch
 import functools
 import importlib.util
+import itertools
 import json
 import os
 import re
@@ -103,6 +107,22 @@ REASONS = {
 KEEP_APART = ROOT / "skills" / "writing-repository" / "scripts" / "keep_apart.py"
 # The one folder, at the top of a person's repository, that holds their instance.
 HIDDEN = ".centered"
+# How the name of a folder is read from the app and from git, and written, so that it leads there: in UTF-8 with
+# Windows and on a Mac, whatever set of letters the machine has, and in the machine's own elsewhere. A byte that is no
+# letter stays as it is.
+LETTERS = {"encoding": sys.getfilesystemencoding(), "errors": "surrogateescape"}
+# Where git says a repository is kept, by its owner and name: at GitHub's own address, or at one that only this
+# machine knows, as ssh and an app's own way out have. It finds dee/my-harbor in https://github.com/dee/my-harbor.git,
+# in git@github.com:dee/my-harbor, in github-dee:dee/my-harbor and in http://way_out@127.0.0.1:41963/git/dee/my-harbor,
+# and nothing in the address of another host.
+ON_GITHUB = re.compile(r"\t(?:[a-z+]+://|(?!\w+:/))(?:[^/@\s]*@)?(?:(?:[\w-]+\.)?github\.com[\w-]*|127\.0\.0\.1|[\w-]+)"
+                     r"(?::\d+)?[:/]+(?:[^\s@]*/)?([\w.-]+/[\w.-]+?)(?:\.git)?/* \(", re.I)
+# Folders of a home folder that a Mac may ask the person about before an app looks inside: no instance is looked
+# for in them.
+ASKED_ABOUT = {"Desktop", "Documents", "Downloads", "Library", "Movies", "Music", "Pictures"}
+# What a folder's name follows, in a request or in a command that runs first for it. After anything else, a bare
+# word may only be like a folder's name.
+BEFORE_A_FOLDER = {"--source", "-s", "create", "-C", "cd"}
 APART = ("Centered's privacy guard held this back. The person keeps their writing in that repository, and what goes "
          "in there goes through one check, so that nothing from their records goes with it. From the top of their "
          f"instance, run: python3 \"{KEEP_APART}\" save FOLDER -m \"WHAT CHANGED\" FILE... It commits those files and "
@@ -121,7 +141,9 @@ KEYWORDS = {"!", "{", "}", "if", "then", "else", "elif", "fi", "do", "done", "wh
             "elseif", "try", "catch", "finally", "foreach", "switch"}
 ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\+?=.*", re.S)
 SETS_IN_POWERSHELL = re.compile(r"\$(?:env:)?[A-Za-z_]\w*(?:=.*)?", re.S | re.I)
-VARIABLE = re.compile(r"\$(?:\{(?P<braced>(?:env:)?[A-Za-z_]\w*)\}|(?P<plain>(?:env:)?[A-Za-z_]\w*))", re.I)
+# A variable, as $NAME or ${NAME}, whose braces are marked as quoted in "${NAME}".
+VARIABLE = re.compile(r"\$(?:[{\ue001](?P<braced>(?:env:)?[A-Za-z_]\w*)[}\ue002]|"
+                      r"(?P<plain>(?:env:)?[A-Za-z_]\w*))", re.I)
 # Command substitutions whose output is known without running anything but git's own answer about a folder.
 KNOWN = re.compile(r"\$\(\s*(?:(pwd)(?:\s+-[LP])?|git\s+rev-parse\s+"
                    r"(--show-toplevel|--git-dir|--absolute-git-dir|--git-common-dir|--git-path\s+[\w./-]+))\s*\)")
@@ -201,13 +223,16 @@ WRITES_FILES = {"create", "update", "put", "write", "upload"}
 @dataclass(eq=False)
 class Simple:
     """One simple command: its words, the files its redirections write and
-    read from, what any heredoc or here-string gives it, and the command
-    lines its words run first, as $(...) does."""
+    read from, what any heredoc or here-string gives it, the command lines
+    its words run first, as $(...) does, the command whose output a pipe
+    gives it, and the folder it is run in."""
     words: list[str] = field(default_factory=list)
     writes: list[str] = field(default_factory=list)
     inputs: list[str] = field(default_factory=list)
     bodies: list[str] = field(default_factory=list)
     runs: list[str] = field(default_factory=list)
+    piped: Simple | None = None
+    folder: Path | None = None
 
 
 @dataclass(eq=False)
@@ -225,15 +250,17 @@ class Copy:
 @dataclass(eq=False)
 class Place:
     """Where a shell is as it reads a line: its folder, the one it was in
-    before, the folders pushd keeps, and the variables the line has set."""
+    before, those that the line and the conversation began in, the folders
+    pushd keeps, and the variables the line has set."""
     here: Path
     before: Path
+    began: list[Path] = field(default_factory=list)
     pushed: list[Path] = field(default_factory=list)
     values: dict[str, list[str]] = field(default_factory=dict)
 
     def inner(self) -> Place:
         """The same place, for a subshell: what it changes stays in it."""
-        return Place(self.here, self.before, list(self.pushed), dict(self.values))
+        return Place(self.here, self.before, self.began, list(self.pushed), dict(self.values))
 
 
 def closing(line: str, at: int, escape: str) -> int:
@@ -303,8 +330,8 @@ def tokens(line: str, escape: str = "\\") -> list[tuple[str, str]]:
         word, started, quoted = [], False, False
 
     def substitution(start: int) -> int:
-        """Take in the $(...) or `...` at `start` as part of the word, and
-        say where it ends."""
+        """Take in the $(...), <(...), >(...) or `...` at `start` as part of
+        the word, and say where it ends."""
         if line[start] == "`":
             end = start + 1
             while end < size and line[end] != "`":
@@ -372,7 +399,7 @@ def tokens(line: str, escape: str = "\\") -> list[tuple[str, str]]:
                 found.append(("body", "\n".join(body)))
             waiting.clear()
             continue
-        if line.startswith("$(", at) or (char == "`" and not powershell):
+        if line.startswith("$(", at) or (not powershell and (char == "`" or line.startswith(("<(", ">("), at))):
             at = substitution(at)
             started = True
             continue
@@ -400,12 +427,13 @@ def simple_commands(line: str, escape: str = "\\") -> list[Simple | str]:
     done: list[Simple | str] = []
     current = Simple()
     fed: list[Simple] = []  # commands waiting for what their heredocs hold
-    redirection = None
+    redirection = piped = None
 
     def close() -> None:
-        nonlocal current
+        nonlocal current, piped
         if current.words or current.writes or current.runs or current.bodies or any(
                 current is waiting for waiting in fed):
+            current.piped, piped = piped, None
             done.append(current)
         current = Simple()
 
@@ -437,6 +465,8 @@ def simple_commands(line: str, escape: str = "\\") -> list[Simple | str]:
         close()
         if text in ("(", ")"):
             done.append(text)
+        if text in ("|", "|&"):  # the command that comes next is given its output
+            piped = next((each for each in reversed(done) if isinstance(each, Simple)), None)
     close()
     return done
 
@@ -477,7 +507,7 @@ def unwrap(words: list[str]) -> tuple[list[str], list[str]]:
 
 def git(folder: Path, *args: str) -> str:
     try:
-        done = subprocess.run(["git", *args], cwd=folder, capture_output=True, text=True, timeout=10)
+        done = subprocess.run(["git", *args], cwd=folder, capture_output=True, timeout=10, **LETTERS)
     except (OSError, ValueError, subprocess.SubprocessError):
         return ""
     return done.stdout.strip() if done.returncode == 0 else ""
@@ -516,7 +546,8 @@ def braced(word: str) -> list[str]:
                     for comma in [*commas, at]:
                         parts.append(word[last:comma])
                         last = comma + 1
-                    return [form for part in parts for form in braced(word[:start] + part + word[at + 1:])][:64]
+                    forms = (form for part in parts for form in braced(word[:start] + part + word[at + 1:]))
+                    return list(itertools.islice(forms, 64))
                 start = None
         elif char == "," and depth == 1:
             commas.append(at)
@@ -557,7 +588,7 @@ def located(folder: Path, word: str) -> Path:
 
 def is_copy(top: Path) -> bool:
     """Whether a repository holds an instance, in the hidden folder at its top."""
-    if (top / HIDDEN / "trying.md").is_file():
+    if os.path.isfile(top / HIDDEN / "trying.md"):  # and no error where it may not be read
         return True
     try:
         page = json.loads((top / HIDDEN / "manifest.json").read_text(encoding="utf-8"))
@@ -582,6 +613,8 @@ def copy_at(folder: str) -> Copy | None:
     in its work tree, in another work tree of it, or in its git folder; or
     None."""
     where = Path(folder)
+    if not any(os.path.isdir(each / HIDDEN) for at in (resolved(where), where) for each in (at, *at.parents)):
+        return None  # most folders: nothing of an instance's is here or above, so git need not be asked
     said = git(where, "rev-parse", "--git-common-dir", "--is-inside-git-dir").splitlines()
     shared = None
     if len(said) == 2:
@@ -614,6 +647,86 @@ def copy_beside(folder: Path) -> Copy | None:
     return copy_at(str(found[0])) if len(found) == 1 else None
 
 
+def copy_near(folder: Path) -> Copy | None:
+    """The instance a folder is in, or would be in if it were there."""
+    folder = Path(os.path.normpath(folder))
+    return copy_at(str(next((each for each in (folder, *folder.parents) if os.path.isdir(each)), folder)))
+
+
+def around(copy: Copy | None, folder: Path) -> list[Copy]:
+    """The instances that count for what is done in a folder: the
+    conversation's, if it has one, and the one the folder is in, which may have
+    been brought into the conversation since it began."""
+    return list({each.top: each for each in (copy, copy_near(folder)) if each}.values())
+
+
+@functools.lru_cache(maxsize=32)
+def just_inside(folder: Path) -> list[Copy]:
+    """The instances in the folders just inside this one. One brought into a
+    conversation lands there, in the folder the conversation began in."""
+    try:
+        inside = [child.path for child in os.scandir(folder) if child.name not in ASKED_ABOUT]
+    except (OSError, ValueError):
+        return []
+    found = [copy_at(path) for path in inside if os.path.isdir(os.path.join(path, HIDDEN))]
+    return [copy for copy in found if copy]
+
+
+def at_hand(copy: Copy | None, place: Place) -> list[Copy]:
+    """The instances at hand in a conversation: its own, if it has one, the one
+    its shell is in, and any just inside the folders it began in."""
+    found = [*around(copy, place.here), *(each for folder in place.began for each in just_inside(folder))]
+    return list({each.top: each for each in found}.values())
+
+
+@functools.lru_cache(maxsize=32)
+def repositories_near(folder: Path) -> set[str]:
+    """The repositories on GitHub that instances just inside a folder, beside it
+    or beside the repository it is in are kept in, by their owner and name."""
+    top = next((each for each in (folder, *folder.parents) if os.path.lexists(each / ".git")), folder)
+    return {name.lower() for holder in {folder, folder.parent, top.parent} for copy in just_inside(holder)
+            for name in ON_GITHUB.findall(git(copy.top, "remote", "-v"))}
+
+
+def words_of(place: Place, simple: Simple, posix: bool) -> list[str]:
+    """What a command says: its words, and after them each word of the command
+    lines in them, as $(...) holds one. A sentence stays one word."""
+    # Anything longer is what is sent, and no name or path.
+    said = [word for word in (*simple.words, *simple.inputs, *simple.bodies) if len(word) <= 1000]
+    said = spelled(place, said, posix)
+    # One in $(...) is looked for in the words, where a variable may have put it. What a shell is given is in runs.
+    lines = [word[at.end():closing(word, at.end(), "\\")] for word in said for at in re.finditer(r"\$\(", word)]
+    return said + [word for line in (*simple.runs, *lines) for kind, word in tokens(line) if kind == "word"]
+
+
+def names_an_instance(place: Place, simple: Simple, posix: bool) -> bool:
+    """Whether a request to GitHub made outside an instance names one: its
+    repository, or something in it, by the request's own words or by those of a
+    command whose output it is given."""
+    names = [re.escape(name) for folder in {place.here, *place.began} for name in repositories_near(folder)]
+    theirs = re.compile(rf"\S*(?<![\w.-])(?:{'|'.join(names) or '(?!)'})(?:\.git)?(?![\w.-])\S*", re.I)
+    read, before = False, ""  # whether it is a command before the request, and the word before this one
+    while simple:
+        if copy_near(simple.folder):
+            return True  # a command run in one, before the request
+        for word in [*place.values.get("GH_REPO", []), *words_of(place, simple, posix)]:
+            if theirs.fullmatch(word):
+                return True
+            # The word, what follows = or @ in it, and any path in it, as a program's text may hold one. A folder's bare
+            # name, with or without a slash after it, counts only by itself: in a sentence it is no more than a word.
+            whole = [word, *re.split("[=@]", word)]
+            for part in dict.fromkeys([*whole, *re.split(r"[=@()\s'\"]+", word)]):
+                path = located(simple.folder, part)
+                there = os.path.lexists(path) or HIDDEN in path.parts or any(mark in part for mark in "*?[")
+                named = part in whole and (read or before in BEFORE_A_FOLDER)
+                meant = named or "/" in part.rstrip("/.") or not os.path.isdir(path)
+                if there and meant and copy_near(path):
+                    return True
+                before = part
+        simple, read = simple.piped, True
+    return False
+
+
 def kept(copy: Copy) -> list[Path]:
     """The files and folders an instance never changes."""
     if copy.kept is None:
@@ -637,6 +750,13 @@ def kept_as_is(copy: Copy, path: Path) -> bool:
         return any(path == item or item in path.parents for item in kept(copy))
     except (OSError, ValueError, RuntimeError):
         return False
+
+
+def tool_changes_kept(copy: Copy | None, path: Path) -> bool:
+    """Whether the file a tool writes is one an instance never changes, going
+    by the folder it is named in and by the one a link leads to."""
+    return any(kept_as_is(each, path) for folder in {path.parent, resolved(path).parent}
+               for each in around(copy, folder))
 
 
 def holds_kept(copy: Copy, path: Path) -> bool:
@@ -720,6 +840,13 @@ def assigned(words: list[str]) -> list[tuple[str, str]]:
     return [(word.split("=", 1)[0].rstrip("+"), word.split("=", 1)[1]) for word in words if ASSIGNMENT.fullmatch(word)]
 
 
+def hooks_off(place: Place, settings: list[str]) -> bool:
+    """Whether a variable set for a command, or earlier on the line, tells git
+    to look for its hooks somewhere else."""
+    earlier = [(name, value) for name, values in place.values.items() for value in values]
+    return any(hooks_elsewhere(name, value) for name, value in [*earlier, *assigned(settings)])
+
+
 def skips_the_check(rest: list[str]) -> bool:
     """A git commit made without its pre-commit hook."""
     value_next = False
@@ -797,22 +924,22 @@ def restored(command: str, rest: list[str]) -> list[str]:
     return paths if source and source not in ("HEAD", "@") else []
 
 
-def holds_writing(copy: Copy, folder: Path) -> bool:
+def holds_writing(copies: list[Copy], folder: Path) -> bool:
     """Whether a folder is in the repository the person keeps their writing
-    in, going by what keep_apart.py reads in their records."""
-    where = git(folder, "rev-parse", "--show-toplevel")
+    in, going by what keep_apart.py reads in the records of these instances."""
+    where = git(folder, "rev-parse", "--show-toplevel") if copies else ""
     if not where:
         return False
     try:
         spec = importlib.util.spec_from_file_location("centered_keep_apart", KEEP_APART)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        return bool(module.folders_kept_in(copy.top / HIDDEN, resolved(Path(where))))
+        return any(module.folders_kept_in(copy.top / HIDDEN, resolved(Path(where))) for copy in copies)
     except Exception:  # what cannot be read says nothing about the folder
         return False
 
 
-def git_refusal(copy: Copy, place: Place, args: list[str],
+def git_refusal(copy: Copy | None, place: Place, args: list[str],
                 settings: list[str]) -> tuple[str | None, list[tuple[Path, str, bool]]]:
     folder, at = place.here, 0
     while at < len(args) and args[at].startswith("-"):
@@ -828,9 +955,12 @@ def git_refusal(copy: Copy, place: Place, args: list[str],
         if option.startswith("--config-env="):
             settings = [*settings, option.split("=", 1)[1]]
         at += 1
-    if any(HOOKS_PATH.match(setting) for setting in settings):
-        return "protection", []
     command, rest = (args[at], args[at + 1:]) if at < len(args) else ("", [])
+    if not (copy or copy_near(folder)):
+        # Outside an instance, all that is held back is a commit where the person of one brought in keeps their writing.
+        return "apart" if command == "commit" and holds_writing(at_hand(copy, place), folder) else None, []
+    if hooks_off(place, settings) or any(HOOKS_PATH.match(setting) for setting in settings):
+        return "protection", []
     named = [word for word in rest if not word.startswith("-")]
     names_centered = any(centered_in(word) for word in [*args, *settings])
     names_gist = any(GIST.search(word) for word in [*args, *settings])
@@ -856,7 +986,7 @@ def git_refusal(copy: Copy, place: Place, args: list[str],
     if command == "commit":
         if copy_at(str(folder)) is not None:
             return "protection" if skips_the_check(rest) else None, []
-        return "apart" if holds_writing(copy, folder) else None, []
+        return "apart" if holds_writing(at_hand(copy, place), folder) else None, []
     if command in ("rm", "mv"):
         return None, [(folder, word, True) for word in named]
     if command in ("checkout", "restore"):
@@ -1231,22 +1361,23 @@ def declared(program: str, args: list[str]) -> list[tuple[str, str]]:
     return [(name[4:] if name.lower().startswith("env:") else name, value) for name in names[:1]]
 
 
-def command_refusal(copy: Copy, place: Place, simple: Simple, depth: int, escape: str, whole: str,
+def command_refusal(copy: Copy | None, place: Place, simple: Simple, depth: int, escape: str, whole: str,
                     targets: list[tuple[Path, str, bool]]) -> str | None:
     """Which kind of refusal a simple command's words meet, with the files
     it writes, moves or removes added to `targets`. What it changes for the
     rest of the line, its folder or a variable, it changes in `place`."""
     posix = escape != "`"
     raw = simple.words
+    there = copy or copy_near(place.here)
     if not posix and raw and SETS_IN_POWERSHELL.fullmatch(raw[0]):
         name, _, value = raw[0][1:].partition("=")  # PowerShell's $name = value
         if value or raw[1:2] == ["="]:
             value = " ".join(spelled(place, [value, *raw[1:]] if value else raw[2:], posix))
             name = name[4:] if name.lower().startswith("env:") else name
             place.values[name] = [value]
-            return "protection" if hooks_elsewhere(name, value) else None
+            return "protection" if there and hooks_elsewhere(name, value) else None
     settings, words = unwrap(spelled(place, raw, posix))
-    if any(hooks_elsewhere(name, value) for name, value in assigned(settings)):
+    if there and hooks_off(place, settings):
         return "protection"
     if not words:  # only variables set, which last for the rest of the line
         for name, value in assigned(settings):
@@ -1257,7 +1388,7 @@ def command_refusal(copy: Copy, place: Place, simple: Simple, depth: int, escape
         found = declared(program, args)
         for name, value in found:
             place.values[name] = [value]
-        return "protection" if any(hooks_elsewhere(name, value) for name, value in found) else None
+        return "protection" if there and any(hooks_elsewhere(name, value) for name, value in found) else None
     if program in ("for", "select"):
         if len(args) >= 2 and args[1] == "in":
             place.values[args[0]] = args[2:]
@@ -1274,6 +1405,11 @@ def command_refusal(copy: Copy, place: Place, simple: Simple, depth: int, escape
             place.pushed.append(place.here)
         if given or program in ("cd", "chdir", "set-location", "sl"):
             target = place.before if given == ["-"] else (located(place.here, given[0]) if given else Path.home())
+            if copy is None:
+                # As in a shell, .. takes a name off, and $OLDPWD is the folder before. A conversation with an instance
+                # of its own goes by the path as written, so that one out of .centered still counts as in it: the cd may
+                # not have been made.
+                target = place.before if given in (["$OLDPWD"], ["${OLDPWD}"]) else Path(os.path.normpath(target))
             place.before, place.here = place.here, target
         return None
     if program in GOES_BACK:
@@ -1285,20 +1421,26 @@ def command_refusal(copy: Copy, place: Place, simple: Simple, depth: int, escape
         if script is None and simple.bodies and not [word for word in args if not word.startswith("-")]:
             script = "\n".join(simple.bodies)  # a shell given its commands as a heredoc
         if script is not None and depth < 4:
+            simple.runs.append(script)  # for a request that is given what it prints
             inner = "`" if program in ("pwsh", "powershell") else "\\"
             return shell(copy, place.inner(), script, depth + 1, inner, whole)
         return None
     if program == "eval":
+        simple.runs.append(" ".join(args))
         return shell(copy, place, " ".join(args), depth + 1, escape, whole) if depth < 4 else None
     if program == "git":
         kind, more = git_refusal(copy, place, args, settings)
         targets += more
         return kind
     if program == "gh":
-        return gh_refusal(place, args, simple, whole)
+        kind = gh_refusal(place, args, simple, whole)
+        return kind if kind and (there or names_an_instance(place, simple, posix)) else None
     if program in REQUESTERS:
         targets += [(place.here, word, False) for word in downloads(program, args)]
-        return request_refusal(place, program, args, simple, whole)
+        kind = request_refusal(place, program, args, simple, whole)
+        return kind if kind and (there or names_an_instance(place, simple, posix)) else None
+    if there is None:
+        return None
     targets += [(place.here, word, removed) for word, removed in file_targets(program, args, escape)]
     text = "\n".join([*words, *simple.bodies])
     if github_path(text) is not None:  # a request in a shape not read above, as in a script
@@ -1310,9 +1452,10 @@ def command_refusal(copy: Copy, place: Place, simple: Simple, depth: int, escape
     return None
 
 
-def judge(copy: Copy, place: Place, simple: Simple, depth: int, escape: str, whole: str) -> str | None:
+def judge(copy: Copy | None, place: Place, simple: Simple, depth: int, escape: str, whole: str) -> str | None:
     """Which kind of refusal one simple command meets, or None: in what it
     runs first, in its words, and in the files it writes, moves or removes."""
+    simple.folder = place.here
     for inner in simple.runs:
         if depth < 4:
             kind = shell(copy, place.inner(), inner, depth + 1, escape, whole)
@@ -1322,11 +1465,11 @@ def judge(copy: Copy, place: Place, simple: Simple, depth: int, escape: str, who
     kind = command_refusal(copy, place, simple, depth, escape, whole, targets)
     if kind:
         return kind
-    return "protection" if any(touches_kept(copy, folder, word, removed)
-                               for folder, word, removed in targets) else None
+    return "protection" if any(touches_kept(each, folder, word, removed) for folder, word, removed in targets
+                               for each in around(copy, folder)) else None
 
 
-def shell(copy: Copy, place: Place, command: str, depth: int = 0, escape: str = "\\",
+def shell(copy: Copy | None, place: Place, command: str, depth: int = 0, escape: str = "\\",
           whole: str | None = None) -> str | None:
     """Which kind of refusal a command line meets, or None."""
     whole = command if whole is None else whole
@@ -1350,15 +1493,18 @@ def shell(copy: Copy, place: Place, command: str, depth: int = 0, escape: str = 
     return None
 
 
+def repository_named(arguments: object) -> str:
+    """The repository a connector's call names, by its owner and name."""
+    given = arguments if isinstance(arguments, dict) else {}
+    owner = given.get("owner") or given.get("org") or given.get("organization")
+    repo = given.get("repo") or given.get("repository") or given.get("name")
+    return "/".join(str(part) for part in (owner, repo) if part).lower().removesuffix(".git")
+
+
 def names_centered(arguments: object) -> bool:
     """Whether a connector's call names Centered's own repository."""
-    if CENTERED.search(json.dumps(arguments, ensure_ascii=False) if isinstance(arguments, (dict, list)) else ""):
-        return True
-    if not isinstance(arguments, dict):
-        return False
-    owner = str(arguments.get("owner") or arguments.get("org") or arguments.get("organization") or "").lower()
-    repo = str(arguments.get("repo") or arguments.get("repository") or arguments.get("name") or "").lower()
-    return owner == "four-corner-circle" and repo in ("centered", "centered.git")
+    text = json.dumps(arguments, ensure_ascii=False) if isinstance(arguments, (dict, list)) else ""
+    return bool(CENTERED.search(text)) or repository_named(arguments) == "four-corner-circle/centered"
 
 
 def segments(name: str) -> set[str]:
@@ -1386,6 +1532,15 @@ def mcp(name: str, arguments: object) -> str | None:
     return None
 
 
+def connector_refusal(copy: Copy | None, places: list[Path], name: str, arguments: object) -> str | None:
+    """Which kind of refusal a connector's call meets. In a conversation that
+    is not in an instance, only one that names an instance's repository."""
+    kind = mcp(name, arguments)
+    if kind is None or copy:
+        return kind
+    return kind if any(repository_named(arguments) in repositories_near(folder) for folder in places) else None
+
+
 def decide(event: dict) -> str | None:
     """Which kind of refusal a call meets, or None."""
     if not isinstance(event.get("cwd"), str) or not event["cwd"]:
@@ -1395,34 +1550,34 @@ def decide(event: dict) -> str | None:
         return None
     began = os.environ.get("CLAUDE_PROJECT_DIR")  # where the conversation began, which its shell may have left
     places = [cwd, *([Path(began)] if began and Path(began).is_dir() else [])]
+    # None where neither is an instance's. Then a command goes by the folder it is run in, a file by the one it is in
+    # and a connector's call by the repository it names, for an instance brought in since.
     copy = next(filter(None, (copy_at(str(place)) or copy_beside(place) for place in places)), None)
-    if copy is None:
-        return None
     profile = event.get("tool_profile") if isinstance(event.get("tool_profile"), dict) else None
     name = event.get("tool_name") if isinstance(event.get("tool_name"), str) else ""
     given = event.get("tool_input") if isinstance(event.get("tool_input"), dict) else {}
     if profile and isinstance(profile.get("input"), dict):
         kind, data = profile.get("name"), profile["input"]
         if kind == "shell" and isinstance(data.get("command"), str):
-            return shell(copy, Place(cwd, cwd), data["command"])
+            return shell(copy, Place(cwd, cwd, places), data["command"])
         if kind == "file.modify":
             operations = data.get("operations")
             for operation in operations if isinstance(operations, list) else []:
                 for key in ("path", "from", "to"):
                     if isinstance(operation, dict) and isinstance(operation.get(key), str):
-                        if kept_as_is(copy, located(cwd, operation[key])):
+                        if tool_changes_kept(copy, located(cwd, operation[key])):
                             return "protection"
             return None
         if kind == "mcp" and isinstance(data.get("name"), str):
-            return mcp(data["name"], data.get("arguments"))
+            return connector_refusal(copy, places, data["name"], data.get("arguments"))
     if name in SHELL_TOOLS and isinstance(given.get("command"), str):
-        return shell(copy, Place(cwd, cwd), given["command"], escape="`" if name == "PowerShell" else "\\")
+        return shell(copy, Place(cwd, cwd, places), given["command"], escape="`" if name == "PowerShell" else "\\")
     if name in FILE_TOOLS:
         target = given.get("file_path") or given.get("notebook_path")
         if isinstance(target, str):
-            return "protection" if kept_as_is(copy, located(cwd, target)) else None
+            return "protection" if tool_changes_kept(copy, located(cwd, target)) else None
     if name.startswith("mcp__"):
-        return mcp(name, given)
+        return connector_refusal(copy, places, name, given)
     return None
 
 
@@ -1448,7 +1603,8 @@ def main() -> int:
     if not args.format:
         parser.error("--format is needed")
     try:
-        event = json.load(sys.stdin)
+        # As the app writes it, but for the mark that a text may begin with.
+        event = json.loads(sys.stdin.buffer.read().decode(**LETTERS).lstrip("\ufeff"))
         kind = decide(event) if isinstance(event, dict) else None
     except Exception:  # a fault here never holds a call up
         return 0
@@ -1459,6 +1615,7 @@ def main() -> int:
                                          "permissionDecisionReason": reason(kind)}}
     else:
         result = {"decision": "deny", "reason": reason(kind)}
+    sys.stdout.reconfigure(**LETTERS)
     json.dump(result, sys.stdout, ensure_ascii=False)
     return 0
 
