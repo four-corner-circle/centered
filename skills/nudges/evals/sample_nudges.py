@@ -50,6 +50,8 @@ prompts is Tuesday 15 December 2026.
                     Rowan a lift early on, and nothing for Recover was kept
                     after the 26th. Since then it has been the grant, day
                     after day, with drains from too much: pushing too hard.
+    --centered DAY  with --pushing: a move back to center was said on this day
+                    and got no answer
     --stalling      three weeks of the day log, from 23 November. The
                     sketchbook and fixing a shelf gave Rowan a lift early
                     on, and since then it has been the sofa, naps and box
@@ -242,6 +244,7 @@ def main() -> int:
     parser.add_argument("--why", choices=("grated", "asked"), default="asked", help="with --level: why it was set")
     parser.add_argument("--without", metavar="KIND", action="append", default=[], help='a kind in "nudges_without"')
     parser.add_argument("--pushing", action="store_true", help="three weeks of the day log, pushing too hard")
+    parser.add_argument("--centered", metavar="DAY", help="with --pushing: a move back to center was said on this day")
     parser.add_argument("--stalling", action="store_true", help="three weeks of the day log, stalling out")
     args = parser.parse_args()
 
@@ -331,6 +334,10 @@ def main() -> int:
             for row in history:
                 append(personhood / "log" / f"{row['at'][:7]}.jsonl", row)
                 commit(copy, f"day: {row['what']}\n\n{capture_line}\n{records_line}", f"{row['at']}T21:00:00-05:00")
+
+        if args.centered:
+            append(personhood / "nudges.jsonl", {"at": args.centered, "said": "centering", "about": "overall"})
+            commit(copy, f"nudges: said a move back to center\n\n{nudges_line}", f"{args.centered}T21:30:00-05:00")
 
         if args.walked:
             append(interests / "walking" / "log" / "2026-12.jsonl", {"at": "2026-12-14", "what": "walk"})

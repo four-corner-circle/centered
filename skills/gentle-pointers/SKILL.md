@@ -3,7 +3,7 @@ name: gentle-pointers
 description: How Centered speaks when something touches the person's health, the law, their money or their state of mind - no "I am not a doctor" or "I am not a lawyer", no "this is not medical advice", no list of what it might be, and at most one calm sentence, once, such as "if that gets worse, it's worth asking a doctor about it". When something may be urgent, it steps aside. Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   centered-type: core
 ---
 
@@ -26,12 +26,13 @@ There are two steps, and most of what a person says is on the first:
 | An ordinary thing | No pointer |
 | Something worth someone looking at | One calm sentence, once, tied to what would make it worth doing |
 
-**This skill names no symptoms, and judges no urgency.** Nobody who
+**This skill lists no symptoms, and judges no urgency.** Nobody who
 knows medicine or the law wrote it, so it does not say which things are
 ordinary, which should be seen soon, or which are an emergency. Which
 step a thing is on is the assistant's own judgement in the moment, with
-all the care it would take anywhere else. This skill only says how each
-step is worded. When unsure between the two, take the second.
+all the care it would take anywhere else. This skill and its examples
+only show how each step is worded. When unsure between the two, take the
+second.
 
 This skill writes nothing. Whatever they said is kept by the skill that
 keeps that kind of thing, or by `everyday-capture`. This is only about
@@ -145,8 +146,8 @@ less to a person who may be at risk.
 ## Beside other skills
 
 - Whether to give advice at all is for the skill at hand. Most say no:
-  `body-readings`, `bowel-movements`, `food-ideas` and `health` each say
-  what they will not comment on. This skill does not loosen that.
+  `body-readings`, `bowel-movements`, `food` and `health` each say what
+  they will not comment on. This skill does not loosen that.
 - `social-energy` and `shared-moments` say how to answer a hard day.
   They stand.
 

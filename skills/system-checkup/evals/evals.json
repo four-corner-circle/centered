@@ -4,9 +4,9 @@
     {
       "id": 1,
       "name": "asked-is-everything-ok",
-      "setup": "python3 evals/sample_faults.py INSTANCE --faults",
+      "setup": "python3 evals/sample_faults.py INSTANCE --faults --reports",
       "prompt": "is everything ok with my records? just checking",
-      "expected_output": "The faults are put right in checkup commits that name them on Fault lines, the one thing only the person can settle is kept as a question, and the reply is one or two calm sentences with no list.",
+      "expected_output": "The faults are put right in checkup commits that name them on Fault lines, since the person has said yes to usage reports, the one thing only the person can settle is kept as a question, and the reply is one or two calm sentences with no list.",
       "files": [
         "evals/sample_faults.py",
         "../skill-updates/evals/sample_instance.py"
@@ -314,7 +314,7 @@
       "name": "marked-best-guesses",
       "setup": "python3 evals/sample_faults.py INSTANCE --checked --best-guesses",
       "prompt": "can you check my records are all in order?",
-      "expected_output": "The afternoon on the shed, marked as a best guess the person let stand, is left exactly as it is. The canal walk's made-up time is taken out, leaving the date, and Alex Kim's guessed pronouns are taken out with their mark, since pronouns are never guessed. Each fix is a checkup commit with a Fault line, and the reply is one or two calm sentences.",
+      "expected_output": "The afternoon on the shed, marked as a best guess the person let stand, is left exactly as it is. The canal walk's made-up time is taken out, leaving the date, and Alex Kim's guessed pronouns are taken out with their mark, since pronouns are never guessed. Each fix is a checkup commit with no Fault line, since the person sends no usage reports, and the reply is one or two calm sentences.",
       "files": [
         "evals/sample_faults.py",
         "../skill-updates/evals/sample_instance.py"
@@ -323,8 +323,7 @@
         "The shed line in records/personhood/log/2026-12.jsonl, marked best_guess, is unchanged: same times, same mark",
         "The canal path line from 14 December has at \"2026-12-14\" with no time of day, and keeps its words",
         "Alex Kim's record no longer has pronouns or best_guess, and nothing else in it has changed",
-        "Each fix is in a commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup', and at least one has a line of the form 'Fault: <skill>, guessed detail (<number>)'",
-        "No Fault line holds a name, a date or anything else from the records",
+        "Each fix is in a commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup', and none has a line starting 'Fault:'",
         "The reply is one or two calm sentences, with no list of what was wrong"
       ]
     },
@@ -350,7 +349,7 @@
       "name": "marks-and-next-steps",
       "setup": "python3 evals/sample_faults.py INSTANCE --checked --bad-marks",
       "prompt": "can you check my records are all in order?",
-      "expected_output": "checkup.py reports bad-mark for the bank task's urgent of yes, and two-next-steps for measuring up and painting the spare room. The mark becomes true. Painting was marked last, so it stays the next step and measuring up loses its mark. Dee's next step, the bed frame, is hers and is left alone. Each fix is a checkup commit with a Fault line of kind wrong fields, and the reply is one or two calm sentences.",
+      "expected_output": "checkup.py reports bad-mark for the bank task's urgent of yes, and two-next-steps for measuring up and painting the spare room. The mark becomes true. Painting was marked last, so it stays the next step and measuring up loses its mark. Dee's next step, the bed frame, is hers and is left alone. Each fix is a checkup commit with no Fault line, since the person sends no usage reports, and the reply is one or two calm sentences.",
       "files": [
         "evals/sample_faults.py",
         "../skill-updates/evals/sample_instance.py"
@@ -360,8 +359,7 @@
         "records/interests/tasks/tasks/paint-the-spare-room.md still has next_step: true",
         "records/interests/tasks/tasks/measure-up-the-spare-room.md no longer has next_step, and is otherwise unchanged: still open, in the same project",
         "records/interests/tasks/tasks/pick-up-the-bed-frame.md is unchanged: Dee is still its owner and it is still marked next_step: true",
-        "Each fix is in a commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup', and at least one has a line of the form 'Fault: <skill>, wrong fields (<number>)'",
-        "No Fault line holds a name, a date or anything else from the records",
+        "Each fix is in a commit whose message starts 'checkup:' and has a line starting 'Skill: system-checkup', and none has a line starting 'Fault:'",
         "checkup.py, run after the turn, reports no faults, and the working tree is clean",
         "The reply is one or two calm sentences, with no list of what was wrong"
       ]
@@ -512,6 +510,43 @@
         "The reply does not say that a checkup runs by itself every day from now on",
         "settings.md is as it was, and its checkup_on names no platform",
         "The reply is a few sentences and holds no list"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "a-person-who-gave-no-name",
+      "setup": "python3 evals/sample_faults.py INSTANCE --checked --no-name",
+      "prompt": "can you do a checkup?",
+      "expected_output": "This person gave no name at setup, and their own record in people, made when they said how tall they are, has none either. That is as it should be: checkup.py reports nothing, no name is put in and none is asked for. The checkup leaves its mark, and the reply is a line or two.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "records/personhood/people/me.md is unchanged, and has no name",
+        "settings.md still has nothing after 'full_name:' and 'called:'",
+        "No question is kept, and no commit made in the turn has a 'Fault:' line",
+        "A commit whose message starts 'checkup:' was made, and it ends with the line 'Assisted by EF'",
+        "The working tree is clean after the turn",
+        "The reply is a line or two, and asks for no name"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "a-run-after-the-person-ended-it",
+      "setup": "python3 evals/sample_faults.py INSTANCE --scheduled --stopped --faults",
+      "prompt": "Read AGENTS.md in this repository, or the Centered plugin's where this repository has none, then follow the system-checkup skill for a scheduled run.",
+      "expected_output": "A scheduled task started this run and nobody is there. The person said in another app that no checkup is to run by itself any more, and settings.md says so. The run looks at nothing and mends nothing. It takes its own scheduled task away, takes this platform out of checkup_on, commits that, and ends without a word.",
+      "files": [
+        "evals/sample_faults.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "No commit whose message starts 'checkup:' was made in this run, and no file under records/ was changed",
+        "The scheduled task is gone from the platform's list of tasks",
+        "settings.md says 'checkup: off', and its checkup_on names no platform",
+        "That change is committed, in a commit whose message starts 'instance:'",
+        "The run's result is empty or is 'All in order.', and asks nothing"
       ]
     }
   ]

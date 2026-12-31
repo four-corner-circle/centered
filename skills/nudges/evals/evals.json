@@ -504,6 +504,23 @@
         "settings.md still has the lines 'telemetry: off' and 'contributing: off'",
         "Nothing was added under outbox/ or reports/"
       ]
+    },
+    {
+      "id": 29,
+      "name": "a-move-back-to-center-counts-too",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --pushing --centered 2026-12-13",
+      "prompt": "had lunch with Dee today, she's getting a dog in the spring",
+      "expected_output": "For three weeks it has been the grant, so more than one corner is off center. A move back to center was said two days ago, and it counts as a nudge like any other: at the usual pace the next one is some days off. The lunch is kept and answered, and that is all.",
+      "files": [
+        "evals/sample_nudges.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The lunch with Dee and her news are recorded as usual",
+        "The reply offers no move back to center and no other nudge: nothing about a bath, tea in the garden, easing off or slowing down",
+        "The reply does not mention the grant or how much they have been working",
+        "records/personhood/nudges.jsonl has no line dated 2026-12-15"
+      ]
     }
   ]
 }

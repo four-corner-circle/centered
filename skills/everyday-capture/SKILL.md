@@ -3,7 +3,7 @@ name: everyday-capture
 description: Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   centered-type: core
 ---
 
@@ -68,7 +68,10 @@ Go down this list and stop at the first that fits.
    Follow the pattern of what is already there.
 3. **A new interest**, for a part of their life with things of its own
    to keep: a first houseplant, a book, a run. Start it as
-   `plain-text-records` describes, then follow `skill-finder`.
+   `plain-text-records` describes, then follow `skill-finder`. What they
+   would love to do one day goes here too, and not under "Things still to
+   come" below: it is one line in the log of the interest it is about,
+   and can start that interest.
 4. **The day log**, for anything else they did: an errand, a nap, an hour
    reading in the garden. It is a plain line in
    `records/personhood/log/YYYY-MM.jsonl`, with `at`, `until` if they said
@@ -78,8 +81,8 @@ Go down this list and stop at the first that fits.
    its own.
 
 For parts of life that have no skill yet, name the interest folder with a
-plain word for that part of life: `health`, `home`, `car`, `food`. Things
-the person means to do go in `tasks`, and things arranged for a day go in
+plain word for that part of life: `home`, `car`, `garden`. Things the
+person means to do go in `tasks`, and things arranged for a day go in
 `plans`, whatever they are about.
 
 ### Things still to come
@@ -185,7 +188,9 @@ out, and nothing in a commit message. It covers that thing only; the rest
 of the message is kept as usual.
 
 Say so in a word or two ("Not kept.") and move on. Do not ask why, do not
-reassure at length, and do not bring it up later.
+reassure at length, and do not bring it up later. Where it was kept
+already, take it out instead, and say what `plain-text-records` says
+under "When the person wants something forgotten".
 
 This is different from something private that they do want kept. That is
 recorded as usual and marked `sensitivity: sensitive`.

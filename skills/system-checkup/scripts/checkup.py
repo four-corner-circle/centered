@@ -432,9 +432,11 @@ def main() -> int:
             name = plain(fields.get("name", ""))
             if name:
                 tables.setdefault(path.parent, {}).setdefault(name.lower(), []).append(shown)
-            elif not (path.name == "about.md" and path.parent.parent == records / "interests"):
+            elif not (path.name == "about.md" and path.parent.parent == records / "interests") \
+                    and (names or "myself" not in fields.get("to_me", "")):
                 # The page about an interest needs no name, since its folder has it: most interest skills start
-                # that page with nothing on it but which skill keeps the folder.
+                # that page with nothing on it but which skill keeps the folder. Nor does the person's own record,
+                # while the settings page has none for them.
                 fault("no-name", shown, "the record has no name")
             for number, line in enumerate(head.splitlines(), start=2):
                 match = re.match(r"^\s*(?:-\s+)?state:\s*(.*)$", line)

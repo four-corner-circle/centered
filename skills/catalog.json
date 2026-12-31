@@ -110,10 +110,10 @@
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:dd1da73a498990d15a2d2e1c20fae344b29911d5ce0779fc8de62cd0d4af1caf"
+      "digest": "sha256:cb2714771eea21092dcdbf5428d2d8e8e4c6a4e954e181b0f8b1c07f26602561"
     },
     {
       "name": "fandoms",
@@ -164,10 +164,10 @@
     {
       "name": "gentle-pointers",
       "type": "core",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "How Centered speaks when something touches the person's health, the law, their money or their state of mind - no \"I am not a doctor\" or \"I am not a lawyer\", no \"this is not medical advice\", no list of what it might be, and at most one calm sentence, once, such as \"if that gets worse, it's worth asking a doctor about it\". When something may be urgent, it steps aside. Use this skill whenever the person mentions a symptom, feeling unwell, an injury, a medicine, a worry about their body or mind, a dispute, a fine, a contract, a landlord, an employer, tax or debt, or asks what something means for their health or where they stand, even in passing and even when another skill keeps the record.",
       "path": "skills/gentle-pointers",
-      "digest": "sha256:c384d17b24203c03cdc438cba6bd78bff54fd83ab07e0d34f64b318e7041ec5e"
+      "digest": "sha256:23a30e5541d418c2527f6aafb7df6c2595800d399ef0b34aab73fd5e7705eb5b"
     },
     {
       "name": "groceries",
@@ -199,10 +199,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:efd7237bcf1521e9907225d1e46db913421e02d00a22048a9ce25cf14ef9a31d"
+      "digest": "sha256:2ea43d4c1ec93655ee888dbd9ba90b342d80a6f24d809e6d2db47a16dddbce32"
     },
     {
       "name": "languages",
@@ -274,10 +274,10 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "description": "How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:e6397d35f093ceb754ff2fc337878d0a41fdf94835e72ff7faac28c8219aeabb"
+      "digest": "sha256:91051023dfaaee48bc258643455520a166520635472cc49ec423b087125e7fa6"
     },
     {
       "name": "obsidian",
@@ -293,10 +293,10 @@
     {
       "name": "open-threads",
       "type": "core",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "Keeps track of what is unfinished between the person and the people in their life - things to ask about or pick up next time, what they said they would do for someone, what someone said they would do for them, things lent and borrowed, and replies they are waiting on - so any conversation can be picked up where it left off. Use this skill whenever the person says they want to remember to ask or tell someone something, mentions a promise in either direction, is about to see, call or message someone, says something is done, sent, returned or no longer matters, or asks what is open with someone or what they said they would do. Use it even when they have not asked for anything to be saved.",
       "path": "skills/open-threads",
-      "digest": "sha256:fcb208d19f97434fd25102433699a9a3ef3cea289a6aa4d3bfd9ff2b82f6acf8"
+      "digest": "sha256:bed06e21ec6791ba2a334733e710626b9dc8ee435e273e9f89b1d231cdc45d44"
     },
     {
       "name": "organizations",
@@ -320,10 +320,10 @@
     {
       "name": "people",
       "type": "core",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:19dc60c24d0a7c339960e233349b969f8d92f21e7d1f9db8d0d36d5bd6066484",
+      "digest": "sha256:4e75cb2bc6875b0046e6f76afc20ae069e36f75ce87cf2f3613b27c183cd20a0",
       "taken_in": [
         "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
       ]
@@ -423,18 +423,18 @@
     {
       "name": "skill-finder",
       "type": "core",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:f40c5ec89c3f71a9be08a0e20dae56989f158d226945f5963eab70f6a81e18c4"
+      "digest": "sha256:8660a5ac3af82fdd5f8082a2490e7c81b25be3afeca6b8db109b13becdc90e8e"
     },
     {
       "name": "skill-maker",
       "type": "core",
-      "version": "0.10.1",
+      "version": "0.11.0",
       "description": "Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on (\"always put how I met them first\", \"can you keep my bakes the same way each time\", \"make me something for tracking X\"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.",
       "path": "skills/skill-maker",
-      "digest": "sha256:d1bb52a1f13f2a2e5e336a6cccf6a5d9b287d5e8f76a694f654d4262838fe712"
+      "digest": "sha256:285f30e08dfd91465d31a695e9504be2f2663db0ad3748ef0c19b74dd478cb98"
     },
     {
       "name": "skill-toys",
@@ -455,10 +455,10 @@
     {
       "name": "social-energy",
       "type": "core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Keeps track of what time with people costs the person and what it gives back - which people, groups and settings leave them drained or restored, how much masking an occasion took, and what recovery they needed - in their own words, so they can plan around their real limits. Use this skill whenever the person says how they felt during or after being with people (wiped, buzzing, peopled out, had to perform, easy company), describes a pattern in who or what drains or restores them, mentions masking or needing recovery time, or asks whether a plan is too much, why they are so tired after seeing people, or who is easy to be around. Use it even when the remark is in passing and they have not asked for anything to be saved.",
       "path": "skills/social-energy",
-      "digest": "sha256:28657a1ccfb75d58c5b8000e1fca80ce0a3caac984688017c010bd95e81088f5"
+      "digest": "sha256:20591b274aea3da207a25a9ca43aa8600a6f008418e732c650bcd7a7d8110542"
     },
     {
       "name": "space",
@@ -510,10 +510,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.35.0",
+      "version": "0.36.0",
       "description": "Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup and the person has not turned checkups off, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:0f806d5944d55a2806e5211ae458b292a49aef77c4472d004c9077385bad69e2"
+      "digest": "sha256:59d9ced05da6e4258d7b8fc17a6140b92f0f0bce417d4652f57b06035fd3ea5b"
     },
     {
       "name": "tabletop-rpgs",
