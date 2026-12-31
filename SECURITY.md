@@ -24,6 +24,9 @@ on this repository's Security page. Only the people who look after
 
 If you cannot use that, write to **charles@fourcornercircle.com**.
 
+Write it yourself: what your assistant sends us for you goes up in
+public.
+
 Please do not open a public issue for any of these.
 
 ## What happens then
