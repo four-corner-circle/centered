@@ -18,8 +18,10 @@ You say what is on your mind, and your assistant keeps track:
 >
 > "What was I in the middle of?"
 
-There is no form to fill in, no app to keep tidy and nothing to learn
-first.
+There is no form to fill in, no app to keep tidy and nothing to learn.
+[Setting it up](#get-started) takes a little more: an assistant app that
+can install plugins, and two free programs that many computers have
+already.
 
 - **It is never work.** You talk, and it does the filing.
 - **There is no shame or guilt.** No streaks, no scores, no overdue
@@ -88,7 +90,9 @@ you are ready, your assistant makes the private place on GitHub, or gives
 you a link with everything filled in, and you press one button.
 
 **Just looking?** Say "just let me try it" in place of "Set me up". You
-get a set of invented records to explore, and nothing you say is kept.
+get a set of invented records to explore, and 4C² Centered keeps nothing
+you say. Your app still handles the conversation as it does any other,
+so try it with made-up things.
 
 **On your phone, or another computer?** Added to your account,
 4C² Centered can go with you wherever you sign in to your app. Added on
