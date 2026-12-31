@@ -12,8 +12,8 @@ only by update. Everything else is in the skills, and so is every way
 the person wants something done: beside the skill that does it.
 
 This page and Centered's own skills are in Centered's folder, the
-plugin's, which the words handed over as the conversation began name.
-Where a skill says "the plugin", it means that folder.
+plugin's: the folder this page is in. Where a skill says "the plugin",
+it means that folder.
 An instance is one hidden folder, `.centered`, at the top of a private
 repository of the person's own, and it holds only what is theirs. Every
 file this page or a skill names in an instance, such as `records/`,
@@ -29,7 +29,7 @@ write.
 ## First, see whether this instance is set up
 
 Look for `.centered/manifest.json` at the top of the repository the
-conversation is in.
+conversation is in, or of one brought into it later.
 
 - **It is not there.** Nothing may be recorded yet. Read
   `skills/centered-setup/SKILL.md` and follow it before anything else,
@@ -43,6 +43,16 @@ conversation is in.
 - **It is there.** This is someone's own instance. Go on.
 
 ## In an instance that is set up
+
+As a conversation begins in an instance, an app that runs the plugin's
+hooks hands you words about it. Where you were given none, as when the
+instance was brought in later, or they are gone since the conversation
+was made shorter, run this before step 1, and go by what it prints as if
+it had been handed over:
+
+```bash
+python3 hooks/session_start.py --here
+```
 
 1. Bring this instance up to date, before you read anything else in it:
 
@@ -74,13 +84,17 @@ conversation is in.
    Where the instance has no `skills/` folder, or nothing in it, the
    person has no skill of their own yet, and the command says only that
    it found no such file: go on. Where only a part of what it prints is
-   shown to you, print the rest before you go on. Where nothing was
-   handed over about the skills on the list, read the same lines at the
-   top of each one in Centered's folder.
+   shown to you, print the rest before you go on.
+
+   In Centered's folder, the page of a skill is the `SKILL.md` in the
+   skill's own folder or, where your app has left that out,
+   `when-wanted/NAME.md`. Where nothing was handed over or printed about
+   the skills on the list, read the same lines at the top of each one's
+   page there.
 
    Read the whole of a skill when its description fits what is
    happening, and not before. A skill names its files from its own
-   folder: in `timeline`, `scripts/timeline.py` is
+   folder, wherever its page is: in `timeline`, `scripts/timeline.py` is
    `skills/timeline/scripts/timeline.py`, and
    `../nudges/scripts/nudges.py` is in the `nudges` skill beside it.
 4. When the person mentions anything about their life, follow

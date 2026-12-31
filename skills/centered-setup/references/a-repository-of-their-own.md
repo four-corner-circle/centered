@@ -89,8 +89,8 @@ own computer, say which one:
 > "my-harbor", in your home folder. Next time, start our conversation in
 > that folder, and I'll pick up where we left off.
 
-Then go on as `AGENTS.md` says for an instance that is set up, from its
-first step.
+Then go on as `AGENTS.md` says for an instance that is set up, from the
+top of that part.
 
 ## No GitHub account yet
 
