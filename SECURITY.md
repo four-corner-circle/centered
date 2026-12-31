@@ -38,7 +38,9 @@ is published, if you would like that.
 
 ## Which versions
 
-Only what is on `main`. The plugin takes its skills from there.
+The newest release, which is what people have, and what is on `main`,
+where the next one is made. A fix that cannot wait goes out as a small
+release of its own.
 
 ---
 

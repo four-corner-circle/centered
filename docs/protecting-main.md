@@ -1,10 +1,10 @@
 # How main is protected
 
-4C² Centered reaches everyone from the `main` branch of this repository:
-the plugin is published from it. What reaches `main` reaches everyone
-whose app updates the plugin, so GitHub is set to guard it. This
-page says what guards it and how a
-maintainer switches each part on.
+4C² Centered is worked on in the `main` branch of this repository, and
+every release is made from it. What reaches `main` reaches everyone whose
+app updates the plugin, with the next release, so GitHub is set to guard
+it. This page says what guards it, how a release gets to everyone, and
+how a maintainer switches each part on.
 
 ## What runs on every change
 
@@ -101,8 +101,10 @@ requests and to nothing else, has no secrets, runs as it stands on
 A fourth, [`submitted.yml`](../.github/workflows/submitted.yml), runs
 on every new issue. When the issue offers a skill, a change to one, or
 a set of skills from someone's instance, it puts the files on a branch
-`submitted/issue-N` and opens a draft pull request. It is the only workflow that writes to the
-repository's files, and it writes only that branch, only under `skills/NAME/`,
+`submitted/issue-N` and opens a draft pull request. It is the only
+workflow that writes to the repository's files, but for the one line that
+[a release](#when-a-release-is-published) changes, and it writes only
+that branch, only under `skills/NAME/`,
 and only plain-text files. It runs as it stands on `main`, has no
 secrets, and never runs what arrived. To open the pull request itself
 it needs "Allow GitHub Actions to create and approve pull requests"
@@ -157,6 +159,50 @@ on lately, and fails, saying why, when either is switched off, when one
 of those runs did not start or did not finish, or when either has not
 run on the newest pull request a person opened. It reads only the lists
 of workflows, runs and pull requests.
+
+## When a release is published
+
+People's apps take the plugin from the branch `release`, and not from
+`main`: the plugin's entry in
+[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)
+says so. One more workflow,
+[`release.yml`](../.github/workflows/release.yml), moves that branch.
+When a release is published, it sets the branch to the release's tag, and
+an app that has updates turned on brings that version. The notes on the
+release's page say what changed. A pre-release moves nothing, and nor
+does making a release of one later: start the workflow by hand then.
+
+The workflow refuses a tag that does not have the form of `v1.0.0`, and
+one whose commit is not part of `main`. It can write to the repository
+and to nothing else, has no secrets, and never runs what the tag holds.
+On top of the tag's commit it puts one of its own, which changes where
+the entry says that the plugin is. Without that, an app would list every
+skill there is, and not only the core and method skills.
+
+- **A fix that cannot wait** goes out as a small release of its own.
+- **Where a version does harm, everyone can be set back** to the release
+  before: under **Actions**, choose **Release** and then **Run
+  workflow**, and give the tag of that release. This takes back nothing
+  that the newer version did in people's records, and an instance that
+  was used with the newer one takes its app for one that is behind, and
+  may say so. So a release with the harm taken out follows as soon as it
+  can.
+- **Should GitHub not let the workflow move the branch,** a maintainer
+  runs the same lines on their own computer.
+
+The rules on `main` do not cover this branch. But for that, nobody
+pushes to it by hand, and nobody deletes it: without it, no app can
+install the plugin.
+
+Some things still reach people from `main`, with no release:
+
+- **The marketplace file itself,** and with it the list of core and
+  method skills. So a change that adds a skill of those kinds, or takes
+  one away, is merged right before its release.
+- **The website.** A page there can be ahead of the release that people
+  have.
+- **All of 4C² Centered, in an app that does not go by that entry** and
+  takes the plugin straight from this repository.
 
 ## The contributor agreement
 

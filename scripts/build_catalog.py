@@ -124,6 +124,8 @@ PAGES = ("AGENTS.md", "CLAUDE.md")
 # every other published kind, which an app loads as soon as it is installed.
 WHEN_WANTED = ("interest", "shared")
 MARKETPLACE = ".claude-plugin/marketplace.json"
+# Where that entry has an app take the plugin from, as in scripts/check_plugin.py.
+RELEASED = {"source": "url", "url": "https://github.com/four-corner-circle/centered.git", "ref": "release"}
 # Some apps leave the SKILL.md of a skill that the plugin does not list out of the plugin they install, and keep
 # every other file. So the page of each such skill is in this folder as well, word for word.
 AGAIN = "when-wanted"
@@ -676,12 +678,12 @@ def main() -> int:
         try:
             market = json.loads(market_text)
             carried = [plugin for plugin in market["plugins"]
-                       if isinstance(plugin, dict) and plugin.get("source") == "./"]
+                       if isinstance(plugin, dict) and plugin.get("source") == RELEASED]
         except (ValueError, KeyError, TypeError):
             carried = []
         if len(carried) != 1:
-            print(f'{MARKETPLACE}: it must list one plugin whose source is "./", the one this repository '
-                  f"carries", file=sys.stderr)
+            print(f"{MARKETPLACE}: it must list one plugin whose source is the branch release of this "
+                  f"repository, the one it carries", file=sys.stderr)
             return 1
         listed = SKILL_TYPES - {"user"} - set(WHEN_WANTED)
         carried[0]["skills"] = [f"./skills/{entry['name']}" for entry in entries if entry["type"] in listed]

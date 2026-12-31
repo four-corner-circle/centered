@@ -24,7 +24,7 @@ what each holds.
 | | With the plugin |
 |---|---|
 | 4C² Centered's skills | In the plugin, installed in the assistant's app |
-| Updates | The app brings them with the plugin. Its settings for plugins say when. |
+| Updates | One with each release, as [How main is protected](protecting-main.md#when-a-release-is-published) says. The app brings them with the plugin. Its settings for plugins say when. |
 | What the person's repository holds | Only what is theirs |
 | Which assistant | One whose app can install the plugin. In an app that cannot install plugins, 4C² Centered is not offered yet |
 | How an assistant finds 4C² Centered | The plugin says, as each conversation starts. Where it said nothing, `AGENTS.md` at the top of the person's repository leads there |
