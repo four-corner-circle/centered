@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.47.0",
+      "version": "0.47.1",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:727be47822b0031e38dc969024b13b290bef8514b06c9425f1bc7984634ba00b"
+      "digest": "sha256:e97c9dc582f327f1941e12f0f404e089208f8b07935ddf6c9b787c99052d9707"
     },
     {
       "name": "circle",

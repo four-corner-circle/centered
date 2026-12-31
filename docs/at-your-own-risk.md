@@ -3,14 +3,17 @@
 These are the terms for using Centered. Please read them once. Your
 assistant goes over a short version with you when you set up your
 instance, unless you have already said that you agree. Setup does not
-go ahead until you say "I agree".
+go ahead until you agree.
 
 Centered is in pre-release, and so are these terms. They are a first
 draft, written to say plainly what you are taking on. They have not yet
 been reviewed by a lawyer and will be before Centered is released.
 
 "We" and "us" mean Four-Corner Circle (4C²). "You" means the person using an
-instance of Centered. This version is dated 30 December 2026.
+instance of Centered. "Your instance" is your own Centered: a hidden
+folder, `.centered`, in a private repository of yours, which holds your
+records, your settings and any skills of your own. This version is dated
+31 December 2026.
 
 The short version: **Centered is a tool for keeping track of your own
 life. It is not a doctor, a lawyer, a therapist or a financial adviser,
@@ -106,8 +109,9 @@ dates.
 
 ## Who it is for
 
-Centered is meant for adults deciding for themselves. If you use it for,
-or with, someone else, you are responsible for that.
+Centered is meant for adults deciding for themselves, and not for anyone
+under 18. If you use it for, or with, someone else, you are responsible
+for that.
 
 ## No warranty, and limits on liability
 
@@ -130,7 +134,7 @@ apply as far as the law there permits.
 
 Nothing is sent from your instance unless you agree to it. If you do choose
 to send something to Centered, such as a report of a fault, an idea, a
-comment, a change to a skill, a new skill or a pull request:
+comment on one, a change to a skill, a new skill or a pull request:
 
 - **It becomes part of the Centered project, under Centered's
   licences.** Instructions, documentation and other text are licensed
@@ -200,9 +204,9 @@ cannot run anything on a schedule, or cannot post on your behalf.
 Centered has not been tried on every assistant or device, and what works
 today may stop working when an assistant changes.
 
-Where a part cannot be done, your assistant should say so. You should
-not assume a check, an update or a reminder happened unless it tells
-you.
+Where a part cannot be done, your assistant does not always say so. You
+should not assume a check, an update or a reminder happened unless it
+tells you.
 
 ## Where your instance is kept
 
@@ -230,7 +234,9 @@ from your assistant's app. Your records stay in the history of the
 repository your instance was in until you delete that repository too,
 where it is kept and in each place you used it from. If a checkup runs
 by itself, or a reminder was set for you, your assistant's app keeps
-it: remove it there as well. We hold nothing from your instance but
+it: remove it there as well. What was put elsewhere because you asked,
+such as your days on a calendar or a repository for your writing, stays
+there until you remove it. We hold nothing from your instance but
 what you sent us or said may be sent, and
 [the privacy policy](privacy.md#what-we-hold) lists what we hold.
 Anything you sent to the project while using Centered stays part of it.
@@ -252,15 +258,18 @@ what the assistant is, whether you have agreed or not.
 
 When your instance is set up, your assistant tells you a short version of
 this page and names it, unless you have already said that you agree.
-Setup goes ahead only if you
-say "I agree", or that you accept, in so many words. A plain "ok" is
-not enough, because it could be about something else. The day you agreed
-is noted in your instance. If you do not
-accept, nothing is set up and nothing is kept.
+Setup goes ahead only if you say "I agree", or that you accept, or give
+a yes that is plainly about these terms. A plain "ok" is not enough,
+because it could be about something else. The day you agreed is noted in
+your instance. If you do not accept, nothing is set up and nothing is
+kept.
 
 These terms may change as Centered does. When they change in a way that
-matters, you will be told once, and asked again. If any part of them
-cannot be enforced where you live, the rest still stands.
+matters, you will be told once, and asked again. If you then say no,
+nothing new is kept from that day on, and what you have stays yours. If
+you do not answer, you are asked once more, and Centered goes on keeping
+your records as before. If any part of these terms cannot be enforced
+where you live, the rest still stands.
 
 Questions about any of this: **charles@fourcornercircle.com**.
 

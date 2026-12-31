@@ -153,7 +153,7 @@ Elsewhere your assistant welcomes you and tells you, once and briefly,
 what you are accepting: it is an AI and not a doctor, a lawyer or any
 other professional, it can be wrong, and you use Centered and keep your
 instance private at your own risk. [The terms](docs/at-your-own-risk.md)
-have all of it, and nothing is set up unless you say "I agree".
+have all of it, and nothing is set up unless you agree.
 
 Then it asks five short things, one at a time: what to call you, your
 full name (it goes on the note saved with each change, and on your own
