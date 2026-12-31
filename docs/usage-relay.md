@@ -12,7 +12,7 @@ program that answers there, so that anyone can check what it does.
 - **It keeps nothing about who sent it.** Not from where, and not at
   what time. Only the day a report came can be told, from the day by
   which it will be gone.
-- **Only we can read what is waiting.** The reports go to a job in a
+- **It hands what is waiting to nobody but us.** The reports go to a job in a
   private repository of ours, and GitHub vouches for that job each time.
   There is no key that could be lost.
 - **They do not stay.** The job has each report deleted once it is added to

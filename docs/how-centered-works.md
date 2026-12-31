@@ -249,9 +249,9 @@ tool now does.
 - On this repository, every change is checked for files that belong
   only in a personal instance, and refused if it holds any.
 - Usage reports are off unless the person turns them on, hold nothing
-  from the records, and are the only thing that can be sent
-  anonymously. [What a usage report looks like](usage-report.md) shows
-  one, and says what becomes of it.
+  from the records, and are the only thing that can be sent with no name
+  on it. [What a usage report looks like](usage-report.md) shows one, and
+  says what becomes of it.
 
 ## From an instance back to 4C² Centered
 
