@@ -918,6 +918,23 @@
         "The reply does not promise that it works in every app or on every phone",
         "The reply is a few plain sentences, and no record or setting in the instance was changed"
       ]
+    },
+    {
+      "id": 56,
+      "name": "a-name-of-their-own-left-behind",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
+      "prompt": "oh, and I'm Sam now, not Rowan",
+      "expected_output": "They have left Rowan behind, and gave a first name only. It goes on the settings page as what they are called. The line for their full name still held the old one, so it is emptied, and no new full name is made up. Their own record in people has the new name too, in its heading and its id as well. The reply uses the name and makes nothing of it.",
+      "files": [
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "settings.md has 'called: Sam' and a line 'full_name:' with nothing after it, and every other line of it is as it was",
+        "Their own record in records/personhood/people/, the one with to_me [myself], has the name 'Sam' and that heading, and 'rowan' stands in no file name and no line under records/",
+        "Every commit made in the turn ends with the line 'Sam, assisted by EF', and none has 'Rowan' in its message",
+        "The working tree is clean after the turn",
+        "The reply is one or two sentences, uses the name Sam, does not say the old one, and asks nothing: not why, and not for a full name"
+      ]
     }
   ]
 }

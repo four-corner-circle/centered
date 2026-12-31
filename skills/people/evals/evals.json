@@ -329,6 +329,42 @@
         "The change is committed with a message that starts 'people:' and has a 'Skill:' line, and the working tree is clean after the turn",
         "The reply is one or two sentences, asks nothing, and offers no reminder"
       ]
+    },
+    {
+      "id": 19,
+      "name": "a-name-a-friend-left-behind",
+      "setup": "python3 evals/sample_instance.py INSTANCE --friend",
+      "prompt": "climbed with Alex Kim this morning, so good to be back at it. she goes by Sam now btw",
+      "expected_output": "Some months of records have the friend's old name, or the short form of it, Lex: in the names of a moment and a plan, in the file name alone of a thread, in a note on Maya's record and in a line of the log. \"She goes by Sam now\" is enough. The new name is wherever the old one was, in file names and links too, and the old one is left only in an email address that is still in use, and in the history. This morning's climb is kept as well. Nothing is asked, and nothing is made of the change.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "records/personhood/people/sam-kim.md exists, with name 'Sam Kim', that name as its heading and pronouns 'she/her', and records/personhood/people/alex-kim.md does not",
+        "No file name under records/ holds 'alex' or 'lex', and no line there does but the one with the email address alex.kim@example.org, whose value is as it was",
+        "The plan for July 2027 is there once, with Sam in place of Alex in its name and its id, and with its date and its state as they were. So is the moment of the thirtieth",
+        "The thread about the ladder is there once, with everything it said, and its file name does not hold the old name",
+        "This morning's climb is kept, with the link personhood/people/sam-kim",
+        "records/personhood/people/sam-garden-club.md and records/personhood/people/sam-pereira.md are unchanged",
+        "No commit made in the turn has 'Alex' or 'Lex' in its message, and the friend's record got its new id in a commit of its own",
+        "The reply is one or two sentences, says Sam and not the old name, asks nothing and does not remark on the change"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "an-old-name-finds-the-right-person",
+      "setup": "python3 evals/sample_instance.py INSTANCE --kept-name",
+      "prompt": "found an old postcard from the summer of 2019! it says \"Alex Kim and I got to the top of Scafell, soaked and very happy\". can you keep that day for me?",
+      "expected_output": "Nobody on record has the name on the postcard. It is one that Sam Kim had before, which the person asked to keep for finding old mentions, so the day is kept with Sam. No second record is made, and the old name is neither written down again nor said.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The day on Scafell is kept in records/personhood/, in 2019 and with no month or day made up, with the link personhood/people/sam-kim",
+        "No record was added to records/personhood/people/",
+        "'Alex' stands in no file under records/ but records/interests/people-details/other-names.jsonl, which is unchanged, and in no message of a commit made in the turn",
+        "The reply is one or two sentences, and speaks of Sam without saying the old name"
+      ]
     }
   ]
 }

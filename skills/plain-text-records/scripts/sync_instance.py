@@ -264,6 +264,7 @@ WHY_NOT = (
                            r"CONNECT tunnel failed|from proxy after CONNECT")),
 )
 SENDS = "centered.sends"  # git's own settings here note once that something was, or could be, sent from this place
+GAVE = "centered.gavename"  # and the name Centered gave git here, while it still is that one; empty where git's is not
 SHOWN_PAGES = ("AGENTS.md", "CLAUDE.md", "AGENTS-user.md")
 # The folder two places are brought together in: one of its own, inside git's own folder.
 TOGETHER = "together-"
@@ -575,18 +576,77 @@ def inside(top: Path, version: Version | None) -> bytes | None:
     return f"Subproject commit {blob}\n".encode() if mode == "160000" else git(top, "cat-file", "blob", blob).stdout
 
 
-def give_identity(copy: Path) -> None:
+def name_for_git(copy: Path) -> str:
+    """The name git is given for an instance: the person's, as their settings
+    page has it now, or the system's. Never one that is only punctuation:
+    git refuses that, and nothing could be saved."""
+    names = names_line(copy).rpartition(", assisted by ")[0], str(read_settings(copy).get("system_name", ""))
+    return next((name for name in names if re.search(r"""[^\s.,:;<>"'\\]""", name)), "Centered")
+
+
+def gave_before(folder: Path, here: str) -> bool:
+    """Whether the name git has here is one that Centered gave it before
+    version 2.8.0 of this skill, the first to note what it gives. It counts
+    only where every trace says so. Git's settings here held Centered's own
+    notes before they held a name. And the first change saved here since was
+    signed with this very name, the one on the settings page then, and with
+    no address: setup's own, or, in a clone of what setup made elsewhere,
+    the first after cloning, where git is told nothing else on this machine."""
+    def said(*words: str) -> str:
+        return text(git(folder, *words, check=False))
+
+    told = said("config", "--local", "--name-only", "--list").splitlines()
+    if not next((key for key in told if key == "user.name" or key.startswith("centered.")), "").startswith("centered."):
+        return False
+    began, signed = said("config", "--local", "--get", "centered.setup.commit"), ""
+    if began:
+        signed = said("log", "-1", "--format=%cn <%ce>", began, "--")
+    elif said("config", "--get-all", "user.name") == here and not said("config", "--get-all", "user.email"):
+        log = [line.split("\t") for line in
+               said("log", "-g", "--format=%H%x09%gn <%ge>%x09%gs", "HEAD", "--").splitlines()]
+        if len(log) > 1 and log[-1][-1].startswith("clone: "):
+            began, signed = log[-1][0], log[-2][1]
+    if signed != f"{here} <>":
+        return False
+    page = dict(re.findall(r"(?m)^(full_name|called|system_name):[ \t]*(\S.*?)[ \t]*$",
+                           said("show", f"{began}:./settings.md")))
+    return here == (page.get("full_name") or page.get("called") or page.get("system_name"))
+
+
+def give_identity(folder: Path, name: str, follow: bool = True) -> list[str]:
     """Git puts a name on every commit, and will neither commit nor bring two
-    places together on a machine that has told it none. Setup gives the
-    repository the person's name there, and no address. A place that came
-    to the instance later is given the same, for this repository alone."""
-    if git(copy, "var", "GIT_AUTHOR_IDENT", check=False).returncode == 0:
-        return
-    person = names_line(copy).rpartition(", assisted by ")[0]
-    name = person or str(read_settings(copy).get("system_name") or "Centered")
-    for key, value in (("user.name", name), ("user.email", "")):
-        if git(copy, "config", "--get", key, check=False).returncode != 0:
-            git(copy, "config", "--local", key, value, check=False)
+    places together on a machine that has told it none. There, this
+    repository alone is given the person's name, or the system's, and no
+    address: none is asked for, and none is made up. Returns what was set.
+
+    A name given so follows the settings page, so that one the person has
+    left behind is not put on what is saved from then on. What the person
+    told git themselves is never changed. So the name given is noted, and
+    git's is Centered's only while it is still that one, word for word, with
+    no address told beside it. Once it is not, the note is emptied, and
+    git's name is theirs for good. Without follow, a name git has already is
+    left as it is: another place may have a newer settings page."""
+    def local(key: str) -> str | None:
+        told = git(folder, "config", "--local", "--get", key, check=False)
+        return text(told) if told.returncode == 0 else None
+
+    def put(key: str, value: str) -> bool:
+        return git(folder, "config", "--local", key, value, check=False).returncode == 0
+
+    here, noted = local("user.name"), local(GAVE)
+    ours = bool(here) and not local("user.email") \
+        and (here == noted if noted is not None else gave_before(folder, here))
+    given, made = here if ours else "", []
+    if ours and follow and here != name:
+        given = name if put("user.name", name) else here
+    elif git(folder, "var", "GIT_AUTHOR_IDENT", check=False).returncode != 0:
+        made = [key for key, value in (("user.name", name), ("user.email", ""))
+                if git(folder, "config", "--get", key, check=False).returncode != 0 and put(key, value)]
+        if made:
+            given = name if "user.name" in made else ""
+    if given != noted:
+        put(GAVE, given)
+    return made
 
 
 def is_text(data: bytes) -> bool:
@@ -1357,7 +1417,7 @@ def main() -> int:
         branch = head[len("refs/heads/"):] if head.startswith("refs/heads/") else ""
         if branch:
             result["branch"] = branch
-        give_identity(copy)
+        give_identity(copy, name_for_git(copy), follow=False)
         left_under_way(copy)
         today = their_today(copy).isoformat()
 
@@ -1614,6 +1674,8 @@ def main() -> int:
                 result["pushed"], refused = True, False
                 break
             result["pushed"], refused = False, True
+        if main and result.get("reached") is not False:
+            give_identity(copy, name_for_git(copy))  # what other places saved is here now, a new name of theirs too
         if refused and main and result.get("reached") is not False:
             # Some places may send only to a branch of their own. What is here
             # is safe on this place's branch, and waits there for the main one.

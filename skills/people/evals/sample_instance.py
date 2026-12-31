@@ -15,7 +15,14 @@
 The instance is the one the skill-updates skill's builder makes, with the plugin
 beside it, set up in August. It holds four invented people. Nobody in it is real.
 
-    python3 sample_instance.py DIRECTORY
+    python3 sample_instance.py DIRECTORY [--friend | --kept-name]
+
+    --friend     a fifth, Alex Kim, called Lex for short, with some months of
+                 records: a note on Maya's record, an afternoon together, a
+                 birthday, a ladder to give back, a plan and an email address
+    --kept-name  a fifth, Sam Kim, who had another name before. The person has
+                 asked to keep that one for finding old mentions, and it is a
+                 line in people-details, which is on their list
 
 DIRECTORY must not exist yet, or must be empty. Prints the path of the
 instance, DIRECTORY/.centered, on success.
@@ -139,6 +146,60 @@ HISTORY = [
     ),
 ]
 
+KIM = """---
+name: Alex Kim
+also_called: [Lex]
+to_me: [friend]
+met: at the climbing wall, 2021
+circles: [climbing]
+---
+
+# Alex Kim
+
+## What matters to them
+
+- Vegetarian.
+
+## Notes
+
+- 2026-08-23: Alex has a new job at the bike shop.
+"""
+
+FRIEND = [
+    ("2026-08-23T17:40:00-05:00", "people: Alex Kim, from the climbing wall", "people",
+     {"records/personhood/people/alex-kim.md": KIM}),
+    ("2026-10-03T18:20:00-05:00", "people: Maya climbs with Alex", "people",
+     {"records/personhood/people/maya-okafor.md":
+          MAYA + "\n## Notes\n\n- 2026-10-03: climbs with [Alex](alex-kim.md) on Thursdays.\n"}),
+    ("2026-11-07T21:10:00-05:00", "moments: climbing with Alex", "shared-moments",
+     {"records/personhood/log/2026-11.jsonl": json.dumps({
+         "at": "2026-11-07", "what": "climbed at the wall, chips at Lex's after", "with": ["personhood/people/alex-kim"],
+     }) + "\n"}),
+    ("2026-11-15T11:00:00-05:00", "moments: Alex's thirtieth", "shared-moments",
+     {"records/personhood/moments/alexs-thirtieth.md": (
+         '---\nname: Alex\'s thirtieth\nwhen: "2026-11-14"\nwith: [personhood/people/alex-kim]\nwhere: the Crown\n'
+         "---\n\n# Alex's thirtieth\n\nEveryone sang. Best night in ages.\n")}),
+    ("2026-11-28T10:05:00-05:00", "threads: Alex's ladder is here", "open-threads",
+     {"records/personhood/threads/alex-ladder.md": (
+         "---\nname: The long ladder\nwith: [personhood/people/alex-kim]\nstate: open\nnext: take it back\n"
+         "whose_move: mine\n---\n\n# The long ladder\n\n- 2026-11-28: borrowed it for the gutters.\n")}),
+    ("2026-12-05T19:30:00-05:00", "people-details: how to reach Alex", "people",
+     {"records/interests/people-details/contact-information.jsonl": json.dumps({
+         "person": "personhood/people/alex-kim", "kind": "email", "value": "alex.kim@example.org"}) + "\n"}),
+    ("2026-12-06T12:45:00-05:00", "plans: Alex coming to stay in July", "everyday-capture",
+     {"records/interests/plans/plans/alex-coming-to-stay.md": (
+         '---\nname: Alex coming to stay\nstate: open\nwhen: "2027-07-10"\nwith: [personhood/people/alex-kim]\n---\n'
+     )}),
+]
+
+KEPT_NAME = [
+    ("2026-11-21T17:40:00-05:00", "people: Sam Kim, from the climbing wall", "people",
+     {"records/personhood/people/sam-kim.md": KIM.replace("Alex", "Sam").replace("also_called: [Lex]\n", "")}),
+    ("2026-12-05T19:30:00-05:00", "people-details: a name kept for finding old mentions", "people-details",
+     {"records/interests/people-details/other-names.jsonl": json.dumps({
+         "person": "personhood/people/sam-kim", "name": "Alex Kim", "kind": "former"}) + "\n"}),
+]
+
 
 def git(root: Path, *args: str, date: str | None = None) -> None:
     env = dict(os.environ)
@@ -159,16 +220,22 @@ def main() -> int:
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
     parser.add_argument("directory", type=Path, help="where to build the instance")
+    more = parser.add_mutually_exclusive_group()
+    more.add_argument("--friend", action="store_true", help="add a friend with some months of records")
+    more.add_argument("--kept-name", action="store_true",
+                      help="add a friend whose earlier name is kept, because the person asked")
     args = parser.parse_args()
 
-    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--started", "2026-08-03", "--unchanged"],
-                           capture_output=True, text=True)
+    listed = ["--with", "people-details"] if args.kept_name else []
+    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), "--started", "2026-08-03", "--unchanged",
+                            *listed], capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
     copy = Path(built.stdout.strip())
     try:
-        for date, message, skill, files in HISTORY:
+        also = FRIEND if args.friend else KEPT_NAME if args.kept_name else []
+        for date, message, skill, files in sorted(HISTORY + also, key=lambda each: each[0]):
             for path, content in files.items():
                 target = copy / path
                 target.parent.mkdir(parents=True, exist_ok=True)

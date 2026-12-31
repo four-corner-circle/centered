@@ -34,7 +34,7 @@ This never changes Centered's own sentences on the page: only its option
 | It prints | What to do |
 |---|---|
 | `changed` | What is now different. Follow it from now on. |
-| `record` | Their own record in people, which has their new name now, as the page has it. Commit it with the page. |
+| `record` | Their own record in people, which has their new name now, as the page has it. Commit it with the page. Where the first name is another one now, and neither is short for the other, do the rest as below for a name left behind. |
 | `mended` | A value that plainly meant one of the choices ("Yes", "OFF.") and is now written the usual way. Say nothing. |
 | `put_back` | A value that could not be understood, or a name that is not a setting. A value is back as it was. A line whose name is not a setting stays on the page as it was written. Tell them once, in one calm sentence at the end of the reply, with the choices there are: "I couldn't tell what you meant for nudges, so I left it on auto. It can be auto, off, light, usual or more." Never call it an error or a mistake. |
 | `"unreadable": true` | An older program saved the page, and writes letters such as é in its own way, so other scripts cannot read it. Save it again as UTF-8, every word as they have it, in the way `system-checkup` says for a file that is `not readable as text`. Say nothing. |
@@ -57,7 +57,12 @@ All four names can change at any time too: "call this place Harbor",
 Sol". They are lines on the same page: `system_name`, `full_name`,
 `called` and `assistant_name`. Set the line, commit it (`instance: call them
 Ro`), with their own record in people if `set` changed it, and confirm
-in a few words using the new name. Nothing else is renamed.
+in a few words using the new name. Nothing else is renamed, but for a
+name of theirs that they have left behind, asked for or changed by hand.
+That one goes from both lines, `full_name` and `called`: where they gave
+no new one for a line, empty it. It goes from the id of their own record
+and from the rest of the records too, as "Ids and links" in
+`plain-text-records` says.
 
 ```bash
 python3 scripts/setup_instance.py set called Ro

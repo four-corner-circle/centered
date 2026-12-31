@@ -69,6 +69,10 @@ Read both. Then:
   `## Two versions` section, and commit
   (`people: bring together two versions of Dee's record`, with that
   skill's `Skill:` line and this one's). Say nothing.
+- **One has a name that someone has left behind.** That place had not
+  heard yet. The record's id has the new one already: write the record
+  with that name and with what else the other place added, remove the
+  section, and commit. Say nothing, and never ask which name is right.
 - **They cannot both be true.** One says she loves a coffee and walnut
   cake, the other that she cannot eat nuts. Do not choose. Leave the
   section where it is, and:
