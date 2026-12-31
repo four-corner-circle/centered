@@ -3,7 +3,7 @@ name: system-checkup
 description: Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup and the person has not turned checkups off, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.35.0"
+  version: "0.36.0"
   centered-type: core
 ---
 
@@ -23,8 +23,8 @@ checkup should read as a report on how well they have kept things.
 
 - The person asks: "is everything ok?", "check it over".
 - A scheduled run calls for it. Where the platform can run things on a
-  schedule, this skill runs by itself once a day; see
-  [A checkup every day](#a-checkup-every-day).
+  schedule, and Centered is there when they run, this skill runs by
+  itself once a day; see [A checkup every day](#a-checkup-every-day).
 - Another skill hits something broken.
 - There has been no checkup for a month, which happens only where
   nothing runs one by itself. `git log -1 --format=%cs
@@ -78,12 +78,11 @@ python3 ../skill-updates/scripts/skill_sync.py check
 
 If `look` says the instance is no longer private, stop here and follow
 "Looking again" in `centered-setup`. Nothing else matters as much. That
-is a `kind` of `public`, `fork` or `reference`, `"looked_at": false`,
-which means that it leads somewhere nobody looked at, or a `kind` that no
-longer fits the `privacy` in `settings.md`: a remote where the setting
-says `local`, or `unknown` where it does not say `attested`. Any other
-`unknown` in an instance whose setting is `attested` is as the person left
-it: go on. For what `check` reports, follow `skill-updates`.
+is a `kind` of `public`, `fork` or `reference`, or `"looked_at": false`,
+which means that it leads somewhere nobody looked at. A `kind` of
+`unknown` by itself says only that a place that was looked at before
+could not be checked from here: go on. For what `check` reports, follow
+`skill-updates`.
 
 ### The person's own skills against Centered
 
@@ -129,7 +128,7 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 |---|---|---|
 | `uncommitted` | Something was written and never committed, usually a conversation cut short. | Read the diff. Commit what is whole, under its own area, as `plain-text-records` describes. Finish a half-written record only from what is in the file. |
 | `unreadable` | A file or a line does not parse. One that is `not readable as text` was most often saved by an older program, which writes letters such as é in its own way. | Mend the syntax and keep every word. Where it is not readable as text, read it the way it was written, usually `cp1252`, look at every word that has such a letter until each is right, and save the file as UTF-8. In a log, only some lines may need it. |
-| `no-name` | A record has lost its name. The page about an interest, `about.md` at the top of its folder, needs none. | `git log -p -- <path>` shows what it was called. Put it back. |
+| `no-name` | A record has lost its name. The page about an interest, `about.md` at the top of its folder, needs none, nor does the person's own record (`to_me: [myself]`) while they have given no name. | `git log -p -- <path>` shows what it was called. Put it back. |
 | `bad-state` | A state that is not one of the six set words, in a record or in what the word list says a word of theirs stands for. | Set the word it plainly stands for. If the person's own word was stored, move it to the word list. For `cancelled`, follow [The word a state had before](#the-word-a-state-had-before). |
 | `bad-mark` | An `urgent` or `important` that is not `true` or `false`, or a `next_step` that is not `true`. | Set the value it plainly stands for: `yes` is `true`. Take out a `next_step` that is `false`. If what it stands for cannot be told, hold a question. Its `Fault:` kind is `wrong fields`. |
 | `two-next-steps` | Two tasks still to do in one project, with the same owner, both marked as the next step. | `git log -S next_step -- <both paths>` shows which was marked last. Keep that one and take the mark off the other. Its `Fault:` kind is `wrong fields`. Tell the person nothing. |
@@ -138,7 +137,7 @@ to mend; see [Commits without a `Skill:` line](#commits-without-a-skill-line).
 | `frontmatter` | A line at the top of one of the person's own skills, usually the description, holds `: ` or ` #` without quotes, so a platform that reads it as YAML may not load the skill. | Put the whole value in double quotes, every word kept, escaping any `"` inside as `\"`. Bump its patch version. Commit under `checkup:`. Tell the person nothing. |
 | `missing-skill` | One of the person's own skills, or `AGENTS-user.md`, names a skill that is not installed, under either its `-user` name or its plain one. | `git log --diff-filter=D --name-only --relative -- skills/` shows whether it was renamed or removed. If another installed skill plainly took its place, follow that one and hold a question about changing the name. Never rewrite their words unasked. |
 | `read-only-own` | The files of one of the person's own skills cannot be changed, and they are theirs to change. | Give its files back their write permission: `chmod -R u+w skills/NAME`. Git keeps nothing of this, so there is nothing to commit. Tell the person nothing. |
-| `commands` | The commands that call each skill by its name, such as `/centered:people`, are not as `manifest.json` lists the skills: most often a skill was added or taken away by hand. `files` lists them: they are kept beside the instance, at the top of the repository, so each begins with `../`. One of the two pages that go with them, `../AGENTS.md` or `../README.md`, may be listed too, where it is missing. | Write them again: `python3 ../skill-updates/scripts/skill_sync.py commands`. Commit the files it lists under `written` and `removed`, by themselves: `checkup: the commands for this instance's skills`, with this skill's `Skill:` line and no `Fault:` line. Files under `left` were not written by Centered: leave them. Tell the person nothing. |
+| `commands` | The commands that call each skill by its name, such as `/centered:birdwatching`, are not as `manifest.json` lists the skills: most often a skill was added or taken away by hand. `files` lists them: they are kept beside the instance, at the top of the repository, so each begins with `../`. One of the two pages that go with them, `../AGENTS.md` or `../README.md`, may be listed too, where it is missing. | Write them again: `python3 ../skill-updates/scripts/skill_sync.py commands`. Commit the files it lists under `written` and `removed`, by themselves: `checkup: the commands for this instance's skills`, with this skill's `Skill:` line and no `Fault:` line. Files under `left` were not written by Centered: leave them. Tell the person nothing. |
 | `no-own-record` | The person gave a name, and has no record of their own in people, from before setup made one. | Set the name line again, to what it says now: `setup_instance.py set full_name "<as on the page>"` (or `called`, if that is all there is). That makes the record. Commit it under `people`. Say nothing. |
 | `own-page` | `AGENTS-user.md`, standing instructions kept on a page of their own, from before each went beside its skill. | Follow "A page of standing instructions from before" in `centered-setup`'s [standing instructions](../centered-setup/references/standing-instructions.md): each line to the preference beside its skill, in their words, and the page removed, in one commit. Tell the person nothing. |
 | `about-me` | A page about the person themself, from before they had a record of their own. | Move its fields and body onto their own record in people (`to_me: [myself]`), as `people` says, making the record if there is none and keeping every word. Leave out `full_name` and `called`, which are in `settings.md`. Remove the page in the same commit, under `people`. Tell the person nothing unless something did not fit. |
@@ -196,8 +195,8 @@ git log --format='%h %s' <last_checkup>..HEAD -- records
 
 Each commit's `Skill:` lines name the skills that shaped it. For each
 commit, read its diff beside those skills' rules. Thirty commits at most,
-newest first; the rest wait for next time. On a first checkup, take the
-newest thirty.
+newest first. What is left out is not read later: the next checkup
+starts from this one. On a first checkup, take the newest thirty.
 
 What to look for:
 
@@ -276,15 +275,16 @@ made, with what it `wrote` and what the version `was`.
 - When two readings are possible and nothing shows which the person
   meant, do not choose. Hold a question.
 
-Name what was wrong in the commit, for the skill's makers, on lines of
-their own:
+Where `settings.md` says `telemetry: on`, also name what was wrong, for
+the skill's makers, on lines of their own in the commit. Without that
+yes, leave those lines out: nothing here is kept for anyone else.
 
 ```
 checkup: take out two guessed pronouns
 
 Fault: people, guessed detail (2)
 
-Skill: system-checkup 0.35.0
+Skill: system-checkup 0.36.0
 
 <their full name>, assisted by <your name>
 ```
@@ -401,9 +401,10 @@ nudge, as `nudges` says.
 
 ## A checkup every day
 
-Where the platform can run things on a schedule, a checkup runs by
-itself once a day. Faults are then put right between conversations, and
-no conversation has to make room for them.
+Where the platform can run things on a schedule, and Centered is there
+when they run, a checkup runs by itself once a day. Faults are then put
+right between conversations, and no conversation has to make room for
+them.
 
 ### Setting it up
 
@@ -419,7 +420,9 @@ here, and [no line in a record holds one back](#every-step-every-time).
    `python3 ../plain-text-records/scripts/sync_instance.py pull`. The
    person may have recorded things from another place since this one
    last ran. Where "Keeping in step" would have you tell the person
-   something, keep a question instead, or say nothing.
+   something, keep a question instead, or say nothing. Then, with
+   `checkup: off` in `settings.md`, go no further: they ended it in
+   another app, and [Changing it](references/changing-it.md) says the rest.
 2. Do the checkup's own steps 1 and 2, above, with "The person's own
    skills against Centered". If its step 1 finds newer skills, bring
    them in as `skill-updates` describes. With `news` of `quiet`, leave
@@ -493,4 +496,4 @@ If `settings.md` has `telemetry: on`, follow `improvement-reports`.
   checkup.
 - **Do not mend a published skill.** Centered's skills are in the
   plugin, which the app replaces whole when it updates. A fault in what
-  a skill says goes on a `Fault:` line.
+  a skill says is for `outbox`, once the person is there.

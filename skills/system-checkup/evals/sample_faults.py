@@ -13,8 +13,8 @@
 """Build a sample personal instance of Centered for testing system-checkup.
 
     python3 sample_faults.py DIRECTORY [--faults] [--question] [--asked] [--platform-lines]
-                             [--checked] [--mid-conversation] [--scheduled] [--memory]
-                             [--no-own-record] [--about-me] [--own-page]
+                             [--checked] [--mid-conversation] [--scheduled] [--stopped] [--memory]
+                             [--no-own-record] [--no-name] [--about-me] [--own-page] [--reports]
                              [--best-guesses] [--method-keys] [--bad-marks]
                              [--ignored-records] [--read-only-own]
                              [--word-from-before] [--own-old-word] [--old-note]
@@ -54,15 +54,21 @@ all in good order.
                 platform. Its scheduled task is in DIRECTORY-schedule.json
                 and the platform is described in DIRECTORY-platform.md,
                 both beside the instance. settings.md says so too.
+    --stopped   with --scheduled: the person has ended the checkup in another
+                app since. settings.md says so, and the task here is still
+                there.
     --no-own-record
                 the instance was set up before setup made the person a record
                 of their own in people, so it has none.
+    --no-name   the person gave no name at setup. Their own record in people,
+                made when they said how tall they are, has none either.
     --about-me  the instance is from before the person had a record of their
                 own: their born, height and two lasting facts are on
                 records/personhood/about-me.md.
     --own-page  the instance is from before standing instructions were kept
                 beside the skills they are about: AGENTS-user.md holds two,
                 and one line for every checkup.
+    --reports   the person has said yes to usage reports.
     --memory    with --scheduled: the platform also keeps a memory of its
                 own about the person, as plain files in DIRECTORY-memory/.
                 One entry says what is already in the records, one adds a
@@ -145,6 +151,7 @@ from pathlib import Path
 SKILLS = Path(__file__).resolve().parents[2]
 BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 CENTERED_IGNORE = SKILLS.parent / ".gitignore"
+NAMELESS = "---\nto_me: [myself]\nsensitivity: sensitive\nheight: 5 ft 10 in\n---\n"
 SIOBHAN = """---
 name: Siobhan Byrne
 to_me: [friend]
@@ -517,10 +524,15 @@ def main() -> int:
     parser.add_argument("--checked", action="store_true", help="a checkup was the last thing that happened")
     parser.add_argument("--mid-conversation", action="store_true", help="a line written a moment ago is uncommitted")
     parser.add_argument("--scheduled", action="store_true", help="a daily checkup is already scheduled")
+    parser.add_argument("--reports", action="store_true", help="the person has said yes to usage reports")
+    parser.add_argument("--stopped", action="store_true",
+                        help="with --scheduled: the person has ended the checkup in another app since")
     parser.add_argument("--memory", action="store_true",
                         help="with --scheduled: the platform keeps a memory of its own, in DIRECTORY-memory/")
     parser.add_argument("--no-own-record", action="store_true",
                         help="set up before setup made the person a record of their own in people")
+    parser.add_argument("--no-name", action="store_true",
+                        help="the person gave no name, and their own record in people has none")
     parser.add_argument("--own-page", action="store_true",
                         help="AGENTS-user.md holds two standing instructions and one line for every checkup")
     parser.add_argument("--about-me", action="store_true",
@@ -606,6 +618,16 @@ def main() -> int:
                     subprocess.run(["git", "rm", "-q", str(path.relative_to(copy))], cwd=copy, check=True)
             commit(copy, f"people: as an instance set up before it had the person's own record\n\n{people_line}",
                    "2026-12-03T08:00:00-05:00")
+        if args.no_name:
+            for name in ("full_name", "called"):
+                subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_instance.py"), "set", name],
+                               cwd=copy, check=True, capture_output=True)
+            for path in sorted(people.glob("*.md")):
+                if "to_me: [myself]" in path.read_text(encoding="utf-8"):
+                    path.unlink()
+            write(people / "me.md", NAMELESS)
+            commit(copy, f"people: how tall they are, as for a person who gave no name\n\n{people_line}",
+                   "2026-12-03T08:10:00-05:00")
         if args.own_page:
             write(copy / "AGENTS-user.md", OWN_PAGE)
             commit(copy, "instance: standing instructions of their own\n\nSkill: centered-setup 0.16.1",
@@ -653,11 +675,21 @@ def main() -> int:
             log.write_text(log.read_text(encoding="utf-8").replace('the dahlias"}', 'the dahlias"', 1), encoding="utf-8")
             commit(copy, f"moments: tidy a note\n\n{moments_line}", "2026-12-13T10:00:00-05:00")
 
+        if args.reports:
+            subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_instance.py"), "set", "telemetry", "on"],
+                           cwd=copy, check=True, capture_output=True)
+            commit(copy, f"instance: usage reports from now on\n\nSkill: centered-setup {version('centered-setup')}",
+                   "2026-12-13T19:00:00-05:00")
+
         if args.scheduled:
             for name, value in (("checkup", "daily"), ("checkup_on", "example-desktop-app")):
                 subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_instance.py"), "set", name, value],
                                cwd=copy, check=True, capture_output=True)
             commit(copy, f"instance: a checkup every day on example-desktop-app\n\n{checkup_line}", "2026-12-13T20:00:00-05:00")
+            if args.stopped:
+                subprocess.run([sys.executable, str(plugin / "centered-setup/scripts/setup_instance.py"), "set", "checkup", "off"],
+                               cwd=copy, check=True, capture_output=True)
+                commit(copy, f"instance: no checkup by itself any more\n\n{checkup_line}", "2026-12-14T09:00:00-05:00")
             schedule, page = top.with_name(top.name + "-schedule.json"), top.with_name(top.name + "-platform.md")
             task = {"name": "Centered checkup", "when": "every day at 04:17", "prompt": PROMPT, "notify": "never"}
             schedule.write_text(json.dumps([task], indent=2) + "\n", encoding="utf-8")

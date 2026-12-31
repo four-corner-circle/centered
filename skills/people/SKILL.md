@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   centered-type: core
 ---
 
@@ -234,9 +234,10 @@ height: 5 ft 10 in
 - Vegetarian. Penicillin does not agree with them.
 ```
 
-- **Setup makes it**, when the person gave a name, and a name change
-  keeps it in step: its `name` is `full_name` from `settings.md`, or
-  `called` when that is all they gave, and the settings page wins. With
+- **Setup makes it**, when the person gave a name: its `name` is
+  `full_name` from `settings.md`, or `called` when that is all they
+  gave, and the settings page wins. When that name changes, by asking or
+  by hand on that page, bring the record in step, its heading too. With
   no name given, it is made when the first lasting fact about them
   comes up, or something needs to link to them: the id is `me`, and
   `name` is left out until there is one.
@@ -375,11 +376,9 @@ or works it out.
   repeats their name or anything else from their record.
 - What can be worked out is not stored: an age from `born`, a tie in
   reverse from the line that already says it.
-- Two things are kept in a second place, each for a reason: a nickname
-  is in `also_called` on the record, where the privacy check reads it;
-  and a `to_me` such as "partner's cousin" could be worked out from the
-  ties table but is kept, because `to_me` is what every other skill
-  reads.
+- A `to_me` such as "partner's cousin" is kept, though it could be
+  worked out from the ties table, because `to_me` is what every other
+  skill reads.
 
 ## What belongs elsewhere
 
@@ -391,10 +390,10 @@ being lost.
 **How to reach someone and where to find them is not who they are.** An
 email address, a phone number, a profile link or a workplace is kept
 apart from the person's record, so that people stays about people. The
-`people-details` skill looks after them, and other names on paper too.
-If it is not installed, they go in an interest of that name, started the way
-`plain-text-records` describes: a file for each kind of detail, with one
-line for each fact.
+`people-details` skill looks after the first three, and other names on
+paper too. If it is not installed, they go in an interest of that name,
+started the way `plain-text-records` describes: a file for each kind of
+detail, with one line for each fact.
 
 | File | One line is |
 |---|---|
@@ -414,8 +413,8 @@ line for each fact.
   known.
 - Look before adding: change the line that is there, and never write
   the same address or link twice.
-- Any other detail of this kind, such as where they work, is a file of
-  its own beside these, kept the same way.
+- Any other detail of this kind is a file of its own beside these, kept
+  the same way. Where they work is not: `organizations` keeps it.
 - Keep what the person said. Never look an address, a number or a
   profile up to fill one in.
 

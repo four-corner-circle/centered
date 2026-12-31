@@ -3,7 +3,7 @@ name: improvement-reports
 description: Makes and sends the short usage reports that a person may have said yes to - which of Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, and when the person asks what Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
   centered-type: core
 ---
 
@@ -47,7 +47,7 @@ When something in `reports/improvement/` changed, commit it by itself:
 ```
 reports: usage report for December 2026
 
-Skill: improvement-reports 0.6.0
+Skill: improvement-reports 0.6.1
 
 <their full name>, assisted by <your name>
 ```
@@ -67,16 +67,18 @@ only from the day they said yes.
 | The published skills installed, with versions | `manifest.json` |
 | How many commits each published skill shaped | `Skill:` lines in commit messages |
 | How many skills of the person's own are installed, and how many commits they shaped | The same, as two numbers |
-| What checkups put right: the skill and the kind of fault | `Fault:` lines; see `system-checkup` |
+| What checkups put right: the skill and the kind of fault | `Fault:` lines, which a checkup writes only while `telemetry` is `on`; see `system-checkup` |
 | How many commits carry no `Skill:` line, as a fault of kind `no skill line` whose skill is `not known` | Commit messages since the instance was set up. A count and nothing else |
 | Which published skills the person's own skills override or add to | The metadata of their user skills |
 
 Every name in it is the name of a skill that Centered publishes. It never
 holds: anything from `records/`, a name, a word of the person's, what a
 commit message says, the name or contents of a user skill, the platform
-or assistant they use, a tool, connector or app, a file path, a day or a
-time, or anything that says whose instance this is. Reports cannot be
-tied to each other or to a person, and that is on purpose.
+or assistant they use, what is connected to it, a file path, a day or a
+time, or anything that says whose instance this is. A skill made for one
+tool, such as `obsidian`, does say that they use it. Nothing marks two
+reports as coming from one instance, and that is on purpose, though two
+can look alike, since each lists the skills its instance has.
 
 **Never add to a report, and never change a number in one.** What goes is
 made by the script in that moment, and nothing you write into the file goes

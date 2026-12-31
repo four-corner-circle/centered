@@ -3,7 +3,7 @@ name: social-energy
 description: Keeps track of what time with people costs the person and what it gives back - which people, groups and settings leave them drained or restored, how much masking an occasion took, and what recovery they needed - in their own words, so they can plan around their real limits. Use this skill whenever the person says how they felt during or after being with people (wiped, buzzing, peopled out, had to perform, easy company), describes a pattern in who or what drains or restores them, mentions masking or needing recovery time, or asks whether a plan is too much, why they are so tired after seeing people, or who is easy to be around. Use it even when the remark is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   centered-type: core
 ---
 
@@ -30,8 +30,9 @@ They are telling you, not asking for a fix.
 
 ## A reading goes on the occasion's line
 
-How one occasion went is recorded on that occasion's line in the personhood
-log, `records/personhood/log/YYYY-MM.jsonl`.
+How one occasion went is recorded on that occasion's line: in the
+personhood log, `records/personhood/log/YYYY-MM.jsonl`, or in the log of
+the interest it belongs to, such as a concert's in `music`.
 
 ```json
 {"at": "2026-12-14", "what": "team offsite", "where": "the Harbour Rooms", "energy": "completely wiped after", "masking": "had to keep the smile on the whole time", "recovery": "took most of the next day to feel normal"}
@@ -43,17 +44,19 @@ log, `records/personhood/log/YYYY-MM.jsonl`.
 | `masking` | What they had to hold up or hide, in their words, if they said. |
 | `recovery` | What it took to come back, if they said. |
 
-- **Find the line first.** Look in the log for that occasion: same date,
-  same people or place. If it is there, add these keys to it. If not, write
-  the line, with `at`, `what`, and `with` or `where` as the `shared-moments`
-  skill shapes them.
+- **Find the line first.** Look in the logs for that occasion, an
+  interest's own among them: same date, same people or place. If it is
+  there, add these keys to it. If not, write the line, with `at`, `what`,
+  and `with` or `where` as the `shared-moments` skill shapes them.
 - **Recovery often comes later.** "Took me two days to get over Saturday"
   is added to Saturday's line.
 - **Days that will still make sense later.** The line is dated the day of
   the occasion, so "took most of today", said the day after, is written
   "took most of the next day".
-- **Their words, not a scale.** Do not turn "wiped" into a number or a
-  category. Use a number only if the person does.
+- **Their words, not a scale.** In these three keys, do not turn "wiped"
+  into a number or a category, and use a number only if the person does.
+  The method's `gain` or `drain`, and your own reading in `ef`, go beside
+  them on the same line, as `everyday-capture` says.
 - **Only what they said.** "Long day with the in-laws" is not a reading.
   Do not infer a cost they did not name.
 
@@ -101,7 +104,7 @@ sensitivity: sensitive
 around?" Read the profile, and the log lines that carry a reading:
 
 ```bash
-grep -rh '"energy"' records/personhood/log/ | sort
+grep -rhs '"energy"' records/personhood/log records/interests --include="*.jsonl" | sort
 ```
 
 Then answer from what their own records say, in four or five sentences at

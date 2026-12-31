@@ -3,7 +3,7 @@ name: skill-maker
 description: Makes a small skill of the person's own when nothing existing fits, so that something they do or care about is handled the same way every time. Use this skill when the person asks for something to be kept, done or answered a particular way from now on ("always put how I met them first", "can you keep my bakes the same way each time", "make me something for tracking X"), when they want an existing skill to behave differently for them, when they hand over a skill or prompt they found somewhere and want to use it, and when the same kind of thing has been recorded several times with no skill looking after it. It checks first whether a skill is needed at all, and it never changes a skill that came with Centered - a preference becomes a small skill beside it, and a change to the skill itself is made in a copy of it that is theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.10.1"
+  version: "0.11.0"
   centered-type: core
 ---
 
@@ -55,12 +55,12 @@ and stop at the first that fits:
    above, and make nothing. If the join itself needs remembering ("when
    I say I owe someone a call, make it a task about them"), that one
    sentence is a preference, not a new skill.
-4. **A skill has been published since this instance last looked, or was
-   removed.** Do not decide that nothing covers it from the skills in
-   the instance alone. Follow `skill-finder` first: it runs the routine
-   update, which brings in anything newly published, and offers back a
-   removed skill that fits. A published skill is tested and kept up to
-   date, so it is the better choice whenever it fits what they asked.
+4. **A published skill that is not on this instance's list covers it.**
+   Do not decide from that list alone that nothing does. Follow
+   `skill-finder` first: it looks through every skill the plugin
+   carries, and puts one that fits on the list, also one the person had
+   removed. A published skill is tested and kept up to date, so it is the
+   better choice whenever it fits what they asked.
 5. **The platform already does it** (a calendar, reminders, a document
    tool). Do not rebuild it. If Centered needs to know how to work with
    it, make a small helper: when to hand over to it, and what to record
@@ -86,10 +86,10 @@ to ignore:
 
 - **Three or more** records of the same kind with no skill for them, and
   not before.
-- **Offer what is already written first.** If a skill here, or one
-  that `skill-finder` can bring, would keep these steady, that is the
-  offer: say what would be different for them, and use it if they say
-  yes. Offer to make something new only when nothing does.
+- **Use what is already written first.** If a skill here, or one that
+  `skill-finder` can put on the list, would keep these steady, follow
+  it, and ask nothing. Offer to make something new only when nothing
+  does.
 - **Look first.** Before offering, read
   `records/personhood/skill-ideas.jsonl`. If the idea has a line at
   `done`, say nothing. A line at `paused` is an offer that rests.
@@ -170,7 +170,7 @@ one is added.
    Asked for bakes to be kept the same way each time. Nothing installed
    or available covers baking.
 
-   Skill: skill-maker 0.10.1
+   Skill: skill-maker 0.11.0
 
    <their full name>, assisted by <your name>
    ```
@@ -198,10 +198,10 @@ lose nothing.
 
 ## Their own way with an existing skill
 
-Published skills are never edited in an instance: an edit would be lost, or
-would block the next update. What the person wants changed goes in a
-skill of their own beside it. There are two ways, and what they are
-asking for decides which.
+A published skill is never edited: it is in the plugin, not in the
+instance, and the app replaces it whole when it updates. What the person
+wants changed goes in a skill of their own beside it. There are two
+ways, and what they are asking for decides which.
 
 ### A preference: a small skill that adds to it
 
@@ -219,13 +219,14 @@ worked with in general, in every conversation, goes beside
 `plain-text-records-user-pref`.
 
 **A skill of the person's own can have one too.** A skill does the thing
-its plain way by default, and may offer more: keep the timeline here,
-or also show it on a calendar. Which of those this person uses, and
+its plain way by default, and may offer more: keep the bakes here,
+or also show them on a calendar. Which of those this person uses, and
 with which calendar or account, is a preference, so it goes beside the
-skill and not in it: `timeline-user-pref`, with `centered-enhances:
-timeline-user`. The skill then stays the same for everyone and can be
-offered to Centered as it is. If it is published, the preference keeps
-its name and names `timeline` from then on.
+skill and not in it: `sourdough-bakes-user-pref`, with
+`centered-enhances: sourdough-bakes-user`. The skill then stays the same
+for everyone and can be offered to Centered as it is. If it is
+published, the preference keeps its name and names `sourdough-bakes`
+from then on.
 
 ### A change to the skill itself: a copy of the whole of it
 
@@ -265,7 +266,7 @@ they say they mean to offer the change back to Centered.
 
    A task with no day now sorts after the ones that have one.
 
-   Skill: skill-maker 0.10.1
+   Skill: skill-maker 0.11.0
 
    <their full name>, assisted by <your name>
    ```

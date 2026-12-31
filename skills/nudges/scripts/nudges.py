@@ -89,7 +89,8 @@ The pace is in weeks and months, never hours and days:
     more     3 days            4,  7, then 14 days       3 days
 
 The last gap repeats: a nudge keeps coming back until the person says no.
-Nothing is said twice on one day. At "off" nothing is said or kept.
+Nothing is said twice on one day. At "off" nothing is said, and nothing is
+kept but for what they set aside.
 
 An offer that came back by itself is a line with "said": "offer". It is not
 one of the kinds, and it counts as a nudge between any two: it takes a
@@ -128,8 +129,9 @@ never read as anything:
     neglect     a corner with nothing for three times its usual gap, and at
                 least seven days with anything kept, moves one step toward
                 too little, and again after each such stretch. Overall moves
-                with it while it moves. Nothing moves back toward 0 by
-                itself: only a gain does.
+                with it while it moves. So a corner at too much comes back
+                through 0 and goes on past it. From too little it does not
+                come back by itself: a gain moves it back.
     "ef"        your own reading, beside theirs. Where the two differ, the
                 one that leaves the count further from center counts.
 
@@ -565,7 +567,7 @@ def look(copy: Path, today: datetime.date) -> dict:
     result["encouragement"] = ("encouragement" not in without and not said_today
                                and (cheered is None or cheered >= pace["encouragement"]))
 
-    asked = since(("back", "slow-down", "low-energy", "set-aside", OFFER))
+    asked = since(("centering", "back", "slow-down", "low-energy", "set-aside", OFFER))
     if said_today or (asked is not None and asked < pace["between"]):
         return result
 

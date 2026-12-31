@@ -3,7 +3,7 @@ name: nudges
 description: How Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all ("quit bugging me", "you can push me a bit more"). It sets how much and how often for the whole of Centered. It is not for reminders on a day or at a time.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
   centered-type: core
 ---
 
@@ -67,9 +67,10 @@ patient over weeks and months, never hours and days.
 corners, gains and drains on their lines, theirs and yours: each corner,
 and overall, from the center at 0 to 3 either way. For a corner, one end
 is too much of it and the other too little. Overall, one end is pushing
-too hard and the other not pushing enough. Both ends are a crash. Nothing
-eases back to center by itself, only a gain does, so a corner left alone
-keeps drifting toward too little.
+too hard and the other not pushing enough. Both ends are a crash. A
+corner left alone keeps drifting toward too little, so one that has had
+too much comes back through the center and goes on past it. From too
+little it does not come back by itself: a gain brings it back.
 
 A `centering` nudge is one move back, through something of theirs in
 `from`, never something of your own:
@@ -254,7 +255,7 @@ be there next time.
 ```
 nudges: said the nudge back to the morning walks
 
-Skill: nudges 0.9.0
+Skill: nudges 0.10.0
 
 <their full name>, assisted by <your name>
 ```
@@ -264,7 +265,7 @@ when a checkup did it.
 
 ## Setting something aside
 
-Read [references/setting-aside.md](references/setting-aside.md) when the person asks to set a thread, a plan or a task aside, or one is set aside and comes up again.
+Read [references/setting-aside.md](references/setting-aside.md) when the person would love to do something and has no time for it now, when something on the go is to be held for later, or when a thing set aside comes up again.
 
 ## What they answer
 
@@ -277,8 +278,9 @@ Read [references/setting-aside.md](references/setting-aside.md) when the person 
 | "Stop telling me to slow down", "no pep talks" | That kind goes into `nudges_without`. |
 
 A nudge that was not answered is not a no. An answer may have slipped
-past someone whose attention was elsewhere. It keeps coming back, about
-monthly in the end, until they say no.
+past someone whose attention was elsewhere. It keeps coming back, less
+often as time goes on, until they say no, or, for something set aside,
+for a year.
 
 ## How much
 
@@ -288,7 +290,7 @@ One setting covers every nudge in Centered. It is `nudges` in
 | Setting | What it is |
 |---|---|
 | `auto` | Centered looks after the level, as below. Where everyone starts: with no setting, this is it. |
-| `off` | No nudge of any kind, ever, and nothing is kept. |
+| `off` | No nudge of any kind, ever, and none is kept but for something they set aside. |
 | `light` | About one nudge a fortnight at most. |
 | `usual` | About one a week at most. |
 | `more` | One every few days at most, for a person who wants more of a push. |
@@ -362,7 +364,7 @@ nudges: auto
 nudges_without: slow-down
 ```
 
-Change a line with `python3 ../centered-setup/scripts/setup_instance.py set nudges_without slow-down`, or by hand, leaving the rest of the page as it is.
+Change a line with `python3 ../centered-setup/scripts/setup_instance.py set nudges_without "encouragement, slow-down"`, or by hand, leaving the rest of the page as it is. The command writes the whole line anew, so give it every kind they do not want.
 
 Commit a level line under `nudges:` (`nudges: ease off a step`), and a
 change to `settings.md` by itself under `instance:`. Say no

@@ -19,4 +19,9 @@
   empty that line first, so that you do.
 
 A scheduled task can be changed only from the platform that holds it.
-One held elsewhere stays in `checkup_on` until a conversation there.
+One held elsewhere stays in `checkup_on` until a conversation there, and
+keeps its own pace until then. Where they ended the checkup, its next run
+finds `checkup: off` and looks at nothing. It takes its own scheduled
+task away where the platform lets a run do that, takes the platform out
+of `checkup_on`, commits (`instance: no checkup by itself any more`),
+sends that on and ends.

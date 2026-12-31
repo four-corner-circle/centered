@@ -99,10 +99,12 @@ The `register` step checks these. Without a shell, check them by hand.
   brackets.
 - `metadata` has `version` (three numbers, in quotes) and
   `centered-type: user`.
-- Anything named by `centered-enhances` is a skill that exists and is not
-  another of the person's own. There is no `centered-overrides`, except in
-  a copy of a whole skill, where it and the version are left as they were
-  written.
+- Anything named by `centered-enhances` is a skill that exists, published
+  or another of the person's own. Where they have a copy of a published
+  skill, it names the published one and not the copy, and nothing adds to
+  a skill that adds back to it. There is no `centered-overrides`, except
+  in a copy of a whole skill, where it and the version are left as they
+  were written.
 - `SKILL.md` is under 500 lines, and every file is plain text.
 
 ## As it grows

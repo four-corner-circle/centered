@@ -53,7 +53,7 @@ Change a line with `python3 ../centered-setup/scripts/setup_instance.py set chec
 ```
 instance: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.35.0
+Skill: system-checkup 0.36.0
 
 <their full name>, assisted by <your name>
 ```
