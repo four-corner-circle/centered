@@ -266,10 +266,10 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.3.2",
-      "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so 4C² Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
+      "version": "0.4.0",
+      "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so 4C² Centered uses what is already there instead of building it again. It also has the assistant say, once and calmly, when an app does not run 4C² Centered's privacy guard. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app, asks what the assistant can do here or asks about the guard that an app does not run.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:3aada53b356bd1e6aada314936884f4cd02457a2ba8ec270b6f43068e59f99a0"
+      "digest": "sha256:3d75936e9f75e1e204e492675db28229529c9c5ef39a83ebc83f96a26d5f32f3"
     },
     {
       "name": "nudges",
