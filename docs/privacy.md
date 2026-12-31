@@ -172,15 +172,15 @@ now and then it can get something wrong.
    holds your records already, where you are signed in. It asks for the name
    of each, and whether the one hidden file that marks an instance is in it,
    and reads nothing else in them.
-2. **Updates coming in.** Your assistant's app updates the plugin. To
-   keep a skill you changed for yourself in step, 4C² Centered may also
-   fetch its own history from its public repository. None of this sends
-   anything from your records. GitHub sees the request, and the internet
-   address it comes from, as it does with any download. Where the skills
-   you use work with a tool, such as a notes app, the daily checkup also
-   reads what that tool's makers say is new, on their own public pages,
-   in the same way: it sends nothing from your records, and those pages
-   see the request and where it comes from.
+2. **Updates coming in.** Your assistant's app updates the plugin when a
+   release is out. To keep a skill you changed for yourself in step,
+   4C² Centered may also fetch its own history from its public
+   repository. None of this sends anything from your records. GitHub sees
+   the request, and the internet address it comes from, as it does with
+   any download. Where the skills you use work with a tool, such as a
+   notes app, the daily checkup also reads what that tool's makers say is
+   new, on their own public pages, in the same way: it sends nothing from
+   your records, and those pages see the request and where it comes from.
 3. **What you choose to send us:** a fault, an idea, a comment on one
    you sent before, a change to a skill or a skill of your own. Your
    assistant writes it for strangers to read, checks it for anything
@@ -339,10 +339,11 @@ GitHub lets us.
 ## When this page changes
 
 It changes in the open. This page's history in 4C² Centered's repository
-shows every change. A change to 4C² Centered can reach your app as soon
-as it is part of 4C² Centered, which can be before the release it
-belongs to. When a change alters what 4C² Centered keeps, or what can
-leave an instance, the notes for that release say so.
+shows every change. A change to 4C² Centered reaches your app with the
+release it belongs to. This page may speak of it a little before that,
+and an app that does not go by our releases may bring it sooner. When a
+change alters what 4C² Centered keeps, or what can leave an instance, the
+notes for that release say so.
 
 ---
 

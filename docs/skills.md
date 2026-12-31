@@ -466,6 +466,9 @@ be major may be a minor step, as Semantic Versioning allows.
 
 A version only ever goes up. An instance used from two apps tells by it
 which of them is behind, so a change that is taken back is a new version too.
+Setting everyone back to an earlier release is only for harm that cannot
+wait for one: see
+[When a release is published](protecting-main.md#when-a-release-is-published).
 
 Skills start at `0.1.0`. Any change to a skill's files, other than only
 its tests in `evals/`, raises its version. In a pull request the version

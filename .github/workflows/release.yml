@@ -9,8 +9,8 @@
 # and nothing that is still being worked on. This sets it to a release
 # when that is published, and to a tag that someone gives by hand, so that
 # everyone can be set back to the release before. A pre-release changes
-# nothing until it is made a release. An app goes by the branch once the
-# plugin's entry in .claude-plugin/marketplace.json names it. See
+# nothing until it is made a release. Apps take the plugin from this
+# branch, as its entry in .claude-plugin/marketplace.json says. See
 # docs/protecting-main.md.
 #
 # The branch holds the tag's commit and, where the entry has an app take

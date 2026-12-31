@@ -198,10 +198,10 @@ change is committed straight away, and sent on where it has a home.
 
 Published skills are never in a person's instance, so nothing there has to
 be replaced when one changes. The app brings 4C² Centered's updates with
-the plugin. `skill-updates` then notes each new version in the instance's
-manifest, keeps the person's `-user` copies in step, and keeps the
-commands and the page for an assistant at the top of the repository as
-they should be.
+the plugin, one with each release. `skill-updates` then notes each new
+version in the instance's manifest, keeps the person's `-user` copies in
+step, and keeps the commands and the page for an assistant at the top of
+the repository as they should be.
 
 A version may need something done once in an instance already in use, such
 as records brought into the shape the skill keeps them in now. The skill
@@ -281,7 +281,7 @@ One release can take in several offers.
   happens when it arrives, including how anything private that arrives
   by mistake is removed.
 - [How main is protected](protecting-main.md): the checks, reviews and
-  rules on `main`, which the plugin takes its skills from.
+  rules on `main`, and how a release of it reaches everyone.
 
 ## Terms and licences
 

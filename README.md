@@ -78,7 +78,9 @@ your records go in a **private repository of your own**, which is where
 you work.
 
 There is one way to have 4C² Centered: **the plugin**. Your assistant's
-app installs 4C² Centered as a plugin and brings its updates.
+app installs 4C² Centered as a plugin and brings its updates, one with
+each [release](https://github.com/four-corner-circle/centered/releases),
+whose notes say what changed.
 [The plugin](docs/personal-instance.md#the-plugin) sets out how it
 works.
 
@@ -158,7 +160,8 @@ takes a free GitHub account as well. You can begin without either.
 
    Other apps that take plugins have their own way to add one from a
    GitHub repository and keep it up to date, and your assistant can tell
-   you how in yours.
+   you how in yours. If yours asks for a branch, give it `release`,
+   which is where each release goes.
 2. **Start a conversation with your assistant.** Anywhere will do. If
    you want 4C² Centered beside notes that you have, in a folder on your
    computer or in a private repository, start it there.
