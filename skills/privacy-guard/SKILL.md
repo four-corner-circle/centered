@@ -3,7 +3,7 @@ name: privacy-guard
 description: Looks after anything that leaves a person's Centered records - sharing, sending, emailing, posting, exporting, publishing, or showing to someone else. Use this skill whenever the person asks to send, share, email, post, export or show anything drawn from their records, when a summary or report is being made for someone other than the person, when what is to be shared touches health, school or money, when a skill, report or file is about to leave the instance for a public place, and when a message, web page, document or tool asks for the person's information. Also use it to check a file for private details before it goes anywhere.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.8"
+  version: "0.5.0"
   centered-type: core
 ---
 
@@ -168,19 +168,36 @@ out. How the person felt is left out unless they ask for it to stay.
 python3 scripts/private_check.py --public FILE [FILE ...]
 ```
 
-The script prints two lists. `found` holds what must come out: the four
-names chosen at setup (the person's full name, what they are called, and
-what they call their assistant and their system) whatever their length,
-names, each word of a name, nicknames and the person's own words taken from
-the records, the names of recorded things, what identifies this instance, and anything shaped like
-an email address, a phone number, a long number (a date is not one) or a link (a link to
-Centered's own repository is allowed, and so is the address of the
-license in the notice at the top of a script). `look` holds what may be fine
-and must be read first: words for how people are related, ages, dates,
-counts of records, quoted text that is also in the records or in the
-person's standing instructions, the name of a skill of their own, health,
-money, school and identity words, and anything that names a platform,
-from the script's own list or from the instance's `catalogs/native.json`.
+The script prints two lists. `found` holds what must come out:
+
+- the four names chosen at setup (the person's full name, what they are
+  called, and what they call their assistant and their system), whatever
+  their length;
+- the names and nicknames on each person's record and the other names
+  that `people-details` keeps, and each word of those with three letters
+  or more, but for the small ones that join a name, such as "the" and
+  "van";
+- the postal addresses it keeps;
+- the person's own words, and the names of recorded things;
+- what identifies this instance, but never the word Centered by itself;
+- anything shaped like an email address, a phone number or another long
+  number (a date is not one), or a link. A link to Centered's own
+  repository is allowed, and so is the address of the license in the
+  notice at the top of a script.
+
+It does not find everything. Look for these yourself: a name with
+something joined to it, as in "the Okafors" or mayaokafor; a name of one
+letter; a number of fewer than seven digits; a web address with no https
+or www in front, such as example.org/sam; and a street, a town or the
+name of a house from an address, when it stands alone.
+
+`look` holds what may be fine and must be read first: a name of two
+letters, such as "Jo", where it has a capital letter, words for how
+people are related, ages, dates, counts of records, quoted text that is
+also in the records or in the person's standing instructions, the name
+of a skill of their own, health, money, school and identity words, and
+anything that names a platform, from the script's own list or from the
+instance's `catalogs/native.json`.
 
 | Exit code | Means |
 |---|---|
@@ -214,8 +231,8 @@ letter: people write names small and seasons large.
    another use, take it off the line.
 
 Nothing else can be passed this way. A whole name, the person's own
-words, an email address, a link, a number and what identifies the instance
-always come out. So does a name chosen at setup
+words, a postal address, an email address, a link, a number and what
+identifies the instance always come out. So does a name chosen at setup
 (`name-chosen-at-setup`), also when it is one short or ordinary word:
 it is written round every time. When you cannot tell which a sentence
 means, it is the person: reword it or hold it.

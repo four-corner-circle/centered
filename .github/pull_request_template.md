@@ -1,6 +1,6 @@
 ## What this changes
 
-<!-- A sentence or two: what it changes, and why. If it changes what Centered keeps, or what can leave an instance, say so here, for the notes of the release. -->
+<!-- A sentence or two: what it changes, and why. If it changes what Centered keeps, or what can leave an instance, say so here, for the notes of the release. If it changes a legal page, say whether the change matters: it does when it takes something from a person, asks more of them or takes back what they were told. -->
 
 ## For the record
 

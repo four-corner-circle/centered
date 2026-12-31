@@ -1,9 +1,9 @@
 ---
 name: skill-updates
-description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once near the start of a conversation in a set-up instance, when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
+description: Keeps a person's Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once in a conversation in a set-up instance, at a quiet moment; also when the person asks whether Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to Centered, or to go back to Centered's own version of it. The app brings Centered's updates with the plugin, so never ask permission for a routine check.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.38.1"
+  version: "0.38.2"
   centered-type: core
 ---
 
@@ -21,15 +21,18 @@ All of the work is done by one script:
 python3 scripts/skill_sync.py --help
 ```
 
-It fetches no skill and writes none of Centered's into the instance. It
-changes only `manifest.json`, the person's own skills under `skills/`,
+It writes none of Centered's skills into the instance. It fetches one
+thing, and only to keep a copy of the person's own in step: Centered's
+own history, from its public repository. It changes only
+`manifest.json`, the person's own skills under `skills/`,
 `reports/drafts/`, and the commands that call each skill by its name.
 Those are kept beside the instance, at the top of the repository, where an
 app looks for them, in `.claude/commands/centered/` and
 `.agents/skills/`, so the script lists each with `../` first. It never
 touches `records/` or any other page of the person's own. The only user skills
-it changes or removes are the person's copies of published skills, as
-"A copy of the person's own" below describes.
+it changes or removes are the person's copies of published skills, a
+skill of theirs whose offer Centered took in, and any that `drop` is run
+for.
 
 Whenever the list of skills changes, the script writes the commands
 again and lists the files under `commands` in what it prints. Commit
@@ -79,7 +82,7 @@ Read the JSON it prints.
 | `remind` | Updates may not be reaching this app. See "When updates do not come". |
 | `refused` | A skill was left off the list: a folder with its name is already here and is not from Centered, most often one of the person's own. Nothing to do. |
 | `commands` | The commands that call each skill by its name, such as `/centered:birdwatching`, were brought in line with the list. Commit the files under `written` and `removed` with the rest, and `manifest.json`. Nothing to tell the person. |
-| `plugin_newer`, `commands_out_of_step` (from `check`) | What the routine check would note or bring in line. Nothing to do now. |
+| `plugin_newer`, `newer_available`, `new_available`, `copies_behind`, `commands_out_of_step` (from `check`) | What the routine check would note or bring in line. Nothing to do now, but in a scheduled run of the checkup: that brings it in, as `system-checkup` says. |
 
 The list starts with the plugin's core and method skills, which the app
 lists too. Its interest and shared skills join the list when one is
@@ -96,7 +99,7 @@ the person's own that was kept in step or put away, and the files under
 ```
 skills: update people 0.2.0 to 0.3.0
 
-Skill: skill-updates 0.38.1
+Skill: skill-updates 0.38.2
 
 <their full name>, assisted by <your name>
 ```
@@ -169,13 +172,14 @@ updates as they are, that is their choice, and nothing more is said.
 `update`, `check` and `own` print `news`: `quiet` or `open`.
 
 **`quiet`** is how every instance starts, and how it stays for a person who
-has never offered anything to Centered. Updates, and keeping their own
-skills in step, narrowing them and putting them away, happen under the
-hood. Say only what the routine check above allows, and nothing about
-their own skills.
+has had nothing written up for the people who make Centered. Updates, and
+keeping their own skills in step, narrowing them and putting them away,
+happen under the hood. Say only what the routine check above allows, and
+nothing about their own skills.
 
-**`open`** comes once they have offered a change or a skill, since an
-offer is written under `reports/drafts/`. Seeing how an offer was used is
+**`open`** comes once something of theirs has been written up for the
+people who make Centered, a fault or an idea as well as an offer, since
+all of it is written under `reports/drafts/`. Seeing how an offer was used is
 what makes the next one worth making. After a run that changed anything,
 tell them, in a short list of plain words:
 
@@ -220,13 +224,12 @@ answer from it in a sentence or two: it is up to date, and the one thing
 they would notice, if there is one. The newest the app has brought is
 what there is.
 
-Where `manifest.json` still has `"clone": true` under `"plugin"`, the
-instance was set up with a clone of Centered's repository in the plugin's
-place, and Centered is no longer made for that: while this app has not
+Where a clone of Centered's repository stands in the plugin's place, as
+step 1 of [references/moves/0.38.0.md](references/moves/0.38.0.md) finds
+out, Centered is no longer made for that: while this app has not
 installed the plugin, offer it again when the person asks about updates,
-or when something does not work for want of it, in the words of
-[references/moves/0.38.0.md](references/moves/0.38.0.md). A no is an
-answer for now.
+or when something does not work for want of it, in the words of that
+page. A no is an answer for now.
 
 To look without changing anything, at any time:
 
@@ -355,10 +358,10 @@ python3 scripts/skill_sync.py remove houseplants
   comes up again, `skill-finder` brings it back without a word.
 - Core skills are not removed: the rest depend on them. Nor are method
   skills: every instance has them, and each stays quiet until it is called on.
-- User skills are the person's own work. The script will not remove one.
-  If they want one gone, delete its folder and its line in `manifest.json`,
-  run `python3 scripts/skill_sync.py commands`, and commit all of it in a
-  commit of its own, so it can be brought back from the history.
+- User skills are the person's own work, and `remove` refuses one. If they
+  want one gone, run `python3 scripts/skill_sync.py drop NAME`, which takes
+  away its folder, its line in `manifest.json` and its commands. Commit all
+  of it by itself, so it can be brought back from the history.
 - A skill that the person has a copy of is not removed while the copy is
   there. Drop the copy first, as above.
 

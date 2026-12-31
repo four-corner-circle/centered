@@ -1586,8 +1586,8 @@ def reason(kind: str) -> str:
         return APART
     return (f"Centered's privacy guard refused this, because {REASONS[kind]}. Centered keeps a person's instance "
             "private, and this is one of the few things that stay as they are, even when the person asks. "
-            "If they asked for it, tell them so in a sentence, kindly, and leave it there: no account of how "
-            "the guard works, and no other way round it.")
+            "If they asked for it, tell them so in a sentence, kindly, and that they can still do it themselves, and "
+            "leave it there: no account of how the guard works, and no other way round it.")
 
 
 def main() -> int:

@@ -3,7 +3,7 @@ name: plain-text-records
 description: How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "2.7.1"
+  version: "2.7.2"
   centered-type: core
 ---
 
@@ -95,7 +95,7 @@ records/
 ├── personhood/
 │   ├── people/<id>.md          one file per person
 │   ├── relationships.jsonl     how two of those people are tied, one line each
-│   ├── log/YYYY-MM.jsonl       time spent with people, one line each
+│   ├── log/YYYY-MM.jsonl       what they did and who with, one line each
 │   └── words.jsonl             the person's own words for things
 └── interests/
     └── houseplants/            one folder per interest
@@ -368,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 2.7.1
+Skill: plain-text-records 2.7.2
 
 Rowan E. Hale, assisted by EF
 ```

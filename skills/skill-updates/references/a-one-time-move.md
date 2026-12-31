@@ -16,12 +16,12 @@ left out:
 
 **An offer** was taken in, and `update` put the person's own version of the
 skill away. What Centered published is rarely word for word what they
-offered: a field renamed, records in another folder, another name. Their
-records are still in the shape of what they offered, and their other skills
+offered: a field renamed, records in another folder. Their records are
+still in the shape of what they offered, and their other skills
 may still name it:
 
 ```json
-{"offer": "sha256:...", "skill": "locations", "from": "my-places", "read": "skills/locations/references/moves/90337dfe56cf.md", "offered_at": "COMMIT"}
+{"offer": "sha256:...", "skill": "locations", "from": "locations-user", "read": "skills/locations/references/moves/90337dfe56cf.md", "offered_at": "COMMIT"}
 ```
 
 `read` is from the top of the plugin, which carries Centered's skills.
@@ -70,14 +70,15 @@ anything else is written in the skill's records.
    ```
    skills: bring the houseplants records to 1.0.0
 
-   Skill: skill-updates 0.38.1
+   Skill: skill-updates 0.38.2
 
    <their full name>, assisted by <your name>
    ```
 
    Then go on to the next.
 
-Say nothing about it. It is housekeeping, whatever `news` says.
+Say nothing about it but what its page has you say. The rest is
+housekeeping, whatever `news` says.
 
 ## For an offer
 
@@ -119,7 +120,7 @@ Centered published it.
    ```
    skills: move FROM records into SKILL's shape
 
-   Skill: skill-updates 0.38.1
+   Skill: skill-updates 0.38.2
 
    <their full name>, assisted by <your name>
    ```

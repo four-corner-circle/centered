@@ -23,10 +23,12 @@ begun already, the platform runs no hook: the assistant runs this itself, with
     an instance (signs) whose manifest.json names a plugin
         brings the instance up to date with sync_instance.py pull, then says to
         read the plugin's AGENTS.md first, where Centered's skills are, what
-        the pull printed, and which skills in use here the app does not
-        list, with what each is for: the person's own, with the skill each
-        stands in for or adds to, then the interest and shared skills on
-        the person's list that no copy of theirs stands in for
+        the pull printed or, where that is long, which file in the
+        repository's git folder holds it, and which skills in use here the
+        app does not list, with what each is for: the person's own, with
+        the skill each stands in for or adds to, then the interest and
+        shared skills on the person's list that no copy of theirs stands
+        in for
     an instance whose list of skills is lost or damaged (settings.md has the
     line setup writes, and manifest.json is gone or lists no skills)
         says to run centered-setup's restore before anything else
@@ -89,6 +91,7 @@ SYNC = SKILLS / "plain-text-records" / "scripts" / "sync_instance.py"
 SETUP = SKILLS / "centered-setup" / "scripts" / "setup_instance.py"
 PULL_SECONDS = 40
 PRINTED = 1500  # the most of what the pull printed that is handed over
+PULLED = "centered-pull.json"  # where all of it is kept when it is more: in the repository's git folder, never sent
 WHEN_WANTED = ("interest", "shared")  # kinds the app does not list: they join the list when wanted
 NAMED = 4000  # the most that is handed over about the skills in use that the app does not list
 UNNAMED = 500  # the most that is handed over of the names of those that do not fit
@@ -192,12 +195,19 @@ def pull(folder: Path) -> str:
     printed = done.stdout.strip()
     if done.returncode != 0 or not printed:
         return "Step 1 of AGENTS.md did not finish. Run it yourself now."
-    if len(printed) > PRINTED:
-        return ("Step 1 of AGENTS.md has been done, and printed more than fits here. Run it again yourself, to see "
-                "what it printed, and go by \"Keeping in step\" in plain-text-records.")
-    return ("Step 1 of AGENTS.md has been done: this instance has just been brought up to date. Do not run it again "
-            "now. It printed this, and \"Keeping in step\" in plain-text-records says what to do with it:"
-            f"\n\n{printed}")
+    done_so = "Step 1 of AGENTS.md has been done. Do not run it again now."
+    then = "\"Keeping in step\" in plain-text-records says what to do with it"
+    if len(printed) <= PRINTED:
+        return f"{done_so} It printed this, and {then}:\n\n{printed}"
+    # Run again, it would name what is still not committed, and nothing of what it has brought together.
+    where = subprocess.run(["git", "rev-parse", "--git-path", PULLED], cwd=folder, capture_output=True, text=True)
+    page = (folder / where.stdout.strip()).resolve()
+    try:
+        page.write_text(f"{printed}\n", encoding="utf-8")
+    except OSError:
+        return (f"{done_so} It printed more than fits here, and that could not be kept. This is how it begins, and "
+                f"{then}:\n\n{printed[:PRINTED]}")
+    return f"{done_so} It printed more than fits here, and all of it is in {page}: read that whole file. {then}."
 
 
 def top_of(skill: Path) -> dict[str, str]:
@@ -336,14 +346,14 @@ def quoted(path: Path) -> str:
 
 def beside(copy: Path, trying: bool, among: str | None = None) -> str:
     what = ("where the person is trying Centered with its sample records" if trying else
-            "the person's own instance of it: their records and settings, and any skills of their own")
+            "the person's own instance of Centered: their records and settings, and any skills of their own")
     # A try needs no repository, so the folder it is in may be none.
     place = "repository" if (copy.parent / ".git").exists() else "folder"
     where = f"{among}, in the folder this conversation is in" if among else "this conversation is in"
     files = "`records/` or `trying.md`" if trying else "`records/`, `settings.md` or `manifest.json`"
     example = "" if trying else f", as in `cd {quoted(copy)} && python3 {quoted(SYNC)} push`"
     return (
-        f"Centered is installed as a plugin, and the hidden folder {copy}, at the top of the {place} {where}, "
+        f"The hidden folder {copy}, at the top of the {place} {where}, "
         f"is {what}. Before anything else, read {ROOT / 'AGENTS.md'} and follow it. That "
         "folder is \"the instance\" wherever AGENTS.md or a skill says so, and every file they name, such as "
         f"{files}, is named from the top of it. Work from there: run every "
@@ -382,7 +392,7 @@ def context(cwd: Path, going_on: bool = False) -> str | None:
     near = one_down(folder) if (going_on or trying) and not (folder / ".git").exists() else None
     if near:
         return (
-            f"Centered is installed as a plugin, and {near} holds the person's own instance of it. If this "
+            f"{near} holds the person's own instance of Centered. If this "
             "conversation has been working in that instance, or the person turns to Centered, run this before "
             f"anything else, and go by what it prints: `cd {quoted(near)} && python3 {quoted(HERE)} --here`. "
             "Otherwise leave that folder alone, and say nothing about it."
@@ -391,7 +401,7 @@ def context(cwd: Path, going_on: bool = False) -> str | None:
         return beside(copy, True)
     if could_become_a_copy(folder):
         return (
-            f"Centered is installed as a plugin, and this folder ({folder}) holds nothing of anyone's yet. If "
+            f"This folder ({folder}) holds nothing of anyone's yet. If "
             "the person wants to set Centered up or try it here, follow centered-setup, in "
             f"{SKILLS / 'centered-setup' / 'SKILL.md'}, and once it is set up or being tried, read "
             f"{ROOT / 'AGENTS.md'} and follow it. If a repository with a `{HIDDEN}` folder at its top is brought in "

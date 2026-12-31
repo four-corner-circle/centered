@@ -36,13 +36,16 @@ folder named `Writing`, where any app you like can open them.
   still yours.
 - **`.centered`** is a hidden folder with the rest of what makes Centered
   work, your records among them. It is hidden to stay out of your way. It
-  is still yours, and you can look inside whenever you like.
+  is still yours, and you can look inside whenever you like. Two smaller
+  hidden folders may come beside it, `.claude` and `.agents`: they let
+  you call a skill by its name.
 
 ## Keep it private
 
 Your records are in this folder, and it is kept in a private repository
 of your own, on GitHub or wherever you chose. Keep that repository
-private.
+private, and this folder out of iCloud Drive, Dropbox and the like:
+those can break it.
 
 ## More
 

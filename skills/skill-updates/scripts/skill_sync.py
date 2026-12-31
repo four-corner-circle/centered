@@ -45,8 +45,8 @@ Run by its path, from anywhere inside a set-up personal instance.
 A plugin carries Centered's skills, manifest.json names it, and the instance
 holds only the person's own skills. The plugin's own catalog, in the skills
 folder this script is in, is Centered's list of skills, and the app that
-installed the plugin brings its updates: this script fetches no published
-skill and writes none into the instance, and leaves the plugin exactly as it is.
+installed the plugin brings its updates: this script writes no published
+skill into the instance, and leaves the plugin exactly as it is.
 "update" notes in manifest.json what the plugin carries now: each published
 skill's version and fingerprint, a core or method skill it has newly published
 ("added"; an interest or shared skill joins the list only by "add", when it is
@@ -749,8 +749,8 @@ def listed_before(copy: Path, name: str) -> str | None:
 
 
 def news(copy: Path, settings: dict) -> str:
-    """How much to say about updates: "open" once the person has offered a change
-    or a skill to Centered, "quiet" before that. update_news in settings.md wins."""
+    """How much to say about updates: "open" once something of theirs has been written
+    up for the people who make Centered, "quiet" before that. update_news in settings.md wins."""
     said = settings.get("update_news", "").strip()
     if said in {"open", "quiet"}:
         return said

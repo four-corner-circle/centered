@@ -1,4 +1,5 @@
-# Who must review a change before it can become part of Centered.
+# Who is asked to look at a change, and who must review it once there is
+# more than one maintainer.
 # The last line that matches a file wins.
 #
 # Copyright (c) 2026 Four-Corner Circle. MPL-2.0. See LICENSE.md.

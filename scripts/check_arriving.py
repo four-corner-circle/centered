@@ -22,8 +22,11 @@ What is tried:
 
 - each kind of private detail is found and counted: an email address, a
   long number and a street address;
+- a number written with dots, brackets or a stroke is found as one
+  written with spaces is;
 - what only looks like one is passed: 4C²'s own address, a
-  date, and the id of an offered skill;
+  date, however it is written, years, a time, a version, and the id of
+  an offered skill;
 - the SSH address of a git remote is not taken for an email address, as
   a host gives it for a clone or written after ssh://; while a mailbox
   called git with no path after it, a longer name that ends in git, and
@@ -86,6 +89,9 @@ TEXTS = (
     ("an email address", "Write to sam.rivera@example.org about it.", {"email": 1}),
     ("two email addresses", "From sam.rivera@example.org to maya.okafor@example.org.", {"email": 2}),
     ("a long number", "Call 020 7946 0958 after six.", {"number": 1}),
+    ("numbers written with dots", "Call 020.7946.0958, 07700.900.123, 555.0142 or +44.20.7946.0958.", {"number": 4}),
+    ("numbers written with brackets, a stroke or an extension", "Call (01632) 960264, 01632/960264 or 202-555-0142x12.",
+     {"number": 3}),
     ("a street address", "It was sent to 12 Harbour Lane by mistake.", {"address": 1}),
     ("one of each", "sam.rivera@example.org, 020 7946 0958, 12 Harbour Lane.", {"email": 1, "number": 1, "address": 1}),
     # What only looks like one is passed.
@@ -93,6 +99,9 @@ TEXTS = (
     ("no text at all", None, {}),
     ("4C²'s own address", "Ask at hello@fourcornercircle.com.", {}),
     ("a date", "On 2026-12-15 it stopped.", {}),
+    ("dates in figures", "From 15.12.2026 to 31-12-2026, or 1.1.2027-2.1.2027, or 12/31/26, and in 2019-2024.", {}),
+    ("a time", "It was there at 9.00-17.00, and gone at 10:30:05.123456.", {}),
+    ("a version", "It stopped in version 10.0.19045 of the system, build 19045.3803, and not in 2.53.0.", {}),
     ("the id of an offered skill", "The offer is sha256:" + "ab12" * 16 + ".", {}),
     # The SSH address of a git remote is not an email address.
     ("an SSH address, as a host gives it for a clone", "git@github.com:four-corner-circle/centered.git", {}),

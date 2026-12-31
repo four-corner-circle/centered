@@ -30,9 +30,10 @@ folder from here on. Nothing
 else is written: no manifest, no settings, no names, no records of
 theirs. Commit `trying.md` by itself (`instance: trying with the sample
 records`) if the folder is a git repository, naming it in the commit
-(`git commit -m "..." -- trying.md`), and nothing under `records/`: git
-does not leave the samples alone by itself. It works before there is a
-repository, and before the place is known to be private, because nothing
+(`git add trying.md && git commit -m "..." -- trying.md`), and nothing
+under `records/`: git does not leave the samples alone by itself. It
+works before there is a repository, and before the place is known to be
+private, because nothing
 of theirs is written, but not in a folder that holds Centered itself,
 and never in a repository other people work in: from there, make a new,
 empty folder somewhere else, and run it in that. Without a shell, write
@@ -91,9 +92,13 @@ a time, and last a private place for what they tell you. While
 `trying.md` is there, `ask` leaves out the welcome, and words the two
 ways in for someone who has been looking round. "Set me up" is not
 agreeing: "I agree" is. `start` removes `trying.md` and every sample
-record, so their own records never sit beside invented ones. What they
-said while trying was not kept. What they have said in this conversation
-can be kept now, if they would like. Where they told you anything that
+record from the folder it runs in, so their own records never sit beside
+invented ones. Where they looked round in another folder, take both out
+of that one too, and commit that where `trying.md` was committed: left
+there, they make every later conversation in that folder keep nothing.
+What they said while trying was not kept. What they have said in this
+conversation can be kept now, if they would like. Where they told you
+anything that
 could be kept, give `hand-over` `--told-while-trying`, and it asks, once.
 Answers to the questions given earlier in this same conversation are
 given to `ask` as its options, and are not asked again.

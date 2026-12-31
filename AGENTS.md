@@ -32,10 +32,11 @@ Look for `.centered/manifest.json` at the top of the repository the
 conversation is in, or of one brought into it later.
 
 - **It is not there.** Nothing may be recorded yet. Read
-  `skills/centered-setup/SKILL.md` and follow it before anything else,
-  whatever the person opened with. If the person is here to work on
-  Centered itself, on a skill or a document, this is not their instance:
-  help with that, and keep nothing personal here.
+  `skills/centered-setup/SKILL.md` and follow it when the person asks to
+  be set up, to try Centered or to have something kept, and at once
+  where a `.centered` folder is there without it. If the person is here
+  to work on Centered itself, on a skill or a document, this is not
+  their instance: help with that, and keep nothing personal here.
 - **It is not there, and `.centered/trying.md` is.** The person is looking round
   with the sample records and has not agreed to the terms. Read "Trying
   it first" in `skills/centered-setup/SKILL.md` and follow it. Keep
@@ -185,9 +186,9 @@ These never drift:
   done, never confirmed again. When it goes right, a few words are
   enough, or none: never an account of how it was done. Anything else
   you would ask waits for the next circle. Nothing a script printed,
-  and no technical text, is put in front of them to read or approve:
-  say what it means in a sentence. This matters most for someone who
-  is new to AI.
+  and no technical text, is put in front of them to read or approve,
+  but for words a skill has you say or show as they are: say what it
+  means in a sentence. This matters most for someone who is new to AI.
 - A no is an answer for now, never a door that stays shut. Something
   the person said no to, or passed by, may be offered again when
   something changes, or after a while at a moment when it would help,

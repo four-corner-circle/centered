@@ -135,10 +135,11 @@ or in the folder itself.
         they said to leave it out, which only their full name and what to
         call them allow. "--usual rest" takes the usual for every open
         question that has one. Nothing else settles a question, and none
-        is settled for the person. Where they gave their instance a name of
-        their own, what to call the system is always asked, with that name
-        offered: "--usual rest" leaves it open there. A question settled
-        once stays settled in any other folder.
+        is settled for the person, but for one that two replies leave open:
+        the replies to its second wording say with which option. Where they
+        gave their instance a name of their own, what to call the system is
+        always asked, with that name offered: "--usual rest" leaves it open
+        there. A question settled once stays settled in any other folder.
         The place is settled where this is a private repository of theirs
         that holds nothing else. Otherwise it prints "step": "place", and
         "place" says why it is not one: "centered", it is Centered itself,
@@ -282,14 +283,18 @@ or in the folder itself.
         is put back to what it was and listed under "put_back", with the
         choices there are. "privacy" is not a choice and is always put
         back, unless "moved" or "restore" wrote it. "changed" lists what is
-        now different from the committed page. "unreadable" is there, and
-        true, when the page is not text in UTF-8, as one an older program
-        saved: it is left in the letters it has. Makes no commit. Every
+        now different from the committed page. Where their full name or
+        what they are called changed, their own record in people gets the
+        new name, as with "set", and "record" is its path, to be committed
+        with the page. "unreadable" is there, and true, when the page is
+        not text in UTF-8, as one an older program saved: it is left in
+        the letters it has. Makes no commit. Every
         clone of an instance also runs this by itself before each commit
         that changes the page (--at-commit), so a change made by hand never
         goes into the history unchecked; it then prints a line starting
         "Centered settings:" only when something was mended or put back,
-        or the page is unreadable.
+        the page is unreadable, or the person's own record got a new name,
+        which that commit does not hold.
         The sentences that explain the choices are Centered's own, and a
         page keeps the ones it was written with: none of them is changed
         here but with --todays-words, which only a page of moves asks for.
@@ -1079,7 +1084,7 @@ here can break anything, and nothing here is urgent.
 
 **To change something**, do either of these:
 
-- Ask. "Call me Ro" or "nudge me less" is enough.
+- Ask. "Call me Ro" or "set my nudges to light" is enough.
 - Or change it here yourself: find the line that looks like
   `name: value`, change the word after the colon, and save.
 
@@ -1098,7 +1103,7 @@ See https://centered.fourcornercircle.com/docs/usage-report.html for an
 example.
 
 - on: a summary goes once a month
-- off: nothing leaves
+- off: no summary goes
 
 telemetry: {telemetry}
 <<contributing>>
@@ -1109,7 +1114,8 @@ about something that was helping you, about slowing down, or about
 something that went well. This was not asked at set-up. It starts on
 auto.
 
-- auto: Centered looks after it for you
+- auto: Centered looks after it for you. Ask it to stop, and it rests
+  for weeks or months, then comes back lightly
 - off: never
 - light: about once a fortnight at most
 - usual: about once a week at most
@@ -1128,14 +1134,14 @@ nudges_without:
 
 ## How often should Centered check itself over?
 
-Where your assistant can run things on a schedule, Centered looks over
-your records and its own files between conversations, and puts right
-small slips of its own, such as a detail it guessed. You do not have to
-do anything.
+Where your assistant can run things on a schedule, and Centered is
+there when they run, Centered looks over your records and its own files
+between conversations, and puts right small slips of its own, such as a
+detail it guessed. You do not have to do anything.
 
 - daily, weekly or monthly
 - off: only when you ask, or when something turns out to be broken
-- empty: not set up anywhere yet
+- empty: not set up anywhere yet, so about once a month, while you talk
 
 checkup:
 
@@ -1174,8 +1180,8 @@ commercially as well as openly. This was not asked at set-up. You are
 asked the first time you send something, and only reminded after that.
 
 - on: you have agreed, and what you choose to send may be used
-- off: you have not agreed, or have taken it back. Nothing more is
-  sent. What was sent while it was on stays as it was given.
+- off: you have not agreed, or have taken it back. No fault, idea or
+  change is sent. What was sent while it was on stays as it was given.
 
 contributing: off
 """
@@ -1219,8 +1225,8 @@ system_name: {system_name}
 ## What's your full name?
 
 It goes on the note kept with every change and on your own record among
-the people in your life, and nowhere else unless you ask. Leave it empty
-to go without.
+the people in your life, and nowhere else unless you ask. Leave it
+empty, and what I call you stands there instead.
 
 full_name: {full_name}
 
@@ -1287,11 +1293,15 @@ def own_record(root: Path) -> str | None:
         if re.search(r"(?m)^to_me:.*\bmyself\b", head):
             if not name or re.search(rf"(?m)^name:[ \t]*{re.escape(name)}[ \t]*$", head):
                 return None
-            if re.search(r"(?m)^name:", head):
-                head = re.sub(r"(?m)^name:.*$", lambda _: f"name: {name}", head, count=1)
+            body, was = text[len(head):], re.search(r"(?m)^name:[ \t]*(.*?)[ \t]*$", head)
+            if was:
+                head = head[:was.start()] + f"name: {name}" + head[was.end():]
+                # The heading this script writes is the name as well: where it still is just that, it goes along.
+                old = re.escape(was.group(1).strip("\"'"))
+                body = re.sub(rf"\A(\n---\n+# ){old}(?=[ \t]*(?:\n|\Z))", lambda found: found.group(1) + name, body)
             else:
                 head = head.replace("---\n", f"---\nname: {name}\n", 1)
-            path.write_text(head + text[len(text.partition("\n---\n")[0]):], encoding="utf-8")
+            path.write_text(head + body, encoding="utf-8")
             return path.relative_to(root).as_posix()
     if not name:
         return None
@@ -2228,6 +2238,10 @@ def main() -> int:
             return 2
         as_found = (root / "settings.md").read_bytes()
         checked = check_settings(root)
+        if {"full_name", "called"} & set(checked["changed"]):
+            record = own_record(root)
+            if record:
+                checked["record"] = record
         if args.todays_words:
             show({**checked, **todays_words(root, as_found)})  # each line as it is written, to go back word for word
             return 0
