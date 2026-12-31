@@ -122,9 +122,9 @@ Keeping in step (skills/plain-text-records/scripts/sync_instance.py):
   was looked at goes by whether the place has the instance already, and an
   address that only signs in another way is the same address.
 
-Setup goes ahead in a repository that holds other things, from any folder
-in it: it says once that they stay the person's own, makes the instance in its
-own folder at the top, and leaves everything else as it is. It commits
+Setup goes ahead in a repository that holds other things once the person has
+said that the instance goes there, from any folder in it: it makes the instance in
+its own folder at the top, and leaves everything else as it is. It commits
 only what it wrote, says what a rule of the person's own kept out of the
 commit, and says so when what it committed could not be sent. A folder
 begun by
@@ -137,21 +137,25 @@ Setup's look at where an instance is kept takes an address for GitHub's by its
 host alone, with or without a port, and never by a path that only has
 github.com in it: GitHub is not asked about another repository in its
 place. A fork of Centered is told as a fork, never as a public repository
-that could be made private: setup stops there, whoever vouches for it, and
-writes nothing. A folder git will not answer for is not taken for one in no
-repository: setup stops there, whoever vouches for it. Whether a place can
-be read without signing in is asked with nothing that could sign git in,
-and not at all where what is asked would go through a proxy.
+that could be made private: setup asks for another place, whoever vouches
+for this one, and writes nothing. A folder git will not answer for is not
+taken for one in no repository: setup stops there, whoever vouches for it.
+Whether a place can be read without signing in is asked with nothing that
+could sign git in, and not at all where what is asked would go through a
+proxy.
 
 Setup is never run a second time for an instance that is already kept where a
 folder is kept. Before anything is asked, every branch there is looked at:
 a first setup may wait on a branch of its own. Where the instance is there, ask
 and start stop, and join brings it here as it is, in a clone and in an
-empty folder given the address alike. A folder with work of its own that
-the instance did not begin from is left as it is. Where setup was run in two
-places before either had the other's, a new place takes the one set up
-first, and once the two are brought together, a branch that waited from
-either is the instance's.
+empty folder given the address alike, with nothing left there of what was
+placed for looking round. An empty folder is told so where the repository
+has been made public since, too, and a clone of a public project is not
+fetched into first. A folder with work of its own that the instance did not
+begin from is left as it is, and join sends an instance that has lost a file
+to restore. Where setup was run in two places before either had the
+other's, a new place takes the one set up first, and once the two are
+brought together, a branch that waited from either is the instance's.
 
 A settings page the person changed by hand is checked against the page
 last committed: a privacy line changed by hand is put back, a second one
@@ -214,7 +218,7 @@ INSIDE = {name: path.relative_to(TOP) for name, path in (("setup", SETUP), ("syn
 # folder, as it is to the scripts: the repository it is at the top of is its parent.
 C = ".centered"
 # A made-up person's answers, in a folder beside the plugin.
-BESIDE = ["--accepted", "--attested", "--called", "Rowan", "--full-name", "Rowan E. Hale",
+BESIDE = ["--accepted", "--attested", "--here", "--called", "Rowan", "--full-name", "Rowan E. Hale",
           "--usual", "system_name", "assistant_name", "telemetry"]
 NAMES = "Rowan E. Hale, assisted by EF"
 ANOTHER_THERE = {"branch": "main", "another_there": True}  # all that is printed where the remote holds something else
@@ -504,7 +508,7 @@ def setup_details(world: World, plain: Path) -> None:
            "--no-commit: setup does not print the message the commit is to have")
 
     # A folder that holds Centered itself is never set up or tried, whoever vouches for where it is kept, and
-    # whether setup is run by the plugin's path or by the folder's own.
+    # whether setup is run by the plugin's path or by the folder's own. Setup says so, and asks for another place.
     kept = world.kept("github", "a-copy-of-centered")
     copy = world.base / "a-copy-of-centered"
     shutil.copytree(plain, copy)
@@ -518,11 +522,11 @@ def setup_details(world: World, plain: Path) -> None:
     before = held()
     for script in (SETUP, copy / INSIDE["setup"]):
         _, found, _ = world.run(script, copy, "look")
-        code, step, _ = world.run(script, copy, "ask", "--accepted", "--attested")
-        expect(found.get("holds_centered") is True and code == 5 and step.get("step") == "stop"
-               and "holds Centered itself" in step.get("why_not", ""),
-               f"a folder that holds Centered itself: setup does not say so and stop: {found.get('holds_centered')} "
-               f"{code} {step.get('step')}")
+        code, step, _ = world.run(script, copy, "ask", *BESIDE)
+        expect(found.get("holds_centered") is True and code == 0 and step.get("place") == "centered"
+               and "Centered itself" in step.get("say", ""),
+               f"a folder that holds Centered itself: setup does not say so and ask for another place: "
+               f"{found.get('holds_centered')} {code} {step.get('step')} {step.get('place')}")
         for words in (["start", *BESIDE], ["try"]):
             code, said, err = world.run(script, copy, *words)
             expect(code == 5 and not said and "holds Centered itself" in err,
@@ -2059,22 +2063,22 @@ def where_kept(world: World, plain: Path) -> None:
            f"a folder whose path has github.com in it, and nobody vouching for it: setup went ahead: {code} "
            f"{err[:120]}")
 
-    # A fork of Centered, as GitHub tells one: setup stops there, whoever vouches for it, and writes nothing. It is
-    # told as a fork, never as a public repository, which a person is asked to make private. A fork cannot be.
+    # A fork of Centered, as GitHub tells one: setup asks for another place, whoever vouches for this one, and writes
+    # nothing. It is never told as a public repository, which a person is asked to make private. A fork cannot be.
     fork = world.base / "a-fork"
     fork.mkdir()
     world.git(fork, "init", "-q", "-b", "main")
     world.git(fork, "remote", "add", "origin", "https://github.com/made_up/centered.git")
     tool.write_text(SAYS_A_FORK, encoding="utf-8")
     _, found, _ = world.run(SETUP, fork, "look")
-    _, step, _ = world.run(SETUP, fork, "ask", "--attested")
+    _, step, _ = world.run(SETUP, fork, "ask", *BESIDE)
     code, _, err = world.run(SETUP, fork, "start", *BESIDE)
     tool.write_text(as_it_was, encoding="utf-8")
-    words = f"{found.get('why')} {step.get('why_not')} {step.get('why')} {err}"
-    expect(found.get("kind") == step.get("kind") == "fork" and step.get("step") == "stop" and code == 4
+    words = f"{found.get('why')} {step.get('say')} {err}"
+    expect(found.get("kind") == "fork" and step.get("place") == "centered" and code == 4
            and "public" not in words and [path.name for path in fork.iterdir()] == [".git"],
            f"a fork of Centered: it was not told as a fork, setup went ahead on someone's word, or its words are "
-           f"those for a public repository: {found.get('kind')} {step.get('step')} {code} {words[:160]}")
+           f"those for a public repository: {found.get('kind')} {step.get('place')} {code} {words[:160]}")
 
     # A folder git will not answer for is not a folder in no repository. Here it is a clone of Centered itself,
     # where setup must stop: it stops without knowing that, whoever vouches for the place, and writes nothing.
@@ -2362,10 +2366,23 @@ def looked_at_first(world: World) -> None:
            f"{found.get('kind')} {said}")
 
 
+FETCHES_FROM_HERE = """#!/bin/sh
+# Stands for a GitHub that git can fetch from: what is kept there is in a folder of this machine. Notes each fetch.
+if [ "$1" = fetch ]; then
+  echo fetched >> HERE/fetched
+  exec REAL_GIT -c url.HERE/github.com/.insteadOf=https://github.com/ "$@"
+fi
+exec REAL_GIT "$@"
+"""
+
+
 def set_up_once(world: World) -> None:
     """An instance that is already kept where a folder is kept is brought here,
     and nobody is taken through setup a second time."""
     plants = "records/interests/houseplants/plants"
+
+    def whole(folder: Path) -> dict[str, bytes]:
+        return {path.relative_to(folder).as_posix(): path.read_bytes() for path in folder.rglob("*") if path.is_file()}
 
     def with_a_readme(name: str) -> Path:
         kept = world.kept("github", name)
@@ -2420,11 +2437,20 @@ def set_up_once(world: World) -> None:
            f"{again}")
     code, _, err = world.run(SETUP, two, "join")
     expect(code == 1, f"join in an instance that is set up: it did not say so: {code} {err[:120]}")
+    (two / "manifest.json").unlink()
+    code, said, err = world.run(SETUP, two, "join")
+    back, _, _ = world.run(SETUP, two, "restore", "--attested")
+    expect(code == 1 and not said and "restore puts it back" in err and back == 0 and (two / "manifest.json").is_file(),
+           f"join in an instance that has lost its manifest.json: it did not say that restore puts it back: {code} "
+           f"{err[:120]}")
 
     # An empty folder given the address of the repository that holds the instance, as the plugin's page has it for an
     # empty folder. Setup does not make a second instance there, which could never be sent: join brings the one there.
+    # They looked round in that folder first, with the samples, and none of those is left beside their own records.
     empty = world.base / "an-empty-folder" / C
     empty.parent.mkdir()
+    tried, _, _ = world.run(SETUP, empty, "try")
+    lent = whole(empty)
     world.git(empty.parent, "init", "-q", "-b", "main")
     world.git(empty.parent, "remote", "add", "origin", str(kept))
     _, found, _ = world.run(SETUP, empty, "look")
@@ -2435,21 +2461,59 @@ def set_up_once(world: World) -> None:
            and world.sync(empty, "pull").get("uncommitted") is None,
            f"an empty folder given the address of the instance's repository: a second instance was made, or the one there "
            f"was not brought here: {found.get('set_up_there')} {code} {joined} {err[:120]}")
+    expect(tried == 0 and len(lent) > 5 and world.git(empty, "status", "--porcelain", "--untracked-files=all") == "",
+           f"an instance brought to a folder they were looking round in: what was put there for that is still there: "
+           f"{tried} {world.git(empty, 'status', '--porcelain')[:120]}")
 
-    # A folder with work of its own that the instance did not begin from is left exactly as it is.
+    # The same where that repository has been made public since. It is told as theirs, nothing is asked, and it is
+    # brought here, with its kind, so that nothing more is saved there unheard. Git finds here what is asked of GitHub.
+    public = world.base / "made-public-since" / C
+    public.parent.mkdir()
+    world.git(public.parent, "init", "-q", "-b", "main")
+    world.git(public.parent, "remote", "add", "origin", "https://github.com/made_up/set-up-elsewhere.git")
+    tool = world.base / "bin" / "gh"
+    as_it_was = tool.read_text(encoding="utf-8")
+    tool.write_text("#!/bin/sh\necho '{\"private\": false, \"fork\": false}'\n", encoding="utf-8")
+    noted = world.base / "fetched"
+    noted.write_text("", encoding="utf-8")
+    wrapper = stand_in(world, FETCHES_FROM_HERE.replace("HERE", str(world.base)))
+    _, found, _ = world.run(SETUP, public, "look")
+    code, step, _ = world.run(SETUP, public, "ask")
+    joined, brought, err = world.run(SETUP, public, "join")
+    fetched = noted.read_text(encoding="utf-8")
+    world.git(world.base, "clone", "-q", str(world.kept("github", "a-big-project")), "a-big-project")
+    project = world.base / "a-big-project"
+    world.git(project, "commit", "-q", "--allow-empty", "-m", "A project")
+    world.git(project, "remote", "set-url", "origin", "https://github.com/made_up/a-big-project.git")
+    _, big, _ = world.run(SETUP, project, "look")
+    waited = noted.read_text(encoding="utf-8") != fetched
+    wrapper.unlink()
+    tool.write_text(as_it_was, encoding="utf-8")
+    expect(found.get("kind") == "public" and found.get("set_up_there") == "main" and code == 1
+           and step.get("step") == "stop" and joined == 0 and brought.get("kind") == "public" and world.has(public, "moss"),
+           f"an instance whose repository is public now: another place was not told that it is there, or does not say "
+           f"that it is public: {found.get('kind')} {found.get('set_up_there')} {code} {step.get('step')} {joined} "
+           f"{brought.get('kind')} {err[:120]}")
+    expect(big.get("kind") == "public" and not waited,
+           f"a clone of a public project: every branch of it was fetched before a word was said: {big.get('kind')}")
+
+    # A folder with work of its own that the instance did not begin from is left exactly as it is, and so is what was
+    # put there for looking round.
     own = world.base / "work-of-its-own"
     own.mkdir()
+    world.run(SETUP, own, "try")
+    lent = whole(own / C)
     world.git(own, "init", "-q", "-b", "main")
     world.git(own, "remote", "add", "origin", str(kept))
     (own / "notes.md").write_text("Something of mine.\n", encoding="utf-8")
-    world.git(own, "add", "-A")
+    world.git(own, "add", "notes.md")
     world.git(own, "commit", "-q", "-m", "A note")
     head = world.git(own, "rev-parse", "HEAD")
     code, said, err = world.run(SETUP, own, "join")
     began, _, _ = world.run(SETUP, own, "start", *BESIDE)
     expect(code == 5 and not said and "did not begin from" in err and began == 1
-           and world.git(own, "rev-parse", "HEAD") == head and not (own / C).exists()
-           and world.git(own, "status", "--porcelain") == "",
+           and world.git(own, "rev-parse", "HEAD") == head and len(lent) > 5 and whole(own / C) == lent
+           and world.git(own, "status", "--porcelain") == f"?? {C}/",
            f"a folder with work of its own, where the instance is kept: join or start changed it: {code} {began} "
            f"{err[:120]}")
 
@@ -2628,7 +2692,7 @@ def odd_places(world: World) -> None:
 def beside_other_things(world: World) -> None:
     """A repository that holds other things of the person's own: a plan, a
     manifest.json of another kind, something staged and something not
-    saved. Setup goes ahead there and says once that it will. The instance is
+    saved. Setup goes ahead there once they have said so. The instance is
     in its own folder at the top, and nothing of theirs is taken for the
     instance's, committed or changed. An instance's folder that is not at the top
     of the repository it is in is not kept in step at all."""
@@ -2662,13 +2726,14 @@ def beside_other_things(world: World) -> None:
         expect(code == 1 and not said, f"a repository that holds other things: {script.name} took it for an instance: "
                                        f"{code} {said}")
 
-    # Setup says once that the repository holds other things, and goes ahead when asked, from any folder in it.
+    # Setup asks whether the instance goes there, and once they have said so goes ahead, from any folder in it.
     _, found, _ = world.run(SETUP, top, "look")
-    code, step, _ = world.run(SETUP, top / "notes", "ask", "--attested")
+    _, asks, _ = world.run(SETUP, top / "notes", "ask", *[word for word in BESIDE if word != "--here"])
+    code, step, _ = world.run(SETUP, top / "notes", "ask", *BESIDE)
     expect(found.get("set_up") is False and found.get("others", 0) > 0 and "other_manifest" not in found
-           and code == 0 and step.get("step") == "terms" and C in step.get("say", ""),
-           f"a repository that holds other things: setup does not say so once and go on: others "
-           f"{found.get('others')}, {code} {step.get('step')}")
+           and code == 0 and asks.get("place") == "beside" and step.get("step") == "ready",
+           f"a repository that holds other things: setup does not ask whether the instance goes there, and then go on: "
+           f"others {found.get('others')}, {code} {asks.get('place')} {step.get('step')}")
     code, said, err = world.run(SETUP, top / "notes", "start", *BESIDE)
     expect(code == 0 and said.get("committed") is True and (said.get("sent") or {}).get("pushed") is True
            and (place / "manifest.json").is_file() and not (top / "notes" / C).exists() and untouched(),

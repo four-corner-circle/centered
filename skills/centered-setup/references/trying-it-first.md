@@ -3,12 +3,13 @@
 A person may want to see what Centered is like before agreeing to
 anything. That is welcome, and it is not second best.
 
-They get here in one of two ways. They ask to try it. Or setup began,
-they were asked to agree, and they did not: they said "ok", gave their
-name or some other answer, or just started talking. They were then asked
-once whether they would like to agree or to keep checking it out, and
-they chose to look, or carried on without saying "I agree". Either way
-it is the same from here. Whatever they answered on the way, their name
+They get here in one of two ways. They ask to try it, at any point, also
+when only the place for their records is still open. Or setup began, they
+were asked to agree, and they did not: they said "ok", gave their name or
+some other answer, or just started talking. They were then asked once
+whether they would like to agree or to keep checking it out, and they
+chose to look, or carried on without saying "I agree". Either way it is
+the same from here. Whatever they answered on the way, their name
 included, is written nowhere. Hold it in mind for the rest of this
 conversation only: if they agree before it ends, give `ask` those
 answers as its options, and it asks only what is still open. In a later
@@ -33,7 +34,8 @@ records`) if the folder is a git repository, naming it in the commit
 does not leave the samples alone by itself. It works before there is a
 repository, and before the place is known to be private, because nothing
 of theirs is written, but not in a folder that holds Centered itself,
-and never in a repository other people work in. Without a shell, write
+and never in a repository other people work in: from there, make a new,
+empty folder somewhere else, and run it in that. Without a shell, write
 the page yourself, as `.centered/trying.md`, two or three lines that say
 the instance is being tried and the terms have not been agreed to, and copy
 each file in `records-sample/` but its README to the same place under
@@ -83,14 +85,15 @@ to try, such as "who is Dee?" or "what's coming up?".
   then, try..." after it.
 
 **When they say "set me up", "I'm ready to use it for real" or "I
-agree"**, go back to step 1 and set up as usual: the check of where the
-instance lives, their agreement in so many words, and the questions, one at
-a time. While `trying.md` is there, `ask` words the two ways in for
-someone who has been looking round. "Set me up" is not agreeing: "I
-agree" is. `start` removes `trying.md` and every sample record, so their
-own records never sit beside invented ones. What they said while trying
-was not kept. What they have said in this conversation can be kept now,
-if they would like. Where they told you anything that could be kept,
-give `hand-over` `--told-while-trying`, and it asks, once. Answers to
-the questions given earlier in this same conversation are given to `ask`
-as its options, and are not asked again.
+agree"**, go back to step 1 and set up as usual: a look at where the
+conversation is, their agreement in so many words, the questions, one at
+a time, and last a private place for what they tell you. While
+`trying.md` is there, `ask` leaves out the welcome, and words the two
+ways in for someone who has been looking round. "Set me up" is not
+agreeing: "I agree" is. `start` removes `trying.md` and every sample
+record, so their own records never sit beside invented ones. What they
+said while trying was not kept. What they have said in this conversation
+can be kept now, if they would like. Where they told you anything that
+could be kept, give `hand-over` `--told-while-trying`, and it asks, once.
+Answers to the questions given earlier in this same conversation are
+given to `ask` as its options, and are not asked again.

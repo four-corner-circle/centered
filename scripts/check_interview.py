@@ -21,15 +21,16 @@ the option that holds its answer, the question as the settings page has it,
 what to say, a second wording, and either a usual answer, which is the one
 the script uses elsewhere, or leave to be left out, never both. The
 questions with no usual come first, and what is said for one that has a
-usual says what the usual is. What is said for the terms asks nothing, and
-what is said for a question asks that question and no other. Every option a
-reply adds is one the script takes.
+usual says what the usual is. The welcome, with the terms, asks nothing, what
+is said for a question asks that question and no other, and what is said
+about a place for what they tell asks one thing. Every option a reply adds is
+one the script takes.
 
 The walk, in a folder beside the plugin, in a repository the person named
 and in one that has Centered's own name:
 
-- what the person is accepting comes first, by itself, and the place is
-  looked at before it is said;
+- the welcome comes first, with what the person is accepting, by itself,
+  whatever kind of place this is;
 - agreeing settles no question: the first is asked next, and "start" with
   nothing but agreement writes nothing;
 - the questions come one at a time, in the page's order, each asked once,
@@ -40,6 +41,7 @@ and in one that has Centered's own name:
   question with none is still asked;
 - a question is settled by its answer, by its usual, or by being left out
   where it may be, and in no other way: anything else is refused;
+- the usual for the rest gives way to an answer the person gives after it;
 - a reply that does not settle a step gets its second wording, once, and
   every reply to that ends the asking;
 - an instance named by the person is offered that name and told what it is
@@ -61,6 +63,9 @@ its own.
 - whatever the facts are, the words begin with the one line that says it
   is set up, say either how to talk to it or what is already kept, never
   both, and never hold two lines for one thing;
+- where the records are is said with how to come back to them, and neither
+  is said while what was saved has gone nowhere from a machine that is not
+  the person's;
 - in instances made up for the purpose, the script prints the page's lines
   for what is true there, and nothing else: the names, the choices, a
   checkup, what was already kept, where the instance is kept, the folder to
@@ -74,9 +79,30 @@ The folder, beside the plugin. The instance is made in one hidden folder,
 .centered, at the top of the repository the folder is in. What an app or an
 editor keeps for a folder it has opened (.claude, .vscode, .idea and the
 like) is not counted as something else of the person's. Where the folder
-holds something else, the first step says once that it stays theirs, and
-setup goes on. Either way, what was there is left as it was, and none of it
-is committed.
+holds something else, its name is not offered as what to call the system, the
+last step asks whether the instance goes there, and nothing is written until
+the person has said so. Either way, what was there is left as it was, none of
+it is committed, and the hand-over says that it is as it was.
+
+The place, which is asked about last. With every question settled, in folders
+made up for each kind of place, with a stand-in for what GitHub says of them:
+
+- in no repository, looking round or not, in a public one, and in Centered
+  itself or a fork of it, whoever vouches for that, the person is offered a
+  new one named after what they called the system, or one they have;
+- where nobody can tell whether the repository is private, they are asked,
+  and where an organization owns it or it holds other things, whether the
+  instance goes there: what is said names who could read it;
+- the words are the page's, with every name and the link filled in, and a
+  reply that settles nothing gets its second wording, once;
+- in another repository nothing they answered is asked again, "the usual for
+  the rest" among it, and what they said of the first one, that it is
+  private or that the instance goes there, is not taken for it;
+- the name for a new one is one that GitHub takes, and never the name of the
+  repository here;
+- GitHub is asked before the terms, before the first question and once every
+  question is settled, and not in between;
+- "ask" writes nothing, nor does "start" while the place is open.
 
 The settings page. One that an earlier version wrote keeps its sentences: the
 check of the page changes none of them, and knows the line that says how much
@@ -158,9 +184,86 @@ def beside(base: Path, name: str = "beside", kept: str = "my-harbor") -> Path:
     return copy
 
 
+# What the stand-in for GitHub says of a repository, as GitHub says it, and the stand-in itself: it answers for each
+# name what is written in a page of that name, and notes what it was asked.
+PRIVATE = {"private": True, "fork": False, "owner": {"type": "User"}}
+SHARED = {"private": True, "fork": False, "owner": {"type": "Organization"}}
+PUBLIC = {"private": False, "fork": False}
+FORK = {"private": False, "fork": True, "parent": {"full_name": "four-corner-circle/centered"}}
+STAND_IN = """#!/bin/sh
+echo "$2" >> 'BASE/asked-of-github'
+exec cat 'BASE/github-says/'"${2##*/}" 2>/dev/null
+"""
+
+
+def on_github(base: Path, name: str, says: dict | None) -> Path:
+    """An empty folder in a repository of its own on GitHub, under this name,
+    of which GitHub says this, or nothing. Nothing outside this machine is
+    asked. Called again for the same name, only what GitHub says changes."""
+    answers = base / "github-says"
+    answers.mkdir(exist_ok=True)
+    if says:
+        (answers / name).write_text(json.dumps(says), encoding="utf-8")
+    folder = base / "on-github" / name
+    if not folder.is_dir():
+        folder.mkdir(parents=True)
+        git(folder, "init", "-q", "-b", "main")
+        git(folder, "remote", "add", "origin", f"https://github.com/made_up/{name}.git")
+    return folder
+
+
+def answered(page: dict, **others: str) -> list[str]:
+    """The terms agreed to and every question answered, as the options ask takes."""
+    return ["--accepted", *(word for question in page["questions"]
+                            for word in (question["option"], others.get(question["name"], GIVEN[question["name"]])))]
+
+
+def welcomed(page: dict) -> str:
+    """What the first step says: the welcome, what they would be accepting, and the two ways in."""
+    return "\n\n".join(page["terms"][key] for key in ("welcome", "say", "ways_in"))
+
+
+def settled_so_far(step: dict) -> list[str]:
+    """What is settled, as a step printed it for the next one."""
+    return shlex.split(step.get("so_far", ""))
+
+
+def asked_about(shape: str, page: dict, code: int, step: dict, state: str, name: str, new: str,
+                unclear: bool = False) -> None:
+    """Whether a step asks about a place as the page has it for that kind of
+    place, read here by hand: name is the repository's, and new the name for
+    a new one."""
+    part = page["place"]
+    link = f"https://github.com/new?name={new}&visibility=private"
+    own = part[state] if state in part else part["new"]
+    first = "" if state in part else f"{part['start']} " + (
+        f"{part['not_here'][state]} " if state in part["not_here"] else "")
+    replies = [*own["replies"], *part["any_reply"]]
+    if state == "public":
+        replies.insert(len(own["replies"]) - 1, part["public_reply"])
+    if unclear:
+        said = {"say": own["again"]}
+        replies = [*(reply for reply in replies if reply.get("add") != "--unclear"), part["after_again"]]
+    else:
+        said = {"before": own["before"], "say": first + own["say"], **(
+            {"say_if_you_cannot": f"{first}{own['cannot']}\n\n{own['or_yours']}"} if first else {})}
+    wanted = {"step": "place", "place": state, **said, "if_you_cannot": part["new"]["cannot"],
+              "new": {"name": new, "link": link}, "if_asked": part["if_asked"], "left": 0}
+    for key, value in wanted.items():
+        if isinstance(value, str):
+            value = value.replace("{name}", name).replace("{new}", new).replace("{link}", link)
+        if code != 0 or step.get(key) != value:
+            fault(f"{shape}: the place is not asked about as the page words it: {key} is {str(step.get(key))[:200]!r}")
+            return
+    printed = step.get("replies", [])
+    if {*step} != {*wanted, "replies", "so_far"} or re.search(r"\{[a-z]+\}", json.dumps(printed)) \
+            or [reply.get("they") for reply in printed] != [reply["they"] for reply in replies]:
+        fault(f"{shape}: the replies are not the page's for this kind of place, or something is printed besides")
+
+
 def check_page(page: dict, setup) -> None:
-    for key in ("by_hand", "terms", "opening", "usual_hint", "no_usual", "questions", "any_question",
-                "after_again", "ready"):
+    for key in ("by_hand", "terms", "opening", "opening_before_a_place", "usual_hint", "no_usual", "questions",
+                "any_question", "after_again", "place", "ready"):
         if not page.get(key):
             fault(f"the page has no {key}")
     questions = page.get("questions") or []
@@ -195,15 +298,28 @@ def check_page(page: dict, setup) -> None:
                 question.get(key) for key in ("say_when_named", "again_when_named", "replies_when_named"))):
             fault(f"{name}: a question always asked in an instance the person named has a usual, and words for that instance")
     terms = page.get("terms") or {}
-    told = " ".join(str(terms.get(key, "")) for key in ("say", "beside_other_things", "ways_in", "ways_in_when_trying"))
+    told = " ".join(str(terms.get(key, "")) for key in ("welcome", "say", "ways_in", "ways_in_when_trying"))
     if "?" in told or any(ask in told for ask in asks):
         fault("what is said for the terms asks something: it is said by itself")
     if '"I agree"' not in str(terms.get("ways_in")) or '"I agree"' not in str(terms.get("ways_in_when_trying")):
         fault("the ways in do not say that \"I agree\" is how to agree")
     if TERMS not in str(terms.get("say")):
         fault(f"what is said for the terms does not name {TERMS}, the whole of them")
-    if C not in str(terms.get("beside_other_things")):
-        fault("what is said in a folder that holds other things does not name the folder the instance goes in")
+    place = page.get("place") or {}
+    for name in ("new", "unseen", "shared", "beside"):
+        if any(str((place.get(name) or {}).get(key)).count("?") != 1 for key in ("say", "again")):
+            fault(f"a place for what they tell, {name}: each wording asks one thing")
+    for name, words in (("unseen", "could be seen by anyone"), ("shared", "other people in it may be able to open it"),
+                        ("beside", "if only you can open this one")):
+        if words not in str((place.get(name) or {}).get("say")):
+            fault(f"a place for what they tell, {name}: it is not said who could read it there")
+    new = place.get("new") or {}
+    if "?" in f"{place.get('start')} {place.get('not_here')} {new.get('cannot')} {new.get('or_yours')}" \
+            or "{link}" not in str(new.get("cannot")):
+        fault("a place for what they tell: something is asked before the question, or where the assistant cannot make "
+              "a new one, or they are not given the link then")
+    if any('"just let me try it"' not in str(said) for said in (terms.get("ways_in"), place.get("any_reply"))):
+        fault("looking round first is not taken up in the same words everywhere")
 
 
 # The sentences the skill chose, which the page holds word for word.
@@ -216,11 +332,17 @@ CHOSEN = {
     "away_here": "One thing to know: Centered is made and tested with a private repository on GitHub. Keeping your "
                  "instance only on this computer works, but it isn't something Centered allows for as it changes, so it "
                  "could stop working at any point. I can put it in a private repository on GitHub whenever you like.",
+    "repository": "Your records are kept in your private repository \"{repository}\" on GitHub.",
+    "next_time": "Next time, start a conversation with it, or tell me its name, and I'll pick up where we left off.",
+    **dict.fromkeys(("next_time_folder", "next_time_folder_on_computer"),
+                    "Next time, start our conversation in that folder, and I'll pick up where we left off."),
     "updates_with_the_plugin": "Centered's updates come with the plugin, so whether they arrive by themselves is "
                                "set in your app's settings for plugins.",
 }
 CHOSEN_CHOICES = ["nothing sent back"]
 # Lines that say one thing in more than one way: how many of each may be said at once, at least and at most.
+WHERE_KEPT = ("repository", "folder", "folder_on_computer")
+NEXT_TIME = ("next_time", "next_time_folder", "next_time_folder_on_computer")
 FAMILIES = {
     ("set_up", "set_up_no_name"): (1, 1),
     ("names", "names_system", "names_assistant"): (0, 1),
@@ -232,13 +354,16 @@ FAMILIES = {
     ("no_commands",): (0, 1),
     ("not_saved", "not_saved_by_hand"): (0, 1),
     ("away_here", "away_elsewhere", "away_here_by_hand", "away_elsewhere_by_hand"): (0, 1),
-    ("folder", "folder_new"): (1, 1),
+    WHERE_KEPT: (0, 1),
+    ("beside",): (0, 1),
+    ("on_this_computer",): (0, 1),
+    NEXT_TIME: (0, 1),
     ("keep_what_was_said",): (0, 1),
 }
 GITS_WORDS = ("git", "commit", "commits", "committed", "push", "pushed", "pull", "pulled", "branch", "branches",
               "merge", "merged", "clone", "fetch", "rebase", "remote")
 FILLED = {"{called}": "Rowan", "{system_name}": "Harbor", "{assistant_name}": "Sol", "{kept}": "Maya's birthday",
-          "{folder}": "my-harbor", "{folder_in}": "your Documents folder"}
+          "{repository}": "my-harbor", "{folder}": "my-harbor", "{folder_in}": "your home folder"}
 
 
 def by_the_page(part: dict, facts: dict, fills: dict) -> tuple[str, list[str]]:
@@ -340,6 +465,13 @@ def check_hand_over(page: dict, setup) -> None:
                 or ("keep_what_was_said" in said and said[-1] != "keep_what_was_said"):
             fault(f"hand_over: with {facts}, the words do not hold together: {text[:200]!r}")
             return
+        # A folder that goes when the conversation does is not where the records are kept.
+        nowhere_yet = facts["where"] == "waiting" and not facts["own_computer"]
+        if any(bool({*family} & {*said}) == nowhere_yet for family in (WHERE_KEPT, NEXT_TIME)) \
+                or nowhere_yet and "beside" in said:
+            fault(f"hand_over: with {facts}, it is not said where the records are kept and how to come back to them, or "
+                  "it is said while what was saved has gone nowhere yet")
+            return
         if facts["commands"] and any(name == "no_commands" or name.endswith("_by_hand") for name in said):
             fault(f"hand_over: with {facts}, a line for an assistant that cannot run commands is said by one that can")
             return
@@ -355,7 +487,10 @@ def check_hand_over(page: dict, setup) -> None:
 
 def adds(page: dict) -> list[str]:
     """Every set of options a reply on the page says to add."""
-    replies = [*page["terms"]["replies"], *page["terms"]["replies_again"], *page["any_question"]]
+    place = page["place"]
+    replies = [*page["terms"]["replies"], *page["terms"]["replies_again"], *page["any_question"],
+               *(reply for name in ("new", "unseen", "shared", "beside") for reply in place[name]["replies"]),
+               place["public_reply"], *place["any_reply"]]
     for question in page["questions"]:
         replies += [*question["replies"], *question.get("replies_when_named", [])]
     return sorted({reply["add"] for reply in replies if reply.get("add")})
@@ -383,16 +518,14 @@ def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=No
     def ask(*words: str) -> tuple[int, dict, str]:
         return run(script, copy, "ask", *vouched, *words)
 
-    # What the person is accepting comes first, by itself.
-    code, step, _ = ask()
+    # The welcome comes first, with what the person is accepting, by itself, and nobody is asked about the place yet.
     terms = page["terms"]
-    if code != 0 or step.get("step") != "terms" or step.get("say") != f"{terms['say']}\n\n{terms['ways_in']}":
-        fault(f"{shape}: the first step is not what the person is accepting, as the page words it")
-    if step.get("left") != len(names):
-        fault(f"{shape}: before anything is settled, {step.get('left')} questions are open, not {len(names)}")
-    code, step, _ = run(script, copy, "ask")
-    if code != 4 or step.get("step") != "stop":
-        fault(f"{shape}: the terms were said before it was known that the place is private")
+    for words in (vouched, []):
+        code, step, _ = run(script, copy, "ask", *words)
+        if code != 0 or step.get("step") != "terms" or step.get("say") != welcomed(page):
+            fault(f"{shape}: the first step is not the welcome with what the person is accepting, as the page words it")
+        if step.get("left") != len(names):
+            fault(f"{shape}: before anything is settled, {step.get('left')} questions are open, not {len(names)}")
     code, step, _ = ask("--unclear")
     if step.get("say") != terms["again"] or [reply.get("add") for reply in step.get("replies", [])][:1] != ["--accepted"]:
         fault(f"{shape}: a reply that is not agreeing does not get the second wording of the terms")
@@ -402,8 +535,8 @@ def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=No
     if code != 0 or step.get("step") != "question" or step.get("question") != names[0] \
             or step.get("left") != len(names):
         fault(f"{shape}: after \"I agree\" alone, the first question is not asked with every one still open")
-    if not str(step.get("say", "")).startswith(page["opening"]):
-        fault(f"{shape}: the first question does not open with the page's opening")
+    if step.get("say") != f"{page['opening']}\n\n{first_words(names[0])}":
+        fault(f"{shape}: the first question does not open with the page's opening for a place that is settled")
     if shlex.split(step.get("so_far", "")) != ["--accepted", *vouched]:
         fault(f"{shape}: after \"I agree\" alone, so_far holds more than the agreement: {step.get('so_far')}")
     old = ["--accepted", *vouched, "--telemetry", "off"]
@@ -464,6 +597,11 @@ def walk(shape: str, script: Path, copy: Path, page: dict, named: bool, setup=No
     if step.get("step") != "ready" or step.get("settled") != usual:
         fault(f"{shape}: the usual for the rest, with the names left out, is not ready with the usual answers")
     plain = shlex.split(step.get("start", ""))
+    # Each question it settled is named in what is settled so far, and an answer given after it stands.
+    code, step, _ = run(script, copy, "ask", *plain, *own("assistant_name"))
+    if not {*by_rest, "rest"} <= set(plain) or code != 0 or step.get("settled") != {
+            **usual, "assistant_name": GIVEN["assistant_name"]}:
+        fault(f"{shape}: the usual for the rest does not name what it settled, or stands against a later answer")
 
     # No other way settles a question.
     wrong = [["--usual", no_usual[0]], ["--skipped", "system_name"], ["--usual", "everything"],
@@ -572,7 +710,8 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
         named, [])
     # A made-up instance is kept in a folder on this machine or nowhere, and a folder never reads as GitHub.
     away = ["away_elsewhere" if git(made, "remote") else "away_here"]
-    found = ["folder"]
+    found = ["folder", "next_time_folder"]
+    theirs = ["folder_on_computer", "next_time_folder_on_computer"]
     how: list[str] = []
 
     def worded(names: list[str], more: dict | None = None) -> str:
@@ -618,16 +757,16 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
     if run(script, made, "hand-over", *how)[1] != step:
         fault(f"{shape}, the hand-over: run again, it prints something else")
     expect("with what Away from GitHub says already said", [*how, "--away-said"], [*opening, "just_talk", *found])
-    expect("with a folder made in this conversation", ["--folder-in", "your Documents folder"],
-           [*opening, "just_talk", *away, "folder_new"], {"{folder_in}": "your Documents folder"})
+    expect("in a folder on their own computer", ["--folder-in", "your home folder"],
+           [*opening, "just_talk", *away, *theirs], {"{folder_in}": "your home folder"})
     expect("where they said something about updates", ["--about-updates"],
            [*opening, "just_talk", "updates_with_the_plugin", *away, *found])
     # The option that said a clone of Centered stands in the plugin's place is no longer taken.
     code, step, said = run(script, made, "hand-over", *how, "--clone")
     if code != 2 or step or "--clone" not in said:
         fault(f"{shape}, the hand-over, given --clone: it was taken, or something was printed ({code} {said[:120]})")
-    refused("a new folder's place named from the person's side", "--folder-in", "my Documents folder")
-    refused("a new folder's place that is not a few plain words", "--folder-in", "the \"work\" drive")
+    refused("the folder's place named from the person's side", "--folder-in", "my home folder")
+    refused("the folder's place not in a few plain words", "--folder-in", "the \"work\" drive")
     # An option that belongs to another action is refused by its name, and never passed over without a word.
     for option in (["--called", "Rowan"], ["--updates", "on"], ["--usual", "rest"], ["--unclear"]):
         code, step, said = run(script, made, "hand-over", *how, *option)
@@ -714,7 +853,18 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
                            ("https://github.com/made_up/my-harbor.git", []), ("", ["away_here"])):
         if address:
             git(made, "remote", "add", "origin", address)
-        expect(f"kept at {address or 'no address'}", how, [*opening, "just_talk", *lines, *found])
+        on_its_way = "github.com" in address
+        expect(f"kept at {address or 'no address'}", how, [*opening, "just_talk", *lines, *([] if on_its_way else found)])
+        if on_its_way:
+            expect("on its way to GitHub, in a folder on their own computer", ["--folder-in", "your home folder"],
+                   [*opening, "just_talk", *theirs], {"{folder_in}": "your home folder"})
+            # The repository there is named as where the records are kept only once what is saved has gone there.
+            git(made, "update-ref", "refs/remotes/origin/main", "HEAD")
+            expect("on GitHub, and sent", how, [*opening, "just_talk", "repository", "next_time"],
+                   {"{repository}": "my-harbor"})
+            expect("on GitHub, and sent, in a folder on their own computer", ["--folder-in", "your home folder"],
+                   [*opening, "just_talk", "repository", "on_this_computer", "next_time_folder_on_computer"],
+                   {"{repository}": "my-harbor", "{folder_in}": "your home folder"})
         git(made, "remote", "remove", "origin")
     if was:
         git(made, "remote", "add", "origin", was)
@@ -740,8 +890,9 @@ def after_trying(script: Path, tried: Path, page: dict) -> None:
     first = " ".join([by_name["set_up"].replace("{called}", "Sam").replace("{choices}", "nothing sent back"),
                       "This is Harbor now, and I'm Sol!", by_name["samples_gone"], by_name["records_kept"],
                       by_name["just_talk_other_name"]])
-    names = ["set_up", "names", "samples_gone", "records_kept", "just_talk_other_name", "away_elsewhere", "folder"]
-    last = by_name["folder"].replace("{folder}", tried.name)
+    names = ["set_up", "names", "samples_gone", "records_kept", "just_talk_other_name", "away_elsewhere", "folder",
+             "next_time_folder"]
+    last = f"{by_name['folder'].replace('{folder}', tried.name)} {by_name['next_time_folder']}"
     code, step, said = run(script, tried, "hand-over")
     if code != 0 or step.get("lines") != names \
             or step.get("say") != f"{first}\n\n{by_name['away_elsewhere']}\n\n{last}":
@@ -774,32 +925,43 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
     for shown in left:
         (folder / shown).parent.mkdir()
         (folder / shown).write_text("{}\n", encoding="utf-8")
-    answers = ["--accepted", "--attested", *(word for question in page["questions"]
-                                             for word in (question["option"], GIVEN[question["name"]]))]
-    terms = page["terms"]
     _, found, _ = run(script, folder, "look")
-    code, step, _ = run(script, folder, "ask", "--attested")
-    if found.get("others") != 0 or code != 0 or step.get("say") != f"{terms['say']}\n\n{terms['ways_in']}":
+    code, step, _ = run(script, folder, "ask", "--attested", *answered(page))
+    if found.get("others") != 0 or code != 0 or step.get("step") != "ready":
         fault(f"{shape}: what apps and editors keep there is taken for something else of the person's")
 
-    # Something else in the folder does not stop setup. The first step says once that it stays theirs, and
-    # where the instance goes, before anything is agreed to.
+    # Something else in the folder does not stop setup. What to call the system is asked in the usual words there,
+    # and the last step asks whether the instance goes there. Start writes nothing until they have said so.
     left.append("notes.txt")
     (folder / "notes.txt").write_text("Something of the person's own.\n", encoding="utf-8")
     before = holds(folder)
-    _, found, _ = run(script, folder, "look")
-    code, step, _ = run(script, folder, "ask", "--attested")
-    if found.get("others") != 1 or code != 0 or step.get("step") != "terms" \
-            or step.get("say") != "\n\n".join([terms["say"], terms["beside_other_things"], terms["ways_in"]]):
-        fault(f"{shape}: with something else there as well, the first step does not say so once and go on")
+    answers = ["--attested", *answered(page)]
+    code, step, _ = run(script, folder, "ask", *answers[:4], "--skipped", "full_name")
+    if code != 0 or step.get("question") != "system_name" or "My Harbor" in str(step.get("say")):
+        fault(f"{shape}: with something else there as well, its name is offered as what to call the system")
+    code, step, _ = run(script, folder, "ask", *answers)
+    asked_about(f"{shape}, with something else there as well", page, code, step, "beside", "my-harbor", "harbor")
+    code, _, said = run(script, folder, "start", *answers)
+    if code != 2 or "run ask" not in said:
+        fault(f"{shape}: start did not refuse while nobody had said that it goes beside what is there ({code})")
+    # That this repository is private does not go along to another, and is added by each reply that stays here.
+    added = [str(reply["add"]) for reply in step.get("replies", []) if "add" in reply]
+    if "--attested" in settled_so_far(step) or added != ["--attested --here", "--attested --unclear"]:
+        fault(f"{shape}: that the repository here is private goes along to another one, or is lost here: {added}")
+    code, step, _ = run(script, folder, "ask", *settled_so_far(step), *shlex.split(" ".join(added[:1])))
+    if code != 0 or not {"--attested", "--here"} <= set(shlex.split(step.get("start", ""))):
+        fault(f"{shape}: once they have said that it goes there, ask is not ready, or start is not told so")
     if holds(folder) != before:
         fault(f"{shape}: with something else there as well, asking wrote something")
 
     # Setup makes the instance in its own folder, leaves what was there as it was, and commits none of it.
-    code, _, said = run(script, folder, "start", *answers)
+    code, _, said = run(script, folder, "start", *answers, "--here")
     if code != 0 or not (folder / C / "manifest.json").is_file():
         fault(f"{shape}: start refused a folder that holds other things ({said[:160]})")
         return
+    _, step, _ = run(script, folder, "hand-over")
+    if step.get("lines", [])[-3:] != ["folder", "beside", "next_time_folder"]:
+        fault(f"{shape}: the hand-over does not say that what was there is as it was: {step.get('lines')}")
     after = holds(folder)
     if any(after.get(shown) != before[shown] for shown in left):
         fault(f"{shape}: setup changed or removed what was there before it")
@@ -811,6 +973,136 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
     kept = kept.split("\0")
     if not {f"{C}/manifest.json", "AGENTS.md", "README.md"} <= set(kept) or any(shown in kept for shown in left):
         fault(f"{shape}: setup did not commit what it wrote, or committed what was there before it")
+
+
+def places(script: Path, base: Path, page: dict, setup) -> None:
+    """Every kind of place, with every question settled: what ask says of it,
+    in the page's words, what becomes of each answer, and that nothing is
+    written before the place is settled."""
+    whole = answered(page)
+
+    def asked(shape: str, folder: Path, words: list[str], state: str, name: str, new: str) -> dict:
+        """Ask in one place that is open, twice: the second time their reply settled nothing."""
+        before = holds(folder)
+        code, step, _ = run(script, folder, "ask", *words)
+        asked_about(shape, page, code, step, state, name, new)
+        code, again, _ = run(script, folder, "ask", *words, "--unclear")
+        asked_about(shape, page, code, again, state, name, new, unclear=True)
+        code, _, _ = run(script, folder, "start", *words)
+        if code not in (2, 4, 5) or holds(folder) != before:
+            fault(f"{shape}: asking wrote something, or start did not refuse a place that is open ({code})")
+        return step
+
+    def goes_on(shape: str, folder: Path, words: list[str], privacy: str | None = None) -> None:
+        """Nothing is open: ask is ready, and with privacy, start is run and says so on the settings page."""
+        code, step, _ = run(script, folder, "ask", *words)
+        if code != 0 or step.get("step") != "ready":
+            fault(f"{shape}: something is asked again, or ask is not ready: {step.get('step')} {step.get('question')}")
+        elif privacy:
+            code, _, said = run(script, folder, "start", *shlex.split(step["start"]))
+            page_of_theirs = folder / C / "settings.md"
+            if code != 0 or f"\nprivacy: {privacy}\n" not in page_of_theirs.read_text(encoding="utf-8"):
+                fault(f"{shape}: start did not go ahead with what ask gave it, or does not say how the place is known "
+                      f"to be private ({code} {said[:160]})")
+
+    # In no repository: the welcome and the questions come all the same, and then a new one is offered.
+    shape, nowhere = "a folder in no repository", base / "in-no-repository"
+    nowhere.mkdir()
+    code, step, _ = run(script, nowhere, "ask")
+    if code != 0 or step.get("say") != welcomed(page):
+        fault(f"{shape}: the first step is not the welcome with the terms")
+    settled = whole[:1]
+    for question in page["questions"]:
+        code, step, _ = run(script, nowhere, "ask", *settled)
+        if code != 0 or step.get("question") != question["name"]:
+            fault(f"{shape}: {question['name']} is not asked in its turn: {step.get('step')} {step.get('question')}")
+        if len(settled) == 1 and step.get("say") != f"{page['opening_before_a_place']}\n\n{question['say']}":
+            fault(f"{shape}: the first question does not open with the page's opening for a place that is still open")
+        settled = [*settled_so_far(step), question["option"], GIVEN[question["name"]]]
+    step = asked(shape, nowhere, settled, "nowhere", "", "harbor")
+    if settled_so_far(step) != whole:
+        fault(f"{shape}: what they answered is not all kept for the repository they choose: {step.get('so_far')}")
+    goes_on("a new repository, private on GitHub", on_github(base, "harbor", PRIVATE), settled_so_far(step), "checked")
+    # The usual for the rest, said there, opens nothing again in a repository with a name of its own.
+    by_rest = [*whole[:3], "--skipped", "full_name", "--usual", "rest"]
+    step = asked(f"{shape}, with the usual for the rest", nowhere, by_rest, "nowhere", "", "centered")
+    goes_on("the usual for the rest, in a repository with a name of its own", on_github(base, "evergreen", PRIVATE),
+            settled_so_far(step))
+
+    # The same while they are looking round: no second welcome. The folder can then be the new one's.
+    run(script, nowhere, "try")
+    code, step, _ = run(script, nowhere, "ask")
+    if step.get("say") != f"{page['terms']['say']}\n\n{page['terms']['ways_in_when_trying']}":
+        fault(f"{shape}, being tried: they are welcomed again, or the ways in are not worded for someone looking round")
+    asked(f"{shape}, being tried", nowhere, whole, "nowhere", "", "harbor")
+    git(nowhere, "init", "-q", "-b", "main")
+    git(nowhere, "remote", "add", "origin", "https://github.com/made_up/harbor.git")
+    goes_on("the folder they were trying in, once it is a private repository's", nowhere, whole, "checked")
+
+    # Centered itself, and a fork of it, are never the place, whoever vouches for it.
+    itself = on_github(base, "centered", PRIVATE)
+    (itself / "skills").mkdir()
+    (itself / "skills" / "catalog.json").write_text("{}\n", encoding="utf-8")
+    asked("a folder that holds Centered itself", itself, ["--attested", *answered(page, system_name="Centered")],
+          "centered", "centered", "my-centered")
+    asked("a fork of Centered", on_github(base, "a-fork", FORK), ["--attested", *whole], "centered", "a-fork", "harbor")
+
+    # A public one is not, until they have made it private.
+    public = on_github(base, "open-to-all", PUBLIC)
+    asked("a public repository", public, whole, "public", "open-to-all", "harbor")
+    on_github(base, "open-to-all", PRIVATE)
+    goes_on("a public repository, once it is private", public, whole, "checked")
+
+    # Where nobody can tell whether it is private, they are asked, and their word is noted.
+    unseen = on_github(base, "mums-harbor", None)
+    asked("a repository nobody can see is private", unseen, answered(page, system_name="Mum's Harbor"), "unseen",
+          "mums-harbor", "my-mums-harbor")
+    goes_on("a repository they said is private", unseen, ["--attested", *whole], "attested")
+
+    # One that an organization owns may be open to other people: with nothing in it as well, only once they have said so.
+    for name, more in (("our-harbor", {}), ("our-notes", {"notes.txt": "What was said at the meeting.\n"})):
+        shape, shared = f"a repository an organization owns, {'with' if more else 'without'} other things", on_github(
+            base, name, SHARED)
+        for shown, text in more.items():
+            (shared / shown).write_text(text, encoding="utf-8")
+        asked(shape, shared, whole, "shared", name, "harbor")
+        goes_on(f"{shape}, once they have said that it goes there", shared, ["--here", *whole], "checked")
+
+    # What they said of one repository goes with each reply that stays there, and with no other.
+    _, step, _ = run(script, on_github(base, "somewhere", None), "ask", "--here", *whole)
+    added = [str(reply["add"]) for reply in step.get("replies", []) if "add" in reply]
+    if added != ["--here --attested", "--here --unclear"] or {"--here", "--attested"} & set(settled_so_far(step)):
+        fault(f"that Centered goes in one repository is lost there, or goes along to another: {added} {step.get('so_far')}")
+
+    # Beside other things of theirs, only once they have said so.
+    notes = on_github(base, "notes", PRIVATE)
+    (notes / "notes.txt").write_text("Something of the person's own.\n", encoding="utf-8")
+    asked("a repository of their notes", notes, answered(page, system_name="Notes"), "beside", "notes", "my-notes")
+    goes_on("a repository of their notes, once they have said that it goes there", notes, ["--here", *whole], "checked")
+
+    # GitHub is asked before the terms, before the first question and once every question is settled.
+    often = on_github(base, "asked-how-often", PRIVATE)
+    for words, times in (([], 1), (["--accepted"], 1), (["--accepted", "--called", "Rowan"], 0), (whole, 1)):
+        noted = base / "asked-of-github"
+        noted.write_text("", encoding="utf-8")
+        run(script, often, "ask", *words)
+        asked_for = noted.read_text(encoding="utf-8").split()
+        if len(asked_for) != times:
+            fault(f"ask {' '.join(words)}: GitHub is asked for {asked_for}, not {times} times")
+
+    # The name for a new one is what they called the system, as GitHub takes it.
+    for system, here, name in (("My Harbor", None, "my-harbor"), ("Mum's Harbor", None, "mums-harbor"),
+                               ("Mum\u2019s Harbor", "notes", "mums-harbor"), ("Caf\u00e9", None, "cafe"),
+                               ("Tom\u00e1s\u2019 caf\u00e9", None, "tomas-cafe"),
+                               ("\u0141\u00f3d\u017a", None, "lodz"), ("Bj\u00f8rn's Harbor", None, "bjorns-harbor"),
+                               ("Stra\u00dfe", None, "strasse"), ("\u00c6gir", None, "aegir"),
+                               ("\u041c\u043e\u0439 \u0434\u043e\u043c", None, "centered"),
+                               (" The 4 corners, and me! ", None, "the-4-corners-and-me"),
+                               ("Harbor", "Harbor", "my-harbor"), ("My Notes", "my-notes", "notes"),
+                               ("a" * 99 + " b", None, "a" * 99)):
+        if setup.as_a_repository(system, here) != name:
+            fault(f"a system called {system!r}, from a repository called {here}: the name for a new one is "
+                  f"{setup.as_a_repository(system, here)!r}, not {name!r}")
 
 
 def older_words(script: Path, folder: Path) -> None:
@@ -870,7 +1162,10 @@ def main() -> int:
     parser.add_argument("--github", action="store_true", help="also print each fault as a GitHub annotation")
     args = parser.parse_args()
     # The made-up instances are built with git as it ships: none of the settings of whoever runs this reach them.
-    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
+    # And nothing outside this machine is asked: what goes to a web address goes to a door on it that is closed.
+    closed = {name: "http://127.0.0.1:9" for name in ("https_proxy", "HTTPS_PROXY", "http_proxy", "HTTP_PROXY")}
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0",
+                      no_proxy="", NO_PROXY="", **closed)
     try:
         page = json.loads(PAGE.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
@@ -882,6 +1177,11 @@ def main() -> int:
         check_hand_over(page, setup)
     if page is not None and not faults:
         with tempfile.TemporaryDirectory() as base:
+            tools = Path(base) / "tools"
+            tools.mkdir()
+            (tools / "gh").write_text(STAND_IN.replace("BASE", base), encoding="utf-8")
+            (tools / "gh").chmod(0o755)
+            os.environ["PATH"] = f"{tools}{os.pathsep}{os.environ.get('PATH', '')}"
             script = SETUP / "scripts" / "setup_instance.py"
             walk("in a repository the person named", script, beside(Path(base)), page, named=True, setup=setup)
             walk("in a repository with Centered's own name", script, beside(Path(base), "plain", "centered"), page,
@@ -890,9 +1190,6 @@ def main() -> int:
             tried = beside(Path(base), "tried")
             run(script, tried, "try")
             check_samples(script, tried, setup)
-            code, step, _ = run(script, tried, "ask", "--attested")
-            if step.get("say") != f"{page['terms']['say']}\n\n{page['terms']['ways_in_when_trying']}":
-                fault("an instance being tried: the ways in are not worded for someone who has been looking round")
             code, step, said = run(script, tried, "hand-over")
             if code != 2 or step or not said.endswith("Nothing was printed to say."):
                 fault("an instance that is not set up: the hand-over was not refused with nothing printed")
@@ -900,12 +1197,13 @@ def main() -> int:
             used = beside(Path(base), "opened")
             opened(script, used, page, setup)
             older_words(script, used)
+            places(script, Path(base), page, setup)
     for text in faults:
         print(f"::error::{text}" if args.github else text)
     if not faults:
-        print("Setup asks one thing at a time, and writes nothing until every question is settled. "
-              "An editor's own folder is not taken for something else. What it says at the end is the page's, word "
-              "for word.")
+        print("Setup welcomes the person, asks one thing at a time, and settles the place last: it writes nothing "
+              "until then. An editor's own folder is not taken for something else. What it says at the end is the "
+              "page's, word for word.")
     return 1 if faults else 0
 
 

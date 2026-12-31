@@ -29,7 +29,7 @@ what each holds.
 | From more than one place | The plugin is added in each app |
 | The privacy guard before each command | Yes, where the app runs a plugin's hooks |
 | Commands that call a skill by its name | The app lists the core and method skills, and the repository holds the rest |
-| How it starts | "Set me up", in an empty folder or a repository of the person's own |
+| How it starts | "Set me up", in any conversation |
 
 The repository is kept private, on GitHub, where Centered is made and
 tested. See [Where the records are kept](#where-the-records-are-kept).
@@ -105,16 +105,17 @@ too much to leave to how an assistant reads a page.
 
 One page holds all of it:
 [`skills/centered-setup/assets/interview.json`](../skills/centered-setup/assets/interview.json).
-It has what the person is accepting, each question in order, the usual
-answer where a question has one, and what each reply settles. The setup
-script reads it and prints one step at a time, with `setup_instance.py ask`:
-what to say now, and which options each reply adds. The assistant says
-it, waits, and runs the script again with what the person answered. An
-assistant that cannot run the script reads the same page and does the
-same by hand.
+It has the welcome, what the person is accepting, each question in order,
+the usual answer where a question has one, the place for their records,
+and what each reply settles. The setup script reads it and prints one
+step at a time, with `setup_instance.py ask`: what to say now, and which
+options each reply adds. The assistant says it, waits, and runs the
+script again with what the person answered. An assistant that cannot run
+the script reads the same page and does the same by hand.
 
-- **What they are accepting comes first, by itself.** Nothing is asked
-  until the person agrees in so many words.
+- **It looks first.** Where they already use Centered, it asks nothing.
+- **Then it welcomes them, and says what they are accepting.** Nothing
+  is asked until the person agrees in so many words.
 - **Then one question in each message,** and the question is the last
   thing in it. What they have already said is never asked again.
 - **A question is settled in one of three ways:** the
@@ -126,13 +127,21 @@ same by hand.
   another way, and if that settles nothing either, setup goes with the
   usual, or without the name, and says so in a few words. It is not
   asked a third time.
-- **A person who named their repository themselves is always asked what
-  to call the system.** They are offered their name for it, and told
-  that it is Centered otherwise. "The usual for the rest" leaves that
-  one open, since only they can say whether the name they gave is the
-  one.
-- **Nothing is written while a question is open.** `setup_instance.py start`
-  refuses, and names what is still open. "I agree" answers no question.
+- **In an empty repository that they named themselves, what to call the
+  system is always asked.** "The usual for the rest" leaves that one
+  open, since only they can say whether the name they gave is the one.
+- **The place for their records comes last:** a new repository on their
+  GitHub, named after what they called the system, or one they have. The
+  assistant makes a new one, or gives them a link with everything filled
+  in, and they press one button. In a private one of their own, nothing
+  is asked. Where that holds other things, they choose: there, in one
+  hidden folder beside them, or a new one. Where an organization owns
+  it, setup says that other people may be able to open it, and they
+  choose as well. Where setup cannot see that one is private, it asks
+  them to check, and to say that it is, and that only they can open it.
+- **Nothing is written while a question or the place is open.**
+  `setup_instance.py start` refuses, and says what is still open. "I
+  agree" answers no question.
 - **Nothing is written before that either.** The script keeps the
   answers nowhere: the assistant passes them back each time, so a
   person who stops part way has left nothing behind.
@@ -146,10 +155,10 @@ same by hand.
 
 `scripts/check_interview.py` walks the interview in made-up
 repositories with every change: one step at a time, nothing written
-until every question is settled, and no usual taken that was not
-chosen, but for a question that two tries did not settle. It also
-holds the script to the page's words at the end, whatever is true of
-the instance.
+until every question and the place are settled, and no usual taken that
+was not chosen, but for a question that two tries did not settle. It
+also holds the script to the page's words at the end, whatever is true
+of the instance.
 
 ## Names
 
@@ -162,7 +171,7 @@ settle, as [How setup asks](#how-setup-asks) says.
 |---|---|---|
 | What the person is called | `called` in `settings.md` | No usual. Left out, no name is used |
 | The person's full name | `full_name` in `settings.md` | No usual. Left out, what they are called stands in its place on the line that ends every commit; with neither, no name is used |
-| What the person calls the system | `system_name` in `settings.md` | Centered. In a repository they named themselves, it is always asked |
+| What the person calls the system | `system_name` in `settings.md` | Centered |
 | What the person calls the agent | `assistant_name` in `settings.md` | EF |
 
 The settings page is where these are kept and read. An instance set up
@@ -172,12 +181,12 @@ still reads them there for its names line. The person's own record in
 people carries the full name too, or what they are called where that is
 all they gave, kept in step with the settings page, which wins.
 
-A person may name the repository itself what they want the system called;
-setup then offers that name, written the way a person would write it
-(`my-harbor` is "My Harbor"), and says that it is Centered otherwise.
-Whatever the system is called, nothing is renamed: the folders, files
-and skills keep their names, `.centered` among them, and the person's
-name for the system is used only in conversation.
+A person may name the repository itself what they want the system called.
+Where it holds nothing else, setup offers that name, written the way a
+person would write it (`my-harbor` is "My Harbor"), and says that it is
+Centered otherwise. Whatever the system is called, nothing is renamed:
+the folders, files and skills keep their names, `.centered` among them,
+and the person's name for the system is used only in conversation.
 
 Every commit in a personal instance ends with a line naming the person and the
 agent, such as `Rowan E. Hale, assisted by EF`. Above it, a `Skill:` line
@@ -252,7 +261,7 @@ with commas between its parts.
 | `telemetry` | `on`, `off` | Whether a usage report goes to the people who make Centered each month: which skills were used, and what checkups put right. Nothing from the records is in one. It is `off` unless the person turns it on. |
 | `contributing` | `on`, `off` | Whether the person has agreed to the [contributor agreement](contributor-agreement.md), so that what they choose to send to the people who make Centered may be used. `off` until they agree, which they are asked the first time they send something. While it is `off`, the `outbox` skill queues and posts nothing. A usage report goes by `telemetry`, not by this. |
 | `time_zone` | A time zone's name, such as `Europe/London` | Optional. Where the person's days are, so dates and times come out right on a machine whose clock is set to another zone, such as a cloud session. Centered keeps it without asking once it is plain, and it follows them when they move or travel. Empty: the machine's own clock. |
-| `privacy` | `checked`, `attested`, `local` | Not a choice. How it was established that the instance is private: GitHub reports its repository private, the person has said that it is, or it is kept nowhere but this machine. Setup begins only with one of the first two. Centered writes it, and looks again whenever where the instance is kept changes. See [Where the records are kept](#where-the-records-are-kept). |
+| `privacy` | `checked`, `attested`, `local` | Not a choice. How it was established that the instance is private: GitHub reports its repository private, the person has said that it is or their assistant saw on GitHub that it is, or it is kept nowhere but this machine. Setup finishes only with one of the first two. Centered writes it, and looks again whenever where the instance is kept changes. See [Where the records are kept](#where-the-records-are-kept). |
 | `checkup` | `daily`, `weekly`, `monthly`, `off` | Optional. How often a checkup runs by itself, where the person's platform can run things on a schedule and Centered is there when they run. Setup makes it `daily` there without asking, and says so. `off` means the person asked for it to stop: then there is a checkup only when they ask for one, or when something turns out to be broken. Absent where no platform could. |
 | `checkup_on` | A list of platform names | Optional. The platforms that hold a scheduled task for this instance, by the names used in `catalogs/native.json`. |
 | `nudges` | `auto`, `off`, `light`, `usual`, `more` | Optional. How much Centered may speak first, for every kind of nudge. `auto`, also when absent: Centered looks after the level, easing off when a nudge grates and coming back lightly after a rest. `off`: no nudge, ever. `light`: about one a fortnight at most. `usual`: about one a week. `more`: one every few days. A fixed value is always honoured as it stands. |
@@ -345,8 +354,7 @@ can be used from more than one place.
 
 Records start in a repository that is kept somewhere. In a folder that
 is in no repository, or in one kept nowhere but that computer, setup
-stops before anything is asked, and the assistant offers to make a
-private repository on the person's GitHub, or shows them how.
+writes nothing: [How setup asks](#how-setup-asks) says what it does.
 
 Anywhere other than GitHub is **not something we take into account as
 Centered changes, so it may stop working at any point**:
@@ -354,15 +362,16 @@ Centered changes, so it may stop working at any point**:
 | Where | What happens |
 |---|---|
 | A drive the person owns, such as a USB drive or a home server, or a private repository with another host | Setup goes ahead once the person has said, in so many words, that it is private and secure (`attested`). |
-| On one computer only, with no remote | Setup does not begin there. An instance that was set up and is later taken off the place it was kept is noted as `local`: it is lost with that computer, and can be used from nowhere else. |
+| On one computer only, with no remote | Setup does not finish there. An instance that was set up and is later taken off the place it was kept is noted as `local`: it is lost with that computer, and can be used from nowhere else. |
 
 Setup says so once, when such a place is chosen, or when an instance is kept
 somewhere new, and says that it can be kept on GitHub instead whenever
 the person likes. Where it is kept stays their choice.
 
 **Never in a sync folder.** A folder that iCloud Drive, Dropbox,
-OneDrive or Google Drive keeps in step is no place for an instance. Such a
-service copies each file on its own, so when two places change the instance
+OneDrive or Google Drive keeps in step is no place for an instance. On
+many computers that is so of Documents and the Desktop. Such a service
+copies each file on its own, so when two places change the instance
 before it has caught up, git's own files in it can end up mixed, and the
 repository broken. And a folder there is easily shared, or linked to,
 in ways that Centered cannot see or check. Nothing in Centered looks
@@ -418,7 +427,7 @@ Claude's apps read and in the portable Agent Plugins format:
 - **Not a fork.** A fork of a public repository is public. Setup makes
   a private repository with the person, or uses one they made.
 - **Not Centered's own repository, a clone of it or a copy of it.**
-  Setup refuses there, and Centered's skills are never kept in a
+  Setup writes nothing there, and Centered's skills are never kept in a
   person's repository. Earlier in the pre-release, a person could make
   their repository from Centered's with **Use this template**, and it
   held all of Centered beside their records. That way of keeping an instance
