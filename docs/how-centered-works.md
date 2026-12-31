@@ -258,8 +258,9 @@ tool now does.
 A person can report a fault, ask for something, offer a change to a
 published skill, or offer a skill of their own. Their assistant writes
 it in general words with an invented example, shows them exactly what
-would go, asks the first time whether they agree to the contributor
-agreement, and posts it on their yes, under their GitHub name.
+would go, and posts it on their yes, under their GitHub name. The first
+time they offer a change or a skill, it also asks whether they agree to
+the contributor agreement.
 
 An offered skill carries a fingerprint, made from what was offered and
 nothing else, which the offering instance notes in its `manifest.json`.

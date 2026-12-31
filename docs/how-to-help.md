@@ -138,16 +138,18 @@ carries your account's name.
 and the [contributor agreement](contributor-agreement.md) is the formal
 text.
 
-**You agree once.** The first time you send anything, your
-assistant says what the agreement means and asks whether you agree.
-If you say no, it is not sent, and you are asked again only when you
-next ask for something to be sent. Once you have agreed, one sentence
-each time says that by sending it you agree
+**You agree once.** The first time you offer a change to a published
+skill, or a skill of your own, your assistant says what the agreement
+means and asks whether you agree. If you say no, it is not sent, and
+you are asked again only when you next ask for one to be sent. Once you
+have agreed, one sentence each time says that by sending it you agree
 that you are following the agreement and giving it freely, with no
 payment or other compensation expected. Your answer is the line
 `contributing` on your settings page. To take it back for anything you
-might send later, change it to `off` there, or just say so. What you
-sent while it was on stays as it was given.
+might offer later, change it to `off` there, or just say so. What you
+sent while it was on stays as it was given. A fault, an idea or a
+comment goes when you have seen the exact text and said yes, whatever
+that line says.
 
 If you would rather keep something to yourself, do not send it: it goes
 on working in your own instance.

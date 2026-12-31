@@ -62,12 +62,19 @@ An item is one Markdown file, ID.md, with frontmatter:
 
 Only the title and the body are ever posted. The frontmatter stays here.
 
-Nothing is queued or sent until the person has agreed to the contributor
-agreement, docs/contributor-agreement.md. They are asked once, and their
-answer is the line "contributing: on" or "contributing: off" in
-settings.md, which they can change at any time. While it is not on:
-"agree" and "link" refuse, and "ready" moves whatever is queued back to
-the drafts. "drafts" and "ready" print "contributing": true or false.
+A changed skill or a new one is offered to become part of Centered. None is
+queued or sent until the person has agreed to the contributor agreement,
+docs/contributor-agreement.md. They are asked once, and their answer is
+the line "contributing: on" or "contributing: off" in settings.md, which
+they can change at any time. While it is not on: "agree" and "link" refuse
+such an item, and "ready" moves one that is queued back to the drafts.
+"drafts" and "ready" print "contributing": true or false.
+
+A fault, an idea or a comment is not offered, and goes on the person's yes
+to its text, whatever that line says. An item with no kind is taken for a
+fault, and one with a kind that is none of the five for an offer. So is an
+issue with the title of one, "NAME: a change to offer" and the like, whatever
+its kind: Centered knows an offer by its title.
 
 "agree" refuses a draft the check finds something in. It is not moved.
 
@@ -81,8 +88,8 @@ the drafts. "drafts" and "ready" print "contributing": true or false.
               first.
     returned  "ready" only: items that were in outbox/ and whose text has
               changed since the person said yes, or that the check now finds
-              something in, or everything queued when "contributing" is
-              not on. Each has been moved back to the drafts.
+              something in, or that are offered when "contributing" is not
+              on. Each has been moved back to the drafts.
     drafts    "ready" only: how many drafts there are
     to        where issues go
 
@@ -119,6 +126,10 @@ SKILLS = Path(__file__).resolve().parents[2]
 TO = "four-corner-circle/centered"
 POSTED = re.compile(r"^https://github\.com/four-corner-circle/centered/(?:issues|pull)/\d+(?:#issuecomment-\d+)?$")
 LONGEST_LINK = 6000
+# The kinds that are not offered to become part of Centered, so that the contributor agreement is not about them.
+NOT_OFFERED = ("fault", "idea", "comment")
+# The title of an offer, as skill_sync.py writes it. The kind is never posted, so Centered knows an offer by this.
+OFFER = re.compile(r": (?:a change|a new skill|a set of skills) to offer$")
 
 
 HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
@@ -172,6 +183,14 @@ def read_item(path: Path) -> tuple[dict, str]:
                 value = value[1:-1]
             fields[match.group(1)] = value
     return fields, body.lstrip("\n")
+
+
+def offered(path: Path) -> bool:
+    """Whether an item is offered to become part of Centered: a changed skill
+    or a new one. The title of a comment is not posted, and says nothing here."""
+    fields, _ = read_item(path)
+    return fields.get("kind", "fault").lower() not in NOT_OFFERED \
+        or not fields.get("on") and bool(OFFER.search(fields.get("name", "").strip()))
 
 
 def set_fields(path: Path, changes: dict[str, str | None]) -> None:
@@ -311,7 +330,8 @@ def main() -> int:
     if args.action == "ready":
         returned = []
         for path in items(copy, "ready"):
-            if not contributing(copy) or not agreed(path) or private_check(copy, path, args.today)["found"]:
+            if (offered(path) and not contributing(copy)) or not agreed(path) \
+                    or private_check(copy, path, args.today)["found"]:
                 returned.append(describe(move(copy, path, "draft", {"agreed": None}), "draft"))
         return show({"waiting": waiting(copy, items(copy, "ready"), "ready", args.today), "returned": returned,
                      "drafts": len(items(copy, "draft")), "contributing": contributing(copy), "to": TO})
@@ -333,14 +353,14 @@ def main() -> int:
             print(body.rstrip("\n"))
             return 0
         return show({"title": fields.get("name", path.stem), "body": body.rstrip("\n"), "on": fields.get("on") or None})
-    not_agreed = ("the person has not agreed to the contributor agreement: "
+    not_agreed = ("is offered to become part of Centered, and the person has not agreed to the contributor agreement: "
                   "'contributing' in settings.md is not on")
     if args.action == "agree":
-        if not contributing(copy):
-            return refuse(not_agreed)
         for item, place in places:
             if place != "draft":
                 return refuse(f"{item.stem} is not a draft")
+            if offered(item) and not contributing(copy):
+                return refuse(f"{item.stem} {not_agreed}")
             if private_check(copy, item, args.today)["found"]:
                 return refuse(f"the check finds something private in {item.stem}")
         queued = [move(copy, item, "ready", {"agreed": fingerprint(*read_item(item))}).stem for item, _ in places]
@@ -359,8 +379,8 @@ def main() -> int:
             return refuse(f"it is already {state}")
         return show({"cancelled": move(copy, path, "cancelled", {"agreed": None}).stem})
     if args.action == "link":
-        if not contributing(copy):
-            return refuse(not_agreed)
+        if offered(path) and not contributing(copy):
+            return refuse(f"{path.stem} {not_agreed}")
         title = fields.get("name", path.stem)
         if fields.get("on"):
             return show({"link": fields["on"], "paste": True})

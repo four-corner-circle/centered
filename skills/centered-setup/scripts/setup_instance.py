@@ -1274,19 +1274,23 @@ privacy: {privacy}
 
 
 CONTRIBUTING_PART = """
-## May what you send become part of 4C² Centered?
+## May what you offer become part of 4C² Centered?
 
-Now and then you may send the people who make 4C² Centered a fault you
-found, an idea, or a change to a skill. For it to be used, you agree to
+Now and then you may offer the people who make 4C² Centered a change to
+a skill, or a skill of your own. For it to be used, you agree to
 the contributor agreement,
 at https://centered.fourcornercircle.com/docs/contributor-agreement.html:
 it is your own work, you give it freely, and 4C² may license it
 commercially as well as openly. This was not asked at set-up. You are
-asked the first time you send something, and only reminded after that.
+asked the first time you offer one, and only reminded after that.
 
-- on: you have agreed, and what you choose to send may be used
-- off: you have not agreed, or have taken it back. No fault, idea or
-  change is sent. What was sent while it was on stays as it was given.
+A fault you found, an idea or a comment needs no agreement. It is sent
+only when you have seen it and said yes, whatever the answer here.
+
+- on: you have agreed, and what you offer may be used
+- off: you have not agreed, or have taken it back. No change and no
+  skill of yours is sent. What was sent while it was on stays as it was
+  given.
 
 contributing: off
 """
