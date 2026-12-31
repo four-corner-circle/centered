@@ -7,15 +7,15 @@
 #
 # There are no forms. An issue is written in a person's instance, by the
 # outbox skill, and arrives as plain text. This only adds three links:
-# to the contributor agreement, which posting here agrees to; to
-# Discussions, for a question or an idea to talk over first; and for
-# reporting a security fault privately.
+# to the page on contributing, saying first that a post is public at
+# once; to Discussions, for a question or an idea to talk over first;
+# and for reporting a security fault privately.
 
 blank_issues_enabled: true
 contact_links:
-  - name: Before you post, the contributor agreement
-    url: https://github.com/four-corner-circle/centered/blob/main/docs/contributor-agreement.md
-    about: Posting an issue or a comment here means you agree to it. Its first lines link to the plain-language version.
+  - name: Before you post, know that it is public at once
+    url: https://github.com/four-corner-circle/centered/blob/main/CONTRIBUTING.md
+    about: Anyone can read it as soon as you post it, and it cannot be reliably taken back. This page says where each thing goes, and what to leave out.
   - name: A question, or an idea to talk over first
     url: https://github.com/four-corner-circle/centered/discussions
     about: Discussions is the place to talk. Please leave out anything from your records. A fault, or an idea that is ready, goes in an issue.
