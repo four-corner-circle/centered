@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.49.0",
+      "version": "0.50.0",
       "description": "Sets up a person's own private instance of Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try Centered, when the person says they have just installed, cloned, copied or downloaded Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after the repository has been moved, renamed, pushed somewhere new or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:a75812524b3f4e15bcba53472da14707256506a92548613fc991a687a4f2a468"
+      "digest": "sha256:6927df2d372704f5cc211b4d2827e3ae44c3547433686f7c20f901c1b7518414"
     },
     {
       "name": "circle",
@@ -320,10 +320,10 @@
     {
       "name": "people",
       "type": "core",
-      "version": "1.8.1",
+      "version": "1.9.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:e678492b7efb9ad37dce6112d10c69022568c6a3274093bae7fa26522703b731",
+      "digest": "sha256:50f576edecdf57c12ecfd25f99756e66be6b39914d6ae814e9550a2a2b44b150",
       "taken_in": [
         "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
       ]
@@ -331,13 +331,13 @@
     {
       "name": "people-details",
       "type": "interest",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Keeps what the person knows about people beyond who they are to them - how to reach them (email addresses, phone numbers, postal addresses), their profiles and pages online, and the other names they have gone by - in an interest of its own, one line for each fact, apart from the people records. Use with the people skill whenever any of these comes up, when the person asks how to reach someone or whether someone is on a site, and when contacts are brought in from somewhere else.",
       "enhances": [
         "people"
       ],
       "path": "skills/people-details",
-      "digest": "sha256:238782e7213a8e41194f919e25b35af55c07eb8943cb6e5ed82367d27b75b3e1",
+      "digest": "sha256:d2d09809796ec85a2e514065c7ab825eab6ced36357cb56b7b2d22d8c133aa95",
       "taken_in": [
         "sha256:c1b1877c5e1b081dcd2e3e4f864768130ba2cd1fbb55a6ecceb1ada141c9fe8f"
       ]
@@ -345,10 +345,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "2.7.2",
+      "version": "2.8.0",
       "description": "How Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:cde8bc9d3e3778e710bcc3b56d6ace8ddec0f200544a107a146bf7bb65b9b9a5"
+      "digest": "sha256:f4bbe89f84386d1809e104fec168fdf67a364f9931383502ac46645398208963"
     },
     {
       "name": "plans",
@@ -510,10 +510,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.36.0",
+      "version": "0.37.0",
       "description": "Checks that a person's Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup and the person has not turned checkups off, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:59d9ced05da6e4258d7b8fc17a6140b92f0f0bce417d4652f57b06035fd3ea5b"
+      "digest": "sha256:7a3c7216b7b1eb069f46e85b456119435adc29cf1224df4ed469400811f0986d"
     },
     {
       "name": "tabletop-rpgs",

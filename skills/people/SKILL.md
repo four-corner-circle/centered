@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.8.1"
+  version: "1.9.0"
   centered-type: core
 ---
 
@@ -55,7 +55,9 @@ grep -rl "sister" records/personhood/people/
 - One match: update that record.
 - Several matches: choose from the context of what was said. If the context
   does not settle it, ask.
-- No match: create a record.
+- No match: look in `records/interests/people-details/other-names.jsonl`,
+  where there is one, since a name kept for finding old mentions is there.
+  Still no match: create a record.
 
 ## The record
 
@@ -237,7 +239,8 @@ height: 5 ft 10 in
 - **Setup makes it**, when the person gave a name: its `name` is
   `full_name` from `settings.md`, or `called` when that is all they
   gave, and the settings page wins. When that name changes, by asking or
-  by hand on that page, bring the record in step, its heading too. With
+  by hand on that page, bring the record in step, its heading too, and
+  its id where they have left the old name behind (see Gotchas). With
   no name given, it is made when the first lasting fact about them
   comes up, or something needs to link to them: the id is `me`, and
   `name` is left out until there is one.
@@ -429,7 +432,8 @@ touch, not the address to use.
 - **A name someone has left behind**, for example after a transition, is
   not an `also_called`. Leave it out unless the person asks to keep it for
   finding old mentions; then it is an other name in `people-details`. It
-  goes from the id too, as "Ids and links" in `plain-text-records` says.
+  goes from the id and the rest of the records too, as "Ids and links" in
+  `plain-text-records` says.
 - **Someone who has died** keeps their record. Add `died` with the date if
   the person gives it, and record it gently. Their ties stay as they are.
 - **Role words shift.** "My boss" last year may be a different person this

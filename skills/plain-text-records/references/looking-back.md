@@ -98,6 +98,11 @@ reachable from here. Do not present a cut-off history as the whole story.
 
 ## Answering
 
+The history keeps the names that people have left behind. Look by them,
+and say the name they have now, also of the time before it. A name there
+that is on no record now may be one: the command above that shows a
+file's earlier name says whose it was.
+
 Answer what was asked in a sentence or two, in the person's terms: "You
 noted moving the fern to the bathroom on 11 November. Before that it was
 by the bedroom window." Leave out commit ids, commands and times of day

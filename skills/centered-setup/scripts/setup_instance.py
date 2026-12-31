@@ -271,6 +271,8 @@ or in the folder itself.
         Set one of the person's choices in settings.md, leaving every other
         word of the page as it is: "set nudges light", "set checkup_on
         example-desktop-app, example-phone-app". No VALUE empties it.
+        A new name of theirs goes on their own record in people too, and
+        the name Centered gave git here follows it.
         "set time_zone Europe/London" refuses a name that is not a time zone,
         and changes nothing. "set updates"
         is refused: updates come with Centered itself. Makes no commit.
@@ -1274,35 +1276,73 @@ def write_setting(root: Path, key: str, value: str) -> bool:
     return changed != text
 
 
+# A record is the person's own where "myself" is what it says they are to them, alone or in a list, on its line or
+# below it. "The one I can be myself around" is a friend.
+MYSELF = re.compile(r"""(?m)^to_me:(?:(?:.*[\[,])?|[ \t]*\n(?:[ \t]*-.*\n)*?[ \t]*-)"""
+                    r"""[ \t]*["']?myself["']?[ \t]*(?:[\],#].*)?$""")
+# The name at the top of a record, in quotation marks or without, and a comment behind it.
+NAMED = re.compile(r"""(?m)^name:[ \t]*(?:"((?:[^"\\]|\\.)*)"|'((?:[^']|'')*)'|(.*?))([ \t]+#.*)?[ \t]*$""")
+
+
+def their_name(root: Path) -> str:
+    """The name their own record has: their full name on the settings page, or
+    what they are called. One typed on a website, where nothing checks the
+    page, may stand there in quotation marks."""
+    settings = read_settings(root)
+    said = (re.sub(r"""\A(["'`])((?:(?!\1).)*)\1\Z""", r"\2", settings.get(key, "")) for key in ("full_name", "called"))
+    return next(filter(None, map(one_line, said)), "")
+
+
+def own_records(root: Path) -> list[tuple[Path, str]]:
+    """Each record in people that says it is the person's own, with the top of it."""
+    folder = root / "records" / "personhood" / "people"
+    tops = [(path, keeping().read_page(path).partition("\n---\n")[0])
+            for path in (sorted(folder.glob("*.md")) if folder.is_dir() else [])]
+    return [(path, top) for path, top in tops if top.startswith("---\n") and MYSELF.search(top)]
+
+
+def name_on(top: str) -> tuple[str, str]:
+    """The name at the top of a record, and the comment behind it."""
+    found = NAMED.search(top)
+    double, single, bare, comment = found.groups(default="") if found else ("",) * 4
+    return re.sub(r"\\(.)", r"\1", double) or single.replace("''", "'") or bare, comment
+
+
+def has_name(top: str, name: str) -> bool:
+    """Whether a record has this name, or none where the name is empty."""
+    said, comment = name_on(top)
+    # In a name such as "Unit #4" the end only looks like a comment.
+    return name == said or bool(name and re.fullmatch(re.escape(name) + r"(?:[ \t]+#.*)?", said + comment))
+
+
 def own_record(root: Path) -> str | None:
     """The person's own record in people, kept in step with the names in
-    settings.md, which win: made once they have given a name, and its name
-    changed when theirs is. Returns the path written, if any."""
-    settings = read_settings(root)
-    name = str(settings.get("full_name") or settings.get("called") or "").strip()
-    folder = root / "records" / "personhood" / "people"
-    for path in sorted(folder.glob("*.md")) if folder.is_dir() else []:
+    settings.md, which win: made once they have given a name, its name
+    changed when theirs is, and taken off when the page has none any more.
+    Where more than one record says it is theirs, this cannot tell which to
+    change, and changes none: the checkup says so. Returns the path written,
+    if any."""
+    name, own, folder = their_name(root), own_records(root), root / "records" / "personhood" / "people"
+    if len(own) > 1 or any(has_name(top, name) for _, top in own):
+        return None
+    if own:
+        path = own[0][0]
         try:
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
-            # An older program saved it, in letters of its own. It is left as it is, whoever it is about.
-            if re.search(r"(?m)^to_me:.*\bmyself\b", keeping().read_page(path).partition("\n---\n")[0]):
-                return None
-            continue
-        head = text.partition("\n---\n")[0] if text.startswith("---\n") else ""
-        if re.search(r"(?m)^to_me:.*\bmyself\b", head):
-            if not name or re.search(rf"(?m)^name:[ \t]*{re.escape(name)}[ \t]*$", head):
-                return None
-            body, was = text[len(head):], re.search(r"(?m)^name:[ \t]*(.*?)[ \t]*$", head)
-            if was:
-                head = head[:was.start()] + f"name: {name}" + head[was.end():]
-                # The heading this script writes is the name as well: where it still is just that, it goes along.
-                old = re.escape(was.group(1).strip("\"'"))
-                body = re.sub(rf"\A(\n---\n+# ){old}(?=[ \t]*(?:\n|\Z))", lambda found: found.group(1) + name, body)
-            else:
-                head = head.replace("---\n", f"---\nname: {name}\n", 1)
-            path.write_text(head + body, encoding="utf-8")
-            return path.relative_to(root).as_posix()
+            return None  # an older program saved it, in letters of its own: it is left as it is
+        head = text.partition("\n---\n")[0]
+        body, was, (old, comment) = text[len(head):], NAMED.search(head), name_on(head)
+        line = f"\nname: {name}{comment}" if name else f"\n{comment.strip()}" if comment else ""
+        head = head[:was.start() - 1] + line + head[was.end():] if was else head.replace("---", f"---{line}", 1)
+        # The heading this script writes is the name as well: where it still is just that, it goes along.
+        old = re.escape(old)
+        if name:
+            body = re.sub(rf"\A(\n---\n+# ){old}(?=[ \t]*(?:\n|\Z))", lambda found: found.group(1) + name, body)
+        else:
+            body = re.sub(rf"\A(\n---\n)\n*# {old}[ \t]*(?:\n|\Z)", r"\1", body)
+        path.write_text(head + body, encoding="utf-8")
+        return path.relative_to(root).as_posix()
     if not name:
         return None
     words = [re.sub(r"[^a-z0-9]+", "", w) for w in name.lower().split()]
@@ -1496,17 +1536,21 @@ def branch_here(root: Path) -> str:
 
 
 def give_identity(root: Path, name: str) -> list[str]:
-    """Git puts a name and an address on every commit, and makes none on a
-    machine that has told it neither. There, give this repository the
-    person's name, or the system's, and no address: none is asked for, and
-    none is made up. Returns what was set."""
-    if git(root, "var", "GIT_AUTHOR_IDENT")[0] == 0:
+    """Git puts a name on every commit. Where it was told none, it is given
+    this one, and one that was given so before follows it, as
+    plain-text-records does both. Returns what was set."""
+    try:
+        return keeping().give_identity(root, name)
+    except OSError:  # there is no git here
         return []
-    made = []
-    for key, value in (("user.name", name), ("user.email", "")):
-        if git(root, "config", "--get", key)[0] != 0 and git(root, "config", "--local", key, value)[0] == 0:
-            made.append(key)
-    return made
+
+
+def sign_as_now(root: Path) -> None:
+    """Their name changed on the settings page: the one Centered gave git here
+    goes along. A repository that holds the instance's folder deeper down, put
+    there by hand, has settings of its own, and they stay as they are."""
+    if (root.parent / ".git").exists():
+        give_identity(root, keeping().name_for_git(root))
 
 
 def names_line(names: dict) -> str:
@@ -2239,6 +2283,7 @@ def main() -> int:
         as_found = (root / "settings.md").read_bytes()
         checked = check_settings(root)
         if {"full_name", "called"} & set(checked["changed"]):
+            sign_as_now(root)
             record = own_record(root)
             if record:
                 checked["record"] = record
@@ -2270,7 +2315,10 @@ def main() -> int:
                 return 2
             value = zone
         changed = write_setting(root, args.setting[0], value)
-        record = own_record(root) if args.setting[0] in ("full_name", "called") else None
+        record = None
+        if args.setting[0] in ("full_name", "called"):
+            sign_as_now(root)
+            record = own_record(root)
         print(json.dumps({"wrote": (["settings.md"] if changed else []) + ([record] if record else []),
                           "removed": []}, indent=2))
         return 0

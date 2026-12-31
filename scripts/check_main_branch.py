@@ -132,6 +132,9 @@ itself is joined to a repository that was begun with a page or two, and
 to no repository that holds more. An address that only looks like one on
 GitHub is not taken for one. On a machine where git has been told no
 name, a place that comes to the instance later is given the person's too.
+A name given so follows the settings page, in each place once it has the
+page that changed. One the person gave git themselves is never changed,
+however they gave it, and before Centered came there or after.
 
 Setup's look at where an instance is kept takes an address for GitHub's by its
 host alone, with or without a port, and never by a path that only has
@@ -162,9 +165,12 @@ last committed: a privacy line changed by hand is put back, a second one
 written below it as well, a value that cannot be understood is put back
 to the one last committed and not to the usual one, and what was changed
 is named. A name changed there is put on the person's own record in people
-too. The same is done by itself before a commit that changes the
-page goes in, in a second working folder of the instance's repository as in
-the first.
+too, and one taken off it goes from that record. The same is done by itself
+before a commit that changes the page goes in, in a second working folder of
+the instance's repository as in the first. A name changed on the website the
+instance is kept on, where nothing checks the page, is found by the checkup,
+and what its page says to do puts it on that record. A friend the person can
+be themself around is never taken for them.
 
 None of the three scripts takes a repository for an instance because it has a
 manifest.json of its own at the top, as a browser extension has: that
@@ -2838,6 +2844,11 @@ def beside_other_things(world: World) -> None:
     expect(unsaved == [moss] and not world.off_main(inner),
            f"an instance's folder that is not at the top of its repository: the checkup takes the project's files or "
            f"branches for the instance's: {unsaved} {world.off_main(inner)}")
+    settings = (outer / ".git" / "config").read_text(encoding="utf-8")
+    world.run(SETUP, inner, "set", "full_name", "Sam", "Hale")
+    expect((outer / ".git" / "config").read_text(encoding="utf-8") == settings,
+           "an instance's folder that is not at the top of its repository: their new name changed that repository's own "
+           "git settings")
 
 
 def left_out(world: World) -> None:
@@ -3635,6 +3646,133 @@ def no_name_for_git(base: Path) -> None:
            f"a commit that cannot be made: setup does not say so, or sent something: {said.get('commit_problem')}")
 
 
+def a_name_left_behind(base: Path) -> None:
+    """Their name changes on the settings page, on a machine that has told git
+    none. The one Centered gave git follows, in each place once it has the
+    new page. One the person gave git themselves stays, however they gave it,
+    and whenever."""
+    world, told = World(base, told=False), World(base)
+    kept = world.kept("github", "left-behind")
+    first = world.place("left-behind", kept)
+    code, _, err = world.run(SETUP, first, "start", *BESIDE)
+    if code != 0:
+        raise RuntimeError(f"left-behind: a made-up instance could not be set up: {err[:160]}")
+    noted = "centered.gavename"  # an earlier version gave git the same, and noted nothing
+
+    def name(place: Path) -> str:
+        return world.git(place, "config", "--local", "--get", "user.name", ok=False)
+
+    # What git was told in a place before Centered came there, what became of it later, and the name it has in the end.
+    places = []
+    for at, (how, by, before, after, then) in enumerate((
+            ("Centered gave it", world, {}, {}, "Sam Hale"),
+            ("an earlier version gave it", world, {}, {noted: None}, "Sam Hale"),
+            ("told for the whole computer", told, {}, {}, ""),
+            ("told here, with an address", world, {"user.name": "Alex Kim", "user.email": "alex.kim@example.org"}, {},
+             "Alex Kim"),
+            ("told here the name on the page, and no address", world, {"user.name": "Rowan E. Hale"}, {},
+             "Rowan E. Hale"),
+            ("the same, met by an earlier version", world, {"user.name": "Rowan E. Hale"}, {noted: None},
+             "Rowan E. Hale"),
+            ("told here another, over the one Centered gave", world, {}, {"user.name": "Alex Kim"}, "Alex Kim"),
+            ("the same, over an earlier version's", world, {}, {"user.name": "Alex Kim", noted: None}, "Alex Kim"))):
+        place = world.place(f"left-behind-{at}", kept)
+        for key, value in before.items():
+            world.git(place, "config", "--local", key, value)
+        by.sync(place, "pull")
+        by.save(place, f"fern-{at}", "Fern")
+        for key, value in after.items():
+            world.git(place, "config", "--local", *((key, value) if value else ("--unset", key)), ok=bool(value))
+        places.append((how, by, place, then))
+
+    # In the first place an earlier version set the instance up. Beside it, on the same clone, a conversation is still
+    # open in a working folder of its own, which has the older page.
+    world.git(first, "config", "--local", "--unset", noted, ok=False)
+    world.git(first.parent, "worktree", "add", "-q", "-b", "session/open", str(base / "left-behind-open"))
+    for key, value in (("full_name", "Sam Hale"), ("called", "Sam")):
+        world.run(SETUP, first, "set", key, *value.split())
+    world.git(first, "commit", "-q", "-am",
+              "instance: call them Sam\n\nSkill: centered-setup\n\nSam Hale, assisted by EF")
+    world.sync(first, "push")
+    still_open = base / "left-behind-open" / C
+    world.save(still_open, "moss", "Moss")
+    world.sync(still_open, "push")
+    signed = [world.git(place, "log", "-1", "--format=%an, %cn") for place in (first, still_open)]
+    expect(signed == ["Sam Hale, Sam Hale"] * 2,
+           f"their name changed where Centered had given git the old one: the change itself, and then one brought "
+           f"together in another working folder, are signed {signed}")
+    for how, by, place, then in places:
+        by.sync(place, "pull")
+        expect(name(place) == then, f"their name changed, and in another place git's own was so: {how}. Once that "
+                                    f"place has the new page it is {name(place)!r}, not {then!r}")
+
+    # Both name lines emptied by hand: they want none for now, and the old one is on their own record no more.
+    page = first / "settings.md"
+    page.write_text(re.sub(r"(?m)^(full_name|called):.*$", r"\1:", page.read_text(encoding="utf-8")), encoding="utf-8")
+    _, said, _ = world.run(SETUP, first, "settings")
+    mine = (first / "records" / "personhood" / "people" / "rowan-hale.md").read_text(encoding="utf-8")
+    expect("record" in said and "to_me: [myself]" in mine and not re.search(r"Sam|Rowan|name:|#", mine)
+           and name(first) == "Centered",
+           f"both name lines emptied by hand: the name is still on their own record, or in git here: {mine!r}, "
+           f"{name(first)!r}")
+
+    # A new one is on the page later, from elsewhere. The checkup says that their own record has not got it, and not
+    # that this record has lost its name: that would have the old one put back.
+    page.write_text(re.sub(r"(?m)^called:.*$", "called: Alex", page.read_text(encoding="utf-8")), encoding="utf-8")
+    kinds = {fault["check"] for fault in world.run(CHECKUP, first)[1].get("faults", [])} - {"uncommitted"}
+    expect(kinds == {"no-own-record"}, f"a name given after both lines were emptied: the checkup finds {sorted(kinds)}")
+
+
+def changed_on_the_website(world: World) -> None:
+    """Their name changed on the website their instance is kept on, where
+    nothing of Centered's checks the page: the checkup notices that their
+    own record has another, and what its page says to do puts it right. No
+    word behind the name is lost, and nobody else is taken for them."""
+    kept, one = a_copy(world, "on-the-website")
+    people = one / "records" / "personhood" / "people"
+    mine, friend, another = people / "rowan-hale.md", people / "dee-walsh.md", people / "r-h-vale.md"
+    dee = "---\nname: Dee Walsh\nto_me: [friend, the one I can be myself around]\n---\n\n# Dee Walsh\n"
+    vale = "---\nname: R. H. Vale\nto_me:\n  - myself\n---\n\n# R. H. Vale\n"
+    friend.write_text(dee, encoding="utf-8")
+    mine.write_text(mine.read_text(encoding="utf-8").replace("\nname: Rowan E. Hale\n", "\nname: Rowan E. Hale  # for Eve\n"),
+                    encoding="utf-8")
+    world.git(one, "add", "-A")
+    world.git(one, "commit", "-q", "-m", f"people: Dee, next door\n\nSkill: people\n\n{NAMES}")
+    world.sync(one, "push")
+
+    def noticed() -> list[str]:
+        return [fault["problem"] for fault in world.run(CHECKUP, one)[1].get("faults", [])
+                if fault["check"] == "no-own-record"]
+
+    before = noticed()
+    there = world.place("on-the-website-itself", kept)
+    page = there / "settings.md"
+    page.write_text(re.sub(r"(?m)^full_name:.*$", "full_name: Sam Hale", page.read_text(encoding="utf-8")),
+                    encoding="utf-8")
+    world.git(there, "commit", "-q", "-am", "Update settings.md")
+    world.git(there, "push", "-q", "origin", "HEAD:main")
+    world.sync(one, "pull")
+    first = noticed()
+    row = re.search(r"(?m)^\| `no-own-record` .*$", (CHECKUP.parents[1] / "SKILL.md").read_text(encoding="utf-8"))
+    remedy = re.search(r"`setup_instance\.py ([^`]+)`", row.group(0) if row else "")
+    world.run(SETUP, one, *shlex.split(remedy.group(1).replace("<as on the page>", "Sam Hale") if remedy else "look"))
+    held = mine.read_text(encoding="utf-8")
+    expect(not before and len(first) == 1 and "\nname: Sam Hale  # for Eve\n" in held and "\n# Sam Hale\n" in held
+           and not noticed(),
+           f"their name changed on the website: the checkup did not notice, or did before there was anything, or its "
+           f"remedy did not mend it: {before}, {first}, {held[:80]!r}, {noticed()}")
+    expect(friend.read_text(encoding="utf-8") == dee,
+           f"a friend they can be themself around got their new name: {friend.read_text(encoding='utf-8')[:60]!r}")
+
+    # A second record says that it is theirs. Which of the two to change cannot be told, so neither is, and the checkup
+    # goes on saying so.
+    another.write_text(vale, encoding="utf-8")
+    world.run(SETUP, one, "set", "full_name", "Alex", "Hale")
+    expect(another.read_text(encoding="utf-8") == vale and mine.read_text(encoding="utf-8") == held and noticed(),
+           f"two records say they are the person's own: one of them was changed, or the checkup says nothing: "
+           f"{another.read_text(encoding='utf-8')[:40]!r}, {mine.read_text(encoding='utf-8')[:40]!r}")
+
+
 def sync_script():
     """The script that keeps an instance in step, loaded for what its own functions answer."""
     spec = importlib.util.spec_from_file_location("centered_sync_instance", SYNC)
@@ -3795,6 +3933,8 @@ def main() -> int:
             settings_by_hand(world)
             word_from_before(world)
             no_name_for_git(base)
+            a_name_left_behind(base)
+            changed_on_the_website(world)
         except (OSError, RuntimeError, LookupError, subprocess.SubprocessError) as error:
             faults.append(f"a made-up instance could not be built or used: {type(error).__name__}: {error}")
     for text in faults:

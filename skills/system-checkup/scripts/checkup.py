@@ -158,6 +158,22 @@ def kept_at(copy: Path) -> str | None:
         return "origin" if "origin" in remotes else next(iter(remotes), None)
 
 
+def their_own(copy: Path) -> tuple[str, dict[Path, bool]]:
+    """The name on the settings page, and each record that says it is the
+    person's own, with whether it has that name: as the setup script tells
+    them, which is what puts them right. Nothing where it cannot be read."""
+    try:
+        setup = beside("centered-setup", "setup_instance")
+        page, whole = setup.their_name(copy), setup.read_settings(copy).get("full_name")
+        # Where the page has only what they are called, the record may have more of their name than that.
+        theirs = {path: setup.has_name(top, page) or not whole and f" {page} " in f" {setup.name_on(top)[0]} "
+                  for path, top in setup.own_records(copy)}
+        # A page that is not readable as text is put right first.
+        return page if setup.keeping().is_text((copy / "settings.md").read_bytes()) else "", theirs
+    except Exception:
+        return "", {}
+
+
 # The line setup writes on the settings page of every instance, and nothing else would.
 PRIVACY_LINE = re.compile(rb"(?m)^privacy:[ \t]*(?:local|checked|attested)[ \t]*\r?$")
 
@@ -377,11 +393,10 @@ def main() -> int:
     if (copy / "records" / "personhood" / "about-me.md").is_file():
         fault("about-me", "records/personhood/about-me.md", "facts about the person belong on their own record in people")
 
-    names = re.findall(r"(?m)^(full_name|called):[ \t]*(\S.*)$", settings)
-    people_folder = copy / "records" / "personhood" / "people"
-    if names and not any(re.search(r"(?m)^to_me:.*\bmyself\b", p.read_text(encoding="utf-8", errors="replace").partition("\n---\n")[0])
-                         for p in (people_folder.glob("*.md") if people_folder.is_dir() else [])):
-        fault("no-own-record", "records/personhood/people/", "the person gave a name and has no record of their own")
+    their_name, theirs = their_own(copy)
+    if their_name and not any(theirs.values()):
+        fault("no-own-record", "records/personhood/people/", "the person gave a name and has no record of their own"
+              + (" by that name" if theirs else "") + (f", but {len(theirs)} others" if len(theirs) > 1 else ""))
 
     records = copy / "records"
     tables: dict[Path, dict[str, list[Path]]] = {}
@@ -432,11 +447,11 @@ def main() -> int:
             name = plain(fields.get("name", ""))
             if name:
                 tables.setdefault(path.parent, {}).setdefault(name.lower(), []).append(shown)
-            elif not (path.name == "about.md" and path.parent.parent == records / "interests") \
-                    and (names or "myself" not in fields.get("to_me", "")):
+            elif not (path.name == "about.md" and path.parent.parent == records / "interests") and path not in theirs:
                 # The page about an interest needs no name, since its folder has it: most interest skills start
                 # that page with nothing on it but which skill keeps the folder. Nor does the person's own record,
-                # while the settings page has none for them.
+                # while the settings page has none for them. Where that page has one, no-own-record says so: the
+                # name this record had before may be one they have left behind, and is not to be put back.
                 fault("no-name", shown, "the record has no name")
             for number, line in enumerate(head.splitlines(), start=2):
                 match = re.match(r"^\s*(?:-\s+)?state:\s*(.*)$", line)
