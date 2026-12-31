@@ -3,7 +3,7 @@ name: board-games
 description: "An interest template that keeps the person's board games, card games and tabletop games as one interest or several, such as card games and war games: the games they have or want, and what happens with them, a game night, a first play, a game lent or traded. Use whenever they mention a board game, card game or tabletop game, a game night, who won, or lending one out, or ask what they have, what they played lately, who has one of theirs, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -20,11 +20,11 @@ up: the first time they mention it, start its folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: board-games`, so that whoever reads the records next
-knows this skill keeps it. The rest is that interest in the person's
-words, and how deep they go with it (`depth`), only ever in their own
-words. Both are written only when they say them, and changed only when
-they say something new. Nothing is made up to fill it.
+only `template: board-games`, in its frontmatter, so that whoever reads
+the records next knows this skill keeps it. The rest is that interest in
+the person's words, and how deep they go with it (`depth`), only ever in
+their own words. Both are written only when they say them, and changed
+only when they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -39,7 +39,7 @@ and is not counted among what they have.
 | Field | What goes in it |
 |---|---|
 | `name` | What the person calls it. |
-| `got`, `until` | When it came into the collection, and when it left, if it did. |
+| `got`, `until` | When it came into the collection, or `true` when they have it and gave no day, and when it left, if it did. |
 | `wanted` | `true` for a game they would like and do not have yet. |
 | `players` | How many it suits, as they say it: "2 to 4", "best with 3". |
 | `lent_to` | A link to the person who has it now, while it is lent out. |
@@ -55,16 +55,24 @@ in: a game night, a first play, a game
 lent, back, given or traded.
 
 ```json
-{"at": "2026-12-15", "what": "game night, won for the first time", "about": ["interests/board-games/games/harbour-lights"], "with": ["personhood/people/sam-pereira"], "where": "at Sam's"}
+{"at": "2026-12-15", "what": "game night, won for the first time", "about": ["interests/board-games/games/harbour-lights"], "with": ["personhood/people/sam-pereira"], "where": "at Sam's", "corners": ["recover"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. Who won
 is kept only when they say it, in their words. No scores are worked out
-or compared, and no tally of wins is kept or offered.
+or compared, and no tally of wins is kept or offered, unless they ask
+for one.
 
-When a game is lent, set `lent_to` on its page and keep a line. When it
-comes back, take `lent_to` off and keep a line. "Who has my copy of…?"
-is read from `lent_to`.
+When a game is lent, set `lent_to` on its page, keep a line, and follow
+`open-threads` for getting it back. When it comes back, take `lent_to`
+off, keep a line and close the thread. "Who has my copy of…?" is read
+from `lent_to`.
+
+## What it leaves out
+
+This skill starts small on purpose. It leaves out the printed rules of a
+game, who made it, and score sheets. For one of these, keep what they
+said and follow `skill-finder`.
 
 ## The people and places in it
 
@@ -83,8 +91,8 @@ What happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -98,8 +106,10 @@ either way.
 - **Splitting.** When they say one is really two ("my card games are
   really their own thing"), start a folder for each, move the pages and
   log lines that belong there, and fix every link to them, in one
-  commit. What they gave no side for stays where it is. Nothing else is
-  renamed.
+  commit. Copy a page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that

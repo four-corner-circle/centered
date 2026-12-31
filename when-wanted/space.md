@@ -3,7 +3,7 @@ name: space
 description: "An interest template that keeps the person's stargazing and space watching as one interest or several, such as stargazing and rocket launches: what they have seen, the kit they use, and what happens, a night out with a telescope, a launch watched, a meteor shower. Use whenever they mention stargazing, a planet, the moon, a comet, a meteor, a telescope, a rocket launch or space news they care about, or ask what they have seen or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -20,11 +20,11 @@ first time they mention it, start its folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: space`, so that whoever reads the records next knows
-this skill keeps it. The rest is that interest in the person's words,
-and how deep they go with it (`depth`), only ever in their own words.
-Both are written only when they say them, and changed only when they say
-something new. Nothing is made up to fill it.
+only `template: space`, in its frontmatter, so that whoever reads the
+records next knows this skill keeps it. The rest is that interest in the
+person's words, and how deep they go with it (`depth`), only ever in
+their own words. Both are written only when they say them, and changed
+only when they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -41,7 +41,7 @@ a page with only its name, and is not counted among what they have.
 | `name` | What the person calls it: Jupiter, the Orion Nebula, "the little refractor". |
 | `kind` | `object` for something in the sky, `kit` for a telescope or binoculars, `mission` for a launch or spacecraft they follow. |
 | `first_seen` | When they first saw it themselves, if they say. |
-| `got` | For kit: when it came to them, and `until` when it left, if it did. |
+| `got` | For kit: when it came to them, or `true` when they have it and gave no day, and `until` when it left, if it did. |
 | `wanted` | `true` for something they would like to see or have. |
 
 Leave out any field they gave nothing for. The body holds the rest, only
@@ -55,13 +55,14 @@ One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
 in.
 
 ```json
-{"at": "2026-12-14", "what": "saw the rings for the first time", "about": ["interests/space/sky/saturn", "interests/space/sky/little-refractor"], "where": "back garden", "how": "telescope"}
-{"at": "2026-12-13", "what": "watched the meteor shower, counted a few", "with": ["personhood/people/deirdre-walsh"]}
+{"at": "2026-12-14", "what": "saw the rings for the first time", "about": ["interests/space/sky/saturn", "interests/space/sky/little-refractor"], "where": "back garden", "how": "telescope", "corners": ["recover"]}
+{"at": "2026-12-13", "what": "watched the meteor shower, counted a few", "with": ["personhood/people/deirdre-walsh"], "corners": ["recover"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. `what` is
-in their words. A field that is not in the table above is kept on a line
-only when they said it.
+in their words. A line also has the keys that `plain-text-records` gives
+it, such as `corners`. Any other field that is not in the table above is
+kept only when they said it.
 
 `how` says how it was seen, as they say it: eyes, binoculars, a
 telescope. When something is up, or a launch is due, is looked up only
@@ -71,10 +72,11 @@ Nothing is counted unless they count it.
 ## What it leaves out
 
 This skill starts small on purpose. It leaves out sky charts, positions
-and exposure settings for photographs. A further small skill can add an
-observing log in more detail for someone who wants one. No streaks,
+and exposure settings for photographs. A small skill of their own can
+add an observing log in more detail, when they want one. No streaks,
 scores, targets, totals or comparisons are kept or offered unless the
-person asks for one.
+person asks for one. For what is left out, keep what they said, then
+follow `skill-finder`.
 
 ## The people and places in it
 
@@ -93,8 +95,8 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -107,8 +109,11 @@ either way.
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("my coins are British
   and world"), start a folder for each, move the pages and log lines
-  that belong there, and fix every link to them, in one commit. What
-  they gave no side for stays where it is. Nothing else is renamed.
+  that belong there, and fix every link to them, in one commit. Copy a
+  page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that
@@ -122,7 +127,7 @@ either way.
 Asked about one, answer from its folder; asked about the whole of it,
 from all of its folders.
 
-- "What have I seen?": the objects with `first_seen`.
+- "What have I seen?": the objects with `first_seen`, and any other the lines in the log say they saw.
 - "When did I last get the telescope out?": the latest line that links the kit.
 - "What's coming up?": the plans about it.
 

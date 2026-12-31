@@ -3,7 +3,7 @@ name: birdwatching
 description: "An interest template that keeps the person's birdwatching as one interest or several, such as garden birds and seabirds: the birds they have seen, where and when, and what happens, a walk, a first sighting, a bird at the feeder. Use whenever they mention a bird they saw or heard, birding, a hide, a feeder or binoculars, or ask what they have seen, when they first saw a bird, or where they saw it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -20,11 +20,11 @@ up: the first time they mention it, start its folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: birdwatching`, so that whoever reads the records next
-knows this skill keeps it. The rest is that interest in the person's
-words, and how deep they go with it (`depth`), only ever in their own
-words. Both are written only when they say them, and changed only when
-they say something new. Nothing is made up to fill it.
+only `template: birdwatching`, in its frontmatter, so that whoever reads
+the records next knows this skill keeps it. The rest is that interest in
+the person's words, and how deep they go with it (`depth`), only ever in
+their own words. Both are written only when they say them, and changed
+only when they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -39,7 +39,7 @@ and is not counted among what they have.
 | Field | What goes in it |
 |---|---|
 | `name` | The bird as the person names it: robin, "the little brown one with the stripe". |
-| `first_seen` | When they first saw or heard it, if they say. This is what makes a life list, when they want one. |
+| `first_seen` | When they first saw or heard it, if they say. |
 
 Leave out any field they gave nothing for. The body holds the rest, only
 as they said it. With nothing more said, it holds nothing more. Nothing
@@ -52,27 +52,30 @@ One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
 in.
 
 ```json
-{"at": "2026-12-15", "what": "heron at the reservoir, stood still for ages", "about": ["interests/birdwatching/birds/grey-heron"], "where": "the reservoir"}
-{"at": "2026-12-16", "what": "two goldfinches at the feeder", "about": ["interests/birdwatching/birds/goldfinch"], "count": "two"}
+{"at": "2026-12-15", "what": "heron at the reservoir, stood still for ages", "about": ["interests/birdwatching/birds/grey-heron"], "where": "the reservoir", "corners": ["recover"]}
+{"at": "2026-12-16", "what": "two goldfinches at the feeder", "about": ["interests/birdwatching/birds/goldfinch"], "count": "two", "corners": ["recover"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. `what` is
-in their words. A field that is not in the table above is kept on a line
-only when they said it.
+in their words. A line also has the keys that `plain-text-records` gives
+it, such as `corners`. Any other field that is not in the table above is
+kept only when they said it.
 
 A bird is kept as they name it. If they are not sure what it was, it is
 kept that way ("maybe a wren"), never settled for them. A number seen is
 kept only when they give one (`count`, in their words). A life list is
-the pages with `first_seen`; its length is said only when they ask how
-many.
+the pages with `first_seen` and the other birds the log says they saw or
+heard; its length is said only when they ask how many.
 
 ## What it leaves out
 
 This skill starts small on purpose. It leaves out identifying a bird
 from a photo or a call (the assistant's own tools do that when asked),
-and sending records to a survey. A further small skill can add counts
-for a garden or a regular walk. No streaks, scores, targets, totals or
-comparisons are kept or offered unless the person asks for one.
+and sending records to a survey. A small skill of their own can add
+counts for a garden or a regular walk. No streaks, scores, targets,
+totals or comparisons are kept or offered unless the person asks for
+one. For what is left out, keep what they said, then follow
+`skill-finder`.
 
 ## The people and places in it
 
@@ -91,8 +94,8 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -105,8 +108,11 @@ either way.
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("my coins are British
   and world"), start a folder for each, move the pages and log lines
-  that belong there, and fix every link to them, in one commit. What
-  they gave no side for stays where it is. Nothing else is renamed.
+  that belong there, and fix every link to them, in one commit. Copy a
+  page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that

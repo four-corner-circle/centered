@@ -3,7 +3,7 @@ name: tabletop-rpgs
 description: "An interest template that keeps the person's tabletop role-playing games as one interest or several, such as thursday game and solo game: their campaigns and characters, the sessions played or run, and who plays. Use whenever they mention a role-playing game, a campaign, a session, their character, running a game as the game master, or a game night with dice and characters, or ask what happened last session, who plays in a campaign, or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -21,11 +21,12 @@ folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: tabletop-rpgs`, so that whoever reads the records next
-knows this skill keeps it. The rest is that interest in the person's
-words, and how deep they go with it (`depth`), only ever in their own
-words. Both are written only when they say them, and changed only when
-they say something new. Nothing is made up to fill it.
+only `template: tabletop-rpgs`, in its frontmatter, so that whoever
+reads the records next knows this skill keeps it. The rest is that
+interest in the person's words, and how deep they go with it (`depth`),
+only ever in their own words. Both are written only when they say them,
+and changed only when they say something new. Nothing is made up to fill
+it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -44,7 +45,7 @@ with only its name, and is not counted among what they have.
 | `role` | `player`, `game master`, or their own words. |
 | `character` | Their character's name, and the rest in the body, in their words. |
 | `players` | Links to the people who play, by `people`. |
-| `state` | `started`, `paused` or `done`, and `retired` for one they say they are not going back to. |
+| `state` | `open`, `started`, `waiting`, `paused` or `done`, and `retired` for one they say they are not going back to. |
 
 Leave out any field they gave nothing for. The body holds the rest, only
 as they said it. With nothing more said, it holds nothing more. Nothing
@@ -57,13 +58,14 @@ One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
 in.
 
 ```json
-{"at": "2026-12-11", "what": "session 12: the party finally reached the sunken library", "about": ["interests/tabletop-rpgs/campaigns/salt-marsh"], "with": ["personhood/people/maya-okafor", "personhood/people/tomas-hale"]}
-{"at": "2026-12-18", "what": "ran a one-shot for the first time", "about": ["interests/tabletop-rpgs/campaigns/first-one-shot"]}
+{"at": "2026-12-11", "what": "session 12: the party finally reached the sunken library", "about": ["interests/tabletop-rpgs/campaigns/salt-marsh"], "with": ["personhood/people/maya-okafor", "personhood/people/tomas-hale"], "corners": ["recover"]}
+{"at": "2026-12-18", "what": "ran a one-shot for the first time", "about": ["interests/tabletop-rpgs/campaigns/first-one-shot"], "corners": ["craft"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. `what` is
-in their words. A field that is not in the table above is kept on a line
-only when they said it.
+in their words. A line also has the keys that `plain-text-records` gives
+it, such as `corners`. Any other field that is not in the table above is
+kept only when they said it.
 
 Session notes are theirs: kept in their words, never tidied into a
 summary unless they ask. What happens to a character, however dark the
@@ -74,10 +76,11 @@ A roll is made by `dice`. If `dice` is not here, follow `skill-finder`.
 ## What it leaves out
 
 This skill starts small on purpose. It leaves out character sheets with
-every number, rules and dice rolling. A further small skill can add
+every number, rules and dice rolling. A small skill of their own can add
 notes for a game master: places, people and secrets in the world. No
 streaks, scores, targets, totals or comparisons are kept or offered
-unless the person asks for one.
+unless the person asks for one. For what is left out, keep what they
+said, then follow `skill-finder`.
 
 ## The people and places in it
 
@@ -96,8 +99,8 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -110,8 +113,11 @@ either way.
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("my coins are British
   and world"), start a folder for each, move the pages and log lines
-  that belong there, and fix every link to them, in one commit. What
-  they gave no side for stays where it is. Nothing else is renamed.
+  that belong there, and fix every link to them, in one commit. Copy a
+  page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that

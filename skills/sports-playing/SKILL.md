@@ -3,7 +3,7 @@ name: sports-playing
 description: Adds sport the person plays themself to the sports skill - one line for each time they played, trained or raced, with how it went in their words, and a page for a team or club they play for - so they can look back and answer "when did I last play?" or "what's my best round?". Use this skill whenever the person mentions playing, training for or competing in a sport themself ("five-a-side tonight, lost 3-2", "eighteen holes this morning, shot 92", "first parkrun, 31 minutes", "back at training on Tuesday was hard"), says something was a best, joins or leaves a team or a club, or asks when they last played, how it went or what their best is. It sets no targets, counts nothing at them, and never mentions that they have not played.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   centered-type: interest
   centered-enhances: sports
 ---
@@ -26,7 +26,7 @@ In `records/interests/sports/log/YYYY-MM.jsonl`, beside the games they
 watched:
 
 ```json
-{"at": "2026-12-10", "what": "played", "sport": "five-a-side", "kind": "match", "for": "interests/sports/teams/thursday-five-a-side", "result": "lost 3-2", "felt": "legs gone by half time", "with": ["personhood/people/maya-okafor"]}
+{"at": "2026-12-10", "what": "played", "sport": "five-a-side", "kind": "match", "for": "interests/sports/teams/thursday-five-a-side", "result": "lost 3-2", "felt": "legs gone by half time", "with": ["personhood/people/maya-okafor"], "corners": ["recover"]}
 ```
 
 | Field | Use |
@@ -94,10 +94,10 @@ there, link to it as `club` instead of writing about it twice.
 
 ## What belongs to other skills
 
-- **What a watch or an app measured**: heart rate, distance, pace,
-  calories. Those are readings, and the skills that keep health and
-  body readings have them. A time or a distance they give as the
-  result of the day is a `result` here.
+- **What a watch or an app measured as they played**: heart rate,
+  distance, pace, calories. It goes in `note`, as they said it:
+  `body-readings` and `health` leave workouts out. A time or a distance
+  they give as the result of the day is a `result` here.
 - **Getting hurt.** A knock, a strain or anything about their body is
   kept as the `health` skill describes, and spoken of as
   `gentle-pointers` says. The line here can say "came off early" in
@@ -137,6 +137,6 @@ it is not a nudge, and nothing is written for it.
   with `kind` in their word, "coached" or "reffed".
 - **A walk, a swim for the pleasure of it, the gym.** These are only
   sport here if the person speaks of them as their sport. Otherwise
-  `everyday-capture` and `health` have them.
+  `everyday-capture` places them.
 - **Music they make**, even in a marching band or a team that competes,
   is kept by `making-music`.

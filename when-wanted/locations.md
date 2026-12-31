@@ -3,7 +3,7 @@ name: locations
 description: Keeps where the person has been - each stay at a place and each trip between places, with when, how and with whom - from location exports, photos and what they say in passing. Use whenever they share a location or timeline export from an app or a device, say where they are or are going ("parking now", "heading home", "at the school"), or ask where they were, when, or how long they spent somewhere.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.1"
+  version: "0.4.0"
   centered-type: interest
 ---
 
@@ -67,13 +67,13 @@ from it, and `source` names the file.
 When the person shares a location or timeline export:
 
 1. Keep the file in `exports/` if it is JSON or JSON Lines.
-2. Add a line for every stay and every trip in it, with the times as
-   the export gives them. Match each place to one already kept, by name
-   and by where it is; add a place only when it is new. Where the export
-   gives a place only as an address or a point, name it as the person
-   would ("the school", "the high street") when the records make that
-   plain. Otherwise name it by its street or area, and ask about one or
-   two at most, in the reply.
+2. Add a line for every stay and every trip in it, with the times the
+   export gives, in the person's own time. Match each place to one
+   already kept, by name and by where it is; add a place only when it is
+   new. Where the export gives a place only as an address or a point,
+   name it as the person would ("the school", "the high street") when
+   the records make that plain. Otherwise name it by its street or area,
+   and ask about one or two at most, in the reply.
 3. An export covering times already kept: a line from an earlier export
    of the same span is replaced; a line they said is folded into the
    export's line, times from the export and their words in `note`. One
@@ -106,12 +106,19 @@ nothing is kept for that time, say so in a line, with no fuss.
 
 Ids, dates, links and commits follow the `plain-text-records` skill.
 Commit messages start with `locations:`, carry this skill's `Skill:`
-line (`Skill: locations 0.3.1`) and end with the names line.
+line (`Skill: locations 0.4.0`) and end with the names line.
+
+## What this skill leaves out on purpose
+
+How far or how fast they went, the way they took, and knowing where they
+are without an export, a photo or a word from them. If the person asks
+for one of those, keep what they said, then follow `skill-finder`.
 
 ## Gotchas
 
-- An export is often in UTC. Keep `at` and `until` with the offset the
-  export gives; when showing a time, show it in the person's time zone.
+- An export is often in UTC. Write `at` and `until` as the same moments
+  in the person's own time, with its offset, as `plain-text-records`
+  says: a line is found on the day and at the hour written in it.
 - A stay at home through the night is one stay, not one each side of
   midnight.
 - Never fill a gap between two stays with a trip the export does not

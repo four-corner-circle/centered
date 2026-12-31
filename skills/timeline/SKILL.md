@@ -3,7 +3,7 @@ name: timeline
 description: Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day ("what did I say about the 11th?"), how much time went on something ("how many hours did I put into the spare room last month?"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   centered-type: interest
 ---
 
@@ -39,6 +39,11 @@ Anything in the records with a day or a time is on the timeline. Mostly:
 A skill added later that keeps dated lines is on the timeline too, with
 no change here.
 
+What Centered keeps for itself stays off it: what was said as a nudge
+and when they were worn out, in `personhood/nudges.jsonl`, and what it
+offered to make for them, in `personhood/skill-ideas.jsonl`. The script
+below prints those lines too. Leave them out unless they ask.
+
 To gather a day, or a run of days, use the script. It reads every
 record and writes nothing:
 
@@ -49,8 +54,14 @@ python3 scripts/timeline.py day 2026-12-12 [--to 2026-12-14]
 Pass the day in, worked out on the person's time. It prints each day's
 lines and records in time order, and the birthdays and other dates of
 people they know that fall on it: `yearly` for one that comes round, and
-`once` for a day in someone's life that does not. A line written later about an earlier day carries that day
-in `day`, as `plain-text-records` says, and is found on that day.
+`once` for a day in someone's life that does not. A line written later
+about an earlier day carries that day in `day`, as `plain-text-records`
+says, and is found on that day.
+
+What the script does not print, look for yourself: the days between the
+first and the last of a plan or a named moment that runs over several, a
+step of a task with a `when` of its own, and a line whose day is only a
+month or a year.
 
 ## A day
 
@@ -116,13 +127,17 @@ time is kept with what it was for.
 - **Where the line goes**: time on a project or a task with nobody
   else is a line in the `projects` log, as `projects` says; time with
   someone is a moment in the personhood log, with `about`; a meeting
-  arranged for it is a plan, with `about`.
+  arranged for it is a plan, with `about`. Once it has happened, its
+  moment links the plan, and the project too only when the plan has no
+  end time, so that the time counts once.
 
 When the person says what they spent time on, save it right away where
 it belongs, and ask nothing when the link is plain. When it isn't, ask
 once, as a choice of the likely projects.
 
-To answer, add it up with the script:
+To answer, add it up with the script. It counts a plan by its times
+whatever its state, so take off any plan in `counted` that is not
+`done`:
 
 ```bash
 python3 scripts/timeline.py spent interests/projects/projects/redo-the-spare-room --from 2026-11-01 --to 2026-11-30

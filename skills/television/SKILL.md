@@ -3,7 +3,7 @@ name: television
 description: An interest template that keeps the television a person watches, as one interest or several such as baking shows or detective dramas, one line for each time they mention watching a show, so they can look back and answer "what was I watching?" or "where had I got to?". Use this skill whenever the person mentions a series, show or programme they watched ("two more episodes of Happy Valley", "finished the series last night", "had the cooking show on all afternoon"), says what they thought of one, or asks what they have been watching, when they watched something, or how far they said they had got. It writes down what they said, asks nothing and looks nothing up. It does not keep a list of what to watch next, episode guides, cast, ratings or recommendations.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
   centered-type: interest
 ---
 
@@ -25,11 +25,11 @@ mention it, start its folder.
 
 `about.md`, one page in a folder. A folder named for something other
 than `television` is started with an `about.md` holding only
-`template: television`, so that whoever reads the records next knows
-this skill keeps it. In any folder, `about.md` holds what that interest
-is to them and how deep they go with it (`depth`), only ever in their
-own words, written only when they say them. Nothing is made up to fill
-it.
+`template: television`, in its frontmatter, so that whoever reads the
+records next knows this skill keeps it. In any folder, `about.md` holds
+what that interest is to them and how deep they go with it (`depth`),
+only ever in their own words, written only when they say them. Nothing
+is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Each line goes in the one folder it most plainly
@@ -41,7 +41,7 @@ One line for each sitting with one show, in
 `records/interests/<folder>/log/YYYY-MM.jsonl`:
 
 ```json
-{"at": "2026-12-14", "watched": "Happy Valley", "episode": "the last two", "thought": "what an ending"}
+{"at": "2026-12-14", "watched": "Happy Valley", "episode": "the last two", "thought": "what an ending", "corners": ["recover"]}
 ```
 
 | Field | Use |
@@ -54,15 +54,15 @@ One line for each sitting with one show, in
 | `with` | Only if they said: links to the people they watched it with. |
 | `note` | Anything else they said about it that is worth keeping, in their words. |
 
-Dates, links and commits follow the `plain-text-records` skill. Commit
-messages start with the folder's name, such as `television:`, carry this
-skill's `Skill:` line and end with the names line that
+Dates, links, corners and commits follow the `plain-text-records` skill.
+Commit messages start with the folder's name, such as `television:`,
+carry this skill's `Skill:` line and end with the names line that
 `plain-text-records` describes.
 
 ```
 television: the last two of Happy Valley
 
-Skill: television 0.3.1
+Skill: television 0.3.2
 
 <their full name>, assisted by <your name>
 ```

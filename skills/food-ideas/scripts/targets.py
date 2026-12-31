@@ -76,7 +76,8 @@ def main() -> int:
         print(f"Could not read a date: {error}", file=sys.stderr)
         return 2
     age = today.year - born.year - ((today.month, today.day) < (born.month, born.day))
-    if not (14 <= age <= 110 and 100 <= args.height_cm <= 250 and 30 <= args.weight_kg <= 350):
+    # Centered is not meant for anyone under 18.
+    if not (18 <= age <= 110 and 100 <= args.height_cm <= 250 and 30 <= args.weight_kg <= 350):
         print("One of age, height or weight is outside what this equation is meant for.", file=sys.stderr)
         return 2
 

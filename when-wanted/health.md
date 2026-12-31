@@ -3,7 +3,7 @@ name: health
 description: Looks across a person's health-related records - what they eat, body readings such as HRV and weight, bowel movements, and their shopping - to answer questions that no one of those skills can answer alone. Use this skill when the person asks how two of these line up ("is my HRV different after late dinners?", "what was I eating the week my HRV dipped?"), asks for their health picture for a day, a week or a month, or mentions something about their health that no installed skill keeps, such as a symptom, a medicine or an appointment that happened. It reports what the records show without claiming a cause, and gives no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.9"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -58,8 +58,10 @@ python3 scripts/side_by_side.py --from 2026-12-01 --to 2026-12-15
 
 It prints one row for each day: how many food lines there are and the
 latest time one was eaten, the day's four food numbers if `food-numbers`
-is installed, each body reading, the Bristol type of each bowel movement,
-trips to the shops, and other health lines. `--json` gives the same as JSON, and `--help` the rest.
+is installed, each body reading, the Bristol type of each bowel
+movement, trips to the shops, and other health lines. `--json` gives the
+same as JSON, and `--help` the rest. In a chat that cannot run it, say
+so in a sentence, and lay the days side by side from the logs yourself.
 
 Then answer from that table and from the records behind it:
 
@@ -74,14 +76,15 @@ Then answer from that table and from the records behind it:
 - **No advice and no medical opinion.** Not what to eat, when to eat or
   what to stop. If they ask what to do about it, say plainly that this
   can show them the pattern and that what to make of it is theirs, or
-  their doctor's.
+  a doctor's.
 - **Keep it short.** The two sets of days with their numbers, one
   sentence on how much there is to go on, and stop: about a hundred words.
   Do not walk through how you worked it out.
 - **Ask for nothing.** Do not suggest they record more, tell you more or
   try anything.
-- **The other skills' rules still hold**: no verdicts on food, a reading
-  placed only against their own usual, nothing called over or under.
+- **The other skills' rules still hold**: no verdicts on food, no day
+  called over or under, and a reading placed only against their own
+  usual.
 
 A reading is usually taken in the morning and reflects the night before.
 When setting food beside HRV, compare a day's eating with the **next**

@@ -3,7 +3,7 @@ name: body-reading-ranges
 description: Adds a person's own usual range to the body-readings skill, worked out from their history, so that a reading can be placed against what is normal for them. Use this skill when the person asks whether a reading is high or low for them, what their usual or baseline is, how a reading has been trending or how this week compares, and, once it is installed, to say in a few words where a new HRV reading sits whenever they give one. It compares like with like, uses neutral words and gives no medical opinion.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.6"
+  version: "0.2.0"
   centered-type: interest
   centered-enhances: body-readings
 ---
@@ -34,7 +34,8 @@ like can be compared with like. For each it prints:
   `over` the usual range.
 
 `--days` changes how far back it looks, `--json` gives the same as JSON,
-and `--help` the rest.
+and `--help` the rest. In a chat that cannot run it, say so in a
+sentence, and give no range.
 
 **Nothing it works out is written to the records.** The range moves as
 readings arrive, so it is worked out fresh each time.
@@ -64,9 +65,11 @@ Rules that keep this safe:
 
 ## When to say it
 
-- **When they ask**, for any reading.
-- **For HRV, each time they give one**: add a short clause after "kept".
-  It is why they give it.
+- **When they ask**, for any reading. Of a blood pressure the script
+  reads the first number only: say that the range is for that one, and
+  that the second is not in it.
+- **For HRV, each time they give one**, once there is a usual range: add
+  a short clause after "kept". It is why they give it.
 
   > **Them:** hrv 41 this morning
   >

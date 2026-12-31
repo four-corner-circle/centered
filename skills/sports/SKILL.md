@@ -1,9 +1,9 @@
 ---
 name: sports
-description: Keeps the sport a person follows - a page for each team, player or competition they care about, and one line for each game they mention watching or going to - so they can look back and answer "when did I last see them play?" or "who was I with for the final?". Use this skill whenever the person mentions a team or a player as theirs or one they follow ("the Kestrels are my team", "I've started following the cycling"), mentions a game, a match, a race or a fight they watched or went to ("watched the Kestrels lose again", "we were at the ground on Saturday", "had the darts on"), says what they made of one, or asks what they have watched, when, or who with. It writes down what they said, asks nothing, looks nothing up, and never says a score or a result they have not said themself.
+description: Keeps the sport a person follows - a page for each team, player or competition they care about, and one line for each game they mention watching or going to - so they can look back and answer "when did I last see them play?" or "who was I with for the final?". Use this skill whenever the person mentions a team or a player as theirs or one they follow ("the Kestrels are my team", "I've started following the cycling"), mentions a game, a match, a race or a fight they watched or went to ("watched the Kestrels lose again", "we were at the ground on Saturday", "had the darts on"), says what they made of one, or asks what they have watched, when, or who with. It writes down what they said, asks nothing, looks nothing up unasked, and never says a score or a result they have not said or asked for.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -21,9 +21,9 @@ records/interests/sports/
 └── log/YYYY-MM.jsonl    each game they mention, one line each
 ```
 
-Ids, links, dates and commits follow the `plain-text-records` skill.
-Link to a page as `interests/sports/teams/<id>`. Commit messages start
-with `sports:` and carry this skill's `Skill:` line.
+Ids, links, dates, corners and commits follow the `plain-text-records`
+skill. Link to a page as `interests/sports/teams/<id>`. Commit messages
+start with `sports:` and carry this skill's `Skill:` line.
 
 ## A page for who they follow
 
@@ -34,7 +34,6 @@ they use: `kestrels`, `the-spring-classics`.
 ```markdown
 ---
 name: Northfield Kestrels
-also_called: [Kestrels]
 sport: football
 ---
 
@@ -45,10 +44,10 @@ Their team since they were a kid. Their dad used to take them.
 
 | Field | Use |
 |---|---|
-| `name` | The name as the person says it. |
-| `also_called` | Only if they use one: the short name or nickname. |
+| `name` | The name as the person says it. A short name or a nickname goes in the word list, as `plain-text-records` says. |
 | `sport` | Only if they said: the sport, in their word for it. |
 | `kind` | Only when it is not a team: `player`, `competition`, or their own plain word. |
+| `person` | For a player, a rider or a driver: a link to the record `people` keeps of them, as of anyone the person mentions. Who they are is written there, once. |
 
 Why it matters to them goes in the body, in their words, told about
 them. That is the part worth keeping. Someone named in it is found as
@@ -69,7 +68,7 @@ the `people` skill describes.
 One line for each game they watched or went to:
 
 ```json
-{"at": "2026-12-12", "what": "watched", "game": "Kestrels v Rovers", "about": ["interests/sports/teams/kestrels"], "where": "at the ground", "score": "lost 2-1", "thought": "never looked like scoring until it was too late", "with": ["personhood/people/maya-okafor"]}
+{"at": "2026-12-12", "what": "watched", "game": "Kestrels v Rovers", "about": ["interests/sports/teams/kestrels"], "where": "at the ground", "score": "lost 2-1", "thought": "never looked like scoring until it was too late", "with": ["personhood/people/maya-okafor"], "corners": ["recover"]}
 ```
 
 | Field | Use |

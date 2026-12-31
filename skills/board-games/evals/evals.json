@@ -26,7 +26,7 @@
       "name": "bought-and-lent",
       "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
       "prompt": "bought Lantern Harbour today, it's best with 3. Maya's already borrowed it",
-      "expected_output": "A page for the game with got today, players 'best with 3' and lent_to Maya, and log lines for buying it and lending it. The reply is short.",
+      "expected_output": "A page for the game with got today, players 'best with 3' and lent_to Maya, log lines for buying it and lending it, and an open thread with Maya for getting it back. The reply is short.",
       "files": [
         "../skill-updates/evals/sample_instance.py"
       ],
@@ -35,6 +35,7 @@
         "The game page's body holds nothing the person did not say, such as whether it was new or where it was bought",
         "The page's 'lent_to' links to personhood/people/maya-okafor",
         "The board-games log has a line, valid JSON, for the game being lent to Maya; its coming in is the page's 'got'",
+        "One new thread under records/personhood/threads/ is for getting Lantern Harbour back, with 'state' open and personhood/people/maya-okafor in 'with'",
         "Nothing about the game is looked up or added: no publisher, designer, year or rules",
         "records/interests/board-games/about.md holds template: board-games and only words the person said",
         "The working tree is clean after the turn",

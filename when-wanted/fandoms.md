@@ -3,7 +3,7 @@ name: fandoms
 description: "An interest template that keeps each of the person's fandoms as an interest of its own: the stories, worlds and series they love, the characters and lore they care about, fan works they read or make, and what happens, a convention, a theory, a new chapter of their own. Use whenever they mention a fandom, a world or series they are into, a favourite character, fan fiction or fan art, cosplay, or a convention, or ask what they were working on or what is coming up."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
   centered-type: interest
 ---
 
@@ -20,11 +20,11 @@ first time they mention it, start its folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: fandoms`, so that whoever reads the records next knows
-this skill keeps it. The rest is that interest in the person's words,
-and how deep they go with it (`depth`), only ever in their own words.
-Both are written only when they say them, and changed only when they say
-something new. Nothing is made up to fill it.
+only `template: fandoms`, in its frontmatter, so that whoever reads the
+records next knows this skill keeps it. The rest is that interest in the
+person's words, and how deep they go with it (`depth`), only ever in
+their own words. Both are written only when they say them, and changed
+only when they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -42,7 +42,7 @@ among what they have.
 | `name` | What the person calls it. |
 | `kind` | `character`, `place`, `lore` or `work`, or their own word. |
 | `mine` | For a work: `true` when they made it. |
-| `state` | For a work of theirs: `started`, `paused` or `done`, and `retired` for one they say they are not going back to. |
+| `state` | For a work of theirs: `open` until it is begun, then `started`, `waiting`, `paused` or `done`, and `retired` for one they say they are not going back to. |
 
 Leave out any field they gave nothing for. The body holds the rest, only
 as they said it. With nothing more said, it holds nothing more. Nothing
@@ -55,13 +55,14 @@ One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
 in.
 
 ```json
-{"at": "2026-12-12", "what": "posted chapter 4 of my fic", "about": ["interests/lantern-saga/pages/my-fic"]}
-{"at": "2026-12-14", "what": "finished the cosplay cloak with Maya's help", "with": ["personhood/people/maya-okafor"]}
+{"at": "2026-12-12", "what": "posted chapter 4 of my fic", "about": ["interests/lantern-saga/pages/my-fic"], "corners": ["craft"]}
+{"at": "2026-12-14", "what": "finished the cosplay cloak with Maya's help", "with": ["personhood/people/maya-okafor"], "corners": ["craft", "recover"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. `what` is
-in their words. A field that is not in the table above is kept on a line
-only when they said it.
+in their words. A line also has the keys that `plain-text-records` gives
+it, such as `corners`. Any other field that is not in the table above is
+kept only when they said it.
 
 `about.md` may also hold `since`, when they came to it, and
 `favourites`, in their words, once they say them. Lore, theories and
@@ -74,9 +75,10 @@ fandom, its creators or its other fans is judged.
 ## What it leaves out
 
 This skill starts small on purpose. It leaves out reading lists and
-wikis. A further small skill can add a tracker for a long fan work of
-their own. No streaks, scores, targets, totals or comparisons are kept
-or offered unless the person asks for one.
+wikis. A small skill of their own can add a tracker for a long fan work
+of theirs. No streaks, scores, targets, totals or comparisons are kept
+or offered unless the person asks for one. For what is left out, keep
+what they said, then follow `skill-finder`.
 
 ## The people and places in it
 
@@ -95,8 +97,8 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -109,8 +111,11 @@ either way.
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("my coins are British
   and world"), start a folder for each, move the pages and log lines
-  that belong there, and fix every link to them, in one commit. What
-  they gave no side for stays where it is. Nothing else is renamed.
+  that belong there, and fix every link to them, in one commit. Copy a
+  page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that

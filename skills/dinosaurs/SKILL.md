@@ -3,7 +3,7 @@ name: dinosaurs
 description: "An interest template that keeps the person's dinosaurs and fossils as one interest or several, such as dinosaur models and fossil hunting: the creatures they love, the fossils, models and books they have, and what happens with them, a museum visit, a find on the beach, a new favourite. Use whenever they mention a dinosaur, a fossil, a prehistoric creature, fossil hunting or a natural history museum, or ask what they have found, seen or have."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -20,11 +20,11 @@ up: the first time they mention it, start its folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: dinosaurs`, so that whoever reads the records next knows
-this skill keeps it. The rest is that interest in the person's words,
-and how deep they go with it (`depth`), only ever in their own words.
-Both are written only when they say them, and changed only when they say
-something new. Nothing is made up to fill it.
+only `template: dinosaurs`, in its frontmatter, so that whoever reads
+the records next knows this skill keeps it. The rest is that interest in
+the person's words, and how deep they go with it (`depth`), only ever in
+their own words. Both are written only when they say them, and changed
+only when they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -40,8 +40,8 @@ gets a page with only its name, and is not counted among what they have.
 |---|---|
 | `name` | What the person calls it: Stegosaurus, "the ammonite from the cliff". |
 | `kind` | `creature`, `fossil`, `model` or `book`, or their own word. |
-| `got` | When a fossil, model or book came to them, and `until` when it left, if it did. |
-| `found` | For a fossil they found: where, in their words or as a link to a place. |
+| `got` | When a fossil, model or book came to them, or `true` when they have it and gave no day, and `until` when it left, if it did. |
+| `found` | For a fossil they found: where, in their words or as a link to a place, or `true` when they did not say where. |
 | `wanted` | `true` for something they would like. |
 
 Leave out any field they gave nothing for. The body holds the rest, only
@@ -55,13 +55,14 @@ One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
 in.
 
 ```json
-{"at": "2026-12-06", "what": "found an ammonite at low tide", "about": ["interests/dinosaurs/things/cliff-ammonite"], "where": "the beach below the cliffs"}
-{"at": "2026-12-14", "what": "museum visit, sat with the Diplodocus for an hour", "with": ["personhood/people/tomas-hale"]}
+{"at": "2026-12-06", "what": "found an ammonite at low tide", "about": ["interests/dinosaurs/things/cliff-ammonite"], "where": "the beach below the cliffs", "corners": ["recover"]}
+{"at": "2026-12-14", "what": "museum visit, sat with the Diplodocus for an hour", "with": ["personhood/people/tomas-hale"], "corners": ["recover"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. `what` is
-in their words. A field that is not in the table above is kept on a line
-only when they said it.
+in their words. A line also has the keys that `plain-text-records` gives
+it, such as `corners`. Any other field that is not in the table above is
+kept only when they said it.
 
 What is known about a creature is looked up only when they ask, and kept
 only if they say so. A favourite is just that: one of theirs, in their
@@ -73,9 +74,10 @@ it.
 
 This skill starts small on purpose. It leaves out identifying a fossil
 from a picture (the assistant's own tools do that when asked), and a
-reading list. A further small skill can add a field-trip log for someone
-who hunts often. No streaks, scores, targets, totals or comparisons are
-kept or offered unless the person asks for one.
+reading list. A small skill of their own can add a field-trip log, when
+they hunt often. No streaks, scores, targets, totals or comparisons are
+kept or offered unless the person asks for one. For what is left out,
+keep what they said, then follow `skill-finder`.
 
 ## The people and places in it
 
@@ -94,8 +96,8 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -108,8 +110,11 @@ either way.
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("my coins are British
   and world"), start a folder for each, move the pages and log lines
-  that belong there, and fix every link to them, in one commit. What
-  they gave no side for stays where it is. Nothing else is renamed.
+  that belong there, and fix every link to them, in one commit. Copy a
+  page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that

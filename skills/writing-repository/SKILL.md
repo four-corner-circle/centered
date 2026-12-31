@@ -3,7 +3,7 @@ name: writing-repository
 description: "Adds one thing to the writing skill: some of a person's writing can be kept in a git repository of its own, private and apart from the repository their records are in, so that they can let people they choose into it, such as a band into the song lyrics, or publish from it. Use whenever they say they want a kind of writing, or one piece, kept in another repository, a vault or a folder of its own, name one they have already, ask to move writing there or back, or ask who can see it, and every time a piece is read, drafted, edited or finished in a folder whose about.md names a repository."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.7"
+  version: "0.3.8"
   centered-type: interest
   centered-enhances: writing
 ---
@@ -110,7 +110,7 @@ brings in what they saved there from another place.
 
 | It says | What to do |
 |---|---|
-| `"ok": true`, beside `unknown` too | Go on, and say nothing about it. |
+| `"ok": true`, beside `unknown` or `public` too | Go on, and say nothing about it. |
 | `unknown` | Ask once whether only they, and people they chose, can open it, unless they have told you so already. A yes is noted beside the address as `privacy: attested`, and is not asked again. |
 | `public` | Stop. Write nothing there. Say in a sentence that anyone can read it, and that it can be made private in its settings. |
 | `copy` or `none` | That is not a place for it. Find the right folder. |
@@ -123,7 +123,8 @@ go by is their word that it is private, say that too.
 for that in their own words, it is theirs to do. Say that the switch is in
 the repository's own settings, and that everything ever kept there can
 then be read, earlier drafts and the names on each change included. Note
-`privacy: public` beside the address, so that nothing is held back after.
+`privacy: public` beside the address, so that the look lets you go on.
+What belongs in the records is still held back.
 
 ## Working on a piece
 
@@ -190,8 +191,9 @@ before it was moved, of the file it was in then: `git log -p -- FILE`.
   what `writing` says about a gift still holds.
 - **On a phone** the way in is talking to you, once Centered is there
   too: "Use it from more than one place" in Centered's `README.md` says
-  how. A conversation in the cloud opens the same repository, and what you
-  save there is on their computer the next time it is brought up to date.
+  how. A conversation in the cloud may begin with nothing of theirs open.
+  Once it has the same repository, what you save there is on their
+  computer the next time it is brought up to date.
 
 Commit in the records under the folder's name, such as `poems:`, with this
 skill's `Skill:` line and `writing`'s beside it.

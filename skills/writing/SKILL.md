@@ -3,7 +3,7 @@ name: writing
 description: "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   centered-type: interest
 ---
 
@@ -26,11 +26,12 @@ is called, how far along it is, the notes on it and what happens.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only its `name` and `template: writing`, so that whoever reads the
-records next knows this skill keeps it. The rest is that interest in the
-person's words, and how deep they go with it (`depth`), only ever in
-their own words. Both are written only when they say them, and changed
-only when they say something new. Nothing is made up to fill it.
+only its `name` and `template: writing`, both in its frontmatter, so
+that whoever reads the records next knows this skill keeps it. The rest
+is that interest in the person's words, and how deep they go with it
+(`depth`), only ever in their own words. Both are written only when they
+say them, and changed only when they say something new. Nothing is made
+up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -44,7 +45,7 @@ an essay, a day in a journal.
 | Field | What goes in it |
 |---|---|
 | `name` | Its title. Until it has one, what they call it, or its first line. |
-| `state` | `open` while it is only an idea, `started` once it is being written, by them or by you, then `paused` or `done` as they say. A piece they say they will not go back to is `retired`, and its words stay exactly where they are. |
+| `state` | `open` while it is only an idea, `started` once it is being written, by them or by you, then `waiting`, `paused` or `done` as they say. A piece they say they will not go back to is `retired`, and its words stay exactly where they are. |
 | `for` | A link to the person it is for, by `people`, when it is a gift. |
 | `words` | The file its words are in, as you reach it from the top of the instance: `../Writing/Poems/The Kiln.md`. An idea has none until there are words. |
 
@@ -278,18 +279,18 @@ from those links.
 
 ## Its dates
 
-Something coming up, a reading, a class or a day they want a piece ready
-for, is a plan, kept by `plans` with `about` linking to the interest, so
-it shows with everything else on their day. What happened is already
-dated by `at`.
+Something coming up, a reading or a class, is a plan, kept by `plans`
+with `about` linking to the interest, so it shows with everything else
+on their day. A piece they want ready for a day is a task with that day,
+kept by `tasks`. What happened is already dated by `at`.
 
 ## Private, and only theirs
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about. A
   whole folder can be marked on its `about.md`.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -303,8 +304,11 @@ either way.
 - **Splitting.** When they say one is really two ("keep my poems apart
   from the stories"), start a folder for each, in the records and for
   the words, move the pages, files and log lines that belong there, and
-  fix every link to them and each `words`, in one commit. What they gave
-  no side for stays where it is. Nothing else is renamed.
+  fix every link to them and each `words`, in one commit. Copy a page to
+  its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that
@@ -318,16 +322,17 @@ either way.
 Asked about one, answer from its folder; asked about the whole of it,
 from all of its folders.
 
-- "What am I writing?": the pieces that are `started`, in every folder or
-  the one they name, and any file there that has no page yet. One that
-  is still an idea is called an idea.
+- "What am I writing?": the pieces that are `started` or `waiting`, in
+  every folder or the one they name, and any file there that has no page
+  yet. One that is still an idea is called an idea.
 - "Where was I?": the last few lines of the piece, word for word, and
   what comes next when the notes say so.
 - "What did it say before?": the history of its file, `git log -p -- FILE`,
   and before its words were moved there, of its page.
 - "Where is it?": the folder and the file, as they would see them in a
   list of files.
-- "What's coming up?": the plans about it.
+- "What's coming up?": the plans about it, and the tasks about it that
+  have a day.
 
 When nothing is kept yet, say so in one sentence and stop there: no
 offer to start keeping it, nothing about what else is kept, and
@@ -353,8 +358,9 @@ Answer in a sentence or a short list, in their words.
   keeps that. A journal they write, to be kept as they wrote it, is.
 - **A message to send now** is not a piece, unless they want it kept.
 - **Songs, and stories set in a world they love.** The words of a song
-  can be kept by `making-music`, and a fan work by `fandoms`. Their word
-  for it decides: what they call writing stays here.
+  can be kept by `making-music`. Their word for it decides: what they
+  call writing stays here. A fan work has a page in `fandoms`, which
+  keeps none of its text: the words they give you stay here.
 
 If the skill named is not here, follow `skill-finder`.
 

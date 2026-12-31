@@ -3,7 +3,7 @@ name: sports-seasons
 description: Adds a season to the sports skill - the games ahead a person wants to catch, and how the year is going for a team they follow, in their words - so that "when do they play next?" and "how did last season end?" have one place to look. Use this skill whenever the person mentions a game that is coming up ("the derby's on the 3rd, half twelve kick-off", "the final is a week on Sunday"), says how a season is going or what they hope for from it ("top four would do me", "we're going down, aren't we"), says a season is over or how it ended, or asks what is coming up, when a team plays next or how a past season went. It keeps only what they said, and never gives away the result of a game they may not have seen.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   centered-type: interest
   centered-enhances: sports
 ---
@@ -46,7 +46,8 @@ One line in `fixtures.jsonl` for each game ahead that they mention:
 | `note` | Anything else they said about it. |
 
 - **Only games they mention.** Never fill in the rest of the fixture
-  list, and never look one up to add it.
+  list, and never look one up to add it, but for the next one when they
+  ask you to look.
 - **It moved, or it is off:** change the line that is there, and say
   what happened in `note`. Do not add a second line.
 - **A line is not a reminder.** If they ask to be reminded, that is a
@@ -79,7 +80,7 @@ team: interests/sports/teams/kestrels
 | Field | Use |
 |---|---|
 | `name` | The team or competition and the season, as they say it ("Kestrels 2026-27"), or else with the year from the id. |
-| `state` | `open` while it is on. `done` when they say it is over. |
+| `state` | `open` until they say it is over or speak of the next one, then `done`. |
 | `team` | The link to the page for the team or competition. |
 | `finished` | Only if they said, in their words: "seventh", "went down", "won the cup". |
 

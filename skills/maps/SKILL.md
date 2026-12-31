@@ -3,7 +3,7 @@ name: maps
 description: "An interest template that keeps the person's maps and geography as one interest or several, such as old maps and flags: the maps, atlases and flags they have or love, maps they draw, places they want to know about, and what happens, a new map, a route traced, a country learned. Use whenever they mention a map, an atlas, a globe, flags, drawing a map or learning about a place, or ask what maps they have or which places they wanted to read about."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
 ---
 
@@ -20,11 +20,11 @@ its folder.
 ## What it is to them
 
 `about.md`, one page in each folder. When the folder is started it holds
-only `template: maps`, so that whoever reads the records next knows this
-skill keeps it. The rest is that interest in the person's words, and how
-deep they go with it (`depth`), only ever in their own words. Both are
-written only when they say them, and changed only when they say
-something new. Nothing is made up to fill it.
+only `template: maps`, in its frontmatter, so that whoever reads the
+records next knows this skill keeps it. The rest is that interest in the
+person's words, and how deep they go with it (`depth`), only ever in
+their own words. Both are written only when they say them, and changed
+only when they say something new. Nothing is made up to fill it.
 
 Before starting a folder, check that it is not one they have already,
 under another word. Something new is kept in the folder it most plainly
@@ -40,7 +40,7 @@ gets a page with only its name, and is not counted among what they have.
 |---|---|
 | `name` | What the person calls it. |
 | `kind` | `map`, `atlas`, `globe`, `flag` or `drawn`, or their own word. |
-| `got` | When it came to them, or when they finished drawing it, and `until` when it left, if it did. |
+| `got` | When it came to them, or when they finished drawing it, or `true` when they have it and gave no day, and `until` when it left, if it did. |
 | `of` | What it shows, in their words, or a link to a place by `locations`. |
 | `wanted` | `true` for one they would like. |
 
@@ -55,13 +55,14 @@ One line each in `<folder>/log/YYYY-MM.jsonl`, in the folder it happened
 in.
 
 ```json
-{"at": "2026-12-12", "what": "finished drawing the map of the island from the book", "about": ["interests/maps/maps/island-from-the-book"]}
-{"at": "2026-12-15", "what": "found an old railway map at the charity shop", "about": ["interests/maps/maps/old-railway-map"]}
+{"at": "2026-12-12", "what": "finished drawing the map of the island from the book", "about": ["interests/maps/maps/island-from-the-book"], "corners": ["craft"]}
+{"at": "2026-12-15", "what": "found an old railway map at the charity shop", "about": ["interests/maps/maps/old-railway-map"], "corners": ["recover"]}
 ```
 
 `at` is when it happened, as exactly as they said and no more. `what` is
-in their words. A field that is not in the table above is kept on a line
-only when they said it.
+in their words. A line also has the keys that `plain-text-records` gives
+it, such as `corners`. Any other field that is not in the table above is
+kept only when they said it.
 
 Where the person has been is kept by `locations` when it is installed;
 this keeps the maps and their love of places, not their movements.
@@ -70,11 +71,12 @@ Places they want to learn about go on a page of kind `place`, marked
 
 ## What it leaves out
 
-This skill starts small on purpose. It leaves out coordinates, routes
-and trips, which `locations` keeps. A further small skill can add a
-flags list, or a quiz for someone who wants one. No streaks, scores,
-targets, totals or comparisons are kept or offered unless the person
-asks for one.
+This skill starts small on purpose. It leaves out coordinates. The
+person's own stays and trips are kept by `locations`. A small skill of
+their own can add a flags list, or a quiz, when they want one. No
+streaks, scores, targets, totals or comparisons are kept or offered
+unless the person asks for one. For what is left out, keep what they
+said, then follow `skill-finder`.
 
 ## The people and places in it
 
@@ -93,8 +95,8 @@ happened is already dated by `at`.
 
 - **Private**: what they want kept quiet is marked as `plain-text-records`
   says for any sensitive record, on the page or the line it is about.
-- **Only theirs**: whether this skill stays in their instance or may one day
-  be offered to Centered, which only the person says.
+- **Only theirs**: whether a skill of their own for this is ever offered
+  to Centered, which only the person says.
 
 ## When it grows
 
@@ -107,8 +109,11 @@ either way.
   of its own, now or whenever they like. Nothing is set up first.
 - **Splitting.** When they say one is really two ("my coins are British
   and world"), start a folder for each, move the pages and log lines
-  that belong there, and fix every link to them, in one commit. What
-  they gave no side for stays where it is. Nothing else is renamed.
+  that belong there, and fix every link to them, in one commit. Copy a
+  page to its new folder first: then
+  `../plain-text-records/scripts/change_id.py merge OLD NEW` points its
+  links there, and you delete the old page. What they gave no side for
+  stays where it is. Nothing else is renamed.
 - **Joining** is the same, the other way, when they say two are one.
 - **Going deeper.** When the way they talk about one folder needs what
   this skill leaves out, a small skill of their own can be made for that

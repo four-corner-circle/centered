@@ -3,7 +3,7 @@ name: groceries
 description: Keeps a person's shopping list and what they bought on each trip to the shops, so nothing has to be remembered in the aisle. Use this skill whenever the person says they need, are out of or are running low on something that comes from an ordinary shop (food, drink, household things), says what they bought or shares a receipt, says which shop they went to, takes something off the list, or asks what they need to get or when they last bought something. A thing to pick up on the next shop belongs here and is not a task. It does not work out what is in the house; a small skill that adds that arrives when it is wanted.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
   centered-type: interest
 ---
 
@@ -45,7 +45,7 @@ Start the file the first time something is needed.
 One line in `records/interests/groceries/log/YYYY-MM.jsonl`:
 
 ```json
-{"at": "2026-12-12", "what": "trip", "store": "interests/groceries/stores/greenway-market", "bought": [{"item": "eggs", "amount": "a dozen"}, {"item": "oat milk"}, {"item": "spinach"}]}
+{"at": "2026-12-12", "what": "trip", "store": "interests/groceries/stores/greenway-market", "bought": [{"item": "eggs", "amount": "a dozen"}, {"item": "oat milk"}, {"item": "spinach"}], "corners": ["organize"]}
 ```
 
 | Field | Use |
@@ -71,7 +71,7 @@ skill's `Skill:` line and end with the names line that
 ```
 groceries: the Saturday shop at Greenway
 
-Skill: groceries 0.1.3
+Skill: groceries 0.1.4
 
 <their full name>, assisted by <your name>
 ```
