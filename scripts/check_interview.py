@@ -63,9 +63,9 @@ its own.
 - whatever the facts are, the words begin with the one line that says it
   is set up, say either how to talk to it or what is already kept, never
   both, and never hold two lines for one thing;
-- where the records are is said with how to come back to them, and neither
-  is said while what was saved has gone nowhere from a machine that is not
-  the person's;
+- where the records are is said with how to come back to them, and to ask
+  before another device, and none of it is said while what was saved has
+  gone nowhere from a machine that is not the person's;
 - in instances made up for the purpose, the script prints the page's lines
   for what is true there, and nothing else: the names, the choices, a
   checkup, what was already kept, where the instance is kept, the folder to
@@ -336,6 +336,8 @@ CHOSEN = {
     "next_time": "Next time, start a conversation with it, or tell me its name, and I'll pick up where we left off.",
     **dict.fromkeys(("next_time_folder", "next_time_folder_on_computer"),
                     "Next time, start our conversation in that folder, and I'll pick up where we left off."),
+    **dict.fromkeys(("another_device", "another_device_on_computer"),
+                    "If you'd like me on another device too, ask me how first."),
     "updates_with_the_plugin": "Centered's updates come with the plugin, so whether they arrive by themselves is "
                                "set in your app's settings for plugins.",
 }
@@ -343,6 +345,7 @@ CHOSEN_CHOICES = ["nothing sent back"]
 # Lines that say one thing in more than one way: how many of each may be said at once, at least and at most.
 WHERE_KEPT = ("repository", "folder", "folder_on_computer")
 NEXT_TIME = ("next_time", "next_time_folder", "next_time_folder_on_computer")
+ANOTHER_DEVICE = ("another_device", "another_device_on_computer")
 FAMILIES = {
     ("set_up", "set_up_no_name"): (1, 1),
     ("names", "names_system", "names_assistant"): (0, 1),
@@ -358,6 +361,7 @@ FAMILIES = {
     ("beside",): (0, 1),
     ("on_this_computer",): (0, 1),
     NEXT_TIME: (0, 1),
+    ANOTHER_DEVICE: (0, 1),
     ("keep_what_was_said",): (0, 1),
 }
 GITS_WORDS = ("git", "commit", "commits", "committed", "push", "pushed", "pull", "pulled", "branch", "branches",
@@ -465,12 +469,13 @@ def check_hand_over(page: dict, setup) -> None:
                 or ("keep_what_was_said" in said and said[-1] != "keep_what_was_said"):
             fault(f"hand_over: with {facts}, the words do not hold together: {text[:200]!r}")
             return
-        # A folder that goes when the conversation does is not where the records are kept.
+        # A folder that goes when the conversation does is not where the records are kept, and another device would
+        # find none of them.
         nowhere_yet = facts["where"] == "waiting" and not facts["own_computer"]
-        if any(bool({*family} & {*said}) == nowhere_yet for family in (WHERE_KEPT, NEXT_TIME)) \
+        if any(bool({*family} & {*said}) == nowhere_yet for family in (WHERE_KEPT, NEXT_TIME, ANOTHER_DEVICE)) \
                 or nowhere_yet and "beside" in said:
-            fault(f"hand_over: with {facts}, it is not said where the records are kept and how to come back to them, or "
-                  "it is said while what was saved has gone nowhere yet")
+            fault(f"hand_over: with {facts}, it is not said where the records are kept, how to come back to them and to "
+                  "ask before another device, or it is said while what was saved has gone nowhere yet")
             return
         if facts["commands"] and any(name == "no_commands" or name.endswith("_by_hand") for name in said):
             fault(f"hand_over: with {facts}, a line for an assistant that cannot run commands is said by one that can")
@@ -710,8 +715,8 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
         named, [])
     # A made-up instance is kept in a folder on this machine or nowhere, and a folder never reads as GitHub.
     away = ["away_elsewhere" if git(made, "remote") else "away_here"]
-    found = ["folder", "next_time_folder"]
-    theirs = ["folder_on_computer", "next_time_folder_on_computer"]
+    found = ["folder", "next_time_folder", "another_device"]
+    theirs = ["folder_on_computer", "next_time_folder_on_computer", "another_device_on_computer"]
     how: list[str] = []
 
     def worded(names: list[str], more: dict | None = None) -> str:
@@ -860,11 +865,11 @@ def closing(shape: str, script: Path, made: Path, page: dict, setup, given: dict
                    [*opening, "just_talk", *theirs], {"{folder_in}": "your home folder"})
             # The repository there is named as where the records are kept only once what is saved has gone there.
             git(made, "update-ref", "refs/remotes/origin/main", "HEAD")
-            expect("on GitHub, and sent", how, [*opening, "just_talk", "repository", "next_time"],
+            expect("on GitHub, and sent", how, [*opening, "just_talk", "repository", "next_time", "another_device"],
                    {"{repository}": "my-harbor"})
             expect("on GitHub, and sent, in a folder on their own computer", ["--folder-in", "your home folder"],
-                   [*opening, "just_talk", "repository", "on_this_computer", "next_time_folder_on_computer"],
-                   {"{repository}": "my-harbor", "{folder_in}": "your home folder"})
+                   [*opening, "just_talk", "repository", "on_this_computer", "next_time_folder_on_computer",
+                    "another_device_on_computer"], {"{repository}": "my-harbor", "{folder_in}": "your home folder"})
         git(made, "remote", "remove", "origin")
     if was:
         git(made, "remote", "add", "origin", was)
@@ -891,8 +896,9 @@ def after_trying(script: Path, tried: Path, page: dict) -> None:
                       "This is Harbor now, and I'm Sol!", by_name["samples_gone"], by_name["records_kept"],
                       by_name["just_talk_other_name"]])
     names = ["set_up", "names", "samples_gone", "records_kept", "just_talk_other_name", "away_elsewhere", "folder",
-             "next_time_folder"]
-    last = f"{by_name['folder'].replace('{folder}', tried.name)} {by_name['next_time_folder']}"
+             "next_time_folder", "another_device"]
+    last = " ".join([by_name["folder"].replace("{folder}", tried.name), by_name["next_time_folder"],
+                     by_name["another_device"]])
     code, step, said = run(script, tried, "hand-over")
     if code != 0 or step.get("lines") != names \
             or step.get("say") != f"{first}\n\n{by_name['away_elsewhere']}\n\n{last}":
@@ -960,7 +966,7 @@ def opened(script: Path, folder: Path, page: dict, setup) -> None:
         fault(f"{shape}: start refused a folder that holds other things ({said[:160]})")
         return
     _, step, _ = run(script, folder, "hand-over")
-    if step.get("lines", [])[-3:] != ["folder", "beside", "next_time_folder"]:
+    if step.get("lines", [])[-4:] != ["folder", "beside", "next_time_folder", "another_device"]:
         fault(f"{shape}: the hand-over does not say that what was there is as it was: {step.get('lines')}")
     after = holds(folder)
     if any(after.get(shown) != before[shown] for shown in left):

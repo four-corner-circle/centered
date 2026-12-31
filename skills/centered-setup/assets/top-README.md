@@ -15,6 +15,12 @@ learn first. For example:
 
 Centered itself is not in this folder. Your assistant's app carries it
 as a plugin, so add the plugin in each app you use your assistant in.
+Added on one computer, it is on that computer only. For your phone or
+another computer, ask your assistant how first.
+
+On a phone or in the cloud, a new conversation may begin with nothing of
+yours open. Ask for this folder by name first, as it is called on
+GitHub: until it is open, nothing is kept.
 
 Anything you want to keep here is welcome too: notes, a journal,
 whatever you like. Everything you can see in this folder is yours.

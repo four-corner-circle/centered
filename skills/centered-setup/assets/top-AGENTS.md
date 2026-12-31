@@ -30,10 +30,22 @@ Find Centered before anything else, whatever the person opened with:
    python3 "CENTERED/hooks/session_start.py" --here
    ```
 
-4. If Centered cannot be found, say so in a sentence, name
-   [centered.fourcornercircle.com](https://centered.fourcornercircle.com),
-   which says how to get it, and keep nothing the person tells you until
-   it is found.
+4. If Centered cannot be found, keep nothing the person tells you until
+   it is, and say so:
+
+   > Centered isn't here, so I can't keep anything you tell me yet. If
+   > you have it on another device, it may be on that one only. Shall I
+   > tell you how to add it here?
+
+   On their yes, say how this app adds a plugin from
+   `four-corner-circle/centered` on GitHub, by the app's own help: to
+   the account they sign in with, where the app can keep a plugin there,
+   or else on this device. Then they start a new conversation here.
+   Until then nothing is kept, even when they ask you to remember
+   something: say so in a sentence. An app that takes no plugins cannot
+   have Centered yet: say that in place of the question.
+   [centered.fourcornercircle.com](https://centered.fourcornercircle.com)
+   says more. Never go on with a copy you fetched yourself.
 
 Whatever else this repository holds, beside `.centered`, is the
 person's own: leave it as it is unless they ask, or one of Centered's

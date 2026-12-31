@@ -123,8 +123,18 @@ says more.
 ### Three steps
 
 1. **Add the plugin to your assistant's app.** It is published from
-   this repository, `four-corner-circle/centered`. In Claude Code, for
-   example, type these two lines:
+   this repository, `four-corner-circle/centered`. If your app keeps
+   plugins in the account you sign in with, add it there, so that your
+   phone can have it too. In Claude, for example, on the web or in its
+   desktop app: open **Plugins**, which may be under **Customize**,
+   choose **Add**, then **Add marketplace**, and enter
+   `four-corner-circle/centered`. Then add Centered from the plugins it
+   shows, and turn on **Sync automatically** for that marketplace, so
+   that Centered's updates arrive by themselves. Claude Code then has it
+   as well, wherever you sign in to it with that account.
+
+   Or add it on one computer only. In Claude Code, for example, type
+   these two lines:
 
    ```
    /plugin marketplace add four-corner-circle/centered
@@ -132,12 +142,14 @@ says more.
    ```
 
    Then type `/plugin`, open **Marketplaces**, choose
-   **four-corner-circle** and turn on auto-update, so that Centered's
-   updates arrive by themselves: Claude Code leaves that off for a
-   marketplace like this one until you turn it on. If you use Centered
-   in more than one app, do this in each. Other apps that take
-   plugins have their own way to add one from a GitHub repository and
-   keep it up to date, and your assistant can tell you how in yours.
+   **four-corner-circle** and turn on auto-update, which Claude Code
+   leaves off for a marketplace like this one until you turn it on.
+   Centered is then on that computer, and not on your phone or in the
+   cloud.
+
+   Other apps that take plugins have their own way to add one from a
+   GitHub repository and keep it up to date, and your assistant can tell
+   you how in yours.
 2. **Start a conversation with your assistant.** Anywhere will do. If
    you want Centered in a private repository you have, start it there.
 3. **Say "Set me up."**
@@ -207,17 +219,18 @@ help to expect.
 | Your assistant can | What works |
 |---|---|
 | Install plugins and run their hooks, read and change files, and run commands | Everything, with the daily checkup where the app can also run things on a schedule and Centered is there when they run. |
+| Do all of that but run a plugin's hooks, as in some chats | Your records are kept the same way. The plugin runs nothing by itself there: your assistant looks up for itself what it is otherwise told as a conversation begins, and its instructions alone keep your instance private. |
 | Read and change files and run commands, but not install plugins | Centered is not offered there yet. |
 | Run commands, but not send anything to GitHub | What you have can be read, and what is new stays in that folder. The assistant says so before it keeps anything, and which kind of setting to look for. |
 | Read Centered's skills and change files in your repository, but not run commands | Your records are kept, by hand. The daily checkup is left out, and the assistant tells you so. |
-| Only chat, or open your repository where Centered is not | Nothing can be kept, so the assistant should say so and stop. |
+| Only chat, or open your repository where Centered is not | Nothing can be kept, so the assistant should say so. |
 
 Once you are set up, the plugin tells your assistant where to begin as
 each conversation in your repository starts, where your app runs a
 plugin's hooks. The `AGENTS.md` that setup puts at the top of your
 repository does too, where you had none of your own: most assistants
-read it by themselves and find Centered without being told. If yours
-does not, begin with "Read AGENTS.md".
+read it by themselves and find Centered without being told, where you
+have added the plugin. If yours does not, begin with "Read AGENTS.md".
 [The terms](docs/at-your-own-risk.md#which-assistant-and-which-device)
 say what this means for you.
 
@@ -263,13 +276,21 @@ Centered needs no key, and no account but yours on GitHub.
 - **Go straight to a skill** by its name, when you like:
   `/centered:circle` for a circle in Claude Code. Other apps that offer
   commands have their own way to call a plugin's skill by its name, and
-  your assistant can tell you how in yours. Saying what you want works
-  just as well, everywhere.
+  your assistant can tell you how in yours. A skill you have only just
+  begun to use may not be in your app's list until your next
+  conversation. Saying what you want works just as well, everywhere.
 - **Use it from more than one place.** Wherever your assistant can open
   your repository, on your computer, your phone or in the daily
   checkup, all of them work on the same records, through GitHub.
-  Centered has to be in each place too: add the plugin in each app you
-  use. You are never asked to save, commit or push.
+  Centered has to be in each place too. Added to the account you sign
+  in with, it can go with you wherever you sign in to your app. Added on
+  one computer, it is on that computer only: [step 1](#three-steps) says
+  how to add it to your account. Where your app keeps no plugins in an
+  account, add it on each device. You are never asked to save, commit or
+  push.
+- **On your phone or in the cloud,** a new conversation may begin with
+  nothing of yours open. Ask for your repository by name first, the
+  place your records are in: until it is open, nothing is kept.
 - **Keep other things beside it.** Notes, a journal, anything you like
   can live in the same repository. Centered leaves them as they are,
   and saves them when you say so. Where one that is changed and not
@@ -283,10 +304,10 @@ Centered needs no key, and no account but yours on GitHub.
 - **Leave.** What Centered kept for you is in your own repository:
   where it is kept, on GitHub, and whole in the folder in each place
   you used it from. Delete it on GitHub and in each of those folders,
-  and remove the plugin from each app, and it is gone. To keep the
-  repository for other things, delete its `.centered` folder instead,
-  and then the `AGENTS.md` that Centered wrote at its top, which tells
-  an assistant that your instance is there.
+  and remove the plugin wherever you added it, and it is gone. To keep
+  the repository for other things, delete its `.centered` folder
+  instead, and then the `AGENTS.md` that Centered wrote at its top,
+  which tells an assistant that your instance is there.
   [What a person's repository holds](docs/personal-instance.md#what-a-persons-repository-holds)
   lists what else Centered wrote beside it. The repository's history
   still holds your records then. If the daily checkup was set up, that

@@ -26,7 +26,7 @@ what each holds.
 | What the person's repository holds | Only what is theirs |
 | Which assistant | One whose app can install the plugin. In an app that cannot install plugins, Centered is not offered yet |
 | How an assistant finds Centered | The plugin says, as each conversation starts. Where it said nothing, `AGENTS.md` at the top of the person's repository leads there |
-| From more than one place | The plugin is added in each app |
+| From more than one place | The plugin is added in each app. Added on one computer, it is on that computer only. Where the app can keep a plugin in the account the person signs in with, it is added there, and can then go with them wherever they sign in |
 | The privacy guard before each command | Yes, where the app runs a plugin's hooks |
 | Commands that call a skill by its name | The app lists the core and method skills, and the repository holds the rest |
 | How it starts | "Set me up", in any conversation |
@@ -34,11 +34,13 @@ what each holds.
 The repository is kept private, on GitHub, where Centered is made and
 tested. See [Where the records are kept](#where-the-records-are-kept).
 
-A repository opened where Centered is not, in an app without the
-plugin, finds none of Centered's skills. The `AGENTS.md` at its top has
-the assistant say so, and keep nothing until Centered is found. Where
-the person already had a page of that name, it stays theirs, and the
-assistant is told none of this.
+A repository opened where Centered is not finds none of Centered's
+skills: in an app without the plugin, or on a phone or in the cloud when
+the plugin was added on one computer only. The `AGENTS.md` at its top
+has the assistant say so, offer to say how to add it there, and keep
+nothing until Centered is found. Where the person already had a page of
+that name, it stays theirs, and the assistant is told none of this. The
+same goes for an app that does not read such a page by itself.
 
 ## What a person's repository holds
 
@@ -290,6 +292,11 @@ are the assistant's to follow, never the person's:
 
 One script does both: `scripts/sync_instance.py`, in the `plain-text-records`
 skill.
+
+Centered has to be in each place too, as [The plugin](#the-plugin) says.
+Nothing in the repository brings it there, the commands kept there
+included. On a phone or in the cloud, a conversation may also begin with
+no repository in it, and nothing is kept until the person's is open.
 
 Git keeps a repository as one thing, so the whole of it is brought in
 and sent: the instance, and whatever the person has saved beside it. The
