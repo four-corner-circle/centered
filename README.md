@@ -337,24 +337,10 @@ takes, to keep what you have, is yours on GitHub.
   plain sight beside it, in a folder named `Writing`: one plain file for
   each piece, such as `Writing/Poems/The Kiln.md`. Name the folders
   another way, or keep one kind of writing somewhere else, by saying so.
-- **Leave.** What 4C² Centered kept for you is in your own repository:
-  where it is kept, on GitHub, and whole in the folder in each place
-  you used it from. Delete it on GitHub and in each of those folders,
-  and remove the plugin wherever you added it, and it is gone, but for
-  anything you asked to have kept somewhere else: a repository for your
-  writing, or your days on a calendar. To keep the repository for other
-  things, delete its `.centered` folder instead, and then the
-  `AGENTS.md` that 4C² Centered wrote at its top, which tells an assistant
-  that your instance is there.
-  [What a person's repository holds](docs/personal-instance.md#what-a-persons-repository-holds)
-  lists what else 4C² Centered wrote beside it. The repository's history
-  still holds your records then. If the daily checkup was set up, that
-  is one scheduled task in each assistant app that runs one: say "stop
-  checking by yourself" in each, or remove it there. What you said to
-  your assistant is still handled by the company that provides it, a
-  reminder you asked for stays in your app until you remove it, and
-  anything you posted to 4C² Centered stays there, where anyone can read
-  it.
+- **Stop, or leave,** whenever you like. What 4C² Centered kept for you is
+  yours, in a place of your own. [Stopping, and leaving](docs/leaving.md)
+  goes through it step by step: what to keep, what to switch off, what to
+  delete, and what stays somewhere else.
 
 ## Help make it better
 

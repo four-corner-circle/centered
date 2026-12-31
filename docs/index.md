@@ -108,7 +108,8 @@ repository of your own. Its home is on GitHub, once you have taken that
 step. You can read it without 4C² Centered, take it to another
 assistant, or delete it. What you take out goes from your records. Your
 repository's history still holds what was there, and your assistant says
-so.
+so. [Stopping, and leaving](leaving.md) has every step, for a rest or
+for good.
 
 Nothing is shared unless you ask for it or say yes to it. What you say to
 your assistant is still handled by the company that provides it, under
