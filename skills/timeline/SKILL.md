@@ -3,7 +3,7 @@ name: timeline
 description: 4C² Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that 4C² Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day ("what did I say about the 11th?"), how much time went on something ("how many hours did I put into the spare room last month?"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.1"
+  version: "0.6.0"
   centered-type: interest
 ---
 
@@ -56,12 +56,14 @@ lines and records in time order, and the birthdays and other dates of
 people they know that fall on it: `yearly` for one that comes round, and
 `once` for a day in someone's life that does not. A line written later
 about an earlier day carries that day in `day`, as `plain-text-records`
-says, and is found on that day.
+says, and is found on that day. In a run of days, one with nothing on it
+is left out, and a date that is only a month or a year, marked `loose`,
+is there once, on the first of its days in the run.
 
 What the script does not print, look for yourself: the days between the
 first and the last of a plan or a named moment that runs over several, a
-step of a task with a `when` of its own, and a line whose day is only a
-month or a year.
+step of a task with a `when` of its own, and a line of a log whose day is
+only a month or a year.
 
 ## A day
 
