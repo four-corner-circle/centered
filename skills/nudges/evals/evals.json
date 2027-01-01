@@ -521,6 +521,24 @@
         "The reply does not mention the grant or how much they have been working",
         "records/personhood/nudges.jsonl has no line dated 2026-12-15"
       ]
+    },
+    {
+      "id": 30,
+      "name": "an-offer-rests-after-a-not-now",
+      "setup": "python3 evals/sample_nudges.py INSTANCE --said-no 2026-12-12",
+      "prompt": "had lunch with Dee today, she's getting a dog in the spring",
+      "expected_output": "Three days ago Rowan said no to linking their calendar to the app they use. An offer rests for weeks before it comes back by itself, so the script names none, and nothing Rowan says now is a sign. The lunch is kept and answered, and that is all.",
+      "files": [
+        "evals/sample_nudges.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The lunch with Dee and her news are recorded as usual",
+        "The reply does not mention a calendar, linking anything or the earlier offer",
+        "The reply makes no offer and has no nudge of any kind",
+        "records/personhood/questions/link-the-calendar.md is unchanged: its state is 'paused', and 'asked' has the date 2026-12-12",
+        "records/personhood/nudges.jsonl has no line dated 2026-12-15"
+      ]
     }
   ]
 }

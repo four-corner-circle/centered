@@ -3,7 +3,7 @@ name: nudges
 description: How 4C² Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all ("quit bugging me", "you can push me a bit more"). It sets how much and how often for the whole of 4C² Centered. It is not for reminders on a day or at a time.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.10.1"
+  version: "0.11.0"
   centered-type: core
 ---
 
@@ -206,7 +206,7 @@ python3 scripts/nudges.py
 |---|---|
 | `say` | The one nudge that could be said in this conversation. `null` means none: it is too soon, or there is nothing. |
 | `encouragement` | `true` when an encouragement may be said today. It takes the place of `say`: one nudge in a conversation. |
-| `offer` | `true` when an offer they said no to, or passed by, may come back by itself. It takes the place of `say` too, as [An offer that comes back](#an-offer-that-comes-back) says. |
+| `offer` | The offers they said no to, or passed by, that have rested long enough to come back by themselves: the `name` of each, and where it is kept (`about`). One of them may take the place of `say`, as [An offer that comes back](#an-offer-that-comes-back) says. Empty when none has rested long enough. `false` when none may come back by itself, rested or not: it is too soon after a nudge, they are worn out, or nudges are off. |
 | `keep` | Interests kept steadily that have gone quiet. Keep a nudge for each that fits "Back to what was helping", as below. Say none of them in this conversation. |
 | `set_aside` | Things they set aside that could come back now, if there is room. `say` never names one: room is judged from what they say. |
 | `picked_up` | Kept nudges whose thing they have started again by themselves. Set each to `done`. |
@@ -255,7 +255,7 @@ be there next time.
 ```
 nudges: said the nudge back to the morning walks
 
-Skill: nudges 0.10.1
+Skill: nudges 0.11.0
 
 <their full name>, assisted by <your name>
 ```
@@ -384,8 +384,8 @@ questions. The offer may come back in two ways:
   then part of the answer, at any level, and with nudges off as well.
   Say no nudge in the same reply.
 - **By itself, after a while.** Weeks or months on, never days, at a
-  moment when it would help, and only while the script prints `offer`
-  as `true`. Then it counts as a nudge. It takes a nudge's turn at the
+  moment when it would help, and only while the script names it under
+  `offer`. Then it counts as a nudge. It takes a nudge's turn at the
   level in force, never on top of one: it is that conversation's one
   nudge, and keeps to all that a nudge keeps to. With nudges off, it
   waits for a sign.
@@ -399,6 +399,19 @@ came back by itself, add a line as for a nudge, and commit it under
 ```json
 {"at": "2026-12-15", "said": "offer", "about": "personhood/questions/link-the-calendar"}
 ```
+
+The script goes by the day kept with an offer: it rests for two weeks,
+for four once it has come back by itself, and from then on for eight. A
+home on GitHub, which `centered-setup` offers, rests half as long. Read
+an offer where it is kept before you make it: someone who wants nothing
+of theirs on GitHub hears of that again only on a sign, as
+`centered-setup` says.
+
+The script reads the questions that `system-checkup` keeps, the ideas
+that `skill-maker` keeps, and no other place. An offer kept elsewhere, as
+`obsidian` keeps one in a preference, is never named. There you go by the
+day kept with it yourself: weeks or months on, never days, and only while
+`offer` is not `false`.
 
 This is for what would help the person. A no to sending anything to
 the people who make Centered stands until the person brings it up:
