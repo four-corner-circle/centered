@@ -39,15 +39,16 @@ still holds your records then.
 ## What stays somewhere else
 
 - **With the company behind your assistant:** what you said in your
-  conversations, and what the app remembers by itself. Your app's own
-  settings say what you can do about that.
+  conversations, what your assistant read in your records, and what the
+  app remembers by itself. Your app's own settings say what you can do
+  about that.
 - **Where you had something put:** your days on a calendar, a repository
   for your writing, a site you published.
 - **In public:** anything you posted to 4C² Centered. Anyone can read
   it, and somebody may have saved it.
 - **With us:** nothing from your instance but what you sent us or said
-  may be sent. If you said yes to usage reports, their numbers are in
-  the totals, and cannot be picked out again.
+  may be sent. If you said yes to usage reports, their numbers stay in
+  the totals, and nothing there says which are yours.
   [The privacy policy](privacy.md#what-we-hold) lists what we hold, and
   how to reach us about it.
 

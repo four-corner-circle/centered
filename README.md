@@ -45,10 +45,10 @@ not a promise.
   warnings. At most there is a gentle nudge.
 - **Your data is private and yours.** Everything is kept as plain text
   that you can read without 4C² Centered. Nothing is shared unless you
-  ask for it or say yes to it. What you say to your assistant is still
-  handled by the company that provides it, under its own terms. [The
-  privacy policy](docs/privacy.md) says what is kept, where, and the ways
-  anything can leave your instance.
+  ask for it or say yes to it. What you say to your assistant, and what
+  it reads in your records, is still handled by the company that provides
+  it, under its own terms. [The privacy policy](docs/privacy.md) says
+  what is kept, where, and every way 4C² Centered sends anything.
 - **It is not tied to one assistant.** 4C² Centered is built from
   skills in the open [Agent Skills](https://agentskills.io/) format, so
   the same skills can work on many assistants. Your records are plain
@@ -95,13 +95,15 @@ that repository is your own, and 4C² Centered leaves it alone, but for
 lines it adds to a `.gitignore` there.
 
 Where your app runs the plugin's hooks, small programs that start by
-themselves, your assistant will not do a few things there, even when you
-ask: change the pages at the top of that repository that an assistant
-reads first, such as `AGENTS.md`, make a repository public, make a gist,
-which is a note on GitHub that anyone with its link can read, or switch
-off what keeps your instance private.
+themselves, one of them holds your assistant back from a few things
+there, even when you ask: making a repository public, sending your
+instance to 4C² Centered's own repository, making a gist (a note on
+GitHub that anyone with its link can read), or switching off what keeps
+your instance private, such as by changing `AGENTS.md`, the page an
+assistant reads first. It knows the plain ways of doing these, and
+cannot catch every one.
 [What the plugin brings](docs/personal-instance.md#what-the-plugin-brings)
-lists all of them, and you can still do any of them yourself.
+lists all that it holds back, and you can still do any of it yourself.
 
 Keep that repository **private, on GitHub**: that is where 4C² Centered is
 made and tested. You do not need that to begin:
@@ -125,11 +127,11 @@ To begin:
   works on. Many already have both, and your assistant can check for
   you.
 
-To keep what you have, you also need a free **GitHub** account, and one
-private repository there. That is the home that lets your records be
-there in your next conversation, and on your other devices. Your
-assistant offers that step once you have started, and is with you for it.
-Until then, come back to the same chat, or the same folder, each time:
+You do not need a **GitHub** account to begin. A free one, with one
+private repository in it for your records, lets you open them in any
+conversation, and on your other devices. Your assistant offers that step
+once you have started, and is with you for it. Until then, come back to
+the same chat, or the same folder, each time:
 [it is all in that one place](#what-happens-then).
 
 ### Three steps
@@ -207,8 +209,9 @@ are about to go. It takes a free GitHub account. Your assistant makes
 the private repository, named after what you called the system, or gives
 you a link with everything filled in, and you press one button. If you
 have one already that only you can open, say so: it goes there, beside
-what is in it. "Not now" is fine, and it is brought up again when it
-helps.
+what is in it. Either way, you may also have to let your app reach that
+repository, and your assistant says how. "Not now" is fine, and it is
+brought up again when it helps.
 
 If you began in a private repository of your own that is already kept
 somewhere, such as on GitHub, it is used, and, where it holds other
@@ -216,7 +219,9 @@ things, only if you say so. A public one is never used. Where your
 assistant cannot see that yours is private, it asks you to check, and to
 say that it is, and that only you can open it.
 
-After that there is nothing to learn. You talk, and it keeps track.
+After that there is nothing to learn. You talk, and it keeps track. It
+can miss something or get it wrong, so a note of what matters most, such
+as medicines and appointments, belongs somewhere else as well.
 Where your repository has never had a `README.md`, setup leaves a
 short welcome page of that name at its top, for the day you want a
 reminder of how. One you already have stays as it is.
@@ -277,8 +282,9 @@ hooks, two more run by themselves:
   its repository, sends on what was saved and had not gone yet, and
   tells your assistant where things are.
 - **Before each thing your assistant does with a tool,** a command, a
-  change to a file or a call to a connected app, one refuses the few
-  that would undo what keeps your instance private.
+  change to a file or a call to a connected app, one looks at it, and
+  refuses the few that it knows would undo what keeps your instance
+  private.
 
 What is sent, in short:
 
@@ -293,7 +299,7 @@ What is sent, in short:
   say, by your app's own tools.
 
 4C² Centered needs no key, and no account to begin. The only one it
-takes, to keep what you have, is yours on GitHub.
+takes is yours on GitHub, once your records have their home there.
 [The privacy policy](docs/privacy.md) has the whole list, and
 [What a usage report looks like](docs/usage-report.md) shows one.
 
@@ -379,9 +385,9 @@ design for anyone who wants the details.
 
 Code is open source under the Mozilla Public License 2.0. Skill
 instructions and documentation are under Creative Commons BY-NC-SA 4.0:
-free to use, adapt and share with credit, but **not for commercial use
-without permission**. The 4C² logo is our own, and under
-neither license.
+free to use, adapt and share with credit and under the same license, but
+**not for commercial use without permission**. The 4C² logo is our own,
+and under neither license.
 
 If you see a commercial opportunity, we would like to hear from you:
 **charles@fourcornercircle.com**.

@@ -472,7 +472,7 @@ Plugins format:
   whoever wrote it, or to the plugin's own files. It holds back one
   thing more: a plain commit in another repository that the person keeps
   some of their writing in, which goes instead through the check that
-  keeps their records out of it.
+  looks for anything from their records first.
   The guard reads only the plain shapes of these things, so it backs up
   the skills and never stands in for them.
 
