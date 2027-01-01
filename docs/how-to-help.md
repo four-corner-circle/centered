@@ -173,8 +173,8 @@ Today:
   write one yourself, on the website:
   [`CONTRIBUTING.md`](../CONTRIBUTING.md) names the headings that get
   it sorted. A security fault, or something private that became public,
-  is the exception: write that one yourself, in private, as
-  [`SECURITY.md`](../SECURITY.md) says.
+  is the exception: your assistant can write that one too, and you send
+  it yourself, in private, as [`SECURITY.md`](../SECURITY.md) says.
 - **A question, or an idea to talk over first.** That goes in
   [Discussions](https://github.com/four-corner-circle/centered/discussions).
   You write there yourself, on the website. A post there is talk:

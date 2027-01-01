@@ -295,8 +295,9 @@ These live in GitHub's settings and not in a file:
 
 Two more do not guard `main`, and the pages for people rely on them:
 "Private vulnerability reporting", which
-[`SECURITY.md`](../SECURITY.md) sends reports through, and Discussions,
-where [`SUPPORT.md`](../SUPPORT.md) and
+[`SECURITY.md`](../SECURITY.md) sends reports through, with the short
+form in [`VULNERABILITY_REPORT.yml`](../.github/VULNERABILITY_REPORT.yml),
+and Discussions, where [`SUPPORT.md`](../SUPPORT.md) and
 [`CONTRIBUTING.md`](../CONTRIBUTING.md) send questions. Both have to be
 on.
 
