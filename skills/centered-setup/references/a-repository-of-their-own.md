@@ -209,10 +209,43 @@ one? Its name is enough."
 anything is kept there: with `.centered` at its top, "They already use
 Centered" is what to follow, and where `look` prints `"organization": true`, or
 `git shortlog -sn HEAD` names other people, read "Other people work in it"
-first. Then run `ask` there with everything in `so_far`. Where it holds other
+first. See whether it is in line, as below. Then run `ask` there with
+everything in `so_far`. Where it holds other
 things, add `--here`: they chose it, and are not asked again whether it goes
 there. Leave that out where an organization owns it or other people work in
 it: `ask` then says what is still to be settled.
+
+**Brought in line first**: from here on you look after the whole
+repository, on its one main branch, and hand it back if they ever stop.
+What you save sends all that this place holds to that branch, so see that
+nothing goes with it that they did not mean to:
+
+```bash
+git fetch origin main
+git status --short
+git log --format='%as %an: %s' --name-only FETCH_HEAD..HEAD
+```
+
+Its main branch may have another name, such as `master`. Nothing printed,
+or only what you saved yourself: go on, whatever this place's branch is
+called, since some apps give every conversation one of its own. Anything
+else is most often a slip, a change that never made it in with the rest.
+Ask about it in one short question, with no word of git:
+
+> Your garden page from Tuesday isn't in with the rest yet. Shall I put it
+> in, just as it is?
+
+- **Yes:** commit what is not committed yet, and go on. It goes in with
+  the first thing you save.
+- **No, or they don't know:** leave it, and write nothing here. Nobody has
+  to sort anything out before they can begin, so have them begin somewhere
+  else: "Then I'll leave it just as it is. Let's start in a new place of
+  its own." If they would rather have it here, they come back whenever it
+  suits them, and you go on from where you were.
+
+Other branches stay as they are. Somebody who speaks of branches
+themselves is answered in the same words, and hears that everything here
+is kept on main.
 
 **Once they have started**, bring the two together, as above: step 3 joins
 them, and nothing of theirs changes. Go on in the folder you are in. A clone
