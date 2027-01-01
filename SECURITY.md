@@ -28,13 +28,22 @@ Please do not open a public issue for any of these.
 
 ## What happens then
 
-A person at 4C² reads it and writes back. 4C² Centered is in
-pre-release and looked after by a very small group, so we cannot promise
-a time. A fault in one of the skills that keep an instance private is fixed
-before anything else.
+A person at 4C² reads it and writes back. We aim to answer within two
+weeks. That is an aim, not a promise: 4C² Centered is in pre-release and
+looked after by a very small group. If nobody has answered by then,
+please write again. A fault in one of the skills that keep an instance
+private is fixed before anything else.
 
 There is no payment for reports. We are glad to credit you when the fix
 is published, if you would like that.
+
+## If something private gets out
+
+Should something private get out through something of ours, such as this
+repository or our website, we stop that first, and take down what we
+can. We tell the people it is about, where we can reach them: what got
+out, and what we did. Then we say in public what went wrong, and name
+nobody.
 
 ## Which versions
 
