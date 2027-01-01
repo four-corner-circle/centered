@@ -54,9 +54,9 @@ They are tried in this order.
    connected GitHub to their assistant.
 3. **A link.** The assistant gives the person a link that opens a new
    issue with the title and text filled in. They see exactly what will
-   go up and press the button themselves. It needs nothing set up and
-   works on a phone. When the text is too long for a link, the link
-   carries the title, and the text is given to paste.
+   go up and press the button themselves. It needs nothing but a GitHub
+   account, and works on a phone. When the text is too long for a link,
+   the link carries the title, and the text is given to paste.
 
 When none works, nothing is lost. The file stays queued in the outbox and goes
 the next time the person asks from somewhere that can post.
