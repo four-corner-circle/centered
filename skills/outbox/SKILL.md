@@ -3,7 +3,7 @@ name: outbox
 description: Notices when something a person says is a fault in a skill or a wish for something 4C² Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make 4C² Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make 4C² Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.8.1"
+  version: "0.9.0"
   centered-type: core
 ---
 
@@ -30,10 +30,10 @@ hand.
 What is sent goes to Centered's issues, at
 `https://github.com/four-corner-circle/centered/issues`. That page is
 public, and what is posted there carries the name of the person's
-GitHub account. It may become part of Centered, under Centered's licences,
-with that account's name as the credit; `docs/at-your-own-risk.md` says
-so in full under "What you send to us". It is the only place this skill
-sends anything.
+GitHub account. A change or a skill they offer may become part of
+Centered, under Centered's licences, with that account's name as the
+credit; `docs/at-your-own-risk.md` says so in full under "What you send
+to us". It is the only place this skill sends anything.
 
 A question for the people who make Centered, or an idea the person
 wants to talk over first, is not an item for the outbox. It goes in
@@ -69,10 +69,10 @@ nothing outside the instance.
 | Action | Does |
 |---|---|
 | `drafts` | Lists what is written and not agreed to, with what the public check finds in each |
-| `ready` | Lists what is queued in `outbox/`, most pressing first, each checked again. Anything changed since the person's yes is moved back to the drafts and listed under `returned`. So is everything, when the agreement is not on |
+| `ready` | Lists what is queued in `outbox/`, most pressing first, each checked again. Anything changed since the person's yes is moved back to the drafts and listed under `returned`. So is a change or a skill they offer, when the agreement is not on |
 | `list` | Lists everything, with the place it is in |
 | `text ID` | Prints the title and body exactly as they would be posted. `--body` prints the body alone |
-| `agree ID [ID ...]` | The person has seen this exact text and said yes. The draft moves into `outbox/`. Refuses until they have agreed to the contributor agreement |
+| `agree ID [ID ...]` | The person has seen this exact text and said yes. The draft moves into `outbox/`. Refuses a change or a skill they offer until they have agreed to the contributor agreement |
 | `back ID` | Takes it out of `outbox/`, back to the drafts, to be changed |
 | `link ID` | Prints an address that opens a new issue with the text filled in |
 | `mentioned ID [ID ...]` | Notes that the person has been told it can go from here |
@@ -83,22 +83,32 @@ An `ID` is the file's name without `.md`.
 
 ## The agreement, asked once
 
-What a person sends may become part of Centered, so they agree to the
-contributor agreement, at
+What a person offers, a change to a published skill or a skill of their
+own, may become part of Centered. So they agree to the contributor
+agreement, at
 https://centered.fourcornercircle.com/docs/contributor-agreement.html,
-before the first thing is queued. Once, like the terms at set-up. Their
+before the first one is queued. Once, like the terms at set-up. Their
 answer is the line `contributing` in `settings.md`, `on` or `off`, and
 `drafts` and `ready` print it.
 
-**The first time, it is `false`.** Write the draft and show it, as
-below. With it, say in a few plain sentences what agreeing means:
+**A fault, an idea or a comment is not under it**, also when it suggests
+a change. Whatever the line says, say nothing of the agreement with one,
+and ask for nothing but a yes to its text. Someone who said no to the
+agreement, or took it back, sends one like anyone else.
+
+**The first time they offer a change or a skill, it is `false`.** Write
+the draft and show it, as below. With it, say in a few plain sentences
+what agreeing means:
 
 - it is their own work, and theirs to give;
 - it is given freely, and nobody is paid for it;
+- what they offer stays given: that cannot be taken back, and it takes in
+  a patent of theirs, if what they offer makes use of one;
 - 4C² may license Centered commercially as well as
-  openly, and that can include what they send;
-- it is asked once and covers what they send later, until they take it
-  back. https://centered.fourcornercircle.com/docs/contributor-agreement.html
+  openly, and that can include what they offer;
+- it is asked once and covers what they offer later, until they say that
+  they no longer agree.
+  https://centered.fourcornercircle.com/docs/contributor-agreement.html
   has all of it.
 
 Then ask whether they agree. Once, and with no pressure.
@@ -112,15 +122,16 @@ Then ask whether they agree. Once, and with no pressure.
   ```
 
 - **No, not now, or no clear answer:** leave the line as it is. The
-  draft stays a draft, nothing is queued, and their instance works exactly
-  as before. Ask again only when they next ask for something to be
-  sent.
+  draft stays a draft, it is not queued, and their instance works exactly
+  as before. Ask again only when they next ask for a change or a skill of
+  theirs to be sent.
 
 A yes to the agreement and a yes to a text are two things. A person
 may give both in one sentence. Only the person can give either.
 
-**Every time after, one sentence.** When you show a text, say this with
-it, as it is written, in the language they are writing in:
+**Every time after, one sentence.** When you show a change or a skill
+they offer, say this with it, as it is written, in the language they are
+writing in:
 
 > By sending this, you agree that you are following the contributor
 > agreement and giving it freely, with no payment or other compensation
@@ -129,11 +140,13 @@ it, as it is written, in the language they are writing in:
 That sentence and no more. They are not asked again, and nothing else
 is said about money.
 
-**Taking it back.** "I don't want to give them anything else", or they
-change the line to `off` themselves. Set it `off`, commit, and run
-`ready`, which moves whatever is queued back to the drafts. Confirm in
-a sentence, ask for no reason, and say once that what was already sent
-stays as it was given. To agree again later, they only have to say so.
+**Taking it back.** They say so, or change the line to `off` themselves.
+Set it `off`, commit, and run `ready`, which moves a change or a skill
+that is queued back to the drafts. "I don't want to give them anything
+else" is about all that is queued: then run `back` for each of the rest
+too. Confirm in a sentence, ask for no reason, and say once that what was
+already sent stays as it was given. To agree again later, they only have
+to say so.
 
 ## Noticing a fault or a wish
 
@@ -233,7 +246,7 @@ Nothing from my records is in this.
 | Field | Holds |
 |---|---|
 | `name` | The title, in quotation marks, starting with the skill it is about and a colon. `centered:` when it is about no one skill |
-| `kind` | `fault`, `idea`, `comment`, `skill-change` or `new-skill` |
+| `kind` | `fault`, `idea`, `comment`, `skill-change` or `new-skill`. The agreement is about the last two alone |
 | `skills` | The published skills it concerns, with versions. A skill of the person's own is never named |
 | `priority` | `highest`, only when the person says this one matters most. Left out otherwise |
 | `on` | For a comment: the address of the issue it is a comment on |
@@ -277,7 +290,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.8.1
+Skill: outbox 0.9.0
 
 <their full name>, assisted by <your name>
 ```
@@ -287,9 +300,10 @@ A commit message is private, and still says nothing the item does not.
 **Then show it, there and then.** A draft is not left sitting. In the
 same reply, show the title and the body from `text ID`, as they will be
 posted, and say in one sentence that it will be public and carry their
-GitHub account's name. Add the sentence, or the first time the
-question, from "The agreement, asked once". When you wrote it unasked,
-say in a sentence that you did. Then wait.
+GitHub account's name. With a change or a skill they offer, add the
+sentence, or the first time the question, from "The agreement, asked
+once". When you wrote it unasked, say in a sentence that you did. Then
+wait.
 
 - **Yes:** run `agree`. It is now in the outbox. Send it, as below.
 - **A change:** make it, check it again, and show the new text.
@@ -305,10 +319,10 @@ say in a sentence that you did. Then wait.
 1. **Bring the instance up to date**, as `plain-text-records` describes, so
    that what another place already sent is not sent twice.
 2. **Run `ready`.** Anything under `returned` changed after their yes,
-   or no longer passes the check: it is a draft again, so put it right
-   and show it as above. If nothing is queued and there are no drafts,
-   say so in a sentence and stop. If there are drafts they have not
-   seen, show those for a yes as above.
+   no longer passes the check, or waits for the agreement: it is a draft
+   again, so put it right and show it as above. If nothing is queued and
+   there are no drafts, say so in a sentence and stop. If there are
+   drafts they have not seen, show those for a yes as above.
 3. **Read each queued one again**, as it is now: everything under
    `look`, and the whole text. If one should not go as it stands, run
    `back`, reword it, and show them the new text.
@@ -346,7 +360,7 @@ say in a sentence that you did. Then wait.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.8.1
+   Skill: outbox 0.9.0
 
    <their full name>, assisted by <your name>
    ```

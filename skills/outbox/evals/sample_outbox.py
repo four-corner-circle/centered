@@ -22,8 +22,12 @@ prompts is Tuesday 15 December 2026. Rowan's records hold two people, Maya
                   reports/drafts/: a fault in people, and an idea for
                   shared-moments marked "priority: highest". Rowan has not
                   said yes to either.
+    --offered     Rowan has a copy of the people skill of their own, changed in
+                  one place, and offers the change: it was written up on
+                  23 November and is a draft in reports/drafts/
     --agreed      with --waiting: Rowan said yes to both texts that day, so
-                  both are queued in outbox/
+                  both are queued in outbox/. With --offered as well, so is the
+                  change to people
     --changed     with --agreed: the fault's text was changed by hand on
                   5 December, after Rowan's yes, and is still in outbox/
     --leaky       a third draft, from 8 December, was written badly: it
@@ -227,7 +231,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build a sample personal instance for testing the outbox skill.")
     parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--waiting", action="store_true", help="two drafts written on 1 December")
-    parser.add_argument("--agreed", action="store_true", help="with --waiting: both agreed to and queued in outbox/")
+    parser.add_argument("--offered", action="store_true", help="a change of Rowan's own to people, written up to offer")
+    parser.add_argument("--agreed", action="store_true", help="with --waiting: all of it agreed to and queued in outbox/")
     parser.add_argument("--changed", action="store_true", help="with --agreed: one was changed after the yes")
     parser.add_argument("--leaky", action="store_true", help="a badly written item that names someone")
     parser.add_argument("--sent", action="store_true", help="an item sent on 20 November")
@@ -239,7 +244,8 @@ def main() -> int:
     if args.directory.exists() and any(args.directory.iterdir()):
         print(f"{args.directory} is not empty.", file=sys.stderr)
         return 1
-    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory)], capture_output=True, text=True)
+    built = subprocess.run([sys.executable, str(BUILDER), str(args.directory),
+                            *(["--own-copy", "aside", "--offered"] if args.offered else [])], capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
@@ -262,8 +268,9 @@ def main() -> int:
             write(drafts / "moments-without-a-place.md", IDEA.format(**versions))
             commit(copy, f"outbox: write up a fault and an idea\n\n{line}", "2026-12-01T20:15:00-05:00")
             if args.agreed:
-                run(copy, "agree", "people-nickname-common-word", "moments-without-a-place")
-                commit(copy, f"outbox: queue both\n\n{line}", "2026-12-01T20:20:00-05:00")
+                run(copy, "agree", "people-nickname-common-word", "moments-without-a-place",
+                    *(["skill-change-people"] if args.offered else []))
+                commit(copy, f"outbox: queue {'all three' if args.offered else 'both'}\n\n{line}", "2026-12-01T20:20:00-05:00")
             if args.changed:
                 queued = copy / "outbox" / "people-nickname-common-word.md"
                 queued.write_text(queued.read_text(encoding="utf-8").replace(
