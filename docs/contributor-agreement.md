@@ -11,19 +11,31 @@ agreement. What was changed is listed
 [at the end](#what-was-changed-from-the-apache-agreement).
 
 4C² Centered is in pre-release. This agreement is a first draft and has not
-yet been reviewed by a lawyer. This version is dated 31 December 2026.
+yet been reviewed by a lawyer. This version is dated 1 January 2027.
 
 ## Who agrees, and how
 
-Nothing is signed. You agree to this by sending a Contribution to
-4C² Centered: by posting an issue, a pull request, or a comment on either,
-or by having your assistant send something from your instance's outbox after
-you have seen it and said yes.
+This agreement is about what you offer for 4C² Centered: a change, a
+skill, or words of yours for one of its pages or skills. Nothing is
+signed. How you agree depends on where you offer it:
+
+- **In a pull request,** you tick the box in its text. The box names the
+  date of the version you agree to, and is for what that pull request
+  offers. Nothing of yours is merged until you have ticked it.
+- **From your instance,** you say yes to this agreement, and then to the
+  exact text, before your assistant sends such a thing.
+- **Anywhere else,** such as in an issue you write by hand, we ask you in
+  a comment, and nothing of yours is taken in before your yes.
+
+A question, a comment, and the report of a fault or an idea are not
+Contributions, and posting one is not agreeing to this. If you suggest
+exact words in one and we would like to take them in, we ask you first,
+in the same way. Whatever you mark "Not a Contribution" stays out too.
 
 The same holds for 4C² Centered for Obsidian, the plugin for Obsidian,
 which is kept in a repository of its own,
-`four-corner-circle/obsidian-centered`. You agree by posting an issue,
-a pull request, or a comment on either there.
+`four-corner-circle/obsidian-centered`. There is no box there, so we ask
+you in a comment before anything of yours is merged.
 
 Usage reports that a person agrees to share are anonymous and are not
 Contributions under this agreement.
@@ -70,12 +82,16 @@ payment or to a share of any revenue from the Work.
    intentionally submitted by You to 4C² for inclusion
    in, or documentation of, 4C² Centered or 4C² Centered for Obsidian, its
    plugin for Obsidian (together, the "Work"). For the purposes of
-   this definition, "submitted" means posted as an issue, a pull request,
-   or a comment on either, in the four-corner-circle/centered repository
+   this definition, "submitted" means offered in a pull request, or in
+   an issue by which a skill or a change to one is offered, in the
+   four-corner-circle/centered repository
    or the four-corner-circle/obsidian-centered repository,
    including by an assistant from an instance of 4C² Centered on Your yes,
    but excluding communication that is conspicuously marked or otherwise
-   designated in writing by You as "Not a Contribution."
+   designated in writing by You as "Not a Contribution." A question, a
+   comment, and the report of a fault or an idea are not Contributions.
+   Words suggested in one become a Contribution only when 4C² has asked
+   You and You have said yes.
 
 2. **Grant of Copyright License.** Subject to the terms and conditions
    of this Agreement, You hereby grant to 4C² and to
@@ -158,17 +174,18 @@ payment or to a share of any revenue from the Work.
   names "the people who use 4C² Centered" where the Apache text names
   those who use the Foundation's software. It and the paragraph after
   it spell "licence" where the Apache text has "license".
-- "Contribution" covers only what is posted to the 4C² Centered
-  repository, or to the repository of 4C² Centered for Obsidian, as an
-  issue, a pull request, or a comment on either, and only for
-  4C² Centered and that plugin. The Apache text also covers other
-  products and any other communication.
+- "Contribution" covers only what is offered for 4C² Centered, or for
+  4C² Centered for Obsidian, in the repository of either: in a pull
+  request, or in an issue by which a skill or a change to one is
+  offered. A question, a comment, and the report of a fault or an idea
+  are left out, and words suggested in one count only after a yes. The
+  Apache text also covers other products and any other communication.
 - The words "including by an assistant from an instance of 4C² Centered
   on Your yes" were added to the definition of "submitted".
 - The form for a name, address and signature was removed. Agreement is
-  by sending a Contribution, as set out above.
-  From an instance of 4C² Centered, a person is asked the first time
-  they send anything. Once they have agreed, they are only reminded
+  by ticking a box or by saying yes, as set out above.
+  From an instance of 4C² Centered, a person is asked before the first
+  such thing is sent. Once they have agreed, they are only reminded
   after that. Their answer is kept on their own settings page, where
   they can change it for what they might send later.
 - The Foundation's promise about its nonprofit status was replaced by

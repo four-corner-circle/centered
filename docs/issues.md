@@ -367,7 +367,9 @@ group.
    `outbox`, `plain-text-records`, `privacy-guard` and `skill-updates`),
    and to the plugin's hooks in `hooks/`, which back them up, get the
    label `privacy and security`, and are decided by a person in the
-   organization every time.
+   organization every time. Their pull request carries
+   [a short list](protecting-main.md#who-must-review): what changes for a
+   person, what was tried, and how to take it back.
 5. **Changes to a method skill** (`circle`, `first-circle` and
    `last-circle`) are decided by a person at 4C² every
    time: what goes into the method is theirs to choose. A skill of a
@@ -437,9 +439,10 @@ A post in
 [Discussions](https://github.com/four-corner-circle/centered/discussions)
 is talk. Nothing is taken from it into 4C² Centered: not its words, and
 not a change made from it. When an idea there is ready, the person who
-had it is asked to open an issue, and the
-[contributor agreement](contributor-agreement.md) applies to that
-issue.
+had it is asked to open an issue. A post is not under the
+[contributor agreement](contributor-agreement.md), and neither is that
+issue: the agreement is about a change, a skill or words that somebody
+offers.
 
 The arrival check does not read Discussions.
 [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`SUPPORT.md`](../SUPPORT.md),

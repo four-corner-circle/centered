@@ -160,15 +160,28 @@ of workflows, runs and pull requests.
 
 ## The contributor agreement
 
-No check asks for it. A person agrees in their own instance: the first time
-they send anything, they are asked, and their answer is the line
-`contributing` in their `settings.md`, as the `outbox` skill describes.
-Nothing is queued or sent through the outbox until it says `on`. A usage
-report is not a contribution, and goes by the line `telemetry`. A pull
-request opened by hand carries a short note for the record in its
-[template](../.github/pull_request_template.md), with nothing to tick:
-sending it is agreeing, as the
-[agreement](contributor-agreement.md) says.
+No check asks for it, so whoever merges looks. The
+[agreement](contributor-agreement.md) is about what somebody offers for
+4C² Centered: a change, a skill, or words of theirs for one of its pages
+or skills. Nothing of theirs is merged before they have said yes to it.
+
+- **What comes from an instance.** The person is asked there, before the
+  first such thing is sent, and their answer is the line `contributing`
+  in their `settings.md`, as the `outbox` skill describes. No offer goes
+  through the outbox until it says `on`, so the pull request that a
+  workflow makes of one has no box.
+- **A pull request opened by hand.** The person ticks the box in its
+  [template](../.github/pull_request_template.md), which has the date of
+  the agreement beside it. When the agreement gets a new date, the box
+  gets it too. A maintainer's own pull request does not need it.
+- **Anything else.** A maintainer asks in a comment and waits for the
+  yes. That goes for a pull request that came without the box, for exact
+  words that somebody suggests in an issue or a comment, and for
+  anything offered in the repository of 4C² Centered for Obsidian.
+
+A question, a comment, and the report of a fault or an idea are not
+under the agreement. Nor is a usage report, which goes by the line
+`telemetry`.
 
 ## Who must review
 
@@ -178,6 +191,16 @@ is asked to look. It lists the five skills that keep an instance private and
 in step, the plugin's manifests and hooks, the pages an assistant reads
 first, the licences, the terms, the contributor agreement and the
 privacy policy, the 4C² logo, and the checks themselves.
+
+A change to one of the five skills, or to a hook, carries a short list
+on its pull request:
+
+- what it changes for a person;
+- what was tried, and how that came out;
+- how to take it back.
+
+Whoever merges the change reads the list first. It stays there, for
+anybody to see.
 
 ## The rules on main
 
@@ -250,6 +273,20 @@ on.
 
 Actions used in the workflows are pinned to an exact commit, and the
 tools they install to an exact version.
+
+### When somebody last looked
+
+On 31 December 2026 these were on:
+
+- the rules on `main`, and with them the first two checks;
+- private vulnerability reporting;
+- secret scanning and push protection;
+- the updates GitHub offers when something the workflows use has a
+  security fault.
+
+Somebody looks again before each release, and changes the date here.
+What only an owner of the organization can see, such as how its members
+sign in and which apps have access, an owner looks at then as well.
 
 ---
 

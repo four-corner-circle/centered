@@ -21,12 +21,21 @@ conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT
 | A security fault, or something private that became public | Privately, as [`SECURITY.md`](SECURITY.md) says. Never in public |
 | A problem with how someone behaves here | Privately, as the [code of conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT.md) says |
 
-**An issue is a contribution.** Posting an issue or a pull request, or
-a comment on either, says you agree to the
-[contributor agreement](docs/contributor-agreement.md). Each one is
-searched for private details as it arrives, but for a review of a pull
-request and its comments on lines, and the text of anything a
-program's account posts.
+**A post is public at once.** Anyone can read an issue, a comment or a
+pull request as soon as you post it, and it cannot be reliably taken
+back. Each one is searched for private details, but only after it is
+posted, and the search can miss something. It does not read a review of
+a pull request and its comments on lines, or the text of anything a
+program's account posts. So read it through before you post it.
+
+**What you offer needs your yes.** The
+[contributor agreement](docs/contributor-agreement.md) is about what you
+offer for 4C² Centered: a change, a skill, or words of yours for one of
+its pages or skills. You agree to it by ticking the box in your pull
+request, or by saying yes in your instance before your assistant sends
+such a thing. A question, a comment, and the report of a fault or an
+idea are not under it, and posting one is not agreeing to it. If you
+suggest exact words in one, we ask you before we take them in.
 
 **A post in Discussions is talk.** Nothing is taken from it into
 4C² Centered. When an idea is ready, the person who had it opens an

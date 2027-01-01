@@ -74,6 +74,10 @@ yourself, and please leave out anything from your records.
 A person at 4C² reads it and gives it the label
 `accessibility`. We cannot promise a time.
 
+If you would rather not write about it in public, write to
+**charles@fourcornercircle.com** instead. That is just as welcome, and
+nothing of it is posted.
+
 ## If you change 4C² Centered
 
 A change to what a person reads, hears or says should work as well as

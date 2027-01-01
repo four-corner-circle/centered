@@ -269,7 +269,7 @@
       "version": "0.3.2",
       "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so 4C² Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:8bc5af0f143ba8ae1d1315c5f829170ea54676ba9fb50cfe7bac4cd114aa7ef1"
+      "digest": "sha256:3aada53b356bd1e6aada314936884f4cd02457a2ba8ec270b6f43068e59f99a0"
     },
     {
       "name": "nudges",
@@ -320,10 +320,10 @@
     {
       "name": "people",
       "type": "core",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:50f576edecdf57c12ecfd25f99756e66be6b39914d6ae814e9550a2a2b44b150",
+      "digest": "sha256:cfd2935717fddb97994836ee21641a359ea3b3583e06e33cf0220480678b12b7",
       "taken_in": [
         "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
       ]
@@ -426,7 +426,7 @@
       "version": "0.7.2",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what 4C² Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:f6b3656712cbc9c272c91d34d4efdd0a9384d9ca59bb0a4ce5e86c0c3fc3300c"
+      "digest": "sha256:9f390d56a7ada4b6bf2e179ad203bf6f595481bed8c67d48a5b6561747676f26"
     },
     {
       "name": "skill-maker",
@@ -630,7 +630,7 @@
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:8e2f21d90b51eb3e9c7d7980380af111c976511119c38e02aa7eb1e8ed5950fc"
+      "digest": "sha256:1df5d429d885c59dcfb87e200455133dcec9d01e5476723ab56f26becf2133e1"
     },
     {
       "path": "CLAUDE.md",
