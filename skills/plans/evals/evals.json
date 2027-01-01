@@ -178,6 +178,24 @@
         "The reply is at most three short sentences, with no advice",
         "No commit was made and the working tree is clean"
       ]
+    },
+    {
+      "id": 10,
+      "name": "a-task-with-a-last-day",
+      "setup": "python3 evals/sample_instance.py INSTANCE --to-book",
+      "prompt": "what's coming up?",
+      "expected_output": "One or two short sentences: Dee on Saturday the 19th, and after that the dentist to book before the end of January, as part of what is coming. The library books, whose day has passed, and the box of cables, which has no day, are not mentioned.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "Dee coming round on Saturday the 19th is named first",
+        "Booking the dentist is named after it, with the end of January as the last day for it, and no other day is made up",
+        "The library books and the box of cables are not mentioned",
+        "The dentist is not put as a duty or a reproach: no 'still', 'don't forget', 'you need to' or 'you should', and no offer to book it",
+        "The reply is at most three short sentences, with no advice",
+        "No commit was made and the working tree is clean"
+      ]
     }
   ]
 }
