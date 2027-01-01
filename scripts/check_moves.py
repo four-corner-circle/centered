@@ -27,9 +27,15 @@ an instance the page of every version it missed. What is tried:
   the plugin here is an older one, is kept, and not handed over until it can;
 - a move that was made is never asked for again, also where another app or
   another place the instance is used from knew nothing of it;
-- an app whose plugin is behind the list changes nothing, and says so. The
-  person is reminded of that, and of an app that brings no updates, once in
-  a long while. New tests alone change nothing that is listed;
+- an app whose plugin is older than the list changes nothing, and says so. It
+  may be behind, or have been set back with every other, so nobody is told
+  that it is behind. The person is reminded of an app that has brought no
+  updates for a good while, once in a long while, and an app that is older
+  counts from when the list went on without it. New tests alone change
+  nothing that is listed;
+- the person's own changed copy of a skill is kept in step in an app that
+  installs the plugin with no history, so that the skill as it was has to be
+  fetched from GitHub. Git is told to take that address from a folder here;
 - what scripts/build_catalog.py asks of the pages: every major version has
   one, each belongs to a version the skill has had or to an offer that was
   taken in, and each says the day it was published, never before the last.
@@ -43,6 +49,8 @@ import argparse
 import datetime
 import importlib.util
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -59,6 +67,26 @@ NOW = {
 }
 EARLIER = {"houseplants": ("1.3.0", {"1.0.0": "2026-11-20"})}
 OFFER = "sha256:" + "ab" * 32
+PLANTS = """---
+name: houseplants
+description: Keeps houseplants.
+metadata:
+  version: "{version}"
+  centered-type: interest
+---
+
+# Houseplants
+
+{place}
+
+## What is kept
+
+One file for each plant.
+
+## Water
+
+{water}
+"""
 faults: list[str] = []
 
 
@@ -75,8 +103,8 @@ def page(folder: Path, name: str, day: str | None) -> None:
     (folder / "references" / "moves" / f"{name}.md").write_text(f"{top}# The move\n", encoding="utf-8")
 
 
-def plugin_with(top: Path, skills: dict) -> Path:
-    """A plugin that carries these skills and the script that keeps an instance in step."""
+def plugin_with(top: Path, skills: dict, text: str = "") -> Path:
+    """A plugin that carries these skills, each with this text, and the script that keeps an instance in step."""
     sync = load(TOP / SYNC)
     (top / SYNC).parent.mkdir(parents=True)
     (top / SYNC).write_bytes((TOP / SYNC).read_bytes())
@@ -84,8 +112,8 @@ def plugin_with(top: Path, skills: dict) -> Path:
     for name, (version, pages) in skills.items():
         folder = top / "skills" / name
         folder.mkdir()
-        (folder / "SKILL.md").write_text(f"---\nname: {name}\ndescription: Keeps {name}.\n---\n\n# {name}\n",
-                                         encoding="utf-8")
+        (folder / "SKILL.md").write_text(
+            text or f"---\nname: {name}\ndescription: Keeps {name}.\n---\n\n# {name}\n", encoding="utf-8")
         for number, day in pages.items():
             page(folder, number, day)
         listed.append({"name": name, "type": "interest", "version": version, "digest": sync.digest(folder)})
@@ -104,8 +132,8 @@ def instance_with(top: Path, skills: dict[str, str], **more) -> Path:
     return top / C
 
 
-def run(script: Path, copy: Path, *args: str) -> tuple[int, dict]:
-    done = subprocess.run([sys.executable, str(script), *args], cwd=copy, capture_output=True, text=True)
+def run(script: Path, copy: Path, *args: str, env: dict | None = None) -> tuple[int, dict]:
+    done = subprocess.run([sys.executable, str(script), *args], cwd=copy, capture_output=True, text=True, env=env)
     try:
         return done.returncode, json.loads(done.stdout)
     except ValueError:
@@ -113,16 +141,21 @@ def run(script: Path, copy: Path, *args: str) -> tuple[int, dict]:
         return done.returncode, {}
 
 
-def git(where: Path, *args: str) -> None:
+def git(where: Path, *args: str, day: str | None = None) -> None:
+    dated = {"GIT_AUTHOR_DATE": f"{day}T12:00:00+0000", "GIT_COMMITTER_DATE": f"{day}T12:00:00+0000"} if day else {}
     subprocess.run(["git", "-c", "user.name=Sam", "-c", "user.email=sam@example.org", *args], cwd=where, check=True,
-                   capture_output=True)
+                   capture_output=True, env={**os.environ, **dated})
 
 
-def keep(copy: Path) -> None:
+def keep(copy: Path, day: str | None = None) -> None:
     """Commit what the instance holds now, as an assistant does after every change."""
     git(copy.parent, "init", "--quiet")
     git(copy.parent, "add", "--all")
-    git(copy.parent, "commit", "--quiet", "--allow-empty", "--message", "instance: as it is now")
+    git(copy.parent, "commit", "--quiet", "--allow-empty", "--message", "instance: as it is now", day=day)
+
+
+def days_ago(count: int) -> str:
+    return (datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=count)).isoformat()
 
 
 def names(moves: list[dict] | None) -> list[str]:
@@ -207,11 +240,9 @@ def check_two_apps(base: Path, now: Path, earlier: Path) -> None:
     before = listing.read_bytes()
     code, said = run(earlier, copy, "update")
     same("the app that is behind", (code, said.get("older_here"), said.get("updated"), said.get("remind")),
-         (0, ["houseplants"], [], {"why": "older_here"}))
+         (0, ["houseplants"], [], None))
     same("what it changed", listing.read_bytes() == before, True)
     same("the app that is behind, asked for a copy", run(earlier, copy, "copy", "houseplants")[0], 5)
-    run(earlier, copy, "reminded")
-    same("once the person was told, it reminds them", run(earlier, copy, "update")[1].get("remind"), None)
     # An app from before this was so notes its earlier version all the same.
     listed = json.loads(listing.read_text(encoding="utf-8"))
     listed["skills"][0].update(version="1.3.0", digest="sha256:earlier")
@@ -229,11 +260,24 @@ def check_two_apps(base: Path, now: Path, earlier: Path) -> None:
          (["the offer"], ours["moved"]))
 
 
+def check_older(base: Path, now: Path, earlier: Path) -> None:
+    """An app that carries an earlier Centered than the list is from. It may be behind another app, or everyone was
+    set back, and nothing here tells which: the person hears nothing until a good while after the list went on."""
+    for what, count, wanted in (("set back, or behind, for a few days", 3, None),
+                                ("behind for months, while another app went on", 100,
+                                 {"why": "unchanged", "since": days_ago(100)})):
+        copy = instance_with(base / f"older-{count}", {"houseplants": "0.9.0"})
+        for plugin, day in ((earlier, days_ago(count + 200)), (now, days_ago(count))):
+            run(plugin, copy, "update")
+            keep(copy, day)
+        code, said = run(earlier, copy, "update")
+        same(f"an app that is {what}", (code, said.get("older_here"), said.get("remind")), (0, ["houseplants"], wanted))
+        run(earlier, copy, "reminded")
+        same(f"an app that is {what}, once they were told", run(earlier, copy, "update")[1].get("remind"), None)
+
+
 def check_quiet(base: Path, now: Path) -> None:
     """An app that brings no updates, and a skill of which only the tests have changed."""
-    def days_ago(count: int) -> str:
-        return (datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=count)).isoformat()
-
     copy = instance_with(base / "quiet", {name: version for name, (version, _) in NOW.items()})
     listing = copy / "manifest.json"
     run(now, copy, "add", "bird-notes")
@@ -267,6 +311,86 @@ def check_quiet(base: Path, now: Path) -> None:
     run(now, behind, "update")
     if "since" not in json.loads((behind / "manifest.json").read_text())["plugin"]:
         faults.append("an update that brought something notes no day")
+
+
+def check_copies(base: Path) -> None:
+    """A skill the person changed for themself, in an app whose plugin has no history of its own."""
+    github = base / "github" / "four-corner-circle" / "centered.git"
+    room, window = "Keep the room a plant is in.", "Keep the room a plant is in, and the window."
+    silent, day = "Ask nothing.", "Ask nothing, and keep the day."
+
+    def published(version: str, place: str, water: str) -> Path:
+        """This version of the skill, on GitHub and in the plugin as an app installs it."""
+        script = plugin_with(base / f"app-{version}", {"houseplants": (version, {})},
+                             PLANTS.format(version=version, place=place, water=water))
+        shutil.copytree(script.parents[2] / "houseplants", github / "skills" / "houseplants", dirs_exist_ok=True)
+        git(github, "init", "--quiet")
+        git(github, "add", "--all")
+        git(github, "commit", "--quiet", "--message", f"houseplants {version}")
+        return script
+
+    def reaching(place: Path) -> dict[str, str]:
+        """GitHub's address leads to this folder, and a bare clone is not read from inside it, as from git 3.0 on."""
+        first = int(os.environ.get("GIT_CONFIG_COUNT") or 0)
+        env = {**os.environ, "GIT_CONFIG_COUNT": str(first + 2)}
+        for n, (key, value) in enumerate(((f"url.{place.as_uri()}/.insteadOf", "https://github.com/"),
+                                          ("safe.bareRepository", "explicit")), first):
+            env.update({f"GIT_CONFIG_KEY_{n}": key, f"GIT_CONFIG_VALUE_{n}": value})
+        return env
+
+    def made(name: str) -> tuple[Path, Path]:
+        """An instance with a copy of the skill as it was first, and the copy's page."""
+        copy = instance_with(base / name, {})
+        run(then, copy, "add", "houseplants")
+        run(then, copy, "copy", "houseplants")
+        return copy, copy / "skills" / "houseplants-user" / "SKILL.md"
+
+    then, now = published("1.0.0", room, silent), published("1.1.0", window, day)
+    online, offline = reaching(base / "github"), reaching(base / "nowhere")
+    kept, named = "One file for each plant.", "One file for each plant, by its name."
+    shelf = "Keep the shelf a plant is on."
+    for what, was, mine, listed, holds in (
+        ("changed in another place", kept, named, "copies_in_step", (window, day)),
+        ("changed in another place, as git hands it over on Windows", kept, named, "copies_in_step", (window, day)),
+        ("changed in the same place", room, shelf, "copies_clashed", (day,)),
+        ("made from a version the history does not hold", room, shelf, "copies_left", (silent,)),
+    ):
+        copy, page = made(what.replace(" ", "-"))
+        listing = copy / "manifest.json"
+        text = page.read_bytes().replace(was.encode(), mine.encode())
+        page.write_bytes(text.replace(b"\n", b"\r\n") if "Windows" in what else text)
+        if listed == "copies_left":
+            noted = json.loads(listing.read_text(encoding="utf-8"))
+            noted["skills"][1]["copy_of"]["digest"] = "sha256:another"
+            listing.write_text(json.dumps(noted), encoding="utf-8")
+        before, unread = page.read_bytes(), ["copies_left", "unreachable"]
+        for when, script, env, wanted, lines in (
+            (", with nothing newer published,", then, offline, unread if listed == "copies_left" else [], (mine,)),
+            (", with no connection,", now, offline, unread, (mine,)),
+            ("", now, online, [listed], (mine, *holds)),
+        ):
+            said = run(script, copy, "update", env=env)[1]
+            found = [key for key in said if key.startswith("copies_") or key == "unreachable"]
+            has = page.read_text(encoding="utf-8").splitlines()
+            same(f"a copy {what}{when} is listed under", found, wanted)
+            same(f"a copy {what}{when} lacks", [line for line in lines if line not in has], [])
+            if script is then or env is offline or listed == "copies_left":
+                same(f"a copy {what}{when} is as it was", page.read_bytes() == before, True)
+    # One that says the same as Centered's, as after they took Centered's way: no change of theirs was taken in.
+    copy, page = made("the-same")
+    page.write_bytes(page.read_bytes().replace(b"\n", b"\r\n"))
+    gone = run(now, copy, "update", env=online)[1].get("copies_dropped", [])
+    same("the change taken in from a copy that holds none, as git hands it over on Windows",
+         [entry["change_is_in"] for entry in gone], [False])
+    # One with a file in its folder that git is told to leave out, such as a key: it is in no history, so it stays.
+    copy, page = made("left-out")
+    page.write_bytes(page.read_bytes().replace(kept.encode(), named.encode()))
+    (copy / ".gitignore").write_text("*.local\n", encoding="utf-8")
+    keep(copy)
+    (page.parent / "key.local").write_text("theirs", encoding="utf-8")
+    found = [key for key in run(now, copy, "update", env=online)[1] if key.startswith("copies_")]
+    same("a copy with a file that git leaves out, and whether the file is still there",
+         (found, (page.parent / "key.local").is_file()), (["copies_in_step"], True))
 
 
 def check_pages(base: Path) -> None:
@@ -305,7 +429,9 @@ def main() -> int:
         check_coming_back(base, now)
         check_not_here(base, now, earlier)
         check_two_apps(base, now, earlier)
+        check_older(base, now, earlier)
         check_quiet(base, now)
+        check_copies(base)
         check_pages(base)
     for text in faults:
         print(f"::error::{text}" if args.github else text)
