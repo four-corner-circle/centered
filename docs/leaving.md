@@ -1,0 +1,64 @@
+# Stopping, and leaving
+
+You can stop at any time, for a day or for good. Nothing here runs out,
+and nothing is ever late. If you want to leave, this page goes through
+it step by step.
+
+## If you only want a rest
+
+There is nothing to do. What you have stays where it is until you come
+back. If your assistant does a daily checkup by itself, "stop checking
+by yourself" ends it, in each app that runs one.
+
+## If you want to leave
+
+1. **Keep what you want to keep.** Your records are plain text, in a
+   folder named `.centered` in the place they are kept. What you wrote
+   is in the folder `Writing` beside it, unless you chose another place.
+   Copy both to wherever you like. On GitHub, **Code** and then
+   **Download ZIP** gives you everything at once. You may not see
+   `.centered` right away: many computers hide a folder whose name
+   begins with a dot.
+2. **Switch off what runs by itself.** Say "stop checking by yourself"
+   in each app that runs a daily checkup, or remove it there. A reminder
+   you asked for stays in your app until you remove it.
+3. **Remove the plugin** wherever you added it: in your account, and in
+   each app that keeps plugins of its own.
+4. **Delete what 4C² Centered kept.** Delete the repository on GitHub,
+   under its **Settings**, and its folder in each place you used it
+   from. The history goes with it. GitHub can bring a deleted repository
+   back for some time, if you change your mind.
+
+**To keep the repository for other things,** delete its `.centered`
+folder in place of step 4, and then the `AGENTS.md` that 4C² Centered
+wrote at its top, which tells an assistant that your instance is there.
+[What a person's repository holds](personal-instance.md#what-a-persons-repository-holds)
+lists what else 4C² Centered wrote beside it. The repository's history
+still holds your records then.
+
+## What stays somewhere else
+
+- **With the company behind your assistant:** what you said in your
+  conversations, what your assistant read in your records, and what the
+  app remembers by itself. Your app's own settings say what you can do
+  about that.
+- **Where you had something put:** your days on a calendar, a repository
+  for your writing, a site you published.
+- **In public:** anything you posted to 4C² Centered. Anyone can read
+  it, and somebody may have saved it.
+- **With us:** nothing from your instance but what you sent us or said
+  may be sent. If you said yes to usage reports, their numbers stay in
+  the totals, and nothing there says which are yours.
+  [The privacy policy](privacy.md#what-we-hold) lists what we hold, and
+  how to reach us about it.
+
+## If you come back
+
+Add the plugin again and say "Set me up". If you kept your repository,
+say so, and it goes on from there.
+
+---
+
+© 2026 4C². This page is licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
+commercial use without permission. See [`LICENSE.md`](../LICENSE.md).
