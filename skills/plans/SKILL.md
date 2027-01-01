@@ -3,7 +3,7 @@ name: plans
 description: Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time ("Dee is coming round on the 19th", "dentist Thursday at 9", "we're away the first week of March"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, asks to be reminded of one, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app, and it sets a reminder only when one is asked for. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
   centered-type: interest
 ---
 
@@ -76,7 +76,7 @@ Write it down at once: one file, one commit.
 ```
 plans: Dee coming round on the 19th
 
-Skill: plans 0.8.0
+Skill: plans 0.9.0
 
 <their full name>, assisted by <your name>
 ```
@@ -138,7 +138,8 @@ alerts through is the phone's own setting.
 
 "Dee's coming Sunday now." "The dentist moved me to 10."
 
-Change `when` on the plan that is there, and commit
+Change `when` on the plan that is there, and `until` with it where there
+is one, and commit
 (`plans: move Dee coming round to Sunday`). Do not make a second plan,
 and do not keep the old day in the record: the history has it.
 
@@ -233,17 +234,26 @@ is simply news. Do not create a plan in order to finish it.
   ```
 
   Take from it only what has `once` or `yearly`, such as a birthday, and
-  a thread whose `after` is a day when something happens. The rest is not
-  what they asked. A mark such as `(sensitive)` is for you, and is not
+  a thread whose `after` is a day when something happens. Nothing else in
+  it is such a day. A mark such as `(sensitive)` is for you, and is not
   said. Without `timeline`, look in `dates` and `born` on the pages in
   `records/personhood/people/`.
+- **A task with a day, or a last day,** is named too, after the plans and
+  within the five, nearest first: "And there's the dentist to book before
+  the end of January." Look in `records/interests/tasks/tasks/` for those
+  of their own, with no `owner`, that are `open` or `started` and whose
+  `when`, or an open step's, is today or later. One with only a month is
+  ahead until that month is over. Unless its body says more, give only
+  the month, "for June": "before June" is kept as `"2027-06"` too. Say
+  it as part of what is coming, never as a duty: no "still", no "you
+  need to".
 - **Nothing in those weeks?** Look on, with a day a year from today
   after `--to`, and name the nearest thing there is, with its day as far
   as it is known: "Nothing in the next few weeks. Further out, Dee's
   moving in March." Say that nothing is coming up only where there is
   nothing further out either.
-- **Left out.** Plans that are `paused`, `done` or `retired`. Plans
-  with no day. And any plan whose last day has already passed, whatever
+- **Left out.** Plans and tasks that are `paused`, `done` or `retired`.
+  Those with no day. And any whose last day has already passed, whatever
   its state: it is not coming up. Say nothing about those.
 - **Say that there is more, never how much.** "There's more further out
   whenever you want it." No number, and no "a couple" or "a few".

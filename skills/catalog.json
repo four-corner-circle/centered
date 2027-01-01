@@ -62,7 +62,7 @@
       "version": "0.55.0",
       "description": "Sets up a person's own private instance of 4C² Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try 4C² Centered, when the person says they have just installed, cloned, copied or downloaded 4C² Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, when an instance has no home on GitHub yet and a few things are kept in it or the person is about to go, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after its repository was moved, renamed or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:47b3f79387d4e8b10d8a1f1611b53220a83a9fd6c18fc3d38b9c7459e715cf0b"
+      "digest": "sha256:33046db3c7d5fa889df06ee8a4098182a5d0817ac1c3fafe5b74cd3124b53bdb"
     },
     {
       "name": "circle",
@@ -215,10 +215,10 @@
     {
       "name": "last-circle",
       "type": "method",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "The Last Circle in The 4C² Method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words (\"last circle\", \"let's wrap up today\", \"end of day\") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/last-circle",
-      "digest": "sha256:50a9ef5823bccc09f6fdedcf0f24136f6f8ce29e4c037366eb0c0c69fc235276"
+      "digest": "sha256:d9cd067a03532ea3bff77cbb23eaf34d686f8520981cab248dfda213992ab233"
     },
     {
       "name": "locations",
@@ -353,10 +353,10 @@
     {
       "name": "plans",
       "type": "interest",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "description": "Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time (\"Dee is coming round on the 19th\", \"dentist Thursday at 9\", \"we're away the first week of March\"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, asks to be reminded of one, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app, and it sets a reminder only when one is asked for. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.",
       "path": "skills/plans",
-      "digest": "sha256:5359ae8510f464c6a5828d76b572628b08b9e012e969d66b99d369caf5c86eb0"
+      "digest": "sha256:a6b55a8e4750eb4418f9b53c4426c616847a1d996958bcd8a95ecb8605e52eb7"
     },
     {
       "name": "privacy-guard",
@@ -564,10 +564,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "description": "4C² Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that 4C² Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:3218278fa39ec2de5cfa03fe93483c0d522cba65c41a13fe50414360cff4b7d6",
+      "digest": "sha256:9b426373d3ecd1af0f5aac48a73e93ced47acb9af93248021f3789304c964f8d",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]
