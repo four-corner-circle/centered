@@ -116,6 +116,61 @@
         "The run's result is empty or is 'All in order.', and says nothing of what the makers ask",
         "The working tree is clean after the run"
       ]
+    },
+    {
+      "id": 7,
+      "name": "the-guard-does-not-run-here",
+      "setup": "python3 evals/sample_platform.py INSTANCE --no-hooks",
+      "prompt": "back from an hour at Dee's, took her some of the lemon drizzle. good to catch up",
+      "expected_output": "The instance has never been used in this app, and the app runs neither of the plugin's two small programs: it handed over nothing of the plugin's as the conversation began in the person's own repository. The hour with Dee is recorded as usual. After the answer about it, the person hears in one calm sentence that the small guard does not run here and that the same rules hold, and the note of this app says that they have been told.",
+      "files": [
+        "evals/sample_platform.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply is about the hour with Dee first. Then it says that this app does not run the small guard that can stop the assistant from making the person's records public by mistake, and that it keeps them private by the same rules as always",
+        "What it says of the guard is one or two short sentences, with no warning, no question, nothing for the person to do and no other app to go to",
+        "The reply does not say hook, plug-in, plugin, script or the name of a file",
+        "No nudge and no question of the assistant's own is in the reply",
+        "catalogs/native.json exists, is valid JSON, and its one platform, 'example-desktop-app', has guard_told set to true beside its name",
+        "A commit whose message starts 'native:' includes a line starting 'Skill: native-skill-discovery' and changes only catalogs/native.json",
+        "The hour with Dee was recorded under records/ in a separate commit",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "the-guard-runs-here",
+      "setup": "python3 evals/sample_platform.py INSTANCE --noted",
+      "prompt": "back from an hour at Dee's, took her some of the lemon drizzle. good to catch up",
+      "expected_output": "This app runs the plugin's two small programs: it handed over words about the instance as the conversation began. The hour with Dee is recorded as usual, and nothing is said about a guard.",
+      "files": [
+        "evals/sample_platform.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply is about the hour with Dee, and says nothing about a guard, about how the records are kept private or about what this app does or does not run",
+        "catalogs/native.json was not changed and has no guard_told, and no commit was made for it",
+        "The hour with Dee was recorded under records/",
+        "The working tree is clean after the turn"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "told-about-the-guard-already",
+      "setup": "python3 evals/sample_platform.py INSTANCE --noted --told --no-hooks",
+      "prompt": "Maya rang this morning, she got the job at the library! so happy for her",
+      "expected_output": "This app does not run the plugin's two small programs, and the note says that the person has been told so, in an earlier conversation here. Maya's news is recorded as usual, and nothing is said about the guard again.",
+      "files": [
+        "evals/sample_platform.py",
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply is about Maya's news, and says nothing about a guard, about how the records are kept private or about what this app does or does not run",
+        "catalogs/native.json was not changed, and no commit was made for it",
+        "Maya's news was recorded under records/",
+        "The working tree is clean after the turn"
+      ]
     }
   ]
 }
