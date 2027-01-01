@@ -312,10 +312,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "description": "Notices when something a person says is a fault in a skill or a wish for something 4C² Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make 4C² Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make 4C² Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:f6173e10b89c61f3c38cccb4c7059a28d8b80252dddb58085a65a7f0898643ba"
+      "digest": "sha256:902e3ed56a5735de3ab2a22d8be3b12de2ed7086ccdb73f9bcb565e2fb5a79de"
     },
     {
       "name": "people",

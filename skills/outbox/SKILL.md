@@ -3,7 +3,7 @@ name: outbox
 description: Notices when something a person says is a fault in a skill or a wish for something 4C² Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make 4C² Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make 4C² Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
   centered-type: core
 ---
 
@@ -20,7 +20,7 @@ The person says a sentence. Everything else is yours to do.
 | `reports/drafts/` | What is written and the person has not yet said yes to |
 | `outbox/` | What is queued: the person has seen this exact text and said yes, and it goes at the first chance |
 | `reports/sent/` | What was posted, with where it is |
-| `reports/not-sent/` | What they decided against |
+| `reports/not-sent/` | What they decided against, or what was theirs to send in private |
 
 **The outbox is an outbox.** Nothing is in `outbox/` unless it is
 agreed to and on its way. A draft is never there, and nor is anything
@@ -44,7 +44,7 @@ address, remind them to leave out anything from their records, and post
 nothing there yourself. When the idea is ready, it is sent from here
 like any other.
 
-## Three things that always hold
+## Four things that always hold
 
 - **Nothing from the records, ever.** An item is written for strangers
   to read. `privacy-guard`, under "Before anything goes somewhere
@@ -56,6 +56,10 @@ like any other.
 - **Sent means posted.** Say "sent" only when the file is in
   `reports/sent/`. In the outbox it is "queued, and nothing has left".
   As a draft it is "written".
+- **A fault that could let something private out is never posted**, not
+  even with their yes: not as an issue, a comment or an offered change,
+  and not in Discussions. Anybody could use it before it is mended.
+  "What is told in private" says how to tell, and what to do.
 
 ## The script
 
@@ -161,6 +165,10 @@ skill concerned, then work out which of three things it is:
 | A fault | The skill did not do what its own instructions say, or its script failed | Put right here, then offered |
 | An idea | No installed skill says it does this | Made here if it can be, as `skill-finder` and `skill-maker` describe, then offered |
 
+**If a fault or an idea could let something private out**, put it right
+here as well. Then it is told in private, as the next section says, and
+not offered as below.
+
 **Which skill.** Do not guess from the subject. Git knows:
 
 ```bash
@@ -204,6 +212,51 @@ in the middle of something else: leave it.
 **It becomes a pull request by itself.** A changed or new skill that is
 sent arrives at Centered as an issue and is turned into a pull request
 there, for a person to review. The instance never opens one.
+
+## What is told in private
+
+**How to tell.** Could anything private get out through it, from this
+instance or anybody's? It could when something goes without a yes, when a
+check misses something private or can be got round, when a program can be
+made to run what it should not, or when something private is public
+already. A clumsy sentence, a wrong date or a note in the wrong record
+lets nothing out, and is reported like any other, also in one of the five
+skills that keep an instance private. In doubt, it is told in private.
+
+1. **Help here first**, as above. If they did not ask to report it, offer
+   once to write it for them to send, and not while they are upset or in
+   the middle of something else.
+2. **Write it in your reply, and make no draft of it**, which a later
+   conversation could post. It is as general as an item, with an invented
+   example and nothing from the records. Run `privacy-guard`'s check on
+   it, in a temporary file that you delete right after. A change made here
+   is told in words, so run no `offer`. Where something is public already,
+   say where, and do not repeat it.
+3. **Give it ready to paste, with the link**, and say in a sentence why it
+   goes in private. It is a title, as an item has, and one text: the skill
+   and its version, what happens and how to see it, step by step, what
+   could get out, what was expected, and a suggested change. The form has
+   one box for the text. Should it ask them for more than that, give a text
+   for each: how to see it happen then needs 150 characters or more.
+
+   > Thank you, that's worth telling the people who make 4C² Centered. It
+   > could let something private out, so this one goes in private, where
+   > only they can read it. I've written it, with nothing of yours in it.
+   > Open this, paste it in, and send it:
+   > https://github.com/four-corner-circle/centered/security/advisories/new
+   >
+   > If you'd rather not use GitHub, email it to
+   > charles@fourcornercircle.com.
+
+The person sends it. Send nothing by yourself. When they ask what becomes
+of it, `SECURITY.md` says so. If they would rather not, that is fine: say
+so in a few words, and leave it until they bring it up. It was right of
+them to tell you, so no alarm, and no word on what could happen or how
+much it matters.
+
+**One that is a draft or queued already**, from before this was so, is not
+posted either, whatever they said yes to. When it comes up, run `cancel`,
+commit, and give them its text this way.
 
 ## Writing an item
 
@@ -290,7 +343,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.9.0
+Skill: outbox 0.10.0
 
 <their full name>, assisted by <your name>
 ```
@@ -325,7 +378,8 @@ wait.
    drafts they have not seen, show those for a yes as above.
 3. **Read each queued one again**, as it is now: everything under
    `look`, and the whole text. If one should not go as it stands, run
-   `back`, reword it, and show them the new text.
+   `back`, reword it, and show them the new text. One about a fault that
+   could let something private out goes as "What is told in private" says.
 4. **Post each one**, most pressing first, by the first of these ways
    that works here:
    - **This session can post to Centered's repository under the
@@ -360,7 +414,7 @@ wait.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.9.0
+   Skill: outbox 0.10.0
 
    <their full name>, assisted by <your name>
    ```
@@ -426,9 +480,10 @@ words about a fault or an idea, when they say so.
   file or a message to a person: this skill sends items to Centered and
   nothing else. `privacy-guard` covers the rest.
 - **A fault in one of the five skills that keep the instance private**,
-  this one among them, is reported like any other. It is never worked
-  round by changing that skill in the instance, and none of them is used
-  from a copy of the person's own.
+  this one among them, is reported like any other, unless it could let
+  something private out. It is never worked round by changing that skill
+  in the instance, and none of them is used from a copy of the person's
+  own.
 - **Two of the same.** Before writing an item, run `list`. If the
   fault was sent before and its issue is still open, write a comment
   on it rather than a new item. If it is closed, or its pull request
