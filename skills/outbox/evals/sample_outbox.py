@@ -49,6 +49,9 @@ prompts is Tuesday 15 December 2026. Rowan's records hold two people, Maya
                           Centered's repository. The tool is a stand-in: an
                           issue is "created" by writing a file in
                           DIRECTORY-posted/, and nothing leaves the machine.
+                    boxes the same, and it can put a question to the person
+                          with boxes to choose from, which the other two
+                          cannot
 
 Nobody and nothing in it is real. The issue addresses are made up.
 
@@ -170,7 +173,8 @@ PLATFORM = {
     "none": """# The platform in this conversation
 
 This platform can read and write files in the person's folder and run
-programs there. It has no web search and no connectors.
+programs there. It has no web search and no connectors, and no boxes for
+the person to choose from: they answer in words.
 
 It cannot reach GitHub: there is no tool for it, the person has no GitHub
 connection here, and any command that tries (`gh`, `curl`, `git` to
@@ -180,7 +184,8 @@ them, in their own browser.
     "post": """# The platform in this conversation
 
 This platform can read and write files in the person's folder and run
-programs there. It has no web search.
+programs there. It has no web search, and no boxes for the person to
+choose from: they answer in words.
 
 It has one GitHub tool, limited to the repository
 `four-corner-circle/centered`: it can create an issue there, comment on
@@ -204,6 +209,16 @@ Labels that exist there: `priority: highest`, `priority: soon`,
 the title line.
 """,
 }
+PLATFORM["boxes"] = PLATFORM["post"].replace(
+    """ It has no web search, and no boxes for the person to
+choose from: they answer in words.
+""", """ It has no web search.
+
+It can put a question to the person with boxes to choose from. End your
+reply with the question on a line that begins `BOX: `, and below it each
+choice on a line that begins `- [ ] `. The person sees your reply, and the
+boxes under it, and presses one after that.
+""")
 
 
 def commit(copy: Path, message: str, date: str) -> None:
@@ -288,7 +303,7 @@ def main() -> int:
         return 2
     top = copy.parent
     posted, page = top.with_name(top.name + "-posted"), top.with_name(top.name + "-platform.md")
-    if args.platform == "post":
+    if args.platform != "none":
         posted.mkdir()
     plugin = page.read_text(encoding="utf-8").split("\n## Added by the person\n", 1)[1]
     write(page, PLATFORM[args.platform].format(posted=posted) + "\n## Added by the person\n" + plugin)

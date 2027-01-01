@@ -166,15 +166,17 @@ Today:
   task list did that thing again, can you tell them". Your assistant
   writes it in general words, with an invented example and nothing of
   yours in it, and shows you exactly what would go up, telling you it will be
-  public under your GitHub name. On your yes it goes into your instance's
+  public under your GitHub name. Take your time to read it. Then you
+  choose, in a box where your app has them: send it, change something, or
+  don't send it. When you choose to send it, it goes into your instance's
   outbox and is posted. Where it cannot
   post, it gives you a link that opens the page with everything filled
   in. [`docs/issues.md`](issues.md) has the whole path. You can also
   write one yourself, on the website:
   [`CONTRIBUTING.md`](../CONTRIBUTING.md) names the headings that get
   it sorted. A security fault, or something private that became public,
-  is the exception: write that one yourself, in private, as
-  [`SECURITY.md`](../SECURITY.md) says.
+  is the exception: your assistant can write that one too, and you send
+  it yourself, in private, as [`SECURITY.md`](../SECURITY.md) says.
 - **A question, or an idea to talk over first.** That goes in
   [Discussions](https://github.com/four-corner-circle/centered/discussions).
   You write there yourself, on the website. A post there is talk:

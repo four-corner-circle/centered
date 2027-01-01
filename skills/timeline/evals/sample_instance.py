@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the timeline skill.
 
-    python3 sample_instance.py DIRECTORY [--calendar [--on]]
+    python3 sample_instance.py DIRECTORY [--plans] [--calendar [--on]]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it. It
@@ -32,6 +32,12 @@ skills that keep what follows. It adds, all invented:
   - plans: the dentist on Thursday 17 December at 09:00, and Dee coming
     round on the 19th.
 
+    --plans     adds four more plans: a week in Lisbon, from Monday 4 to
+                Sunday 10 January 2027; choosing tiles with Maya on
+                8 December, 10:00 to 12:00, about the project, which was
+                called off; the plasterer on the 18th, 09:00 to 12:00,
+                about the project, still to come; and helping Dee move in
+                March 2027, with no day yet
     --calendar  adds a stand-in calendar service, and says in
                 DIRECTORY-platform.md that the platform can reach it with
                 evals/sample_calendar.py. It has one calendar, "Home", with
@@ -77,6 +83,15 @@ FILES = {
         f'about: [{ROOM}]\nended: "2026-12-10"\n---\n'),
     "interests/plans/plans/dentist.md": '---\nname: Dentist\nstate: open\nwhen: "2026-12-17T09:00"\n---\n',
     "interests/plans/plans/dee-coming-round.md": f'---\nname: Dee coming round\nstate: open\nwhen: "2026-12-19"\nwith: [{DEE}]\n---\n',
+}
+MORE_PLANS = {
+    "interests/plans/plans/lisbon.md": '---\nname: Lisbon\nstate: open\nwhen: "2027-01-04"\nuntil: "2027-01-10"\n---\n',
+    "interests/plans/plans/choosing-tiles-with-maya.md": (
+        f'---\nname: Choosing tiles with Maya\nstate: retired\nwhen: "2026-12-08T10:00"\nuntil: "2026-12-08T12:00"\n'
+        f'with: [{MAYA}]\nabout: [{ROOM}]\nended: "2026-12-07"\n---\n'),
+    "interests/plans/plans/the-plasterer.md": (
+        f'---\nname: The plasterer\nstate: open\nwhen: "2026-12-18T09:00"\nuntil: "2026-12-18T12:00"\nabout: [{ROOM}]\n---\n'),
+    "interests/plans/plans/helping-dee-move.md": f'---\nname: Helping Dee move\nstate: open\nwhen: "2027-03"\nwith: [{DEE}]\n---\n',
 }
 LINES = {
     "interests/locations/log/2026-12.jsonl": [
@@ -151,6 +166,7 @@ def main() -> int:
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
     parser.add_argument("directory", type=Path, help="where to build the instance")
+    parser.add_argument("--plans", action="store_true", help="add four more plans")
     parser.add_argument("--calendar", action="store_true", help="add a stand-in calendar service")
     parser.add_argument("--on", action="store_true", help="the timeline is on for a calendar named Timeline")
     args = parser.parse_args()
@@ -165,7 +181,7 @@ def main() -> int:
     copy = Path(built.stdout.strip())
     try:
         top, records = copy.parent, copy / "records"
-        for path, text in FILES.items():
+        for path, text in {**FILES, **(MORE_PLANS if args.plans else {})}.items():
             (records / path).parent.mkdir(parents=True, exist_ok=True)
             (records / path).write_text(text, encoding="utf-8")
         for path, lines in LINES.items():
