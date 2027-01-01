@@ -101,8 +101,10 @@ requests and to nothing else, has no secrets, runs as it stands on
 A fourth, [`submitted.yml`](../.github/workflows/submitted.yml), runs
 on every new issue. When the issue offers a skill, a change to one, or
 a set of skills from someone's instance, it puts the files on a branch
-`submitted/issue-N` and opens a draft pull request. It is the only workflow that writes to the
-repository's files, and it writes only that branch, only under `skills/NAME/`,
+`submitted/issue-N` and opens a draft pull request. But for the one that
+[moves a release](#when-a-release-is-published), it is the only workflow
+that writes to the repository's branches, and it writes only that one,
+only under `skills/NAME/`,
 and only plain-text files. It runs as it stands on `main`, has no
 secrets, and never runs what arrived. To open the pull request itself
 it needs "Allow GitHub Actions to create and approve pull requests"
@@ -157,6 +159,33 @@ on lately, and fails, saying why, when either is switched off, when one
 of those runs did not start or did not finish, or when either has not
 run on the newest pull request a person opened. It reads only the lists
 of workflows, runs and pull requests.
+
+## When a release is published
+
+One more workflow, [`release.yml`](../.github/workflows/release.yml),
+keeps a branch named `release`. It holds the release that people's apps
+are to have, and nothing that is still being worked on. When a release is
+published, the workflow sets the branch to that release's tag. A
+pre-release moves nothing until it is made a release.
+
+**No app goes by that branch yet.** Until v1.0.0, an app takes the plugin
+from `main`, as its entry in
+[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)
+says. From v1.0.0 on, that entry is to name the branch, so that people
+get each version with its release, and not each change as it is merged.
+
+The workflow refuses a tag that does not have the form of `v1.0.0`, and
+one whose commit is not part of `main`. It can write to the repository
+and to nothing else, has no secrets, and never runs what the tag holds.
+
+- **Where a version does harm, the branch can be set back** to the
+  release before: under **Actions**, choose **Release** and then **Run
+  workflow**, and give the tag of that release.
+- **Should GitHub not let the workflow move the branch,** a maintainer
+  runs the same lines on their own computer.
+
+The rules on `main` do not cover this branch. But for that, nobody pushes
+to it by hand, and nobody deletes it.
 
 ## The contributor agreement
 
