@@ -3,7 +3,7 @@ name: timeline
 description: 4C² Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that 4C² Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day ("what did I say about the 11th?"), how much time went on something ("how many hours did I put into the spare room last month?"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
   centered-type: interest
 ---
 
@@ -58,12 +58,12 @@ about an earlier day carries that day in `day`, as `plain-text-records`
 says, and is found on that day.
 
 A plan or a named moment that runs over several days is there on its
-first and its last day, and on each day between with `goes_on`, such as
-"day 3 of 7", unless it was called off or had already ended. A step of a
-task with a `when` of its own is there as `step`. In a run of days, one
-with nothing on it is left out. What is known only by its month or its
-year is on no day: it is there once, marked `loose`, under that month or
-year.
+first day and, unless it was called off or had already ended, on its
+last, and on each day between with `goes_on`, such as "day 3 of 7". A
+step of a task with a `when` of its own is there as `step`. In a run of
+days, one with nothing on it is left out. What is known only by its month
+or its year is on no day: it is there once, marked `loose`, under that
+month or year.
 
 ## A day
 
@@ -150,8 +150,10 @@ python3 scripts/timeline.py spent interests/projects/projects/redo-the-spare-roo
 Answer in a sentence, close enough ("about 14 hours over 6 days"), and
 say briefly what it rests on when that helps ("from 5 sessions and a
 meeting"). When some of it rests on lines marked `best_guess`, say so:
-"about six and a half hours, an hour of it a best guess". Show the lines
-only if asked.
+"about six and a half hours, an hour of it a best guess". What is under
+`not_counted` with its `hours` is known only by a month or a year, and
+only a part of that was asked for: say it beside the total, "and three
+more some time in December". Show the lines only if asked.
 
 What wasn't recorded simply isn't counted, and isn't pointed out: a line
 with no time is left out of the total without a word. Never say it fell
