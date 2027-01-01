@@ -233,9 +233,11 @@ that.
 `records-sample/`, so you can explore before any of it is about you.
 Say "just let me try it" in place of "Set me up", or at any point before
 you are set up. It takes no repository and no agreement, only a folder.
-Ask who Dee is, or what is still open with Dee. Nothing you say while
-exploring is kept. When you set up for real, the samples go, so your own
-records never sit beside invented ones.
+Ask who Dee is, or what is still open with Dee. 4C² Centered keeps
+nothing you say while you explore. Your app still handles the
+conversation as it does any other, so try it with made-up things. When
+you set up for real, the samples go, so your own records never sit
+beside invented ones.
 
 ### What works where
 
