@@ -3,7 +3,7 @@ name: writing-publishing
 description: "Adds one thing to the writing skill: a piece goes out for others to read when the person says so, one piece at a time, and comes back when they change their mind. Use whenever they say publish, post, put up, share it with the world or take it down about something they wrote, ask what they have published or whether a piece is out, or change a piece that is. It says what counts as a yes, the one look to take before anything goes, and the one line that marks a page as published. Never offers it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
   centered-type: interest
   centered-enhances: writing
 ---
@@ -27,16 +27,27 @@ a reason to bring it up.
 
 ## One look first
 
-Read all of it once, as a stranger would. Say so in one sentence, once,
-when it tells more than they may mean to:
+Read all of it once, as a stranger would, and look at each picture it
+shows: that goes out with it. Say so in one sentence, once, when it tells
+more than they may mean to:
 
-- about someone else: a name with something private beside it, a child;
+- about someone else: a name with something private beside it, a child, a
+  face;
 - about them: where they live, where they will be, their health, money or
-  work, when the piece says it as fact.
+  work, when the piece says it as fact, or a picture shows it, as a street
+  sign or a letter on the table does;
+- in the file of a picture, where nobody sees it: a phone often writes
+  into it where a photo was taken. Look where you can, and offer to take
+  that out of the one that goes out. Look again before you save it.
 
 > **You:** The second verse has Dee's surname in it. Leave it in?
 
-Then do what they say. With nothing to find, say nothing about it.
+> **You:** The photo's file says where it was taken. Shall I take that out
+> first?
+
+Then do what they say. With nothing to find, say nothing about it. Where a
+picture cannot be opened here, say only that it goes out too, and that you
+could not look at it.
 
 ## How it goes
 
@@ -55,6 +66,7 @@ Once there is a site, its address is on the folder's `about.md`, beside the
 repository's, as `site`, and the tool that makes it as `made_with`. Where
 that is not noted yet, the tool's own settings in the repository show it.
 Read the skill for that tool, such as `quartz`, before a piece goes out.
+Where neither shows it, go on: the line is the same.
 
 1. The piece is in a repository of its own, by `writing-repository`.
    Nothing is ever published from the repository their records are in,
@@ -79,6 +91,8 @@ Read the skill for that tool, such as `quartz`, before a piece goes out.
    and `page` when you know its address, and keep it as what
    happened: "put the kiln up". A piece that waits for a site, with the line
    on it already, gets these the day there is one.
+
+   > **You:** It's up. It can take a little while to show.
 
 **The repository stays private.** What is published is the page, not the
 place it is kept.
