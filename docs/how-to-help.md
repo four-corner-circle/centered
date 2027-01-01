@@ -123,20 +123,25 @@ for all of them:
 
 Nothing is sent from your instance unless you agree to it.
 
-**What happens to what you send.** If you choose to send something, it
-becomes part of the 4C² Centered project under
+**What happens to what you send.** It is public at once, and cannot be
+reliably taken back. It may be used, changed or not used. Only usage
+reports, if you agree to them, are anonymous; everything else carries
+your account's name.
+
+**What happens to what you offer.** When a change, a skill or words of
+yours are taken in, they become part of 4C² Centered under
 [4C² Centered's licences](../LICENSE.md). Contributions are given
 freely, as in most open projects: 4C² Centered is built for the good of
 the people who use it. To keep it going, 4C² may earn money from
 4C² Centered, including from what contributors have sent, and
 contributing does not come with a share of that. You are credited
 through the GitHub repository, where your account's name stays on what
-you sent. It is public, and it may be used, changed or not used. Only
-usage reports, if you agree to them, are anonymous; everything else
-carries your account's name.
-[The terms](at-your-own-risk.md#what-you-send-to-us) say this in full,
-and the [contributor agreement](contributor-agreement.md) is the formal
-text.
+you sent.
+
+[The terms](at-your-own-risk.md#what-you-send-to-us) say all of this in
+full, and the [contributor agreement](contributor-agreement.md) is the
+formal text for what you offer. A question, a comment, and the report of
+a fault or an idea are not under it.
 
 **You agree once.** The first time you send anything, your
 assistant says what the agreement means and asks whether you agree.
@@ -200,10 +205,9 @@ Today:
   a later commit takes out is still in the history, so a person looks at
   it before anything is merged. You can run the same check yourself, after
   `git add` and before you commit: `python3 scripts/check_personal_files.py`.
-  It sees only the files git knows. Opening a pull
-  request says you agree to the
-  [contributor agreement](contributor-agreement.md), and the page you
-  fill in reminds you of that.
+  It sees only the files git knows. You agree to the
+  [contributor agreement](contributor-agreement.md) by ticking the box
+  on the page you fill in, and nothing of yours is merged before that.
   When something in your files looks like an email address, a phone or
   account number or a street address, a person reads it before anything
   else. [`docs/skills.md`](skills.md#test-prompts) says which invented

@@ -160,15 +160,28 @@ of workflows, runs and pull requests.
 
 ## The contributor agreement
 
-No check asks for it. A person agrees in their own instance: the first time
-they send anything, they are asked, and their answer is the line
-`contributing` in their `settings.md`, as the `outbox` skill describes.
-Nothing is queued or sent through the outbox until it says `on`. A usage
-report is not a contribution, and goes by the line `telemetry`. A pull
-request opened by hand carries a short note for the record in its
-[template](../.github/pull_request_template.md), with nothing to tick:
-sending it is agreeing, as the
-[agreement](contributor-agreement.md) says.
+No check asks for it, so whoever merges looks. The
+[agreement](contributor-agreement.md) is about what somebody offers for
+4C² Centered: a change, a skill, or words of theirs for one of its pages
+or skills. Nothing of theirs is merged before they have said yes to it.
+
+- **What comes from an instance.** The person is asked there, before the
+  first such thing is sent, and their answer is the line `contributing`
+  in their `settings.md`, as the `outbox` skill describes. No offer goes
+  through the outbox until it says `on`, so the pull request that a
+  workflow makes of one has no box.
+- **A pull request opened by hand.** The person ticks the box in its
+  [template](../.github/pull_request_template.md), which has the date of
+  the agreement beside it. When the agreement gets a new date, the box
+  gets it too. A maintainer's own pull request does not need it.
+- **Anything else.** A maintainer asks in a comment and waits for the
+  yes. That goes for a pull request that came without the box, for exact
+  words that somebody suggests in an issue or a comment, and for
+  anything offered in the repository of 4C² Centered for Obsidian.
+
+A question, a comment, and the report of a fault or an idea are not
+under the agreement. Nor is a usage report, which goes by the line
+`telemetry`.
 
 ## Who must review
 
