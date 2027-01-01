@@ -102,10 +102,13 @@ what agreeing means:
 
 - it is their own work, and theirs to give;
 - it is given freely, and nobody is paid for it;
+- what they offer stays given: that cannot be taken back, and it takes in
+  a patent of theirs, if what they offer makes use of one;
 - 4C² may license Centered commercially as well as
   openly, and that can include what they offer;
-- it is asked once and covers what they offer later, until they take it
-  back. https://centered.fourcornercircle.com/docs/contributor-agreement.html
+- it is asked once and covers what they offer later, until they say that
+  they no longer agree.
+  https://centered.fourcornercircle.com/docs/contributor-agreement.html
   has all of it.
 
 Then ask whether they agree. Once, and with no pressure.

@@ -315,15 +315,15 @@
       "version": "0.9.0",
       "description": "Notices when something a person says is a fault in a skill or a wish for something 4C² Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make 4C² Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make 4C² Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:c27ad555985f1dc8493ec1e961a1959e315fc582dfaff7e3cfd9efd63cd7a219"
+      "digest": "sha256:f6173e10b89c61f3c38cccb4c7059a28d8b80252dddb58085a65a7f0898643ba"
     },
     {
       "name": "people",
       "type": "core",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:50f576edecdf57c12ecfd25f99756e66be6b39914d6ae814e9550a2a2b44b150",
+      "digest": "sha256:cfd2935717fddb97994836ee21641a359ea3b3583e06e33cf0220480678b12b7",
       "taken_in": [
         "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
       ]
