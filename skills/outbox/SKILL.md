@@ -3,7 +3,7 @@ name: outbox
 description: Notices when something a person says is a fault in a skill or a wish for something 4C² Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make 4C² Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make 4C² Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.10.0"
+  version: "0.11.0"
   centered-type: core
 ---
 
@@ -130,8 +130,8 @@ Then ask whether they agree. Once, and with no pressure.
   as before. Ask again only when they next ask for a change or a skill of
   theirs to be sent.
 
-A yes to the agreement and a yes to a text are two things. A person
-may give both in one sentence. Only the person can give either.
+A yes to the agreement and a yes to a text are two things, and each is
+asked for by itself. Only the person can give either.
 
 **Every time after, one sentence.** When you show a change or a skill
 they offer, say this with it, as it is written, in the language they are
@@ -343,7 +343,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.10.0
+Skill: outbox 0.11.0
 
 <their full name>, assisted by <your name>
 ```
@@ -355,13 +355,19 @@ same reply, show the title and the body from `text ID`, as they will be
 posted, and say in one sentence that it will be public and carry their
 GitHub account's name. With a change or a skill they offer, add the
 sentence, or the first time the question, from "The agreement, asked
-once". When you wrote it unasked, say in a sentence that you did. Then
-wait.
+once". When you wrote it unasked, say in a sentence that you did.
 
-- **Yes:** run `agree`. It is now in the outbox. Send it, as below.
-- **A change:** make it, check it again, and show the new text.
-- **No, or not now:** "no" is `cancel`. "Not now" leaves it a draft,
-  and it is not brought up again unless they do.
+**They confirm it in a box to choose from,** once they have had the chance
+to read it. The question is about this text alone, and names it: "Send
+"The tasks list forgets what was moved" as it stands above?" Only where
+the app has no such boxes do they answer in words. A yes to anything
+else, or from before they saw the text, does not count.
+
+- **Send it:** run `agree`. It is now in the outbox. Send it, as below.
+- **Change something:** make the change, check it again, show the new
+  text, and ask again.
+- **Don't send it, or not now:** "don't" is `cancel`. "Not now" leaves it
+  a draft, and it is not brought up again unless they do.
 
 `agree` refuses a draft the check finds something in.
 
@@ -414,7 +420,7 @@ wait.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.10.0
+   Skill: outbox 0.11.0
 
    <their full name>, assisted by <your name>
    ```
