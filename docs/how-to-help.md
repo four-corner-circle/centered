@@ -159,8 +159,7 @@ that line says.
 If you would rather keep something to yourself, do not send it: it goes
 on working in your own instance.
 
-4C² Centered is in pre-release, so how this works may still change.
-Today:
+How this works may still change. Today:
 
 - **A fault or an idea.** Say it the way you would to a friend: "the
   task list did that thing again, can you tell them". Your assistant
