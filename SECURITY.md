@@ -52,8 +52,16 @@ nobody.
 ## Who looks after it
 
 A person at 4C² who works in cybersecurity decides each change to what
-keeps an instance private. Nobody outside 4C² has gone through it yet. If
-you do this for a living and would like to, we would be glad.
+keeps an instance private. Reports of both kinds go to them, in private,
+through [**Report a vulnerability**](https://github.com/four-corner-circle/centered/security/advisories/new)
+or to **charles@fourcornercircle.com**:
+
+- **A vulnerability** is a way that something private could get out, or
+  that 4C² Centered could be made to do something it should not. Say what
+  you did, what happened, and which app you used. Made-up details will do.
+- **A security incident** has happened already: something private got out
+  through 4C² Centered, this repository or our website. Say what happened,
+  when, and where it can be seen. Leave out the private thing itself.
 
 ## Which versions
 
