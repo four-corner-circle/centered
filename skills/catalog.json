@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.54.0",
+      "version": "0.55.0",
       "description": "Sets up a person's own private instance of 4C² Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try 4C² Centered, when the person says they have just installed, cloned, copied or downloaded 4C² Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, when an instance has no home on GitHub yet and a few things are kept in it or the person is about to go, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after its repository was moved, renamed or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:8bc02d57f34863d94449624144863e616717e78f5ced53fca90b3fbd8957173f"
+      "digest": "sha256:33046db3c7d5fa889df06ee8a4098182a5d0817ac1c3fafe5b74cd3124b53bdb"
     },
     {
       "name": "circle",
@@ -110,10 +110,10 @@
     {
       "name": "everyday-capture",
       "type": "core",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "description": "Notices what is worth keeping in ordinary conversation and makes sure each thing is recorded once, in the right place, without the person having to ask. Use this skill on any message in which the person mentions something they did, ate, bought, watched, felt, noticed, measured or mean to do, tells news about themselves or someone else, mentions several things at once, uses a word, nickname or abbreviation of their own, corrects something they said before, or says that something should not be kept. Use it even when they are only chatting and have not asked for anything to be saved. It decides which other skill takes each thing.",
       "path": "skills/everyday-capture",
-      "digest": "sha256:cb2714771eea21092dcdbf5428d2d8e8e4c6a4e954e181b0f8b1c07f26602561"
+      "digest": "sha256:28da13db6836329647d27a55dfeed53469ee5161f345f0496efa033faec6e78c"
     },
     {
       "name": "fandoms",
@@ -199,10 +199,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.6.2",
+      "version": "0.7.0",
       "description": "Makes and sends the short usage reports that a person may have said yes to - which of 4C² Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, and when the person asks what 4C² Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:2f999fc771f84e4289a789cbeceb1e32e8543a2e252248c540ddf9b50a6515d9"
+      "digest": "sha256:540b5a573f3d9bde3a1cf7a71dadf562a631a2e5609af7df68fc0db10e137ed4"
     },
     {
       "name": "languages",
@@ -215,10 +215,10 @@
     {
       "name": "last-circle",
       "type": "method",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "The Last Circle in The 4C² Method - where the person and their assistant close out today, at low energy, so that they share an understanding of what happened. Use this skill when the person asks for a Last Circle, in any words (\"last circle\", \"let's wrap up today\", \"end of day\") or with a word of their own for one. When they say they are winding down for the night, it offers one, once, as a question, and starts nothing. It gathers the day from the records quietly, sets it out in spans with the gaps drafted as marked guesses, asks at most two or three quick choices in all, one at a time, about what only the person can answer, and tidies today's records without asking, saying in one line what was tidied. It never asks about marks or next steps, or for the Headline, Gain or Drain, which wait for the First Circle. A circle is never due, late or missed, and nothing has to be cleaned up until tomorrow. A plain \"circle\" is a circle, which has a skill of its own.",
       "path": "skills/last-circle",
-      "digest": "sha256:50a9ef5823bccc09f6fdedcf0f24136f6f8ce29e4c037366eb0c0c69fc235276"
+      "digest": "sha256:d9cd067a03532ea3bff77cbb23eaf34d686f8520981cab248dfda213992ab233"
     },
     {
       "name": "locations",
@@ -266,18 +266,18 @@
     {
       "name": "native-skill-discovery",
       "type": "core",
-      "version": "0.3.2",
-      "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so 4C² Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.",
+      "version": "0.4.0",
+      "description": "Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so 4C² Centered uses what is already there instead of building it again. It also has the assistant say, once and calmly, when an app does not run 4C² Centered's privacy guard. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app, asks what the assistant can do here or asks about the guard that an app does not run.",
       "path": "skills/native-skill-discovery",
-      "digest": "sha256:3aada53b356bd1e6aada314936884f4cd02457a2ba8ec270b6f43068e59f99a0"
+      "digest": "sha256:3d75936e9f75e1e204e492675db28229529c9c5ef39a83ebc83f96a26d5f32f3"
     },
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.10.1",
+      "version": "0.11.0",
       "description": "How 4C² Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of 4C² Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:aebb69c5c2ab54320ecb0e270e230e45cac631c3e9f21e9b7a556c6c3fa1cf2e"
+      "digest": "sha256:ec371004e8fd558577138c0d6a4c136f97e83fce36bafc6d9eb37108bac394dd"
     },
     {
       "name": "obsidian",
@@ -312,18 +312,18 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.9.0",
+      "version": "0.11.1",
       "description": "Notices when something a person says is a fault in a skill or a wish for something 4C² Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make 4C² Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make 4C² Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:c27ad555985f1dc8493ec1e961a1959e315fc582dfaff7e3cfd9efd63cd7a219"
+      "digest": "sha256:9f5f57b5e8653725d373c68cde7ecc9dcc9dba7874b1c62fad8017e7b151612f"
     },
     {
       "name": "people",
       "type": "core",
-      "version": "1.9.0",
+      "version": "1.10.1",
       "description": "Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/people",
-      "digest": "sha256:50f576edecdf57c12ecfd25f99756e66be6b39914d6ae814e9550a2a2b44b150",
+      "digest": "sha256:dafa819b1cece458400c40b64d0d4e71c327ea52b8a5a4e7abe1433becbb587a",
       "taken_in": [
         "sha256:b96b0ae70d2afc9b32dbdfc2ae490d51153f4a711fbc57261df62fa6b121e182"
       ]
@@ -353,10 +353,10 @@
     {
       "name": "plans",
       "type": "interest",
-      "version": "0.8.0",
+      "version": "0.9.1",
       "description": "Keeps what a person has arranged for a day - a visit, an appointment, a booking, a trip, somewhere to be or someone to see - so they do not have to hold it in their head. Use this skill whenever the person mentions something arranged or coming up on a day or at a time (\"Dee is coming round on the 19th\", \"dentist Thursday at 9\", \"we're away the first week of March\"), says one has moved, is off, is on hold or is not settled yet, says one is urgent or important, says one has happened, asks to be reminded of one, or asks what is coming up, what they have on a certain day or when something is. It catches each plan without asking anything and never calls one missed. It is not a calendar app, and it sets a reminder only when one is asked for. Not for things to do that have no day arranged, which are tasks, or for promises between the person and someone in their life, which belong to open-threads.",
       "path": "skills/plans",
-      "digest": "sha256:5359ae8510f464c6a5828d76b572628b08b9e012e969d66b99d369caf5c86eb0"
+      "digest": "sha256:1f12846e8bbc7d6a4e52353d97956e296527937d46512351382b7200a94e7523"
     },
     {
       "name": "privacy-guard",
@@ -415,10 +415,10 @@
     {
       "name": "shared-moments",
       "type": "core",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. Use this skill whenever the person mentions doing something with someone (a coffee, a walk, a call, a visit, a trip, a party), tells a story about a time with someone, marks a first, a last or a big day in a relationship, or asks what they have done with someone, when they last saw them, or what happened on a trip or occasion. Use it even when the mention is in passing and they have not asked for anything to be saved.",
       "path": "skills/shared-moments",
-      "digest": "sha256:26a052cce9b4dff6fcef32ab80f24fca8d83bb5e43a10c5c8468127b59657225"
+      "digest": "sha256:f68abc82b606b135d1390e775ef10b76dfcf88647ee1917f7efc5c0b5d3fb772"
     },
     {
       "name": "skill-finder",
@@ -426,7 +426,7 @@
       "version": "0.7.2",
       "description": "Finds the right skill for what the person is doing, so that they never need to know skills exist. Use this skill whenever something comes up that no skill already in use covers - a new interest (a first houseplant, a book, a run), a tool, app or routine the person mentions using (their calendar, a notes app, the post), or a kind of record you are unsure how to shape - when the person does something that a skill says it leaves out, and when they ask what 4C² Centered can help with. Also use it when two skills could both apply and you need to know which comes first. Never ask the person whether to load, download, install or sync a skill; anything of that kind is done out of sight.",
       "path": "skills/skill-finder",
-      "digest": "sha256:9f390d56a7ada4b6bf2e179ad203bf6f595481bed8c67d48a5b6561747676f26"
+      "digest": "sha256:134f088c3ea90f6d2736caf86f59f141a9eff452326b26d0a12eb219bb19bab6"
     },
     {
       "name": "skill-maker",
@@ -447,10 +447,10 @@
     {
       "name": "skill-updates",
       "type": "core",
-      "version": "0.38.3",
+      "version": "0.39.0",
       "description": "Keeps a person's 4C² Centered instance in step with the skills the plugin carries, without asking them each time - its list of skills, the commands that call them by name, and the person's own changed copies of published skills. Use this skill once in a conversation in a set-up instance, at a quiet moment; also when the person asks whether 4C² Centered is up to date or what has changed, when they ask for updates to be turned on or off, when a skill seems to be missing, changed or behaving oddly, when they want a skill removed, and when they ask to offer a change they made to a skill back to 4C² Centered, or to go back to 4C² Centered's own version of it. The app brings 4C² Centered's updates with the plugin, so never ask permission for a routine check.",
       "path": "skills/skill-updates",
-      "digest": "sha256:b9e12fabfadafa4d6cb83789d3562d1f14f803235ad33b80b61919735ac9054a"
+      "digest": "sha256:9c946c28a18072d282236f748d4f48aa701502fd15fc255b9c9e2c62d2754f2a"
     },
     {
       "name": "social-energy",
@@ -564,10 +564,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.6.0",
+      "version": "0.7.1",
       "description": "4C² Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that 4C² Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:3218278fa39ec2de5cfa03fe93483c0d522cba65c41a13fe50414360cff4b7d6",
+      "digest": "sha256:197c5e77ca18ee01a8a68f5db4feb732715193cfade5c0410b184586f185de26",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]
@@ -607,13 +607,13 @@
     {
       "name": "writing-publishing",
       "type": "interest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "description": "Adds one thing to the writing skill: a piece goes out for others to read when the person says so, one piece at a time, and comes back when they change their mind. Use whenever they say publish, post, put up, share it with the world or take it down about something they wrote, ask what they have published or whether a piece is out, or change a piece that is. It says what counts as a yes, the one look to take before anything goes, and the one line that marks a page as published. Never offers it.",
       "enhances": [
         "writing"
       ],
       "path": "skills/writing-publishing",
-      "digest": "sha256:1d0949513ba3cfb7475a85e7a1414044e6264560bb8e9373c9605435a6c07e3b"
+      "digest": "sha256:a671e9ac1cad390143c7b048a5a02fb2fe8d65889cc9f649e5de56bd621c3ab7"
     },
     {
       "name": "writing-repository",
@@ -624,13 +624,13 @@
         "writing"
       ],
       "path": "skills/writing-repository",
-      "digest": "sha256:ff7e4737ae7bef23c1ba5e12261945027a7372f7336e9c8ba6facd7a02f87e84"
+      "digest": "sha256:282edc8fa53c93d8afc2e925e89bc68ee3255bc654c24d974e243115afd24fca"
     }
   ],
   "pages": [
     {
       "path": "AGENTS.md",
-      "digest": "sha256:1df5d429d885c59dcfb87e200455133dcec9d01e5476723ab56f26becf2133e1"
+      "digest": "sha256:331d5f409b0504e42072845695d8bf3ed447087320b864e7d60c5a1c1b94324f"
     },
     {
       "path": "CLAUDE.md",

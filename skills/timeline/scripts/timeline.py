@@ -17,8 +17,10 @@ up time spent on something.
     python3 timeline.py spans DATE [--from HH:MM] [--until HH:MM] [--copy PATH]
     python3 timeline.py spent LINK --from DATE [--to DATE] [--copy PATH]
 
-Reads every record under records/ in a personal instance of Centered. Nothing
-is written: the timeline keeps nothing of its own.
+Reads every record under records/ in a personal instance of Centered, but not
+what Centered keeps there for its own use: the nudges it said, when the person
+was worn out, and what it offered to make for them. Nothing is written: the
+timeline keeps nothing of its own.
 
 day     prints, as JSON, everything dated on each day from DATE to --to
         (default: the same day), in time order:
@@ -26,13 +28,20 @@ day     prints, as JSON, everything dated on each day from DATE to --to
             else the day of its "at" (or "on", for a game ahead), and each
             line whose "at" to "until" runs over the day;
           - each record whose "when", "until", "after", "by" or "ended"
-            falls on the day; a looser date, such as "2027-03", is
-            included with "loose": true;
+            falls on the day;
+          - each record on the days between its "when" and its "until",
+            such as a week away, with "goes_on": "day 3 of 7". One that was
+            called off or ended sooner is on none of the days that were
+            left, its "until" among them;
+          - each step of a task whose own "when" falls on the day, as
+            "step";
           - each birthday and other date that comes round every year, from
             "born" and "dates" on a person's record, as "yearly";
           - each of those dates marked "once: true", as "once", on its own
-            day and in no other year. A looser one, such as "2027-03", is
-            included with "loose": true.
+            day and in no other year.
+        What is known only by its month or its year is on no day: it is
+        there once, with "loose": true, under that month or year, such as
+        "2027-03". Of several days, one with nothing on it is left out.
         Exports kept under an exports/ folder are never read.
 
 spans   prints, as JSON, DATE set out in steps of a quarter of an hour, from
@@ -55,12 +64,18 @@ spent   prints, as JSON, the time from DATE to --to that went on LINK (a
         link such as interests/projects/projects/redo-the-spare-room): every
         log line and every record whose "about" holds LINK, or holds a task
         whose "project" is LINK. Time is "until" minus "at", or "hours".
-        What is about LINK and has no time is listed as not counted. A line
-        marked "best_guess" is counted, with "best_guess": true beside it,
-        and the hours that rest on guesses are added up as "best_guess_hours".
+        What is about LINK and has no time is listed as not counted, and so
+        is a plan not marked done: one that was called off, is still to
+        come, or was never said to have happened. Hours known only by a
+        month or a year are counted when all of it that has come by today
+        is asked for. When only a part of it is, they are listed as not
+        counted, with their "hours". A line marked "best_guess" is counted,
+        with "best_guess": true beside it, and the hours that rest on
+        guesses are added up as "best_guess_hours".
 
 Days are passed in as YYYY-MM-DD, because the clock on the machine may not
-be on the person's time.
+be on the person's time. Today is taken in the time zone on their settings
+page.
 
 Exit codes: 0 printed; 1 there are no records in the instance; 2 a date or a
 time could not be read.
@@ -70,12 +85,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+import zoneinfo
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 DATED = ("when", "until", "after", "by", "ended")
-SKIP = {"words.jsonl", "relationships.jsonl"}
+# Tables that hold no days, and what Centered keeps for its own use.
+SKIP = {"words.jsonl", "relationships.jsonl", "nudges.jsonl", "skill-ideas.jsonl"}
+RETIRED = ("retired", "cancelled")  # "cancelled" is the word "retired" had before
 
 
 def scalar(value: str):
@@ -156,6 +175,25 @@ def days_of(line: dict) -> tuple[str, str]:
     return start, end if len(end) == 10 and end > start else start
 
 
+def over(fields: dict, day: str) -> bool:
+    """Whether something that was to run on to this day was called off, or had
+    ended before it. With no first day kept, only "ended" tells: "until" may
+    be the day a thing of theirs left them."""
+    when, ended = (str(fields.get(key) or "")[:10] for key in ("when", "ended"))
+    return when != day and (when > "" and fields.get("state") in RETIRED or "" < ended < day[:len(ended)])
+
+
+def goes_on(fields: dict, day: str) -> str | None:
+    """Which day of something this is, such as "day 3 of 7", on the days
+    between its first and its last. None on those two and on any other, and
+    where it was called off or had ended by then."""
+    first, last = (moment(str(fields.get(key) or "")[:10]) for key in ("when", "until"))
+    this = moment(day)
+    if first is None or last is None or not first < this < last or over(fields, day):
+        return None
+    return f"day {(this - first).days + 1} of {(last - first).days + 1}"
+
+
 def log_lines(records: Path):
     for path in sorted(records.rglob("*.jsonl")):
         if "exports" in path.relative_to(records).parts or path.name in SKIP:
@@ -166,7 +204,7 @@ def log_lines(records: Path):
             except json.JSONDecodeError:
                 line = None
             if isinstance(line, dict):
-                yield f"{path.relative_to(records)}:{number}", line
+                yield f"{path.relative_to(records).as_posix()}:{number}", line
 
 
 def pages(records: Path):
@@ -175,26 +213,35 @@ def pages(records: Path):
             continue
         fields = frontmatter(path)
         if fields:
-            yield str(path.relative_to(records).with_suffix("")), fields
+            yield path.relative_to(records).with_suffix("").as_posix(), fields
 
 
 def gather_day(records: Path, day: str) -> list[dict]:
     found = []
     for where, line in log_lines(records):
         first, last = days_of(line)
-        if first and first <= day <= last:
+        if first and len(first) < 10 and day.startswith(first):
+            found.append({"from": where, "time": first, "line": line, "loose": True})
+        elif first and first <= day <= last:
             found.append({"from": where, "time": str(line.get("at") or line.get("time") or ""), **{"line": line}})
     for link, fields in pages(records):
-        for key in DATED:
-            value = str(fields.get(key) or "")
-            if not value or isinstance(fields.get(key), list):
+        dated = [({"field": key}, fields.get(key)) for key in DATED]
+        dated += [({"step": step}, step.get("when")) for step in fields.get("steps") or [] if isinstance(step, dict)]
+        for what, value in dated:
+            if not value or isinstance(value, list):
                 continue
+            if what == {"field": "until"} and over(fields, value[:10]):
+                continue  # it was only the last day that was planned
             if value[:10] == day:
-                found.append({"from": link, "field": key, "time": value, "name": fields.get("name"),
+                found.append({"from": link, **what, "time": value, "name": fields.get("name"),
                               "state": fields.get("state")})
             elif len(value) < 10 and day.startswith(value):
-                found.append({"from": link, "field": key, "time": value, "name": fields.get("name"),
+                found.append({"from": link, **what, "time": value, "name": fields.get("name"),
                               "state": fields.get("state"), "loose": True})
+        going = goes_on(fields, day)
+        if going:
+            found.append({"from": link, "goes_on": going, "time": day, "name": fields.get("name"),
+                          "state": fields.get("state")})
         yearly = []
         born = str(fields.get("born") or "")
         if len(born) == 10 and born[5:] == day[5:]:
@@ -215,17 +262,18 @@ def gather_day(records: Path, day: str) -> list[dict]:
 
 
 def stretch(records: Path, first: date, last: date) -> dict[str, list[dict]]:
-    """Each day from the first to the last with something on it. A date that
-    is only a month or a year falls on every day of it, and is given once, on
-    the first of them. One day asked for by itself is there though empty."""
-    days, loose, day = {}, [], first
+    """Each day from the first to the last with something on it. What is known
+    only by its month or its year is on none of them: it is given once, under
+    that month or year. One day asked for by itself is there though empty."""
+    days = {first.isoformat(): []} if first == last else {}
+    day = first
     while day <= last:
-        found = [item for item in gather_day(records, day.isoformat()) if item not in loose]
-        loose += [item for item in found if item.get("loose")]
-        if found or first == last:
-            days[day.isoformat()] = found
+        for item in gather_day(records, day.isoformat()):
+            here = days.setdefault(item["time"] if item.get("loose") else day.isoformat(), [])
+            if item not in here:
+                here.append(item)
         day += timedelta(days=1)
-    return days
+    return dict(sorted(days.items()))
 
 
 STEP = 15  # minutes: about a quarter of an hour
@@ -346,7 +394,21 @@ def hhmm(value: str | None) -> int | None:
     return total
 
 
-def spent(records: Path, link: str, start: str, end: str) -> dict:
+def their_today(copy: Path) -> date:
+    """Today where the person is: in the time zone on their settings page,
+    or by the machine's own clock when none is kept."""
+    page = copy / "settings.md"
+    text = read_page(page) if page.is_file() else ""
+    found = re.search(r"^time_zone:[ \t]*(\S+)[ \t]*$", text, re.MULTILINE)
+    if found:
+        try:
+            return datetime.now(zoneinfo.ZoneInfo(found.group(1))).date()
+        except (zoneinfo.ZoneInfoNotFoundError, ValueError):
+            pass
+    return date.today()  # no time zone kept
+
+
+def spent(records: Path, link: str, start: str, end: str, today: str) -> dict:
     tasks = {name for name, fields in pages(records) if fields.get("project") == link}
     targets = {link} | tasks
 
@@ -356,26 +418,33 @@ def spent(records: Path, link: str, start: str, end: str) -> dict:
         return bool(targets & set(held))
 
     counted, not_counted, total, guessed = [], [], 0.0, 0.0
+    # The first day after what is asked for. When that reaches today, no day after it has come yet.
+    beyond = "9999" if end >= today else (date.fromisoformat(end) + timedelta(days=1)).isoformat()
     items = [(where, line) for where, line in log_lines(records)]
     items += [(name, {**fields, "at": fields.get("when")}) for name, fields in pages(records)
               if fields.get("when") and "about" in fields]
     for where, item in items:
         first, _ = days_of(item)
-        if not about(item) or not first or not start <= first <= end:
+        loose = len(first) < 10  # known only by its month or its year
+        last = str(item.get("until") or first)[:10] if loose and not item.get("day") else first
+        if not about(item) or not first or first > end or last < start[:len(last)]:
             continue
         time = item.get("hours")
         try:
-            time = float(time) if time is not None else hours_between(item.get("at"), item.get("until"))
+            time = float(time) if time not in (None, []) else hours_between(item.get("at"), item.get("until"))
         except ValueError:
             time = None
-        if time is None:
+        if time is None or time < 0 or item.get("state", "done") != "done":
             not_counted.append(where)
             continue
-        total += time
         entry = {"from": where, "hours": time, "day": first}
         if item.get("best_guess") is True:
             entry["best_guess"] = True
-            guessed += time
+        if loose and (start > f"{first}-01-01"[:10] or last >= beyond[:len(last)]):  # only a part of it is asked for
+            not_counted.append({**entry, "until": last} if last != first else entry)
+            continue
+        total += time
+        guessed += time if "best_guess" in entry else 0
         counted.append(entry)
     found = {"about": link, "from": start, "to": end, "hours": round(total, 2), "counted": counted,
              "not_counted": not_counted}
@@ -420,6 +489,7 @@ def main() -> int:
     two.add_argument("link")
     two.add_argument("--from", dest="start", required=True)
     two.add_argument("--to")
+    two.add_argument("--today", help="today's date as YYYY-MM-DD, for testing")
     two.add_argument("--copy", type=Path, default=Path.cwd())
     args = parser.parse_args()
     args.copy = the_copy(args.copy)
@@ -447,8 +517,8 @@ def main() -> int:
         print(f"Could not read a date: {error}", file=sys.stderr)
         return 2
     if args.action == "spent":
-        print(json.dumps(spent(records, args.link.removesuffix(".md"), first.isoformat(), last.isoformat()),
-                         indent=1, ensure_ascii=False))
+        print(json.dumps(spent(records, args.link.removesuffix(".md"), first.isoformat(), last.isoformat(),
+                               args.today or their_today(args.copy).isoformat()), indent=1, ensure_ascii=False))
         return 0
     print(json.dumps(stretch(records, first, last), indent=1, ensure_ascii=False))
     return 0

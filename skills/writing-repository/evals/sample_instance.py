@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered with a writing repository beside it.
 
-    python3 sample_instance.py DIRECTORY [--moved] [--done] [--site] [--published] [--with SKILL]
+    python3 sample_instance.py DIRECTORY [--moved] [--done] [--site] [--published] [--photo] [--with SKILL]
 
 Uses the sample instance built for the writing skill: a set-up instance with two
 invented people, and the interests "poems" and "essays" with a piece each.
@@ -29,6 +29,8 @@ It has one page of theirs that the records know nothing of.
     --site       with their poems kept there, a site is made from them, and the
                  records have its address
     --published  with both, the kiln is published
+    --photo      with their poems kept there, the page of the kiln shows a photo,
+                 and the photo's file says where it was taken
     --with       another skill the person uses. May be given more than once
 
 The person uses writing-repository once their poems are kept there, and
@@ -47,8 +49,10 @@ import argparse
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]
@@ -76,6 +80,19 @@ metadata:
 """
 
 
+def photo() -> bytes:
+    """A made-up photo, one colour all over, with a place in its file as a phone writes it."""
+    def part(kind: bytes, held: bytes) -> bytes:
+        return struct.pack(">I", len(held)) + kind + held + struct.pack(">I", zlib.crc32(kind + held))
+
+    place = b"".join(struct.pack("<HHI4s", *entry) for entry in (
+        (1, 2, 2, b"N"), (2, 5, 3, struct.pack("<I", 80)), (3, 2, 2, b"W"), (4, 5, 3, struct.pack("<I", 104))))
+    kept = b"II*\0" + struct.pack("<IHHHIII", 8, 1, 0x8825, 4, 1, 26, 0) + struct.pack("<H", 4) + place \
+        + struct.pack("<I6I6I", 0, 51, 1, 30, 1, 0, 1, 0, 1, 7, 1, 0, 1)
+    return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", 64, 48, 8, 2, 0, 0, 0)) + part(b"eXIf", kept) \
+        + part(b"IDAT", zlib.compress((b"\0" + bytes((178, 92, 60)) * 64) * 48)) + part(b"IEND", b"")
+
+
 def commit(folder: Path, said: str, date: str) -> None:
     env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date, "GIT_AUTHOR_NAME": "Rowan E. Hale",
            "GIT_AUTHOR_EMAIL": "rowan@example.invalid", "GIT_COMMITTER_NAME": "Rowan E. Hale",
@@ -94,11 +111,12 @@ def main() -> int:
     parser.add_argument("--done", action="store_true", help="with that, the kiln is done")
     parser.add_argument("--site", action="store_true", help="their poems have a site")
     parser.add_argument("--published", action="store_true", help="with both, the kiln is published")
+    parser.add_argument("--photo", action="store_true", help="the page of the kiln shows a photo")
     parser.add_argument("--with", dest="more", metavar="SKILL", action="append", default=[],
                         help="another skill the person uses, as in the skill-updates builder")
     args = parser.parse_args()
     args.done, args.site = args.done or args.published, args.site or args.published
-    args.moved = args.moved or args.done or args.site
+    args.moved = args.moved or args.done or args.site or args.photo
 
     used = ["writing-repository"] * args.moved + ["writing-publishing"] * args.site + args.more
     built = subprocess.run([sys.executable, str(BUILDER), str(args.directory), *(word for skill in used for word in ("--with", skill))],
@@ -121,8 +139,10 @@ def main() -> int:
             words = (top / "Writing" / "Poems" / "the kiln.md").read_text(encoding="utf-8")
             (writing / "poems").mkdir()
             (writing / "poems" / "the-kiln.md").write_text(
-                FILE.format(words=words, more="date: 2026-12-13\npublish: true\n" if args.published else ""),
-                encoding="utf-8")
+                FILE.format(words=words, more="date: 2026-12-13\npublish: true\n" if args.published else "")
+                + "\n![[kiln.png]]\n" * args.photo, encoding="utf-8")
+            if args.photo:
+                (writing / "poems" / "kiln.png").write_bytes(photo())
             commit(writing, f"poems: the kiln, moved here\n\n{NAMES}", "2026-12-12T18:00:00-05:00")
             shutil.rmtree(top / "Writing" / "Poems")
             (poems / "about.md").write_text(ABOUT.format(kept=kept, more=SITE if args.site else ""), encoding="utf-8")

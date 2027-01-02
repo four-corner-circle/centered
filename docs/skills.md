@@ -101,7 +101,8 @@ Every file is plain text that standard tools can read and git can diff:
 - Python (`.py`)
 - YAML (`.yml`) and the owners list (`CODEOWNERS`), only for the settings
   GitHub reads from `.github/`, and never in a skill or a record
-- git's own list of what is never committed, `.gitignore`
+- git's own `.gitignore`, for what is never committed, and
+  `.gitattributes`, for how lines end
 
 No binary files: no databases, spreadsheets, word-processor documents,
 images or archives. The one exception is the 4C² logo, so that

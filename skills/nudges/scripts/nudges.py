@@ -41,10 +41,13 @@ the time zone on their settings page, unless --today gives another day. Prints o
                    too little. Overall, plus is pushing too hard and minus
                    not pushing enough. Both ends are a crash.
     encouragement  true when an encouragement could be said today
-    offer          true when an offer the person said no to, or passed by,
-                   could come back by itself today, in a nudge's place: by
-                   the pace below a nudge could be said, and the person is
-                   not worn out. The skill says what else it takes.
+    offer          the offers the person said no to, or passed by, that have
+                   rested long enough to come back by themselves today, in a
+                   nudge's place. Each has "about", where it is kept, and its
+                   "name". An empty list when none has. false when none may,
+                   rested or not: by the pace below no nudge could be said,
+                   or the person is worn out. The skill says what else it
+                   takes, and which offers are not read here.
     keep           interests that were kept steadily and have gone quiet,
                    with no nudge kept about them yet and room for one
     set_aside      kept nudges for things the person wanted and had no time
@@ -94,7 +97,13 @@ kept but for what they set aside.
 
 An offer that came back by itself is a line with "said": "offer". It is not
 one of the kinds, and it counts as a nudge between any two: it takes a
-nudge's turn.
+nudge's turn. Before that it rests, at any level: 14 days after the first time
+it was made, 28 after the second, and 56 from then on. The offer of a home on
+GitHub rests 7, 14, then 28 days, since until then all of it is in one place.
+The days are those kept with it: "asked" in a "paused" question in
+records/personhood/questions/, with each line here that says it came back by
+itself, and "offered" in a line that rests in
+records/personhood/skill-ideas.jsonl. With no day to be read, it is left out.
 
 A nudge for something set aside goes by "the same one again" only. It is
 left out while the person is worn out: rest is not room. A year after it
@@ -165,6 +174,9 @@ LEVELS = {
 }
 KINDS = ("back", "slow-down", "low-energy", "encouragement", "set-aside", "centering")
 OFFER = "offer"  # what "said" is for an offer that came back by itself: it takes a nudge's turn
+OFFER_RESTS = [14, 28, 56]  # the days before it comes back, longer each time: weeks or months, at any level
+HOME = "personhood/questions/a-home-on-github"  # the one offer that comes sooner, as centered-setup says
+HOME_RESTS = [7, 14, 28]
 STARTED_IS_A_LOT = 5
 BEGUN_IS_A_LOT = 8
 LATELY = 14
@@ -449,6 +461,29 @@ def where_they_stand(copy: Path, today: datetime.date) -> dict | None:
     return {"balance": {**count, "overall": overall}, "moves": moves}
 
 
+def rested(copy: Path, said: list[tuple[datetime.date, str, str]], today: datetime.date) -> list[dict]:
+    """The offers the person said no to, or passed by, that have rested long enough, from the two places that keep one
+    with its day: the questions, and the ideas for a skill of their own."""
+    personhood = copy / "records" / "personhood"
+    offers = []  # where each is kept, its name, and the days on which it was made, as far as they are known
+    for page in sorted((personhood / "questions").glob("*.md")):
+        fields, about = front(page), f"personhood/questions/{page.stem}"
+        if fields.get("state") == "paused":
+            came_back = [day for day, kind, what in said if kind == OFFER and what == about]
+            offers.append((about, fields.get("name", page.stem), [day_of(fields.get("asked")), *came_back]))
+    for row in rows(personhood / "skill-ideas.jsonl"):
+        days = row["offered"] if isinstance(row.get("offered"), list) else []
+        # A line from before an offer could rest is read as one that does, as skill-maker says.
+        if row.get("state") in ("paused", *RETIRED) or (row.get("state") == "open" and not days):
+            offers.append(("personhood/skill-ideas", str(row.get("idea", "")), [day_of(day) for day in days or [row.get("at")]]))
+    found = []
+    for about, name, days in offers:
+        rests = HOME_RESTS if about == HOME else OFFER_RESTS
+        if None not in days and (today - max(days)).days >= rests[min(len(days), len(rests)) - 1]:
+            found.append({"about": about, "name": name})
+    return found
+
+
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 
 
@@ -571,7 +606,7 @@ def look(copy: Path, today: datetime.date) -> dict:
     if said_today or (asked is not None and asked < pace["between"]):
         return result
 
-    result["offer"] = energy == "usual"
+    result["offer"] = energy == "usual" and rested(copy, said, today)
     if energy == "low":
         if "low-energy" not in without:
             helped = [{"nudge": nudge["id"], "name": nudge["name"]} for nudge in kept

@@ -13,8 +13,8 @@ every push to `main`. Both have read-only access and no secrets.
 
 | Check | What it refuses | Where it lives |
 |---|---|---|
-| **Nothing from a personal instance** | Records that are not samples, the pages and folders only a personal instance has, a person's own skills, and the commands an instance writes for its skills. It always runs the check as it stands on `main`. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
-| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a new major version of a skill that does not say what an instance already in use does about it, a file that is not plain text and not the 4C² logo, a file so large, or so many files, that a plugin directory would hold the plugin back, a person called a "user", 4C², the method, the system or EF named wrongly, a name from before an instance was called one, a skill that has an assistant look in its platform's memory or in past chats, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in an instance by its name, an update that does not hand an instance what each version it missed asks of it, a setup interview that asks two things at once, writes before every question and the place for the records are settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the instance's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, a look through a pull request's files that misses a private detail or names a file with none, a check for personal files that passes one or names a file that is not, a scan for issues about the same thing that pairs the wrong ones or repeats what one says, a usage report that goes where the person did not say yes or holds more than its page shows, a page or a change to the site's builder that the site cannot be built with, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page of the site that is not kept or to anywhere outside the site and this repository, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
+| **Nothing from a personal instance** | Records that are not samples, the pages and folders only a personal instance has, a person's own skills, and the commands an instance writes for its skills. It runs the check as it stands on `main`, unless the change is to this workflow itself: a person reads that one. | [`personal-files.yml`](../.github/workflows/personal-files.yml), [`check_personal_files.py`](../scripts/check_personal_files.py) |
+| **Skills and catalog** | A catalog, or a plugin list of skills, that does not match the skills, a skill that is not a valid Agent Skill, a `SKILL.md` of 500 lines or more, a new major version of a skill that does not say what an instance already in use does about it, a file that is not plain text and not the 4C² logo, a `.gitattributes` that is missing or lets git change how lines end, a file so large, or so many files, that a plugin directory would hold the plugin back, a person called a "user", 4C², the method, the system or EF named wrongly, a name from before an instance was called one, a skill that has an assistant look in its platform's memory or in past chats, Python with errors, a plugin hook that does not do what it should, commands that do not call each skill in an instance by its name, an update that does not hand an instance what each version it missed asks of it, a setup interview that asks two things at once, writes before every question and the place for the records are settled, takes a usual answer nobody chose or says something at the end that its page does not hold, a setup that leaves its commit unmade or off the instance's main branch, a place that does not send what it saved to that branch or bring in what the others saved, a check on what arrives that holds back the wrong texts, a look through a pull request's files that misses a private detail or names a file with none, a check for personal files that passes one or names a file that is not, a scan for issues about the same thing that pairs the wrong ones or repeats what one says, a usage report that goes where the person did not say yes or holds more than its page shows, a page or a change to the site's builder that the site cannot be built with, plugin manifests that disagree, are not valid Agent Plugins, or link a directory listing to a page of the site that is not kept or to anywhere outside the site and this repository, and a plugin that Claude Code does not install with just the skills its marketplace names. | [`checks.yml`](../.github/workflows/checks.yml) |
 | **The skills' tests can begin** | A skill's test that has nothing to begin with, because the made-up instance it names can no longer be made, and a made-up instance in good order that the checkup finds a fault in. | [`checks.yml`](../.github/workflows/checks.yml), [`check_test_prompts.py`](../scripts/check_test_prompts.py) |
 | **The programs run on the oldest Python** | A program of a skill, or a hook of the plugin, that needs a newer Python than the oldest one the [README](../README.md#what-you-need) names: one that does not start there, or that fails one of the checks above that start it. A person's own computer may have that Python, and the machine that runs the other checks brings a much newer one. | [`checks.yml`](../.github/workflows/checks.yml) |
 
@@ -101,8 +101,10 @@ requests and to nothing else, has no secrets, runs as it stands on
 A fourth, [`submitted.yml`](../.github/workflows/submitted.yml), runs
 on every new issue. When the issue offers a skill, a change to one, or
 a set of skills from someone's instance, it puts the files on a branch
-`submitted/issue-N` and opens a draft pull request. It is the only workflow that writes to the
-repository's files, and it writes only that branch, only under `skills/NAME/`,
+`submitted/issue-N` and opens a draft pull request. But for the one that
+[moves a release](#when-a-release-is-published), it is the only workflow
+that writes to the repository's branches, and it writes only that one,
+only under `skills/NAME/`,
 and only plain-text files. It runs as it stands on `main`, has no
 secrets, and never runs what arrived. To open the pull request itself
 it needs "Allow GitHub Actions to create and approve pull requests"
@@ -157,6 +159,33 @@ on lately, and fails, saying why, when either is switched off, when one
 of those runs did not start or did not finish, or when either has not
 run on the newest pull request a person opened. It reads only the lists
 of workflows, runs and pull requests.
+
+## When a release is published
+
+One more workflow, [`release.yml`](../.github/workflows/release.yml),
+keeps a branch named `release`. It holds the release that people's apps
+are to have, and nothing that is still being worked on. When a release is
+published, the workflow sets the branch to that release's tag. A
+pre-release moves nothing until it is made a release.
+
+**No app goes by that branch yet.** Until v1.0.0, an app takes the plugin
+from `main`, as its entry in
+[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)
+says. From v1.0.0 on, that entry is to name the branch, so that people
+get each version with its release, and not each change as it is merged.
+
+The workflow refuses a tag that does not have the form of `v1.0.0`, and
+one whose commit is not part of `main`. It can write to the repository
+and to nothing else, has no secrets, and never runs what the tag holds.
+
+- **Where a version does harm, the branch can be set back** to the
+  release before: under **Actions**, choose **Release** and then **Run
+  workflow**, and give the tag of that release.
+- **Should GitHub not let the workflow move the branch,** a maintainer
+  runs the same lines on their own computer.
+
+The rules on `main` do not cover this branch. But for that, nobody pushes
+to it by hand, and nobody deletes it.
 
 ## The contributor agreement
 
@@ -266,8 +295,9 @@ These live in GitHub's settings and not in a file:
 
 Two more do not guard `main`, and the pages for people rely on them:
 "Private vulnerability reporting", which
-[`SECURITY.md`](../SECURITY.md) sends reports through, and Discussions,
-where [`SUPPORT.md`](../SUPPORT.md) and
+[`SECURITY.md`](../SECURITY.md) sends reports through, with the short
+form in [`VULNERABILITY_REPORT.yml`](../.github/VULNERABILITY_REPORT.yml),
+and Discussions, where [`SUPPORT.md`](../SUPPORT.md) and
 [`CONTRIBUTING.md`](../CONTRIBUTING.md) send questions. Both have to be
 on.
 

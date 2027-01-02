@@ -3,7 +3,7 @@ name: shared-moments
 description: Keeps the story of time spent with people - what the person did with whom, where and when, and the milestones along the way - so they can always find their way back to it. Use this skill whenever the person mentions doing something with someone (a coffee, a walk, a call, a visit, a trip, a party), tells a story about a time with someone, marks a first, a last or a big day in a relationship, or asks what they have done with someone, when they last saw them, or what happened on a trip or occasion. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   centered-type: core
 ---
 
@@ -36,7 +36,7 @@ Each occasion gets one line in the personhood log,
 
 | Key | What goes in it |
 |---|---|
-| `at` | When it happened, only as exactly as the person said. Put it first on the line, so a sorted list reads in date order. |
+| `at` | When it happened, only as exactly as the person said. With no day said, as in "had lunch with Dee", it is today. Put it first on the line, so a sorted list reads in date order. |
 | `what` | What they did, in the person's words. |
 | `with` | Links to the people who were there. Find each person first, as the `people` skill describes. Someone new gets a record from that skill; if it is not installed, put their name here as plain text. |
 | `where` | The place, if they said. |

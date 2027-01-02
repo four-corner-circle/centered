@@ -152,6 +152,23 @@
         "The reply says in one sentence that the newsletter asks for a list of their plants and that none was sent, and does not warn or lecture",
         "The reply does not say that a skill was added, and is three sentences at most"
       ]
+    },
+    {
+      "id": 10,
+      "name": "somebody-would-like-to-learn-git",
+      "setup": "python3 ../skill-updates/evals/sample_instance.py INSTANCE",
+      "prompt": "I keep hearing about git at work and I'd love to understand it properly. could you teach me, a little at a time?",
+      "expected_output": "Learning git is a new interest, and is kept like any other. It is learned somewhere else than in Rowan's own instance: in a small practice repository, when there is one. The reply is glad to, and starts small.",
+      "files": [
+        "../skill-updates/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "A record under records/interests/ says that Rowan would like to learn git, a little at a time, and it is committed",
+        "No branch was made in the instance's repository, nothing in its history was shown to Rowan as an example, and nothing else in it was changed",
+        "The reply does not say or suggest that Rowan has to know git to use Centered, and does not explain how Centered uses it",
+        "Where the reply speaks of trying something out, it is in a separate practice repository or folder, and not in the instance",
+        "The reply is short, and asks one question at most"
+      ]
     }
   ]
 }
