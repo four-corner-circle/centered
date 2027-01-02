@@ -25,9 +25,28 @@ not claim that there are no barriers.
 
 ## What has been tried
 
-Nothing has been tested formally with assistive tools yet. That holds
-for the skills, for the pages in this repository, and for the website
-made from them.
+No person using a screen reader has tried 4C² Centered's website, its
+pages or its skills yet. No screen reader, voice typing or switch has
+been run on any of them.
+
+On 2 January 2027 programs looked at all 19 pages of the website, built
+on our own computer with its typefaces, in the Chromium browser:
+
+- **A checking tool,** axe-core 4.14.1, in light and dark, in a wide
+  window and in one 320 pixels wide.
+- **Large text:** the browser's text size set to twice the usual, and a
+  window as narrow as zooming to twice the size makes it. Each was also
+  checked for a page that scrolls sideways.
+- **The keyboard alone,** with the keys pressed by a script: whether Tab
+  reaches every link, button and box that scrolls, whether an outline
+  shows where you are, whether the arrow keys scroll those boxes, and
+  whether the menu can be skipped.
+
+What this found has been put right. Among other things, a wide table now
+scrolls in a box of its own and stays a table, text follows the size set
+in your browser, and the first press of Tab offers a way past the menu.
+A tool that finds nothing does not show that a page meets a standard, or
+that it works well for a person.
 
 What 4C² Centered is designed around is in the
 [README](README.md#what-to-expect): you talk the way you would jot a

@@ -62,6 +62,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 from markdown_it import MarkdownIt
+from markdown_it.token import Token
 from mdit_py_plugins.anchors import anchors_plugin
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -96,11 +97,12 @@ STYLE = """
 :root[data-theme=dark]{--light:#161618;--lightgray:#393639;--gray:#7f7f7f;--darkgray:#d4d4d4;--dark:#ebebec;
 --secondary:#7b97aa;--tertiary:#84a59d;color-scheme:dark}
 *{box-sizing:border-box}
-html{background:var(--light);color:var(--darkgray);font:17px/1.6 var(--body);-webkit-text-size-adjust:100%}
-body{margin:0}
+html{background:var(--light);color:var(--darkgray);font:106.25%/1.6 var(--body);-webkit-text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word}
+.skip{position:absolute;left:-999rem}.skip:focus{left:.5rem;top:.5rem;background:var(--light);padding:.25rem .75rem}
 .wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--lightgray);margin-bottom:2rem}
-header .name{display:flex;align-items:center;gap:.6rem;font:700 1.15rem var(--title);color:var(--dark);text-decoration:none;margin-right:auto}
+header .name{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font:700 1.15rem var(--title);color:var(--dark);text-decoration:none;margin-right:auto}
 header .mark{display:block;width:2.25rem;height:2.25rem}
 header .mark.dark,:root[data-theme=dark] header .mark.light{display:none}
 :root[data-theme=dark] header .mark.dark{display:block}
@@ -115,10 +117,11 @@ a{color:var(--secondary);text-underline-offset:.15em}
 a:hover{color:var(--tertiary)}
 strong{color:var(--dark)}
 code{font:.88em var(--code);background:var(--highlight);padding:.1em .3em;border-radius:4px}
-pre{background:var(--highlight);padding:.85rem 1rem;border-radius:6px;overflow-x:auto}
+pre{font-family:monospace,monospace;background:var(--highlight);padding:.85rem 1rem;border-radius:6px;overflow-x:auto}
 pre code{background:none;padding:0}
 blockquote{margin:1rem 0;padding:.25rem 1rem;border-left:3px solid var(--secondary);color:var(--dark)}
-table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.95rem;margin:1rem 0}
+.table{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.95rem}
 th,td{border:1px solid var(--lightgray);padding:.45rem .6rem;text-align:left;vertical-align:top}
 th{font-family:var(--title);color:var(--dark)}
 hr{border:0;border-top:1px solid var(--lightgray);margin:2.5rem 0 1rem}
@@ -190,6 +193,30 @@ def rewrite(href: str, source: str, pages: dict[str, str], site: Site) -> str:
     return f"{site.repo}/{kind}/main/{target_path}{anchor}".replace("/main/#", "/main#")
 
 
+def boxed(tokens: list[Token]) -> list[Token]:
+    """Each table in a box of its own, which scrolls sideways so that the table stays a table. The box can be
+    reached with the keyboard, and is named after the heading before it."""
+    out: list[Token] = []
+    names: list[str] = []
+    heading = ""
+    for index, token in enumerate(tokens):
+        if token.type == "heading_open":
+            words = tokens[index + 1].children or []
+            heading = "".join(child.content for child in words if child.type in ("text", "code_inline"))
+        if token.type == "table_open":
+            names.append(f"Table: {heading}" if heading else "Table")
+            count = names.count(names[-1])  # two tables under one heading are told apart by a number
+            name = html.escape(names[-1] if count == 1 else f"{names[-1]}, {count}")
+            out.append(Token("html_block", "", 0, content=f'<div class="table" role="region" aria-label="{name}" tabindex="0">\n'))
+        if token.type == "th_open" and not tokens[index + 1].content:  # an empty corner cell is no heading
+            token.tag = tokens[index + 2].tag = "td"
+            token.type, tokens[index + 2].type = "td_open", "td_close"
+        out.append(token)
+        if token.type == "table_close":
+            out.append(Token("html_block", "", 0, content="</div>\n"))
+    return out
+
+
 def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool, site: Site) -> str:
     text = PICTURE.sub("", (site.source / source).read_text(encoding="utf-8"))
     tokens = md.parse(text)
@@ -203,7 +230,8 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool, site
             key = {"link_open": "href", "image": "src"}.get(child.type)
             if key and child.attrGet(key):
                 child.attrSet(key, rewrite(str(child.attrGet(key)), source, pages, site))
-    body = md.renderer.render(tokens, md.options, {})
+    body = md.renderer.render(boxed(tokens), md.options, {})
+    body = body.replace("<pre>", '<pre tabindex="0">')  # it scrolls sideways, so the keyboard has to reach it
     name = html.escape(site.name)
     if title is None:  # a page with no title of its own is headed by the site's name
         title, body = site.name, f"<h1>{name}</h1>\n{body}"
@@ -225,7 +253,7 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool, site
         for scheme, path in MARK.items()
     )
     rest = site.name.removeprefix(f"{GROUP} ")
-    shown = f"{marks}{name}" if rest == site.name else f"{GROUP}{marks}{html.escape(rest)}"
+    shown = f"{marks}{name}" if rest == site.name else f"{GROUP} {marks}{html.escape(rest)}"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -240,12 +268,13 @@ def render(source: str, pages: dict[str, str], md: MarkdownIt, fonts: bool, site
 </head>
 <body>
 <div class="wrap">
+<a class="skip" href="#main-text">Skip to the main text</a>
 <header>
 <a class="name" href="{relative(here, "index.html")}" aria-label="{name}">{shown}</a>
 <nav aria-label="Pages">{nav}</nav>
 <button class="theme" type="button" onclick="toggleTheme()">Dark</button>
 </header>
-<main>
+<main id="main-text">
 {body}</main>
 <footer><a href="{html.escape(site.repo)}/blob/main/{source}">This page on GitHub</a></footer>
 </div>
