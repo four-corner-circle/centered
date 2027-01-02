@@ -8,8 +8,7 @@ and scripts, and this website.
 
 "We" and "us" mean Four-Corner Circle (4C²), who make 4C² Centered. "You"
 means the person using an instance of it. This version is dated 2
-January 2027. Like [the terms](at-your-own-risk.md), it has not yet been
-reviewed by a lawyer, and will be before v1.0.0.
+January 2027.
 
 The short version: **what you tell 4C² Centered is kept in your own
 instance. We have no access to it, and nothing from it is sent to us

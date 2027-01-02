@@ -21,9 +21,8 @@ If you would like to use 4C² Centered, begin at
 [centered.fourcornercircle.com](https://centered.fourcornercircle.com).
 This page goes further into how it is set up and what it needs.
 
-4C² Centered is in pre-release: things may change,
-[the terms](docs/at-your-own-risk.md) are a first draft, and it is meant for
-adults deciding for themselves.
+4C² Centered is meant for adults deciding for themselves.
+[The terms](docs/at-your-own-risk.md) say what you take on with it.
 
 [The timeline](https://github.com/orgs/four-corner-circle/projects/1)
 shows where 4C² Centered is and where it is going. It holds only the big
@@ -247,7 +246,7 @@ beside invented ones.
 ### What works where
 
 4C² Centered is designed to work with any AI assistant whose app can
-install a plugin, on any device. It has not yet been tried on every one,
+install a plugin, on any device. It has not been tried on every one,
 so not every part can be promised everywhere. [Support](SUPPORT.md) says
 what help to expect.
 

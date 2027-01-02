@@ -10,8 +10,7 @@ Contributor License Agreement, version 2.2, a widely used contributor
 agreement. What was changed is listed
 [at the end](#what-was-changed-from-the-apache-agreement).
 
-This agreement has not yet been reviewed by a lawyer, and will be before
-v1.0.0. This version is dated 2 January 2027.
+This version is dated 2 January 2027.
 
 ## Who agrees, and how
 
