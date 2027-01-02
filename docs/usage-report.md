@@ -68,9 +68,10 @@ yes, so that you can decide. The one below is invented.
 
 ## What becomes of it
 
-1. **It goes once a month.** When a month has ended, your assistant makes
-   a report about it and sends it. It counts only from the day you said
-   yes, and there is none for a month in which nothing happened.
+1. **It goes once a month, without a word to you.** When a month has
+   ended, your assistant makes a report about it and sends it. It counts
+   only from the day you said yes, and there is none for a month in which
+   nothing happened.
 2. **You keep a copy.** Each stays in your instance, in
    `reports/improvement/`, as your record of exactly what went. `state` in
    it says whether it has gone, and is not sent.
@@ -78,25 +79,42 @@ yes, so that you can decide. The one below is invented.
    and no name on it. A small program there takes it in, and
    [you can read all of that program](usage-relay.md). It refuses anything
    that does not have the shape shown above.
-4. **It is added up, then deleted.** Usually within a day, its numbers
-   are added to the totals of that month, and the report itself is gone.
-   One that could not be added up is gone within 30 days all the same. Only
-   the totals are kept: how many instances have a skill, how often it was
-   used, and where it fell short. We may show a total in public, but never
-   one that comes from fewer than ten instances.
+4. **It is added up, then deleted.** Only the totals are kept: how many
+   instances have a skill, how often it was used, and where it fell
+   short. When a report is the only one of its month, or comes alone on a
+   day, the totals and their history still show its numbers. We do not
+   show these totals in public. Should that change one day, this page
+   says so first, and says what keeps anybody from being recognised in
+   them.
 
-Our website is served for us by Cloudflare, which keeps each report for
-us while it waits, and sees the internet address it comes from, as it
-does with any visit to a website. We do not look at that address, and
-keep nothing about it.
+This is the way of a report, place by place:
+
+| Where it is | Who can open it there | How long it stays |
+|---|---|---|
+| Your instance | You, your assistant, whoever else can open your repository, and GitHub, where it is kept there | As long as you keep your instance |
+| Our own website, where that program takes it in | Cloudflare, which serves that website for us. It sees the internet address a report comes from, as it does with any visit | Only while the program checks it |
+| The store where it waits | We, and Cloudflare, which keeps the store for us | Until it is added up, usually within a day. One that is not added up is gone by itself within 30 days |
+| Our daily job that adds it up, on a machine at GitHub | GitHub, which runs the machine for us. The job itself shows it to nobody | Only while the job runs. Then the machine is thrown away, and the job keeps no report |
+| The totals of its month, in a private repository of ours on GitHub | We, and GitHub, which keeps the repository for us | The totals stay |
+
+We do not look at the internet address a report comes from, and keep
+nothing about it. What Cloudflare notes in logs of its own is outside our
+reach, and [its privacy policy](https://www.cloudflare.com/privacypolicy/)
+says more.
 
 Some apps let an assistant reach only certain places. There, a report
-stays in your instance, and goes when you next use 4C² Centered
-somewhere that lets it out, in the three months after the month it is
-about. After that it is not sent.
+stays in your instance, and can go once you use 4C² Centered somewhere
+that lets it out, in the three months after the month it is about. After
+that it is not sent.
 
-To see what yours would hold right now, ask your assistant: "show me what
-a usage report would say." To hold one back, or to stop, say so.
+## See one first, hold one back, or stop
+
+- **To see one first,** ask your assistant at any time, even before you
+  say yes: "show me what this month's usage report would say so far."
+- **To hold one back,** say so before its month is over. After that it
+  goes by itself, and once it has gone it cannot be taken back, because
+  nothing on it says whose it was.
+- **To stop,** say so at any time.
 
 ---
 

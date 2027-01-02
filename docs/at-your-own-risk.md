@@ -79,17 +79,21 @@ anything that matters with someone qualified before you act on it.
   sharing settings that hold your instance. If your instance is made public,
   lost, stolen or shared, the people who make 4C² Centered cannot get it
   back or undo it.
-- **What you tell the assistant is handled by the company that provides
-  it**, under its terms and privacy policy, not ours. Read them. The
-  same goes for anywhere you host your instance and anything you connect to
-  your assistant.
+- **What you tell the assistant, and what it reads in your records, is
+  handled by the company that provides it**, under its terms and privacy
+  policy, not ours. Read them. The same goes for anywhere you host your
+  instance and anything you connect to your assistant.
 - Your records may hold details about other people. Looking after those
   is your responsibility too.
-- The people who make 4C² Centered cannot see your instance. Nothing is
-  sent to them unless you agree, and [`usage-report.md`](usage-report.md)
-  and [`issues.md`](issues.md) show exactly what could be.
+- We have no access to your instance, unless you yourself let one of us
+  into your repository. Nothing from it is sent to us unless you say so,
+  and [`usage-report.md`](usage-report.md) and [`issues.md`](issues.md)
+  show exactly what could be.
 - The privacy checks in 4C² Centered find a great deal and can still
   miss things. Anything you post in public is yours to have checked.
+  Where your app runs it, a small privacy guard also holds your
+  assistant back from a few commands that would make your records
+  public. It knows only their plain forms, and cannot catch every one.
 - 4C² Centered is not built to meet the rules that bind organisations
   handling health, school or financial records, such as HIPAA, FERPA or
   GLBA. Do not use it to hold records you keep on behalf of others in a
@@ -105,8 +109,11 @@ money or legal dates.
 ## Who it is for
 
 4C² Centered is meant for adults deciding for themselves, and not for
-anyone under 18. If you use it for, or with, someone else, you are
-responsible for that.
+anyone under 18. A child does not use it. You may keep things about a
+child, or about somebody you look after, in your own records, though not
+in a professional role, and those records are your responsibility.
+Nobody is asked for a birth date to check their age. If you use it for,
+or with, someone else, you are responsible for that.
 
 ## No warranty, and limits on liability
 
@@ -127,19 +134,21 @@ apply as far as the law there permits.
 
 ## What you send to us
 
-Nothing is sent from your instance unless you agree to it. If you do choose
-to send something to 4C² Centered, such as a report of a fault, an idea, a
-comment on one, a change to a skill, a new skill or a pull request, this
-holds for each of them:
+Nothing is sent to us from your instance unless you agree to it. If you
+do choose to send something to 4C² Centered, such as a report of a fault,
+an idea, a comment on one, a change to a skill, a new skill or a pull
+request, this holds for each of them:
 
 - **It is public at once, under your GitHub account's name.** What is
   posted to the repository can be read by anyone and cannot be reliably
-  taken back.
+  taken back. What you write to us in private is not posted: a security
+  fault, as [`SECURITY.md`](../SECURITY.md) says, or an email.
 - **Usage reports are the one exception to credit.** If you agree to
-  share how 4C² Centered is used, those reports are anonymous: they
-  carry no name or account and nothing that says whose they are, and are
-  not published. Nothing else is sent anonymously. A fault, an idea, a
-  change or a skill always goes under your GitHub account's name.
+  share how 4C² Centered is used, those reports go with no name on them.
+  They carry no account either, and nothing that says whose they are,
+  and they are not published. Nothing else goes that way. A fault, an
+  idea, a change or a skill that is posted always goes under your GitHub
+  account's name.
 - **You confirm that it holds nothing private** about you or anyone else,
   and nothing you have no right to share.
 - **We may use it, change it, or not use it.** Sending something does
@@ -159,11 +168,17 @@ this holds as well:
 - **4C² Centered may earn money so that it can last.** To keep the
   project going, 4C² may offer 4C² Centered, whole or in part, under
   commercial terms, and that can include what contributors have sent.
-  You give us a lasting, worldwide, non-exclusive, royalty-free
-  permission, which cannot be taken back, to use, copy, change,
-  publish, sublicense and sell what you send as part of 4C² Centered or
-  anything that comes from it, under these licences or any other terms.
-  Contributing does not give you a share in anything 4C² Centered earns.
+  You give us, and everyone who gets 4C² Centered from us, a lasting,
+  worldwide, non-exclusive, royalty-free permission, which cannot be
+  taken back, to use, copy, change, publish, sublicense and sell what
+  you offer, under these licences or any other terms. Contributing does
+  not give you a share in anything 4C² Centered earns.
+- **The same goes for patents.** If what you offer makes use of a patent
+  of yours, by itself or together with 4C² Centered, that permission
+  covers the patent too, so that 4C² Centered can still be made, used,
+  sold and passed on. Whoever goes to court claiming that what you
+  offered, or 4C² Centered, infringes a patent loses that part of the
+  permission from that day.
 - **You keep your own rights in what you wrote.** Sending it to us does
   not stop you using it yourself.
 - **You are credited through the GitHub repository:** your account's
@@ -238,18 +253,19 @@ and limits, and may change or stop. Those are between you and them.
 
 ## If you stop
 
-You can stop at any time by deleting your instance, and removing the plugin
-from your assistant's app. Your records stay in the history of the
-repository your instance was in until you delete that repository too,
-where it is kept and in each place you used it from. If a checkup runs
-by itself, or a reminder was set for you, your assistant's app keeps
-it: remove it there as well. What was put elsewhere because you asked,
-such as your days on a calendar or a repository for your writing, stays
-there until you remove it. We hold nothing from your instance but
-what you sent us or said may be sent, and
-[the privacy policy](privacy.md#what-we-hold) lists what we hold.
-Anything you posted to 4C² Centered stays there, where anyone can read
-it, and what was taken in stays part of it.
+You can stop at any time by deleting your instance, with the `AGENTS.md`
+that 4C² Centered wrote beside it, and removing the plugin from your
+assistant's app. [Stopping, and leaving](leaving.md) goes through it
+step by step. Your records stay in the history of the repository your
+instance was in until you delete that repository too, where it is kept
+and in each place you used it from. If a checkup runs by itself, or a
+reminder was set for you, your assistant's app keeps it: remove it there
+as well. What was put elsewhere because you asked, such as your days on
+a calendar or a repository for your writing, stays there until you
+remove it. We hold nothing from your instance but what you sent us or
+said may be sent, and [the privacy policy](privacy.md#what-we-hold)
+lists what we hold. Anything you posted to 4C² Centered stays there,
+where anyone can read it, and what was taken in stays part of it.
 
 ## Trying it first
 
@@ -275,11 +291,13 @@ your instance. If you do not accept, nothing is set up and nothing is
 kept.
 
 These terms may change as 4C² Centered does. When they change in a way
-that matters, you will be told once, and asked again. If you then say
-no, nothing new is kept from that day on, and what you have stays yours.
-If you do not answer, you are asked once more, and 4C² Centered goes on
-keeping your records as before. If any part of these terms cannot be
-enforced where you live, the rest still stands.
+that matters, and an update has brought that to your app, your assistant
+tells you once, and asks you again. Until you agree to the new terms,
+the ones you agreed to before still hold. If you say no, nothing new is
+kept from that day on, and what you have stays yours. If you do not
+answer, you are asked once more, and 4C² Centered goes on keeping your
+records as before. If any part of these terms cannot be enforced where
+you live, the rest still stands.
 
 Questions about any of this: **charles@fourcornercircle.com**.
 

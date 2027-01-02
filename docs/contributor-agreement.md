@@ -2,8 +2,8 @@
 
 This is the formal text behind
 [what the terms say about what you send](at-your-own-risk.md#what-you-send-to-us).
-The plain-language version is there. If the two ever differ, this page
-is the one that counts.
+A shorter version in plain words is there. If the two ever differ, this
+page is the one that counts.
 
 It is adapted from the Apache Software Foundation's Individual
 Contributor License Agreement, version 2.2, a widely used contributor
@@ -36,8 +36,8 @@ which is kept in a repository of its own,
 `four-corner-circle/obsidian-centered`. There is no box there, so we ask
 you in a comment before anything of yours is merged.
 
-Usage reports that a person agrees to share are anonymous and are not
-Contributions under this agreement.
+Usage reports that a person agrees to share go with no name on them, and
+are not Contributions under this agreement.
 
 ## The agreement
 
