@@ -3,7 +3,7 @@ name: people
 description: Keeps one record for each person in someone's life - who they are, how the person knows them, how people are connected to each other, what matters to them, and how they like to be in touch. Use this skill whenever the person mentions anyone by name or by role (my sister, my boss, the neighbour), shares news or a detail about someone, wonders who someone is or how they know them, or wants to remember something about a person such as a birthday, a preference or a boundary. Use it even when the mention is in passing and they have not asked for anything to be saved.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "1.10.0"
+  version: "1.10.1"
   centered-type: core
 ---
 
@@ -153,9 +153,9 @@ dates:
   hospital on the 9th", it is a plan. When they want to ask about it
   afterwards, it is an open thread, whose `after` is that day. Either
   one holds the day then, and it is not in `dates` as well.
-- **Only as precisely as they said**, with a time if they gave one.
-  `what` is in their words, and ends `(sensitive)` where a note about it
-  would.
+- **Only as precisely as they said**, with a time if they gave one: "in
+  March" is `"2027-03"`. `what` is in their words, and ends
+  `(sensitive)` where a note about it would.
 - **It moves, or it is off.** Change the `date`, or take the entry out:
   the history has the old one. Once the day has gone by it stays as it
   is, and you never ask how it went.
@@ -264,7 +264,8 @@ height: 5 ft 10 in
 ### Ids
 
 Use `first-last`. With no surname, use the first name and the setting:
-`sam-book-club`. With no name at all, use what the person calls them:
+`sam-book-club`, or the first name alone where they named no setting:
+`dee`. With no name at all, use what the person calls them:
 `the-landlord`. When a name is learned later, set `name` and give the
 record its proper id, as "Ids and links" in `plain-text-records` says.
 Two records that turn out to be one person are merged the same way.
