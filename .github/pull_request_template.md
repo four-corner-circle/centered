@@ -6,6 +6,6 @@
 
 <!-- This is public as soon as you post it, and cannot be reliably taken back. To agree, put an x between the brackets. Nothing is merged before that. -->
 
-- [ ] I agree to the [contributor agreement](https://github.com/four-corner-circle/centered/blob/main/docs/contributor-agreement.md) of 1 January 2027 for what this pull request offers. It is mine to give, and holds nothing private.
+- [ ] I agree to the [contributor agreement](https://github.com/four-corner-circle/centered/blob/main/docs/contributor-agreement.md) of 2 January 2027 for what this pull request offers. It is mine to give, and holds nothing private.
 
 This falls under CONTRIBUTING.md, LICENSE.md and ACCESSIBILITY.md, and no payment or other compensation is offered for it.

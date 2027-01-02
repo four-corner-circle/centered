@@ -246,7 +246,7 @@ beside invented ones.
 ### What works where
 
 4C² Centered is designed to work with any AI assistant whose app can
-install a plugin, on any device. It has not yet been tried on every one,
+install a plugin, on any device. It has not been tried on every one,
 so not every part can be promised everywhere. [Support](SUPPORT.md) says
 what help to expect.
 

@@ -159,7 +159,7 @@ that line says.
 If you would rather keep something to yourself, do not send it: it goes
 on working in your own instance.
 
-How this works may still change. Today:
+Here is how each goes:
 
 - **A fault or an idea.** Say it the way you would to a friend: "the
   task list did that thing again, can you tell them". Your assistant
