@@ -18,7 +18,7 @@ conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT
 | A question, or anything else to talk about | Discussions |
 | A change to a published skill, or a skill of your own to offer | From your instance, or as a pull request. [Offering something back](docs/how-to-help.md#offering-something-back) says how |
 | Something that gets in your way, with or without an assistive tool | An issue, like any fault. [`ACCESSIBILITY.md`](ACCESSIBILITY.md) says what helps us to know |
-| A security fault, or something private that became public | Privately, as [`SECURITY.md`](SECURITY.md) says. Never in public |
+| A security fault, or something private that became public | Privately, as [`SECURITY.md`](SECURITY.md) says. Never in public. Your assistant can write it, and you send it yourself: what your assistant sends us for you goes up in public |
 | A problem with how someone behaves here | Privately, as the [code of conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT.md) says |
 
 **A post is public at once.** Anyone can read an issue, a comment or a

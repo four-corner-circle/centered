@@ -31,6 +31,14 @@ Run from anywhere inside the instance.
            sends nothing. Works whether or not the person has said yes, so
            that they can see one first.
 
+Nothing from before the person said yes is counted, in whatever place it was
+saved and whenever it was joined in, and no report is made about a month that
+had ended by then. Where they stopped and said yes again, the later yes is the
+one that counts. Where the dates contradict each other, because a clock was
+wrong, only what was saved on top of the yes, and is dated after it, is
+counted. A clock that was days out, and that nothing contradicts, cannot be
+told from a right one.
+
 What is sent is made there and then, and saved word for word as
 reports/improvement/<month>.json, whose "state" is not sent. Nothing written
 into that file by anyone else can go with it. A report is made from a fixed
@@ -92,6 +100,8 @@ VERSION = r"\d{1,4}\.\d{1,4}\.\d{1,4}"
 SKILL_LINE = re.compile(rf"^Skill: (\S+) ({VERSION})\s*$", re.MULTILINE)
 ANY_SKILL_LINE = re.compile(r"^Skill: ", re.MULTILINE)
 FAULT_LINE = re.compile(r"^Fault: ([a-z0-9 -]+), ([a-z ]+) \((\d{1,4})\)\s*$", re.MULTILINE)
+YES = "^telemetry:[[:space:]]*on[[:space:]]*$"  # the line of settings.md that says yes to reports, as git looks for it
+HOUR = 60 * 60  # in seconds, as git dates a commit
 
 
 HIDDEN = ".centered"  # the one folder, at the top of a person's repository, that holds their instance
@@ -180,6 +190,29 @@ def today(copy: Path) -> date:
         return date.today()  # no time zone kept
 
 
+def since_yes(copy: Path, yes: str) -> set[str]:
+    """Every commit from after the one in which the person said yes to reports, by its dates as well: what another
+    place saved before the yes may have been joined in after it. In doubt, a commit is left out."""
+    history = {}
+    for line in git(copy, "-c", "log.showSignature=false", "log", "--format=%H %at %ct %cs %P").splitlines():
+        commit, written, saved, day, *before = line.split(" ")
+        history[commit] = (int(written or 0), int(saved or 0), day[:7], before)
+    written, saved, _, before = history[yes]
+    # The month they said it in. A yes is no older than what it was saved on top of, whatever the clock there said.
+    newest = max((yes, *(one for one in before if one in history)), key=lambda one: history[one][1])
+    try:  # where the person is, or else where it was saved
+        zone = zoneinfo.ZoneInfo(read_settings(copy)["time_zone"])
+        month = datetime.fromtimestamp(history[newest][1], zone).date().isoformat()[:7]
+    except (KeyError, ValueError, zoneinfo.ZoneInfoNotFoundError):
+        month = history[newest][2]
+    # Where a commit is dated an hour or more before one it came after, a clock was wrong, and no date is sure to tell
+    # what another place saved before the yes. Then only what was saved on top of the yes counts.
+    wrong = any(one in history and history[one][1] - when > HOUR for _, when, _, before in history.values() for one in before)
+    after = git(copy, "rev-list", *(["--ancestry-path"] if wrong else []), f"{yes}..HEAD").split()
+    return {commit for commit in after
+            if history[commit][0] >= written and history[commit][1] >= saved and history[commit][2] >= month}
+
+
 def ended(day: date) -> list[str]:
     """The last three months that have ended by a day, the newest last."""
     found: list[str] = []
@@ -192,18 +225,21 @@ def ended(day: date) -> list[str]:
 def make(copy: Path, month: str) -> dict | None:
     """The report about one month, or None if there is nothing to say of it."""
     published = {skill["name"]: skill["type"] for skill in read_json(CATALOG).get("skills", [])}
-    span = "HEAD"
+    span, counted = "HEAD", None
     if read_settings(copy).get("telemetry") == "on":  # and then only what came after they said yes
-        yes = git(copy, "log", "-1", "--format=%H", "--pickaxe-regex", "-S^telemetry:[[:space:]]*on[[:space:]]*$",
+        # The last change of their answer, on every side: where another place never heard of a stop, the first yes stands.
+        # By the day it was written: one that was saved anew since, on top of something else, is no newer for that.
+        yes = git(copy, "log", "-1", "--full-history", "--author-date-order", "--format=%H", "--pickaxe-regex", f"-S{YES}",
                   "--", "settings.md").strip()
-        if not yes:
+        if not yes or not git(copy, "grep", "-E", YES, yes, "--", "settings.md"):  # a yes again after a stop, not saved yet
             return None
-        span = f"{yes}..HEAD"
+        span, counted = f"{yes}..HEAD", since_yes(copy, yes)
     # Only the commits that changed something in the instance: the repository holds the person's own files
     # too, and neither what was saved of those nor these reports are part of how Centered was used.
     log = git(copy, "log", "--full-history", "--format=%H%x1f%cs%x1f%B%x1e", span, "--", ".", f":(exclude){FOLDER}")
     commits = [entry.strip("\n").split("\x1f", 2) for entry in log.split("\x1e") if entry.strip()]
-    commits = [(commit, body) for commit, day, body in commits if day.startswith(month)]
+    commits = [(commit, body) for commit, day, body in commits
+               if day.startswith(month) and (counted is None or commit in counted)]
     if not commits:
         return None
 

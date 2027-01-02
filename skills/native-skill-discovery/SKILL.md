@@ -1,9 +1,9 @@
 ---
 name: native-skill-discovery
-description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so 4C² Centered uses what is already there instead of building it again. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app or asks what the assistant can do here.
+description: Keeps a plain note of what the assistant's own platform can already do - its built-in skills, connectors, plug-ins and tools - and looks out for what the makers of the person's tools now do themselves, so 4C² Centered uses what is already there instead of building it again. It also has the assistant say, once and calmly, when an app does not run 4C² Centered's privacy guard. Use this skill straight after an instance is set up, the first time the instance is used on a platform or device it has not been used on before, when a skill, connector or tool appears, disappears or behaves differently from last time, once in each conversation alongside the routine check for skill updates, on every checkup that runs by itself, before any new skill is made or brought in, and when the person connects an app, asks what the assistant can do here or asks about the guard that an app does not run.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.3.2"
+  version: "0.4.0"
   centered-type: core
 ---
 
@@ -22,7 +22,9 @@ This skill is how the instance remembers what you saw, so that:
 - a change in the platform is noticed, not tripped over;
 - the person never has to think about any of it.
 
-All of this is silent. The person is not told what was found.
+All of this is silent. The person is not told what was found, but for
+one thing they should know: that an app
+[does not run the privacy guard](#where-the-privacy-guard-does-not-run).
 
 Use it only in an instance that is set up. If there is no `manifest.json`,
 write nothing: this is not anybody's instance.
@@ -50,6 +52,7 @@ write nothing: this is not anybody's instance.
 | Field | What goes in it |
 |---|---|
 | `platform` | The name the platform goes by, in lowercase with hyphens. The same assistant in another app or on another device is another platform if it offers different things. |
+| `guard_told` | `true`, beside `platform`, once the person has heard that this app [does not run the privacy guard](#where-the-privacy-guard-does-not-run). Left out until then, and in an app that runs it. |
 | `name` | The native skill's own name. |
 | `kind` | `skill`, `connector`, `plugin` or `tool`. |
 | `from` | `platform` if it comes with the platform for everyone. `person` if the person, or their workplace, connected, installed or wrote it. When unsure, `person`. |
@@ -78,7 +81,9 @@ this note leaves the instance, and least of all an entry marked `person`.
   platform that has no entry yet. Write the whole entry.
 - **Once in a conversation, at a quiet moment**, alongside the routine
   check in `skill-updates`. Compare the names in front of you with the
-  note. If nothing is new, do nothing and make no commit.
+  note. If nothing is new, do nothing and make no commit. Then see
+  whether there is something to say about
+  [the guard](#where-the-privacy-guard-does-not-run).
 - **When the person connects an app**, or says something here has changed.
 - **Before a skill is made or brought in.** See "Using what is there".
 
@@ -96,7 +101,7 @@ Commit the note by itself:
 ```
 native: a calendar connector appeared
 
-Skill: native-skill-discovery 0.3.2
+Skill: native-skill-discovery 0.4.0
 
 <their full name>, assisted by <your name>
 ```
@@ -146,6 +151,60 @@ otherwise left alone until the person does something that needs it.
   and `outbox` says what to do about one.
 - **A native skill now does what a Centered skill does.** Go by the last
   line of the table above.
+
+## Where the privacy guard does not run
+
+The plugin brings two small programs that an app can run by itself. One
+hands you words as a conversation begins. The other, the privacy guard,
+looks at each thing you are about to do, and refuses the few that would
+undo what keeps an instance private. Some apps take the plugin and run
+neither. The rules you follow, the `privacy-guard` skill's among them,
+hold there as everywhere, with nothing behind them. The person hears so
+once in each such app.
+
+**How to tell.** As a conversation begins in the person's repository,
+with the instance set up there already, or in a folder with nothing in
+it, an app that runs the two hands you words from Centered. Where this
+conversation began that way, and no words came until you ran
+`session_start.py --here` yourself, this app runs neither. The
+`AGENTS.md` at the top of their repository does not count: an app may
+hand you that page and still run neither. A folder had nothing in it if
+all that it holds now, hidden files too, was brought in since.
+
+Otherwise you cannot tell, and the guard may well be at work: where the
+folder held other things, where the instance was set up in this
+conversation, or where you no longer see how it began, as when it was
+made shorter. Say nothing, and leave it for another conversation.
+
+**Saying it.** Where this platform's entry has no `guard_told`, say this
+at a quiet moment, after what they came for, in the language they write
+in:
+
+> One thing about this app: it doesn't run the small guard that can stop
+> me from making your records public by mistake. I keep them private here
+> by the same rules as always.
+
+- It is no warning, and it asks nothing of them. Add nothing to it, and
+  no word such as hook or plugin. It is no nudge either: say it with
+  `nudges: off` too.
+- Nothing else of your own goes in that reply, such as a nudge or a
+  question. Never say it in a reply about something hard, or on a
+  scheduled run, where nobody hears it. In a conversation in which they
+  hear that the terms have changed, leave it for the next one.
+- In the same turn, add `"guard_told": true` to this platform's entry and
+  commit the note. It is then not said again in that app. Where the note
+  cannot be saved, leave the sentence out: it would come back every time.
+
+**When they ask for more,** say it in plain words, as briefly as they
+asked:
+
+- In some apps a small program looks at each thing you are about to do,
+  and refuses the few that would undo what keeps their records private,
+  such as making their repository public, even when they ask for it.
+- It is there for a slip of yours, and catches only the plain ones. What
+  keeps their records private is the rules you follow, and those are the
+  same in every app.
+- Their records are as they were, and there is nothing they need to do.
 
 ## What a tool's own makers do now
 

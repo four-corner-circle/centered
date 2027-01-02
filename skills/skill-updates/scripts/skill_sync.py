@@ -71,10 +71,15 @@ of them may be behind. Where the list has a later version of some skill than the
 plugin here carries, and an earlier version of none, the plugin here is the one
 behind: "update" then changes nothing at all, and lists those skills under
 "older_here". Otherwise each app would undo what the other had noted.
+The plugin here is older as well once everyone has been set back to an earlier
+release, and nothing in the instance tells that from an app that is behind.
 An app may also never bring an update. "update" notes in manifest.json the day
 on which what the plugin carries last changed. When that is REMIND_AFTER days
-ago, or the plugin here is behind, "update" prints "remind", so that the person
-can be told, unless "reminded" was run in the last REMIND_AGAIN days.
+ago, "update" prints "remind", so that the person can be told, unless "reminded"
+was run in the last REMIND_AGAIN days. Where the plugin here is older, the days
+count from when the list went on from what it carries. So the person still hears
+of an app that brings no updates, and hears nothing when everyone was set back,
+unless the release that was taken back had been noted that long ago.
 
 A manifest.json that names no plugin is from an instance that held Centered's
 skills itself, which is no longer kept current: every action refuses it, and
@@ -331,10 +336,11 @@ def published_before(copy: Path, name: str, wanted: str) -> dict[str, bytes] | N
     folder = f"skills/{name}"
     commits = git("log", "--format=%H", "-n", "200", "--", folder)
     for commit in (commits or b"").decode().split():
-        listed = git("ls-tree", "-r", "-z", "--name-only", commit, "--", folder)
+        listed = git("ls-tree", "-r", "-z", commit, "--", folder)
         files: dict[str, bytes] = {}
-        for path in (listed or b"").decode("utf-8").split("\0"):
-            blob = git("show", f"{commit}:./{path}") if path else None  # as listed: from this folder
+        for entry in filter(None, (listed or b"").decode("utf-8").split("\0")):
+            about, path = entry.split("\t", 1)
+            blob = git("cat-file", "blob", about.split()[2])  # by its id: a path is not read alike in every clone
             if blob is not None:
                 files[path[len(folder) + 1 :]] = blob
         if files and fingerprint(files) == wanted:
@@ -776,6 +782,14 @@ def days_since(day: object, today: datetime.date) -> int | None:
         return None
 
 
+def went_on(copy: Path, digests: list[str]) -> str | None:
+    """The day on which the list in manifest.json first went on from one of these
+    fingerprints of published skills, in the instance's own history."""
+    days = [subprocess.run(["git", "log", "-1", "--date=short", "--format=%cd", "-S", digest, "--", "manifest.json"],
+                           cwd=copy, capture_output=True, text=True).stdout.strip() for digest in digests]
+    return min(filter(None, days), default=None)
+
+
 def noted_after(copy: Path, folder: str, name: str, now: str | None) -> bool:
     """Beside a plugin: whether manifest.json noted another version of the
     published skill `name` after the last commit that changed `folder`."""
@@ -983,8 +997,8 @@ class Plugin:
                     self.histories.append(local)
                 else:
                     target = self.temp / (short_name(source) + "-history")
-                    done = subprocess.run(
-                        ["git", "clone", "--quiet", "--bare", f"https://github.com/{source}.git", str(target)],
+                    done = subprocess.run(  # not a bare clone: git 3.0 does not read one from inside it
+                        ["git", "clone", "--quiet", "--no-checkout", f"https://github.com/{source}.git", str(target)],
                         capture_output=True, stdin=subprocess.DEVNULL, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
                     if done.returncode == 0:
                         self.histories.append(target)
@@ -1415,7 +1429,7 @@ def main() -> int:
         earlier, later = ([name for name, carried in sorted(carried_now.items())
                            if version_key(low[name]["version"]) < version_key(high[name]["version"])]
                           for low, high in ((carried_now, installed), (installed, carried_now)))
-        if earlier and not later:  # another app this instance is used from has a later Centered
+        if earlier and not later:  # another app has a later Centered, or everyone was set back to an earlier one
             older_here = earlier
         else:
             for name, carried in carried_now.items():
@@ -1524,7 +1538,7 @@ def main() -> int:
                 reason = f"a skill named {own} is already here, and it is not a copy of {name}"
             elif name in older_here:
                 reason = ("Centered as this app has it is older than what this instance was last used with; "
-                          "bring it up to date in the app first")
+                          "a copy can be made once the app has a later one")
             elif not here.is_dir() or digest(here) != entry.get("digest"):
                 reason = "the plugin carries another version than manifest.json notes; run update first"
             else:
@@ -1914,6 +1928,9 @@ def main() -> int:
                 theirs, target = with_version(contents(folder), str(base.get("version"))), as_copy(published, name)
                 before = published if not moved_on else published_at(name, base.get("digest", ""))
                 started = as_copy(before, name) if before is not None else None
+                if started is not None:  # git on Windows may have given the copy other line endings
+                    theirs = {path: data if b"\r\n" in started.get(path, b"\r\n") else data.replace(b"\r\n", b"\n")
+                              for path, data in theirs.items()}
                 files = []
                 if moved_on and started is not None and theirs != target:
                     theirs_now, files = fold(theirs, started, target)
@@ -1930,7 +1947,10 @@ def main() -> int:
                 elif started is None:
                     left.append({"name": own, "of": name, "from": base.get("version"), "to": entry["version"]})
                 else:
-                    write_files(folder, theirs_now)
+                    known = set(skill_files(folder))  # a file that git leaves out is in no history: it stays
+                    kept = {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*")
+                            if p.is_file() and p not in known}
+                    write_files(folder, {**kept, **theirs_now})
                     change = {"name": own, "of": name, "from": base.get("version"), "to": entry["version"]}
                     mine["version"] = entry["version"]
                     mine["copy_of"] = {"name": name, "version": entry["version"], "digest": entry["digest"]}
@@ -1993,9 +2013,9 @@ def main() -> int:
         told = days_since(manifest["plugin"].get("reminded"), today)
         since = manifest["plugin"].get("since") or (manifest.get("accepted") or {}).get("on")
         if told is None or told >= REMIND_AGAIN:
-            if older_here:
-                result["remind"] = {"why": "older_here"}
-            elif not tests_changed and (days_since(since, today) or 0) >= REMIND_AFTER:
+            if older_here:  # behind another app, or set back with every other: what is said has to be true of both
+                since = went_on(copy, [carried_now[name]["digest"] for name in older_here]) or since
+            if not tests_changed and (days_since(since, today) or 0) >= REMIND_AFTER:
                 result["remind"] = {"why": "unchanged", "since": since}
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return code

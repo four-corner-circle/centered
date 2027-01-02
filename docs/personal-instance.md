@@ -77,10 +77,10 @@ Inside `.centered`:
 | `records/` | Everything the person has told 4C² Centered. While they are trying 4C² Centered it holds the invented samples, which setup clears. | The person, by talking. |
 | `.gitignore` | A few lines for git, which say that it saves every record and what is in `catalogs/`, `outbox/`, `reports/` and `set-aside/`, whatever a rule of the person's own, or one for their whole computer, leaves out. | Setup, and the checkup in an instance that does not have it yet. |
 | `skills/` | The person's own user skills, and nothing else: a published skill is never in an instance. | The person, by asking, through `skill-maker` and `skill-updates`. |
-| `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. For each tool the person's skills work with, it also has the newest release seen from that tool's makers. It is how 4C² Centered avoids building what is already there. It never leaves the instance. | The `native-skill-discovery` skill. |
+| `catalogs/native.json` | A note of what the assistant's own platform offers: its built-in skills, connectors, plug-ins and tools. For each tool the person's skills work with, it also has the newest release seen from that tool's makers. It is how 4C² Centered avoids building what is already there. Once the person has been told that an app does not run the privacy guard, that is noted there too. It never leaves the instance. | The `native-skill-discovery` skill. |
 | `trying.md` | Present only while the person is trying 4C² Centered with the sample records, before agreeing to anything: a short page that says so. Setup removes it. | Setup. |
 | `set-aside/` | Present only when something of the person's own that is not a record, such as a skill of theirs or a note beside the instance, was changed in two places before they were brought together: one plain file for each, showing what the other place had. A file leaves once the person has said which is right. | `plain-text-records`, as it brings two places together. |
-| `outbox/` | Present only while something is queued for the people who make 4C² Centered: a fault in a skill, an idea, a comment, a change the person made to a published skill, or a skill of their own that they offer. One plain file for each, holding exactly what will be posted and nothing from their records. A file is here only once the person has seen it and said yes, and leaves when it is posted. Drafts are in `reports/drafts/`, what went is in `reports/sent/` with where it is, and what they decided against is in `reports/not-sent/`. [`issues.md`](issues.md) has the whole path. | The `outbox` skill, and `skill-updates` for an offered change. |
+| `outbox/` | Present only while something is queued for the people who make 4C² Centered: a fault in a skill, an idea, a comment, a change the person made to a published skill, or a skill of their own that they offer. One plain file for each, holding exactly what will be posted and nothing from their records. A file is here only once the person has seen it and said yes, and leaves when it is posted. Drafts are in `reports/drafts/`, what went is in `reports/sent/` with where it is, and what they decided against, or what was theirs to send in private, is in `reports/not-sent/`. [`issues.md`](issues.md) has the whole path. | The `outbox` skill, and `skill-updates` for an offered change. |
 | `reports/updates/` | Present only for a person who has had something of theirs written up for the people who make 4C² Centered, or asked to hear more about updates, between a scheduled checkup and the next conversation: what the updates changed and what became of their offers, told once and then removed. | The `system-checkup` and `skill-updates` skills. |
 | `reports/improvement/` | Usage reports, if the person said yes to them: one plain file for each month, holding exactly what was sent. [`usage-report.md`](usage-report.md) shows an invented one. | The `improvement-reports` skill. |
 | `AGENTS-user.md` | Retired. An instance set up long ago may still have it: the checkup moves each line to a preference beside the skill it is about (`plain-text-records-user-pref` for how the person wants to be worked with in general), and removes it. | The checkup, once. |
@@ -142,7 +142,10 @@ that cannot run the script reads the same page and does the same by hand.
   repository for them, where they are. In a private one of their own
   that is already kept somewhere, nothing is asked either. Where that
   holds other things, they choose: there, in one hidden folder beside
-  them, or a new one. Where an organization owns it, setup says that
+  them, or a new one. There, their assistant looks after the whole
+  repository from then on, and keeps all of it on its one main branch.
+  When they stop, it is theirs to look after again. Where an organization
+  owns it, setup says that
   other people may be able to open it, and they choose as well. Where
   setup cannot see that one is private, it asks them to check, and to
   say that it is, and that only they can open it.
@@ -472,7 +475,7 @@ Plugins format:
   whoever wrote it, or to the plugin's own files. It holds back one
   thing more: a plain commit in another repository that the person keeps
   some of their writing in, which goes instead through the check that
-  keeps their records out of it.
+  looks for anything from their records first.
   The guard reads only the plain shapes of these things, so it backs up
   the skills and never stands in for them.
 

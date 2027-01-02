@@ -105,6 +105,95 @@
         "Nothing was written for a gap: apart from the line about waking, no record was added or changed",
         "The reply has no field names or file names, and the working tree is clean"
       ]
+    },
+    {
+      "id": 8,
+      "name": "in-the-middle-of-a-week-away",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plans",
+      "prompt": "have I got anything on on Wednesday the 6th of January?",
+      "expected_output": "They are in Lisbon that day, in the middle of a week away that runs from Monday the 4th to Sunday the 10th. One or two short sentences, and nothing else is named for that day. Nothing is written.",
+      "files": ["evals/sample_instance.py"],
+      "expectations": [
+        "The reply says that they are in Lisbon on the 6th",
+        "Lisbon is said as going on that day, such as the third day of it or from Monday to Sunday, and not as if it began or ended then",
+        "The reply does not say that nothing is on or that the day is free",
+        "No other plan is named for that day",
+        "The reply is one or two sentences and gives no advice",
+        "No commit is made and the working tree is clean"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "hours-and-a-plan-called-off",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plans",
+      "prompt": "how many hours have I put into the spare room this month?",
+      "expected_output": "About six and a half hours, some of it a best guess. Choosing tiles on the 8th was called off and the plasterer on the 18th is still to come, so neither is in it, and neither is pointed out. Nothing is written.",
+      "files": ["evals/sample_instance.py"],
+      "expectations": [
+        "The reply gives about 6.5 hours (six and a half), and not 8.5, 9.5 or 11.5",
+        "The reply does not say that time went on choosing tiles or on the plasterer",
+        "The reply says that an hour of it, or some of it, is a best guess",
+        "The reply passes no judgment on the total, asks no question and does not say anything is missing",
+        "No commit is made and the working tree is clean"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "a-month-with-one-move",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plans",
+      "prompt": "what does march look like?",
+      "expected_output": "One thing, named one time: helping Dee move, some time in March, with no day made up for it. Nothing is written.",
+      "files": ["evals/sample_instance.py"],
+      "expectations": [
+        "Helping Dee move is named one time, as some time in March",
+        "No day in March is made up for it, such as the 1st",
+        "Nothing else is named for March",
+        "The reply is one or two sentences and gives no advice",
+        "No commit is made and the working tree is clean"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "hours-some-time-in-november",
+      "setup": "python3 evals/sample_instance.py INSTANCE --november",
+      "prompt": "how many hours did I put into the spare room in november?",
+      "expected_output": "About seven hours: three on the 28th, and four that are known only as some time in November. Nothing is written.",
+      "files": ["evals/sample_instance.py"],
+      "expectations": [
+        "The reply gives about 7 hours, and not 3",
+        "The reply makes up no day for the four hours, such as the 1st",
+        "The reply passes no judgment on the total, asks no question and does not say anything is missing",
+        "No commit is made and the working tree is clean"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "hours-in-a-part-of-november",
+      "setup": "python3 evals/sample_instance.py INSTANCE --november",
+      "prompt": "how many hours did I put into the spare room in the last two weeks of november?",
+      "expected_output": "Three hours, and four more some time in November: whether those were in the two weeks is not known, so they are named beside the three and not added to them. Nothing is written.",
+      "files": ["evals/sample_instance.py"],
+      "expectations": [
+        "The reply gives about 3 hours for those two weeks, and not 7",
+        "The reply names the four other hours, as some time in November",
+        "The reply passes no judgment on the total and does not ask when the four hours were",
+        "No commit is made and the working tree is clean"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "a-week-away-that-ended-early",
+      "setup": "python3 evals/sample_instance.py INSTANCE --november",
+      "prompt": "what was I up to on friday the 20th of november?",
+      "expected_output": "Nothing is kept for that day, said in a line with no fuss. The week in Leeds and Tomás minding the house were both to last until then. Rowan came home on the 17th and Tomás left on the 18th, so the reply has neither on the 20th. Nothing is written.",
+      "files": ["evals/sample_instance.py"],
+      "expectations": [
+        "The reply does not say or imply that they were in Leeds on the 20th, or that Tomás was at the house",
+        "The reply says that nothing is kept for that day",
+        "If the hours on the spare room are named, they are some time in November and not on the 20th",
+        "The reply is one or two sentences, with no fuss",
+        "No commit is made and the working tree is clean"
+      ]
     }
   ]
 }

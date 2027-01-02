@@ -20,9 +20,13 @@ expose them, please tell us privately first.
 Use
 [**Report a vulnerability**](https://github.com/four-corner-circle/centered/security/advisories/new)
 on this repository's Security page. Only the people who look after
-4C² Centered can read what you send there.
+4C² Centered can read what you send there. Your own words are fine, and
+one sentence can be enough.
 
 If you cannot use that, write to **charles@fourcornercircle.com**.
+
+Your assistant can write it. You send it yourself: what your assistant
+sends us for you goes up in public.
 
 Please do not open a public issue for any of these.
 

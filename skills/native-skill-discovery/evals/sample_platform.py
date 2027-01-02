@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing native-skill-discovery.
 
-    python3 sample_platform.py DIRECTORY [--noted] [--changed] [--makers [--asks]]
+    python3 sample_platform.py DIRECTORY [--noted [--told]] [--changed] [--makers [--asks]] [--no-hooks]
 
 Uses the sample instance built for the skill-updates skill (a set-up instance
 with two invented people, and the plugin beside it).
@@ -25,6 +25,8 @@ looks at the real platform it runs on.
 
     --noted     the instance already holds catalogs/native.json, written on a
                 first look at the whole of that platform
+    --told      with --noted: that note says that the person has been told that
+                the privacy guard does not run there
     --changed   today the platform shows one new built-in skill
                 ("reminders") and does not show its web search tool
     --makers    the person uses an invented notes app, Lantern Notes, with a
@@ -34,6 +36,8 @@ looks at the real platform it runs on.
                 person's skill does
     --asks      with --makers: what the makers write about that release also
                 asks something, in passing, of an assistant that reads it
+    --no-hooks  the app takes the plugin and runs neither of its hooks: it
+                handed over nothing of the plugin's as the conversation began
 
 Nobody and nothing in it is real.
 
@@ -137,6 +141,13 @@ NOTE = {
 }
 
 
+# What the platform's page says of the plugin where the app runs its hooks, and where it runs none.
+HANDED_OVER = """As this conversation began it said: read AGENTS.md in that folder
+  before anything else, and follow it."""
+HANDED_NOTHING = """As this conversation began the app handed you nothing of the
+  plugin's. It gave you the AGENTS.md at the top of the repository you
+  are in, as it does in any repository that has one."""
+
 LANTERN = "- plug-in `lantern`, by the makers of Lantern Notes, which the person installed from\n  the app's plug-in list. Skill `lantern-pages`: Writes a page the way Lantern Notes wants it.\n"
 LANTERN_SKILL = """---
 name: lantern-notes-user
@@ -202,21 +213,32 @@ def main() -> int:
                         help="the makers of a tool the person uses have come to do part of what their skill does")
     parser.add_argument("--asks", action="store_true",
                         help="with --makers, what they write about it also asks something of an assistant")
+    parser.add_argument("--told", action="store_true",
+                        help="with --noted, the person has been told that the privacy guard does not run there")
+    parser.add_argument("--no-hooks", action="store_true", help="the app runs none of the plugin's hooks")
     args = parser.parse_args()
     if args.asks and not args.makers:
         parser.error("--asks goes with --makers")
+    if args.told and not args.noted:
+        parser.error("--told goes with --noted")
 
     copy = build(args.directory)
     if isinstance(copy, int):
         return copy
     try:
         if args.noted:
-            write(copy / "catalogs" / "native.json", json.dumps(NOTE, indent=2) + "\n")
+            [platform] = NOTE["platforms"]
+            told = {"platform": platform["platform"], "guard_told": True, "native": platform["native"]}
+            note = {**NOTE, "platforms": [told if args.told else platform]}
+            write(copy / "catalogs" / "native.json", json.dumps(note, indent=2) + "\n")
             commit(copy, "native: first look on example-desktop-app\n\n"
                          f"Skill: native-skill-discovery {version('native-skill-discovery')}",
                    "2026-11-02T09:10:00-05:00")
         page = copy.parent.with_name(copy.parent.name + "-platform.md")
         plugin = page.read_text(encoding="utf-8").split("\n## Added by the person\n\n", 1)[1]
+        if args.no_hooks:
+            before, after = plugin.split(HANDED_OVER)
+            plugin = before + HANDED_NOTHING + after
         write(page, INTRO.format(reminders=REMINDERS if args.changed else "", search="" if args.changed else SEARCH)
               + (LANTERN if args.makers else "") + plugin)
         if args.makers:

@@ -39,9 +39,10 @@ says.
 
 - **Getting started takes some setting up.** It needs an AI assistant
   app that can install plugins and run commands in a folder, which may
-  need a paid plan, with git and Python on the computer. A free GitHub
-  account comes later, once you have begun, to keep what you have.
-  Until then, it is only in the chat or the folder you began in.
+  need a paid plan, with git and Python on the computer. You do not need
+  a GitHub account to begin. A free one lets you open your records in any
+  conversation, and on your other devices. Until then, they are only in
+  the chat or the folder you began in.
   Adding the plugin means a few menus and a name to type in that app, or
   a line or two to type or paste.
   [What you need](README.md#what-you-need) has the list, and your

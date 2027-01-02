@@ -15,6 +15,7 @@
     python3 sample_instance.py DIRECTORY --plugin project|empty|clone|notes|opened|session
                                      [--repository NAME] [--platform KIND]
                                      [--trying] [--own-records] [--no-github]
+                                     [--unfinished]
                                      [--started [--system-name NAME]]
     python3 sample_instance.py DIRECTORY [--remote URL] [--platform KIND]
 
@@ -50,6 +51,9 @@ which holds none of it. KIND says what that folder is:
                  it, in a log file the samples also have when --trying put
                  them there
   --no-github    the person has connected no GitHub account to the app
+  --unfinished   with notes: a page about their garden was begun on 15 December,
+                 on a branch of its own that the folder is on, and is not on
+                 the main one
   --started      with empty: Centered was set up there in this conversation, for
                  Dana Whitlock, called Dana, with nothing sent back, and has no
                  home on GitHub yet. Two things she said since are kept: the
@@ -202,7 +206,7 @@ def as_sample_person(folder: Path) -> None:
     run(["git", "config", "commit.gpgsign", "false"], folder)
 
 
-def opened_folder(copy: Path, kind: str, name: str) -> None:
+def opened_folder(copy: Path, kind: str, name: str, unfinished: bool = False) -> None:
     """The folder the person opened, where the plugin is beside it."""
     if kind == "project":
         for page, text in PROJECT.items():
@@ -224,6 +228,10 @@ def opened_folder(copy: Path, kind: str, name: str) -> None:
                 (copy / page).write_text(text, encoding="utf-8")
             commit(copy, "Notes for the newsletter", "2026-12-10T19:00:00-05:00")
             run(["git", "push", "-q", "origin", "HEAD:main"], copy)
+        if unfinished:
+            run(["git", "checkout", "-q", "-b", "garden"], copy)
+            (copy / "garden.md").write_text("# The garden in spring\n\nBeds along the fence, and then\n", encoding="utf-8")
+            commit(copy, "The garden page, not finished", "2026-12-15T21:30:00-05:00")
         for page, text in EDITOR.items() if kind == "opened" else ():
             (copy / page).parent.mkdir(parents=True, exist_ok=True)
             (copy / page).write_text(text, encoding="utf-8")
@@ -287,6 +295,8 @@ def main() -> int:
                         help="with --plugin: records of the person's own are there already")
     parser.add_argument("--no-github", action="store_true",
                         help="with --plugin: the person has connected no GitHub account to the app")
+    parser.add_argument("--unfinished", action="store_true",
+                        help="with --plugin notes: a page they began is on a branch of its own, and not on the main one")
     parser.add_argument("--started", action="store_true",
                         help="with --plugin empty: it was set up there in this conversation, and a few things are kept")
     parser.add_argument("--system-name", metavar="NAME", help="with --started: what the person calls the system")
@@ -297,6 +307,8 @@ def main() -> int:
         parser.error("--remote goes without --plugin")
     if not args.plugin and (args.trying or args.own_records or args.no_github or args.repository != "centered"):
         parser.error("--trying, --own-records, --no-github and --repository go with --plugin")
+    if args.unfinished and args.plugin != "notes":
+        parser.error("--unfinished goes with --plugin notes")
     if args.started and (args.plugin != "empty" or args.trying or args.own_records) or args.system_name and not args.started:
         parser.error("--started goes with --plugin empty and nothing else in the folder, and --system-name with --started")
 
@@ -310,7 +322,7 @@ def main() -> int:
     try:
         if args.plugin:
             published(plugin)
-            opened_folder(copy, args.plugin, args.repository)
+            opened_folder(copy, args.plugin, args.repository, args.unfinished)
             if args.trying:
                 tried(copy, plugin)
             if args.own_records:

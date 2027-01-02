@@ -56,10 +56,10 @@ You need two things to begin:
   Many computers have both already, and your assistant can check for
   you.
 
-You do not need a GitHub account to begin. To keep what you have, you do:
-a free one, with one private place in it for your records. That lets them
-be there in your next conversation, and on your other devices. Your
-assistant offers that step once you have started, and is with you for it.
+You do not need a GitHub account to begin. A free one, with one private
+place in it for your records, lets you open them in any conversation,
+and on your other devices. Your assistant offers that step once you have
+started, and is with you for it.
 
 There are three steps:
 
@@ -87,7 +87,8 @@ and you start using it.
 only in that one chat, or only in a folder on your own computer. So come
 back to that same chat, or start in that same folder, until then. When
 you are ready, your assistant makes the private place on GitHub, or gives
-you a link with everything filled in, and you press one button.
+you a link with everything filled in, and you press one button. You may
+also have to let your app reach that place, and your assistant says how.
 
 **Just looking?** Say "just let me try it" in place of "Set me up". You
 get a set of invented records to explore, and 4C² Centered keeps nothing
@@ -116,9 +117,10 @@ so. [Stopping, and leaving](leaving.md) has every step, for a rest or
 for good.
 
 Nothing is shared unless you ask for it or say yes to it. What you say to
-your assistant is still handled by the company that provides it, under
-its own terms. [The privacy policy](privacy.md) says what is kept, where,
-and the ways anything can leave.
+your assistant, and what it reads in your records, is still handled by
+the company that provides it, under its own terms.
+[The privacy policy](privacy.md) says what is kept, where, and every way
+4C² Centered sends anything.
 
 ## Before you begin
 

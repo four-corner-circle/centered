@@ -32,7 +32,7 @@ and then "yes", or later "send my outbox". Their assistant does the rest, follow
 |---|---|
 | It is written | One plain file in the instance's `reports/drafts/`, in general words, with an invented example. Nothing from the person's records is in it. |
 | It is checked | By a script that looks for anything private, and then by the assistant reading it as someone who knows the person would. [`privacy-guard`](../skills/privacy-guard/SKILL.md) says how. |
-| The person sees it | The exact text, and one sentence saying it will be public and carry their GitHub account's name. The first time they offer a change to a published skill, or a skill of their own, they are told what the [contributor agreement](contributor-agreement.md) means and asked whether they agree; after their yes, one sentence each time says that by sending it they agree that they are following the agreement and giving it freely, with no payment or other compensation expected. A fault, an idea or a comment needs no agreement, and nothing is said of it. On their yes to the text, and to the agreement where it is asked, the file moves into `outbox/`. Only what is agreed to and on its way is ever there. |
+| The person sees it | The exact text, and one sentence saying it will be public and carry their GitHub account's name. The first time they offer a change to a published skill, or a skill of their own, they are told what the [contributor agreement](contributor-agreement.md) means and asked whether they agree; after their yes, one sentence each time says that by sending it they agree that they are following the agreement and giving it freely, with no payment or other compensation expected. A fault, an idea or a comment needs no agreement, and nothing is said of it. They confirm the text in a box to choose from, or in words where their app has no such boxes. On that yes, and on the one to the agreement where it is asked, the file moves into `outbox/`. Only what is agreed to and on its way is ever there. |
 | It is checked again | At the moment of sending, on the text as it then is. If it changed, it is a draft again. |
 | It is posted | By the first way that works where the person is. |
 | It is marked | `state: sent`, with the address of the issue, only once the issue exists, and moved to `reports/sent/`. |
@@ -54,9 +54,9 @@ They are tried in this order.
    connected GitHub to their assistant.
 3. **A link.** The assistant gives the person a link that opens a new
    issue with the title and text filled in. They see exactly what will
-   go up and press the button themselves. It needs nothing set up and
-   works on a phone. When the text is too long for a link, the link
-   carries the title, and the text is given to paste.
+   go up and press the button themselves. It needs nothing but a GitHub
+   account, and works on a phone. When the text is too long for a link,
+   the link carries the title, and the text is given to paste.
 
 When none works, nothing is lost. The file stays queued in the outbox and goes
 the next time the person asks from somewhere that can post.
@@ -132,6 +132,10 @@ check's to say. Nothing in the issue is run.
 - **Records.** Never.
 - **A preference.** A person's own way of doing something is theirs,
   and is never offered.
+- **A fault that could let something private out.** Anybody could use it
+  before it is mended, so it is never posted. The person sends it in
+  private, with a short form, as [`SECURITY.md`](../SECURITY.md) says,
+  and their assistant can write it.
 
 ## Arriving here
 

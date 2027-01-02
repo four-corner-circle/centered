@@ -1,0 +1,88 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Copyright (c) 2026 Four-Corner Circle
+# SPDX-License-Identifier: MPL-2.0
+#
+# The branch "release" holds the release that people's apps are to have,
+# and nothing that is still being worked on. This sets it to a release
+# when that is published, and to a tag that someone gives by hand, so that
+# everyone can be set back to the release before. A pre-release changes
+# nothing until it is made a release. An app goes by the branch once the
+# plugin's entry in .claude-plugin/marketplace.json names it. See
+# docs/protecting-main.md.
+#
+# The branch holds the tag's commit and, where the entry has an app take
+# the plugin from this branch, one of its own on top, which changes one
+# thing: there, the entry says that the plugin is in the same place as the
+# file. Only then does an app list the skills the entry names, and not
+# every skill the plugin carries.
+#
+# The tag's name is read from the environment, and is not used before it
+# is known to have the form of a release's, such as v1.0.0. Its commit
+# has to be part of main, so that people get only what the rules and the
+# checks on main have let in. Setting everyone back takes the branch to
+# an earlier commit, which is why the push is forced.
+#
+# It fetches main and its history. It reads the tag's files, and runs
+# none of them. It may write to the repository only so that it can move
+# that one branch. One run finishes before the next begins.
+
+name: Release
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag of the release that people's apps are to have, such as v1.0.0
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  move:
+    name: Set the branch to this release
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch main, its history and the tags
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Move the branch to the release
+        env:
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::That tag does not have the form of a release's, such as v1.0.0. Nothing was moved."
+            exit 1
+          fi
+          if ! commit=$(git rev-parse --verify --quiet "refs/tags/$TAG^{commit}"); then
+            echo "::error::There is no tag $TAG. Nothing was moved."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$commit" origin/main; then
+            echo "::error::The commit of $TAG is not part of main. Nothing was moved."
+            exit 1
+          fi
+          git checkout --quiet --detach "$commit"
+          market=.claude-plugin/marketplace.json
+          jq '(.plugins[] | select(.name == "centered") | .source) = "./"' "$market" > "$RUNNER_TEMP/marketplace.json"
+          cp "$RUNNER_TEMP/marketplace.json" "$market"
+          if ! git diff --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet --all --message "$TAG, as people's apps take it"
+          fi
+          git push --force origin HEAD:refs/heads/release
+          echo "The branch release holds $TAG now."
