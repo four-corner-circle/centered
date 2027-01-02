@@ -196,7 +196,7 @@ or in the folder itself.
         --yes says that they want it, or have done their part, and goes on to
         whatever comes next. Where other things of theirs are in the folder,
         that is a question first ("notes"): whether all of it may go, or, where
-        something there is a diary by its name, whether that stays. "diary"
+        something there is a journal by its name, whether that stays. "diary"
         names it, and --told says that they have answered. Nothing is made or
         sent before. On their own computer signing in comes next, where
         nobody is: gh, GitHub's own program, gives a code for them to type on
@@ -2872,10 +2872,9 @@ def in_quotes(names: list[str]) -> str:
     return listed(names if len(names) < 5 else [*names[:3], f"{len(names) - 3} more"])
 
 
-def ask_first(part: dict, root: Path, along: set[str], again: str) -> dict:
-    """What they are asked before anything of theirs goes along: a diary is asked about by its name, and otherwise
+def ask_first(part: dict, diary: list[str], again: str) -> dict:
+    """What they are asked before anything of theirs goes along: a journal is asked about by its name, and otherwise
     whether all of it may go. With what to run once they have answered."""
-    diary = keeping().diaries(along)
     words = part["a_diary" if diary else "notes"]
     places = {"{again}": again, "{diary}": in_quotes([re.sub(r"(?i)\.(?:md|txt)$", "", Path(name).name) for name in diary])
               if diary else ""}
@@ -3075,10 +3074,15 @@ def home(root: Path, args: argparse.Namespace) -> int:
     if args.told:
         keep_for(root, "told", "true")
     along = keeping().new_beside(root)  # things of theirs go with it, and none of them before they have said what stays
-    if along and kept_for(root, "told") != "true" and not keeping().heard(root):
+    # A journal is asked about by its name, whatever else they have answered: one they did not speak of, or that came since.
+    # But not where there is no computer of theirs: what stays in a chat is gone when the chat is.
+    diary, asked = keeping().diaries(along) if own else [], json.loads(kept_for(root, "asked") or "[]")
+    if along and (kept_for(root, "told") != "true" or {*diary} - {*asked}) and not keeping().heard(root):
+        keep_for(root, "told", "false")
+        keep_for(root, "asked", json.dumps(sorted({*diary, *asked})))
         again = shlex.join(["home", which[0], *[each for each in (args.name, args.at) if each], *(
             f"--{name}" for name in ("fresh", "attested", "here") if getattr(args, name)), "--told"])
-        return step("notes", **ask_first(part, root, along, again))
+        return step("notes", **ask_first(part, diary, again))
     if args.at or args.yes and there and not args.fresh:  # it is there, or was begun before and did not get there yet
         if own and not let_git_in(top, f"https://github.com/{there}.git") and not_signed_in(f"home --at {there}"):
             return 0

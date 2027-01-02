@@ -1243,7 +1243,7 @@ AMONG_NOTES = {
         "Your journal is here as it was when it last went along. What you write in it stays on the computer you write it on."),
     "skills/centered-setup/assets/top-README.md": (
         "Once your records have their home, it is saved there with them, just as it is, except what you ask me to keep only "
-        "here.",),
+        "here and a few things such as very large files.",),
     "skills/plain-text-records/references/keeping-in-step.md": (
         "Your letters can go to GitHub with the rest, and so can what you add later. Shall your \"Journal\" stay only on this "
         "computer?",

@@ -73,7 +73,8 @@ and from then on the repository is yours to look after again.
 ## If you come back
 
 Add the plugin again and say "Set me up". If you kept your repository,
-say so, and it goes on from there.
+your assistant looks for it, and goes on from there. If it doesn't find
+it, say "look for my records".
 
 ---
 

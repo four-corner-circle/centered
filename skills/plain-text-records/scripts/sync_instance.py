@@ -29,7 +29,7 @@ What the person said of their own things beside the instance goes with it:
 
     push --told             they have said whether one of them should stay,
                             and the rest is saved along from now on
-    push --stays "Diary"    that stays only here
+    push --stays "Journal"  that stays only here
     push --goes "Keys.md"   that goes along, though its name held it back
     push --put-back         what is gone from this folder is put back
     push --let-go           it may go from their other places too
@@ -199,7 +199,7 @@ say are left out.
                      the same name, and is in the way of that
     tell_first       what of the person's own is at the top here and waits,
                      since they have not said yet whether it may go along
-    diary            beside that: what of it is a diary by its name, each by
+    diary            beside that: what of it is a journal by its name, each by
                      its path. They are asked whether it stays
     gone             how many of the person's own files are gone from here, or
                      hold nothing any more, when that is more than ten and more
@@ -1029,6 +1029,8 @@ def settle(copy: Path, top: Path, today: str, keep_here: bool = False, met: bool
             put(top, {path: wrote(lines, there[0])})
             result["joined"].append(name)
             result["taken_out"] += [{"path": name, "line": line} for line in gone]
+        elif path == ".gitignore" and plain and not (ours.strip() and theirs.strip()):  # the list of what stays, emptied in one
+            put(top, {path: there if theirs.strip() else here})
         elif plain and name.startswith("../") and (met or path not in NEW_REPOSITORY) and (
                 whole := theirs_in_one(top, name, theirs, inside(top, base), ours)) is not None:
             put(top, {path: wrote(whole, there[0])})
@@ -1622,7 +1624,7 @@ def read_settings(copy: Path) -> dict:
 
 # What an app or a computer keeps for itself: by a name that begins with a dot, or with ~$ while a document is open, or by one
 # of a few that nobody gives to a thing of their own. Two small pages of git's are no such thing.
-AN_APPS = re.compile(r"(?i)(?:^|/)(?:\.(?!git(?:ignore|attributes)$)|~\$|(?:\$recycle\.bin|system volume information|__pycache__)"
+AN_APPS = re.compile(r"(?i)(?:^|/)(?:\.(?!\.|git(?:ignore|attributes)$)|~\$|(?:\$recycle\.bin|system volume information|__pycache__)"
                      r"(?:/|$)|(?:(?:eh)?thumbs\.db|desktop\.ini|[^/]*\.pyc)$)")
 # What holds passwords or keys, by the name of a page or a folder, or by its kind. Nobody looks into one to find out.
 A_KEY = re.compile(r"pass[ _-]?(?:words?|codes?|phrases?)|passw[oö]rt|kennw[oö]rt|zugangsdaten|wachtwoord|l[oö]senord|passord|"
@@ -1632,7 +1634,7 @@ A_KEY = re.compile(r"pass[ _-]?(?:words?|codes?|phrases?)|passw[oö]rt|kennw[oö
                    r"\blogins?\b|(?:api|ssh|private|secret)[ _-]?keys?\b|(?:seed|recovery|backup)[ _-]?(?:phrase|codes?|keys?\b)|"
                    r"(?:bitwarden|dashlane|keepass|lastpass|nordpass).*export|"
                    r"^id_(?:rsa|dsa|ecdsa|ed25519)|\.(?:pem|p8|p12|pfx|ppk|jks|keystore|kdbx?|keychain(?:-db)?|1pux)\b")
-# And what is a diary by its name. Before anything of theirs goes, they are asked whether that stays.
+# And what is a journal by its name. Before anything of theirs goes, they are asked whether that stays.
 A_DIARY = re.compile(r"\bdiar(?:y|ies|i|ios?)\b|\bdiários?\b|\bjournal(?:s|ing)?\b(?! of\b)|tageb(?:u|ü|ue)ch|"
                      r"dagb(?:oek|[oø][kg]|öck)|pami[eę]tnik|dziennik|\bden+[ií]k|\bnapl[oó]|p[aä]iv[aä]kirj|\bg[uü]nl[uü]k|"
                      r"\bjurnal|dnevnik|дневник|щоденник|ημερολ[οό]γι|日[记記]|일기")
@@ -1715,16 +1717,16 @@ def list_at(top: Path, commit: str) -> bytes:
         return git(top, "show", f"{at}:.gitignore", check=False).stdout
 
     log = ("log", "--full-history", "--format=%H", commit, "--", ".gitignore")
-    if (now := held(commit)) or not text(git(top, *log[:2], "-1", "--grep=^beside: ", *log[2:], check=False)):
+    if (now := held(commit)).strip() or not text(git(top, *log[:2], "-1", "--grep=^beside: ", *log[2:], check=False)):
         return now
     touched = text(git(top, *log, check=False)).split()
-    return next((was for each in touched for at in (each, f"{each}^") if (was := held(at))), b"")
+    return next((was for each in touched for at in (each, f"{each}^") if (was := held(at)).strip()), b"")
 
 
 def what_stays(top: Path) -> Path:
     """The page with that list. Where it is not here, or is empty, as a run that was ended may leave it, it is put back."""
     page = top / ".gitignore"
-    if (not os.path.lexists(page) or page.is_file() and not page.is_symlink() and not page.stat().st_size) \
+    if (not os.path.lexists(page) or page.is_file() and not page.is_symlink() and not page.read_bytes().strip()) \
             and (held := list_at(top, "HEAD")):
         write_whole(page, held)
     return page
@@ -1908,7 +1910,8 @@ def beside(copy: Path) -> tuple[dict[str, int], list[str], list[str]]:
         if name in left_out:
             continue
         if how[1] == "D" or not os.path.lexists(path):  # by git's word: a link in place of its folder leads to it still
-            if how != "??" and not os.path.lexists(path.with_name(f".{path.name}.icloud")):  # which comes back
+            if how != "??" and not os.path.lexists(path.with_name(f".{path.name}.icloud")) and not any(  # which comes back
+                    (top / way).is_symlink() for way in ways_to(name)[:-1]):  # and what is behind a link is not gone
                 gone.append(name)
                 held[spelled(name)] -= 1
             continue
@@ -1930,10 +1933,9 @@ def beside(copy: Path) -> tuple[dict[str, int], list[str], list[str]]:
             size = 0 if path.is_symlink() or path.is_dir() else TOO_BIG
         ways = ways_to(name)
         key = next((way for way in ways if new and held_back(way)), None)
-        if key and not any(named.get(way) is False for way in ways):
+        if key and not any(named.get(way) is False for way in ways[ways.index(key):]):
             stays[key] = True
-        elif size >= TOO_BIG or one_for_two and held[spelled(name)] > 1 \
-                or new and (held[spelled(name)] or path.is_symlink()):
+        elif size >= TOO_BIG or path.is_symlink() or one_for_two and held[spelled(name)] > 1 or new and held[spelled(name)]:
             stays[name] = True
         else:
             goes.append((new, size, name))
@@ -1954,10 +1956,13 @@ def diaries(names) -> list[str]:
 
 
 def only_here(copy: Path) -> list[str]:
-    """All of theirs that is only here: what stays, and what a rule of their own leaves out that is no app's."""
-    listed = entries(git(copy.parent, "status", "--porcelain", "--ignored", "--untracked-files=normal", *BESIDE, check=False))
+    """All of theirs that is only here: what stays, and what a rule of their own leaves out that is no app's. Each by the
+    name that rule gives, and never by the folder it is in, where something else of theirs would go."""
+    listed = entries(git(copy.parent, "status", "--porcelain", "--ignored=matching", "--untracked-files=normal", *BESIDE,
+                         check=False))
     left = [entry[3:].rstrip("/") for entry in listed if entry.startswith("!!")]
-    return [*dict.fromkeys([*beside(copy)[2], *(name for name in left if not AN_APPS.search(name))])]
+    left = [name for name in left if name not in (".gitignore", ".gitattributes") and not AN_APPS.search(name)]
+    return [*dict.fromkeys([*beside(copy)[2], *left])]
 
 
 def new_beside(copy: Path) -> set[str]:

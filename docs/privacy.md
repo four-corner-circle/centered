@@ -161,7 +161,8 @@ now and then it can get something wrong.
    piece you are writing. A repository is sent as one thing, so anything
    else of yours that you have saved in it goes there with your instance.
    4C² Centered saves such things by itself, except what you ask it to
-   leave out. Where you keep your instance somewhere else, as
+   leave out and a few things such as very large files. Where you keep
+   your instance somewhere else, as
    [the terms](at-your-own-risk.md#where-your-instance-is-kept)
    describe, all of this goes there instead. When you say yes to a home on
    GitHub, your assistant first looks whether your app lets anything be sent

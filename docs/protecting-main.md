@@ -103,9 +103,8 @@ on every new issue. When the issue offers a skill, a change to one, or
 a set of skills from someone's instance, it puts the files on a branch
 `submitted/issue-N` and opens a draft pull request. But for the one that
 [moves a release](#when-a-release-is-published), it is the only workflow
-that writes to the repository's branches, and it writes only that one,
-only under `skills/NAME/`,
-and only plain-text files. It runs as it stands on `main`, has no
+that puts anything on the repository's branches, and it writes only that
+one, only under `skills/NAME/`, and only plain-text files. It runs as it stands on `main`, has no
 secrets, and never runs what arrived. To open the pull request itself
 it needs "Allow GitHub Actions to create and approve pull requests"
 switched on in the repository's Actions settings. Without it, the branch
@@ -306,7 +305,7 @@ tools they install to an exact version.
 
 ### When somebody last looked
 
-On 31 December 2026 these were on:
+On 2 January 2027 these were on:
 
 - the rules on `main`, and with them the first two checks;
 - private vulnerability reporting;

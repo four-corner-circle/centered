@@ -127,7 +127,7 @@ cannot run the script reads the same page and does the same by hand.
 - **Then it asks one question: what to call them.** A reply that holds no
   name brings it once more, worded another way. Somebody who would rather
   give none is not pressed.
-- **Everything else has its usual,** and is not asked about: the
+- **Everything else has its usual,** and is not asked about here: the
   [names](#names) of the system and of the assistant, which they hear in
   the next message, and every [choice](#settings). What they say about
   any of it by themselves counts.
@@ -177,7 +177,8 @@ and answered, and that nothing leaves before they have said yes.
 ## Names
 
 There are four names. Setup asks for one, what to call the person, and
-each can be given or changed at any time by saying so.
+before a home on GitHub is made, whether the system keeps its name. Each
+can be given or changed at any time by saying so.
 
 | Name | Kept in | Until they give one |
 |---|---|---|
@@ -391,8 +392,8 @@ and nothing is said of it. Nobody looks into a file for it.
   computer is to stay out counts here too, from the next time this one is in
   touch. Where the place it is all kept at cannot be reached, nothing of
   theirs is saved yet but the list of what stays.
-- **In rounds.** At most 25 MB go in one run, the smallest files first, so
-  that a run an app cuts off has lost nothing. A file of 5 MB or more that
+- **In rounds.** At most 25 MB go in one run, or one file that is larger,
+  the smallest first, so that a run an app cuts off has lost nothing. A file of 5 MB or more that
   an app keeps changing goes along once a day, and a new one of that size
   not within two minutes of being written in: it may still be on its way
   into the folder.
@@ -479,9 +480,10 @@ before it has caught up, git's own files in it can end up mixed, and the
 repository broken. And a folder there is easily shared, or linked to,
 in ways that 4C² Centered cannot see or check. Setup knows these and a few
 more by the names on the way to a folder and by what they leave there, and
-begins in a new place instead. It may miss one, and nothing looks again
-later, so this is the person's to see to: keep the repository in a folder
-outside them, and let git carry it between places, through its remote.
+begins in a new place instead, unless the folder is a repository that is on
+GitHub already. It may miss one, and nothing looks again later, so this is
+the person's to see to: keep the repository in a folder outside them, and
+let git carry it between places, through its remote.
 
 ## What the plugin brings
 

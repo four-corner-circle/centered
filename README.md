@@ -212,9 +212,11 @@ vault, your assistant asks whether to keep what you tell it there, beside
 them, and to look after all of it for you. On a yes, your notes stay just
 as they are. Before they get their home on GitHub with the rest, you are
 asked whether one of them should stay only on your computer. From then on,
-what you change in them, with any app, is saved along. On a no, it begins
-in a new folder, and so it does where a service such as iCloud or Dropbox
-looks after the folder already.
+what you change in them, with any app, is saved along whenever you talk
+with your assistant, and at its daily checkup. On a no, it begins in a new
+folder. So it does, without asking, where a service such as iCloud or
+Dropbox looks after the folder already, or where the folder has a git
+history of its own that is kept nowhere else.
 
 If you began in a private repository of your own, it is used, and, where
 it holds other things, only if you say so. A public one is never used.
@@ -329,10 +331,10 @@ out.
 - **Keep other things beside it.** Notes, a journal, anything you like
   can live in the same repository. Your assistant asks first whether one
   of them should stay only where it is. From your answer on, what you
-  change in them, with any app, is saved along, just as it is, and reaches
-  your other places. A few things stay only where you have them, such as
-  a file of 50 MB or a page called Passwords, and your assistant names
-  each of those once. "Not my journal" is enough to keep something else
+  change in them, with any app, is saved along whenever you talk with it,
+  just as it is, and reaches your other places. A few things stay only
+  where you have them, such as a file of 50 MB or a page called Passwords,
+  and your assistant names each of those once. "Not my journal" is enough to keep something else
   there as well, for as long as it has that name, and "send it along" for
   a page that only its name held back. A name that Windows does not take,
   one with a question mark for example, can keep a computer with Windows

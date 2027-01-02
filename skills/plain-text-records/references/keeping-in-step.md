@@ -298,7 +298,9 @@ Otherwise:
 
 Say what they plainly are in place of "letters", or "other things in this
 folder" where you cannot tell, and the name of the place where it is not
-GitHub. Then go by what they answer:
+GitHub. In a chat that has a machine of its own, pass `diary` by and ask the
+second one: what stays there is gone when the chat is. Then go by what they
+answer:
 
 - **"ok", "hm ok" or a yes, in any words:** what `diary` names stays. Without
   it, all of it goes. Run `push --told`, with a `--stays` for each that stays,
