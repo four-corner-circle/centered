@@ -124,10 +124,9 @@ the company that provides it, under its own terms.
 
 ## Before you begin
 
-4C² Centered is in pre-release, so things may change. It is meant for
-adults deciding for themselves. Your assistant is an AI, not a doctor, a
-lawyer or any other professional, and it can be wrong.
-[The terms](at-your-own-risk.md) say the rest.
+4C² Centered is meant for adults deciding for themselves. Your assistant
+is an AI, not a doctor, a lawyer or any other professional, and it can be
+wrong. [The terms](at-your-own-risk.md) say the rest.
 
 ## The method behind it
 

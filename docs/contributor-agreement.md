@@ -10,8 +10,7 @@ Contributor License Agreement, version 2.2, a widely used contributor
 agreement. What was changed is listed
 [at the end](#what-was-changed-from-the-apache-agreement).
 
-4C² Centered is in pre-release. This agreement is a first draft and has not
-yet been reviewed by a lawyer. This version is dated 1 January 2027.
+This version is dated 2 January 2027.
 
 ## Who agrees, and how
 

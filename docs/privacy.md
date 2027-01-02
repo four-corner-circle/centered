@@ -7,10 +7,8 @@ can see it, and every way anything can leave your instance. It covers
 and scripts, and this website.
 
 "We" and "us" mean Four-Corner Circle (4C²), who make 4C² Centered. "You"
-means the person using an instance of it. This version is dated 31
-December 2026. 4C² Centered is in pre-release, and so is this page: like
-[the terms](at-your-own-risk.md), it has not yet been reviewed by a
-lawyer.
+means the person using an instance of it. This version is dated 2
+January 2027.
 
 The short version: **what you tell 4C² Centered stays in your own
 instance. We cannot see it, and nothing is sent to us unless you say so.**
