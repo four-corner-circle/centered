@@ -10,7 +10,7 @@ they accept.
 - **"I agree", or a yes that is plainly about this:** run `setup_instance.py accept` and commit (`instance: note that the
   terms were accepted`). Say nothing more.
 - **No:** do what step 4 of
-  [the page on the changed terms](moves/0.47.0.md) says for a no, so that
+  [the page on the changed terms](moves/0.57.0.md) says for a no, so that
   every later conversation knows. Where the line it puts in their
   preference is there, do not ask again unless they bring it up.
 - **No answer:** carry on as before, and ask once more in a later
@@ -29,4 +29,4 @@ preference beside `plain-text-records` has the line that has you keep
 nothing new, take it out. Commit that with the same message as above. The
 checkup and the usage reports start again only when they ask for them.
 Someone may come to say no as well: do what step 4 of
-[the page on the changed terms](moves/0.47.0.md) says for a no.
+[the page on the changed terms](moves/0.57.0.md) says for a no.

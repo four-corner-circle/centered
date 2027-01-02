@@ -37,8 +37,9 @@ made-up git between them. Nothing outside this machine is asked:
 - a not now, which is kept with its day and comes back;
 - a chat on a machine of its own, where they make the repository in the browser,
   or the app's own connection does;
-- each kind of place they may begin in: a folder of other things, or one that a
-  service keeps in step, gives way to a new folder, and is left as it was; a
+- each kind of place they may begin in: a folder of their notes is asked about;
+  one that holds all sorts, such as Documents, or that a service keeps in step,
+  gives way to a new folder, and is left as it was; a
   repository of their own is asked about only where it holds other things, an
   organization owns it, or nobody can see that it is private;
 - records they have already: in this folder, in another one on this computer, on
@@ -53,6 +54,46 @@ made-up git between them. Nothing outside this machine is asked:
 - a home that is not private, that others can open, or that nobody can see is
   private gets nothing until that is settled, an app that lets nothing be sent
   says so first, and a step that was cut off is gone on with.
+
+Among their own notes. What was settled on for somebody who begins in a folder
+of them stands word for word on the pages that hold it. Such a folder, in which
+git was begun once and never finished, is walked from the question to its home
+on GitHub, and on to a second computer:
+
+- after their yes to a home, before anything is made or sent, they are asked one
+  of two things, and "ok" is an answer to both: whether their journal stays, by its
+  name, which has a bracket in it, and with none there whether all of it may go.
+  What stays is never in git, nor is another journal beside it, with the same words
+  in its name;
+- everything else goes, just as it is, but for what an app keeps for itself, a
+  file of 50 MB and a page that holds a password by its name: the last two are
+  named once, and all that stays again in the words that say it is there;
+- what they said at one computer is to stay counts at the other before
+  anything new there is saved, also where only the other has it, before they
+  were asked, for what an editor staged, and for the copy that one keeps beside
+  a page. So it does where the list of it was thrown away or emptied, here or on
+  GitHub's website, even before the other one had heard of it. And what stays
+  is not gone when it is thrown away there;
+- what another computer sends for a note that stays here is in that note too;
+- a note written in on two computers holds what both wrote, as often as they
+  wrote it, such as a log of each day and a song with a refrain, and each value
+  at its very top is one thing. One thrown away on one of them stays where the
+  other wrote in it, and is beside a folder that has its name by now;
+- while they sort their pages on two computers, each goes by its path alone,
+  whichever of the two sends first, and none is lost;
+- a run that finds another at work takes nothing away that the other brought,
+  and half of a page that one was ended in writing is never taken for theirs;
+- a note whose name a computer cannot hold, as Windows cannot hold one with a
+  question mark, is not taken for thrown away there;
+- when more than a fifth of them is gone at once, no other place loses them,
+  and what is written meanwhile goes along. They are put back, or let go, as
+  they say, and until then it stays open, whatever comes in new;
+- a great many go in rounds, and until the last has gone it is not said to be
+  there;
+- until somebody has said what should stay, nothing of theirs is saved along;
+- a README that GitHub began gives way to theirs, and what is in a repository that
+  holds other things is not joined with their notes;
+- in a folder that iCloud keeps in step, they hear so, and it begins elsewhere.
 
 The settings page. One that an earlier version wrote keeps its sentences: the
 check of the page changes none of them, and knows the line that says how much
@@ -123,6 +164,12 @@ NAMES = "My name is EF and this system is called Centered. You can change those 
 ONLY_HERE = "For now, we're only working together in this folder, \"harbor\", so start our conversations here."
 IN_A_NEW_ONE = ("Your own things stay just as they are. I've made a folder for this, \"Centered\", in your home folder, and "
                 "for now we're only working together there, so start our conversations there.")
+THEIR_NOTES = ("Your notes stay just as they are, and I can look after all of this folder for you.",
+               "Shall I keep what you tell me in it, beside them?")
+THEIR_NOTES_AGAIN = ("If you'd rather not, what you tell me gets a new folder of its own.", "Shall I keep it here, beside your notes?")
+TWO_PAGES = "The two new pages in it, README and AGENTS, are from me."
+NOTES_GO = "Your notes go to GitHub now, and so does what you add later."
+ALL_OF_IT = (f"{NOTES_GO} Only you can open them there.", "Is that all right, or should one stay here?")
 IN_THIS_CHAT = "For now, we're only working together in this one chat, so come back to it."
 A_HOME = ("If you'd like, we can give your records a private home on GitHub, so that they're safe if something happens to this "
           "computer. You would also be able to use Centered in the cloud and on your other devices.")
@@ -202,9 +249,13 @@ def load(path: Path):
 
 def run(script: Path, folder: Path, *words: str) -> tuple[int, dict, str]:
     """Run a script in a folder: its exit code, what it printed as
-    JSON when it printed any, and what it said besides."""
-    done = subprocess.run([sys.executable, str(script), *words], cwd=folder, capture_output=True, text=True,
-                          encoding="utf-8")
+    JSON when it printed any, and what it said besides. One that is not done
+    after two minutes never will be, and is ended."""
+    try:
+        done = subprocess.run([sys.executable, str(script), *words], cwd=folder, capture_output=True, text=True,
+                              encoding="utf-8", timeout=120)
+    except subprocess.TimeoutExpired:
+        return 124, {}, f"{script.name} {' '.join(words)}: not done after two minutes"
     try:
         printed = json.loads(done.stdout)
     except ValueError:
@@ -470,7 +521,7 @@ def check_page(page: dict, setup) -> None:
             held = (SETUP / pages[where]).read_text(encoding="utf-8")
             if f"# {heading}\n" not in held and f"**{heading}" not in held:
                 fault(f"{at}: it sends the assistant to \"{heading}\", which is not on {pages[where]}")
-    if set(page["home"]["missing"]) != {"about", "not_found", "public", "unseen", "not_for_this", "shared", "joined", "saved", "sent"}:
+    if set(page["home"]["missing"]) != {"about", "not_found", "public", "unseen", "not_for_this", "shared", "apart", "joined", "saved", "sent"}:
         fault("home, missing: it is not said what to do about each thing that may stand in the way")
 
 
@@ -492,7 +543,7 @@ def check_hand_over(page: dict, setup) -> None:
     # How many of each of these are said at once, at least and at most.
     once = {("nice_to_meet_you", "no_name"): (1, 1), ("names", "names_after_repository"): (1, 1),
             ("new_folder", "this_folder", "this_chat", "on_github"): (1, 1), ("not_saved", "not_saved_by_hand"): (0, 1),
-            ("offer_on_their_computer", "offer_in_a_chat"): (0, 1)}
+            ("offer_on_their_computer", "offer_in_a_chat"): (0, 1), ("new_pages", "new_page"): (0, 1)}
     facts = sorted(setup.FACTS)
     for values in itertools.product(*(setup.FACTS[name] for name in facts)):
         state = dict(zip(facts, values))
@@ -754,12 +805,12 @@ def looking_round(world: World, setup) -> None:
     heard(f"{shape}, with a record of their own there", harbor, "hand-over", MEET.replace("Turnip", "Sam"), NAMES,
           "The records you already had here are kept.", f"{ONLY_HERE} {A_HOME}", NOW)
     heard(f"{shape}, for somebody called Sam", harbor, "home --later", LATER, TALK.replace("Sam", "Alex").replace("Turnip", "Sam"))
-    # In a folder that holds other things: what was placed there goes, and nothing else does.
+    # In a folder that holds other things, and they want a new one: what was placed there goes, and nothing else does.
     round_ = Path.home() / "papers"
     round_.mkdir()
     (round_ / "notes.txt").write_text("Something of their own.\n", encoding="utf-8")
     run(SCRIPT, round_, "try")
-    place = set_up(f"{shape} among other things", round_, "--own-computer", "--called", "Turnip")
+    place = set_up(f"{shape} among other things", round_, "--own-computer", "--called", "Turnip", "--new-folder")
     if place != Path.home() / "Centered" or [path.name for path in round_.iterdir()] != ["notes.txt"]:
         fault(f"{shape} among other things: it did not go in a folder of its own, or something was left behind: {place}")
     heard(f"{shape} among other things", place, "hand-over", MEET, NAMES, f"{IN_A_NEW_ONE} {A_HOME}", NOW)
@@ -882,13 +933,18 @@ def places(world: World, setup) -> None:
     # A place that is not for this gives way to a new folder, without a question, and start goes nowhere else.
     synced = Path.home() / "Documents" / "harbor"
     synced.mkdir(parents=True)
-    other = Path.home() / "papers"
-    other.mkdir()
-    (other / "notes.txt").write_text("Something of their own.\n", encoding="utf-8")
+    other, older, inside = Path.home() / "Documents", Path.home() / "a-project", Path.home() / "a-project" / "papers"
+    inside.mkdir(parents=True)
+    for folder in (other, inside):
+        (folder / "notes.txt").write_text("Something of their own.\n", encoding="utf-8")
+    git(older, "init", "-q", "-b", "main")
+    git(older, "add", "-A")
+    git(older, "-c", "user.name=turnip", "-c", "user.email=turnip@example.org", "commit", "-q", "-m", "theirs")
     copy = Path.home() / "a-copy"
     (copy / "skills").mkdir(parents=True)
     (copy / "skills" / "catalog.json").write_text("{}\n", encoding="utf-8")
-    for shape, folder in (("an empty folder in Documents", synced), ("a folder of other things", other),
+    for shape, folder in (("an empty folder in Documents", synced), ("one that holds all sorts", other),
+                          ("a repository with a history that is kept nowhere else", older), ("a part of one", inside),
                           ("a public repository", world.folder_of("open-to-all", "public")),
                           ("a copy of Centered", copy), ("a fork of it", world.folder_of("a-fork", "fork"))):
         heard(shape, folder, ["ask", *whole, "--attested"], step="ready", start=start)
@@ -1173,6 +1229,375 @@ def as_ever(world: World) -> None:
         fault("from a folder deep inside the instance, the instance is not found")
 
 
+# What was settled on for somebody with notes of their own, by the page that holds it.
+AMONG_NOTES = {
+    "skills/centered-setup/assets/interview.json": (
+        "These stay only on this computer: {names}.", "This stays only on this computer: {names}.",
+        "These stay only on this computer, for as long as they're called that: {names}.",
+        "This stays only on this computer, for as long as it's called that: {names}.",
+        "This is only in this chat, and goes when it does: {names}.",
+        "The new page in it, {page}, is from me."),
+    "skills/centered-setup/references/a-repository-of-their-own.md": (
+        "What you change in the notes in that folder comes along whenever we talk. Your older folder \"My notes\" stays as "
+        "it is.", "What you keep only on your other computer, like your journal, is still only there.",
+        "Your journal is here as it was when it last went along. What you write in it stays on the computer you write it on."),
+    "skills/centered-setup/assets/top-README.md": (
+        "Once your records have their home, it is saved there with them, just as it is, except what you ask me to keep only "
+        "here and a few things such as very large files.",),
+    "skills/plain-text-records/references/keeping-in-step.md": (
+        "Your letters can go to GitHub with the rest, and so can what you add later. Shall your \"Journal\" stay only on this "
+        "computer?",
+        "Your letters can go to GitHub with the rest, and so can what you add later. Only you can open them there. Is that "
+        "all right, or should one stay here?",
+        "21 of your notes are gone from this folder, or empty. I still have them. Shall I put them back?",
+        "35 of your notes are back. If one is still missing, tell me, and I'll look further back.",
+        "Your journal was only ever on this computer, so I have no copy of it.",
+        "Then they go from your other computers too, and I can bring them back whenever you like.",
+        "Your folder \"Journal\" stays only on this computer, for as long as it's called that.",
+        "Your page \"Journal\" stays only on this computer, for as long as it's called that.",
+        "From now on, what you write in your journal stays on the computer you write it on. What it says today is on GitHub "
+        "already.", "Your journal isn't in this folder. It stays on the computer it's on.",
+        "This is only in this chat, and goes when it does: \"film.mp4\".",
+        "Your page from today is called \"01-05 (here)\" now, since one of that name came from your other computer.",
+        "Your page \"Journal\" is called \"Journal (here)\" now, since a folder of that name came from your other computer."),
+    "docs/leaving.md": (
+        "If your own notes are in that folder, delete only `.centered` and `AGENTS.md` in it. The rest is yours, just as you "
+        "have it",),
+}
+
+
+def among_their_notes(world: World, setup) -> None:
+    """A folder of somebody's notes, in which git was begun once: from a yes to its home on GitHub, on a second computer,
+    and when most of them are gone."""
+    for name, settled in AMONG_NOTES.items():
+        on_it = " ".join(re.sub(r"(?m)^ *>", "", (TOP / name).read_text(encoding="utf-8")).split())
+        for words in settled:
+            if words not in on_it:
+                fault(f"{name}: it does not hold what was settled on for somebody with notes of their own: {words}")
+
+    shape, notes, two, keeping = "a folder of their notes", world.computer(signed_in=True), world.base / "a-second-computer", setup.keeping()
+    os.rename(world.hub / "made_up", world.hub / "before") if (world.hub / "made_up").is_dir() else None
+    kept, whole = world.hub / "made_up" / "Centered.git", ["--own-computer", "--fresh", "--accepted", "--called", "Turnip"]
+
+    def write(folder: Path, name: str, text: str) -> None:
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(text, encoding="utf-8")
+
+    def holds_now(folder: Path, name: str) -> str:
+        return (folder / name).read_text(encoding="utf-8") if (folder / name).is_file() else ""
+
+    def sent(folder: Path, *words: str) -> dict:
+        """What the script prints that keeps it in step, without what it prints every day."""
+        said = run(SYNC, folder / C, "push", *words)[1]
+        return {key: value for key, value in said.items() if key not in ("branch", "pushed", "pulled", "merged")}
+
+    def there() -> dict[str, str]:
+        """What of theirs is in the repository on GitHub, by its name."""
+        listed = subprocess.run(["git", "ls-tree", "-r", "-z", "main"], cwd=kept, capture_output=True).stdout
+        found = {name: git(kept, "cat-file", "blob", about.split(" ")[2]) for about, _, name in (
+            entry.partition("\t") for entry in listed.decode("utf-8").split("\0") if entry)}
+        return {name: held for name, held in found.items() if not name.startswith(f"{C}/")
+                and name not in ("AGENTS.md", "README.md", ".gitignore", ".gitattributes")}
+
+    diary, log, song, day = "Journal [mine]", "Health/Meds.md", "Songs/Home.md", "Days/One.md"
+    beds = {f"Garden/Bed {at}.md": f"Bed {at}.\n\nNothing yet.\n" for at in range(20)}
+    for name, text in {**beds, f"{diary}/2026.md": "Mine alone.\n", f"Old {diary}/1.md": "Mine alone.\n",
+                       "House/Caf\u00e9.txt": "The good one.\r\n",
+                       "House/Wifi password.md": "For nobody.\n", ".obsidian/app.json": "{}\n", log: "# Meds\n",
+                       song: "The kettle sings\nhey, the long way home\n", "Ideas/One.md": "Ideas.\n",
+                       day: "---\ndate: 2027-01-05\ntags:\n  - daily\n---\nGrey.\n"}.items():
+        write(notes, name, text)
+    git(notes, "init", "-q")
+    git(notes, "add", "-A")  # begun once, and never finished
+    with open(notes / "Film.mp4", "wb") as film:
+        film.truncate(50_000_000)
+    mine = holds(notes)
+    step = heard(shape, notes, ["ask", *whole], *THEIR_NOTES, step="place", place="theirs")
+    leads_to(shape, step, "--here", "--new-folder", "--unclear")
+    step = heard(shape, notes, ["ask", *whole, "--unclear"], *THEIR_NOTES_AGAIN)
+    if step["replies"][-1].get("add") != "--new-folder" or run(SCRIPT, notes, "start", *whole)[0] != 2 or (notes / C).exists():
+        fault(f"{shape}: start goes ahead before they said so, or the second wording does not end with a new folder")
+    heard(f"{shape}, which is not on their own computer", notes, ["ask", *whole[1:]], step="ready",
+          start="--accepted --fresh --new-folder --called Turnip")
+    set_up(shape, notes, *whole, "--here")
+    if any(holds(notes).get(name) != held for name, held in mine.items()) or git(notes, "log", "--format=%h", "--", "Garden", diary):
+        fault(f"{shape}: something of theirs is not as it was, or was saved before they had heard where it goes")
+    heard(shape, notes, "hand-over", MEET, NAMES, f"{ONLY_HERE} {TWO_PAGES} {A_HOME}", NOW)
+    # After their yes a diary is asked about by its name, and "ok" has it stay. With none there any more that is called so,
+    # they are asked whether all of it may go, and "ok" has it go. Another diary, beside the first, stays with that one.
+    # However they got to this step, that comes first.
+    for words in ("--yes", "--name 'My Lantern'", "--at made_up/Centered --attested"):
+        step = heard(shape, notes, f"home {words}", NOTES_GO, f"Shall your \"{diary}\" stay only on this computer?", part="notes", diary=[diary])
+        leads_to(shape, step, f"Run home --own-computer {words} --told", "--stays", "home --own-computer --later")
+    if sent(notes, "--stays", diary) != {"stays": [f"../{diary}/"], "remote": False}:
+        fault(f"{shape}: what they say is to stay only here is not taken up")
+    step = heard(shape, notes, "home --yes", *ALL_OF_IT, part="notes", diary=None)
+    leads_to(shape, step, "Run home --own-computer --yes --told", "--stays", "home --own-computer --later")
+    heard(shape, notes, "home --later", LATER, TALK, part="later")
+    for turn in range(2):  # what they answered holds as long as they go on, and after a not now they are asked again
+        heard(f"{shape}, after a not now", notes, "home --yes", *ALL_OF_IT, part="notes")
+        heard(shape, notes, "home --yes --told", f"Great! {MAKING_IT}", ITS_NAME, part="name")
+        heard(shape, notes, "home --yes", f"Great! {MAKING_IT}", ITS_NAME, part="name")
+        run(SCRIPT, notes, "home", "--later") if not turn else None
+    if kept.exists():
+        fault(f"{shape}: something is on GitHub before they have said what it is called")
+    stays = (f"These stay only on this computer, for as long as they're called that: \"Film.mp4\", \"Wifi password.md\", \"Old {diary}\" "
+             f"and \"{diary}\".")
+    heard(shape, notes, "home --name Centered", f"{ITS_HOME} {stays}", ANYWHERE, part="done")
+    if {*there()} != {*beds, "House/Caf\u00e9.txt", log, song, "Ideas/One.md", day}:
+        fault(f"{shape}: something of theirs is not in its home, or what was to stay here is: {sorted(there())}")
+    if {**(said := sent(notes)), "other_branch": "main"} != {"other_branch": "main"}:  # git began there on a branch of its own
+        fault(f"{shape}: what stays only here is named more than once, or there is more to say: {said}")
+
+    # On a second computer every byte is the same. Both write in one note, some of it in the same words, one adds a value
+    # at its top and the other a tag. And one throws a note away, and makes one page of a folder that the other writes in.
+    (world.base / "the-app-signs-in").touch()
+    git(world.base, "clone", "-q", str(kept), str(two))
+    git(two, "remote", "set-url", "origin", "https://github.com/made_up/Centered.git")
+    sent(two)
+    if not {*holds(notes).items()} >= {(name, held) for name, held in holds(two).items() if not name.startswith(C)}:
+        fault(f"{shape}: on a second computer one of them is not as it was")
+    entries = {notes: {log: "\n## Tuesday\n- morning ones\n- a headache\n", song: "\nThe bus is late\nhey, the long way home\n"},
+               two: {log: "\n## Wednesday\n- morning ones\n- slept\n", song: "\nThe rain is soft\nhey, the long way home\n"}}
+    for folder, wrote in entries.items():
+        for name, text in wrote.items():
+            write(folder, name, holds_now(folder, name) + text)
+    write(notes, "Garden/Bed 1.md", "Bed 1.\n\nPeas.\n")
+    write(two, "Garden/Bed 1.md", "Bed 1.\n\nBeans.\n")
+    write(notes, "Garden/Bed 2.md", "Bed 2.\n\nNothing yet.\nOr leeks.\n")
+    (two / "Garden" / "Bed 2.md").unlink()
+    shutil.rmtree(two / "Ideas")
+    write(two, "Ideas", "One page now.\n")
+    write(notes, "Ideas/One.md", "Ideas.\nAnd more.\n")
+    write(notes, day, holds_now(notes, day).replace("  - daily\n", "  - daily\npain: 3\n"))
+    write(two, day, holds_now(two, day).replace("  - daily\n", "  - daily\n  - migraine\n"))
+    said = [sent(notes), sent(two), sent(notes)]
+    for folder in (notes, two):
+        if holds_now(folder, "Garden/Bed 1.md") != "Bed 1.\n\nPeas.\nBeans.\n" \
+                or "leeks" not in holds_now(folder, "Garden/Bed 2.md") \
+                or (holds_now(folder, "Ideas~"), holds_now(folder, "Ideas/One.md")) != ("One page now.\n", "Ideas.\nAnd more.\n") \
+                or holds_now(folder, day) != "---\ndate: 2027-01-05\ntags:\n  - daily\n  - migraine\npain: 3\n---\nGrey.\n" \
+                or any(text not in holds_now(folder, name) for wrote in entries.values() for name, text in wrote.items()):
+            fault(f"{shape}: what was written in a note on one of two computers is not in it in {folder.name}")
+    if any(each.keys() - {"other_branch", "kept_renamed"} for each in said) or said[1].get("kept_renamed") != ["../Ideas~"]:
+        fault(f"{shape}: there is something to say of a note that two computers wrote in: {said}")
+
+    # They sort on both: one puts the only page of a folder at the top, and the other puts one from the top in that folder.
+    # One is moved on the first and written in on the second. Each goes by its path alone, whichever of the two sends first.
+    for turn, (one, other) in enumerate(((notes, two), (two, notes))):
+        box, dee, bread, oven = f"Inbox {turn}", f"Call Dee {turn}.md", f"Bread {turn}.md", f"Oven {turn}.md"
+        for name in (f"{box}/{dee}", bread, oven):
+            write(notes, name, f"{name}.\n")
+        sent(notes), sent(two)
+        os.rename(notes / box / dee, notes / dee)
+        os.rename(two / bread, two / box / bread)
+        os.rename(notes / oven, notes / "Garden" / oven)
+        write(two, oven, f"{oven}.\nFrom the other one.\n")
+        sent(one), sent(other), sent(one)
+        sorted_out = {dee: f"{box}/{dee}.\n", f"{box}/{bread}": f"{bread}.\n", f"Garden/{oven}": f"{oven}.\n",
+                      oven: f"{oven}.\nFrom the other one.\n", f"{box}/{dee}": "", bread: ""}
+        if any(holds_now(folder, name) != text for folder in (notes, two) for name, text in sorted_out.items()):
+            fault(f"{shape}, sorted on two computers, where {one.name} sends first: a page is lost, or not where it was put")
+
+    # What they say at one computer counts at the other, before anything new there is saved, also of what is only there, and
+    # whatever an editor has staged. So it does where the list of it was thrown away or emptied, here or on the website, even
+    # before the other had heard of it, for something new that has all its words, and for the copy that an editor keeps beside
+    # a page. What the other had sent for a note that stays here is in that note too. And one that is thrown away on the
+    # website is in both folders still.
+    bed = "Garden/Bed 3.md"
+    write(notes, "Poem.md", "A poem.\n")
+    sent(notes)
+    write(two, bed, "Bed 3.\n\nNothing yet.\nFrom the other one.\n")
+    sent(two)
+    write(notes, bed, "Bed 3.\n\nNothing yet.\nOnly for me.\n")
+    if sent(notes, "--stays", bed, "--stays", "Poem.md").get("sent_before") != [f"../{bed}", "../Poem.md"]:
+        fault(f"{shape}: it is not said that some of what stays here from now on was sent before")
+    if any(line not in holds_now(notes, bed) for line in ("From the other one.", "Only for me.")):
+        fault(f"{shape}: a note that stays here does not hold what came for it, and would take its place later")
+    if sent(notes, "--stays", "Letters.md").get("not_there") != ["Letters.md"]:
+        fault(f"{shape}: it is not said that nothing here has the name of what is to stay")
+    sent(notes)
+    for name in (bed, "Poem.md", "Letters.md"):
+        write(two, name, "Only for me.\n")
+    git(two, "add", "-A")
+    sent(two)
+    git(world.base, "clone", "-q", str(kept), "the-website")
+
+    def on_the_website(_: Path) -> None:
+        sent(notes, "--stays", "Plans.md")  # which the other computer has not heard of yet
+        write(two, "Plans.md", "Only for me.\n")
+        for words in (["pull", "-q"], ["rm", "-q", "--", ".gitignore", bed], ["commit", "-q", "-m", "Tidied up"], ["push", "-q"]):
+            git(world.base / "the-website", "-c", "user.name=Rowan", "-c", "user.email=rowan@example.org", *words)
+        sent(two)
+
+    for turn, lost in enumerate((Path.unlink, lambda page: page.write_bytes(b""), on_the_website)):
+        lost(two / ".gitignore")
+        write(two, f"{diary} {2027 + turn}/1.md", "Only for me.\n")
+        write(two, f"More/{turn}/Bed 3.md~", "Only for me.\n")
+        if turn == 1:  # they name one thing more just then
+            sent(two, "--stays", "Poems.md")
+        said = sent(two).get("only_here")
+        if any("Only for me." in held for held in there().values()) or "/Letters.md" not in holds_now(two, ".gitignore") \
+                or said != [f"../{diary} {2027 + turn}", f"../More/{turn}/Bed 3.md~"]:
+            fault(f"{shape}: what was to stay only where it is written went along from the other computer: {said}")
+    sent(notes)
+    beds.pop(bed)
+    if bed in there() or any("Only for me." not in holds_now(folder, bed) for folder in (notes, two)):
+        fault(f"{shape}: a note that stays only where it is went from a folder when it was thrown away on the website")
+
+    # Another run has git's lock just now, and has written what comes: this one takes none of it away. And where a run was
+    # ended as git wrote what comes, half of a page is not taken for what they wrote: a later one takes it back.
+    new = "New.\n" * 9
+    write(two, "New.md", new)
+    sent(two)
+    git(notes, "fetch", "-q", "origin")
+    as_ever, lock = keeping.git, notes / ".git" / "index.lock"
+
+    def beside_another(copy: Path, *words: str, **more):
+        if "--ff-only" in words:
+            lock.touch()
+            write(notes, "New.md", new)
+        return as_ever(copy, *words, **more)
+
+    def ended(copy: Path, *words: str, **more):
+        if "--ff-only" in words:
+            write(notes, "New.md", "New.\nNe")
+            raise KeyboardInterrupt
+        return as_ever(copy, *words, **more)
+
+    for instead, left in ((beside_another, new), (ended, "New.\nNe")):
+        keeping.git = instead
+        try:
+            keeping.move_up(notes / C, "origin/main")
+        except (keeping.GitFailed, KeyboardInterrupt):
+            pass
+        keeping.git = as_ever
+        if holds_now(notes, "New.md") != left:
+            fault(f"{shape}: a run that finds another at work takes away what that one brought")
+        if instead is beside_another:
+            (notes / "New.md").unlink(missing_ok=True)
+        lock.unlink(missing_ok=True)
+    sent(notes)
+    if "New.md" not in there() or there()["New.md"] != new.strip():
+        fault(f"{shape}: half of a page that came is saved as theirs, just after the run was ended that brought it")
+    for note in (notes / ".git").glob(keeping.WRITING):  # ten minutes later, and more
+        os.utime(note, (0, 0))
+    sent(notes), sent(two)
+    if holds_now(notes, "New.md") != new or holds_now(two, "New.md") != new:
+        fault(f"{shape}: where a run was ended as git wrote what came, half of a page is what is left of it")
+
+    # More than a fifth of them are gone here: no other place loses one, until they have said so. The question stays open
+    # while only some are back, and where others come in new. And what had stayed only here is named.
+    here = len([*(notes / "Garden").iterdir()])
+    for words, many in (("--put-back", 12), ("--let-go", 17)):
+        for name in [*[*beds][2:2 + many], "House/Wifi password.md"]:
+            (notes / name).unlink(missing_ok=True)
+        write(notes, "Inbox.md", f"Before {words}.\n")
+        said, held = sent(notes), there()
+        if said.get("gone") != many or not {*beds} <= {*held} or held.get("Inbox.md") != f"Before {words}.":
+            fault(f"{shape}, with many of them gone: nobody is asked, or other places lose them too: {said}")
+        if words == "--put-back":
+            for at in range(20):
+                write(notes, f"Photos/{at}.txt", f"{at}.\n")
+            git(notes, "checkout-index", "--", *[*beds][6:2 + many])
+            again = sent(notes)
+            if again.get("gone") != 4 or not {*beds} <= {*there()}:
+                fault(f"{shape}, with some of them back: the rest goes from other places without an answer: {again}")
+        write(notes, "Poem.md", "Only for me.\n")
+        git(notes, "add", "-A")  # an editor does, with all that is gone, and with what was to stay
+        said = sent(notes, words)
+        if "Only for me." in there().get("Poem.md", ""):
+            fault(f"{shape}, with many of them gone: {words} sends what was to stay, since an editor has staged it")
+        if words == "--put-back" and (said.get("put_back"), said.get("not_put_back")) != (4, ["../House/Wifi password.md"]):
+            fault(f"{shape}, with many of them gone: it is not said how many are back, or what was only here: {said}")
+        if len({*beds} & {*there()}) != (len(beds) if words == "--put-back" else len(beds) - many) \
+                or len([*(notes / "Garden").iterdir()]) != (here if words == "--put-back" else here - many):
+            fault(f"{shape}, with many of them gone: {words} does not do what it is for")
+
+    # A great many go in rounds, the smallest first. It is there once all of them are.
+    keeping.AT_ONCE, waits = 1000, []
+    for at, size in enumerate((700, 600, 500)):
+        write(notes, f"Long {at}.md", "x" * size)
+    for _ in range(3):
+        wait = keeping.save_beside(notes / C, []).get("still_to_go", 0)
+        git(notes, "push", "-q", "origin", "HEAD:main")
+        waits.append((wait, setup.still_missing(notes / C, {**setup.look(notes / C, here_only=True), "kind": "private"})))
+    if waits != [(2, "sent"), (1, "sent"), (0, None)]:
+        fault(f"{shape}: they do not go in rounds, or it is said to be there before all of it is: {waits}")
+
+    # Somebody who began with nothing beside, or was set up before this, is asked first: until then nothing is saved, but
+    # for the page that says what is to stay, since that counts on their other computers too.
+    listed = json.loads((notes / C / "manifest.json").read_text(encoding="utf-8"))
+    listed.pop("saved_along")
+    write(notes, f"{C}/manifest.json", json.dumps(listed, indent=2) + "\n")
+    git(notes, "commit", "-q", "--no-verify", "-m", "not told yet", "--", C)
+    write(notes, "Later.md", "Later.\n")
+    write(notes, "Mein Tagebuch/1.md", "Only for me.\n")
+    asks = sent(notes)
+    said, before = sent(notes, *(word for name in asks.get("diary", []) for word in ("--stays", name))), {*there()}
+    wrong, still, after = sent(notes, "--told", "--stays", "Latter.md"), {*there()}, sent(notes, "--told")
+    if (asks.get("tell_first"), asks.get("diary")) != (["../Later.md", "../Mein Tagebuch"], ["../Mein Tagebuch"]) \
+            or (said.get("stays"), said.get("tell_first")) != (["../Mein Tagebuch/"], ["../Later.md"]) \
+            or wrong.get("not_there") != ["Latter.md"] or "tell_first" in after or "Later.md" in {*before, *still} \
+            or "Later.md" not in there() or "Mein Tagebuch/1.md" in there():
+        fault(f"{shape}: what is theirs is saved before they have said what should stay, or not after it, or a diary is not "
+              f"named: {asks} {said} {wrong} {after}")
+    if "/Mein Tagebuch" not in git(kept, "show", "main:.gitignore"):
+        fault(f"{shape}: what they said is to stay does not get to their other computers before they were asked")
+
+    # One note has a name that the second computer cannot hold, as Windows cannot hold this one. It is missing there, and
+    # nobody threw it away, so no other place loses it, whatever git has staged. Git may have given up there before it
+    # wrote the one beside it, so that one goes only once they say so. Where the name can be held, a note that is gone is gone.
+    odd = "Odd/What now?.md"
+    for name in (odd, "Odd/Plain.md"):
+        write(notes, name, f"{name}.\n")
+    sent(notes), sent(two)
+    (two / odd).unlink()
+    (two / "Odd" / "Plain.md").unlink()
+
+    def as_on_windows(name, *more, **and_more):
+        if "?" in str(name):
+            raise OSError(22, "Invalid argument")
+        return open(name, *more, **and_more)
+
+    for turn, (let_go, wanted) in enumerate(((False, {"gone": 1}), (True, {}), (False, {}))):
+        write(two, "Later.md", f"Later, {turn}.\n")
+        keeping.open = as_on_windows if turn < 2 else open
+        said = keeping.save_beside(two / C, [], let_go)
+        git(two, "push", "-q", "origin", "HEAD:main")
+        git(two, "rm", "-q", "--cached", "--ignore-unmatch", "--", odd)  # as an app that stages by itself may
+        if (odd in there()) != (turn < 2) or there().get("Later.md") != f"Later, {turn}." or ("Odd/Plain.md" in there()) != (turn < 1) or said != wanted:
+            fault(f"{shape}: a note that a computer cannot hold by its name counts as thrown away there, or the one beside it "
+                  f"goes unasked: {said}")
+    del keeping.open
+    if keeping.NOT_ON_WINDOWS.search("Caf\u00e9 (here), 5 & 6.md") or not all(map(
+            keeping.NOT_ON_WINDOWS.search, ("What now?.md", "Dee: plans.md", "Ends here.", "con.md", "AUX"))):
+        fault("the names that Windows does not take are not told from others")
+
+    # A README that GitHub began is no reason to touch theirs, and what is in a repository that holds other things stays apart.
+    shape, notes = "their notes, and a repository that they made", world.computer(signed_in=True)
+    write(notes, "README.md", "My own.\n")
+    write(notes, "Garden/Peas.md", "Peas.\n")
+    set_up(shape, notes, *whole, "--here")
+    heard(shape, notes, "hand-over", MEET, NAMES, f"{ONLY_HERE} The new page in it, AGENTS, is from me. {A_HOME}", NOW)
+    world.holding("Old-things", {"README.md": "Old.\n", "Garden/Peas.md": "Old peas.\n"})
+    step = heard(shape, notes, "home --at made_up/Old-things --told", "\"Old-things\" holds other things already. So that nothing is "
+                 "mixed up, what we have here gets a home of its own.", code=4, missing="apart")
+    place = world.holding("Just-begun", {"README.md": "# Just-begun\n"})
+    heard(shape, notes, "home --at made_up/Just-begun", *called("Just Begun", ITS_HOME.replace("Centered", "Just Begun"), ANYWHERE), TALK, part="done")
+    if (holds_now(notes, "README.md"), git(place, "show", "main:README.md"), holds_now(notes, "Garden/Peas.md")) != (
+            "My own.\n", "My own.", "Peas.\n") or any((notes / C).glob("set-aside/*")) or not git(place, "ls-tree", "main", "Garden/Peas.md"):
+        fault(f"{shape}: theirs does not stand, or not all of it is there")
+
+    # A service keeps the folder in step already: they hear so, and it begins in a new one.
+    cloud = Path.home() / "Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes"
+    write(cloud, "Peas.md", "Peas.\n")
+    new = set_up("a folder in iCloud", cloud, *whole)
+    heard("a folder in iCloud", new, "hand-over", MEET, NAMES, f"iCloud looks after this folder already. {IN_A_NEW_ONE} {A_HOME}", NOW)
+    if [*cloud.iterdir()] != [cloud / "Peas.md"] or run(SCRIPT, cloud, "start", *whole, "--here")[0] != 4:
+        fault("a folder in iCloud: something was written there")
+
+
 def older_words(folder: Path) -> None:
     """A set-up instance whose settings page calls it a copy, as earlier
     versions did, with a line of the person's own between two answers."""
@@ -1408,7 +1833,7 @@ def main() -> int:
             try:
                 for walk in (from_start_to_end, found_again, looking_together, not_now, in_a_chat, as_ever):
                     walk(world)
-                for walk in (looking_round, places, in_the_way):
+                for walk in (looking_round, places, in_the_way, among_their_notes):
                     walk(world, setup)
                 world.computer()
                 used = beside(base, "used")

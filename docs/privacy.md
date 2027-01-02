@@ -109,8 +109,9 @@ writing; and anything you sent or published.
   in a sentence; "stop checking by yourself" ends it. Either way your
   assistant reads and writes your instance to do what you ask and to
   keep it in order. What you say to it, and what it reads from your instance,
-  is handled by the company that provides it, under that company's
-  terms and privacy policy, not ours. If you use Claude, that is
+  and from your other things beside it, is handled by the company that
+  provides it, under that company's terms and privacy policy, not ours. If
+  you use Claude, that is
   [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
   Read the one that applies to you.
 - **Whoever hosts your repository.** GitHub keeps it under its own
@@ -159,8 +160,9 @@ now and then it can get something wrong.
    or in plain sight, and for what you change there yourself, such as a
    piece you are writing. A repository is sent as one thing, so anything
    else of yours that you have saved in it goes there with your instance.
-   4C² Centered saves none of that unless you say so. Where you keep your
-   instance somewhere else, as
+   4C² Centered saves such things by itself, except what you ask it to
+   leave out and a few things such as very large files. Where you keep
+   your instance somewhere else, as
    [the terms](at-your-own-risk.md#where-your-instance-is-kept)
    describe, all of this goes there instead. When you say yes to a home on
    GitHub, your assistant first looks whether your app lets anything be sent

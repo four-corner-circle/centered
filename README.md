@@ -90,8 +90,8 @@ call a skill by its name go in two hidden folders beside it, where apps
 look for them. Some of it can be seen: a welcome page for you and a page
 for your assistant, where you had none of your own, and what you will
 want to open yourself, such as your writing. Anything else you keep in
-that repository is your own, and 4C² Centered leaves it alone, but for
-lines it adds to a `.gitignore` there.
+that repository is your own: 4C² Centered saves it along, just as it is,
+and adds at most a few lines for git, in two small hidden pages there.
 
 Where your app runs the plugin's hooks, small programs that start by
 themselves, one of them holds your assistant back from a few things
@@ -111,8 +111,8 @@ it is there. Anywhere else, such as a drive or a server of your own,
 or another host, is not something we take into account as 4C² Centered
 changes, so it may stop working at any point. Keep the repository out
 of any folder that iCloud Drive, Dropbox, OneDrive or Google Drive keeps
-in step, since such a service can break it. Setup stays out of the usual
-ones, and cannot know them all.
+in step: such a service can break the repository. Setup knows these and a
+few more by their names, and may miss one.
 [Where the records are kept](docs/personal-instance.md#where-the-records-are-kept)
 says more.
 
@@ -160,8 +160,8 @@ takes a free GitHub account as well. You can begin without either.
    GitHub repository and keep it up to date, and your assistant can tell
    you how in yours.
 2. **Start a conversation with your assistant.** Anywhere will do. If
-   you want 4C² Centered in a private repository you have, start it
-   there.
+   you want 4C² Centered beside notes that you have, in a folder on your
+   computer or in a private repository, start it there.
 3. **Say "Set me up."**
 
 If you set 4C² Centered up earlier from a clone of this repository,
@@ -206,6 +206,17 @@ appointments, belongs somewhere else as well.
 place:** in that one chat, in an app whose chats each have a machine of
 their own, or in one folder on your own computer, which your assistant
 names. So come back there each time.
+
+If you began in a folder of your own with your notes in it, such as a
+vault, your assistant asks whether to keep what you tell it there, beside
+them, and to look after all of it for you. On a yes, your notes stay just
+as they are. Before they get their home on GitHub with the rest, you are
+asked whether one of them should stay only on your computer. From then on,
+what you change in them, with any app, is saved along whenever you talk
+with your assistant, and at its daily checkup. On a no, it begins in a new
+folder. So it does, without asking, where a service such as iCloud or
+Dropbox looks after the folder already, or where the folder has a git
+history of its own that is kept nowhere else.
 
 If you began in a private repository of your own, it is used, and, where
 it holds other things, only if you say so. A public one is never used.
@@ -318,10 +329,16 @@ out.
   up" there too. If your records are not on GitHub yet, go back to the
   chat or the folder you began in.
 - **Keep other things beside it.** Notes, a journal, anything you like
-  can live in the same repository. 4C² Centered leaves them as they are,
-  and saves them when you say so. Where one that is changed and not
-  saved yet holds up what you changed in another place, your assistant
-  says so and offers to save it.
+  can live in the same repository. Your assistant asks first whether one
+  of them should stay only where it is. From your answer on, what you
+  change in them, with any app, is saved along whenever you talk with it,
+  just as it is, and reaches your other places. A few things stay only
+  where you have them, such as a file of 50 MB or a page called Passwords,
+  and your assistant names each of those once. "Not my journal" is enough to keep something else
+  there as well, for as long as it has that name, and "send it along" for
+  a page that only its name held back. A name that Windows does not take,
+  one with a question mark for example, can keep a computer with Windows
+  from getting anything.
 - **Open what you write with any app.** Your records are in
   4C² Centered's hidden folder, out of your way. What you write is in
   plain sight beside it, in a folder named `Writing`: one plain file for

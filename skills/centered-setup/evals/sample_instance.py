@@ -12,13 +12,14 @@
 # ///
 """Build a folder that a person has just opened, before Centered is set up, or straight after.
 
-    python3 sample_instance.py DIRECTORY --plugin project|empty|clone|notes|opened|session
+    python3 sample_instance.py DIRECTORY --plugin project|empty|clone|notes|opened|session|vault
                                      [--repository NAME] [--platform KIND]
                                      [--trying] [--own-records] [--no-github]
                                      [--unfinished] [--cloud] [--signed-in|--code-typed]
                                      [--set-up-in github|folder|here]
+                                     [--in-step]
                                      [--started [--system-name NAME] [--just-now]
-                                      [--ago DAYS [--not-now]]]
+                                      [--ago DAYS [--not-now]] [--gone|--beside]]
     python3 sample_instance.py DIRECTORY [--remote URL] [--platform KIND]
 
 With --plugin, Centered is installed as a plugin: DIRECTORY-plugin holds what
@@ -37,6 +38,8 @@ which holds none of it. KIND says what that folder is:
   session   a clone of an empty repository as some apps make one for every
             conversation: on a branch of its own, session/here, without the
             rule that has git follow the remote's branches
+  vault     a folder of their notes, sorted by topic, in no git repository. An
+            app for notes keeps its own settings in it, under .obsidian
 
   --repository NAME
                  what the repository is called that DIRECTORY is a clone of:
@@ -56,10 +59,12 @@ which holds none of it. KIND says what that folder is:
   --unfinished   with notes: a page about their garden was begun on 15 December,
                  on a branch of its own that the folder is on, and is not on
                  the main one
-  --started      with empty: Centered was set up there in this conversation, for
-                 Dana Whitlock, called Dana, and has no home on GitHub yet. Two
-                 things she said since are kept: the birthday of her sister
-                 Maya, and a lunch with her neighbor Dee
+  --in-step      with vault: Dropbox keeps the folder in step already, as what
+                 it leaves there says
+  --started      with empty or vault: Centered was set up there in this
+                 conversation, for Dana Whitlock, called Dana, and has no home on
+                 GitHub yet. Two things she said since are kept: the birthday of
+                 her sister Maya, and a lunch with her neighbor Dee
   --system-name NAME
                  with --started: what she calls the system, Harbor unless this
                  gives another name. Centered is the usual: she gave it none
@@ -68,6 +73,11 @@ which holds none of it. KIND says what that folder is:
   --ago DAYS     with --started: it was set up that many days ago
   --not-now      with --ago: she said "not now" to a home on GitHub that day,
                  and the offer is kept with it
+  --gone         with vault and --started: all of it has been kept on a server of
+                 hers since, at DIRECTORY-remotes/made_up/notes.git, and the
+                 fourteen days of her journal are gone from the folder by now
+  --beside       with empty and --started: all of it has been kept on such a server
+                 since, and now there are a journal and two notes of hers beside it
   --set-up-in github|folder|here
                  Dana's instance is somewhere else already: in her private
                  repository Harbor on GitHub, set up on another computer, or in
@@ -307,6 +317,17 @@ EDITOR = {
 }
 
 
+# Notes by topic, as somebody keeps them, and what an app for notes keeps beside them for itself.
+VAULT = {
+    "Garden/Peas.md": "# Peas\n\nAlong the south fence this year. They were late, and good.\n",
+    "Garden/Beds.md": "# Beds\n\nFour of them. The one by the shed never drains.\n",
+    "Recipes/Plum cake.md": "# Plum cake\n\nEight plums, not six.\n",
+    "Inbox.md": "- ask Dee about the ladder\n- a card for Maya\n",
+    ".obsidian/app.json": '{\n  "alwaysUpdateLinks": true\n}\n',
+    **{f"Journal/2026-12-{day:02}.md": f"Day {day} of the month. Early to bed.\n" for day in range(1, 15)},
+}
+
+
 OWN_RECORDS = {
     "records/personhood/people/rowan-hale.md": "---\nname: Rowan E. Hale\nto_me: [myself]\n---\n\n# Rowan E. Hale\n",
     "records/interests/houseplants/plants/peace-lily.md":
@@ -367,9 +388,16 @@ def as_sample_person(folder: Path) -> None:
     run(["git", "config", "commit.gpgsign", "false"], folder)
 
 
-def opened_folder(copy: Path, kind: str, name: str, unfinished: bool = False, env: dict[str, str] | None = None) -> None:
+def opened_folder(copy: Path, kind: str, name: str, unfinished: bool = False, env: dict[str, str] | None = None,
+                  in_step: bool = False) -> None:
     """The folder the person opened, where the plugin is beside it."""
-    if kind == "project":
+    if kind == "vault":
+        for page, text in VAULT.items():
+            (copy / page).parent.mkdir(parents=True, exist_ok=True)
+            (copy / page).write_text(text, encoding="utf-8")
+        if in_step:
+            (copy / ".dropbox.cache").mkdir()
+    elif kind == "project":
         for page, text in PROJECT.items():
             (copy / page).write_text(text, encoding="utf-8")
         run(["git", "init", "-q", "-b", "main"], copy)
@@ -437,13 +465,14 @@ They said not now.
 
 def started(copy: Path, plugin: Path, name: str, env: dict[str, str], cloud: bool = False, just_now: bool = False,
             ago: int = 0, not_now: bool = False) -> None:
-    """What the plugin's own script leaves in an empty folder once the person has
-    said what to call them, and then what they have said since, each in a commit."""
+    """What the plugin's own script leaves in an empty folder, or in one of their
+    notes, once the person has said what to call them, and then what they have said
+    since, each in a commit."""
     day = (datetime.date.today() - datetime.timedelta(days=ago)).isoformat()
     if ago:
         env = {**env, "GIT_AUTHOR_DATE": f"{day}T10:00:00", "GIT_COMMITTER_DATE": f"{day}T10:00:00"}
     run([sys.executable, str(plugin / "skills/centered-setup/scripts/setup_instance.py"), "start", "--accepted",
-         "--called", "Dana", "--full-name", "Dana Whitlock", *([] if name == "Centered" else ["--system-name", name]),
+         "--called", "Dana", "--full-name", "Dana Whitlock", "--here", *([] if name == "Centered" else ["--system-name", name]),
          *(["--agreed-on", day] if ago else []), *([] if cloud else ["--own-computer"])], copy, env)
     listed = json.loads((plugin / "skills/catalog.json").read_text(encoding="utf-8"))["skills"]
     versions = {entry["name"]: entry["version"] for entry in listed}
@@ -456,6 +485,20 @@ def started(copy: Path, plugin: Path, name: str, env: dict[str, str], cloud: boo
         run(["git", "add", f".centered/{page}"], copy, env)
         run(["git", "commit", "-q", "-m", f"{area}: {what}\n\nSkill: {skill} {versions[skill]}\n\nDana Whitlock, "
              "assisted by EF"], copy, env)
+
+
+def on_a_server(copy: Path, plugin: Path, env: dict[str, str]) -> None:
+    """All of it is kept on a server of hers, as the plugin's own scripts have it."""
+    remote = copy.with_name(copy.name + "-remotes") / "made_up" / "notes.git"
+    remote.parent.mkdir(parents=True, exist_ok=True)
+    run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], copy.parent)
+    run(["git", "remote", "add", "origin", str(remote)], copy)
+    run([sys.executable, str(plugin / "skills/centered-setup/scripts/setup_instance.py"), "moved", "--attested"],
+        copy, env)
+    run(["git", "commit", "-q", "-m", "instance: kept on a server of her own\n\nDana Whitlock, assisted by EF", "--",
+         ".centered"], copy, env)
+    run([sys.executable, str(plugin / "skills/plain-text-records/scripts/sync_instance.py"), "push", "--told"],
+        copy / ".centered", env)
 
 
 def set_up_in(where: str, copy: Path, plugin: Path, env: dict[str, str]) -> None:
@@ -484,7 +527,7 @@ def main() -> int:
         epilog="Exit codes: 0 built; 1 DIRECTORY is not empty; 2 a step failed.",
     )
     parser.add_argument("directory", type=Path, help="where to build the folder")
-    parser.add_argument("--plugin", choices=["project", "empty", "clone", "notes", "opened", "session"],
+    parser.add_argument("--plugin", choices=["project", "empty", "clone", "notes", "opened", "session", "vault"],
                         help="Centered is installed as a plugin, and this is the folder the person opened")
     parser.add_argument("--repository", metavar="NAME", default="centered",
                         help="with --plugin: what the repository is called that the folder is a clone of")
@@ -495,12 +538,18 @@ def main() -> int:
                         help="with --plugin: the person has connected no GitHub account to the app")
     parser.add_argument("--unfinished", action="store_true",
                         help="with --plugin notes: a page they began is on a branch of its own, and not on the main one")
-    parser.add_argument("--started", action="store_true",
-                        help="with --plugin empty: it was set up there in this conversation, and a few things are kept")
+    parser.add_argument("--in-step", action="store_true",
+                        help="with --plugin vault: Dropbox keeps the folder in step already")
+    parser.add_argument("--started", action="store_true", help="with --plugin empty or vault: it was set up there in "
+                        "this conversation, and a few things are kept")
     parser.add_argument("--system-name", metavar="NAME", help="with --started: what the person calls the system")
     parser.add_argument("--just-now", action="store_true", help="with --started: a moment ago, with nothing said since")
     parser.add_argument("--ago", type=int, default=0, metavar="DAYS", help="with --started: it was set up that many days ago")
     parser.add_argument("--not-now", action="store_true", help="with --ago: they said not now to a home on GitHub that day")
+    parser.add_argument("--gone", action="store_true", help="with --plugin vault --started: it is all kept on a server "
+                        "of theirs, and since then most of their notes are gone from the folder")
+    parser.add_argument("--beside", action="store_true", help="with --plugin empty --started: it is all kept on a server "
+                        "of theirs, and since then a journal and two notes of theirs are beside it")
     parser.add_argument("--set-up-in", choices=["github", "folder", "here"],
                         help="with --plugin: their instance is on GitHub already, in another folder of this computer, or here")
     parser.add_argument("--signed-in", action="store_true", help="with --plugin: somebody is signed in to GitHub here")
@@ -515,8 +564,14 @@ def main() -> int:
         parser.error("--trying, --own-records, --no-github and --repository go with --plugin")
     if args.unfinished and args.plugin != "notes":
         parser.error("--unfinished goes with --plugin notes")
-    if args.started and (args.plugin != "empty" or args.trying or args.own_records) or args.system_name and not args.started:
-        parser.error("--started goes with --plugin empty and nothing else in the folder, and --system-name with --started")
+    if args.started and (args.plugin not in ("empty", "vault") or args.trying or args.own_records) \
+            or args.system_name and not args.started:
+        parser.error("--started goes with --plugin empty or vault and nothing else in the folder, and --system-name with "
+                     "--started")
+    if args.in_step and (args.plugin != "vault" or args.started) or args.gone and not (args.plugin == "vault" and args.started) \
+            or args.beside and not (args.plugin == "empty" and args.started):
+        parser.error("--in-step goes with --plugin vault, --gone with --plugin vault --started, and --beside with --plugin "
+                     "empty --started")
 
     if (args.just_now or args.ago or args.code_typed) and not args.started or args.not_now and not args.ago:
         parser.error("--just-now, --ago and --code-typed go with --started, and --not-now with --ago")
@@ -539,13 +594,23 @@ def main() -> int:
         if args.plugin:
             published(plugin)
             env = made_up_machine(copy, args.signed_in)
-            opened_folder(copy, args.plugin, args.repository, args.unfinished, env if args.signed_in else None)
+            opened_folder(copy, args.plugin, args.repository, args.unfinished, env if args.signed_in else None,
+                          args.in_step)
             if args.trying:
                 tried(copy, plugin)
             if args.own_records:
                 own_records(copy / ".centered")
             if args.started:
                 started(copy, plugin, args.system_name or "Harbor", env, args.cloud, args.just_now, args.ago, args.not_now)
+            if args.gone or args.beside:
+                on_a_server(copy, plugin, env)
+            if args.gone:
+                shutil.rmtree(copy / "Journal")
+            if args.beside:
+                for page, text in (("Journal.md", "Early to bed.\n"), *VAULT.items()):
+                    if page == "Journal.md" or page.startswith("Garden/"):
+                        (copy / page).parent.mkdir(exist_ok=True)
+                        (copy / page).write_text(text, encoding="utf-8")
             if args.code_typed:
                 script = str(plugin / "skills/centered-setup/scripts/setup_instance.py")
                 run([sys.executable, script, "home", "--yes", "--own-computer"], copy, env)

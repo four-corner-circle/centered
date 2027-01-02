@@ -3,7 +3,7 @@ name: plain-text-records
 description: How 4C² Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their 4C² Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "2.10.0"
+  version: "2.11.0"
   centered-type: core
 ---
 
@@ -368,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 2.10.0
+Skill: plain-text-records 2.11.0
 
 Rowan E. Hale, assisted by EF
 ```
@@ -396,9 +396,9 @@ Rowan E. Hale, assisted by EF
   their place. An older commit that lacks ours stays as it is: its skill
   is simply not known.
 - Stage only the files you changed, by path. `git add -A` sweeps in
-  whatever else happens to be lying around. Beside the instance, that is the
-  person's own: where something of theirs is staged already, leave it
-  out by naming your files in the commit, `git commit -m "..." -- PATHS`.
+  whatever else happens to be lying around. Beside the instance that is the
+  person's own, which the script saves along: name your files in the commit,
+  `git commit -m "..." -- PATHS`, and leave nothing of your making there.
   If a rule has git refuse one, see `ignored-records` in `system-checkup`.
 - After committing, send it on as "Keeping in step" says below. Never
   ask the person whether to commit or to push. Both are part of saving.
@@ -437,8 +437,9 @@ ones:
   several commits runs it once, after the last.
 
 Both fetch what other places have saved, bring it together with what is
-here without ever rewriting history, and send what is here. Neither is
-asked about, announced or reported: "saved" already means all of it.
+here without ever rewriting history, and send what is here. What the person
+changed beside the instance, with any app, is saved along, just as it is.
+None of it is asked about, announced or reported: "saved" means all of it.
 
 An instance has one line of history, on its main branch, and some places
 start every conversation on a branch of their own. The script brings in
@@ -448,8 +449,7 @@ Never rename a branch, switch to another or merge one by hand.
 Words like pull, push, merge and branch are never said to the person about
 this. A pull in the method's sense is another thing, which `pulls` keeps.
 
-The script prints one JSON object. Most runs print nothing that needs
-anything from you.
+The script prints one JSON object. Most runs need nothing from you.
 
 | It prints | What to do |
 |---|---|
@@ -457,13 +457,13 @@ anything from you.
 | `"settings_edited": true`, beside anything else | The person changed their settings page by hand, here or on the website their repository is kept on. Check it before going by it, as `centered-setup` says ("Changing a choice later"). The same check runs by itself before every commit that changes the page: if a commit prints a line starting `Centered settings:`, do what `centered-setup` says for it. |
 | only `branch`, `other_branch`, `also_from`, `tidied`, `pulled`, `records_changed`, `merged`, `"pushed": true` | Nothing. Trust no record you read before the run: read it again when you need it. |
 | `skills_changed` or `pages_changed` | Read again any of those you had already read in this conversation, before going on. |
-| `"reached": false` | Work from what is here, and commit as always. `waiting_to_push` counts the commits not sent yet. Tell the person once in the conversation, in a few words at the end of a reply, that you could not reach where their instance is kept and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. With `why` beside it, say what the reference below has for it instead. |
-| anything else, or the script fails | Read [references/keeping-in-step.md](references/keeping-in-step.md) and do what it says for that key: `both_kept`, `joined`, `taken_out`, `stayed_removed`, `kept_renamed`, `took_remote`, `uncommitted`, `look_again`, `another_there`, `inside`, `waiting_for_main`, `"pushed": false`, `"can_send": false`, `why`. |
+| `"reached": false` | Work from what is here, and commit as always. `waiting_to_push` counts the commits not sent yet. Tell the person once in the conversation, in a few words at the end of a reply, that you could not bring in what is new from their other places just now, and that what you save will go there next time. Then keep running `push` after each commit without mentioning it again. Never say something was sent when it was not. With `why` beside it, say what the reference below has for it instead. |
+| anything else, or the script fails. And when they want something of theirs to stay only where it is, as in "not my journal" | Read [references/keeping-in-step.md](references/keeping-in-step.md) and do what it says for that key: `both_kept`, `joined`, `taken_out`, `stayed_removed`, `kept_renamed`, `took_remote`, `uncommitted`, `tell_first`, `gone`, `only_here`, `still_to_go`, `look_again`, `another_there`, `inside`, `waiting_for_main`, `"pushed": false`, `"can_send": false`, `why`. |
 
 ## Looking back
 
-When the person asks when something happened, what changed, or for a
-summary over a stretch of time, read
+When the person asks what they said of something, when it happened, what
+changed, or for a summary over a stretch of time, read
 [references/looking-back.md](references/looking-back.md). It has the git
 commands for each kind of question.
 

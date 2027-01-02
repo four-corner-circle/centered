@@ -9,7 +9,7 @@
     "First look for their records: whether .centered/manifest.json is at the top of the repository you are in, then whether it is in any other repository of theirs that your app's connection to GitHub shows you. Look for that one file, and say nothing of anything else you saw. Where you find it, bring that repository in, and say what found has for it. With more than one, say which.",
     "Otherwise say the terms: welcome, say and ways_in, with an empty line between them. While .centered/trying.md is there, leave out welcome, and say ways_in_when_trying in place of ways_in. Until they agree in so many words, ask nothing and write nothing.",
     "Then ask the one question. When a reply does not settle it, say again, once.",
-    "Then settle the place. It goes where you are where that is a private repository of their own with nothing else of theirs in it, or a folder with nothing of theirs in it that is kept nowhere else. Where it is a repository of theirs that is not plainly that, say what place has for it. Anywhere else, in a public repository or in Centered itself, make a new folder in the home folder, called what the system is called, and go on there.",
+    "Then settle the place. It goes where you are where that is a private repository of their own with nothing else of theirs in it, or a folder with nothing of theirs in it that is kept nowhere else. Where it is a repository of theirs that is not plainly that, say what place has for it, but for theirs: that is for an assistant that can run commands, since without them nothing of theirs could be looked after. Anywhere else, in a public repository or in Centered itself, make a new folder in the home folder, called what the system is called, and go on there.",
     "The system is called Centered and you are called EF, unless they say otherwise by themself. In a repository that holds nothing else and has another name than Centered, the system is called after it, as a person would write it: my-harbor is My Harbor.",
     "Write the instance's files as step 2 of the skill says, commit them together, and then say what hand_over holds: each line whose when holds, in the order they have there. Lines of one paragraph are joined with a space, and paragraphs have an empty line between them. Settle each fact as by_hand says under it, or as is does.",
     "What they reply to the offer of a home is under home, offer. Without a shell you can take that step only through your app's connection to GitHub. Where you cannot, leave out the line that offers it and the question, and when they ask, say that it takes an assistant that can run commands.",
@@ -38,7 +38,7 @@
     "github": {
       "say": "Welcome back, {called}! I found your records on GitHub, and they're here now, just as you left them.",
       "say_if_you_cannot": "They're in the folder \"{folder}\", in your home folder. Open that one, and I'll go on there.",
-      "do": "Say it, and go on there: work from the folder under copy from here on, as AGENTS.md says for an instance that is set up, and keep there what they told you here. Their own settings stay as they are: write none of the answers they gave before this came up.",
+      "do": "Say it, and go on there: work from the folder under copy from here on, as AGENTS.md says for an instance that is set up, and keep there what they told you here. Their own settings stay as they are: write none of the answers they gave before this came up. Where notes or other things of theirs came with them, end with what \"Their notes, on a second computer\" in references/a-repository-of-their-own.md has.",
       "kept_aside": "Before this came up, an instance had been begun afresh here. What was in it is now in {kept_aside}: keep each thing they told you in theirs, with its day, as everyday-capture says. Then that folder can go."
     },
     "not_brought": {
@@ -243,7 +243,7 @@
     "if_asked": "They need not give one, and any name will do. It is how you speak to them. What you write down for them is signed with it. It can be changed or taken away later, just by saying so."
   },
   "place": {
-    "about": "Where they began in a repository of their own that is not plainly the one for this, they are asked about it, once. Anywhere else nothing is asked: it goes where they are, or into a new folder that start makes.",
+    "about": "Where they began in a folder of their notes, or in a repository of their own that is not plainly the one for this, they are asked about it, once. Anywhere else nothing is asked: it goes where they are, or into a new folder that start makes.",
     "unseen": {
       "before": "First look on GitHub yourself, where your app has a connection to it. Where it shows that this repository is private and theirs alone, say none of this: run ask again with --attested added. Where it shows that it is public, that an organization owns it, or that other people can open it, say so in a sentence, and add --new-folder.",
       "say": "I can't see whether your repository \"{name}\" is private. If it isn't, your private information could be seen by anyone. If you'd rather have a new place for this, say \"a new one\".\n\nIs it private and secure, so that only you can open it?",
@@ -275,6 +275,27 @@
           "add": "--here"
         }
       ]
+    },
+    "theirs": {
+      "before": "First see whether this folder is one for it. On a drive of a network, where other people use it, or where your app shows that a service such as iCloud, OneDrive, Dropbox or Google Drive keeps it in step, say none of this: add --new-folder, and for such a service begin your next message with \"iCloud looks after this folder already.\" Where it plainly holds something else than notes, say things in place of notes, here and at the step on GitHub.",
+      "say": "Your notes stay just as they are, and I can look after all of this folder for you.\n\nShall I keep what you tell me in it, beside them?",
+      "again": "If you'd rather not, what you tell me gets a new folder of its own.\n\nShall I keep it here, beside your notes?",
+      "replies": [
+        {
+          "they": "Yes, in any words, and so are \"ok\", \"you decide\" and \"whatever is easiest\".",
+          "add": "--here"
+        },
+        {
+          "they": "Yes, but with nothing of it on GitHub.",
+          "add": "--here",
+          "do": "Give hand-over --no-github, as \"Away from GitHub\" in the skill says."
+        },
+        {
+          "they": "No, or they don't know.",
+          "add": "--new-folder"
+        }
+      ],
+      "if_asked": "What they tell you goes in one hidden folder beside their notes, with two pages that say what it is, README and AGENTS, where they have none of that name. You open a note only when they ask something that it may answer, and then you say which one it is from. One that they said is to stay only here you do not open either, unless they ask for it by its name. You change, move or rename none by yourself. Once all of it has its home on GitHub, each change they make in their notes, with any app, goes there as well, and to their other computers. Before that they hear of it, and can keep any of it only here. When they stop, all of it is theirs to look after again."
     },
     "if_asked": "A repository is a folder that remembers every change made in it. GitHub is a website that keeps repositories online, free of charge. Private means that only they, and people they let in, can open it. A new place is a folder on this machine, and it can have a private home on GitHub too.",
     "any_reply": [
@@ -336,8 +357,16 @@
         "from": "you: --kept"
       },
       "own_things": {
-        "is": "Whether the folder or the repository they began in holds other things of theirs.",
+        "is": "Whether the folder or the repository they began in holds other things of theirs. Not where it went beside their notes as they said just now: they heard of those then.",
         "from": "start, which counted them, and keeps what it found for this action"
+      },
+      "new_pages": {
+        "is": "Where it went into a folder of their notes, how many of the two pages at its top are new, README and AGENTS: two, one, or none where they had both. Anywhere else, none.",
+        "from": "start, which wrote them, and keeps it for this action"
+      },
+      "in_step": {
+        "is": "Whether the folder they began in holds things of theirs, and was left alone since a service such as iCloud keeps it in step.",
+        "from": "start, which looked, and keeps the service's name for this action"
       },
       "new_folder": {
         "is": "Whether a new folder was made for this, since the one they began in is not for it.",
@@ -370,7 +399,9 @@
       "{full_name}": "Their full name.",
       "{kept}": "What they told you to keep, in a few words from your side that fit after \"I've got\": their \"my mum's birthday\" is \"your mum's birthday\". With two things, join them with \"and\"; with more, put a comma after each but the last two. At most 60 letters each, on one line, with no quotation mark, no exclamation mark and nothing at the end such as a full stop.",
       "{repository}": "The name of the repository the instance is kept in.",
-      "{folder}": "The name of the folder they open: the one that has the instance's own folder at its top."
+      "{folder}": "The name of the folder they open: the one that has the instance's own folder at its top.",
+      "{page}": "The one of those two pages that setup wrote, README or AGENTS.",
+      "{service}": "The service that looks after the folder they began in."
     },
     "lines": [
       {
@@ -456,6 +487,14 @@
         "say": "From this app I can write in the folder, and nothing more. Open it with an assistant that can run commands, and that one does the rest."
       },
       {
+        "name": "in_step",
+        "paragraph": 4,
+        "when": {
+          "in_step": true
+        },
+        "say": "{service} looks after this folder already."
+      },
+      {
         "name": "own_things",
         "paragraph": 4,
         "when": {
@@ -506,6 +545,32 @@
           ]
         },
         "say": "For now, we're only working together in this one chat, so come back to it."
+      },
+      {
+        "name": "new_pages",
+        "paragraph": 4,
+        "when": {
+          "new_pages": "two",
+          "own_computer": true,
+          "where": [
+            "here",
+            "stays"
+          ]
+        },
+        "say": "The two new pages in it, README and AGENTS, are from me."
+      },
+      {
+        "name": "new_page",
+        "paragraph": 4,
+        "when": {
+          "new_pages": "one",
+          "own_computer": true,
+          "where": [
+            "here",
+            "stays"
+          ]
+        },
+        "say": "The new page in it, {page}, is from me."
       },
       {
         "name": "offer_on_their_computer",
@@ -570,6 +635,10 @@
           "do": "Run home --yes, and do as it says."
         },
         {
+          "they": "Yes, but a note of theirs, or another thing beside the instance, is to stay only on this computer.",
+          "do": "Run sync_instance.py push, the script of plain-text-records, with --stays 'Letters', its name as it is in this folder, and go by what it prints as \"Not my journal\" in references/keeping-in-step.md of that skill says. Then run home --yes --told, and do as it says."
+        },
+        {
           "they": "Not now, in any words, or only a goodbye.",
           "do": "Run home --later, and say what it prints."
         },
@@ -599,6 +668,60 @@
         }
       ]
     },
+    "notes": {
+      "do": "Nothing is made or sent before they have answered. Say this by itself, and wait.",
+      "say": "Your notes go to GitHub now, and so does what you add later. Only you can open them there.\n\nIs that all right, or should one stay here?",
+      "replies": [
+        {
+          "they": "\"ok\", \"hm ok\" or a yes, in any words.",
+          "do": "All of it goes. Run {again}, and do as it says."
+        },
+        {
+          "they": "They name one.",
+          "do": "That one stays. Run sync_instance.py push, the script of plain-text-records, with --stays 'Letters', its name as it is in this folder, and go by what it prints as \"Not my journal\" in references/keeping-in-step.md of that skill says. Then run {again}, and do as it says."
+        },
+        {
+          "they": "No, and no name.",
+          "do": "Ask in a few words which one should stay here, and wait."
+        },
+        {
+          "they": "They don't know.",
+          "do": "Run home --later, and say what it prints."
+        }
+      ]
+    },
+    "a_diary": {
+      "do": "Nothing is made or sent before they have answered. Say this by itself, and wait.",
+      "say": "Your notes go to GitHub now, and so does what you add later.\n\nShall your {diary} stay only on this computer?",
+      "replies": [
+        {
+          "they": "\"ok\" or a yes, in any words, or they don't know.",
+          "do": "It stays. Run sync_instance.py push, the script of plain-text-records, with a --stays for each name that is under diary, as it stands there, and go by what it prints as \"Not my journal\" in references/keeping-in-step.md of that skill says. Then run {again}, and do as it says."
+        },
+        {
+          "they": "A no, or \"all of it\".",
+          "do": "It goes along with the rest. Run {again}, and do as it says."
+        },
+        {
+          "they": "They name another one.",
+          "do": "That one stays as well: do as for a yes, with a --stays for it too, and its name as it is in this folder."
+        }
+      ]
+    },
+    "after_either": [
+      {
+        "they": "Not now, in any words.",
+        "do": "Run home --later, and say what it prints."
+      },
+      {
+        "they": "They ask about it.",
+        "do": "Answer from if_asked, plainly, end with the question again in a paragraph of its own, and wait."
+      },
+      {
+        "they": "They say something else, and nothing about it.",
+        "do": "Nothing is made or sent. Do what they came for, run home --later, say nothing of what it prints, and say no more of it."
+      }
+    ],
     "no_program": {
       "do": "Say this by itself, and wait. Put nothing on their computer, and offer no other way.",
       "say": "GitHub's own small program isn't on this computer yet. https://cli.github.com has it. Tell me when it's there, and I'll do the rest. Until then, everything stays in this folder."
@@ -761,6 +884,12 @@
       "say_on_their_computer": "Your records now have their own private home on GitHub, called \"{home}\", and I'll keep it up to date. To see for yourself that it's private, look for the word \"Private\" beside its name there. If something happens to this computer, your records are safe.",
       "do": "Say what is under say, as it is written, once."
     },
+    "only_here": "These stay only on this computer: {names}.",
+    "only_here_one": "This stays only on this computer: {names}.",
+    "only_here_named": "These stay only on this computer, for as long as they're called that: {names}.",
+    "only_here_named_one": "This stays only on this computer, for as long as it's called that: {names}.",
+    "only_in_this_chat": "These are only in this chat, and go when it does: {names}.",
+    "only_in_this_chat_one": "This is only in this chat, and goes when it does: {names}.",
     "missing": {
       "about": "What still stands in the way, by its name. Nothing is said to be done before it is.",
       "not_found": {
@@ -838,6 +967,10 @@
           }
         ]
       },
+      "apart": {
+        "do": "It holds other things already, and so does this folder: an older page there could take the place of one here. Nothing has gone there. Say what is under say, and in the same reply run home --yes --fresh, and do as it says.",
+        "say": "\"{repository}\" holds other things already. So that nothing is mixed up, what we have here gets a home of its own."
+      },
       "joined": {
         "do": "What is in that repository already could not be brought together with what is here, and nothing has gone there. why is what git said, and is not for them to read: put right what stands in the way, where that is yours to do, and run home --yes again. Otherwise say what is under say, and go on with what they came for.",
         "say": "I can't bring the two together just now, so for now it all stays here. Nothing of yours has changed."
@@ -846,7 +979,7 @@
         "do": "Something in the instance is not committed yet, and nothing has gone there. Say nothing of it. Commit it as plain-text-records says, and run home --yes again."
       },
       "sent": {
-        "do": "It is there, and not everything that is saved here has gone to it. Say nothing of it being done. sent is what sending it printed: go by it as plain-text-records says under \"Keeping in step\", and run home --yes again. Where its why is blocked, run home --yes now, which words that."
+        "do": "It is there, and not everything that is saved here has gone to it, or something of their own waits to go along. Say nothing of it being done. sent is what sending it printed: go by it as plain-text-records says under \"Keeping in step\". Where it has still_to_go, their own things go in rounds, which may take minutes: run sync_instance.py push, the script of that skill, until it prints that no more, in the background where your app can, and go on with what they came for. Then run home --yes again. Where its why is blocked, run home --yes now, which words that."
       }
     },
     "on_github": "Their records have their home on GitHub already: offer nothing, and say nothing of it. Where something could not be sent there, push again now.",

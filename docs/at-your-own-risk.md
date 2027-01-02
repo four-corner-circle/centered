@@ -242,8 +242,8 @@ while, and it may stop working at any point. Your assistant says this
 once if you choose such a place, and the choice stays yours. A folder that
 a service such as iCloud Drive, Dropbox, OneDrive or Google Drive keeps in
 step is no place for an instance at all: such a service can break the
-repository. 4C² Centered does not look for one, so that is yours to see
-to.
+repository. 4C² Centered knows these by name and may miss one, so that is
+yours to see to.
 
 ## Other people's services
 

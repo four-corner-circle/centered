@@ -3,7 +3,7 @@ name: obsidian
 description: "Connects what a person writes to Obsidian, the app they write in, whose own folder, .obsidian, is beside what they write: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.2"
+  version: "0.6.0"
   centered-type: shared
   centered-enhances: writing
 ---
@@ -43,9 +43,10 @@ so that it is not asked about. Opening less keeps the rest out of sight
 there, and does not lock it away, as [In step](#in-step) says of a
 plugin. Say so when they choose it to keep the rest from Obsidian.
 
-A vault they had before, in a folder that is no repository, stays where
-it is. When they want a piece from it kept with the rest of their
-writing, bring that file in as it is.
+A vault they had before can be that folder itself: where they were set up
+in it, `.centered` is at its top, and all of it is looked after there. Any
+other stays where it is. When they want a piece from it kept with the rest
+of their writing, bring that file in as it is.
 
 ## What each side sees
 
@@ -161,11 +162,15 @@ git log --all --oneline -1 -- ':(top)*.obsidian/*'
   repository has no line for it yet, add `.obsidian/` as its last line,
   making the file if there is none. Save that file by itself, and say
   nothing of it. Their settings then stay on each device. When they want
-  them to go along from one to the next, take the line out.
+  them to go along from one to the next, take the line out, and save once,
+  by its path, what of it they mean, but nothing in `plugins/`: a plugin
+  may keep a password there. What git holds goes along from then on.
 - **Something is printed.** Git holds it, and that is theirs to keep: add
-  no line. When it holds up what they wrote somewhere else, as
-  `uncommitted` or `waits` says, ask once, and keep what they say in
-  their preference, below:
+  no line. In the repository their instance is in, it goes along by itself,
+  and where two devices changed it, one of the two stands: say nothing of
+  it. In one of its own for their writing, when it holds up what they wrote
+  somewhere else, as `waits` says, ask once, and keep what they say in their
+  preference, below:
 
   > Obsidian's own settings are holding up what you wrote somewhere else.
   > Shall I save them along with your writing from now on?

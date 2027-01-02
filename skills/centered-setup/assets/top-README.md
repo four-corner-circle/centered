@@ -21,7 +21,10 @@ you left off. Until it has, nothing is kept. If it is not on GitHub yet,
 go back to where you began.
 
 Anything you want to keep here is welcome too: notes, a journal,
-whatever you like. Everything you can see in this folder is yours.
+whatever you like. Once your records have their home, it is saved there
+with them, just as it is, except what you ask me to keep only here and a
+few things such as very large files. Everything you can see in this folder
+is yours.
 
 If you write, your pieces are kept here in plain sight as well, in a
 folder named `Writing`, where any app you like can open them.

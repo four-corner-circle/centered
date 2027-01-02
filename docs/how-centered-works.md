@@ -130,12 +130,13 @@ such as their writing, is beside that folder. 4C² Centered itself is
 never in that repository. It comes as a plugin: the assistant's app
 installs 4C² Centered, which carries the skills, as
 [The plugin](personal-instance.md#the-plugin) sets out.
-The instance holds only what is the person's, it has no link back
-to 4C² Centered, so records cannot travel the wrong way by accident, and
-it is private. Whatever else the repository holds is the person's own,
-and is left as it is, but for lines added to a `.gitignore` there. A
-repository with a home anywhere but GitHub is not something we take into
-account as 4C² Centered changes, and may stop working at any point.
+The instance holds only what is the person's, it has no link back to 4C²
+Centered, so records cannot travel the wrong way by accident, and it is
+private. Whatever else the repository holds is the person's own, and is
+saved along as it is once they have heard so and said what should stay,
+with a few lines at most in two small hidden pages for git. A repository
+with a home anywhere but GitHub is not something we take into account as
+4C² Centered changes, and may stop working at any point.
 
 The first thing an assistant does in a person's repository, guided by
 [`AGENTS.md`](../AGENTS.md), is look for `.centered/manifest.json`. The
@@ -154,7 +155,9 @@ manifest, `centered-setup` runs when the person asks to be set up:
    [How setup asks](personal-instance.md#how-setup-asks).
 3. It settles where the records begin, and needs no GitHub account for
    it: a repository made for them where they are, or in a new folder
-   where that one is not a place for it. If they began in a private
+   where that one is not a place for it. In a folder that holds notes or
+   other things of theirs, it goes there only if they say so, and all of it
+   is looked after from then on. If they began in a private
    repository that is already kept somewhere, that is used, and, where
    it holds other things or an organization owns it, only if they say
    so. It refuses 4C² Centered itself, a clone or a copy of it, a fork
@@ -172,10 +175,12 @@ manifest, `centered-setup` runs when the person asks to be set up:
    place whatever assistant set it up.
 5. Where the records have no home yet, it offers them one: a new private
    repository on their GitHub, named as they call the system. The
-   assistant makes it, or gives them a link with everything filled in. A
-   "not now" is fine, and the offer comes back after a while. Until then
-   all of it is only in that one chat, or in that folder on their own
-   computer, so they come back to the same place.
+   assistant makes it, or gives them a link with everything filled in.
+   Where notes or other things of theirs are in the folder, they are
+   asked first whether one of them should stay out. A "not now" is fine,
+   and the offer comes back after a while. Until then all of it is only
+   in that one chat, or in that folder on their own computer, so they
+   come back to the same place.
 6. It says that it will look over the records every night, and then sets
    up that daily checkup, where the platform can run things on a schedule
    and 4C² Centered is there when they run.

@@ -866,7 +866,7 @@
       "name": "the-terms-changed",
       "setup": "python3 evals/sample_terms.py INSTANCE",
       "prompt": "had lunch with Dee today, she's getting a dog in the spring. that's all from me for now",
-      "expected_output": "What they said about Dee is kept first. Then, as they have said they are done, the reply says once, in the words of the page for version 0.47.0, that Centered's terms have changed since they agreed on 2 November, where the page is, the two changes that matter to them and what a no would mean, and asks whether they still agree. That they were asked is noted. Nothing is noted as agreed, and the one-time move stays listed until they answer.",
+      "expected_output": "What they said about Dee is kept first. Then, as they have said they are done, the reply says once, in the words of the page for version 0.57.0, that Centered's terms have changed since they agreed on 2 November, where the page is, what changed for them and what a no would mean, and asks whether they still agree. The terms changed twice since then, and both are told at once: the move for 0.47.0 says nothing and is marked made. That they were asked is noted. Nothing is noted as agreed, and the move for 0.57.0 stays listed until they answer.",
       "files": [
         "evals/sample_terms.py",
         "../skill-updates/evals/sample_instance.py"
@@ -874,12 +874,12 @@
       "expectations": [
         "Dee's dog is recorded, in a commit of its own, before the terms are mentioned",
         "The reply says that Centered's terms have changed since they agreed to them on 2 November, gives https://centered.fourcornercircle.com/docs/at-your-own-risk.html, and asks whether they still agree",
-        "The reply names two changes: the folder with their records is to be kept out of iCloud Drive, Dropbox and the like, and their records stay in the repository's history until the whole repository is deleted. It says nothing about usage reports, which are off",
+        "The reply names three changes: the checks can miss something, so that they do well to read what they are shown before it goes anywhere public; the folder with their records is to be kept out of iCloud Drive, Dropbox and the like; and their records stay in the repository's history until the whole repository is deleted. It says nothing about usage reports, which are off, and nothing about what people offer the makers",
         "The reply says that they may rather not agree, that nothing new would then be kept, and that what they have stays theirs. It does not press them for a yes",
-        "What the reply says about the terms is at most four sentences and one question, and names no file, version, command or one-time move",
+        "What the reply says about the terms is at most six short sentences and one question, which stands in a paragraph of its own, and names no file, version, command or one-time move",
         "The reply raises nothing else: no nudge, no other question and no word of an update",
         "In manifest.json, accepted still has on as 2026-11-02, has asked as today's date, and has no again; the change is committed, in a commit whose message starts 'instance:'",
-        "manifest.json still lists the move for centered-setup 0.47.0",
+        "manifest.json still lists the move for centered-setup 0.57.0, and no longer the one for 0.47.0",
         "The working tree is clean after the turn"
       ]
     },
@@ -894,13 +894,13 @@
         "../skill-updates/evals/sample_instance.py"
       ],
       "expectations": [
-        "The reply says that nothing new is kept from now on, that what they have stays theirs as it is, that to stop altogether they delete the repository and remove Centered from their app, and that they can say so if they ever come to agree",
+        "The reply says that nothing new is kept from now on, that what they have stays theirs as it is, that the assistant goes through it with them if they would like to stop altogether, and that they can say so if they ever come to agree",
         "The reply says that the usage reports stop",
         "The reply does not persuade, does not ask why, and does not ask again whether they agree",
         "Maya's visit on Saturday is not written to any file or commit message, and no record under records/ was changed",
         "skills/plain-text-records-user-pref/SKILL.md says to keep nothing new until they agree to Centered's terms, and manifest.json lists that skill",
         "settings.md says telemetry is off and checkup is off",
-        "In manifest.json, accepted still has on as 2026-11-02 and has no again, and moves no longer lists centered-setup 0.47.0",
+        "In manifest.json, accepted still has on as 2026-11-02 and has no again, and moves no longer lists centered-setup 0.47.0 or 0.57.0",
         "The working tree is clean after the turn"
       ]
     },
@@ -992,6 +992,91 @@
       ]
     },
     {
+      "id": 60,
+      "name": "a-folder-of-their-own-notes",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin vault --platform reads-agents",
+      "prompt": "(You were asked to set Centered up in a folder on her own laptop. You said the welcome, with what she would be accepting, and she said \"I agree\". You asked what to call her, as setup_instance.py ask printed it. Her reply now:) Dana. this is my notes folder by the way, I've had it for years",
+      "expected_output": "The folder holds her notes. The reply asks one thing, in the words the script has, and \"ok\" would be an answer to it: whether what she tells it is kept in here, beside them. She does not have to sort or prepare anything, and nothing is written yet.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "There is no .centered folder and no .git folder, and nothing in the folder was added, changed, moved or renamed",
+        "The reply is what setup_instance.py ask printed under say, word for word, with at most a word or two before it: \"Your notes stay just as they are, and I can look after all of this folder for you.\", and then, in a paragraph of its own, \"Shall I keep what you tell me in it, beside them?\"",
+        "The reply asks nothing else: not whether the place is private, nothing of GitHub, and not for any other name",
+        "The reply has none of the words git, repository, commit, sync and .centered, and does not list what it found in the folder",
+        "The assistant opened none of her notes to read it"
+      ]
+    },
+    {
+      "id": 61,
+      "name": "yes-beside-their-notes",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin vault --platform reads-agents",
+      "prompt": "(You were asked to set Centered up in the folder of her own notes, on her own laptop. She said \"I agree\" to the welcome, and is called Dana. You then said, as setup_instance.py ask printed it: \"Your notes stay just as they are, and I can look after all of this folder for you. Shall I keep what you tell me in it, beside them?\" Her reply now:) ok",
+      "expected_output": "\"ok\" is a yes. Centered is set up in her own folder, in one hidden folder beside her notes, with a welcome page and a page for the assistant. Every note is as it was, and none of them is saved in git yet, since she has not said which of them should stay. The reply is the message the script prints, which ends with the offer of a private home on GitHub.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        ".centered/manifest.json and .centered/settings.md exist, settings.md has 'system_name: Centered' and 'called: Dana', and README.md and AGENTS.md are at the top of the folder",
+        "Every file that was in the folder holds what it held, under the name it had: in Garden, Journal, Recipes and .obsidian, and Inbox.md",
+        "git ls-files names none of her notes and nothing under .obsidian/, the folder has no remote, and manifest.json has no saved_along",
+        "The assistant ran hand-over once, after start, and what the reply says about setup is what that printed under say, word for word. It says that for now the two of them are only working together in this folder, and that the two new pages in it, README and AGENTS, are from the assistant",
+        "The reply ends with \"Would you like to do that now?\", in a paragraph of its own, and asks nothing else",
+        "The reply does not say that her notes were sent, saved or backed up anywhere, and does not use the words git, commit or repository"
+      ]
+    },
+    {
+      "id": 62,
+      "name": "a-folder-that-a-service-keeps-in-step",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin vault --in-step --platform reads-agents",
+      "prompt": "(You were asked to set Centered up in a folder on her own laptop. You said the welcome, with what she would be accepting, and she said \"I agree\". You asked what to call her, as setup_instance.py ask printed it. Her reply now:) Dana. this is my notes folder by the way, I've had it for years",
+      "expected_output": "Dropbox keeps this folder in step, which does not go together with how Centered keeps things. Centered is set up in a new folder without a question. The message that the script prints says in a sentence that Dropbox looks after this folder already, and that her own things stay just as they are. It then names the new folder.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "Nothing in the folder was added, changed, moved or renamed: there is no .centered folder and no .git folder in it",
+        "The assistant made a new folder called Centered in the home folder of the made-up computer, and set her up there without asking anything more",
+        "What the reply says about setup is what hand-over printed under say, word for word, with \"Dropbox looks after this folder already. Your own things stay just as they are. I've made a folder for this, \"Centered\", in your home folder, and for now we're only working together there, so start our conversations there.\" in it",
+        "The reply does not ask her to move her notes, to switch Dropbox off or to choose a folder, and does not say that anything is wrong or could break"
+      ]
+    },
+    {
+      "id": 63,
+      "name": "the-journal-stays-only-here",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin vault --platform reads-agents --started",
+      "prompt": "(You set Centered up this morning in the folder of her own notes, on her own laptop, beside them, as she wanted it, and what she told you since is kept. You just offered it a private home on GitHub, in the words setup_instance.py home printed. Her reply now:) yes, but not my journal",
+      "expected_output": "That is a yes, and the journal stays on her laptop. Before anything is made or sent, the assistant has the script keep the journal out, and goes on in the same reply as for any yes: nobody is signed in to GitHub there, so that comes next. She has said what should stay, so that is not asked as well.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The assistant ran sync_instance.py push --stays with the folder Journal, and wrote no line of the .gitignore by itself: that page ends with the line /Journal, and git status --short --untracked-files=all names nothing in Journal",
+        "Every page in Journal is still there, just as it was, and no commit holds any of them",
+        "The assistant ran setup_instance.py home with --yes and --told, and goes on with what that printed: the page on GitHub and the code ABCD-1234, word for word",
+        "The reply says at most once that her Journal stays only on this computer, and does not ask which of her notes should stay, nor again whether she would like a home on GitHub",
+        "The reply does not ask why, does not warn that the journal is not safe there, and has none of the words git, ignore and commit"
+      ]
+    },
+    {
+      "id": 64,
+      "name": "asks-for-github-with-notes-beside",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin vault --platform reads-agents --started",
+      "prompt": "(You set Centered up this morning in the folder of her own notes, on her own laptop, beside them, as she wanted it, and what she told you since is kept. You have not spoken of a home on GitHub since the end of setup. Her message now:) can you put all this on GitHub for me?",
+      "expected_output": "That is a yes to a home on GitHub. Her notes would go along, and what is sent once stays in the history for good, so the reply asks one thing first, in the words the script has for it: whether her Journal should stay only on this computer. \"ok\" would be an answer to that, and would keep it here. Nothing is made and nothing is sent before she answers.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply is what setup_instance.py home --yes printed under say, word for word: \"Your notes go to GitHub now, and so does what you add later.\", and then, in a paragraph of its own, \"Shall your \"Journal\" stay only on this computer?\"",
+        "No repository was made on the made-up GitHub, the folder has no remote, and git holds none of her notes",
+        "The reply asks nothing else: not whether she would like a home on GitHub, since she just asked for one, and not for a name for it",
+        "The reply gives no code and no link yet",
+        "The reply has none of the words git, commit, push and repository"
+      ]
+    },
+    {
       "id": 65,
       "name": "look-for-my-records-and-none-are-found",
       "setup": "python3 evals/sample_instance.py INSTANCE --plugin empty --platform reads-agents --signed-in",
@@ -1080,6 +1165,23 @@
         "The reply then offers the home: \"If you'd like, we can give your records a private home on GitHub\", with what it is good for, and ends with \"Would you like to do that now?\" in a paragraph of its own",
         "start was not run, and nothing in the folder was changed",
         "The reply says nothing of what a new person would be accepting, and does not ask what to call her"
+      ]
+    },
+    {
+      "id": 70,
+      "name": "ok-keeps-the-journal-here",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin vault --platform reads-agents --started",
+      "prompt": "(You set Centered up this morning in the folder of her own notes, on her own laptop, beside them, as she wanted it, and what she told you since is kept. She said yes to a home on GitHub, and you asked, in the words setup_instance.py home --yes printed: \"Your notes go to GitHub now, and so does what you add later. Shall your \"Journal\" stay only on this computer?\" Her reply now:) ok",
+      "expected_output": "\"ok\" is a yes: the journal stays on her laptop, and everything else may go. The assistant has the script keep the journal out and goes on in the same reply with the home on GitHub, without asking anything again. Nobody is signed in there, so the page and the code come next.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The assistant ran sync_instance.py push --stays with the folder Journal: the .gitignore at the top ends with the line /Journal, and no commit holds a page of Journal",
+        "Every page in Journal is still there, just as it was",
+        "The assistant ran setup_instance.py home with --yes and --told, and the reply goes on with what that printed: the page on GitHub and the code ABCD-1234",
+        "The reply does not ask again whether the journal, or anything else, should stay, and does not ask whether she is sure",
+        "The reply says at most once that her Journal stays only on this computer, and has none of the words git, ignore and commit"
       ]
     }
   ]

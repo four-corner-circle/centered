@@ -37,7 +37,9 @@ private and their own, add `--attested`.
 beside the instance in the folder you are in, a page that both had is
 theirs, and what you kept so far goes along with its history. A clone of it
 that they have on this computer gets the instance the next time it is
-brought up to date.
+brought up to date. Where notes of theirs are in the folder you are in as
+well, and it holds more than a README, `home` joins nothing, and what is here
+gets a home of its own.
 
 **Brought in line first**: from here on you look after the whole
 repository, on its one main branch, and hand it back if they ever stop.
@@ -85,7 +87,10 @@ Centered there either.
 That is theirs to say, and they are never pressed. Say once what "Away from
 GitHub" in `SKILL.md` says. In a chat, say in a sentence that all of it is
 only in this one chat, and that a drive, a server or another host of their
-own can be its home as well. Run `home --later`, say nothing of what it
+own can be its home as well. Where things of theirs are beside the instance,
+they hear that those go along, and are asked what should stay, before anything
+goes to such a place, too: `tell_first` in `plain-text-records` has the words.
+Run `home --later`, say nothing of what it
 prints, and add a line to the page it wrote,
 `records/personhood/questions/a-home-on-github.md`: "They want none of it on
 GitHub." Then it comes back only on a sign from them.
@@ -99,6 +104,28 @@ It has no home, and no page on the offer among the questions. Offer it one,
 once, at a calm moment, as `nudges` says for an offer that comes back: `home`
 has the words. Somebody who took theirs off the place it was kept at gets no
 offer. They ask when they want one.
+
+## Their notes, on a second computer
+
+Where notes or other things of theirs came with their records, say one
+sentence more after the "Welcome back", and the second where an older copy of
+them is on this computer already:
+
+> What you change in the notes in that folder comes along whenever we talk.
+> Your older folder "My notes" stays as it is.
+
+Where the `.gitignore` at the top names something of theirs, in a line such
+as `/Journal`, say as well, if nothing of that name is in the folder:
+
+> What you keep only on your other computer, like your journal, is still only
+> there.
+
+And if it is, since some of it was sent before they said so:
+
+> Your journal is here as it was when it last went along. What you write in it
+> stays on the computer you write it on.
+
+Never bring the instance into that older one, and never join the two.
 
 ## An app that has to be given a repository
 

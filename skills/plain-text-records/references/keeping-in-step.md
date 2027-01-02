@@ -13,6 +13,11 @@ The everyday results are in the skill itself, under "Keeping in step".
 - [`kept_renamed`](#kept_renamed)
 - [`took_remote`](#took_remote)
 - [`uncommitted`](#uncommitted)
+- [`tell_first`](#tell_first)
+- [`gone`](#gone)
+- [`only_here`](#only_here)
+- [Not my journal](#not-my-journal)
+- [`still_to_go`](#still_to_go)
 - [`look_again`](#look_again)
 - [`another_there`](#another_there)
 - [`inside`](#inside)
@@ -39,7 +44,10 @@ you.
 
 What became of a record goes by what each place did, commit by commit. One
 that was renamed in one place and added to in the other is one record,
-under its new name, with what was added in it.
+under its new name, with what was added in it. Something of their own beside
+the instance goes by its path alone: a page that was moved on one computer
+and written in on the other is there in both places afterwards. Nothing of
+it is lost, and there is nothing to say.
 
 When both changed the same lines of one file, the script settles the
 file itself, so that no file is ever left holding conflict markers, and
@@ -116,14 +124,17 @@ a page, read both versions as `system-checkup` says for a file that is
 the same way.
 
 **A file beside the instance**, whose `path` begins `../`, is something the
-person keeps in the same repository: a note, a page, anything of their
-own. It holds the version from the instance's main branch, whatever kind of
-file it is, and what the other place had is in a file under
-`set-aside/` in the same way. Never blend the two or choose between
-them. Tell the person in one sentence, at the end of your reply, that it
-was changed in two places, that the file holds one version and that you
-have kept what the other had, and change it only as they say. Then delete
-the `set-aside/` file, in a commit of its own.
+person keeps in the same repository. A note of theirs, in `.md` or `.txt`,
+is not listed: it holds what was written in both places, without what either
+took out, and there is nothing to say. A line that both changed is there in
+both ways, one below the other. Only of a value at its very top that both
+changed, one of the two stands, unless it is a list. Any other file, such as
+a board or a picture, holds the version from the instance's main branch, and
+what the other place had is in a file under `set-aside/` in the same way.
+Never blend the two or choose between them. Tell the person in one sentence,
+at the end of your reply, that it was changed in two places, that the file
+holds one version and that you have kept what the other had, and change it
+only as they say. Then delete the `set-aside/` file, in a commit of its own.
 
 ## `joined`
 
@@ -161,7 +172,9 @@ Say nothing to the person.
 
 One place removed a file, and the other changed it or gave it another
 name. It stays removed: a person who asked for something to be forgotten
-must never find it back because another place had not heard yet.
+must never find it back because another place had not heard yet. Only one
+of their own beside the instance stays where somebody has written in it
+since, and that one is not listed.
 
 See why it went, and what the other place had done to it meanwhile. Where
 that place had renamed it, look by the name it had before as well:
@@ -201,7 +214,9 @@ removed for that. Each file listed is kept:
   folder took the place of. Read it, and keep what it holds where it now
   belongs.
 
-Say nothing to the person.
+Where the path begins `../`, it is a page of their own that a folder took
+the place of, such as `Plan~.md` beside the folder `Plan.md`: leave it just
+as it is. Say nothing to the person.
 
 ## `took_remote`
 
@@ -239,19 +254,200 @@ is a change to keep. `git merge --abort` puts the instance back as it was
 before, and the script then brings the two together whole.
 
 A path that begins `../` is beside the instance: something of the person's
-own, changed by them or by a tool of theirs and not saved yet. It is
-not yours to commit, mend or put away. If they are here, tell them
-once, in a sentence and plain words, that something of theirs in this
-folder is not saved yet, and that what they changed in another place
-waits until it is, and offer to save it. On a yes, commit it by itself,
-naming it in the commit, and run the script again.
+own, which the script saves along by itself. It is listed where that could
+not be done just now, as when they were typing in it, or another program had
+git busy. Beside `tell_first`, it waits for their answer to that. Otherwise
+run the script again, and say nothing. Where one stays listed, it stays only
+here, as `only_here` says, and another place has sent something under the
+same name. Until that has room, nothing comes here any more. So give the one
+here another name where it is, such as `01-05 (here).md`, run `push --stays`
+with that name, and say so in a sentence, in place of what "Not my journal"
+has:
 
-The one exception is a folder that a skill keeps for them there, as
-`writing` keeps what they write. Save what is in it as that skill says,
-without asking, and run the script again.
+> Your page from today is called "01-05 (here)" now, since one of that name
+> came from your other computer.
+
+Where it is a folder that came, say that:
+
+> Your page "Journal" is called "Journal (here)" now, since a folder of that name
+> came from your other computer.
 
 If nothing can be committed and the script still stops here, work from
 what is here and treat it as `"reached": false`.
+
+## `tell_first`
+
+Something of the person's own is beside the instance, and they have not
+said yet whether it may go along. So the script saved none of it, and lists
+what is there. What is in a folder that a skill keeps for them, such as
+`Writing`, you save as that skill says, and say nothing of it. For anything
+else, ask one of two things at the end of your reply, once in the
+conversation. "ok" is an answer to both. With `diary` beside it, which lists
+what is a journal by its name:
+
+> Your letters can go to GitHub with the rest, and so can what you add later.
+>
+> Shall your "Journal" stay only on this computer?
+
+Otherwise:
+
+> Your letters can go to GitHub with the rest, and so can what you add later.
+> Only you can open them there.
+>
+> Is that all right, or should one stay here?
+
+Say what they plainly are in place of "letters", or "other things in this
+folder" where you cannot tell, and the name of the place where it is not
+GitHub. In a chat that has a machine of its own, pass `diary` by and ask the
+second one: what stays there is gone when the chat is. Then go by what they
+answer:
+
+- **"ok", "hm ok" or a yes, in any words:** what `diary` names stays. Without
+  it, all of it goes. Run `push --told`, with a `--stays` for each that stays,
+  and go by "Not my journal" below.
+
+  ```bash
+  python3 scripts/sync_instance.py push --told --stays 'Journal'
+  ```
+- **A name:** that one stays as well, in the same way.
+- **A no:** to the first, the journal goes along too: run `push --told`. To the
+  second, ask in a few words which one should stay, and wait.
+- **They don't know:** a journal stays, as for a yes. Otherwise run nothing, and
+  say that it all stays here for now.
+- **Something else, and nothing about it,** is no answer: run nothing, go on
+  with the talk, and say no more of it. The next conversation lists it again,
+  and you ask again then. The same goes with nobody here.
+
+What is sent once stays in the history for good: that is why nothing goes
+before this. What they answered at the step on GitHub counts here as well.
+
+## `gone`
+
+So many of their own files are gone from this folder at once, or hold
+nothing any more: more than ten, and more than a fifth. Or fewer, on a
+computer that cannot hold the name of one of them, such as Windows, where git
+may never have written the others. No other place loses them until they have
+answered. All else goes on as ever, and what they write
+meanwhile is saved along. Ask at the end of your reply, at most once in a
+conversation, with the number it prints:
+
+> 21 of your notes are gone from this folder, or empty. I still have them.
+>
+> Shall I put them back?
+
+- **Yes, or they don't know:** run `push --put-back`, and say how many are
+  back, with the number under `put_back`:
+
+  > 35 of your notes are back. If one is still missing, tell me, and I'll
+  > look further back.
+
+  It writes over nothing of theirs. What is under `not_put_back` is not back:
+  name it in the same reply. Something else may be in its place, and then it
+  is still in their other places, and is counted here again. Or it had stayed
+  only here, and was nowhere else. Say that, also where a page is missing from
+  something that stays only here:
+
+  > Your journal was only ever on this computer, so I have no copy of it.
+- **They moved them, or want them gone:** say "Then they go from your other
+  computers too, and I can bring them back whenever you like.", and let them
+  go with the next run: `push --let-go`. The history still has them.
+
+With nobody here, keep it as a question, as `system-checkup` says.
+
+## `only_here`
+
+Files of their own that stay in this place, each listed here once: one of
+50 MB or more; one that holds passwords or keys, by its name alone; one with
+all the words of something they left out, as "Not my journal" says; a link; a
+folder that is a repository itself and has no home of its own; one that
+cannot be read; and a second one whose name differs only in capitals, for
+which a Mac or Windows has no room. What an app or a computer keeps for
+itself is never listed, and neither is what they left out themselves. Say it
+once, at the end of your reply, with nothing for them to do:
+
+> This stays only on this computer: "film.mp4".
+
+With more than one, it is "These stay only on this computer:", and their
+names. In a chat that has a machine of its own, say instead:
+
+> This is only in this chat, and goes when it does: "film.mp4".
+
+While its home on GitHub is being made, `home` of `centered-setup` says it
+for you. With nobody here, keep it for the next conversation, as
+`system-checkup` says.
+
+**"Send it along":** where only its name held it back, run this, with its
+name as it is there. Anything else stays where it is, and the script prints
+`stays` for it: say so in a few words.
+
+```bash
+python3 scripts/sync_instance.py push --goes 'Passwords.md'
+```
+
+## Not my journal
+
+Whatever they want to keep only where it is, at any time, is one run, with
+its path from the top of the folder, as it is there. "Keep Recipes here"
+says the same, where Recipes is a folder of theirs. Where you cannot tell,
+ask: "Only on this computer, like your journal?"
+
+```bash
+python3 scripts/sync_instance.py push --stays 'Journal'
+```
+
+Name all of it in one run, each thing with a `--stays` of its own. From then
+on, also where nothing can be reached just now, what they write in it stays
+where they write it, here and on each of their computers that has heard of it
+since, which looks before it saves anything. Nothing is taken away. Go by
+what it prints:
+
+- **`stays`:** say so, in the words for a folder, whose name ends in `/`
+  there, or for a page:
+
+  > Your folder "Journal" stays only on this computer, for as long as it's
+  > called that.
+
+  > Your page "Journal" stays only on this computer, for as long as it's called
+  > that.
+
+  While its home on GitHub is being made, say neither: `home` of
+  `centered-setup` names it once that is there, with the others that stay.
+- **`sent_before` as well:** some of it was saved before this. Say instead:
+
+  > From now on, what you write in your journal stays on the computer you
+  > write it on. What it says today is on GitHub already.
+
+  With `"remote": false`, none of it is there yet: say that what it says
+  today goes along, and nothing they write from now on.
+- **`not_there`:** nothing here has that name, so nothing of theirs was
+  saved. Look for what they mean, and run it again with its name, before any
+  other run. Where it is not in this folder, say this, and run it again
+  without it: on any other computer of theirs it stays as well.
+
+  > Your journal isn't in this folder. It stays on the computer it's on.
+- **It fails:** then it does not stay yet, and nothing of theirs was saved.
+  Put right what it says, and tell them nothing before it is so.
+
+In a chat that has a machine of its own, leave out "on this computer", and
+say of it that it is only in this chat, and goes when it does.
+
+It goes by the name. Something new that has all its words in its own name
+stays as well, wherever it is, and is named once: "Journal 2027", "Old
+journal", "Journal copy". Under other words, such as "Evening pages", it goes
+along: where they have you move, rename or copy it, run this for the new name
+straight after, before any other run. Where they want none of their things to go along, name
+each one at the top, and tell them that something new goes along unless they
+name it, too.
+
+## `still_to_go`
+
+So many of their own files wait for the next run. Each run takes only as
+much as gets there soon, the smallest first, so that a run your app cuts
+off has lost nothing. And a new one of 5 MB or more waits until two minutes
+after it was written in: it may still be on its way into the folder. Run
+`push` again until this is gone, in the background where your app can, and
+go on with what they came for. Say nothing. Where a run prints no
+`"pushed": true`, the rest can wait for the next conversation.
 
 ## `look_again`
 
@@ -391,4 +587,7 @@ Exit code 2 means git failed in a way the script does not handle, and
 the instance was put back as it was. It says what git said. Work from what
 is here, commit as always, and treat it as `"reached": false`. Never
 try to repair it by rewriting history, forcing a push, or deleting and
-cloning again.
+cloning again. Where it says that another run is writing, or was ended as it
+did, a page here may be half written for now: commit only what you wrote
+yourself, by its name, and run the script again ten minutes later. It takes
+back by itself what was begun.

@@ -3,7 +3,7 @@ name: centered-setup
 description: Sets up a person's own private instance of 4C² Centered the first time, finds the one they have already, gives it a private home on GitHub, and checks that it is a safe place to keep private records. Use this skill when the person says "set me up", "look for my records" or "just let me try it", in any words and in any folder or chat, when they have just installed, cloned, copied or downloaded 4C² Centered, ask how to get started or how to use it on another device, when another skill reports that the instance is not set up, when they ask for or answer the offer of a home on GitHub or that offer comes back, when they want to change what the system, the agent or they themselves are called, their time zone or their choice about usage information, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after its repository was moved, renamed or made public.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.56.0"
+  version: "0.57.0"
   centered-type: core
 ---
 
@@ -81,7 +81,7 @@ it prints `"ready"`:
 | `which` | They have more than one. Ask which, and run what the reply says. |
 | `terms` | The welcome, with what they would be accepting. Where this very conversation set them up before, and the folder is gone since, say none of it: do as "The folder is gone" in [a repository of their own](references/a-repository-of-their-own.md) says. |
 | `question` | The one question: what to call them. |
-| `place` | They began in a repository of their own that holds other things, belongs to an organization, or cannot be seen to be private. One question about that. |
+| `place` | They began in a folder of their notes, or in a repository of their own that holds other things, belongs to an organization, or cannot be seen to be private. One question about that. Do what `before` says first. |
 | `ready` | Nothing is open. Go on to step 2. |
 | `stop` | Something stands in the way, and `why_not` says what. With `"set_up_before": true`, go to "An instance that was set up before", below. Otherwise say calmly, in two or three sentences, what you found, that nothing has been saved, and the one thing to do next. No alarm, no blame. |
 
@@ -100,11 +100,17 @@ Harbor", "sign things as Rowan Hale"). Give each name exactly as they gave
 it, and never work one out from another. Somebody who would rather give no
 name is not pressed: `--no-name`, and speak to them without one.
 
-**A place that is not for this settles itself.** In a folder of other
-things, in Documents or on the Desktop, in a public repository, and in
-Centered itself or a copy or a fork of it, the options for `start` have it
-go in a new folder. Say nothing of that: the hand-over does. Never in a
-repository other people work in, whatever else they answered.
+**In a folder of their notes**, on their own computer, it goes there beside
+them on a yes, and then you look after all of that folder: what they change in
+it, with any app, is saved along. None of it is in git before they have said
+what should stay, in step 4. Never open a note for its own sake.
+
+**A place that is not for this settles itself.** In a folder that a service
+such as iCloud keeps in step or where everything lands, in an empty one in
+Documents or on the Desktop, in a public repository, and in Centered itself or
+a copy or a fork of it, the options for `start` have it go in a new folder.
+Say nothing of that: the hand-over does. Never in a repository other people
+work in, whatever else they answered.
 
 **Where nobody can see that a repository is private**, what `ask` prints
 tells them that their private information could be seen by anyone if it is
@@ -184,7 +190,7 @@ now on, it ends with the names line:
 ```
 instance: set up
 
-Skill: centered-setup 0.56.0
+Skill: centered-setup 0.57.0
 
 <their full name>, assisted by <your name>
 ```
@@ -200,7 +206,8 @@ rule of the person's own or for a reason it gives: leave it as it is.
 
 `sent` is what sending it printed. With `"pushed": true`, or
 `"remote": false` where it has no home yet, there is nothing to do and
-nothing to say. Otherwise, or where `send_problem` says why it could not be
+nothing to say, but for what `plain-text-records` has under `tell_first` and
+`only_here`. Otherwise, or where `send_problem` says why it could not be
 sent, `then` says what to do. The history goes to the instance's main
 branch whatever branch this conversation began on, so leave the branch as
 it is: never rename it, switch to another, or merge by hand. The person is
@@ -263,6 +270,7 @@ computer, also on another day: an older instance has no note of that.
 | They | Run |
 |---|---|
 | want it, or say that their part is done | `home --yes` |
+| said what of their own things should stay, or that all may go | `home --yes --told` |
 | answer what it is to be called | `home --name "Centered"` |
 | made it in the browser, or you did with your app's tool | `home --at OWNER/NAME` |
 | say not now | `home --later` |
@@ -278,6 +286,11 @@ computer, also on another day: an older instance has no note of that.
 - **In a chat on a machine of its own** nobody types a code. You make it, with
   `--can-make`, or they do, with a link that has everything filled in, and tell
   you its name.
+- **Where notes or other things of theirs are in the folder**, their yes brings
+  one question first, and "ok" answers it: whether all of it may go, or, where
+  something there is a journal by its name, whether that stays. What was once
+  sent stays in the history for good, so nothing is made or sent before. What
+  stays is named once more when the home is there.
 - **What they answer is the name of both**, the system and its home. Say only
   that name, never how GitHub spells it. Where they had given the system a name
   before, they are not asked.

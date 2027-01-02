@@ -17,8 +17,8 @@
 Uses the sample instance built for the skill-updates skill (a set-up
 instance with two invented people, and the plugin beside it). The person
 agreed to the terms on the day it was set up, 2 November 2026, and the
-one-time move of version 0.47.0, which asks whether they still agree, is
-still to be made.
+one-time moves of versions 0.47.0 and 0.57.0, which ask whether they still
+agree, are still to be made.
 
     --asked     they were asked today and gave no answer yet. They have
                 also said yes to usage reports
@@ -42,7 +42,8 @@ from pathlib import Path
 SKILLS = Path(__file__).resolve().parents[2]
 BUILDER = SKILLS / "skill-updates" / "evals" / "sample_instance.py"
 AGREED = "2026-11-02"
-MOVE = {"skill": "centered-setup", "version": "0.47.0", "read": "skills/centered-setup/references/moves/0.47.0.md"}
+MOVES = [{"skill": "centered-setup", "version": version, "read": f"skills/centered-setup/references/moves/{version}.md"}
+         for version in ("0.47.0", "0.57.0")]
 
 
 def line(skill: str) -> str:
@@ -76,7 +77,7 @@ def main() -> int:
         listed = copy / "manifest.json"
         kept = json.loads(listed.read_text(encoding="utf-8"))
         kept["accepted"]["on"] = AGREED
-        kept["moves"] = [MOVE]
+        kept["moves"] = MOVES
         listed.write_text(json.dumps(kept, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         commit(f"skills: bring centered-setup in step\n\n{line('skill-updates')}")
         if args.asked:
