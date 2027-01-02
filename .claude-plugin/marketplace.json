@@ -7,11 +7,7 @@
   "plugins": [
     {
       "name": "centered",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/four-corner-circle/centered.git",
-        "ref": "release"
-      },
+      "source": "./",
       "description": "Executive-function support for neurodivergent people, used with The 4C² Method.",
       "skills": [
         "./skills/centered-setup",
