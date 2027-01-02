@@ -116,14 +116,16 @@ FOR_PEOPLE = re.compile(r"""(?x)
 NOT_FOR_THEM = {
     ".md": re.compile(r"(?ms)^[ >]*```.*?^[ >]*```"),
     "SKILL.md": re.compile(r"(?m)^(?!description:).+$"),
-    "interview.json": re.compile(r"""(?m)^(?!\s*"\w+":).+$|^\s*"(?:they|do|is|usual)":.*$"""),
+    "interview.json": re.compile(r"""(?mx)^(?!\s*"\w+":).+$ | ^\s*"(?:about|before|do|do_to_the_end|from|is|kept_aside
+                                      |look_first|not_sure|outside|they)":.*$"""),
 }
-# Where it may stand alone: the usual name of a person's own system, a list of our names, the plugin in Obsidian, and
-# the sentence on updates that skill-updates has, which setup says word for word once someone is set up.
+# Where it may stand alone: the usual name of a person's own system, a list of our names, the plugin in Obsidian, the
+# sentence on updates that skill-updates has, and the few that setup says of using it, as they were settled on.
 USUAL = re.compile(r"""(?x)
-    "Centered" | \b[Ii]t(?:'s|\s+is)\s+(?:called\s+)?Centered\b | \bcall\s+this\s+Centered\b | ,\s+or\s+Centered,
+    \\?"Centered\\?" | \b[Ii]t(?:'s|\s+is)\s+(?:called\s+)?Centered\b | \bcall\s+this\s+Centered\b | ,\s+or\s+Centered,
     | \bCentered's\s+updates\s+come\s+with\s+the\s+plugin\b
-    | \bThis\s+is\s+Centered,\s+and\s+I'm\b | `system_name`[^|\n]*\|\s*Centered\s*\|
+    | \bthis\s+system\s+is\s+called\s+Centered\b | `system_name`[^|\n]*\|\s*Centered\s*\|
+    | \b(?:already\s+using|able\s+to\s+use|now\s+use)\s+Centered\b
 """)
 # The legal texts, each of which says once, in full, who 4C² is.
 LEGAL = ("LICENSE.md", "docs/at-your-own-risk.md", "docs/contributor-agreement.md", "docs/privacy.md")

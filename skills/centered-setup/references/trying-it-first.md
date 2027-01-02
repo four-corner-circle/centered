@@ -3,18 +3,14 @@
 A person may want to see what Centered is like before agreeing to
 anything. That is welcome, and it is not second best.
 
-They get here in one of two ways. They ask to try it, at any point, also
-when only one question is still open. Or setup began, they
-were asked to agree, and they did not: they said "ok", gave their name or
-some other answer, or just started talking. They were then asked once
-whether they would like to agree or to look round first, and they
-chose to look, or carried on without saying "I agree". Either way it is
-the same from here. Whatever they answered on the way, their name
-included, is written nowhere. Hold it in mind for the rest of this
-conversation only: if they agree before it ends, give `ask` those
-answers as its options, and it asks only what is still open. In a later
-conversation the questions are asked afresh. Say in a clause that
-nothing was saved.
+They get here in one of two ways. They ask to try it, at any point. Or
+setup began, they were asked to agree, and they did not: they said "ok",
+gave their name, or just started talking. They were then asked once more,
+and chose to look round, or carried on without saying "I agree". Either
+way it is the same from here. Whatever they answered on the way, their
+name included, is written nowhere. Hold it in mind for the rest of this
+conversation only: if they agree before it ends, give `ask` their name as
+its option, and it does not ask again.
 
 ```bash
 python3 scripts/setup_instance.py try
@@ -42,10 +38,8 @@ the instance is being tried and the terms have not been agreed to, and copy
 each file in `records-sample/` but its README to the same place under
 `.centered/records/`, with the dates as they are.
 
-Then tell them, in three sentences or fewer: they can ask about the
-sample people and things, or just talk as they would; nothing they say
-is kept in the instance; and "set me up" starts it for real. Give one thing
-to try, such as "who is Dee?" or "what's coming up?".
+Then say what `try` prints under `say`, as it is written, and nothing more.
+Without a shell, `trying` in `assets/interview.json` has those words.
 
 **In every conversation while `trying.md` is there:**
 
@@ -86,20 +80,24 @@ to try, such as "who is Dee?" or "what's coming up?".
   then, try..." after it.
 
 **When they say "set me up", "I'm ready to use it for real" or "I
-agree"**, go back to step 1 and set up as usual: a look at where the
-conversation is, their agreement in so many words, and the questions, one
-at a time. The folder they looked round in will do, where it holds nothing
-else of theirs: `start` makes a repository of it where it is in none. While
-`trying.md` is there, `ask` leaves out the welcome, and words the two
-ways in for someone who has been looking round. "Set me up" is not
-agreeing: "I agree" is. `start` removes `trying.md` and every sample
-record from the folder it runs in, so their own records never sit beside
-invented ones. Where they looked round in another folder, take both out
-of that one too, and commit that where `trying.md` was committed: left
-there, they make every later conversation in that folder keep nothing.
-What they said while trying was not kept. What they have said in this
-conversation can be kept now, if they would like. Where they told you
-anything that
-could be kept, give `hand-over` `--told-while-trying`, and it asks, once.
-Answers to the questions given earlier in this same conversation are
-given to `ask` as its options, and are not asked again.
+agree"**, go back to step 1 of the skill, as for anybody: `ask` looks for
+records of theirs first, and then needs their agreement in so many words.
+"Set me up" is not agreeing: "I agree" is. While `trying.md` is there, it
+leaves out the welcome, and words the way on for someone who has been
+looking round. `start` removes `trying.md` and every sample record from
+the folder it runs in, and from the one they looked round in where it
+makes a new one, so their own records never sit beside invented ones.
+Where they looked round somewhere else, take both out of that folder too,
+and commit that where `trying.md` was committed: left there, they make
+every later conversation in that folder keep nothing.
+
+What they said while trying was not kept. Where they told you anything in
+this conversation that could be, ask once, in your reply to the first thing
+they say after the last message of setup:
+
+> You told me a few things while you were looking round.
+>
+> Would you like me to keep them now?
+
+On a yes, keep them as `everyday-capture` says. On a no, keep none of it,
+and say no more about it.

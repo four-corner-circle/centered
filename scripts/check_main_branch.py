@@ -529,11 +529,11 @@ def setup_details(world: World, plain: Path) -> None:
     before = held()
     for script in (SETUP, copy / INSIDE["setup"]):
         _, found, _ = world.run(script, copy, "look")
-        code, step, _ = world.run(script, copy, "ask", *BESIDE)
-        expect(found.get("holds_centered") is True and code == 0 and step.get("place") == "centered"
-               and step.get("step") == "folder" and "say" not in step,
+        code, step, _ = world.run(script, copy, "ask", "--fresh", *BESIDE)
+        expect(found.get("holds_centered") is True and code == 0 and step.get("step") == "ready"
+               and "--new-folder" in step.get("start", "") and "say" not in step,
                f"a folder that holds Centered itself: setup does not go to another place: "
-               f"{found.get('holds_centered')} {code} {step.get('step')} {step.get('place')}")
+               f"{found.get('holds_centered')} {code} {step.get('step')} {step.get('start')}")
         for words in (["start", *BESIDE], ["try"]):
             code, said, err = world.run(script, copy, *words)
             expect(code == 5 and not said and "holds Centered itself" in err,
@@ -2078,14 +2078,14 @@ def where_kept(world: World, plain: Path) -> None:
     world.git(fork, "remote", "add", "origin", "https://github.com/made_up/centered.git")
     tool.write_text(SAYS_A_FORK, encoding="utf-8")
     _, found, _ = world.run(SETUP, fork, "look")
-    _, step, _ = world.run(SETUP, fork, "ask", *BESIDE)
+    _, step, _ = world.run(SETUP, fork, "ask", "--fresh", *BESIDE)
     code, _, err = world.run(SETUP, fork, "start", *BESIDE)
     tool.write_text(as_it_was, encoding="utf-8")
     words = f"{found.get('why')} {step.get('say')} {err}"
-    expect(found.get("kind") == "fork" and step.get("place") == "centered" and code == 4
+    expect(found.get("kind") == "fork" and "--new-folder" in step.get("start", "") and code == 4
            and "public" not in words and [path.name for path in fork.iterdir()] == [".git"],
            f"a fork of Centered: it was not told as a fork, setup went ahead on someone's word, or its words are "
-           f"those for a public repository: {found.get('kind')} {step.get('place')} {code} {words[:160]}")
+           f"those for a public repository: {found.get('kind')} {step.get('start')} {code} {words[:160]}")
 
     # A folder git will not answer for is not a folder in no repository. Here it is a clone of Centered itself,
     # where setup must stop: it stops without knowing that, whoever vouches for the place, and writes nothing.
@@ -2424,8 +2424,8 @@ def set_up_once(world: World) -> None:
     _, found, _ = world.run(SETUP, two, "look")
     _, step, _ = world.run(SETUP, two, "ask")
     code, said, err = world.run(SETUP, two, "start", *BESIDE)
-    expect(found.get("set_up") is False and found.get("set_up_there") == "session/one" and step.get("step") == "stop"
-           and "with join" in str(step.get("why_not")) and code == 1 and not said
+    expect(found.get("set_up") is False and found.get("set_up_there") == "session/one" and step.get("step") == "found"
+           and "Run join," in str(step.get("do")) and code == 1 and not said
            and not (two / "manifest.json").exists() and world.git(two, "status", "--porcelain") == "",
            f"an instance set up from another place, waiting on a branch of its own: a second place was not told, or was "
            f"taken through setup again: {found.get('set_up_there')} {step.get('step')} {code} {err[:120]}")
@@ -2496,8 +2496,9 @@ def set_up_once(world: World) -> None:
     waited = noted.read_text(encoding="utf-8") != fetched
     wrapper.unlink()
     tool.write_text(as_it_was, encoding="utf-8")
-    expect(found.get("kind") == "public" and found.get("set_up_there") == "main" and code == 1
-           and step.get("step") == "stop" and joined == 0 and brought.get("kind") == "public" and world.has(public, "moss"),
+    expect(found.get("kind") == "public" and found.get("set_up_there") == "main" and code == 0
+           and step.get("step") == "found" and joined == 0 and brought.get("kind") == "public"
+           and "Looking again" in str(brought.get("do")) and world.has(public, "moss"),
            f"an instance whose repository is public now: another place was not told that it is there, or does not say "
            f"that it is public: {found.get('kind')} {found.get('set_up_there')} {code} {step.get('step')} {joined} "
            f"{brought.get('kind')} {err[:120]}")
@@ -2735,8 +2736,8 @@ def beside_other_things(world: World) -> None:
 
     # Setup asks whether the instance goes there, and once they have said so goes ahead, from any folder in it.
     _, found, _ = world.run(SETUP, top, "look")
-    _, asks, _ = world.run(SETUP, top / "notes", "ask", *[word for word in BESIDE if word != "--here"])
-    code, step, _ = world.run(SETUP, top / "notes", "ask", *BESIDE)
+    _, asks, _ = world.run(SETUP, top / "notes", "ask", "--fresh", *[word for word in BESIDE if word != "--here"])
+    code, step, _ = world.run(SETUP, top / "notes", "ask", "--fresh", *BESIDE)
     expect(found.get("set_up") is False and found.get("others", 0) > 0 and "other_manifest" not in found
            and code == 0 and asks.get("place") == "beside" and step.get("step") == "ready",
            f"a repository that holds other things: setup does not ask whether the instance goes there, and then go on: "

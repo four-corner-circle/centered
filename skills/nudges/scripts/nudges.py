@@ -47,7 +47,9 @@ the time zone on their settings page, unless --today gives another day. Prints o
                    "name". An empty list when none has. false when none may,
                    rested or not: by the pace below no nudge could be said,
                    or the person is worn out. The skill says what else it
-                   takes, and which offers are not read here.
+                   takes, and which offers are not read here. One with
+                   "settings" as "about" is a question that setup left for
+                   later: whether a monthly summary may go to the makers.
     keep           interests that were kept steadily and have gone quiet,
                    with no nudge kept about them yet and room for one
     set_aside      kept nudges for things the person wanted and had no time
@@ -104,6 +106,9 @@ The days are those kept with it: "asked" in a "paused" question in
 records/personhood/questions/, with each line here that says it came back by
 itself, and "offered" in a line that rests in
 records/personhood/skill-ideas.jsonl. With no day to be read, it is left out.
+Whether a monthly summary may go to the people who make Centered is named there
+too, from 28 days after the person agreed to the terms, and only while its line
+on the settings page is empty: nobody has asked them yet.
 
 A nudge for something set aside goes by "the same one again" only. It is
 left out while the person is worn out: rest is not room. A year after it
@@ -177,6 +182,8 @@ OFFER = "offer"  # what "said" is for an offer that came back by itself: it take
 OFFER_RESTS = [14, 28, 56]  # the days before it comes back, longer each time: weeks or months, at any level
 HOME = "personhood/questions/a-home-on-github"  # the one offer that comes sooner, as centered-setup says
 HOME_RESTS = [7, 14, 28]
+SUMMARY = "settings"  # the question on the monthly summary, which setup leaves for later
+SUMMARY_WAITS = 28
 STARTED_IS_A_LOT = 5
 BEGUN_IS_A_LOT = 8
 LATELY = 14
@@ -484,6 +491,20 @@ def rested(copy: Path, said: list[tuple[datetime.date, str, str]], today: dateti
     return found
 
 
+def left_for_later(copy: Path, today: datetime.date) -> list[dict]:
+    """The one question that setup leaves for later: whether a short summary may
+    go to the people who make Centered. Its line on the settings page is empty
+    until somebody asks. An instance from before has an answer there."""
+    if not re.search(r"(?m)^telemetry:[ \t]*$", read(copy / "settings.md")):
+        return []
+    try:
+        began = day_of(json.loads(read(copy / "manifest.json"))["accepted"]["on"])
+    except (ValueError, KeyError, TypeError):
+        return []
+    return [{"about": SUMMARY, "name": "May a short summary go back to the people who make 4C² Centered?"}] \
+        if began and (today - began).days >= SUMMARY_WAITS else []
+
+
 SETTING_LISTS = ("sources", "checkup_on", "nudges_without")
 
 
@@ -606,7 +627,7 @@ def look(copy: Path, today: datetime.date) -> dict:
     if said_today or (asked is not None and asked < pace["between"]):
         return result
 
-    result["offer"] = energy == "usual" and rested(copy, said, today)
+    result["offer"] = energy == "usual" and [*rested(copy, said, today), *left_for_later(copy, today)]
     if energy == "low":
         if "low-energy" not in without:
             helped = [{"nudge": nudge["id"], "name": nudge["name"]} for nudge in kept

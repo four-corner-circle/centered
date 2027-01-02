@@ -3,7 +3,7 @@ name: plain-text-records
 description: How 4C² Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their 4C² Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "2.9.1"
+  version: "2.10.0"
   centered-type: core
 ---
 
@@ -26,10 +26,12 @@ If it is missing, or is another kind of file by that name, this is not a
 personal instance: it may be the public reference, a fork, or some other
 project. Private records must never land there. Do not write the record.
 
-Tell the person in two or three calm sentences: this instance of Centered has
-not been set up yet, so what they said is not saved. Then give them the
-text you would have recorded, so nothing is lost. Leave out file names and
-the reasoning above unless they ask why.
+Run `python3 ../centered-setup/scripts/setup_instance.py find --offline`. Where
+it prints `found` or `which`, they are set up in another folder: say what is
+under `say`, and keep it there, as its `do` says. Otherwise tell them in two or
+three calm sentences: this instance of Centered has not been set up yet, so what
+they said is not saved. Then give them the text you would have recorded, so
+nothing is lost. Leave out file names and the reasoning above unless they ask why.
 
 ## Check the clock
 
@@ -55,9 +57,8 @@ TZ=Europe/London date
   UTC-05:00, names no zone: go by it, and keep nothing. Set the line as
   `centered-setup` describes, commit it under `instance`, and say nothing
   about it. Until then, go by your platform's clock.
-- **It follows them.** When they say they have moved, or are away in
-  another zone for a while, set it to where they are, and back when
-  they are home.
+- **It follows them.** When they say they have moved, or are away in another
+  zone for a while, set it to where they are, and back when they are home.
 
 ## Keep it light for the person
 
@@ -190,10 +191,9 @@ Read [references/ids-and-links.md](references/ids-and-links.md) before giving a 
 
 ## The person's own words
 
-People have their own names for things: "Monty" for the monstera, "the
-shed" for the home office. Those words belong to the person, not to the
-thing, so they are kept in one place in personhood and outlast any
-interest.
+People have their own names for things: "Monty" for the monstera, "the shed"
+for the home office. Those words belong to the person, not to the thing, so
+they are kept in one place in personhood and outlast any interest.
 
 `records/personhood/words.jsonl` has one line per word:
 
@@ -214,10 +214,9 @@ otherwise.
 
 ## The four names
 
-What the person calls this system, what they call you, their full name
-and what they are called are on the settings page, `settings.md` at the
-top of the instance, and nowhere else. Read them there at the start of every
-conversation.
+What the person calls this system, what they call you, their full name and
+what they are called are on the settings page, `settings.md`, and nowhere else.
+Read them there at the start of every conversation.
 
 ```
 system_name: <what they call the system; usually Centered>
@@ -238,16 +237,17 @@ assistant_name: <their name for you: EF unless they gave another>
 - **`full_name` is their name in full**, used on the last line of every
   commit and wherever something is made out in their name. If they gave
   only one of the two names, do not make the other up from it.
-- **They change when the person says so**, at any time: "call me Ro",
-  "call yourself Sol from now on". Set the line as `centered-setup`
-  describes, commit under `instance`, and confirm in a few words using the
-  new name. The person may also change the line themself.
+- **They change when the person says so**, at any time: "call me Ro", "call
+  yourself Sol from now on". Set the line as `centered-setup` describes, commit
+  under `instance`, and confirm in a few words. They may change it themself too.
 - **This page wins.** The names are not kept in the word list. The
   person's own record in people carries `full_name` (or `called`) as its
   `name`; setting the line with `setup_instance.py set` changes it there
   too, and both go in one commit.
 
-Setup asks for all four once. Never ask again.
+Setup asks only what to call them, and tells them the usual for the system and
+for you. Ask for their full name only when something is to be signed or shared
+with it, and not before. Never ask for one twice.
 
 ## About the person themself
 
@@ -368,7 +368,7 @@ from memory. For example:
 ```
 houseplants: repot the monstera into a 25cm pot
 
-Skill: plain-text-records 2.9.1
+Skill: plain-text-records 2.10.0
 
 Rowan E. Hale, assisted by EF
 ```

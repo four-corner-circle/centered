@@ -20,8 +20,7 @@ You say what is on your mind, and your assistant keeps track:
 
 There is no form to fill in, no app to keep tidy and nothing to learn.
 [Setting it up](#get-started) takes a little more: an assistant app that
-can install plugins, and two free programs that many computers have
-already.
+can install plugins and, on your own computer, three free programs.
 
 - **It is never work.** You talk, and it does the filing.
 - **There is no shame or guilt.** No streaks, no scores, no overdue
@@ -48,18 +47,18 @@ missed, and nothing you keep is ever called late or overdue.
 
 ## Get started
 
-You need two things to begin:
+You need:
 
 - An AI assistant app that can install plugins and run commands in a
   folder. One that can may need a paid plan.
-- git and Python 3.9 or later on the computer your assistant works on.
-  Many computers have both already, and your assistant can check for
-  you.
+- If your assistant works on your own computer, three free programs
+  there: [git](https://git-scm.com/downloads),
+  [Python 3.9 or later](https://www.python.org/downloads) and
+  [GitHub CLI](https://cli.github.com). Many computers have the first
+  two already, and your assistant can check for you.
 
-You do not need a GitHub account to begin. A free one, with one private
-place in it for your records, lets you open them in any conversation,
-and on your other devices. Your assistant offers that step once you have
-started, and is with you for it.
+GitHub CLI is for giving your records a private home on GitHub. That
+takes a free GitHub account as well. You can begin without either.
 
 There are three steps:
 
@@ -78,30 +77,27 @@ There are three steps:
 3. **Say "Set me up."**
 
 Your assistant welcomes you and tells you what you are accepting, and
-nothing is set up unless you agree. Then it asks five short
-things, one at a time, such as what to call you and what to call it. You
-can change every answer later, just by saying so. Then you are set up,
-and you start using it.
+nothing is set up unless you agree. It asks one question: what to call
+you. Then it offers your records a private home on GitHub, so that they
+are safe if something happens to your computer, and you can use
+4C² Centered in the cloud and on your other devices. It is with you for
+that, and "not now" is fine. From there you just talk.
 
-**Until your GitHub sync is up and running, all of it is in one place:**
-only in that one chat, or only in a folder on your own computer. So come
-back to that same chat, or start in that same folder, until then. When
-you are ready, your assistant makes the private place on GitHub, or gives
-you a link with everything filled in, and you press one button. You may
-also have to let your app reach that place, and your assistant says how.
+**Until your records have that home, they are only in one place:** in
+that one chat, or in one folder on your own computer, which your
+assistant names. So come back there each time.
 
 **Just looking?** Say "just let me try it" in place of "Set me up". You
 get a set of invented records to explore, and 4C² Centered keeps nothing
 you say. Your app still handles the conversation as it does any other,
 so try it with made-up things.
 
-**On your phone, or another computer?** Added to your account,
-4C² Centered can go with you wherever you sign in to your app. Added on
-one computer, it is on that computer only: step 1 says how to add it to
-your account. On a phone, a new conversation may begin with nothing of
-yours open. Ask first for the private place your records are in, by its
-name: until it is open, nothing is kept. If it is not on GitHub yet, go
-back to the chat or the folder you began in.
+**On your phone, or another computer?** Once your records are on GitHub,
+say "set me up" there, and your assistant finds them. Until it has,
+nothing is kept. 4C² Centered has to be there too: added to your account,
+it can go with you wherever you sign in to your app. Added on one
+computer, it is on that computer only, and step 1 says how to add it to
+your account.
 
 [The full steps](../README.md#get-started) are on GitHub, with
 [what works where](../README.md#what-works-where).

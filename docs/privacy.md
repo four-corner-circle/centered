@@ -164,7 +164,12 @@ now and then it can get something wrong.
    [the terms](at-your-own-risk.md#where-your-instance-is-kept)
    describe, all of this goes there instead. When you say yes to a home on
    GitHub, your assistant first looks whether your app lets anything be sent
-   there. That look sends nothing of yours.
+   there. That look sends nothing of yours. When you say "set me up", before
+   you have agreed to anything, and when you ask for your records or for a
+   home on GitHub, it also looks whether one of your own repositories there
+   holds your records already, where you are signed in. It asks for the name
+   of each, and whether the one hidden file that marks an instance is in it,
+   and reads nothing else in them.
 2. **Updates coming in.** Your assistant's app updates the plugin. To
    keep a skill you changed for yourself in step, 4C² Centered may also
    fetch its own history from its public repository. None of this sends
@@ -183,13 +188,12 @@ now and then it can get something wrong.
    [4C² Centered's public repository](https://github.com/four-corner-circle/centered/issues),
    under your GitHub account's name, where anyone can read it, as
    [the terms](at-your-own-risk.md#what-you-send-to-us) say.
-4. **Usage reports, if you agree.** When your instance is set up,
-   4C² Centered asks whether a short summary of how it is used, with no
-   name on it, may go back to us. The answer is "off" unless you say
-   otherwise, also when you take the usual answers without hearing the
-   question. If you say yes, one goes once a month, without a word to
-   you each time, to our own website, fourcornercircle.com, and a copy of
-   each stays in your instance.
+4. **Usage reports, if you agree.** About a month after your instance is
+   set up, 4C² Centered asks whether a short summary of how it is used,
+   with no name on it, may go back to us. The answer is "off" unless you
+   say otherwise, also before you have been asked. If you say yes, one
+   goes once a month, without a word to you each time, to our own website,
+   fourcornercircle.com, and a copy of each stays in your instance.
    [What a usage report looks like](usage-report.md) shows all that one
    may hold, and what it never holds: nothing from your records, no
    names, and nothing that says whose it is. Which of our skills are in

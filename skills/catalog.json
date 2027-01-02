@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.55.0",
-      "description": "Sets up a person's own private instance of 4C² Centered the first time, and checks that it is a safe place to keep private records. Use this skill when a person's instance, the hidden folder .centered in a repository of their own, has no manifest.json or is not there yet and they ask to be set up or to try 4C² Centered, when the person says they have just installed, cloned, copied or downloaded 4C² Centered or asks how to get started or how to use it on another device, when another skill reports that the instance is not set up, when an instance has no home on GitHub yet and a few things are kept in it or the person is about to go, or when they want to change their choice about sending usage information back, what the system, the agent or they themselves are called, or their time zone, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after its repository was moved, renamed or made public.",
+      "version": "0.56.0",
+      "description": "Sets up a person's own private instance of 4C² Centered the first time, finds the one they have already, gives it a private home on GitHub, and checks that it is a safe place to keep private records. Use this skill when the person says \"set me up\", \"look for my records\" or \"just let me try it\", in any words and in any folder or chat, when they have just installed, cloned, copied or downloaded 4C² Centered, ask how to get started or how to use it on another device, when another skill reports that the instance is not set up, when they ask for or answer the offer of a home on GitHub or that offer comes back, when they want to change what the system, the agent or they themselves are called, their time zone or their choice about usage information, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after its repository was moved, renamed or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:33046db3c7d5fa889df06ee8a4098182a5d0817ac1c3fafe5b74cd3124b53bdb"
+      "digest": "sha256:0d8da6d1436511948be99e36e0b7813f6c59e3de34135194c7711d4d7355e902"
     },
     {
       "name": "circle",
@@ -199,10 +199,10 @@
     {
       "name": "improvement-reports",
       "type": "core",
-      "version": "0.7.1",
-      "description": "Makes and sends the short usage reports that a person may have said yes to - which of 4C² Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, and when the person asks what 4C² Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Sends nothing unless the person has said yes.",
+      "version": "0.8.0",
+      "description": "Makes and sends the short usage reports that a person may have said yes to - which of 4C² Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, once about a month after setup, when nudges names the question whether reports may go, and when the person answers that question, asks what 4C² Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Sends nothing unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:646e0d2f6ba43c8095ab99ea3792f3e542db5b7b89eb365abb6dfa6ec8f137cd"
+      "digest": "sha256:5eaa10f12f4276296d712b33257224549dcc49e7b0959923a63e7ca779daba72"
     },
     {
       "name": "languages",
@@ -274,10 +274,10 @@
     {
       "name": "nudges",
       "type": "core",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "description": "How 4C² Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all (\"quit bugging me\", \"you can push me a bit more\"). It sets how much and how often for the whole of 4C² Centered. It is not for reminders on a day or at a time.",
       "path": "skills/nudges",
-      "digest": "sha256:ec371004e8fd558577138c0d6a4c136f97e83fce36bafc6d9eb37108bac394dd"
+      "digest": "sha256:29d5a4e9886eaec63f0fff4bdfcd9b2b82037a06e569f12430b19ba9a25a8a09"
     },
     {
       "name": "obsidian",
@@ -345,10 +345,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "2.9.1",
+      "version": "2.10.0",
       "description": "How 4C² Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their 4C² Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:fd80a7e01eee962782ffd397561341fc84e10ff0d8430b7036c51029052fc1ff"
+      "digest": "sha256:19400ee8f6d207059501b52b975e721ed94aa6e3197975b527ce7d629ae394fb"
     },
     {
       "name": "plans",
@@ -510,10 +510,10 @@
     {
       "name": "system-checkup",
       "type": "core",
-      "version": "0.37.1",
+      "version": "0.38.0",
       "description": "Checks that a person's 4C² Centered instance is in good order - the instance's own files, its installed skills, and the records against the rules of the skills that wrote them - and puts right what it can without troubling the person. Use this skill when the person asks whether everything is all right, working or in order, when a scheduled run calls for a checkup or an audit, when the instance is first used on a platform that can run things on a schedule, when the person asks for things to be checked more or less often or not at all by itself, when a record or file turns out to be unreadable, missing, duplicated or contradictory while doing something else, after a conversation that was cut off part-way through saving, when it has been a month or more since the last checkup and the person has not turned checkups off, and when the person mentions, corrects or answers something that a question kept in records/personhood/questions is about.",
       "path": "skills/system-checkup",
-      "digest": "sha256:e0295572e59a0ffbfdb22f648cff7d88c3ea209ae7f36a7ad086e6a6b76224fd"
+      "digest": "sha256:e6d41b5bf6546b607413a38197c65280e6221c5356124787ced3cadc5e14e685"
     },
     {
       "name": "tabletop-rpgs",
