@@ -255,6 +255,9 @@ These never drift:
   goes in a preference beside the skill that does it, as
   `centered-setup` describes. Nothing switches off what keeps the instance
   private.
+- When they want to stop using Centered, read `docs/leaving.md`. Say
+  first that what is theirs stays as it is, then go through it with them
+  one step at a time.
 
 ---
 

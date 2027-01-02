@@ -22,21 +22,32 @@ by yourself" ends it, in each app that runs one.
 2. **Switch off what runs by itself.** Say "stop checking by yourself"
    in each app that runs a daily checkup, or remove it there. A reminder
    you asked for stays in your app until you remove it.
-3. **Remove the plugin** wherever you added it: in your account, and in
-   each app that keeps plugins of its own.
-4. **Delete what 4C² Centered kept,** which is in the folder you began
-   your conversations in, in each place you used it from. **If your own
-   notes are in that folder, delete only `.centered` and `AGENTS.md` in
-   it. The rest is yours, just as you have it,** and so is an `AGENTS.md`
-   that you wrote yourself. A `README.md` that only welcomes you can go
-   too. The history, with your records in it, is in one more hidden folder
-   there, `.git`, which can go as well. If nothing of yours is in the
-   folder, delete all of it. Then delete the repository on GitHub, under
-   its **Settings**. GitHub can bring a deleted repository back for some
-   time, if you change your mind.
+3. **Delete what 4C² Centered kept,** which is in the folder that holds
+   `.centered`, in each place you used it from. If nothing of yours is in
+   that folder, delete all of it. **If your own notes are in that folder,
+   delete only `.centered` and `AGENTS.md` in it. The rest is yours, just
+   as you have it,** and so is an `AGENTS.md` that you wrote yourself.
+   The history, with your records in it, is in one more hidden folder
+   there, `.git`, which can go as well. So can these small things, which
+   4C² Centered put beside your notes:
+
+   - a `README.md` that only welcomes you;
+   - the commands that lead to 4C² Centered, in
+     `.claude/commands/centered` and in `.agents/skills`;
+   - `.gitignore` and `.gitattributes`, unless you wrote them yourself.
+
+   Your assistant can do this for you. In a folder with your own notes,
+   `AGENTS.md` and `.git` are for your own hand: until `.centered` is
+   gone, 4C² Centered holds an assistant back from deleting them.
+
+   Then delete the repository on GitHub, under its **Settings**. GitHub
+   can bring a deleted repository back for some time, if you change your
+   mind.
+4. **Remove the plugin last,** wherever you added it: in your account, and
+   in each app that keeps plugins of its own.
 
 **To keep the repository for other things,** delete its `.centered`
-folder in place of step 4, and then the `AGENTS.md` that 4C² Centered
+folder in place of step 3, and then the `AGENTS.md` that 4C² Centered
 wrote at its top, which tells an assistant that your instance is there.
 [What a person's repository holds](personal-instance.md#what-a-persons-repository-holds)
 lists what else 4C² Centered wrote beside it. The repository's history
