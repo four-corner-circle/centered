@@ -142,7 +142,10 @@ that cannot run the script reads the same page and does the same by hand.
   repository for them, where they are. In a private one of their own
   that is already kept somewhere, nothing is asked either. Where that
   holds other things, they choose: there, in one hidden folder beside
-  them, or a new one. Where an organization owns it, setup says that
+  them, or a new one. There, their assistant looks after the whole
+  repository from then on, and keeps all of it on its one main branch.
+  When they stop, it is theirs to look after again. Where an organization
+  owns it, setup says that
   other people may be able to open it, and they choose as well. Where
   setup cannot see that one is private, it asks them to check, and to
   say that it is, and that only they can open it.
