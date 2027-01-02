@@ -17,7 +17,8 @@
 Centered is described twice: in .claude-plugin/plugin.json, which Claude's
 apps read, and in plugin.json, in the portable Agent Plugins format. Both
 say the same of it, and the marketplace in .claude-plugin/marketplace.json
-offers it under the same name, from the top of this repository.
+offers it under the same name, from the branch of this repository that
+.github/workflows/release.yml moves when a release is published.
 scripts/build_catalog.py writes and checks the skills that entry names.
 The icon Claude's manifest names for a plugin directory is a square PNG
 image in the plugin, 512 to 2048 pixels on a side. A directory listing
@@ -60,6 +61,9 @@ TOP = Path(__file__).resolve().parent.parent
 CLAUDE = ".claude-plugin/plugin.json"
 PORTABLE = "plugin.json"
 MARKETPLACE = ".claude-plugin/marketplace.json"
+# Where the marketplace has an app take the plugin from: the branch that holds the release people have. By its https
+# address, since by its name on GitHub an app may ask for a key that most people do not have.
+RELEASED = {"source": "url", "url": "https://github.com/four-corner-circle/centered.git", "ref": "release"}
 SCHEMA = "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json"
 # What both manifests say about the plugin, which must be the same in each.
 SHARED = ("name", "displayName", "description", "author", "homepage", "repository", "license", "keywords",
@@ -113,9 +117,10 @@ def agree(claude: dict, portable: dict, market: dict) -> None:
         if size is None or size[0] != size[1] or not 512 <= size[0] <= 2048:
             faults.append(f"{CLAUDE}: its icon is not a square PNG image in the plugin, 512 to 2048 pixels on a side")
     offered = [plugin for plugin in market.get("plugins", []) if isinstance(plugin, dict)]
-    from_here = [plugin for plugin in offered if plugin.get("source") == "./"]
+    from_here = [plugin for plugin in offered if plugin.get("source") == RELEASED]
     if len(from_here) != 1 or from_here[0].get("name") != claude.get("name"):
-        faults.append(f'{MARKETPLACE}: it does not offer {claude.get("name")!r}, from "./", once')
+        faults.append(f'{MARKETPLACE}: it does not offer {claude.get("name")!r}, from the branch {RELEASED["ref"]!r} '
+                      f'of {RELEASED["url"]}, once')
 
 
 def kept(url: str, claude: dict) -> bool:
@@ -195,7 +200,7 @@ def loaded(details: Path, market: dict) -> None:
         return
     names = sorted(name.strip() for name in found.group(2).split(",") if name.strip())
     from_here = [plugin for plugin in market.get("plugins", []) if isinstance(plugin, dict)
-                 and plugin.get("source") == "./"]
+                 and plugin.get("source") == RELEASED]
     listed = sorted(str(path).rstrip("/").rsplit("/", 1)[-1] for path in (from_here[0].get("skills") or [])) \
         if from_here else []
     if names != listed or int(found.group(1)) != len(listed):

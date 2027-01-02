@@ -130,9 +130,14 @@ jobs:
           npm install --global --no-fund --no-audit @anthropic-ai/claude-code@2.1.353
           export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude"
           claude plugin validate .
+          # People's apps take the plugin from the branch release, as release.yml makes it. What is tried here is this
+          # change, so for a moment the plugin's entry says what it says in that branch: that the plugin is right here.
+          cp .claude-plugin/marketplace.json "$RUNNER_TEMP/marketplace.json"
+          jq '(.plugins[] | select(.name == "centered") | .source) = "./"' "$RUNNER_TEMP/marketplace.json" > .claude-plugin/marketplace.json
           claude plugin marketplace add "$GITHUB_WORKSPACE"
           claude plugin install centered@four-corner-circle
           claude plugin details centered@four-corner-circle | tee "$RUNNER_TEMP/details.txt"
+          cp "$RUNNER_TEMP/marketplace.json" .claude-plugin/marketplace.json
           python3 scripts/check_plugin.py --loaded "$RUNNER_TEMP/details.txt" --github
 
   tests:

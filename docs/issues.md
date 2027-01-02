@@ -270,7 +270,7 @@ answer.
    issue and the pull request. The notes of the release it goes into
    thank them by their GitHub name, with the offer's id. Their own
    instance thanks them as well, when its own version is still as it
-   was offered, at its first update after the change is merged: it
+   was offered, at its first update after that release is out: it
    finds the id in [`skills/taken-in.json`](../skills/taken-in.json)
    and tells them that what they offered is part of 4C² Centered now.
    Nothing else is promised.

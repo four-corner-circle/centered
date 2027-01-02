@@ -1,10 +1,10 @@
 # How main is protected
 
-4C² Centered reaches everyone from the `main` branch of this repository:
-the plugin is published from it. What reaches `main` reaches everyone
-whose app updates the plugin, so GitHub is set to guard it. This
-page says what guards it and how a
-maintainer switches each part on.
+4C² Centered is worked on in the `main` branch of this repository, and
+every release is made from it. What reaches `main` reaches everyone whose
+app updates the plugin, with the next release, so GitHub is set to guard
+it. This page says what guards it, how a release gets to everyone, and
+how a maintainer switches each part on.
 
 ## What runs on every change
 
@@ -167,24 +167,42 @@ are to have, and nothing that is still being worked on. When a release is
 published, the workflow sets the branch to that release's tag. A
 pre-release moves nothing until it is made a release.
 
-**No app goes by that branch yet.** Until v1.0.0, an app takes the plugin
-from `main`, as its entry in
+**People's apps take the plugin from that branch,** and not from `main`:
+the plugin's entry in
 [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)
-says. From v1.0.0 on, that entry is to name the branch, so that people
-get each version with its release, and not each change as it is merged.
+says so. An app that has updates turned on then brings that version. The
+notes on the release's page say what changed.
 
 The workflow refuses a tag that does not have the form of `v1.0.0`, and
 one whose commit is not part of `main`. It can write to the repository
 and to nothing else, has no secrets, and never runs what the tag holds.
+On top of the tag's commit it puts one of its own, which changes where
+the entry says that the plugin is. Without that, an app would list every
+skill there is, and not only the core and method skills.
 
-- **Where a version does harm, the branch can be set back** to the
-  release before: under **Actions**, choose **Release** and then **Run
-  workflow**, and give the tag of that release.
+- **A fix that cannot wait** goes out as a small release of its own.
+- **Where a version does harm, everyone can be set back** to the release
+  before: under **Actions**, choose **Release** and then **Run
+  workflow**, and give the tag of that release. This takes back nothing
+  that the newer version did in people's records, or brought into a copy
+  of a skill that somebody changed for themself. So a release with the
+  harm taken out follows as soon as it can.
 - **Should GitHub not let the workflow move the branch,** a maintainer
   runs the same lines on their own computer.
 
 The rules on `main` do not cover this branch. But for that, nobody pushes
-to it by hand, and nobody deletes it.
+to it by hand, and nobody deletes it: without it, no app that goes by that
+entry can install the plugin.
+
+Some things still reach people from `main`, with no release:
+
+- **The marketplace file itself,** and with it the list of core and
+  method skills. So a change that adds a skill of those kinds, or takes
+  one away, is merged right before its release.
+- **The website.** A page there can be ahead of the release that people
+  have.
+- **All of 4C² Centered, in an app that does not go by that entry** and
+  takes the plugin straight from this repository.
 
 ## The contributor agreement
 
