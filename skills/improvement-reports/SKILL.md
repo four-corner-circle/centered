@@ -1,9 +1,9 @@
 ---
 name: improvement-reports
-description: Makes and sends the short usage reports that a person may have said yes to - which of 4C² Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, and when the person asks what 4C² Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.
+description: Makes and sends the short usage reports that a person may have said yes to - which of 4C² Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, and when the person asks what 4C² Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Sends nothing unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
   centered-type: core
 ---
 
@@ -47,7 +47,7 @@ When something in `reports/improvement/` changed, commit it by itself:
 ```
 reports: usage report for December 2026
 
-Skill: improvement-reports 0.7.0
+Skill: improvement-reports 0.7.1
 
 <their full name>, assisted by <your name>
 ```
@@ -118,10 +118,12 @@ changes, they change in the same commit.
   > Centered skills you have and how often each was used, and what my
   > checkups had to put right. Nothing from your records is in it: no
   > names, none of your words. Want to see November's?
-- **"Show me."** Show the newest report in plain words, not as raw JSON
-  unless they want that. If there is none, or reports are off,
-  `usage_report.py show` prints what one about this month so far would
-  hold, and writes and sends nothing.
+- **"Show me."** When they ask about this month's, want to see one
+  before it goes, or have not said yes, or when there is none yet, run
+  `usage_report.py show`: it prints what one about this month so far
+  would hold, and writes and sends nothing. Otherwise show the newest
+  report. Either way in plain words, not as raw JSON unless they want
+  that.
 - **"Don't send that one."** If it is still `ready`, set its `state` to
   `cancelled` and commit. For a month that has no report yet, write
   `{"state": "cancelled"}` as its file, and none is made. Do not ask why.

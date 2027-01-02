@@ -33,10 +33,10 @@ Please do not open a public issue for any of these.
 ## What happens then
 
 A person at 4C² reads it and writes back. We aim to answer within two
-weeks. That is an aim, not a promise: 4C² Centered is in pre-release and
-looked after by a very small group. If nobody has answered by then,
-please write again. A fault in one of the skills that keep an instance
-private is fixed before anything else.
+weeks. That is an aim, not a promise: 4C² Centered is looked after by a
+very small group. If nobody has answered by then, please write again. A
+fault in one of the skills that keep an instance private is fixed before
+anything else.
 
 There is no payment for reports. We are glad to credit you when the fix
 is published, if you would like that.
@@ -48,6 +48,20 @@ repository or our website, we stop that first, and take down what we
 can. We tell the people it is about, where we can reach them: what got
 out, and what we did. Then we say in public what went wrong, and name
 nobody.
+
+## Who looks after it
+
+A person at 4C² who works in cybersecurity decides each change to what
+keeps an instance private. Reports of both kinds go to them, in private,
+through [**Report a vulnerability**](https://github.com/four-corner-circle/centered/security/advisories/new)
+or to **charles@fourcornercircle.com**:
+
+- **A vulnerability** is a way that something private could get out, or
+  that 4C² Centered could be made to do something it should not. Say what
+  you did, what happened, and which app you used. Made-up details will do.
+- **A security incident** has happened already: something private got out
+  through 4C² Centered, this repository or our website. Say what happened,
+  when, and where it can be seen. Leave out the private thing itself.
 
 ## Which versions
 

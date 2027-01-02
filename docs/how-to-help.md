@@ -121,12 +121,12 @@ for all of them:
 
 ## Offering something back
 
-Nothing is sent from your instance unless you agree to it.
+Nothing is sent to us from your instance unless you agree to it.
 
 **What happens to what you send.** It is public at once, and cannot be
-reliably taken back. It may be used, changed or not used. Only usage
-reports, if you agree to them, are anonymous; everything else carries
-your account's name.
+reliably taken back. It may be used, changed or not used, and it carries
+your account's name. Usage reports, if you agree to them, are the one
+exception: they are not published, and go with no name on them.
 
 **What happens to what you offer.** When a change, a skill or words of
 yours are taken in, they become part of 4C² Centered under
@@ -159,8 +159,7 @@ that line says.
 If you would rather keep something to yourself, do not send it: it goes
 on working in your own instance.
 
-4C² Centered is in pre-release, so how this works may still change.
-Today:
+Here is how each goes:
 
 - **A fault or an idea.** Say it the way you would to a friend: "the
   task list did that thing again, can you tell them". Your assistant
