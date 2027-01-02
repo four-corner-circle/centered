@@ -30,8 +30,9 @@ day     prints, as JSON, everything dated on each day from DATE to --to
           - each record whose "when", "until", "after", "by" or "ended"
             falls on the day;
           - each record on the days between its "when" and its "until",
-            such as a week away, with "goes_on": "day 3 of 7", unless it
-            was called off or ended sooner;
+            such as a week away, with "goes_on": "day 3 of 7". One that was
+            called off or ended sooner is on none of the days that were
+            left, its "until" among them;
           - each step of a task whose own "when" falls on the day, as
             "step";
           - each birthday and other date that comes round every year, from
@@ -65,12 +66,16 @@ spent   prints, as JSON, the time from DATE to --to that went on LINK (a
         whose "project" is LINK. Time is "until" minus "at", or "hours".
         What is about LINK and has no time is listed as not counted, and so
         is a plan not marked done: one that was called off, is still to
-        come, or was never said to have happened. A line marked "best_guess"
-        is counted, with "best_guess": true beside it, and the hours that
-        rest on guesses are added up as "best_guess_hours".
+        come, or was never said to have happened. Hours known only by a
+        month or a year are counted when all of it that has come by today
+        is asked for. When only a part of it is, they are listed as not
+        counted, with their "hours". A line marked "best_guess" is counted,
+        with "best_guess": true beside it, and the hours that rest on
+        guesses are added up as "best_guess_hours".
 
 Days are passed in as YYYY-MM-DD, because the clock on the machine may not
-be on the person's time.
+be on the person's time. Today is taken in the time zone on their settings
+page.
 
 Exit codes: 0 printed; 1 there are no records in the instance; 2 a date or a
 time could not be read.
@@ -80,7 +85,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+import zoneinfo
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -168,15 +175,21 @@ def days_of(line: dict) -> tuple[str, str]:
     return start, end if len(end) == 10 and end > start else start
 
 
+def over(fields: dict, day: str) -> bool:
+    """Whether something that was to run on to this day was called off, or had
+    ended before it. With no first day kept, only "ended" tells: "until" may
+    be the day a thing of theirs left them."""
+    when, ended = (str(fields.get(key) or "")[:10] for key in ("when", "ended"))
+    return when != day and (when > "" and fields.get("state") in RETIRED or "" < ended < day[:len(ended)])
+
+
 def goes_on(fields: dict, day: str) -> str | None:
     """Which day of something this is, such as "day 3 of 7", on the days
     between its first and its last. None on those two and on any other, and
     where it was called off or had ended by then."""
-    first, last, ended = (moment(str(fields.get(key) or "")[:10]) for key in ("when", "until", "ended"))
+    first, last = (moment(str(fields.get(key) or "")[:10]) for key in ("when", "until"))
     this = moment(day)
-    if first is None or last is None or not first < this < last:
-        return None
-    if fields.get("state") in RETIRED or ended is not None and ended < this:
+    if first is None or last is None or not first < this < last or over(fields, day):
         return None
     return f"day {(this - first).days + 1} of {(last - first).days + 1}"
 
@@ -217,6 +230,8 @@ def gather_day(records: Path, day: str) -> list[dict]:
         for what, value in dated:
             if not value or isinstance(value, list):
                 continue
+            if what == {"field": "until"} and over(fields, value[:10]):
+                continue  # it was only the last day that was planned
             if value[:10] == day:
                 found.append({"from": link, **what, "time": value, "name": fields.get("name"),
                               "state": fields.get("state")})
@@ -379,7 +394,21 @@ def hhmm(value: str | None) -> int | None:
     return total
 
 
-def spent(records: Path, link: str, start: str, end: str) -> dict:
+def their_today(copy: Path) -> date:
+    """Today where the person is: in the time zone on their settings page,
+    or by the machine's own clock when none is kept."""
+    page = copy / "settings.md"
+    text = read_page(page) if page.is_file() else ""
+    found = re.search(r"^time_zone:[ \t]*(\S+)[ \t]*$", text, re.MULTILINE)
+    if found:
+        try:
+            return datetime.now(zoneinfo.ZoneInfo(found.group(1))).date()
+        except (zoneinfo.ZoneInfoNotFoundError, ValueError):
+            pass
+    return date.today()  # no time zone kept
+
+
+def spent(records: Path, link: str, start: str, end: str, today: str) -> dict:
     tasks = {name for name, fields in pages(records) if fields.get("project") == link}
     targets = {link} | tasks
 
@@ -389,26 +418,33 @@ def spent(records: Path, link: str, start: str, end: str) -> dict:
         return bool(targets & set(held))
 
     counted, not_counted, total, guessed = [], [], 0.0, 0.0
+    # The first day after what is asked for. When that reaches today, no day after it has come yet.
+    beyond = "9999" if end >= today else (date.fromisoformat(end) + timedelta(days=1)).isoformat()
     items = [(where, line) for where, line in log_lines(records)]
     items += [(name, {**fields, "at": fields.get("when")}) for name, fields in pages(records)
               if fields.get("when") and "about" in fields]
     for where, item in items:
         first, _ = days_of(item)
-        if not about(item) or not first or not start <= first <= end:
+        loose = len(first) < 10  # known only by its month or its year
+        last = str(item.get("until") or first)[:10] if loose and not item.get("day") else first
+        if not about(item) or not first or first > end or last < start[:len(last)]:
             continue
         time = item.get("hours")
         try:
-            time = float(time) if time is not None else hours_between(item.get("at"), item.get("until"))
+            time = float(time) if time not in (None, []) else hours_between(item.get("at"), item.get("until"))
         except ValueError:
             time = None
         if time is None or time < 0 or item.get("state", "done") != "done":
             not_counted.append(where)
             continue
-        total += time
         entry = {"from": where, "hours": time, "day": first}
         if item.get("best_guess") is True:
             entry["best_guess"] = True
-            guessed += time
+        if loose and (start > f"{first}-01-01"[:10] or last >= beyond[:len(last)]):  # only a part of it is asked for
+            not_counted.append({**entry, "until": last} if last != first else entry)
+            continue
+        total += time
+        guessed += time if "best_guess" in entry else 0
         counted.append(entry)
     found = {"about": link, "from": start, "to": end, "hours": round(total, 2), "counted": counted,
              "not_counted": not_counted}
@@ -453,6 +489,7 @@ def main() -> int:
     two.add_argument("link")
     two.add_argument("--from", dest="start", required=True)
     two.add_argument("--to")
+    two.add_argument("--today", help="today's date as YYYY-MM-DD, for testing")
     two.add_argument("--copy", type=Path, default=Path.cwd())
     args = parser.parse_args()
     args.copy = the_copy(args.copy)
@@ -480,8 +517,8 @@ def main() -> int:
         print(f"Could not read a date: {error}", file=sys.stderr)
         return 2
     if args.action == "spent":
-        print(json.dumps(spent(records, args.link.removesuffix(".md"), first.isoformat(), last.isoformat()),
-                         indent=1, ensure_ascii=False))
+        print(json.dumps(spent(records, args.link.removesuffix(".md"), first.isoformat(), last.isoformat(),
+                               args.today or their_today(args.copy).isoformat()), indent=1, ensure_ascii=False))
         return 0
     print(json.dumps(stretch(records, first, last), indent=1, ensure_ascii=False))
     return 0

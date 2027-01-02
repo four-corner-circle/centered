@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the timeline skill.
 
-    python3 sample_instance.py DIRECTORY [--plans] [--calendar [--on]]
+    python3 sample_instance.py DIRECTORY [--plans] [--november] [--calendar [--on]]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it. It
@@ -38,6 +38,10 @@ skills that keep what follows. It adds, all invented:
                 called off; the plasterer on the 18th, 09:00 to 12:00,
                 about the project, still to come; and helping Dee move in
                 March 2027, with no day yet
+    --november  adds a week in Leeds, planned for 14 to 20 November, from which
+                Rowan came home on the 17th; Tomás minding the house until the
+                20th, who left on the 18th; and 4 hours on the project, some
+                time in November
     --calendar  adds a stand-in calendar service, and says in
                 DIRECTORY-platform.md that the platform can reach it with
                 evals/sample_calendar.py. It has one calendar, "Home", with
@@ -93,6 +97,13 @@ MORE_PLANS = {
         f'---\nname: The plasterer\nstate: open\nwhen: "2026-12-18T09:00"\nuntil: "2026-12-18T12:00"\nabout: [{ROOM}]\n---\n'),
     "interests/plans/plans/helping-dee-move.md": f'---\nname: Helping Dee move\nstate: open\nwhen: "2027-03"\nwith: [{DEE}]\n---\n',
 }
+ENDED_EARLY = {
+    "interests/plans/plans/a-week-in-leeds.md": (
+        '---\nname: A week in Leeds\nstate: done\nwhen: "2026-11-14"\nuntil: "2026-11-20"\nended: "2026-11-17"\n---\n'),
+    "interests/plans/plans/tomas-minding-the-house.md": (
+        '---\nname: Tomás minding the house\nstate: done\nuntil: "2026-11-20"\nended: "2026-11-18"\n---\n'),
+}
+SOME_TIME = {"at": "2026-11", "what": "cleared it out", "hours": 4, "about": [ROOM]}
 LINES = {
     "interests/locations/log/2026-12.jsonl": [
         {"at": "2026-12-12T10:30-05:00", "until": "2026-12-12T11:00-05:00", "what": "trip", "from": HOME, "to": LOCK,
@@ -167,6 +178,7 @@ def main() -> int:
     )
     parser.add_argument("directory", type=Path, help="where to build the instance")
     parser.add_argument("--plans", action="store_true", help="add four more plans")
+    parser.add_argument("--november", action="store_true", help="add two plans that ended early, and hours some time in November")
     parser.add_argument("--calendar", action="store_true", help="add a stand-in calendar service")
     parser.add_argument("--on", action="store_true", help="the timeline is on for a calendar named Timeline")
     args = parser.parse_args()
@@ -181,7 +193,9 @@ def main() -> int:
     copy = Path(built.stdout.strip())
     try:
         top, records = copy.parent, copy / "records"
-        for path, text in {**FILES, **(MORE_PLANS if args.plans else {})}.items():
+        if args.november:
+            LINES["interests/projects/log/2026-11.jsonl"].append(SOME_TIME)
+        for path, text in {**FILES, **(MORE_PLANS if args.plans else {}), **(ENDED_EARLY if args.november else {})}.items():
             (records / path).parent.mkdir(parents=True, exist_ok=True)
             (records / path).write_text(text, encoding="utf-8")
         for path, lines in LINES.items():

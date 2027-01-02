@@ -312,10 +312,10 @@
     {
       "name": "outbox",
       "type": "core",
-      "version": "0.11.0",
+      "version": "0.11.1",
       "description": "Notices when something a person says is a fault in a skill or a wish for something 4C² Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make 4C² Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make 4C² Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.",
       "path": "skills/outbox",
-      "digest": "sha256:286c7413edf385de067456bd6dba3ce86e020a321c06262184c7f727ed41b211"
+      "digest": "sha256:9f5f57b5e8653725d373c68cde7ecc9dcc9dba7874b1c62fad8017e7b151612f"
     },
     {
       "name": "people",
@@ -564,10 +564,10 @@
     {
       "name": "timeline",
       "type": "interest",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "description": "4C² Centered's calendar view - the person's life in time, past, present and future - brought together from everything dated that 4C² Centered keeps - where they were, what they did and ate, who they saw, plans, tasks, birthdays, follow-ups. It keeps nothing of its own. Use whenever the person asks what they did or said about a day (\"what did I say about the 11th?\"), how much time went on something (\"how many hours did I put into the spare room last month?\"), what is coming up, or what a day looked or looks like; when they ask to fill in a day; whenever they say how long they spent on something; and when they ask to see all this on a calendar of theirs.",
       "path": "skills/timeline",
-      "digest": "sha256:9b426373d3ecd1af0f5aac48a73e93ced47acb9af93248021f3789304c964f8d",
+      "digest": "sha256:197c5e77ca18ee01a8a68f5db4feb732715193cfade5c0410b184586f185de26",
       "taken_in": [
         "sha256:22b7c6c57ee92af1fb369154a67d0fa2de3f3cebae70069b5cd86d467e676372"
       ]

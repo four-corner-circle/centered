@@ -20,7 +20,8 @@ Three folders, and a file is only ever in one:
                         yes, and it goes at the first chance. Nothing else is
                         ever in outbox/.
     reports/sent/       posted, with the address of where it is
-    reports/not-sent/   the person decided against it
+    reports/not-sent/   the person decided against it, or it was theirs to
+                        send in private
 
     outbox.py drafts                what is written and not agreed to, each one
                                     checked for anything private
@@ -97,9 +98,10 @@ its kind: Centered knows an offer by its title.
 for an address, or the item is a comment: the link opens the right page and
 the person pastes the body, which "text ID --body" prints.
 
-"sent" refuses an address that is not an issue, pull request or comment in
-Centered's own repository, and an item that is not in outbox/ with the
-person's yes to the text as it is.
+"link" and "sent" refuse an item that is not in outbox/ with the person's yes
+to the text as it is, and one the check finds something in. "sent" also refuses
+an address that is not an issue, pull request or comment in Centered's own
+repository.
 
 Exit codes:
   0  done
@@ -378,9 +380,18 @@ def main() -> int:
         if state not in {"draft", "ready"}:
             return refuse(f"it is already {state}")
         return show({"cancelled": move(copy, path, "cancelled", {"agreed": None}).stem})
+    if args.action == "link" and offered(path) and not contributing(copy):
+        return refuse(f"{path.stem} {not_agreed}")
+
+    # link and sent: only what is queued, as the person said yes to it
+    if state != "ready":
+        return refuse("it is not in outbox/, so the person has not said yes to it" if state == "draft"
+                      else f"it is already {state}")
+    if not agreed(path):
+        return refuse("the person has not said yes to this text as it is now")
+    if private_check(copy, path, args.today)["found"]:
+        return refuse("the check finds something private in it")
     if args.action == "link":
-        if offered(path) and not contributing(copy):
-            return refuse(f"{path.stem} {not_agreed}")
         title = fields.get("name", path.stem)
         if fields.get("on"):
             return show({"link": fields["on"], "paste": True})
@@ -393,14 +404,8 @@ def main() -> int:
 
     # sent
     address = args.rest[1] if len(args.rest) > 1 else ""
-    if state != "ready":
-        return refuse("it is not in outbox/, so the person has not said yes to it")
     if not POSTED.match(address):
         return refuse(f"the address must be an issue, pull request or comment in {TO}")
-    if not agreed(path):
-        return refuse("the person has not said yes to this text as it is now")
-    if private_check(copy, path, args.today)["found"]:
-        return refuse("the check finds something private in it")
     target = move(copy, path, "sent", {"sent": f'"{day}"', "where": address})
     return show({"sent": target.stem, "where": address})
 

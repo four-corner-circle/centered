@@ -21,8 +21,8 @@ Four choices shape everything else:
   JSON Lines or Python, so it can be read, diffed and kept with ordinary
   tools. There are no databases and no binary office files. YAML files
   and `CODEOWNERS` appear only under `.github/`, and git's own
-  `.gitignore` stands at the top. The one exception is the 4C² logo,
-  whose images show where 4C² Centered is from.
+  `.gitignore` and `.gitattributes` stand at the top. The one exception
+  is the 4C² logo, whose images show where 4C² Centered is from.
 - **Any assistant.** Skills follow the open
   [Agent Skills](https://agentskills.io/) format. Nothing depends on one
   platform: the skills come as a plugin, wherever the assistant's app

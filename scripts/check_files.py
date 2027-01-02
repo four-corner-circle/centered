@@ -14,7 +14,8 @@ every file git tracks and reports any that is not one of these:
   - Markdown (.md), JSON (.json), JSON Lines (.jsonl) or Python (.py);
   - YAML (.yml) or the owners list (CODEOWNERS), only under .github/,
     for the settings GitHub reads there;
-  - git's own list of what is never committed, .gitignore.
+  - git's own .gitignore, for what is never committed, and
+    .gitattributes, for how lines end.
 
 Each of them must be UTF-8 text with no NUL byte in it. A JSON file must
 be valid JSON, and every line of a JSON Lines file a JSON object. Such a
@@ -27,6 +28,10 @@ or dark, then the size, such as docs/images/4cc-logo-black-512.png, and
 the plugin's icon, .claude-plugin/icon.png. Each must be a whole, square
 PNG image and nothing more: no text, dates or other notes kept inside
 it, and nothing after its end.
+
+It also sees that .gitattributes has git end every line the same way on
+every computer. A skill whose lines end another way does not match its
+fingerprint in the catalog.
 
     check_files.py              check the repository this file is in
     check_files.py --root DIR   check the repository at DIR
@@ -55,7 +60,7 @@ from pathlib import Path
 TEXT = {".md", ".json", ".jsonl", ".py"}
 GITHUB_ONLY = {".yml"}
 GITHUB_NAMES = {"CODEOWNERS"}
-NAMES = {".gitignore"}
+NAMES = {".gitignore", ".gitattributes"}
 LOGO = re.compile(r"docs/images/4cc-(?:logo|favicon)-(?:black|white|light|dark)-[1-9][0-9]*\.png")
 ICON = ".claude-plugin/icon.png"
 PNG = b"\x89PNG\r\n\x1a\n"
@@ -171,6 +176,10 @@ def check(root: Path) -> list[dict]:
                 why = image_problem(data) if logo else text_problem(path, data)
         if why:
             found.append({"path": path, "why": why})
+    ends = subprocess.run(["git", "-C", str(root), "ls-files", "--eol"], capture_output=True, check=True).stdout
+    if any(line.startswith(b"i/lf") and b"eol=lf" not in line for line in ends.splitlines()):
+        found.append({"path": ".gitattributes", "why": "it does not have git end every line the same way, so a skill "
+                                                       "may not match its fingerprint in the catalog"})
     return found
 
 

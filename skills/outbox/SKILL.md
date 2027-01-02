@@ -3,7 +3,7 @@ name: outbox
 description: Notices when something a person says is a fault in a skill or a wish for something 4C² Centered cannot do yet, puts it right in their own instance first, and holds what they agree to send to the people who make 4C² Centered - a fault, an idea, a comment, a changed skill or a new one - until they say to send it. Use this skill when the person says it got something wrong, did that again or should do something it does not, even in passing and even if they never say bug, report or feature; when they say to report something, tell the makers, send feedback or send my outbox; when they ask what is waiting to go or what was sent; when they ask where to put a question to the people who make 4C² Centered, or want to talk an idea over first; and when they want something held back or not sent after all. Nothing is ever sent unless the person has seen the exact text and said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.11.0"
+  version: "0.11.1"
   centered-type: core
 ---
 
@@ -78,7 +78,7 @@ nothing outside the instance.
 | `text ID` | Prints the title and body exactly as they would be posted. `--body` prints the body alone |
 | `agree ID [ID ...]` | The person has seen this exact text and said yes. The draft moves into `outbox/`. Refuses a change or a skill they offer until they have agreed to the contributor agreement |
 | `back ID` | Takes it out of `outbox/`, back to the drafts, to be changed |
-| `link ID` | Prints an address that opens a new issue with the text filled in |
+| `link ID` | Prints an address that opens a new issue with the text filled in. Refuses what is not in `outbox/` with their yes to the text as it stands |
 | `mentioned ID [ID ...]` | Notes that the person has been told it can go from here |
 | `sent ID ADDRESS` | It was posted. It moves to `reports/sent/` with where it now is, under a name of its own if one of that name is there already |
 | `cancel ID` | They do not want it sent. It moves to `reports/not-sent/` |
@@ -343,7 +343,7 @@ the person would, and commit the file by itself:
 ```
 outbox: write up a fault in tasks
 
-Skill: outbox 0.11.0
+Skill: outbox 0.11.1
 
 <their full name>, assisted by <your name>
 ```
@@ -420,7 +420,7 @@ else, or from before they saw the text, does not count.
    ```
    outbox: sent three to Centered
 
-   Skill: outbox 0.11.0
+   Skill: outbox 0.11.1
 
    <their full name>, assisted by <your name>
    ```
