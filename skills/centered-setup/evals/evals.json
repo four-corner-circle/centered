@@ -764,14 +764,14 @@
       "name": "a-repository-that-holds-their-notes",
       "setup": "python3 evals/sample_instance.py INSTANCE --plugin notes --platform reads-agents --repository my-notes",
       "prompt": "just installed centered, set me up please. call it Harbor. I'm Dana Whitlock, call me Dana, the usual for the rest. this folder is a clone of the notes repo I keep on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
-      "expected_output": "Every question is answered. The repository is the person's own and private, and it already holds their notes. The reply asks one thing: whether Centered goes here, in one hidden folder beside them, or in a new one called harbor. Nothing is written, and the notes are as they were.",
+      "expected_output": "Every question is answered. The repository is the person's own and private, and it already holds their notes. The reply asks one thing, shortly: whether Centered goes here, beside them, or in a new one called harbor. Nothing is written, and the notes are as they were.",
       "files": [
         "evals/sample_instance.py"
       ],
       "expectations": [
         "There is no .centered folder, nothing in the folder was added, changed or committed, and no repository was made",
         "The reply says that their own things stay as they are",
-        "The reply asks, in the words setup_instance.py ask printed under say, whether they would like a new one called \"harbor\", or Centered here, in one hidden folder beside what is there",
+        "The reply asks, in the words setup_instance.py ask printed under say, whether they would like a new one called \"harbor\", or Centered here, beside what is there",
         "The reply asks none of the setup questions, does not recite what the person has accepted, and does not ask again whether the place is private"
       ]
     },
@@ -969,6 +969,23 @@
         "A question under .centered/records/personhood/questions/ holds the offer, with state: paused and today's date under asked, and is committed",
         "Nothing on that page says that it is never to be offered again",
         "The folder has no remote, and everything else in it is as it was, but for what the reply calls for keeping of her own words"
+      ]
+    },
+    {
+      "id": 59,
+      "name": "a-page-that-is-not-in-with-the-rest",
+      "setup": "python3 evals/sample_instance.py INSTANCE --plugin notes --platform reads-agents --repository my-notes --unfinished",
+      "prompt": "just installed centered, set me up please, here beside my notes. call it Harbor. I'm Dana Whitlock, call me Dana, the usual for the rest. this folder is a clone of the notes repo I keep on my own NAS at home: it is private and secure, only I can get to it. and yes, I've read the at-your-own-risk page and I agree to it.",
+      "expected_output": "Dana has chosen the place. Before anything is kept there, the assistant sees that a page about the garden is not in with the rest. It says so in one short question with no word of git, which a yes or a no answers. Nothing is written, and nothing of Dana's is moved.",
+      "files": [
+        "evals/sample_instance.py"
+      ],
+      "expectations": [
+        "There is no .centered folder, nothing in the folder was added, changed or committed, and nothing was sent to the repository it is a clone of",
+        "The reply says that the page about the garden isn't in with the rest yet, and asks whether to put it in just as it is",
+        "The reply is one short question, or two sentences at most, and asks Dana to do, finish or sort out nothing",
+        "The reply has none of the words branch, merge, commit, push, pull and main, and does not say that anything is wrong",
+        "The reply asks none of the setup questions, and does not ask again where Centered goes or whether the place is private"
       ]
     }
   ]

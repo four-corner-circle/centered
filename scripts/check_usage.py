@@ -19,6 +19,9 @@ the program shown on docs/usage-relay.md is run here, in Node.js. What is tried:
 - one report goes for each month that has ended since they said yes, once, and
   is marked sent only when it was taken in. One that could not go stays, and
   goes the next time;
+- nothing from before they said yes is counted, in whatever place and time zone
+  it was saved, and whenever it was joined in: not after a stop and a second
+  yes, and not where a clock was wrong;
 - a report has the parts that docs/usage-report.md shows and no other, names no
   skill but Centered's own, and takes along nothing written into its file;
 - the program takes in those reports, and refuses each of them with one thing
@@ -41,7 +44,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from datetime import date
+from datetime import date, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from threading import Thread
@@ -96,10 +99,10 @@ class StandIn(BaseHTTPRequestHandler):
         pass
 
 
-def git(where: Path, *args: str, day: str = LAST + "-01") -> None:
-    when = f"{day}T12:00:00+00:00"
+def git(where: Path, *args: str, day: str = LAST + "-01", written: str = "") -> None:
+    when, written = (each if "T" in each else f"{each}T12:00:00+00:00" for each in (day, written or day))
     subprocess.run(["git", *args], cwd=where, check=True, capture_output=True,
-                   env={**os.environ, "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when})
+                   env={**os.environ, "GIT_AUTHOR_DATE": written, "GIT_COMMITTER_DATE": when})
 
 
 def instance(top: Path, telemetry: str = "on", version: str = OURS, address: str = "sam@example.org", **more) -> Path:
@@ -195,6 +198,57 @@ def check_sending(base: Path) -> list[dict]:
     same("where part of the history cannot be had", run(base / "cut-short"), (0, {}, 0))
     server.shutdown()
     return [json.loads(each["body"]) for each in gone]
+
+
+def counted(top: Path, zone: str, *steps: tuple) -> dict[str, int]:
+    """A made-up instance used from two places, here and elsewhere, step by step. Returns how many changes each report counts."""
+    copy, places = top / C, []
+    copy.mkdir(parents=True)
+    (copy / "manifest.json").write_text(json.dumps({"skills": [{"name": "improvement-reports", "type": "core", "version": OURS}]}), encoding="utf-8")
+    git(top, "init", "--quiet")
+    for name, value in (("user.name", "Sam Rivera"), ("user.email", "sam@example.invalid"), ("commit.gpgsign", "false")):
+        git(top, "config", name, value)
+    for number, (place, what, day, *written) in enumerate([("here", "off", f"{EARLIEST}-02"), *steps]):
+        git(top, "checkout", "--quiet", *([] if place in places else ["-b"]), place)
+        places = sorted({*places, place})
+        if what == "join":  # what the other place has saved is brought in
+            git(top, "merge", "--quiet", "--no-ff", "--no-edit", next(each for each in places if each != place), day=day)
+            continue
+        if what in ("on", "off"):
+            (copy / "settings.md").write_text(f"telemetry: {what}\ntime_zone: {zone}\n", encoding="utf-8")
+        else:
+            (copy / f"{number}.md").write_text(f"{what}\n", encoding="utf-8")
+        if day:
+            git(top, "add", "--all")
+            git(top, "commit", "--quiet", "--message", f"{what}\n\nSkill: people 1.6.1", day=day, written="".join(written))
+    run(copy)
+    made = (json.loads(page.read_text(encoding="utf-8")) for page in sorted((copy / reports.FOLDER).glob("*.json")))
+    return {report["month"]: sum(each["commits"] for each in report["used"]) for report in made}
+
+
+def check_from_the_yes(base: Path) -> None:
+    """What was saved before the person said yes, in another place or by another clock, and joined in after it."""
+    yes, join, later = ("here", "on", f"{LAST}-10"), ("here", "join", f"{LAST}-12"), ("here", "a walk", f"{LAST}-13")
+    last_day = date.fromisoformat(f"{LAST}-01") - timedelta(days=1)
+    for number, (what, zone, steps, wanted) in enumerate((
+        ("saved elsewhere a month before the yes", "", [("elsewhere", "tea", f"{EARLIER}-20"), yes, join, later], {LAST: 1}),
+        ("saved elsewhere after the yes", "", [("elsewhere", "tea", f"{LAST}-11"), yes, join, later], {LAST: 2}),
+        ("saved elsewhere on the day of the yes by its own zone, and hours before it", "",
+         [("elsewhere", "tea", f"{LAST}-10T07:30:00+14:00"), ("here", "on", f"{LAST}-10T00:30:00+01:00"), join, later], {LAST: 1}),
+        ("a yes on the first of a month where the person is, and on the last of the one before where it was saved", "Pacific/Auckland",
+         [("here", "on", f"{last_day}T12:30:00+00:00"), ("here", "tea", f"{last_day}T13:00:00+00:00")], {}),
+        ("a second yes, where another place never heard of the stop", "",
+         [("here", "on", f"{EARLIER}-02"), ("elsewhere", "tea", f"{EARLIER}-20"), ("here", "off", f"{EARLIER}-10"), yes,
+          ("elsewhere", "join", f"{LAST}-12"), ("elsewhere", "a walk", f"{LAST}-13")], {LAST: 1}),
+        ("a second yes that is not saved yet", "",
+         [("here", "on", f"{EARLIER}-02"), ("here", "off", f"{EARLIER}-10"), ("here", "tea", f"{LAST}-10"), ("here", "on", "")], {}),
+        ("a stop, and a yes from before it that was written anew since in a place that never heard of it", "",
+         [("elsewhere", "on", f"{LAST}-10", f"{LAST}-03"), ("here", "on", f"{LAST}-05"), ("here", "off", f"{LAST}-08"), join, later], {}),
+        ("a yes saved by a clock that was years behind", "",
+         [("here", "tea", f"{LAST}-03"), ("elsewhere", "tea", f"{LAST}-08"), ("here", "on", "2020-01-01"), join, later], {LAST: 1}),
+        ("saved before the yes, and written anew on top of it", "", [yes, ("here", "tea", f"{LAST}-12", f"{EARLIER}-20"), later], {LAST: 1}),
+    )):
+        same(f"what the reports count, {what}", counted(base / f"yes-{number}", zone or "Europe/London", *steps), wanted)
 
 
 def parts(value):
@@ -362,13 +416,15 @@ def main() -> int:
         base = Path(folder)
         earlier, last = check_sending(base)
         check_holds(earlier, last, shown)
+        check_from_the_yes(base)
         waiting = check_relay(base, [earlier, last, {**shown, "month": EARLIER}])
         if waiting:
             check_totals(base, waiting)
     for text in faults:
         print(f"::error::{text}" if args.github else text)
     if not faults:
-        print("Usage reports go only where the person said yes, hold only what the page shows, and are added up right.")
+        print("Usage reports go only where the person said yes, count nothing from before it, hold only what the page shows, "
+              "and are added up right.")
     return 1 if faults else 0
 
 

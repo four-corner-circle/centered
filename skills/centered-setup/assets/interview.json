@@ -271,8 +271,8 @@
       ]
     },
     "beside": {
-      "before": "First see whether other people work in it: git shortlog -sn HEAD names everyone who saved something there. Where there are others, say in a sentence that those people could read what they tell you here, and offer a new one instead. Where they have just named this repository, or told you that it is private, leave out the first sentence of say.",
-      "say": "Last thing: a private place for what you tell me. This is your private repository \"{name}\", and it already holds other things. You can have a new one called \"{new}\", just for this. Or, if only you can open this one, I can keep it here, in one hidden folder beside them, with a page or two that say what it is: your things stay as they are, and I keep the whole repository in step between the places you use it from. Which would you like?",
+      "before": "First see whether other people work in it: git shortlog -sn HEAD names everyone who saved something there. Where there are others, say in a sentence that those people could read what they tell you here, and offer a new one instead. Then see whether all that is in it is on its main branch, as \"Brought in line first\" in references/a-repository-of-their-own.md says. Where they have told you that it is private, leave out \"if only you can open it\". If they ask what would be there, it is one hidden folder and a page or two that say what it is, and when they stop, all of it is theirs to look after again.",
+      "say": "Last thing: a private place for what you tell me. I can keep it here in \"{name}\", beside your other things, if only you can open it. They stay as they are, and I look after all of it for you. Or you can have a new one called \"{new}\", just for this. Which would you like?",
       "again": "Shall we go with a new one called \"{new}\"? It's the simplest, and only you can open it. If only you can open this one too, and you'd like it here, just say \"here\".",
       "replies": [
         {
