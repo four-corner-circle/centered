@@ -34,7 +34,8 @@ folder in place of step 4, and then the `AGENTS.md` that 4C² Centered
 wrote at its top, which tells an assistant that your instance is there.
 [What a person's repository holds](personal-instance.md#what-a-persons-repository-holds)
 lists what else 4C² Centered wrote beside it. The repository's history
-still holds your records then.
+still holds your records then. Your other things are as you left them,
+and from then on the repository is yours to look after again.
 
 ## What stays somewhere else
 

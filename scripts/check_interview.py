@@ -375,7 +375,7 @@ def check_page(page: dict, setup) -> None:
         if any(str((place.get(name) or {}).get(key)).count("?") != 1 for key in ("say", "again")):
             fault(f"a place for what they tell, {name}: each wording asks one thing")
     for name, words in (("unseen", "could be seen by anyone"), ("shared", "other people in it may be able to open it"),
-                        ("beside", "if only you can open this one")):
+                        ("beside", "if only you can open it")):
         if words not in str((place.get(name) or {}).get("say")):
             fault(f"a place for what they tell, {name}: it is not said who could read it there")
     if "say" in (place.get("folder") or {"say": ""}) or "{folder}" not in place["folder"].get("do", ""):

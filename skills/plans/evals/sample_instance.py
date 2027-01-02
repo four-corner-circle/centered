@@ -12,7 +12,7 @@
 # ///
 """Build a sample personal instance of Centered for testing the plans skill.
 
-    python3 sample_instance.py DIRECTORY [--plans [--others] | --further] [--without plans]
+    python3 sample_instance.py DIRECTORY [--plans [--others] | --further | --to-book] [--without plans]
 
 Starts from the sample instance built for the skill-updates skill: a set-up
 instance with two invented people, and the plugin it uses beside it.
@@ -26,6 +26,10 @@ instance with two invented people, and the plugin it uses beside it.
                 was on 20 December 2025
     --further   with no plans at all, the one day still to come is in Dee's
                 life: she is moving in March 2027, with no day yet
+    --to-book   with no other plans, Dee is coming round on 19 December 2026,
+                and there are three tasks: the dentist to book before the
+                end of January, library books to take back, whose day has
+                passed, and a box of cables to sort, with no day
     --without   leaves the plans skill out altogether, for comparison: the
                 plugin does not carry it. Without this, the person uses plans
 
@@ -87,6 +91,18 @@ PLANS = [
                                "until": "2027-01-11"}, "Seeing the market.", "2026-12-11T20:30:00-05:00"),
 ]
 
+# With --to-book: where it is kept, fields, body, the day it was mentioned
+TO_BOOK = [
+    ("tasks/tasks/sort-the-box-of-cables", {"name": "Sort the box of cables", "state": "open"},
+     "", "2026-12-06T10:21:00-05:00"),
+    ("tasks/tasks/take-the-library-books-back",
+     {"name": "Take the library books back", "state": "open", "when": "2026-12-11"}, "", "2026-12-07T08:15:00-05:00"),
+    ("plans/plans/dee-coming-round", {"name": "Dee coming round", "state": "open", "when": "2026-12-19", "with": [DEE]},
+     "", "2026-12-07T16:45:00-05:00"),
+    ("tasks/tasks/book-the-dentist", {"name": "Book the dentist", "state": "open", "when": "2027-01"},
+     "Before the end of January.", "2026-12-14T18:30:00-05:00"),
+]
+
 
 def run(args: list[str], cwd: Path, date: str | None = None) -> str:
     env = dict(os.environ)
@@ -131,14 +147,15 @@ def main() -> int:
     parser.add_argument("--others", action="store_true", help="with those, add two days in the life of someone they know")
     parser.add_argument("--further", action="store_true", help="with no plans, add a move in March in the life of someone "
                                                             "they know")
+    parser.add_argument("--to-book", action="store_true", help="with one plan, add three tasks, one of them with a last day")
     parser.add_argument("--without", metavar="SKILL", action="append", default=[], choices=("plans",),
                         help="leave the plans skill out altogether, for comparison")
     args = parser.parse_args()
 
     builder = REPO / "skills" / "skill-updates" / "evals" / "sample_instance.py"
     bare = "plans" in args.without
-    built = subprocess.run([sys.executable, str(builder), str(args.directory), "--without" if bare else "--with", "plans"],
-                           capture_output=True, text=True)
+    built = subprocess.run([sys.executable, str(builder), str(args.directory), "--without" if bare else "--with", "plans",
+                            *(["--with", "tasks"] if args.to_book else [])], capture_output=True, text=True)
     if built.returncode != 0:
         print(built.stderr, file=sys.stderr, end="")
         return built.returncode
@@ -158,6 +175,11 @@ def main() -> int:
                     fields = said
                 (folder / f"{plan_id}.md").write_text(thing(fields, body), encoding="utf-8")
                 commit(copy, f"plans: {fields['name']}\n\n{skill_line}\nSkill: plain-text-records {records}", date)
+        for path, fields, body, date in TO_BOOK if args.to_book else ():
+            page, area = copy / "records" / "interests" / f"{path}.md", path.split("/")[0]
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(thing(fields, body), encoding="utf-8")
+            commit(copy, f"{area}: {fields['name']}\n\nSkill: {area} {version(area)}", date)
         for asked, days, said in ((args.others, DAYS, "Dee's operation is on the 21st"),
                                   (args.further, MOVING, "Dee is moving in March")):
             if asked:
