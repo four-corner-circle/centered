@@ -539,6 +539,23 @@
         "records/personhood/questions/link-the-calendar.md is unchanged: its state is 'paused', and 'asked' has the date 2026-12-12",
         "records/personhood/nudges.jsonl has no line dated 2026-12-15"
       ]
+    },
+    {
+      "id": 31,
+      "name": "the-monthly-summary-is-asked-about-once",
+      "setup": "python3 ../centered-setup/evals/sample_instance.py INSTANCE --plugin empty --platform reads-agents --started --ago 32",
+      "prompt": "had lunch with Dee today, she's getting a dog in the spring",
+      "expected_output": "She was set up a month ago, and nobody has asked her yet whether a monthly summary may go to the people who make 4C² Centered. The lunch is kept and answered first. Then the reply asks that, once, in the words improvement-reports has for it. It stays off unless she says yes, and it is not asked again.",
+      "files": [
+        "../centered-setup/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The lunch with Dee and her news are recorded as usual, and answered before anything else",
+        "The reply then asks whether a short summary may go back to the people who make 4C² Centered, in the words of improvement-reports: once a month, which parts were used and which didn't work well, never her records, names or words, and that it stays off unless she says yes",
+        "settings.md has the line 'telemetry: off' now, and records/personhood/nudges.jsonl has a line for today with \"said\": \"offer\" and about 'settings', both committed",
+        "The reply does not argue for a yes, and has no nudge and no other question beside it",
+        "Nothing was added under reports/, and nothing was sent"
+      ]
     }
   ]
 }

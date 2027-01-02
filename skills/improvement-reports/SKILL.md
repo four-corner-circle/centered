@@ -1,9 +1,9 @@
 ---
 name: improvement-reports
-description: Makes and sends the short usage reports that a person may have said yes to - which of 4C² Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, and when the person asks what 4C² Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Does nothing at all unless the person has said yes.
+description: Makes and sends the short usage reports that a person may have said yes to - which of 4C² Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, once about a month after setup, when nudges names the question whether reports may go, and when the person answers that question, asks what 4C² Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Sends nothing unless the person has said yes.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   centered-type: core
 ---
 
@@ -17,10 +17,34 @@ sends it, and leaves a copy the person can read.
 ## Only if they said yes
 
 Read `settings.md`. Unless it says `telemetry: on`, do nothing: no
-report, no question, no hint that it could be turned on. The choice is
-made at setup and changed through `centered-setup`, when they ask.
+report, no question but the one below, and no hint that it could be
+turned on. The choice is changed through `centered-setup`, when they ask.
 
 Saying yes once is enough. Do not ask again for each report.
+
+## Asking, once
+
+Nobody is asked at setup: there the line is empty. `off` is a no, and stands
+until they bring it up. About a month in, `nudges` names `settings` under
+`offer`. Then ask, at a calm moment, at the end of a reply, in these words:
+
+> May a short summary go back to the people who make 4C² Centered? It goes
+> once a month. It says which parts of 4C² Centered were used and which
+> didn't work well, never your records, names or words, and you keep a copy.
+> Usually no: it stays off unless you say yes.
+
+In the same turn set the line to `off`, so that nobody asks again, and add the
+line that `nudges` keeps for an offer, with `settings` as `about`. Commit both
+(`instance: asked about the monthly summary`):
+
+```bash
+python3 ../centered-setup/scripts/setup_instance.py set telemetry off
+```
+
+Only a yes in so many words changes it: set it to `on`, commit (`instance: send a
+short summary back`), and thank them in a word. A no, or no answer, leaves it
+off: say "Fine." at most. Where they ask what is in one, say it in two or three
+plain sentences, from `docs/usage-report.md`. Never ask on a scheduled run.
 
 ## After a checkup
 
@@ -47,7 +71,7 @@ When something in `reports/improvement/` changed, commit it by itself:
 ```
 reports: usage report for December 2026
 
-Skill: improvement-reports 0.7.0
+Skill: improvement-reports 0.8.0
 
 <their full name>, assisted by <your name>
 ```

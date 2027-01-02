@@ -3,7 +3,7 @@ name: nudges
 description: How 4C² Centered speaks first, gently - one soft sentence now and then that nudges a person back to center among the four corners, back to something that helped them, suggests slowing down when a lot has been started at once, offers one small thing when they are worn out, says that something went well, or brings back something they wanted and had no time for. Use this skill once in every conversation at a calm moment, on every checkup, when the person shares something they would love to do and says there is no time for it now, when they say things are quiet or ask for something to do, when they say they are worn out, burned out or have nothing left, or that they are feeling better, when they finish something big or pick back up something they had let go, when they answer a nudge, and when they ask to be nudged more, less, differently or not at all ("quit bugging me", "you can push me a bit more"). It sets how much and how often for the whole of 4C² Centered. It is not for reminders on a day or at a time.
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.11.0"
+  version: "0.12.0"
   centered-type: core
 ---
 
@@ -255,7 +255,7 @@ be there next time.
 ```
 nudges: said the nudge back to the morning walks
 
-Skill: nudges 0.11.0
+Skill: nudges 0.12.0
 
 <their full name>, assisted by <your name>
 ```
@@ -402,10 +402,10 @@ came back by itself, add a line as for a nudge, and commit it under
 
 The script goes by the day kept with an offer: it rests for two weeks,
 for four once it has come back by itself, and from then on for eight. A
-home on GitHub, which `centered-setup` offers, rests half as long. Read
-an offer where it is kept before you make it: someone who wants nothing
-of theirs on GitHub hears of that again only on a sign, as
-`centered-setup` says.
+home on GitHub rests half as long, and `centered-setup` has the words for it
+(`home`, with `--own-computer` where the folder is on their own computer).
+Read an offer where it is kept before you make it: someone who wants
+nothing of theirs on GitHub hears of that again only on a sign.
 
 The script reads the questions that `system-checkup` keeps, the ideas
 that `skill-maker` keeps, and no other place. An offer kept elsewhere, as
@@ -416,6 +416,8 @@ day kept with it yourself: weeks or months on, never days, and only while
 This is for what would help the person. A no to sending anything to
 the people who make Centered stands until the person brings it up:
 usage reports, a fault, an idea, a skill, the contributor agreement.
+Nobody is asked about the reports at setup. Where the script names
+`settings` under `offer`, `improvement-reports` asks, once, in an offer's place.
 
 ## When they are worn out
 

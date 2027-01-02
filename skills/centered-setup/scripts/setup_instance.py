@@ -49,9 +49,89 @@ or in the folder itself.
         or "refused". Git is asked to go as far as it can without sending
         anything. Changes nothing.
 
+    setup_instance.py ask [--own-computer] [--fresh] [--accepted]
+                      [--called NAME | --no-name] [--system-name NAME]
+                      [--assistant-name NAME] [--full-name NAME]
+                      [--telemetry on|off] [--attested] [--here]
+                      [--new-folder] [--unclear]
+        "Set me up". It looks first for records the person has already, as
+        find does. Where it finds them, "step" is "found", with what to "say"
+        and "do", or "which" where there is more than one. Otherwise it
+        leads the person through setup, one step at a time. It prints the
+        next thing to say to them, word for word, as assets/interview.json
+        has it: the welcome with what they are accepting ("terms"), then the
+        one question, what to call them ("question"), and, only where they
+        began in a repository of their own that is not plainly the place for
+        this, a question about that ("place"). "say" is what to tell them.
+        "replies" lists what they may answer, and for each the options to
+        "add" or what to "do" instead. "so_far" holds the options that are
+        settled: run "ask" again with those and what their reply added.
+        "before" is what to do before that is said. With the last one settled
+        it prints "ready", and under "start" the options for start, to be
+        given as they are. Where something stands in the way, "step" is "stop".
+        --own-computer says that the folder is on the person's own
+        computer. --fresh says that their records were looked for, or that
+        they want a new one all the same: "ask" adds it to "so_far" by itself,
+        and so it looks once. --unclear says that their last reply did not
+        settle the step, and prints its second wording. What to call the
+        system and the assistant, their full name and the monthly summary are
+        never asked: the options hold what they said by themself. In a
+        repository of their own that holds nothing else, and that they gave
+        another name than Centered's, the system is called after it.
+        Nothing is asked about the place where this folder holds nothing else
+        of theirs and is in no repository, in one kept nowhere else, or in a
+        private one of their own. In a folder of other things that is kept
+        nowhere else, one that a service may keep in step, a public
+        repository and Centered itself, nothing is asked either: the options
+        for start then have --new-folder. In any other, "place" is what is
+        asked about: "unseen", it cannot be told from here whether it is
+        private, until --attested says that it is; "shared", an organization
+        owns it, until --here says that only they can open it and that they
+        want Centered in it; "beside", it holds other things, until --here
+        says that they want Centered beside them. What was said of this one
+        repository alone is left out of "so_far", and a reply that stays here
+        adds it. Writes nothing, ever.
+
+    setup_instance.py find [--own-computer] [--offline] [--folder WHAT]
+                           [--repository WHAT] [--without-github] [--again]
+        "Look for my records". It looks for the one file that marks an
+        instance, and for nothing else: in this folder, in the folders just
+        inside the home folder and just inside this one, and on the person's
+        GitHub where somebody is signed in there with gh, in one question
+        that asks of each repository they own only whether that file is in
+        it. Prints "found" or "which", as ask does, and otherwise the next
+        turn in looking together ("looking"), with "turn", "say" and
+        "replies": with --own-computer signing in to GitHub, where nobody is,
+        then whether they were in another folder, then what their home on
+        GitHub is called, and last what else they can do. --folder and
+        --repository say what they answered, and nothing where they don't
+        know. --without-github says that they would rather not sign in, and
+        --again that they need a new code. --offline looks on this computer
+        only, and prints "none" where nothing is there: that is for somebody
+        who tells something in another folder than theirs. Writes nothing.
+
+    setup_instance.py join [OWNER/NAME] [--own-computer]
+        Bring the person's instance here as it is, and print what to say. With
+        a repository on GitHub, it is brought into this folder where that is
+        in no repository, or in one with nothing in it, and holds nothing of
+        theirs. Otherwise it goes into a new folder in the home folder, called
+        what the repository is called, and "folder" says which. An instance
+        begun afresh here that has no home yet gives way to it: in its own
+        folder where that holds nothing else, and otherwise theirs goes into a new
+        one, and nothing else here is touched. What was told in the one begun
+        afresh is put aside, and "do" says where. Where it cannot
+        be done from here, all is as it was, "where" is "not_brought", and the
+        exit code is 4. Without a repository it is for a folder that "look"
+        printed "set_up_there" for: the place this folder is kept in holds the
+        instance already. The folder moves up to the branch named, and with
+        exit code 5 one that holds work of its own, which that instance did
+        not begin from, is left as it is. trying.md and the samples, placed
+        here for looking round, go. Prints "joined" and "set_up": true. Refuses
+        in an instance that was set up before, which "restore" puts right.
+
     setup_instance.py try
-        The person has not agreed to the terms and wants to look round with
-        the sample records first. Write trying.md at the top of the instance, a
+        The person wants to look round with the sample records first, and has
+        not agreed to the terms. Write trying.md at the top of the instance, a
         short page that says so, and copy the samples from records-sample/
         into records/, where the skills read them, with every date in them
         moved by the same number of days: the newest day in their logs is
@@ -61,22 +141,11 @@ or in the folder itself.
         records/ is the person's: a .jsonl file
         gets the sample lines it does not have yet at its end, and any other
         is left as it is. "samples_placed" says how many files the samples
-        went into. Nothing else is written: no manifest.json, no settings,
+        went into, and "say" what to tell them. Nothing else is written: no manifest.json, no settings,
         no names and no records of theirs. "look" then prints "trying":
         true. "start" removes the page. Refuses in an instance that was set up
         before. The samples come from where Centered is kept, and a
         folder that holds Centered itself is refused.
-
-    setup_instance.py join
-        Where "look" printed "set_up_there": the place this folder is kept
-        in already holds the person's instance, set up from another place. Bring
-        it here as it is, and ask nothing: the folder moves up to the branch
-        named, where it can without leaving anything of its own behind.
-        trying.md and the samples, placed here for looking round, go as
-        they do for "start". Prints "joined" and "set_up": true. Refuses,
-        with exit code 5, a folder that holds work of its own which that
-        instance did not begin from, and changes nothing there. Refuses, too,
-        in an instance that was set up before, which "restore" puts right.
 
     setup_instance.py accept [--again | --asked]
         In an instance set up before acceptance was asked for: note in
@@ -86,144 +155,90 @@ or in the folder itself.
         stays. --asked notes the day they were asked that, so that a later
         conversation knows; --again takes it away.
 
-    setup_instance.py hand-over [--kept WHAT ...] [--away-said] [--folder-in WHERE]
-                            [--about-updates] [--told-while-trying]
-        Print what to tell the person when setup is done, word for word,
-        under "say": every sentence is on assets/interview.json, under
-        hand_over, with the fact it is said under, and this action holds
-        no words of its own. Most facts are read from the instance: the names
-        and choices in settings.md,
-        where the instance is kept by its address alone, and whether setup is
-        committed. Three are what "start" found and kept for this action in
-        the repository's own git settings, which are never committed or
-        sent: whether the person was trying it first, whether records of
-        their own were already here, and whether the repository held other
-        things of theirs. The rest only the assistant knows.
-        --kept names something they have already told it to keep, once it
-        is kept, in a few words from the assistant's side that fit after
-        "I've got", and may be given more than once. --away-said leaves
-        out what "Away from GitHub" says, where it has been said already:
-        in an instance with no remote, that is said to someone who wants
-        none of it on GitHub, and they hear of no step to come.
-        --folder-in says that the folder is on the person's own
-        computer, and where, and --about-updates that they said something
-        about updates, which are not theirs to choose in the instance:
-        they are told where that is set. --told-while-trying, wherever
-        they were looking round, adds the one question about
-        what they said while looking round. "lines" names the lines said,
-        "went_by" is every fact as it was taken, and "then" says what to
-        do with the words, and when to offer the step on GitHub where that
-        is still to come. An option that another action takes is refused
-        by its name. Writes nothing, asks nothing outside this machine,
-        and prints the same words when run again.
+    setup_instance.py hand-over [--own-computer] [--nightly] [--kept WHAT ...]
+                                [--no-github]
+        What to tell the person once the instance is written, word for word:
+        every sentence is on assets/interview.json, under hand_over, with the
+        facts it is said under. Most facts are read from the instance: the
+        names in settings.md, where the instance is kept, by its address
+        alone, and whether setup is committed. What only "start" knew, such as
+        whether a new folder was made, it kept for this action in the
+        repository's own git settings, which are never committed or sent.
+        --kept names something they have already told the assistant to keep,
+        once it is kept, in a few words from the assistant's side that fit
+        after "I've got", and may be given more than once. --no-github says
+        that they said by themself that they want none of it there. Where the
+        records have no home yet it ends with the offer of one, and "replies"
+        says what each answer leads to. Otherwise the last message of setup
+        is part of it. --nightly says that this platform can run a prompt on a
+        schedule that reaches the instance: then "say" ends with the words on
+        the nightly look, the scheduled task is made after they are said, and
+        "say_then", or "say_if_refused", is said after that. "lines" names
+        the lines said, and "went_by" is every fact as it was taken. An
+        option that another action takes is refused by its name. Writes
+        nothing, and prints the same words when run again.
 
-    setup_instance.py home [--going | --yes | --link | --later | --done]
-                           [--own-computer]
-        Word the step on GitHub, which comes once the person has started: a
-        private repository of their own there, as the home of what they have
-        been using. One part at a time, word for word, as
-        assets/interview.json has it under home: with no option the offer;
-        with --going the offer when they are about to go; with --yes what
-        follows a yes; with --link the link again; with --later what is said
-        to a not now; and with --done what is said once it is there.
-        --own-computer says that the folder is on the person's own computer,
-        where the offer and a not now are worded for that. "part" names what
-        is printed, "do" is what the assistant does, "say" what to tell the
-        person, and "replies" what they may answer, each with what to "do"
-        then. After a yes there is "say_if_you_cannot" in place of "say", for
-        where only the person can make the repository, and "new" has the name
-        for it, after what they called the system, and the link to GitHub's
-        own page for making it.
-        On --yes it first looks whether this app lets nothing be sent to
-        GitHub at all: git is asked to go as far as it can without sending
-        anything. Only a plain refusal on the way there counts, and then
-        "part" is "cannot_send". With --done it looks at the place first: that
-        the instance leads to a repository on GitHub, that it is private, or
-        vouched for and noted by "moved", and that everything is committed and
-        has gone there. Where it is not so, it says nothing for the person,
-        "missing" is the first of "remote", "private", "saved" and "sent"
-        that is still to do, and it ends with exit code 4. In an instance that
-        is kept somewhere already, there is nothing to offer, and "part" says
-        where: "on_github" or "elsewhere". Where it leads to GitHub and has not
-        got there yet, "part" is "on_its_way" in place of an offer. Writes
-        nothing.
+    setup_instance.py home [--yes | --name NAME | --at OWNER/NAME | --later |
+                           --taken] [--own-computer] [--nightly] [--again]
+                           [--fresh] [--can-make] [--attested] [--here]
+        The records' home on GitHub: a private repository of the person's own,
+        called what they call the system. "part" names what is printed, "say"
+        is what to tell them, "do" what the assistant does, and "replies" what
+        they may answer. With no option it is the offer, as it is worded when
+        it comes back.
+        --yes says that they want it, or have done their part, and goes on to
+        whatever comes next. On their own computer that is signing in, where
+        nobody is: gh, GitHub's own program, gives a code for them to type on
+        GitHub's page, and waits for them by itself ("sign_in", "new_code",
+        "not_yet", "cannot_sign_in"). Without gh it is "no_program". Elsewhere,
+        where gh cannot do it, the person makes the repository in their
+        browser ("yours_to_make"), or, with --can-make, the assistant does,
+        through its app's own connection ("make"). Before that it looks
+        whether this app lets nothing be sent to GitHub at all ("cannot_send"),
+        and whether they have records there already. Then "name" asks what it
+        is to be called, unless they gave the system a name before. --name is
+        their answer. It makes the repository, private, and goes on as --at
+        does. "taken" says that they have one of that name.
+        --at says that the repository is there, and where. It is looked at
+        before anything goes there. One that is not private, that nobody can
+        see is private, or that other people may open gets nothing: "part" is
+        "missing", "missing" says what stands in the way, and the exit code is
+        4. --attested and --here settle that, as for "ask". What is in it
+        already comes beside the instance, and a page that both had is theirs.
+        The name of the system is brought in line with the name it got,
+        everything is committed and sent, and "done" has the last message of
+        setup. Until then a place somewhere else that they chose before stays
+        theirs, and where anything stands in the way it is as it was. Where git has nothing to sign in to GitHub with, it goes by gh,
+        in this one repository. --fresh has them start with a repository of
+        its own, whatever was found or begun. --again says that they need a
+        new code.
+        --later says not now. Where a repository was named and nothing has gone
+        there, the instance leads there no more. The offer is kept with its day, as a question
+        under records/personhood/questions/, and comes back as nudges says.
 
-    setup_instance.py ask [--accepted] [--attested] [--here] [--called NAME]
-                      [--full-name NAME] [--system-name NAME]
-                      [--assistant-name NAME]
-                      [--telemetry on|off] [--usual QUESTION ...]
-                      [--skipped QUESTION ...] [--unclear]
-        Lead the person through setup, one step at a time. Print the next
-        thing to say to them, word for word, as assets/interview.json has
-        it: first a welcome with what they are accepting, by itself, then
-        each question that is still open, one at a time, and last, where they
-        began in a repository of their own that may not be one for this, a
-        question about the place. "say" is what to tell
-        them. "replies" lists what they may answer, and for each the
-        options to "add" or what to "do" instead. "so_far" holds the
-        options that are settled: run "ask" again with those and what
-        their reply added. "open" lists the questions not settled yet, each
-        with the options that settle it, for a reply that answers more
-        than one.
-        A question is settled in one of three ways: by its own option, with
-        what the person answered; by --usual and its name, where it has a
-        usual answer and they took it; or by --skipped and its name, where
-        they said to leave it out, which only their full name and what to
-        call them allow. "--usual rest" takes the usual for every open
-        question that has one. Nothing else settles a question, and none
-        is settled for the person, but for one that two replies leave open:
-        the replies to its second wording say with which option. Where they
-        gave their instance a name of their own, what to call the system is
-        always asked, with that name offered: "--usual rest" leaves it open
-        there. A question settled once stays settled in any other folder.
-        The place is settled where this folder holds nothing else of theirs
-        and is in no repository, in one kept nowhere else, or in a private
-        one of their own. Where it is not one for this and nothing has to be
-        asked, it prints "step": "folder", with no words for the person: "do"
-        is to make a new folder and to run "ask" again there, and "folder" is
-        its path, in the home folder, called what they called the system as a
-        repository would be. "place" says why: "centered", it is Centered
-        itself, a fork of it or a copy of it; "public"; "nowhere", it holds
-        other things of theirs, and is in no repository or in one kept
-        nowhere else. In any other it prints "step": "place", and
-        "place" is what is asked about: "unseen", it cannot be told
-        from here whether it is private, until --attested says that it is;
-        "shared", an organization owns it, until --here says that only they
-        can open it and that they want Centered in it; "beside", it holds
-        other things, until --here says that they want Centered beside
-        them. "new" has the name and the "folder" of a new one, and "before"
-        is what to do first.
-        Where they go on in another folder or repository, run "ask" there with
-        "so_far". --attested and --here were said of this one alone, so they
-        are left out of that, and a reply that stays here adds them.
-        --unclear says that their last reply did not settle the step, and
-        prints its second wording. When every question and the place are
-        settled it prints "step": "ready", the options for "start" under
-        "start", to be given as they are, and what each question came to
-        under "settled". Where they use Centered here already, or something
-        stands in the way, it asks nothing and prints "step": "stop".
-        GitHub is asked before the terms, before the first question and
-        once no question is open, and not in between. Writes nothing, ever.
-
-    setup_instance.py start --accepted [--agreed-on DAY] [--attested] [--here]
-                        [--time-zone NAME] [--no-commit] and every
-                        question settled, as for "ask"
+    setup_instance.py start --accepted (--called NAME | --no-name)
+                            [--new-folder] [--own-computer] [--attested]
+                            [--here] [--time-zone NAME] [--agreed-on DAY]
+                            [--no-commit], and the other names as for "ask"
         --accepted says that the person has been told what
         docs/at-your-own-risk.md says and has accepted it. Without it
         nothing is written. The day is noted in manifest.json: today, or,
         where an instance whose folder is gone is put back from the
         conversation, the day that --agreed-on says, such as 2026-12-03.
-        Every question in assets/interview.json has to be settled, by the
-        same options as for "ask": while one is open, nothing is written,
-        and the questions still open are named. No name and no choice is
-        taken as the usual unless --usual says the person took it.
+        Nothing is written either while it is open what to call them.
         Write manifest.json and settings.md.
-        Keep the names the person gave on settings.md: the usual is
-        "Centered" for the system and "EF" for the assistant, and a name
-        they left out stays empty. --time-zone is the person's time zone by
-        its name, such as Europe/London; left out, the line stays empty. A
-        name this machine does not know as a time zone is refused, and
-        nothing is written.
+        Keep the names on settings.md: "Centered" for the system and "EF" for
+        the assistant, unless they said otherwise, and no full name unless
+        they gave one. The line on the monthly summary stays empty: they are
+        asked about that later. --new-folder makes a folder in the home folder,
+        called what the system is called, and everything goes there: "copy" is
+        where the instance is, and whatever comes after is run from there.
+        What was placed in the first folder for looking round is taken out of
+        it. --time-zone is the person's time zone by its name, such as
+        Europe/London. Left out, it is the one their own computer's clock is
+        set to, with --own-computer, and otherwise the line stays empty. A name
+        this machine does not know as a time zone is refused, and nothing is
+        written.
         Clear any samples from records/: every file and every line
         marked as a sample, and the samples' own README. Anything else
         there is the person's, and stays as it is. "cleared" lists the
@@ -278,7 +293,7 @@ or in the folder itself.
         top of a repository. Where the folder is in none, "start" makes it
         there, on a branch called main, writes "privacy: local", and sends
         nothing, as in one that is kept nowhere else: its home on GitHub comes
-        later, as "home" words it. Without git it writes nothing, and says
+        after that, with "home". Without git it writes nothing, and says
         that git is missing. It refuses a public repository, one that holds
         Centered itself, and a folder that holds other things and is kept
         nowhere else, and leaves whatever
@@ -417,15 +432,17 @@ Exit codes:
      instance that was set up before, where "restore" is what it needs; nothing
      was changed
   2  bad usage, "moved", "let-through", "hand-over" or "home" in an instance
-     that is not set up, "restore" in an instance that was never set up, or "start"
-     in a repository that holds other things or that an organization owns,
-     without --here
+     that is not set up, "restore" in an instance that was never set up, "join"
+     where nothing is there to bring, or "start" in a repository that holds other
+     things or that an organization owns, without --here
   3  skills/catalog.json was not found beside this script; this does not
      look like Centered
   4  this place is not safe for private records, or it holds other things of
      theirs and is kept nowhere else, or git does not work in it, as in one of
-     another account's, and nothing of theirs was written; or, with "home
-     --done", the step on GitHub is not done yet
+     another account's, or nothing can be written there, and nothing of theirs
+     was written; or, with "home",
+     something still stands in the way, and with "join", the repository could not
+     be brought here
   5  this folder holds Centered itself, or its .centered folder holds a
      manifest.json that is something else's; or, with "join", it holds work
      of its own that the instance did not begin from; nothing was written
@@ -447,6 +464,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 import zoneinfo
 from pathlib import Path
@@ -463,9 +481,10 @@ WITH_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*://(?:[^/@]*@)?(\[[^\]]*\]|[^
 AS_SSH_TAKES_IT = re.compile(r"^(?:[^/@:]+@)?([^/:@\\]+):(?!/)(.*)$")
 ZONE = re.compile(r"[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+")
 APOSTROPHES = re.compile("['`\u00b4\u2018\u2019\u02bb\u02bc\uff07]")
-# Letters that are more than a plain one with a mark on it, as people write them without: Łódź is lodz.
-PLAIN_LETTERS = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ð": "d", "ħ": "h", "ı": "i", "æ": "ae", "œ": "oe",
-                               "ß": "ss", "þ": "th"})
+# Letters that are more than a plain one with a mark on it, as people write them without: Łódź is Lodz.
+PLAIN = {"ø": "o", "ł": "l", "đ": "d", "ð": "d", "ħ": "h", "ı": "i", "æ": "ae", "œ": "oe", "ß": "ss", "þ": "th"}
+PLAIN_LETTERS = str.maketrans({**PLAIN, **{letter.upper(): plain.capitalize() for letter, plain in PLAIN.items()
+                                           if letter not in "ıß"}})
 
 
 def zone_name(value: str | None) -> str | None:
@@ -574,6 +593,17 @@ def run(args: list[str], cwd: Path) -> tuple[int, str]:
     except (OSError, subprocess.TimeoutExpired):
         return 1, ""
     return done.returncode, done.stdout.strip()
+
+
+def ask_gh(cwd: Path, *words: str) -> tuple[int, str, str]:
+    """Run gh, GitHub's own program, about github.com, also for somebody whose
+    company has a GitHub of its own."""
+    try:
+        done = subprocess.run(["gh", *words], cwd=cwd, capture_output=True, text=True, errors="replace", timeout=30,
+                              stdin=subprocess.DEVNULL, env={**os.environ, "GH_HOST": "github.com"})
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return 1, "", str(error)
+    return done.returncode, done.stdout.strip(), done.stderr.strip()
 
 
 # The line setup writes on the settings page of every instance, and nothing else would.
@@ -786,10 +816,10 @@ def one_line(value: str | None) -> str | None:
 
 
 def in_plain_letters(name: str) -> str:
-    """A name in small letters, with no marks on them and no apostrophes, as a
-    file or a repository is named after it: Café is cafe, and O'Brien obrien."""
+    """A name with no marks on its letters and no apostrophes, as a file or a
+    repository is named after it: Café is Cafe, and O'Brien OBrien."""
     letters = unicodedata.normalize("NFKD", APOSTROPHES.sub("", name))
-    return "".join(letter for letter in letters if not unicodedata.combining(letter)).lower().translate(PLAIN_LETTERS)
+    return "".join(letter for letter in letters if not unicodedata.combining(letter)).translate(PLAIN_LETTERS)
 
 
 def classify(remote: str | None, facts: dict | None, readable: bool = False) -> tuple[str, str]:
@@ -831,7 +861,7 @@ def look_at(remote: str | None, top: Path, here_only: bool) -> tuple[str, str, b
     facts = None
     match = on_github(remote)
     if match and not here_only:
-        code, out = run(["gh", "api", f"repos/{match[0]}/{match[1]}"], top)
+        code, out, _ = ask_gh(top, "api", f"repos/{match[0]}/{match[1]}")
         if code == 0:
             try:
                 facts = json.loads(out)
@@ -1077,7 +1107,7 @@ def look(root: Path, here_only: bool = False) -> dict:
     # has the line; or neither is here, and the manifest.json last committed lists skills.
     manifest = root / "manifest.json"
     here = manifest.exists() or manifest.is_symlink()
-    was = not set_up and is_git and (
+    was = not set_up and is_git and kept_for(root, "gaveway") != "true" and (
         (not here or manifest.is_file() and not manifest.is_symlink()) if page
         else had_the_line(root) if listed
         else not here and lists_skills(last_committed(root, "manifest.json") or b""))
@@ -1194,10 +1224,10 @@ here can break anything, and nothing here is urgent.
   `name: value`, change the word after the colon, and save.
 
 Each choice below starts with a question, then the answers you can
-give, then your answer. Of these, setup asks only about the four names
-and the summary. Whatever this page says is what happens, so long as it
-can be understood. A word that cannot be is put back as it was, and a
-choice about sending something is off then. Either way you are told.
+give, then your answer. Of these, setup asks only what to call you.
+Whatever this page says is what happens, so long as it can be
+understood. A word that cannot be is put back as it was, and a choice
+about sending something is off then. Either way you are told.
 {names}<<time_zone>>{updates_part}
 ## May a short summary go back to the people who make 4C² Centered?
 
@@ -1209,6 +1239,7 @@ example.
 
 - on: a summary goes once a month
 - off: no summary goes
+- empty: you have not been asked yet, and no summary goes
 
 telemetry: {telemetry}
 <<contributing>>
@@ -1498,7 +1529,7 @@ def own_record(root: Path, had: set[str] | None = None) -> str | None:
         return path.relative_to(root).as_posix()
     if not name:
         return None
-    words = [re.sub(r"[^a-z0-9]+", "", w) for w in in_plain_letters(name).split()]
+    words = [re.sub(r"[^a-z0-9]+", "", w) for w in in_plain_letters(name).lower().split()]
     words = [w for w in words if w]
     stem = "-".join(words[:1] + words[1:][-1:]) or "me"
     path = folder / f"{stem}.md"
@@ -1732,7 +1763,7 @@ def check_settings(root: Path) -> dict:
         if name == "privacy" and value not in (before.get(name, value), last(name), found):
             put_back.append({**entry, "why": "not a choice: run the moved action to look again", **kept})
             write_setting(root, name, last(name))
-        elif meant is None or (value == "" and name in ("telemetry", "nudges")):
+        elif meant is None or value == "" and (name == "nudges" or name == "telemetry" and before.get(name)):
             why = {"why": "not a time zone: give its name, such as Europe/London"} if name == "time_zone" \
                 else {"choices": list(CHOICES.get(name) or LISTS[name])}
             put_back.append({**entry, **why, "now": last(name), **kept})
@@ -1781,26 +1812,22 @@ def todays_words(root: Path, found: bytes) -> dict:
     return {"reworded": True, "taken_off": [line for line in held if line.strip() and line not in fresh]}
 
 
-# The setup interview: what is said to the person, in order, and what each
-# reply settles. One page holds it, for this script and for an assistant that
-# cannot run it.
+# What is said to the person is on one page, for this script and for an assistant that cannot run it.
 SET_UP = "instance: set up"
 KEPT_RECORDS = "instance: keep the records that were already here"
-HAND_OVER_NEXT = ("Tell the person nothing about setup being ready yet: when step 4 is done, hand-over words "
-                  "that, as step 5 says.")
+HAND_OVER_NEXT = "Say nothing of setup being ready yet: run hand-over next, which words that."
 THEN = {
-    "committed": "Setup is committed: make no commit for it, and send nothing for it. Go on to step 4 of the "
-                 "skill. Where the instance has a remote, sent is what sending it printed. With \"pushed\": true "
-                 "there is nothing to do and nothing to say. Otherwise read it as plain-text-records says under "
-                 "\"Keeping in step\". " + HAND_OVER_NEXT,
+    "committed": "Setup is committed: make no commit for it, and send nothing for it. Where the instance has a "
+                 "remote, sent is what sending it printed. With \"pushed\": true there is nothing to do and nothing "
+                 "to say. Otherwise read it as plain-text-records says under \"Keeping in step\". " + HAND_OVER_NEXT,
     "not_sent": "Setup is committed, and could not be sent on: send_problem is what was said. Make no commit for "
-                "it. Go on to step 4 of the skill, and run the plain-text-records script with push yourself after "
-                "it, as step 3 says. " + HAND_OVER_NEXT,
+                "it. Run the plain-text-records script with push yourself, as step 2 of the skill says. "
+                + HAND_OVER_NEXT,
     "another_there": "Setup is committed here, and it will never be sent: what is kept there did not begin from "
-                     "this instance. Make no commit for it. Go on to step 4 of the skill, and tell the person once, as "
-                     "plain-text-records says for another_there. " + HAND_OVER_NEXT,
+                     "this instance. Make no commit for it, and tell the person once, as plain-text-records says "
+                     "for another_there. " + HAND_OVER_NEXT,
     "not_committed": "The files are written, and git could not make the commit: commit_problem is what it said. "
-                     "Do as step 3 of the skill says for a commit that could not be made. " + HAND_OVER_NEXT,
+                     "Do as step 2 of the skill says for a commit that could not be made. " + HAND_OVER_NEXT,
     "left": "Nothing was committed or sent: --no-commit leaves both to whoever ran this.",
 }
 # Where an assistant works once the instance is written: said first, whatever came of the commit.
@@ -2006,17 +2033,16 @@ def send_on(root: Path) -> tuple[dict | None, str]:
 
 
 INTERVIEW = Path(__file__).resolve().parents[1] / "assets" / "interview.json"
-# Where each question's own answer is held among this script's options.
-ANSWERS = {"called": "called", "full_name": "full_name", "system_name": "system_name",
-           "assistant_name": "agent_name", "telemetry": "telemetry"}
 SET_UP_BEFORE = "This instance was set up before, and has lost manifest.json or its settings page: restore puts it back."
 SET_UP_THERE = ("The person's instance is set up already, from another place, and is kept where this folder is kept. "
                 "Run this script with join, which brings it here, and ask nothing again.")
 NOT_FROM_HERE = ("The person's instance is set up already, and is kept where this folder is kept, but this folder "
                  "holds work of its own that the instance did not begin from, so the instance cannot be brought here. "
                  "Open the instance in a folder of its own, such as a new clone of where it is kept.")
-NOT_AMONG_THESE = ("This folder holds other things of the person's, and is kept nowhere else, so the instance goes in a "
-                   "folder of its own: run ask, which says where.")
+NOT_AMONG_THESE = ("This folder holds other things of the person's and is kept nowhere else, or a service may keep it in "
+                   "step, so the instance goes in a folder of its own: run ask, whose start options say so.")
+CANNOT_WRITE = ("This app lets nothing be written where the instance would go. Say so in a sentence, with the one thing to do: "
+                "open a new, empty folder, and say \"set me up\" there.")
 NO_GIT = "git is missing on this machine, and Centered keeps every change with it."
 NOT_SAFE = "This place is not safe for private records."
 GIT_REFUSES = ("Git will not answer for this folder: it belongs to another account on this machine, or its .git "
@@ -2025,236 +2051,12 @@ GIT_REFUSES = ("Git will not answer for this folder: it belongs to another accou
 
 
 def read_interview() -> dict | None:
-    """The setup interview as its page has it, or None when it cannot be read."""
+    """The page that has every word setup says, or None when it cannot be read."""
     try:
         page = json.loads(INTERVIEW.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    return page if isinstance(page, dict) and isinstance(page.get("questions"), list) else None
-
-
-def as_written(name: str) -> str:
-    """A repository's name the way a person would write it: my-harbor is My Harbor."""
-    return " ".join(word[:1].upper() + word[1:] for word in re.split(r"[-_\s]+", name) if word)
-
-
-def as_a_repository(system: str, here: str | None) -> str:
-    """What the person called the system, as the name of a new repository: My
-    Harbor is my-harbor, and Café is cafe. A name with nothing in it that
-    GitHub takes is Centered's own. The repository here has its name already,
-    and GitHub refuses a second one of that name: my- goes in front of it,
-    or comes off where it is there."""
-    name = re.sub(r"[^a-z0-9]+", "-", in_plain_letters(system)).strip("-")[:100].rstrip("-") or SYSTEM_NAME.lower()
-    if name != (here or "").lower():
-        return name
-    return name[3:] if name.startswith("my-") else f"my-{name}"[:100].rstrip("-")
-
-
-def new_folder(name: str) -> Path:
-    """A folder of its own for the instance, in the home folder. One of that
-    name that holds something is passed by, but for one that holds a set-up
-    instance: that is most likely theirs, and "ask" says so there."""
-    def free(folder: Path) -> bool:
-        if not folder.exists() and not folder.is_symlink():
-            return True
-        try:
-            held = {path.name for path in folder.iterdir()}
-        except OSError:
-            return False
-        return held <= {HIDDEN} or all(signs(folder / HIDDEN))
-
-    home = Path.home()
-    return next(home / each for each in itertools.chain([name], (f"{name}-{n}" for n in itertools.count(2)))
-                if free(home / each))
-
-
-def is_centered(found: dict) -> bool:
-    """Whether this place is Centered itself: its repository, a fork of it or a
-    copy of it. No instance is ever kept there, whoever vouches for it."""
-    return bool(found.get("holds_centered")) or found["kind"] in ("reference", "fork")
-
-
-def named_for_this(found: dict) -> bool:
-    """Whether the person may have named this repository for their instance, so
-    that its name is offered as what to call the system. One that holds
-    other things was named for those, and Centered itself by its makers."""
-    return found["renamed"] and not found.get("others") and not is_centered(found)
-
-
-def answer(args: argparse.Namespace, name: str) -> str | None:
-    """What the options hold as a question's own answer, if anything."""
-    given = getattr(args, ANSWERS[name], None)
-    return one_line(given) if name in NAMES else given
-
-
-def rest_settles(question: dict, named: bool) -> bool:
-    """Whether "the usual for the rest" settles this question. It does where
-    the question has a usual, but for one that is always asked in an instance the
-    person named themselves."""
-    return "usual" in question and not (named and question.get("asked_when_named"))
-
-
-def settle(args: argparse.Namespace, page: dict, named: bool = False) -> tuple[dict, list[str], list[str]]:
-    """How each question stands, by the options given: what each settled one
-    came to, which are still open, and what was given that cannot be gone
-    by. A question is settled by its own answer, by the usual where it has
-    one and the person took it, or by being left out where it may be and
-    they said so. Nothing else settles one. In an instance the person named,
-    named is true, and the usual for the rest leaves open what to call
-    the system. That usual never stands against an answer of theirs, before
-    it or after it: the options so far name each question it settled."""
-    usual, skipped = set(args.usual or []), set(args.skipped or [])
-    if "rest" in usual:
-        usual -= {question["name"] for question in page["questions"] if answer(args, question["name"]) is not None}
-    names = [question["name"] for question in page["questions"]]
-    problems = [f"--usual names {name}, which is not a question" for name in sorted(usual - {*names, "rest"})]
-    problems += [f"--skipped names {name}, which is not a question" for name in sorted(skipped - set(names))]
-    settled: dict = {}
-    still_open: list[str] = []
-    for question in page["questions"]:
-        name = question["name"]
-        given = answer(args, name)
-        if (given is not None) + (name in usual) + (name in skipped) > 1:
-            problems.append(f"{name} was answered more than one way")
-        elif given is not None:
-            settled[name] = given
-        elif name in usual and "usual" not in question:
-            problems.append(f"{name} has no usual: it takes an answer, or --skipped {name}")
-        elif name in skipped and not question.get("may_skip"):
-            problems.append(f"{name} is not left out: it takes an answer, or --usual {name}")
-        elif name in usual or ("rest" in usual and rest_settles(question, named)):
-            settled[name] = question["usual"]
-        elif name in skipped:
-            settled[name] = ""
-        else:
-            still_open.append(name)
-    return settled, still_open, problems
-
-
-# What is said of one repository alone: that it is private, and that Centered goes there.
-OF_THIS_ONE = ("attested", "here")
-
-
-def options_so_far(args: argparse.Namespace, page: dict, still_open: list[str], leaving: bool = False) -> str:
-    """The options that hold everything settled so far, in the order of the
-    questions, for the next run of "ask" and then for "start". Each question
-    that the usual for the rest settled is named, so that it stays settled in
-    another folder, whatever the repository there is called. With leaving,
-    they may go on in another repository: what they said of this one alone
-    is left out."""
-    words = [f"--{name}" for name in ("accepted", *(() if leaving else OF_THIS_ONE)) if getattr(args, name)]
-    usual, skipped = args.usual or [], args.skipped or []
-    asked = page["questions"]
-    for question in asked:
-        given = answer(args, question["name"])
-        if given is not None:
-            words += [question["option"], given]
-    named = [question["name"] for question in asked if answer(args, question["name"]) is None and (
-        question["name"] in usual or "rest" in usual and "usual" in question and question["name"] not in still_open)]
-    named += ["rest"] if "rest" in usual else []
-    left_out = [question["name"] for question in asked if question["name"] in skipped]
-    words += [*(["--usual", *named] if named else []), *(["--skipped", *left_out] if left_out else [])]
-    zone = zone_name(args.time_zone)
-    return shlex.join([*words, *(["--time-zone", zone] if zone else [])])
-
-
-def privacy_of(found: dict, attested: bool) -> str | None:
-    """How it is known that this place is private, or None when it is not known."""
-    privacy = {"local-only": "local", "private": "checked"}.get(found["kind"])
-    if privacy is None and found["kind"] == "unknown" and attested:
-        privacy = "attested"
-    return privacy
-
-
-def cannot_begin(found: dict) -> tuple[int, str] | None:
-    """Why nothing is asked here, with the exit code "start" gives for it, or
-    None: they use Centered here already, or something stands in the way. A
-    place that is only not one for their records is no such reason: that
-    is settled last."""
-    if found.get("set_up_before"):
-        return 1, SET_UP_BEFORE
-    if found["set_up"]:
-        return 1, "This instance is already set up."
-    if found.get("other_manifest"):
-        return 5, OTHER_MANIFEST
-    if found.get("git_refuses"):
-        return 4, GIT_REFUSES
-    if found.get("set_up_there"):
-        return 1, SET_UP_THERE
-    return None
-
-
-# What is asked about, of a repository the person began in. Anywhere else that is not the place, nothing is asked: the
-# instance goes in a new folder.
-ASKED_ABOUT = ("unseen", "shared", "beside")
-
-
-def why_not_here(found: dict, args: argparse.Namespace) -> str | None:
-    """Why this is not yet the place for what the person tells, by the name
-    the interview page has for it, or None where it is: a folder with nothing
-    else of theirs that is in no repository or in one kept nowhere else, or a
-    private repository of their own that holds nothing else, or that they
-    chose all the same. One that an organization owns is not taken for their
-    own unasked."""
-    if is_centered(found):
-        return "centered"
-    if found["kind"] == "local-only":
-        return "nowhere" if found.get("others") else None
-    if found["kind"] == "public":
-        return "public"
-    if privacy_of(found, args.attested) is None:
-        return "unseen"
-    if args.here:
-        return None
-    return "shared" if found.get("organization") else "beside" if found.get("others") else None
-
-
-def filled(text: str, fills: dict[str, str]) -> str:
-    """Words from the interview page with every name in braces filled in."""
-    return re.sub(r"\{[a-z]+\}", lambda place: fills.get(place.group(0), place.group(0)), text)
-
-
-def link_for(name: str) -> str:
-    """GitHub's own page for making a repository, with its name and "Private" filled in."""
-    return f"https://github.com/new?name={name}&visibility=private"
-
-
-def folder_step(page: dict, state: str, system: str, tried: bool) -> dict:
-    """What to do where this is not a folder for their records and there is
-    nothing to ask: make a new one. No words for the person. With tried,
-    they were looking round in this one."""
-    part = page["place"]["folder"]
-    folder = new_folder(as_a_repository(system, None))
-    inside = run(["git", "rev-parse", "--git-dir"], folder.parent)[0] == 0
-    do = [part["do"], *([part["in_a_repository"]] if inside else []), *([part["after_a_try"]] if tried else [])]
-    return {"place": state, "folder": str(folder), "do": filled(" ".join(do), {"{folder}": str(folder)})}
-
-
-def place_step(page: dict, found: dict, state: str, system: str, args: argparse.Namespace) -> dict:
-    """What to ask about the repository the person began in, in the page's
-    words with every name filled in, and what each reply settles. What they
-    said of the repository here goes with a reply that stays here, and with
-    no other: another one is looked at afresh."""
-    part = page["place"]
-    own, name = part[state], as_a_repository(system, found["name"])
-    folder = str(new_folder(name))
-    fills = {"{name}": found["name"] or Path(found["copy"]).parent.name, "{new}": name, "{folder}": folder}
-    replies = [*own["replies"], *part["any_reply"]]
-    if args.unclear:
-        # The second wording is the last: every reply to it ends the asking.
-        said = {"say": own["again"]}
-        replies = [*(reply for reply in replies if reply.get("add") != "--unclear"), part["after_again"]]
-    else:
-        said = {key: own[key] for key in ("before", "say") if key in own}
-    stays = "".join(f"--{name} " for name in OF_THIS_ONE if getattr(args, name))
-    return {
-        "place": state,
-        **{key: filled(text, fills) for key, text in said.items()},
-        "new": {"name": name, "folder": folder},
-        "replies": [{key: filled(f"{stays}{text}" if key == "add" else text, fills) for key, text in reply.items()}
-                    for reply in replies],
-        "if_asked": filled(part["if_asked"], fills),
-    }
+    return page if isinstance(page, dict) and isinstance(page.get("question"), dict) else None
 
 
 def show(step: dict) -> None:
@@ -2268,21 +2070,330 @@ def show(step: dict) -> None:
         print(json.dumps(step, indent=2))
 
 
+def filled(text: str, fills: dict[str, str]) -> str:
+    """Words from the page with every place in braces filled in. Where they
+    gave no name to call them, the comma before it goes as well, and a name
+    that brings its own full stop takes no other."""
+    if not fills.get("{called}", "-"):
+        text = text.replace(", {called}", "")
+    text = re.sub(r"(\{[a-z_ ]+\})\.(?=\s|$)", lambda place: f"{place.group(1)}." if
+                  not fills.get(place.group(1), "").endswith((".", "?", "!")) else place.group(1), text)
+    return re.sub(r"\{[a-z_]+\}", lambda place: fills.get(place.group(0), place.group(0)), text)
+
+
+def steps(replies: list[dict], fills: dict[str, str]) -> list[dict]:
+    """What they may reply, each with what it adds or what to do then."""
+    return [{key: filled(text, fills) for key, text in reply.items()} for reply in replies]
+
+
+def show_next(step: dict, own: bool, home_also: str = "") -> None:
+    """Print one step. Each command that it has the assistant run carries on what
+    only the assistant knows: that the folder is on the person's own computer,
+    and, for home, what else it has said of this place."""
+    def carried(text: str) -> str:
+        return re.sub(r"\b([Rr]un (ask|find|join|home))\b", lambda run: run.group(1) + " --own-computer" * own
+                      + home_also * (run.group(2) == "home"), text)
+
+    show({**step, **{key: carried(step[key]) for key in ("before", "do") if key in step},
+          **({"replies": [{key: carried(text) for key, text in reply.items()} for reply in step["replies"]]}
+             if "replies" in step else {})})
+
+
+# What start and join keep for the steps after them, in the repository's own git settings: never committed, never sent.
+def kept_for(root: Path, name: str) -> str:
+    return git(root, "config", "--local", "--get", f"centered.setup.{name}")[1]
+
+
+def keep_for(root: Path, name: str, value: str) -> None:
+    git(root, "config", "--local", f"centered.setup.{name}", value)
+
+
+def on_their_computer(root: Path, args: argparse.Namespace) -> bool:
+    """Whether the folder is on the person's own computer, as the assistant says or has said."""
+    return args.own_computer or kept_for(root, "owncomputer") == "true"
+
+
+def as_written(name: str) -> str:
+    """A repository's name the way a person would write it: my-harbor is My Harbor."""
+    return " ".join(word[:1].upper() + word[1:] for word in re.split(r"[-_\s]+", name) if word)
+
+
+def spelled(system: str) -> str:
+    """A name as GitHub takes one: My Harbor is My-Harbor, and Café is Cafe. Empty where it has no letter that GitHub takes."""
+    return re.sub(r"[^A-Za-z0-9]+", "-", in_plain_letters(system)).strip("-")[:100].rstrip("-")
+
+
+def as_a_repository(system: str) -> str:
+    """What the person called the system, as the name of its repository and of
+    a folder made for it, or Centered's own where GitHub takes none of it."""
+    return spelled(system) or SYSTEM_NAME
+
+
+def new_folder(name: str) -> Path:
+    """A folder of its own for the instance, in the home folder. One of that
+    name that holds something is passed by."""
+    def free(folder: Path) -> bool:
+        if folder.is_symlink() or (folder / ".git").exists() or any(signs(folder / HIDDEN)):
+            return False
+        return not folder.exists() or not others(folder)
+
+    home = Path.home()
+    return next(home / each for each in itertools.chain([name], (f"{name}-{n}" for n in itertools.count(2)))
+                if free(home / each))
+
+
+def kept_in_step(folder: Path) -> bool:
+    """Whether a folder is where a service such as iCloud Drive or OneDrive
+    often keeps what is there in step with other places, which can break a
+    repository: in Documents, on the Desktop, or in a folder of the service's."""
+    try:
+        first = (*folder.relative_to(Path.home()).parts, "")[0]
+    except (ValueError, RuntimeError):
+        return False
+    return first in ("Desktop", "Documents", "Library") \
+        or first.lower().startswith(("onedrive", "icloud", "dropbox", "google drive", "googledrive"))
+
+
+def is_centered(found: dict) -> bool:
+    """Whether this place is Centered itself: its repository, a fork of it or a
+    copy of it. No instance is ever kept there, whoever vouches for it."""
+    return bool(found.get("holds_centered")) or found["kind"] in ("reference", "fork")
+
+
+def what_they_said(args: argparse.Namespace, found: dict) -> dict[str, str]:
+    """The names and the one choice, as they said them, or the usual for each
+    they said nothing of. In a repository of their own that holds nothing
+    else, and that they gave another name than Centered's, the system is
+    called after it. The summary stays empty: they are asked later."""
+    named = found["renamed"] and not (found.get("others") or is_centered(found) or args.new_folder
+                                      or "system_name" in (args.usual or []))
+    return {"called": one_line(args.called) or "", "full_name": one_line(args.full_name) or "",
+            "system_name": one_line(args.system_name) or (as_written(found["name"]) if named else SYSTEM_NAME),
+            "assistant_name": one_line(args.agent_name) or AGENT_NAME, "telemetry": args.telemetry or ""}
+
+
+# What is said of one repository alone: that it is private, and that Centered goes there.
+OF_THIS_ONE = ("attested", "here")
+
+
+def options_so_far(args: argparse.Namespace, leaving: bool = False) -> str:
+    """The options that hold everything they have said so far, for the next
+    run of "ask" and then for "start". With leaving, they may go on in another
+    repository: what they said of this one alone is left out."""
+    words = [f"--{name.replace('_', '-')}" for name in
+             ("accepted", *(() if leaving else OF_THIS_ONE), "own_computer", "fresh", "new_folder", "no_name")
+             if getattr(args, name)]
+    for option, given in (("--called", args.called), ("--full-name", args.full_name),
+                          ("--system-name", args.system_name), ("--assistant-name", args.agent_name),
+                          ("--telemetry", args.telemetry), ("--time-zone", zone_name(args.time_zone))):
+        words += [option, one_line(given)] if one_line(given) else []
+    return shlex.join(words)
+
+
+def privacy_of(found: dict, attested: bool) -> str | None:
+    """How it is known that this place is private, or None when it is not known."""
+    privacy = {"local-only": "local", "private": "checked"}.get(found["kind"])
+    if privacy is None and found["kind"] == "unknown" and attested:
+        privacy = "attested"
+    return privacy
+
+
+def cannot_begin(found: dict) -> tuple[int, str] | None:
+    """Why nothing is said or asked here, with the exit code "start" gives for
+    it, or None where nothing stands in the way."""
+    if found.get("set_up_before"):
+        return 1, SET_UP_BEFORE
+    if found.get("other_manifest"):
+        return 5, OTHER_MANIFEST
+    if found.get("git_refuses"):
+        return 4, GIT_REFUSES
+    return None
+
+
+# What is asked about, of a repository the person began in. Anywhere else that is not the place, nothing is asked: the
+# instance goes in a new folder.
+ASKED_ABOUT = ("unseen", "shared", "beside")
+
+
+def why_not_here(found: dict, args: argparse.Namespace) -> str | None:
+    """Why this is not yet the place for what the person tells, or None where
+    it is: a folder with nothing else of theirs that is in no repository or in
+    one kept nowhere else, or a private repository of their own that holds
+    nothing else, or that they chose all the same. One that an organization
+    owns is not taken for their own unasked."""
+    if is_centered(found):
+        return "centered"
+    if found["kind"] == "local-only":
+        return "nowhere" if found.get("others") or kept_in_step(Path(found["copy"]).parent) else None
+    if found["kind"] == "public":
+        return "public"
+    if privacy_of(found, args.attested) is None:
+        return "unseen"
+    if args.here:
+        return None
+    return "shared" if found.get("organization") else "beside" if found.get("others") else None
+
+
+# Looking for records the person has already: the one file that marks an instance, and nothing else.
+# Folders of a home folder that a Mac may ask the person about before an app looks inside. No instance goes in one.
+A_MAC_ASKS = {"Desktop", "Documents", "Downloads", "Library", "Movies", "Music", "Pictures"}
+THEIR_REPOSITORIES = (
+    "query($endCursor: String) { viewer { repositories(first: 100, after: $endCursor, ownerAffiliations: OWNER, "
+    "orderBy: {field: PUSHED_AT, direction: DESC}) { nodes { nameWithOwner object(expression: "
+    "\"HEAD:.centered/manifest.json\") { __typename } } pageInfo { hasNextPage endCursor } } } }")
+
+
+def inside(folder: Path, but: set[str] | None = None) -> list[Path]:
+    """The folders just inside one. A hidden one is left out, and so is a link,
+    which may lead to a place that a service or a network looks after."""
+    try:
+        with os.scandir(folder) as held:
+            return [Path(each.path) for each in held if not each.name.startswith(".")
+                    and each.name not in (but or ()) and each.is_dir(follow_symlinks=False)]
+    except (OSError, RuntimeError):
+        return []
+
+
+def used_last(copy: Path) -> int:
+    """When something was last saved in an instance, as git counts it."""
+    when = git(copy, "log", "-1", "--format=%ct")[1]
+    return int(when) if when.isdigit() else 0
+
+
+def on_this_computer(top: Path) -> list[Path]:
+    """Each set-up instance in a folder just inside the home folder, or just
+    inside the one they are in where that is no repository, the one used
+    last first. Nothing deeper is looked at."""
+    near = [] if (top / ".git").exists() or top == Path.home().resolve() else inside(top)
+    places = [*near, *inside(Path.home(), A_MAC_ASKS)]
+    return sorted((folder / HIDDEN for folder in dict.fromkeys(places) if all(signs(folder / HIDDEN))),
+                  key=used_last, reverse=True)
+
+
+def on_their_github(top: Path) -> list[str] | None:
+    """Each repository the person owns on GitHub that holds an instance, as
+    OWNER/NAME, the one changed last first. It is one question to GitHub, and
+    asks of each only whether that one file is in it. None where nobody is
+    signed in with gh, or GitHub did not answer."""
+    code, out, _ = ask_gh(top, "api", "graphql", "--paginate", "-f", f"query={THEIR_REPOSITORIES}", "--jq",
+                          ".data.viewer.repositories.nodes[] | select(.object) | .nameWithOwner")
+    return [line for line in out.split() if line.count("/") == 1] if code == 0 else None
+
+
+def where_theirs_are(root: Path, found: dict, offline: bool = False) -> tuple[list[dict], bool]:
+    """Where the person's records are already, if anywhere: in this folder,
+    where this folder is kept, in another folder of this computer, or on
+    their GitHub. The first of these that has any is the answer. Then whether
+    GitHub could be looked at."""
+    if found["set_up"]:
+        return [{"where": "here", "copy": root}], True
+    if found.get("set_up_there"):
+        return [{"where": "on_github", "repository": ""}], True
+    near = on_this_computer(root.parent)
+    if near or offline:
+        return [{"where": "this_computer", "copy": copy} for copy in near], True
+    there = on_their_github(root.parent)
+    return [{"where": "on_github", "repository": name} for name in there or []], there is not None
+
+
+def line_of(page: dict, name: str) -> str:
+    """One line of the hand-over, by its name."""
+    return next(line["say"] for line in page["hand_over"]["lines"] if line["name"] == name)
+
+
+def the_offer(page: dict, own: bool, system: str) -> str:
+    """The offer of a home on GitHub as the hand-over has it, with its question by itself."""
+    offer = filled(line_of(page, "offer_on_their_computer" if own else "offer_in_a_chat"), {"{system_name}": system})
+    return f"{offer}\n\n{line_of(page, 'question')}"
+
+
+NUMBERS = ("none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+
+
+def say_found(page: dict, theirs: list[dict], found: dict, own: bool, aside: Path | None = None,
+              new: bool = False) -> dict:
+    """What to say and do where the person has records already. With aside, an
+    instance begun afresh here was put there; with new, theirs went into a new
+    folder."""
+    part, one = page["found"], theirs[0]
+    if len(theirs) > 1:
+        names = [each["repository"].split("/")[1] if "repository" in each else each["copy"].parent.name for each in theirs]
+        if len(set(names)) < len(names):  # two folders of one name: each by its path
+            names = [each.get("repository") or str(each["copy"].parent) for each in theirs]
+        runs = [f"Run join {each['repository']}, and say what it prints." if "repository" in each else
+                f"Run find --folder {shlex.quote(str(each['copy'].parent))}, and say what it prints." for each in theirs]
+        which = part["which"]
+        replies = [*({"they": which["one_of_them"].replace("{name}", name), "do": do} for name, do in zip(names, runs)),
+                   {"they": which["not_sure"], "do": runs[0]}, *part["replies"]]
+        return {"step": "which", "say": filled(which["say"], {
+                    "{how_many}": NUMBERS[len(names)] if len(names) < len(NUMBERS) else str(len(names)),
+                    "{names}": listed([f'"{name}"' for name in names])}),
+                "do": which["do"], "replies": replies}
+    if one["where"] == "on_github":
+        return {"step": "found", "where": "on_github", "repository": one["repository"] or found["name"],
+                "do": filled(part["on_github"]["do"], {"{join}": f"join {one['repository']}".strip()})}
+    copy = one["copy"]
+    step = {"step": "found", "where": one["where"], "copy": str(copy)}
+    if one["where"] == "here" and (is_centered(found) or found["kind"] == "public"):
+        return {**step, "kind": found["kind"], "why": found["why"], "do": part["here_and_not_private"]["do"]}
+    fills = {"{called}": one_line(read_settings(copy).get("called")) or "", "{folder}": copy.parent.name,
+             "{kept_aside}": str(aside)}
+    words = part[one["where"]]
+    say, do, replies = filled(words["say"], fills), [words["do"]], []
+    if one["where"] == "here" and not found["remote"]:  # its home is still to come, and the offer is part of this
+        system = one_line(read_settings(copy).get("system_name")) or SYSTEM_NAME
+        say, do = f"{say}\n\n{the_offer(page, own, system)}", [part["here_without_a_home"]["do"]]
+        replies = page["home"]["offer"]["replies"]
+    elif one["where"] == "this_computer":
+        replies = part["replies"]
+    step.update({"folder": str(copy.parent)} if one["where"] != "here" else {}, say=say)
+    if new or one["where"] == "this_computer":
+        step["say_if_you_cannot"] = filled(words["say_if_you_cannot"], fills)
+        do.append(part["outside"])
+    do += [filled(part["github"]["kept_aside"], fills)] if aside else []
+    return {**step, "do": " ".join(do), **({"replies": replies} if replies else {})}
+
+
+def place_step(page: dict, found: dict, state: str, args: argparse.Namespace) -> dict:
+    """What to ask about the repository the person began in, in the page's
+    words, and what each reply settles. What they said of the repository here
+    goes with a reply that stays here, and with no other: another one is
+    looked at afresh."""
+    part = page["place"]
+    own, fills = part[state], {"{name}": found["name"] or Path(found["copy"]).parent.name}
+    replies = [*own["replies"], *part["any_reply"]]
+    if args.unclear:
+        # The second wording is the last: every reply to it ends the asking.
+        said = {"say": own["again"]}
+        replies = [*(reply for reply in replies if reply.get("add") != "--unclear"), part["after_again"]]
+    else:
+        said = {key: own[key] for key in ("before", "say") if key in own}
+    stays = "".join(f"--{name} " for name in OF_THIS_ONE if getattr(args, name))
+    return {"place": state, **{key: filled(text, fills) for key, text in said.items()},
+            "replies": [{key: filled(f"{stays}{text}" if key == "add" and text != "--new-folder" else text, fills)
+                         for key, text in reply.items()} for reply in replies],
+            "if_asked": part["if_asked"]}
+
+
+# What the other actions take, as argparse names each. hand-over and home refuse these, and never pass one over.
+NAMES_OF = {"agent_name": "assistant-name"}
+
+
+def not_taken(args: argparse.Namespace, *takes: str) -> list[str]:
+    """Each option that was given and that this action does not take."""
+    return [f"--{NAMES_OF.get(name, name.replace('_', '-'))}" for name, given in vars(args).items()
+            if name not in ("action", "setting", "copy", *takes) and given not in (None, False)]
+
+
 # The facts hand-over goes by, each with what it may be. The page's lines are
 # said under these, and under nothing else.
 FACTS = {
-    "has_name": (True, False), "about_updates": (True, False), "telemetry": ("on", "off"), "tried": (True, False),
-    "own_records": (True, False), "kept": (True, False), "sam_here": (True, False),
-    "checkup": ("daily", "weekly", "monthly", "none"), "commands": (True, False), "saved": (True, False),
-    "where": ("github", "waiting", "here", "stays", "elsewhere"), "away_said": (True, False), "own_computer": (True, False),
-    "beside": (True, False), "told_while_trying": (True, False),
+    "has_name": (True, False), "after_repository": (True, False), "full_name": (True, False), "telemetry": ("on", "off"),
+    "own_records": (True, False), "kept": (True, False), "own_things": (True, False), "new_folder": (True, False),
+    "own_computer": (True, False), "where": ("here", "github", "waiting", "stays", "elsewhere"),
+    "saved": (True, False), "commands": (True, False),
 }
-# What the other actions take, as argparse names each. hand-over refuses these, and never passes one over.
-OTHER_ACTIONS = ("updates", "telemetry", "attested", "accepted", "agreed_on", "system_name", "full_name", "called",
-                 "agent_name", "usual", "skipped", "unclear", "here", "time_zone", "no_commit", "at_commit",
-                 "todays_words", "again", "asked", "going", "yes", "link", "later", "done", "own_computer")
-# And what only hand-over takes, which home refuses in the same way.
-HAND_OVERS_OWN = ("kept", "away_said", "folder_in", "about_updates", "told_while_trying")
+
 # Words of the person's own side, which a thing named for the hand-over must not hold.
 # Words from the person's side, as English writes them in a sentence. Capitals are gone by: US is a country
 # and ME an illness, and a name may hold "Our" or "My". At the very start of the words a capital is only how a
@@ -2305,7 +2416,7 @@ def from_their_side(words: str) -> bool:
     return False
 
 
-def few_words(value: str | None, what: str, from_your_side: bool = False) -> tuple[str | None, str | None]:
+def few_words(value: str | None, what: str) -> tuple[str | None, str | None]:
     """A few words given for the hand-over, as they will stand inside one of
     its sentences, or why they cannot: one line of 60 letters at most, with
     no quotation mark, no exclamation mark, and nothing at its end."""
@@ -2315,7 +2426,7 @@ def few_words(value: str | None, what: str, from_your_side: bool = False) -> tup
     if len(words) > 60 or re.search(r'["\u201c\u201d!]', words) or words[-1] in ".,;:?":
         return None, (f"{what} has to be a few plain words: one line of 60 letters at most, with no quotation "
                       "mark, no exclamation mark and nothing at its end")
-    if from_your_side and from_their_side(words):
+    if from_their_side(words):
         return None, f"{what} has to be worded from your side: their \"my\" is \"your\""
     return words, None
 
@@ -2356,46 +2467,55 @@ def say_hand_over(part: dict, facts: dict, fills: dict) -> tuple[str, list[str]]
     paragraphs: dict[int, list[str]] = {}
     said = []
     for line in part["lines"]:
-        if not holds(line["when"], facts):
-            continue
-        text = re.sub(r"\{[a-z_]+\}", lambda place: fills.get(place.group(0), place.group(0)), line["say"])
-        # A name of theirs that ends a sentence may bring its own full stop, or a mark in its place.
-        text = re.sub(r"([.!?])\.$", r"\1", text)
-        paragraphs.setdefault(int(line["paragraph"]), []).append(text)
-        said.append(line["name"])
+        if holds(line["when"], facts):
+            paragraphs.setdefault(int(line["paragraph"]), []).append(filled(line["say"], fills))
+            said.append(line["name"])
     return "\n\n".join(" ".join(paragraphs[number]) for number in sorted(paragraphs)), said
 
 
+NO_LOOK = "records/personhood/questions/a-look-every-night.md"  # kept where they refused the nightly look, as system-checkup says
+
+
+def to_the_end(page: dict, root: Path, nightly: bool, own: bool, first: list[str], do: str, talk: bool = True) -> dict:
+    """The last message of setup, after what comes first in it. The nightly look
+    is spoken of only where one can be made, the settings have no word on it yet,
+    and they have not refused it before. Records that are only in one chat are reached by no such look. The task
+    for it is made right after those words, and the rest is said then, so it stands by itself. Without talk, how
+    to go on was said before."""
+    last, settings = page["last"], read_settings(root)
+    theirs = [one_line(settings.get(key)) or "" for key in NAMES]
+    friend = last["friend"]["where_sam_is_theirs" if any(re.search(r"(?i)\bsam\b", name) for name in theirs) else "usual"]
+    goes_on = [filled(last["talk"], {"{called}": one_line(settings.get("called")) or "", "{friend}": friend})] if talk else []
+    reached = own or keeping().kept_at(root.parent)[0]
+    if not nightly or not reached or settings.get("checkup") or (root / NO_LOOK).is_file():
+        return {"say": "\n\n".join([*first, *goes_on]), "do": do}
+    return {"say": "\n\n".join([*first, last["nightly"]]), "do": f"{do} {last['do']}",
+            **({"say_then": goes_on[0]} if goes_on else {}), "say_if_refused": "\n\n".join([last["refused"], *goes_on])}
+
+
 def hand_over(root: Path, args: argparse.Namespace) -> int:
-    """Print what to tell the person when setup is done, word for word, from
-    the page. Writes nothing."""
+    """Print the hand-over, word for word from the page, and where no offer is part
+    of it, the last message with it. Writes nothing."""
     def refuse(why: str, code: int = 2) -> int:
         print(f"{why} Nothing was printed to say.", file=sys.stderr)
         return code
 
     page = read_interview()
-    part = page.get("hand_over") if page else None
-    if not isinstance(part, dict):
-        return refuse(f"assets/{INTERVIEW.name} could not be read beside this script, or has no hand_over.", 3)
+    if page is None:
+        return refuse(f"assets/{INTERVIEW.name} could not be read beside this script.", 3)
+    part = page["hand_over"]
     if args.setting:
         return refuse(f"hand-over takes no words by themselves, and was given {' '.join(args.setting)!r}: each "
                       "thing kept has a --kept of its own.")
-    not_its_own = [f"--{name.replace('_', '-')}" for name in OTHER_ACTIONS if getattr(args, name) not in (None, False)]
-    if not_its_own:
-        return refuse(f"hand-over was given {listed(not_its_own)}, which another action takes and this one does "
+    others_own = not_taken(args, "kept", "own_computer", "nightly", "no_github")
+    if others_own:
+        return refuse(f"hand-over was given {listed(others_own)}, which another action takes and this one does "
                       "not: run it again without.")
     if not all(signs(root)):
         return refuse("This instance is not set up yet.")
-    settings = read_settings(root)
-    fills, problems = {}, []
-    for option, given, place in (("--folder-in", args.folder_in, "{folder_in}"),):
-        if given is not None:
-            words, problem = few_words(given, option, from_your_side=True)
-            problems += [problem] if problem else []
-            fills[place] = words or ""
-    kept = []
+    kept, problems = [], []
     for given in args.kept or []:
-        words, problem = few_words(given, "--kept", from_your_side=True)
+        words, problem = few_words(given, "--kept")
         problems += [problem] if problem else []
         kept += [words] if words else []
     if problems:
@@ -2403,115 +2523,489 @@ def hand_over(root: Path, args: argparse.Namespace) -> int:
     if kept and not changed_since_setup(root):
         return refuse("Nothing under records/ has changed since setup, so nothing is kept yet. Keep it first, as "
                       "everyday-capture says, and then run hand-over again.")
-    tried = git(root, "config", "--local", "--get", "centered.setup.tried")[1] == "true"
-    own = git(root, "config", "--local", "--get", "centered.setup.ownrecords")[1]
-    beside = git(root, "config", "--local", "--get", "centered.setup.beside")[1] == "true"
-    found = look(root, here_only=True)
+    settings, found = read_settings(root), look(root, here_only=True)
     names = {key: one_line(settings.get(key)) or "" for key in NAMES}
-    checkup = settings.get("checkup")
+    system = names["system_name"] or SYSTEM_NAME
+    own_things, records = kept_for(root, "ownthings") == "true", kept_for(root, "ownrecords")
     # Saved is both files in the last commit, as they are: a settings page that a rule of the person's own
     # keeps out of git is in no commit, and git reports nothing waiting for it.
     committed = all(git(root, "rev-parse", "--verify", "--quiet", f"HEAD:./{name}")[0] == 0
                     for name in ("manifest.json", "settings.md")) \
         and not git(root, "status", "--porcelain", "--", "manifest.json", "settings.md")[1]
-    gone = committed and all_sent(root)
     facts = {
-        "has_name": bool(names.get("called")),
-        "about_updates": bool(args.about_updates),
+        "has_name": bool(names["called"]),
+        "after_repository": found["renamed"] and not own_things and system == as_written(found["name"]),
+        "full_name": bool(names["full_name"]),
         "telemetry": "on" if settings.get("telemetry") == "on" else "off",
-        "tried": tried,
-        "own_records": own.isdigit() and int(own) > 0,
+        "own_records": records.isdigit() and int(records) > 0,
         "kept": bool(kept),
-        "sam_here": any(re.search(r"(?i)\bsam\b", name) for name in names.values()),
-        "checkup": checkup if checkup in ("daily", "weekly", "monthly") else "none",
-        "commands": True,
+        "own_things": own_things,
+        "new_folder": kept_for(root, "newfolder") == "true",
+        "own_computer": on_their_computer(root, args),
+        "where": ("github" if committed and all_sent(root) else "waiting") if found["github"]
+        else "elsewhere" if found["remote"] else "stays" if args.no_github else "here",
         "saved": committed,
-        "where": ("github" if gone else "waiting") if found["github"] else "elsewhere" if found["remote"]
-        else "stays" if args.away_said else "here",
-        "away_said": bool(args.away_said),
-        "own_computer": bool(args.folder_in),
-        "beside": beside,
-        "told_while_trying": bool(args.told_while_trying),
+        "commands": True,
     }
-    fills.update({"{called}": names.get("called", ""), "{system_name}": names.get("system_name") or SYSTEM_NAME,
-                  "{assistant_name}": names.get("assistant_name") or AGENT_NAME,
-                  "{kept}": listed(kept) if kept else "", "{folder}": root.parent.name,
-                  "{repository}": found["name"] or ""})
+    fills = {"{called}": names["called"], "{full_name}": names["full_name"], "{system_name}": system,
+             "{assistant_name}": names["assistant_name"] or AGENT_NAME, "{kept}": listed(kept) if kept else "",
+             "{folder}": root.parent.name, "{repository}": found["name"] or ""}
     say, said = say_hand_over(part, facts, fills)
-    then = part["then_with_a_question" if say.endswith("?") else "then"]
     if facts["where"] == "here":
-        then = f"{then} {with_the_computer(part['then_until_home'], facts['own_computer'])}"
-    show({"say": say, "lines": said, "went_by": facts, "then": then})
+        offer = page["home"]["offer"]
+        words = {"say": say, "do": part["do"], "replies": offer["replies"], "if_asked": page["home"]["if_asked"]}
+    else:
+        anywhere = [filled(page["last"]["anywhere"], fills)] if facts["where"] == "github" else []
+        words = to_the_end(page, root, args.nightly, facts["own_computer"], [say, *anywhere], part["do_to_the_end"])
+    show_next({**words, "lines": said, "went_by": facts}, facts["own_computer"], " --nightly" * args.nightly)
     return 0
 
 
-# What each part of the step on GitHub is asked for with, as argparse names it. With none of them it is the offer.
-PARTS_OF_HOME = ("going", "yes", "link", "later", "done")
+# Signing in to GitHub, on the person's own computer, with GitHub's own program. It gives a code, which they type on
+# GitHub's page, and waits for that by itself.
+SIGN_IN = ["gh", "auth", "login", "--hostname", "github.com", "--git-protocol", "https", "--web"]
+A_CODE = re.compile(r"\b[0-9A-Z]{4}-[0-9A-Z]{4}\b")
+RAN_OUT = re.compile(r"(?i)denied|expired|timed out|deadline")
+ENDED = re.compile(rf"(?i)failed to|error|{RAN_OUT.pattern[4:]}")
+PATIENCE = 20  # the seconds they are given, once they say that it is done, for GitHub to tell the program so
+LATELY = 3600  # a code from longer ago than this is not spoken of any more
 
 
-def with_the_computer(text: str, own_computer: bool) -> str:
-    """What the assistant is told to run next of the step on GitHub, with the
-    option that says that the folder is on the person's own computer."""
-    return re.sub(r"\brun home\b(?: --[a-z]+)?", r"\g<0> --own-computer", text, flags=re.IGNORECASE) if own_computer else text
+def sign_in_notes() -> Path:
+    """The folder where the program's words are kept while it waits: each
+    account on this machine has one of its own, which nobody else can open."""
+    who = os.getuid() if hasattr(os, "getuid") else re.sub(r"\W+", "-", os.environ.get("USERNAME", "me"))
+    return Path(tempfile.gettempdir()) / f"centered-sign-in-{who}"
+
+
+def signed_in(top: Path) -> bool:
+    """Whether somebody is signed in to GitHub here with gh, GitHub's own program."""
+    return ask_gh(top, "auth", "status", "--hostname", "github.com")[0] == 0
+
+
+def still_there(pid: str) -> bool:
+    """Whether a program that was left waiting is still there. True where this cannot be told."""
+    if not pid.isdigit() or os.name == "nt":  # there, asking in this way would end it
+        return True
+    try:
+        os.kill(int(pid), 0)
+    except ProcessLookupError:
+        return False
+    except OSError:
+        pass
+    return True
+
+
+def begin_to_sign_in() -> tuple[str | None, str]:
+    """Have gh begin, and leave it waiting: the code to type, or None, and what was said where there is none."""
+    notes = sign_in_notes()
+    try:
+        shutil.rmtree(notes, ignore_errors=True)
+        notes.mkdir(mode=0o700)
+        apart = {"start_new_session": True} if os.name != "nt" else {
+            "creationflags": subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW}
+        with open(notes / "said", "wb") as said:
+            waits = subprocess.Popen(SIGN_IN, cwd=notes, stdin=subprocess.DEVNULL, stdout=said, stderr=said,
+                                     env={**os.environ, "GH_PROMPT_DISABLED": "1", "NO_COLOR": "1"}, **apart)
+        (notes / "pid").write_text(str(waits.pid), encoding="utf-8")
+        for _ in range(100):
+            words = (notes / "said").read_text(encoding="utf-8", errors="replace")
+            code = A_CODE.search(words)
+            if code or waits.poll() is not None:
+                break
+            time.sleep(0.2)
+    except OSError as error:
+        return None, str(error)
+    return (code.group() if code else None), one_line(words) or "gh said nothing"
+
+
+def signing_in(top: Path, again: bool) -> tuple[str, str]:
+    """Where signing in stands, by the name the page has for it, with the code
+    to say where there is one: signed_in, and just_now where a code of ours did
+    it. Git asks nobody for anything, and nothing of what is signed in with is
+    read here."""
+    if shutil.which("gh") is None:
+        return "no_program", ""
+    notes = sign_in_notes()
+
+    def held(name: str) -> str:
+        try:
+            page = notes / name
+            return page.read_text(encoding="utf-8", errors="replace") if time.time() - page.stat().st_mtime < LATELY else ""
+        except OSError:
+            return ""
+
+    begun = bool(A_CODE.search(held("said")))
+    until = time.time() + (PATIENCE if begun and not again else 0)
+    while not (done := signed_in(top)) and time.time() < until and still_there(held("pid")) and not ENDED.search(held("said")):
+        time.sleep(1)
+    if done:
+        shutil.rmtree(notes, ignore_errors=True)
+        return ("just_now" if begun else "signed_in"), ""
+    words = held("said")
+    if begun and not again and not RAN_OUT.search(words):
+        if not ENDED.search(words) and still_there(held("pid")):
+            return "not_yet", ""
+        shutil.rmtree(notes, ignore_errors=True)
+        return "cannot_sign_in", one_line(words.partition("login/device")[2]) or "This app ended the program that waited for them."
+    code, said = begin_to_sign_in()
+    return ("new_code" if begun else "sign_in", code) if code else ("cannot_sign_in", said)
+
+
+def say_signing_in(page: dict, stands: str, code: str, again: str, instead: str, home_is_there: bool = False) -> dict:
+    """One step of signing in, in the page's words: what to run again once they
+    have done their part, and what instead where they would rather not. Where
+    it cannot go on, code is what was said about that."""
+    part, fills = page["home"], {"{code}": code, "{again}": again, "{instead}": instead}
+    replies = part["while_signing_in"]
+    words = part["sign_in_again" if home_is_there and stands == "sign_in" else stands]
+    return {**{key: filled(text, fills if key == "say" else {}) for key, text in words.items()},
+            **({"why": code} if stands == "cannot_sign_in" else {}),
+            "replies": steps([replies[0], replies[-1]] if stands == "no_program" else replies, fills)}
+
+
+QUIETLY = {"GIT_ASKPASS": "", "SSH_ASKPASS": "", "GCM_INTERACTIVE": "false"}  # no window comes up to sign git in with
+
+
+def let_git_in(top: Path, address: str) -> bool:
+    """See that git can reach a repository of theirs on GitHub, and say whether it
+    can. Where it cannot by itself, and gh is signed in, git goes by gh for
+    GitHub from here on, in this one repository: nothing else on the computer
+    is changed."""
+    def reached() -> bool:
+        return keeping().git(top, "ls-remote", address, "HEAD", check=False, timeout=30, told=QUIETLY).returncode == 0
+
+    if reached():
+        return True
+    if not signed_in(top):
+        return False
+    helper = "credential.https://github.com.helper"
+    git(top, "config", "--local", "--replace-all", helper, "")  # what git was told to ask for everywhere is left out here
+    git(top, "config", "--local", "--add", helper, f"!{shlex.quote(shutil.which('gh') or 'gh')} auth git-credential")
+    return reached()
+
+
+def signed(root: Path) -> str:
+    """How every commit this script makes in a set-up instance ends."""
+    listed = json.loads((root / "manifest.json").read_text(encoding="utf-8")).get("skills", [])
+    version = next((skill.get("version") for skill in listed if skill.get("name") == "centered-setup"), "unknown")
+    return f"Skill: centered-setup {version}\n\n{keeping().names_line(root)}"
+
+
+def save(root: Path, what: str, *paths: str) -> None:
+    """One commit under "instance:" of these files, where any of them changed."""
+    git(root, "add", "--", *paths)
+    git(root, "commit", "-q", "--no-verify", "-m", f"instance: {what}\n\n{signed(root)}", "--", *paths)
+
+
+def call_it(root: Path, system: str) -> None:
+    """Bring the settings page in line with what they call the system now, in a commit of its own."""
+    if write_setting(root, "system_name", system):
+        save(root, f"call the system {system}", "settings.md")
+
+
+OFFERED = "records/personhood/questions/a-home-on-github.md"
+
+
+def keep_offer(root: Path, page: dict, state: str, said: str = "They said not now.") -> bool:
+    """The offer of a home on GitHub, kept with its day among the questions, as
+    system-checkup keeps one: paused after a not now, or where it cannot be done
+    yet, and done once the home is there. Returns whether it had been put off
+    before."""
+    kept, before = root / OFFERED, (root / OFFERED).is_file()
+    day = today(read_settings(root).get("time_zone"))
+    if before:
+        text = keeping().read_page(kept)
+        if state == "paused":  # with its new day, in whatever way the one before was written
+            text = re.sub(r"(?m)^asked:.*\n", "", text, count=1)
+            state = f'paused\nasked: "{day}"'
+        kept.write_text(re.sub(r"(?m)^state:.*$", f"state: {state}", text, count=1), encoding="utf-8")
+    elif state == "paused":
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        kept.write_text(f"---\nname: {page['home']['offer']['say']}\nstate: paused\nasked: \"{day}\"\n---\n\n"
+                        f"{said}\n", encoding="utf-8")
+    if before or state != "done":
+        save(root, "the home on GitHub is there" if state == "done" else "a home on GitHub, not now", OFFERED)
+    return before
+
+
+def as_people_know_it(system: str, repository: str) -> str:
+    """What a repository of theirs is called when it is spoken of: what they call
+    the system, and its own name only where it has another one."""
+    return system if spelled(system).lower() == repository.lower() else repository
+
+
+def make_on_github(top: Path, name: str) -> tuple[str, str]:
+    """Make a private repository of their own with gh: "made" and its OWNER/NAME,
+    "taken" where they have one of that name that holds something, or "no" and
+    what GitHub said. One that is private and empty is taken for one made before."""
+    code, out, said = ask_gh(top, "repo", "create", name, "--private")
+    made = on_github(out.split()[-1] if out.split() else None)
+    if code == 0 and made:
+        return "made", "/".join(made)
+    if "already exists" not in said:
+        return "no", said
+    who = ask_gh(top, "api", "user", "--jq", ".login")[1]
+    private = ask_gh(top, "api", f"repos/{who}/{name}", "--jq", ".private")[:2] == (0, "true")
+    empty = private and ask_gh(top, "api", f"repos/{who}/{name}/commits")[0] != 0
+    return ("made", f"{who}/{name}") if who and empty else ("taken", "")
+
+
+def join_what_is_there(root: Path, called: str, shared: bool) -> tuple[str, str, bool]:
+    """Bring what is in the repository there beside the instance, such as a README
+    they ticked a box for: "" where that is done or nothing is there. A page that
+    both had is theirs. "theirs" where it holds an instance already, "shared" with
+    the names where more than one person saved something there and they have not
+    said that it is right, and "joined" with what git said where it could not be
+    done. Then whether it held more than a new repository may start with."""
+    top = root.parent
+    code, _, said = git(top, "fetch", "--quiet", called, f"+refs/heads/*:refs/remotes/{called}/*")
+    if code != 0:
+        return "joined", said, False
+    main = re.search(r"(?m)^ref: refs/heads/(\S+)\s+HEAD$", git(top, "ls-remote", "--symref", called, "HEAD")[1])
+    holds_theirs = kept_there(root, called, fetch=False)
+    there = f"refs/remotes/{called}/{holds_theirs or main and main.group(1)}"
+    if not (holds_theirs or main) or git(top, "merge-base", "HEAD", there)[0] == 0:
+        return "", "", False  # nothing in it yet, or what is here began from it
+    if holds_theirs:
+        return "theirs", "", False
+    held = bool({*git(top, "ls-tree", "--name-only", "--full-tree", there)[1].splitlines()} - NEW_REPOSITORY)
+    # Their own name there may be another one than here, and the same one in other letters.
+    people = {line.partition("\t")[2].lower(): line.partition("\t")[2] for line in git(top, "shortlog", "-sn", there)[1].splitlines()}
+    people.pop(keeping().name_for_git(root).lower(), None)
+    if len(people) > 1 and not shared:
+        return "shared", listed([*people.values()]), held
+    code, _, said = git(top, "merge", "--quiet", "--allow-unrelated-histories", "-X", "theirs", "-m",
+                        f"instance: joined with what was here\n\n{signed(root)}", there)
+    if code != 0:
+        git(top, "merge", "--abort")
+        return "joined", said, held
+    return "", "", held
+
+
+UNTIL_NOW = "before-home"  # what git calls the place they chose before, while a home on GitHub is being settled
+
+
+def say_kept(root: Path, privacy: str) -> None:
+    """Where a home did not come about, the settings page says again how the place before was found."""
+    if write_setting(root, "privacy", privacy):
+        save(root, "kept where it was before", "settings.md")
+
+
+def give_back(root: Path, called: str = "origin") -> bool:
+    """Have the instance lead again to the place they chose before, where a home
+    on GitHub did not come about, or the step was cut off. Whether there was one."""
+    if git(root, "remote", "get-url", UNTIL_NOW)[0] != 0:
+        return False
+    git(root, "remote", "remove", "origin")
+    return git(root, "remote", "rename", UNTIL_NOW, called)[0] == 0
+
+
+def settle_there(page: dict, root: Path, theirs: str, args: argparse.Namespace, own: bool) -> int:
+    """Have the instance lead to a repository on GitHub, and settle it there. A
+    place somewhere else that they chose before stays theirs until everything
+    has gone to the new one: whatever stands in the way, all of that is as it was."""
+    top, script, address = root.parent, keeping(), f"https://github.com/{theirs}.git"
+    called, leads = script.kept_at(top)
+    if called and [script.place_of(each) for each in leads.values()] == [script.place_of(address)]:
+        return settle(page, root, theirs, args, own)
+    note, was = script.note_of(top), read_settings(root)
+    noted = note.read_bytes() if note.is_file() else None
+    if called:
+        chosen = not any(on_github(each) for each in leads.values())
+        done, _, said = git(top, "remote", *(("rename", called, UNTIL_NOW) if chosen else ("remove", called)))
+        if done != 0:
+            raise OSError(said)
+    git(top, "remote", "add", "origin", address)
+    keep_for(root, "home", theirs.lower())
+    try:
+        return settle(page, root, theirs, args, own)
+    finally:
+        if called and give_back(root, called):
+            say_kept(root, was["privacy"]) if was.get("privacy") else None
+            call_it(root, was["system_name"]) if was.get("system_name") else None
+            note.write_bytes(noted) if noted is not None else note.unlink(missing_ok=True)
+
+
+def settle(page: dict, root: Path, theirs: str, args: argparse.Namespace, own: bool) -> int:
+    """Give the records their home: the repository is looked at before anything
+    is sent, and everything goes there. Prints the last message, or what is
+    still in the way, with exit code 4."""
+    part, top = page["home"], root.parent
+    script, address = keeping(), f"https://github.com/{theirs}.git"
+    called = script.kept_at(top)[0]
+    chosen = git(top, "remote", "get-url", UNTIL_NOW)[0] == 0
+
+    def missing(what: str, **more) -> int:
+        words, places = part["missing"][what], {"{repository}": theirs.split("/")[1]}
+        if chosen and what != "not_found":  # it leads back to the one before, so what comes next names this one
+            words = json.loads(re.sub(r"\bhome --yes(?! --fresh| now)", f"home --at {theirs}", json.dumps(words)))
+        show_next({"step": "home", "part": "missing", "missing": what, "remote": f"github.com/{theirs}", **more,
+                   **{key: filled(text, places) for key, text in words.items() if isinstance(text, str)},
+                   **({"replies": steps(words["replies"], places)} if "replies" in words else {})}, own, " --nightly" * args.nightly)
+        return 4
+
+    if not let_git_in(top, address):  # it has another name, or is not one that this app may reach
+        git(top, "remote", "remove", called)
+        return missing("not_found")
+    found = look(root)
+    # What the settings page says was said of the place before, unless somebody looked at this one.
+    vouched = read_settings(root).get("privacy") == "attested" and found.get("looked_at") is not False
+    privacy = privacy_of(found, args.attested or vouched)
+    if privacy is None or is_centered(found):
+        script.note_looked_at(top, ())  # nothing is sent from here until a look finds it safe
+        return missing("not_for_this" if is_centered(found) else "public" if found["kind"] == "public" else "unseen",
+                       why=found["why"])
+    if found.get("organization") and not args.here:
+        return missing("shared", why="An organization owns it.")
+    what, why, held = join_what_is_there(root, called, args.here)
+    if what == "theirs":
+        git(top, "remote", "remove", called)
+        show_next(say_found(page, [{"where": "on_github", "repository": theirs}], found, own), own)
+        return 0
+    if what:
+        return missing(what, why=why)
+    # The name they gave it is the system's from now on, unless it was named for what it held before.
+    system = one_line(read_settings(root).get("system_name")) or SYSTEM_NAME
+    if not held and spelled(system).lower() not in ("", theirs.split("/")[1].lower()):
+        system = as_written(theirs.split("/")[1])
+        call_it(root, system)
+    write_setting(root, "privacy", privacy)
+    note_place(root, privacy)
+    save(root, "kept somewhere new", "settings.md", *let_through(root))
+    put_off = keep_offer(root, page, "done")
+    sent, problem = send_on(root)
+    still = still_missing(root, {**look(root, here_only=True), "kind": found["kind"]})
+    if still:
+        return missing(still, sent=sent or problem)
+    git(top, "remote", "remove", UNTIL_NOW) if chosen else None
+    words = part["done"]
+    say = filled(words["say_on_their_computer" if own else "say"], {"{home}": as_people_know_it(system, theirs.split("/")[1])})
+    show({"step": "home", "part": "done", "repository": theirs,
+          **to_the_end(page, root, args.nightly, own, [say, filled(page["last"]["anywhere"], {"{system_name}": system})],
+                       words["do"], talk=not put_off)})
+    return 0
 
 
 def home(root: Path, args: argparse.Namespace) -> int:
-    """Print one part of the step on GitHub, from the page: what to say to the
-    person now, what each reply asks for, and what the assistant does.
-    Writes nothing."""
+    """The home on GitHub: print what comes next, from the page, and once they
+    have given it a name, make it and send everything there."""
+    def refuse(why: str, code: int = 2) -> int:
+        print(f"{why} Nothing was printed to say.", file=sys.stderr)
+        return code
+
     page = read_interview()
-    part = page.get("home") if page else None
-    if not isinstance(part, dict):
-        print(f"assets/{INTERVIEW.name} could not be read beside this script, or has no home.", file=sys.stderr)
-        return 3
-    which = [name for name in PARTS_OF_HOME if getattr(args, name)]
-    others_own = [f"--{name.replace('_', '-')}" for name in (*OTHER_ACTIONS, *HAND_OVERS_OWN)
-                  if name not in (*PARTS_OF_HOME, "own_computer") and getattr(args, name) not in (None, False)]
+    if page is None:
+        return refuse(f"assets/{INTERVIEW.name} could not be read beside this script.", 3)
+    which = [f"--{name}" for name in ("yes", "name", "at", "later", "taken") if getattr(args, name) not in (None, False)]
+    others_own = not_taken(args, "yes", "name", "at", "later", "taken", "again", "fresh", "can_make", "own_computer",
+                           "nightly", "attested", "here")
     if len(which) > 1 or others_own or args.setting:
-        print(f"home words one part of the step at a time, and was given "
-              f"{listed([*(f'--{name}' for name in which), *others_own, *args.setting])}. Nothing was printed to say.",
-              file=sys.stderr)
-        return 2
+        return refuse(f"home takes one step at a time, and was given {listed([*which, *others_own, *args.setting])}.")
     if not all(signs(root)):
-        print("This instance is not set up yet. Nothing was printed to say.", file=sys.stderr)
-        return 2
-    asked = which[0] if which else "offer"
-    found = look(root, here_only=asked != "done")
-    system = read_settings(root).get("system_name") or SYSTEM_NAME
-    name = as_a_repository(system, None)
-    if root.parent.name == as_a_repository(system, name):
-        name = root.parent.name  # the folder is called that where a repository of theirs has the other name already
-    link = link_for(name)
-    fills = {"{new}": name, "{link}": link, "{repository}": found["name"] or "", "{folder}": root.parent.name}
+        return refuse("This instance is not set up yet.")
+    give_back(root)
+    part, top, own = page["home"], root.parent, on_their_computer(root, args)
+    system = one_line(read_settings(root).get("system_name")) or SYSTEM_NAME
+    found = look(root, here_only=True)
 
-    def worded(text: str) -> str:
-        return with_the_computer(filled(text, fills), args.own_computer)
+    def step(name: str, **more) -> int:
+        show_next({"step": "home", "part": name, **more}, own,
+                  " --nightly" * args.nightly + " --can-make" * (args.can_make and name != "make"))
+        return 0
 
-    if asked == "done":
-        missing = still_missing(root, found)
-        if missing:
-            show({"step": "home", "part": "done", "missing": missing, "do": part["missing"][missing],
-                  "kind": found["kind"], "why": found["why"]})
-            return 4
-    elif found["github"] and is_there(root) or not found["github"] and found["remote"] and asked not in ("yes", "link"):
-        asked = "on_github" if found["github"] else "elsewhere"
-        show({"step": "home", "part": asked, "do": part[asked]})
+    def say(name: str, **fills: str) -> int:
+        """One part of the page as it stands there, with its places filled in."""
+        places = {"{system_name}": system, **{f"{{{place}}}": given for place, given in fills.items()}}
+        words = part[name] if isinstance(part[name], dict) else {"do": part[name]}
+        return step(name, **{key: filled(text, places) for key, text in words.items() if isinstance(text, str)},
+                    **({"fill": words["fill"]} if "fill" in words else {}),
+                    **({"replies": steps(words["replies"], places), "if_asked": part["if_asked"]} if "replies" in words else {}))
+
+    def theirs_to_make() -> int:
+        name = as_a_repository(system)
+        return say("yours_to_make", new=name, link=f"https://github.com/new?name={name}&visibility=private")
+
+    stands = ""  # how it stands with signing in, where that was looked at
+
+    def not_signed_in(again: str, once_more: bool = False) -> bool:
+        """On their own computer: whether nobody is signed in to GitHub. Then the next step of that is printed."""
+        nonlocal stands
+        stands, code = signing_in(top, args.again)
+        if stands in ("signed_in", "just_now"):
+            return False
+        words = say_signing_in(page, stands, code, again, "home --later", once_more)
+        if stands == "cannot_sign_in" and not once_more:  # it ends here for now, as after a not now
+            before = keep_offer(root, page, "paused", "They said yes. Signing in to GitHub did not work yet.")
+            words.update(to_the_end(page, root, args.nightly and not before, own, [words["say"]], words["do"], talk=not before))
+        step(stands, **words)
+        return True
+
+    there = "/".join(on_github(found["remote"]) or ())  # where it leads on GitHub so far, if anywhere
+    if there and is_there(root):
+        address = f"https://github.com/{there}.git"
+        if args.yes and own and not let_git_in(top, address):  # a sign-in ran out, or there is none yet on this computer
+            if not_signed_in("home --yes", once_more=True):
+                return 0
+            let_git_in(top, address)
+        return say("on_github")
+    if not which:
+        return say("elsewhere" if found["remote"] and not there else "offer")
+    if args.later:
+        if there and kept_for(root, "home") == there.lower():  # nothing went there, so they are only here, as before
+            git(top, "remote", "remove", keeping().kept_at(top)[0])
+            say_kept(root, "local")
+            note_place(root, "local")
+            found["remote"] = None
+        before = keep_offer(root, page, "paused")
+        if found["remote"]:
+            send_on(root)
+        words = part["later"]
+        return step("later", **to_the_end(page, root, args.nightly and not before, own, [words["say"]], words["do"], talk=not before))
+    if args.taken:
+        return say("taken")
+    if args.yes and cannot_send_yet():
+        return say("cannot_send")
+    if args.at:
+        there = "/".join(on_github(args.at) or on_github(f"https://github.com/{args.at.strip().strip('/')}") or ())
+        if not there:
+            return refuse("--at takes OWNER/NAME, or the address the repository has on GitHub.")
+    if args.at or args.yes and there and not args.fresh:  # it is there, or was begun before and did not get there yet
+        if own and not let_git_in(top, f"https://github.com/{there}.git") and not_signed_in(f"home --at {there}"):
+            return 0
+        return settle_there(page, root, there, args, own)
+    if own and not_signed_in("home --yes"):
         return 0
-    elif found["github"] and asked in ("offer", "going"):  # they said yes, and it did not get there yet
-        show({"step": "home", "part": "on_its_way", "do": worded(part["on_its_way"])})
-        return 0
-    elif asked == "yes" and cannot_send_yet():
-        asked = "cannot_send"
-    words = dict(part[asked])
-    theirs = words.pop("say_on_their_computer", None)
-    if theirs and args.own_computer:
-        words["say"] = theirs
-    replies = [{key: worded(text) for key, text in reply.items()} for reply in words.pop("replies")]
-    show({"step": "home", "part": asked,
-          **{key: worded(value) if isinstance(value, str) else value for key, value in words.items()},
-          **({"new": {"name": name, "link": link}} if asked in ("yes", "link") else {}),
-          "replies": replies, "if_asked": part["if_asked"]})
-    return 0
+    if not own and not args.can_make and (shutil.which("gh") is None or not signed_in(top)):
+        return theirs_to_make()
+    if args.yes:
+        theirs = [] if args.fresh or kept_for(root, "anew") == "true" else on_their_github(top) or []
+        if theirs and (len(theirs) > 1 or not changed_since_setup(root)):  # nothing was told here that would be left behind
+            words = say_found(page, [{"where": "on_github", "repository": name} for name in theirs], found, own)
+            if "replies" in words:  # a new one is the one they have here
+                words["replies"][-1] = page["found"]["a_new_one_from_home"]
+            show_next(words, own, " --nightly" * args.nightly + " --can-make" * args.can_make)
+            return 0
+        if theirs:
+            return say("already", repository=theirs[0].split("/")[1], join=f"join {theirs[0]}")
+        if system == SYSTEM_NAME:  # a name of their own is not asked about again
+            words, places = part["name"], {"{system_name}": system}
+            opening = words["signed_in" if stands == "just_now" else "great"]
+            return step("name", say=f"{opening} {filled(words['say'], places)}", do=words["do"],
+                        replies=steps(words["replies"], places))
+    system = one_line(args.name) or system
+    name = as_a_repository(system)
+    if args.can_make:
+        call_it(root, system)
+        return say("make", new=name)
+    made, what = make_on_github(top, name)
+    if made == "made":
+        call_it(root, system)
+        return settle_there(page, root, what, args, own)
+    if made == "taken":
+        system = as_people_know_it(system, name)
+        return say("taken")
+    return theirs_to_make()
 
 
 def all_sent(root: Path) -> bool:
@@ -2545,34 +3039,31 @@ def still_missing(root: Path, found: dict) -> str | None:
 
 
 def ask(root: Path, args: argparse.Namespace) -> int:
-    """Print the next step of the setup interview: what to say to the person
-    now, and what each reply settles. Writes nothing."""
+    """Print the next step of setup: what to say to the person now, and what
+    each reply settles. Writes nothing."""
     page = read_interview()
     if page is None:
         print(f"assets/{INTERVIEW.name} could not be read beside this script. Nothing was written.", file=sys.stderr)
         return 3
-    if args.updates == "off":
-        print(f"{WITH_CENTERED} Leave --updates out. Nothing was written.", file=sys.stderr)
+    problem = cannot_be_so(args)
+    if problem:
+        print(f"{problem} Nothing was written.", file=sys.stderr)
         return 2
-    # Asking GitHub takes a moment: the place is looked at in full only before the terms, before the first question
-    # and once every question is settled, and in between only at what the folder itself shows.
-    found = look(root, here_only=args.accepted)
-    settled, still_open, problems = settle(args, page, named_for_this(found))
-    if problems:
-        print("; ".join(problems) + ". Nothing was written.", file=sys.stderr)
-        return 2
-    between = args.accepted and settled and still_open
-    if args.accepted and not between:
-        found = look(root)
-        settled, still_open, problems = settle(args, page, named_for_this(found))
-    named = named_for_this(found)
-    so_far = options_so_far(args, page, still_open)
+    found = look(root)
     stop = cannot_begin(found)
     if stop:
         code, why = stop
-        show({"step": "stop", "why_not": why, **(look(root) if between else found)})
+        show({"step": "stop", "why_not": why, **found})
         print(f"{why} Nothing was written.", file=sys.stderr)
         return code
+    before = {}
+    if found["set_up"] or found.get("set_up_there") or not args.fresh:
+        theirs, looked = where_theirs_are(root, found)
+        if theirs:
+            own = on_their_computer(root, args)
+            show_next(say_found(page, theirs, found, own), own)
+            return 0
+        before, args.fresh = {} if looked else {"before": page["terms"]["look_first"]}, True
     if not args.accepted:
         terms = page["terms"]
         if args.unclear:
@@ -2580,78 +3071,395 @@ def ask(root: Path, args: argparse.Namespace) -> int:
         else:
             parts = ("say", "ways_in_when_trying") if found["trying"] else ("welcome", "say", "ways_in")
             say, replies = "\n\n".join(terms[part] for part in parts), terms["replies"]
-        show({"step": "terms", "say": say, "replies": replies, "so_far": so_far, "left": len(still_open)})
+        show_next({"step": "terms", **before, "say": say, "replies": replies, "so_far": options_so_far(args)}, args.own_computer)
         return 0
-    state = why_not_here(found, args)
-    if not still_open and state:
-        system = settled["system_name"]
-        step = {"step": "place", **place_step(page, found, state, system, args)} if state in ASKED_ABOUT \
-            else {"step": "folder", **folder_step(page, state, system, found["trying"])}
-        show({**step, "so_far": options_so_far(args, page, still_open, leaving=True), "left": 0})
+    if not one_line(args.called) and not args.no_name:
+        question = page["question"]
+        show_next({"step": "question", "question": question["name"], **before, "say": question["again" if args.unclear else "say"],
+                   "replies": question["replies_again" if args.unclear else "replies"], "own_words": question["own_words"],
+                   "if_asked": question["if_asked"], "so_far": options_so_far(args)}, args.own_computer)
         return 0
-    if not still_open:
-        show({"step": "ready", "then": page["ready"], "start": so_far, "settled": settled})
+    state = None if args.new_folder else why_not_here(found, args)
+    if state in ASKED_ABOUT:
+        step = place_step(page, found, state, args)
+        if before:
+            step["before"] = " ".join([before["before"], step.get("before", "")]).strip()
+        show_next({"step": "place", **step, "so_far": options_so_far(args, leaving=True)}, args.own_computer)
         return 0
-    questions = {question["name"]: question for question in page["questions"]}
-    name = still_open[0]
-    question = questions[name]
-    has_usual = "usual" in question
-    offered = named and "say_when_named" in question
-    by_rest = rest_settles(question, named)
+    args.new_folder = args.new_folder or bool(state)
+    show_next({"step": "ready", **before, "do": page["ready"], "start": options_so_far(args, leaving=args.new_folder)},
+              args.own_computer)
+    return 0
 
-    def worded(text: str) -> str:
-        return text.replace("{name}", found["name"] or "").replace("{offered}", as_written(found["name"] or ""))
 
-    replies = [dict(reply) for reply in question["replies_when_named" if offered else "replies"]]
-    taken = "rest" in (args.usual or [])  # the usual for the rest is not offered a second time
-    others = [{key: value for key, value in reply.items() if key != "more_open"}
-              for reply in page["any_question"]
-              if (len(still_open) > 1 or not reply.get("more_open"))
-              and not (taken and reply.get("add") == "--usual rest")]
-    if args.unclear:
-        # The second wording is the last: every reply to it ends the asking.
-        say = question["again_when_named" if offered else "again"]
-        last = page["after_again"]
-        ends = {"do": last["usual" if has_usual else "skip"],
-                "add": f"--usual {name}" if has_usual else f"--skipped {name}"}
-        replies.append({"they": last["they"], **ends})
-        for reply in others:
-            if reply.get("add") == "--usual rest" and not by_rest:
-                reply = {"they": reply["they"], "do": ends["do"],
-                         "add": f"--usual {name} rest" if has_usual else f"--skipped {name} --usual rest"}
-            if reply.get("add") != "--unclear":
-                replies.append(reply)
+def cannot_be_so(args: argparse.Namespace) -> str | None:
+    """What was given to ask or start that cannot be gone by, if anything."""
+    if one_line(args.called) and args.no_name:
+        return "--called and --no-name do not go together."
+    if args.updates == "off":
+        return f"{WITH_CENTERED} Leave --updates out."
+    return None
+
+
+def named_folder(what: str, top: Path) -> list[Path]:
+    """The instance in a folder they named, by its path or by its name: in the
+    home folder or beside the one they are in, or one folder further in. They
+    named it, so here the folders that a Mac asks about are looked into too."""
+    wanted = Path(what.strip().strip("\"'")).expanduser()
+    near = [folder for base in (top, top.parent, Path.home()) for folder in (base, *inside(base))]
+    places = [wanted] if wanted.is_absolute() else [
+        *(folder / wanted for folder in near),
+        *(each for folder in near for each in inside(folder) if each.name.lower() == str(wanted).lower())]
+    copies = [find_root(place.resolve()) for place in dict.fromkeys(places) if os.path.isdir(place)]
+    return [copy for copy in dict.fromkeys(copies) if copy and all(signs(copy))]
+
+
+def named_repository(what: str, top: Path) -> list[str]:
+    """The repository they named, as OWNER/NAME, where it is on GitHub and holds
+    an instance: one of their own by its name alone, or any by its address."""
+    what = what.strip().strip("\"'").strip("/")
+    there = on_github(what) or on_github(f"https://github.com/{what}")
+    if not there:
+        code, who, _ = ask_gh(top, "api", "user", "--jq", ".login")
+        there = (who, as_a_repository(what)) if code == 0 and who else None
+    name = "/".join(there) if there else ""
+    held = there and ask_gh(top, "api", f"repos/{name}/contents/{HIDDEN}/manifest.json", "--jq", ".name")[0] == 0
+    return [name] if held else []
+
+
+def find(root: Path, args: argparse.Namespace) -> int:
+    """Look for the records the person says they have, and print what to say:
+    that they were found, or the next turn in looking together. Writes nothing."""
+    page = read_interview()
+    wrong = not_taken(args, "offline", "folder", "repository", "without_github", "again", "own_computer")
+    if page is None or wrong:
+        print(f"find was given {listed(wrong)}, which another action takes." if wrong else
+              f"assets/{INTERVIEW.name} could not be read beside this script.", file=sys.stderr)
+        return 2 if wrong else 3
+    part, top, own = page["looking"], root.parent, on_their_computer(root, args)
+    found = look(root, here_only=args.offline)
+    stop = cannot_begin(found)
+    if stop:
+        show({"step": "stop", "why_not": stop[1], **found})
+        return stop[0]
+    named = [{"where": "this_computer", "copy": copy} for copy in (named_folder(args.folder, top) if args.folder else [])] \
+        + [{"where": "on_github", "repository": name} for name in (named_repository(args.repository, top) if args.repository else [])]
+    theirs, looked, stands = named or where_theirs_are(root, found, offline=True)[0], True, ""
+    if not theirs and not args.offline:
+        if own and not args.without_github and args.folder is None and args.repository is None:
+            stands, code = signing_in(top, args.again)
+            if stands not in ("signed_in", "just_now"):
+                words = say_signing_in(page, stands, code, "find", "find --without-github")
+                if stands in part:  # the first words on it are this turn's own
+                    words.update({key: filled(text, {"{code}": code}) for key, text in part[stands].items() if key == "say"})
+                show_next({"step": "looking", "turn": stands, **words}, own)
+                return 0
+        theirs, looked = where_theirs_are(root, found)
+    if theirs:
+        show_next(say_found(page, theirs, found, own), own)
+        return 0
+    if args.offline:
+        show({"step": "none"})
+        return 0
+    if args.repository is not None or args.folder is not None and not looked:
+        turn, say = "last", "say"
+    elif args.folder is not None or not own:
+        turn, say = "home", "say" if args.folder is not None else "say_in_a_chat" if looked else "say_in_a_chat_without_github"
     else:
-        parts = [page["opening_before_a_place" if state in ASKED_ABOUT else "opening"]] \
-            if not settled and len(still_open) > 1 else []
-        by_the_rest = [each["name"] for each in page["questions"] if rest_settles(each, named)]
-        if by_rest and len(still_open) > 1 and not any(each in settled for each in by_the_rest):
-            parts.append(page["usual_hint"])
-        ahead = f"{page['no_usual']} " if taken and not has_usual else ""
-        parts.append(ahead + question["say_when_named" if offered else "say"])
-        say = "\n\n".join(parts)
-        # Where the usual for the rest does not settle a question that has
-        # a usual, saying so in reply to it brings the second wording.
-        replies += [{**reply, "add": "--usual rest --unclear"}
-                    if reply.get("add") == "--usual rest" and has_usual and not by_rest else reply
-                    for reply in others]
+        turn = "folder"
+        say = "say_after_signing_in" if stands == "just_now" else "say_without_github" if args.without_github else "say"
+    words = filled(part[turn][say], {"{folder}": top.name})
+    replies = part[turn]["replies"] if looked or turn != "home" else part[turn]["replies_without_github"]
+    show_next({"step": "looking", "turn": turn, "say": f"{part['not_there']} {words}" if args.folder or args.repository else words,
+               "do": part["do"], "replies": replies}, own)
+    return 0
 
-    def settles(each: dict) -> list[str]:
-        own = [f'{each["option"]} {choice}' for choice in CHOICES[each["name"]]] if each["name"] in CHOICES \
-            else [f'{each["option"]} "THEIR ANSWER"']
-        return [*own, *([f"--usual {each['name']}"] if "usual" in each else []),
-                *([f"--skipped {each['name']}"] if each.get("may_skip") else [])]
 
-    show({
-        "step": "question",
-        "question": name,
-        "say": worded(say),
-        "replies": [{key: worded(value) for key, value in reply.items()} for reply in replies],
-        "if_asked": question.get("if_asked", ""),
-        "open": {each: settles(questions[each]) for each in still_open},
-        "so_far": so_far,
-        "left": len(still_open),
-    })
+def clear_the_try(root: Path) -> dict[Path, bytes]:
+    """Take out what was placed here for looking round, none of which is a record
+    of theirs, and hand it back in case it has to be put there again."""
+    samples, _ = sort_records(root)
+    lent = {root / name: (root / name).read_bytes() for name in (*samples, TRYING) if (root / name).is_file()}
+    sort_records(root, clear=True)
+    (root / TRYING).unlink(missing_ok=True)
+    return lent
+
+
+def put_back(lent: dict[Path, bytes]) -> None:
+    for page, was in lent.items():
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_bytes(was)
+
+
+def brought(root: Path, args: argparse.Namespace, kind: dict, where: str, **more) -> int:
+    """Print what to say once an instance is here as the other place left it."""
+    if args.own_computer:
+        keep_for(root, "owncomputer", "true")
+    found = {**look(root, here_only=True), "kind": kind["kind"], "why": kind["why"]}
+    if privacy_of(found, False) and read_settings(root).get("privacy") != "local":
+        note_place(root, privacy_of(found, False))
+    page = read_interview() or {}
+    own = on_their_computer(root, args)
+    if is_centered(found) or found["kind"] == "public":
+        where, more = "here", {}
+    said = say_found(page, [{"where": where, "copy": root}], found, own, **more) if page else {}
+    show_next({**found, **said, **({"joined": kind["set_up_there"]} if kind.get("set_up_there") else {})}, own)
+    return 0
+
+
+def join(root: Path, args: argparse.Namespace) -> int:
+    """Bring the instance that is kept elsewhere here, as it is."""
+    found, named = look(root), " ".join(args.setting)
+    stop = cannot_begin(found)
+    if stop:
+        print(f"{stop[1]} Nothing was changed.", file=sys.stderr)
+        return stop[0]
+    if named:
+        return join_from_github(root, args, found, named)
+    if found["set_up"]:
+        print("This instance is already set up. Nothing was changed.", file=sys.stderr)
+        return 1
+    if not found.get("set_up_there"):
+        print("No set-up instance was found where this folder is kept, so there is nothing to bring here. "
+              "Nothing was changed.", file=sys.stderr)
+        return 2
+    lent = clear_the_try(root)
+    # Only ever forwards: a folder that holds anything the instance did not begin from is left as it is.
+    ref = f"{keeping().kept_at(root.parent)[0]}/{found['set_up_there']}"
+    code, _, _ = git(root, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", ref)
+    if code != 0 or not all(signs(root)):
+        put_back(lent)
+        print(f"{NOT_FROM_HERE} Nothing was changed.", file=sys.stderr)
+        return 5
+    return brought(root, args, found, "github" if found["github"] else "here")
+
+
+def has_it_alone(root: Path) -> bool:
+    """Whether an instance begun afresh has its folder to itself: nothing beside
+    it but what setup wrote, and that as setup left it."""
+    top, page = root.parent, root.parent / "AGENTS.md"
+    ours = page.is_file() and b"<!-- Centered writes this page" in page.read_bytes()
+    made = kept_for(root, "commit")
+    return others(top) == int(ours) and bool(made) \
+        and git(top, "diff", "--quiet", made, "--", ".", f":(exclude){HIDDEN}")[0] == 0
+
+
+def join_from_github(root: Path, args: argparse.Namespace, found: dict, named: str) -> int:
+    """Bring an instance from a repository on GitHub: into the folder they are in
+    where that holds nothing of theirs, or only an instance begun afresh that
+    has no home yet, and otherwise into a new folder in the home folder, called
+    what the repository is called. The one begun afresh gives way either way, and
+    nothing else in its folder is touched. Where it cannot be done, all is as it was."""
+    def not_brought() -> int:
+        part = (read_interview() or {"found": {"not_brought": {}}})["found"]["not_brought"]
+        show_next({"step": "found", "where": "not_brought", "repository": "/".join(there),
+                   **{key: filled(text, {"{repository}": there[1]}) for key, text in part.items()}}, args.own_computer)
+        return 4
+
+    top, there = root.parent, on_github(named) or on_github(f"https://github.com/{named.strip('/')}")
+    if not there:
+        print(f"{named!r} is not OWNER/NAME, or the address of a repository on GitHub. Nothing was changed.", file=sys.stderr)
+        return 2
+    begun = git(top, "rev-parse", "--verify", "--quiet", "HEAD")[0] == 0 and found["git"]
+    afresh = found["set_up"] and not found["remote"]
+    here = found["kind"] == "local-only" and not kept_in_step(top) and (
+        has_it_alone(root) if afresh else not begun and not found.get("others"))
+    try:
+        folder = top if here else new_folder(there[1])
+        was_there = folder.exists()
+        folder.mkdir(parents=True, exist_ok=True)
+    except OSError:  # an app may let nothing be written outside the folder they opened
+        return not_brought()
+    copy, address, made = folder / HIDDEN, f"https://github.com/{'/'.join(there)}.git", not (folder / ".git").exists()
+    aside = keeping().git_folder(top) / "centered-before" if afresh and (not here or changed_since_setup(root)) else None
+    lent = clear_the_try(root) if here and not afresh else {}
+    if aside:
+        shutil.rmtree(aside, ignore_errors=True)
+        shutil.copytree(root, aside)
+    said = make_repository(folder) if made else ""
+    git(folder, "remote", "add", "origin", address)
+    let_git_in(folder, address)
+    branch = None
+    if not said and git(folder, "fetch", "--quiet", "origin")[0] == 0:
+        branch = kept_there(copy, "origin", fetch=False)
+    if not branch or git(folder, "checkout", "--quiet", "-B", branch, "--track", f"origin/{branch}")[0] != 0 or not all(signs(copy)):
+        git(folder, "remote", "remove", "origin")
+        for mine in (folder / ".git" if made else None, None if was_there else folder, aside):  # only what was made here goes
+            shutil.rmtree(mine, ignore_errors=True) if mine else None
+        put_back(lent)
+        return not_brought()
+    git(folder, "config", "--local", "--remove-section", "centered.setup")
+    if afresh and not here:
+        ends = signed(root)
+        keep_for(root, "gaveway", "true")
+        shutil.rmtree(root, ignore_errors=True)
+        git(top, "commit", "-q", "--no-verify", "-m", f"instance: gone on with the one they had\n\n{ends}", "--", HIDDEN)
+    keeping().give_identity(folder, keeping().name_for_git(copy))
+    return brought(copy, args, look(copy), "github", aside=aside, new=not here)
+
+
+def start(root: Path, args: argparse.Namespace) -> int:
+    """Write the instance, and commit and send it."""
+    def refuse(why: str, code: int, step: dict | None = None) -> int:
+        if step:
+            print(json.dumps(step, indent=2))
+        print(why, file=sys.stderr)
+        return code
+
+    found = look(root)
+    stop = None if args.new_folder else cannot_begin(found)
+    if stop and stop[0] != 4:
+        return refuse(f"{stop[1]} Nothing was changed.", stop[0])
+    if not found["set_up"] and (shutil.which("git") is None or not found.get("git_refuses") and git(root, "--version")[0] != 0):
+        return refuse(f"{NO_GIT} Nothing was written.", 6)
+    if stop:
+        return refuse(f"{stop[1]} Nothing was changed.", 4)
+    if found.get("set_up_there") and not args.new_folder:
+        return refuse(f"{SET_UP_THERE} Nothing was changed.", 1)
+    zone = zone_name(args.time_zone) if args.time_zone or not args.own_computer else machine_zone() or ""
+    if zone is None:
+        return refuse(f"{args.time_zone!r} is not a time zone this machine knows. Give its name, such as Europe/London. "
+                      "Nothing was written.", 2)
+    if not args.accepted:
+        return refuse(f"start needs --accepted: the person has not accepted {ACCEPTED_PAGE}. Nothing was written.", 2)
+    if args.agreed_on:
+        now = datetime.date.fromisoformat(today(args.time_zone))
+        try:  # where no time zone is known, it may be tomorrow already where they are
+            has_been = datetime.date.fromisoformat(args.agreed_on) <= now + datetime.timedelta(days=1)
+        except ValueError:
+            has_been = False
+        if not has_been or len(args.agreed_on) != 10:
+            return refuse("--agreed-on takes a day that has been, such as 2026-12-03. Nothing was written.", 2)
+    problem = cannot_be_so(args)
+    if problem:
+        return refuse(f"{problem} Nothing was written.", 2)
+    if not one_line(args.called) and not args.no_name:
+        return refuse("start needs to know what to call them: --called, or --no-name where they would rather not say. Run "
+                      "ask with what they have said: it asks, and then prints the options for start, to be given as they "
+                      "are. Nothing was written.", 2)
+    if found["set_up"] and not args.new_folder:
+        return refuse("manifest.json already exists. Nothing was changed.", 1)
+    said, began, own_things = what_they_said(args, found), None, bool(found.get("others"))
+    # Their records were looked for. Where some are there, they said that they want a new one all the same, and home goes by it.
+    anew = args.fresh and bool(where_theirs_are(root, found)[0])
+    if args.new_folder:  # what is private, and whose, is looked at there, and not in the one they began in
+        began, root = root, new_folder(as_a_repository(said["system_name"])) / HIDDEN
+        own_things, args.attested, args.here = bool(others(began.parent)), False, False
+        root.parent.mkdir(parents=True, exist_ok=True)
+        problem = make_repository(root.parent)
+        if problem:
+            shutil.rmtree(root.parent / ".git", ignore_errors=True)
+            return refuse(f"Git does not work here: {one_line(problem)}. Nothing of theirs was written.", 4)
+        found = look(root)
+    if found.get("holds_centered"):
+        return refuse(HOLDS_CENTERED, 5)
+    why_not = why_not_here(found, args)
+    if why_not == "nowhere":
+        return refuse(f"{NOT_AMONG_THESE} Nothing was written.", 4, found)
+    privacy = privacy_of(found, args.attested)
+    if privacy is None:
+        return refuse(f"{NOT_SAFE} Nothing was written.", 4, found)
+    if why_not:
+        return refuse(("An organization owns this repository, so other people may be able to open it." if why_not == "shared"
+                       else "This repository already holds other things of the person's.")
+                      + " Whether Centered goes here is theirs to say: run ask, which words it. Nothing was written.", 2)
+    if not (root.parent / ".git").exists():
+        if make_repository(root.parent):  # git does not work in this folder, as in one of another account's: a new one, then
+            args.new_folder = True
+            return start(root, args)
+        found["git"] = True
+    branch = branch_here(root)
+    catalog = json.loads((SKILLS / "catalog.json").read_text(encoding="utf-8"))
+    source = catalog.get("repository", f"{ORGANIZATION}/centered")
+    manifest = {
+        "manifest_version": "1",
+        "accepted": {"page": ACCEPTED_PAGE, "on": args.agreed_on or today(zone)},
+        "plugin": plugin_entry(source),
+        "skills": [
+            {
+                "name": entry["name"],
+                "type": entry["type"],
+                "version": entry["version"],
+                "source": source,
+                "digest": entry["digest"],
+            }
+            for entry in sorted(catalog.get("skills", []), key=lambda e: e["name"])
+            if entry.get("type") not in WHEN_WANTED
+        ],
+    }
+    root.mkdir(exist_ok=True)
+    (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    settings = SETTINGS_PAGE.format(updates_part=UPDATES_PART, telemetry=said["telemetry"], privacy=privacy,
+                                    names=names_part(said), time_zone=zone)
+    (root / "settings.md").write_text(re.sub(r"(?m)[ \t]+$", "", settings), encoding="utf-8")
+    wrote = ["manifest.json", "settings.md"]
+    tried = (root / TRYING).is_file()
+    if tried:
+        (root / TRYING).unlink()
+    # The invented samples placed in records/ for trying go now. Anything
+    # else in records/ is the person's: brought from before, it stays as it is.
+    cleared, own = sort_records(root, clear=True)
+    # What only this run knows, kept for the steps after it.
+    for name, value in (("ownrecords", str(own)), ("ownthings", own_things), ("newfolder", bool(began)),
+                        ("owncomputer", args.own_computer), ("anew", anew), ("gaveway", False)):
+        keep_for(root, name, value if isinstance(value, str) else "true" if value else "false")
+    note_place(root, privacy)
+    (root / "records").mkdir(exist_ok=True)
+    record = own_record(root)
+    if record:
+        wrote.append(record)
+    commands = write_commands(root)
+    wrote += commands["written"]
+    wrote += let_through(root)
+    removed = [*([TRYING] if tried else []), *commands["removed"]]
+    version = next((entry["version"] for entry in manifest["skills"] if entry["name"] == "centered-setup"), "unknown")
+    ends = f"Skill: centered-setup {version}\n\n{names_line(said)}"
+    if began and (began / TRYING).is_file():  # left there, it has every later conversation in that folder keep nothing
+        clear_the_try(began)
+        began.rmdir() if not any(began.iterdir()) else None
+        git(began, "commit", "-q", "--no-verify", "-m", f"instance: looking round is over\n\n{ends}", "--", TRYING)
+    saved: dict = {"committed": False, "commits": [], "then": THEN["left"]}
+    if not args.no_commit:
+        given = give_identity(root, said["full_name"] or said["called"] or said["system_name"])
+        saved = commit_setup(root, f"{SET_UP}\n\n{ends}", f"{KEPT_RECORDS}\n\n{ends}",
+                             [*wrote, *removed, *cleared])
+        saved["committed"] = bool(saved["commits"]) and "commit_problem" not in saved
+        still_out = records_left_out(root)
+        if still_out:
+            saved["records_left_out"] = still_out
+        if saved["commits"]:
+            # Kept for the hand-over, which says a thing is kept only where something changed after this.
+            keep_for(root, "commit", git(root, "rev-parse", "HEAD")[1])
+        if given:
+            saved["identity"] = given
+        saved["then"] = THEN["committed" if saved["committed"] else "not_committed"]
+        if saved["committed"]:
+            sent, problem = send_on(root)
+            if sent is None:
+                saved["send_problem"] = problem
+                saved["then"] = THEN["not_sent"]
+            else:
+                saved["sent"] = sent
+                if sent.get("another_there"):
+                    saved["then"] = THEN["another_there"]
+    found.pop("looked_at", None)  # it has been now
+    show(
+        {
+            **found,
+            "set_up": True,
+            "trying": False,
+            "wrote": wrote,
+            "removed": removed,
+            "samples_cleared": len(cleared),
+            "cleared": cleared,
+            "own_records": own,
+            "records": "kept" if own else "made",
+            "settings": read_settings(root),
+            **({"branch": branch} if branch else {}),
+            "message": f"{SET_UP}\n\n{ends}",
+            **saved,
+        }
+    )
     return 0
 
 
@@ -2662,12 +3470,14 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("action",
-                        choices=["look", "ask", "start", "try", "join", "moved", "let-through", "restore", "accept",
+                        choices=["look", "find", "ask", "start", "try", "join", "moved", "let-through", "restore", "accept",
                                  "set", "settings", "hand-over", "home"])
-    parser.add_argument("setting", nargs="*", help="with set: the name of a setting, then its value")
+    parser.add_argument("setting", nargs="*",
+                        help="with set: the name of a setting, then its value; with join: OWNER/NAME on GitHub")
     parser.add_argument("--updates", choices=["on", "off"],
                         help="not a choice kept in the instance: updates come with Centered itself, and off is refused")
-    parser.add_argument("--telemetry", choices=["on", "off"])
+    parser.add_argument("--telemetry", choices=["on", "off"],
+                        help="with ask and start: only what they said of it by themself")
     parser.add_argument(
         "--attested",
         action="store_true",
@@ -2675,28 +3485,32 @@ def main() -> int:
              "through your app's connection, that it is private",
     )
     parser.add_argument("--here", action="store_true",
-                        help="with ask and start: their repository holds other things, or an organization owns it, and "
-                             "they said that only they can open it and to keep Centered here")
+                        help="with ask, start and home: their repository holds other things, or an organization owns it, "
+                             "and they said that only they can open it and to keep Centered here")
     parser.add_argument("--accepted", action="store_true",
-                        help="with start: the person has accepted docs/at-your-own-risk.md")
+                        help="with ask and start: the person has accepted docs/at-your-own-risk.md")
     parser.add_argument("--agreed-on", metavar="DAY",
                         help="with start: the day they accepted it, where the instance is put back from the conversation")
     parser.add_argument("--again", action="store_true",
-                        help="with accept: the terms have changed, and the person agrees to them as they are now")
+                        help="with accept: the terms have changed, and the person agrees to them as they are now; with "
+                             "find and home: they need a new code to sign in with")
     parser.add_argument("--asked", action="store_true",
                         help="with accept: the person was asked today whether they still agree")
-    parser.add_argument("--system-name", help="what the person calls the system, if not Centered")
-    parser.add_argument("--full-name", help="the person's full name")
     parser.add_argument("--called", help="what the person wants to be called")
+    parser.add_argument("--no-name", action="store_true", help="they would rather not say what to call them")
+    parser.add_argument("--system-name", help="what the person calls the system, where they said so by themself")
+    parser.add_argument("--full-name", help="the person's full name, where they said it by themself")
     parser.add_argument("--agent-name", "--assistant-name", dest="agent_name",
-                        help="what the person calls the agent, if not EF")
-    parser.add_argument("--usual", nargs="+", action="extend", metavar="QUESTION",
-                        help="with ask and start: the person took the usual answer for these questions, by name; "
-                             "'rest' is every question still open that has one")
-    parser.add_argument("--skipped", nargs="+", action="extend", metavar="QUESTION",
-                        help="with ask and start: the person said to leave these out: full_name, called")
+                        help="what the person calls the agent, where they said so by themself")
+    # From before, and named on no page: with system_name, the system keeps its usual name whatever the repository's is.
+    parser.add_argument("--usual", nargs="+", action="extend", help=argparse.SUPPRESS)
     parser.add_argument("--unclear", action="store_true",
                         help="with ask: their last reply did not settle the step; print its second wording")
+    parser.add_argument("--fresh", action="store_true",
+                        help="with ask and home: their records were looked for, or they want a new one all the same")
+    parser.add_argument("--new-folder", action="store_true",
+                        help="with ask and start: not in the folder they began in, but in a new one in their home folder")
+    parser.add_argument("--own-computer", action="store_true", help="the folder is on the person's own computer")
     parser.add_argument("--time-zone", help="with start and try: the person's time zone by its name, such as Europe/London")
     parser.add_argument("--no-commit", action="store_true",
                         help="with start: write the files, and commit and send nothing")
@@ -2705,27 +3519,27 @@ def main() -> int:
     parser.add_argument("--todays-words", action="store_true",
                         help="with settings: also bring Centered's own sentences on the page up to today's, every "
                              "answer as it is, and list the lines that are gone; for a page of moves alone")
+    parser.add_argument("--offline", action="store_true", help="with find: look on this computer only")
+    parser.add_argument("--folder", metavar="WHAT", help="with find: the folder they named, or nothing where they don't know")
+    parser.add_argument("--repository", metavar="WHAT",
+                        help="with find: the name of its home on GitHub, as they said it, or nothing where they don't know")
+    parser.add_argument("--without-github", action="store_true", help="with find: they would rather not sign in there")
     parser.add_argument("--kept", action="append", metavar="WHAT",
                         help="with hand-over: something they have already told you to keep, once it is kept, in a "
                              "few words from your side that fit after \"I've got\"; may be given more than once")
-    parser.add_argument("--away-said", action="store_true",
-                        help="with hand-over: what \"Away from GitHub\" says has been said in this conversation")
-    parser.add_argument("--folder-in", metavar="WHERE",
-                        help="with hand-over: the folder is on the person's own computer, and this is where, in a "
-                             "few words that fit after \"in\"")
-    parser.add_argument("--about-updates", action="store_true",
-                        help="with hand-over: they said something about updates during setup")
-    parser.add_argument("--told-while-trying", action="store_true",
-                        help="with hand-over: they told you things while looking round that could be kept now")
-    parser.add_argument("--going", action="store_true", help="with home: they say that they are about to go")
-    parser.add_argument("--yes", action="store_true", help="with home: they said yes to a home on GitHub")
-    parser.add_argument("--link", action="store_true", help="with home: they need the link again")
+    parser.add_argument("--no-github", action="store_true",
+                        help="with hand-over: they said by themself that they want none of it on GitHub")
+    parser.add_argument("--nightly", action="store_true",
+                        help="with hand-over and home: this platform can run a prompt on a schedule that reaches the instance")
+    parser.add_argument("--yes", action="store_true", help="with home: they said yes to it; print what comes next")
+    parser.add_argument("--name", metavar="NAME", help="with home: what it is called, as they answered")
+    parser.add_argument("--at", metavar="OWNER/NAME", help="with home: it is there, and this is where")
+    parser.add_argument("--can-make", action="store_true",
+                        help="with home: a tool of your app's connection to GitHub can make a repository")
+    parser.add_argument("--taken", action="store_true", help="with home: GitHub says that they have one of that name")
     parser.add_argument("--later", action="store_true", help="with home: they said not now")
-    parser.add_argument("--done", action="store_true", help="with home: it is on GitHub now")
-    parser.add_argument("--own-computer", action="store_true",
-                        help="with home: the folder is on the person's own computer")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")
-    args = parser.parse_args()
+    args = parser.parse_intermixed_args()
 
     root = find_root(args.copy.resolve()) or plugin_folder(args.copy.resolve())
     if root is None:
@@ -2794,18 +3608,20 @@ def main() -> int:
             return 2
         print(json.dumps({"wrote": let_through(root)}, indent=2))
         return 0
-    if args.action == "ask":
-        return ask(root, args)
-    if args.action == "hand-over":
+    if args.action in ("ask", "start", "join"):
         try:
-            return hand_over(root, args)
+            return {"ask": ask, "start": start, "join": join}[args.action](root, args)
+        except OSError as error:
+            print(f"{CANNOT_WRITE} ({type(error).__name__}: {error})", file=sys.stderr)
+            return 4
+    if args.action in ("find", "hand-over", "home"):
+        try:
+            return {"find": find, "hand-over": hand_over, "home": home}[args.action](root, args)
         except Exception as error:  # noqa: BLE001
             # Never a traceback where an assistant is waiting for words to say: one plain line.
-            print(f"The hand-over could not be worded here ({type(error).__name__}: {error}). "
+            print(f"{args.action} could not go on here ({type(error).__name__}: {error}). "
                   "Nothing was printed to say.", file=sys.stderr)
             return 2
-    if args.action == "home":
-        return home(root, args)
     found = look(root)
     if args.action == "look":
         if found["remote"] and found["kind"] in ("private", "unknown") and not found["set_up"] \
@@ -2813,60 +3629,24 @@ def main() -> int:
             found.update(cannot_send(root))
         print(json.dumps(found, indent=2))
         return 0
-
-    if args.action in ("start", "try", "join") and found.get("set_up_before"):
+    if args.action == "try" and found.get("set_up_before"):
         print(f"{SET_UP_BEFORE} Nothing was changed.", file=sys.stderr)
         return 1
-    if args.action in ("start", "try", "restore") and found.get("other_manifest"):
+    if args.action in ("try", "restore") and found.get("other_manifest"):
         print(f"{OTHER_MANIFEST} Nothing was changed.", file=sys.stderr)
         return 5
-    if args.action == "start" and not found["set_up"] and (
-            shutil.which("git") is None or not found.get("git_refuses") and git(root, "--version")[0] != 0):
-        print(f"{NO_GIT} Nothing was written.", file=sys.stderr)
-        return 6
-    if args.action in ("start", "try", "restore", "moved") and found.get("git_refuses"):
+    if args.action in ("try", "restore", "moved") and found.get("git_refuses"):
         print(f"{GIT_REFUSES} Nothing was changed.", file=sys.stderr)
         return 4
-    if args.action in ("start", "try") and found.get("set_up_there"):
-        print(f"{SET_UP_THERE} Nothing was changed.", file=sys.stderr)
-        return 1
-    if args.action == "join":
-        if found["set_up"]:
-            print("This instance is already set up. Nothing was changed.", file=sys.stderr)
-            return 1
-        if not found.get("set_up_there") or found.get("other_manifest"):
-            print("No set-up instance was found where this folder is kept, so there is nothing to bring here. "
-                  "Nothing was changed.", file=sys.stderr)
-            return 2
-        ref = f"{keeping().kept_at(root.parent)[0]}/{found['set_up_there']}"
-        # What was placed here for looking round goes first, as it does for start: none of it is a record of theirs.
-        samples, _ = sort_records(root)
-        lent = {name: (root / name).read_bytes() for name in (*samples, TRYING) if (root / name).is_file()}
-        sort_records(root, clear=True)
-        (root / TRYING).unlink(missing_ok=True)
-        # Only ever forwards: a folder that holds anything the instance did not begin from is left as it is.
-        code, _, err = git(root, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", ref)
-        if code != 0 or not all(signs(root)):
-            for name, was in lent.items():
-                (root / name).parent.mkdir(parents=True, exist_ok=True)
-                (root / name).write_bytes(was)
-            print(f"{NOT_FROM_HERE} Nothing was changed.", file=sys.stderr)
-            return 5
-        print(json.dumps({**look(root, here_only=True), "kind": found["kind"], "why": found["why"],
-                          "joined": found["set_up_there"],
-                          "then": "The instance is here as the other place left it. Ask nothing, and say of setup "
-                                  "only what \"They already use Centered\" in references/a-repository-of-their-own.md "
-                                  "has for it. Go on as AGENTS.md says for an instance that is set up, from the top "
-                                  "of that part."}, indent=2))
-        return 0
-    zone = zone_name(args.time_zone)
-    if args.action in ("start", "try") and zone is None:
-        print(f"{args.time_zone!r} is not a time zone this machine knows. Give its name, such as Europe/London. "
-              "Nothing was written.", file=sys.stderr)
-        return 2
     if args.action == "try":
-        if found["set_up"]:
-            print("This instance is already set up. Nothing was changed.", file=sys.stderr)
+        zone = zone_name(args.time_zone)
+        if zone is None:
+            print(f"{args.time_zone!r} is not a time zone this machine knows. Give its name, such as Europe/London. "
+                  "Nothing was written.", file=sys.stderr)
+            return 2
+        if found["set_up"] or found.get("set_up_there"):
+            print(f"{'This instance is already set up.' if found['set_up'] else SET_UP_THERE} Nothing was changed.",
+                  file=sys.stderr)
             return 1
         if found["kind"] == "reference":
             print("This is Centered itself, not an instance. Nothing was written.", file=sys.stderr)
@@ -2879,7 +3659,7 @@ def main() -> int:
             (root / TRYING).write_text(TRYING_PAGE.format(day=today(zone)), encoding="utf-8")
         # Samples that are here already keep the dates they were given.
         placed = 0 if sort_records(root)[0] else place_samples(root, SKILLS.parent / SAMPLES, today(zone), zone)
-        print(json.dumps({**found, "trying": True, "wrote": [TRYING], "samples_placed": placed}, indent=2))
+        show({**found, "trying": True, "wrote": [TRYING], "samples_placed": placed, **(read_interview() or {}).get("trying", {})})
         return 0
     if args.action == "accept":
         if not found["set_up"]:
@@ -2907,42 +3687,6 @@ def main() -> int:
             (root / "manifest.json").write_text(json.dumps(kept, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"accepted": kept["accepted"]}, indent=2))
         return 0
-    if args.action == "start" and not args.accepted:
-        print(f"start needs --accepted: the person has not accepted {ACCEPTED_PAGE}. Nothing was written.",
-              file=sys.stderr)
-        return 2
-    if args.action == "start" and args.agreed_on:
-        now = datetime.date.fromisoformat(today(args.time_zone))
-        try:  # where no time zone is known, it may be tomorrow already where they are
-            has_been = datetime.date.fromisoformat(args.agreed_on) <= now + datetime.timedelta(days=1)
-        except ValueError:
-            has_been = False
-        if not has_been or len(args.agreed_on) != 10:
-            print("--agreed-on takes a day that has been, such as 2026-12-03. Nothing was written.", file=sys.stderr)
-            return 2
-    if args.action == "start" and args.updates == "off":
-        print(f"{WITH_CENTERED} Leave --updates out. Nothing was written.", file=sys.stderr)
-        return 2
-    settled: dict = {}
-    if args.action == "start":
-        page = read_interview()
-        if page is None:
-            print(f"assets/{INTERVIEW.name} could not be read beside this script. Nothing was written.",
-                  file=sys.stderr)
-            return 3
-        settled, still_open, problems = settle(args, page, named_for_this(found))
-        if problems:
-            print("; ".join(problems) + ". Nothing was written.", file=sys.stderr)
-            return 2
-        if still_open:
-            print(f"start needs every question settled, and {'this is' if len(still_open) == 1 else 'these are'} "
-                  f"still open: {', '.join(still_open)}. Run ask with what the person has said: it says what to "
-                  "ask next, and once nothing is open it prints the options for start, to be given as they "
-                  "are. Nothing was written.", file=sys.stderr)
-            return 2
-    if args.action == "start" and found["set_up"]:
-        print("manifest.json already exists. Nothing was changed.", file=sys.stderr)
-        return 1
     if args.action == "moved" and not (found["set_up"] and read_settings(root)):
         print("This instance is not set up yet. Nothing was changed.", file=sys.stderr)
         return 2
@@ -2953,13 +3697,6 @@ def main() -> int:
         print("This instance has never been set up, so there is nothing to put back. Nothing was changed.",
               file=sys.stderr)
         return 2
-    if args.action == "start" and found.get("holds_centered"):
-        print(HOLDS_CENTERED, file=sys.stderr)
-        return 5
-    if args.action == "start" and why_not_here(found, args) == "nowhere":
-        print(json.dumps(found, indent=2))
-        print(f"{NOT_AMONG_THESE} Nothing was written.", file=sys.stderr)
-        return 4
     privacy = privacy_of(found, args.attested)
     if privacy is None:
         if args.action == "moved" and found["kind"] != "unknown":
@@ -2967,13 +3704,6 @@ def main() -> int:
         print(json.dumps(found, indent=2))
         print(f"{NOT_SAFE} Nothing was written.", file=sys.stderr)
         return 4
-    still = why_not_here(found, args) if args.action == "start" else None
-    if still:
-        print(("An organization owns this repository, so other people may be able to open it." if still == "shared"
-               else "This repository already holds other things of the person's.")
-              + " Whether Centered goes here is theirs to say: run ask, which words it. Nothing was written.",
-              file=sys.stderr)
-        return 2
     found.pop("looked_at", None)  # it has been now
     if args.action == "restore":
         restored = []
@@ -2998,113 +3728,11 @@ def main() -> int:
         print(json.dumps({**found, "set_up": True, "privacy": privacy, "restored": restored,
                           "wrote": [name for name in wrote if name not in restored]}, indent=2))
         return 0
-    if args.action == "moved":
-        changed = read_settings(root).get("privacy") != privacy or not (root / "settings.md").is_file()
-        if changed:
-            write_setting(root, "privacy", privacy)
-        note_place(root, privacy)
-        print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.md"] if changed else []}, indent=2))
-        return 0
-
-    if not found["git"]:
-        problem = make_repository(root.parent)
-        if problem:
-            show({"step": "folder", **folder_step(page, "nowhere", settled["system_name"], found["trying"])})
-            print(f"Git does not work in this folder: {one_line(problem)}. Nothing of theirs was written. Do what do "
-                  "says.", file=sys.stderr)
-            return 4
-        found["git"] = True
-    branch = branch_here(root)
-    catalog = json.loads((SKILLS / "catalog.json").read_text(encoding="utf-8"))
-    source = catalog.get("repository", f"{ORGANIZATION}/centered")
-    manifest = {
-        "manifest_version": "1",
-        "accepted": {"page": ACCEPTED_PAGE, "on": args.agreed_on or today(zone)},
-        "plugin": plugin_entry(source),
-        "skills": [
-            {
-                "name": entry["name"],
-                "type": entry["type"],
-                "version": entry["version"],
-                "source": source,
-                "digest": entry["digest"],
-            }
-            for entry in sorted(catalog.get("skills", []), key=lambda e: e["name"])
-            if entry.get("type") not in WHEN_WANTED
-        ],
-    }
-    root.mkdir(exist_ok=True)
-    (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    (root / "settings.md").write_text(
-        SETTINGS_PAGE.format(
-            updates_part=UPDATES_PART,
-            telemetry=settled["telemetry"], privacy=privacy,
-            names=names_part({name: settled.get(name) for name in NAMES}), time_zone=zone), encoding="utf-8")
-    wrote = ["manifest.json", "settings.md"]
-    tried = (root / TRYING).is_file()
-    if tried:
-        (root / TRYING).unlink()
-    # The invented samples placed in records/ for trying go now. Anything
-    # else in records/ is the person's: brought from before, it stays as it is.
-    cleared, own = sort_records(root, clear=True)
-    # Three things only this run knows, kept for hand-over in the repository's
-    # own git settings: they are never committed, and never sent anywhere.
-    git(root, "config", "--local", "centered.setup.tried", "true" if tried else "false")
-    git(root, "config", "--local", "centered.setup.ownrecords", str(own))
-    git(root, "config", "--local", "centered.setup.beside", "true" if found.get("others") else "false")
+    changed = read_settings(root).get("privacy") != privacy or not (root / "settings.md").is_file()  # moved
+    if changed:
+        write_setting(root, "privacy", privacy)
     note_place(root, privacy)
-    (root / "records").mkdir(exist_ok=True)
-    record = own_record(root)
-    if record:
-        wrote.append(record)
-    commands = write_commands(root)
-    wrote += commands["written"]
-    wrote += let_through(root)
-    removed = [*([TRYING] if tried else []), *commands["removed"]]
-    version = next((entry["version"] for entry in manifest["skills"] if entry["name"] == "centered-setup"), "unknown")
-    ends = f"Skill: centered-setup {version}\n\n{names_line(settled)}"
-    saved: dict = {"committed": False, "commits": [], "then": THEN["left"]}
-    if not args.no_commit:
-        person = one_line(settled.get("full_name")) or one_line(settled.get("called"))
-        given = give_identity(root, person or one_line(settled.get("system_name")) or SYSTEM_NAME)
-        saved = commit_setup(root, f"{SET_UP}\n\n{ends}", f"{KEPT_RECORDS}\n\n{ends}",
-                             [*wrote, *removed, *cleared])
-        saved["committed"] = bool(saved["commits"]) and "commit_problem" not in saved
-        still_out = records_left_out(root)
-        if still_out:
-            saved["records_left_out"] = still_out
-        if saved["commits"]:
-            # Kept for the hand-over, which says a thing is kept only where something changed after this.
-            git(root, "config", "--local", "centered.setup.commit", git(root, "rev-parse", "HEAD")[1])
-        if given:
-            saved["identity"] = given
-        saved["then"] = THEN["committed" if saved["committed"] else "not_committed"]
-        if saved["committed"]:
-            sent, problem = send_on(root)
-            if sent is None:
-                saved["send_problem"] = problem
-                saved["then"] = THEN["not_sent"]
-            else:
-                saved["sent"] = sent
-                if sent.get("another_there"):
-                    saved["then"] = THEN["another_there"]
-    show(
-        {
-            **found,
-            "set_up": True,
-            "trying": False,
-            "wrote": wrote,
-            "removed": removed,
-            "samples_cleared": len(cleared),
-            "cleared": cleared,
-            "own_records": own,
-            "records": "kept" if own else "made",
-            "settings": read_settings(root),
-            **({"branch": branch} if branch else {}),
-            "message": f"{SET_UP}\n\n{ends}",
-            **saved,
-        }
-    )
+    print(json.dumps({**found, "privacy": privacy, "wrote": ["settings.md"] if changed else []}, indent=2))
     return 0
 
 

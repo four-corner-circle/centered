@@ -39,7 +39,8 @@ says.
 
 - **Getting started takes some setting up.** It needs an AI assistant
   app that can install plugins and run commands in a folder, which may
-  need a paid plan, with git and Python on the computer. You do not need
+  need a paid plan. On your own computer it also needs git and Python,
+  and GitHub CLI for giving your records a home on GitHub. You do not need
   a GitHub account to begin. A free one lets you open your records in any
   conversation, and on your other devices. Until then, they are only in
   the chat or the folder you began in.

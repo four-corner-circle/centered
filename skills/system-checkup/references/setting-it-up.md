@@ -1,8 +1,10 @@
 # Setting it up
 
-This is done during setup, as `centered-setup` describes, and again the
-first time the instance is used on another platform that can do it. The
-person is not asked. They are told once, in a sentence.
+This is done at the end of setup, as `centered-setup` describes, and again
+the first time the instance is used on another platform that can do it. The
+person is told first, and then the task is made in the same turn: some apps
+ask them about it, and that question then comes right after the words that
+explain it.
 
 Set it up only when all of these hold:
 
@@ -53,18 +55,28 @@ Change a line with `python3 ../centered-setup/scripts/setup_instance.py set chec
 ```
 instance: a checkup every day on example-desktop-app
 
-Skill: system-checkup 0.37.1
+Skill: system-checkup 0.38.0
 
 <their full name>, assisted by <your name>
 ```
 
 `checkup` is `daily`, `weekly`, `monthly` or `off`. `checkup_on` lists
 the platforms that hold a scheduled task for this instance, by the names used
-in `catalogs/native.json`.
+in `catalogs/native.json`. Where that file is not there yet, as at setup, give
+the name that `native-skill-discovery` will: the one the platform goes by, in
+lowercase with hyphens.
 
-Then tell the person once, in one sentence and with nothing to answer:
-"I'll also look things over by myself once a day." At setup that
-sentence is part of the hand-over.
+At setup, `home` and `hand-over` of `centered-setup` print the words. Anywhere
+else, say this at the end of a reply, once, before you make the task:
+
+> I'll look over your records by myself every night, so that it all stays in
+> good order. If your app asks you about that, please click "Approve".
+
+**Where they refuse it**, set nothing, and say only "That's fine, I'll do it
+while we talk instead." Keep it as an offer that rests, as "An offer is the
+exception" in `system-checkup` says, in
+`records/personhood/questions/a-look-every-night.md`: while that page is there,
+it is set up only on their yes.
 
 Where any of this does not hold, write nothing and say nothing. A
 checkup still happens about once a month, while they talk, unless

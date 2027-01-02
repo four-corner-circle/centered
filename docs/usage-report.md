@@ -1,8 +1,9 @@
 # What a usage report looks like
 
-When you set up your instance, 4C² Centered asks whether a short summary may go
-back to the people who make it. The answer is "off" unless you say
-otherwise, and you can change it whenever you like by saying so.
+About a month after you set up your instance, 4C² Centered asks whether a
+short summary may go back to the people who make it. Nothing goes unless
+you say yes, and you can change your answer whenever you like by saying
+so.
 
 This page shows exactly the kind of report that would be sent if you say
 yes, so that you can decide. The one below is invented.

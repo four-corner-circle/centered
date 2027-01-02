@@ -126,7 +126,7 @@ other use.
 
 The assistant starts out as EF, there to support the person's executive
 function, and keeps that name until the person gives it another. So a
-commit in a personal instance ends `<their full name>, assisted by EF` until
+commit in a personal instance ends `<their name>, assisted by EF` until
 then, never "assisted by the assistant", and no example or eval writes
 that: an example on a skill's page ends `assisted by <your name>` or
 `assisted by EF`, and a test says EF unless its made-up person gave
@@ -146,10 +146,10 @@ that is never written.
 **The name stands in full wherever people read it,** every time and not
 only the first: on a page, in what setup says, in the form for a change,
 and in the `description` of a skill, which an app shows. "Centered" by
-itself is the usual name of a person's own system, once it is set up:
-"This is Centered, and I'm EF." What a skill says to the assistant alone,
-and what is inside a program, may say it too. The heading of our websites
-has the logo between "4C²" and the rest.
+itself is the usual name of a person's own system, once it is set up: "My
+name is EF and this system is called Centered." What a skill says to the
+assistant alone, and what is inside a program, may say it too. The
+heading of our websites has the logo between "4C²" and the rest.
 
 These have capitals too: the First Circle and the Last Circle, the
 Headline, the Gain and the Drain of a day, and the four corners,

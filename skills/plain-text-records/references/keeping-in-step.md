@@ -298,7 +298,7 @@ thing can read them. Offer to move them to a private place of their
 own. On a yes, follow `centered-setup` from the start in a new folder,
 in a repository of its own, and copy `records/` across, into
 `.centered/records/` there, before running it: setup keeps records that
-are already there, and asks its few questions again.
+are already there.
 
 ## `waiting_for_main`
 
@@ -349,7 +349,7 @@ would change it. It is the app's doing, never theirs.
 | `why` | What stands in the way | What to tell them |
 |---|---|---|
 | `blocked` | Something on the way, nearly always the app's own rule about which sites, or which repositories, it may reach. Some apps let things be brought in and nothing be sent. | That the app has a setting for what you may reach. Name it as the app does, from what its makers say, and which choice lets you send. Say in a clause that the choice is about every site and not only this one, where it is. |
-| `sign_in` | Nobody is signed in, here, to where the instance is kept. | That you need to be signed in there from this app, and how this app does that. Never ask for a password or a key in the conversation. |
+| `sign_in` | Nobody is signed in, here, to where the instance is kept. | For GitHub on their own computer, run `setup_instance.py home --yes --own-computer` of `centered-setup`: it prints what to say, and how they sign in. Anywhere else say that you need to be signed in there from this app, and how this app does that. Never ask for a password or a key in the conversation. |
 | `refused` | Where the instance is kept said no: the account used here may read it and not change it, or it is closed to changes. | That the account you are signed in with here may not save there, and to look at what that account may do. |
 
 As the makers of Cowork described it in December 2026, for instance, the

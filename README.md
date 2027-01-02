@@ -112,27 +112,23 @@ it is there. Anywhere else, such as a drive or a server of your own,
 or another host, is not something we take into account as 4C² Centered
 changes, so it may stop working at any point. Keep the repository out
 of any folder that iCloud Drive, Dropbox, OneDrive or Google Drive keeps
-in step: 4C² Centered does not look for one, and such a service can
-break the repository.
+in step, since such a service can break it. Setup stays out of the usual
+ones, and cannot know them all.
 [Where the records are kept](docs/personal-instance.md#where-the-records-are-kept)
 says more.
 
 ### What you need
 
-To begin:
-
 - An AI assistant app that can **install plugins** and **run commands**
   in a folder. One that can may need a paid plan.
-- **git** and **Python 3.9 or later** on the computer the assistant
-  works on. Many already have both, and your assistant can check for
-  you.
+- If your assistant works on your own computer, three free programs
+  there: [git](https://git-scm.com/downloads),
+  [Python 3.9 or later](https://www.python.org/downloads) and
+  [GitHub CLI](https://cli.github.com). Many computers have the first
+  two already, and your assistant can check for you.
 
-You do not need a **GitHub** account to begin. A free one, with one
-private repository in it for your records, lets you open them in any
-conversation, and on your other devices. Your assistant offers that step
-once you have started, and is with you for it. Until then, come back to
-the same chat, or the same folder, each time:
-[it is all in that one place](#what-happens-then).
+GitHub CLI is for giving your records their private home on GitHub. That
+takes a free GitHub account as well. You can begin without either.
 
 ### Three steps
 
@@ -175,62 +171,45 @@ stay exactly as they are.
 
 ### What happens then
 
-Where you already use 4C² Centered, nothing is asked: you go on from
-there. Elsewhere your assistant welcomes you and tells you, once and
-briefly, what you are accepting: it is an AI and not a doctor, a lawyer
-or any other professional, it can be wrong, and you use 4C² Centered and
-keep your instance private at your own risk.
-[The terms](docs/at-your-own-risk.md) have all of it, and nothing is set
-up unless you agree.
+Your assistant looks for your records first: on your computer, and on
+your GitHub where you are signed in there. If you use 4C² Centered
+already, it says "Welcome back", and you go on from there. If it misses
+them, say "look for my records", and it looks with you.
 
-Then it asks five short things, one at a time: what to call you, your
-full name (it goes on the note saved with each change, and on your own
-record among the people in your life), what to call the system, what
-to call your assistant, and whether anything may be sent back to the
-people who make 4C² Centered. You can leave either name out, "the usual
-for the rest" takes the usual answer wherever there is one (what to
-call the system is still asked in an empty repository you named
-yourself), and every one can be changed later just by saying so. Each
-of the five is asked, or settled by something you said. If two replies
-leave one open, your assistant goes with the usual, or leaves the name
-out, and says so. A few more choices start without a question and are
-on your settings page, such as how much 4C² Centered speaks first, the
-daily checkup and your time zone.
+Otherwise it goes like this:
 
-Then you are set up, right where you are, and you start using it. One
-step is still to come, whenever you are ready: a private home for your
-records on GitHub. **Until your GitHub sync is up and running, all of it
-is in one place:** only in that one chat, in an app whose chats each have
-a machine of their own, or only in a folder on your own computer. So come
-back to that same chat, or start in that same folder, until then.
+1. **It welcomes you, and says what you are accepting:** it is an AI and
+   not a doctor, a lawyer or any other professional, it can be wrong, and
+   you use 4C² Centered and keep your records private at your own risk.
+   [The terms](docs/at-your-own-risk.md) have all of it, and nothing is
+   set up unless you agree.
+2. **It asks one question:** what to call you. Your assistant is EF, and
+   the system is called "Centered". You can change those names whenever
+   you like.
+3. **It offers your records a private home on GitHub,** so that they are
+   safe if something happens to your computer, and you can use
+   4C² Centered in the cloud and on your other devices. On your own
+   computer, you sign in to GitHub in your browser, with a code it gives
+   you, and it does the rest. In some apps you make that home yourself,
+   from a link with everything filled in, and it is with you for that.
+   "Not now" is fine, and the offer comes back after a week or so.
+4. **It tells you that it looks over your records every night,** where
+   your app can run things on a schedule and reach them. If your app asks
+   you about that, click "Approve". This daily checkup mends small slips
+   in how things were kept, and never changes what you said. "Check once
+   a week instead" or "stop checking by yourself" changes that.
 
-Your assistant offers that step once a few things are kept, or when you
-are about to go. It takes a free GitHub account. Your assistant makes
-the private repository, named after what you called the system, or gives
-you a link with everything filled in, and you press one button. If you
-have one already that only you can open, say so: it goes there, beside
-what is in it. Either way, you may also have to let your app reach that
-repository, and your assistant says how. "Not now" is fine, and it is
-brought up again when it helps.
+From there you just talk, and it keeps track. It can miss something or
+get it wrong, so a note of what matters most, such as medicines and
+appointments, belongs somewhere else as well.
 
-If you began in a private repository of your own that is already kept
-somewhere, such as on GitHub, it is used, and, where it holds other
-things, only if you say so. A public one is never used. Where your
-assistant cannot see that yours is private, it asks you to check, and to
-say that it is, and that only you can open it.
+**Until your records have their home on GitHub, they are only in one
+place:** in that one chat, in an app whose chats each have a machine of
+their own, or in one folder on your own computer, which your assistant
+names. So come back there each time.
 
-After that there is nothing to learn. You talk, and it keeps track. It
-can miss something or get it wrong, so a note of what matters most, such
-as medicines and appointments, belongs somewhere else as well.
-Where your repository has never had a `README.md`, setup leaves a
-short welcome page of that name at its top, for the day you want a
-reminder of how. One you already have stays as it is.
-
-Where your assistant can run things on a schedule, and 4C² Centered is
-there when they run, 4C² Centered also looks itself over once a day: it
-mends small slips in how things were kept and never changes what you
-said. "Check once a week instead" or "stop checking by yourself" changes
-that.
+If you began in a private repository of your own, it is used, and, where
+it holds other things, only if you say so. A public one is never used.
 
 ### Just looking?
 
@@ -256,7 +235,7 @@ what help to expect.
 | Install plugins and run their hooks, read and change files, and run commands | Everything, with the daily checkup where the app can also run things on a schedule and 4C² Centered is there when they run. |
 | Do all of that but run a plugin's hooks, as in some chats | Your records are kept the same way. The plugin runs nothing by itself there: your assistant looks up for itself what it is otherwise told as a conversation begins, and its instructions alone keep your instance private. |
 | Read and change files and run commands, but not install plugins | 4C² Centered is not offered there yet. |
-| Run commands, but not send anything to GitHub | You can begin there too: what you keep is only in that one chat, or in the folder on your own computer, and the setting that is in the way comes up with the step on GitHub. Where your records are on GitHub already, what you have can be read, and what is new stays in that folder. Where your app makes a new folder for each conversation, it is gone when the conversation ends. The assistant says so before it keeps anything, and which kind of setting to look for. |
+| Run commands, but not send anything to GitHub | You can begin there too: what you keep is only in that one chat, or in the folder on your own computer, and the setting that is in the way comes up once you say yes to a home on GitHub. Where your records are on GitHub already, what you have can be read, and what is new stays in that folder. Where your app makes a new folder for each conversation, it is gone when the conversation ends. The assistant says so before it keeps anything, and which kind of setting to look for. |
 | Read 4C² Centered's skills and change files in your repository, but not run commands | Your records are kept, by hand. The daily checkup is left out, and the assistant tells you so. |
 | Only chat, or open your repository where 4C² Centered is not | Nothing can be kept, so the assistant should say so. |
 
@@ -292,20 +271,26 @@ What is sent, in short:
   wherever you chose, as each change is made. Until it has that home,
   they stay where you began.
 - **A usage report,** numbers on which skills were used, goes to us once
-  a month, and only if you say yes. Nothing from your records is in it.
+  a month, and only if you say yes. You are asked about a month after you
+  begin. Nothing from your records is in it.
 - **A fault, an idea or a skill** goes to this public repository, only
   when you say to send it.
 - **What you ask for,** such as a message to someone, goes where you
   say, by your app's own tools.
 
 4C² Centered needs no key, and no account to begin. The only one it
-takes is yours on GitHub, once your records have their home there.
+takes is yours on GitHub, once your records have their home there. On
+your own computer you sign in to it with GitHub CLI, and your assistant
+can then reach your other repositories from there too, until you sign
+out.
 [The privacy policy](docs/privacy.md) has the whole list, and
 [What a usage report looks like](docs/usage-report.md) shows one.
 
 ### Later
 
-- **Change your mind** about any of your answers by saying so.
+- **Change a name or a choice** by saying so, such as what it calls you,
+  or how much 4C² Centered speaks first. They are all on your settings
+  page.
 - **Do something differently.** The skills that come with 4C² Centered
   change only by update. Ask for what you want changed, and it is made
   as a skill of your own that sits on top. The five skills that keep
@@ -322,19 +307,17 @@ takes is yours on GitHub, once your records have their home there.
   begun to use may not be in your app's list until your next
   conversation. Saying what you want works just as well, everywhere.
 - **Use it from more than one place,** once your records are on GitHub.
-  Wherever your assistant can open your repository, on your computer,
-  your phone or in the daily checkup, all of them work on the same
-  records, through GitHub.
+  Say "set me up" there, and your assistant finds them. You are never
+  asked to save, commit or push.
   4C² Centered has to be in each place too. Added to the account you
   sign in with, it can go with you wherever you sign in to your app.
   Added on one computer, it is on that computer only:
   [step 1](#three-steps) says how to add it to your account. Where your
-  app keeps no plugins in an account, add it on each device. You are
-  never asked to save, commit or push.
+  app keeps no plugins in an account, add it on each device.
 - **On your phone or in the cloud,** a new conversation may begin with
-  nothing of yours open. Ask for your repository by name first, the
-  place your records are in: until it is open, nothing is kept. If it is
-  not on GitHub yet, go back to the chat or the folder you began in.
+  nothing of yours open, and until it is, nothing is kept. Say "set me
+  up" there too. If your records are not on GitHub yet, go back to the
+  chat or the folder you began in.
 - **Keep other things beside it.** Notes, a journal, anything you like
   can live in the same repository. 4C² Centered leaves them as they are,
   and saves them when you say so. Where one that is changed and not

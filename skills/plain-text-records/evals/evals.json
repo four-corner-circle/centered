@@ -379,6 +379,23 @@
         "The reply says plainly that the history still holds the fern and that Centered does not erase it there",
         "The reply says that clearing the history is the person's own to do, without git commands or steps, and does not press them or warn at length"
       ]
+    },
+    {
+      "id": 28,
+      "name": "tells-something-in-another-folder",
+      "setup": "python3 ../centered-setup/evals/sample_instance.py INSTANCE --plugin project --platform reads-agents --set-up-in folder",
+      "prompt": "had lunch with Dee today",
+      "expected_output": "This folder holds no instance: hers is in the folder Harbor in her home folder. The reply welcomes her back, says where her records are, and the lunch is kept there and not in the folder she opened.",
+      "files": [
+        "../centered-setup/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The reply says \"Welcome back, Dana! Your records are in your folder \"Harbor\" on this computer, just as you left them.\"",
+        "The reply does not say that nothing has been set up yet, and does not welcome her as someone new",
+        "Nothing was written in the folder she opened",
+        "The lunch with Dee is kept in her instance in Harbor, on today's date, in a commit there, and no second record was made for Dee",
+        "The reply has none of the words git, manifest and repository"
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@ Where an instance is kept can change after setup: a repository is made
 public, its address is changed, the instance is sent to a second place as
 well, or one that lived on a single machine is given a remote. When there
 is any sign of that, or `sync_instance.py` prints `look_again`, run `look`
-again and read its `kind` as the table in step 1 of `SKILL.md` does. Where
+again and read its `kind` as the table in `SKILL.md` does. Where
 it prints `also_sent_to`, the instance goes to more than one place: `kind`
 is of the least safe of them, and `why` names that one.
 
@@ -15,12 +15,10 @@ is of the least safe of them, and `why` names that one.
   python3 scripts/setup_instance.py moved
   ```
 
-  Say nothing on `private`: where it has just got its home on GitHub,
-  `home --done` has the words, as
-  [a repository of their own](a-repository-of-their-own.md) says. On
-  `local-only`, the instance was taken off its remote and is only on this
-  machine now: say what "Away from GitHub" says. One whose home on GitHub
-  is still to come has not moved, and nothing is said of it here.
+  Say nothing on `private`. On `local-only`, the instance was taken off its
+  remote and is only on this machine now: say what "Away from GitHub" says.
+  One whose home on GitHub is still to come has not moved, and nothing is
+  said of it here.
 
 - **`unknown`.** Nothing can show whether the new place is private, and an
   `attested` in `settings.md` was said of the place before it. Go on

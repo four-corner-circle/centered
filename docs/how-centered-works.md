@@ -144,13 +144,14 @@ starts, and a short page of the same name at the top of the person's
 repository leads to it where nothing was handed over. Without a
 manifest, `centered-setup` runs when the person asks to be set up:
 
-1. It looks first. Where they already use 4C² Centered, it asks nothing.
-2. It welcomes the person, says once what they are accepting, and, when
-   they agree, asks five short things, one at a time. A script holds the
-   words and decides when each is settled, so none is left out, and the
-   only one settled for the person is one that two replies have left
-   open: the usual is then taken, or the name left out, and it says so.
-   See [How setup asks](personal-instance.md#how-setup-asks).
+1. It looks for their records first: in the folder they are in, in those
+   just inside their home folder, and on their GitHub, where they are
+   signed in there. Where it finds them, it says "Welcome back", and asks
+   nothing.
+2. Otherwise it welcomes the person, says once what they are accepting,
+   and, when they agree, asks one question: what to call them. A script
+   holds the words, so that everybody hears the same. See
+   [How setup asks](personal-instance.md#how-setup-asks).
 3. It settles where the records begin, and needs no GitHub account for
    it: a repository made for them where they are, or in a new folder
    where that one is not a place for it. If they began in a private
@@ -169,17 +170,15 @@ manifest, `centered-setup` runs when the person asks to be set up:
    somewhere already, sends the commit there, on its main branch. The
    same script does all of it, so an instance's history begins in one
    place whatever assistant set it up.
-5. It looks at what the platform offers, and sets up a daily checkup
-   where the platform can run things on a schedule and 4C² Centered is
-   there when they run.
-6. Where the records have no home yet, it says that one step is still to
-   come, and that until their GitHub sync is up and running, all of it
-   is only in that one chat, or in that folder on their own computer: so
-   they come back to the same place. Once a few things are kept, or when
-   they are about to go, the assistant offers that step: a new private
-   repository on their GitHub, named after what they called the system.
-   The assistant makes it, or gives them a link with everything filled
-   in. A "not now" is fine, and it is brought up again when it helps.
+5. Where the records have no home yet, it offers them one: a new private
+   repository on their GitHub, named as they call the system. The
+   assistant makes it, or gives them a link with everything filled in. A
+   "not now" is fine, and the offer comes back after a while. Until then
+   all of it is only in that one chat, or in that folder on their own
+   computer, so they come back to the same place.
+6. It says that it will look over the records every night, and then sets
+   up that daily checkup, where the platform can run things on a schedule
+   and 4C² Centered is there when they run.
 
 From then on, every conversation brings the instance up to date from
 wherever else it is used, before anything in it is read, and every
