@@ -474,7 +474,7 @@ Plugins format:
   a private repository with the person, or uses one they made.
 - **Not 4C² Centered's own repository, a clone of it or a copy of it.**
   Setup writes nothing there, and 4C² Centered's skills are never kept in a
-  person's repository. Earlier in the pre-release, a person could make
+  person's repository. Earlier, a person could make
   their repository from 4C² Centered's with **Use this template**, and it
   held all of 4C² Centered beside their records. That way of keeping an
   instance is no longer kept current: `skill-updates` changes nothing in an

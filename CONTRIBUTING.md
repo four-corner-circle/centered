@@ -4,9 +4,9 @@ Thank you for wanting to help. You do not have to be a developer:
 [How to help](docs/how-to-help.md) shows how, and your assistant does
 most of the work. This page says where each thing goes.
 
-4C² Centered is in pre-release, and this repository is public. Anyone can read
-what is posted here. Everyone who takes part follows 4C²'s [code of
-conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT.md).
+This repository is public: anyone can read what is posted here. Everyone
+who takes part follows 4C²'s
+[code of conduct](https://github.com/four-corner-circle/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Where it goes
 

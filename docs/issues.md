@@ -19,8 +19,8 @@ issue. Nothing there is searched for private details, so anything from a
 person's records is left out.
 [`CONTRIBUTING.md`](../CONTRIBUTING.md) says where each thing goes.
 
-4C² Centered is in pre-release, and this repository is public: anyone
-can read what arrives here. Every issue is written with that in mind.
+This repository is public: anyone can read what arrives here. Every
+issue is written with that in mind.
 
 ## From an instance
 

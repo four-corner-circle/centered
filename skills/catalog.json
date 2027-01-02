@@ -202,7 +202,7 @@
       "version": "0.8.0",
       "description": "Makes and sends the short usage reports that a person may have said yes to - which of 4C² Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, once about a month after setup, when nudges names the question whether reports may go, and when the person answers that question, asks what 4C² Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Sends nothing unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:0e75ea882bbf6e82850c7e3dbb18e34fc593f5023a3afe1a3356331b472e39dd"
+      "digest": "sha256:0a47cc09abdf348d470918ec203c34e28a86a304d916c77968b2470eaa278c31"
     },
     {
       "name": "languages",

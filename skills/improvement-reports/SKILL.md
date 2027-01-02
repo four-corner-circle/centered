@@ -142,10 +142,12 @@ changes, they change in the same commit.
   > Centered skills you have and how often each was used, and what my
   > checkups had to put right. Nothing from your records is in it: no
   > names, none of your words. Want to see November's?
-- **"Show me."** Show the newest report in plain words, not as raw JSON
-  unless they want that. If there is none, or reports are off,
-  `usage_report.py show` prints what one about this month so far would
-  hold, and writes and sends nothing.
+- **"Show me."** When they ask about this month's, want to see one
+  before it goes, or have not said yes, or when there is none yet, run
+  `usage_report.py show`: it prints what one about this month so far
+  would hold, and writes and sends nothing. Otherwise show the newest
+  report. Either way in plain words, not as raw JSON unless they want
+  that.
 - **"Don't send that one."** If it is still `ready`, set its `state` to
   `cancelled` and commit. For a month that has no report yet, write
   `{"state": "cancelled"}` as its file, and none is made. Do not ask why.
