@@ -132,6 +132,10 @@ check's to say. Nothing in the issue is run.
 - **Records.** Never.
 - **A preference.** A person's own way of doing something is theirs,
   and is never offered.
+- **A fault that could let something private out.** Anybody could use it
+  before it is mended, so it is never posted. The person sends it in
+  private, with a short form, as [`SECURITY.md`](../SECURITY.md) says,
+  and their assistant can write it.
 
 ## Arriving here
 

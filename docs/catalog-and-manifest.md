@@ -152,7 +152,9 @@ instance is set up.
   that installs the whole plugin.
 - An instance may be used from several apps, and one of them may carry an
   earlier 4C² Centered than the others. That app leaves the list as it
-  is, so the versions listed are always those of the latest one.
+  is, so the versions listed are always those of the latest one. Every
+  app does the same when everyone is set back to an earlier release,
+  until the next one is out.
 - A published skill that is named under `removed` is not used. One that
   4C² Centered no longer carries is taken off the list.
 - An instance keeps no catalog of its own. It goes by the one in
