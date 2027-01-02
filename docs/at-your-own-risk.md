@@ -5,15 +5,14 @@ assistant goes over a short version with you when you set up your
 instance, unless you have already said that you agree. Setup does not
 go ahead until you agree.
 
-4C² Centered is in pre-release, and so are these terms. They are a first
-draft, written to say plainly what you are taking on. They have not yet
-been reviewed by a lawyer and will be before 4C² Centered is released.
+These terms are written to say plainly what you are taking on. They have
+not yet been reviewed by a lawyer, and will be before v1.0.0.
 
 "We" and "us" mean Four-Corner Circle (4C²). "You" means the person using an
 instance of 4C² Centered. "Your instance" is your own 4C² Centered: a hidden
 folder, `.centered`, in a private repository of yours, which holds your
 records, your settings and any skills of your own. This version is dated
-1 January 2027.
+2 January 2027.
 
 The short version: **4C² Centered is a tool for keeping track of your
 own life. It is not a doctor, a lawyer, a therapist or a financial
@@ -28,9 +27,8 @@ records about your life in a private instance that belongs to you. It was
 built by a person, with the help of AI, to support their own executive
 function, and it is shared so that others can try it.
 
-It is in pre-release. It is offered as it is, with no promise that it is
-fit for any purpose, that it is free of faults, or that it will keep
-working.
+It is offered as it is, with no promise that it is fit for any purpose,
+that it is free of faults, or that it will keep working.
 
 ## Who is speaking
 
