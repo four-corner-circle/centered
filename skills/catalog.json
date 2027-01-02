@@ -59,10 +59,10 @@
     {
       "name": "centered-setup",
       "type": "core",
-      "version": "0.56.0",
+      "version": "0.57.0",
       "description": "Sets up a person's own private instance of 4C² Centered the first time, finds the one they have already, gives it a private home on GitHub, and checks that it is a safe place to keep private records. Use this skill when the person says \"set me up\", \"look for my records\" or \"just let me try it\", in any words and in any folder or chat, when they have just installed, cloned, copied or downloaded 4C² Centered, ask how to get started or how to use it on another device, when another skill reports that the instance is not set up, when they ask for or answer the offer of a home on GitHub or that offer comes back, when they want to change what the system, the agent or they themselves are called, their time zone or their choice about usage information, or when they tell you to do something a certain way every time from now on. Also use it whenever there is doubt about whether the instance is private, such as after its repository was moved, renamed or made public.",
       "path": "skills/centered-setup",
-      "digest": "sha256:0d8da6d1436511948be99e36e0b7813f6c59e3de34135194c7711d4d7355e902"
+      "digest": "sha256:97827f7c8bd7df8d8f3b2e1854d0e5228fb58c01b3c47d3665f22fdbaa28096a"
     },
     {
       "name": "circle",
@@ -202,7 +202,7 @@
       "version": "0.8.0",
       "description": "Makes and sends the short usage reports that a person may have said yes to - which of 4C² Centered's skills were used and where one fell short, as numbers, with nothing private in them. Use this skill after a system checkup when the person has said yes to usage reports, about once a month in a conversation when they have said yes and turned checkups off, once about a month after setup, when nudges names the question whether reports may go, and when the person answers that question, asks what 4C² Centered sends or has sent, wants to see a report, wants one held back or wants to stop. Sends nothing unless the person has said yes.",
       "path": "skills/improvement-reports",
-      "digest": "sha256:0a47cc09abdf348d470918ec203c34e28a86a304d916c77968b2470eaa278c31"
+      "digest": "sha256:5eaa10f12f4276296d712b33257224549dcc49e7b0959923a63e7ca779daba72"
     },
     {
       "name": "languages",
@@ -282,13 +282,13 @@
     {
       "name": "obsidian",
       "type": "shared",
-      "version": "0.5.2",
+      "version": "0.6.0",
       "description": "Connects what a person writes to Obsidian, the app they write in, whose own folder, .obsidian, is beside what they write: which folder it opens, what each side sees and when, on their computer and from a phone, and how a page is written so that it reads right there. Use whenever they mention Obsidian or their vault, say they wrote or changed something there, ask why a change has not shown up, want to write from their phone, or want something done a certain way in Obsidian, and each time a piece is read or changed in a folder they open in it. How Obsidian itself works is left to the people who make it.",
       "enhances": [
         "writing"
       ],
       "path": "skills/obsidian",
-      "digest": "sha256:29a1ea29b83d369e096caea1e95fc93f07a9e369c0240fcc1ea7c4dce543cbbc"
+      "digest": "sha256:0389e0f47acb4c97290e1079091c98b837c3f951cf363b256b3e2d85431fe983"
     },
     {
       "name": "open-threads",
@@ -345,10 +345,10 @@
     {
       "name": "plain-text-records",
       "type": "core",
-      "version": "2.10.0",
+      "version": "2.11.0",
       "description": "How 4C² Centered keeps a person's records - where they live, how they are shaped, how every change is committed to git, and how an instance used from more than one place is kept in step. Use this skill whenever anything about the person or their world is about to be written down, changed, corrected or removed in their 4C² Centered instance, including the first time a new interest of theirs comes up, and whenever they ask when something happened, what changed, or for a look back over time, even if they never mention files, records or git. Other skills rely on it for the shared rules, so read it before writing a record for any of them.",
       "path": "skills/plain-text-records",
-      "digest": "sha256:19400ee8f6d207059501b52b975e721ed94aa6e3197975b527ce7d629ae394fb"
+      "digest": "sha256:cbda5f3107f34fe88b41e6eeefd1620cddda44dceee0979b519605469fbcc8fc"
     },
     {
       "name": "plans",
@@ -599,10 +599,10 @@
     {
       "name": "writing",
       "type": "interest",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before.",
       "path": "skills/writing",
-      "digest": "sha256:265a5fc45bd8ffbbaeb8a0792c3ed9bfe713c80d0d4c654d8ba65771d53d476a"
+      "digest": "sha256:6ba07b4ef01c12d93ba2a37c0b448dace1bede9eaaed9e36350e1e1094931539"
     },
     {
       "name": "writing-publishing",

@@ -22,7 +22,17 @@ set-up instance is in.
 
 Both do the same three things, in order: fetch what other places have
 saved, bring it together with what is here, and send what is here. "push"
-only skips the fetch when the remote takes the push at once.
+only skips the fetch when nothing of the person's own waits and the remote
+takes the push at once.
+
+What the person said of their own things beside the instance goes with it:
+
+    push --told             they have said whether one of them should stay,
+                            and the rest is saved along from now on
+    push --stays "Diary"    that stays only here
+    push --goes "Keys.md"   that goes along, though its name held it back
+    push --put-back         what is gone from this folder is put back
+    push --let-go           it may go from their other places too
 
 An instance has one line of history, on its main branch: main, or, where the
 remote has branches and none of that name, the branch the remote itself
@@ -44,13 +54,18 @@ since. It is removed only as this place last saw it, so one that has been
 sent more since stays, and the branch the remote itself starts from is
 never removed.
 
-An instance is one hidden folder, .centered, at the top of a repository of the
-person's own, which may hold other files of theirs beside it. Git keeps a
-repository as one thing, so all of it is fetched, brought together and
+An instance is one hidden folder, .centered, at the top of a repository of
+the person's own, which may hold other files of theirs beside it. Git keeps
+a repository as one thing, so all of it is fetched, brought together and
 sent. Every file here is named from the top of the instance, and one of the
-person's own, outside the instance, by a path that begins with "../". Nothing
-of theirs out there is committed by this script, and where two places
-changed one, both versions are kept as for any page of theirs.
+person's own, outside the instance, by a path that begins with "../". What
+they change out there, with any app, is saved along at every run, as it is
+and in a commit of its own, once the instance is kept somewhere and they
+have said which of it should stay. What other places sent is fetched before
+that, and what they said there is to stay out counts here too: where nothing
+can be fetched, nothing of theirs is saved but the list of what stays. At
+most 25 MB go at a time, the smallest files first, so that a run an app ends
+on the way has lost nothing, and the next one goes on.
 
 An instance's folder may also have been put somewhere else in a repository by
 hand: deeper in a project's, or in one that is shared. That repository's
@@ -72,14 +87,16 @@ has git do either by itself.
 
 Bringing together never rewrites history, and nothing is ever forced.
 
-  - If only the remote has moved, this instance moves up to it.
+  - If only the remote has moved, this instance moves up to it. Where git
+    is ended as it writes what came, or has no room for it, what it had
+    written is taken back, here or by the next run that finds it so.
   - If both have moved, they are merged in one commit, which ends with the
     Skill line and the names line like every other commit in the instance.
     That is done in a folder inside git's own, and this place moves up to
     the commit once it is whole: a run that is ended on the way leaves
     nothing half done here.
-  - What became of a file goes by what each place's history says it did, one
-    commit at a time, and never by how alike two files are:
+  - What became of a file of the instance goes by what each place's history
+    says it did, one commit at a time, and never by how alike two files are:
       * one that a place renamed has its new name in the other as well, so
         that what was written in it there goes into it. Where the other has
         a file of its own by that name, it keeps the old one there;
@@ -88,11 +105,26 @@ Bringing together never rewrites history, and nothing is ever forced.
         folder's new place;
       * one that a place removed stays removed, though the other changed or
         renamed it.
+  - What is the person's own, outside the instance, goes by its path alone,
+    and nobody asks where a page was before. Only one of the two changed it,
+    made it or threw it away: so it is. One threw it away and the other wrote
+    in it: it stays. So one that was moved in one place and written in at the
+    other is there in both. Where a folder has the name of a page by now, the
+    page is beside it, with a ~ before its ending. One whose name a place
+    cannot hold, such as "What now?.md" on Windows, was never there, so that
+    place has not thrown it away.
   - If both changed the same lines of a file:
       * a .jsonl log keeps every line from both, as often as it was written,
         without what either took out. Where one took a line out and the other
         has something else in its place, that may be the same line, changed:
         it is kept, and the line that is gone is printed;
+      * a note of the person's own outside the instance, in .md or .txt,
+        holds what either wrote, without what either took out. A line that
+        both changed is there twice, one below the other. Where it was made
+        in both, as from one template, the headings they share are there
+        once. At its very top, where an app keeps its values, each value is
+        one thing: a list that both changed holds what either added, and of
+        any other value that both changed one stands;
       * a record or page of the person's own keeps the remote's version,
         and what this place had instead is written beside it: for a
         Markdown file under records/, in a section at its end headed
@@ -126,10 +158,12 @@ already is where it is kept, and is noted, and any other is looked at first.
 Of several remotes, none called origin, the one that was looked at is the one
 it is kept at.
 
-Nothing is merged while files here are changed and not committed, or taken
-out of the folder by hand; they are listed and left alone, and what is
+Nothing is merged while files of the instance are changed and not committed,
+or taken out of it by hand, nor where one of the person's own is in the way
+of what comes; they are listed and left alone, and what is
 committed here goes to this place's own branch meanwhile, where the remote
-takes it as it stands.
+takes it as it stands. A note of theirs that is gone from here comes back
+where another place has written in it.
 
 A place may be on no branch at all, where an app checked out a commit by
 itself. It is kept in step like any other: what the main branch has is
@@ -158,9 +192,38 @@ say are left out.
     tidied           branches removed from the remote, once its main branch
                      held all of each
     uncommitted      files changed or removed here and not committed, when
-                     that stopped the two from being brought together: one
-                     that begins with "../" is the person's own, outside the
-                     instance
+                     that stopped the two from being brought together, or
+                     when they could not be saved just now: one that begins
+                     with "../" is the person's own, outside the instance. It
+                     may also stay here while another place sent something of
+                     the same name, and is in the way of that
+    tell_first       what of the person's own is at the top here and waits,
+                     since they have not said yet whether it may go along
+    diary            beside that: what of it is a diary by its name, each by
+                     its path. They are asked whether it stays
+    gone             how many of the person's own files are gone from here, or
+                     hold nothing any more, when that is more than ten and more
+                     than a fifth of them, or any at all where this computer
+                     cannot hold the name of one: git may have given up there
+                     before it wrote the rest. What is gone waits, and is
+                     counted again at each run, until they have answered
+    only_here        files of the person's own that stay in this place alone,
+                     each named once: one of 50 MB or more, one that holds
+                     passwords or keys by its name, one whose name has all the
+                     words of something they left out, a link, a folder that
+                     is a repository of its own, and the like (see beside)
+    still_to_go      how many of the person's own files wait for the next run
+    stays            what --stays named, by its path, a folder with / at its
+                     end: it stays only here from now on
+    sent_before      those of them of which something was saved before, and is
+                     where the instance is kept, or goes there with the rest
+    goes_along       what --goes named, where nothing else keeps it here
+    not_there        what either named, and nothing here is called: nothing of
+                     theirs was saved, or it would have gone with the rest. To
+                     stay, it has its line all the same, for another computer
+    put_back         how many --put-back has put back
+    not_put_back     what it could not put back, as where something else is in
+                     its place, and what had stayed only here and is gone too
     pulled           how many commits were brought in
     merged           true when a merge commit was made
     joined           .jsonl files whose lines were joined
@@ -177,7 +240,8 @@ say are left out.
                      the other place has for a file of its own, under the
                      old one; or one added to a folder the other place
                      renamed, in its new place. Also one a folder took the
-                     place of, beside that folder
+                     place of, beside that folder: of the person's own, only
+                     that
     took_remote      files that took the remote's version
     skills_changed   skills whose files changed in what was brought in
     pages_changed    AGENTS.md or CLAUDE.md at the top of the repository,
@@ -207,15 +271,18 @@ Exit codes:
      above, with a manifest.json that lists skills beside the settings
      page of one)
   2  git failed in a way this script does not handle; the instance was put
-     back as it was
+     back as it was. Or another run is bringing something in just now, or was
+     ended as it did: then one that runs ten minutes later goes on by itself
 """
 
 from __future__ import annotations
 
 import argparse
 import collections
+import contextlib
 import datetime
 import difflib
+import itertools
 import json
 import os
 import re
@@ -225,6 +292,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 import zoneinfo
 from pathlib import Path
 
@@ -349,7 +417,8 @@ def git(copy: Path, *args: str, check: bool = True, timeout: int | None = None,
     try:
         done = subprocess.run(
             ["git", *args], cwd=copy, capture_output=True, input=given, timeout=timeout,
-            env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_MERGE_AUTOEDIT": "no", **(told or {})},
+            env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_MERGE_AUTOEDIT": "no",
+                 "GIT_HTTP_LOW_SPEED_LIMIT": "1000", "GIT_HTTP_LOW_SPEED_TIME": "60", **(told or {})},
         )
     except subprocess.TimeoutExpired as error:
         if check:
@@ -541,16 +610,17 @@ def their_today(copy: Path) -> datetime.date:
     return datetime.date.today()  # no time zone kept
 
 
-def skill_version() -> str:
+def message(copy: Path, what: str) -> str:
+    """What a commit of this script's says: what it did, the Skill line, and the names line."""
     skill_md = Path(__file__).resolve().parents[1] / "SKILL.md"
     found = re.search(r'version: "([^"]+)"', skill_md.read_text(encoding="utf-8")) if skill_md.is_file() else None
-    return found.group(1) if found else "unknown"
+    return f"{what}\n\nSkill: plain-text-records {found.group(1) if found else 'unknown'}\n\n{names_line(copy)}"
 
 
-def tree(top: Path, commit: str) -> dict[str, Version]:
-    """Every file a commit has, by its name from the top of the repository."""
+def tree(top: Path, commit: str, *folder: str) -> dict[str, Version]:
+    """Every file a commit has, or has in one folder, by its name from the top of the repository."""
     held = {}
-    for entry in entries(git(top, "ls-tree", "-r", "-z", "--full-tree", commit)):
+    for entry in entries(git(top, "ls-tree", "-r", "-z", "--full-tree", commit, *folder)):
         about, _, name = entry.partition("\t")
         mode, _, blob = about.split(" ")
         held[name] = (mode, blob)
@@ -720,6 +790,131 @@ def difference(path: str, there: bytes, here: bytes) -> str:
     return "\n".join([fence + "diff", *lines, fence])
 
 
+# What an app keeps at the very top of a note, between two lines of dashes: its values, each under a name.
+AT_THE_TOP = re.compile(rb"\A(---[ \t]*\r?\n)(.*?^)(---[ \t]*(?:\r?\n|\Z))", re.M | re.S)
+NAMED = re.compile(rb"([^\s#-][^\n]*?):(?=[ \t\r\n])")
+MET = re.compile(rb"^<{67}.*\n((?:.*\n)*?)\|{67}.*\n((?:.*\n)*?)={67}\r?\n((?:.*\n)*?)>{67}.*\n", re.M)  # lines both changed
+# A drawing that an app keeps in a page of this kind: with lines of two versions in it, it could not be opened any more.
+DRAWN = re.compile(rb"\A---\r?\n(?:.*\n)*?(?:excalidraw-plugin|tldraw-file):")
+
+
+def values_of(head: bytes) -> dict[bytes, list[bytes]] | None:
+    """The values at the very top of a note, each by its name, with the lines under it that belong to it. None where
+    something else is there, such as talk between two lines."""
+    name, found = b"", {}
+    for line in head.splitlines(keepends=True):
+        begins = NAMED.match(line)
+        if begins and begins[1] in found or not begins and line[:1] not in (b" \t-#]}\r\n" if name else b"#\r\n"):
+            return None
+        name = begins[1] if begins else name
+        found.setdefault(name, []).append(line)
+    return found if name else None
+
+
+def things_in(value: list[bytes]) -> list[bytes] | None:
+    """What is in a value that is a plain list, below its name, a line for each, or beside it in brackets. None where it is
+    anything else."""
+    beside, below = value[0].partition(b":")[2].strip(), [line.rstrip() for line in value[1:] if line.strip()]
+    if re.fullmatch(rb"\[[^][{}\"']*\]", beside) and not below:
+        return [b"- " + each.strip() for each in beside[1:-1].split(b",") if each.strip()]
+    plain = not beside and all(re.match(rb"[ \t]*- ", line) for line in below)
+    return [line.strip() for line in below] if plain and len({line.index(b"-") for line in below}) < 2 else None
+
+
+def values_in_one(*three: dict[bytes, list[bytes]]) -> bytes:
+    """The values at the very top of a note that two places wrote in, as the version that stands has them, what both began
+    with and the other: each of them one thing. One that only one of the two changed is as that one has it, and one that
+    was changed in one and thrown away in the other stays. A list that both changed holds what either added, without what
+    either took out. Of anything else that both changed, the version that stands has its way."""
+    held = []
+    for name in dict.fromkeys([*three[0], *three[2]]):
+        mine, before, more = (values.get(name, []) for values in three)
+        as_it_is = [[line.rstrip() for line in value] for value in (mine, before, more)]
+        here, had, there = (things_in(value) if name and value else None for value in (mine, before, more))
+        if as_it_is[2] == as_it_is[1]:
+            held += mine
+        elif as_it_is[0] == as_it_is[1] or not mine:
+            held += more
+        elif None in (here, there):
+            held += mine
+        else:
+            held += [name + b":\n", *(b"  %s\n" % each for each in dict.fromkeys([*here, *there])
+                                      if each in here and each in there or each not in (had or []))]
+    return b"".join(held)
+
+
+def joined_by_git(top: Path, *three: bytes) -> tuple[bytes, int]:
+    """What git makes of a text in three versions, the one that stands, what both began with and the other, and how often
+    the two met: there it has both, and what was there before, between lines of marks."""
+    with tempfile.TemporaryDirectory(dir=git_folder(top)) as folder:
+        for name, held in zip("abc", three):
+            (Path(folder) / name).write_bytes(held)
+        done = git(Path(folder), "merge-file", "-p", "--diff3", "--marker-size=67", *"abc", check=False)
+    if done.returncode > 127:
+        raise GitFailed(f"git merge-file: {done.stderr.decode(errors='replace').strip()}")
+    return done.stdout, done.returncode
+
+
+def in_one(top: Path, *three: bytes) -> bytes:
+    """A note of the person's own that two places wrote in, given as the version that stands, what both began with and
+    the other. What either wrote is in it, as often as they wrote it, but for lines that were each changed into the same
+    one; and what either took out is not. Where both wrote in one place, one stands below the other, and a line that both
+    begin with there, such as the day, is there once. Its values at the very top go each by its name: see values_in_one."""
+    def lines(met: re.Match) -> bytes:
+        one, was, two = (part.splitlines(keepends=True) for part in met.groups())
+
+        def did(now: list[bytes]) -> tuple[dict[int, bytes], dict[int, list[bytes]]]:
+            """Which of the lines that both began with a version still has, and what it wrote before each of them."""
+            has, wrote = {}, collections.defaultdict(list)
+            told = difflib.SequenceMatcher(None, *([line.strip() for line in part] for part in (was, now)), autojunk=False)
+            for how, a, b, c, d in told.get_opcodes():
+                if how == "equal":
+                    has.update(zip(range(a, b), now[c:d]))
+                else:  # an app may write one thing anew in each of its lines, such as the hour: once is enough, or they double
+                    wrote[a] += dict.fromkeys(now[c:d]) if b - a == d - c else now[c:d]
+            return has, wrote
+
+        (first, mine), (second, more), held = did(one), did(two), []
+        for at in range(len(was) + 1):
+            same = b"".join(line for line, other in itertools.takewhile(
+                lambda pair: pair[0].strip() == pair[1].strip(), zip(mine[at], more[at])))
+            once = re.search(rb"\w", same) and b"```" not in same  # an empty line, or where code begins, is there for each
+            held += [*mine[at], *more[at][len(same.splitlines()) if once else 0:]]
+            if at in first and at in second:
+                held.append(first[at] if first[at] != was[at] else second[at])
+        return b"".join(held)
+
+    tops = [AT_THE_TOP.match(held) for held in three]
+    heads = [values_of(found[2]) if found else {} for found in tops]
+    if None in heads or not any(heads):
+        return MET.sub(lines, joined_by_git(top, *three)[0])
+    values = values_in_one(*heads)
+    body = MET.sub(lines, joined_by_git(top, *(held[found.end():] if found else held for held, found in zip(three, tops)))[0])
+    if not values:
+        return body
+    begins, _, ends = (tops[0] or tops[2]).groups()
+    return begins + values + (ends if ends.endswith(b"\n") or not body else ends + b"\n") + body
+
+
+def began_with(one: bytes, two: bytes) -> bytes:
+    """The headings that two versions of a note have in common, in their order: all that we know both began with, where it was
+    made in two places, as the page for a day is from an app's template."""
+    a, b = ([line for line in held.splitlines(keepends=True) if line[:1] == b"#"] for held in (one, two))
+    alike = difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks()
+    return b"".join(line for at, _, many in alike for line in a[at:at + many])
+
+
+def theirs_in_one(top: Path, name: str, stands: bytes, began: bytes | None, other: bytes) -> bytes | None:
+    """A file of the person's own that two places wrote in, where it can hold what both wrote. A note always does, and any
+    other text where they changed different lines of it. None where it cannot."""
+    if not all(map(is_text, (stands, began or b"", other))):
+        return None
+    if name.endswith("/.gitignore") or name.lower().endswith((".md", ".txt")) and not DRAWN.search(stands):
+        return in_one(top, stands, began_with(stands, other) if began is None else began, other)
+    held, met = joined_by_git(top, stands, began or b"", other)
+    return None if met else held
+
+
 def join_manifest(here: bytes, there: bytes) -> str | None:
     """The remote's manifest, with any skill only this place lists added to it."""
     ours, theirs = read_json(here, None), read_json(there, None)
@@ -733,6 +928,8 @@ def join_manifest(here: bytes, there: bytes) -> str | None:
     removed = {n for side in (ours, theirs) for n in side.get("removed", []) if isinstance(n, str)}
     if removed:
         theirs["removed"] = sorted(removed)
+    if ours.get("saved_along"):  # what they heard in either place they have heard
+        theirs.setdefault("saved_along", ours["saved_along"])
     # A one-time move made in either place is made: it is not asked for again.
     made = [m for side in (theirs, ours) for m in side.get("moved", []) if isinstance(m, dict)]
     made = [m for at, m in enumerate(made) if m not in made[:at]]
@@ -755,9 +952,13 @@ def from_centered(path: str) -> bool:
     return path in {"settings.md", "manifest.json"} or Path(path).parts[0] == "catalogs"
 
 
-def settle(copy: Path, top: Path, today: str, keep_here: bool = False) -> dict:
+def settle(copy: Path, top: Path, today: str, keep_here: bool = False, met: bool = True,
+           beside: dict[str, dict[int, Version]] | None = None) -> dict:
     """Settle every file both places changed, in the folder the two are
-    merged in, whose top is given. Leaves that merge ready to commit.
+    merged in, whose top is given, and each of theirs that by_path_alone
+    left to it (beside). Leaves that merge ready to commit.
+    met says that the two began together: a page that a host began a
+    repository with is no note of the person's, to be joined with theirs.
 
     Where one version has to stand, it is the one being brought in: the
     instance's main line, as the remote has it. With keep_here it is the one
@@ -774,6 +975,7 @@ def settle(copy: Path, top: Path, today: str, keep_here: bool = False) -> dict:
         about, _, path = entry.partition("\t")
         mode, blob, number = about.split(" ")
         unmerged.setdefault(path, {})[int(number)] = (mode, blob)
+    unmerged.update(beside or {})
     # The pages already set aside, here and in what is being brought in: a new one is given a name of its own.
     aside = set(entries(git(top, "ls-files", "-z", "--", f"{copy.name}/set-aside")))
 
@@ -827,6 +1029,11 @@ def settle(copy: Path, top: Path, today: str, keep_here: bool = False) -> dict:
             put(top, {path: wrote(lines, there[0])})
             result["joined"].append(name)
             result["taken_out"] += [{"path": name, "line": line} for line in gone]
+        elif plain and name.startswith("../") and (met or path not in NEW_REPOSITORY) and (
+                whole := theirs_in_one(top, name, theirs, inside(top, base), ours)) is not None:
+            put(top, {path: wrote(whole, there[0])})
+        elif name.startswith("../") and "/." in os.path.dirname(name)[2:]:  # an app's own: one of the two will do
+            put(top, {path: there})
         elif plain and not (is_text(ours) and is_text(theirs)):
             page = set_aside(name, re.sub(r"[^.a-z0-9]+", "", Path(name).suffix.lower())[:20].rstrip("."))
             put(top, {path: there, f"{copy.name}/{page}": ("100644", here[1])})
@@ -971,11 +1178,12 @@ def followed(top: Path, side: str, other: str, bases: list[str], began: dict[str
 
 def by_their_history(copy: Path, top: Path, base: str, bases: list[str], one: str,
                      two: str) -> tuple[list[dict[str, Version]], dict]:
-    """The files of a beginning and of the two places that went on from it,
-    each under one name in all three, so that they can be joined by name
-    alone. What each place did with a name is what its history says it did:
-    see followed. Returns nothing where every file has one name already, and
-    what was settled on the way.
+    """The instance's files, as a beginning has them and the two places that
+    went on from it, each under one name in all three, so that they can be
+    joined by name alone. What each place did with a name is what its history
+    says it did: see followed. Returns nothing where every file has one name
+    already, and what was settled on the way. What is beside the instance is
+    never followed: see by_path_alone.
 
       * One place removed a file: it stays removed, whatever the other
         called it or wrote in it.
@@ -986,7 +1194,7 @@ def by_their_history(copy: Path, top: Path, base: str, bases: list[str], one: st
       * Each gave it a name of its own: it is kept under both.
       * One renamed a folder, and the other put a file in it: that file goes
         where the folder is now."""
-    began, *sides = trees = [tree(top, commit) for commit in (base, one, two)]
+    began, *sides = trees = [tree(top, commit, HIDDEN) for commit in (base, one, two)]
     did = [followed(top, side, other, bases, began, held) for side, other, held in zip((one, two), (two, one), sides)]
     first = {name: began[name] for name in sorted({*did[0], *did[1]}) if not from_centered(shown(copy, name))}
     if not first:
@@ -1061,6 +1269,52 @@ def by_their_history(copy: Path, top: Path, base: str, bases: list[str], one: st
     return trees, said
 
 
+# No line of theirs can be lost where two places meet: a page goes only where one of them threw it away and the other has
+# written nothing in it since, and where both wrote in one, what both wrote is kept.
+def by_path_alone(began: dict[str, Version], here: dict[str, Version],
+                  there: dict[str, Version]) -> tuple[dict[str, Version], dict[str, dict[int, Version]], list[str]]:
+    """What becomes of each page of theirs, beside the instance: as both places began with it, as it is here and as it is
+    there. It goes by its path alone, and nobody asks where it was before. One that was renamed or moved is gone from one
+    path and new at the other, and where the other place wrote in it meanwhile, it is there at both.
+
+    Returns the pages that are settled by that, those that both wrote in, for settle to join, and the new names of those
+    that had to make room: where a folder has the name of a page by now, the page is beside it, with a ~ before its
+    ending. Two names that the disk of a Mac or of Windows takes for one are one path: see spelled. The one that was given
+    since counts, or else the one there."""
+    read = [{spelled(name): name for name in files} for files in (began, here, there)]
+    folders = folders_of([*here, *there])
+    for name in read[1].keys() & read[2].keys():
+        now = read[1][name] if read[2][name] == read[0].get(name) else read[2][name]
+        for files, names in zip((began, here, there), read):
+            if names.get(name, now) != now and now not in files and now not in folders:
+                files[now] = files.pop(names[name])
+    left, both, given = {}, {}, []
+    for name in sorted({*here, *there}):
+        was, one, two = (files.get(name) for files in (began, here, there))
+        if one is None or two is None:
+            if (one or two) != was:  # made in one of the two, or written in there and thrown away in the other
+                left[name] = one or two
+        elif was in (one, two) or one == two:  # only one of the two changed it, or both alike
+            left[name] = two if one == was else one
+        else:
+            both[name] = {1: was, 2: one, 3: two}
+    folders = folders_of([*left, *both])
+    for name in sorted(left.keys() & folders):
+        to = name
+        while to in folders or to in left or to in both:
+            to = "~".join(os.path.splitext(to))
+        left[to] = left.pop(name)
+        given.append(to)
+    return left, both, given
+
+
+def take_away(copy: Path, folder: Path) -> None:
+    """Take away a folder that two places were brought together in, and what git noted of it."""
+    git(copy, "worktree", "remove", "--force", "--force", str(folder), check=False)
+    for left in (folder, git_folder(copy) / "worktrees" / folder.name):
+        shutil.rmtree(left, ignore_errors=True)
+
+
 def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = False,
                    remote: str | None = None) -> tuple[str, dict]:
     """Merge the remote's commits with the ones here. Returns the one commit
@@ -1079,7 +1333,9 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
     file that is gone for renamed where a new one is much like it, and is
     told not to: where a file has another name by now, commits are made for
     it to merge in which that file has one name from the start. See
-    by_their_history. They are no part of the instance's history.
+    by_their_history. They are no part of the instance's history. Many a git
+    does it all the same, so what is beside the instance is not given to it
+    at all where any of it was changed: see by_path_alone.
 
     What is here and what is being brought in may have no beginning in
     common: the instance was set up in a folder of its own, and the repository
@@ -1113,19 +1369,12 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
             raise AnotherThere
         more, keep_here = ["--allow-unrelated-histories"], True
 
-    def take_away(folder: Path) -> None:
-        git(copy, "worktree", "remove", "--force", "--force", str(folder), check=False)
-        shutil.rmtree(folder, ignore_errors=True)
+    top = Path(tempfile.mkdtemp(prefix=TOGETHER, dir=git_folder(copy)))
 
-    common = git_folder(copy)
-    for left in common.glob(f"{TOGETHER}*"):
-        if time.time() - left.stat().st_mtime > 3600:  # left by a run that was ended, and no other run's at work now
-            take_away(left)
-    top = Path(tempfile.mkdtemp(prefix=TOGETHER, dir=common))
-
-    def merged(one: str, two: str) -> tuple[str, dict]:
+    def merged(one: str, two: str, *beside: dict[str, Version]) -> tuple[str, dict]:
         """What comes of two commits, all of it settled: the files, as git
-        keeps those of a commit, and what was settled for them."""
+        keeps those of a commit, and what was settled for them. What is
+        beside the instance is in none of the two where it is given too."""
         git(top, "merge", "--quit", check=False)
         git(top, "update-ref", "--no-deref", "HEAD", one)
         git(top, "read-tree", "--empty")
@@ -1138,7 +1387,10 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
         if not under_way or done.returncode not in (0, 1) \
                 or done.returncode == 1 and not git(top, "ls-files", "--unmerged").stdout:
             raise GitFailed(f"git merge: {done.stderr.decode(errors='replace').strip()}")
-        settled = settle(copy, top, today, keep_here)
+        left, both, given = by_path_alone(*beside) if beside else ({}, {}, [])
+        put(top, left)
+        settled = settle(copy, top, today, keep_here, not more, both)
+        settled["kept_renamed"] += [shown(copy, name) for name in given]
         return text(git(top, "write-tree")), settled
 
     def made(which: str, files: str | dict[str, Version], *after: str) -> str:
@@ -1150,64 +1402,137 @@ def bring_together(copy: Path, upstream: str, today: str, keep_here: bool = Fals
         return text(git(top, "commit-tree", *(word for each in after for word in ("-p", each)),
                         "-m", f"Made for merging: {which}", files))
 
+    def brought(one: str, two: str, deep: int = 0) -> tuple[str, dict]:
+        """The same, of two commits that went on from one beginning. Where they have more than one, as once two places have
+        brought in each other's work before, those are brought together first, three deep at most."""
+        bases = text(git(top, "merge-base", "--all", one, two, check=False)).split()
+        base, *others = bases or [""]
+        for other in others if deep < 3 else []:
+            had, held = tree(top, base) | tree(top, other), tree(top, brought(base, other, deep + 1)[0])
+            # What is set aside for that is part of no beginning: it would seem to be thrown away by whoever lacks it.
+            base = made("the beginning", {name: version for name, version in held.items()
+                                          if name in had or not name.startswith(f"{HIDDEN}/set-aside/")}, base, other)
+        if not base:
+            return merged(one, two)
+        whole = [tree(top, commit) for commit in (base, one, two)]
+        theirs = [{name: held for name, held in each.items() if not name.startswith(f"{HIDDEN}/")} for each in whole]
+        files, renamed = by_their_history(copy, top, base, bases, one, two)
+        if not files and theirs[1] == theirs[0] == theirs[2]:
+            return merged(one, two)
+        files = files or [{name: each[name] for name in each.keys() - beside.keys()} for each, beside in zip(whole, theirs)]
+        first = made("the beginning", files[0])
+        here, there = made("here", files[1], first), "refs/worktree/there"
+        git(top, "update-ref", there, made("there", files[2], first))
+        held, settled = merged(here, there, *theirs)
+        return held, {key: [*renamed.get(key, []), *paths] for key, paths in settled.items()}
+
     try:
         git(copy, "worktree", "add", "--quiet", "--no-checkout", "--detach", str(top), start)
-        ends, renamed = (start, upstream), {}
-        bases = text(git(top, "merge-base", "--all", start, upstream, check=False)).split()
-        base, *others = bases or [""]
-        for other in others:  # places that have brought in each other's work before have more than one beginning
-            base = made("the beginning", merged(base, other)[0], base, other)
-        if base:
-            files, renamed = by_their_history(copy, top, base, bases, start, upstream)
-            if files:
-                first = made("the beginning", files[0])
-                ends = made("here", files[1], first), "refs/worktree/there"
-                git(top, "update-ref", ends[1], made("there", files[2], first))
-        files, settled = merged(*ends)
-        message = "\n".join([
-            "instance: bring together changes made in two places",
-            "",
-            f"Skill: plain-text-records {skill_version()}",
-            "",
-            names_line(copy),
-        ])
+        files, settled = brought(start, upstream)
+        joined = message(copy, "instance: bring together changes made in two places")
         signed = text(git(copy, "config", "--type=bool", "--get", "commit.gpgSign", check=False)) == "true"
-        goal = text(git(top, "commit-tree", *(["-S"] if signed else []), "-p", start, "-p", upstream, "-m", message, files))
-        together = {key: [*renamed.get(key, []), *paths] for key, paths in settled.items()}
-        return goal, {"merged": True, **{key: paths for key, paths in together.items() if paths}}
+        goal = text(git(top, "commit-tree", *(["-S"] if signed else []), "-p", start, "-p", upstream, "-m", joined, files))
+        return goal, {"merged": True, **{key: paths for key, paths in settled.items() if paths}}
     finally:
-        take_away(top)
+        take_away(copy, top)
 
 
-def move_up(copy: Path, goal: str) -> bool:
+def of_this_folder(copy: Path, name: str) -> Path:
+    """A file of git's for this one working folder. A clone may have more than one, each with an index of its own."""
+    return copy / text(git(copy, "rev-parse", "--git-path", name))
+
+
+@contextlib.contextmanager
+def writing(copy: Path, commit: str, names):
+    """As long as git writes these files of a commit here, a note in its own folder says so. A run that is ended on the way
+    leaves it, for a later one: see take_back. So only one run at a time does this."""
+    note = of_this_folder(copy, WRITING)
+    try:
+        with open(note, "x", encoding="utf-8") as page:
+            json.dump([commit, *names], page)
+    except FileExistsError as error:
+        raise GitFailed("another run is writing what came just now, or was ended as it did. In ten minutes this goes on by "
+                        "itself") from error
+    yield
+    note.unlink(missing_ok=True)
+
+
+def begun(top: Path, name: str, version: Version | None) -> bool:
+    """Whether a page here holds what git was to write there, or no more than the beginning of that, as where a run was ended
+    in the middle of it, or the disk was full. The ends of its lines are as git writes them here."""
+    page = top / name
+    try:
+        return version is not None and not os.path.islink(page) and git(
+            top, "cat-file", "--filters", f"--path={name}", version[1], check=False).stdout.startswith(page.read_bytes())
+    except OSError:  # it is not there, or is no page, or cannot be read
+        return False
+
+
+def take_back(copy: Path) -> None:
+    """Take back what git has written, where it gave up on the way, or the run was ended in it. The note that is kept
+    meanwhile says what that was. A page that holds it, or the beginning of it, is as it was saved here again, and so is one
+    that is gone. One that holds anything else was written in since, and is left as it is."""
+    top, note = copy.parent, of_this_folder(copy, WRITING)
+    commit, *names = read_json(note.read_bytes(), [""])
+    if git(top, "cat-file", "-e", f"{commit}^{{tree}}", check=False).returncode == 0:
+        was, now = tree(top, "HEAD"), tree(top, commit)
+        for name in names:
+            if begun(top, name, now.get(name)):
+                (top / name).unlink()
+                with contextlib.suppress(OSError):  # a folder that came with it may be where a page was
+                    os.removedirs((top / name).parent)
+        put(top, {name: was.get(name) for name in names})
+        git(top, "checkout-index", "-q", "-z", "--stdin", check=False, given=as_lines(name for name in names if name in was))
+    note.unlink()
+
+
+def move_up(copy: Path, goal: str) -> list[str]:
     """Bring this place up to a commit that comes after the one it is at.
-    False, with nothing changed, where something here that is not committed
-    is in the way: a file or a folder git would write over, or a file taken
-    out of the folder, which would come back with nothing said."""
+    Returns what is in the way, with nothing changed, where something here
+    that is not committed is: a file or a folder git would write over, or a
+    file taken out of the instance, which would come back with nothing said."""
     top = copy.parent
-    comes = entries(git(top, "diff-tree", "-r", "--no-renames", "--diff-filter=d", "--name-only", "-z", "HEAD", goal))
-    if set(comes) & set(entries(git(top, "ls-files", "--deleted", "-z"))):
-        return False
-    # A setting of the person's own may have git put unsaved changes away and
-    # bring them back around a merge, which can leave its markers in a file.
-    moved = git(copy, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", goal, check=False, told=PLAINLY)
-    said = moved.stderr.decode(errors="replace").strip()
+    was, now = tree(top, "HEAD"), tree(top, goal)
+    differ = entries(git(top, "diff-tree", "-r", "--no-renames", "--name-only", "-z", "HEAD", goal, "--"))
+    comes = [name for name in differ if name in now]
+    held, gone = ({*map(spelled, entries(git(top, "ls-files", "-z", *more)))} for more in ((), ("--deleted",)))
+    # Git writes without a word over a file that a rule leaves out of it. One of theirs is in the way like any other.
+    # What they left out stays just as it is here, whatever comes for it, and is in nobody's way. So it does where it was
+    # taken off there. Only one that is as it was saved, and is there still, is as it is there.
+    as_saved = {*entries(git(top, "ls-files", "-z"))} - {*entries(git(top, "diff", "--name-only", "--no-renames", "-z"))}
+    here = [name for name in differ if not name.startswith(f"{HIDDEN}/") and os.path.lexists(top / name)
+            and not any((top / way).is_symlink() for way in ways_to(name)[:-1])]  # git answers for none where one is behind a link
+    left_out = {name[2:] for name in entries(git(top, "check-ignore", "--no-index", "-z", "--stdin", check=False,
+                                                 given=as_lines(f"./{name}" for name in here)))} - (as_saved & now.keys())
+    in_the_way = [name for name in comes if spelled(name) in gone and name.startswith(f"{HIDDEN}/") or name not in left_out
+                  and spelled(name) not in held and not AN_APPS.search(name) and os.path.lexists(top / name)
+                  # A folder that holds nothing but what git holds makes room by itself.
+                  and not (os.path.isdir(top / name) and not os.path.islink(top / name)
+                           and not entries(git(top, "--literal-pathspecs", "ls-files", "--others", "-z", "--", name)))]
+    # So is a page, or a link, that stays here and has the name of a folder that comes: git would throw it away for that.
+    in_the_way += [way for way in sorted({way for name in comes for way in ways_to(name)[:-1]})
+                   if (way in left_out or spelled(way) not in held)
+                   and (os.path.islink(top / way) or os.path.isfile(top / way))]
+    if in_the_way:
+        return in_the_way
+    if left_out:  # what comes for it is in git alone: where git's index has it already, git leaves the file as it is
+        put(top, {name: now.get(name) for name in left_out})
+    with writing(copy, goal, [name for name in differ if name not in left_out]):
+        # A setting of the person's own may have git put unsaved changes away and
+        # bring them back around a merge, which can leave its markers in a file.
+        moved = git(copy, "-c", "merge.autoStash=false", "merge", "--quiet", "--ff-only", goal, check=False, told=PLAINLY)
+        said = moved.stderr.decode(errors="replace").strip()
+        if moved.returncode and "index.lock" not in said and not IN_THE_WAY.search(said):
+            take_back(copy)  # git stopped part-way. Where another program has the lock, what is there is its work
     if moved.returncode == 0:
-        return True
+        for name in left_out & now.keys():  # but a note holds it too, or it would be gone once that one goes along again
+            page = top / name
+            if name.lower().endswith((".md", ".txt")) and page.is_file() and not page.is_symlink() and (whole := theirs_in_one(
+                    top, name, inside(top, now[name]), inside(top, was.get(name)), page.read_bytes())) is not None:
+                write_whole(page, whole)
+        return []
     if IN_THE_WAY.search(said):
-        return False
-    if moved.returncode == 1:
-        # Git stopped part-way through writing files. One that already holds
-        # what it was to hold is put back as it is committed here, and one that
-        # holds anything else is left as it is.
-        was, now = tree(top, "HEAD"), tree(top, goal)
-        differ = [path for path in {**was, **now} if was.get(path) != now.get(path)]
-        for path in differ:
-            if path in now and os.path.isfile(top / path) and not os.path.islink(top / path) \
-                    and text(git(top, "hash-object", "--", path, check=False)) == now[path][1]:
-                (top / path).unlink()
-        git(top, "checkout-index", "-q", "-z", "--stdin", check=False,
-            given=b"".join(os.fsencode(path) + b"\0" for path in differ if path in was))
+        return re.findall(r"(?m)^\t(.+)$", said) or comes
     raise GitFailed(f"git merge: {said}")
 
 
@@ -1216,7 +1541,23 @@ def left_under_way(copy: Path) -> None:
     staged, nothing to settle. That is what a run leaves when git could
     start a merge and could not go on, and the next ordinary commit would
     conclude it with this place's files alone. A merge that holds changes
-    is someone's work, and is left: its files are listed as not committed."""
+    is someone's work, and is left: its files are listed as not committed.
+    And take away what a run left that was ended on the way, each lock and
+    each folder that two places were brought together in: as long as one is
+    there, git may save nothing, or fetch nothing. Where it was ended as it
+    wrote what came, that is taken back first: half of a page is nothing that
+    somebody wrote."""
+    common = git_folder(copy)
+    for left in (of_this_folder(copy, "index.lock"), of_this_folder(copy, WRITING), *common.glob("*.lock"),
+                 *(common / "refs").rglob("*.lock"), *common.glob(f"{TOGETHER}*")):
+        if not left.exists() or time.time() - left.stat().st_mtime < 600:  # nothing that is at work now takes so long
+            continue
+        if left.is_dir():
+            take_away(copy, left)
+        elif left.name == WRITING:
+            take_back(copy)
+        else:
+            left.unlink()
     if git(copy, "rev-parse", "--verify", "--quiet", "MERGE_HEAD", check=False).returncode != 0:
         return
     if git(copy, "status", "--porcelain", "--untracked-files=no", check=False).stdout.strip():
@@ -1277,6 +1618,435 @@ def read_settings(copy: Path) -> dict:
         key, value = match.group(1), match.group(2).strip()
         found[key] = [part.strip() for part in value.split(",") if part.strip()] if key in SETTING_LISTS else value
     return found
+
+
+# What an app or a computer keeps for itself: by a name that begins with a dot, or with ~$ while a document is open, or by one
+# of a few that nobody gives to a thing of their own. Two small pages of git's are no such thing.
+AN_APPS = re.compile(r"(?i)(?:^|/)(?:\.(?!git(?:ignore|attributes)$)|~\$|(?:\$recycle\.bin|system volume information|__pycache__)"
+                     r"(?:/|$)|(?:(?:eh)?thumbs\.db|desktop\.ini|[^/]*\.pyc)$)")
+# What holds passwords or keys, by the name of a page or a folder, or by its kind. Nobody looks into one to find out.
+A_KEY = re.compile(r"pass[ _-]?(?:words?|codes?|phrases?)|passw[oö]rt|kennw[oö]rt|zugangsdaten|wachtwoord|l[oö]senord|passord|"
+                   r"adgangskode|mots? de passe|contrase[nñ]a|\bsenhas?\b|palavras?[ _-]passe|\bhas[lł][ao]\b|"
+                   r"\bhes(?:l[oaá]|i?el)\b|salasana|jelsz(?:[oó]|av)|\b[sşš]i\u0307?fr[ae]|\bparol(?:a\w*|ă|e|ele)\b|lozink|"
+                   r"zapork|парол|лозинк|\bшифр[аеу]\b|κωδικ|συνθηματικ|비밀 ?번호|암호(?!화)|패스워드|密码|密碼|パスワード|credentials|"
+                   r"\blogins?\b|(?:api|ssh|private|secret)[ _-]?keys?\b|(?:seed|recovery|backup)[ _-]?(?:phrase|codes?|keys?\b)|"
+                   r"(?:bitwarden|dashlane|keepass|lastpass|nordpass).*export|"
+                   r"^id_(?:rsa|dsa|ecdsa|ed25519)|\.(?:pem|p8|p12|pfx|ppk|jks|keystore|kdbx?|keychain(?:-db)?|1pux)\b")
+# And what is a diary by its name. Before anything of theirs goes, they are asked whether that stays.
+A_DIARY = re.compile(r"\bdiar(?:y|ies|i|ios?)\b|\bdiários?\b|\bjournal(?:s|ing)?\b(?! of\b)|tageb(?:u|ü|ue)ch|"
+                     r"dagb(?:oek|[oø][kg]|öck)|pami[eę]tnik|dziennik|\bden+[ií]k|\bnapl[oó]|p[aä]iv[aä]kirj|\bg[uü]nl[uü]k|"
+                     r"\bjurnal|dnevnik|дневник|щоденник|ημερολ[οό]γι|日[记記]|일기")
+TOO_BIG = 50_000_000  # GitHub warns from here on, and takes none of 100 MiB. And on a slow line one holds up all the rest
+AT_ONCE = 25_000_000  # the most of their things that one run saves: a run that an app ends on the way loses little
+OFTEN = 5_000_000  # from here on, what an app keeps changing goes along once a day, or its home would soon be too big to open
+NOT_ON_WINDOWS = re.compile(r"""(?i)[<>:"|?*\\\x00-\x1f]|[ .]$|^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)""")  # in a name, or as one
+PAGES = {*NEW_REPOSITORY, "AGENTS.md"}  # at the top of a repository, and no notes of theirs
+BESIDE = ("-z", "--", ".", f":(exclude,literal){HIDDEN}")  # for git, from the top: what is theirs, beside the instance
+ONLY_HERE = "centered-only-here.json"  # in git's own folder: what of theirs was named as staying only here
+ASKED = "centered-gone"  # and, from the question on what is gone until they have answered it, that it is open
+WRITING = "centered-writing.json"  # and, as long as git writes files of a commit here: that commit, and their names
+SAVED = "beside: what they changed in their own things"  # the first line of the commits that hold them
+# Git may be told to change how lines end, as it is on Windows.
+AS_IT_IS = b"# Every file here stays just as it is, the ends of its lines too.\n* -text\n/.centered/** !text\n"
+
+
+def spelled(name: str) -> str:
+    """A name as the disk of a Mac or of Windows reads it: capitals and small letters are one, and so are two ways to write é."""
+    return unicodedata.normalize("NFC", name).lower()
+
+
+def words_of(name: str) -> set[str]:
+    """The words of a name: its numbers, its ending and its capitals aside, and the mark of a copy that an editor keeps
+    beside a page. One with no word in it counts as it stands, and so does one such as "01-05 (here)"."""
+    called = re.sub(r"(?:\.(?:~\d+|bak|old|orig|save|sw[a-p]))?~?$|^#(?=.*#$)|#$", "", spelled(os.path.basename(name)))
+    if re.match(r"[\W\d_]*\(", called):
+        return {called}
+    return {*re.findall(r"[^\W\d_]+", re.sub(r"(?<=.)(?:\.\w+)+$", "", called))} or {called}
+
+
+def is_called(name: str, what: re.Pattern) -> bool:
+    """Whether a page or a folder is called so, by its name alone. A word in it ends at a number, and at a _, too."""
+    called = spelled(os.path.basename(name))
+    return bool(what.search(called) or what.search(re.sub(r"[\d_]+", " ", called)))
+
+
+def ways_to(name: str) -> list[str]:
+    """Each folder a file is in, from the top, and the file itself."""
+    return [name[:at] for at, letter in enumerate(f"{name}/") if letter == "/"]
+
+
+def as_lines(names) -> bytes:
+    """Names as git takes them, each as it is."""
+    return b"".join(os.fsencode(name) + b"\0" for name in names)
+
+
+def heard(copy: Path, *there: str) -> bool:
+    """Whether the person has heard that what is theirs is saved along. The day is in their list of skills, here or in what
+    comes from there, so that it holds on each of their computers."""
+    lists = [(copy / "manifest.json").read_bytes(),
+             *(git(copy, "show", f"{ref}:./manifest.json", check=False).stdout for ref in there)]
+    return any(manifest.get("saved_along") for manifest in (read_json(each, {}) for each in lists))
+
+
+def now_heard(copy: Path) -> None:
+    """Note that day, by itself. Only where something of theirs is there: with nothing there, nobody told them."""
+    if not heard(copy) and ({*beside(copy)[0]} - PAGES or True in named_in(copy.parent).values()):
+        manifest = read_json((copy / "manifest.json").read_bytes(), {})
+        manifest["saved_along"] = their_today(copy).isoformat()
+        write_whole(copy / "manifest.json", (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode())
+        git(copy, "commit", "--quiet", "--no-verify", "-m", message(copy, "instance: what is theirs is saved along"), "--",
+            "manifest.json")
+
+
+def write_whole(page: Path, held: bytes) -> None:
+    """Write a page so that a run that is ended on the way leaves it whole, as it was or as it is to be."""
+    new = page.with_name(f".{page.name}.new")
+    new.write_bytes(held)
+    if page.exists():
+        shutil.copymode(page, new)
+    os.replace(new, page)
+
+
+def list_at(top: Path, commit: str) -> bytes:
+    """What the list of what stays holds at a commit, the .gitignore at the top. Where it was thrown away or emptied, as on the
+    website it is kept at, what it held before that, on whichever line of the history, or all that is on it would go. Only if
+    this program ever wrote in it: one that they took out themselves before that stays away."""
+    def held(at: str) -> bytes:
+        return git(top, "show", f"{at}:.gitignore", check=False).stdout
+
+    log = ("log", "--full-history", "--format=%H", commit, "--", ".gitignore")
+    if (now := held(commit)) or not text(git(top, *log[:2], "-1", "--grep=^beside: ", *log[2:], check=False)):
+        return now
+    touched = text(git(top, *log, check=False)).split()
+    return next((was for each in touched for at in (each, f"{each}^") if (was := held(at))), b"")
+
+
+def what_stays(top: Path) -> Path:
+    """The page with that list. Where it is not here, or is empty, as a run that was ended may leave it, it is put back."""
+    page = top / ".gitignore"
+    if (not os.path.lexists(page) or page.is_file() and not page.is_symlink() and not page.stat().st_size) \
+            and (held := list_at(top, "HEAD")):
+        write_whole(page, held)
+    return page
+
+
+def says(rules: bytes) -> dict[bytes, bool]:
+    """Each line of a .gitignore, with whether it leaves something out. One that begins with ! does not. The last counts."""
+    return {line.lstrip(b"!"): line[:1] != b"!" for line in rules.replace(b"\r", b"").split(b"\n") if line.strip()}
+
+
+def named_in(top: Path) -> dict[str, bool]:
+    """What of theirs they named, each by its path, and whether it stays only here: the plain lines of the .gitignore at the
+    top, those that begin with / and hold no star."""
+    page, plain = top / ".gitignore", re.compile(rb"/((?:[^\\*?\[]|\\.)+?)/?[ \t]*")
+    return {re.sub(rb"\\(.)", rb"\1", found[1]).decode("utf-8", "surrogateescape"): stays for line, stays in says(
+        page.read_bytes() if page.is_file() else b"").items() if (found := plain.fullmatch(line))}
+
+
+def noted(copy: Path) -> list[str]:
+    """What of theirs was named before as staying only here, and what they left out themselves and was here then."""
+    page = git_folder(copy) / ONLY_HERE
+    return read_json(page.read_bytes() if page.is_file() else None, [])
+
+
+def note_here(copy: Path, named: list[str]) -> None:
+    """Note both, once what a run named is printed: a run that an app ended before has named nothing."""
+    before = noted(copy)
+    left = [name for name, stays in named_in(copy.parent).items() if stays and os.path.lexists(copy.parent / name)]
+    fresh = [name for name in dict.fromkeys([*(name[len("../"):] for name in named), *left]) if name not in before]
+    if fresh:
+        (git_folder(copy) / ONLY_HERE).write_text(json.dumps([*before, *fresh]), encoding="utf-8")
+
+
+def said_of(copy: Path, name: str, stays: bool) -> dict:
+    """What they said of something of theirs: that it stays only here, or goes along all the same. That is one line more at
+    the end of the .gitignore at the top, as git needs it. What is to stay and is not here may be on another computer of
+    theirs, where that line counts as well. Returns what there is to say of it."""
+    top, page, said = copy.parent, what_stays(copy.parent), collections.defaultdict(list)
+    if page.is_symlink():
+        raise GitFailed("the .gitignore at the top is a link, which git does not go by: nothing was changed")
+    name = name.replace(os.sep, "/").removeprefix("../").strip("/")
+    found = {way for each in entries(git(top, "ls-files", "--cached", "--others", *BESIDE)) for way in ways_to(each)
+             if spelled(way).strip() == spelled(name).strip()}
+    named = re.match(r"[^.\s]", name)
+    if not found and named and (top / name).is_dir():
+        found = {name}  # a folder with nothing in it yet
+    for way in sorted(found) or [name] * bool(stays and named):
+        line = re.sub(rb"[\\*?\[]", rb"\\\g<0>", os.fsencode(way)).replace(b"\n", b"?")
+        line = b"/" + re.sub(rb" +$", lambda ends: rb"\ " * len(ends[0]), line)
+        held = page.read_bytes() if page.is_file() else b""
+        write_whole(page, held + (b"" if held[-1:] in (b"", b"\n") else b"\n") + (b"" if stays else b"!") + line + b"\n")
+        left_out = git(top, "check-ignore", "-q", "--no-index", "--", f"./{way}", check=False).returncode
+        if left_out != (0 if stays else 1):
+            raise GitFailed(f"another rule of theirs in a .gitignore says otherwise of {way}: nothing was saved")
+        said["stays" if stays or way in beside(copy)[2] else "goes_along"].append(  # a film or a link stays all the same
+            f"../{way}" + "/" * (top / way).is_dir())
+    return said if found else {"not_there": [name]}
+
+
+def save_list(copy: Path) -> None:
+    """Save the page that says what is to stay, by itself and at once. So it counts on all their computers before they were
+    asked about the rest, and nothing that becomes of it here takes back what they said."""
+    top = copy.parent
+    git(top, "update-index", "--add", "--", ".gitignore", check=False)
+    git(top, "commit", "--quiet", "--no-verify", "-m", message(copy, "beside: what is to stay only where it is"), "--",
+        ".gitignore", check=False)
+
+
+def hear(copy: Path, there: list[str]) -> None:
+    """Take up what another place put on that list since the two last met, before anything of theirs is saved here or brought
+    in. But not that something goes along of which it was said here meanwhile that it stays."""
+    top, page = copy.parent, what_stays(copy.parent)
+    for ref in there if not page.is_symlink() else ():
+        was, now = (list_at(top, at) for at in (text(git(top, "merge-base", "HEAD", ref, check=False)), ref))
+        here = page.read_bytes() if page.is_file() else b""
+        before, mine, new = says(was), says(here), b""
+        for line, out in says(now).items():
+            if before.get(line) != out != mine.get(line) and (
+                    out or here.split(b"\n").count(line) <= was.split(b"\n").count(line)):
+                new += (b"" if out else b"!") + line + b"\n"
+        if new:
+            write_whole(page, here + (b"" if here[-1:] in (b"", b"\n") else b"\n") + new)
+            save_list(copy)
+
+
+def unstaged(copy: Path) -> bool:
+    """Have git's index hold what is theirs as it was saved, so that what somebody staged is looked at like any other change:
+    an editor may have, or whoever once began git here and never finished. So nothing goes that was to stay, or to wait.
+    False where another program has git busy."""
+    return not any(beside(copy)[:2]) or not git(
+        copy.parent, "reset", "--quiet", "HEAD", *BESIDE[1:], check=False).returncode
+
+
+def put_back(copy: Path) -> dict:
+    """Put back what of theirs is gone from here, and what a page held that is empty now, as it was last saved. Nothing else
+    is written over."""
+    top = copy.parent
+    unstaged(copy)
+    gone, empty = entries(git(top, "ls-files", "--deleted", *BESIDE)), emptied(copy, beside(copy)[0])
+    not_gone = never_here(copy, gone)
+    gone = [name for name in gone if name not in not_gone]
+    with writing(copy, text(git(top, "rev-parse", "HEAD")), [*gone, *empty]):
+        for names in (gone, *([name] for name in gone)):  # all of them, and then one by one, where one held up the rest
+            names = [name for name in names if not os.path.lexists(top / name)]
+            if names:
+                git(top, "checkout-index", "-q", "-z", "--stdin", check=False, given=as_lines(names))
+        git(top, "checkout-index", "-q", "-f", "-z", "--stdin", check=False, given=as_lines(empty))
+        saved = tree(top, "HEAD")
+        for name in {*gone, *empty} & {*entries(git(top, "diff", "--name-only", "--diff-filter=M", "--no-renames", *BESIDE))}:
+            if begun(top, name, saved.get(name)):  # the disk had no room for all of it, and half of it is none of it
+                (top / name).unlink()
+    left = [name for name in [*gone, *empty] if not os.path.lexists(top / name)]
+    only = [name for name in noted(copy) if gone and not os.path.lexists(top / name)]  # it had stayed only here, and is nowhere
+    return {"put_back": len(gone) + len(empty) - len(left),
+            **({"not_put_back": [shown(copy, name) for name in dict.fromkeys([*left, *only])][:20]} if left or only else {})}
+
+
+def emptied(copy: Path, goes: dict[str, int]) -> list[str]:
+    """Which of these pages held something when they were last saved, and hold nothing now."""
+    held = {*entries(git(copy.parent, "ls-files", *BESIDE))}
+    return [name for name, size in goes.items() if not size and name in held]
+
+
+def never_here(copy: Path, names: list[str]) -> set[str]:
+    """Which of these cannot be here, since this computer does not take their name or that of a folder on the way, such as one
+    with a question mark on Windows. They are missing here, and nobody threw them away. Each name is tried in git's own
+    folder. Where that cannot be told, as on a full disk, it counts as one that is not taken."""
+    def taken(part: str, folder: str) -> bool:
+        if os.name == "nt" and NOT_ON_WINDOWS.search(part):  # never tried there: some of these are no files at all
+            return False
+        try:
+            open(os.path.join(folder, part), "xb").close()
+            held = [spelled(name) for name in os.listdir(folder)] == [spelled(part)]
+            os.unlink(os.path.join(folder, part))
+            return held
+        except (OSError, ValueError):
+            return False
+
+    if not names:
+        return set()
+    try:
+        folder = tempfile.mkdtemp(prefix=TOGETHER, dir=git_folder(copy))
+    except OSError:
+        return {*names}
+    refused = {part for part in {part for name in names for part in name.split("/")} if not taken(part, folder)}
+    shutil.rmtree(folder, ignore_errors=True)
+    return {name for name in names if not refused.isdisjoint(name.split("/"))
+            or os.name == "nt" and len(str(copy.parent / name)) > 259}
+
+
+def beside(copy: Path) -> tuple[dict[str, int], list[str], list[str]]:
+    """What the person changed beside the instance and is not saved yet: what goes along, each with its size, in the order
+    it goes; what is gone from here; and what stays only here: what is too big or cannot be read, a link, a repository of its
+    own, what its name holds back, unless they said that it goes, and a second name there is no room for on some disks. A
+    name holds back a new thing that has passwords or keys in it, or all the words of something they left out. What they
+    left out themselves is in none, nor what an app keeps for itself, unless git holds it already. And nothing is while
+    somebody's merge is under way here."""
+    top, goes, gone, stays = copy.parent, [], [], {}
+    if git(top, "rev-parse", "--verify", "--quiet", "MERGE_HEAD", check=False).returncode == 0:
+        return {}, [], []
+    named = named_in(top)
+    left_out = {*entries(git(top, "ls-files", "--cached", "--ignored", "--exclude-standard", *BESIDE))}  # since it was saved
+    theirs = [words_of(name) for name, stay in named.items() if stay]
+
+    def held_back(name: str) -> bool:
+        return is_called(name, A_KEY) or any(words <= words_of(name) for words in theirs)
+
+    names = entries(git(top, "ls-files", *BESIDE))
+    held, saved_as = collections.Counter(map(spelled, names)), {spelled(name): name for name in names}
+    one_for_two = text(git(top, "config", "--get", "core.ignorecase", check=False)) == "true"
+    listed = git(top, "status", "--porcelain", "--no-renames", "--untracked-files=all", "--ignore-submodules=dirty", *BESIDE,
+                 told=PLAINLY)
+    shut = re.findall(r"could not open directory '(.+)/'", listed.stderr.decode(errors="replace"))
+    stays.update({name: True for name in shut if not AN_APPS.search(name)})
+    for entry in entries(listed):
+        how, new, name, path = entry[:2], entry[0] == "?" or "A" in entry[:2], entry[3:].rstrip("/"), top / entry[3:]
+        if "U" in how or how in ("AA", "DD"):
+            return {}, [], []
+        if "A" in how and held[spelled(name)]:  # staged, or an editor has told git of it, and saved by nobody yet
+            held[spelled(name)] -= 1
+        if name in left_out:
+            continue
+        if how[1] == "D" or not os.path.lexists(path):  # by git's word: a link in place of its folder leads to it still
+            if how != "??" and not os.path.lexists(path.with_name(f".{path.name}.icloud")):  # which comes back
+                gone.append(name)
+                held[spelled(name)] -= 1
+            continue
+        if new and AN_APPS.search(name) or how[0] == "D":  # or it was just taken out of git, and stays here
+            continue
+        if within := next((way for way in ways_to(name) if new and os.path.lexists(top / way / ".git")), None):
+            if not git(top / within, "remote", check=False).stdout.strip():  # a repository of its own: or it has a home already
+                stays[within] = True
+            continue
+        twin = held[spelled(name)] and saved_as.get(spelled(name))
+        if how == "??" and twin and (twin == name or (top / twin).exists() and (top / twin).samefile(path)):
+            continue  # a Mac has one note under both ways to write é, and another run may have just saved this one
+        try:
+            with open(path, "rb") as page:
+                size = os.fstat(page.fileno()).st_size
+        except OSError:
+            if not os.path.lexists(path):  # an app, or another run, has taken it away again just now
+                continue
+            size = 0 if path.is_symlink() or path.is_dir() else TOO_BIG
+        ways = ways_to(name)
+        key = next((way for way in ways if new and held_back(way)), None)
+        if key and not any(named.get(way) is False for way in ways):
+            stays[key] = True
+        elif size >= TOO_BIG or one_for_two and held[spelled(name)] > 1 \
+                or new and (held[spelled(name)] or path.is_symlink()):
+            stays[name] = True
+        else:
+            goes.append((new, size, name))
+            held[spelled(name)] += new
+    not_gone = never_here(copy, gone)
+    return {name: size for _, size, name in sorted(goes)}, [name for name in gone if name not in not_gone], [*stays]
+
+
+def diaries(names) -> list[str]:
+    """Which of these things of theirs are a diary by their name, each by the page, or the first folder on the way to it, that
+    is called so. One that would stay with another, for its words, is not named beside that one."""
+    called = {way for name in names for way in ways_to(name) if is_called(way, A_DIARY)}
+    found: list[str] = []
+    for way in sorted(called, key=lambda way: (len(words_of(way)), way)):
+        if not any(words_of(each) <= words_of(way) for each in found) and called.isdisjoint(ways_to(way)[:-1]):
+            found.append(way)
+    return found
+
+
+def only_here(copy: Path) -> list[str]:
+    """All of theirs that is only here: what stays, and what a rule of their own leaves out that is no app's."""
+    listed = entries(git(copy.parent, "status", "--porcelain", "--ignored", "--untracked-files=normal", *BESIDE, check=False))
+    left = [entry[3:].rstrip("/") for entry in listed if entry.startswith("!!")]
+    return [*dict.fromkeys([*beside(copy)[2], *(name for name in left if not AN_APPS.search(name))])]
+
+
+def new_beside(copy: Path) -> set[str]:
+    """What of theirs goes along and was never saved, without the pages that are no notes."""
+    return {*beside(copy)[0]} - {*entries(git(copy, "ls-tree", "-r", "--full-tree", "--name-only", "-z", "HEAD"))} - PAGES
+
+
+def not_there_yet(copy: Path) -> bool:
+    """Whether something of theirs is saved here and did not get to where the instance is kept."""
+    return SAVED in text(git(copy, "log", "--format=%s", "HEAD", "--not", "--remotes", "--"))
+
+
+def save_beside(copy: Path, there: list[str] | None, let_go: bool = False) -> dict:
+    """Save all of that as it is, in a commit of its own, and say what was not. Nothing of it before they have heard that it
+    is saved along, but for the page that says what is to stay. And not while something of the instance's is half saved.
+    What is gone waits where that is more than a fifth of it at once, until they have answered. there are the branches where
+    the instance is kept that hold what this place does not, or None where nothing was fetched: then nothing is saved, and
+    it is only said what stays."""
+    top, said, page, told = copy.parent, {}, copy.parent / ".gitignore", heard(copy, *(there or []))
+
+    def index(how: str, names) -> None:
+        """Have git take these in as they are here, or leave them out. By their names alone: git add gives up on all of
+        them for one that is behind a link, and an older git takes no list of them."""
+        if names:
+            git(top, "update-index", "--add", "--replace", how, "-z", "--stdin", check=False, given=as_lines(names))
+
+    busy = told and there is not None and not unstaged(copy)
+    goes, gone, stays = beside(copy)
+    if of_this_folder(copy, WRITING).exists():  # another run is at it just now, or was ended as it was: see take_back
+        return {}
+    if not told:
+        if there is not None and page.name in goes and named_in(top):
+            save_list(copy)
+        first = {name for name in {*goes} - PAGES if not AN_APPS.search(name)}
+        said = {"tell_first": sorted({ways_to(name)[0] for name in first})[:20], "diary": diaries(first)}
+        return {key: [f"../{name}" for name in names] for key, names in said.items() if names}
+    before = noted(copy)
+    fresh = [shown(copy, name) for name in stays if name not in before]
+    only = {"only_here": fresh} if fresh else {}
+    if there is None:
+        return only
+    were = {*entries(git(top, "ls-files", *BESIDE))}
+    had = {name for name in were if name not in PAGES and not AN_APPS.search(name)}
+    comes = {name for ref in there for name in entries(git(
+        top, "diff", "--name-only", "--no-renames", "-z", f"HEAD...{ref}", "--", check=False))}
+    goes = {name: size for name, size in goes.items() if size < OFTEN or name not in were or name in comes or not git(
+        top, "--literal-pathspecs", "log", "-1", "--since=1.day", "--format=%H", "HEAD", "--", name, check=False).stdout}
+    empty, asked, saved = emptied(copy, goes), git_folder(copy) / ASKED, tree(top, "HEAD")
+    # What is saved under another name by now, just as it was, is not lost. As many as came in new may be the others, and
+    # once they were asked, only those of the same name. What they said is to stay here never counts.
+    waits, names = {*gone}, {os.path.basename(name) for name in gone}
+    there_still = {version for name, version in saved.items() if name not in waits}
+    lost = sum(not AN_APPS.search(name) and saved.get(name) not in there_still for name in gone) + len(empty)
+    # Where this computer cannot hold one of them by its name, git may have given up before it wrote the others: none goes unasked.
+    gave_up = bool(gone) and bool(never_here(copy, entries(git(top, "ls-files", "--deleted", *BESIDE))))
+    missing = lost - (not gave_up and sum(not asked.exists() or os.path.basename(name) in names for name in goes.keys() - were))
+    if let_go or missing <= 0:
+        asked.unlink(missing_ok=True)
+    elif asked.exists() or gave_up or missing > 10 and 5 * missing > len(had - {*entries(git(
+            top, "ls-files", "--cached", "--ignored", "--exclude-standard", *BESIDE))}):
+        if of_this_folder(copy, "index.lock").exists() or gone and waits.isdisjoint(beside(copy)[1]):
+            return only  # another run is moving them just now, and the next one sees what is so
+        asked.touch()
+        said["gone"], gone = lost, []
+        no_room = {*empty, *folders_of(waits)}  # nothing takes its place meanwhile
+        goes = {name: size for name, size in goes.items() if name not in no_room and waits.isdisjoint(ways_to(name))}
+    # A large new one that was written in just now may still be on its way into the folder.
+    late = {name for name, size in goes.items() if size >= OFTEN and name not in were and os.path.lexists(top / name)
+            and abs(time.time() - os.path.getmtime(top / name)) < 120}
+    goes = {name: size for name, size in goes.items() if name not in late}
+    now = [name for name, so_far in zip(goes, itertools.accumulate(goes.values())) if so_far <= AT_ONCE] or [*goes][:1]
+    wait = len(goes) - len(now)
+    if wait and not_there_yet(copy):
+        now, wait = [], len(goes)  # the round before this one is not there yet, and goes first
+    gone = [] if wait and not let_go else gone  # last, so that what was put elsewhere is never missing from any place
+    if now or gone:
+        if not had and not os.path.lexists(top / ".gitattributes") and not git(  # the first time anything of theirs is saved
+                top, "log", "-1", "--format=%H", "HEAD", "--", ".gitattributes").stdout:
+            write_whole(top / ".gitattributes", AS_IT_IS)
+            now.append(".gitattributes")
+        index("--remove", now)
+        index("--force-remove", gone)
+        staged = entries(git(top, "diff", "--cached", "--name-only", "--no-renames", "-z", check=False))
+        if busy or not staged or any(name.startswith(f"{HIDDEN}/") for name in staged) or git(
+                top, "commit", "--quiet", "--no-verify", "-m", message(copy, SAVED), check=False).returncode != 0:
+            said["uncommitted"] = [shown(copy, name) for name in sorted({*staged, *now, *gone})[:20]]
+    if (wait or late) and "uncommitted" not in said:
+        said["still_to_go"] = wait + len(late)
+    return {**said, **only}
 
 
 HOOK = """#!/bin/sh
@@ -1383,6 +2153,15 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("action", choices=["pull", "push"])
+    parser.add_argument("--told", action="store_true",
+                        help="the person has said which of their own things beside the instance should stay, and the rest is "
+                             "saved along from now on")
+    parser.add_argument("--stays", metavar="NAME", action="append", default=[],
+                        help="they said that this thing of theirs stays only on the computer it is on: its path from the top")
+    parser.add_argument("--goes", metavar="NAME", action="append", default=[],
+                        help="they said that this one goes along, though its name held it back")
+    parser.add_argument("--put-back", action="store_true", help="put back what of theirs is gone from this folder")
+    parser.add_argument("--let-go", action="store_true", help="what is gone from this folder may go in their other places too")
     parser.add_argument("--copy", type=Path, default=Path.cwd(), help="a folder inside the instance")
     args = parser.parse_args()
 
@@ -1408,17 +2187,38 @@ def main() -> int:
     keep_home(copy)
     # The person may have changed their settings page by hand since the last conversation.
     edited: dict = {}
+
+    def say(**more) -> int:
+        """Print what came of the run, and only then note what of theirs it named. Whether some of what is to stay was saved
+        before is asked last: another run may have been saving it just as they said so."""
+        found = {**result, **more, **edited}
+        sent = [name for name in found.get("stays", []) if args.stays and git(
+            copy.parent, "--literal-pathspecs", "log", "-1", "--format=%H", "--all", "--", name[len("../"):], check=False).stdout]
+        found.update({"sent_before": sent} if sent else {})
+        try:
+            print(json.dumps(found, indent=2, ensure_ascii=False), flush=True)
+        except UnicodeEncodeError:
+            print(json.dumps(found, indent=2), flush=True)  # a file name that is not UTF-8
+        note_here(copy, found.get("only_here", []))
+        return 0
+
     if args.action == "pull" and subprocess.run(["git", "status", "--porcelain", "--", "settings.md"], cwd=copy,
                                                 capture_output=True, text=True).stdout.strip():
         edited = {"settings_edited": True}
     try:
+        for name, stays in [*((name, True) for name in args.stays), *((name, False) for name in args.goes)]:
+            for key, paths in said_of(copy, name, stays).items():
+                result[key] = [*result.get(key, []), *paths]
+        if args.stays or args.goes:
+            save_list(copy)
+        if args.put_back:
+            left_under_way(copy)  # a run that did this before may have been ended in it
+            result.update(put_back(copy))
         remote, leads = kept_at(copy)
         if remote is None:
-            print(json.dumps({"remote": False, **edited}, indent=2))
-            return 0
+            return say(remote=False)
         if to_look_at(copy, leads):
-            print(json.dumps({"look_again": True, **edited}, indent=2))
-            return 0
+            return say(look_again=True)
 
         # The branch by its whole name: git's short one is "heads/NAME" beside
         # a tag called NAME. A place may be on no branch at all, where an app
@@ -1430,6 +2230,8 @@ def main() -> int:
             result["branch"] = branch
         give_identity(copy, name_for_git(copy), follow=False)
         left_under_way(copy)
+        if args.told and "not_there" not in result:
+            now_heard(copy)
         today = their_today(copy).isoformat()
 
         def tracked(name: str) -> str:
@@ -1480,8 +2282,8 @@ def main() -> int:
             """Send what is here to one of the remote's branches, and note where
             that branch now is, which git does only in a clone made to follow it."""
             head = text(git(copy, "rev-parse", "HEAD"))
-            sent = git(copy, "push", "--quiet", "--set-upstream", remote, f"HEAD:refs/heads/{name}",
-                       check=False, timeout=60, told=PLAINLY)
+            sent = git(copy, "push", "--quiet", "--set-upstream", remote, f"HEAD:refs/heads/{name}", check=False, told=PLAINLY,
+                       timeout=600 if not_there_yet(copy) else 60)  # what is theirs may be large: only that gets more time
             if sent.returncode != 0:
                 reason[:] = [why_not(sent)]
                 return False
@@ -1528,13 +2330,15 @@ def main() -> int:
             before = text(git(copy, "rev-parse", "HEAD"))
             goal, together = ref, {}
             if count(f"{ref}..HEAD"):
-                unsaved = changed_here(untracked=False)
+                # What is theirs, beside the instance, holds nothing up, unless what comes is for that very file.
+                unsaved = [name for name in changed_here(untracked=False) if not name.startswith("../")]
                 if unsaved:
                     result["uncommitted"] = unsaved
                     return False
                 goal, together = bring_together(copy, ref, today, keep_here, remote)
-            if not move_up(copy, goal):
-                result["uncommitted"] = changed_here(untracked=True)
+            if in_the_way := [shown(copy, name) for name in move_up(copy, goal)]:
+                mine = [name for name in changed_here(untracked=True) if not name.startswith("../")]
+                result["uncommitted"] = [*dict.fromkeys([*mine, *in_the_way])]
                 return False
             for key, value in together.items():
                 result[key] = value if key == "merged" else [*result.get(key, []), *value]
@@ -1601,22 +2405,24 @@ def main() -> int:
             if removed:
                 result["tidied"] = removed
 
-        def take_in_others(main: str) -> bool:
-            """Bring in what another place could only send to a branch of its
-            own: each of the remote's other branches that holds something
-            this place does not have, and began from this instance's setup, the
-            commit that first added manifest.json. Where both changed the
-            same lines, what is here stands. A clone that holds only the
-            latest of the history takes a branch that parted before then for
-            another history, and leaves it for a place that holds it all.
-            False when files not committed here stood in the way."""
+        def holds_more(*but: str) -> list[str]:
+            """The remote's branches that hold something this place does not
+            have, and began from this instance's setup, the commit that first
+            added manifest.json: any other is another history, and not a
+            place of this instance. A clone that holds only the latest of the
+            history takes a branch that parted before then for one of those,
+            and leaves it for a place that holds it all."""
             listed = text(git(copy, "for-each-ref", "--sort=-committerdate", "--format=%(refname)",
                               "--no-merged=HEAD", tracked("").rstrip("/"))).splitlines()
-            listed = [ref for ref in listed if ref not in (tracked("HEAD"), tracked(branch), tracked(main))]
+            listed = [ref for ref in listed if ref not in (tracked("HEAD"), *but)]
             began = setup_commits() if listed else []
-            for ref in listed:
-                if not began_here(ref, began):
-                    continue  # another history: not a place of this instance
+            return [ref for ref in listed if began_here(ref, began)]
+
+        def take_in_others(main: str) -> bool:
+            """Bring in what another place could only send to a branch of its
+            own. Where both changed the same lines, what is here stands. False
+            when files not committed here stood in the way."""
+            for ref in holds_more(tracked(branch), tracked(main)):
                 if not count(f"HEAD..{ref}"):
                     continue  # a branch brought in before this one already held it
                 if not take_in(ref, keep_here=True):
@@ -1646,38 +2452,50 @@ def main() -> int:
         # Whether the remote would not take what is here on its main branch, as it stands.
         refused = False
         # In a clone with no note yet, what the place holds is looked at before anything is sent.
-        noted = looked_at(copy) is not None
-        main = known_main() if args.action == "push" and noted else None
+        looked = looked_at(copy) is not None
+        # What is theirs is saved only once what other places said of it is fetched, and with nothing of it nothing waits.
+        theirs = args.stays or args.goes or heard(copy) and (any(beside(copy)[:2]) or not_there_yet(copy))
+        main = known_main() if args.action == "push" and looked and not theirs else None
         if main and apart(main):
             if send(main):
-                print(json.dumps({**result, **({"other_branch": main} if main != branch else {}), "pushed": True},
-                                 indent=2))
-                return 0
+                return say(**save_beside(copy, None), **({"other_branch": main} if main != branch else {}), pushed=True)
             refused = True
 
         main = None
         for attempt in range(2):
-            fetched = git(copy, "fetch", "--quiet", "--prune", remote, f"+refs/heads/*:{tracked('*')}",
-                          check=False, timeout=60, told=PLAINLY)
+            for most in (45, 600):  # as long as ever, and longer only where what comes is much, and the place answers at once
+                fetched = git(copy, "fetch", "--quiet", "--prune", remote, f"+refs/heads/*:{tracked('*')}",
+                              check=False, timeout=most, told=PLAINLY)
+                if fetched.returncode != 124 or git(copy, "ls-remote", "--heads", remote, check=False,
+                                                    timeout=15).returncode != 0:
+                    break
             if fetched.returncode != 0:
                 result["reached"] = False
                 reason[:] = [why_not(fetched)]
                 break
-            if not noted:
+            if not looked:
                 if not holds_it():
-                    print(json.dumps({"look_again": True, **edited}, indent=2))
-                    return 0
+                    result.pop("branch", None)
+                    return say(look_again=True)
                 note_looked_at(copy, leads)
-                noted = True
+                looked = True
             main = find_main()
             if main != branch:
                 result["other_branch"] = main
+            there = holds_more() if not attempt else []
+            if not attempt and heard(copy, *there):
+                hear(copy, there)
+            if not attempt and "not_there" not in result:  # what is to stay is found first, or it would go with the rest
+                result.update(save_beside(copy, there, args.let_go))
+                if args.put_back:
+                    result.pop("gone", None)  # they have just answered, and what could not be put back is named
             before = result.get("pulled", 0)
             if not ((not branch or take_in(tracked(branch))) and take_in(tracked(main)) and take_in_others(main)):
                 main = None
                 break
             if not apart(main):
                 refused = False
+                result.pop("pushed", None)  # another run has sent it meanwhile, and nobody said no
                 break
             if refused and main != branch and result.get("pulled", 0) == before:
                 break  # refused as it stands, and nothing has come in since: this place may not send there
@@ -1724,12 +2542,7 @@ def main() -> int:
     except GitFailed as error:
         print(error, file=sys.stderr)
         return 2
-
-    try:
-        print(json.dumps({**result, **edited}, indent=2, ensure_ascii=False))
-    except UnicodeEncodeError:
-        print(json.dumps({**result, **edited}, indent=2))  # a file name that is not UTF-8
-    return 0
+    return say()
 
 
 if __name__ == "__main__":

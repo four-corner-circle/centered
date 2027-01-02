@@ -16,18 +16,24 @@ by yourself" ends it, in each app that runs one.
    folder named `.centered` in the place they are kept. What you wrote
    is in the folder `Writing` beside it, unless you chose another place.
    Copy both to wherever you like. On GitHub, **Code** and then
-   **Download ZIP** gives you everything at once. You may not see
-   `.centered` right away: many computers hide a folder whose name
-   begins with a dot.
+   **Download ZIP** gives you everything that is there; what stayed only
+   on a computer is still in its folder. You may not see `.centered`
+   right away: many computers hide a folder whose name begins with a dot.
 2. **Switch off what runs by itself.** Say "stop checking by yourself"
    in each app that runs a daily checkup, or remove it there. A reminder
    you asked for stays in your app until you remove it.
 3. **Remove the plugin** wherever you added it: in your account, and in
    each app that keeps plugins of its own.
-4. **Delete what 4C² Centered kept.** Delete the repository on GitHub,
-   under its **Settings**, and its folder in each place you used it
-   from. The history goes with it. GitHub can bring a deleted repository
-   back for some time, if you change your mind.
+4. **Delete what 4C² Centered kept,** which is in the folder you began
+   your conversations in, in each place you used it from. **If your own
+   notes are in that folder, delete only `.centered` and `AGENTS.md` in
+   it. The rest is yours, just as you have it,** and so is an `AGENTS.md`
+   that you wrote yourself. A `README.md` that only welcomes you can go
+   too. The history, with your records in it, is in one more hidden folder
+   there, `.git`, which can go as well. If nothing of yours is in the
+   folder, delete all of it. Then delete the repository on GitHub, under
+   its **Settings**. GitHub can bring a deleted repository back for some
+   time, if you change your mind.
 
 **To keep the repository for other things,** delete its `.centered`
 folder in place of step 4, and then the `AGENTS.md` that 4C² Centered

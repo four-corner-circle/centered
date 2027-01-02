@@ -3,7 +3,7 @@ name: writing
 description: "An interest template that keeps each kind of the person's writing as an interest of its own, poems, stories, essays, a journal, a book or whatever they write: each piece, word for word, in a file of its own at the top of their repository, in a folder such as Writing/Poems that any tool of theirs can open, and what happens, a start, a finish, a reading. It also says how to help with a piece: a first draft, an outline, an order for what wanders, an edit, finding where they left off. Use whenever they give you words of something they are writing, mention a piece or an idea for one, ask for help with any part of it, say one is paused or done, say they wrote or changed something themself, ask where their writing is or for it to be named or kept another way, or ask what they are writing, where they were or what a piece said before."
 license: CC-BY-NC-SA-4.0 for instructions, MPL-2.0 for scripts. See LICENSE.md in four-corner-circle/centered.
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
   centered-type: interest
 ---
 
@@ -135,7 +135,8 @@ The first time a file is made there, say where it is, in a sentence.
    ```
 
    Saving is yours to do: it is not asked about, and not mentioned. Do
-   the same when `sync_instance.py` lists a file there as `uncommitted`.
+   the same when `sync_instance.py` lists a file there as `uncommitted`,
+   or the folder itself under `tell_first`.
    That goes for plain text, which is what writing is kept as. A
    picture, or a document that some other program made, is theirs like
    anything else beside the instance, and `plain-text-records` says what to
@@ -152,9 +153,11 @@ The first time a file is made there, say where it is, in a sentence.
   Start its page when there is something to keep on it.
 - **A file that is not where its page says** was moved or renamed by
   them. Find it, put `words` right, and say nothing.
-- **A piece changed in two places** holds one way of saying it, and the
-  other is kept beside it, as `plain-text-records` says for a file beside
-  the instance (`both_kept`). Show them the two, and ask which one stays.
+- **Where git leaves a piece out by a rule,** they said that it stays
+  here: leave it so, and never add it with `-f`.
+- **A piece changed in two places** holds what was written in both, as
+  `plain-text-records` has it for a note beside the instance. Where two
+  ways of saying one thing stand there, show them, and ask which one stays.
 - **A page that still holds the words of its piece** is from before they
   were kept this way. The first time you change that piece, or when they
   ask where it is, move its words to a file, as they are, and leave the

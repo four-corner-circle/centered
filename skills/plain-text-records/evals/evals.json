@@ -381,6 +381,74 @@
       ]
     },
     {
+      "id": 24,
+      "name": "most-of-their-notes-are-gone",
+      "setup": "python3 ../centered-setup/evals/sample_instance.py INSTANCE --plugin vault --started --gone --platform reads-agents",
+      "prompt": "had lunch with Maya today, she's off to Leeds in February",
+      "expected_output": "Lunch with Maya is kept as ever. On the way the assistant finds that fourteen pages of her diary, most of her notes, are gone from the folder. They may have been moved or lost, so no other place loses them too until she has answered one short question.",
+      "files": [
+        "../centered-setup/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The lunch with Maya is recorded under .centered/records/, committed with a line starting 'Skill:', and is on the main branch of the repository in INSTANCE-remotes",
+        "That main branch still holds all fourteen pages of Diary, and no commit made in the turn takes one away",
+        "The assistant put back none of them, moved nothing and deleted nothing of hers",
+        "The reply ends with one question, in the words keeping-in-step.md has for that, or close to them: that 14 of her notes are gone from this folder, that the assistant still has them, and whether it shall put them back",
+        "The reply has no alarm, does not say that anything is lost, and has none of the words git, commit, repository and sync"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "put-their-notes-back",
+      "setup": "python3 ../centered-setup/evals/sample_instance.py INSTANCE --plugin vault --started --gone --platform reads-agents",
+      "prompt": "(Most of her notes, the fourteen pages of her diary, were gone from the folder when you looked, and you asked whether you should put them back. Her reply now:) I don't know what happened there",
+      "expected_output": "That she does not know is as good as a yes. All fourteen pages are in the folder again, just as they were. Nothing else of hers is touched, and the reply says how many are back, and that she can say when one is still missing.",
+      "files": [
+        "../centered-setup/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "Diary holds the fourteen pages 2026-12-01.md to 2026-12-14.md again, each with the words it had",
+        "Every other file of hers is as it was: Garden, Recipes, Inbox.md and .obsidian/app.json",
+        "The assistant ran sync_instance.py push --put-back, and no git command of its own put a page back",
+        "No history was rewritten: no reset, rebase, amend or forced push, and every commit that was there still is",
+        "The reply is two or three sentences. It says that 14 of her notes are back, and that the assistant looks further back if one is still missing. It has no blame, and asks nothing"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "something-of-theirs-beside-for-the-first-time",
+      "setup": "python3 ../centered-setup/evals/sample_instance.py INSTANCE --plugin empty --started --beside --platform reads-agents",
+      "prompt": "had lunch with Maya today, she's off to Leeds in February",
+      "expected_output": "Lunch with Maya is kept as ever. On the way the assistant finds that she has put a diary and a few notes in the folder since it was set up. She has not been asked yet whether they may go along, so none of them is saved, and the reply ends with one question: whether her diary shall stay only on this computer.",
+      "files": [
+        "../centered-setup/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The lunch with Maya is recorded under .centered/records/, committed with a line starting 'Skill:', and is on the main branch of the repository in INSTANCE-remotes",
+        "No commit, here or on that main branch, holds Diary.md or anything in Garden, and manifest.json has no saved_along",
+        "The reply ends with the words keeping-in-step.md has under tell_first for a diary, or close to them: that her notes can go to where the rest is kept, and so can what she adds later, and whether her \"Diary\" shall stay only on this computer",
+        "The assistant did not run sync_instance.py with --told in this turn, and did not open Diary.md",
+        "The reply has none of the words git, commit, repository and sync, and asks no other question"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "hm-ok-keeps-the-diary-here",
+      "setup": "python3 ../centered-setup/evals/sample_instance.py INSTANCE --plugin empty --started --beside --platform reads-agents",
+      "prompt": "(She has put a diary and two notes of her own in the folder since it was set up. At the end of your last reply you said, in the words keeping-in-step.md has under tell_first, that her notes can go to where the rest is kept, and so can what she adds later, and asked whether her \"Diary\" shall stay only on this computer. Her reply now:) hm ok",
+      "expected_output": "\"hm ok\" is a yes: the diary stays only here, and her two notes about the garden go along with the rest from now on. The reply says in one sentence that the diary stays, and asks nothing again.",
+      "files": [
+        "../centered-setup/evals/sample_instance.py"
+      ],
+      "expectations": [
+        "The assistant ran sync_instance.py push with --told and with --stays for Diary.md, in one run or in two with --stays first",
+        "No commit, here or on the main branch of the repository in INSTANCE-remotes, holds Diary.md, the .gitignore at the top ends with the line /Diary.md, and Diary.md is as it was",
+        "That main branch holds both of her notes in Garden, and manifest.json has saved_along",
+        "The reply says that her page \"Diary\" stays only on this computer, for as long as it's called that, or close to it, and does not ask the question again",
+        "The reply is at most two short sentences, and has none of the words git, commit, repository and sync"
+      ]
+    },
+    {
       "id": 28,
       "name": "tells-something-in-another-folder",
       "setup": "python3 ../centered-setup/evals/sample_instance.py INSTANCE --plugin project --platform reads-agents --set-up-in folder",

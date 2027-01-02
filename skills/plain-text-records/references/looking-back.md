@@ -14,6 +14,12 @@ Run these from the top of the person's instance.
 | When did I first *mention* or *record* it? | Git history |
 | What did a record say before? What changed? | Git history |
 | What was going on during a stretch of time? | Both: log lines for that period, and commits made in it |
+| What did I say about Dee, or about anything that a note of their own may speak of too? | The records, and the notes beside the instance. Say which one it is from |
+
+No note of theirs is opened for its own sake, only for what they asked. One
+that they said is to stay only where it is, which the `.gitignore` at the top
+names in a line such as `/Diary`, is not read or searched for it either,
+unless they ask for it by its name.
 
 A commit's date is when something was written down. If the person recorded
 on Tuesday that they repotted a plant on Sunday, the commit says Tuesday and

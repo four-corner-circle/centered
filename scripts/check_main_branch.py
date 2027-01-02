@@ -92,9 +92,10 @@ Keeping in step (skills/plain-text-records/scripts/sync_instance.py):
   lacks is on another place's branch, and sends what is committed to this
   place's own branch while files that are not committed stand in the way;
 - keeps the whole repository in step where the instance's folder is at its
-  top: a file of the person's own that two places changed is kept as the
-  main line has it, with the other version shown in the instance, and is never
-  joined line by line, whatever its name ends with;
+  top: what the person changed beside it is saved along. A note of theirs
+  that two places wrote in holds what both wrote. Any other file of theirs
+  is kept as the main line has it, with the other version shown in the
+  instance, whatever its name ends with;
 - keeps every line of a log that both places changed, as often as it was
   written and just as it is, whatever characters are in it, without what
   either took out, and says so where a line may have been taken out in one
@@ -2602,7 +2603,7 @@ def own_page(world: World) -> None:
     everything = "\n".join(world.held(kept, shown) for shown in world.files(kept)
                            if shown == "../CLAUDE.md" or shown.startswith("set-aside/"))
     expect("took_remote" not in said and "recipes with nuts" in everything and "for the allotment" in everything
-           and [each.get("path") for each in said.get("both_kept", [])] == ["../CLAUDE.md"],
+           and "both_kept" not in said,
            f"a page of the person's own beside the instance: it was taken for one of Centered's, and a line was "
            f"dropped: {said}")
 
@@ -2702,8 +2703,8 @@ def beside_other_things(world: World) -> None:
     manifest.json of another kind, something staged and something not
     saved. Setup goes ahead there once they have said so. The instance is
     in its own folder at the top, and nothing of theirs is taken for the
-    instance's, committed or changed. An instance's folder that is not at the top
-    of the repository it is in is not kept in step at all."""
+    instance's, changed, or saved before they have heard so. An instance's
+    folder that is not at the top of its repository is not kept in step."""
     moss = "records/interests/houseplants/plants/moss.md"
     kept = world.kept("github", "with-notes")
     top = world.base / "with-notes"
@@ -2722,11 +2723,11 @@ def beside_other_things(world: World) -> None:
     (top / "notes" / "draft.md").write_text("Half done.\n", encoding="utf-8")
     place = top / C
 
-    def untouched() -> bool:
-        """What is theirs is as it was: the files, what is staged, and what is not saved."""
+    def as_it_was(unsaved: str = "") -> bool:
+        """What is theirs holds what it held, and that much of it is not saved."""
         return (top / "manifest.json").read_text(encoding="utf-8") == theirs \
-            and world.git(top, "status", "--porcelain", "--untracked-files=all", "--", ".", f":!{C}") \
-            == "A  staged.md\n?? notes/draft.md"
+            and (top / "notes" / "draft.md").read_text(encoding="utf-8") == "Half done.\n" \
+            and world.git(top, "status", "--porcelain", "--untracked-files=all", "--", ".", f":!{C}") == unsaved
 
     # Before setup, none of the scripts takes the repository for an instance, whatever it holds.
     for script, words in ((SYNC, ["pull"]), (SYNC, ["push"]), (CHECKUP, [])):
@@ -2744,7 +2745,8 @@ def beside_other_things(world: World) -> None:
            f"others {found.get('others')}, {code} {asks.get('place')} {step.get('step')}")
     code, said, err = world.run(SETUP, top / "notes", "start", *BESIDE)
     expect(code == 0 and said.get("committed") is True and (said.get("sent") or {}).get("pushed") is True
-           and (place / "manifest.json").is_file() and not (top / "notes" / C).exists() and untouched(),
+           and said["sent"].get("tell_first") == ["../notes", "../staged.md"] and (place / "manifest.json").is_file()
+           and not (top / "notes" / C).exists() and as_it_was("A  staged.md\n?? notes/draft.md"),
            f"a repository that holds other things: setup did not make the instance in its own folder at the top, or "
            f"touched what is theirs: {code} {said.get('sent')} {err[:160]}")
     held = world.files(kept)
@@ -2753,23 +2755,19 @@ def beside_other_things(world: World) -> None:
            f"a repository that holds other things: what setup sent is not the instance, beside what was there: "
            f"{sorted(held)}")
 
-    # It is kept in step from any folder in it. What is theirs is not sent, and the checkup counts none of it.
+    # It is kept in step from any folder in it. What is theirs goes once they heard so, and the checkup counts none of it.
     world.save(place, "fern", "Fern")
-    said = world.sync(top / "notes", "push")
+    said = world.run(SYNC, top / "notes", "push", "--told")[1]
     (place / moss).write_text("---\nname: Moss\n---\n\n# Moss\n", encoding="utf-8")
     _, printed, _ = world.run(CHECKUP, top)
     unsaved = sorted(fault.get("path") for fault in printed.get("faults", []) if fault.get("check") == "uncommitted")
-    expect(said.get("pushed") is True and unsaved == [moss] and untouched()
-           and not {"../staged.md", "../notes/draft.md"} & world.files(kept),
-           f"a repository that holds other things: what is theirs was sent, or the checkup takes it for the "
+    expect(said.get("pushed") is True and unsaved == [moss] and as_it_was() and "../notes/draft.md" in world.files(kept),
+           f"a repository that holds other things: what is theirs was not sent, or the checkup takes it for the "
            f"instance's: {said} {unsaved}")
     (place / moss).unlink()
 
-    # A file of theirs that two places changed stays theirs: the main line's version stands in it, and the other
-    # is shown in the instance. That is so for one whose name ends as the instance's logs do: its lines are not joined.
-    world.git(top, "add", "-A")
-    world.git(top, "commit", "-q", "-m", "Mine, saved by me")
-    world.sync(place, "push")
+    # A note of theirs that two places wrote in holds what both wrote. In any other file of theirs the main line's
+    # version stands, and the other is shown in the instance. That is so for one whose name ends as the logs' do.
     two = world.place("with-notes-two", kept, "session/two")
     for at, word in ((place, "desk"), (two, "sofa")):
         for shown in ("plan.md", "list.jsonl"):
@@ -2780,15 +2778,15 @@ def beside_other_things(world: World) -> None:
     said = world.sync(two, "push")
     both = {each.get("path"): each.get("kept", "") for each in said.get("both_kept", [])}
     aside = "\n".join(world.held(kept, shown) for shown in both.values() if shown.startswith("set-aside/"))
-    expect(said.get("pushed") is True and sorted(both) == ["../list.jsonl", "../plan.md"] and "joined" not in said
+    plan, listed = world.held(kept, "../plan.md"), world.held(kept, "../list.jsonl")
+    expect(said.get("pushed") is True and sorted(both) == ["../list.jsonl"] and "joined" not in said
            and all(shown.startswith("set-aside/") for shown in both.values())
-           and all("the desk" in world.held(kept, f"../{shown}") and "the sofa" not in world.held(kept, f"../{shown}")
-                   for shown in ("plan.md", "list.jsonl")) and aside.count("the sofa") == 2,
+           and "the desk" in listed and "the sofa" not in listed and aside.count("the sofa") == 1
+           and "the desk" in plan and "the sofa" in plan,
            f"a file of the person's own that two places changed: it was joined as one of the instance's, or one "
            f"version was lost: {said}")
 
-    # A file of theirs that is changed and not committed, where both places have moved, stands in the way. It is
-    # listed by its name as it is, from the top of the instance, whatever that name holds.
+    # A note of theirs that is changed and not saved, where both places have moved, is saved along, whatever its name.
     named = "notes/Café at noon.md"
     (top / named).write_text("A first line.\n", encoding="utf-8")
     world.git(top, "add", "--", named)
@@ -2797,10 +2795,8 @@ def beside_other_things(world: World) -> None:
     world.sync(two, "push")
     (top / named).write_text("A first line.\nAnd one not saved.\n", encoding="utf-8")
     said = world.sync(place, "pull")
-    expect(said.get("uncommitted") == [f"../{named}"] and "merged" not in said,
-           f"a file of the person's own with a space and an accent in its name, not committed: it is not listed "
-           f"by its name as it is: {said}")
-    world.git(top, "checkout", "-q", "--", named)
+    expect("uncommitted" not in said and said.get("merged") is True and "not saved" in world.held(kept, f"../{named}"),
+           f"a note of the person's own with a space and an accent in its name, not saved: it was not saved along: {said}")
 
     # An instance's folder that is not at the top of the repository it is in, as one put there by hand is. That
     # repository is not the instance's to keep in step: nothing is fetched, brought together or sent, and nothing of
