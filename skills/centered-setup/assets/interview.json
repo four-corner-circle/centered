@@ -636,7 +636,7 @@
         },
         {
           "they": "Yes, but a note of theirs, or another thing beside the instance, is to stay only on this computer.",
-          "do": "Run sync_instance.py push, the script of plain-text-records, with --stays 'Letters', its name as it is in this folder, and go by what it prints as \"Not my diary\" in references/keeping-in-step.md of that skill says. Then run home --yes --told, and do as it says."
+          "do": "Run sync_instance.py push, the script of plain-text-records, with --stays 'Letters', its name as it is in this folder, and go by what it prints as \"Not my journal\" in references/keeping-in-step.md of that skill says. Then run home --yes --told, and do as it says."
         },
         {
           "they": "Not now, in any words, or only a goodbye.",
@@ -678,7 +678,7 @@
         },
         {
           "they": "They name one.",
-          "do": "That one stays. Run sync_instance.py push, the script of plain-text-records, with --stays 'Letters', its name as it is in this folder, and go by what it prints as \"Not my diary\" in references/keeping-in-step.md of that skill says. Then run {again}, and do as it says."
+          "do": "That one stays. Run sync_instance.py push, the script of plain-text-records, with --stays 'Letters', its name as it is in this folder, and go by what it prints as \"Not my journal\" in references/keeping-in-step.md of that skill says. Then run {again}, and do as it says."
         },
         {
           "they": "No, and no name.",
@@ -696,7 +696,7 @@
       "replies": [
         {
           "they": "\"ok\" or a yes, in any words, or they don't know.",
-          "do": "It stays. Run sync_instance.py push, the script of plain-text-records, with a --stays for each name that is under diary, as it stands there, and go by what it prints as \"Not my diary\" in references/keeping-in-step.md of that skill says. Then run {again}, and do as it says."
+          "do": "It stays. Run sync_instance.py push, the script of plain-text-records, with a --stays for each name that is under diary, as it stands there, and go by what it prints as \"Not my journal\" in references/keeping-in-step.md of that skill says. Then run {again}, and do as it says."
         },
         {
           "they": "A no, or \"all of it\".",

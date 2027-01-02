@@ -332,7 +332,7 @@ out.
   change in them, with any app, is saved along, just as it is, and reaches
   your other places. A few things stay only where you have them, such as
   a file of 50 MB or a page called Passwords, and your assistant names
-  each of those once. "Not my diary" is enough to keep something else
+  each of those once. "Not my journal" is enough to keep something else
   there as well, for as long as it has that name, and "send it along" for
   a page that only its name held back. A name that Windows does not take,
   one with a question mark for example, can keep a computer with Windows

@@ -115,14 +115,14 @@ them is on this computer already:
 > Your older folder "My notes" stays as it is.
 
 Where the `.gitignore` at the top names something of theirs, in a line such
-as `/Diary`, say as well, if nothing of that name is in the folder:
+as `/Journal`, say as well, if nothing of that name is in the folder:
 
-> What you keep only on your other computer, like your diary, is still only
+> What you keep only on your other computer, like your journal, is still only
 > there.
 
 And if it is, since some of it was sent before they said so:
 
-> Your diary is here as it was when it last went along. What you write in it
+> Your journal is here as it was when it last went along. What you write in it
 > stays on the computer you write it on.
 
 Never bring the instance into that older one, and never join the two.

@@ -16,7 +16,7 @@ The everyday results are in the skill itself, under "Keeping in step".
 - [`tell_first`](#tell_first)
 - [`gone`](#gone)
 - [`only_here`](#only_here)
-- [Not my diary](#not-my-diary)
+- [Not my journal](#not-my-journal)
 - [`still_to_go`](#still_to_go)
 - [`look_again`](#look_again)
 - [`another_there`](#another_there)
@@ -261,7 +261,7 @@ run the script again, and say nothing. Where one stays listed, it stays only
 here, as `only_here` says, and another place has sent something under the
 same name. Until that has room, nothing comes here any more. So give the one
 here another name where it is, such as `01-05 (here).md`, run `push --stays`
-with that name, and say so in a sentence, in place of what "Not my diary"
+with that name, and say so in a sentence, in place of what "Not my journal"
 has:
 
 > Your page from today is called "01-05 (here)" now, since one of that name
@@ -269,7 +269,7 @@ has:
 
 Where it is a folder that came, say that:
 
-> Your page "Diary" is called "Diary (here)" now, since a folder of that name
+> Your page "Journal" is called "Journal (here)" now, since a folder of that name
 > came from your other computer.
 
 If nothing can be committed and the script still stops here, work from
@@ -283,11 +283,11 @@ what is there. What is in a folder that a skill keeps for them, such as
 `Writing`, you save as that skill says, and say nothing of it. For anything
 else, ask one of two things at the end of your reply, once in the
 conversation. "ok" is an answer to both. With `diary` beside it, which lists
-what is a diary by its name:
+what is a journal by its name:
 
 > Your letters can go to GitHub with the rest, and so can what you add later.
 >
-> Shall your "Diary" stay only on this computer?
+> Shall your "Journal" stay only on this computer?
 
 Otherwise:
 
@@ -302,15 +302,15 @@ GitHub. Then go by what they answer:
 
 - **"ok", "hm ok" or a yes, in any words:** what `diary` names stays. Without
   it, all of it goes. Run `push --told`, with a `--stays` for each that stays,
-  and go by "Not my diary" below.
+  and go by "Not my journal" below.
 
   ```bash
-  python3 scripts/sync_instance.py push --told --stays 'Diary'
+  python3 scripts/sync_instance.py push --told --stays 'Journal'
   ```
 - **A name:** that one stays as well, in the same way.
-- **A no:** to the first, the diary goes along too: run `push --told`. To the
+- **A no:** to the first, the journal goes along too: run `push --told`. To the
   second, ask in a few words which one should stay, and wait.
-- **They don't know:** a diary stays, as for a yes. Otherwise run nothing, and
+- **They don't know:** a journal stays, as for a yes. Otherwise run nothing, and
   say that it all stays here for now.
 - **Something else, and nothing about it,** is no answer: run nothing, go on
   with the talk, and say no more of it. The next conversation lists it again,
@@ -345,7 +345,7 @@ conversation, with the number it prints:
   only here, and was nowhere else. Say that, also where a page is missing from
   something that stays only here:
 
-  > Your diary was only ever on this computer, so I have no copy of it.
+  > Your journal was only ever on this computer, so I have no copy of it.
 - **They moved them, or want them gone:** say "Then they go from your other
   computers too, and I can bring them back whenever you like.", and let them
   go with the next run: `push --let-go`. The history still has them.
@@ -356,7 +356,7 @@ With nobody here, keep it as a question, as `system-checkup` says.
 
 Files of their own that stay in this place, each listed here once: one of
 50 MB or more; one that holds passwords or keys, by its name alone; one with
-all the words of something they left out, as "Not my diary" says; a link; a
+all the words of something they left out, as "Not my journal" says; a link; a
 folder that is a repository itself and has no home of its own; one that
 cannot be read; and a second one whose name differs only in capitals, for
 which a Mac or Windows has no room. What an app or a computer keeps for
@@ -382,15 +382,15 @@ name as it is there. Anything else stays where it is, and the script prints
 python3 scripts/sync_instance.py push --goes 'Passwords.md'
 ```
 
-## Not my diary
+## Not my journal
 
 Whatever they want to keep only where it is, at any time, is one run, with
 its path from the top of the folder, as it is there. "Keep Recipes here"
 says the same, where Recipes is a folder of theirs. Where you cannot tell,
-ask: "Only on this computer, like your diary?"
+ask: "Only on this computer, like your journal?"
 
 ```bash
-python3 scripts/sync_instance.py push --stays 'Diary'
+python3 scripts/sync_instance.py push --stays 'Journal'
 ```
 
 Name all of it in one run, each thing with a `--stays` of its own. From then
@@ -402,17 +402,17 @@ what it prints:
 - **`stays`:** say so, in the words for a folder, whose name ends in `/`
   there, or for a page:
 
-  > Your folder "Diary" stays only on this computer, for as long as it's
+  > Your folder "Journal" stays only on this computer, for as long as it's
   > called that.
 
-  > Your page "Diary" stays only on this computer, for as long as it's called
+  > Your page "Journal" stays only on this computer, for as long as it's called
   > that.
 
   While its home on GitHub is being made, say neither: `home` of
   `centered-setup` names it once that is there, with the others that stay.
 - **`sent_before` as well:** some of it was saved before this. Say instead:
 
-  > From now on, what you write in your diary stays on the computer you
+  > From now on, what you write in your journal stays on the computer you
   > write it on. What it says today is on GitHub already.
 
   With `"remote": false`, none of it is there yet: say that what it says
@@ -422,7 +422,7 @@ what it prints:
   other run. Where it is not in this folder, say this, and run it again
   without it: on any other computer of theirs it stays as well.
 
-  > Your diary isn't in this folder. It stays on the computer it's on.
+  > Your journal isn't in this folder. It stays on the computer it's on.
 - **It fails:** then it does not stay yet, and nothing of theirs was saved.
   Put right what it says, and tell them nothing before it is so.
 
@@ -430,10 +430,10 @@ In a chat that has a machine of its own, leave out "on this computer", and
 say of it that it is only in this chat, and goes when it does.
 
 It goes by the name. Something new that has all its words in its own name
-stays as well, wherever it is, and is named once: "Diary 2027", "Old diary",
-"Diary copy". Under other words, such as "Journal", it goes along: where they
-have you move, rename or copy it, run this for the new name straight after,
-before any other run. Where they want none of their things to go along, name
+stays as well, wherever it is, and is named once: "Journal 2027", "Old
+journal", "Journal copy". Under other words, such as "Evening pages", it goes
+along: where they have you move, rename or copy it, run this for the new name
+straight after, before any other run. Where they want none of their things to go along, name
 each one at the top, and tell them that something new goes along unless they
 name it, too.
 

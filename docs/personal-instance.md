@@ -156,7 +156,7 @@ cannot run the script reads the same page and does the same by hand.
   everything filled in. Nothing is sent there until it is settled that
   it is private. Where other things of theirs are in the folder, they
   hear right after their yes that those go to GitHub now, and are asked
-  whether that is all right, or one should stay out. A diary is asked
+  whether that is all right, or one should stay out. A journal is asked
   about by its name. None of them is in git before that. A "not now" is
   fine, and the offer comes back after a while, as the `nudges` skill
   says.
@@ -382,7 +382,7 @@ and nothing is said of it. Nobody looks into a file for it.
   step on GitHub their assistant asks it after their yes, before anything
   is made or sent. Anywhere else it asks once in a conversation, where
   something of theirs is there for the first time. "OK" is an answer: where
-  something there is a diary by its name, they are asked whether that
+  something there is a journal by its name, they are asked whether that
   stays, and otherwise whether all of it may go. Until they have answered,
   nothing of it is saved, but for the list of what they said is to stay.
   `manifest.json` keeps the day, and it counts on each of their computers.
@@ -409,16 +409,16 @@ and nothing is said of it. Nobody looks into a file for it.
   keys; a link; a folder that is a repository itself, with all in it; and
   what cannot be read. But for what is an app's own, and a repository with
   a home of its own, each is named to them once.
-- **"Not my diary" is enough,** at any time, and so is "send it along" for
+- **"Not my journal" is enough,** at any time, and so is "send it along" for
   a page that only its name held back. The script writes one line for it in
   the `.gitignore` at the top, and puts that list back where it was thrown
   away or emptied, on GitHub's website too. It counts at once where they
   said it, and on each of their other computers as soon as that one is in
-  touch again, even if the diary is only there. Where two computers say
+  touch again, even if the journal is only there. Where two computers say
   different things before either has heard the other, one of the two counts.
-  It goes by the name: where "Diary" stays, so does anything new that has
-  this word in its own name, such as "Diary 2027", "Old diary", or the copy
-  an editor keeps beside a page. Under a name with other words it goes
+  It goes by the name: where "Journal" stays, so does anything new that has
+  this word in its own name, such as "Journal 2027", "Old journal", or the
+  copy an editor keeps beside a page. Under a name with other words it goes
   along, and so does a page that they take out of it. What was sent before
   they said so stays in the history. Where they then throw it away on
   GitHub's website, it is in their folders still.

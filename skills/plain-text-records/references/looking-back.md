@@ -18,7 +18,7 @@ Run these from the top of the person's instance.
 
 No note of theirs is opened for its own sake, only for what they asked. One
 that they said is to stay only where it is, which the `.gitignore` at the top
-names in a line such as `/Diary`, is not read or searched for it either,
+names in a line such as `/Journal`, is not read or searched for it either,
 unless they ask for it by its name.
 
 A commit's date is when something was written down. If the person recorded

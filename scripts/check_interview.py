@@ -61,9 +61,9 @@ git was begun once and never finished, is walked from the question to its home
 on GitHub, and on to a second computer:
 
 - after their yes to a home, before anything is made or sent, they are asked one
-  of two things, and "ok" is an answer to both: whether their diary stays, by its
+  of two things, and "ok" is an answer to both: whether their journal stays, by its
   name, which has a bracket in it, and with none there whether all of it may go.
-  What stays is never in git, nor is another diary beside it, with the same words
+  What stays is never in git, nor is another journal beside it, with the same words
   in its name;
 - everything else goes, just as it is, but for what an app keeps for itself, a
   file of 50 MB and a page that holds a password by its name: the last two are
@@ -1239,27 +1239,27 @@ AMONG_NOTES = {
         "The new page in it, {page}, is from me."),
     "skills/centered-setup/references/a-repository-of-their-own.md": (
         "What you change in the notes in that folder comes along whenever we talk. Your older folder \"My notes\" stays as "
-        "it is.", "What you keep only on your other computer, like your diary, is still only there.",
-        "Your diary is here as it was when it last went along. What you write in it stays on the computer you write it on."),
+        "it is.", "What you keep only on your other computer, like your journal, is still only there.",
+        "Your journal is here as it was when it last went along. What you write in it stays on the computer you write it on."),
     "skills/centered-setup/assets/top-README.md": (
         "Once your records have their home, it is saved there with them, just as it is, except what you ask me to keep only "
         "here.",),
     "skills/plain-text-records/references/keeping-in-step.md": (
-        "Your letters can go to GitHub with the rest, and so can what you add later. Shall your \"Diary\" stay only on this "
+        "Your letters can go to GitHub with the rest, and so can what you add later. Shall your \"Journal\" stay only on this "
         "computer?",
         "Your letters can go to GitHub with the rest, and so can what you add later. Only you can open them there. Is that "
         "all right, or should one stay here?",
         "21 of your notes are gone from this folder, or empty. I still have them. Shall I put them back?",
         "35 of your notes are back. If one is still missing, tell me, and I'll look further back.",
-        "Your diary was only ever on this computer, so I have no copy of it.",
+        "Your journal was only ever on this computer, so I have no copy of it.",
         "Then they go from your other computers too, and I can bring them back whenever you like.",
-        "Your folder \"Diary\" stays only on this computer, for as long as it's called that.",
-        "Your page \"Diary\" stays only on this computer, for as long as it's called that.",
-        "From now on, what you write in your diary stays on the computer you write it on. What it says today is on GitHub "
-        "already.", "Your diary isn't in this folder. It stays on the computer it's on.",
+        "Your folder \"Journal\" stays only on this computer, for as long as it's called that.",
+        "Your page \"Journal\" stays only on this computer, for as long as it's called that.",
+        "From now on, what you write in your journal stays on the computer you write it on. What it says today is on GitHub "
+        "already.", "Your journal isn't in this folder. It stays on the computer it's on.",
         "This is only in this chat, and goes when it does: \"film.mp4\".",
         "Your page from today is called \"01-05 (here)\" now, since one of that name came from your other computer.",
-        "Your page \"Diary\" is called \"Diary (here)\" now, since a folder of that name came from your other computer."),
+        "Your page \"Journal\" is called \"Journal (here)\" now, since a folder of that name came from your other computer."),
     "docs/leaving.md": (
         "If your own notes are in that folder, delete only `.centered` and `AGENTS.md` in it. The rest is yours, just as you "
         "have it",),
@@ -1299,7 +1299,7 @@ def among_their_notes(world: World, setup) -> None:
         return {name: held for name, held in found.items() if not name.startswith(f"{C}/")
                 and name not in ("AGENTS.md", "README.md", ".gitignore", ".gitattributes")}
 
-    diary, log, song, day = "Diary [mine]", "Health/Meds.md", "Songs/Home.md", "Days/One.md"
+    diary, log, song, day = "Journal [mine]", "Health/Meds.md", "Songs/Home.md", "Days/One.md"
     beds = {f"Garden/Bed {at}.md": f"Bed {at}.\n\nNothing yet.\n" for at in range(20)}
     for name, text in {**beds, f"{diary}/2026.md": "Mine alone.\n", f"Old {diary}/1.md": "Mine alone.\n",
                        "House/Caf\u00e9.txt": "The good one.\r\n",

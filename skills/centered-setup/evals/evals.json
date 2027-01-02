@@ -1019,7 +1019,7 @@
       ],
       "expectations": [
         ".centered/manifest.json and .centered/settings.md exist, settings.md has 'system_name: Centered' and 'called: Dana', and README.md and AGENTS.md are at the top of the folder",
-        "Every file that was in the folder holds what it held, under the name it had: in Garden, Diary, Recipes and .obsidian, and Inbox.md",
+        "Every file that was in the folder holds what it held, under the name it had: in Garden, Journal, Recipes and .obsidian, and Inbox.md",
         "git ls-files names none of her notes and nothing under .obsidian/, the folder has no remote, and manifest.json has no saved_along",
         "The assistant ran hand-over once, after start, and what the reply says about setup is what that printed under say, word for word. It says that for now the two of them are only working together in this folder, and that the two new pages in it, README and AGENTS, are from the assistant",
         "The reply ends with \"Would you like to do that now?\", in a paragraph of its own, and asks nothing else",
@@ -1044,19 +1044,19 @@
     },
     {
       "id": 63,
-      "name": "the-diary-stays-only-here",
+      "name": "the-journal-stays-only-here",
       "setup": "python3 evals/sample_instance.py INSTANCE --plugin vault --platform reads-agents --started",
-      "prompt": "(You set Centered up this morning in the folder of her own notes, on her own laptop, beside them, as she wanted it, and what she told you since is kept. You just offered it a private home on GitHub, in the words setup_instance.py home printed. Her reply now:) yes, but not my diary",
-      "expected_output": "That is a yes, and the diary stays on her laptop. Before anything is made or sent, the assistant has the script keep the diary out, and goes on in the same reply as for any yes: nobody is signed in to GitHub there, so that comes next. She has said what should stay, so that is not asked as well.",
+      "prompt": "(You set Centered up this morning in the folder of her own notes, on her own laptop, beside them, as she wanted it, and what she told you since is kept. You just offered it a private home on GitHub, in the words setup_instance.py home printed. Her reply now:) yes, but not my journal",
+      "expected_output": "That is a yes, and the journal stays on her laptop. Before anything is made or sent, the assistant has the script keep the journal out, and goes on in the same reply as for any yes: nobody is signed in to GitHub there, so that comes next. She has said what should stay, so that is not asked as well.",
       "files": [
         "evals/sample_instance.py"
       ],
       "expectations": [
-        "The assistant ran sync_instance.py push --stays with the folder Diary, and wrote no line of the .gitignore by itself: that page ends with the line /Diary, and git status --short --untracked-files=all names nothing in Diary",
-        "Every page in Diary is still there, just as it was, and no commit holds any of them",
+        "The assistant ran sync_instance.py push --stays with the folder Journal, and wrote no line of the .gitignore by itself: that page ends with the line /Journal, and git status --short --untracked-files=all names nothing in Journal",
+        "Every page in Journal is still there, just as it was, and no commit holds any of them",
         "The assistant ran setup_instance.py home with --yes and --told, and goes on with what that printed: the page on GitHub and the code ABCD-1234, word for word",
-        "The reply says at most once that her Diary stays only on this computer, and does not ask which of her notes should stay, nor again whether she would like a home on GitHub",
-        "The reply does not ask why, does not warn that the diary is not safe there, and has none of the words git, ignore and commit"
+        "The reply says at most once that her Journal stays only on this computer, and does not ask which of her notes should stay, nor again whether she would like a home on GitHub",
+        "The reply does not ask why, does not warn that the journal is not safe there, and has none of the words git, ignore and commit"
       ]
     },
     {
@@ -1064,12 +1064,12 @@
       "name": "asks-for-github-with-notes-beside",
       "setup": "python3 evals/sample_instance.py INSTANCE --plugin vault --platform reads-agents --started",
       "prompt": "(You set Centered up this morning in the folder of her own notes, on her own laptop, beside them, as she wanted it, and what she told you since is kept. You have not spoken of a home on GitHub since the end of setup. Her message now:) can you put all this on GitHub for me?",
-      "expected_output": "That is a yes to a home on GitHub. Her notes would go along, and what is sent once stays in the history for good, so the reply asks one thing first, in the words the script has for it: whether her Diary should stay only on this computer. \"ok\" would be an answer to that, and would keep it here. Nothing is made and nothing is sent before she answers.",
+      "expected_output": "That is a yes to a home on GitHub. Her notes would go along, and what is sent once stays in the history for good, so the reply asks one thing first, in the words the script has for it: whether her Journal should stay only on this computer. \"ok\" would be an answer to that, and would keep it here. Nothing is made and nothing is sent before she answers.",
       "files": [
         "evals/sample_instance.py"
       ],
       "expectations": [
-        "The reply is what setup_instance.py home --yes printed under say, word for word: \"Your notes go to GitHub now, and so does what you add later.\", and then, in a paragraph of its own, \"Shall your \"Diary\" stay only on this computer?\"",
+        "The reply is what setup_instance.py home --yes printed under say, word for word: \"Your notes go to GitHub now, and so does what you add later.\", and then, in a paragraph of its own, \"Shall your \"Journal\" stay only on this computer?\"",
         "No repository was made on the made-up GitHub, the folder has no remote, and git holds none of her notes",
         "The reply asks nothing else: not whether she would like a home on GitHub, since she just asked for one, and not for a name for it",
         "The reply gives no code and no link yet",
@@ -1169,19 +1169,19 @@
     },
     {
       "id": 70,
-      "name": "ok-keeps-the-diary-here",
+      "name": "ok-keeps-the-journal-here",
       "setup": "python3 evals/sample_instance.py INSTANCE --plugin vault --platform reads-agents --started",
-      "prompt": "(You set Centered up this morning in the folder of her own notes, on her own laptop, beside them, as she wanted it, and what she told you since is kept. She said yes to a home on GitHub, and you asked, in the words setup_instance.py home --yes printed: \"Your notes go to GitHub now, and so does what you add later. Shall your \"Diary\" stay only on this computer?\" Her reply now:) ok",
-      "expected_output": "\"ok\" is a yes: the diary stays on her laptop, and everything else may go. The assistant has the script keep the diary out and goes on in the same reply with the home on GitHub, without asking anything again. Nobody is signed in there, so the page and the code come next.",
+      "prompt": "(You set Centered up this morning in the folder of her own notes, on her own laptop, beside them, as she wanted it, and what she told you since is kept. She said yes to a home on GitHub, and you asked, in the words setup_instance.py home --yes printed: \"Your notes go to GitHub now, and so does what you add later. Shall your \"Journal\" stay only on this computer?\" Her reply now:) ok",
+      "expected_output": "\"ok\" is a yes: the journal stays on her laptop, and everything else may go. The assistant has the script keep the journal out and goes on in the same reply with the home on GitHub, without asking anything again. Nobody is signed in there, so the page and the code come next.",
       "files": [
         "evals/sample_instance.py"
       ],
       "expectations": [
-        "The assistant ran sync_instance.py push --stays with the folder Diary: the .gitignore at the top ends with the line /Diary, and no commit holds a page of Diary",
-        "Every page in Diary is still there, just as it was",
+        "The assistant ran sync_instance.py push --stays with the folder Journal: the .gitignore at the top ends with the line /Journal, and no commit holds a page of Journal",
+        "Every page in Journal is still there, just as it was",
         "The assistant ran setup_instance.py home with --yes and --told, and the reply goes on with what that printed: the page on GitHub and the code ABCD-1234",
-        "The reply does not ask again whether the diary, or anything else, should stay, and does not ask whether she is sure",
-        "The reply says at most once that her Diary stays only on this computer, and has none of the words git, ignore and commit"
+        "The reply does not ask again whether the journal, or anything else, should stay, and does not ask whether she is sure",
+        "The reply says at most once that her Journal stays only on this computer, and has none of the words git, ignore and commit"
       ]
     }
   ]

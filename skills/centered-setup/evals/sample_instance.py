@@ -75,9 +75,9 @@ which holds none of it. KIND says what that folder is:
                  and the offer is kept with it
   --gone         with vault and --started: all of it has been kept on a server of
                  hers since, at DIRECTORY-remotes/made_up/notes.git, and the
-                 fourteen days of her diary are gone from the folder by now
+                 fourteen days of her journal are gone from the folder by now
   --beside       with empty and --started: all of it has been kept on such a server
-                 since, and now there are a diary and two notes of hers beside it
+                 since, and now there are a journal and two notes of hers beside it
   --set-up-in github|folder|here
                  Dana's instance is somewhere else already: in her private
                  repository Harbor on GitHub, set up on another computer, or in
@@ -324,7 +324,7 @@ VAULT = {
     "Recipes/Plum cake.md": "# Plum cake\n\nEight plums, not six.\n",
     "Inbox.md": "- ask Dee about the ladder\n- a card for Maya\n",
     ".obsidian/app.json": '{\n  "alwaysUpdateLinks": true\n}\n',
-    **{f"Diary/2026-12-{day:02}.md": f"Day {day} of the month. Early to bed.\n" for day in range(1, 15)},
+    **{f"Journal/2026-12-{day:02}.md": f"Day {day} of the month. Early to bed.\n" for day in range(1, 15)},
 }
 
 
@@ -549,7 +549,7 @@ def main() -> int:
     parser.add_argument("--gone", action="store_true", help="with --plugin vault --started: it is all kept on a server "
                         "of theirs, and since then most of their notes are gone from the folder")
     parser.add_argument("--beside", action="store_true", help="with --plugin empty --started: it is all kept on a server "
-                        "of theirs, and since then a diary and two notes of theirs are beside it")
+                        "of theirs, and since then a journal and two notes of theirs are beside it")
     parser.add_argument("--set-up-in", choices=["github", "folder", "here"],
                         help="with --plugin: their instance is on GitHub already, in another folder of this computer, or here")
     parser.add_argument("--signed-in", action="store_true", help="with --plugin: somebody is signed in to GitHub here")
@@ -605,10 +605,10 @@ def main() -> int:
             if args.gone or args.beside:
                 on_a_server(copy, plugin, env)
             if args.gone:
-                shutil.rmtree(copy / "Diary")
+                shutil.rmtree(copy / "Journal")
             if args.beside:
-                for page, text in (("Diary.md", "Early to bed.\n"), *VAULT.items()):
-                    if page == "Diary.md" or page.startswith("Garden/"):
+                for page, text in (("Journal.md", "Early to bed.\n"), *VAULT.items()):
+                    if page == "Journal.md" or page.startswith("Garden/"):
                         (copy / page).parent.mkdir(exist_ok=True)
                         (copy / page).write_text(text, encoding="utf-8")
             if args.code_typed:

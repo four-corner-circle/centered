@@ -288,7 +288,7 @@ computer, also on another day: an older instance has no note of that.
   you its name.
 - **Where notes or other things of theirs are in the folder**, their yes brings
   one question first, and "ok" answers it: whether all of it may go, or, where
-  something there is a diary by its name, whether that stays. What was once
+  something there is a journal by its name, whether that stays. What was once
   sent stays in the history for good, so nothing is made or sent before. What
   stays is named once more when the home is there.
 - **What they answer is the name of both**, the system and its home. Say only
